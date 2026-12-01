@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせEP：斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴（f7と4回目の上向きだけ共鳴）</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+</style>
+</head>
+<body>
+<h1>組み合わせEP：斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴（f7と4回目の上向きだけ共鳴）</h1>
+<p>傾き θ = 30°（sin θ = 0.50、cos θ = 0.87）の斜面の上に、ばね定数 k = 100 N/m のばねが斜面に沿って固定されています。ばねの下端に質量 m = 1.0 kg の玉をつけました。斜面と玉のあいだには、大きさが変わらない摩擦力 f = 2.0 N がはたらきます。重力加速度は g = 10 m/s² とします。ばねの自然長から 0.15 m 上の点で玉を静かにはなすと、玉は斜面を上下に振動します。玉には振動数 f0 = 2804.65 Hz の音源がついていて、観測者は斜面の下にいます。音速は V = 340 m/s です。長さ L = 0.425 m の開管がそばに置いてあります。</p>
+<p>EM では第7倍音 f7 と1回目の下向きの音が、EN では f7 と1回目の上向きの音が、EO では f7 と3回目の中心（2回目の下向き）の音が共鳴しました。この問題では、f7 と4回目の中心（2回目の上向き）の音だけが共鳴するように f0 を選んでいます。この問題では、（1）斜面上のばね振り子＋摩擦のつりあいと振動を求め、（2）つりあいの位置を通るときの速さを調べ、（3）ドップラー効果で聞こえる音の高さと開管の共鳴を調べ、（4）まちがいやすい点と、条件を変えたらどうなるかを考えます。</p>
+<p>土台になっている問題：<a href="slope-spring-fric-seventh-harmonic-doppler-res-pipe.html">組み合わせEM・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴（f7と1回目の下向きだけ共鳴）</a>、<a href="slope-spring-fric-seventh-harmonic-up-doppler-res-pipe.html">組み合わせEN・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴（f7と1回目の上向きだけ共鳴）</a>、<a href="slope-spring-fric-seventh-harmonic-third-centre-doppler-res-pipe.html">組み合わせEO・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴（f7と3回目の下向きだけ共鳴）</a>、<a href="slope-spring-fric-sixth-harmonic-fourth-centre-doppler-res-pipe.html">組み合わせEJ・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴（f6と4回目の上向きだけ共鳴）</a>、<a href="slope-spring-fric-down-doppler-res-pipe.html">組み合わせDC・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴</a>、<a href="slope-spring-fric.html">組み合わせAA・斜面上のばね振り子＋摩擦</a>、<a href="spring.html">第5問・ばねのつり合い</a>、<a href="shm.html">第11問・単振動・振り子</a>、<a href="doppler-resonance.html">BE・ドップラー＋開管の共鳴</a>、<a href="doppler.html">第18問・ドップラー効果</a>、<a href="standing-wave.html">第14問・定常波</a></p>
+
+<h2>解き方の地図</h2>
+<ul>
+<li>① 斜面上のばね振り子＋摩擦：つりあい 0.050 m 下、振幅 0.20 m、振幅は半周期ごとに 0.040 m 減る</li>
+<li>② 中心の速さ：1.8、1.4、0.98、0.57 m/s（エネルギーで求める）</li>
+<li>③ ドップラーと共鳴：4 回目の上向きの音 2800 Hz が管の f7 と整数に丸めると一致して共鳴する</li>
+<li>④ 罠：「共鳴は1回目の上向き」はまちがい——1 回目の上向きは 2793 Hz</li>
+<li>⑤ 変えたら：L・f0・閉管・μ・振幅で共鳴は変わるか</li>
+</ul>
+<svg class="fig" data-scene="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-base" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="斜面上のばね振り子＋摩擦に音源と管を足す。橋渡し量は速度（斜面方向）。共鳴は4回目の上向きだけ。"></svg>
+<script type="application/json" id="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-base">{"type":"slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe","phase":"base","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.8660254037844386,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":2804.65,"vSoundMs":340,"pipeLM":0.425}</script>
+
+<div class="step" id="step1">
+<h2>① 斜面上のばね振り子＋摩擦：つりあいと振動</h2>
+<p>玉にはたらく力は、重力 mg = 1.0 × 10 = 10 N、ばねの力、斜面からの垂直抗力、摩擦力です。重力を斜面に沿う方向と斜面に垂直な方向に分けると、斜面に沿う成分は mg sinθ = 1.0 × 10 × 0.50 = 5.0 N（下向き）、斜面に垂直な成分は mg cosθ = 1.0 × 10 × 0.87 = 8.7 N です。垂直な成分は垂直抗力とつり合うので、斜面に沿う運動だけを考えればよくなります。</p>
+<p>玉が静止するつりあいの位置では、ばねの力と重力の斜面成分がつり合います。ばねの伸びを δ とすると、kδ = mg sinθ なので、δ = 5.0/100 = 0.050 m です。つりあいの位置は、ばねの自然長から斜面下向きに 0.050 m です。鉛直の CY では 0.10 m でしたが、斜面では重力の斜面成分が 5.0 N しかないので 0.050 m になります。</p>
+<p>玉をはなす点は自然長から 0.15 m 上なので、つりあいの位置からは 0.15 + 0.050 = 0.20 m 上です。玉はつりあいの位置を中心に、振幅 A = 0.20 m の振動をします。下端はつりあいの位置から 0.20 m 下、つまり自然長から 0.25 m 下です。</p>
+<p>角振動数は ω = √(k/m) = √(100/1.0) = 10 rad/s、周期は T = 2π/ω = 2π/10 = 0.63 s です。半周期は T/2 = 0.31 s です。摩擦がなければ速さの最大は v_max = Aω = 0.20 × 10 = 2.0 m/s ですが、摩擦があるので実際には小さくなります。</p>
+<p>はなす点では、ばねは 0.15 m ちぢんで玉を 15 N 下向きに押し、重力の斜面成分 5.0 N と合わせて合力は 20 N 下向きです。だから玉ははじめ下向きに動き出します。</p>
+<p>摩擦力 f = 2.0 N は、動いているあいだつねに動きと反対向きにはたらきます。摩擦があると、振動の中心はつりあいの位置から摩擦力の分だけずれます。ずれは δ_f = f/k = 2.0/100 = 0.020 m です。下向きに動くあいだは中心が 0.020 m 上にずれ、上向きに動くあいだは 0.020 m 下にずれます。そのため振幅は半周期ごとに 2δ_f = 0.040 m ずつ減ります。</p>
+<p>振幅：0.20 → 0.16 → 0.12 → 0.08 → 0.04 → 0 m。5 半周期、1.57 s で止まります。動いた距離は 0.20 + 2 × (0.16 + 0.12 + 0.08 + 0.04) + 0 = 1.00 m、摩擦で熱になったエネルギーは 2.0 × 1.00 = 2.0 J で、はじめのエネルギー ½kA² = ½ × 100 × 0.20² = 2.0 J と一致します。</p>
+<svg class="fig" data-scene="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-spring" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="斜面上のばね振り子＋摩擦。つりあいは自然長から 0.050 m 下、はなす点は自然長から 0.15 m 上、振幅 0.20 m。はなす点ではばねの押し 15 N と重力の斜面成分 5 N で合力 20 N 下向き。"></svg>
+<script type="application/json" id="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-spring">{"type":"slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe","phase":"spring","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.8660254037844386,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":2804.65,"vSoundMs":340,"pipeLM":0.425}</script>
+<svg class="fig" data-scene="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-decay" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="振幅は半周期ごとに 0.040 m ずつ減り、0.20 m から 0.16 m、0.12 m、0.08 m、0.04 m となって 1.57 s で止まる。"></svg>
+<script type="application/json" id="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-decay">{"type":"slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe","phase":"decay","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.8660254037844386,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":2804.65,"vSoundMs":340,"pipeLM":0.425}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ① つりあい 0.050 m 下、振幅 0.20 m、振幅は半周期ごとに 0.040 m 減ることを確かめた</label>
+ <p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 中心の速さ</h2>
+<p>つりあいの位置の中心を通るときの速さは、エネルギーで求めます。はじめの位置（振幅 A）から中心までのあいだに摩擦がする仕事は f × A です。</p>
+<p>1 回目の中心：½mv² = ½ × 100 × 0.20² − 2.0 × 0.20 = 2.00 − 0.40 = 1.6 J → v = 1.8 m/s。1 回目は下向きに通ります。時刻は t = 0.17 s です。</p>
+<p>2 回目の中心：½mv² = ½ × 100 × 0.16² − 2.0 × 0.16 = 1.28 − 0.32 = 0.96 J → v = 1.4 m/s。2 回目は上向きに通ります。時刻は t = 0.49 s です。</p>
+<p>3 回目の中心：½mv² = ½ × 100 × 0.12² − 2.0 × 0.12 = 0.72 − 0.24 = 0.48 J → v = 0.98 m/s。3 回目は下向きに通ります。時刻は t = 0.81 s です。</p>
+<p>4 回目の中心：½mv² = ½ × 100 × 0.08² − 2.0 × 0.08 = 0.32 − 0.16 = 0.16 J → v = 0.57 m/s。4 回目は上向きに通ります。時刻は t = 1.13 s です。</p>
+<p>5 回目は振幅が 0 になるので速さは 0 m/s で、玉はつりあいの位置で止まります。時刻は t = 1.57 s です。中心のエネルギーは 1.6 → 0.96 → 0.48 → 0.16 → 0 J と減っていきます。速さが小さくなるのは、摩擦でエネルギーが減るからです。</p>
+<svg class="fig" data-scene="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-speeds" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="中心の速さは 1.8 m/s、1.4 m/s、0.98 m/s、0.57 m/s と回るごとに小さくなる。音は 2819.48 Hz、2793.27 Hz、2812.76 Hz、2799.99 Hz。"></svg>
+<script type="application/json" id="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-speeds">{"type":"slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe","phase":"speeds","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.8660254037844386,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":2804.65,"vSoundMs":340,"pipeLM":0.425}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 中心の速さ 1.8、1.4、0.98、0.57 m/s をエネルギーで確かめた</label>
+ <p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ ドップラーと共鳴</h2>
+<p>玉が下向きに動くときは観測者に近づくので音は高くなり、上向きに動くときは遠ざかるので音は低くなります。近づくとき f′ = f0 × V/(V − v)、遠ざかるとき f′ = f0 × V/(V + v) です。折り返し点では玉が止まるので音は 2804.65 Hz のままです。</p>
+<p>中心を通るときの音は、1 回目の下向きが 2819.48 Hz、1 回目の上向きが 2793.27 Hz、2 回目の下向き（3 回目の中心）が 2812.76 Hz、2 回目の上向き（4 回目の中心）が 2799.99 Hz で、折り返し点と止まったときは 2804.65 Hz です。共鳴する4回目の中心は上向きで、速さは 0.57 m/s です。</p>
+<p>1 回目の下向きは、速さ 1.8 m/s（厳密には 1.7889 m/s）で近づくので、音は f′ = 2804.65 × 340/(340 − 1.7889) = 2819.48 Hz です。ここで厳密な値は 2819.4843 Hz で、境界 2819.5 Hz の 0.0157 Hz 下にあるため、整数に丸めると 2819 Hz になります（2 けた表示の 2819.48 のまま判定します）。1 回目の上向きは、速さ 1.4 m/s（厳密には 1.3856 m/s）で遠ざかるので、音は f′ = 2804.65 × 340/(340 + 1.3856) = 2793.27 Hz です。2 回目の下向きは、速さ 0.98 m/s（厳密には 0.9798 m/s）で近づくので、音は f′ = 2804.65 × 340/(340 − 0.9798) = 2812.76 Hz です。2 回目の上向きは、速さ 0.57 m/s（厳密には 0.5657 m/s）で遠ざかるので、音は f′ = 2804.65 × 340/(340 + 0.5657) = 2799.99 Hz です。速さを 1.79・1.39・0.98・0.57 m/s と丸めて計算すると、音は 2819.49・2793.23・2812.76・2799.96 Hz になって最大で 0.04 Hz ずれるだけなので、共鳴の有無は変わりません。本文の値は厳密速度に従います。</p>
+<p>一方、開管の振動数は f1 = 340/(2 × 0.425) = 400 Hz、f2 = 800 Hz、f3 = 1200 Hz、f4 = 1600 Hz、f5 = 2000 Hz、f6 = 2400 Hz、f7 = 2800 Hz です。f8 = 3200 Hz 以降の倍音も存在しますが、中心の音は 2793〜2819 Hz の範囲にあるので、f8 以降とは一致しません。</p>
+<p>4 回目の中心（2 回目の上向き）の音 2799.99 Hz は、整数に丸めると 2800 Hz になり、管の f7 = 2800 Hz と一致します。厳密な値は 2799.9914 Hz で、f7 との差は −0.0086 Hz なので「ちょうど一致」とは言えませんが、整数に丸めると同じ 2800 Hz です。だから玉がつりあいの位置を4 回目に上向きに通る瞬間（はなしてから 1.13 s）だけ、管が共鳴して大きく鳴ります。1 回目の上向きの音 2793.27 Hz は 2793 Hz で、f7 まで届いていません。上向きでも、速さが 0.57 m/s まで減った4回目で、はじめて 2800 Hz になります。1 回目の下向きの音 2819.48 Hz は 2819 Hz、2 回目の下向きの音 2812.76 Hz は 2813 Hz で、どちらも共鳴しません。音源そのものの 2804.65 Hz も、f7 とは 4.65 Hz はなれていて、f6 = 2400 Hz とは 405 Hz 近く、f5 = 2000 Hz とは 805 Hz 近く、f4 = 1600 Hz とは 1205 Hz 近く、f3 = 1200 Hz とは 1605 Hz 近く、f2 = 800 Hz とは 2005 Hz 近く、f1 = 400 Hz とは 2405 Hz 近くはなれているので、共鳴しません。</p>
+<p>動かない 2804.65 Hz の音源と比べると、うなりは 1 回目の下向きの音で 2819.48 − 2804.65 = 14.83 Hz、1 回目の上向きの音で 2804.65 − 2793.27 = 11.38 Hz、2 回目の下向きで 8.11 Hz、2 回目の上向きで 4.66 Hz で、最大は 15 Hz です。</p>
+<svg class="fig" data-scene="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-doppler" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音の高さ f'(t)：止まるまでのあいだに 2819 Hz から 2793 Hz まで変わり、4回目の上向きだけ管の f7=2800 Hz に一致する。"></svg>
+<script type="application/json" id="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-doppler">{"type":"slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe","phase":"doppler","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.8660254037844386,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":2804.65,"vSoundMs":340,"pipeLM":0.425}</script>
+<svg class="fig" data-scene="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-resonate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管 L=0.425 m の f7=2800 Hz の定常波。両端と 1/7・2/7・3/7・4/7・5/7・6/7 が腹、1/14・3/14・5/14・7/14・9/14・11/14・13/14 が節。4 回目の上向きの音 2800 Hz が f7 と整数に丸めると一致して共鳴する。"></svg>
+<script type="application/json" id="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-resonate">{"type":"slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe","phase":"resonate","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.8660254037844386,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":2804.65,"vSoundMs":340,"pipeLM":0.425}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 4 回目の上向きの音 2800 Hz だけが管の f7 と整数に丸めると一致して共鳴することを確かめた</label>
+ <p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 罠</h2>
+<p>罠1：「音源そのものの 2804.65 Hz が共鳴する」——まちがい。2804.65 Hz は整数に丸めると 2805 Hz で、管の f7 = 2800 Hz と 4.65 Hz はなれているので共鳴しません。f6 = 2400 Hz とは 405 Hz 近く、f5 = 2000 Hz とは 805 Hz 近く、f4 = 1600 Hz とは 1205 Hz 近く、f3 = 1200 Hz とは 1605 Hz 近く、f2 = 800 Hz とは 2005 Hz 近く、f1 = 400 Hz とは 2405 Hz 近くはなれています。音源の音が共鳴するわけではありません。</p>
+<p>罠2：「共鳴は1回目の上向き」——まちがい。1 回目の上向きの音は 2793.27 Hz → 2793 Hz で、f7 まで届いていません。上向きでも、速さが 0.57 m/s まで落ちた4回目の中心で初めて合います。1 回目の下向きの音 2819.48 Hz（厳密には 2819.4843 Hz）も 2819 Hz で共鳴しません。共鳴するのは4回目の上向きだけです。</p>
+<p>罠3：「摩擦がなくても共鳴する」——まちがい。摩擦なしなら中心の速さはつねに 2.0 m/s で、近づくときの音は 2804.65 × 340/(340 − 2.0) = 2821.25 Hz → 2821 Hz、遠ざかるときの音は 2804.65 × 340/(340 + 2.0) = 2788.25 Hz → 2788 Hz になります。摩擦なしではどこでも共鳴しません。EP では摩擦が共鳴に必須です。</p>
+<p>罠4：符号をまちがえて f′ = f0 × V/(V + v) を使うと、下向きに通る音が 2804.65 × 340/(340 + 1.7889) = 2789.97 Hz → 2790 Hz になって、共鳴しないとまちがえます。上向きに通る音も 2804.65 × 340/(340 − 1.3856) = 2816.13 Hz → 2816 Hz になって、やはり共鳴しません。3 回目の音は 2796.59 Hz → 2797 Hz、4 回目の音は 2809.32 Hz → 2809 Hz で、どちらも共鳴しません。下向き（近づくとき）は分母が V − v、上向き（遠ざかるとき）は V + v です。</p>
+<p>罠5：斜面を鉛直とみなして、つりあいのずれを δ = mg/k = 1.0 × 10/100 = 0.10 m とすると、振幅が 0.30 m になって、速さの最大は v_max = 0.30 × 10 = 3.0 m/s、音は 2804.65 × 340/(340 − 3.0) = 2829.62 Hz → 2830 Hz（上向きは 2804.65 × 340/(340 + 3.0) = 2780.12 Hz → 2780 Hz）になって、共鳴しないとまちがえます。正しくは、斜面に沿う重力の成分は mg sinθ = 5.0 N で、つりあいのずれは δ = 5.0/100 = 0.050 m、振幅は 0.20 m です。重力の 10 N をそのまま使うのではなく、斜面に沿う成分だけを使います。</p>
+<p>罠6：下端（つりあいから 0.20 m 下、自然長から 0.25 m 下）からはなすと、玉ははじめ上向きに動き出し、1 回目の上向きの音は 2789.97 Hz → 2790 Hz になって、共鳴しません。2 回目の下向きの音は 2816.13 Hz → 2816 Hz、3 回目の上向きは 2796.59 Hz → 2797 Hz、4 回目の下向きは 2809.32 Hz → 2809 Hz で、どれも共鳴しません。共鳴させるには、上端からはなして、4 回目の中心で上向きに速さ 0.5657 m/s を出す必要があります。はなす向きで共鳴するかどうかが決まります。</p>
+<svg class="fig" data-scene="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠：1 回目の上向きは 2793 Hz で共鳴しない。摩擦なしなら上向きは 2788 Hz。斜面を鉛直とすると 2830 Hz で共鳴しない。"></svg>
+<script type="application/json" id="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-trap">{"type":"slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe","phase":"trap","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.8660254037844386,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":2804.65,"vSoundMs":340,"pipeLM":0.425}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 「共鳴は1回目の上向き」はまちがいだと確かめた</label>
+ <p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 変えたら</h2>
+<p>L = 0.06071 m にすると、f1 = 340/(2 × 0.06071) = 2800.20 Hz（厳密には 2800.1977 Hz）、f2 = 5600.40 Hz になります。4 回目の中心の音 2799.99 Hz（厳密には 2799.9914 Hz）は整数に丸めると 2800 Hz、管の f1 も整数に丸めると 2800 Hz なので、今度は f1 と共鳴します。ただし管の f1 自体は 2800.20 Hz で「ちょうど」2800 Hz ではありません。最寄りの整数どうしの一致による共鳴です。L = 0.85 m にすると、f1 = 340/(2 × 0.85) = 200 Hz、f2 = 400 Hz、f3 = 600 Hz、f4 = 800 Hz、f5 = 1000 Hz、f6 = 1200 Hz、f7 = 1400 Hz、f8 = 1600 Hz、f9 = 1800 Hz、f10 = 2000 Hz、f11 = 2200 Hz、f12 = 2400 Hz、f13 = 2600 Hz、f14 = 2800 Hz になります。4 回目の中心の音 2800 Hz は f14 と一致するので、やはり共鳴します。今度は第14倍音との共鳴です。L = 0.17 m にすると f1 = 1000 Hz、f2 = 2000 Hz、f3 = 3000 Hz になり、2800 Hz の倍音がないので共鳴しません。</p>
+<p>f0 = 3080 Hz にすると、1 回目の下向きの音は 3080 × 340/(340 − 1.7889) = 3096.29 Hz → 3096 Hz、1 回目の上向きの音は 3080 × 340/(340 + 1.3856) = 3067.50 Hz、2 回目の下向きの音は 3088.90 Hz → 3089 Hz、2 回目の上向きの音は 3074.88 Hz → 3075 Hz になり、管の振動数とは一致しないので共鳴しません。ここで 1 回目の上向きの音は、厳密な値が 3067.4987 Hz で、境界 3067.5 Hz の 0.0013 Hz 下にあるため、整数に丸めると 3067 Hz になります（2 けた表示の 3067.50 で判定してはいけません）。管を閉管（片端が閉じた管）にすると、振動数は 200 Hz、600 Hz、1000 Hz、1400 Hz、1800 Hz、2200 Hz、2600 Hz、3000 Hz になり、4 回目の中心の音 2800 Hz とは一致しないので共鳴しません。</p>
+<p>μ = 0.40 にすると、摩擦力は f = 4.0 N になります（最大静止摩擦力も 4.0 N とします）。ずれは δ_f = 4.0/100 = 0.040 m で、振幅は半周期ごとに 2 × 0.040 = 0.080 m ずつ減ります。振幅は 0.20 → 0.12 → 0.04 m と減り、0.04 m の位置で止まります。1 回目の中心の速さは、エネルギーで ½mv² = ½ × 100 × 0.20² − 4.0 × 0.20 = 2.00 − 0.80 = 1.2 J → v = 1.5 m/s（厳密には 1.5492 m/s）です。下向きの音は 2804.65 × 340/(340 − 1.5492) = 2817.49 Hz になります。ここで厳密な値は 2817.4877 Hz で、境界 2817.5 Hz の 0.0123 Hz 下にあるため、整数に丸めると 2817 Hz になります。2 回目の中心の速さは ½mv² = ½ × 100 × 0.12² − 4.0 × 0.12 = 0.72 − 0.48 = 0.24 J → v = 0.69 m/s（厳密には 0.6928 m/s）で、上向きの音は 2804.65 × 340/(340 + 0.6928) = 2798.95 Hz → 2799 Hz になって、管の f7 = 2800 Hz とは一致しないので、共鳴はすっかりなくなります。動いた距離は 0.48 m、熱は 1.92 J で、0.08 J だけ残ります。</p>
+<p>振幅を A = 0.30 m にすると（つりあいから 0.30 m 上ではなす）、1 回目の中心の速さは、エネルギーで ½mv² = ½ × 100 × 0.30² − 2.0 × 0.30 = 4.50 − 0.60 = 3.9 J → v = 2.8 m/s（厳密には 2.793 m/s）です。下向きの音は 2804.65 × 340/(340 − 2.793) = 2827.88 Hz → 2828 Hz になって、1 回目では共鳴しません。6 回目の中心（3 回目の上向き）の速さは 0.77 m/s（厳密には 0.7746 m/s）で、音は 2804.65 × 340/(340 + 0.7746) = 2798.27 Hz → 2798 Hz になって、やはり共鳴しません。厳密な値は 2798.2749 Hz で、f7 との差は −1.73 Hz、すべての交差の中でいちばん近いですが、整数に丸めると 2798 Hz で一致しません。ほかの交差の音は 2785.06 Hz → 2785 Hz、2821.16 Hz → 2821 Hz、2791.62 Hz → 2792 Hz、2814.44 Hz → 2814 Hz、2807.51 Hz で、どれも共鳴しません。ここで 7 回目の中心の音は、厳密な値が 2807.5104 Hz で、境界 2807.5 Hz の 0.0104 Hz 上にあるため、整数に丸めると 2808 Hz になります。振幅を大きくしても、共鳴はすっかりなくなります。振幅は 0.30 → 0.26 → 0.22 → 0.18 → 0.14 → 0.10 → 0.06 → 0.02 m と減り、7 半周期（2.20 s）で 0.02 m の位置で止まります。動いた距離は 2.24 m、熱は 4.48 J で、0.02 J だけ残ります。</p>
+<svg class="fig" data-scene="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたら：L=0.06071 m なら f1 と共鳴。f0=3080 Hz なら 3067 Hz、μ=0.40 なら 2817 Hz で共鳴しない。A=0.30 m なら共鳴はなくなる。"></svg>
+<script type="application/json" id="scene-slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe-vary">{"type":"slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipe","phase":"vary","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.8660254037844386,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":2804.65,"vSoundMs":340,"pipeLM":0.425}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ L=0.06071 m・L=0.85 m なら共鳴し、L=0.17 m・f0=3080 Hz・閉管・μ=0.40 なら共鳴しないことと、A=0.30 m なら共鳴がなくなることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>斜面上のばね振り子＋摩擦（つりあい 0.050 m 下、振幅 0.20 m、振幅は半周期ごとに 0.040 m 減る、5 半周期で止まる）に、ドップラー効果と開管の共鳴を組み合わせました。中心の速さは 1.8 → 1.4 → 0.98 → 0.57 m/s と小さくなります。4 回目の中心（2 回目の上向き）の音は 2799.99 Hz で、管の f7 = 2800 Hz と整数に丸めると一致して、4 回目の上向きだけ共鳴します。1 回目の上向きの音は 2793.27 Hz → 2793 Hz で共鳴しません。音源の 2804.65 Hz、下向きの音も共鳴しません。摩擦がないと上向きの音は 2788 Hz になって共鳴しないので、摩擦は共鳴に必須でした。橋渡しになった量は「速度（斜面方向）」でした。</p>
+</div>
+
+<p class="top-link"><a href="#">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSlopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず 5 つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
