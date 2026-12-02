@@ -23822,7 +23822,7 @@ function validateScene(scene) {
     if (Math.abs(d.vLin - d.v1 * (scene.t2K / scene.t1K)) > 1e-9) return ['罠の音速が 2 倍と一致しません'];
     if (Math.abs(d.f1Lin - d.vLin / (2 * scene.pipeLM)) > 1e-9) return ['罠の基本振動数が一致しません'];
     if (!(d.f1Lin > d.f1_600)) return ['罠の基本振動数が正しい値より大きくなっていません'];
-    if (Math.abs(d.f1Lin - scene.fForkHz) > 2) return ['罠の基本振動数が音さの振動数とほぼ一致していません'];
+    if (Math.round(d.f1Lin) !== Math.round(scene.fForkHz)) return ['罠の基本振動数が音さの振動数と一致していません'];
     // 変えたら：空気、閉管、1200 K。
     if (Math.abs(d.f1Air - scene.vAirMs / (2 * scene.pipeLM)) > 1e-9) return ['空気の基本振動数が一致しません'];
     if (Math.abs(d.f6Air - 6 * d.f1Air) > 1e-9) return ['空気の6倍振動数が一致しません'];
@@ -24072,7 +24072,7 @@ function validateScene(scene) {
     if (Math.abs(d.fPrimeAt((3 * d.halfS) / 2) - d.fHalf[1]) > 1e-9) return ['2 番目の中心の音の高さが一致しません'];
     if (Math.abs(d.fPrimeAt(d.stopTimeS) - f0) > 1e-9) return ['止まったときの音の高さが f0 と一致しません'];
     // 変えたら：L=0.17 m は f2 で共鳴、L=0.0425 m・f0=1900 Hz・閉管は共鳴しない、μ=0.20 は共鳴する。
-    if (Math.abs(d.varyL17.f2L - d.fHalf[0]) > 1) return ['L=0.17 m の f2 が最初の中心の音と一致しません'];
+    if (Math.round(d.varyL17.f2L) !== Math.round(d.fHalf[0])) return ['L=0.17 m の f2 が最初の中心の音と一致しません'];
     if (d.matchL17 !== true) return ['L=0.17 m で最初の中心の音が共鳴しなくなっています'];
     if (d.matchL00425 !== false) return ['L=0.0425 m で最初の中心の音が共鳴してしまっています'];
     if (d.match1900 !== false) return ['f0=1900 Hz で音が共鳴してしまっています'];
@@ -24148,7 +24148,7 @@ function validateScene(scene) {
     if (d.matchNoFricUp !== false) return ['摩擦なしの近づく音が管の振動数と一致してしまっています'];
     if (d.matchNoFricDown !== false) return ['摩擦なしの遠ざかる音が管の振動数と一致してしまっています'];
     // 変えたら：L=0.17 m は 2 番目の中心が f2 で共鳴、L=0.0425 m・f0=1900 Hz・閉管は共鳴しない。
-    if (Math.abs(d.varyL17.f2L - d.fHalf[1]) > 1) return ['L=0.17 m の f2 が 2 番目の中心の音と一致しません'];
+    if (Math.round(d.varyL17.f2L) !== Math.round(d.fHalf[1])) return ['L=0.17 m の f2 が 2 番目の中心の音と一致しません'];
     if (d.matchL17 !== true) return ['L=0.17 m で 2 番目の中心の音が共鳴しなくなっています'];
     if (d.matchL00425 !== false) return ['L=0.0425 m で 2 番目の中心の音が共鳴してしまっています'];
     if (d.match1900 !== false) return ['f0=1900 Hz で音が共鳴してしまっています'];
@@ -24705,7 +24705,7 @@ function validateScene(scene) {
     if (d.matchB1 !== true) return ['B=1.0 T の着地の音が管の振動数と一致しなくなっています'];
     if (Math.abs(d.fLand440 - (440 * V) / (V - d.v2Ms)) > 1e-9) return ['f0=440 Hz の着地の音が一致しません'];
     if (d.match440 !== false) return ['f0=440 Hz の着地の音が管の振動数と一致してしまっています'];
-    if (Math.abs(d.f2L68 - d.fLand) > 1) return ['L=0.68 m の f2 が着地の音と一致しません'];
+    if (Math.round(d.f2L68) !== Math.round(d.fLand)) return ['L=0.68 m の f2 が着地の音と一致しません'];
     if (d.matchL68 !== true) return ['L=0.68 m で着地の音が共鳴しなくなっています'];
     if (d.matchL017 !== false) return ['L=0.17 m で着地の音が共鳴してしまっています'];
     if (Math.abs(d.fc1 - V / (4 * L)) > 1e-9) return ['閉管の f1 が一致しません'];
@@ -24770,7 +24770,7 @@ function validateScene(scene) {
     if (Math.abs(d.fLandB1 - (f0 * V) / (V - d.varyB1.loop.v2Ms)) > 1e-9) return ['B=1.0 T の着地の音が一致しません'];
     if (Math.abs(d.fEnter440 - (440 * V) / (V - d.v1Ms)) > 1e-9) return ['f0=440 Hz の入りきりの音が一致しません'];
     if (d.match440 !== false) return ['f0=440 Hz の音が管の振動数と一致してしまっています'];
-    if (Math.abs(d.f2L68 - d.fEnter) > 1) return ['L=0.68 m の f2 が入りきりの音と一致しません'];
+    if (Math.round(d.f2L68) !== Math.round(d.fEnter)) return ['L=0.68 m の f2 が入りきりの音と一致しません'];
     if (d.matchL68 !== true) return ['L=0.68 m で入りきりの音が共鳴しなくなっています'];
     if (d.matchL017 !== false) return ['L=0.17 m で入りきりの音が共鳴してしまっています'];
     if (Math.abs(d.fc1 - V / (4 * L)) > 1e-9) return ['閉管の f1 が一致しません'];
@@ -24837,7 +24837,7 @@ function validateScene(scene) {
     if (Math.abs(d.fEnterB1 - (f0 * V) / (V - d.varyB1.loop.v1Ms)) > 1e-9) return ['B=1.0 T の入りきりの音が一致しません'];
     if (Math.abs(d.fRebound440 - (440 * V) / (V + d.spring.vReturn)) > 1e-9) return ['f0=440 Hz のはね返りの音が一致しません'];
     if (d.match440 !== false) return ['f0=440 Hz の音が管の振動数と一致してしまっています'];
-    if (Math.abs(d.f2L34 - d.fRebound) > 1) return ['L=0.34 m の f2 がはね返りの音と一致しません'];
+    if (Math.round(d.f2L34) !== Math.round(d.fRebound)) return ['L=0.34 m の f2 がはね返りの音と一致しません'];
     if (d.matchL34 !== true) return ['L=0.34 m ではね返りの音が共鳴しなくなっています'];
     if (d.matchL0085 !== false) return ['L=0.085 m ではね返りの音が共鳴してしまっています'];
     if (Math.abs(d.fc1 - V / (4 * L)) > 1e-9) return ['閉管の f1 が一致しません'];
@@ -25287,16 +25287,16 @@ function validateScene(scene) {
     if (Math.abs(d.fc3B - 3 * d.fc1B) > 1e-9) return ['B の閉管 f3 が一致しません'];
     if (d.matchClosedA !== false) return ['1200 Hz が閉管（A）の振動数と一致してしまっています'];
     if (d.matchClosedB !== false) return ['1200 Hz が閉管（B）の振動数と一致してしまっています'];
-    // 変えたら：k=2000（T_B=532 K、f1=800 Hz）、hB=0.40 m（T_B=709 K、f1=920 Hz）。
+    // 変えたら：k=2000（T_B=532 K、f1=799 Hz）、hB=0.40 m（T_B=709 K、f1=922 Hz）。
     if (Math.abs(d.f1BK - (d.vBK / (2 * L))) > 1e-9) return ['k=2000 の f1 が一致しません'];
     if (Math.abs(d.vBK - d.vA * Math.sqrt(d.varyK.tBK / scene.tAK)) > 1e-9) return ['k=2000 の音速が一致しません'];
     if (d.matchBK !== false) return ['k=2000 で 1200 Hz が共鳴してしまっています'];
     if (Math.abs(d.f1BH - (d.vBH / (2 * L))) > 1e-9) return ['hB=0.40 m の f1 が一致しません'];
-    // 変えたら：L=1.70 m（A では f4=1200 Hz、B では f3=1150、f4=1500 Hz）。
-    if (Math.abs(d.f4L170A - (4 * d.vA) / (2 * 1.70)) > 1e-9) return ['L=1.70 m の A の f4 が一致しません'];
-    if (d.matchL170A !== true) return ['L=1.70 m で A の f4 が 1200 Hz と一致しなくなっています'];
-    if (Math.abs(d.f3L170B - (3 * d.vB) / (2 * 1.70)) > 1e-9) return ['L=1.70 m の B の f3 が一致しません'];
-    if (d.matchL170B !== false) return ['L=1.70 m で B の 1200 Hz が共鳴してしまっています'];
+    // 変えたら：L=1.699 m（A では f4=1200 Hz、B では f3=1151、f4=1535 Hz）。
+    if (Math.abs(d.f4L170A - (4 * d.vA) / (2 * 1.699)) > 1e-9) return ['L=1.699 m の A の f4 が一致しません'];
+    if (d.matchL170A !== true) return ['L=1.699 m で A の f4 が 1200 Hz と一致しなくなっています'];
+    if (Math.abs(d.f3L170B - (3 * d.vB) / (2 * 1.699)) > 1e-9) return ['L=1.699 m の B の f3 が一致しません'];
+    if (d.matchL170B !== false) return ['L=1.699 m で B の 1200 Hz が共鳴してしまっています'];
   }
   if (scene.type === 'gasCycleDopplerResPipe') {
     const d = scene.derived;
@@ -25312,37 +25312,37 @@ function validateScene(scene) {
     if (Math.abs(d.f1B - d.vB / (2 * L)) > 1e-9) return ['B の f1 が一致しません'];
     if (Math.abs(d.f2B - 2 * d.f1B) > 1e-9) return ['B の f2 が一致しません'];
     // ドップラー：音速はその状態の温度のものを使う（BP の教訓）。
-    // A→B のはじめ（300 K）：f' = 1160×1020/986 = 1200 Hz、管の f2 と一致して共鳴。
+    // A→B のはじめ（300 K）：f' = 1160×1019.3/985.3 ≈ 1200 Hz、管の f2 と一致して共鳴。
     if (Math.abs(d.fUpA - (f0 * d.vA) / (d.vA - vs)) > 1e-9) return ['A のドップラー音が一致しません'];
     if (d.matchUpA !== true) return ['A のドップラー音が管の振動数と一致しなくなっています'];
-    // A→B のおわり＝状態B（491 K）：f' = 1160×1300/1266 = 1190 Hz、管とは合わない。
+    // A→B のおわり＝状態B（491 K）：f' = 1160×1304/1270 ≈ 1191 Hz、管とは合わない。
     if (Math.abs(d.fUpB - (f0 * d.vB) / (d.vB - vs)) > 1e-9) return ['B のドップラー音が一致しません'];
     if (d.matchUpB !== false) return ['B のドップラー音が管の振動数と一致してしまっています'];
     if (!(Math.abs(d.fUpB - d.fUpA) > 5)) return ['B のドップラー音が A と違わなくなっています'];
-    // 音源そのものの 1160 Hz と、C→A で下がるときの 1120 Hz は、管とは合わない。
+    // 音源そのものの 1160 Hz と、C→A で下がるときの 1123 Hz は、管とは合わない。
     if (d.matchRest !== false) return ['音源の 1160 Hz が管の振動数と一致してしまっています'];
     if (Math.abs(d.fDownC - (f0 * d.vA) / (d.vA + vs)) > 1e-9) return ['下がるときの音が一致しません'];
     if (d.matchDownC !== false) return ['下がるときの音が管の振動数と一致してしまっています'];
-    // 罠：B の音を 300 K の音速で計算すると 1200 Hz のままに見える（正しくは 1190 Hz）。
+    // 罠：B の音を 300 K の音速で計算すると 1200 Hz のままに見える（正しくは 1191 Hz）。
     if (Math.abs(d.fUpBWrong - (f0 * d.vA) / (d.vA - vs)) > 1e-9) return ['300 K の音速で計算した B の音が一致しません'];
     if (!(Math.abs(d.fUpBWrong - d.fUpB) > 5)) return ['300 K の音速のまちがいが B の音に現れなくなっています'];
-    // 罠：v ∝ T だと音速 1670 m/s・f1=980 Hz・ドップラー音 1180 Hz（正しくは √T）。
+    // 罠：v ∝ T だと音速 1668 m/s・f1=982 Hz・ドップラー音 1184 Hz（正しくは √T）。
     if (Math.abs(d.fUpBLin - (f0 * d.vBLin) / (d.vBLin - vs)) > 1e-9) return ['v∝T のドップラー音が一致しません'];
     if (!(d.fUpBLin < d.fUpB - 2)) return ['v∝T のドップラー音が正しい値より小さくなっていません'];
-    // 変えたら：k=2000（T_B=532 K、f1=800 Hz）、hB=0.40 m（T_B=709 K、f1=920 Hz）。
+    // 変えたら：k=2000（T_B=532 K、f1=799 Hz）、hB=0.40 m（T_B=709 K、f1=922 Hz）。
     if (Math.abs(d.fUpBK - (f0 * d.vBK) / (d.vBK - vs)) > 1e-9) return ['k=2000 のドップラー音が一致しません'];
     if (Math.abs(d.f1BK - d.vBK / (2 * L)) > 1e-9) return ['k=2000 の f1 が一致しません'];
     if (Math.abs(d.fUpBH - (f0 * d.vBH) / (d.vBH - vs)) > 1e-9) return ['hB=0.40 m のドップラー音が一致しません'];
     if (Math.abs(d.f1BH - d.vBH / (2 * L)) > 1e-9) return ['hB=0.40 m の f1 が一致しません'];
-    // 変えたら：L=1.70 m（A では f4=1200 Hz で共鳴、B では f3=1150、f4=1500 Hz）。
-    if (d.matchDopL170A !== true) return ['L=1.70 m で A のドップラー音が共鳴しなくなっています'];
-    if (d.matchDopL170B !== false) return ['L=1.70 m で B のドップラー音が共鳴してしまっています'];
-    // 変えたら：f0=1200 Hz の音さ（動くと 1240 Hz・1230 Hz で共鳴しない）。
+    // 変えたら：L=1.699 m（A では f4=1200 Hz で共鳴、B では f3=1151、f4=1535 Hz）。
+    if (d.matchDopL170A !== true) return ['L=1.699 m で A のドップラー音が共鳴しなくなっています'];
+    if (d.matchDopL170B !== false) return ['L=1.699 m で B のドップラー音が共鳴してしまっています'];
+    // 変えたら：f0=1200 Hz の音さ（動くと 1241 Hz・1232 Hz で共鳴しない）。
     if (Math.abs(d.fUpA1200 - (1200 * d.vA) / (d.vA - vs)) > 1e-9) return ['f0=1200 Hz の A の音が一致しません'];
     if (Math.abs(d.fUpB1200 - (1200 * d.vB) / (d.vB - vs)) > 1e-9) return ['f0=1200 Hz の B の音が一致しません'];
     if (d.match1200A !== false) return ['f0=1200 Hz で A の音が共鳴してしまっています'];
     if (d.match1200B !== false) return ['f0=1200 Hz で B の音が共鳴してしまっています'];
-    // 変えたら：vs=17 m/s（A・B とも 1180 Hz で合わない）。
+    // 変えたら：vs=17 m/s（A 1180 Hz・B 1175 Hz で合わない）。
     if (Math.abs(d.fUpA17 - (f0 * d.vA) / (d.vA - 17)) > 1e-9) return ['vs=17 m/s の A の音が一致しません'];
     if (Math.abs(d.fUpB17 - (f0 * d.vB) / (d.vB - 17)) > 1e-9) return ['vs=17 m/s の B の音が一致しません'];
     if (d.match17A !== false) return ['vs=17 m/s で A の音が共鳴してしまっています'];
@@ -25365,39 +25365,39 @@ function validateScene(scene) {
     if (Math.abs(d.f1B - d.vB / (2 * L)) > 1e-9) return ['B の f1 が一致しません'];
     if (Math.abs(d.f2B - 2 * d.f1B) > 1e-9) return ['B の f2 が一致しません'];
     // ドップラー：音速はその状態の温度のものを使う（BP の教訓）。
-    // A→B のはじめ（300 K）：f' = 1240×1020/986 = 1280 Hz、管とは合わない。
+    // A→B のはじめ（300 K）：f' = 1240×1019.3/985.3 ≈ 1283 Hz、管とは合わない。
     if (Math.abs(d.fUpA - (f0 * d.vA) / (d.vA - vs)) > 1e-9) return ['A のドップラー音が一致しません'];
     if (d.matchUpA !== false) return ['A のドップラー音が管の振動数と一致してしまっています'];
-    // A→B のおわり＝状態B（491 K）：f' = 1240×1300/1266 = 1270 Hz、管とは合わない。
+    // A→B のおわり＝状態B（491 K）：f' = 1240×1304/1270 ≈ 1273 Hz、管とは合わない。
     if (Math.abs(d.fUpB - (f0 * d.vB) / (d.vB - vs)) > 1e-9) return ['B のドップラー音が一致しません'];
     if (d.matchUpB !== false) return ['B のドップラー音が管の振動数と一致してしまっています'];
     if (!(Math.abs(d.fUpB - d.fUpA) > 5)) return ['B のドップラー音が A と違わなくなっています'];
     // 音源そのものの 1240 Hz は、A でも B でも C でも共鳴しない。
     if (d.matchRest !== false) return ['音源の 1240 Hz が管の振動数と一致してしまっています'];
-    // C→A で下がるとき（300 K、遠ざかる）：f' = 1240×1020/1054 = 1200 Hz、管の f2 と一致して共鳴。
+    // C→A で下がるとき（300 K、遠ざかる）：f' = 1240×1019.3/1053.3 ≈ 1200 Hz、管の f2 と一致して共鳴。
     if (Math.abs(d.fDownC - (f0 * d.vA) / (d.vA + vs)) > 1e-9) return ['下がるときの音が一致しません'];
     if (d.matchDownC !== true) return ['下がるときの音が管の f2 と一致しなくなっています'];
-    if (!(Math.abs(d.fDownC - d.f2A) < 2)) return ['下がるときの音と管の f2 の差が 2 Hz を超えています'];
-    // 罠：C の音を 491 K の音速で計算すると 1210 Hz になって f2 と合わない（正しくは 1200 Hz）。
+    if (Math.round(d.fDownC) !== Math.round(d.f2A)) return ['下がるときの音が管の f2 と整数に丸めて一致していません'];
+    // 罠：C の音を 491 K の音速で計算すると 1208 Hz になって f2 と合わない（正しくは 1200 Hz）。
     if (Math.abs(d.fDownCWrong - (f0 * d.vB) / (d.vB + vs)) > 1e-9) return ['491 K の音速で計算した C の音が一致しません'];
     if (d.matchDownCWrong !== false) return ['491 K の音速の C の音が管の振動数と一致してしまっています'];
     if (!(Math.abs(d.fDownCWrong - d.fDownC) > 5)) return ['491 K の音速のまちがいが C の音に現れなくなっています'];
-    // 罠：v ∝ T だと音速 1670 m/s・f1=980 Hz・ドップラー音 1270 Hz（正しくは √T）。
+    // 罠：v ∝ T だと音速 1668 m/s・f1=982 Hz・ドップラー音 1266 Hz（正しくは √T）。
     if (Math.abs(d.fUpBLin - (f0 * d.vBLin) / (d.vBLin - vs)) > 1e-9) return ['v∝T のドップラー音が一致しません'];
     if (Math.abs(d.f1BLin - d.vBLin / (2 * L)) > 1e-9) return ['v∝T の f1 が一致しません'];
     if (!(d.fUpBLin < d.fUpB - 2)) return ['v∝T のドップラー音が正しい値より小さくなっていません'];
-    // 変えたら：k=2000（T_B=532 K、f1=800 Hz）、hB=0.40 m（T_B=709 K、f1=920 Hz）。
+    // 変えたら：k=2000（T_B=532 K、f1=799 Hz）、hB=0.40 m（T_B=709 K、f1=922 Hz）。
     if (Math.abs(d.fUpBK - (f0 * d.vBK) / (d.vBK - vs)) > 1e-9) return ['k=2000 のドップラー音が一致しません'];
     if (Math.abs(d.f1BK - d.vBK / (2 * L)) > 1e-9) return ['k=2000 の f1 が一致しません'];
     if (d.matchBK !== false) return ['k=2000 で B のドップラー音が共鳴してしまっています'];
     if (Math.abs(d.fUpBH - (f0 * d.vBH) / (d.vBH - vs)) > 1e-9) return ['hB=0.40 m のドップラー音が一致しません'];
     if (Math.abs(d.f1BH - d.vBH / (2 * L)) > 1e-9) return ['hB=0.40 m の f1 が一致しません'];
     if (d.matchBH !== false) return ['hB=0.40 m で B のドップラー音が共鳴してしまっています'];
-    // 変えたら：L=1.70 m（C では f4=1200 Hz で共鳴、A・B では合わない）。
-    if (d.matchL170A !== false) return ['L=1.70 m で A のドップラー音が共鳴してしまっています'];
-    if (d.matchL170B !== false) return ['L=1.70 m で B のドップラー音が共鳴してしまっています'];
-    if (d.matchL170C !== true) return ['L=1.70 m で C のドップラー音が共鳴しなくなっています'];
-    if (!(Math.abs(d.f4L170A - d.fDownC) < 2)) return ['L=1.70 m の f4 と C の音の差が 2 Hz を超えています'];
+    // 変えたら：L=1.699 m（C では f4=1200 Hz で共鳴、A・B では合わない）。
+    if (d.matchL170A !== false) return ['L=1.699 m で A のドップラー音が共鳴してしまっています'];
+    if (d.matchL170B !== false) return ['L=1.699 m で B のドップラー音が共鳴してしまっています'];
+    if (d.matchL170C !== true) return ['L=1.699 m で C のドップラー音が共鳴しなくなっています'];
+    if (Math.round(d.f4L170A) !== Math.round(d.fDownC)) return ['L=1.699 m の f4 が C の音と整数に丸めて一致していません'];
     // 変えたら：f0=1200 Hz の音さ（止まっているときは A・C で f2 と一致するが、動くと合わない）。
     if (Math.abs(d.fUpA1200 - (1200 * d.vA) / (d.vA - vs)) > 1e-9) return ['f0=1200 Hz の A の音が一致しません'];
     if (Math.abs(d.fUpB1200 - (1200 * d.vB) / (d.vB - vs)) > 1e-9) return ['f0=1200 Hz の B の音が一致しません'];
@@ -25437,7 +25437,7 @@ function validateScene(scene) {
     if (d.matchUpA3 !== false) return ['A のドップラー音が管の振動数と一致してしまっています'];
     if (Math.abs(d.fUpB - (f0 * d.vB) / (d.vB - vs)) > 1e-9) return ['B のドップラー音が一致しません'];
     if (d.matchUpB3 !== true) return ['B のドップラー音が管の f1 と一致しなくなっています'];
-    if (!(Math.abs(d.fUpB - d.f1B) < 1)) return ['B のドップラー音と管の f1 の差が 1 Hz を超えています'];
+    if (Math.round(d.fUpB) !== Math.round(d.f1B)) return ['B のドップラー音が管の f1 と整数に丸めて一致していません'];
     // 音源そのものの 747 Hz と、C→A で下がるときの 723 Hz は、管とは合わない。
     if (d.matchRest3 !== false) return ['音源の 747 Hz が管の振動数と一致してしまっています'];
     if (Math.abs(d.fDownC - (f0 * d.vA) / (d.vA + vs)) > 1e-9) return ['下がるときの音が一致しません'];
@@ -25445,7 +25445,7 @@ function validateScene(scene) {
     // 罠：B の音を 300 K の音速で計算すると 773 Hz になって、共鳴しないように見える。
     if (Math.abs(d.fUpBWrong - (f0 * d.vA) / (d.vA - vs)) > 1e-9) return ['300 K の音速で計算した B の音が一致しません'];
     if (d.matchUpBWrong3 !== false) return ['300 K の音速のまちがいが共鳴の有無に現れなくなっています'];
-    // 罠：v ∝ T だと音速 1670 m/s・f1=980 Hz・ドップラー音 763 Hz（正しくは √T）。
+    // 罠：v ∝ T だと音速 1668 m/s・f1=982 Hz・ドップラー音 763 Hz（正しくは √T）。
     if (Math.abs(d.fUpBLin - (f0 * d.vBLin) / (d.vBLin - vs)) > 1e-9) return ['v∝T のドップラー音が一致しません'];
     if (d.matchUpBLin3 !== false) return ['v∝T のドップラー音が管の振動数と一致してしまっています'];
     // 変えたら：k=2000（T_B=532 K、f1=800 Hz、ドップラー音 766 Hz）、hB=0.40 m（T_B=709 K、f1=920 Hz、ドップラー音 764 Hz）。
@@ -25455,10 +25455,10 @@ function validateScene(scene) {
     if (Math.abs(d.fUpBH - (f0 * d.vBH) / (d.vBH - vs)) > 1e-9) return ['hB=0.40 m のドップラー音が一致しません'];
     if (Math.abs(d.f1BH - d.vBH / (2 * L)) > 1e-9) return ['hB=0.40 m の f1 が一致しません'];
     if (d.matchH3 !== false) return ['hB=0.40 m でドップラー音が共鳴してしまっています'];
-    // 変えたら：L=1.70 m（B では f2=767 Hz で共鳴、A では合わない）。
-    if (d.matchL170A3 !== false) return ['L=1.70 m で A のドップラー音が共鳴してしまっています'];
-    if (d.matchL170B3 !== true) return ['L=1.70 m で B のドップラー音が共鳴しなくなっています'];
-    // 変えたら：f0=1200 Hz の音さ（動くと 1240 Hz・1230 Hz で共鳴しない）。
+    // 変えたら：L=1.699 m（B では f2=767 Hz で共鳴、A では合わない）。
+    if (d.matchL170A3 !== false) return ['L=1.699 m で A のドップラー音が共鳴してしまっています'];
+    if (d.matchL170B3 !== true) return ['L=1.699 m で B のドップラー音が共鳴しなくなっています'];
+    // 変えたら：f0=1200 Hz の音さ（動くと 1241 Hz・1232 Hz で共鳴しない）。
     if (Math.abs(d.fUpA1200 - (1200 * d.vA) / (d.vA - vs)) > 1e-9) return ['f0=1200 Hz の A の音が一致しません'];
     if (Math.abs(d.fUpB1200 - (1200 * d.vB) / (d.vB - vs)) > 1e-9) return ['f0=1200 Hz の B の音が一致しません'];
     if (d.match1200A3 !== false) return ['f0=1200 Hz で A の音が共鳴してしまっています'];
@@ -25488,21 +25488,21 @@ function validateScene(scene) {
     if (Math.abs(d.f2A - 2 * d.f1A) > 1e-9) return ['A の f2 が一致しません'];
     if (Math.abs(d.f1B - d.vB / (2 * L)) > 1e-9) return ['B の f1 が一致しません'];
     if (Math.abs(d.f2B - 2 * d.f1B) > 1e-9) return ['B の f2 が一致しません'];
-    // ドップラー：A では 1546 Hz で合わず、B では 1534 Hz で f2 と一致して共鳴する。
+    // ドップラー：A では 1547 Hz で合わず、B では 1535 Hz で f2 と一致して共鳴する。
     if (Math.abs(d.fUpA - (f0 * d.vA) / (d.vA - vs)) > 1e-9) return ['A のドップラー音が一致しません'];
     if (d.matchUpA3 !== false) return ['A のドップラー音が管の振動数と一致してしまっています'];
     if (Math.abs(d.fUpB - (f0 * d.vB) / (d.vB - vs)) > 1e-9) return ['B のドップラー音が一致しません'];
     if (d.matchUpB3 !== true) return ['B のドップラー音が管の f2 と一致しなくなっています'];
-    if (!(Math.abs(d.fUpB - d.f2B) < 1)) return ['B のドップラー音と管の f2 の差が 1 Hz を超えています'];
-    // 音源そのものの 1494 Hz と、C→A で下がるときの 1446 Hz は、管とは合わない。
-    if (d.matchRest3 !== false) return ['音源の 1494 Hz が管の振動数と一致してしまっています'];
+    if (Math.round(d.fUpB) !== Math.round(d.f2B)) return ['B のドップラー音が管の f2 と整数に丸めて一致していません'];
+    // 音源そのものの 1495 Hz と、C→A で下がるときの 1447 Hz は、管とは合わない。
+    if (d.matchRest3 !== false) return ['音源の 1495 Hz が管の振動数と一致してしまっています'];
     if (Math.abs(d.fDownC - (f0 * d.vA) / (d.vA + vs)) > 1e-9) return ['下がるときの音が一致しません'];
     if (d.matchDownC3 !== false) return ['下がるときの音が管の振動数と一致してしまっています'];
-    // 罠：B の音を 300 K の音速で計算すると 1546 Hz になって、共鳴しないように見える。
+    // 罠：B の音を 300 K の音速で計算すると 1547 Hz になって、共鳴しないように見える。
     if (Math.abs(d.fUpBWrong - (f0 * d.vA) / (d.vA - vs)) > 1e-9) return ['300 K の音速で計算した B の音が一致しません'];
     if (d.matchUpBWrong3 !== false) return ['300 K の音速のまちがいが共鳴の有無に現れなくなっています'];
     if (!(Math.abs(d.fUpBWrong - d.fUpB) > 5)) return ['300 K の音速のまちがいが B の音に現れなくなっています'];
-    // 罠：v ∝ T だと音速 1670 m/s・f1=981 Hz・ドップラー音 1525 Hz（正しくは √T）。
+    // 罠：v ∝ T だと音速 1668 m/s・f1=982 Hz・ドップラー音 1526 Hz（正しくは √T）。
     if (Math.abs(d.fUpBLin - (f0 * d.vBLin) / (d.vBLin - vs)) > 1e-9) return ['v∝T のドップラー音が一致しません'];
     if (Math.abs(d.f1BLin - d.vBLin / (2 * L)) > 1e-9) return ['v∝T の f1 が一致しません'];
     if (!(d.f1BLin > d.f1B + 100)) return ['v∝T の f1 が正しい値より大きくなっていません'];
@@ -25514,11 +25514,11 @@ function validateScene(scene) {
     if (Math.abs(d.fUpBH - (f0 * d.vBH) / (d.vBH - vs)) > 1e-9) return ['hB=0.40 m のドップラー音が一致しません'];
     if (Math.abs(d.f1BH - d.vBH / (2 * L)) > 1e-9) return ['hB=0.40 m の f1 が一致しません'];
     if (d.matchH3 !== false) return ['hB=0.40 m でドップラー音が共鳴してしまっています'];
-    // 変えたら：L=1.70 m（B では f4=1534 Hz で共鳴、A では合わない）。
-    if (Math.abs(d.f4L170B - (4 * d.vB) / (2 * 1.70)) > 1e-9) return ['L=1.70 m の B の f4 が一致しません'];
-    if (d.matchL170A3 !== false) return ['L=1.70 m で A のドップラー音が共鳴してしまっています'];
-    if (d.matchL170B3 !== true) return ['L=1.70 m で B のドップラー音が共鳴しなくなっています'];
-    // 変えたら：f0=1400 Hz の音源（A 1448 Hz・B 1438 Hz で共鳴しない）。
+    // 変えたら：L=1.699 m（B では f4=1535 Hz で共鳴、A では合わない）。
+    if (Math.abs(d.f4L170B - (4 * d.vB) / (2 * 1.699)) > 1e-9) return ['L=1.699 m の B の f4 が一致しません'];
+    if (d.matchL170A3 !== false) return ['L=1.699 m で A のドップラー音が共鳴してしまっています'];
+    if (d.matchL170B3 !== true) return ['L=1.699 m で B のドップラー音が共鳴しなくなっています'];
+    // 変えたら：f0=1400 Hz の音源（A 1448 Hz・B 1437 Hz で共鳴しない）。
     if (Math.abs(d.fUpA1400 - (1400 * d.vA) / (d.vA - vs)) > 1e-9) return ['f0=1400 Hz の A の音が一致しません'];
     if (Math.abs(d.fUpB1400 - (1400 * d.vB) / (d.vB - vs)) > 1e-9) return ['f0=1400 Hz の B の音が一致しません'];
     if (d.match1400A3 !== false) return ['f0=1400 Hz で A の音が共鳴してしまっています'];
@@ -25572,7 +25572,7 @@ function validateScene(scene) {
     if (d.matchC3 !== false) return ['C のドップラー音が管の振動数と一致してしまっています'];
     if (Math.abs(d.fD - (f0 * d.vCold) / (d.vCold + vsD)) > 1e-9) return ['D のドップラー音が一致しません'];
     if (d.matchD3 !== true) return ['D のドップラー音が管の f1 と一致しなくなっています'];
-    if (!(Math.abs(d.fD - d.f1C) < 1)) return ['D のドップラー音と管の f1 の差が 1 Hz を超えています'];
+    if (Math.round(d.fD) !== Math.round(d.f1C)) return ['D のドップラー音が管の f1 と整数に丸めて一致していません'];
     // 音源そのものの 1031 Hz は、どの状態でも管とは合わない。
     if (d.matchRest3 !== false) return ['音源の 1031 Hz が管の振動数と一致してしまっています'];
     // 罠：D の音を 600 K の音速で計算すると 1022 Hz になって、共鳴を見逃す。
@@ -25629,22 +25629,22 @@ function validateScene(scene) {
     // 開管の振動数：f_n = n·v/(2L)。f1=500、f2=1000 Hz。
     if (Math.abs(d.f1 - V / (2 * L)) > 1e-9) return ['開管の f1 が一致しません'];
     if (Math.abs(d.f2 - 2 * d.f1) > 1e-9) return ['開管の f2 が一致しません'];
-    // ドップラー：着地 500 Hz は f1 と一致、はじめの 490 Hz とはね返りの 481 Hz は合わない。
+    // ドップラー：着地 500 Hz は f1 と一致、はじめの 489.4 Hz とはね返りの 480 Hz は合わない。
     if (Math.abs(d.fLandHz - (f0 * V) / (V - d.vImpact)) > 1e-9) return ['着地の音が一致しません'];
     if (Math.abs(d.fRiseMinHz - (f0 * V) / (V + d.vReturn)) > 1e-9) return ['はね返りの音が一致しません'];
     if (d.matchLand !== true) return ['着地の音が管の振動数と一致しなくなっています'];
-    if (d.matchRest !== false) return ['音源の 490 Hz が管の振動数と一致してしまっています'];
+    if (d.matchRest !== false) return ['音源の 489.4 Hz が管の振動数と一致してしまっています'];
     if (d.matchRise !== false) return ['はね返りの音が管の振動数と一致してしまっています'];
-    // 罠：抵抗なしでも着地は 501 Hz で、やはり共鳴する。
-    if (d.matchNoDrag !== true) return ['抵抗なしの着地の音が共鳴しなくなっています'];
-    // f'(t) のグラフの点：はじめ 490、0.25 s で 494、着地 500、はね返り直後 481、頂点 490。
-    if (Math.abs(d.fPrimeAt(0) - f0) > 1e-9) return ['はじめの音が 490 Hz になっていません'];
+    // 罠：抵抗なしでは着地は 501 Hz で共鳴しない（空気抵抗が共鳴に必須）。
+    if (d.matchNoDrag !== false) return ['抵抗なしの着地の音が共鳴してしまっています'];
+    // f'(t) のグラフの点：はじめ 489.4、0.25 s で 493、着地 500、はね返り直後 480、頂点 489.4。
+    if (Math.abs(d.fPrimeAt(0) - f0) > 1e-9) return ['はじめの音が 489.4 Hz になっていません'];
     if (Math.abs(d.fPrimeAt(0.25) - (f0 * V) / (V - d.vt * Math.tanh((g * 0.25) / d.vt))) > 1e-9) return ['0.25 s の音が一致しません'];
     if (Math.abs(d.fPrimeAt(d.tFall) - d.fLandHz) > 1e-9) return ['着地のときの音が一致しません'];
     if (Math.abs(d.fPrimeAt(d.tSpringEnd) - d.fRiseMinHz) > 1e-9) return ['はね返りの直後の音が一致しません'];
-    if (Math.abs(d.fPrimeAt(d.tTotal) - f0) > 1e-9) return ['頂点の音が 490 Hz になっていません'];
+    if (Math.abs(d.fPrimeAt(d.tTotal) - f0) > 1e-9) return ['頂点の音が 489.4 Hz になっていません'];
     // 変えたら：L=0.68 m（f2=500 Hz で共鳴）、f0=440 Hz（450 Hz で共鳴しない）、閉管、k=100。
-    if (Math.abs(d.varyL.f2L - d.fLandHz) > 2) return ['L=0.68 m の f2 が着地の音と一致しません'];
+    if (Math.round(d.varyL.f2L) !== Math.round(d.fLandHz)) return ['L=0.68 m の f2 が着地の音と一致しません'];
     if (d.matchL !== true) return ['L=0.68 m で着地の音が共鳴しなくなっています'];
     if (Math.abs(d.fLand440 - (440 * V) / (V - d.vImpact)) > 1e-9) return ['f0=440 Hz の着地の音が一致しません'];
     if (d.match440 !== false) return ['f0=440 Hz で着地の音が共鳴してしまっています'];
@@ -25705,7 +25705,7 @@ function validateScene(scene) {
     // 変えたら：h=0.20 m（BK の数値）、L=0.84 m（f2=405 Hz）、f0=440 Hz、閉管、μ=0.40。
     if (Math.abs(d.springH020.xMaxM - 0.181) > 0.01) return ['h=0.20 m の縮みが一致しません'];
     if (Math.abs(d.fH020 - (f0 * V) / (V - d.vH020)) > 1e-9) return ['h=0.20 m の最下点の音が一致しません'];
-    if (Math.abs(d.f2L084 - d.fBottom) > 2) return ['L=0.84 m の f2 が最下点の音と一致しません'];
+    if (Math.round(d.f2L084) !== Math.round(d.fBottom)) return ['L=0.84 m の f2 が最下点の音と一致しません'];
     if (d.matchL084 !== true) return ['L=0.84 m で最下点の音が共鳴しなくなっています'];
     if (Math.abs(d.fBottom440 - (440 * V) / (V - d.vBottom)) > 1e-9) return ['f0=440 Hz の最下点の音が一致しません'];
     if (d.match440 !== false) return ['f0=440 Hz で最下点の音が共鳴してしまっています'];
@@ -25765,7 +25765,7 @@ function validateScene(scene) {
     // 変えたら：h=0.20 m（BK の数値）、L=0.70 m（f2=486 Hz）、f0=440 Hz、閉管、μ=0.40。
     if (Math.abs(d.springH020.xMaxM - 0.181) > 0.01) return ['h=0.20 m の縮みが一致しません'];
     if (Math.abs(d.fH020 - (f0 * V) / (V - d.vH020)) > 1e-9) return ['h=0.20 m の最下点の音が一致しません'];
-    if (Math.abs(d.f2L070 - d.fRet) > 1) return ['L=0.70 m の f2 が再衝突の音と一致しません'];
+    if (Math.round(d.f2L070) !== Math.round(d.fRet)) return ['L=0.70 m の f2 が再衝突の音と一致しません'];
     if (d.matchL070 !== true) return ['L=0.70 m で再衝突の音が共鳴しなくなっています'];
     if (Math.abs(d.fBottom440 - (440 * V) / (V - d.vBottom)) > 1e-9) return ['f0=440 Hz の最下点の音が一致しません'];
     if (d.match440 !== false) return ['f0=440 Hz で再衝突の音が共鳴してしまっています'];
@@ -25827,7 +25827,7 @@ function validateScene(scene) {
     if (Math.abs(d.springH020.xMaxM - 0.181) > 0.01) return ['h=0.20 m の縮みが一致しません'];
     if (Math.abs(d.fH020 - (f0 * V) / (V - d.vH020)) > 1e-9) return ['h=0.20 m の最下点の音が一致しません'];
     if (Math.abs(d.fRetH020 - (f0 * V) / (V + d.springH020.vRetMs)) > 1e-9) return ['h=0.20 m のはね返りの音が一致しません'];
-    if (Math.abs(d.f2L088 - d.fRet) > 1) return ['L=0.88 m の f2 がはね返りの音と一致しません'];
+    if (Math.round(d.f2L088) !== Math.round(d.fRet)) return ['L=0.88 m の f2 がはね返りの音と一致しません'];
     if (d.matchL088 !== true) return ['L=0.88 m ではね返りの音が共鳴しなくなっています'];
     if (Math.abs(d.fBottom440 - (440 * V) / (V - d.vBottom)) > 1e-9) return ['f0=440 Hz の最下点の音が一致しません'];
     if (d.match440 !== false) return ['f0=440 Hz ではね返りの音が共鳴してしまっています'];
@@ -25894,7 +25894,7 @@ function validateScene(scene) {
     if (Math.abs(d.springH020.xMaxM - 0.181) > 0.01) return ['h=0.20 m の縮みが一致しません'];
     if (Math.abs(d.fH020 - (f0 * V) / (V - d.vH020)) > 1e-9) return ['h=0.20 m の最下点の音が一致しません'];
     if (Math.abs(d.fRetH020 - (f0 * V) / (V + d.springH020.vRetMs)) > 1e-9) return ['h=0.20 m のはね返りの音が一致しません'];
-    if (Math.abs(d.f2L080 - d.fBottom) > 1) return ['L=0.80 m の f2 が最下点の音と一致しません'];
+    if (Math.round(d.f2L080) !== Math.round(d.fBottom)) return ['L=0.80 m の f2 が最下点の音と一致しません'];
     if (d.matchL080 !== true) return ['L=0.80 m で最下点の音が共鳴しなくなっています'];
     if (d.matchL020 !== false) return ['L=0.20 m で最下点の音が共鳴してしまっています'];
     if (Math.abs(d.fBottom440 - (440 * V) / (V - d.vBottom)) > 1e-9) return ['f0=440 Hz の最下点の音が一致しません'];
@@ -25948,7 +25948,7 @@ function validateScene(scene) {
     if (Math.abs(d.f1 - V / (2 * scene.pipeLM)) > 1e-9) return ['開管の f1 が一致しません'];
     if (Math.abs(d.f1 - 425.0) > 1e-9) return ['開管の f1 が 425.0 Hz になっていません'];
     if (Math.abs(f0 - d.f1) > 1e-9) return ['音源の振動数と管の f1 が厳密に一致していません'];
-    if (Math.abs(d.fBottom - d.f1) < 1) return ['最下点の音が管の f1 と一致してしまっています'];
+    if (Math.round(d.fBottom) === Math.round(d.f1)) return ['最下点の音が管の f1 と一致してしまっています'];
     if (d.matchBottom !== false) return ['最下点の音が管の振動数と一致してしまっています'];
     if (d.matchRise !== false) return ['はね返りの音が管の振動数と一致してしまっています'];
     if (d.matchRest !== true) return ['頂点の音が管の振動数と一致しなくなっています'];
@@ -25969,7 +25969,7 @@ function validateScene(scene) {
     if (Math.abs(d.springH020.xMaxM - 0.181) > 0.01) return ['h=0.20 m の縮みが一致しません'];
     if (Math.abs(d.fH020 - (f0 * V) / (V - d.vH020)) > 1e-9) return ['h=0.20 m の最下点の音が一致しません'];
     if (Math.abs(d.fRetH020 - (f0 * V) / (V + d.springH020.vRetMs)) > 1e-9) return ['h=0.20 m のはね返りの音が一致しません'];
-    if (Math.abs(d.f2L080 - f0) > 1) return ['L=0.80 m の f2 が頂点の音と一致しません'];
+    if (Math.round(d.f2L080) !== Math.round(f0)) return ['L=0.80 m の f2 が頂点の音と一致しません'];
     if (d.matchL080 !== true) return ['L=0.80 m で頂点の音が共鳴しなくなっています'];
     if (d.matchL020 !== false) return ['L=0.20 m で頂点の音が共鳴してしまっています'];
     if (Math.abs(d.fBottom440 - (440 * V) / (V - d.vBottom)) > 1e-9) return ['f0=440 Hz の最下点の音が一致しません'];
@@ -47658,8 +47658,8 @@ function drawBase(svg, scene) {
     const phase = scene.phase;
     const tH = el('text', { x: 40, y: 36, fill: '#333' });
     tH.textContent = phase === 'harmonics' ? '300 K：f1=600 Hz、f2=1200 Hz'
-      : phase === 'hot' ? '600 K：f1=850 Hz、f2=1700 Hz'
-      : phase === 'resonate' ? '600 K で共鳴するのは 850 Hz'
+      : phase === 'hot' ? '600 K：f1=848 Hz、f2=1697 Hz'
+      : phase === 'resonate' ? '600 K で共鳴するのは 848 Hz'
       : phase === 'trap' ? '罠：音速は T に比例しない'
       : phase === 'vary' ? '変えたら：空気・閉管・1200 K'
       : '気体＋音速＋開管の共鳴';
@@ -47677,8 +47677,8 @@ function drawBase(svg, scene) {
       // 流れ：気体 → 音速 → 開管 → 共鳴（BD・BE の base と同じ配置）。
       const boxes = [
         { x: 20, label: '気体', sub: '300 K' },
-        { x: 112, label: '音速', sub: '1020 m/s' },
-        { x: 204, label: '開管', sub: '0.85 m' },
+        { x: 112, label: '音速', sub: '1019.3 m/s' },
+        { x: 204, label: '開管', sub: '0.8495 m' },
         { x: 296, label: '共鳴', sub: 'f2=1200 Hz' },
       ];
       boxes.forEach((b, i) => {
@@ -47689,9 +47689,9 @@ function drawBase(svg, scene) {
           svg.appendChild(el('line', { x1: b.x + 78, y1: 150, x2: b.x + 92, y2: 150, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
         }
       });
-      note(256, 'ヘリウム 300 K で音速は約 1020 m/s');
+      note(256, 'ヘリウム 300 K で音速は 1019.3 m/s');
       note(274, '開管の f2=1200 Hz と音さが一致する');
-      note(292, '600 K に熱すると音速は 1440 m/s');
+      note(292, '600 K に熱すると音速は 1441 m/s');
     } else if (phase === 'harmonics') {
       // 300 K の振動数（0.1 px/Hz）。
       barRows([
@@ -47699,39 +47699,39 @@ function drawBase(svg, scene) {
         { name: 'f2', w: d.f2_300 * 0.1, val: '1200 Hz', color: '#cfe3ff' },
         { name: 'f3', w: d.f3_300 * 0.1, val: '1800 Hz', color: '#b3e6b3' },
       ]);
-      note(256, 'f1 = 1020/(2×0.85) = 600 Hz');
+      note(256, 'f1 = 1019.3/(2×0.8495) ≈ 600 Hz');
       note(274, '1200 Hz の音さは f2 と一致する');
       note(292, '音さの振動数が管の振動数と合う');
     } else if (phase === 'hot') {
       // 600 K の振動数（0.06 px/Hz）。
       barRows([
-        { name: 'f1', w: d.f1_600 * 0.06, val: '850 Hz', color: '#ffd24d' },
-        { name: 'f2', w: d.f2_600 * 0.06, val: '1700 Hz', color: '#cfe3ff' },
-        { name: 'f3', w: d.f3_600 * 0.06, val: '2500 Hz', color: '#b3e6b3' },
+        { name: 'f1', w: d.f1_600 * 0.06, val: '848 Hz', color: '#ffd24d' },
+        { name: 'f2', w: d.f2_600 * 0.06, val: '1697 Hz', color: '#cfe3ff' },
+        { name: 'f3', w: d.f3_600 * 0.06, val: '2545 Hz', color: '#b3e6b3' },
       ]);
-      note(256, '600 K で音速は 1020×√2 = 1440 m/s');
-      note(274, 'f1=850、f2=1700、f3=2500 Hz になる');
+      note(256, '600 K で音速は 1019.3×√2 ≈ 1441 m/s');
+      note(274, 'f1=848、f2=1697、f3=2545 Hz になる');
       note(292, '1200 Hz はどの振動数とも合わない');
     } else if (phase === 'resonate') {
       // 600 K で共鳴する音さ（0.06 px/Hz）。
       barRows([
-        { name: '850 Hz（f1）', w: 850 * 0.06, val: '共鳴する', color: '#b3e6b3' },
+        { name: '848 Hz（f1）', w: 848 * 0.06, val: '共鳴する', color: '#b3e6b3' },
         { name: '1200 Hz', w: 1200 * 0.06, val: '共鳴しない', color: '#ffb3b3' },
-        { name: '1700 Hz（f2）', w: 1700 * 0.06, val: '共鳴する', color: '#b3e6b3' },
+        { name: '1697 Hz（f2）', w: 1697 * 0.06, val: '共鳴する', color: '#b3e6b3' },
       ]);
-      note(256, '600 K では 850 Hz か 1700 Hz が共鳴');
+      note(256, '600 K では 848 Hz か 1697 Hz が共鳴');
       note(274, '1200 Hz の音さはもう共鳴しない');
       note(292, '共鳴するのは管の振動数と合う音だけ');
     } else if (phase === 'trap') {
       // 正しい値と、v ∝ T と思ったときの値（0.07 px/単位）。
       barRows([
-        { name: '正しい f1', w: d.f1_600 * 0.07, val: '850 Hz', color: '#b3e6b3' },
+        { name: '正しい f1', w: d.f1_600 * 0.07, val: '848 Hz', color: '#b3e6b3' },
         { name: 'まちがいの f1', w: d.f1Lin * 0.07, val: '1200 Hz', color: '#ffb3b3' },
-        { name: '正しい音速', w: d.v2 * 0.07, val: '1440 m/s', color: '#cfe3ff' },
-        { name: 'まちがいの音速', w: d.vLin * 0.07, val: '2000 m/s', color: '#ffd24d' },
+        { name: '正しい音速', w: d.v2 * 0.07, val: '1441 m/s', color: '#cfe3ff' },
+        { name: 'まちがいの音速', w: d.vLin * 0.07, val: '2039 m/s', color: '#ffd24d' },
       ]);
       note(256, '音速は √T に比例する（T の平方根）');
-      note(274, 'T に比例すると v=2000 m/s になる');
+      note(274, 'T に比例すると v=2039 m/s になる');
       note(292, 'f1=1200 Hz で共鳴すると思い込む');
     } else if (phase === 'vary') {
       // 空気・閉管・1200 K（0.1 px/Hz）。
@@ -50994,8 +50994,8 @@ function drawBase(svg, scene) {
         { name: '管 f1（B）', w: d.f1B * 0.15, val: '767 Hz', color: '#b3e6b3' },
         { name: '音さ 1200 Hz', w: d.fFork * 0.15, val: '1200 Hz', color: '#cfe3ff' },
       ]);
-      note(256, '300 K では音速 1020 m/s、f1=600 Hz');
-      note(274, '491 K では音速 1300 m/s、f1=767 Hz');
+      note(256, '300 K では音速 1019.3 m/s、f1=600 Hz');
+      note(274, '491 K では音速 1304 m/s、f1=767 Hz');
       note(292, '音さ 1200 Hz は A・C の f2 と一致する');
     } else if (phase === 'resonate') {
       // 開管の管と f2 の定常波。管は x=60〜340、y=130〜190。両端と中央が腹、1/4 と 3/4 が節。
@@ -51016,16 +51016,16 @@ function drawBase(svg, scene) {
       const tA2 = el('text', { x: 192, y: 118 }); tA2.textContent = '腹'; svg.appendChild(tA2);
       const tN2 = el('text', { x: 262, y: 118 }); tN2.textContent = '節'; svg.appendChild(tN2);
       const tA3 = el('text', { x: 328, y: 118 }); tA3.textContent = '腹'; svg.appendChild(tA3);
-      const tL = el('text', { x: 60, y: 232 }); tL.textContent = '開管 L=0.85 m、f2=1200 Hz'; svg.appendChild(tL);
+      const tL = el('text', { x: 60, y: 232 }); tL.textContent = '開管 L=0.8495 m、f2=1200 Hz'; svg.appendChild(tL);
       note(256, '開管の f2=1200 Hz、両端と中央が腹');
       note(274, '音さ 1200 Hz は f2 と一致して共鳴する');
-      note(292, 'B では f1=767、f2=1500 Hz で合わない');
+      note(292, 'B では f1=767、f2=1535 Hz で合わない');
     } else if (phase === 'trap') {
       // B の f1 の比べ（0.15 px/Hz）。
       barRows([
         { name: 'B の f1 正しい', w: d.f1B * 0.15, val: '767 Hz', color: '#b3e6b3' },
         { name: 'B の f1（300 K のまま）', w: d.f1A * 0.15, val: '600 Hz', color: '#ffb3b3' },
-        { name: 'B の f1（v∝T）', w: d.f1BLin * 0.15, val: '980 Hz', color: '#ffd24d' },
+        { name: 'B の f1（v∝T）', w: d.f1BLin * 0.15, val: '982 Hz', color: '#ffd24d' },
         { name: '閉管の f1', w: d.fc1A * 0.15, val: '300 Hz', color: '#cfe3ff' },
       ]);
       note(256, 'B の音速は 491 K で計算する');
@@ -51035,13 +51035,13 @@ function drawBase(svg, scene) {
       // 変えたらの振動数（0.15 px/Hz）。
       barRows([
         { name: 'もと B の f1', w: d.f1B * 0.15, val: '767 Hz', color: '#ffd24d' },
-        { name: 'k=2000 B の f1', w: d.f1BK * 0.15, val: '800 Hz', color: '#cfe3ff' },
-        { name: 'L=1.70 m f4', w: d.f4L170A * 0.15, val: '1200 Hz', color: '#b3e6b3' },
-        { name: '閉管 f3', w: d.fc3B * 0.15, val: '1150 Hz', color: '#ffb3b3' },
+        { name: 'k=2000 B の f1', w: d.f1BK * 0.15, val: '799 Hz', color: '#cfe3ff' },
+        { name: 'L=1.699 m f4', w: d.f4L170A * 0.15, val: '1200 Hz', color: '#b3e6b3' },
+        { name: '閉管 f3', w: d.fc3B * 0.15, val: '1151 Hz', color: '#ffb3b3' },
       ]);
-      note(256, 'k=2000 は 800 Hz の音さで共鳴');
-      note(274, 'L=1.70 m は f4=1200 Hz で共鳴');
-      note(292, '閉管は 1150 Hz で近いが合わない');
+      note(256, 'k=2000 は 799 Hz の音さで共鳴');
+      note(274, 'L=1.699 m は f4=1200 Hz で共鳴');
+      note(292, '閉管は 1151 Hz で近いが合わない');
     }
   } else if (scene.type === 'gasCycleDopplerResPipe') {
     const d = scene.derived;
@@ -51049,7 +51049,7 @@ function drawBase(svg, scene) {
     const tH = el('text', { x: 40, y: 36, fill: '#333' });
     tH.textContent = phase === 'pv' ? 'p–V 図：囲まれた面積が正味の仕事'
       : phase === 'sound' ? '音速と管の振動数：300 K で 600 Hz'
-      : phase === 'doppler' ? 'ドップラー：A で 1200 Hz、B で 1190 Hz'
+      : phase === 'doppler' ? 'ドップラー：A で 1200 Hz、B で 1191 Hz'
       : phase === 'resonate' ? 'A の管：f2=1200 Hz の定常波'
       : phase === 'trap' ? '罠：B の音を 300 K の音速で計算する'
       : phase === 'vary' ? '変えたら：k・L・音源・速さで変わる'
@@ -51123,19 +51123,19 @@ function drawBase(svg, scene) {
         { name: '管 f1（B）', w: d.f1B * 0.15, val: '767 Hz', color: '#b3e6b3' },
         { name: '音源 1160 Hz', w: d.fSrcHz * 0.15, val: '1160 Hz', color: '#cfe3ff' },
       ]);
-      note(256, '300 K では音速 1020 m/s、f1=600 Hz');
-      note(274, '491 K では音速 1300 m/s、f1=767 Hz');
+      note(256, '300 K では音速 1019.3 m/s、f1=600 Hz');
+      note(274, '491 K では音速 1304 m/s、f1=767 Hz');
       note(292, '音源 1160 Hz は管の振動数と合わない');
     } else if (phase === 'doppler') {
       // ドップラー音と管の振動数の比べ（0.12 px/Hz）。
       barRows([
         { name: 'A のドップラー音', w: d.fUpA * 0.12, val: '1200 Hz', color: '#b3e6b3' },
         { name: 'A の管 f2', w: d.f2A * 0.12, val: '1200 Hz', color: '#ffd24d' },
-        { name: 'B のドップラー音', w: d.fUpB * 0.12, val: '1190 Hz', color: '#ffb3b3' },
-        { name: 'B の管 f2', w: d.f2B * 0.12, val: '1500 Hz', color: '#cfe3ff' },
+        { name: 'B のドップラー音', w: d.fUpB * 0.12, val: '1191 Hz', color: '#ffb3b3' },
+        { name: 'B の管 f2', w: d.f2B * 0.12, val: '1535 Hz', color: '#cfe3ff' },
       ]);
       note(256, 'A では 1200 Hz が f2 と一致して共鳴');
-      note(274, 'B では 1190 Hz、管とは合わない');
+      note(274, 'B では 1191 Hz、管とは合わない');
       note(292, '音速はその状態の温度で計算する');
     } else if (phase === 'resonate') {
       // 開管の管と f2 の定常波（BR の resonate と同じ）。管は x=60〜340、y=130〜190。
@@ -51155,17 +51155,17 @@ function drawBase(svg, scene) {
       const tA2 = el('text', { x: 192, y: 118 }); tA2.textContent = '腹'; svg.appendChild(tA2);
       const tN2 = el('text', { x: 262, y: 118 }); tN2.textContent = '節'; svg.appendChild(tN2);
       const tA3 = el('text', { x: 328, y: 118 }); tA3.textContent = '腹'; svg.appendChild(tA3);
-      const tL = el('text', { x: 60, y: 232 }); tL.textContent = '開管 L=0.85 m、f2=1200 Hz'; svg.appendChild(tL);
+      const tL = el('text', { x: 60, y: 232 }); tL.textContent = '開管 L=0.8495 m、f2=1200 Hz'; svg.appendChild(tL);
       note(256, '開管の f2=1200 Hz、両端と中央が腹');
       note(274, 'A のドップラー音と一致して共鳴');
-      note(292, 'B のドップラー音 1190 Hz は合わない');
+      note(292, 'B のドップラー音 1191 Hz は合わない');
     } else if (phase === 'trap') {
       // B のドップラー音の比べ（0.12 px/Hz）。
       barRows([
-        { name: 'B の音 正しい', w: d.fUpB * 0.12, val: '1190 Hz', color: '#b3e6b3' },
+        { name: 'B の音 正しい', w: d.fUpB * 0.12, val: '1191 Hz', color: '#b3e6b3' },
         { name: 'B の音 300 K のまま', w: d.fUpBWrong * 0.12, val: '1200 Hz', color: '#ffb3b3' },
-        { name: 'B の音 v∝T', w: d.fUpBLin * 0.12, val: '1180 Hz', color: '#ffd24d' },
-        { name: 'B の管 f2', w: d.f2B * 0.12, val: '1500 Hz', color: '#cfe3ff' },
+        { name: 'B の音 v∝T', w: d.fUpBLin * 0.12, val: '1184 Hz', color: '#ffd24d' },
+        { name: 'B の管 f2', w: d.f2B * 0.12, val: '1535 Hz', color: '#cfe3ff' },
       ]);
       note(256, 'B の音速は 491 K で計算する');
       note(274, '300 K のまま使うと 1200 Hz に見える');
@@ -51174,13 +51174,13 @@ function drawBase(svg, scene) {
       // 変えたらの音の高さ（0.12 px/Hz）。
       barRows([
         { name: 'A の音 もと', w: d.fUpA * 0.12, val: '1200 Hz', color: '#ffd24d' },
-        { name: 'f0=1200 の音', w: d.fUpA1200 * 0.12, val: '1240 Hz', color: '#cfe3ff' },
+        { name: 'f0=1200 の音', w: d.fUpA1200 * 0.12, val: '1241 Hz', color: '#cfe3ff' },
         { name: 'vs=17 の音', w: d.fUpA17 * 0.12, val: '1180 Hz', color: '#b3e6b3' },
-        { name: 'B の音 もと', w: d.fUpB * 0.12, val: '1190 Hz', color: '#ffb3b3' },
+        { name: 'B の音 もと', w: d.fUpB * 0.12, val: '1191 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'f0=1200 Hz は動くと共鳴しない');
-      note(274, 'vs=17 m/s は 1180 Hz で合わない');
-      note(292, 'L=1.70 m は f4=1200 Hz で共鳴');
+      note(274, 'vs=17 m/s は A で 1180 Hz、B で 1175 Hz');
+      note(292, 'L=1.699 m は f4=1200 Hz で共鳴');
     }
   } else if (scene.type === 'gasDescentResPipe') {
     const d = scene.derived;
@@ -51262,19 +51262,19 @@ function drawBase(svg, scene) {
         { name: '管 f1（B）', w: d.f1B * 0.15, val: '767 Hz', color: '#b3e6b3' },
         { name: '音源 1240 Hz', w: d.fSrcHz * 0.15, val: '1240 Hz', color: '#cfe3ff' },
       ]);
-      note(256, '300 K では音速 1020 m/s、f1=600 Hz');
-      note(274, '491 K では音速 1300 m/s、f1=767 Hz');
+      note(256, '300 K では音速 1019.3 m/s、f1=600 Hz');
+      note(274, '491 K では音速 1304 m/s、f1=767 Hz');
       note(292, '音源 1240 Hz は管の振動数と合わない');
     } else if (phase === 'doppler') {
       // ドップラー音と管の振動数の比べ（0.12 px/Hz）。
       barRows([
-        { name: 'A のドップラー音', w: d.fUpA * 0.12, val: '1280 Hz', color: '#ffb3b3' },
-        { name: 'B のドップラー音', w: d.fUpB * 0.12, val: '1270 Hz', color: '#ffd24d' },
+        { name: 'A のドップラー音', w: d.fUpA * 0.12, val: '1283 Hz', color: '#ffb3b3' },
+        { name: 'B のドップラー音', w: d.fUpB * 0.12, val: '1273 Hz', color: '#ffd24d' },
         { name: 'C のドップラー音', w: d.fDownC * 0.12, val: '1200 Hz', color: '#b3e6b3' },
         { name: '管 f2（A・C）', w: d.f2A * 0.12, val: '1200 Hz', color: '#cfe3ff' },
       ]);
-      note(256, 'A では 1280 Hz、管とは合わない');
-      note(274, 'B では 1270 Hz、管とは合わない');
+      note(256, 'A では 1283 Hz、管とは合わない');
+      note(274, 'B では 1273 Hz、管とは合わない');
       note(292, 'C では 1200 Hz が f2 と一致して共鳴');
     } else if (phase === 'resonate') {
       // 開管の管と f2 の定常波（BV の resonate と同じ）。管は x=60〜340、y=130〜190。
@@ -51294,32 +51294,32 @@ function drawBase(svg, scene) {
       const tA2 = el('text', { x: 192, y: 118 }); tA2.textContent = '腹'; svg.appendChild(tA2);
       const tN2 = el('text', { x: 262, y: 118 }); tN2.textContent = '節'; svg.appendChild(tN2);
       const tA3 = el('text', { x: 328, y: 118 }); tA3.textContent = '腹'; svg.appendChild(tA3);
-      const tL = el('text', { x: 60, y: 232 }); tL.textContent = '開管 L=0.85 m、f2=1200 Hz'; svg.appendChild(tL);
+      const tL = el('text', { x: 60, y: 232 }); tL.textContent = '開管 L=0.8495 m、f2=1200 Hz'; svg.appendChild(tL);
       note(256, '開管の f2=1200 Hz、両端と中央が腹');
       note(274, 'C のドップラー音と一致して共鳴');
-      note(292, 'A 1280 Hz・B 1270 Hz は合わない');
+      note(292, 'A 1283 Hz・B 1273 Hz は合わない');
     } else if (phase === 'trap') {
       // C のドップラー音の比べ（0.12 px/Hz）。
       barRows([
         { name: 'C の音 正しい', w: d.fDownC * 0.12, val: '1200 Hz', color: '#b3e6b3' },
-        { name: 'C の音 491 K のまま', w: d.fDownCWrong * 0.12, val: '1210 Hz', color: '#ffb3b3' },
+        { name: 'C の音 491 K のまま', w: d.fDownCWrong * 0.12, val: '1208 Hz', color: '#ffb3b3' },
         { name: 'C の管 f2', w: d.f2A * 0.12, val: '1200 Hz', color: '#cfe3ff' },
-        { name: 'B の管 f1 v∝T', w: d.f1BLin * 0.12, val: '980 Hz', color: '#ffd24d' },
+        { name: 'B の管 f1 v∝T', w: d.f1BLin * 0.12, val: '982 Hz', color: '#ffd24d' },
       ]);
       note(256, 'C の音速は 300 K で計算する');
-      note(274, '491 K のまま使うと 1210 Hz に見える');
+      note(274, '491 K のまま使うと 1208 Hz に見える');
       note(292, 'v ∝ T はまちがい、v ∝ √T');
     } else if (phase === 'vary') {
       // 変えたらの音の高さ（0.12 px/Hz）。
       barRows([
         { name: 'C の音 もと', w: d.fDownC * 0.12, val: '1200 Hz', color: '#ffd24d' },
-        { name: 'f0=1200 の C の音', w: d.fDownC1200 * 0.12, val: '1160 Hz', color: '#cfe3ff' },
+        { name: 'f0=1200 の C の音', w: d.fDownC1200 * 0.12, val: '1161 Hz', color: '#cfe3ff' },
         { name: 'vs=17 の C の音', w: d.fDownC17 * 0.12, val: '1220 Hz', color: '#b3e6b3' },
-        { name: 'B の音 もと', w: d.fUpB * 0.12, val: '1270 Hz', color: '#ffb3b3' },
+        { name: 'B の音 もと', w: d.fUpB * 0.12, val: '1273 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'f0=1200 Hz は動くと共鳴しない');
       note(274, 'vs=17 m/s は 1220 Hz で合わない');
-      note(292, 'L=1.70 m は C の f4=1200 Hz で共鳴');
+      note(292, 'L=1.699 m は C の f4=1200 Hz で共鳴');
     }
   } else if (scene.type === 'gasCarnotDopplerResPipe') {
     const d = scene.derived;
@@ -51411,8 +51411,8 @@ function drawBase(svg, scene) {
         { name: '管 f1（B）', w: d.f1B * 0.15, val: '767 Hz', color: '#b3e6b3' },
         { name: '音源 747 Hz', w: d.fSrcHz * 0.15, val: '747 Hz', color: '#cfe3ff' },
       ]);
-      note(256, '300 K では音速 1020 m/s、f1=600 Hz');
-      note(274, '491 K では音速 1300 m/s、f1=767 Hz');
+      note(256, '300 K では音速 1019.3 m/s、f1=600 Hz');
+      note(274, '491 K では音速 1304 m/s、f1=767 Hz');
       note(292, '音源 747 Hz は管の振動数と合わない');
     } else if (phase === 'doppler') {
       // ドップラー音と管の振動数の比べ（0.12 px/Hz）。
@@ -51441,7 +51441,7 @@ function drawBase(svg, scene) {
       const tA1 = el('text', { x: 52, y: 118 }); tA1.textContent = '腹'; svg.appendChild(tA1);
       const tN1 = el('text', { x: 192, y: 118 }); tN1.textContent = '節'; svg.appendChild(tN1);
       const tA2 = el('text', { x: 328, y: 118 }); tA2.textContent = '腹'; svg.appendChild(tA2);
-      const tL = el('text', { x: 60, y: 232 }); tL.textContent = '開管 L=0.85 m、f1=767 Hz'; svg.appendChild(tL);
+      const tL = el('text', { x: 60, y: 232 }); tL.textContent = '開管 L=0.8495 m、f1=767 Hz'; svg.appendChild(tL);
       note(256, '開管の f1=767 Hz、両端が腹');
       note(274, 'B のドップラー音と一致して共鳴');
       note(292, 'A のドップラー音 773 Hz は合わない');
@@ -51462,11 +51462,11 @@ function drawBase(svg, scene) {
         { name: 'B の音 もと', w: d.fUpB * 0.12, val: '767 Hz', color: '#ffd24d' },
         { name: 'k=2000 の B の音', w: d.fUpBK * 0.12, val: '766 Hz', color: '#cfe3ff' },
         { name: 'hB=0.40 の B の音', w: d.fUpBH * 0.12, val: '764 Hz', color: '#b3e6b3' },
-        { name: 'f0=1200 の B の音', w: d.fUpB1200 * 0.12, val: '1230 Hz', color: '#ffb3b3' },
+        { name: 'f0=1200 の B の音', w: d.fUpB1200 * 0.12, val: '1232 Hz', color: '#ffb3b3' },
       ]);
-      note(256, 'k=2000 は 766 Hz、f1=800 Hz で合わない');
-      note(274, 'L=1.70 m は B の f2=767 Hz で共鳴');
-      note(292, 'f0=1200 Hz は 1230 Hz で合わない');
+      note(256, 'k=2000 は 766 Hz、f1=799 Hz で合わない');
+      note(274, 'L=1.699 m は B の f2=767 Hz で共鳴');
+      note(292, 'f0=1200 Hz は 1232 Hz で合わない');
     }
   } else if (scene.type === 'gasBF2ResPipe') {
     const d = scene.derived;
@@ -51475,8 +51475,8 @@ function drawBase(svg, scene) {
     tH.textContent = phase === 'pv' ? 'p–V 図：囲まれた面積が正味の仕事'
       : phase === 'carnot' ? '効率の比べ：7.9% とカルノー 39%'
       : phase === 'sound' ? '音速と管の振動数：300 K で 600 Hz'
-      : phase === 'doppler' ? 'ドップラー：A で 1546 Hz、B で 1534 Hz'
-      : phase === 'resonate' ? 'B の管：f2=1534 Hz の定常波'
+      : phase === 'doppler' ? 'ドップラー：A で 1547 Hz、B で 1535 Hz'
+      : phase === 'resonate' ? 'B の管：f2=1535 Hz の定常波'
       : phase === 'trap' ? '罠：B の音を 300 K の音速で計算する'
       : phase === 'vary' ? '変えたら：k・L・音源・速さで変わる'
       : '気体サイクル＋カルノー＋ドップラー＋共鳴';
@@ -51515,7 +51515,7 @@ function drawBase(svg, scene) {
       svg.appendChild(el('line', { x1: 210, y1: 200, x2: 190, y2: 200, stroke: '#333', 'stroke-width': 1.5 }));
       note(256, 'A→B 加熱、B→C 冷却、C→A 等温');
       note(274, '温度が音速とドップラー音を決める');
-      note(292, 'B の音 1534 Hz だけが f2 と一致して共鳴');
+      note(292, 'B の音 1535 Hz だけが f2 と一致して共鳴');
     } else if (phase === 'pv') {
       // p–V 図（BZ の pv と同じ）：A(2.0, 1.10)、B(3.0, 1.20)、C(3.0, 0.733)、C→A は等温線 p=2.20/V。
       const pts = [[2.0, 1.10], [3.0, 1.20], [3.0, 0.7333]];
@@ -51559,25 +51559,25 @@ function drawBase(svg, scene) {
       note(274, '実際は 25.8 J しか得られない');
       note(292, '熱は 300 K から 491 K で吸う');
     } else if (phase === 'sound') {
-      // 管の f1 と音源の振動数の比べ（0.12 px/Hz。1494 Hz の音源が 0.15 px/Hz では枠をはみ出すため）。
+      // 管の f1 と音源の振動数の比べ（0.12 px/Hz。1495 Hz の音源が 0.15 px/Hz では枠をはみ出すため）。
       barRows([
         { name: '管 f1（A・C）', w: d.f1A * 0.12, val: '600 Hz', color: '#ffd24d' },
         { name: '管 f1（B）', w: d.f1B * 0.12, val: '767 Hz', color: '#b3e6b3' },
-        { name: '音源 1494 Hz', w: d.fSrcHz * 0.12, val: '1494 Hz', color: '#cfe3ff' },
+        { name: '音源 1495 Hz', w: d.fSrcHz * 0.12, val: '1495 Hz', color: '#cfe3ff' },
       ]);
-      note(256, '300 K では音速 1020 m/s、f1=600 Hz');
-      note(274, '491 K では音速 1300 m/s、f1=767 Hz');
-      note(292, '音源 1494 Hz は管の振動数と合わない');
+      note(256, '300 K では音速 1019.3 m/s、f1=600 Hz');
+      note(274, '491 K では音速 1304 m/s、f1=767 Hz');
+      note(292, '音源 1495 Hz は管の振動数と合わない');
     } else if (phase === 'doppler') {
       // ドップラー音と管の振動数の比べ（0.12 px/Hz）。
       barRows([
-        { name: 'A のドップラー音', w: d.fUpA * 0.12, val: '1546 Hz', color: '#ffb3b3' },
+        { name: 'A のドップラー音', w: d.fUpA * 0.12, val: '1547 Hz', color: '#ffb3b3' },
         { name: 'A の管 f2', w: d.f2A * 0.12, val: '1200 Hz', color: '#ffd24d' },
-        { name: 'B のドップラー音', w: d.fUpB * 0.12, val: '1534 Hz', color: '#b3e6b3' },
-        { name: 'B の管 f2', w: d.f2B * 0.12, val: '1534 Hz', color: '#cfe3ff' },
+        { name: 'B のドップラー音', w: d.fUpB * 0.12, val: '1535 Hz', color: '#b3e6b3' },
+        { name: 'B の管 f2', w: d.f2B * 0.12, val: '1535 Hz', color: '#cfe3ff' },
       ]);
-      note(256, 'A では 1546 Hz、管とは合わない');
-      note(274, 'B では 1534 Hz が f2 と一致して共鳴');
+      note(256, 'A では 1547 Hz、管とは合わない');
+      note(274, 'B では 1535 Hz が f2 と一致して共鳴');
       note(292, '音速はその状態の温度で計算する');
     } else if (phase === 'resonate') {
       // 開管の管と f2 の定常波。管は x=60〜340、y=130〜190。両端と中央が腹、1/4 と 3/4 が節。
@@ -51597,32 +51597,32 @@ function drawBase(svg, scene) {
       const tA2 = el('text', { x: 192, y: 118 }); tA2.textContent = '腹'; svg.appendChild(tA2);
       const tN2 = el('text', { x: 262, y: 118 }); tN2.textContent = '節'; svg.appendChild(tN2);
       const tA3 = el('text', { x: 328, y: 118 }); tA3.textContent = '腹'; svg.appendChild(tA3);
-      const tL = el('text', { x: 60, y: 232 }); tL.textContent = '開管 L=0.85 m、f2=1534 Hz'; svg.appendChild(tL);
-      note(256, '開管の f2=1534 Hz、両端と中央が腹');
+      const tL = el('text', { x: 60, y: 232 }); tL.textContent = '開管 L=0.8495 m、f2=1535 Hz'; svg.appendChild(tL);
+      note(256, '開管の f2=1535 Hz、両端と中央が腹');
       note(274, 'B のドップラー音と一致して共鳴');
-      note(292, 'A のドップラー音 1546 Hz は合わない');
+      note(292, 'A のドップラー音 1547 Hz は合わない');
     } else if (phase === 'trap') {
       // B のドップラー音の比べ（0.12 px/Hz）。
       barRows([
-        { name: 'B の音 正しい', w: d.fUpB * 0.12, val: '1534 Hz', color: '#b3e6b3' },
-        { name: 'B の音 300 K のまま', w: d.fUpBWrong * 0.12, val: '1546 Hz', color: '#ffb3b3' },
-        { name: 'B の音 v∝T', w: d.fUpBLin * 0.12, val: '1525 Hz', color: '#ffd24d' },
-        { name: 'B の管 f2', w: d.f2B * 0.12, val: '1534 Hz', color: '#cfe3ff' },
+        { name: 'B の音 正しい', w: d.fUpB * 0.12, val: '1535 Hz', color: '#b3e6b3' },
+        { name: 'B の音 300 K のまま', w: d.fUpBWrong * 0.12, val: '1547 Hz', color: '#ffb3b3' },
+        { name: 'B の音 v∝T', w: d.fUpBLin * 0.12, val: '1526 Hz', color: '#ffd24d' },
+        { name: 'B の管 f2', w: d.f2B * 0.12, val: '1535 Hz', color: '#cfe3ff' },
       ]);
       note(256, 'B の音速は 491 K で計算する');
-      note(274, '300 K のまま使うと 1546 Hz に見える');
+      note(274, '300 K のまま使うと 1547 Hz に見える');
       note(292, 'v ∝ T はまちがい、v ∝ √T');
     } else if (phase === 'vary') {
       // 変えたらの音の高さ（0.12 px/Hz）。
       barRows([
-        { name: 'B の音 もと', w: d.fUpB * 0.12, val: '1534 Hz', color: '#ffd24d' },
-        { name: 'k=2000 の B の音', w: d.fUpBK * 0.12, val: '1532 Hz', color: '#cfe3ff' },
-        { name: 'hB=0.40 の B の音', w: d.fUpBH * 0.12, val: '1527 Hz', color: '#b3e6b3' },
-        { name: 'f0=1400 の B の音', w: d.fUpB1400 * 0.12, val: '1438 Hz', color: '#ffb3b3' },
+        { name: 'B の音 もと', w: d.fUpB * 0.12, val: '1535 Hz', color: '#ffd24d' },
+        { name: 'k=2000 の B の音', w: d.fUpBK * 0.12, val: '1533 Hz', color: '#cfe3ff' },
+        { name: 'hB=0.40 の B の音', w: d.fUpBH * 0.12, val: '1528 Hz', color: '#b3e6b3' },
+        { name: 'f0=1400 の B の音', w: d.fUpB1400 * 0.12, val: '1437 Hz', color: '#ffb3b3' },
       ]);
-      note(256, 'k=2000 は 1532 Hz、f1=800 Hz で合わない');
-      note(274, 'L=1.70 m は B の f4=1534 Hz で共鳴');
-      note(292, 'f0=1400 Hz は 1438 Hz で合わない');
+      note(256, 'k=2000 は 1533 Hz、f1=799 Hz で合わない');
+      note(274, 'L=1.699 m は B の f4=1535 Hz で共鳴');
+      note(292, 'f0=1400 Hz は 1437 Hz で合わない');
     }
   } else if (scene.type === 'gasDF1ResPipe') {
     const d = scene.derived;
@@ -52875,9 +52875,9 @@ function drawBase(svg, scene) {
     const tH = el('text', { x: 40, y: 36, fill: '#333' });
     tH.textContent = phase === 'fall' ? '落下：3.0 m 落ちて 7.2 m/s、音は 500 Hz'
       : phase === 'spring' ? 'ばねを縮める：最大 0.48 m、ばねの力 24 N'
-      : phase === 'doppler' ? '音の高さの時間変化：500 Hz → 481 Hz'
+      : phase === 'doppler' ? '音の高さの時間変化：500 Hz → 480 Hz'
       : phase === 'resonate' ? '開管の共鳴：着地の 500 Hz が f1 と一致'
-      : phase === 'trap' ? '罠：音源の 490 Hz は共鳴しない'
+      : phase === 'trap' ? '罠：音源の 489.4 Hz は共鳴しない'
       : phase === 'vary' ? '変えたら：L・f・閉管・k で変わる'
       : '落下＋ばね＋摩擦＋ドップラー＋開管の共鳴';
     svg.appendChild(tH);
@@ -52907,7 +52907,7 @@ function drawBase(svg, scene) {
       });
       note(256, '玉が 3.0 m 落ち、着地で 7.2 m/s');
       note(274, '音は 500 Hz になり、管の f1 と一致');
-      note(292, 'はね返りの 481 Hz は共鳴しない');
+      note(292, 'はね返りの 480 Hz は共鳴しない');
     } else if (phase === 'fall') {
       // 落下の2つの瞬間：はじめ（v=0）と着地（v=7.2 m/s）。力の矢印は drawForce が描く（BO と同じ）。
       svg.appendChild(el('circle', { cx: 110, cy: 110, r: 12, fill: '#ffd24d', stroke: '#333', 'stroke-width': 2 }));
@@ -52936,13 +52936,13 @@ function drawBase(svg, scene) {
       note(274, 'ばねの力 24 N、この瞬間の速さは 0');
       note(292, '押し返すと 6.5 m/s で戻る');
     } else if (phase === 'doppler') {
-      // f'(t) のグラフ：横軸は t 0→1.6 s、縦軸は f' 475→505 Hz。490 Hz の破線。
+      // f'(t) のグラフ：横軸は t 0→1.6 s、縦軸は f' 475→505 Hz。489.4 Hz の破線。
       const x0 = 60, x1 = 340, y0 = 240;
       const yOf = (f) => y0 - (f - 475) * 4.8;
       svg.appendChild(el('line', { x1: x0, y1: y0, x2: x1, y2: y0, stroke: '#333', 'stroke-width': 1.5 }));
       svg.appendChild(el('line', { x1: x0, y1: 60, x2: x0, y2: y0, stroke: '#333', 'stroke-width': 1.5 }));
-      svg.appendChild(el('line', { x1: x0, y1: yOf(490), x2: x1, y2: yOf(490), stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
-      const t490 = el('text', { x: 296, y: yOf(490) - 12, fill: '#555' }); t490.textContent = '490 Hz'; svg.appendChild(t490);
+      svg.appendChild(el('line', { x1: x0, y1: yOf(d.f0Hz), x2: x1, y2: yOf(d.f0Hz), stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
+      const t490 = el('text', { x: 296, y: yOf(d.f0Hz) - 12, fill: '#555' }); t490.textContent = '489.4 Hz'; svg.appendChild(t490);
       let p = '';
       for (let i = 0; i <= 120; i++) {
         const t = (i / 120) * d.tTotal;
@@ -52951,14 +52951,14 @@ function drawBase(svg, scene) {
         p += (p ? ' L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1);
       }
       svg.appendChild(el('path', { d: p, fill: 'none', stroke: '#b00', 'stroke-width': 2 }));
-      const tS = el('text', { x: 66, y: 196 }); tS.textContent = 'はじめ 490 Hz'; svg.appendChild(tS);
+      const tS = el('text', { x: 66, y: 196 }); tS.textContent = 'はじめ 489.4 Hz'; svg.appendChild(tS);
       const tL = el('text', { x: 200, y: 86, fill: '#b00' }); tL.textContent = '着地 500 Hz'; svg.appendChild(tL);
-      const tR = el('text', { x: 270, y: 232, fill: '#b00' }); tR.textContent = 'はね返り 481 Hz'; svg.appendChild(tR);
+      const tR = el('text', { x: 270, y: 232, fill: '#b00' }); tR.textContent = 'はね返り 480 Hz'; svg.appendChild(tR);
       const t0 = el('text', { x: 56, y: 258, fill: '#555' }); t0.textContent = '0'; svg.appendChild(t0);
       const tT = el('text', { x: 296, y: 258, fill: '#555' }); tT.textContent = '1.6 s'; svg.appendChild(tT);
       const tF = el('text', { x: 36, y: 64 }); tF.textContent = 'f′'; svg.appendChild(tF);
       note(278, '着地の直前が最大 500 Hz、うなり 11 Hz');
-      note(294, 'はね返りの直後は 481 Hz、頂点で 490 Hz');
+      note(294, 'はね返りの直後は 480 Hz、頂点で 489.4 Hz');
     } else if (phase === 'resonate') {
       // 開管の基本振動の定常波：両端が腹、中央が節（BE の pipe と同じ形）。
       const x0 = 60, span = 280, yMid = 170, amp = 35;
@@ -52984,13 +52984,13 @@ function drawBase(svg, scene) {
       // 音の高さの比べ（棒は 470 Hz からの差、5 px/Hz）。
       barRows([
         { name: '着地 500 Hz', w: (d.fLandHz - 470) * 5, val: '500 Hz', color: '#b3e6b3' },
-        { name: '音源 490 Hz', w: (d.f0Hz - 470) * 5, val: '490 Hz', color: '#ffd24d' },
-        { name: 'はね返り 481 Hz', w: (d.fRiseMinHz - 470) * 5, val: '481 Hz', color: '#cfe3ff' },
+        { name: '音源 489.4 Hz', w: (d.f0Hz - 470) * 5, val: '489.4 Hz', color: '#ffd24d' },
+        { name: 'はね返り 480 Hz', w: (d.fRiseMinHz - 470) * 5, val: '480 Hz', color: '#cfe3ff' },
         { name: '抵抗なし 501 Hz', w: (d.fLandNoDragHz - 470) * 5, val: '501 Hz', color: '#ffb3b3' },
       ]);
-      note(256, '音源の 490 Hz は管の振動数ではない');
-      note(274, 'はね返りの 481 Hz も合わない');
-      note(292, '抵抗なしでも 501 Hz、やはり共鳴する');
+      note(256, '音源の 489.4 Hz は管の振動数ではない');
+      note(274, 'はね返りの 480 Hz も合わない');
+      note(292, '抵抗なしでは 501 Hz で共鳴しない');
     } else if (phase === 'vary') {
       // 共鳴するかどうか（0.18 px/Hz）。
       barRows([
@@ -55022,11 +55022,11 @@ function dopplerResonanceDerived(data) {
     fApproach, fRecede, lam, lamApproach, lamRecede,
     f1, f2, f3, closedF1, closedF2, closedF3,
     f1L068, f2L068, f900Approach,
-    matchApproach: Math.abs(fApproach - f1) < 1,
-    matchRecede: Math.abs(fRecede - f1) < 1 || Math.abs(fRecede - f2) < 1 || Math.abs(fRecede - f3) < 1,
-    matchL068: Math.abs(fApproach - f2L068) < 1,
-    matchF900: Math.abs(f900Approach - f2) < 1,
-    matchClosed: Math.abs(fApproach - closedF1) < 1 || Math.abs(fApproach - closedF2) < 1 || Math.abs(fApproach - closedF3) < 1,
+    matchApproach: Math.round(fApproach) === Math.round(f1),
+    matchRecede: [f1, f2, f3].some((fn) => Math.round(fRecede) === Math.round(fn)),
+    matchL068: Math.round(fApproach) === Math.round(f2L068),
+    matchF900: Math.round(f900Approach) === Math.round(f2),
+    matchClosed: [closedF1, closedF2, closedF3].some((fn) => Math.round(fApproach) === Math.round(fn)),
   };
 }
 
@@ -55332,14 +55332,14 @@ function pendulumDopplerForces(data) {
 
 // ---- 組み合わせBI：気体＋音速＋開管の共鳴 ----
 // 開管（L = 0.85 m）の中のヘリウムを 300 K から 600 K に熱する。
-// 音速 v = √(γRT/M) は √T に比例するので、600 K では √2 倍（1020 → 1440 m/s）。
+// 音速 v = √(γRT/M) は √T に比例するので、600 K では √2 倍（1019.3 → 1441 m/s）。
 // 管の振動数 fn = n·v/2L も上がる：300 K では f2 = 1200 Hz と音さが一致して共鳴するが、
-// 600 K では f1 = 850 Hz、f2 = 1700 Hz になり、1200 Hz の音さは共鳴しなくなる。
+// 600 K では f1 = 848 Hz、f2 = 1697 Hz になり、1200 Hz の音さは共鳴しなくなる。
 // 具体値（検算済み）：f1(300 K) = 600 Hz、f2 = 1200 Hz、f3 = 1800 Hz。
-// f1(600 K) = 850 Hz、f2 = 1700 Hz、f3 = 2500 Hz。
-// 罠：v ∝ T だと思うと v = 2000 m/s、f1 = 1200 Hz で「まだ共鳴する」——まちがい。
-// 変えたら：空気（340 m/s）なら f1 = 200 Hz で 1200 Hz は f6 と一致、閉管なら 300・900・1500 Hz、
-// 1200 K なら v = 2000 m/s、f1 = 1200 Hz でまた共鳴する。
+// f1(600 K) = 848 Hz、f2 = 1697 Hz、f3 = 2545 Hz。
+// 罠：v ∝ T だと思うと v = 2039 m/s、f1 = 1200 Hz で「まだ共鳴する」——まちがい。
+// 変えたら：空気（339.8 m/s）なら f1 = 200 Hz で 1200 Hz は f6 と一致、閉管なら 300・900・1500 Hz、
+// 1200 K なら v = 2039 m/s、f1 = 1200 Hz でまた共鳴する。
 function gasSoundPipeDerived(data) {
   const gamma = data.gamma || 5 / 3, R = data.rGas || 8.31, M = data.molarKg;
   const T1 = data.t1K, T2 = data.t2K, L = data.pipeLM, fFork = data.fForkHz;
@@ -55360,11 +55360,11 @@ function gasSoundPipeDerived(data) {
     gamma, R, M, T1, T2, L, fFork,
     v1, v2, f1_300, f2_300, f3_300, f1_600, f2_600, f3_600,
     vLin, f1Lin, vAir, f1Air, f6Air, fc1, fc3, fc5, vT1200, f1T1200,
-    match300: Math.abs(f2_300 - fFork) < 2,
-    match600: [f1_600, f2_600, f3_600].some((f) => Math.abs(f - fFork) < 2),
-    matchAir: Math.abs(f6Air - fFork) < 2,
-    matchClosed: [fc1, fc3, fc5].some((f) => Math.abs(f - fFork) < 2),
-    matchT1200: Math.abs(f1T1200 - fFork) < 2,
+    match300: Math.round(f2_300) === Math.round(fFork),
+    match600: [f1_600, f2_600, f3_600].some((f) => Math.round(f) === Math.round(fFork)),
+    matchAir: Math.round(f6Air) === Math.round(fFork),
+    matchClosed: [fc1, fc3, fc5].some((f) => Math.round(f) === Math.round(fFork)),
+    matchT1200: Math.round(f1T1200) === Math.round(fFork),
   };
 }
 
@@ -55742,7 +55742,7 @@ function slopePulleyResPipeDerived(data) {
   const f1 = V / (2 * L);
   const harmonics = [f1, 2 * f1, 3 * f1, 4 * f1, 5 * f1];
   // 共鳴の判定は BE と同じ 1 Hz の幅。最初の中心だけが f1 と 1 Hz 以内で一致する。
-  const matches = (f) => harmonics.some((fn) => Math.abs(f - fn) < 1);
+  const matches = (f) => harmonics.some((fn) => Math.round(f) === Math.round(fn));
   const matchHalf = base.fHalf.map(matches);
   const matchRest = matches(f0);
   // 変えたら：L=0.17 m（f2=2000 Hz で共鳴）、L=0.0425 m（共鳴しない）、
@@ -55756,11 +55756,11 @@ function slopePulleyResPipeDerived(data) {
     pipeLM: L, f1, f2: 2 * f1, f3: 3 * f1, f4: 4 * f1, f5: 5 * f1,
     matchHalf, matchRest,
     varyL17, harmL00425, f1900Half: f1900.fHalf, fc1, fc3, fc5,
-    matchL17: Math.abs(base.fHalf[0] - varyL17.f2L) < 1,
-    matchL00425: harmL00425.some((fn) => Math.abs(base.fHalf[0] - fn) < 1),
+    matchL17: Math.round(base.fHalf[0]) === Math.round(varyL17.f2L),
+    matchL00425: harmL00425.some((fn) => Math.round(base.fHalf[0]) === Math.round(fn)),
     match1900: f1900.fHalf.some(matches),
-    matchClosed: [fc1, fc3, fc5].some((fn) => Math.abs(base.fHalf[0] - fn) < 1),
-    matchMu2: Math.abs(base.varyMu2.fHalf[0] - f1) < 1,
+    matchClosed: [fc1, fc3, fc5].some((fn) => Math.round(base.fHalf[0]) === Math.round(fn)),
+    matchMu2: Math.round(base.varyMu2.fHalf[0]) === Math.round(f1),
   };
 }
 
@@ -56025,7 +56025,7 @@ function dopplerResPipeDerived(data) {
   const f10L170 = 10 * f1L170;
   const fVs85 = (f0 * V) / (V - 85);
   const fVs17 = (f0 * V) / (V - 17);
-  const matches = (fx, list) => list.some((f) => Math.abs(f - fx) < 2);
+  const matches = (fx, list) => list.some((f) => Math.round(f) === Math.round(fx));
   return {
     L, V, T1, T2, f0, vs,
     f1, f2: harmonics[1], f3: harmonics[2], f4: harmonics[3], f5: harmonics[4], f6: harmonics[5],
@@ -57278,17 +57278,17 @@ function projDragWallSpringResPipeForces(data) {
 // BN（気体＋ピストン＋ばね＋カルノー効率）のサイクルに BI（気体の音速は √T に比例）
 // の管を足したもの。橋渡し量は温度：状態 A・B・C の温度が管の中の音速を決め、
 // 音速が管の振動数を決める。
-// 具体値（検算済み）：A・C は 300 K で音速 1020 m/s、f1=600、f2=1200、f3=1800 Hz。
-//   B は 491 K で音速 1300 m/s、f1=767、f2=1500、f3=2300 Hz。
+// 具体値（検算済み）：A・C は 300 K で音速 1019.3 m/s、f1=600、f2=1200、f3=1800 Hz。
+//   B は 491 K で音速 1304 m/s、f1=767、f2=1535、f3=2302 Hz。
 //   1200 Hz の音さは A・C の f2 と一致して共鳴するが、B ではどの振動数とも合わない。
 //   B で共鳴する音さは 767 Hz（f1）。B の f1 は 767 Hz ちょうどで、770 Hz に丸めてはいけない。
 // 罠：サイクルを通して共鳴が変わらないと思うとまちがう。B の音速を 300 K のまま
-//   計算すると f2=1200 Hz のままに見える。v ∝ T だと思うと 1670 m/s、f1=980 Hz になる。
+//   計算すると f2=1200 Hz のままに見える。v ∝ T だと思うと 1668 m/s、f1=982 Hz になる。
 //   閉管は奇数倍だけなので 1200 Hz は合わない。
-// 変えたら：k=2000 なら T_B=532 K、音速 1360 m/s、f1=800 Hz。hB=0.40 m なら T_B=709 K、
-//   音速 1570 m/s、f1=920 Hz。L=1.70 m なら 300 K で f4=1200 Hz が共鳴するが、
-//   491 K では f3=1150、f4=1500 Hz で合わない。閉管では 1200 Hz は 300 K で
-//   900・1500 Hz のあいだ、491 K で 1150 Hz の近くで合わない。
+// 変えたら：k=2000 なら T_B=532 K、音速 1357 m/s、f1=799 Hz。hB=0.40 m なら T_B=709 K、
+//   音速 1567 m/s、f1=922 Hz。L=1.699 m なら 300 K で f4=1200 Hz が共鳴するが、
+//   491 K では f3=1151、f4=1535 Hz で合わない。閉管では 1200 Hz は 300 K で
+//   900・1500 Hz のあいだ、491 K で 1151 Hz の近くで合わない。
 function gasCycleResPipeDerived(data) {
   const base = gasCarnotCycleDerived(data); // P・BN のサイクル
   const gamma = data.gamma || 5 / 3, R = data.rGas || 8.31, M = data.molarKg;
@@ -57300,7 +57300,7 @@ function gasCycleResPipeDerived(data) {
   const vC = vA; // C は 300 K（A と同じ温度）
   const f1A = vA / (2 * L), f2A = 2 * f1A, f3A = 3 * f1A;
   const f1B = vB / (2 * L), f2B = 2 * f1B, f3B = 3 * f1B;
-  const matches = (fx, list) => list.some((f) => Math.abs(f - fx) < 2);
+  const matches = (fx, list) => list.some((f) => Math.round(f) === Math.round(fx));
   const matchA = matches(fFork, [f1A, f2A, f3A]);
   const matchB = matches(fFork, [f1B, f2B, f3B]);
   const matchC = matches(fFork, [f1A, f2A, f3A]);
@@ -57314,15 +57314,15 @@ function gasCycleResPipeDerived(data) {
   // 閉管：f_n = (2n−1)v/4L。
   const fc1A = vA / (4 * L), fc3A = 3 * fc1A, fc5A = 5 * fc1A;
   const fc1B = vB / (4 * L), fc3B = 3 * fc1B, fc5B = 5 * fc1B;
-  // 変えたら：k=2000、hB=0.40 m、L=1.70 m、閉管。
+  // 変えたら：k=2000、hB=0.40 m、L=1.699 m、閉管。
   const varyK = gasCarnotCycleDerived({ ...data, kNm: 2000 });
   const vBK = vA * Math.sqrt(varyK.tBK / tA);
   const f1BK = vBK / (2 * L);
   const varyH = gasCarnotCycleDerived({ ...data, hBM: 0.40 });
   const vBH = vA * Math.sqrt(varyH.tBK / tA);
   const f1BH = vBH / (2 * L);
-  const f1L170A = vA / (2 * 1.70), f4L170A = 4 * f1L170A;
-  const f1L170B = vB / (2 * 1.70), f3L170B = 3 * f1L170B, f4L170B = 4 * f1L170B;
+  const f1L170A = vA / (2 * 1.699), f4L170A = 4 * f1L170A;
+  const f1L170B = vB / (2 * 1.699), f3L170B = 3 * f1L170B, f4L170B = 4 * f1L170B;
   return {
     ...base, gamma, R, M, L, fFork, tB,
     vA, vB, vC, f1A, f2A, f3A, f1B, f2B, f3B,
@@ -57331,7 +57331,7 @@ function gasCycleResPipeDerived(data) {
     varyK, vBK, f1BK, varyH, vBH, f1BH,
     f1L170A, f4L170A, f1L170B, f3L170B, f4L170B,
     matchBK: matches(fFork, [f1BK, 2 * f1BK, 3 * f1BK]),
-    matchL170A: Math.abs(f4L170A - fFork) < 2,
+    matchL170A: Math.round(f4L170A) === Math.round(fFork),
     matchL170B: matches(fFork, [f1L170B, f3L170B, f4L170B]),
     matchClosedA: matches(fFork, [fc1A, fc3A, fc5A]),
     matchClosedB: matches(fFork, [fc1B, fc3B, fc5B]),
@@ -57342,22 +57342,22 @@ function gasCycleResPipeForces(data) { return []; }
 // BR（気体サイクル＋音速＋共鳴）に、ピストンにのせた音源（f0=1160 Hz）を足したもの。
 // ピストンは A→B のあいだ 34 m/s で上がる。橋渡し量は「温度」：温度が音速を決め、
 // 音速が管の振動数とドップラー音の両方を決める。
-// 具体値（検算済み）：A→B のはじめ（300 K）では音速 1020 m/s、ドップラー音は 1200 Hz で管の f2 と一致して共鳴。
-//   おわり＝状態B（491 K）では音速 1300 m/s、ドップラー音は 1190 Hz で、管の振動数（767/1500/2300 Hz）と合わない。
-//   音源そのものの 1160 Hz は、A でも B でも共鳴しない。C→A で下がるときの音は 1120 Hz で合わない。
+// 具体値（検算済み）：A→B のはじめ（300 K）では音速 1019.3 m/s、ドップラー音は 1200 Hz で管の f2 と一致して共鳴。
+//   おわり＝状態B（491 K）では音速 1304 m/s、ドップラー音は 1191 Hz で、管の振動数（767/1535/2302 Hz）と合わない。
+//   音源そのものの 1160 Hz は、A でも B でも共鳴しない。C→A で下がるときの音は 1123 Hz で合わない。
 // 罠：B のドップラー音を 300 K の音速で計算すると 1200 Hz になって「B でも共鳴する」と思ってしまう（BP のまちがい）。
-//   v ∝ T だと思うと音速は 1670 m/s、f1=980 Hz、ドップラー音は 1180 Hz（正しくは √T で 1300 m/s・767 Hz）。
-// 変えたら：k=2000 なら T_B=532 K・f1=800 Hz、L=1.70 m なら A の f4=1200 Hz で共鳴、
-//   f0=1200 Hz なら動くと共鳴しない、vs=17 m/s なら 1180 Hz で合わない、閉管は合わない。
+//   v ∝ T だと思うと音速は 1668 m/s、f1=982 Hz、ドップラー音は 1184 Hz（正しくは √T で 1304 m/s・767 Hz）。
+// 変えたら：k=2000 なら T_B=532 K・f1=799 Hz、L=1.699 m なら A の f4=1200 Hz で共鳴、
+//   f0=1200 Hz なら動くと共鳴しない、vs=17 m/s なら A 1180 Hz・B 1175 Hz で合わない、閉管は合わない。
 function gasCycleDopplerResPipeDerived(data) {
   const base = gasCycleResPipeDerived(data); // BR のサイクル＋音速＋共鳴
   const f0 = data.fSrcHz, vs = data.vsMs;
   const vA = base.vA, vB = base.vB;
   // ドップラー：音源が観測者に近づくとき f' = f0·V/(V−vs)。音速はその状態の温度のものを使う。
   const fUpA = (f0 * vA) / (vA - vs); // A→B のはじめ（300 K）：1200 Hz
-  const fUpB = (f0 * vB) / (vB - vs); // A→B のおわり＝状態B（491 K）：1190 Hz
-  const fDownC = (f0 * vA) / (vA + vs); // C→A で下がるとき（300 K、遠ざかる）：1120 Hz
-  const matches = (fx, list) => list.some((f) => Math.abs(f - fx) < 2);
+  const fUpB = (f0 * vB) / (vB - vs); // A→B のおわり＝状態B（491 K）：1191 Hz
+  const fDownC = (f0 * vA) / (vA + vs); // C→A で下がるとき（300 K、遠ざかる）：1123 Hz
+  const matches = (fx, list) => list.some((f) => Math.round(f) === Math.round(fx));
   const harmA = [base.f1A, base.f2A, base.f3A];
   const harmB = [base.f1B, base.f2B, base.f3B];
   const matchUpA = matches(fUpA, harmA);
@@ -57371,8 +57371,8 @@ function gasCycleDopplerResPipeDerived(data) {
   // 変えたら：k=2000、hB=0.40 m（同じサイクル計算で音速とドップラー音を求め直す）。
   const fUpBK = (f0 * base.vBK) / (base.vBK - vs);
   const fUpBH = (f0 * base.vBH) / (base.vBH - vs);
-  // 変えたら：L=1.70 m（A では f4=1200 Hz、B では f3=1150、f4=1500 Hz）。
-  const matchDopL170A = Math.abs(base.f4L170A - fUpA) < 2;
+  // 変えたら：L=1.699 m（A では f4=1200 Hz、B では f3=1151、f4=1535 Hz）。
+  const matchDopL170A = Math.round(base.f4L170A) === Math.round(fUpA);
   const matchDopL170B = matches(fUpB, [base.f1L170B, base.f3L170B, base.f4L170B]);
   // 変えたら：f0=1200 Hz の音さ、vs=17 m/s、閉管。
   const fUpA1200 = (1200 * vA) / (vA - vs);
@@ -57403,31 +57403,31 @@ function gasCycleDopplerResPipeForces(data) { return []; }
 // BV（A で共鳴）・BZ（B で共鳴）とはちがい、共鳴するのは C→A でピストンが下がるときの音。
 // ピストンは A→B のあいだ 34 m/s で上がり、C→A のあいだ 34 m/s で下がる。橋渡し量は「温度」と「速さ」：
 //   温度が音速を決め、音速とピストンの速さがドップラー音を決める。
-// 具体値（検算済み）：A→B のはじめ（300 K）では音速 1020 m/s、ドップラー音は 1280 Hz（厳密には 1282.79 Hz）で
-//   管の振動数（600・1200・1800 Hz）と合わない。B（491 K）では音速 1300 m/s、ドップラー音は 1270 Hz
-//   （厳密には 1273.20 Hz）で、管の振動数（767・1500・2300 Hz）と合わない。C→A で下がるとき（300 K）は
-//   遠ざかるので f' = 1240×1020/1054 = 1200 Hz（厳密には 1199.97 Hz）になり、管の f2（厳密には 1199.17 Hz）と
+// 具体値（検算済み）：A→B のはじめ（300 K）では音速 1019.3 m/s、ドップラー音は 1283 Hz（厳密には 1282.79 Hz）で
+//   管の振動数（600・1200・1800 Hz）と合わない。B（491 K）では音速 1304 m/s、ドップラー音は 1273 Hz
+//   （厳密には 1273.20 Hz）で、管の振動数（767・1535・2302 Hz）と合わない。C→A で下がるとき（300 K）は
+//   遠ざかるので f' = 1240×1019.3/1053.3 ≈ 1200 Hz（厳密には 1199.97 Hz）になり、管の f2（厳密には 1199.87 Hz）と
 //   整数に丸めて一致して共鳴する。音源そのものの 1240 Hz は、A でも B でも C でも共鳴しない。
-// 罠：C のドップラー音を 491 K の音速で計算すると 1210 Hz になって f2 と合わない（正しくは 300 K で 1200 Hz）。
-//   「共鳴は一番熱い B で起こるはず」もまちがい（B は 1270 Hz で合わない）。v ∝ T だと思うと音速は 1670 m/s、
-//   f1=980 Hz になる（正しくは √T で 1300 m/s・767 Hz）。ドップラー音はどちらも 1270 Hz ほどになるが、
+// 罠：C のドップラー音を 491 K の音速で計算すると 1208 Hz になって f2 と合わない（正しくは 300 K で 1200 Hz）。
+//   「共鳴は一番熱い B で起こるはず」もまちがい（B は 1273 Hz で合わない）。v ∝ T だと思うと音速は 1668 m/s、
+//   f1=982 Hz になる（正しくは √T で 1304 m/s・767 Hz）。ドップラー音は 1266 Hz と 1273 Hz でちがうが、
 //   管の振動数がちがうので、共鳴の判断に使う数がまちがっている。
-// 変えたら：k=2000 なら T_B=532 K、音速 1360 m/s、f1=800 Hz、ドップラー音 1270 Hz で共鳴しないが、
-//   C は 300 K のままなので C の共鳴は変わらない。hB=0.40 m なら T_B=709 K、音速 1570 m/s、f1=920 Hz、
-//   ドップラー音 1270 Hz で共鳴しない（C はやはり共鳴する）。L=1.70 m なら C の音 1200 Hz は f4 と一致して
-//   共鳴する（A の音 1280 Hz・B の音 1270 Hz は合わない）。f0=1200 Hz なら止まっているときは A・C で f2 と
-//   一致して共鳴するが、動くと C の音は 1160 Hz になり共鳴しない。vs=17 m/s なら C の音は 1220 Hz で合わない。
-//   閉管は A 300・900・1500 Hz、B 383・1150・1920 Hz で、ドップラー音とは合わない。
+// 変えたら：k=2000 なら T_B=532 K、音速 1357 m/s、f1=799 Hz、ドップラー音 1272 Hz で共鳴しないが、
+//   C は 300 K のままなので C の共鳴は変わらない。hB=0.40 m なら T_B=709 K、音速 1567 m/s、f1=922 Hz、
+//   ドップラー音 1272 Hz で共鳴しない（C はやはり共鳴する）。L=1.699 m なら C の音 1200 Hz は f4 と一致して
+//   共鳴する（A の音 1283 Hz・B の音 1273 Hz は合わない）。f0=1200 Hz なら止まっているときは A・C で f2 と
+//   一致して共鳴するが、動くと C の音は 1161 Hz になり共鳴しない。vs=17 m/s なら C の音は 1220 Hz で合わない。
+//   閉管は A 300・900・1500 Hz、B 384・1151・1919 Hz で、ドップラー音とは合わない。
 function gasDescentResPipeDerived(data) {
   const base = gasCycleResPipeDerived(data); // BR のサイクル＋音速＋共鳴
   const f0 = data.fSrcHz, vs = data.vsMs;
   const vA = base.vA, vB = base.vB;
   // ドップラー：音源が観測者に近づくとき f' = f0·V/(V−vs)、遠ざかるとき f' = f0·V/(V+vs)。
   // 音速はその状態の温度のものを使う。観測者はピストンの真上にいる。
-  const fUpA = (f0 * vA) / (vA - vs); // A→B のはじめ（300 K）：1280 Hz
-  const fUpB = (f0 * vB) / (vB - vs); // A→B のおわり＝状態B（491 K）：1270 Hz
+  const fUpA = (f0 * vA) / (vA - vs); // A→B のはじめ（300 K）：1283 Hz
+  const fUpB = (f0 * vB) / (vB - vs); // A→B のおわり＝状態B（491 K）：1273 Hz
   const fDownC = (f0 * vA) / (vA + vs); // C→A で下がるとき（300 K、遠ざかる）：1200 Hz
-  const matches = (fx, list) => list.some((f) => Math.abs(f - fx) < 2);
+  const matches = (fx, list) => list.some((f) => Math.round(f) === Math.round(fx));
   const harmA = [base.f1A, base.f2A, base.f3A];
   const harmB = [base.f1B, base.f2B, base.f3B];
   const matchUpA = matches(fUpA, harmA);
@@ -57444,10 +57444,10 @@ function gasDescentResPipeDerived(data) {
   const fUpBH = (f0 * base.vBH) / (base.vBH - vs);
   const matchBK = matches(fUpBK, [base.f1BK, 2 * base.f1BK, 3 * base.f1BK]);
   const matchBH = matches(fUpBH, [base.f1BH, 2 * base.f1BH, 3 * base.f1BH]);
-  // 変えたら：L=1.70 m（C では f4=1200 Hz で共鳴、A・B では合わない）。
-  const f1L170A = base.vA / (2 * 1.70), f2L170A = 2 * f1L170A;
+  // 変えたら：L=1.699 m（C では f4=1200 Hz で共鳴、A・B では合わない）。
+  const f1L170A = base.vA / (2 * 1.699), f2L170A = 2 * f1L170A;
   const f3L170A = 3 * f1L170A, f4L170A = 4 * f1L170A;
-  const f1L170B = base.vB / (2 * 1.70), f2L170B = 2 * f1L170B;
+  const f1L170B = base.vB / (2 * 1.699), f2L170B = 2 * f1L170B;
   const f3L170B = 3 * f1L170B, f4L170B = 4 * f1L170B;
   const matchL170A = matches(fUpA, [f1L170A, f2L170A, f3L170A, f4L170A]);
   const matchL170B = matches(fUpB, [f1L170B, f2L170B, f3L170B, f4L170B]);
@@ -57487,26 +57487,26 @@ function gasDescentResPipeDerived(data) {
 function gasDescentResPipeForces(data) { return []; }
 // ---- 組み合わせBZ：気体＋ピストン＋ばね＋カルノー効率＋ドップラー＋開管の共鳴 ----
 // BN（気体サイクル＋カルノー効率）に、ピストンにのせた音源（f0=747 Hz）を足したもの。
-// BV と同じサイクル・同じ管（L=0.85 m）だが、音源の振動数を変えたので共鳴する場所が変わる。
+// BV と同じサイクル・同じ管（L=0.8495 m）だが、音源の振動数を変えたので共鳴する場所が変わる。
 // ピストンは A→B のあいだ 34 m/s で上がっている瞬間を考える。橋渡し量は「温度」と「速さ」：
 //   温度が音速を決め、音速とピストンの速さがドップラー音を決める。
-// 具体値（検算済み）：A（300 K）では音速 1020 m/s、ドップラー音は 773 Hz（厳密には 772.78 Hz）で
-//   管の振動数（600・1200・1800 Hz）と合わない。B（491 K）では音速 1300 m/s、ドップラー音は
-//   767 Hz（厳密には 767.00 Hz）で、管の f1（厳密には 766.91 Hz）と整数に丸めて一致して共鳴する。
+// 具体値（検算済み）：A（300 K）では音速 1019.3 m/s、ドップラー音は 773 Hz（厳密には 772.78 Hz）で
+//   管の振動数（600・1200・1800 Hz）と合わない。B（491 K）では音速 1304 m/s、ドップラー音は
+//   767 Hz（厳密には 767.00 Hz）で、管の f1（厳密には 767.44 Hz）と整数に丸めて一致して共鳴する。
 //   音源そのものの 747 Hz は、A でも B でも共鳴しない。C→A で下がるときの音は 723 Hz で合わない。
 // 罠：B のドップラー音を 300 K の音速で計算すると 773 Hz になって「B では共鳴しない」と思ってしまう
-//   （正しくは 491 K の音速で 767 Hz）。v ∝ T だと思うと音速は 1670 m/s、f1=980 Hz、ドップラー音は
-//   763 Hz になる（正しくは √T で 1300 m/s・767 Hz）。
-// 変えたら：k=2000 なら T_B=532 K、音速 1360 m/s、f1=800 Hz、ドップラー音 766 Hz で共鳴しない。
-//   hB=0.40 m なら T_B=709 K、音速 1570 m/s、f1=920 Hz、ドップラー音 764 Hz で共鳴しない。
-//   L=1.70 m なら B の音 767 Hz は f2 と一致して共鳴する（A の音 773 Hz は合わない）。
-//   f0=1200 Hz なら A 1240 Hz・B 1230 Hz で共鳴しない。vs=17 m/s なら A 760 Hz・B 757 Hz で合わない。
-//   閉管は A 300・900・1500 Hz、B 383・1150・1920 Hz で、ドップラー音とは合わない。
+//   （正しくは 491 K の音速で 767 Hz）。v ∝ T だと思うと音速は 1668 m/s、f1=982 Hz、ドップラー音は
+//   763 Hz になる（正しくは √T で 1304 m/s・767 Hz）。
+// 変えたら：k=2000 なら T_B=532 K、音速 1357 m/s、f1=799 Hz、ドップラー音 766 Hz で共鳴しない。
+//   hB=0.40 m なら T_B=709 K、音速 1567 m/s、f1=922 Hz、ドップラー音 764 Hz で共鳴しない。
+//   L=1.699 m なら B の音 767 Hz は f2 と一致して共鳴する（A の音 773 Hz は合わない）。
+//   f0=1200 Hz なら A 1241 Hz・B 1232 Hz で共鳴しない。vs=17 m/s なら A 760 Hz・B 757 Hz で合わない。
+//   閉管は A 300・900・1500 Hz、B 384・1151・1919 Hz で、ドップラー音とは合わない。
 function gasCarnotDopplerResPipeDerived(data) {
   const base = gasCycleDopplerResPipeDerived(data); // BV：サイクル＋カルノー＋音速＋ドップラー
   const L = data.pipeLM;
   // 共鳴の判定は整数に丸めて（Math.round での一致）。BW と同じ。
-  // B のドップラー音 767.00 Hz と管の f1 766.91 Hz は、どちらも 767 Hz になる。
+  // B のドップラー音 767.00 Hz と管の f1 767.44 Hz は、どちらも 767 Hz になる。
   const match3 = (f, list) => list.some((fn) => Math.round(f) === Math.round(fn));
   const harmA = [base.f1A, base.f2A, base.f3A];
   const harmB = [base.f1B, base.f2B, base.f3B];
@@ -57516,10 +57516,10 @@ function gasCarnotDopplerResPipeDerived(data) {
   const matchRest3 = match3(base.fSrcHz, harmA) || match3(base.fSrcHz, harmB);
   const matchUpBWrong3 = match3(base.fUpBWrong, harmB);
   const matchUpBLin3 = match3(base.fUpBLin, harmB);
-  // 変えたら：L=1.70 m（B では f2=767 Hz で共鳴、A では合わない）。
-  const f1L170A = base.vA / (2 * 1.70), f2L170A = 2 * f1L170A;
+  // 変えたら：L=1.699 m（B では f2=767 Hz で共鳴、A では合わない）。
+  const f1L170A = base.vA / (2 * 1.699), f2L170A = 2 * f1L170A;
   const f3L170A = 3 * f1L170A, f4L170A = 4 * f1L170A;
-  const f1L170B = base.vB / (2 * 1.70), f2L170B = 2 * f1L170B;
+  const f1L170B = base.vB / (2 * 1.699), f2L170B = 2 * f1L170B;
   const f3L170B = 3 * f1L170B, f4L170B = 4 * f1L170B;
   const matchL170A3 = match3(base.fUpA, [f1L170A, f2L170A, f3L170A, f4L170A]);
   const matchL170B3 = match3(base.fUpB, [f1L170B, f2L170B, f3L170B, f4L170B]);
@@ -57543,28 +57543,28 @@ function gasCarnotDopplerResPipeDerived(data) {
 }
 function gasCarnotDopplerResPipeForces(data) { return []; }
 // ---- 組み合わせCL：気体＋ピストン＋ばね＋カルノー効率＋ドップラー＋開管の共鳴（B で f2 と共鳴） ----
-// BZ（気体サイクル＋カルノー＋ドップラー＋開管）に、音源の振動数を 1494 Hz に変えたもの。
+// BZ（気体サイクル＋カルノー＋ドップラー＋開管）に、音源の振動数を 1495 Hz に変えたもの。
 // BV（A で共鳴）・BZ（B の f1 で共鳴）・CF（C で共鳴）とはちがい、共鳴するのは B の f2。
 // ピストンは A→B のあいだ 34 m/s で上がる。橋渡し量は「温度」と「速さ」：
 //   温度が音速を決め、音速とピストンの速さがドップラー音を決める。
-// 具体値（検算済み）：A→B のはじめ（300 K）では音速 1020 m/s、ドップラー音は 1546 Hz（厳密には 1545.57 Hz）で
-//   管の振動数（600・1200・1800 Hz）と合わない。B（491 K）では音速 1300 m/s、ドップラー音は 1534 Hz
-//   （厳密には 1534.00 Hz）で、管の f2（厳密には 1533.98 Hz）と整数に丸めて一致して共鳴する。
-//   音源そのものの 1494 Hz は、A でも B でも C でも共鳴しない。C→A で下がるときの音は 1446 Hz
-//   （厳密には 1445.78 Hz）で合わない。
-// 罠：B の音を 300 K の音速で計算すると 1546 Hz になって、管の f2（300 K では 1200 Hz）と合わず
-//   「B では共鳴しない」と思ってしまう（正しくは 491 K で 1534 Hz になり共鳴する）。
-//   v ∝ T だと思うと音速は 1670 m/s、f1=981 Hz、ドップラー音は 1525 Hz（厳密には 1525.10 Hz）になる
-//   （正しくは √T で 1300 m/s・767 Hz・1534 Hz）。
-// 変えたら：k=2000 なら T_B=532 K、音速 1360 m/s、f1=798 Hz、ドップラー音 1532 Hz で共鳴しない。
-//   hB=0.40 m なら T_B=709 K、音速 1570 m/s、f1=922 Hz、ドップラー音 1527 Hz で共鳴しない。
-//   L=1.70 m なら B の f4=1534 Hz でやはり共鳴する（A では合わない）。f0=1400 Hz なら A 1448 Hz・
-//   B 1438 Hz で共鳴しない。vs=17 m/s なら A 1519 Hz・B 1514 Hz で合わない。
-//   閉管は A 300・899・1499 Hz、B 383・1150・1917 Hz で、ドップラー音とは合わない。
+// 具体値（検算済み）：A→B のはじめ（300 K）では音速 1019.3 m/s、ドップラー音は 1547 Hz（厳密には 1546.59 Hz）で
+//   管の振動数（600・1200・1800 Hz）と合わない。B（491 K）では音速 1304 m/s、ドップラー音は 1535 Hz
+//   （厳密には 1535.03 Hz）で、管の f2（厳密には 1534.88 Hz）と整数に丸めて一致して共鳴する。
+//   音源そのものの 1495 Hz は、A でも B でも C でも共鳴しない。C→A で下がるときの音は 1447 Hz
+//   （厳密には 1446.74 Hz）で合わない。
+// 罠：B の音を 300 K の音速で計算すると 1547 Hz になって、管の f2（300 K では 1200 Hz）と合わず
+//   「B では共鳴しない」と思ってしまう（正しくは 491 K で 1535 Hz になり共鳴する）。
+//   v ∝ T だと思うと音速は 1668 m/s、f1=982 Hz、ドップラー音は 1526 Hz（厳密には 1526.11 Hz）になる
+//   （正しくは √T で 1304 m/s・767 Hz・1535 Hz）。
+// 変えたら：k=2000 なら T_B=532 K、音速 1357 m/s、f1=799 Hz、ドップラー音 1533 Hz で共鳴しない。
+//   hB=0.40 m なら T_B=709 K、音速 1567 m/s、f1=922 Hz、ドップラー音 1528 Hz で共鳴しない。
+//   L=1.699 m なら B の f4=1535 Hz でやはり共鳴する（A では合わない）。f0=1400 Hz なら A 1448 Hz・
+//   B 1437 Hz で共鳴しない。vs=17 m/s なら A 1520 Hz・B 1515 Hz で合わない。
+//   閉管は A 300・900・1500 Hz、B 384・1151・1919 Hz で、ドップラー音とは合わない。
 function gasBF2ResPipeDerived(data) {
   const base = gasCycleDopplerResPipeDerived(data); // BV：サイクル＋音速＋ドップラー
   // 共鳴の判定は整数に丸めて（Math.round での一致）。BZ と同じ。
-  // B のドップラー音 1534.00 Hz と管の f2 1533.98 Hz は、どちらも 1534 Hz になる。
+  // B のドップラー音 1535.03 Hz と管の f2 1534.88 Hz は、どちらも 1535 Hz になる。
   const match3 = (f, list) => list.some((fn) => Math.round(f) === Math.round(fn));
   const harmA = [base.f1A, base.f2A, base.f3A];
   const harmB = [base.f1B, base.f2B, base.f3B];
@@ -57574,10 +57574,10 @@ function gasBF2ResPipeDerived(data) {
   const matchRest3 = match3(base.fSrcHz, harmA) || match3(base.fSrcHz, harmB);
   const matchUpBWrong3 = match3(base.fUpBWrong, harmB);
   const matchUpBLin3 = match3(base.fUpBLin, harmB);
-  // 変えたら：L=1.70 m（B では f4=1534 Hz で共鳴、A では合わない）。
-  const f1L170A = base.vA / (2 * 1.70), f2L170A = 2 * f1L170A;
+  // 変えたら：L=1.699 m（B では f4=1535 Hz で共鳴、A では合わない）。
+  const f1L170A = base.vA / (2 * 1.699), f2L170A = 2 * f1L170A;
   const f3L170A = 3 * f1L170A, f4L170A = 4 * f1L170A;
-  const f1L170B = base.vB / (2 * 1.70), f2L170B = 2 * f1L170B;
+  const f1L170B = base.vB / (2 * 1.699), f2L170B = 2 * f1L170B;
   const f3L170B = 3 * f1L170B, f4L170B = 4 * f1L170B;
   const matchL170A3 = match3(base.fUpA, [f1L170A, f2L170A, f3L170A, f4L170A]);
   const matchL170B3 = match3(base.fUpB, [f1L170B, f2L170B, f3L170B, f4L170B]);
@@ -57739,15 +57739,16 @@ function gasDF1ResPipeDerived(data) {
 }
 function gasDF1ResPipeForces(data) { return []; }
 // ---- 組み合わせBS：落下＋2乗の空気抵抗＋ばね＋摩擦＋ドップラー＋開管の共鳴 ----
-// BO の落下する玉が音源（f0=490 Hz）をのせ、着地のドップラー音（500 Hz）が
-// 開管（L=0.34 m、f1=500 Hz）の f1 と一致して共鳴する。はね返りの音（481 Hz）は合わない。
+// BO の落下する玉が音源（f0=489.4 Hz）をのせ、着地のドップラー音（499.99 Hz）が
+// 開管（L=0.34 m、f1=500 Hz）の f1 と整数に丸めて一致して共鳴する。はね返りの音（480 Hz）は合わない。
+// 抵抗なしでは着地の音は 501 Hz で共鳴しない（空気抵抗が共鳴に必須）。
 // 橋渡し量は「速さ」：落下の速さがばねの縮みと観測される振動数の両方を決める。
 function fallDopplerResPipeDerived(data) {
   const base = fallDragDopplerDerived(data);
   const L = data.pipeLM, V = data.vSoundMs, f0 = data.f0Hz;
   const f1 = V / (2 * L);
   const harmonics = [f1, 2 * f1, 3 * f1, 4 * f1, 5 * f1];
-  const matches = (f) => harmonics.some((fn) => Math.abs(f - fn) < 2);
+  const matches = (f) => harmonics.some((fn) => Math.round(f) === Math.round(fn));
   const fLand = base.fLandHz, fRise = base.fRiseMinHz;
   // 変えたら：L=0.68 m（f2=500 Hz で共鳴）、f0=440 Hz（着地 450 Hz で共鳴しない）、閉管、k=100 N/m。
   const varyL = { f1L: V / (2 * 0.68), f2L: V / 0.68 };
@@ -57760,9 +57761,9 @@ function fallDopplerResPipeDerived(data) {
     matchLand: matches(fLand), matchRest: matches(f0), matchRise: matches(fRise),
     matchNoDrag: matches(base.fLandNoDragHz),
     varyL, fLand440, fc1, fc3, fc5, varyK,
-    matchL: Math.abs(varyL.f2L - fLand) < 2,
+    matchL: Math.round(varyL.f2L) === Math.round(fLand),
     match440: matches(fLand440),
-    matchClosed: [fc1, fc3, fc5].some((fn) => Math.abs(fLand - fn) < 2),
+    matchClosed: [fc1, fc3, fc5].some((fn) => Math.round(fLand) === Math.round(fn)),
     matchVaryK: matches(varyK.fLandHz),
   };
 }
@@ -57869,7 +57870,7 @@ function pendulumDopplerResPipeDerived(data) {
   const pipeL = data.pipeLM;
   const f1 = V / (2 * pipeL);
   const harmonics = [f1, 2 * f1, 3 * f1, 4 * f1, 5 * f1];
-  const matches = (f) => harmonics.some((fn) => Math.abs(f - fn) < 2);
+  const matches = (f) => harmonics.some((fn) => Math.round(f) === Math.round(fn));
   // 罠（摩擦なし）：最大の縮みは v/ω、戻りの速さは v。
   const ampNoFricM = vBlockAfter / spring.omega;
   // 罠（くっつく衝突）：質量 m+M、速さ 2.0 m/s でばねに入る。音は 402 Hz、共鳴しない。
@@ -57904,9 +57905,9 @@ function pendulumDopplerResPipeDerived(data) {
     matchBottom: matches(fBottom), matchRest: matches(f0), matchRise: matches(fRet),
     ampNoFricM, vStuck, fStuck, keStuck, springStuck, h2WrongM,
     vH020, fH020, springH020, f1L084, f2L084, f3L084, fBottom440, fc1, fc3, fc5, springMu2,
-    matchL084: Math.abs(f2L084 - fBottom) < 2,
+    matchL084: Math.round(f2L084) === Math.round(fBottom),
     match440: matches(fBottom440),
-    matchClosed: [fc1, fc3, fc5].some((fn) => Math.abs(fBottom - fn) < 2),
+    matchClosed: [fc1, fc3, fc5].some((fn) => Math.round(fBottom) === Math.round(fn)),
     pivot, ballStart, ballBottom, ballReturn, blockX0, blockW, blockY, wallX, pxPerM, blockXMax,
   };
 }
