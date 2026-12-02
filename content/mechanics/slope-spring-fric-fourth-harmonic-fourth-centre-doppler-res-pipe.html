@@ -91,7 +91,7 @@ button { font-size: 1rem; padding: 8px 16px; }
 <script type="application/json" id="scene-slopeSpringFricFourthHarmonicFourthCentreDopplerResPipe-resonate">
 { "type": "slopeSpringFricFourthHarmonicFourthCentreDopplerResPipe", "phase": "resonate", "thetaDeg": 30, "sinTheta": 0.5, "cosTheta": 0.8660254037844386, "mKg": 1.0, "kNperM": 100, "ampM": 0.20, "fricN": 2.0, "f0Hz": 1602.65, "vSoundMs": 340, "pipeLM": 0.425, "g": 10 }
 </script>
-<p>開管の振動数は f1 = V/(2L) = 340/(2×0.425) = 400.00 Hz、f2 = 800.00 Hz、f3 = 1200.00 Hz、f4 = 1600.00 Hz、f5 = 2000.00 Hz です。4 回目の上向きの音 1599.99 Hz は、厳密には 1599.9880 Hz で、f4 との差は −0.0120 Hz、つまり約 −0.01 Hz です。有効数字3けたでは 1600 Hz となり、f4 と一致します。ほかの中心の音は、1611.13 Hz → 1611 Hz、1607.28 Hz → 1607 Hz、1596.15 Hz → 1596 Hz で、どれも管の振動数とは一致しません。共鳴するのは、4 回目の上向きに中心を通る瞬間（1.134 s）だけです。</p>
+<p>開管の振動数は f1 = V/(2L) = 340/(2×0.425) = 400.00 Hz、f2 = 800.00 Hz、f3 = 1200.00 Hz、f4 = 1600.00 Hz、f5 = 2000.00 Hz です。4 回目の上向きの音 1599.99 Hz は、厳密には 1599.9880 Hz で、f4 との差は −0.0120 Hz、つまり約 −0.01 Hz です。整数に丸めると 1600 Hz となり、f4 と一致します。ほかの中心の音は、1611.13 Hz → 1611 Hz、1607.28 Hz → 1607 Hz、1596.15 Hz → 1596 Hz で、どれも管の振動数とは一致しません。共鳴するのは、4 回目の上向きに中心を通る瞬間（1.134 s）だけです。</p>
 <label class="step-check"><input type="checkbox" class="step-done"> ③ の計算を確認した</label>
 </div>
 
@@ -116,7 +116,7 @@ button { font-size: 1rem; padding: 8px 16px; }
 <script type="application/json" id="scene-slopeSpringFricFourthHarmonicFourthCentreDopplerResPipe-vary">
 { "type": "slopeSpringFricFourthHarmonicFourthCentreDopplerResPipe", "phase": "vary", "thetaDeg": 30, "sinTheta": 0.5, "cosTheta": 0.8660254037844386, "mKg": 1.0, "kNperM": 100, "ampM": 0.20, "fricN": 2.0, "f0Hz": 1602.65, "vSoundMs": 340, "pipeLM": 0.425, "g": 10 }
 </script>
-<p>管の長さを L = 0.10625 m にすると、f1 = 340/(2×0.10625) = 1600.00 Hz ちょうどになります（f2 = 3200 Hz、f3 = 4800 Hz）。管の振動数そのものは厳密に 1600 Hz です。ただし 4 回目の上向きの音は厳密には 1599.9880 Hz なので、f1 との共鳴は有効数字3けたでの一致で、厳密な一致ではありません。</p>
+<p>管の長さを L = 0.10625 m にすると、f1 = 340/(2×0.10625) = 1600.00 Hz ちょうどになります（f2 = 3200 Hz、f3 = 4800 Hz）。管の振動数そのものは厳密に 1600 Hz です。ただし 4 回目の上向きの音は厳密には 1599.9880 Hz なので、f1 との共鳴は整数に丸めての一致で、厳密な一致ではありません。</p>
 <p>管の長さを L = 0.85 m にすると、f1 = 200 Hz、f2 = 400 Hz、f3 = 600 Hz、f4 = 800 Hz、f5 = 1000 Hz、f6 = 1200 Hz、f7 = 1400 Hz、f8 = 1600 Hz になります。4 回目の上向きの音は、f4 ではなく f8 と共鳴します。</p>
 <p>管の長さを L = 0.17 m にすると、f1 = 340/(2×0.17) = 1000 Hz、f2 = 2000 Hz、f3 = 3000 Hz です。どれとも一致しないので、共鳴しません。</p>
 <p>音源を f0 = 1760 Hz にすると、中心の音は下向き 1769.31 Hz、上向き 1752.86 Hz、下向き 1765.09 Hz、上向き 1757.08 Hz です。共鳴しません。</p>
@@ -127,7 +127,7 @@ button { font-size: 1rem; padding: 8px 16px; }
 </div>
 
 <div class="done-box" id="doneBox">
-<p>答えのまとめ：中心の音は下向き 1611・1607 Hz、上向き 1596・1600 Hz です。4 回目の上向き（1.134 s）の音 1599.99 Hz だけが管の f4 = 1600.00 Hz と有効数字3けたで一致します（厳密な差は −0.01 Hz）。「共鳴は 1 回目の下向き」はまちがい（1611 Hz）。摩擦がなければ下向きは 1612 Hz のまま変わらず、共鳴しません。</p>
+<p>答えのまとめ：中心の音は下向き 1611・1607 Hz、上向き 1596・1600 Hz です。4 回目の上向き（1.134 s）の音 1599.99 Hz だけが管の f4 = 1600.00 Hz と整数に丸めて一致します（厳密な差は −0.01 Hz）。「共鳴は 1 回目の下向き」はまちがい（1611 Hz）。摩擦がなければ下向きは 1612 Hz のまま変わらず、共鳴しません。</p>
 <button id="doneBtn">完了にする</button>
 <span id="doneMsg"></span>
 </div>
