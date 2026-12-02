@@ -1156,6 +1156,12 @@
   <p><a href="content/mechanics/slope-spring-fric-eleventh-harmonic-up-doppler-res-pipe.html">斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴のドリルを開く →</a></p>
   <p id="progress-combo-slope-spring-fric-eleventh-harmonic-up-doppler-res-pipe">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題FM：斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴（f11と3回目の下向きだけ共鳴）</h2>
+  <p>FK・FL・FG の斜面上のばね振り子＋摩擦に、音源 f0 = 4387.31 Hz と管 L = 0.425 m（f1 = 400、f2 = 800、f3 = 1200、f4 = 1600、f5 = 2000、f6 = 2400、f7 = 2800、f8 = 3200、f9 = 3600、f10 = 4000、f11 = 4400 Hz）を組み合わせた問題（つりあいは自然長から 0.050 m 下、振幅 0.20 m、振幅は半周期ごとに 0.040 m 減る、5 半周期で止まる）。中心の音は下向き 4411・4400 Hz、上向き 4370・4380 Hz で、共鳴するのは 3 回目の下向きだけ：音 4399.99 Hz が管の第11倍音 f11 = 4400 Hz と整数に丸めて一致する（厳密な差は −0.0103 Hz）。2 回目の音の厳密値は 4369.5025 Hz（→4370 Hz）で、丸めの境界 4369.5 Hz のすぐ上にある。f11 系列の第3弾で、FG の f11 版。「共鳴は1回目の下向き」はまちがい（1 回目の下向きは 4411 Hz）。摩擦がなければ下向きは 4413 Hz で共鳴しない（摩擦が必須）。下端からはなすとどこでも共鳴しない。μ = 0.40 でも振幅 A = 0.30 m でも共鳴はすっかりなくなる（μ = 0.40 の下向きの音は 4408 Hz、A = 0.30 m でいちばん近いのは 5 回目の中心の 4402.6314 Hz）。L = 0.0425 m なら f1 = 4000 Hz で共鳴しない（FG と違う）。L = 0.85 m なら f22 と共鳴する。L = 0.25 m なら共鳴しない。f0 = 4400 Hz では中心の音は 4423・4382・4413・4393 Hz で共鳴せず、折り返し点で f11 と共鳴する。橋渡し量は「速度（斜面方向）」。</p>
+  <p><a href="content/mechanics/slope-spring-fric-eleventh-harmonic-third-centre-doppler-res-pipe.html">斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴のドリルを開く →</a></p>
+  <p id="progress-combo-slope-spring-fric-eleventh-harmonic-third-centre-doppler-res-pipe">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -1722,6 +1728,8 @@
       p.comboSlopeSpringFricEleventhHarmonicDopplerResPipeDone ? '進捗：組み合わせ問題FK・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴を完了済み ✓' : '進捗：まだ組み合わせ問題FK・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴は未完了';
     document.getElementById('progress-combo-slope-spring-fric-eleventh-harmonic-up-doppler-res-pipe').textContent =
       p.comboSlopeSpringFricEleventhHarmonicUpDopplerResPipeDone ? '進捗：組み合わせ問題FL・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴を完了済み ✓' : '進捗：まだ組み合わせ問題FL・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴は未完了';
+    document.getElementById('progress-combo-slope-spring-fric-eleventh-harmonic-third-centre-doppler-res-pipe').textContent =
+      p.comboSlopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeDone ? '進捗：組み合わせ問題FM・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴を完了済み ✓' : '進捗：まだ組み合わせ問題FM・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -1949,6 +1957,7 @@
     document.getElementById('progress-combo-slope-spring-fric-tenth-harmonic-turn-doppler-res-pipe').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-slope-spring-fric-eleventh-harmonic-doppler-res-pipe').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-slope-spring-fric-eleventh-harmonic-up-doppler-res-pipe').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-slope-spring-fric-eleventh-harmonic-third-centre-doppler-res-pipe').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
