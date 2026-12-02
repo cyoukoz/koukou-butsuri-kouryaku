@@ -64,7 +64,7 @@ a{color:#36c}
 <p>玉には 493 Hz の音源がついていて、観測者はループの左の地面にいる。玉が観測者に近づくとき、聞こえる音は f′ = f0 × V/(V − v) で高くなり、遠ざかるときは f′ = f0 × V/(V + v) で低くなる。はじめは 493 Hz だ。落ちているあいだ玉は観測者に近づくので、音は高くなり、最下点に着く直前は 503 Hz（厳密には 502.92 Hz）になる。最下点で玉は右向きに曲がるので、音は 483 Hz（厳密には 483.46 Hz）にとぶ。頂点では玉は左向きに進むので近づき、音は 500 Hz（厳密には 500.36 Hz）になる。ループを出るときはまた右向きで 483 Hz、ばねに当たるときは 487 Hz（厳密には 486.76 Hz）、はね返りは 499 Hz（厳密には 498.81 Hz）になり、止まると 493 Hz に戻る。</p>
 <svg class="fig" data-scene="scene-loopTopDopplerResPipe-doppler" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音の高さの時間変化：落ちきり 503 Hz、最下点で 483 Hz にとび、頂点で 500 Hz、ばねに当たるとき 487 Hz、はね返り 499 Hz。"></svg>
 <script type="application/json" id="scene-loopTopDopplerResPipe-doppler">{"type":"loopTopDopplerResPipe","phase":"doppler","mKg":1.0,"loopRM":0.5,"hM":2.25,"g":10,"slideM":6.5,"fricN":2.0,"kSpring":100,"f0Hz":493,"vSoundMs":340,"pipeLM":0.34}</script>
-<p>そばには、長さ L = 0.34 m の開管がある。開管の振動数は f_n = n·V/(2L) で、f1 = 340/(2 × 0.34) = 500 Hz、f2 = 1000 Hz、f3 = 1500 Hz だ。頂点の音は、厳密には 500.36 Hz で、有効数字 3 けたでは 500 Hz となり、管の f1 と一致する。だから、頂点の一瞬だけ、管が共鳴する。最下点の 503 Hz と 483 Hz、ばねに当たるときの 487 Hz、はね返りの 499 Hz、音源の 493 Hz は、管の振動数と一致しないので共鳴しない。</p>
+<p>そばには、長さ L = 0.34 m の開管がある。開管の振動数は f_n = n·V/(2L) で、f1 = 340/(2 × 0.34) = 500 Hz、f2 = 1000 Hz、f3 = 1500 Hz だ。頂点の音は、厳密には 500.36 Hz で、整数に丸めると 500 Hz となり、管の f1 と一致する。だから、頂点の一瞬だけ、管が共鳴する。最下点の 503 Hz と 483 Hz、ばねに当たるときの 487 Hz、はね返りの 499 Hz、音源の 493 Hz は、管の振動数と一致しないので共鳴しない。</p>
 <svg class="fig" data-scene="scene-loopTopDopplerResPipe-resonate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管 L=0.34 m の基本振動：両端が腹、中央が節。f1=500 Hz。"></svg>
 <script type="application/json" id="scene-loopTopDopplerResPipe-resonate">{"type":"loopTopDopplerResPipe","phase":"resonate","mKg":1.0,"loopRM":0.5,"hM":2.25,"g":10,"slideM":6.5,"fricN":2.0,"kSpring":100,"f0Hz":493,"vSoundMs":340,"pipeLM":0.34}</script>
 <p>うなりも確かめられる。動かない 493 Hz の音源と比べると、落ちきりの音とのうなりは 503 − 493 = 10 Hz で最大になる（厳密には 9.92 Hz）。</p>
@@ -77,7 +77,7 @@ a{color:#36c}
 <p>2 つ目は、共鳴するのは頂点の一瞬だけだということだ。一番速い最下点の音は、落ちきりで 503 Hz、ループの中では 483 Hz で、どちらも管の f1 = 500 Hz とは一致しない。速いからといって共鳴するとは限らない。ばねに当たるときの 487 Hz も合わない。</p>
 <svg class="fig" data-scene="scene-loopTopDopplerResPipe-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="頂点の音 500 Hz だけが管の f1 と一致する。音源の 493 Hz は合わない。"></svg>
 <script type="application/json" id="scene-loopTopDopplerResPipe-trap">{"type":"loopTopDopplerResPipe","phase":"trap","mKg":1.0,"loopRM":0.5,"hM":2.25,"g":10,"slideM":6.5,"fricN":2.0,"kSpring":100,"f0Hz":493,"vSoundMs":340,"pipeLM":0.34}</script>
-<p>3 つ目は、はね返りの音 499 Hz が f1 に 1 Hz 近いのに、共鳴しないことだ。499 Hz は 500 Hz に近いが、有効数字 3 けたでは 499 Hz と 500 Hz はちがう。近いだけでは共鳴しない。</p>
+<p>3 つ目は、はね返りの音 499 Hz が f1 に 1 Hz 近いのに、共鳴しないことだ。499 Hz は 500 Hz に近いが、整数に丸めると 499 Hz と 500 Hz はちがう。近いだけでは共鳴しない。</p>
 <p>4 つ目は、「頂点では重力だけで向心力がまかなえる」と思うことだ。頂点で必要な向心力は mv²/R = 50 N で、重力は 10 N しかない。残りの 40 N はレールの垂直抗力が出している。重力だけで回れるのは、最小の高さ h = 1.25 m から落としたときだけで、そのときの頂点の速さは 2.2 m/s、音は 496 Hz（厳密には 496.26 Hz）になって、管とは一致しない。</p>
 <label class="step-check"><input type="checkbox" class="step-done"> ④ 493 Hz は共鳴しないことと、はね返り 499 Hz は 1 Hz 近いが合わないことを確かめた</label>
 </div>
