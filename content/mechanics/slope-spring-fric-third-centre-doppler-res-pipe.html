@@ -20,14 +20,14 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 <body>
 <h1>組み合わせDE：斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴（3回目の中心だけ共鳴）</h1>
 <p>傾き θ = 30°（sin θ = 0.50、cos θ = 0.87）の斜面の上に、ばね定数 k = 100 N/m のばねが斜面に沿って固定されています。ばねの下端に質量 m = 1.0 kg の玉をつけました。斜面と玉のあいだには、大きさが変わらない摩擦力 f = 2.0 N がはたらきます。重力加速度は g = 10 m/s² とします。ばねの自然長から 0.15 m 上の点で玉を静かにはなすと、玉は斜面を上下に振動します。玉には振動数 f0 = 398.85 Hz の音源がついていて、観測者は斜面の下にいます。音速は V = 340 m/s です。長さ L = 0.425 m の開管がそばに置いてあります。</p>
-<p>この問題では、（1）斜面上のばね振り子＋摩擦のつりあいと振動を求め、（2）つりあいの位置を通るときの速さを調べ、（3）ドップラー効果で聞こえる音の高さと開管の共鳴を調べ、（4）まちがいやすい点と、条件を変えたらどうなるかを考えます。音源の振動数 398.85 Hz は、3 回目の中心の速さ 0.98 m/s で音が管の f1 と有効数字3けたで 400 Hz に一致するようにえらんだ数です。</p>
+<p>この問題では、（1）斜面上のばね振り子＋摩擦のつりあいと振動を求め、（2）つりあいの位置を通るときの速さを調べ、（3）ドップラー効果で聞こえる音の高さと開管の共鳴を調べ、（4）まちがいやすい点と、条件を変えたらどうなるかを考えます。音源の振動数 398.85 Hz は、3 回目の中心の速さ 0.98 m/s で音が管の f1 と整数に丸めて 400 Hz に一致するようにえらんだ数です。</p>
 <p>土台になっている問題：<a href="slope-spring-fric-down-doppler-res-pipe.html">組み合わせDC・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴</a>、<a href="slope-spring-fric-recede-doppler-res-pipe.html">組み合わせDD・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴</a>、<a href="vert-spring-fric-doppler-res-pipe.html">組み合わせCY・鉛直ばね振り子＋摩擦＋ドップラー＋開管の共鳴</a>、<a href="slope-spring-fric.html">組み合わせAA・斜面上のばね振り子＋摩擦</a>、<a href="spring.html">第5問・ばねのつり合い</a>、<a href="shm.html">第11問・単振動・振り子</a>、<a href="doppler-resonance.html">BE・ドップラー＋開管の共鳴</a>、<a href="doppler.html">第18問・ドップラー効果</a>、<a href="standing-wave.html">第14問・定常波</a></p>
 
 <h2>解き方の地図</h2>
 <ul>
 <li>① 斜面上のばね振り子＋摩擦：つりあい 0.050 m 下、振幅 0.20 m、振幅は半周期ごとに 0.040 m 減る</li>
 <li>② 中心の速さ：1.8、1.4、0.98、0.57 m/s（エネルギーで求める）</li>
-<li>③ ドップラーと共鳴：3 回目の下向きの音 400 Hz が管の f1 と有効数字3けたで一致して共鳴する</li>
+<li>③ ドップラーと共鳴：3 回目の下向きの音 400 Hz が管の f1 と整数に丸めて一致して共鳴する</li>
 <li>④ 罠：「共鳴は1回目にある」はまちがい——1 回目の下向きは 401 Hz。摩擦がないと共鳴はすっかりない</li>
 <li>⑤ 変えたら：L・f0・閉管・μ・振幅で共鳴は変わるか</li>
 </ul>
@@ -71,13 +71,13 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 <p>中心を通るときの音は、1 回目の下向きが 400.96 Hz、1 回目の上向きが 397.23 Hz、2 回目の下向きが 400.00 Hz、2 回目の上向きが 398.19 Hz で、折り返し点と止まったときは 398.85 Hz です。</p>
 <p>1 回目の下向きは、速さ 1.8 m/s（厳密には 1.79 m/s）で近づくので、音は f′ = 398.85 × 340/(340 − 1.79) = 400.96 Hz です。1 回目の上向きは、速さ 1.4 m/s（厳密には 1.39 m/s）で遠ざかるので、音は f′ = 398.85 × 340/(340 + 1.39) = 397.23 Hz です。2 回目の下向きは、速さ 0.98 m/s で近づくので、音は f′ = 398.85 × 340/(340 − 0.98) = 400.00 Hz です。2 回目の上向きは、速さ 0.57 m/s で遠ざかるので、音は f′ = 398.85 × 340/(340 + 0.57) = 398.19 Hz です。</p>
 <p>一方、開管の振動数は f1 = 340/(2 × 0.425) = 400 Hz、f2 = 800 Hz、f3 = 1200 Hz です。</p>
-<p>3 回目の中心（2 回目の下向き）の音 400.00 Hz は、管の f1 = 400.00 Hz と有効数字3けたで 400 Hz に一致します。厳密な値は 0.003 Hz だけちがうので「ちょうど一致」とは言えませんが、3けたの有効数字では同じ 400 Hz です。だから玉がつりあいの位置を3 回目に下向きに通る瞬間だけ、管が共鳴して大きく鳴ります。1 回目の下向きの音 400.96 Hz は 401 Hz で、f1 とは 1 Hz しかちがわないのに共鳴しません。1 Hz ちがうだけでも、一致しなければ共鳴しません。音源の振動数 398.85 Hz は、3 回目の中心の速さ 0.98 m/s で音が f1 と有効数字3けたで 400 Hz に一致するようにえらんだ数です。1 回目の中心の速さ 1.79 m/s では 400.96 Hz になってしまうので、1 回目では共鳴しません。</p>
+<p>3 回目の中心（2 回目の下向き）の音 400.00 Hz は、管の f1 = 400.00 Hz と整数に丸めて 400 Hz に一致します。厳密な値は 0.003 Hz だけちがうので「ちょうど一致」とは言えませんが、整数に丸めると同じ 400 Hz です。だから玉がつりあいの位置を3 回目に下向きに通る瞬間だけ、管が共鳴して大きく鳴ります。1 回目の下向きの音 400.96 Hz は 401 Hz で、f1 とは 1 Hz しかちがわないのに共鳴しません。1 Hz ちがうだけでも、一致しなければ共鳴しません。音源の振動数 398.85 Hz は、3 回目の中心の速さ 0.98 m/s で音が f1 と整数に丸めて 400 Hz に一致するようにえらんだ数です。1 回目の中心の速さ 1.79 m/s では 400.96 Hz になってしまうので、1 回目では共鳴しません。</p>
 <p>動かない 398.85 Hz の音源と比べると、うなりは 1 回目の下向きの音で 400.96 − 398.85 = 2.1 Hz、1 回目の上向きの音で 398.85 − 397.23 = 1.6 Hz で、最大は 2.1 Hz です。</p>
 <svg class="fig" data-scene="scene-slopeSpringFricThirdCentreDopplerResPipe-doppler" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音の高さ f'(t)：止まるまでのあいだに 401 Hz から 397 Hz まで変わり、3回目の下向きだけ管の f1=400 Hz に一致する。"></svg>
 <script type="application/json" id="scene-slopeSpringFricThirdCentreDopplerResPipe-doppler">{"type":"slopeSpringFricThirdCentreDopplerResPipe","phase":"doppler","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.87,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":398.85,"vSoundMs":340,"pipeLM":0.425}</script>
-<svg class="fig" data-scene="scene-slopeSpringFricThirdCentreDopplerResPipe-resonate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管 L=0.425 m の f1=400 Hz の定在波。3 回目の下向きの音 400 Hz が f1 と有効数字3けたで一致して共鳴する。"></svg>
+<svg class="fig" data-scene="scene-slopeSpringFricThirdCentreDopplerResPipe-resonate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管 L=0.425 m の f1=400 Hz の定在波。3 回目の下向きの音 400 Hz が f1 と整数に丸めて一致して共鳴する。"></svg>
 <script type="application/json" id="scene-slopeSpringFricThirdCentreDopplerResPipe-resonate">{"type":"slopeSpringFricThirdCentreDopplerResPipe","phase":"resonate","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.87,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":398.85,"vSoundMs":340,"pipeLM":0.425}</script>
-<label class="step-check"><input type="checkbox" class="step-done"> ③ 3 回目の下向きの音 400 Hz だけが管の f1 と有効数字3けたで一致して共鳴することを確かめた</label>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 3 回目の下向きの音 400 Hz だけが管の f1 と整数に丸めて一致して共鳴することを確かめた</label>
  <p class="next"><a href="#step4">次へ ↓</a></p>
 </div>
 
@@ -108,7 +108,7 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 
 <div class="done-box" id="doneBox">
 <button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
-<p>斜面上のばね振り子＋摩擦（つりあい 0.050 m 下、振幅 0.20 m、振幅は半周期ごとに 0.040 m 減る、5 半周期で止まる）に、ドップラー効果と開管の共鳴を組み合わせました。中心の速さは 1.8 → 1.4 → 0.98 → 0.57 m/s と小さくなります。3 回目の中心（2 回目の下向き）の音は 400.00 Hz で、管の f1 = 400.00 Hz と有効数字3けたで 400 Hz に一致して、3 回目だけ共鳴します。1 回目の下向きの音は 400.96 Hz → 401 Hz で共鳴しません。音源の 398.85 Hz、上向きの音も共鳴しません。橋渡しになった量は「速度（斜面方向）」でした。</p>
+<p>斜面上のばね振り子＋摩擦（つりあい 0.050 m 下、振幅 0.20 m、振幅は半周期ごとに 0.040 m 減る、5 半周期で止まる）に、ドップラー効果と開管の共鳴を組み合わせました。中心の速さは 1.8 → 1.4 → 0.98 → 0.57 m/s と小さくなります。3 回目の中心（2 回目の下向き）の音は 400.00 Hz で、管の f1 = 400.00 Hz と整数に丸めて 400 Hz に一致して、3 回目だけ共鳴します。1 回目の下向きの音は 400.96 Hz → 401 Hz で共鳴しません。音源の 398.85 Hz、上向きの音も共鳴しません。橋渡しになった量は「速度（斜面方向）」でした。</p>
 </div>
 
 <p class="top-link"><a href="#">↑ TOP</a></p>
