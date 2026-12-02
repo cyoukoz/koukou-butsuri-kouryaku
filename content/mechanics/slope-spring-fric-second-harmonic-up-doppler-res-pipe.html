@@ -27,7 +27,7 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 <ul>
 <li>① 斜面上のばね振り子＋摩擦：つりあい 0.050 m 下、振幅 0.20 m、振幅は半周期ごとに 0.040 m 減る</li>
 <li>② 中心の速さ：1.8、1.4、0.98、0.57 m/s（エネルギーで求める）</li>
-<li>③ ドップラーと共鳴：1 回目の上向きの音 800 Hz が管の f2 と有効数字3けたで一致して共鳴する</li>
+<li>③ ドップラーと共鳴：1 回目の上向きの音 800 Hz が管の f2 と整数に丸めて一致して共鳴する</li>
 <li>④ 罠：「共鳴は1回目の下向きにある」はまちがい——1 回目の下向きは 808 Hz</li>
 <li>⑤ 変えたら：L・f0・閉管・μ・振幅で共鳴は変わるか</li>
 </ul>
@@ -71,13 +71,13 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 <p>中心を通るときの音は、1 回目の下向きが 807.52 Hz、1 回目の上向きが 800.01 Hz、2 回目の下向きが 805.59 Hz、2 回目の上向きが 801.94 Hz で、折り返し点と止まったときは 803.27 Hz です。</p>
 <p>1 回目の下向きは、速さ 1.8 m/s（厳密には 1.79 m/s）で近づくので、音は f′ = 803.27 × 340/(340 − 1.79) = 807.52 Hz です。1 回目の上向きは、速さ 1.4 m/s（厳密には 1.39 m/s）で遠ざかるので、音は f′ = 803.27 × 340/(340 + 1.39) = 800.01 Hz です。2 回目の下向きは、速さ 0.98 m/s で近づくので、音は f′ = 803.27 × 340/(340 − 0.98) = 805.59 Hz です。2 回目の上向きは、速さ 0.57 m/s で遠ざかるので、音は f′ = 803.27 × 340/(340 + 0.57) = 801.94 Hz です。</p>
 <p>一方、開管の振動数は f1 = 340/(2 × 0.425) = 400 Hz、f2 = 800 Hz、f3 = 1200 Hz です。</p>
-<p>1 回目の上向きの音 800.01 Hz は、管の f2 = 800.00 Hz と有効数字3けたで 800 Hz に一致します。厳密な値は 800.0096 Hz で、f2 との差は 0.0096 Hz だけなので「ちょうど一致」とは言えませんが、3けたの有効数字では同じ 800 Hz です。だから玉がつりあいの位置を1 回目に上向きに通る瞬間だけ、管が共鳴して大きく鳴ります。1 回目の下向きの音 807.52 Hz は 808 Hz で、f2 とは 8 Hz はなれているので共鳴しません。2 回目の下向きの音 805.59 Hz は 806 Hz、2 回目の上向きの音 801.94 Hz は 802 Hz で、どちらも共鳴しません。音源そのものの 803.27 Hz も、f2 とは 3.3 Hz はなれていて、f1 = 400 Hz とは 400 Hz 近くはなれているので、共鳴しません。</p>
+<p>1 回目の上向きの音 800.01 Hz は、管の f2 = 800.00 Hz と整数に丸めて 800 Hz に一致します。厳密な値は 800.0096 Hz で、f2 との差は 0.0096 Hz だけなので「ちょうど一致」とは言えませんが、整数に丸めると同じ 800 Hz です。だから玉がつりあいの位置を1 回目に上向きに通る瞬間だけ、管が共鳴して大きく鳴ります。1 回目の下向きの音 807.52 Hz は 808 Hz で、f2 とは 8 Hz はなれているので共鳴しません。2 回目の下向きの音 805.59 Hz は 806 Hz、2 回目の上向きの音 801.94 Hz は 802 Hz で、どちらも共鳴しません。音源そのものの 803.27 Hz も、f2 とは 3.3 Hz はなれていて、f1 = 400 Hz とは 400 Hz 近くはなれているので、共鳴しません。</p>
 <p>動かない 803.27 Hz の音源と比べると、うなりは 1 回目の下向きの音で 807.52 − 803.27 = 4.25 Hz、1 回目の上向きの音で 803.27 − 800.01 = 3.26 Hz です。厳密な最大は 4.2486 Hz なので、有効数字2けたでは最大は 4.2 Hz になります。</p>
 <svg class="fig" data-scene="scene-slopeSpringFricSecondHarmonicUpDopplerResPipe-doppler" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音の高さ f'(t)：止まるまでのあいだに 808 Hz から 800 Hz まで変わり、1回目の上向きだけ管の f2=800 Hz に一致する。"></svg>
 <script type="application/json" id="scene-slopeSpringFricSecondHarmonicUpDopplerResPipe-doppler">{"type":"slopeSpringFricSecondHarmonicUpDopplerResPipe","phase":"doppler","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.87,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":803.27,"vSoundMs":340,"pipeLM":0.425}</script>
-<svg class="fig" data-scene="scene-slopeSpringFricSecondHarmonicUpDopplerResPipe-resonate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管 L=0.425 m の f2=800 Hz の定常波。1 回目の上向きの音 800 Hz が f2 と有効数字3けたで一致して共鳴する。"></svg>
+<svg class="fig" data-scene="scene-slopeSpringFricSecondHarmonicUpDopplerResPipe-resonate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管 L=0.425 m の f2=800 Hz の定常波。1 回目の上向きの音 800 Hz が f2 と整数に丸めて一致して共鳴する。"></svg>
 <script type="application/json" id="scene-slopeSpringFricSecondHarmonicUpDopplerResPipe-resonate">{"type":"slopeSpringFricSecondHarmonicUpDopplerResPipe","phase":"resonate","thetaDeg":30,"sinTheta":0.5,"cosTheta":0.87,"mKg":1,"kNperM":100,"ampM":0.20,"fricN":2.0,"g":10,"f0Hz":803.27,"vSoundMs":340,"pipeLM":0.425}</script>
-<label class="step-check"><input type="checkbox" class="step-done"> ③ 1 回目の上向きの音 800 Hz だけが管の f2 と有効数字3けたで一致して共鳴することを確かめた</label>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 1 回目の上向きの音 800 Hz だけが管の f2 と整数に丸めて一致して共鳴することを確かめた</label>
  <p class="next"><a href="#step4">次へ ↓</a></p>
 </div>
 
@@ -108,7 +108,7 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 
 <div class="done-box" id="doneBox">
 <button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
-<p>斜面上のばね振り子＋摩擦（つりあい 0.050 m 下、振幅 0.20 m、振幅は半周期ごとに 0.040 m 減る、5 半周期で止まる）に、ドップラー効果と開管の共鳴を組み合わせました。中心の速さは 1.8 → 1.4 → 0.98 → 0.57 m/s と小さくなります。1 回目の上向きの音は 800.01 Hz で、管の f2 = 800.00 Hz と有効数字3けたで 800 Hz に一致して、1 回目の上向きだけ共鳴します。1 回目の下向きの音は 807.52 Hz → 808 Hz で共鳴しません。音源の 803.27 Hz、2 回目の上向きの音も共鳴しません。摩擦がないと 1 回目の上向きの音は 799 Hz になって共鳴しないので、摩擦は共鳴に必須でした。橋渡しになった量は「速度（斜面方向）」でした。</p>
+<p>斜面上のばね振り子＋摩擦（つりあい 0.050 m 下、振幅 0.20 m、振幅は半周期ごとに 0.040 m 減る、5 半周期で止まる）に、ドップラー効果と開管の共鳴を組み合わせました。中心の速さは 1.8 → 1.4 → 0.98 → 0.57 m/s と小さくなります。1 回目の上向きの音は 800.01 Hz で、管の f2 = 800.00 Hz と整数に丸めて 800 Hz に一致して、1 回目の上向きだけ共鳴します。1 回目の下向きの音は 807.52 Hz → 808 Hz で共鳴しません。音源の 803.27 Hz、2 回目の上向きの音も共鳴しません。摩擦がないと 1 回目の上向きの音は 799 Hz になって共鳴しないので、摩擦は共鳴に必須でした。橋渡しになった量は「速度（斜面方向）」でした。</p>
 </div>
 
 <p class="top-link"><a href="#">↑ TOP</a></p>

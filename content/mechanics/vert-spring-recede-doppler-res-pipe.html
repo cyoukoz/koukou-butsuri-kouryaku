@@ -27,7 +27,7 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 <ul>
 <li>① 鉛直ばね振り子：つりあい 0.10 m 下、振幅 0.20 m、周期 0.63 s、速さの最大 2.0 m/s</li>
 <li>② 鉛直方向の速さ：上向きに通るとき −2.0 m/s、下向きは +2.0 m/s、折り返し点では 0</li>
-<li>③ ドップラーと共鳴：上向きに通る音 400 Hz が管の f1 と有効数字3けたで一致して共鳴する</li>
+<li>③ ドップラーと共鳴：上向きに通る音 400 Hz が管の f1 と整数に丸めて一致して共鳴する</li>
 <li>④ 罠：音源の 402.5 Hz・下向きの 405 Hz・折り返し点の 402.5 Hz は共鳴しない</li>
 <li>⑤ 変えたら：L・f0・閉管・振幅・k で共鳴は変わるか</li>
 </ul>
@@ -62,13 +62,13 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 <p>音源が速さ v_r で観測者に近づくとき、聞こえる音は f′ = f0 × V/(V − v_r) です。上向きに通るとき v_r = −2.0 m/s なので、f′ = 402.5 × 340/(340 + 2.0) = 400.15 Hz → 400 Hz です。下向きに通るとき v_r = +2.0 m/s なので、f′ = 402.5 × 340/(340 − 2.0) = 404.88 Hz → 405 Hz です。折り返し点では v_r = 0 なので、音は 402.5 Hz のままです。</p>
 <p>1周期のあいだの音の高さは、t = 0 s（下端）で 402.5 Hz、t = 0.16 s（つりあいを上向きに通る）で 400.15 Hz、t = 0.31 s（上端）で 402.5 Hz、t = 0.47 s（つりあいを下向きに通る）で 404.88 Hz、t = 0.63 s（下端）で 402.5 Hz と変わります。1周期に 1回だけ、音は 400 Hz になります。</p>
 <p>一方、開管の振動数は f1 = 340/(2 × 0.425) = 400 Hz、f2 = 800 Hz、f3 = 1200 Hz です。</p>
-<p>上向きに通る音 400.15 Hz は、管の f1 = 400.00 Hz と有効数字3けたで 400 Hz に一致します。厳密な値は 0.15 Hz だけちがうので「ちょうど一致」とは言えませんが、3けたの有効数字では同じ 400 Hz です。だからおもりがつりあいの位置を上向きに通る瞬間、1周期に 1回だけ管が共鳴して大きく鳴ります。</p>
+<p>上向きに通る音 400.15 Hz は、管の f1 = 400.00 Hz と整数に丸めて 400 Hz に一致します。厳密な値は 0.15 Hz だけちがうので「ちょうど一致」とは言えませんが、整数に丸めると同じ 400 Hz です。だからおもりがつりあいの位置を上向きに通る瞬間、1周期に 1回だけ管が共鳴して大きく鳴ります。</p>
 <p>動かない 402.5 Hz の音源と比べると、下向きに通る音とのうなりは 404.88 − 402.5 = 2.4 Hz、上向きに通る音とのうなりは 402.5 − 400.15 = 2.4 Hz で、最大は 2.4 Hz です（厳密には 2.38 Hz）。</p>
 <svg class="fig" data-scene="scene-vertSpringRecedeDopplerResPipe-doppler" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音の高さ f'(t)：1周期のあいだに 400 Hz から 405 Hz まで変わり、上向きに通るときだけ管の f1=400 Hz に一致する。"></svg>
 <script type="application/json" id="scene-vertSpringRecedeDopplerResPipe-doppler">{"type":"vertSpringRecedeDopplerResPipe","phase":"doppler","mKg":1,"kNperM":100,"ampM":0.20,"releaseM":0.30,"g":10,"f0Hz":402.5,"vSoundMs":340,"pipeLM":0.425}</script>
-<svg class="fig" data-scene="scene-vertSpringRecedeDopplerResPipe-resonate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管 L=0.425 m の f1=400 Hz の定常波。上向きに通る音 400 Hz が f1 と有効数字3けたで一致して共鳴する。"></svg>
+<svg class="fig" data-scene="scene-vertSpringRecedeDopplerResPipe-resonate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管 L=0.425 m の f1=400 Hz の定常波。上向きに通る音 400 Hz が f1 と整数に丸めて一致して共鳴する。"></svg>
 <script type="application/json" id="scene-vertSpringRecedeDopplerResPipe-resonate">{"type":"vertSpringRecedeDopplerResPipe","phase":"resonate","mKg":1,"kNperM":100,"ampM":0.20,"releaseM":0.30,"g":10,"f0Hz":402.5,"vSoundMs":340,"pipeLM":0.425}</script>
-<label class="step-check"><input type="checkbox" class="step-done"> ③ 上向きに通る音 400 Hz だけが管の f1 と有効数字3けたで一致して共鳴することを確かめた</label>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 上向きに通る音 400 Hz だけが管の f1 と整数に丸めて一致して共鳴することを確かめた</label>
  <p class="next"><a href="#step4">次へ ↓</a></p>
 </div>
 
@@ -98,7 +98,7 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 
 <div class="done-box" id="doneBox">
 <button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
-<p>鉛直ばね振り子（つりあい 0.10 m 下、振幅 0.20 m、周期 0.63 s、速さの最大 2.0 m/s）に、ドップラー効果と開管の共鳴を組み合わせました。下向きの速さは −2.0 → 0 → +2.0 → 0 m/s と変わります。上向きに通る音は 400.15 Hz で、管の f1 = 400.00 Hz と有効数字3けたで 400 Hz に一致して、1周期に 1回だけ共鳴します。音源の 402.5 Hz、下向きに通る 405 Hz、折り返し点の 402.5 Hz は共鳴しません。橋渡しになった量は「速度（鉛直方向）」でした。</p>
+<p>鉛直ばね振り子（つりあい 0.10 m 下、振幅 0.20 m、周期 0.63 s、速さの最大 2.0 m/s）に、ドップラー効果と開管の共鳴を組み合わせました。下向きの速さは −2.0 → 0 → +2.0 → 0 m/s と変わります。上向きに通る音は 400.15 Hz で、管の f1 = 400.00 Hz と整数に丸めて 400 Hz に一致して、1周期に 1回だけ共鳴します。音源の 402.5 Hz、下向きに通る 405 Hz、折り返し点の 402.5 Hz は共鳴しません。橋渡しになった量は「速度（鉛直方向）」でした。</p>
 </div>
 
 <p class="top-link"><a href="#">↑ TOP</a></p>

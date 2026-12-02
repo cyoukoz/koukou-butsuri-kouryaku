@@ -74,7 +74,7 @@
 <p>玉が斜面を下るときは観測者に近づくので音は高くなり、上るときは遠ざかるので音は低くなります。近づくとき f′ = f0 × V/(V − v)、遠ざかるとき f′ = f0 × V/(V + v) です。折り返し点では玉が止まるので音は 488 Hz のままです。</p>
 <p>中心を通るときの音は、1 回目 486 Hz、2 回目 489 Hz、3 回目 488 Hz、止まるとき 488 Hz です。</p>
 <p>1 回目の中心は、玉が上るとき（観測者から遠ざかるとき）に速さ 1.6 m/s（厳密には 1.65 m/s）で通るので、音は f′ = 488 × 340/(340 + 1.65) = 486 Hz です。一方、開管の振動数は f1 = 340/(2 × 0.35) = 486 Hz、f2 = 971 Hz、f3 = 1457 Hz です。</p>
-<p>1 回目の中心の音は厳密には 485.64 Hz で、管の f1 は厳密には 485.71 Hz です。有効数字3けたではどちらも 486 Hz となり、一致します。だから 1 回目の中心を通る瞬間だけ、管が共鳴して大きく鳴ります。2 回目の 489 Hz、3 回目の 488 Hz は管の振動数と一致しないので共鳴しません。</p>
+<p>1 回目の中心の音は厳密には 485.64 Hz で、管の f1 は厳密には 485.71 Hz です。整数に丸めるとどちらも 486 Hz となり、一致します。だから 1 回目の中心を通る瞬間だけ、管が共鳴して大きく鳴ります。2 回目の 489 Hz、3 回目の 488 Hz は管の振動数と一致しないので共鳴しません。</p>
 <p>動かない 488 Hz の音源と比べると、1 回目の中心の音とのうなりは 488 − 486 = 2.4 Hz で最大になります。</p>
 <svg class="fig" data-scene="scene-slopeSpringFricFirstCentreResPipe-doppler" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音の高さ f'(t)：折り返し点では 488 Hz、中心では 486 Hz、489 Hz、488 Hz となり、1 回目の中心だけ管の f1=486 Hz に達する。"></svg>
 <script type="application/json" id="scene-slopeSpringFricFirstCentreResPipe-doppler">{"type":"slopeSpringFricFirstCentreResPipe","phase":"doppler","thetaDeg":37,"sinTheta":0.6,"cosTheta":0.8,"mKg":1,"kNperM":100,"mu":0.4,"g":10,"amp0M":0.2,"f0Hz":488,"vSoundMs":340,"pipeLM":0.35}</script>
@@ -87,7 +87,7 @@
 <div class="step" id="step4">
 <h2>④ 罠</h2>
 <p>罠1：音源そのものの 488 Hz は、管の振動数（486、971、1457 Hz）のどれとも一致しないので共鳴しません。音源の振動数がそのまま管に入るわけではありません。</p>
-<p>罠2：一番速い中心で共鳴するとは限りません。BY では一番速い 1 回目の中心（1.8 m/s、495 Hz）は共鳴せず、2 回目の中心が共鳴しました。CG では 1 回目の中心が一番速く、たまたま共鳴しますが、それは速さ 1.65 m/s の音が有効数字3けたで 486 Hz になるからで、「速い＝共鳴」ではありません。共鳴するかどうかは、音の高さが管の振動数と一致するかどうかで決まります。</p>
+<p>罠2：一番速い中心で共鳴するとは限りません。BY では一番速い 1 回目の中心（1.8 m/s、495 Hz）は共鳴せず、2 回目の中心が共鳴しました。CG では 1 回目の中心が一番速く、たまたま共鳴しますが、それは速さ 1.65 m/s の音が整数に丸めて 486 Hz になるからで、「速い＝共鳴」ではありません。共鳴するかどうかは、音の高さが管の振動数と一致するかどうかで決まります。</p>
 <p>罠3：摩擦がなかったら、中心の速さはつねに ωA0 = 10 × 0.20 = 2.0 m/s で、音は近づくとき 488 × 340/(340 − 2.0) = 491 Hz、遠ざかるとき 488 × 340/(340 + 2.0) = 485 Hz になり、どちらも管の f1 = 486 Hz とは一致しません。遠ざかる音の 485 Hz は f1 の 1 Hz 下で、もうすこしで共鳴しそうに見えますが、共鳴しません。摩擦があるからこそ、1 回目の中心の音が 486 Hz になって共鳴するのです。</p>
 <svg class="fig" data-scene="scene-slopeSpringFricFirstCentreResPipe-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠：音源の 488 Hz は合わない。共鳴するのは 1 回目の中心の 486 Hz だけ。摩擦なしなら 491 Hz で合わない。"></svg>
 <script type="application/json" id="scene-slopeSpringFricFirstCentreResPipe-trap">{"type":"slopeSpringFricFirstCentreResPipe","phase":"trap","thetaDeg":37,"sinTheta":0.6,"cosTheta":0.8,"mKg":1,"kNperM":100,"mu":0.4,"g":10,"amp0M":0.2,"f0Hz":488,"vSoundMs":340,"pipeLM":0.35}</script>

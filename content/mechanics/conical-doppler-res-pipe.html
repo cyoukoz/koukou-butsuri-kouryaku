@@ -27,7 +27,7 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 <ul>
 <li>① 円錐振り子：速さ 2.1 m/s、周期 1.78 s、張力 12.5 N</li>
 <li>② 半径方向の速さ：近づく最大 2.1 m/s、横の点では 0</li>
-<li>③ ドップラーと共鳴：近づく最大の音 400 Hz が管の f1 と有効数字3けたで一致して共鳴する</li>
+<li>③ ドップラーと共鳴：近づく最大の音 400 Hz が管の f1 と整数に丸めて一致して共鳴する</li>
 <li>④ 罠：音源の 397.5 Hz・遠ざかる最大の 395 Hz は共鳴しない</li>
 <li>⑤ 変えたら：L・f0・閉管・r・糸の長さで共鳴は変わるか</li>
 </ul>
@@ -61,13 +61,13 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 <p>音源が速さ v_r で観測者に近づくとき、聞こえる音は f′ = f0 × V/(V − v_r) です。近づく最大のとき v_r = 2.13 m/s なので、f′ = 397.5 × 340/(340 − 2.13) = 400.01 Hz → 400 Hz です。遠ざかる最大のとき v_r = −2.13 m/s なので、f′ = 397.5 × 340/(340 + 2.13) = 395.03 Hz → 395 Hz です。横の点では v_r = 0 なので、音は 397.5 Hz のままです。</p>
 <p>1周のあいだの音の高さは、t = 0 s（近づく最大）で 400.01 Hz、t = 0.44 s（横の点）で 397.5 Hz、t = 0.89 s（遠ざかる最大）で 395.03 Hz、t = 1.33 s（横の点）で 397.5 Hz、t = 1.78 s（近づく最大）で 400.01 Hz と変わります。1周に 1回だけ、音は 400 Hz になります。</p>
 <p>一方、開管の振動数は f1 = 340/(2 × 0.425) = 400 Hz、f2 = 800 Hz、f3 = 1200 Hz です。</p>
-<p>近づく最大の音 400.01 Hz は、管の f1 = 400.00 Hz と有効数字3けたで 400 Hz に一致します。厳密な値は 0.01 Hz だけちがうので「ちょうど一致」とは言えませんが、3けたの有効数字では同じ 400 Hz です。だから玉が観測者にいちばん近づく瞬間、1周に 1回だけ管が共鳴して大きく鳴ります。</p>
+<p>近づく最大の音 400.01 Hz は、管の f1 = 400.00 Hz と整数に丸めて 400 Hz に一致します。厳密な値は 0.01 Hz だけちがうので「ちょうど一致」とは言えませんが、整数に丸めると同じ 400 Hz です。だから玉が観測者にいちばん近づく瞬間、1周に 1回だけ管が共鳴して大きく鳴ります。</p>
 <p>動かない 397.5 Hz の音源と比べると、近づく最大の音とのうなりは 400.01 − 397.5 = 2.5 Hz で最大になります（厳密には 2.51 Hz）。</p>
 <svg class="fig" data-scene="scene-conicalDopplerResPipe-doppler" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音の高さ f'(t)：1周のあいだに 400 Hz から 395 Hz まで変わり、近づく最大のときだけ管の f1=400 Hz に一致する。"></svg>
 <script type="application/json" id="scene-conicalDopplerResPipe-doppler">{"type":"conicalDopplerResPipe","phase":"doppler","mKg":1,"lM":1.0,"thetaDeg":37,"pivotHM":2.0,"g":10,"f0Hz":397.5,"vSoundMs":340,"pipeLM":0.425}</script>
-<svg class="fig" data-scene="scene-conicalDopplerResPipe-resonate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管 L=0.425 m の f1=400 Hz の定在波。近づく最大の音 400 Hz が f1 と有効数字3けたで一致して共鳴する。"></svg>
+<svg class="fig" data-scene="scene-conicalDopplerResPipe-resonate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管 L=0.425 m の f1=400 Hz の定在波。近づく最大の音 400 Hz が f1 と整数に丸めて一致して共鳴する。"></svg>
 <script type="application/json" id="scene-conicalDopplerResPipe-resonate">{"type":"conicalDopplerResPipe","phase":"resonate","mKg":1,"lM":1.0,"thetaDeg":37,"pivotHM":2.0,"g":10,"f0Hz":397.5,"vSoundMs":340,"pipeLM":0.425}</script>
-<label class="step-check"><input type="checkbox" class="step-done"> ③ 近づく最大の音 400 Hz だけが管の f1 と有効数字3けたで一致して共鳴することを確かめた</label>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 近づく最大の音 400 Hz だけが管の f1 と整数に丸めて一致して共鳴することを確かめた</label>
  <p class="next"><a href="#step4">次へ ↓</a></p>
 </div>
 
@@ -97,7 +97,7 @@ h2 { font-size: 1.15em; margin-top: 2em; }
 
 <div class="done-box" id="doneBox">
 <button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
-<p>円錐振り子（速さ 2.1 m/s、周期 1.78 s、張力 12.5 N）に、ドップラー効果と開管の共鳴を組み合わせました。玉の速さは一定ですが、観測者に向かう半径方向の速さは +2.1 → 0 → −2.1 → 0 m/s と変わります。近づく最大の音は 400.01 Hz で、管の f1 = 400.00 Hz と有効数字3けたで 400 Hz に一致して、1周に 1回だけ共鳴します。音源の 397.5 Hz、遠ざかる最大の 395 Hz、平均の音 397.5 Hz は共鳴しません。橋渡しになった量は「速度（半径方向）」でした。</p>
+<p>円錐振り子（速さ 2.1 m/s、周期 1.78 s、張力 12.5 N）に、ドップラー効果と開管の共鳴を組み合わせました。玉の速さは一定ですが、観測者に向かう半径方向の速さは +2.1 → 0 → −2.1 → 0 m/s と変わります。近づく最大の音は 400.01 Hz で、管の f1 = 400.00 Hz と整数に丸めて 400 Hz に一致して、1周に 1回だけ共鳴します。音源の 397.5 Hz、遠ざかる最大の 395 Hz、平均の音 397.5 Hz は共鳴しません。橋渡しになった量は「速度（半径方向）」でした。</p>
 </div>
 
 <p class="top-link"><a href="#">↑ TOP</a></p>

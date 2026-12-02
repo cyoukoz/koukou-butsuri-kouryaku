@@ -68,7 +68,7 @@
 <div class="step" id="step3">
 <h2>③ 再衝突と共鳴：玉は 0.34 m まで上がり、音は 486 Hz</h2>
 <p>再衝突：ブロックが戻って玉に当たる。等しい質量の弾性衝突で、ブロックは止まり、玉が 2.6 m/s をもらって左へ振り上がる。上がる高さは h2 = v²/2g = 2.6²/20 ≈ 0.34 m、振り上がりの角度は約 49°、上がる時間は約 0.52 s になる。玉は観測者から遠ざかるので、音は f′ = 490 × 340/(340 + 2.6) ≈ 486 Hz に聞こえる。頂点では 490 Hz に戻る。</p>
-<p>共鳴：開管の振動数は f_n = n·v/(2L) = n × 340/(2 × 0.35) になる。f1 = 486 Hz、f2 = 971 Hz、f3 = 1460 Hz だ。再衝突の音 486 Hz は管の f1 と一致するので、共鳴する。厳密には、再衝突の音は 486.28 Hz、管の f1 は 485.71 Hz で、有効数字 3 けたではどちらも 486 Hz になる。音さの 490 Hz そのものは管の振動数ではないし、最下点の 494 Hz も合わない。共鳴するのは、再衝突で玉が上がりはじめる一瞬だけだ。</p>
+<p>共鳴：開管の振動数は f_n = n·v/(2L) = n × 340/(2 × 0.35) になる。f1 = 486 Hz、f2 = 971 Hz、f3 = 1460 Hz だ。再衝突の音 486 Hz は管の f1 と一致するので、共鳴する。厳密には、再衝突の音は 486.28 Hz、管の f1 は 485.71 Hz で、整数に丸めるとどちらも 486 Hz になる。音さの 490 Hz そのものは管の振動数ではないし、最下点の 494 Hz も合わない。共鳴するのは、再衝突で玉が上がりはじめる一瞬だけだ。</p>
 <svg class="fig" data-scene="scene-pendulumRiseDopplerResPipe-return" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="再衝突。ブロックは止まり、玉は 2.6 m/s でもらって 0.34 m まで上がり、音は 486 Hz"></svg>
 <script type="application/json" id="scene-pendulumRiseDopplerResPipe-return">{"type":"pendulumRiseDopplerResPipe","phase":"return","mKg":1,"blockKg":1,"lenM":1,"hM":0.45,"kNperM":100,"muKin":0.2,"f0Hz":490,"vSoundMs":340,"pipeLM":0.35,"g":10}</script>
 <svg class="fig" data-scene="scene-pendulumRiseDopplerResPipe-doppler" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音の高さの時間変化。はじめ 490 Hz、最下点 494 Hz、衝突のあいだ 490 Hz、再衝突 486 Hz、頂点で 490 Hz"></svg>
@@ -97,7 +97,7 @@
 <p>L = 0.70 m なら、f1 = 243 Hz、f2 = 486 Hz になる。再衝突の音 486 Hz は f2 と一致して、やはり共鳴する。</p>
 <p>f0 = 440 Hz なら、再衝突の音は 440 × 340/(340 + 2.6) ≈ 437 Hz になり、管の 486 Hz と合わず、共鳴しない。</p>
 <p>閉管なら、f_n = (2n − 1)v/4L で、243・729・1210 Hz になる。再衝突の 486 Hz はどれとも合わず、共鳴しない。</p>
-<p>μ = 0.40 なら、最大の縮み 0.26 m、ばねの力 26 N、押し返し 2.2 m/s、摩擦熱 2.1 J、上がる高さ 0.24 m になる。再衝突の音は 487 Hz になり、管の f1 = 486 Hz とは有効数字 3 けたで合わず、共鳴しない。</p>
+<p>μ = 0.40 なら、最大の縮み 0.26 m、ばねの力 26 N、押し返し 2.2 m/s、摩擦熱 2.1 J、上がる高さ 0.24 m になる。再衝突の音は 487 Hz になり、管の f1 = 486 Hz とは整数に丸めて合わず、共鳴しない。</p>
 <svg class="fig" data-scene="scene-pendulumRiseDopplerResPipe-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたら。再衝突 486 Hz、L=0.70 m の f2 は 486 Hz、f0=440 Hz は 437 Hz、閉管 f1 は 243 Hz"></svg>
 <script type="application/json" id="scene-pendulumRiseDopplerResPipe-vary">{"type":"pendulumRiseDopplerResPipe","phase":"vary","mKg":1,"blockKg":1,"lenM":1,"hM":0.45,"kNperM":100,"muKin":0.2,"f0Hz":490,"vSoundMs":340,"pipeLM":0.35,"g":10}</script>
 <label class="step-check"><input type="checkbox" class="step-done"> ⑤ h・L・f0・閉管・μ を変えたときの共鳴を求めた</label>
