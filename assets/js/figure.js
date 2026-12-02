@@ -3906,13 +3906,13 @@ function slopeSpringFricDownDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f440Centre = vSignedMs.map((v) => (440 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04→0 m。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。共鳴は 3 回目の中心にずれる。
   const ampsA030 = [];
@@ -4031,13 +4031,13 @@ function slopeSpringFricRecedeDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f440Centre = vSignedMs.map((v) => (440 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04→0 m。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? -v : v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。共鳴は 3 回目の中心にずれる。
   const ampsA030 = [];
@@ -4159,13 +4159,13 @@ function slopeSpringFricThirdCentreDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f440Centre = vSignedMs.map((v) => (440 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04→0 m。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。共鳴は 5 回目の中心にずれる。
   const ampsA030 = [];
@@ -4295,14 +4295,14 @@ function slopeSpringFricTurnDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f440Centre = vSignedMs.map((v) => (440 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04→0 m。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は 401.83/399.19 Hz で共鳴しないが、折り返し点は 400.00 Hz のままで共鳴は消えない。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。
   // 折り返し点の共鳴は変わらない。なお 7 回目の中心（下向き、v=0.3464 m/s）の音は
@@ -4439,14 +4439,14 @@ function slopeSpringFricSecondCentreDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f440Centre = vSignedMs.map((v) => (440 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04→0 m。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 403.44 Hz、上向き 400.78 Hz で共鳴しない。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。共鳴は 4 回目の中心にずれる。
   const ampsA030 = [];
@@ -4581,15 +4581,15 @@ function slopeSpringFricFourthCentreDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f440Centre = vSignedMs.map((v) => (440 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04→0 m。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 402.50 Hz、上向き 399.86 Hz。共鳴はなくならず、2 回目の中心（上向き）にずれる。
   // 下向きの厳密な値は 402.5040 Hz で 402.5 Hz より大きいので 403 Hz になる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。共鳴は 6 回目の中心にずれる。
   const ampsA030 = [];
@@ -4728,14 +4728,14 @@ function slopeSpringFricSecondHarmonicDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f880Centre = vSignedMs.map((v) => (880 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04→0 m。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 799.44 Hz、上向き 794.18 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。共鳴は 3 回目の中心にずれる。
   const ampsA030 = [];
@@ -4868,14 +4868,14 @@ function slopeSpringFricSecondHarmonicUpDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f880Centre = vSignedMs.map((v) => (880 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04→0 m。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 806.95 Hz、上向き 801.64 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。共鳴は 4 回目の中心（2 回目の上向き）にずれる。
   const ampsA030 = [];
@@ -5008,14 +5008,14 @@ function slopeSpringFricThirdHarmonicDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f1320Centre = vSignedMs.map((v) => (1320 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04→0 m。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 1199.15 Hz、上向き 1191.26 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 2 回目の下向きでも 1200.72 Hz → 1201 Hz）。
   const ampsA030 = [];
@@ -5148,14 +5148,14 @@ function slopeSpringFricFourthHarmonicDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f1760Centre = vSignedMs.map((v) => (1760 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 1598.86 Hz、上向き 1588.33 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 2 回目の下向きでも 1600.94 Hz → 1601 Hz）。
   const ampsA030 = [];
@@ -5289,14 +5289,14 @@ function slopeSpringFricFourthHarmonicUpDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f1760Centre = vSignedMs.map((v) => (1760 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 1613.86 Hz、上向き 1603.24 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 2 回目の上向きでも 1599.04 Hz → 1599 Hz）。
   const ampsA030 = [];
@@ -5433,14 +5433,14 @@ function slopeSpringFricFifthHarmonicDopplerResPipeDerived(data) {
   // L=0.17 m では f2 = 2000 Hz になるので、1 回目の下向きの音 1999.99 Hz は f2 と共鳴する（DM/DN では L=0.17 m で共鳴しなかったが、DO の共鳴音は 1999.99 Hz なので結論が逆になる）。
   const f2200Centre = vSignedMs.map((v) => (2200 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 1998.58 Hz、上向き 1985.42 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 3 回目の中心（2 回目の下向き）でも 2001.18 Hz → 2001 Hz）。
   const ampsA030 = [];
@@ -5578,14 +5578,14 @@ function slopeSpringFricFifthHarmonicUpDopplerResPipeDerived(data) {
   // L=0.17 m では f2 = 2000 Hz になるので、1 回目の上向きの音 1999.99 Hz は f2 と共鳴する（DM/DN では L=0.17 m で共鳴しなかったが、DP の共鳴音は 1999.99 Hz なので結論が逆になる）。
   const f2200Centre = vSignedMs.map((v) => (2200 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 2017.33 Hz、上向き 2004.06 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 4 回目の中心（2 回目の上向き）でも 1998.81 Hz → 1999 Hz）。
   const ampsA030 = [];
@@ -5724,14 +5724,14 @@ function slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f880Centre = vSignedMs.map((v) => (880 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 801.33 Hz、上向き 796.06 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。共鳴は 5 回目の中心（3 回目の下向き、800.47 Hz → 800 Hz）にずれる。
   const ampsA030 = [];
@@ -5869,14 +5869,14 @@ function slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f1320Centre = vSignedMs.map((v) => (1320 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 1202.01 Hz、上向き 1194.10 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 3 回目の下向きでも 1200.71 Hz → 1201 Hz）。DQ/DS とは違い、共鳴はずれずにすっかりなくなる。
   const ampsA030 = [];
@@ -6014,14 +6014,14 @@ function slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f1320Centre = vSignedMs.map((v) => (1320 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 1207.49 Hz、上向き 1199.55 Hz。共鳴は 2 回目の中心（1 回目の上向き）に移る（DH・DR と同じで、摩擦を強くしても共鳴はなくならない）。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 6 回目の中心（3 回目の上向き）でも 1199.26 Hz → 1199 Hz で、f3 と 0.74 Hz 離れている）。共鳴はすっかりなくなる。
   const ampsA030 = [];
@@ -6159,14 +6159,14 @@ function slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f880Centre = vSignedMs.map((v) => (880 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 804.99 Hz、上向き 799.69 Hz → 800 Hz。共鳴は 2 回目の中心にずれる（DH と同じ）。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 6 回目の中心（3 回目の上向き）の音の厳密値は 799.4986 Hz。799.5 Hz の境界より 0.0014 Hz 下なので、
@@ -6312,14 +6312,14 @@ function slopeSpringFricSecondHarmonicRecedeDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f880Centre = vSignedMs.map((v) => (880 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は上向き 800.55 Hz、下向き 805.84 Hz で、共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? -v : v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 3 回目の中心（2 回目の上向き）の音の厳密値は 799.5205 Hz。有効数字3けたで 800 Hz になり、共鳴は 3 回目の中心にずれる（DI・DQ と同じ）。
@@ -6466,14 +6466,14 @@ function slopeSpringFricThirdHarmonicRecedeDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f880Centre = vSignedMs.map((v) => (880 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は上向き 1200.83 Hz、下向き 1208.76 Hz で、共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? -v : v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 3 回目の中心（2 回目の上向き）の音の厳密値は 1199.2808 Hz。有効数字3けたで 1199 Hz になり、共鳴はすっかりなくなる（DS と違い、ずれない）。
@@ -6618,14 +6618,14 @@ function slopeSpringFricSecondHarmonicTurnDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f880Centre = vSignedMs.map((v) => (880 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 803.66 Hz、上向き 798.37 Hz で共鳴しないが、折り返し点は 800.00 Hz のままで共鳴は消えない。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 中心の音は 806.63/794.41/804.71/796.28/802.79/798.18/800.82 Hz で、中心では共鳴しない（DF の 7 回目 400.41 Hz とはちがう）。
@@ -6781,15 +6781,15 @@ function slopeSpringFricThirdHarmonicTurnDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f880Centre = vSignedMs.map((v) => (880 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 1205.49 Hz、上向き 1197.56 Hz で共鳴しないが、折り返し点は 1200.00 Hz のままで共鳴は消えない。
   // 下向きの音の厳密値は 1205.4928 Hz。1205.5 の境界より下なので有効数字3けたでは 1205 Hz（DG の境界の教訓）。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 中心の音は 1209.94/1191.62/1207.06/1194.42/1204.19/1197.27/1201.22 Hz で、中心では共鳴しない。
@@ -6940,14 +6940,14 @@ function slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f1760Centre = vSignedMs.map((v) => (1760 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 1602.68 Hz、上向き 1592.14 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 3 回目の下向き（5 回目の中心）でも 1600.95 Hz → 1601 Hz）。DQ とは違い、共鳴はずれずにすっかりなくなる。
   const ampsA030 = [];
@@ -7086,15 +7086,15 @@ function slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f1760Centre = vSignedMs.map((v) => (1760 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 1609.99 Hz、上向き 1599.39 Hz（厳密には 1599.3909 Hz → 1599 Hz で、f4 と 0.61 Hz 離れている）。
   // DH・DR・DV とは違い、μ=0.40 でも共鳴は 2 回目の中心に移らず、すっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 3 回目の上向き（6 回目の中心）でも 1599.01 Hz → 1599 Hz）。共鳴はすっかりなくなる。
   const ampsA030 = [];
@@ -7234,14 +7234,14 @@ function slopeSpringFricFourthHarmonicRecedeDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f1760Centre = vSignedMs.map((v) => (1760 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は上向き 1601.11 Hz、下向き 1611.69 Hz で、共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? -v : v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 3 回目の中心（2 回目の上向き）の音の厳密値は 1599.0510 Hz。有効数字3けたで 1599 Hz になり、共鳴はすっかりなくなる（DS と違い、ずれない）。
@@ -7383,14 +7383,14 @@ function slopeSpringFricFourthHarmonicTurnDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f1760Centre = vSignedMs.map((v) => (1760 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 1607.32 Hz、上向き 1596.75 Hz で共鳴しないが、折り返し点は 1600.00 Hz のままで共鳴は消えない。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 中心の音は 1613.25/1588.82/1609.42/1592.56/1605.59/1596.36/1601.63 Hz で、中心では共鳴しない。
@@ -7542,14 +7542,14 @@ function slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeDerived(data) {
   // L=0.17 m では f2 = 2000 Hz になるので、3 回目の下向きの音は f2 と共鳴する（DM/DN と違い、共鳴する音が 1999.99 Hz だから）。
   const f2200Centre = vSignedMs.map((v) => (2200 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 2003.36 Hz、上向き 1990.17 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 3 回目の下向き（5 回目の中心）でも 2001.19 Hz → 2001 Hz）。DQ とは違い、共鳴はずれずにすっかりなくなる。
   const ampsA030 = [];
@@ -7690,15 +7690,15 @@ function slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeDerived(data) {
   // L=0.17 m では f2 = 2000 Hz になるので、4 回目の上向きの音は f2 と共鳴する（DM/DN と違い、共鳴する音が 1999.99 Hz だから）。
   const f2200Centre = vSignedMs.map((v) => (2200 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 2012.49 Hz（厳密には 2012.4898 Hz → 2012 Hz）、上向き 1999.25 Hz（厳密には 1999.2461 Hz → 1999 Hz で、f5 と 0.75 Hz 離れている）。
   // DH・DR・DV とは違い、μ=0.40 でも共鳴は 2 回目の中心に移らず、すっかりなくなる（DZ と同じ）。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。どの中心も共鳴しない（いちばん近い 3 回目の上向き（6 回目の中心）でも 1998.77 Hz → 1999 Hz）。共鳴はすっかりなくなる。
   const ampsA030 = [];
@@ -7838,14 +7838,14 @@ function slopeSpringFricFifthHarmonicRecedeDopplerResPipeDerived(data) {
   // L=0.17 m では f2 = 2000 Hz になるので、1 回目の上向きの音は f2 と共鳴する（DM・DN と違い、共鳴は残る）。
   const f2200Centre = vSignedMs.map((v) => (2200 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は上向き 2001.39 Hz、下向き 2014.62 Hz で、共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? -v : v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 3 回目の中心（2 回目の上向き）の音の厳密値は 1998.8112 Hz。有効数字3けたで 1999 Hz になり、共鳴はすっかりなくなる（DS と違い、ずれない）。
@@ -7988,14 +7988,14 @@ function slopeSpringFricFifthHarmonicTurnDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017; // f1=1000 Hz、f2=2000 Hz ちょうど、f3=3000 Hz。折り返し点の音は f2 とちょうど共鳴する。
   const f2200Centre = vSignedMs.map((v) => (2200 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 2009.15 Hz、上向き 1995.93 Hz で共鳴しないが、折り返し点は 2000.00 Hz のままで共鳴は消えない。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 中心の音は 2016.56/1986.03/2011.77/1990.71/2006.98/1995.45/2002.04 Hz で、中心では共鳴しない。
@@ -8147,14 +8147,14 @@ function slopeSpringFricSixthHarmonicDopplerResPipeDerived(data) {
   // L=0.17 m では倍音が 1000/2000/3000 Hz で 2400 Hz の倍音がないので、共鳴しない（DO では f2=2000 Hz と共鳴したが、EG の共鳴音は 2400 Hz なので結論が逆になる）。
   const f2640Centre = vSignedMs.map((v) => (2640 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 2398.29 Hz → 2398 Hz、上向き 2382.51 Hz → 2383 Hz（厳密 2382.5052 Hz、境界 2382.5 の 0.0052 Hz 上のため厳密値を明記）。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 3 回目の中心（2 回目の下向き）でも 2401.42 Hz → 2401 Hz、厳密 2401.4152 Hz、差 +1.42 Hz）。
   const ampsA030 = [];
@@ -8292,14 +8292,14 @@ function slopeSpringFricSeventhHarmonicDopplerResPipeDerived(data) {
   const f3080Centre = vSignedMs.map((v) => (3080 * V) / (V - v));
   // f0=3080 Hz：3096.29 / 3067.50 / 3088.90 / 3074.88 Hz。2 回目の厳密値は 3067.4987 Hz で、境界 3067.5 の 0.0013 Hz 下のため最寄り整数は 3067 Hz（2 けた表示は 3067.50）。ページに厳密値を明記する（DG・EG の髪の毛境界と同じ扱い）。どれも共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 2798.01 Hz → 2798 Hz、上向き 2779.60 Hz → 2780 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
-  const ampsMu40 = [0, 1, 2].map((n) => A - 2 * dMu40 * n);
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
+  const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 2).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 3 回目の中心（2 回目の下向き）でも 2801.66 Hz → 2802 Hz、厳密 2801.6577 Hz、差 +1.66 Hz）。
   const ampsA030 = [];
@@ -8436,14 +8436,14 @@ function slopeSpringFricEighthHarmonicDopplerResPipeDerived(data) {
   const f3520Centre = vSignedMs.map((v) => (3520 * V) / (V - v));
   // f0=3520 Hz：3538.62 / 3505.71 / 3530.17 / 3514.15 Hz（厳密 3538.6179 / 3505.7128 / 3530.1731 / 3514.1532 Hz）。境界（x.5）から 0.01 Hz 以内の値はない。どれも共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 3197.72 Hz → 3198 Hz、上向き 3176.68 Hz → 3177 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
-  const ampsMu40 = [0, 1, 2].map((n) => A - 2 * dMu40 * n);
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
+  const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 2).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 3 回目の中心（2 回目の下向き）でも 3201.89 Hz → 3202 Hz、厳密 3201.8902 Hz、差 +1.89 Hz）。1 回目の厳密値 3209.5138 Hz は境界 3209.5 の 0.0138 Hz 上で最寄り整数は 3210 Hz。
   const ampsA030 = [];
@@ -8582,15 +8582,15 @@ function slopeSpringFricEighthHarmonicUpDopplerResPipeDerived(data) {
   const f3520Centre = vSignedMs.map((v) => (3520 * V) / (V - v));
   // f0=3520 Hz：3538.62 / 3505.71 / 3530.17 / 3514.15 Hz（厳密 3538.6179 / 3505.7128 / 3530.1731 / 3514.1532 Hz）。境界（x.5）から 0.01 Hz 以内の値はない。どれも共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 3227.74 Hz → 3228 Hz、上向き 3206.50 Hz → 3206 Hz。共鳴はすっかりなくなる。
   // 上向きの厳密値は 3206.4961 Hz で、境界 3206.5 の 0.0039 Hz 下のため最寄り整数は 3206 Hz（2 けた表示は 3206.50）。ページに厳密値を明記する（髪の毛境界）。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
-  const ampsMu40 = [0, 1, 2].map((n) => A - 2 * dMu40 * n);
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
+  const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 2).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 4 回目の中心（2 回目の上向き）でも 3198.10 Hz → 3198 Hz、厳密 3198.0982 Hz、差 −1.90 Hz）。
   const ampsA030 = [];
@@ -8729,14 +8729,14 @@ function slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeDerived(data) {
   const f3520Centre = vSignedMs.map((v) => (3520 * V) / (V - v));
   // f0=3520 Hz：3538.62 / 3505.71 / 3530.17 / 3514.15 Hz（厳密 3538.6179 / 3505.7128 / 3530.1731 / 3514.1532 Hz）。境界（x.5）から 0.01 Hz 以内の値はない。どれも共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 3205.38 Hz → 3205 Hz（厳密 3205.3751 Hz）、上向き 3184.28 Hz → 3184 Hz（厳密 3184.2814 Hz）。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
-  const ampsMu40 = [0, 1, 2].map((n) => A - 2 * dMu40 * n);
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
+  const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 2).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 5 回目の中心（3 回目の下向き）でも 3201.91 Hz → 3202 Hz、厳密 3201.9128 Hz、差 +1.91 Hz）。2 回目の音の厳密値は 3168.4820 Hz（境界 3168.5 の 0.0180 Hz 下）、6 回目の音の厳密値は 3183.5172 Hz（境界 3183.5 の 0.0172 Hz 上）。ページに厳密値を明記する。
   const ampsA030 = [];
@@ -8876,14 +8876,14 @@ function slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeDerived(data) {
   const f3520Centre = vSignedMs.map((v) => (3520 * V) / (V - v));
   // f0=3520 Hz：3538.62 / 3505.71 / 3530.17 / 3514.15 Hz（厳密 3538.6179 / 3505.7128 / 3530.1731 / 3514.1532 Hz）。境界（x.5）から 0.01 Hz 以内の値はない。どれも共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 3219.98 Hz → 3220 Hz（厳密 3219.9817 Hz）、上向き 3198.79 Hz → 3199 Hz（厳密 3198.7918 Hz、3200 Hz に 1 Hz 足りない）。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
-  const ampsMu40 = [0, 1, 2].map((n) => A - 2 * dMu40 * n);
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
+  const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 2).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 6 回目の中心（3 回目の上向き）でも 3198.02 Hz → 3198 Hz、厳密 3198.0242 Hz、差 −1.98 Hz）。5 回目の中心の音の厳密値は 3216.5036 Hz で、境界 3216.5 の 0.0036 Hz 上のため最寄り整数は 3217 Hz。ページに厳密値を明記する。
   const ampsA030 = [];
@@ -9027,14 +9027,14 @@ function slopeSpringFricEighthHarmonicRecedeDopplerResPipeDerived(data) {
   const f3520Centre = vSignedMs.map((v) => (3520 * V) / (V - v));
   // f0=3520 Hz：3501.58 / 3534.40 / 3509.89 / 3525.87 Hz（厳密 3501.5770 / 3534.4042 / 3509.8854 / 3525.8663 Hz）。境界（x.5）から 0.01 Hz 以内の値はない。どれも共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は上向き 3202.24 Hz → 3202 Hz（厳密 3202.2392 Hz）、下向き 3223.40 Hz → 3223 Hz（厳密 3223.3983 Hz）。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
-  const ampsMu40 = [0, 1, 2].map((n) => A - 2 * dMu40 * n);
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
+  const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 2).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? -v : v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m（下端から放す）：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 3 回目の中心でも 3198.11 Hz → 3198 Hz、厳密 3198.1119 Hz、差 −1.89 Hz）。
   const ampsA030 = [];
@@ -9177,14 +9177,14 @@ function slopeSpringFricSeventhHarmonicUpDopplerResPipeDerived(data) {
   const f3080Centre = vSignedMs.map((v) => (3080 * V) / (V - v));
   // f0=3080 Hz：3096.29 / 3067.50 / 3088.90 / 3074.88 Hz。2 回目の厳密値は 3067.4987 Hz で、境界 3067.5 の 0.0013 Hz 下のため最寄り整数は 3067 Hz（2 けた表示は 3067.50）。ページに厳密値を明記する（EM と同じ髪の毛境界）。どれも共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 2824.27 Hz → 2824 Hz、上向き 2805.68 Hz → 2806 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
-  const ampsMu40 = [0, 1, 2].map((n) => A - 2 * dMu40 * n);
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
+  const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 2).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 4 回目の中心（2 回目の上向き）でも 2798.33 Hz → 2798 Hz、厳密 2798.3347 Hz、差 −1.67 Hz）。
   const ampsA030 = [];
@@ -9326,14 +9326,14 @@ function slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeDerived(data) {
   const f3080Centre = vSignedMs.map((v) => (3080 * V) / (V - v));
   // f0=3080 Hz：3096.29 / 3067.50 / 3088.90 / 3074.88 Hz。2 回目の厳密値は 3067.4987 Hz で、境界 3067.5 の 0.0013 Hz 下のため最寄り整数は 3067 Hz（2 けた表示は 3067.50）。ページに厳密値を明記する（EM・EN と同じ髪の毛境界）。どれも共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 2804.70 Hz → 2805 Hz（厳密 2804.6995 Hz）、上向き 2786.24 Hz → 2786 Hz（厳密 2786.2425 Hz）。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
-  const ampsMu40 = [0, 1, 2].map((n) => A - 2 * dMu40 * n);
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
+  const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 2).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 5 回目の中心（3 回目の下向き）でも 2801.67 Hz → 2802 Hz、厳密 2801.6699 Hz、差 +1.67 Hz）。
   const ampsA030 = [];
@@ -9475,14 +9475,14 @@ function slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeDerived(data) {
   const f3080Centre = vSignedMs.map((v) => (3080 * V) / (V - v));
   // f0=3080 Hz：3096.29 / 3067.50 / 3088.90 / 3074.88 Hz。2 回目の厳密値は 3067.4987 Hz で、境界 3067.5 の 0.0013 Hz 下のため最寄り整数は 3067 Hz（2 けた表示は 3067.50）。ページに厳密値を明記する（EM〜EO と同じ髪の毛境界）。どれも共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 2817.49 Hz → 2817 Hz（厳密 2817.4877 Hz、境界 2817.5 の 0.0123 Hz 下）、上向き 2798.95 Hz → 2799 Hz（厳密 2798.9466 Hz）。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
-  const ampsMu40 = [0, 1, 2].map((n) => A - 2 * dMu40 * n);
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
+  const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 2).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 6 回目の中心（3 回目の上向き）でも 2798.27 Hz → 2798 Hz、厳密 2798.2749 Hz、差 −1.73 Hz）。7 回目の中心の厳密値は 2807.5104 Hz で、境界 2807.5 の 0.0104 Hz 上のため最寄り整数は 2808 Hz。ページに厳密値を明記する。
   const ampsA030 = [];
@@ -9627,14 +9627,14 @@ function slopeSpringFricSeventhHarmonicRecedeDopplerResPipeDerived(data) {
   const f3080Centre = vSignedMs.map((v) => (3080 * V) / (V - v));
   // f0=3080 Hz：3063.88 / 3092.60 / 3071.15 / 3085.13 Hz（厳密 3063.8799 / 3092.6036 / 3071.1497 / 3085.1330 Hz）。EQ は上向きが先なので EM〜EP の 3067.4987 Hz の境界は現れない。どれも共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まります（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は上向き 2801.95 Hz → 2802 Hz（厳密 2801.9530 Hz）、下向き 2820.47 Hz → 2820 Hz（厳密 2820.4673 Hz、境界 2820.5 の 0.0327 Hz 下）。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
-  const ampsMu40 = [0, 1, 2].map((n) => A - 2 * dMu40 * n);
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
+  const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 2).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? -v : v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m（下端から放す）：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる。どの中心も共鳴しない（いちばん近い 3 回目の中心でも 2798.34 Hz → 2798 Hz、厳密 2798.3417 Hz、差 −1.66 Hz）。
   const ampsA030 = [];
@@ -9777,14 +9777,14 @@ function slopeSpringFricSixthHarmonicUpDopplerResPipeDerived(data) {
   // L=0.17 m では倍音が 1000/2000/3000 Hz で 2400 Hz の倍音がないので、共鳴しない（DP では f2=2000 Hz と共鳴したが、EH の共鳴音は 2400 Hz なので結論が逆になる）。
   const f2640Centre = vSignedMs.map((v) => (2640 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 2420.80 Hz → 2421 Hz、上向き 2404.87 Hz → 2405 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる（ばねの力 2 N が最大静止摩擦 2.0 N とつり合う）。
   // どの中心も共鳴しない（いちばん近い 4 回目の中心（2 回目の上向き）でも 2398.57 Hz → 2399 Hz、厳密 2398.5711 Hz、差 −1.43 Hz）。
@@ -9924,14 +9924,14 @@ function slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeDerived(data) {
   // L=0.17 m では倍音が 1000/2000/3000 Hz で 2400 Hz の倍音がないので、共鳴しない（EC では f2=2000 Hz と共鳴したが、EI の共鳴音は 2400 Hz なので結論が逆になる）。
   const f2640Centre = vSignedMs.map((v) => (2640 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 2404.02 Hz → 2404 Hz、上向き 2388.20 Hz → 2388 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる（ばねの力 2 N が最大静止摩擦 2.0 N とつり合う）。どの中心も共鳴しない（いちばん近い 5 回目の中心（3 回目の下向き）でも 2401.43 Hz → 2401 Hz、厳密 2401.4271 Hz、差 +1.43 Hz。7 回目の中心は厳密 2395.5107 Hz で、境界 2395.5 の 0.0107 Hz 上のため 2396 Hz になる）。
   const ampsA030 = [];
@@ -10069,14 +10069,14 @@ function slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeDerived(data) {
   // L=0.17 m では倍音が 1000/2000/3000 Hz で 2400 Hz の倍音がないので、共鳴しない（EC では f2=2000 Hz と共鳴したが、EJ の共鳴音は 2400 Hz なので結論が逆になる）。
   const f2640Centre = vSignedMs.map((v) => (2640 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 2414.98 Hz → 2415 Hz、上向き 2399.09 Hz → 2399 Hz（厳密 2399.0914 Hz、f6 と −0.91 Hz 差で惜しいが共鳴しない）。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m、7 半周期で 0.02 m の位置で止まる（ばねの力 2 N が最大静止摩擦 2.0 N とつり合う）。どの中心も共鳴しない（いちばん近い 6 回目の中心（3 回目の上向き）でも 2398.52 Hz → 2399 Hz、厳密 2398.5156 Hz、差 −1.48 Hz。境界 2398.5 の 0.0156 Hz 上のため 2399 Hz になる）。
   const ampsA030 = [];
@@ -10218,14 +10218,14 @@ function slopeSpringFricSixthHarmonicRecedeDopplerResPipeDerived(data) {
   // L=0.17 m では倍音が 1000/2000/3000 Hz で 2400 Hz の倍音がないので、共鳴しない（EE では f2=2000 Hz と共鳴したが、EK の共鳴音は 2400 Hz なので結論が逆になる）。
   const f2640Centre = vSignedMs.map((v) => (2640 * V) / (V - v)); // 2626.18/2650.80/2632.41/2644.40 Hz → 2626/2651/2632/2644 Hz、共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は上向き 2401.68 Hz → 2402 Hz（厳密 2401.6769 Hz）、下向き 2417.55 Hz → 2418 Hz（厳密 2417.5463 Hz）で、共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? -v : v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 3 回目の中心（2 回目の上向き）の音の厳密値は 2398.5814 Hz でいちばん f6 に近いが、差は −1.42 Hz で整数に丸めると 2399 Hz になり、共鳴はすっかりなくなる。
@@ -10374,14 +10374,14 @@ function slopeSpringFricSixthHarmonicTurnDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017; // f1=1000 Hz、f2=2000 Hz、f3=3000 Hz。折り返し点の音 2400.00 Hz と一致する倍音がなく共鳴しない（EF では f2 と共鳴したが EL では共鳴しない）。
   const f2640Centre = vSignedMs.map((v) => (2640 * V) / (V - v)); // 2653.96/2629.28/2647.63/2635.61 Hz、折り返し点も 2640 Hz で共鳴しない。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 2410.99 Hz（厳密 2410.9855）、上向き 2395.12 Hz（厳密 2395.1194）で共鳴しないが、折り返し点は 2400.00 Hz のままで共鳴は消えない。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 中心の音は 2419.88/2383.24/2414.13/2388.85/2408.38/2394.54/2402.45 Hz で、中心では共鳴しない
@@ -10545,14 +10545,14 @@ function slopeSpringFricSeventhHarmonicTurnDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017; // f1=1000 Hz、f2=2000 Hz、f3=3000 Hz。2800 Hz の倍音がなく、折り返し点も共鳴しない。
   const f3080Centre = vSignedMs.map((v) => (3080 * V) / (V - v)); // 3096.29/3067.50/3088.90/3074.88 Hz、折り返し点も 3080 Hz で共鳴しない。2 回目の厳密値 3067.4987 Hz は境界 3067.5 Hz の 0.0013 Hz 下で、整数に丸めると 3067 Hz になる（厳密値で判定する）。
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1, fc7 = 7 * fc1, fc9 = 9 * fc1, fc11 = 11 * fc1, fc13 = 13 * fc1, fc15 = 15 * fc1; // 閉管は 200/600/1000/1400/1800/2200/2600/3000 Hz で、折り返し点の 2800 Hz と一致しない。
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04 m で 0.04 m の位置で止まる（ばねの力 4 N が最大静止摩擦 4.0 N とつり合う）。
+  // μ=0.40：摩擦力 f=μN=3.46 N、δ=0.0346 m、振幅 0.20→0.1307→0.0614 m、つりあいから 0.0078 m の位置で止まる。
   // 中心の音は下向き 2812.82 Hz（厳密 2812.8165）、上向き 2794.31 Hz（厳密 2794.3060）で共鳴しないが、折り返し点は 2800.00 Hz のままで共鳴は残る。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.06→0.02 m で 0.02 m の位置で止まる、7 半周期で止まる。
   // 中心の音は 2823.19/2780.44/2816.48/2786.99/2809.78/2793.64/2802.86 Hz で、中心ではどの交差も共鳴しない
@@ -10702,14 +10702,14 @@ function slopeSpringFricThirdHarmonicUpDopplerResPipeDerived(data) {
   const f1L017 = V / (2 * 0.17), f2L017 = V / 0.17, f3L017 = 3 * f1L017;
   const f1320Centre = vSignedMs.map((v) => (1320 * V) / (V - v));
   const fc1 = V / (4 * L), fc3 = 3 * fc1, fc5 = 5 * fc1;
-  // μ=0.40：摩擦力 4.0 N、δ=0.040 m、振幅 0.20→0.12→0.04→0 m。
+  // μ=0.40：摩擦力 f=μN=3.48 N、δ=0.0348 m、振幅 0.20→0.1304→0.0608 m、つりあいから 0.0088 m の位置で止まる。
   // 中心の音は下向き 1210.40 Hz、上向き 1202.43 Hz。共鳴はすっかりなくなる。
-  const fMu40 = 4.0, dMu40 = fMu40 / k;
+  const fMu40 = 0.40 * mgCosN, dMu40 = fMu40 / k;
   const ampsMu40 = [0, 1, 2, 3].map((n) => A - 2 * dMu40 * n);
   const aPrimeMu40 = ampsMu40.slice(0, 3).map((a) => a - dMu40);
   const vMu40 = aPrimeMu40.map((ap) => omega * Math.sqrt(Math.max(0, ap * ap - dMu40 * dMu40)));
   const fMu40Centre = vMu40.map((v, n) => (f0 * V) / (V - (n % 2 === 0 ? v : -v)));
-  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + ampsMu40[2];
+  const distMu40M = ampsMu40[0] + 2 * ampsMu40[1] + 2 * ampsMu40[2] + ampsMu40[3];
   const heatMu40J = fMu40 * distMu40M;
   // A=0.30 m：振幅 0.30→0.26→…→0.02→0 m、7 半周期で止まる。共鳴はすっかりなくなる（いちばん近い 2 回目の上向きでも 1199.28 Hz、0.7 Hz 離れている）。
   const ampsA030 = [];
@@ -16490,11 +16490,11 @@ function validateScene(scene) {
     if (d.match440 !== false) return ['f0=440 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 399.32) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 399.40) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 400.79) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
     if (Math.abs(d.vA030[2] - 1.9900) > 0.001) return ['A=0.30 m のときの 3 回目の中心の速さが間違っています'];
@@ -16571,11 +16571,11 @@ function validateScene(scene) {
     if (d.match440 !== false) return ['f0=440 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 400.67) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 400.60) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 399.22) > 0.01) return ['A=0.30 m のときの 1 回目の上向きの音が間違っています'];
     if (Math.abs(d.vA030[2] - 1.9900) > 0.001) return ['A=0.30 m のときの 3 回目の中心の速さが間違っています'];
@@ -16653,11 +16653,11 @@ function validateScene(scene) {
     if (d.match440 !== false) return ['f0=440 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 400.68) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 400.75) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 402.15) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
     if (Math.abs(d.vA030[2] - 1.9900) > 0.001) return ['A=0.30 m のときの 3 回目の中心の速さが間違っています'];
@@ -16740,11 +16740,11 @@ function validateScene(scene) {
     if (d.match440 !== false) return ['f0=440 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 403.44) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 403.52) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 404.93) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
     if (Math.abs(d.vA030[3] - 1.5875) > 0.001) return ['A=0.30 m のときの 4 回目の中心の速さが間違っています'];
@@ -16825,12 +16825,12 @@ function validateScene(scene) {
     if (d.match440 !== false) return ['f0=440 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 402.50) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 399.86) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== true) return ['μ=0.40 で 2 回目の中心の音が共鳴しなくなっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 402.58) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 399.62) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== true) return ['μ=0.40 で共鳴が 2 回目の中心にずれるはずです'];
     if (d.matchMu40Second !== true) return ['μ=0.40 で 2 回目の中心の音が共鳴しなくなっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 403.99) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -16919,12 +16919,12 @@ function validateScene(scene) {
     if (d.match880 !== false) return ['f0=880 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 799.44) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 794.18) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 799.60) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 793.72) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== true) return ['μ=0.40 で共鳴がなくなっています'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 802.39) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -17013,12 +17013,12 @@ function validateScene(scene) {
     if (d.match880 !== false) return ['f0=880 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 806.95) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 801.64) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 807.10) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 801.17) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 809.92) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -17107,12 +17107,12 @@ function validateScene(scene) {
     if (d.match1320 !== false) return ['f0=1320 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1199.15) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1191.26) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1199.39) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1190.57) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 1203.58) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -17203,12 +17203,12 @@ function validateScene(scene) {
     if (d.match1760 !== false) return ['f0=1760 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1598.86) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1588.33) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1599.17) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1587.41) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 1604.75) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -17299,12 +17299,12 @@ function validateScene(scene) {
     if (d.match1760 !== false) return ['f0=1760 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1613.86) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1603.24) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1614.18) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1602.31) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 1619.82) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -17397,12 +17397,12 @@ function validateScene(scene) {
     if (d.match2200 !== false) return ['f0=2200 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1998.58) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1985.42) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1998.96) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1984.27) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2005.95) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -17494,12 +17494,12 @@ function validateScene(scene) {
     if (d.match2200 !== false) return ['f0=2200 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2017.33) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2004.06) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2017.72) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2002.89) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2024.77) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -17591,12 +17591,12 @@ function validateScene(scene) {
     if (d.match880 !== false) return ['f0=880 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 801.33) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 796.06) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 801.49) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 795.60) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 804.29) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -17697,12 +17697,12 @@ function validateScene(scene) {
     if (d.match1320 !== false) return ['f0=1320 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1202.01) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1194.10) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1202.25) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1193.38) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 1206.44) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -17803,14 +17803,14 @@ function validateScene(scene) {
     if (d.match1320 !== false) return ['f0=1320 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1207.49) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1199.55) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (Math.round(d.fMu40Centre[0]) !== 1207) return ['μ=0.40 の 1 回目の中心の音が 1207 Hz になりません'];
-    if (d.matchMu40Second !== true) return ['μ=0.40 で 2 回目の中心の共鳴がなくなっています（2 回目の中心に移るはず）'];
-    if (d.matchMu40 !== true) return ['μ=0.40 で共鳴がなくなっています（2 回目の中心に移るはず）'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1207.73) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1198.83) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.round(d.fMu40Centre[0]) !== 1208) return ['μ=0.40 の 1 回目の中心の音が 1208 Hz になりません'];
+    if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 1211.95) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
     if (Math.abs(d.vA030[2] - 1.9900) > 0.001) return ['A=0.30 m のときの 3 回目の中心の速さが間違っています'];
@@ -17910,16 +17910,16 @@ function validateScene(scene) {
     if (d.match880 !== false) return ['f0=880 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 804.99) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 799.69) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40Second !== true) return ['μ=0.40 で共鳴が 2 回目の中心にずれるはずです'];
-    if (d.matchMu40 !== true) return ['μ=0.40 で共鳴が 2 回目の中心にずれるはずです'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 805.14) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 799.23) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 807.96) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
     if (Math.abs(d.fA030Centre[1] - 795.72) > 0.01) return ['A=0.30 m のときの 1 回目の上向きの音が間違っています'];
@@ -18032,16 +18032,16 @@ function validateScene(scene) {
     if (d.match880 !== false) return ['f0=880 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 800.55) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 805.84) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40First !== false) return ['μ=0.40 で 1 回目の中心でも共鳴してしまっています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 800.40) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 806.31) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40First !== true) return ['μ=0.40 で 1 回目の中心の共鳴がなくなっています'];
+    if (d.matchMu40 !== true) return ['μ=0.40 で共鳴がなくなっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 797.65) > 0.01) return ['A=0.30 m のときの 1 回目の上向きの音が間違っています'];
     if (Math.abs(d.fA030Centre[1] - 809.90) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -18153,14 +18153,14 @@ function validateScene(scene) {
     if (d.match880 !== false) return ['f0=880 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1200.83) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1208.76) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1200.60) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1209.47) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
     if (d.matchMu40First !== false) return ['μ=0.40 で 1 回目の中心でも共鳴してしまっています'];
     if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
@@ -18272,15 +18272,15 @@ function validateScene(scene) {
     if (d.match880Turn !== false) return ['f0=880 Hz の折り返し点でも共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 803.66) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 798.37) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 の中心でも共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 803.82) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 797.91) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchTurnMu40 !== true) return ['μ=0.40 でも折り返し点の共鳴は残るはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 806.63) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -18395,17 +18395,17 @@ function validateScene(scene) {
     if (d.match880Turn !== false) return ['f0=880 Hz の折り返し点でも共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1205.49) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1205.4928) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（1205.4928 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[0]) !== 1205) return ['μ=0.40 のときの 1 回目の下向きの音は 1 Hz 単位で 1205 Hz になるはずです（厳密値が 1205.5 の境界より下）'];
-    if (Math.abs(d.fMu40Centre[1] - 1197.56) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 の中心でも共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1205.73) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1205.7270) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（1205.7270 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[0]) !== 1206) return ['μ=0.40 のときの 1 回目の下向きの音は 1 Hz 単位で 1206 Hz になるはずです（厳密値が 1205.5 の境界より下）'];
+    if (Math.abs(d.fMu40Centre[1] - 1196.87) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchTurnMu40 !== true) return ['μ=0.40 でも折り返し点の共鳴は残るはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 1209.94) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -18509,12 +18509,12 @@ function validateScene(scene) {
     if (d.match1760 !== false) return ['f0=1760 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1602.68) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1592.14) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1603.00) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1591.19) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 1608.59) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -18616,18 +18616,18 @@ function validateScene(scene) {
     if (d.match1760 !== false) return ['f0=1760 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1609.99) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1599.39) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8961) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1610.31) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1598.44) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
     // μ=0.40 の 1 回目の上向きの音の厳密値は 1599.3909 Hz → 1599 Hz（f4 と 0.61 Hz 離れている）。DH・DR・DV とは違い、共鳴は 2 回目の中心に移らない。
-    if (Math.abs(d.fMu40Centre[1] - 1599.3909) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（1599.3909 Hz のはず）'];
-    if (Math.abs(d.fMu40Centre[1] - d.f4 + 0.6091) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音と f4 との差が間違っています（−0.6091 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[1]) !== 1599) return ['μ=0.40 のときの 1 回目の上向きの音が 1599 Hz になりません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
-    if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心に共鳴が移ってしまっています'];
+    if (Math.abs(d.fMu40Centre[1] - 1598.4370) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（1598.4370 Hz のはず）'];
+    if (Math.abs(d.fMu40Centre[1] - d.f4 + 1.5630) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音と f4 との差が間違っています（−1.5630 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[1]) !== 1598) return ['μ=0.40 のときの 1 回目の上向きの音が 1598 Hz になりません'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
+    if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 1615.92) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
     if (Math.abs(d.vA030[2] - 1.9900) > 0.001) return ['A=0.30 m のときの 3 回目の中心の速さが間違っています'];
@@ -18736,14 +18736,14 @@ function validateScene(scene) {
     if (d.match1760 !== false) return ['f0=1760 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1601.11) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1611.69) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1600.81) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1612.63) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
     if (d.matchMu40First !== false) return ['μ=0.40 で 1 回目の中心でも共鳴してしまっています'];
     if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
@@ -18864,17 +18864,17 @@ function validateScene(scene) {
     if (d.match1760Turn !== false) return ['f0=1760 Hz の折り返し点でも共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1607.32) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1607.3237) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（1607.3237 Hz のはず）'];
-    if (Math.abs(d.fMu40Centre[1] - 1596.75) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1596.7463) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（1596.7463 Hz のはず）'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 の中心でも共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1607.64) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1607.6359) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（1607.6359 Hz のはず）'];
+    if (Math.abs(d.fMu40Centre[1] - 1595.82) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1595.8208) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（1595.8208 Hz のはず）'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchTurnMu40 !== true) return ['μ=0.40 でも折り返し点の共鳴は残るはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 1613.25) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -18982,12 +18982,12 @@ function validateScene(scene) {
     if (d.match2200 !== false) return ['f0=2200 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2003.36) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1990.17) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2003.76) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1988.99) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2010.75) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -19094,18 +19094,18 @@ function validateScene(scene) {
     if (d.match2200 !== false) return ['f0=2200 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2012.49) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2012.89) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
     // μ=0.40 の下向きの音の厳密値は 2012.4898 Hz（2012.5 Hz の境界より 0.0102 Hz 下）。有効数字3けたでは 2012 Hz になる。
-    if (Math.abs(d.fMu40Centre[0] - 2012.4898) > 0.001) return ['μ=0.40 のときの下向きの音の厳密値が間違っています（2012.4898 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[0]) !== 2012) return ['μ=0.40 のときの下向きの音は有効数字3けたで 2012 Hz になるはずです（2012.5 Hz の境界より下）'];
-    if (Math.abs(d.fMu40Centre[1] - 1999.25) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1999.2461) > 0.001) return ['μ=0.40 のときの上向きの音の厳密値が間違っています（1999.2461 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[1]) !== 1999) return ['μ=0.40 のときの上向きの音は有効数字3けたで 1999 Hz になるはずです（f5 と 0.75 Hz 離れている）'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
-    if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています（DH・DR・DV とは違い、移らずに消えるはず）'];
+    if (Math.abs(d.fMu40Centre[0] - 2012.8925) > 0.001) return ['μ=0.40 のときの下向きの音の厳密値が間違っています（2012.8925 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[0]) !== 2013) return ['μ=0.40 のときの下向きの音は有効数字3けたで 2013 Hz になるはずです（2012.5 の境界より上）'];
+    if (Math.abs(d.fMu40Centre[1] - 1998.05) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1998.0537) > 0.001) return ['μ=0.40 のときの上向きの音の厳密値が間違っています（1998.0537 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[1]) !== 1998) return ['μ=0.40 のときの上向きの音は有効数字3けたで 1998 Hz になるはずです（f5 と 1.95 Hz 離れている）'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
+    if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2019.91) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
     if (Math.abs(d.vA030[2] - 1.9900) > 0.001) return ['A=0.30 m のときの 3 回目の中心の速さが間違っています'];
@@ -19220,17 +19220,17 @@ function validateScene(scene) {
     if (d.match2200 !== false) return ['f0=2200 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2001.39) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2014.62) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2001.01) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2015.79) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
     // μ=0.40 の下向きの音の厳密値は 2014.6152 Hz。2014.615 の 2 けた境界より上なので表示は 2014.62 Hz。
-    if (Math.abs(d.fMu40Centre[1] - 2014.6152) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2014.6152 Hz のはず）'];
-    if (d.fMu40Centre[1].toFixed(2) !== '2014.62') return ['μ=0.40 のときの 1 回目の下向きの音の 2 けた表示が 2014.62 Hz になりません'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2015.7891) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2015.7891 Hz のはず）'];
+    if (d.fMu40Centre[1].toFixed(2) !== '2015.79') return ['μ=0.40 のときの 1 回目の下向きの音の 2 けた表示が 2015.79 Hz になりません'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
     if (d.matchMu40First !== false) return ['μ=0.40 で 1 回目の中心でも共鳴してしまっています'];
     if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
@@ -19356,17 +19356,17 @@ function validateScene(scene) {
     if (d.match2200Turn !== false) return ['f0=2200 Hz の折り返し点でも共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2009.15) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2009.1546) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2009.1546 Hz のはず）'];
-    if (Math.abs(d.fMu40Centre[1] - 1995.93) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1995.9329) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（1995.9329 Hz のはず）'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 の中心でも共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2009.54) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2009.5449) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2009.5449 Hz のはず）'];
+    if (Math.abs(d.fMu40Centre[1] - 1994.78) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1994.7760) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（1994.7760 Hz のはず）'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchTurnMu40 !== true) return ['μ=0.40 でも折り返し点の共鳴は残るはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2016.56) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -19464,14 +19464,14 @@ function validateScene(scene) {
     if (d.match2640 !== false) return ['f0=2640 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2398.29) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2382.51) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (!(d.fMu40Centre[1] > 2382.5)) return ['μ=0.40 の 1 回目の上向きの音の厳密値は 2382.5 より上のはずです（2382.5052 Hz）'];
-    if (Math.round(d.fMu40Centre[1]) !== 2383) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 2383 Hz になるはずです'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2398.75) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2381.12) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (!(d.fMu40Centre[1] < 2381.5)) return ['μ=0.40 の 1 回目の上向きの音の厳密値は 2381.5 より下のはずです（2381.1242 Hz）'];
+    if (Math.round(d.fMu40Centre[1]) !== 2381) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 2381 Hz になるはずです'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2407.13) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -19569,14 +19569,14 @@ function validateScene(scene) {
     if (d.match3080 !== false) return ['f0=3080 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2798.01) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2779.60) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.round(d.fMu40Centre[1]) !== 2780) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 2780 Hz になるはずです'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2798.55) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2777.98) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.round(d.fMu40Centre[1]) !== 2778) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 2778 Hz になるはずです'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2808.33) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -19687,14 +19687,14 @@ function validateScene(scene) {
     if (d.match3520 !== false) return ['f0=3520 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 3197.72) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 3176.68) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.round(d.fMu40Centre[1]) !== 3177) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 3177 Hz になるはずです'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 3198.34) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 3174.84) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.round(d.fMu40Centre[1]) !== 3175) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 3175 Hz になるはずです'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 3209.51) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -19811,17 +19811,17 @@ function validateScene(scene) {
     if (d.match3520 !== false) return ['f0=3520 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 3227.74) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 3206.50) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 3228.36) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 3204.64) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
     // μ=0.40 の 1 回目の上向きの音の厳密値は 3206.4961 Hz で、境界 3206.5 の 0.0039 Hz 下のため最寄り整数は 3206 Hz（2 けた表示は 3206.50）。
-    if (Math.abs(d.fMu40Centre[1] - 3206.4961) > 0.001) return ['μ=0.40 の 1 回目の上向きの音の厳密値が間違っています（3206.4961 Hz のはず）'];
-    if (!(d.fMu40Centre[1] < 3206.5)) return ['μ=0.40 の 1 回目の上向きの音の厳密値は 3206.5 より下のはずです（3206.4961 Hz）'];
-    if (Math.round(d.fMu40Centre[1]) !== 3206) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 3206 Hz になるはずです'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.fMu40Centre[1] - 3204.6375) > 0.001) return ['μ=0.40 の 1 回目の上向きの音の厳密値が間違っています（3204.6375 Hz のはず）'];
+    if (!(d.fMu40Centre[1] > 3204.5)) return ['μ=0.40 の 1 回目の上向きの音の厳密値は 3204.5 より上のはずです（3204.6375 Hz）'];
+    if (Math.round(d.fMu40Centre[1]) !== 3205) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 3205 Hz になるはずです'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 3239.64) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -19933,13 +19933,13 @@ function validateScene(scene) {
     if (d.match3520 !== false) return ['f0=3520 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 3205.38) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 3184.28) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 3206.00) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 3182.44) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 3217.20) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -20055,16 +20055,16 @@ function validateScene(scene) {
     if (d.match3520 !== false) return ['f0=3520 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 3219.98) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 3198.79) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 3220.61) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 3196.94) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
     // μ=0.40 の 1 回目の上向きの音の厳密値は 3198.7918 Hz で、3200 Hz に 1 Hz 足りないため 3199 Hz になる。
-    if (Math.abs(d.fMu40Centre[1] - 3198.7918) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（3198.7918 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[1]) !== 3199) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 3199 Hz になるはずです'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.fMu40Centre[1] - 3196.9377) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（3196.9377 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[1]) !== 3197) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 3197 Hz になるはずです'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 3231.86) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -20202,18 +20202,18 @@ function validateScene(scene) {
     if (d.match3520 !== false) return ['f0=3520 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 3202.24) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 3202.2392) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（3202.2392 Hz のはず）'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8961) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 3201.60) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 3201.6045) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（3201.6045 Hz のはず）'];
     if (Math.round(d.fMu40Centre[0]) !== 3202) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 3202 Hz になるはずです'];
-    if (Math.abs(d.fMu40Centre[1] - 3223.40) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 3223.3983) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（3223.3983 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[1]) !== 3223) return ['μ=0.40 の 1 回目の下向きの音は整数に丸めると 3223 Hz になるはずです'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 3225.33) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 3225.3311) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（3225.3311 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[1]) !== 3225) return ['μ=0.40 の 1 回目の下向きの音は整数に丸めると 3225 Hz になるはずです'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0078460969)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0078 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
     if (d.matchMu40First !== false) return ['μ=0.40 で 1 回目の中心でも共鳴してしまっています'];
     if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
@@ -20319,13 +20319,13 @@ function validateScene(scene) {
     if (d.match2640 !== false) return ['f0=2640 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2420.80) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2404.87) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2421.27) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2403.48) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2429.73) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -20424,12 +20424,12 @@ function validateScene(scene) {
     if (d.match2640 !== false) return ['f0=2640 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2404.02) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2388.20) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2404.50) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2386.78) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2412.89) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -20531,15 +20531,15 @@ function validateScene(scene) {
     if (d.match2640 !== false) return ['f0=2640 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2414.98) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2399.09) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2415.47) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2397.66) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
     // μ=0.40 の上向きの音の厳密値は 2399.0914 Hz（f6 と −0.91 Hz 差で惜しいが、整数に丸めると 2399 Hz で共鳴しない）。
-    if (Math.abs(d.fMu40Centre[1] - 2399.0914) > 0.001) return ['μ=0.40 のときの上向きの音の厳密値が間違っています（2399.0914 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[1]) !== 2399) return ['μ=0.40 の上向きの音は整数に丸めると 2399 Hz になるはずです'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.fMu40Centre[1] - 2397.6604) > 0.001) return ['μ=0.40 のときの上向きの音の厳密値が間違っています（2397.6604 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[1]) !== 2398) return ['μ=0.40 の上向きの音は整数に丸めると 2398 Hz になるはずです'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2423.89) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -20662,18 +20662,18 @@ function validateScene(scene) {
     if (d.match2640 !== false) return ['f0=2640 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2401.68) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2417.55) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2401.21) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2418.95) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
     // μ=0.40 の上向きの音の厳密値は 2401.6769 Hz、下向きの音の厳密値は 2417.5463 Hz。2417.545 の 2 けた境界より上なので表示は 2417.55 Hz。
-    if (Math.abs(d.fMu40Centre[0] - 2401.6769) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（2401.6769 Hz のはず）'];
-    if (Math.abs(d.fMu40Centre[1] - 2417.5463) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2417.5463 Hz のはず）'];
-    if (d.fMu40Centre[1].toFixed(2) !== '2417.55') return ['μ=0.40 のときの 1 回目の下向きの音の 2 けた表示が 2417.55 Hz になりません'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2401.2147) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（2401.2147 Hz のはず）'];
+    if (Math.abs(d.fMu40Centre[1] - 2418.9549) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2418.9549 Hz のはず）'];
+    if (d.fMu40Centre[1].toFixed(2) !== '2418.95') return ['μ=0.40 のときの 1 回目の下向きの音の 2 けた表示が 2418.95 Hz になりません'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
     if (d.matchMu40First !== false) return ['μ=0.40 で 1 回目の中心でも共鳴してしまっています'];
     if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
@@ -20824,19 +20824,19 @@ function validateScene(scene) {
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
     if (d.matchClosedCentre !== false) return ['閉管で中心の音まで共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2410.99) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2410.9855) > 0.001) return ['μ=0.40 の 1 回目の下向きの音の厳密値が間違っています（2410.9855 Hz のはず）'];
-    if (Math.abs(d.fMu40Centre[1] - 2395.12) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2395.1194) > 0.001) return ['μ=0.40 の 1 回目の上向きの音の厳密値が間違っています（2395.1194 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[0]) !== 2411 || Math.round(d.fMu40Centre[1]) !== 2395) return ['μ=0.40 の中心の音の整数値が間違っています（2411/2395 Hz のはず）'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (Math.abs((d.e0J - d.heatMu40J) - 0.08) > 1e-9) return ['μ=0.40 のときの残りのエネルギーが間違っています（0.08 J のはず）'];
-    if (d.matchMu40 !== false) return ['μ=0.40 の中心でも共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2411.45) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2411.4539) > 0.001) return ['μ=0.40 の 1 回目の下向きの音の厳密値が間違っています（2411.4539 Hz のはず）'];
+    if (Math.abs(d.fMu40Centre[1] - 2393.73) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2393.7312) > 0.001) return ['μ=0.40 の 1 回目の上向きの音の厳密値が間違っています（2393.7312 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[0]) !== 2411 || Math.round(d.fMu40Centre[1]) !== 2394) return ['μ=0.40 の中心の音の整数値が間違っています（2411/2394 Hz のはず）'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.abs((d.e0J - d.heatMu40J) - 0.003872) > 1e-9) return ['μ=0.40 のときの残りのエネルギーが間違っています（0.0039 J のはず）'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchTurnMu40 !== true) return ['μ=0.40 でも折り返し点の共鳴は残るはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2419.88) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -20949,14 +20949,14 @@ function validateScene(scene) {
     if (d.match3080 !== false) return ['f0=3080 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2824.27) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2805.68) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.round(d.fMu40Centre[1]) !== 2806) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 2806 Hz になるはずです'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2824.82) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2804.06) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.round(d.fMu40Centre[1]) !== 2804) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 2804 Hz になるはずです'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2834.68) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -21061,13 +21061,13 @@ function validateScene(scene) {
     if (d.match3080 !== false) return ['f0=3080 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2804.70) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2786.24) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8961) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2805.26) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2784.58) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2815.04) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -21179,17 +21179,17 @@ function validateScene(scene) {
     if (d.match3080 !== false) return ['f0=3080 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2817.49) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8961) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2818.05) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
     // μ=0.40 の 1 回目の下向きの音の厳密値は 2817.4877 Hz で、境界 2817.5 の 0.0123 Hz 下のため 2817 Hz になる。
-    if (Math.abs(d.fMu40Centre[0] - 2817.4877) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2817.4877 Hz のはず）'];
-    if (!(d.fMu40Centre[0] < 2817.5)) return ['μ=0.40 の 1 回目の下向きの音の厳密値は 2817.5 より下のはずです（2817.4877 Hz）'];
-    if (Math.round(d.fMu40Centre[0]) !== 2817) return ['μ=0.40 の 1 回目の下向きの音は整数に丸めると 2817 Hz になるはずです'];
-    if (Math.abs(d.fMu40Centre[1] - 2798.95) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.fMu40Centre[0] - 2818.0515) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2818.0515 Hz のはず）'];
+    if (!(d.fMu40Centre[0] < 2818.5)) return ['μ=0.40 の 1 回目の下向きの音の厳密値は 2818.5 より下のはずです（2818.0515 Hz）'];
+    if (Math.round(d.fMu40Centre[0]) !== 2818) return ['μ=0.40 の 1 回目の下向きの音は整数に丸めると 2818 Hz になるはずです'];
+    if (Math.abs(d.fMu40Centre[1] - 2797.28) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2827.88) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -21321,20 +21321,20 @@ function validateScene(scene) {
     if (d.match3080 !== false) return ['f0=3080 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2801.95) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2801.9530) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（2801.9530 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[0]) !== 2802) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 2802 Hz になるはずです'];
-    if (Math.abs(d.fMu40Centre[1] - 2820.47) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8961) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2801.40) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2801.3977) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（2801.3977 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[0]) !== 2801) return ['μ=0.40 の 1 回目の上向きの音は整数に丸めると 2801 Hz になるはずです'];
+    if (Math.abs(d.fMu40Centre[1] - 2822.16) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
     // μ=0.40 の 1 回目の下向きの音の厳密値は 2820.4673 Hz で、境界 2820.5 の 0.0327 Hz 下のため 2820 Hz になる。
-    if (Math.abs(d.fMu40Centre[1] - 2820.4673) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2820.4673 Hz のはず）'];
-    if (!(d.fMu40Centre[1] < 2820.5)) return ['μ=0.40 の 1 回目の下向きの音の厳密値は 2820.5 より下のはずです（2820.4673 Hz）'];
-    if (Math.round(d.fMu40Centre[1]) !== 2820) return ['μ=0.40 の 1 回目の下向きの音は整数に丸めると 2820 Hz になるはずです'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2822.1584) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2822.1584 Hz のはず）'];
+    if (!(d.fMu40Centre[1] < 2822.5)) return ['μ=0.40 の 1 回目の下向きの音の厳密値は 2822.5 より下のはずです（2822.1584 Hz）'];
+    if (Math.round(d.fMu40Centre[1]) !== 2822) return ['μ=0.40 の 1 回目の下向きの音は整数に丸めると 2822 Hz になるはずです'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0078460969)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0078 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
     if (d.matchMu40First !== false) return ['μ=0.40 で 1 回目の中心でも共鳴してしまっています'];
     if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
@@ -21440,13 +21440,13 @@ function validateScene(scene) {
     if (d.match2640 !== false) return ['f0=2640 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2420.80) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2404.87) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2421.27) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2403.48) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2429.73) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -21545,12 +21545,12 @@ function validateScene(scene) {
     if (d.match2640 !== false) return ['f0=2640 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2404.02) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2388.20) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2404.50) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2386.78) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2412.89) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -21652,15 +21652,15 @@ function validateScene(scene) {
     if (d.match2640 !== false) return ['f0=2640 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2414.98) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2399.09) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2415.47) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2397.66) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
     // μ=0.40 の上向きの音の厳密値は 2399.0914 Hz（f6 と −0.91 Hz 差で惜しいが、整数に丸めると 2399 Hz で共鳴しない）。
-    if (Math.abs(d.fMu40Centre[1] - 2399.0914) > 0.001) return ['μ=0.40 のときの上向きの音の厳密値が間違っています（2399.0914 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[1]) !== 2399) return ['μ=0.40 の上向きの音は整数に丸めると 2399 Hz になるはずです'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.fMu40Centre[1] - 2397.6604) > 0.001) return ['μ=0.40 のときの上向きの音の厳密値が間違っています（2397.6604 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[1]) !== 2398) return ['μ=0.40 の上向きの音は整数に丸めると 2398 Hz になるはずです'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2423.89) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -21783,18 +21783,18 @@ function validateScene(scene) {
     if (d.match2640 !== false) return ['f0=2640 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2401.68) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2417.55) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2401.21) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2418.95) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
     // μ=0.40 の上向きの音の厳密値は 2401.6769 Hz、下向きの音の厳密値は 2417.5463 Hz。2417.545 の 2 けた境界より上なので表示は 2417.55 Hz。
-    if (Math.abs(d.fMu40Centre[0] - 2401.6769) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（2401.6769 Hz のはず）'];
-    if (Math.abs(d.fMu40Centre[1] - 2417.5463) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2417.5463 Hz のはず）'];
-    if (d.fMu40Centre[1].toFixed(2) !== '2417.55') return ['μ=0.40 のときの 1 回目の下向きの音の 2 けた表示が 2417.55 Hz になりません'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2401.2147) > 0.001) return ['μ=0.40 のときの 1 回目の上向きの音の厳密値が間違っています（2401.2147 Hz のはず）'];
+    if (Math.abs(d.fMu40Centre[1] - 2418.9549) > 0.001) return ['μ=0.40 のときの 1 回目の下向きの音の厳密値が間違っています（2418.9549 Hz のはず）'];
+    if (d.fMu40Centre[1].toFixed(2) !== '2418.95') return ['μ=0.40 のときの 1 回目の下向きの音の 2 けた表示が 2418.95 Hz になりません'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
     if (d.matchMu40First !== false) return ['μ=0.40 で 1 回目の中心でも共鳴してしまっています'];
     if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
@@ -21945,19 +21945,19 @@ function validateScene(scene) {
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
     if (d.matchClosedCentre !== false) return ['閉管で中心の音まで共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2410.99) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2410.9855) > 0.001) return ['μ=0.40 の 1 回目の下向きの音の厳密値が間違っています（2410.9855 Hz のはず）'];
-    if (Math.abs(d.fMu40Centre[1] - 2395.12) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2395.1194) > 0.001) return ['μ=0.40 の 1 回目の上向きの音の厳密値が間違っています（2395.1194 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[0]) !== 2411 || Math.round(d.fMu40Centre[1]) !== 2395) return ['μ=0.40 の中心の音の整数値が間違っています（2411/2395 Hz のはず）'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (Math.abs((d.e0J - d.heatMu40J) - 0.08) > 1e-9) return ['μ=0.40 のときの残りのエネルギーが間違っています（0.08 J のはず）'];
-    if (d.matchMu40 !== false) return ['μ=0.40 の中心でも共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8904) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2411.45) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2411.4539) > 0.001) return ['μ=0.40 の 1 回目の下向きの音の厳密値が間違っています（2411.4539 Hz のはず）'];
+    if (Math.abs(d.fMu40Centre[1] - 2393.73) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2393.7312) > 0.001) return ['μ=0.40 の 1 回目の上向きの音の厳密値が間違っています（2393.7312 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[0]) !== 2411 || Math.round(d.fMu40Centre[1]) !== 2394) return ['μ=0.40 の中心の音の整数値が間違っています（2411/2394 Hz のはず）'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0088)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0088 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.abs((d.e0J - d.heatMu40J) - 0.003872) > 1e-9) return ['μ=0.40 のときの残りのエネルギーが間違っています（0.0039 J のはず）'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchTurnMu40 !== true) return ['μ=0.40 でも折り返し点の共鳴は残るはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2419.88) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -22111,19 +22111,19 @@ function validateScene(scene) {
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9 || Math.abs(d.fc7 - 1400) > 1e-9 || Math.abs(d.fc9 - 1800) > 1e-9 || Math.abs(d.fc11 - 2200) > 1e-9 || Math.abs(d.fc13 - 2600) > 1e-9 || Math.abs(d.fc15 - 3000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
     if (d.matchClosedCentre !== false) return ['閉管で中心の音まで共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.vMu40[1] - 0.6928) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2812.82) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 2812.8165) > 0.001) return ['μ=0.40 の 1 回目の下向きの音の厳密値が間違っています（2812.8165 Hz のはず）'];
-    if (Math.abs(d.fMu40Centre[1] - 2794.31) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 2794.3060) > 0.001) return ['μ=0.40 の 1 回目の上向きの音の厳密値が間違っています（2794.3060 Hz のはず）'];
-    if (Math.round(d.fMu40Centre[0]) !== 2813 || Math.round(d.fMu40Centre[1]) !== 2794) return ['μ=0.40 の中心の音の整数値が間違っています（2813/2794 Hz のはず）'];
-    if (Math.abs(d.ampsMu40[2] - 0.04) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（0.04 m のはず）'];
-    if (Math.abs(d.k * d.ampsMu40[2] - d.fMu40) > 1e-9) return ['μ=0.40 のときの止まる位置のばねの力が最大静止摩擦とつり合いません'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (Math.abs((d.e0J - d.heatMu40J) - 0.08) > 1e-9) return ['μ=0.40 のときの残りのエネルギーが間違っています（0.08 J のはず）'];
-    if (d.matchMu40 !== false) return ['μ=0.40 の中心でも共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6169) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.vMu40[1] - 0.8961) > 0.001) return ['μ=0.40 のときの 2 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2813.38) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 2813.3793) > 0.001) return ['μ=0.40 の 1 回目の下向きの音の厳密値が間違っています（2813.3793 Hz のはず）'];
+    if (Math.abs(d.fMu40Centre[1] - 2792.64) > 0.01) return ['μ=0.40 のときの 1 回目の上向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 2792.6394) > 0.001) return ['μ=0.40 の 1 回目の上向きの音の厳密値が間違っています（2792.6394 Hz のはず）'];
+    if (Math.round(d.fMu40Centre[0]) !== 2813 || Math.round(d.fMu40Centre[1]) !== 2793) return ['μ=0.40 の中心の音の整数値が間違っています（2813/2793 Hz のはず）'];
+    if (Math.abs(d.ampsMu40[3] - (-0.0078460969)) > 1e-9) return ['μ=0.40 のときの止まる位置が間違っています（つりあいから 0.0078 m のはず）'];
+    if (!(Math.abs(d.k * d.ampsMu40[3]) < d.fMu40 && d.ampsMu40[2] > d.dMu40)) return ['μ=0.40 のときの止まる位置が静止摩擦の不感帯に入っていません'];
+    if (Math.abs(d.distMu40M - 0.5764617093) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.9969219382) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (Math.abs((d.e0J - d.heatMu40J) - 0.0030780618) > 1e-9) return ['μ=0.40 のときの残りのエネルギーが間違っています（0.0031 J のはず）'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchTurnMu40 !== true) return ['μ=0.40 でも折り返し点の共鳴は残るはずです'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 2823.19) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -22228,12 +22228,12 @@ function validateScene(scene) {
     if (d.match1320 !== false) return ['f0=1320 Hz で共鳴してしまっています'];
     if (Math.abs(d.fc1 - 200) > 1e-9 || Math.abs(d.fc3 - 600) > 1e-9 || Math.abs(d.fc5 - 1000) > 1e-9) return ['閉管の振動数が間違っています'];
     if (d.matchClosed !== false) return ['閉管で共鳴してしまっています'];
-    if (Math.abs(d.vMu40[0] - 1.5492) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
-    if (Math.abs(d.fMu40Centre[0] - 1210.40) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
-    if (Math.abs(d.fMu40Centre[1] - 1202.43) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
-    if (Math.abs(d.distMu40M - 0.48) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
-    if (Math.abs(d.heatMu40J - 1.92) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
-    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴してしまっています'];
+    if (Math.abs(d.vMu40[0] - 1.6149) > 0.001) return ['μ=0.40 のときの 1 回目の中心の速さが間違っています'];
+    if (Math.abs(d.fMu40Centre[0] - 1210.63) > 0.01) return ['μ=0.40 のときの 1 回目の下向きの音が間違っています'];
+    if (Math.abs(d.fMu40Centre[1] - 1201.73) > 0.01) return ['μ=0.40 のときの 2 回目の上向きの音が間違っています'];
+    if (Math.abs(d.distMu40M - 0.5736) > 1e-9) return ['μ=0.40 のときの動いた距離が間違っています'];
+    if (Math.abs(d.heatMu40J - 1.996128) > 1e-9) return ['μ=0.40 のときの熱が間違っています'];
+    if (d.matchMu40 !== false) return ['μ=0.40 で共鳴がすっかりなくなるはずです'];
     if (d.matchMu40Second !== false) return ['μ=0.40 で 2 回目の中心でも共鳴してしまっています'];
     if (Math.abs(d.vA030[0] - 2.7928) > 0.001) return ['A=0.30 m のときの 1 回目の中心の速さが間違っています'];
     if (Math.abs(d.fA030Centre[0] - 1214.86) > 0.01) return ['A=0.30 m のときの 1 回目の下向きの音が間違っています'];
@@ -33424,10 +33424,10 @@ function drawBase(svg, scene) {
         { name: '下向き1回目 800 Hz', w: d.fCentreHz[0] * 0.2, val: '800 Hz', color: '#ffd24d' },
         { name: 'L=0.2125 m f1', w: d.f1L02125 * 0.2, val: '800 Hz', color: '#b3e6b3' },
         { name: 'f0=880 Hz 885 Hz', w: d.f880Centre[0] * 0.2, val: '885 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 799 Hz', w: d.fMu40Centre[0] * 0.2, val: '799 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 800 Hz', w: d.fMu40Centre[0] * 0.2, val: '800 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.2125 m なら f1=800 Hz で共鳴');
-      note(274, 'μ=0.40 なら 799 Hz で共鳴しない');
+      note(274, 'μ=0.40 でも 1 回目で共鳴');
       note(292, 'A=0.30 m なら 3 回目で共鳴');
     }
 
@@ -33659,10 +33659,10 @@ function drawBase(svg, scene) {
         { name: '上向き1回目 800 Hz', w: d.fCentreHz[1] * 0.2, val: '800 Hz', color: '#ffd24d' },
         { name: 'L=0.2125 m f1', w: d.f1L02125 * 0.2, val: '800 Hz', color: '#b3e6b3' },
         { name: 'f0=880 Hz 876 Hz', w: d.f880Centre[1] * 0.2, val: '876 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 802 Hz', w: d.fMu40Centre[1] * 0.2, val: '802 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 801 Hz', w: d.fMu40Centre[1] * 0.2, val: '801 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.2125 m なら f1=800 Hz で共鳴');
-      note(274, 'μ=0.40 なら 802 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 801 Hz で共鳴しない');
       note(292, 'A=0.30 m なら 4 回目で共鳴');
     }
 
@@ -34381,10 +34381,10 @@ function drawBase(svg, scene) {
         { name: '上向き1回目 1600 Hz', w: d.fCentreHz[1] * 0.10, val: '1600 Hz', color: '#ffd24d' },
         { name: 'L=0.10625 m f1', w: d.f1L010625 * 0.10, val: '1600 Hz', color: '#b3e6b3' },
         { name: 'f0=1760 Hz 1769 Hz', w: d.f1760Centre[0] * 0.10, val: '1769 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 1603 Hz', w: d.fMu40Centre[1] * 0.10, val: '1603 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 1602 Hz', w: d.fMu40Centre[1] * 0.10, val: '1602 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.10625 m なら f1=1600 Hz で共鳴');
-      note(274, 'μ=0.40 なら 1603 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 1602 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -34870,10 +34870,10 @@ function drawBase(svg, scene) {
         { name: '上向き1回目 2000 Hz', w: d.fCentreHz[1] * 0.085, val: '2000 Hz', color: '#ffd24d' },
         { name: 'L=0.085 m f1', w: d.f1L0085 * 0.085, val: '2000 Hz', color: '#b3e6b3' },
         { name: 'f0=2200 Hz 2191 Hz', w: d.f2200Centre[1] * 0.085, val: '2191 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2004 Hz', w: d.fMu40Centre[1] * 0.085, val: '2004 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2003 Hz', w: d.fMu40Centre[1] * 0.085, val: '2003 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.085 m なら f1=2000 Hz で共鳴');
-      note(274, 'μ=0.40 なら 2004 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2003 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -35583,10 +35583,10 @@ function drawBase(svg, scene) {
         { name: '上向き4回目 1200 Hz', w: d.fCentreHz[3] * 0.12, val: '1200 Hz', color: '#ffd24d' },
         { name: 'L=0.1417 m f1', w: d.f1L01417 * 0.12, val: '1200 Hz', color: '#b3e6b3' },
         { name: 'f0=1320 Hz 1318 Hz', w: d.f1320Centre[3] * 0.12, val: '1318 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 上向き 1200 Hz', w: d.fMu40Centre[1] * 0.12, val: '1200 Hz', color: '#b3e6b3' },
+        { name: 'μ=0.40 上向き 1199 Hz', w: d.fMu40Centre[1] * 0.12, val: '1199 Hz', color: '#b3e6b3' },
       ]);
       note(256, 'L=0.1417 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 2 回目で共鳴');
+      note(274, 'μ=0.40 なら 1199 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -35819,10 +35819,10 @@ function drawBase(svg, scene) {
         { name: '上向き2回目 800 Hz', w: d.fCentreHz[3] * 0.2, val: '800 Hz', color: '#ffd24d' },
         { name: 'L=0.2125 m f1', w: d.f1L02125 * 0.2, val: '800 Hz', color: '#b3e6b3' },
         { name: 'f0=880 Hz 879 Hz', w: d.f880Centre[3] * 0.2, val: '879 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 800 Hz', w: d.fMu40Centre[1] * 0.2, val: '800 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 799 Hz', w: d.fMu40Centre[1] * 0.2, val: '799 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.2125 m なら f1=800 Hz で共鳴');
-      note(274, 'μ=0.40 なら 2 回目で共鳴');
+      note(274, 'μ=0.40 なら 799 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -36055,10 +36055,10 @@ function drawBase(svg, scene) {
         { name: '上向き1回目 800 Hz', w: d.fCentreHz[0] * 0.2, val: '800 Hz', color: '#ffd24d' },
         { name: 'L=0.2125 m f1', w: d.f1L02125 * 0.2, val: '800 Hz', color: '#b3e6b3' },
         { name: 'f0=880 Hz 875 Hz', w: d.f880Centre[0] * 0.2, val: '875 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 801 Hz', w: d.fMu40Centre[0] * 0.2, val: '801 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 800 Hz', w: d.fMu40Centre[0] * 0.2, val: '800 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.2125 m なら f1=800 Hz で共鳴');
-      note(274, 'μ=0.40 なら 801 Hz で共鳴しない');
+      note(274, 'μ=0.40 でも 1 回目で共鳴');
       note(292, 'A=0.30 m なら 3 回目で共鳴');
     }
 
@@ -37250,10 +37250,10 @@ function drawBase(svg, scene) {
         { name: '上向き4回目 1600 Hz', w: d.fCentreHz[3] * 0.10, val: '1600 Hz', color: '#ffd24d' },
         { name: 'L=0.10625 m f1', w: d.f1L010625 * 0.10, val: '1600 Hz', color: '#b3e6b3' },
         { name: 'f0=1760 Hz 1757 Hz', w: d.f1760Centre[3] * 0.10, val: '1757 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 上向き 1599 Hz', w: d.fMu40Centre[1] * 0.10, val: '1599 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 上向き 1598 Hz', w: d.fMu40Centre[1] * 0.10, val: '1598 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.10625 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 1599 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 1598 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
   } else if (scene.type === 'slopeSpringFricFourthHarmonicRecedeDopplerResPipe') {
@@ -37974,10 +37974,10 @@ function drawBase(svg, scene) {
         { name: '下向き3回目 2000 Hz', w: d.fCentreHz[2] * 0.08, val: '2000 Hz', color: '#ffd24d' },
         { name: 'L=0.085 m f1', w: d.f1L0085 * 0.08, val: '2000 Hz', color: '#b3e6b3' },
         { name: 'f0=2200 Hz 2206 Hz', w: d.f2200Centre[2] * 0.08, val: '2206 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2003 Hz', w: d.fMu40Centre[0] * 0.08, val: '2003 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2004 Hz', w: d.fMu40Centre[0] * 0.08, val: '2004 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.085 m なら f1=2000 Hz で共鳴');
-      note(274, 'μ=0.40 なら 2003 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2004 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
   } else if (scene.type === 'slopeSpringFricFifthHarmonicFourthCentreDopplerResPipe') {
@@ -38217,10 +38217,10 @@ function drawBase(svg, scene) {
         { name: '上向き4回目 2000 Hz', w: d.fCentreHz[3] * 0.08, val: '2000 Hz', color: '#ffd24d' },
         { name: 'L=0.085 m f1', w: d.f1L0085 * 0.08, val: '2000 Hz', color: '#b3e6b3' },
         { name: 'f0=2200 Hz 2196 Hz', w: d.f2200Centre[3] * 0.08, val: '2196 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2012 Hz', w: d.fMu40Centre[0] * 0.08, val: '2012 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2013 Hz', w: d.fMu40Centre[0] * 0.08, val: '2013 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.085 m なら f1=2000 Hz で共鳴');
-      note(274, 'μ=0.40 なら 2012 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2013 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
   } else if (scene.type === 'slopeSpringFricFifthHarmonicRecedeDopplerResPipe') {
@@ -38949,10 +38949,10 @@ function drawBase(svg, scene) {
         { name: '下向き1回目 2400 Hz', w: d.fCentreHz[0] * 0.065, val: '2400 Hz', color: '#ffd24d' },
         { name: 'L=0.07083 m f1', w: d.f1L007083 * 0.065, val: '2400 Hz', color: '#b3e6b3' },
         { name: 'f0=2640 Hz 2654 Hz', w: d.f2640Centre[0] * 0.065, val: '2654 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2398 Hz', w: d.fMu40Centre[0] * 0.065, val: '2398 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2399 Hz', w: d.fMu40Centre[0] * 0.065, val: '2399 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.07083 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 2398 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2399 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -39200,10 +39200,10 @@ function drawBase(svg, scene) {
         { name: '下向き1回目 2800 Hz', w: d.fCentreHz[0] * 0.055, val: '2800 Hz', color: '#ffd24d' },
         { name: 'L=0.06071 m f1', w: d.f1L006071 * 0.055, val: '2800 Hz', color: '#b3e6b3' },
         { name: 'f0=3080 Hz 3096 Hz', w: d.f3080Centre[0] * 0.055, val: '3096 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2798 Hz', w: d.fMu40Centre[0] * 0.055, val: '2798 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2799 Hz', w: d.fMu40Centre[0] * 0.055, val: '2799 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.06071 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 2798 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2799 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -40665,10 +40665,10 @@ function drawBase(svg, scene) {
         { name: '上向き1回目 2400 Hz', w: d.fCentreHz[1] * 0.065, val: '2400 Hz', color: '#ffd24d' },
         { name: 'L=0.07083 m f1', w: d.f1L007083 * 0.065, val: '2400 Hz', color: '#b3e6b3' },
         { name: 'f0=2640 Hz 2629 Hz', w: d.f2640Centre[1] * 0.065, val: '2629 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2405 Hz', w: d.fMu40Centre[1] * 0.065, val: '2405 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2403 Hz', w: d.fMu40Centre[1] * 0.065, val: '2403 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.07083 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 2405 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2403 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -40915,10 +40915,10 @@ function drawBase(svg, scene) {
         { name: '下向き3回目 2400 Hz', w: d.fCentreHz[2] * 0.065, val: '2400 Hz', color: '#ffd24d' },
         { name: 'L=0.07083 m f1', w: d.f1L007083 * 0.065, val: '2400 Hz', color: '#b3e6b3' },
         { name: 'f0=2640 Hz 2648 Hz', w: d.f2640Centre[2] * 0.065, val: '2648 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2404 Hz', w: d.fMu40Centre[0] * 0.065, val: '2404 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2405 Hz', w: d.fMu40Centre[0] * 0.065, val: '2405 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.07083 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 2404 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2405 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -41416,10 +41416,10 @@ function drawBase(svg, scene) {
         { name: '上向き1回目 2400 Hz', w: d.fCentreHz[0] * 0.065, val: '2400 Hz', color: '#ffd24d' },
         { name: 'L=0.07083 m f1', w: d.f1L007083 * 0.065, val: '2400 Hz', color: '#b3e6b3' },
         { name: 'f0=2640 Hz 2626 Hz', w: d.f2640Centre[0] * 0.065, val: '2626 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2402 Hz', w: d.fMu40Centre[0] * 0.065, val: '2402 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2401 Hz', w: d.fMu40Centre[0] * 0.065, val: '2401 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.07083 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 2402 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2401 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はすっかりない');
     }
   } else if (scene.type === 'slopeSpringFricSixthHarmonicTurnDopplerResPipe') {
@@ -41917,10 +41917,10 @@ function drawBase(svg, scene) {
         { name: '上向き1回目 2800 Hz', w: d.fCentreHz[1] * 0.055, val: '2800 Hz', color: '#ffd24d' },
         { name: 'L=0.06071 m f1', w: d.f1L006071 * 0.055, val: '2800 Hz', color: '#b3e6b3' },
         { name: 'f0=3080 Hz 3067 Hz', w: d.f3080Centre[1] * 0.055, val: '3067 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2806 Hz', w: d.fMu40Centre[1] * 0.055, val: '2806 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2804 Hz', w: d.fMu40Centre[1] * 0.055, val: '2804 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.06071 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 2806 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2804 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -42887,10 +42887,10 @@ function drawBase(svg, scene) {
         { name: '上向き1回目 2400 Hz', w: d.fCentreHz[1] * 0.065, val: '2400 Hz', color: '#ffd24d' },
         { name: 'L=0.07083 m f1', w: d.f1L007083 * 0.065, val: '2400 Hz', color: '#b3e6b3' },
         { name: 'f0=2640 Hz 2629 Hz', w: d.f2640Centre[1] * 0.065, val: '2629 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2405 Hz', w: d.fMu40Centre[1] * 0.065, val: '2405 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2403 Hz', w: d.fMu40Centre[1] * 0.065, val: '2403 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.07083 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 2405 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2403 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -43137,10 +43137,10 @@ function drawBase(svg, scene) {
         { name: '下向き3回目 2400 Hz', w: d.fCentreHz[2] * 0.065, val: '2400 Hz', color: '#ffd24d' },
         { name: 'L=0.07083 m f1', w: d.f1L007083 * 0.065, val: '2400 Hz', color: '#b3e6b3' },
         { name: 'f0=2640 Hz 2648 Hz', w: d.f2640Centre[2] * 0.065, val: '2648 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2404 Hz', w: d.fMu40Centre[0] * 0.065, val: '2404 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2405 Hz', w: d.fMu40Centre[0] * 0.065, val: '2405 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.07083 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 2404 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2405 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はなくなる');
     }
 
@@ -43638,10 +43638,10 @@ function drawBase(svg, scene) {
         { name: '上向き1回目 2400 Hz', w: d.fCentreHz[0] * 0.065, val: '2400 Hz', color: '#ffd24d' },
         { name: 'L=0.07083 m f1', w: d.f1L007083 * 0.065, val: '2400 Hz', color: '#b3e6b3' },
         { name: 'f0=2640 Hz 2626 Hz', w: d.f2640Centre[0] * 0.065, val: '2626 Hz', color: '#cfe3ff' },
-        { name: 'μ=0.40 2402 Hz', w: d.fMu40Centre[0] * 0.065, val: '2402 Hz', color: '#ffb3b3' },
+        { name: 'μ=0.40 2401 Hz', w: d.fMu40Centre[0] * 0.065, val: '2401 Hz', color: '#ffb3b3' },
       ]);
       note(256, 'L=0.07083 m なら f1 と共鳴');
-      note(274, 'μ=0.40 なら 2402 Hz で共鳴しない');
+      note(274, 'μ=0.40 なら 2401 Hz で共鳴しない');
       note(292, 'A=0.30 m なら共鳴はすっかりない');
     }
   } else if (scene.type === 'slopeSpringFricSixthHarmonicTurnDopplerResPipe') {
