@@ -33246,7 +33246,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -33705,7 +33705,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -33934,7 +33934,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -34163,7 +34163,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -34392,7 +34392,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -34622,7 +34622,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -34857,7 +34857,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -35093,7 +35093,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -35331,7 +35331,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -35573,7 +35573,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -35816,7 +35816,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -36060,7 +36060,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -36304,7 +36304,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -36539,7 +36539,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -36777,7 +36777,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -37015,7 +37015,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -37725,7 +37725,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -37960,7 +37960,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -38199,7 +38199,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -38439,7 +38439,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -38922,7 +38922,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -39162,7 +39162,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -39405,7 +39405,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -39891,7 +39891,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -40134,7 +40134,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -40383,7 +40383,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -40633,7 +40633,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -40876,7 +40876,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -41119,7 +41119,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -41849,7 +41849,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -42094,7 +42094,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -42336,7 +42336,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -42578,7 +42578,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -42818,7 +42818,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -43067,7 +43067,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -43318,7 +43318,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -43816,7 +43816,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -44068,7 +44068,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -44318,7 +44318,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -44558,7 +44558,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -45040,7 +45040,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -45289,7 +45289,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -45540,7 +45540,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -46038,7 +46038,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -46290,7 +46290,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
@@ -46545,7 +46545,7 @@ function drawBase(svg, scene) {
       const grv0 = { x: atS(sEdge).x + perpOut.x * 28, y: atS(sEdge).y + perpOut.y * 28 };
       const grv1 = { x: atS(sEdge + 10).x + perpOut.x * 28, y: atS(sEdge + 10).y + perpOut.y * 28 };
       svg.appendChild(el('line', { x1: grv0.x, y1: grv0.y, x2: grv1.x, y2: grv1.y, stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' }));
-      const tS = el('text', { x: 185, y: 104, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
+      const tS = el('text', { x: 224, y: 122, fill: '#b00' }); tS.textContent = 'ばね 15 N'; svg.appendChild(tS);
       const tG = el('text', { x: 169, y: 85 }); tG.textContent = 'mg sinθ 5 N'; svg.appendChild(tG);
       const tN = el('text', { x: 166, y: 66, 'text-anchor': 'end' }); tN.textContent = '自然長'; svg.appendChild(tN);
       const tE = el('text', { x: 196, y: 188 }); tE.textContent = 'つりあい'; svg.appendChild(tE);
