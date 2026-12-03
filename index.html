@@ -1266,6 +1266,13 @@
   <p id="progress-combo-slope-loop-proj-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GE：切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱</h2>
+  <p>Phase 3「切り分けマップ」形式の第8問。時間と「何が一定か」で切り、系で切り、橋渡し量（各状態の p・V・T と内部エネルギー U）でつなぐ。設定は単原子分子の理想気体（γ = 5/3）、状態Aは p = 1.0×10⁵ Pa、V = 0.020 m³、T = 300 K、U = 3000 J（nR = 20/3 J/K）。フェーズ1（系：気体＋自由なピストン、等圧膨張）：TB = 600 K、W = 2000 J、ΔU = 3000 J、Q = 5000 J。フェーズ2（系：気体＋断熱材、断熱膨張）：体積 8 倍で TC = 150 K、pC = 3125 Pa、W = 4500 J、ΔU = −4500 J、Q = 0。フェーズ3（系：気体＋固定ピストン、定積加熱）：pD = 6250 Pa、W = 0、ΔU = Q = 1500 J。全体では W合計 = Q正味 = 6500 J、ΔU合計 = 0（D≠A でも U は温度だけで決まる）。等圧で Q = ΔU とすると 3000 J、断熱を等温とすると TC = 600 K・W ≈ 8318 J、定積で Δp·V を数えると 1000 J もまちがい。等温膨張では W合計 ≈ 10318 J、二原子分子で体積比 32 倍では TC = 150 K・W合計 = 9500 J、定積加熱を先にすると Q = 3000 J で経路依存、600 K 開始では全体が 2 倍。橋渡し量は「各状態の (p,V,T,U)」。</p>
+  <p><a href="content/mechanics/gas-process-map.html">切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱のドリルを開く →</a></p>
+  <p id="progress-combo-gas-process-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -1874,6 +1881,8 @@
       p.comboFricSlopeProjCartSpringMapDone ? '進捗：組み合わせ問題GC・切り分けマップ第6問 粗い床→斜面→水平投射→台車のばねを完了済み ✓' : '進捗：まだ組み合わせ問題GC・切り分けマップ第6問 粗い床→斜面→水平投射→台車のばねは未完了';
     document.getElementById('progress-combo-slope-loop-proj-map').textContent =
       p.comboSlopeLoopProjMapDone ? '進捗：組み合わせ問題GD・切り分けマップ第7問 粗い斜面→ループ→水平投射を完了済み ✓' : '進捗：まだ組み合わせ問題GD・切り分けマップ第7問 粗い斜面→ループ→水平投射は未完了';
+    document.getElementById('progress-combo-gas-process-map').textContent =
+      p.comboGasProcessMapDone ? '進捗：組み合わせ問題GE・切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱を完了済み ✓' : '進捗：まだ組み合わせ問題GE・切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2119,6 +2128,7 @@
     document.getElementById('progress-combo-cap-share-lc-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-fric-slope-proj-cart-spring-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-slope-loop-proj-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-gas-process-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
