@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GB：切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GB：切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動</h1>
+<p>電気容量 C1 = 100 μF のコンデンサと、初めは電荷を持たない電気容量 C2 = 100 μF のコンデンサがあります。起電力 10 V の電池、100 Ω の抵抗 Rc、自己インダクタンス 10 mH のコイル L もあります。コイルの抵抗は無視できるものとします。スイッチは次の順に切り替えます。まず電池と Rc を C1 につないで、十分に時間がたつまで充電します。次に電池を外し、C2 を C1 に並列につなぎます。最後に、C2 をつないだまま、並列になった2つのコンデンサに L をつなぎます。求めるものは、(1) 充電し終わったときの C1 の電荷と静電エネルギー、電池がした仕事と Rc で発生した熱、時定数とその時刻の電荷、(2) C2 をつないだ後の共通の電圧と各コンデンサの電荷、静電エネルギーと失われたエネルギー、(3) LC 振動の角振動数・周期・電流の最大値と、周期の8分の1の時刻でのエネルギーの分け方です。電圧・電荷・電流の向きは、コンデンサの上側の極板を正として決めます。L をつないだ瞬間を t = 0 とし、そのとき上側の極板が正で電流は 0 です。電流 i は、上側の極板から L を通って流れる向き（放電の向き）を正とします。読みやすさのため、電荷は mC、エネルギーは mJ、時間は ms で書くことがあります。</p>
+<p>この問題は、回路全体を一度に解く問題ではありません。スイッチが切り替わるたびに、つながっている部品（系）が変わり、使える保存則も変わります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>スイッチの状態</strong>で切り分けます。充電の区間、分配の区間、振動の区間と、区間ごとに系を切り替えて解きます。橋渡し量は、充電でたまった電荷 Q0 が分配へ、分配後の共通電圧 V′ が振動へ渡ります。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="capacitor.html">第9問・コンデンサ</a>（Q = CV と静電エネルギー (1/2)CV²）、<a href="rc-charge.html">組み合わせ問題AP・RC回路の充電とエネルギー</a>（指数関数で近づく充電と、電池の仕事の半分が熱になること）、<a href="lc.html">組み合わせ問題D・LC回路＋単振動</a>（ω = 1/√(LC) の振動とエネルギーの行き来）、<a href="transient.html">第30問・RL・RC回路の過渡現象</a>（時定数で決まる変化の速さ）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横はスイッチの区切り（フェーズ1→2→3）、下の段は系です。矢印に書いた量が橋渡し量です。フェーズ1では指数関数の充電が、フェーズ2では電荷の保存が、フェーズ3では LC 振動の式が主役です。同じ「電圧」でも、区間が変われば求め方が変わります。</p>
+<svg class="fig" data-scene="scene-capShareLcMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。フェーズ1は電池とRcとC1で充電しQ0=1.00 mC、フェーズ2はC1とC2の孤立系で電荷を分配しV′=5.00 V、フェーズ3は並列容量とLで周期8.89 msの振動。橋渡し量は電荷と電圧。"></svg>
+<script type="application/json" id="scene-capShareLcMap-map">{"type":"capShareLcMap","phase":"map","V0V":10,"C1F":0.0001,"C2F":0.0001,"RcOhm":100,"LH":0.01,"C2VaryF":0.0003,"V0VaryV":20,"LVaryH":0.04,"RwireOhm":1}</script>
+<table>
+<tr><th>フェーズ（スイッチ）</th><th>系</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>フェーズ1：充電</td><td>電池＋Rc＋C1</td><td>たまる電荷とエネルギー、電池の仕事と熱（指数関数の充電）</td><td><strong>Q0 = 1.00 mC、U1 = 5.00 mJ</strong></td></tr>
+<tr><td>フェーズ2：電荷の分配</td><td>C1＋C2（孤立系）</td><td>共通電圧と各電荷（電荷の保存）</td><td><strong>V′ = 5.00 V、U′ = 2.50 mJ</strong></td></tr>
+<tr><td>フェーズ3：LC 振動</td><td>並列容量＋L</td><td>周期と最大電流、エネルギーの分け方</td><td><strong>T = 8.89 ms、Imax = 0.707 A</strong></td></tr>
+</table>
+<ul>
+<li>① フェーズ1・系：電池＋Rc＋C1（充電）——Q0 = 1.00 mC、U1 = 5.00 mJ、熱 5.00 mJ、τc = 10 ms</li>
+<li>② フェーズ2・系：C1＋C2（分配）——V′ = 5.00 V、各 0.500 mC、U′ = 2.50 mJ、損失 2.50 mJ</li>
+<li>③ フェーズ3・系：並列容量＋L（振動）——ω = 707 rad/s、T = 8.89 ms、Imax = 0.707 A、T/8 で各 1.25 mJ</li>
+<li>④ 罠：電池の仕事＝蓄積、分配でエネルギー保存、C1 だけの周期、振幅は電池電圧、周期は電圧で変わる、損失は導線の抵抗で決まる</li>
+<li>⑤ 変えたら：C2 を大きくする、分配しない、電池を 20 V にする、L を 40 mH にする</li>
+</ul>
+<p>図の縮尺：充電電流の矢印は 400 px/A（初めの 0.100 A は 40 px）、充電曲線は横 56 px/τc・縦 150 px/Q0、分配エネルギーの棒は 22 px/mJ、LC グラフは横 280 px/T・縦 70 px（振幅）、変えたらの周期の棒は 7 px/ms です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① フェーズ1・系：電池＋Rc＋C1（充電）</h2>
+<p>まず系を決めます。スイッチを閉じてから十分に時間がたつまでは、見るのは電池・Rc・C1 の直列回路です。C2 と L はまだつながっていません。充電が終われば電流は 0 になり、C1 の電圧は電池の起電力と等しくなります。先に回路の形を確かめます。電池の正極から Rc を通って C1 の上側の極板へ電荷が運ばれ、上側が正、下側が負に帯電します。</p>
+<svg class="fig" data-scene="scene-capShareLcMap-charge" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="充電の回路。電池10 VとRc=100 ΩでC1を充電する。定常ではQ0=1.00 mC、U1=5.00 mJ、時定数は10 ms。"></svg>
+<script type="application/json" id="scene-capShareLcMap-charge">{"type":"capShareLcMap","phase":"charge","V0V":10,"C1F":0.0001,"C2F":0.0001,"RcOhm":100,"LH":0.01,"C2VaryF":0.0003,"V0VaryV":20,"LVaryH":0.04,"RwireOhm":1}</script>
+<p>定常状態では、C1 の電圧は 10 V です。たまる電荷は Q0 = C1·V0 = 100 μF × 10 V = 1.00 mC、静電エネルギーは U1 = (1/2)C1·V0² = 5.00 mJ です。電池が運んだ電荷は Q0 そのものなので、電池の仕事は W = Q0·V0 = 10.0 mJ です。蓄積されたのはその半分の 5.00 mJ で、残りの 5.00 mJ は Rc のジュール熱になりました。抵抗の値によらず、充電では電池の仕事の半分が熱になります（罠1）。</p>
+<p>充電の途中も確かめます。時定数は τc = Rc·C1 = 100 Ω × 100 μF = 10 ms です。電荷は q(t) = Q0(1 − e<sup>−t/τc</sup>)、電流は i(t) = 0.100·e<sup>−t/τc</sup> A と指数関数で近づきます。t = τc = 10 ms では q = 0.632 mC（63.2%）、C1 の電圧は 6.32 V、電流は 0.0368 A です。t = 5τc = 50 ms では q = 0.993 mC（99.3%）で、実質的に定常とみなせます。</p>
+<svg class="fig" data-scene="scene-capShareLcMap-chargeCurve" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="充電の曲線q(t)。t=τcで0.632Q0、5τcで99.3%まで近づく。"></svg>
+<script type="application/json" id="scene-capShareLcMap-chargeCurve">{"type":"capShareLcMap","phase":"chargeCurve","V0V":10,"C1F":0.0001,"C2F":0.0001,"RcOhm":100,"LH":0.01,"C2VaryF":0.0003,"V0VaryV":20,"LVaryH":0.04,"RwireOhm":1}</script>
+<div class="bridge"><strong>橋渡し量（フェーズ1→2）：</strong>C1 にたまった電荷 Q0 = 1.00 mC（静電エネルギー 5.00 mJ）。次の区間では、この電荷が2つのコンデンサに分かれます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Q0 = 1.00 mC、U1 = 5.00 mJ、電池の仕事 10.0 mJ・熱 5.00 mJ、τc = 10 ms で q = 0.632 mC を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② フェーズ2・系：C1＋C2（電荷の分配）</h2>
+<p>系が変わりました。電池を外したので、見るのは導線でつながれた C1 と C2 だけです。外と電荷の出入りがない孤立系なので、保存するのは電荷の合計です。静電エネルギーは保存しません。つないだ瞬間、C1 の電圧 10 V と C2 の電圧 0 V の差で電流が流れ、2つの電圧が等しくなるまで電荷が移動します。移動が終われば電流は止まります。</p>
+<svg class="fig" data-scene="scene-capShareLcMap-share" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電荷の分配。接続前はC1が10 Vで1.00 mC、C2は0。接続後は両方5.00 Vで各0.500 mC。"></svg>
+<script type="application/json" id="scene-capShareLcMap-share">{"type":"capShareLcMap","phase":"share","V0V":10,"C1F":0.0001,"C2F":0.0001,"RcOhm":100,"LH":0.01,"C2VaryF":0.0003,"V0VaryV":20,"LVaryH":0.04,"RwireOhm":1}</script>
+<p>電荷の合計は Q0 = 1.00 mC のままです。並列の合成容量は Ceq = C1 + C2 = 200 μF なので、共通の電圧は V′ = Q0/Ceq = 5.00 V です。各コンデンサの電荷は Q1′ = Q2′ = 0.500 mC で、容量が等しいので電荷は半分ずつに分かれます。静電エネルギーは U′ = (1/2)Ceq·V′² = 2.50 mJ（各 1.25 mJ）で、接続前の 5.00 mJ から 2.50 mJ 減りました。減った分は、電荷の移動の間に導線の抵抗の熱や電磁波の放射として失われます。導線の抵抗が小さくても、最終状態は電荷保存だけで決まるので、損失は変わりません。抵抗が決めるのは移動にかかる時間だけです。たとえば導線の抵抗が 1 Ω なら、移動の時定数は 50 μs です（罠6）。</p>
+<svg class="fig" data-scene="scene-capShareLcMap-shareEnergy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="分配のエネルギー。接続前5.00 mJ、接続後2.50 mJ、損失2.50 mJ。エネルギー保存なら7.07 Vになるという罠の注記つき。"></svg>
+<script type="application/json" id="scene-capShareLcMap-shareEnergy">{"type":"capShareLcMap","phase":"shareEnergy","V0V":10,"C1F":0.0001,"C2F":0.0001,"RcOhm":100,"LH":0.01,"C2VaryF":0.0003,"V0VaryV":20,"LVaryH":0.04,"RwireOhm":1}</script>
+<div class="bridge"><strong>橋渡し量（フェーズ2→3）：</strong>共通電圧 V′ = 5.00 V（全体の静電エネルギー 2.50 mJ、電荷の合計 1.00 mC）。次の区間では、この電圧が振動の初めの値になります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 電荷保存から V′ = 5.00 V、各 0.500 mC、U′ = 2.50 mJ、損失 2.50 mJ を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ フェーズ3・系：並列容量＋L（LC 振動）</h2>
+<p>系がまた変わりました。C2 をつないだまま L を接続するので、振動するのは合成容量 Ceq = 200 μF と L = 10 mH の回路です。L をつないだ瞬間を t = 0 とすると、電圧は v = V′ = 5.00 V、電流は i = 0 です。コイルの抵抗を無視するので、静電エネルギーと磁気エネルギーの合計は 2.50 mJ のまま保たれ、振動は減衰しません。電流の向きは、上側の極板から L を通って流れる向き（放電の向き）を正とします。この決め方では、全体の電荷 q に対して i = −dq/dt となり、v = V′ cos ωt、i = Imax sin ωt と書けます。</p>
+<svg class="fig" data-scene="scene-capShareLcMap-lc" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="LC振動の瞬間。t=0はv=5.00 Vで電流0、T/4はv=0で電流最大、T/2はv=-5.00 Vで極性が反転する。"></svg>
+<script type="application/json" id="scene-capShareLcMap-lc">{"type":"capShareLcMap","phase":"lc","V0V":10,"C1F":0.0001,"C2F":0.0001,"RcOhm":100,"LH":0.01,"C2VaryF":0.0003,"V0VaryV":20,"LVaryH":0.04,"RwireOhm":1}</script>
+<p>角振動数は ω = 1/√(L·Ceq) = 707 rad/s、周期は T = 2π√(L·Ceq) = 8.89 ms、振動数は 113 Hz です。周期に使う容量は C1 だけではなく、並列の Ceq です（罠3）。電流の最大値は、エネルギーの行き来から (1/2)L·Imax² = U′ として Imax = V′√(Ceq/L) = 0.707 A です。振幅になる電圧は電池の 10 V ではなく、分配後の V′ = 5.00 V です（罠4）。各コンデンサの電荷の振幅は 0.500 mC で、合計の振幅は 1.00 mC です。</p>
+<p>途中の時刻も確かめます。t = T/8 = 1.11 ms では v = 3.54 V、i = 0.500 A で、静電エネルギーと磁気エネルギーは各 1.25 mJ と半分ずつになります。t = T/4 = 2.22 ms では v = 0、i = 0.707 A で、エネルギーは全部コイルの磁気エネルギー 2.50 mJ です。t = T/2 = 4.44 ms では v = −5.00 V と極性が反転し、電流は 0 に戻ります。</p>
+<svg class="fig" data-scene="scene-capShareLcMap-lcGraph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="LC振動のグラフ。v(t)は余弦、i(t)は正弦で、T/8で交わりエネルギーは各1.25 mJ。周期8.89 ms、最大電流0.707 A。"></svg>
+<script type="application/json" id="scene-capShareLcMap-lcGraph">{"type":"capShareLcMap","phase":"lcGraph","V0V":10,"C1F":0.0001,"C2F":0.0001,"RcOhm":100,"LH":0.01,"C2VaryF":0.0003,"V0VaryV":20,"LVaryH":0.04,"RwireOhm":1}</script>
+<p>全体のエネルギー収支を確かめます。電池がした仕事 10.0 mJ のうち、充電で 5.00 mJ が Rc の熱に、分配で 2.50 mJ が損失に、残りの 2.50 mJ が LC 振動のエネルギーになりました。10.0 = 5.00 + 2.50 + 2.50 と収支が合います。</p>
+<div class="bridge"><strong>答え：</strong>Q0 = 1.00 mC、U1 = 5.00 mJ、電池の仕事 10.0 mJ・熱 5.00 mJ、τc = 10 ms で q = 0.632 mC。分配後は V′ = 5.00 V、各 0.500 mC、U′ = 2.50 mJ、損失 2.50 mJ。振動は ω = 707 rad/s、T = 8.89 ms、Imax = 0.707 A で、T/8 ではエネルギーが半分ずつになります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ω = 707 rad/s、T = 8.89 ms、Imax = 0.707 A、T/8 で各 1.25 mJ、収支 10.0 = 5.00 + 2.50 + 2.50 mJ を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 罠</h2>
+<p>罠1：電池の仕事がそのまま蓄積されると思う——まちがいです。電池は 10.0 mJ の仕事をし、蓄積されるのは 5.00 mJ、残りの 5.00 mJ は Rc の熱です。充電では、抵抗の値によらず仕事の半分が熱になります。</p>
+<p>罠2：分配でエネルギーが保存すると思う——まちがいです。エネルギー保存で解くと (1/2)Ceq·V′² = 5.00 mJ から V′ = 7.07 V になり、電荷の合計が 1.41 mC に増えてしまいます。孤立系で保存するのは電荷で、正しくは V′ = 5.00 V です。橋渡し量を取り違えると、電荷が作り出されてしまいます。</p>
+<p>罠3：LC の周期を C1 だけで求める——まちがいです。C1 = 100 μF だけなら T = 6.28 ms になりますが、これは変えたら B（分配なし）の答えです。C2 が並列につながっているので、容量は Ceq = 200 μF、正しくは T = 8.89 ms です。</p>
+<p>罠4：振動の電圧の振幅を電池の 10 V と思う——まちがいです。振幅 10 V で計算すると Imax = 1.41 A になってしまいます。L をつなぐときの電圧は分配後の V′ = 5.00 V なので、正しくは Imax = 0.707 A です。</p>
+<p>罠5：周期が電池の電圧で変わると思う——まちがいです。周期は L と Ceq だけで決まります。変えたら C のように電圧を 2 倍にしても T = 8.89 ms のままで、変わるのは電圧と電流の振幅だけです。</p>
+<p>罠6：分配の損失が導線の抵抗で決まると思う——まちがいです。最終状態は電荷保存だけで決まるので、損失 2.50 mJ は導線の抵抗によらず同じです。抵抗が決めるのは、電荷の移動にかかる時間だけです（1 Ω なら時定数 50 μs）。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 仕事の半分が熱、分配は電荷保存、周期は Ceq、振幅は V′、周期は電圧によらない、損失は抵抗によらないことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 変えたら</h2>
+<p>(a) C2 = 300 μF にします。合成容量は 400 μF になり、共通電圧は V′ = 2.50 V まで下がります。電荷は Q1′ = 0.250 mC、Q2′ = 0.750 mC と容量の比で分かれ、エネルギーは U′ = 1.25 mJ、損失は 3.75 mJ に増えます。振動は ω = 500 rad/s、T = 12.6 ms、Imax = 0.500 A で、T/8 では v = 1.77 V、i = 0.354 A、エネルギーは各 0.625 mJ です。</p>
+<p>(b) 分配をせず、C1 だけで LC 振動をさせます。振幅は 10 V のまま、ω = 1000 rad/s、T = 6.28 ms、Imax = 1.00 A、エネルギーは 5.00 mJ です。罠3の周期は、この設定の答えでした。分配を挟むと、周期は長くなり、エネルギーは減ります。</p>
+<p>(c) 電池を 20 V にします。Q0 = 2.00 mC、U1 = 20.0 mJ、電池の仕事は 40 mJ、充電の熱は 20 mJ です。分配後は V′ = 10 V、U′ = 10 mJ、損失 10 mJ になります。周期は T = 8.89 ms のままで、Imax = 1.41 A と 2 倍になります。T/8 では v = 7.07 V、i = 1.00 A です。</p>
+<p>(d) L = 40 mH にします。エネルギーは U′ = 2.50 mJ のままで、ω = 354 rad/s、T = 17.8 ms と周期が 2 倍、Imax = 0.354 A と半分になります。T/8 の電流は 0.250 A です。L を大きくすると、同じエネルギーをゆっくり行き来させます。</p>
+<svg class="fig" data-scene="scene-capShareLcMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの周期の比較。もと8.89 ms、A12.57 ms、B6.28 ms、C8.89 ms、D17.77 ms。最大電流は注記に示す。"></svg>
+<script type="application/json" id="scene-capShareLcMap-vary">{"type":"capShareLcMap","phase":"vary","V0V":10,"C1F":0.0001,"C2F":0.0001,"RcOhm":100,"LH":0.01,"C2VaryF":0.0003,"V0VaryV":20,"LVaryH":0.04,"RwireOhm":1}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ (a) V′ = 2.50 V・T = 12.6 ms、(b) T = 6.28 ms・Imax = 1.00 A、(c) T 不変・Imax = 1.41 A、(d) T = 17.8 ms・Imax = 0.354 A を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第5問です。フェーズ1（電池＋Rc＋C1）では、指数関数の充電で Q0 = 1.00 mC、U1 = 5.00 mJ がたまり、電池の仕事 10.0 mJ の半分が熱になりました。フェーズ2（C1＋C2）では、電荷の保存で V′ = 5.00 V になり、エネルギーは 2.50 mJ に減りました。フェーズ3（並列容量＋L）では、ω = 707 rad/s、T = 8.89 ms、Imax = 0.707 A で振動し、T/8 ではエネルギーが半分ずつになりました。スイッチで切り分け、区間ごとに系と保存則を替えることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="capacitor.html">第9問・コンデンサ</a>、<a href="rc-charge.html">組み合わせ問題AP・RC回路の充電とエネルギー</a>、<a href="lc.html">組み合わせ問題D・LC回路＋単振動</a>、<a href="transient.html">第30問・RL・RC回路の過渡現象</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCapShareLcMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
