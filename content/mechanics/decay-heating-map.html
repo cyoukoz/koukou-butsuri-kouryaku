@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GO：切り分けマップ第18問 放射性崩壊→放射能→崩壊熱→温度上昇</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GO：切り分けマップ第18問 放射性崩壊→放射能→崩壊熱→温度上昇</h1>
+<p>半減期 T = 6.93×10⁵ s（約 8.02 日）の放射性試料があります。はじめの原子核数は N<sub>0</sub> = 2.0×10¹⁸ 個で、1回の崩壊で E = 5.0 MeV のエネルギーが放出されます。この試料を、質量 m = 0.40 kg・初温 20°C の水の中に入れて、Δt = 1.05×10⁴ s のあいだ温度の上がり方を観測します。水の温度はどれだけ上がるでしょうか。また、試料のエネルギーは全部でどれだけあり、2T のあいだにどれだけ放出されるでしょうか。</p>
+<p>定数は問題文で与えます：ln2 = 0.693、1 eV = 1.6×10⁻¹⁹ J（したがって 1 MeV = 1.6×10⁻¹³ J）、水の比熱 c = 4.2×10³ J/(kg·K)。本問の数値はすべてこれで計算します。</p>
+<p>この問題は、崩壊と熱を一度に解く問題ではありません。まず試料の崩壊の時間変化だけを決め、つぎに1回あたりのエネルギーから出力、熱量と温度上昇、エネルギーの総量の監査と、系の順に切り分けます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。橋渡し量は<strong>放射能 A</strong> です。A は①で λN<sub>0</sub> から決まり、②で P = A·E に入り、③へ P·Δt = Q として渡ります。A→P→Q→ΔT の順に渡ります。①で A をまちがえると、その後の全部がずれます。</p>
+<p><strong>モデルの明記：</strong>崩壊で放出されたエネルギーは、すべて水に吸収されるものとします。熱の逃げはない理想化です。放射能 A の単位 Bq（ベクレル）は「1秒あたりの崩壊回数」で、A = λN、λ = ln2/T です。観測時間は Δt/T = 0.0152 ≪ 1 なので、Δt のあいだ出力はほぼ一定とみなせます。この近似が使える範囲と、使えない範囲を④で監査します。</p>
+<p>既存の問題との違いも明記しておきます。<a href="generator-transformer-heat-map.html">組み合わせ問題GG・切り分けマップ第10問</a>は、交流発電→変圧器→抵抗発熱で、P→Q→ΔT の橋は GO と同じですが、電源は一定出力の電気でした。GO は<strong>電源の出力自体が時間で減ることが入口</strong>で、橋渡し量は減っていく放射能 A です。出力が一定の GG では近似の心配がありませんでしたが、GO では「いつまで一定とみなせるか」が問題になります。</p>
+<p>土台になっている問題：<a href="decay.html">第27問・放射性崩壊</a>（半減期と N の指数減衰の土台）、<a href="calorimetry.html">第25問・熱量・比熱</a>（Q = mcΔT の土台）、<a href="generator-transformer-heat-map.html">組み合わせ問題GG・切り分けマップ第10問</a>（P→Q→ΔT の橋は同じだが電源は一定出力。GO は出力自体が減る）。GO では、崩壊で決まる放射能を橋にして、出力・熱量・総量監査まで進むところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横はスライスの区切り（試料の崩壊→エネルギー流→水→試料全体の監査）です。矢印に書いた量が橋渡し量です。①では半減期から放射能を求め、②では放射能と1回のエネルギーから出力を求め、③では熱量から温度上昇を求め、④では総量と比べて近似と到達時刻を監査します。</p>
+<svg class="fig" data-scene="scene-decayHeatingMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①崩壊では放射能 2.0×10¹² Bq が決まる。②出力では 1.60 W。③熱量では温度上昇 10 K。④監査では総量 1.60×10⁶ J。橋渡し量は放射能。"></svg>
+<script type="application/json" id="scene-decayHeatingMap-map">{"type":"decayHeatingMap","phase":"map","halfLifeS":693000,"ln2":0.693,"n0":2e18,"eMeV":5,"eVJ":1.6e-19,"mKg":0.4,"cJKgK":4200,"t0C":20,"dtS":10500,"eVaryMeV":2.5,"n0Vary":4e18,"halfLifeVaryS":346500}</script>
+<table>
+<tr><th>スライス</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①崩壊の時間変化</td><td>試料・N と A = λN</td><td>λ = ln2/T、A<sub>0</sub> = λN<sub>0</sub></td><td><strong>A<sub>0</sub> = 2.0×10¹² Bq</strong></td></tr>
+<tr><td>②エネルギー流</td><td>試料→水への出力</td><td>P = A·E</td><td><strong>P<sub>0</sub> = 1.60 W</strong></td></tr>
+<tr><td>③熱量と温度上昇</td><td>水・Q = mcΔT</td><td>Q ≈ P<sub>0</sub>Δt、ΔT = Q/(mc)</td><td><strong>ΔT ≈ 10 K</strong></td></tr>
+<tr><td>④総量監査</td><td>試料全体・E<sub>総量</sub> = N<sub>0</sub>E</td><td>放出済み割合、沸騰の時刻</td><td><strong>E<sub>総量</sub> = 1.60×10⁶ J</strong></td></tr>
+</table>
+<ul>
+<li>① 崩壊——λ = 1.0000×10⁻⁶ /s、A<sub>0</sub> = 2.0000×10¹² Bq。2T で N = 5.0000×10¹⁷、A = 5.0000×10¹¹ Bq</li>
+<li>② 出力——E = 8.0000×10⁻¹³ J、P<sub>0</sub> = 1.6000 W。Δt の崩壊回数は約 2.1000×10¹⁶ 回</li>
+<li>③ 熱量——mc = 1680 J/K、Q ≈ 1.6800×10⁴ J、ΔT ≈ 10.0000 K（厳密 9.9477 K）</li>
+<li>④ 監査——E<sub>総量</sub> = 1.6000×10⁶ J。2T で 75% 放出。沸騰まで 8.7739×10⁴ s</li>
+<li>⑤ 罠：λ を掛け忘れる、MeV の 10⁶ を落とす、直線的に減らす、出力を一定のまま長時間に使う</li>
+<li>⑥ 変えたら：3T まで待つ、1回のエネルギーを 2.5 MeV に、N<sub>0</sub> を 2倍に、半減期を半分に</li>
+</ul>
+<p>図の縮尺：崩壊の図は横が 65 px/T、縦が N/N<sub>0</sub> = 1 で 160 px です。出力の図の棒は 100 px/W、温度計は 10 px/K です。監査の図の棒は 175 px/(10⁶ J)、時間軸は 140 px/T です。罠の棒は P が 10⁻⁴ px/W、ΔT が 18 px/K、N が 3.2×10⁻¹⁶ px/個、Q が 90 px/(10⁶ J)、変えたらの棒は出力が 55 px/W、総量が 55 px/(10⁶ J) です。</p>
+
+<div class="step" id="step1">
+<h2>① 崩壊の時間変化：放射能を決める</h2>
+<p>まずスライスを決めます。見るのは試料だけです。水も熱も、ここではまだ登場しません。崩壊定数は λ = ln2/T = 0.693 / (6.93×10⁵) = 1.0000×10⁻⁶ /s です。はじめの放射能は A<sub>0</sub> = λN<sub>0</sub> = 1.0000×10⁻⁶ × 2.0×10¹⁸ = 2.0000×10¹² Bq です。つまり、はじめは1秒に 2.0×10¹² 回崩壊します。</p>
+<p>原子核数は半減期ごとに残りの半分になります。t = T で N = 1.0×10¹⁸、A = 1.0×10¹² Bq、t = 2T = 1.386×10⁶ s で N = 5.0000×10¹⁷（N<sub>0</sub>/4）、A = 5.0000×10¹¹ Bq、t = 3T で N = 2.5×10¹⁷、A = 2.5×10¹¹ Bq、t = 4T = 2.772×10⁶ s（約 32.1 日）で A = 1.25×10¹¹ Bq です。A = λN なので、A も N と同じ形で減ります。図で、指数減衰の曲線が半減期ごとに半分になることと、直線的に減らすと 2T で 0 になってしまうこと（⑤の罠3）を確かめてください。</p>
+<svg class="fig" data-scene="scene-decayHeatingMap-decay" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="崩壊の指数減衰。原子核数は半減期ごとに半分になり、2T で 4分の1、4T で 16分の1。直線的に減らすと 2T で 0 になるが、それはまちがい。放射能も同じ形で減る。"></svg>
+<script type="application/json" id="scene-decayHeatingMap-decay">{"type":"decayHeatingMap","phase":"decay","halfLifeS":693000,"ln2":0.693,"n0":2e18,"eMeV":5,"eVJ":1.6e-19,"mKg":0.4,"cJKgK":4200,"t0C":20,"dtS":10500,"eVaryMeV":2.5,"n0Vary":4e18,"halfLifeVaryS":346500}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>A<sub>0</sub> = 2.0×10¹² Bq。次の出力では、この A に1回の崩壊のエネルギー E を掛けます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① λ = 1.0×10⁻⁶ /s、A<sub>0</sub> = 2.0×10¹² Bq、2T で N = 5.0×10¹⁷・A = 5.0×10¹¹ Bq、4T で A = 1.25×10¹¹ Bq になることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② エネルギー流：放射能から出力を決める</h2>
+<p>スライスが変わりました。見るのは試料から水へのエネルギー流です。1回の崩壊のエネルギーは E = 5.0 MeV = 5.0×10⁶ eV × 1.6×10⁻¹⁹ J/eV = 8.0000×10⁻¹³ J です。MeV は 10⁶ eV なので、10⁶ を掛けてから換算します（⑤の罠2）。出力は P = A·E で、はじめは P<sub>0</sub> = 2.0000×10¹² × 8.0000×10⁻¹³ = 1.6000 W です。A と一緒に減るので、t = T で 0.8000 W、2T で 0.4000 W、3T で 0.2000 W、4T で 0.1000 W（P<sub>0</sub>/16）になります。</p>
+<svg class="fig" data-scene="scene-decayHeatingMap-power" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="出力の減衰。はじめ 1.60 W、半減期ごとに半分になり、4T で 0.10 W。観測時間のあいだの崩壊回数は約 2.10×10¹⁶ 回。"></svg>
+<script type="application/json" id="scene-decayHeatingMap-power">{"type":"decayHeatingMap","phase":"power","halfLifeS":693000,"ln2":0.693,"n0":2e18,"eMeV":5,"eVJ":1.6e-19,"mKg":0.4,"cJKgK":4200,"t0C":20,"dtS":10500,"eVaryMeV":2.5,"n0Vary":4e18,"halfLifeVaryS":346500}</script>
+<p>観測時間 Δt = 1.05×10⁴ s のあいだの崩壊回数は、近似では A<sub>0</sub>Δt = 2.1000×10¹⁶ 回です。厳密には N<sub>0</sub>(1 − e<sup>−λΔt</sup>) = 2.0890×10¹⁶ 回で、Δt のあいだに出力は約 1.0% だけ下がります。Δt/T = 0.0152 ≪ 1 なので、この近似の誤差は小さいです。単位換算の梯子で、5.0 MeV から 8.0×10⁻¹³ J までの道筋を確かめてください。</p>
+<svg class="fig" data-scene="scene-decayHeatingMap-units" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="単位換算の梯子。5.0 MeV は 10⁶ 倍して 5.0×10⁶ eV、1 eV が 1.6×10⁻¹⁹ J なので 8.0×10⁻¹³ J。10⁶ を落とす罠2では 8.0×10⁻¹⁹ J になる。"></svg>
+<script type="application/json" id="scene-decayHeatingMap-units">{"type":"decayHeatingMap","phase":"units","halfLifeS":693000,"ln2":0.693,"n0":2e18,"eMeV":5,"eVJ":1.6e-19,"mKg":0.4,"cJKgK":4200,"t0C":20,"dtS":10500,"eVaryMeV":2.5,"n0Vary":4e18,"halfLifeVaryS":346500}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>P<sub>0</sub> = 1.60 W。次の熱量では、Q ≈ P<sub>0</sub>Δt として水に渡ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② E = 8.0×10⁻¹³ J、P<sub>0</sub> = 1.60 W、2T で 0.40 W・4T で 0.10 W、崩壊回数は近似 2.10×10¹⁶ 回・厳密 2.089×10¹⁶ 回になることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 熱量と温度上昇：水が温まる</h2>
+<p>スライスがまた変わりました。見るのは水です。熱容量は mc = 0.40 × 4.2×10³ = 1680 J/K です。Δt のあいだに水が受け取る熱は、近似では Q ≈ P<sub>0</sub>Δt = 1.6000 × 1.05×10⁴ = 1.6800×10⁴ J で、温度上昇は ΔT = Q/(mc) ≈ 10.0000 K です。20°C から 30°C まで上がります。</p>
+<svg class="fig" data-scene="scene-decayHeatingMap-heat" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="水の温度上昇。熱容量 1680 J/K の水が 1.68×10⁴ J を受け取り、20 度から 30 度まで上がる。厳密には 29.95 度で、近似との差は約 0.5 パーセント。"></svg>
+<script type="application/json" id="scene-decayHeatingMap-heat">{"type":"decayHeatingMap","phase":"heat","halfLifeS":693000,"ln2":0.693,"n0":2e18,"eMeV":5,"eVJ":1.6e-19,"mKg":0.4,"cJKgK":4200,"t0C":20,"dtS":10500,"eVaryMeV":2.5,"n0Vary":4e18,"halfLifeVaryS":346500}</script>
+<p>厳密には Q = N<sub>0</sub>E(1 − e<sup>−λΔt</sup>) = 1.6712×10⁴ J、ΔT = 9.9477 K（表示 9.95 K）で、到達温度は 29.95°C です。近似との差は約 0.5% で、Δt ≪ T の近似がよいことがここで確かめられます。近似で ΔT = 20 K になるには t = mc·20/P<sub>0</sub> = 2.1000×10⁴ s かかります。ただし、この「一定出力」の計算を長時間に使うと総量を超えてしまいます（⑤の罠4）。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Q ≈ 1.68×10⁴ J は総量の一部です。次は総量と比べて、近似の範囲と沸騰の時刻を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ mc = 1680 J/K、Q ≈ 1.68×10⁴ J、ΔT ≈ 10.00 K（厳密 9.95 K）で 20°C から 30°C、ΔT = 20 K には近似で 2.10×10⁴ s かかることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 総量監査：近似の範囲と沸騰の時刻</h2>
+<p>最後のスライスです。見るのは試料全体です。エネルギーの総量は E<sub>総量</sub> = N<sub>0</sub>E = 2.0×10¹⁸ × 8.0000×10⁻¹³ = 1.6000×10⁶ J です。t = 2T までに放出済みなのは総量の 1 − 1/4 = 75% で、1.2000×10⁶ J、残りは 4.0000×10⁵ J です。放出済みと残りの和が総量に一致することを図で確かめてください。</p>
+<svg class="fig" data-scene="scene-decayHeatingMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの総量監査。総量 1.60×10⁶ J のうち 2T までに 75 パーセントが放出され、残りは 25 パーセント。沸騰までに要る熱は 1.344×10⁵ J で、到達時刻は約 24 時間。"></svg>
+<script type="application/json" id="scene-decayHeatingMap-audit">{"type":"decayHeatingMap","phase":"audit","halfLifeS":693000,"ln2":0.693,"n0":2e18,"eMeV":5,"eVJ":1.6e-19,"mKg":0.4,"cJKgK":4200,"t0C":20,"dtS":10500,"eVaryMeV":2.5,"n0Vary":4e18,"halfLifeVaryS":346500}</script>
+<p>20°C の水を 100°C まで上げる熱は 80 × 1680 = 1.3440×10⁵ J で、総量の 8.4% です。厳密な到達時刻は t = −ln(1 − 1.344×10⁵/1.6×10⁶)/λ = 8.7739×10⁴ s（表示 8.8×10⁴ s、約 24.4 時間）です。100°C を超えたら沸騰（相変化）で Q = mcΔT のモデルは使えません。全エネルギーを mcΔT に入れると 952 K と出ますが、沸騰で止まるので実現しません。モデルが使える範囲を、総量で監査することがこのスライスの要点です。</p>
+<div class="bridge"><strong>答え：</strong>λ = 1.0×10⁻⁶ /s、A<sub>0</sub> = 2.0×10¹² Bq、P<sub>0</sub> = 1.60 W、ΔT ≈ 10 K で水は 20°C から 30°C まで上がります。総量は 1.60×10⁶ J で、2T までに 75% 放出され、沸騰までは約 24.4 時間です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ E<sub>総量</sub> = 1.60×10⁶ J、2T で放出済み 75%・残り 4.00×10⁵ J、沸騰まで 1.344×10⁵ J・8.8×10⁴ s（約 24.4 時間）、全量では 952 K だが沸騰で止まることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：λ を掛け忘れ、A<sub>0</sub> = N<sub>0</sub> = 2.0×10¹⁸ Bq とする——まちがいです。すると P = 1.6000×10⁶ W で、正解の 10⁶ 倍になります。Bq は「1秒あたりの崩壊回数」で、原子核数そのものではありません。正しくは A<sub>0</sub> = λN<sub>0</sub> = 2.0×10¹² Bq、P<sub>0</sub> = 1.60 W です。</p>
+<p>罠2：MeV の換算で 10⁶ を落とし、1 MeV = 1.6×10⁻¹⁹ J とする——まちがいです。すると E = 8.0×10⁻¹⁹ J、P = 1.6000×10⁻⁶ W、ΔT = 1.0×10⁻⁵ K で、温度はほとんど上がりません。正しくは 1 MeV = 10⁶ eV なので E = 8.0×10⁻¹³ J、P<sub>0</sub> = 1.60 W、ΔT ≈ 10 K です。</p>
+<p>罠3：崩壊を直線的に減らし、「半減期ごとに半分ずつ減る」から t = 2T で N = 0 とする——まちがいです。半減期は「残りの半分になる時間」で、減り方は指数関数的です。正しくは N = N<sub>0</sub>/4 = 5.0×10¹⁷ です。</p>
+<p>罠4：出力を一定のまま長時間に使い、t = 2T までの熱を P<sub>0</sub>×2T = 2.2176×10⁶ J とする——まちがいです。総量 E<sub>総量</sub> = 1.6000×10⁶ J を超えて不可能です。正しくは 1.2000×10⁶ J です。近似 P<sub>0</sub>Δt が使えるのは Δt ≪ T のときだけです。</p>
+<svg class="fig" data-scene="scene-decayHeatingMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比べ図。出力は正解 1.60 W、罠1では 1.60×10⁶ W。温度上昇は正解 10 K、罠2では 1.0×10⁻⁵ K。2T の原子核数は正解 5.0×10¹⁷、罠3では 0。2T までの熱は正解 1.20×10⁶ J、罠4では総量を超える 2.22×10⁶ J。"></svg>
+<script type="application/json" id="scene-decayHeatingMap-trap">{"type":"decayHeatingMap","phase":"trap","halfLifeS":693000,"ln2":0.693,"n0":2e18,"eMeV":5,"eVJ":1.6e-19,"mKg":0.4,"cJKgK":4200,"t0C":20,"dtS":10500,"eVaryMeV":2.5,"n0Vary":4e18,"halfLifeVaryS":346500}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は λN で原子核数そのものではない、MeV は 10⁶ 倍してから換算する、半減期は残りの半分になる時間、出力を一定にできるのは Δt ≪ T のときだけであることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) t = 3T まで待ちます。N = 2.5×10¹⁷、A = 2.5×10¹¹ Bq、P = 0.2000 W です。放出済み割合は 1 − 1/8 = 7/8（87.5%）で、放出済みは 1.4000×10⁶ J です。</p>
+<p>(B) 1回のエネルギーを 2.5 MeV にします。E = 4.0000×10⁻¹³ J、P<sub>0</sub> = 0.8000 W、ΔT ≈ 5.0000 K、E<sub>総量</sub> = 8.0000×10⁵ J です。A<sub>0</sub> は不変です。1回あたりが半分なので、出力も総量も半分になります。</p>
+<p>(C) N<sub>0</sub> を 2倍（4.0×10¹⁸）にします。A<sub>0</sub> = 4.0000×10¹² Bq、P<sub>0</sub> = 3.2000 W、ΔT ≈ 20.0000 K、E<sub>総量</sub> = 3.2000×10⁶ J です。原子核数が2倍なので、出力も総量も2倍になります。</p>
+<p>(D) 半減期を半分（3.465×10⁵ s）にします。λ = 2.0000×10⁻⁶ /s、A<sub>0</sub> = 4.0000×10¹² Bq、P<sub>0</sub> = 3.2000 W で、初期出力は C と同じです。ただし E<sub>総量</sub> は 1.6000×10⁶ J のままです。速く放出するだけで、総量は増えません。C と D の「同じ初期出力、違う総量」の対比が要点です。</p>
+<svg class="fig" data-scene="scene-decayHeatingMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。初期出力は、もと 1.60 W、A は 3T で 0.20 W、B 0.80 W、C 3.20 W、D 3.20 W。総量は、もと 1.60、B 0.80、C 3.20、D 1.60（10⁶ J 単位）で、C と D は初期出力が同じでも総量が違う。"></svg>
+<script type="application/json" id="scene-decayHeatingMap-vary">{"type":"decayHeatingMap","phase":"vary","halfLifeS":693000,"ln2":0.693,"n0":2e18,"eMeV":5,"eVJ":1.6e-19,"mKg":0.4,"cJKgK":4200,"t0C":20,"dtS":10500,"eVaryMeV":2.5,"n0Vary":4e18,"halfLifeVaryS":346500}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) 3T で P = 0.20 W・放出 7/8、(B) 2.5 MeV で P<sub>0</sub> = 0.80 W・ΔT ≈ 5 K、(C) N<sub>0</sub> 2倍で P<sub>0</sub> = 3.20 W・総量 2倍、(D) T 半分で P<sub>0</sub> = 3.20 W だが総量は同じであることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第18問です。①崩壊では、λ = 1.0×10⁻⁶ /s、A<sub>0</sub> = 2.0×10¹² Bq を求めました。②出力では、E = 8.0×10⁻¹³ J、P<sub>0</sub> = 1.60 W を求めました。③熱量では、Q ≈ 1.68×10⁴ J、ΔT ≈ 10 K（厳密 9.95 K）を求めました。④監査では、総量 1.60×10⁶ J、2T で 75% 放出、沸騰まで約 24.4 時間を確かめました。系で切り、橋渡し量 A でつなぐことが、この問題の要点です。GG では電源の出力が一定でしたが、GO では出力自体が減るため、近似の範囲を総量で監査するところが新しいところです。</p>
+<p>土台で確かめる：<a href="decay.html">第27問・放射性崩壊</a>（半減期と指数減衰の土台）、<a href="calorimetry.html">第25問・熱量・比熱</a>（Q = mcΔT の土台）、<a href="generator-transformer-heat-map.html">組み合わせ問題GG・切り分けマップ第10問</a>（P→Q→ΔT の橋は同じだが電源は一定出力。GO は出力自体が減る）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboDecayHeatingMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

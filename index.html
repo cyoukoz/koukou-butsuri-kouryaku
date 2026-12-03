@@ -1336,6 +1336,13 @@
   <p id="progress-combo-grating-photo-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GO：切り分けマップ第18問 放射性崩壊→放射能→崩壊熱→温度上昇</h2>
+  <p>Phase 3「切り分けマップ」形式の第18問。系（試料の崩壊／試料→水へのエネルギー流／水／試料全体の総量監査）で切り、橋渡し量（放射能 A：P = A·E と Q ≈ PΔt の全部に入る）でつなぐ。設定は半減期 T = 6.93×10⁵ s、N0 = 2.0×10¹⁸、1回の崩壊 5.0 MeV、水 0.40 kg・20°C、観測 Δt = 1.05×10⁴ s。GG（電源は一定出力の電気。P→Q→ΔT の橋は同じ）との違いを明記し、GO は出力自体が減ることが入口。①崩壊：λ = 1.0×10⁻⁶ /s、A0 = 2.0×10¹² Bq、2T で N = 5.0×10¹⁷。②出力：E = 8.0×10⁻¹³ J、P0 = 1.60 W、崩壊回数≈2.10×10¹⁶ 回。③熱量：mc = 1680 J/K、Q ≈ 1.68×10⁴ J、ΔT ≈ 10 K（厳密 9.95 K）。④監査：総量 1.60×10⁶ J、2T で 75% 放出、沸騰まで 8.8×10⁴ s。λ を落として P = 1.60×10⁶ W とする、MeV の 10⁶ を落とす、直線減衰で 2T に 0 とする、P0×2T で総量を超えるのもまちがい。3T では P = 0.20 W・放出 7/8、2.5 MeV では P0 = 0.80 W、N0 2倍では総量も 2倍、T 半分では P0 は同じ 3.20 W だが総量は同じ。橋渡し量は「A」。</p>
+  <p><a href="content/mechanics/decay-heating-map.html">切り分けマップ第18問 放射性崩壊→放射能→崩壊熱→温度上昇のドリルを開く →</a></p>
+  <p id="progress-combo-decay-heating-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -1972,6 +1979,8 @@
       p.comboTempSoundPipeMapDone ? '進捗：組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなりを完了済み ✓' : '進捗：まだ組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなりは未完了';
     document.getElementById('progress-combo-grating-photo-map').textContent =
       p.comboGratingPhotoMapDone ? '進捗：組み合わせ問題GN：切り分けマップ第17問 回折格子→波長→光子→光電効果を完了済み ✓' : '進捗：まだ組み合わせ問題GN：切り分けマップ第17問 回折格子→波長→光子→光電効果は未完了';
+    document.getElementById('progress-combo-decay-heating-map').textContent =
+      p.comboDecayHeatingMapDone ? '進捗：組み合わせ問題GO：切り分けマップ第18問 放射性崩壊→放射能→崩壊熱→温度上昇を完了済み ✓' : '進捗：まだ組み合わせ問題GO：切り分けマップ第18問 放射性崩壊→放射能→崩壊熱→温度上昇は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2227,6 +2236,7 @@
     document.getElementById('progress-combo-ballistic-pendulum-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-temp-sound-pipe-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-grating-photo-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-decay-heating-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
