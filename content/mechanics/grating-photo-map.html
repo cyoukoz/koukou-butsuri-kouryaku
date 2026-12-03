@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GN：切り分けマップ第17問 回折格子→波長→光子→光電効果</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GN：切り分けマップ第17問 回折格子→波長→光子→光電効果</h1>
+<p>波長が分からない単色光があります。1 mm あたり 1000 本の回折格子にこの光を垂直に入射すると、2次（m = 2）の明線が sinθ = 0.80 の方向（θ ≈ 53.1°）に観測されました。この光を仕事関数 φ = 2.00 eV の金属に当てると、光電子は出るでしょうか。出るなら、最大運動エネルギーと阻止電圧はいくらでしょうか。明線は何次まで現れるでしょうか。</p>
+<p>定数は問題文で与えます：hc = 1240 eV·nm、c = 3.0×10⁸ m/s、e = 1.6×10⁻¹⁹ C、m<sub>e</sub> = 9.1×10⁻³¹ kg。本問の数値はすべてこれで計算します。</p>
+<p>この問題は、格子と光子と金属を一度に解く問題ではありません。まず格子の幾何から波長だけを決め、つぎに光子のエネルギー、光電効果と阻止電圧、次数の存在範囲と、系の順に切り分けます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。橋渡し量は<strong>波長 λ</strong> です。λ は①で角度の測定値から決まり、②の E = hc/λ にも、③の限界波長との比較にも、④の sinθ = mλ/d にも入ります。①で λ をまちがえると、その後の全部がずれます。</p>
+<p><strong>モデルの明記：</strong>光は格子に垂直に入射し、θ は格子の法線から測ります。明線の条件は d·sinθ = mλ（d は格子間隔、m は次数）です。光電効果では、1個の光子が1個の電子にエネルギーを渡すものとし、金属の表面で最も速く出る電子の運動エネルギーが K<sub>max</sub> = E − φ になります。阻止電圧は、集電板を逆向きに帯電させて最速電子をちょうど止める電圧で、eV = K<sub>max</sub> です。</p>
+<p>既存の問題との違いも明記しておきます。<a href="photoelectric-accel-circle-map.html">組み合わせ問題GH・切り分けマップ第11問</a>は、波長 λ = 310 nm が最初から与えられ、光電効果から加速・磁場へ進む問題でした。<a href="spec-photo-circle.html">組み合わせ問題AI</a>は、水素スペクトルの波長が与えられる側の問題です。GN は逆に、<strong>角度の測定値から λ を決めることが入口</strong>で、橋渡し量 λ は測定で決まります。λ が与えられる問題では出発点が決まっていますが、GN では次数 m と角度の組をまちがえると λ が変わり、「電子が出るかどうか」の結論まで逆転します（⑤の罠1）。</p>
+<p>土台になっている問題：<a href="young.html">第8問・ヤングの干渉</a>（光路差が波長の整数倍で明線になる土台。格子も同じ光路差の考え方）、<a href="photoelectric.html">第15問・光電効果</a>（E = hf、K<sub>max</sub>、限界波長の単一モデル）、<a href="photoelectric-accel-circle-map.html">組み合わせ問題GH・切り分けマップ第11問</a>（λ が与えられて加速・磁場へ進む。GN は角度測定から λ を決める入口が違う）、<a href="spec-photo-circle.html">組み合わせ問題AI</a>（水素スペクトル＋光電効果＋磁場。スペクトルの波長が与えられる側）。GN では、波長を測ることから始めて、光子・光電効果・次数の存在範囲まで進むところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横はスライスの区切り（格子の幾何→光子→金属表面＋集電板→格子の幾何）です。矢印に書いた量が橋渡し量です。①では角度から波長を求め、②では波長から光子のエネルギーを求め、③では仕事関数を引いて阻止電圧を求め、④では sinθ ≤ 1 から次数の存在範囲を求めます。</p>
+<svg class="fig" data-scene="scene-gratingPhotoMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①格子では波長 400 nm が決まる。②光子ではエネルギー 3.10 eV。③光電では最大運動エネルギー 1.10 eV。④次数では最高次数は2で3次は存在しない。橋渡し量は波長。"></svg>
+<script type="application/json" id="scene-gratingPhotoMap-map">{"type":"gratingPhotoMap","phase":"map","dNm":1000,"sinTheta2":0.8,"mOrder":2,"phiEv":2,"hcEvNm":1240,"cMs":300000000,"eC":1.6e-19,"meKg":9.1e-31,"sinThetaB":0.6,"phiVaryEv":3.2,"dVaryNm":2000,"brightFactor":3,"lamRedNm":700}</script>
+<table>
+<tr><th>スライス</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①回折格子</td><td>格子の幾何・光路差</td><td>λ = d·sinθ/m</td><td><strong>λ = 400 nm</strong></td></tr>
+<tr><td>②光子</td><td>光子のエネルギー</td><td>E = hc/λ</td><td><strong>E = 3.10 eV</strong></td></tr>
+<tr><td>③光電効果と阻止電圧</td><td>金属表面＋集電板</td><td>K<sub>max</sub> = E − φ、eV = K<sub>max</sub></td><td><strong>阻止電圧 1.10 V</strong></td></tr>
+<tr><td>④次数の存在範囲</td><td>格子の幾何・sinθ ≤ 1 の境界</td><td>m ≤ d/λ</td><td><strong>最高次数 2</strong></td></tr>
+</table>
+<ul>
+<li>① 格子——d = 1000 nm、2次 sinθ = 0.80 から λ = 400 nm。光路差は 800 nm = 2λ</li>
+<li>② 光子——f = 7.5×10¹⁴ Hz、E = 3.10 eV</li>
+<li>③ 光電——K<sub>max</sub> = 1.10 eV、阻止電圧 1.10 V、v<sub>max</sub> = 6.2×10⁵ m/s。限界波長 620 nm より短いので出る</li>
+<li>④ 次数——1次 sinθ = 0.40（23.6°）、2次 0.80（53.1°）、3次は 1.20 &gt; 1 で存在しない</li>
+<li>⑤ 罠：次数を落とす、仕事関数を引かない、明るさで速くなる、3次を角度にする</li>
+<li>⑥ 変えたら：1次で測る、2次が sinθ = 0.60、φ = 3.20 eV、格子を 500 本/mm に</li>
+</ul>
+<p>図の縮尺：格子の図は溝の間隔が 60 px で、光路差はその 0.80 倍（48 px）です。次数の図は光線の長さが 190 px で、向きは sinθ・cosθ から計算しています。光子の図の棒は 60 px/eV、光電効果の図の棒は 70 px/eV です。阻止電圧の図の矢印は最速電子の速さに比例し、200 px です。罠の棒は波長が 0.25 px/nm、運動エネルギーが 60 px/eV と 18 px/eV、sinθ が 150 px/単位、変えたらの棒は 110 px/eV です。</p>
+
+<div class="step" id="step1">
+<h2>① 回折格子：角度から波長を決める</h2>
+<p>まずスライスを決めます。見るのは格子の幾何だけです。光子も金属も、ここではまだ登場しません。格子間隔は d = 1 mm / 1000 = 1.00×10⁻⁶ m = 1000 nm です。隣り合う溝から出た光の光路差は d·sinθ で、これが波長の整数倍 mλ のとき明線になります。2次（m = 2）で sinθ = 0.80 なので、λ = d·sinθ/m = 1000 × 0.80 / 2 = 400 nm です。光路差は d·sinθ = 800 nm で、ちょうど 2λ です。</p>
+<p>角度は θ = 53.1301°（約 53.1°）で、sinθ = 0.80、cosθ = 0.60 の 3-4-5 三角形です。図で、溝の間隔 d に対して光路差が d·sinθ になることと、波面が回折光に垂直であることを確かめてください。次数 m = 2 を落とすと λ = 800 nm になり、結論が逆転します（⑤の罠1）。</p>
+<svg class="fig" data-scene="scene-gratingPhotoMap-grating" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回折格子の幾何。隣り合う溝の間隔 1000 nm、回折角 53.1 度。光路差は 800 nm で波長の2倍。波長は 400 nm。"></svg>
+<script type="application/json" id="scene-gratingPhotoMap-grating">{"type":"gratingPhotoMap","phase":"grating","dNm":1000,"sinTheta2":0.8,"mOrder":2,"phiEv":2,"hcEvNm":1240,"cMs":300000000,"eC":1.6e-19,"meKg":9.1e-31,"sinThetaB":0.6,"phiVaryEv":3.2,"dVaryNm":2000,"brightFactor":3,"lamRedNm":700}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>λ = 400 nm。次の光子では、この λ が E = hc/λ に入ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① d = 1000 nm、λ = d·sinθ/m = 400 nm、光路差 800 nm = 2λ、θ = 53.1° になることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 光子：波長からエネルギーを決める</h2>
+<p>スライスが変わりました。見るのは光子です。振動数は f = c/λ = 3.0×10⁸ / (400×10⁻⁹) = 7.5000×10¹⁴ Hz です。光子1個のエネルギーは E = hc/λ = 1240 / 400 = 3.1000 eV です。波長が短いほどエネルギーは大きくなります。</p>
+<p>図はエネルギーの梯子です。400 nm の光子は 3.10 eV で、仕事関数 φ = 2.00 eV を超えます。620 nm の光子はちょうど 2.00 eV で、これが限界波長です。800 nm の光子は 1.55 eV で、φ に届きません。800 nm は罠1で現れる波長で、結論が逆転する理由がここで見えます。</p>
+<svg class="fig" data-scene="scene-gratingPhotoMap-photon" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光子のエネルギーの梯子。400 nm は 3.10 eV で仕事関数 2.00 eV を超えて電子が出る。620 nm は 2.00 eV で限界。800 nm は 1.55 eV で出ない。"></svg>
+<script type="application/json" id="scene-gratingPhotoMap-photon">{"type":"gratingPhotoMap","phase":"photon","dNm":1000,"sinTheta2":0.8,"mOrder":2,"phiEv":2,"hcEvNm":1240,"cMs":300000000,"eC":1.6e-19,"meKg":9.1e-31,"sinThetaB":0.6,"phiVaryEv":3.2,"dVaryNm":2000,"brightFactor":3,"lamRedNm":700}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>E = 3.10 eV。次の光電効果では、この E から仕事関数 φ を引きます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② f = 7.5×10¹⁴ Hz、E = hc/λ = 3.10 eV、620 nm で 2.00 eV、800 nm で 1.55 eV になることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 光電効果と阻止電圧：仕事関数を引く</h2>
+<p>スライスがまた変わりました。見るのは金属表面と集電板です。光子のエネルギー 3.10 eV のうち、仕事関数 φ = 2.00 eV が電子を金属から出すために使われ、残りが運動エネルギーになります。K<sub>max</sub> = E − φ = 3.10 − 2.00 = 1.1000 eV です。阻止電圧は eV = K<sub>max</sub> から V = 1.1000 V です。最速電子の速さは v<sub>max</sub> = √(2K<sub>max</sub>/m<sub>e</sub>) = 6.2194×10⁵ m/s（約 6.2×10⁵ m/s）です。</p>
+<svg class="fig" data-scene="scene-gratingPhotoMap-photo" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光電効果のエネルギー収支。3.10 eV は仕事関数 2.00 eV と最大運動エネルギー 1.10 eV に分かれる。700 nm では 1.77 eV で仕事関数に届かず電子は出ない。"></svg>
+<script type="application/json" id="scene-gratingPhotoMap-photo">{"type":"gratingPhotoMap","phase":"photo","dNm":1000,"sinTheta2":0.8,"mOrder":2,"phiEv":2,"hcEvNm":1240,"cMs":300000000,"eC":1.6e-19,"meKg":9.1e-31,"sinThetaB":0.6,"phiVaryEv":3.2,"dVaryNm":2000,"brightFactor":3,"lamRedNm":700}</script>
+<p>限界波長は λ<sub>0</sub> = hc/φ = 1240 / 2.00 = 620.0000 nm、限界振動数は f<sub>0</sub> = c/λ<sub>0</sub> = 4.8387×10¹⁴ Hz（約 4.84×10¹⁴ Hz）です。λ = 400 nm は 620 nm より短いので、電子が出ます。対比として 700 nm の光では E = 1240 / 700 = 1.7714 eV &lt; 2.00 eV で、電子は出ません。</p>
+<p>阻止電圧の図では、集電板を逆向きに 1.10 V 帯電させると、最速電子がちょうど集電板に届くところで止まります。光を3倍明るくしても、電子の矢印の長さ（速さ）は変わらず、本数だけが増えます。明るさは電子の数を変え、1個の電子のエネルギーは変えません（⑤の罠3）。</p>
+<svg class="fig" data-scene="scene-gratingPhotoMap-stop" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="阻止電圧の図。逆電圧 1.10 V で最速電子がちょうど止まる。光を3倍明るくしても電子の矢印の長さは同じで、本数だけが増える。"></svg>
+<script type="application/json" id="scene-gratingPhotoMap-stop">{"type":"gratingPhotoMap","phase":"stop","dNm":1000,"sinTheta2":0.8,"mOrder":2,"phiEv":2,"hcEvNm":1240,"cMs":300000000,"eC":1.6e-19,"meKg":9.1e-31,"sinThetaB":0.6,"phiVaryEv":3.2,"dVaryNm":2000,"brightFactor":3,"lamRedNm":700}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>λ = 400 nm は金属によらない光の性質です。次は同じ λ で、格子の次数の存在範囲に戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ K<sub>max</sub> = 1.10 eV、阻止電圧 1.10 V、v<sub>max</sub> = 6.2×10⁵ m/s、限界波長 620 nm、700 nm では出ないことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 次数の存在範囲：sinθ ≤ 1 の境界</h2>
+<p>最後のスライスです。見るのは格子の幾何の境界です。各次数の方向は sinθ = mλ/d で決まります。λ = 400 nm、d = 1000 nm なので、0次は sinθ = 0、1次は sinθ = 0.4000（θ = 23.5782°、約 23.6°）、2次は sinθ = 0.8000（θ = 53.1301°、約 53.1°）です。3次は sinθ = 1.2000 で、1を超えるため角度が存在しません。</p>
+<p>最高次数は m ≤ d/λ = 2.5 から m<sub>max</sub> = 2 です。図で、次数が上がるほど方向が法線から離れ、3次は 90° の限界を超えて消えることを確かめてください。sinθ = 1.20 のまま角度にしようとするのはまちがいです（⑤の罠4）。</p>
+<svg class="fig" data-scene="scene-gratingPhotoMap-orders" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="次数の方向。0次は法線方向、1次は 23.6 度、2次は 53.1 度。3次は sinθ が 1.20 で1を超えるため存在しない。最高次数は2。"></svg>
+<script type="application/json" id="scene-gratingPhotoMap-orders">{"type":"gratingPhotoMap","phase":"orders","dNm":1000,"sinTheta2":0.8,"mOrder":2,"phiEv":2,"hcEvNm":1240,"cMs":300000000,"eC":1.6e-19,"meKg":9.1e-31,"sinThetaB":0.6,"phiVaryEv":3.2,"dVaryNm":2000,"brightFactor":3,"lamRedNm":700}</script>
+<div class="bridge"><strong>答え：</strong>λ = 400 nm、E = 3.10 eV、K<sub>max</sub> = 1.10 eV、阻止電圧 1.10 V、v<sub>max</sub> = 6.2×10⁵ m/s で、電子が出ます。明線は2次までで、3次は存在しません。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 1次 sinθ = 0.40・23.6°、2次 0.80・53.1°、3次 1.20 &gt; 1 で存在せず、最高次数が2であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：次数 m = 2 を落とし、λ = d·sinθ = 800 nm とする——まちがいです。すると E = 1240 / 800 = 1.5500 eV &lt; φ = 2.00 eV で「電子は出ない」と結論が逆転します。正しくは λ = 400 nm、K<sub>max</sub> = 1.10 eV で出ます。なお 800 nm の1次（sinθ = 0.80）と 400 nm の2次は同じ方向に重なります。これが次数の重なりで、次数を確かめないと波長を取り違えます。</p>
+<p>罠2：仕事関数を引かず、K<sub>max</sub> = E = 3.1000 eV、阻止電圧 3.10 V、v<sub>max</sub> = 1.0441×10⁶ m/s とする——まちがいです。電子を出すために φ = 2.00 eV が必要です。正しくは 1.10 eV、1.10 V、6.2×10⁵ m/s です。</p>
+<p>罠3：光を3倍明るくすると電子が3倍速くなると思う——まちがいです。明るさは光子の数を増やすだけで、1個の光子のエネルギー E = 3.10 eV は変わりません。K<sub>max</sub> と v<sub>max</sub> は不変で、電子の数（電流）が3倍になります。速さ3倍には K が9倍の 9.9000 eV が必要で、E = 3.10 eV では不可能です。</p>
+<p>罠4：3次明線を sinθ = 1.2000 のまま角度にしようとする——まちがいです。sinθ ≤ 1 なので m ≤ 2.5、最高次数は2です。3次は存在しません。</p>
+<svg class="fig" data-scene="scene-gratingPhotoMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比べ図。波長は正解 400 nm、罠1では 800 nm。運動エネルギーは正解 1.10 eV、罠2では 3.10 eV。速さ3倍に必要な運動エネルギーは 9.90 eV。sinθ の限界は 1.00、罠4では 1.20。"></svg>
+<script type="application/json" id="scene-gratingPhotoMap-trap">{"type":"gratingPhotoMap","phase":"trap","dNm":1000,"sinTheta2":0.8,"mOrder":2,"phiEv":2,"hcEvNm":1240,"cMs":300000000,"eC":1.6e-19,"meKg":9.1e-31,"sinThetaB":0.6,"phiVaryEv":3.2,"dVaryNm":2000,"brightFactor":3,"lamRedNm":700}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ λ は次数で割る、K<sub>max</sub> は φ を引く、明るさは数を変える、sinθ ≤ 1 で次数が限られることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 1次で測ります。sinθ<sub>1</sub> = λ/d = 0.4000、θ<sub>1</sub> = 23.6° で、λ は同じ 400 nm です。λ は「次数と角度の組」で決まるので、1次でも2次でも同じ λ が得られます。</p>
+<p>(B) 2次明線が sinθ = 0.60（θ = 36.8699°、約 36.9°）に観測されます。λ = 1000 × 0.60 / 2 = 300 nm、f = 1.0000×10¹⁵ Hz、E = 1240 / 300 = 4.1333 eV（約 4.13 eV）、K<sub>max</sub> = 2.1333 eV（約 2.13 eV）、阻止電圧 2.13 V、v<sub>max</sub> = 8.6613×10⁵ m/s（約 8.7×10⁵ m/s）です。角度が小さいほど波長が短く、電子は速くなります。</p>
+<p>(C) 金属を φ = 3.20 eV に変えます。E = 3.10 eV &lt; 3.20 eV で、電子は出ません。限界波長は λ<sub>0</sub> = 1240 / 3.20 = 387.5000 nm（約 388 nm）で、400 nm より短くなります。光を明るくしても出ません。明るさは1光子のエネルギーを変えないためです。</p>
+<p>(D) 格子を 1 mm あたり 500 本（d = 2000 nm）に変えます。1次は sinθ = 0.2000（θ = 11.5370°、約 11.5°）、2次は sinθ = 0.4000（23.6°）、4次は sinθ = 0.8000（53.1°）です。最高次数は floor(2000/400) = 5 ですが、5次は sinθ = 1.0000・θ = 90° ちょうどで、格子に沿う方向に進む境界です。実質観測できるのは4次までです。λ と光電効果の結論は変わりません。</p>
+<svg class="fig" data-scene="scene-gratingPhotoMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。最大運動エネルギーは、もと 1.10 eV、A 1次で測っても 1.10 eV、B 2.13 eV、C は出ない、D 1.10 eV。"></svg>
+<script type="application/json" id="scene-gratingPhotoMap-vary">{"type":"gratingPhotoMap","phase":"vary","dNm":1000,"sinTheta2":0.8,"mOrder":2,"phiEv":2,"hcEvNm":1240,"cMs":300000000,"eC":1.6e-19,"meKg":9.1e-31,"sinThetaB":0.6,"phiVaryEv":3.2,"dVaryNm":2000,"brightFactor":3,"lamRedNm":700}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) sinθ<sub>1</sub> = 0.40・θ<sub>1</sub> = 23.6°・λ 同じ、(B) λ = 300 nm・E = 4.13 eV・阻止 2.13 V、(C) φ = 3.20 eV で出ない、(D) d = 2000 nm・最高次数5（5次は90°）を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第17問です。①格子では、λ = d·sinθ/m から λ = 400 nm、光路差 800 nm = 2λ を求めました。②光子では、f = 7.5×10¹⁴ Hz、E = 3.10 eV を求めました。③光電効果では、K<sub>max</sub> = 1.10 eV、阻止電圧 1.10 V、v<sub>max</sub> = 6.2×10⁵ m/s、限界波長 620 nm を求めました。④次数では、3次が存在せず最高次数が2であることを確かめました。系で切り、橋渡し量 λ でつなぐことが、この問題の要点です。GH・AI では λ が与えられていましたが、GN では角度の測定値から λ を決めることが入口です。</p>
+<p>土台で確かめる：<a href="young.html">第8問・ヤングの干渉</a>（光路差の土台）、<a href="photoelectric.html">第15問・光電効果</a>、<a href="photoelectric-accel-circle-map.html">組み合わせ問題GH・切り分けマップ第11問</a>（λ が与えられる側。GN は測定で決める）、<a href="spec-photo-circle.html">組み合わせ問題AI</a>（スペクトルの波長が与えられる側）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGratingPhotoMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
