@@ -3431,6 +3431,160 @@ function gasSpringOscMapForces(data) {
   return []; // 矢印・棒は drawBase が描く（長さは derived の縮尺で決まる）。
 }
 
+// ---- 組み合わせGK：切り分けマップ第14問 交流発電→RLC共振→エネルギー ----
+// 具体値（検算済み）：N=100、S=0.010 m²、B=0.50 T、ω=200 rad/s、R=10 Ω、L=0.25 H、C=100 μF。
+//   ①発電：εmax=NBSω=100 V、実効値 70.7 V、f=31.8 Hz、T=0.0314 s。
+//   ②共振：XL=XC=50 Ω、ω0=1/√(LC)=200 rad/s でちょうど共振。
+//   ③回路：Z=R=10 Ω、Imax=10 A、Irms=7.07 A、P=500 W、VLmax=VCmax=500 V、Q=5.00。
+//   ④エネルギー：ULmax=UCmax=12.5 J、Qmax=0.050 C、1周期の供給 P·T=15.7 J（R の消費分）。
+// 橋渡し量は ω。εmax=NBSω と XL=ωL、XC=1/(ωC) の両方に入る。
+function genRlcResMapDerived(data) {
+  const N = data.nTurns, S = data.sM2, B = data.bT, w = data.omegaRadS;
+  const R = data.rOhm, L = data.indH, C = data.capUF * 1e-6;
+  const wHalf = data.omegaHalf, wDouble = data.omegaDouble;
+  const rVary = data.rVaryOhm, cVary = data.capVaryUF * 1e-6;
+  // ①発電：磁束 Φ=NBS cosθ、εmax=NBSω。実効値は最大値/√2。
+  const phiMaxWb = N * B * S;
+  const eMaxV = phiMaxWb * w;
+  const eRmsV = eMaxV / Math.sqrt(2);
+  const freqHz = w / (2 * Math.PI);
+  const periodS = (2 * Math.PI) / w;
+  // ②リアクタンスと共振条件：XL=ωL、XC=1/(ωC)、ω0=1/√(LC)。
+  const xLOhm = w * L;
+  const xCOhm = 1 / (w * C);
+  const w0 = 1 / Math.sqrt(L * C);
+  // ③共振時の回路：Z=√(R²+(XL−XC)²)=R。電力は実効値で P=Irms²R。
+  const zOhm = Math.hypot(R, xLOhm - xCOhm);
+  const iMaxA = eMaxV / zOhm;
+  const iRmsA = iMaxA / Math.sqrt(2);
+  const pW = iRmsA * iRmsA * R;
+  const vRMaxV = iMaxA * R, vLMaxV = iMaxA * xLOhm, vCMaxV = iMaxA * xCOhm;
+  const vLRmsV = vLMaxV / Math.sqrt(2);
+  const qFac = xLOhm / R;
+  // ④エネルギー：ULmax=½L·Imax²、UCmax=½C·VCmax²。Qmax=C·VCmax=Imax/ω。
+  const uLMaxJ = 0.5 * L * iMaxA * iMaxA;
+  const uCMaxJ = 0.5 * C * vCMaxV * vCMaxV;
+  const qMaxC = C * vCMaxV;
+  const pTJ = pW * periodS;
+  // 罠1：最大値で電力。罠2：電圧のスカラー和。罠3：Z=R+XL+XC。罠4：共振で電流ゼロ。
+  const trap1PW = (eMaxV * eMaxV) / R;
+  const trap2VV = vRMaxV + vLMaxV + vCMaxV;
+  const trap3ZOhm = R + xLOhm + xCOhm;
+  const trap3IMaxA = eMaxV / trap3ZOhm;
+  const trap3PW = Math.pow(trap3IMaxA / Math.sqrt(2), 2) * R;
+  const trap4PW = 0;
+  // 変えたら：ω・R・C を変えた場合。εmax も ω に比例して変わる（橋渡し量 ω の二重作用）。
+  const caseOf = (ww, rr, ll, cc) => {
+    const eM = N * B * S * ww;
+    const xl = ww * ll, xc = 1 / (ww * cc);
+    const z = Math.hypot(rr, xl - xc);
+    const iM = eM / z, iR = iM / Math.sqrt(2);
+    return {
+      w: ww, eMaxV: eM, xLOhm: xl, xCOhm: xc, zOhm: z,
+      iMaxA: iM, iRmsA: iR, pW: iR * iR * rr,
+      phiDeg: (Math.atan2(xl - xc, rr) * 180) / Math.PI,
+      vCMaxV: iM * xc, uLMaxJ: 0.5 * ll * iM * iM,
+    };
+  };
+  const vA = caseOf(wHalf, R, L, C);
+  const vB = caseOf(wDouble, R, L, C);
+  const vC = caseOf(w, rVary, L, C);
+  const vD = caseOf(w, R, L, cVary);
+  // 共振曲線 Irms(ω)：εmax∝ω を含む。高 ω 側は εrms/XL→一定値に近づき 0 に落ちない。
+  const irmsOf = (ww) => (N * B * S * ww / Math.sqrt(2)) / Math.hypot(R, ww * L - 1 / (ww * C));
+  // ---- 図の幾何（400×320）----
+  // map：4列の箱（GJ と同じ配置）。橋渡しラベルは列のあいだ y=152。
+  const mapColsX = [8, 104, 200, 296], mapColW = 88;
+  const mapBridgeX = [100, 196, 292];
+  // coil：中心 (230,150)。法線は B（+x）から 35° 上向き。コイル面は法線に垂直。
+  const coilC = { x: 230, y: 150 }, coilThetaDeg = 35;
+  const th = (coilThetaDeg * Math.PI) / 180;
+  const nVec = { x: Math.cos(th), y: -Math.sin(th) };
+  const pVec = { x: Math.sin(th), y: Math.cos(th) };
+  const coilHalf = 55, coilThick = 6, normalLen = 72;
+  const coilPt = (a, b) => ({ x: coilC.x + a * pVec.x + b * nVec.x, y: coilC.y + a * pVec.y + b * nVec.y });
+  const coilPoly = [coilPt(coilHalf, coilThick), coilPt(-coilHalf, coilThick), coilPt(-coilHalf, -coilThick), coilPt(coilHalf, -coilThick)];
+  const normalTip = { x: coilC.x + normalLen * nVec.x, y: coilC.y + normalLen * nVec.y };
+  const arcR = 36, arcPts = [];
+  for (let i = 0; i <= 8; i++) {
+    const a = (-th * i) / 8;
+    arcPts.push({ x: coilC.x + arcR * Math.cos(a), y: coilC.y + arcR * Math.sin(a) });
+  }
+  const bArrowYs = [96, 150, 204];
+  // emf：原点 (60,170)、2周期を x 60→360（150 px/周期）、振幅 80 px（0.8 px/V）。
+  const emfOx = 60, emfOy = 170, emfXEnd = 360, emfAmpPx = 80;
+  const emfTScale = 150 / periodS;
+  const emfPts = [];
+  for (let i = 0; i <= 80; i++) {
+    const t = (2 * periodS * i) / 80;
+    emfPts.push({ x: emfOx + t * emfTScale, y: emfOy - emfAmpPx * Math.sin(w * t), t });
+  }
+  const emfMaxY = emfOy - emfAmpPx;
+  const emfRmsY = emfOy - emfAmpPx / Math.sqrt(2);
+  const emfRmsXEnd = 310;
+  const emfBracketY = 262, emfBracketX1 = emfOx + periodS * emfTScale;
+  // phasor：原点 (150,160)、0.22 px/V。VL は上、VC は下、VR と ε は右（ε は 16 px 下にずらす）。
+  const phO = { x: 150, y: 160 }, phScale = 0.22;
+  const phVL = { x: phO.x, y: phO.y - vLMaxV * phScale };
+  const phVC = { x: phO.x, y: phO.y + vCMaxV * phScale };
+  const phVR = { x: phO.x + vRMaxV * phScale, y: phO.y };
+  const phEpsY = phO.y + 16;
+  const phEps = { x: phO.x + eMaxV * phScale, y: phEpsY };
+  // rescurve：原点 (60,260)、ω は 0.5 px/(rad/s)（600→360）、Irms は 25 px/A。
+  const rcOx = 60, rcOy = 260, rcWScale = 0.5, rcIScale = 25;
+  const rcPts = [];
+  for (let ww = 20; ww <= 600; ww += 5) {
+    rcPts.push({ x: rcOx + ww * rcWScale, y: rcOy - irmsOf(ww) * rcIScale, w: ww, i: irmsOf(ww) });
+  }
+  const rcPtOf = (ww) => ({ x: rcOx + ww * rcWScale, y: rcOy - irmsOf(ww) * rcIScale });
+  const rcPeak = rcPtOf(w0), rcA = rcPtOf(wHalf), rcB = rcPtOf(wDouble);
+  // energy：原点 (60,240)、1周期を x 60→360、12 px/J（12.5 J→150 px、和の線 y=90）。
+  const enOx = 60, enOy = 240, enXEnd = 360, enScale = 12;
+  const enPtsL = [], enPtsC = [];
+  for (let i = 0; i <= 80; i++) {
+    const ph = (2 * Math.PI * i) / 80;
+    const x = enOx + ((enXEnd - enOx) * i) / 80;
+    const s = Math.sin(ph), c = Math.cos(ph);
+    enPtsL.push({ x, y: enOy - uLMaxJ * s * s * enScale, u: uLMaxJ * s * s });
+    enPtsC.push({ x, y: enOy - uCMaxJ * c * c * enScale, u: uCMaxJ * c * c });
+  }
+  const enSumY = enOy - uLMaxJ * enScale;
+  // trap：電力も電圧も 0.2 px/単位。棒の左端 x=94。
+  const barX = 94, trapPScale = 0.2, trapVScale = 0.2;
+  const trapPVals = [pW, trap1PW, trap3PW, trap4PW];
+  const trapPW = trapPVals.map((v) => v * trapPScale);
+  const trapVVals = [eMaxV, trap2VV];
+  const trapVW = trapVVals.map((v) => v * trapVScale);
+  // vary：電力 0.4 px/W。
+  const varyPScale = 0.4;
+  const varyPVals = [pW, vA.pW, vB.pW, vC.pW, vD.pW];
+  const varyPW = varyPVals.map((v) => v * varyPScale);
+  return {
+    N, S, B, w, R, L, C, wHalf, wDouble, rVary, cVary,
+    phiMaxWb, eMaxV, eRmsV, freqHz, periodS,
+    xLOhm, xCOhm, w0, zOhm, iMaxA, iRmsA, pW,
+    vRMaxV, vLMaxV, vCMaxV, vLRmsV, qFac,
+    uLMaxJ, uCMaxJ, qMaxC, pTJ,
+    trap1PW, trap2VV, trap3ZOhm, trap3IMaxA, trap3PW, trap4PW,
+    vA, vB, vC, vD, irmsOf,
+    mapColsX, mapColW, mapBridgeX,
+    coilC, coilThetaDeg, nVec, pVec, coilHalf, coilThick, normalLen,
+    coilPoly, normalTip, arcR, arcPts, bArrowYs,
+    emfOx, emfOy, emfXEnd, emfAmpPx, emfTScale, emfPts,
+    emfMaxY, emfRmsY, emfRmsXEnd, emfBracketY, emfBracketX1,
+    phO, phScale, phVL, phVC, phVR, phEpsY, phEps,
+    rcOx, rcOy, rcWScale, rcIScale, rcPts, rcPeak, rcA, rcB,
+    enOx, enOy, enXEnd, enScale, enPtsL, enPtsC, enSumY,
+    barX, trapPScale, trapVScale, trapPVals, trapPW, trapVVals, trapVW,
+    varyPScale, varyPVals, varyPW,
+  };
+}
+
+function genRlcResMapForces(data) {
+  genRlcResMapDerived(data);
+  return []; // 矢印・棒は drawBase が描く（長さは derived の縮尺で決まる）。
+}
+
 // ---- 組み合わせT：速度選別＋質量分析計（加速＋交差場＋円運動）----
 // 具体値（検算済み）：陽子 q=1.60×10⁻¹⁹ C、m=1.67×10⁻²⁷ kg、
 //   重水素 q は同じ、m=3.34×10⁻²⁷ kg、加速電圧 V=1000 V、磁場 B=0.10 T、g は使わない。
@@ -19221,6 +19375,19 @@ if (type === 'slopeRailInductionTerminalMap') {
       forces: gasSpringOscMapForces(data),
     };
   }
+  if (type === 'genRlcResMap') {
+    const d = genRlcResMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      nTurns: data.nTurns, sM2: data.sM2, bT: data.bT, omegaRadS: data.omegaRadS,
+      rOhm: data.rOhm, indH: data.indH, capUF: data.capUF,
+      omegaHalf: data.omegaHalf, omegaDouble: data.omegaDouble,
+      rVaryOhm: data.rVaryOhm, capVaryUF: data.capVaryUF,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: genRlcResMapForces(data),
+    };
+  }
   if (type === 'massSpec') {
     const d = massSpecDerived(data);
     return {
@@ -23091,6 +23258,121 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
       if (!near(d.varyTW[i], d.varyTVals[i] * d.tBarScale, 1e-9)) return ['変えたらの棒が一致しません'];
     }
     if (!near(d.varyTVals[3], 2 * d.varyTVals[0], 1e-12) || !near(d.varyTVals[4], d.varyTVals[0], 1e-12)) return ['変えたら C・D の周期の関係が一致しません'];
+  }
+  if (scene.type === 'genRlcResMap') {
+    const d = scene.derived;
+    const near = (a, b, tol) => Math.abs(a - b) <= tol;
+    // ①発電：Φmax=NBS、εmax=NBSω、実効値=最大値/√2、f=ω/2π、T=2π/ω。
+    if (!near(d.phiMaxWb, d.N * d.B * d.S, 1e-12)) return ['Φmax が NBS と一致しません'];
+    if (!near(d.eMaxV, d.phiMaxWb * d.w, 1e-9)) return ['εmax が NBSω と一致しません'];
+    if (!near(d.eRmsV, d.eMaxV / Math.sqrt(2), 1e-12)) return ['実効値が最大値/√2 と一致しません'];
+    if (!near(d.freqHz, d.w / (2 * Math.PI), 1e-12) || !near(d.periodS, (2 * Math.PI) / d.w, 1e-15)) return ['f・T が ω と一致しません'];
+    if (!near(d.freqHz * d.periodS, 1, 1e-12)) return ['fT が 1 と一致しません'];
+    // ②リアクタンス：XL=ωL、XC=1/(ωC)、ω0=1/√(LC)。ちょうど共振している。
+    if (!near(d.xLOhm, d.w * d.L, 1e-12) || !near(d.xCOhm, 1 / (d.w * d.C), 1e-9)) return ['XL・XC が一致しません'];
+    if (!near(d.w0, 1 / Math.sqrt(d.L * d.C), 1e-9)) return ['ω0 が 1/√(LC) と一致しません'];
+    if (!near(d.w, d.w0, 1e-9) || !near(d.xLOhm, d.xCOhm, 1e-9)) return ['共振条件 XL=XC が成り立っていません'];
+    // ③回路：Z=√(R²+(XL−XC)²)=R、Imax=εmax/Z、P=Irms²R=εrms·Irms（共振・同相）。
+    if (!near(d.zOhm, Math.hypot(d.R, d.xLOhm - d.xCOhm), 1e-12) || !near(d.zOhm, d.R, 1e-12)) return ['Z が R と一致しません'];
+    if (!near(d.iMaxA, d.eMaxV / d.zOhm, 1e-12) || !near(d.iRmsA, d.iMaxA / Math.sqrt(2), 1e-12)) return ['電流が一致しません'];
+    if (!near(d.pW, d.iRmsA * d.iRmsA * d.R, 1e-9) || !near(d.pW, d.eRmsV * d.iRmsA, 1e-9)) return ['電力が一致しません'];
+    if (!near(d.vRMaxV, d.iMaxA * d.R, 1e-9) || !near(d.vLMaxV, d.iMaxA * d.xLOhm, 1e-9) || !near(d.vCMaxV, d.iMaxA * d.xCOhm, 1e-9)) return ['各素子の電圧最大値が一致しません'];
+    if (!near(d.vRMaxV, d.eMaxV, 1e-9)) return ['VRmax が εmax と一致しません（共振では電源電圧は R にかかる）'];
+    if (!near(d.qFac, d.xLOhm / d.R, 1e-12) || !near(d.qFac, d.vCMaxV / d.eMaxV, 1e-12)) return ['電圧拡大率 Q が一致しません'];
+    if (!near(d.vLRmsV, d.vLMaxV / Math.sqrt(2), 1e-12)) return ['VL の実効値が一致しません'];
+    // ④エネルギー：ULmax=½L·Imax²、UCmax=½C·VCmax²、両者は等しい。Qmax=C·VCmax=Imax/ω。
+    if (!near(d.uLMaxJ, 0.5 * d.L * d.iMaxA * d.iMaxA, 1e-12)) return ['ULmax が ½L·Imax² と一致しません'];
+    if (!near(d.uCMaxJ, 0.5 * d.C * d.vCMaxV * d.vCMaxV, 1e-12)) return ['UCmax が ½C·VCmax² と一致しません'];
+    if (!near(d.uLMaxJ, d.uCMaxJ, 1e-12)) return ['ULmax と UCmax が等しくなっていません'];
+    if (!near(d.qMaxC, d.C * d.vCMaxV, 1e-15) || !near(d.qMaxC, d.iMaxA / d.w, 1e-15)) return ['Qmax が一致しません'];
+    if (!near(d.pTJ, d.pW * d.periodS, 1e-12)) return ['P·T が一致しません'];
+    // ブリーフの数値そのもの（Python検算値）。
+    if (!near(d.phiMaxWb, 0.5, 1e-12) || !near(d.eMaxV, 100, 1e-9)) return ['Φmax・εmax がブリーフと一致しません'];
+    if (!near(d.eRmsV, 70.7107, 1e-4) || !near(d.freqHz, 31.8310, 1e-4) || !near(d.periodS, 0.031416, 1e-6)) return ['実効値・f・T がブリーフと一致しません'];
+    if (!near(d.xLOhm, 50, 1e-9) || !near(d.xCOhm, 50, 1e-9) || !near(d.w0, 200, 1e-9)) return ['XL・XC・ω0 がブリーフと一致しません'];
+    if (!near(d.iMaxA, 10, 1e-9) || !near(d.iRmsA, 7.0711, 1e-4) || !near(d.pW, 500, 1e-9)) return ['Imax・Irms・P がブリーフと一致しません'];
+    if (!near(d.vRMaxV, 100, 1e-9) || !near(d.vLMaxV, 500, 1e-9) || !near(d.vCMaxV, 500, 1e-9)) return ['電圧最大値がブリーフと一致しません'];
+    if (!near(d.vLRmsV, 353.553, 1e-3) || !near(d.qFac, 5, 1e-12)) return ['VLrms・Q がブリーフと一致しません'];
+    if (!near(d.uLMaxJ, 12.5, 1e-12) || !near(d.uCMaxJ, 12.5, 1e-12) || !near(d.qMaxC, 0.05, 1e-15) || !near(d.pTJ, 15.708, 1e-3)) return ['エネルギーがブリーフと一致しません'];
+    // 罠1〜4。
+    if (!near(d.trap1PW, 1000, 1e-9) || !near(d.trap1PW, 2 * d.pW, 1e-9)) return ['罠1がブリーフと一致しません'];
+    if (!near(d.trap2VV, 1100, 1e-9)) return ['罠2の電圧和がブリーフと一致しません'];
+    if (!near(d.trap3ZOhm, 110, 1e-9) || !near(d.trap3IMaxA, 0.9091, 1e-4) || !near(d.trap3PW, 4.1322, 1e-4)) return ['罠3がブリーフと一致しません'];
+    if (!near(d.trap4PW, 0, 1e-12)) return ['罠4がブリーフと一致しません'];
+    // 変えたら A〜D（εmax∝ω を含む）。
+    if (!near(d.vA.eMaxV, 50, 1e-9) || !near(d.vA.xLOhm, 25, 1e-9) || !near(d.vA.xCOhm, 100, 1e-9)) return ['A の εmax・XL・XC がブリーフと一致しません'];
+    if (!near(d.vA.zOhm, 75.6637, 1e-4) || !near(d.vA.iRmsA, 0.4673, 1e-4) || !near(d.vA.pW, 2.1834, 1e-4)) return ['A の Z・Irms・P がブリーフと一致しません'];
+    if (!near(d.vA.phiDeg, -82.41, 0.01) || !near(d.vA.vCMaxV, 66.08, 0.01)) return ['A の φ・VCmax がブリーフと一致しません'];
+    if (!near(d.vB.eMaxV, 200, 1e-9) || !near(d.vB.xLOhm, 100, 1e-9) || !near(d.vB.xCOhm, 25, 1e-9)) return ['B の εmax・XL・XC がブリーフと一致しません'];
+    if (!near(d.vB.zOhm, 75.6637, 1e-4) || !near(d.vB.iRmsA, 1.8691, 1e-4) || !near(d.vB.pW, 34.9345, 1e-4)) return ['B の Z・Irms・P がブリーフと一致しません'];
+    if (!near(d.vB.phiDeg, 82.41, 0.01)) return ['B の φ がブリーフと一致しません'];
+    if (!near(d.vA.zOhm, d.vB.zOhm, 1e-9) || !near(d.vB.pW / d.vA.pW, 16, 1e-9)) return ['A と B で Z が同じ・P が16倍になっていません'];
+    if (!near(d.vC.iRmsA, 3.5355, 1e-4) || !near(d.vC.pW, 250, 1e-9) || !near(d.vC.vCMaxV, 250, 1e-9) || !near(d.vC.uLMaxJ, 3.125, 1e-12)) return ['C がブリーフと一致しません'];
+    if (!near(d.vC.xLOhm, d.vC.xCOhm, 1e-9)) return ['C が共振のままになっていません'];
+    if (!near(d.vD.xCOhm, 200, 1e-9) || !near(d.vD.zOhm, 150.333, 1e-3) || !near(d.vD.iRmsA, 0.4704, 1e-4) || !near(d.vD.pW, 2.2124, 1e-4) || !near(d.vD.phiDeg, -86.19, 0.01)) return ['D がブリーフと一致しません'];
+    // 共振曲線の点（εmax∝ω を含む）。
+    const curveChecks = [[50, 0.0941], [100, 0.4673], [150, 1.7200], [200, 7.0711], [250, 3.5898], [300, 2.4753], [400, 1.8691], [600, 1.5865]];
+    for (const [ww, iv] of curveChecks) {
+      if (!near(d.irmsOf(ww), iv, 1e-4)) return ['共振曲線の点 ω=' + ww + ' がブリーフと一致しません'];
+    }
+    // 図の幾何：coil（法線・面の直交、法線の長さ、弧の半径、コイルの頂点）。
+    if (!near(Math.hypot(d.nVec.x, d.nVec.y), 1, 1e-12) || !near(Math.hypot(d.pVec.x, d.pVec.y), 1, 1e-12)) return ['法線・面ベクトルが単位ベクトルになっていません'];
+    if (!near(d.nVec.x * d.pVec.x + d.nVec.y * d.pVec.y, 0, 1e-12)) return ['法線とコイル面が直交していません'];
+    if (!near(Math.hypot(d.normalTip.x - d.coilC.x, d.normalTip.y - d.coilC.y), d.normalLen, 1e-9)) return ['法線の矢印が図示の長さと一致しません'];
+    for (const q of d.arcPts) {
+      if (!near(Math.hypot(q.x - d.coilC.x, q.y - d.coilC.y), d.arcR, 1e-9)) return ['θ の弧の半径が一致しません'];
+    }
+    if (!near(d.arcPts[0].x, d.coilC.x + d.arcR, 1e-9) || !near(d.arcPts[0].y, d.coilC.y, 1e-9)) return ['θ の弧が B 方向から始まっていません'];
+    const arcEnd = d.arcPts[d.arcPts.length - 1];
+    if (!near((arcEnd.x - d.coilC.x) / d.arcR, d.nVec.x, 1e-9) || !near((arcEnd.y - d.coilC.y) / d.arcR, d.nVec.y, 1e-9)) return ['θ の弧が法線で終わっていません'];
+    for (const q of d.coilPoly) {
+      const rel = { x: q.x - d.coilC.x, y: q.y - d.coilC.y };
+      if (!near(Math.abs(rel.x * d.pVec.x + rel.y * d.pVec.y), d.coilHalf, 1e-9)) return ['コイルの頂点が面方向の半幅と一致しません'];
+      if (!near(Math.abs(rel.x * d.nVec.x + rel.y * d.nVec.y), d.coilThick, 1e-9)) return ['コイルの頂点が厚さと一致しません'];
+    }
+    // emf：曲線が ε=εmax sinωt、最大値・実効値の線、周期の bracket。
+    for (const q of d.emfPts) {
+      if (!near(q.y, d.emfOy - d.emfAmpPx * Math.sin(d.w * q.t), 1e-9)) return ['ε(t) の曲線が sinωt と一致しません'];
+      if (!near(q.x, d.emfOx + q.t * d.emfTScale, 1e-9)) return ['ε(t) の横軸が t の縮尺と一致しません'];
+    }
+    if (!near(d.emfOy - d.emfMaxY, d.emfAmpPx, 1e-12)) return ['εmax の線が振幅と一致しません'];
+    if (!near((d.emfOy - d.emfRmsY) * Math.sqrt(2), d.emfAmpPx, 1e-9)) return ['実効値の線が εmax/√2 と一致しません'];
+    if (!near(d.emfBracketX1 - d.emfOx, d.periodS * d.emfTScale, 1e-9)) return ['周期の bracket が T×縮尺と一致しません'];
+    if (!near(d.emfPts[d.emfPts.length - 1].x, d.emfXEnd, 1e-9)) return ['ε(t) が2周期で終わっていません'];
+    // phasor：矢印の長さが電圧×縮尺、VL+VC=0、ε=VR（共振・同相）。
+    if (!near(d.phO.y - d.phVL.y, d.vLMaxV * d.phScale, 1e-9)) return ['VL の矢印が縮尺と一致しません'];
+    if (!near(d.phVC.y - d.phO.y, d.vCMaxV * d.phScale, 1e-9)) return ['VC の矢印が縮尺と一致しません'];
+    if (!near((d.phVL.y - d.phO.y) + (d.phVC.y - d.phO.y), 0, 1e-9)) return ['VL と VC が打ち消し合っていません'];
+    if (!near(d.phVR.x - d.phO.x, d.vRMaxV * d.phScale, 1e-9)) return ['VR の矢印が縮尺と一致しません'];
+    if (!near(d.phEps.x - d.phO.x, d.eMaxV * d.phScale, 1e-9)) return ['ε の矢印が縮尺と一致しません'];
+    if (!near(d.phVR.x, d.phEps.x, 1e-9)) return ['共振で ε と VR の矢印が等しくなっていません'];
+    // rescurve：点が Irms(ω) の式、ピークが ω0、A・B の点が変えたらの値。
+    for (const q of d.rcPts) {
+      if (!near(q.i, d.irmsOf(q.w), 1e-12)) return ['共振曲線の点が Irms(ω) と一致しません'];
+      if (!near(q.x, d.rcOx + q.w * d.rcWScale, 1e-9) || !near(q.y, d.rcOy - q.i * d.rcIScale, 1e-9)) return ['共振曲線の座標が縮尺と一致しません'];
+    }
+    if (!near(d.rcPeak.x, d.rcOx + d.w0 * d.rcWScale, 1e-9) || !near(d.rcPeak.y, d.rcOy - d.iRmsA * d.rcIScale, 1e-9)) return ['ピークの点が ω0・Irms と一致しません'];
+    if (!near(d.rcA.y, d.rcOy - d.vA.iRmsA * d.rcIScale, 1e-9) || !near(d.rcB.y, d.rcOy - d.vB.iRmsA * d.rcIScale, 1e-9)) return ['A・B の点が変えたらの Irms と一致しません'];
+    const rcMaxI = Math.max(...d.rcPts.map((q) => q.i));
+    if (!(d.iRmsA >= rcMaxI - 1e-9)) return ['共振の Irms が曲線の最大になっていません'];
+    // energy：UL+UC が常に一定、点が sin²・cos²、和の線。
+    for (let i = 0; i < d.enPtsL.length; i++) {
+      if (!near(d.enPtsL[i].u + d.enPtsC[i].u, d.uLMaxJ, 1e-12)) return ['UL+UC が一定になっていません'];
+      if (!near(d.enPtsL[i].y, d.enOy - d.enPtsL[i].u * d.enScale, 1e-9)) return ['UL の座標が縮尺と一致しません'];
+      if (!near(d.enPtsC[i].y, d.enOy - d.enPtsC[i].u * d.enScale, 1e-9)) return ['UC の座標が縮尺と一致しません'];
+    }
+    if (!near(d.enOy - d.enSumY, d.uLMaxJ * d.enScale, 1e-12)) return ['和の線が ULmax×縮尺と一致しません'];
+    // 罠・変えたらの棒が縮尺どおりか。
+    for (let i = 0; i < 4; i++) {
+      if (!near(d.trapPW[i], d.trapPVals[i] * d.trapPScale, 1e-9)) return ['罠の電力の棒が一致しません'];
+    }
+    for (let i = 0; i < 2; i++) {
+      if (!near(d.trapVW[i], d.trapVVals[i] * d.trapVScale, 1e-9)) return ['罠の電圧の棒が一致しません'];
+    }
+    for (let i = 0; i < 5; i++) {
+      if (!near(d.varyPW[i], d.varyPVals[i] * d.varyPScale, 1e-9)) return ['変えたらの棒が一致しません'];
+    }
+    if (!near(d.varyPVals[2] / d.varyPVals[1], 16, 1e-9)) return ['変えたら B/A の電力比が16倍になっていません'];
   }
   if (scene.type === 'massSpec') {
     const d = scene.derived;
@@ -41905,6 +42187,180 @@ function drawBase(svg, scene) {
       txt(24, 224, 'B：単原子分子、Q=' + Math.round(d.qV2J) + 'J', '#555');
       txt(24, 248, 'C：質量4倍、v_maxは半分', '#555');
       txt(24, 272, 'D：振幅2倍、E=' + d.eV4J.toFixed(1) + 'J', '#555');
+    }
+  } else if (scene.type === 'genRlcResMap') {
+    const d = scene.derived;
+    const txt = (x, y, s, fill) => { const t = el('text', fill ? { x, y, fill } : { x, y }); t.textContent = s; svg.appendChild(t); return t; };
+    const txtEnd = (x, y, s, fill) => { const t = el('text', fill ? { x, y, fill, 'text-anchor': 'end' } : { x, y, 'text-anchor': 'end' }); t.textContent = s; svg.appendChild(t); return t; };
+    const txtMid = (x, y, s, fill) => { const t = el('text', fill ? { x, y, fill, 'text-anchor': 'middle' } : { x, y, 'text-anchor': 'middle' }); t.textContent = s; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const pathOf = (pts, attrs) => {
+      let p = '';
+      for (const q of pts) p += (p ? ' L ' : 'M ') + q.x.toFixed(1) + ' ' + q.y.toFixed(1);
+      svg.appendChild(el('path', Object.assign({ d: p, fill: 'none', stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    };
+    const dot = (cx, cy) => svg.appendChild(el('circle', { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 3, fill: '#333' }));
+    if (scene.phase === 'map') {
+      txt(24, 32, '切り分けマップ：ωで切る', '#555');
+      const cols = [
+        { head: '①発電', l2: 'εmax', l3: Math.round(d.eMaxV) + 'V', sys: '回転コイル' },
+        { head: '②共振', l2: 'XL=' + Math.round(d.xLOhm) + 'Ω', l3: 'XC=' + Math.round(d.xCOhm) + 'Ω', sys: 'XL=XC' },
+        { head: '③電流', l2: 'Imax=' + Math.round(d.iMaxA) + 'A', l3: 'P=' + Math.round(d.pW) + 'W', sys: '直列RLC' },
+        { head: '④往復', l2: 'UL=UC', l3: d.uLMaxJ.toFixed(1) + 'J', sys: 'エネルギー' },
+      ];
+      cols.forEach((col, i) => {
+        const x = d.mapColsX[i];
+        rect(x, 48, d.mapColW, 84, '#eef4ff');
+        txt(x + 8, 70, col.head);
+        txt(x + 8, 94, col.l2);
+        txt(x + 8, 118, col.l3);
+        rect(x, 168, d.mapColW, 40, '#fff4e0', { 'stroke-width': 1.5 });
+        txt(x + 8, 194, col.sys);
+        line(x + 44, 132, x + 44, 168, { 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+      });
+      line(96, 90, 104, 90, { 'marker-end': 'url(#fig-arrow)' });
+      line(192, 90, 200, 90, { 'marker-end': 'url(#fig-arrow)' });
+      line(288, 90, 296, 90, { 'marker-end': 'url(#fig-arrow)' });
+      txtMid(d.mapBridgeX[0], 152, 'ω=' + Math.round(d.w), '#b00');
+      txtMid(d.mapBridgeX[1], 152, 'Z=R', '#b00');
+      txtMid(d.mapBridgeX[2], 152, 'Imax', '#b00');
+      txt(24, 240, '橋渡し：ω（εmaxとXL・XCの両方）', '#555');
+      txt(24, 264, 'ωを変えると電源も回路も変わる', '#555');
+      txt(24, 288, 'P=' + Math.round(d.pW) + 'W（Rだけが消費）', '#555');
+    } else if (scene.phase === 'coil') {
+      txt(24, 28, '①発電：回転コイルと磁束', '#555');
+      for (const y of d.bArrowYs) {
+        line(36, y, 148, y, { stroke: 'blue', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      }
+      txt(40, 86, 'B=' + d.B.toFixed(2) + 'T', 'blue');
+      line(d.coilC.x, 58, d.coilC.x, 242, { 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      const polyPts = d.coilPoly.map((q) => q.x.toFixed(1) + ',' + q.y.toFixed(1)).join(' ');
+      svg.appendChild(el('polygon', { points: polyPts, fill: '#cfe3ff', stroke: '#333', 'stroke-width': 2 }));
+      line(d.coilC.x, d.coilC.y, d.normalTip.x.toFixed(1), d.normalTip.y.toFixed(1), { stroke: '#b00', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      pathOf(d.arcPts, { 'stroke-width': 1.5 });
+      dot(d.coilC.x, d.coilC.y);
+      txt(294, 104, '法線', '#b00');
+      txt(282, 138, 'θ');
+      txt(286, 180, 'ω=' + Math.round(d.w) + 'rad/s');
+      txt(150, 234, 'コイル');
+      txt(238, 256, '回転軸');
+      txt(24, 262, 'Φ=NBS cosθ（最大' + d.phiMaxWb.toFixed(2) + 'Wb）', '#555');
+      txt(24, 286, 'εmax=NBSω=' + Math.round(d.eMaxV) + 'V', '#555');
+    } else if (scene.phase === 'emf') {
+      txt(24, 28, '①発電：起電力の時間変化', '#555');
+      line(d.emfOx, 56, d.emfOx, 280, { 'stroke-width': 2 });
+      line(d.emfOx, d.emfOy, 370, d.emfOy, { 'stroke-width': 2 });
+      line(d.emfOx, d.emfMaxY, d.emfXEnd, d.emfMaxY, { 'stroke-width': 1, 'stroke-dasharray': '4 3' });
+      line(d.emfOx, d.emfRmsY, d.emfRmsXEnd, d.emfRmsY, { 'stroke-width': 1, 'stroke-dasharray': '4 3' });
+      pathOf(d.emfPts, { stroke: '#b00', 'stroke-width': 2 });
+      line(d.emfOx, d.emfBracketY, d.emfBracketX1, d.emfBracketY, { 'stroke-width': 1.5 });
+      line(d.emfOx, d.emfBracketY - 6, d.emfOx, d.emfBracketY + 6, { 'stroke-width': 1.5 });
+      line(d.emfBracketX1, d.emfBracketY - 6, d.emfBracketX1, d.emfBracketY + 6, { 'stroke-width': 1.5 });
+      txt(66, 80, 'εmax=' + Math.round(d.eMaxV) + 'V');
+      txt(316, 110, 'εrms');
+      txt(66, 196, '実効値');
+      txt(66, 220, d.eRmsV.toFixed(1) + 'V');
+      txtMid(135, 282, 'T=' + d.periodS.toFixed(4) + 's');
+      txt(250, 282, 'f=' + d.freqHz.toFixed(1) + 'Hz');
+      txt(40, 72, 'ε');
+      txt(366, 232, 't');
+    } else if (scene.phase === 'phasor') {
+      txt(24, 28, '③フェーザ：電圧は位相で足す', '#555');
+      line(d.phO.x, d.phO.y, d.phVL.x, d.phVL.y, { stroke: 'blue', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      line(d.phO.x, d.phO.y, d.phVC.x, d.phVC.y, { stroke: 'purple', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      line(d.phO.x, d.phO.y, d.phVR.x, d.phVR.y, { stroke: '#2e8b57', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      line(d.phO.x, d.phEpsY, d.phEps.x, d.phEpsY, { stroke: '#b00', 'stroke-width': 2, 'stroke-dasharray': '5 3', 'marker-end': 'url(#fig-arrow)' });
+      line(d.phVR.x, d.phO.y, d.phVR.x, d.phEpsY, { 'stroke-width': 1, 'stroke-dasharray': '3 3' });
+      dot(d.phO.x, d.phO.y);
+      txtEnd(142, 100, 'VL=' + Math.round(d.vLMaxV) + 'V', 'blue');
+      txtEnd(142, 220, 'VC=' + Math.round(d.vCMaxV) + 'V', 'purple');
+      txt(178, 156, 'VR=' + Math.round(d.vRMaxV) + 'V');
+      txt(178, 186, 'ε=' + Math.round(d.eMaxV) + 'V', '#b00');
+      txt(250, 100, 'Q=' + d.qFac.toFixed(1));
+      txt(250, 124, '電圧拡大');
+      txt(250, 180, 'Iと同相');
+      txt(24, 300, 'VLとVCは逆位相で打ち消す', '#555');
+    } else if (scene.phase === 'rescurve') {
+      txt(110, 28, '②③共振曲線：Irmsとω', '#555');
+      line(d.rcOx, 56, d.rcOx, d.rcOy, { 'stroke-width': 2 });
+      line(d.rcOx, d.rcOy, 375, d.rcOy, { 'stroke-width': 2 });
+      line(d.rcPeak.x, d.rcPeak.y, d.rcPeak.x, d.rcOy, { 'stroke-width': 1, 'stroke-dasharray': '4 3' });
+      pathOf(d.rcPts, { stroke: '#b00', 'stroke-width': 2 });
+      dot(d.rcPeak.x, d.rcPeak.y);
+      dot(d.rcA.x, d.rcA.y);
+      dot(d.rcB.x, d.rcB.y);
+      txt(20, 44, 'Irms');
+      txt(168, 80, d.iRmsA.toFixed(2) + 'A');
+      txtMid(d.rcPeak.x, 282, 'ω0=' + Math.round(d.w0));
+      txtMid(d.rcA.x, 282, 'A');
+      txt(268, 196, 'B:' + d.vB.iRmsA.toFixed(2) + 'A');
+      txtEnd(52, 264, '0');
+      txtMid(360, 282, '600');
+      txt(368, 250, 'ω');
+      txt(24, 306, '高ω側はεmax∝ωで0に落ちない', '#555');
+    } else if (scene.phase === 'energy') {
+      txt(24, 28, '④エネルギー：LとCの往復', '#555');
+      line(d.enOx, 70, d.enOx, d.enOy, { 'stroke-width': 2 });
+      line(d.enOx, d.enOy, 365, d.enOy, { 'stroke-width': 2 });
+      line(d.enOx, d.enSumY, d.enXEnd, d.enSumY, { 'stroke-width': 1, 'stroke-dasharray': '4 3' });
+      pathOf(d.enPtsC, { stroke: 'purple', 'stroke-width': 2 });
+      pathOf(d.enPtsL, { stroke: 'blue', 'stroke-width': 2 });
+      line(d.enOx, 262, d.enXEnd, 262, { 'stroke-width': 1.5 });
+      line(d.enOx, 256, d.enOx, 268, { 'stroke-width': 1.5 });
+      line(d.enXEnd, 256, d.enXEnd, 268, { 'stroke-width': 1.5 });
+      txt(66, 80, 'UC', 'purple');
+      txt(141, 80, 'UL', 'blue');
+      txtEnd(356, 80, '和=' + d.uLMaxJ.toFixed(1) + 'J');
+      txtMid(210, 282, '1周期T=' + d.periodS.toFixed(4) + 's');
+      txt(24, 306, 'UL+UC=' + d.uLMaxJ.toFixed(1) + 'J（電源は供給しない）', '#555');
+      txtEnd(52, 244, '0');
+      txt(40, 64, 'J');
+      txt(366, 232, 't');
+    } else if (scene.phase === 'trap') {
+      txt(24, 28, '⑤罠：電力と電圧の比べ', '#555');
+      txt(24, 54, '電力P', '#555');
+      const pRows = [
+        { y: 64, lab: '正解', fill: '#b3e6b3', val: Math.round(d.trapPVals[0]) + 'W' },
+        { y: 92, lab: '罠1', fill: '#f6c6c6', val: Math.round(d.trapPVals[1]) + 'W' },
+        { y: 120, lab: '罠3', fill: '#f6c6c6', val: d.trapPVals[2].toFixed(2) + 'W' },
+        { y: 148, lab: '罠4', fill: '#f6c6c6', val: Math.round(d.trapPVals[3]) + 'W' },
+      ];
+      pRows.forEach((row, i) => {
+        txtEnd(86, row.y + 14, row.lab);
+        rect(d.barX, row.y, d.trapPW[i], 18, row.fill, { 'stroke-width': 1.5 });
+        txt(d.barX + d.trapPW[i] + 6, row.y + 14, row.val);
+      });
+      txt(24, 186, '電圧', '#555');
+      const vRows = [
+        { y: 196, lab: '合成', fill: '#b3e6b3', val: Math.round(d.trapVVals[0]) + 'V' },
+        { y: 224, lab: '罠2', fill: '#f6c6c6', val: Math.round(d.trapVVals[1]) + 'V' },
+      ];
+      vRows.forEach((row, i) => {
+        txtEnd(86, row.y + 14, row.lab);
+        rect(d.barX, row.y, d.trapVW[i], 18, row.fill, { 'stroke-width': 1.5 });
+        txt(d.barX + d.trapVW[i] + 6, row.y + 14, row.val);
+      });
+      txt(24, 262, '罠1：最大値で計算／罠3：Z=R+XL+XC', '#555');
+      txt(24, 286, '罠2：電圧をスカラーで足す／罠4：P=0', '#555');
+    } else if (scene.phase === 'vary') {
+      txt(24, 28, '⑥変えたら：電力Pの比べ', '#555');
+      const rows = [
+        { y: 52, lab: 'もと', fill: '#cfe3ff', val: Math.round(d.varyPVals[0]) + 'W' },
+        { y: 79, lab: 'A', fill: '#b3e6b3', val: d.varyPVals[1].toFixed(2) + 'W' },
+        { y: 106, lab: 'B', fill: '#ffe8b3', val: d.varyPVals[2].toFixed(1) + 'W' },
+        { y: 133, lab: 'C', fill: '#e3d3f6', val: Math.round(d.varyPVals[3]) + 'W' },
+        { y: 160, lab: 'D', fill: '#f6c6c6', val: d.varyPVals[4].toFixed(2) + 'W' },
+      ];
+      rows.forEach((row, i) => {
+        txtEnd(86, row.y + 14, row.lab);
+        rect(d.barX, row.y, d.varyPW[i], 18, row.fill, { 'stroke-width': 1.5 });
+        txt(d.barX + d.varyPW[i] + 6, row.y + 14, row.val);
+      });
+      txt(24, 200, 'A：ω半分（εmaxも半分）', '#555');
+      txt(24, 224, 'B：ZはAと同じ、Pは16倍', '#555');
+      txt(24, 248, 'C：R=' + Math.round(d.rVary) + 'Ω、共振のまま', '#555');
+      txt(24, 272, 'D：C=' + Math.round(d.cVary * 1e6) + 'μF、XC=' + Math.round(d.vD.xCOhm) + 'Ω', '#555');
     }
   } else if (scene.type === 'massSpec') {
     const d = scene.derived;
@@ -78610,4 +79066,4 @@ function pendulumApexDopplerResPipeForces(data) {
 
 if (typeof module !== 'undefined') module.exports = { slopeForces, ladderForces, pullForces, hangForces, springForces, pulleyForces, slopePulleyForces, collisionSpringDerived, collisionSpringLayout, collisionSpringForces, chargedCircleDerived, chargedCircleForces, lcDerived, lcForces, gasPistonDerived, gasPistonForces, youngDerived, youngLayout, youngForces, capacitorDerived, capacitorForces, circleDerived, circleForces, shmDerived, shmForces, collisionDerived, collisionForces, gravitationDerived, gravitationForces, standingWaveDerived, photoelectricDerived, photoelectricForces, heatCycleDerived, heatCycleForces, railRodDerived, railRodForces, dopplerDerived, dopplerForces, dcCircuitDerived, dcCircuitForces, refractionLensDerived, refractionLensForces, bohrDerived, bohrForces, kineticTheoryDerived, kineticTheoryForces, travellingWaveDerived, travellingWaveForces, coulombFieldDerived, coulombFieldForces, calorimetryDerived, calorimetryForces, dragDerived, dragForces, decayDerived, decayForces, momentDerived, momentForces, solenoidDerived, solenoidForces, transientDerived, transientForces, twoBodyDerived, twoBodyForces, inductionDerived, inductionForces, ballisticDerived, ballisticForces, loopDerived, loopForces, projEnergyDerived, projEnergyForces, youngWaterDerived, youngWaterForces, dopplerShmDerived, dopplerShmForces, capSpringDerived, capSpringForces, slopeEnergyDerived, slopeEnergyForces, inductionLCDerived, inductionLCForces, gasResonanceDerived, gasResonanceForces, railCapCoilDerived, railCapCoilForces, capSpringGravDerived, capSpringGravForces, gasSpringCycleDerived, gasSpringCycleForces, slopeSpringDerived, slopeSpringForces, fallLoopDerived, fallLoopForces, beltSpringDerived, beltSpringForces, massSpecDerived, massSpecForces, coilHallDerived, coilHallForces, platformChargeDerived, platformChargeForces, pendulumCollideDerived, pendulumCollideForces, photoCapDerived, photoCapForces, orbitTransferDerived, orbitTransferForces, cyclotronDerived, cyclotronForces, slopeSpringFricDerived, slopeSpringFricForces, projWallDerived, projWallForces, railSpringDampDerived, railSpringDampForces, pendulumSpringDerived, pendulumSpringForces, gasPistonOscDerived, gasPistonOscForces, photoCircleDerived, photoCircleForces, earthTunnelDerived, earthTunnelForces, heaterGasDerived, heaterGasForces, specPhotoCircleDerived, specPhotoCircleForces, ottoCycleDerived, ottoCycleForces, generatorACDerived, generatorACForces, explodeProjectileDerived, explodeProjectileForces, slopePulleySpringDerived, slopePulleySpringForces, cathodeRayDerived, cathodeRayForces, conicalPendulumDerived, conicalPendulumForces, conicalDopplerResPipeDerived, conicalDopplerResPipeForces, conicalDopplerRecedeResPipeDerived, conicalDopplerRecedeResPipeForces, vertSpringDopplerResPipeDerived, vertSpringDopplerResPipeForces, vertSpringRecedeDopplerResPipeDerived, vertSpringRecedeDopplerResPipeForces, vertSpringFricDopplerResPipeDerived, vertSpringFricDopplerResPipeForces, vertSpringFricRecedeDopplerResPipeDerived, vertSpringFricRecedeDopplerResPipeForces, horizSpringFricDopplerResPipeDerived, horizSpringFricDopplerResPipeForces, horizSpringFricRecedeDopplerResPipeDerived, horizSpringFricRecedeDopplerResPipeForces, slopeSpringFricDownDopplerResPipeDerived, slopeSpringFricDownDopplerResPipeForces, slopeSpringFricRecedeDopplerResPipeDerived, slopeSpringFricRecedeDopplerResPipeForces, slopeSpringFricThirdCentreDopplerResPipeDerived, slopeSpringFricThirdCentreDopplerResPipeForces, slopeSpringFricTurnDopplerResPipeDerived, slopeSpringFricTurnDopplerResPipeForces, slopeSpringFricSecondCentreDopplerResPipeDerived, slopeSpringFricSecondCentreDopplerResPipeForces, slopeSpringFricFourthCentreDopplerResPipeDerived, slopeSpringFricFourthCentreDopplerResPipeForces, 
 slopeSpringFricSecondHarmonicDopplerResPipeDerived, slopeSpringFricSecondHarmonicDopplerResPipeForces, slopeSpringFricSecondHarmonicUpDopplerResPipeDerived, slopeSpringFricSecondHarmonicUpDopplerResPipeForces, slopeSpringFricThirdHarmonicDopplerResPipeDerived, slopeSpringFricThirdHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicDopplerResPipeDerived, slopeSpringFricFourthHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicUpDopplerResPipeDerived, slopeSpringFricFourthHarmonicUpDopplerResPipeForces, slopeSpringFricFifthHarmonicDopplerResPipeDerived, slopeSpringFricFifthHarmonicDopplerResPipeForces, slopeSpringFricFifthHarmonicUpDopplerResPipeDerived, slopeSpringFricFifthHarmonicUpDopplerResPipeForces, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSecondHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicRecedeDopplerResPipeDerived, slopeSpringFricThirdHarmonicRecedeDopplerResPipeForces, slopeSpringFricSecondHarmonicTurnDopplerResPipeDerived, slopeSpringFricSecondHarmonicTurnDopplerResPipeForces, slopeSpringFricThirdHarmonicTurnDopplerResPipeDerived, slopeSpringFricThirdHarmonicTurnDopplerResPipeForces, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFourthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFourthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFourthHarmonicTurnDopplerResPipeForces, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFifthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFifthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFifthHarmonicTurnDopplerResPipeForces, slopeSpringFricSixthHarmonicDopplerResPipeDerived, slopeSpringFricSixthHarmonicDopplerResPipeForces, slopeSpringFricSixthHarmonicUpDopplerResPipeDerived, slopeSpringFricSixthHarmonicUpDopplerResPipeForces, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSixthHarmonicRecedeDopplerResPipeForces, slopeSpringFricSixthHarmonicTurnDopplerResPipeDerived, slopeSpringFricSixthHarmonicTurnDopplerResPipeForces, slopeSpringFricSeventhHarmonicDopplerResPipeDerived, slopeSpringFricSeventhHarmonicDopplerResPipeForces, slopeSpringFricSeventhHarmonicUpDopplerResPipeDerived, slopeSpringFricSeventhHarmonicUpDopplerResPipeForces, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricSeventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricSeventhHarmonicTurnDopplerResPipeForces, slopeSpringFricEighthHarmonicDopplerResPipeDerived, slopeSpringFricEighthHarmonicDopplerResPipeForces, slopeSpringFricEighthHarmonicUpDopplerResPipeDerived, slopeSpringFricEighthHarmonicUpDopplerResPipeForces, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEighthHarmonicRecedeDopplerResPipeForces, slopeSpringFricEighthHarmonicTurnDopplerResPipeDerived, slopeSpringFricEighthHarmonicTurnDopplerResPipeForces, slopeSpringFricNinthHarmonicDopplerResPipeDerived, slopeSpringFricNinthHarmonicDopplerResPipeForces, slopeSpringFricNinthHarmonicUpDopplerResPipeDerived, slopeSpringFricNinthHarmonicUpDopplerResPipeForces, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricNinthHarmonicRecedeDopplerResPipeForces, slopeSpringFricNinthHarmonicTurnDopplerResPipeDerived, slopeSpringFricNinthHarmonicTurnDopplerResPipeForces, slopeSpringFricTenthHarmonicDopplerResPipeDerived, slopeSpringFricTenthHarmonicDopplerResPipeForces, slopeSpringFricTenthHarmonicUpDopplerResPipeDerived, slopeSpringFricTenthHarmonicUpDopplerResPipeForces, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTenthHarmonicRecedeDopplerResPipeForces, slopeSpringFricTenthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTenthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricEleventhHarmonicTurnDopplerResPipeForces, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicDopplerResPipeDerived, slopeSpringFricEleventhHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicDopplerResPipeForces, slopeSpringFricThirteenthHarmonicDopplerResPipeDerived, slopeSpringFricThirteenthHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTwelfthHarmonicUpDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicUpDopplerResPipeForces, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicUpDopplerResPipeDerived, slopeSpringFricEleventhHarmonicUpDopplerResPipeForces, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicUpDopplerResPipeDerived, slopeSpringFricThirdHarmonicUpDopplerResPipeForces, rcChargeDerived, rcChargeForces, projWallFricDerived, projWallFricForces, rlcChargeDerived, rlcChargeForces, photoCapCircleDerived, photoCapCircleForces, acRlcDerived, acRlcForces, projDragIntegrate, projDragDerived, projDragForces, pendulumSpringFricDerived, pendulumSpringFricForces, slopePulleyFricDerived, slopePulleyFricForces, selectorCircleDerived, selectorCircleForces, fallLoopCapDerived, fallLoopCapForces, genTransformerDerived, genTransformerForces, projWallSpringDerived, projWallSpringForces, genRectSmoothDerived, genRectSmoothForces, projDragWallIntegrate, projDragWallDerived, projDragWallForces, photoDopplerCircleDerived, photoDopplerCircleForces, dopplerResonanceDerived, dopplerResonanceForces, fallDragSpringDerived, fallDragSpringForces, projDragWallSpringDerived, projDragWallSpringForces, pendulumDopplerDerived, pendulumDopplerForces, gasSoundPipeDerived, gasSoundPipeForces, photoDopplerCapDerived, photoDopplerCapForces, pendulumDopplerSpringDerived, pendulumDopplerSpringForces, genRectRcDerived, genRectRcForces, slopePulleyDopplerDerived, slopePulleyDopplerForces, slopePulleyResPipeDerived, slopePulleyResPipeForces,
- slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, sceneFor, validateScene, renderFigure };
+ slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, sceneFor, validateScene, renderFigure };
