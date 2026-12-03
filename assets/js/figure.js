@@ -1439,39 +1439,61 @@ function beltSlopeSpringCollideShmMapForces(data) {
   const up = d.uSlope, down = [-d.uSlope[0], -d.uSlope[1]], nOut = d.nOut, into = [-nOut[0], -nOut[1]];
   const mul = (v, k) => [v[0] * k, v[1] * k];
   const fs = d.fScaleSlope;
+  // ラベル配置（2026-12-03 修正）：矢印の長さ・向き（vector）は変えず、起点の平行移動と
+  // ラベル位置だけを変える。同一直線上の矢印（摩擦と mg sinθ など）は起点をずらして
+  // 軸が重ならないようにし、ラベルは保守的な文字箱で他の矢印・斜面・物体の辺と
+  // 交わらない空きに置く。起点は物体の内側に保つ。
   if (data.phase === 'belt') {
+    // 物体は (140,140)-(200,180)、中心 (170,160)。速さの矢印は物体の上 (y=100) に置き、
+    // 摩擦力のラベルは物体の右の空きに出す（物体の上辺・速さの矢印と交わらない）。
     return [
-      { id: 'friction', short: '摩擦力 ' + d.beltFN.toFixed(1) + ' N', color: 'green', vector: [d.beltFN * d.fScaleBelt, 0], dashed: false, labelDx: -66, labelDy: -22, from: { x: 170, y: 190 } },
-      { id: 'velocityObj', short: '物体 v', color: '#d35400', vector: [d.vObjRepMs * d.vScaleBelt, 0], dashed: true, labelDx: -62, labelDy: -10, from: { x: 150, y: 150 } },
+      { id: 'friction', short: '摩擦力 ' + d.beltFN.toFixed(1) + ' N', color: 'green', vector: [d.beltFN * d.fScaleBelt, 0], dashed: false, labelDx: 6, labelDy: -5, from: { x: 170, y: 160 } },
+      { id: 'velocityObj', short: '物体 v', color: '#d35400', vector: [d.vObjRepMs * d.vScaleBelt, 0], dashed: true, labelDx: -62, labelDy: -14, from: { x: 150, y: 100 } },
     ];
   }
   if (data.phase === 'slopeUp') {
+    // 摩擦（6 px）と mg sinθ（18 px）は同一直線上で重なるので、摩擦の起点を斜面方向に
+    // +10 px ずらす（先端は中心から +4 px の所で止まり、mg sinθ の軸と 4 px 空く）。
+    // ラベルは左上の空きに 24 px 間隔で並べ、重力のラベルは斜面の下の空きに出す。
+    const c = d.centerUp;
+    const fricFrom = { x: c.x + up[0] * 10, y: c.y + up[1] * 10 };
+    // mg cosθ の起点も斜面方向に +20 px ずらす（先端が θ の文字と重ならないようにし、
+    // 垂直抗力の軸とも分ける。ベクトルは変えないので分解の和は重力と一致する）。
+    const cosFrom = { x: c.x + up[0] * 20, y: c.y + up[1] * 20 };
     return [
-      { id: 'gravity', short: '重力 ' + d.mgN.toFixed(0) + ' N', color: 'red', vector: [0, d.mgN * fs], dashed: false, labelDx: 20, labelDy: -14, from: { x: d.centerUp.x, y: d.centerUp.y } },
-      { id: 'normal', short: 'N=' + d.nN.toFixed(1) + ' N', color: 'blue', vector: mul(nOut, d.nN * fs), dashed: false, labelDx: -72, labelDy: -24, from: { x: d.centerUp.x, y: d.centerUp.y } },
-      { id: 'friction', short: '摩擦 ' + d.fKN.toFixed(1) + ' N', color: 'purple', vector: mul(down, d.fKN * fs), dashed: false, labelDx: -76, labelDy: -30, from: { x: d.centerUp.x, y: d.centerUp.y } },
-      { id: 'decompSin', short: 'mg sinθ', color: '#b00', vector: mul(down, d.mgSinN * fs), dashed: true, labelDx: -74, labelDy: -14, from: { x: d.centerUp.x, y: d.centerUp.y } },
-      { id: 'decompCos', short: 'mg cosθ', color: '#b00', vector: mul(into, d.nN * fs), dashed: true, labelDx: 44, labelDy: -24, from: { x: d.centerUp.x, y: d.centerUp.y } },
+      { id: 'gravity', short: '重力 ' + d.mgN.toFixed(0) + ' N', color: 'red', vector: [0, d.mgN * fs], dashed: false, labelDx: 40, labelDy: -9, from: { x: c.x, y: c.y } },
+      { id: 'normal', short: 'N=' + d.nN.toFixed(1) + ' N', color: 'blue', vector: mul(nOut, d.nN * fs), dashed: false, labelDx: -62.8, labelDy: -62.4, from: { x: c.x, y: c.y } },
+      { id: 'friction', short: '摩擦 ' + d.fKN.toFixed(1) + ' N', color: 'purple', vector: mul(down, d.fKN * fs), dashed: false, labelDx: -81.4, labelDy: -55.2, from: fricFrom },
+      { id: 'decompSin', short: 'mg sinθ', color: '#b00', vector: mul(down, d.mgSinN * fs), dashed: true, labelDx: -62.8, labelDy: -44.4, from: { x: c.x, y: c.y } },
+      { id: 'decompCos', short: 'mg cosθ', color: '#b00', vector: mul(into, d.nN * fs), dashed: true, labelDx: 34.4, labelDy: -12, from: cosFrom },
     ];
   }
   if (data.phase === 'slopeMax') {
+    // mg sinθ の起点を法線方向に +9 px ずらし、ばねの力の軸と平行に分ける。
+    // 静止摩擦のラベルは上の空き、mg sinθ は左の空き、ばねは左下の空きに出す。
+    const c = d.centerMax;
+    const sinFrom = { x: c.x + nOut[0] * 9, y: c.y + nOut[1] * 9 };
     return [
-      { id: 'springForce', short: 'ばね ' + d.springFmaxN.toFixed(0) + ' N', color: 'green', vector: mul(down, d.springFmaxN * fs), dashed: false, labelDx: -92, labelDy: 24, from: { x: d.centerMax.x, y: d.centerMax.y } },
-      { id: 'decompSin', short: 'mg sinθ ' + d.mgSinN.toFixed(1) + ' N', color: '#b00', vector: mul(down, d.mgSinN * fs), dashed: true, labelDx: -84, labelDy: -22, from: { x: d.centerMax.x, y: d.centerMax.y } },
-      { id: 'staticMax', short: '静止摩擦 ' + d.fSmaxN.toFixed(1) + ' N', color: 'purple', vector: mul(up, d.fSmaxN * fs), dashed: false, labelDx: -96, labelDy: 48, from: { x: d.centerMax.x, y: d.centerMax.y } },
+      { id: 'springForce', short: 'ばね ' + d.springFmaxN.toFixed(0) + ' N', color: 'green', vector: mul(down, d.springFmaxN * fs), dashed: false, labelDx: -99.6, labelDy: 19.2, from: { x: c.x, y: c.y } },
+      { id: 'decompSin', short: 'mg sinθ ' + d.mgSinN.toFixed(1) + ' N', color: '#b00', vector: mul(down, d.mgSinN * fs), dashed: true, labelDx: -134.8, labelDy: 5.6, from: sinFrom },
+      { id: 'staticMax', short: '静止摩擦 ' + d.fSmaxN.toFixed(1) + ' N', color: 'purple', vector: mul(up, d.fSmaxN * fs), dashed: false, labelDx: -53.2, labelDy: -67.6, from: { x: c.x, y: c.y } },
     ];
   }
   if (data.phase === 'slopeReturn') {
+    // mg sinθ の起点を法線方向に +9 px ずらし、速さの軸と平行に分ける。
+    const c = d.centerNat;
+    const sinFrom = { x: c.x + nOut[0] * 9, y: c.y + nOut[1] * 9 };
     return [
-      { id: 'velocity', short: 'v=' + d.vNatMs.toFixed(2) + ' m/s', color: '#d35400', vector: mul(down, d.vNatMs * d.vScale), dashed: true, labelDx: -92, labelDy: 18, from: { x: d.centerNat.x, y: d.centerNat.y } },
-      { id: 'friction', short: '摩擦 ' + d.fKN.toFixed(1) + ' N', color: 'purple', vector: mul(up, d.fKN * fs), dashed: false, labelDx: 30, labelDy: 8, from: { x: d.centerNat.x, y: d.centerNat.y } },
-      { id: 'decompSin', short: 'mg sinθ', color: '#b00', vector: mul(down, d.mgSinN * fs), dashed: true, labelDx: -76, labelDy: -12, from: { x: d.centerNat.x, y: d.centerNat.y } },
+      { id: 'velocity', short: 'v=' + d.vNatMs.toFixed(2) + ' m/s', color: '#d35400', vector: mul(down, d.vNatMs * d.vScale), dashed: true, labelDx: 35.3, labelDy: 22.5, from: { x: c.x, y: c.y } },
+      { id: 'friction', short: '摩擦 ' + d.fKN.toFixed(1) + ' N', color: 'purple', vector: mul(up, d.fKN * fs), dashed: false, labelDx: 46.4, labelDy: 10.2, from: { x: c.x, y: c.y } },
+      { id: 'decompSin', short: 'mg sinθ', color: '#b00', vector: mul(down, d.mgSinN * fs), dashed: true, labelDx: -85, labelDy: -7, from: sinFrom },
     ];
   }
   if (data.phase === 'collide') {
+    // 衝突前の速さの矢印は物体の上 (y=75) に置き、物体の文字と交わらないようにする。
     return [
-      { id: 'velBefore', short: 'v=' + d.vBotMs.toFixed(1) + ' m/s', color: '#d35400', vector: [-d.vBotMs * d.vScale, 0], dashed: true, labelDx: -72, labelDy: -26, from: { x: 280, y: 115 } },
-      { id: 'velAfter', short: 'v′=' + d.vPrimeMs.toFixed(1) + ' m/s', color: '#d35400', vector: [-d.vPrimeMs * d.vScale, 0], dashed: true, labelDx: -66, labelDy: -36, from: { x: 210, y: 215 } },
+      { id: 'velBefore', short: 'v=' + d.vBotMs.toFixed(1) + ' m/s', color: '#d35400', vector: [-d.vBotMs * d.vScale, 0], dashed: true, labelDx: 8, labelDy: -15, from: { x: 280, y: 75 } },
+      { id: 'velAfter', short: 'v′=' + d.vPrimeMs.toFixed(1) + ' m/s', color: '#d35400', vector: [-d.vPrimeMs * d.vScale, 0], dashed: true, labelDx: -66, labelDy: -50, from: { x: 210, y: 215 } },
     ];
   }
   return []; // map・shm・trap：矢印は drawBase が描く。
@@ -36150,85 +36172,95 @@ function drawBase(svg, scene) {
       }
       svg.appendChild(el('path', { d: s, fill: 'none', stroke: '#333', 'stroke-width': 2 }));
     };
-    const drawSlope = (sObj, sSpringEnd, note1, note2) => {
+    const drawSlope = (sObj, sSpringEnd, note1, note2, natX, natY) => {
       const B = d.slopeBase;
       const top = d.atS(2.0);
       svg.appendChild(el('polygon', { points: B.x + ',' + B.y + ' ' + top.x.toFixed(1) + ',' + top.y.toFixed(1) + ' ' + top.x.toFixed(1) + ',' + B.y, fill: '#eee' }));
       line(B.x, B.y, top.x, top.y, { 'stroke-width': 3 });
       line(B.x, B.y, 360, B.y, { 'stroke-width': 3 });
-      // θ の弧：下端から水平と斜面のあいだ。必ず描く。
+      // θ の弧：下端から水平と斜面のあいだ。必ず描く。θ の文字は地面の線と交わらない
+      // よう、弧の右の空きに置く（保守的な文字箱で地面・斜面・弧と空く位置）。
       const arcEnd = { x: B.x + 36 * d.uSlope[0], y: B.y + 36 * d.uSlope[1] };
       svg.appendChild(el('path', { d: 'M ' + (B.x + 36) + ' ' + B.y + ' A 36 36 0 0 0 ' + arcEnd.x.toFixed(1) + ' ' + arcEnd.y.toFixed(1), fill: 'none', stroke: '#333', 'stroke-width': 1.5 }));
-      txt(B.x + 44, B.y - 4, 'θ');
+      txt(101, 231, 'θ');
       // 壁とばね：ばねは斜面方向に沿い、物体の上側の面で終わる。
       const wallA = d.atS(d.anchorSM);
       line(wallA.x + d.nOut[0] * 30, wallA.y + d.nOut[1] * 30, wallA.x - d.nOut[0] * 4, wallA.y - d.nOut[1] * 4, { 'stroke-width': 3 });
       txt(d.springAnchor.x + 8, d.springAnchor.y - 14, '壁');
       zigzag(d.springAnchor, d.edgeAtS(sSpringEnd), 8);
-      // 自然長の目印（破線）。
+      // 自然長の目印（破線）。「自然長」の文字は場面ごとに空きが違うので、呼び出し側が
+      // 位置 (natX, natY) を渡す（ばねのジグザグ・物体の辺・矢印と交わらない位置）。
       const natP = d.atS(d.gapM);
       line(natP.x + d.nOut[0] * 4, natP.y + d.nOut[1] * 4, natP.x + d.nOut[0] * 30, natP.y + d.nOut[1] * 30, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
-      txt(natP.x - 29, natP.y - 39, '自然長', '#b00');
+      txt(natX, natY, '自然長', '#b00');
       // 物体（斜面に沿って回転）。
       const c = d.centerAtS(sObj);
       const gg = el('g', { transform: 'rotate(' + (-d.thetaDeg).toFixed(2) + ' ' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) + ')' });
       gg.appendChild(el('rect', { x: (c.x - d.blockW / 2).toFixed(1), y: (c.y - d.blockH / 2).toFixed(1), width: d.blockW, height: d.blockH, fill: '#cfe3ff', stroke: '#333', 'stroke-width': 2 }));
       svg.appendChild(gg);
-      txt(40, 258, note1, '#555');
-      txt(40, 280, note2, '#555');
+      txt(40, 260, note1, '#555');
+      txt(40, 283, note2, '#555');
     };
     if (scene.phase === 'map') {
       txt(40, 36, '切り分けマップ：時間で切り、系で切る', '#555');
+      // 上の箱は高さ 75（3 行の文字が保守的な文字箱でも重ならず、箱の中に 3 px 以上
+      // 空いて収まる高さ）。下の系の箱は、文字の幅に合わせて列ごとに広げる
+      // （「系：2物体＋ばね」は幅 100 の箱からはみ出すため）。
       const cols = [
-        { x: 20, head: 'フェーズ1', l2: 'ベルト', l3: '摩擦で加速', sys: '系：物体' },
-        { x: 145, head: 'フェーズ2', l2: '斜面＋ばね', l3: '圧縮 ' + d.xMaxM.toFixed(2) + ' m', sys: '系：物体＋ばね' },
-        { x: 270, head: 'フェーズ3', l2: '合体→単振動', l3: 'A=' + d.ampM.toFixed(2) + ' m', sys: '系：2物体＋ばね' },
+        { x: 20, tx: 30, sx: 20, sw: 100, stx: 28, head: 'フェーズ1', l2: 'ベルト', l3: '摩擦で加速', sys: '系：物体' },
+        { x: 143, tx: 151, sx: 138, sw: 114, stx: 146, head: 'フェーズ2', l2: '斜面＋ばね', l3: '圧縮 ' + d.xMaxM.toFixed(2) + ' m', sys: '系：物体＋ばね' },
+        { x: 270, tx: 278, sx: 262, sw: 124, stx: 270, head: 'フェーズ3', l2: '合体→単振動', l3: 'A=' + d.ampM.toFixed(2) + ' m', sys: '系：2物体＋ばね' },
       ];
       for (const col of cols) {
-        svg.appendChild(el('rect', { x: col.x, y: 55, width: 100, height: 70, fill: '#eef4ff', stroke: '#333', 'stroke-width': 2 }));
-        txt(col.x + 10, 78, col.head);
-        txt(col.x + 10, 98, col.l2);
-        txt(col.x + 10, 118, col.l3);
-        svg.appendChild(el('rect', { x: col.x, y: 168, width: 100, height: 34, fill: '#fff4e0', stroke: '#333', 'stroke-width': 1.5 }));
-        txt(col.x + 8, 190, col.sys);
-        line(col.x + 50, 125, col.x + 50, 168, { 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+        svg.appendChild(el('rect', { x: col.x, y: 52, width: col.x === 143 ? 104 : 100, height: 77, fill: '#eef4ff', stroke: '#333', 'stroke-width': 2 }));
+        txt(col.tx, 73, col.head);
+        txt(col.tx, 96, col.l2);
+        txt(col.tx, 119, col.l3);
+        svg.appendChild(el('rect', { x: col.sx, y: 168, width: col.sw, height: 34, fill: '#fff4e0', stroke: '#333', 'stroke-width': 1.5 }));
+        txt(col.stx, 190, col.sys);
+        line(col.x + 50, 129, col.x + 50, 168, { 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
       }
-      line(120, 90, 145, 90, { 'marker-end': 'url(#fig-arrow)' });
-      line(245, 90, 270, 90, { 'marker-end': 'url(#fig-arrow)' });
-      txt(88, 146, 'v=2√6 m/s', '#b00');
-      txt(208, 146, '運動量 ' + d.pBot.toFixed(1), '#b00');
+      line(120, 90, 143, 90, { 'marker-end': 'url(#fig-arrow)' });
+      line(247, 90, 270, 90, { 'marker-end': 'url(#fig-arrow)' });
+      txt(88, 148, 'v=2√6 m/s', '#b00');
+      txt(208, 148, '運動量 ' + d.pBot.toFixed(1), '#b00');
       txt(40, 228, '矢印は橋渡し量：次のフェーズの初期条件になる', '#555');
-      txt(40, 258, 'フェーズ2の橋渡しは最大圧縮 ' + d.xMaxM.toFixed(2) + ' m と戻りの判定', '#555');
-      txt(40, 280, '系が変わる所で、使える式も変わる', '#555');
+      txt(40, 260, 'フェーズ2の橋渡しは最大圧縮 ' + d.xMaxM.toFixed(2) + ' m と戻りの判定', '#555');
+      txt(40, 283, '系が変わる所で、使える式も変わる', '#555');
     } else if (scene.phase === 'belt') {
       txt(40, 36, 'フェーズ1：ベルトが速いので摩擦は前方', '#555');
-      svg.appendChild(el('rect', { x: 60, y: 210, width: 280, height: 10, fill: '#ddd', stroke: '#333', 'stroke-width': 1.5 }));
-      line(60, 210, 340, 210, { 'stroke-width': 3 });
-      svg.appendChild(el('circle', { cx: 76, cy: 226, r: 7, fill: '#eee', stroke: '#333', 'stroke-width': 1.5 }));
-      svg.appendChild(el('circle', { cx: 324, cy: 226, r: 7, fill: '#eee', stroke: '#333', 'stroke-width': 1.5 }));
-      svg.appendChild(el('rect', { x: 140, y: 170, width: 60, height: 40, fill: '#cfe3ff', stroke: '#333', 'stroke-width': 2 }));
-      line(250, 140, 250 + d.beltVMs * d.vScaleBelt, 140, { 'marker-end': 'url(#fig-arrow)' });
-      txt(238, 130, 'ベルト ' + d.beltVMs.toFixed(2) + ' m/s');
+      // 物体・ベルトを上に置き、下の棒グラフの 3 行と注釈が保守的な文字箱でも
+      // 重ならない間隔（23 px）を確保する。
+      svg.appendChild(el('rect', { x: 60, y: 180, width: 280, height: 10, fill: '#ddd', stroke: '#333', 'stroke-width': 1.5 }));
+      line(60, 180, 340, 180, { 'stroke-width': 3 });
+      svg.appendChild(el('circle', { cx: 76, cy: 197, r: 7, fill: '#eee', stroke: '#333', 'stroke-width': 1.5 }));
+      svg.appendChild(el('circle', { cx: 324, cy: 197, r: 7, fill: '#eee', stroke: '#333', 'stroke-width': 1.5 }));
+      svg.appendChild(el('rect', { x: 140, y: 140, width: 60, height: 40, fill: '#cfe3ff', stroke: '#333', 'stroke-width': 2 }));
+      line(250, 100, 250 + d.beltVMs * d.vScaleBelt, 100, { 'marker-end': 'url(#fig-arrow)' });
+      txt(238, 86, 'ベルト ' + d.beltVMs.toFixed(2) + ' m/s');
       const barScale = 28;
       const bars = [
-        ['物体 ' + d.xObjMatchM.toFixed(1) + ' m', d.xObjMatchM * barScale, '#b3e6b3', 228],
-        ['ベルト ' + d.xBeltMatchM.toFixed(1) + ' m', d.xBeltMatchM * barScale, '#cfe3ff', 248],
-        ['すべり ' + d.slipMatchM.toFixed(1) + ' m', d.slipMatchM * barScale, '#ffb3b3', 268],
+        ['物体 ' + d.xObjMatchM.toFixed(1) + ' m', d.xObjMatchM * barScale, '#b3e6b3', 210],
+        ['ベルト ' + d.xBeltMatchM.toFixed(1) + ' m', d.xBeltMatchM * barScale, '#cfe3ff', 233],
+        ['すべり ' + d.slipMatchM.toFixed(1) + ' m', d.slipMatchM * barScale, '#ffb3b3', 256],
       ];
       for (const [label, w, fill, y] of bars) {
         svg.appendChild(el('rect', { x: 60, y, width: w.toFixed(1), height: 9, fill, stroke: '#333', 'stroke-width': 1.5 }));
         txt(60 + w + 8, y + 9, label);
       }
-      txt(40, 294, '熱 ' + d.heat1J.toFixed(0) + ' J、モーターの仕事 ' + d.motor1J.toFixed(0) + ' J', '#555');
+      txt(40, 288, '熱 ' + d.heat1J.toFixed(0) + ' J、モーターの仕事 ' + d.motor1J.toFixed(0) + ' J', '#555');
     } else if (scene.phase === 'slopeUp') {
       txt(40, 36, 'フェーズ2：斜面を上がる（摩擦は下向き）', '#555');
-      drawSlope(0.30, d.gapM, 'mg sinθ=' + d.mgSinN.toFixed(1) + ' N、N=' + d.nN.toFixed(1) + ' N、摩擦 ' + d.fKN.toFixed(1) + ' N', 'ばねに当たるとき v=' + d.vContactMs.toFixed(2) + ' m/s');
+      // 「自然長」は自然長の破線の左上の空き（ばねの端と力のラベルのあいだ）に置く。
+      drawSlope(0.30, d.gapM, 'mg sinθ=' + d.mgSinN.toFixed(1) + ' N、N=' + d.nN.toFixed(1) + ' N、摩擦 ' + d.fKN.toFixed(1) + ' N', 'ばねに当たるとき v=' + d.vContactMs.toFixed(2) + ' m/s', 94, 146);
     } else if (scene.phase === 'slopeMax') {
       txt(40, 36, 'フェーズ2：最大圧縮 ' + d.xMaxM.toFixed(2) + ' m で止まるか', '#555');
-      drawSlope(d.gapM + d.xMaxM, d.gapM + d.xMaxM, '下向き ' + d.downForceN.toFixed(0) + ' N > 最大静止摩擦 ' + d.fSmaxN.toFixed(1) + ' N', '止まらずに戻る');
+      // 「自然長」は物体より左上の空きに置く（物体の辺・ばねの力の軸と交わらない）。
+      drawSlope(d.gapM + d.xMaxM, d.gapM + d.xMaxM, '下向き ' + d.downForceN.toFixed(0) + ' N > 最大静止摩擦 ' + d.fSmaxN.toFixed(1) + ' N', '止まらずに戻る', 40, 128);
     } else if (scene.phase === 'slopeReturn') {
       txt(40, 36, 'フェーズ2：戻り（摩擦は上向き）', '#555');
-      drawSlope(d.gapM, d.gapM, '自然長で KE ' + d.keNatJ.toFixed(1) + ' J、下端で ' + d.keBotJ.toFixed(1) + ' J', '橋渡し：v=' + d.vBotMs.toFixed(1) + ' m/s、運動量 ' + d.pBot.toFixed(1) + ' kg·m/s');
+      // 「自然長」はばねの上の空きに置く（ジグザグ・物体の上辺と交わらない）。
+      drawSlope(d.gapM, d.gapM, '自然長で KE ' + d.keNatJ.toFixed(1) + ' J、下端で ' + d.keBotJ.toFixed(1) + ' J', '橋渡し：v=' + d.vBotMs.toFixed(1) + ' m/s、運動量 ' + d.pBot.toFixed(1) + ' kg·m/s', 150, 105);
     } else if (scene.phase === 'collide') {
       txt(40, 36, 'フェーズ3：合体（運動量保存）', '#555');
       txt(36, 74, '壁');
@@ -36236,7 +36268,8 @@ function drawBase(svg, scene) {
       line(40, 140, 360, 140, { 'stroke-width': 3 });
       line(55, 80, 55, 140, { 'stroke-width': 3 });
       zigzag({ x: 55, y: 115 }, { x: 150, y: 115 }, 8);
-      txt(90, 100, 'ばね');
+      // 「ばね」はジグザグの山（y=107）と交わらないよう少し上に置く。
+      txt(90, 96, 'ばね');
       svg.appendChild(el('rect', { x: 150, y: 95, width: 60, height: 40, fill: '#ffe1c2', stroke: '#333', 'stroke-width': 2 }));
       svg.appendChild(el('rect', { x: 250, y: 95, width: 60, height: 40, fill: '#cfe3ff', stroke: '#333', 'stroke-width': 2 }));
       txt(162, 120, '物体2');
@@ -36246,12 +36279,19 @@ function drawBase(svg, scene) {
       line(40, 240, 360, 240, { 'stroke-width': 3 });
       line(55, 180, 55, 240, { 'stroke-width': 3 });
       zigzag({ x: 55, y: 215 }, { x: 150, y: 215 }, 8);
-      txt(88, 204, '自然長');
+      // 「自然長」はジグザグの山（y=207）の上の空きに置く。
+      txt(88, 192, '自然長');
       svg.appendChild(el('rect', { x: 150, y: 195, width: 120, height: 40, fill: '#d8f3dc', stroke: '#333', 'stroke-width': 2 }));
       line(210, 195, 210, 235, { 'stroke-width': 1.5 });
-      txt(176, 220, '物体1＋2');
-      txt(40, 258, '運動エネルギー ' + d.keBotJ.toFixed(1) + ' J → ' + d.kePrimeJ.toFixed(1) + ' J（' + d.keLostJ.toFixed(1) + ' J 失われる）', '#555');
-      txt(40, 280, '運動量 ' + d.pBot.toFixed(1) + ' kg·m/s は保存する', '#555');
+      // 「物体1＋2」は合体後の速さの矢印（左向き）と真ん中の線を避けるため、
+      // 右半分の中に小さめの文字（11 px）で置く。文字の意味と値は変えない。
+      // CSS の .fig text（14 px）に上書きされないよう style で指定する。
+      const tCombined = el('text', { x: 216.7, y: 219, style: 'font-size:11px' });
+      tCombined.textContent = '物体1＋2';
+      svg.appendChild(tCombined);
+      // 注釈の 1 行目は長いので、枠の中に収まるよう左に寄せる。
+      txt(24, 260, '運動エネルギー ' + d.keBotJ.toFixed(1) + ' J → ' + d.kePrimeJ.toFixed(1) + ' J（' + d.keLostJ.toFixed(1) + ' J 失われる）', '#555');
+      txt(24, 283, '運動量 ' + d.pBot.toFixed(1) + ' kg·m/s は保存する', '#555');
     } else if (scene.phase === 'shm') {
       txt(40, 36, 'フェーズ3：合体後の単振動 A=' + d.ampM.toFixed(2) + ' m', '#555');
       const xOf = (tS) => 70 + (tS / d.period3S) * 270;
@@ -36268,28 +36308,30 @@ function drawBase(svg, scene) {
       }
       svg.appendChild(el('path', { d: pth, fill: 'none', stroke: '#b00', 'stroke-width': 2 }));
       svg.appendChild(el('circle', { cx: xOf(d.period3S * 0.25), cy: yOf(-d.ampM), r: 4, fill: '#b00', stroke: '#333', 'stroke-width': 1 }));
-      txt(145, 218, '最大圧縮 ' + d.ampM.toFixed(2) + ' m', '#b00');
+      // ラベルは曲線・軸の文字と保守的な文字箱でも重ならない位置に置く。
+      txt(170, 225, '最大圧縮 ' + d.ampM.toFixed(2) + ' m', '#b00');
       txt(240, 64, '伸び ' + d.ampM.toFixed(2) + ' m', '#b00');
       txt(75, 132, '自然長（x=0）');
-      txt(295, 158, 'T=' + d.period3S.toFixed(2) + ' s');
+      txt(280, 168, 'T=' + d.period3S.toFixed(2) + ' s');
       txt(350, 144, 't');
-      txt(58, 56, 'x');
-      txt(40, 258, 'ω=' + d.omega3.toFixed(1) + ' rad/s、ばねの力の最大 ' + d.fMax3N.toFixed(0) + ' N', '#555');
-      txt(40, 280, '合体直後から T/4=' + (d.period3S / 4).toFixed(2) + ' s で最大圧縮', '#555');
+      txt(52, 62, 'x');
+      txt(40, 260, 'ω=' + d.omega3.toFixed(1) + ' rad/s、ばねの力の最大 ' + d.fMax3N.toFixed(0) + ' N', '#555');
+      txt(40, 283, '合体直後から T/4=' + (d.period3S / 4).toFixed(2) + ' s で最大圧縮', '#555');
     } else if (scene.phase === 'trap') {
       txt(40, 36, '罠：まちがえた値と正しい値', '#555');
       const bar = (y, w, fill) => svg.appendChild(el('rect', { x: 60, y, width: w.toFixed(1), height: 14, fill, stroke: '#333', 'stroke-width': 1.5 }));
-      txt(60, 78, '下端の速さ（戻りの摩擦を忘れると）');
-      bar(86, d.vBotMs * 38, '#b3e6b3'); txt(220, 97, '正しくは ' + d.vBotMs.toFixed(1) + ' m/s');
-      bar(108, d.vTrapReturnMs * 38, '#ffb3b3'); txt(238, 119, '罠 ' + d.vTrapReturnMs.toFixed(2) + ' m/s');
-      txt(60, 140, '振幅（合体でエネルギー保存を使うと）');
-      bar(148, d.ampM * 320, '#b3e6b3'); txt(196, 159, '正しくは ' + d.ampM.toFixed(2) + ' m');
-      bar(170, d.aTrapEnergyM * 320, '#ffb3b3'); txt(249, 181, '罠 ' + d.aTrapEnergyM.toFixed(2) + ' m');
-      txt(60, 202, '最大圧縮で止まるか（力の比較）');
+      // 見出し・棒のラベル・注釈は 23 px 間隔で並べ、保守的な文字箱でも重ならないようにする。
+      txt(60, 60, '下端の速さ（戻りの摩擦を忘れると）');
+      bar(72, d.vBotMs * 38, '#b3e6b3'); txt(220, 83, '正しくは ' + d.vBotMs.toFixed(1) + ' m/s');
+      bar(95, d.vTrapReturnMs * 38, '#ffb3b3'); txt(238, 106, '罠 ' + d.vTrapReturnMs.toFixed(2) + ' m/s');
+      txt(60, 129, '振幅（合体でエネルギー保存を使うと）');
+      bar(141, d.ampM * 320, '#b3e6b3'); txt(196, 152, '正しくは ' + d.ampM.toFixed(2) + ' m');
+      bar(164, d.aTrapEnergyM * 320, '#ffb3b3'); txt(249, 175, '罠 ' + d.aTrapEnergyM.toFixed(2) + ' m');
+      txt(60, 198, '最大圧縮で止まるか（力の比較）');
       bar(210, d.downForceN * 6, '#ffb3b3'); txt(224, 221, '下向き ' + d.downForceN.toFixed(0) + ' N');
-      bar(232, d.fSmaxN * 6, '#b3e6b3'); txt(92, 243, '最大静止摩擦 ' + d.fSmaxN.toFixed(1) + ' N');
-      txt(40, 262, '摩擦の向きは速さの大小で決まる（フェーズ1）', '#555');
-      txt(40, 284, '合体では運動量保存、エネルギー保存は合体後から', '#555');
+      bar(233, d.fSmaxN * 6, '#b3e6b3'); txt(92, 244, '最大静止摩擦 ' + d.fSmaxN.toFixed(1) + ' N');
+      txt(40, 267, '摩擦の向きは速さの大小で決まる（フェーズ1）', '#555');
+      txt(40, 290, '合体では運動量保存、エネルギー保存は合体後から', '#555');
     }
   } else if (scene.type === 'massSpec') {
     const d = scene.derived;
