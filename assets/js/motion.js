@@ -1,4 +1,4 @@
-// 高校物理攻略 — 動きのシミュレータ（試作 v0.3：単振動 追加）
+// 高校物理攻略 — 動きのシミュレータ（v0.4：単振り子の厳密計算 追加）
 // 教科書では見られない、Web の優位性は「動き」そのもの。
 // このファイルは物理の計算だけをする。描画は projectile.html 側。
 // ループ再生：ボールが画面外に出るか、地面に戻ったら、最初から始める。
@@ -86,4 +86,65 @@ function pendulumAt(lengthM, theta0Rad, t, g) {
 }
 function pendulumPeriod(lengthM, g) { return 2 * Math.PI * Math.sqrt(lengthM / (g || G)); }
 
-if (typeof module !== 'undefined') module.exports = { G, projectileAt, maxHeight, range, flightTime, trajectoryTable, freeFallAt, fallTime, impactSpeed, verticalThrowAt, verticalThrowTable, freeFallTable, shmAt, shmPeriod, shmTable, pendulumAt, pendulumPeriod };
+// --- 単振り子（厳密：大きい振れ角でも使える、v0.4）---
+// θ'' = −(g/L)·sinθ をそのまま解く。小振幅近似（pendulumAt）との違い自体が教材。
+// 周期は第1種完全楕円積分 K(k)（k = sin(θ0/2)）で決まる：
+//   T = 4√(L/g)·K(k)、K(k) = π / (2·AGM(1, √(1−k²)))
+// AGM（算術幾何平均）は数回で倍精度まで収束する。
+function agm(a, b) {
+  let x = a, y = b;
+  for (let i = 0; i < 100; i++) {
+    const xn = (x + y) / 2;
+    const yn = Math.sqrt(x * y);
+    x = xn; y = yn;
+    if (Math.abs(x - y) < 1e-15) break;
+  }
+  return x;
+}
+function ellipticK(k) { return Math.PI / (2 * agm(1, Math.sqrt(1 - k * k))); }
+// 厳密な周期。θ0 = 0 のときは小振幅近似 T0 と同じになる。
+function pendulumExactPeriod(lengthM, theta0Rad, g) {
+  const gg = g || G;
+  return 4 * Math.sqrt(lengthM / gg) * ellipticK(Math.sin(theta0Rad / 2));
+}
+// 最下点の速さ：エネルギー保存 √(2gL(1−cosθ0))。
+function pendulumBottomSpeed(lengthM, theta0Rad, g) {
+  const gg = g || G;
+  return Math.sqrt(2 * gg * lengthM * (1 - Math.cos(theta0Rad)));
+}
+// 1周期分の表。θ = θ0、角速度 0 から RK4 で積分する。
+// 刻みは dt 以下になるよう周期を等分するので、最後の点はちょうど t = T で θ = θ0 に戻る。
+// 各点：{ t, theta, omegaAngular, v, aT }
+//   v  = L·ω（接線方向の速さ、θ が増える向きが正）
+//   aT = −g·sinθ（接線方向の加速度）
+function pendulumExactTable(lengthM, theta0Rad, dt, g) {
+  const gg = g || G;
+  const T = pendulumExactPeriod(lengthM, theta0Rad, gg);
+  const step = dt && dt > 0 ? dt : T / 720;
+  const n = Math.max(1, Math.ceil(T / step));
+  const h = T / n;
+  const accel = (theta) => -(gg / lengthM) * Math.sin(theta);
+  const out = [];
+  let theta = theta0Rad;
+  let omega = 0;
+  const push = (t) => out.push({
+    t,
+    theta,
+    omegaAngular: omega,
+    v: lengthM * omega,
+    aT: -gg * Math.sin(theta),
+  });
+  push(0);
+  for (let i = 1; i <= n; i++) {
+    const k1v = accel(theta); const k1x = omega;
+    const k2v = accel(theta + (h / 2) * k1x); const k2x = omega + (h / 2) * k1v;
+    const k3v = accel(theta + (h / 2) * k2x); const k3x = omega + (h / 2) * k2v;
+    const k4v = accel(theta + h * k3x); const k4x = omega + h * k3v;
+    theta += (h / 6) * (k1x + 2 * k2x + 2 * k3x + k4x);
+    omega += (h / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+    push(i * h);
+  }
+  return out;
+}
+
+if (typeof module !== 'undefined') module.exports = { G, projectileAt, maxHeight, range, flightTime, trajectoryTable, freeFallAt, fallTime, impactSpeed, verticalThrowAt, verticalThrowTable, freeFallTable, shmAt, shmPeriod, shmTable, pendulumAt, pendulumPeriod, agm, ellipticK, pendulumExactPeriod, pendulumBottomSpeed, pendulumExactTable };
