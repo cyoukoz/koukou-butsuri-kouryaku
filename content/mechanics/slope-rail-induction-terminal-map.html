@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題FZ：切り分けマップ第3問 斜面レールの棒→電磁誘導→終端速度</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題FZ：切り分けマップ第3問 斜面レールの棒→電磁誘導→終端速度</h1>
+<p>傾き θ（sinθ = 0.60、cosθ = 0.80）の斜面上に、間隔 l = 0.50 m の平行なレールがあります。レールの上端は抵抗 R = 0.25 Ω でつながれていて、回路の抵抗はこの抵抗器に集中しています（レールと棒の抵抗と自己インダクタンスは無視します）。質量 m = 0.50 kg の導体棒がレールに垂直に置かれ、摩擦なしで滑ります。一様な磁場 B = 1.0 T が、斜面に垂直に、斜面へ向かってかかっています。棒は静止した状態から放されます。空気抵抗は無視し、重力加速度は g = 10 m/s² とします。求めるものは、(1) 放した瞬間の加速度、(2) 速さが 1.5 m/s になった瞬間の起電力・電流・磁場力・加速度と、その時刻と進んだ距離、(3) 終端速度と、放してから 1.0 s 後の速さ・距離・加速度、(4) エネルギーの流れ（定常と、最初の 1.0 s の内訳）です。</p>
+<p>向きを先に決めます。斜面に沿う下向きを +x、棒に沿う向きを +y、斜面の外向き法線を +z とします。磁場は斜面へ向かう向きなので −z 向きです。図は斜面を横から見た図で、+y は図の手前向きです（電流の記号 ⊙ が手前向きを表します）。棒が +x へ動くと、起電力は棒の中で +y 向きに正電荷を押す向きに生じ、磁場力は −x（斜面上向き）になります。レンツの法則どおり、運動を妨げる向きです。</p>
+<p>この問題は、運動全体を一度に解く問題ではありません。速さが変わると起電力も電流も力も変わるので、加速度は一定ではありません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は領域ではなく<strong>瞬間（状態）</strong>で切り分けます。v = 0 の瞬間、途中の瞬間、つり合いの瞬間、そしてエネルギー収支と、状態ごとに系を切り替えて解きます。橋渡し量は速さ v で、v → 起電力 ε → 電流 I → 磁場力 F という因果の鎖で次の瞬間へ渡ります。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="rail-rod.html">第17問・レール＋棒の電磁誘導</a>（ε = Blv から終端速度・時定数までの因果の鎖そのもの。ただしあちらは外力が棒を引く設定で、こちらは重力の斜面成分が引きます）、<a href="induction.html">第32問・電磁誘導・ファラデーの法則・レンツの法則</a>（磁束の変化で起電力が生まれることと、電流の向きの決め方）、<a href="drag.html">第26問・空気抵抗・終端速度</a>（速さに比例する抵抗 F = kv、終端速度、時定数、v(t) = v<sub>t</sub>(1 − e<sup>−t/τ</sup>) の形）、<a href="slope-energy.html">組み合わせ問題K・斜面＋摩擦＋エネルギー</a>（重力の斜面方向への分解と、仕事とエネルギーの収支の取り方。こちらは摩擦がなく、熱はジュール熱です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は瞬間の区切り（フェーズ1→2→3→4）、下の段は系です。矢印に書いた量が橋渡し量です。フェーズ2では v → ε → I → F の鎖が働き、フェーズ3ではその F が重力の斜面成分とつり合います。フェーズ4では、力ではなくエネルギーの出入りを見ます。</p>
+<svg class="fig" data-scene="scene-slopeRailInductionTerminalMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。フェーズ1は棒と重力で v=0 の瞬間、フェーズ2は棒と回路と磁場で v=1.5 m/s の瞬間、フェーズ3はつり合いで v=3.0 m/s、フェーズ4はエネルギー収支で 9.0 J/s。橋渡し量は速さと力のつり合い。"></svg>
+<script type="application/json" id="scene-slopeRailInductionTerminalMap-map">{"type":"slopeRailInductionTerminalMap","phase":"map","mKg":0.5,"sinTheta":0.6,"cosTheta":0.8,"railLM":0.5,"bT":1,"rOhm":0.25,"vMidMs":1.5,"tCheckS":1,"distVaryM":3,"bVaryT":2,"rVaryOhm":0.5,"sinVary":0.8,"cosVary":0.6,"g":10}</script>
+<table>
+<tr><th>フェーズ（瞬間）</th><th>系</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>フェーズ1：v = 0 の瞬間</td><td>棒＋重力</td><td>起電力・電流・磁場力が 0 であること、初めの加速度</td><td><strong>a₀ = 6.0 m/s² で v が増え始める</strong></td></tr>
+<tr><td>フェーズ2：v = 1.5 m/s の瞬間</td><td>棒＋回路＋磁場</td><td>v → ε → I → F の鎖と加速度、その時刻と距離</td><td><strong>ε = 0.75 V、I = 3.0 A、F = 1.5 N、a = 3.0 m/s²</strong></td></tr>
+<tr><td>フェーズ3：つり合いの瞬間</td><td>棒＋回路＋磁場</td><td>終端速度、時定数、1.0 s 後の状態</td><td><strong>v<sub>t</sub> = 3.0 m/s、τ = 0.50 s、F = mg sinθ</strong></td></tr>
+<tr><td>フェーズ4：エネルギー収支</td><td>エネルギー収支</td><td>定常の仕事率と、最初の 1.0 s の内訳</td><td><strong>定常 9.0 J/s が全部熱、過渡 5.11 = 1.68 + 3.43 J</strong></td></tr>
+</table>
+<ul>
+<li>① フェーズ1・系：棒＋重力（v = 0 の瞬間）——ε = I = F = 0、a₀ = 6.0 m/s²</li>
+<li>② フェーズ2・系：棒＋回路＋磁場（v = 1.5 の瞬間）——ε = 0.75 V、I = 3.0 A、F = 1.5 N、a = 3.0 m/s²、t ≈ 0.35 s、x ≈ 0.29 m</li>
+<li>③ フェーズ3・系：棒＋回路＋磁場（つり合い・終端速度）——v<sub>t</sub> = 3.0 m/s、τ = 0.50 s、1.0 s 後は v = 2.59 m/s・x = 1.70 m</li>
+<li>④ フェーズ4・系：エネルギー収支——定常は 9.0 J/s が全部ジュール熱、過渡の 1.0 s は 5.11 = 1.68 + 3.43 J</li>
+<li>⑤ 罠：力の向きを逆にする、起電力に sinθ・cosθ を掛ける、終端で電流が 0 と思う、初めから磁場力が働くと思う、定常で運動エネルギーが増えると思う</li>
+<li>⑥ 変えたら：B 2倍、R 2倍、sinθ = 0.80、磁場なし</li>
+</ul>
+<p>図の縮尺：力の矢印は 12 px/N（mg = 60 px、mg sinθ = 36 px、mg cosθ と N は 48 px）、速さの矢印は 16 px/(m/s)（1.5 m/s は 24 px、3.0 m/s は 48 px）、加速度の矢印は 6 px/(m/s²)（6.0 は 36 px、3.0 は 18 px）です。v–t グラフは横軸 140 px/s、縦軸はフェーズ3の図で 48 px/(m/s)、変えたらの図で 26 px/(m/s) です。エネルギーの棒は 12 px/J です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① フェーズ1・系：棒＋重力（v = 0 の瞬間）</h2>
+<p>まず系を決めます。放した瞬間は v = 0 なので、見るのは重力だけを受けた棒です。先に力の図示をします。重力は mg = 0.50 × 10 = 5.0 N（鉛直下向き）です。斜面に沿う成分は mg sinθ = 5.0 × 0.60 = 3.0 N（斜面下向き）、斜面に垂直な成分は mg cosθ = 5.0 × 0.80 = 4.0 N（斜面にめり込む向き）です。垂直抗力は N = mg cosθ = 4.0 N で、斜面に垂直な力はつり合い、仕事をしません。摩擦はないので、斜面方向の力はこのあと磁場力だけが加わります。磁場 B は斜面に垂直に斜面へ向かう向き（−z）で、抵抗 R = 0.25 Ω はレールの上端で回路を閉じています。レール間隔 l = 0.50 m が、そのまま棒の長さ（電流が流れる部分の長さ）です。</p>
+<svg class="fig" data-scene="scene-slopeRailInductionTerminalMap-setup" data-show="gravity,decompSin,decompCos,normal" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="斜面レールの設定。重力 5.0 N は斜面方向 3.0 N と斜面に垂直な 4.0 N に分解され、垂直抗力は 4.0 N。磁場は斜面に垂直に斜面へ向かい、抵抗は上端にある。"></svg>
+<script type="application/json" id="scene-slopeRailInductionTerminalMap-setup">{"type":"slopeRailInductionTerminalMap","phase":"setup","mKg":0.5,"sinTheta":0.6,"cosTheta":0.8,"railLM":0.5,"bT":1,"rOhm":0.25,"vMidMs":1.5,"tCheckS":1,"distVaryM":3,"bVaryT":2,"rVaryOhm":0.5,"sinVary":0.8,"cosVary":0.6,"g":10}</script>
+<p>起電力の向きと大きさを決めます。棒が斜面下向き（+x）に動くと、抵抗と棒とレールで囲まれた部分の面積が広がります。磁場は斜面に垂直なので、磁束は Φ = B ×（面積）で、面積の増える速さは l × v です。したがって起電力は ε = Blv です。B が斜面に垂直なため、sinθ や cosθ は付きません（付けてしまうのは罠2です）。向きはレンツの法則で決まります。斜面へ向かう磁束（−z 向き）が増えるので、誘導電流はそれを打ち消す向き、つまり +z 向きの磁場を作る向きに流れます。棒の中では電流は +y 向き（図では手前向き ⊙）です。v × B の向きで見ても同じです。+x ×（−z）= +y だからです。</p>
+<p>v = 0 の瞬間は、面積が変わらないので ε = Blv = 0 です。電流は I = ε/R = 0、磁場力は F = BIl = 0 です。斜面方向の力は mg sinθ = 3.0 N だけなので、加速度は a₀ = g sinθ = 6.0 m/s²（斜面下向き）です。これは全運動の中でいちばん大きな加速度です。放した瞬間から磁場力が働くと思うのは罠4です。</p>
+<svg class="fig" data-scene="scene-slopeRailInductionTerminalMap-start" data-show="decompSin,normal,accel" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="v=0 の瞬間。起電力も電流も磁場力もなく、力は mg sinθ の 3.0 N だけ。加速度は 6.0 m/s² で最大。"></svg>
+<script type="application/json" id="scene-slopeRailInductionTerminalMap-start">{"type":"slopeRailInductionTerminalMap","phase":"start","mKg":0.5,"sinTheta":0.6,"cosTheta":0.8,"railLM":0.5,"bT":1,"rOhm":0.25,"vMidMs":1.5,"tCheckS":1,"distVaryM":3,"bVaryT":2,"rVaryOhm":0.5,"sinVary":0.8,"cosVary":0.6,"g":10}</script>
+<div class="bridge"><strong>橋渡し量（フェーズ1→2）：</strong>速さ v が a₀ = 6.0 m/s² で増え始めること。v が増えると起電力が生まれ、系は「棒＋回路＋磁場」に切り替わります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① mg sinθ = 3.0 N、N = 4.0 N、v = 0 では ε = I = F = 0、a₀ = 6.0 m/s² が最大であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② フェーズ2・系：棒＋回路＋磁場（v = 1.5 の瞬間）</h2>
+<p>系が変わりました。見るのは、回路と磁場と結び付いた棒です。橋渡し量は v → ε → I → F の鎖です。速さが v = 1.5 m/s になった瞬間を切り取ります。起電力は ε = Blv = 1.0 × 0.50 × 1.5 = 0.75 V です。電流は I = ε/R = 0.75 / 0.25 = 3.0 A で、棒の中では +y 向き（手前向き ⊙）に流れます。電流が流れる棒は磁場から力を受けます。大きさは F = BIl = 1.0 × 3.0 × 0.50 = 1.5 N で、向きは I × B の向き、つまり +y ×（−z）= −x（斜面上向き）です。運動を妨げる向きであることを、レンツの法則でも確かめておきます。</p>
+<p>斜面方向の運動方程式は ma = mg sinθ − F です。a = (3.0 − 1.5) / 0.50 = 3.0 m/s² です。鎖を一つの式にまとめると、F = B × (Blv/R) × l = (B²l²/R)v です。係数は B²l²/R = 1.0 × 0.25 / 0.25 = 1.0 N·s/m で、磁場力は速さに比例する抵抗として働きます。これは第26問の空気抵抗 F = kv と同じ形です。k = 1.0 N·s/m と読めば、加速度は a = g sinθ(1 − v/v<sub>t</sub>) と書けます。v が終端速度の半分なので、a も a₀ の半分になっています。</p>
+<svg class="fig" data-scene="scene-slopeRailInductionTerminalMap-mid" data-show="decompSin,magForce,velocity,accel" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="v=1.5 m/s の瞬間。起電力 0.75 V、電流 3.0 A が手前向きに流れ、磁場力 1.5 N が斜面上向きにはたらく。加速度は 3.0 m/s²。"></svg>
+<script type="application/json" id="scene-slopeRailInductionTerminalMap-mid">{"type":"slopeRailInductionTerminalMap","phase":"mid","mKg":0.5,"sinTheta":0.6,"cosTheta":0.8,"railLM":0.5,"bT":1,"rOhm":0.25,"vMidMs":1.5,"tCheckS":1,"distVaryM":3,"bVaryT":2,"rVaryOhm":0.5,"sinVary":0.8,"cosVary":0.6,"g":10}</script>
+<p>この瞬間にいつ達するかは、フェーズ3の指数関数で求めます。結論を先に書くと、時定数は τ = 0.50 s で、v = 1.5 m/s は終端速度の半分なので、時刻は t = τ ln2 ≈ 0.35 s（0.3466 s）、進んだ距離は x ≈ 0.29 m（0.2897 m）です。瞬間を切り取って力を求めることと、時刻を求めることは別の仕事です。切り分けでは、まず瞬間の力のつり合い（このステップ）を済ませ、時刻は次のステップの v(t) で確かめます。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ2→3）：</strong>v → ε → I → F の鎖。各量は v に比例し、F は係数 1.0 N·s/m の抵抗として働きます。v が増えるほど F が増え、つり合いに近づきます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② ε = 0.75 V、I = 3.0 A（+y 向き）、F = 1.5 N（斜面上向き）、a = 3.0 m/s²、t ≈ 0.35 s、x ≈ 0.29 m を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ フェーズ3・系：棒＋回路＋磁場（つり合い・終端速度）</h2>
+<p>系は同じ棒＋回路＋磁場ですが、見るのはつり合いの瞬間です。速さが上がると F = (B²l²/R)v が増え、やがて mg sinθ と等しくなります。その速さが終端速度です。mg sinθ = (B²l²/R)v<sub>t</sub> から、v<sub>t</sub> = 3.0 / 1.0 = 3.0 m/s です。終端では ε = Blv<sub>t</sub> = 1.5 V、I = 6.0 A、F = 3.0 N = mg sinθ で、a = 0 です。電流は最大のまま流れ続けます。a = 0 は力のつり合いであって、電流が消えることではありません（罠3）。</p>
+<p>近づき方は指数関数です。運動方程式 m dv/dt = mg sinθ − kv（k = 1.0 N·s/m）から、v(t) = v<sub>t</sub>(1 − e<sup>−t/τ</sup>)、時定数は τ = m/k = mR/(B²l²) = 0.50 s です。距離は x(t) = v<sub>t</sub>t − τv(t) です。チェックポイントを確かめます。t = τ ln2 ≈ 0.35 s で v = 1.5 m/s、x ≈ 0.29 m（フェーズ2の瞬間）。t = 1.0 s では v = 3.0 × (1 − e<sup>−2</sup>) ≈ 2.59 m/s（2.5940 m/s）、x ≈ 1.70 m（1.7030 m）、a = 6.0 × (1 − 2.5940/3.0) ≈ 0.81 m/s²（0.8120 m/s²）です。τ = 0.50 s のあいだに終端速度の約 63% まで速くなります。</p>
+<svg class="fig" data-scene="scene-slopeRailInductionTerminalMap-vt" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="v-t グラフ。速さは終端速度 3.0 m/s へ指数関数的に近づく。t=0.35 s で 1.5 m/s、t=1.0 s で 2.59 m/s。時定数は 0.50 s。"></svg>
+<script type="application/json" id="scene-slopeRailInductionTerminalMap-vt">{"type":"slopeRailInductionTerminalMap","phase":"vt","mKg":0.5,"sinTheta":0.6,"cosTheta":0.8,"railLM":0.5,"bT":1,"rOhm":0.25,"vMidMs":1.5,"tCheckS":1,"distVaryM":3,"bVaryT":2,"rVaryOhm":0.5,"sinVary":0.8,"cosVary":0.6,"g":10}</script>
+<svg class="fig" data-scene="scene-slopeRailInductionTerminalMap-terminal" data-show="decompSin,magForce,velocity" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="終端速度のつり合い。磁場力 3.0 N が mg sinθ と等しく、加速度は 0。起電力は 1.5 V、電流は 6.0 A で最大のまま流れる。"></svg>
+<script type="application/json" id="scene-slopeRailInductionTerminalMap-terminal">{"type":"slopeRailInductionTerminalMap","phase":"terminal","mKg":0.5,"sinTheta":0.6,"cosTheta":0.8,"railLM":0.5,"bT":1,"rOhm":0.25,"vMidMs":1.5,"tCheckS":1,"distVaryM":3,"bVaryT":2,"rVaryOhm":0.5,"sinVary":0.8,"cosVary":0.6,"g":10}</script>
+<div class="bridge"><strong>橋渡し量（フェーズ3→4）：</strong>力のつり合い F = mg sinθ = 3.0 N と、最大のまま流れる電流 I = 6.0 A。次は、このつり合いがエネルギーの言葉でどう見えるかを確かめます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ v<sub>t</sub> = 3.0 m/s、τ = 0.50 s、終端では ε = 1.5 V・I = 6.0 A・F = 3.0 N・a = 0、1.0 s 後は v = 2.59 m/s・x = 1.70 m を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ フェーズ4・系：エネルギー収支</h2>
+<p>系をエネルギー収支に切り替えます。見るのは力ではなく、エネルギーの出入りです。まず定常（終端速度）です。1 s あたり、重力の仕事は mg sinθ × v<sub>t</sub> = 3.0 × 3.0 = 9.0 J です。ジュール熱は I²R = 6.0² × 0.25 = 9.0 J です。運動エネルギーの変化は 0 です。終端速度で 3.0 m 進む間（1.0 s）では、高さの低下は 3.0 × 0.60 = 1.8 m、mgh = 5.0 × 1.8 = 9.0 J が全部熱になります。定常で重力の仕事が運動エネルギーを増やすと思うのは罠5です。速さが一定なら、運動エネルギーは増えません。</p>
+<p>過渡（最初の 1.0 s）も確かめます。x = 1.7030 m なので高さの低下は 1.0218 m、mgh = 5.109 J です。運動エネルギーは ΔK = (1/2)mv² = 0.25 × 2.5940² ≈ 1.682 J です。残りがジュール熱で、5.109 − 1.682 = 3.427 J です。熱を I²R の時間積分 ∫kv²dt で直接計算しても 3.427 J になり、一致します。過渡では重力の仕事が運動エネルギーと熱に分かれ、定常では全部が熱になります。フェーズ2の瞬間でも同じ読み方ができます。v = 1.5 m/s では重力の仕事率は 3.0 × 1.5 = 4.5 W、ジュール熱は 3.0² × 0.25 = 2.25 W、残りの 2.25 W が運動エネルギーの増加率（合力 × 速さ = 1.5 × 1.5）です。</p>
+<svg class="fig" data-scene="scene-slopeRailInductionTerminalMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギー収支。定常 1 秒では重力の仕事 9.0 J とジュール熱 9.0 J が等しく運動エネルギーの変化は 0。過渡の最初の 1.0 秒では mgh 5.11 J が運動エネルギー 1.68 J と熱 3.43 J に分かれる。"></svg>
+<script type="application/json" id="scene-slopeRailInductionTerminalMap-energy">{"type":"slopeRailInductionTerminalMap","phase":"energy","mKg":0.5,"sinTheta":0.6,"cosTheta":0.8,"railLM":0.5,"bT":1,"rOhm":0.25,"vMidMs":1.5,"tCheckS":1,"distVaryM":3,"bVaryT":2,"rVaryOhm":0.5,"sinVary":0.8,"cosVary":0.6,"g":10}</script>
+<div class="bridge"><strong>答え：</strong>a₀ = 6.0 m/s²。v = 1.5 m/s では ε = 0.75 V、I = 3.0 A、F = 1.5 N、a = 3.0 m/s²（t ≈ 0.35 s、x ≈ 0.29 m）。終端速度は 3.0 m/s（τ = 0.50 s）、1.0 s 後は v ≈ 2.59 m/s、x ≈ 1.70 m。定常では 9.0 J/s が全部ジュール熱、最初の 1.0 s は 5.11 = 1.68 + 3.43 J です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 定常は 9.0 J/s が全部熱で ΔK = 0、過渡の 1.0 s は mgh 5.11 J = ΔK 1.68 J + 熱 3.43 J を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：磁場力の向きを逆にする——まちがいです。磁場力を斜面下向きにすると、v = 1.5 m/s で a = (3.0 + 1.5) / 0.50 = 9.0 m/s² になってしまいます。レンツの法則では、誘導電流は磁束の変化を妨げる向きに流れ、その力は運動を妨げる向き（斜面上向き）になります。力が運動を助ける向きなら、速さが増えるほど力が増えて、エネルギーが無から生まれてしまいます。向きは毎回、磁束の変化と I × B で確かめます。</p>
+<p>罠2：起電力に sinθ や cosθ を余計に掛ける——まちがいです。B が斜面に垂直なら、磁束の変化は Blv そのままで、ε = 0.75 V です。sinθ を掛けると 0.45 V、cosθ を掛けると 0.60 V になってしまいます。sinθ・cosθ が付くのは、B が鉛直な場合のように、磁場の斜面に垂直な成分を取り直す設定です。設定が違えば式も違います。まず「B は斜面に対してどの向きか」を図で確かめます。</p>
+<p>罠3：終端速度で電流が 0 になると思う——まちがいです。a = 0 は力のつり合い（F = mg sinθ）で、v ≠ 0 なので ε = 1.5 V、I = 6.0 A と最大のまま流れ続けます。電流が 0 になるのは v = 0 のときだけです。「止まっている」と「つり合って動いている」は別の状態です。</p>
+<p>罠4：放した瞬間から磁場力が働くと思う——まちがいです。v = 0 → ε = 0 → I = 0 → F = 0 で、a₀ = 6.0 m/s² が最大です。磁場力は速さが生まれて初めて生まれます。鎖の始まりは v です。</p>
+<p>罠5：定常で重力の仕事が運動エネルギーを増やすと思う——まちがいです。定常では速さが一定なので ΔK = 0 で、重力の仕事 9.0 J/s は全部ジュール熱になります。運動エネルギーが増えるのは過渡のあいだだけです。エネルギーの行き先は、速さが変わっているかどうかで決まります。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 力は運動を妨げる向き、ε = Blv に sinθ・cosθ は付かない、終端でも I = 6.0 A、v = 0 では F = 0、定常では ΔK = 0 を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(a) B を 2 倍にします（2.0 T）。抵抗係数は B² で効くので k = 4.0 N·s/m になり、終端速度は v<sub>t</sub> = 0.75 m/s（1/4）です。ε = 0.75 V、I = 3.0 A、熱は 2.25 W、τ = 0.125 s です。磁場が強いほど、ゆっくりと、早く頭打ちになります。</p>
+<p>(b) R を 2 倍にします（0.50 Ω）。k = 0.50 N·s/m になり、終端速度は v<sub>t</sub> = 6.0 m/s（2 倍）です。ε = 3.0 V、I = 6.0 A で、電流は本問と同じです。つり合い条件 BIl = mg sinθ から、終端の電流は I = mg sinθ/(Bl) と R によらず決まるからです。熱は 18 W、τ = 1.0 s です。抵抗が大きいほど速く進み、熱も大きくなります。</p>
+<p>(c) 斜面を急にします（sinθ = 0.80、cosθ = 0.60）。a₀ = 8.0 m/s²、mg sinθ = 4.0 N、N = 3.0 N です。v<sub>t</sub> = 4.0 m/s、ε = 2.0 V、I = 8.0 A、熱は 16 W です。τ = 0.50 s のままです。τ = mR/(B²l²) には θ が入っていないからです。急な斜面では速く落ちますが、近づく速さ（時定数）は変わりません。</p>
+<p>(d) 磁場をなくします（B = 0）。等加速度 a = 6.0 m/s² のままです。3.0 m 進むのに 1.0 s、速さは 6.0 m/s になり、mgh = 9.0 J が全部 ΔK = 9.0 J になります（熱は 0）。定常の 3.0 m（1.0 s、熱 9.0 J、ΔK = 0）と比べると、同じ 1.0 s・同じ 9.0 J でも、行き先が熱と運動エネルギーで正反対です。磁場力は、エネルギーの行き先を変える抵抗です。</p>
+<svg class="fig" data-scene="scene-slopeRailInductionTerminalMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの v-t 重ね描き。A（B 2倍）は 0.75 m/s に近づき、もとは 3.0 m/s、B（R 2倍）は 6.0 m/s に近づく。"></svg>
+<script type="application/json" id="scene-slopeRailInductionTerminalMap-vary">{"type":"slopeRailInductionTerminalMap","phase":"vary","mKg":0.5,"sinTheta":0.6,"cosTheta":0.8,"railLM":0.5,"bT":1,"rOhm":0.25,"vMidMs":1.5,"tCheckS":1,"distVaryM":3,"bVaryT":2,"rVaryOhm":0.5,"sinVary":0.8,"cosVary":0.6,"g":10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (a) v<sub>t</sub> = 0.75 m/s・τ = 0.125 s、(b) v<sub>t</sub> = 6.0 m/s・I は同じ 6.0 A、(c) v<sub>t</sub> = 4.0 m/s・τ は不変、(d) 磁場なしでは 9.0 J が全部 ΔK を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第3問です。フェーズ1（棒＋重力）では v = 0 なので ε = I = F = 0、a₀ = 6.0 m/s² で速さが増え始めました。フェーズ2（棒＋回路＋磁場）では v = 1.5 m/s の瞬間に ε = 0.75 V、I = 3.0 A、F = 1.5 N、a = 3.0 m/s² で、v → ε → I → F の鎖が速さに比例する抵抗として働きました。フェーズ3（つり合い）では v<sub>t</sub> = 3.0 m/s、τ = 0.50 s で、電流は最大のまま力だけがつり合いました。フェーズ4（エネルギー収支）では、定常の 9.0 J/s が全部ジュール熱になり、過渡の 1.0 s は 5.11 = 1.68 + 3.43 J に分かれました。瞬間で切り分け、状態ごとに系を替えることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="rail-rod.html">第17問・レール＋棒の電磁誘導</a>、<a href="induction.html">第32問・電磁誘導・ファラデーの法則・レンツの法則</a>、<a href="drag.html">第26問・空気抵抗・終端速度</a>、<a href="slope-energy.html">組み合わせ問題K・斜面＋摩擦＋エネルギー</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSlopeRailInductionTerminalMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
