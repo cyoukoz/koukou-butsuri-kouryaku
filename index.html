@@ -1322,6 +1322,15 @@
   <p id="progress-combo-ballistic-pendulum-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなり</h2>
+  <p>Phase 3「切り分けマップ」形式の第16問。系（空気／管の中の定常波／管＋音叉／境界条件）で切り、橋渡し量（音速 v：f1 = v/(2L) と v/(4L) の両方に入る）でつなぐ。設定は開管 L = 0.85 m（開口端補正なし）、音速 v = 331 + 0.6t、音叉 200 Hz。GF（弦→音→うなり、橋渡し量は f）との違いを明記し、GM は温度から v を決めて入る。①温度：15°C で v = 340 m/s、40°C で 355、−10°C で 325。②開管：λ1 = 2L = 1.7 m、f1 = 200 Hz、倍音 200, 400, 600 Hz で音叉とちょうど共鳴。③ずれ：40°C で f1 = 208.8 Hz、うなり 8.8 Hz（周期 0.11 s）、共鳴に戻すには 3.75 cm 伸ばす。−10°C でもうなりは同じ 8.8 Hz（±25°C の対称性）。④閉管：λ1 = 4L、f1 = 100 Hz、奇数倍のみ 100, 300, 500 Hz で 200 Hz は欠けて共鳴しない。摂氏比で v = 906.7 m/s とする、開管に λ = 4L で 100 Hz とする、うなりを和で 408.8 Hz とする、長さの比を逆にして縮めるのもまちがい。30°C ではうなり 5.3 Hz・+2.25 cm、管 0.68 m では f1 = 250 Hz で共鳴せず、閉管 0.425 m では 200 Hz で共鳴し、音叉 300 Hz では L = 0.567 m が必要で閉管なら共鳴する。橋渡し量は「v」。</p>
+  <p><a href="content/mechanics/temp-sound-pipe-map.html">切り分けマップ第16問 温度→音速→開管共鳴→うなりのドリルを開く →</a></p>
+  <p id="progress-combo-temp-sound-pipe-map">進捗：読み込み中…</p>
+</div>
+
+
+
 
 
 
@@ -1951,6 +1960,8 @@
       p.comboGenRlcResMapDone ? '進捗：組み合わせ問題GK：切り分けマップ第14問 交流発電→RLC共振→エネルギーを完了済み ✓' : '進捗：まだ組み合わせ問題GK：切り分けマップ第14問 交流発電→RLC共振→エネルギーは未完了';
     document.getElementById('progress-combo-ballistic-pendulum-map').textContent =
       p.comboBallisticPendulumMapDone ? '進捗：組み合わせ問題GL：切り分けマップ第15問 弾道振り子→張力→周期を完了済み ✓' : '進捗：まだ組み合わせ問題GL：切り分けマップ第15問 弾道振り子→張力→周期は未完了';
+    document.getElementById('progress-combo-temp-sound-pipe-map').textContent =
+      p.comboTempSoundPipeMapDone ? '進捗：組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなりを完了済み ✓' : '進捗：まだ組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなりは未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2204,6 +2215,7 @@
     document.getElementById('progress-combo-gas-spring-osc-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-gen-rlc-res-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-ballistic-pendulum-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-temp-sound-pipe-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
