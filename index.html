@@ -1355,6 +1355,13 @@
   <p><a href="content/mechanics/orbit-energy-map.html">切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出のドリルを開く →</a></p>
   <p id="progress-combo-orbit-energy-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題GR：切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第21問。系（台と物体の回転／限界の瞬間／水平投射／着地の監査）で切り、橋渡し量（飛び出しの速さ v = ωr と落下時間 t）でつなぐ。設定は m = 0.50 kg、r = 0.80 m、μ = 0.50、H = 1.25 m、g = 10 m/s²。GD（ループ頂点の垂直抗力で速さが決まる）との違いを明記し、GR は静止摩擦の上限 μN が向心力の上限になる。①回転：N = 5.0000 N、f_max = 2.5000 N、ω = 2.0 rad/s では f = 1.6000 N で滑らない。②限界：ω_max = 2.5000 rad/s、v = 2.0000 m/s、m は消える。③投射：t = 0.5000 s、x = 1.0000 m、vy = 5.0000 m/s。④監査：着地の速さ 5.3852 m/s、68.1986°、KE は 1.0000 + 6.2500 = 7.2500 J、中心軸からの距離 1.2806 m。摩擦が外向きにはたらくと思う、半径方向に飛ぶと思う、ω の単位を取り違える、落下時間を着地の速さで割る、重い物体ほど滑りにくいと思う、r を大きくすると飛距離も短くなると思うのもまちがい。r = 0.20 m では ω_max = 5.0000 rad/s・x = 0.5000 m、r = 1.60 m では ω_max = 1.7678 rad/s・x = 1.4142 m、μ = 0.20 では ω_max = 1.5811 rad/s、H = 5.00 m では t = 1.0000 s・x = 2.0000 m、m = 2.00 kg では ω_max・v・x は不変。橋渡し量は「v と t」。</p>
+  <p><a href="content/mechanics/turntable-release-map.html">切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査のドリルを開く →</a></p>
+  <p id="progress-combo-turntable-release-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2000,6 +2007,8 @@
       p.comboExcitationEmissionGratingMapDone ? '進捗：組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子を完了済み ✓' : '進捗：まだ組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子は未完了';
     document.getElementById('progress-combo-orbit-energy-map').textContent =
       p.comboOrbitEnergyMapDone ? '進捗：組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出を完了済み ✓' : '進捗：まだ組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出は未完了';
+    document.getElementById('progress-combo-turntable-release-map').textContent =
+      p.comboTurntableReleaseMapDone ? '進捗：組み合わせ問題GR：切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査を完了済み ✓' : '進捗：まだ組み合わせ問題GR：切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2258,6 +2267,7 @@
     document.getElementById('progress-combo-decay-heating-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-excitation-emission-grating-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-orbit-energy-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-turntable-release-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
