@@ -1349,6 +1349,13 @@
   <p><a href="content/mechanics/excitation-emission-grating-map.html">切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子のドリルを開く →</a></p>
   <p id="progress-combo-excitation-emission-grating-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出</h2>
+  <p>Phase 3「切り分けマップ」形式の第20問。系（地球と距離／衛星の運動／エネルギーの収支／時間と無限遠）で切り、橋渡し量（速さ v：KE = ½mv² と T = 2πr/v の両方に入る）でつなぐ。設定は地球半径 R = 6.4×10⁶ m、g0 = 10 m/s²、衛星 m = 100 kg、軌道 r = R・2R・4R。Y（遷移楕円の加速量と遷移時間）との違いを明記し、GQ は楕円を使わず円軌道の量と監査に集中する。①重力：GM = 4.096×10¹⁴ m³/s²、g は 10.0000/2.5000/0.6250 m/s²。②円運動：v = 8000.0000/5656.8542/4000.0000 m/s、v²/r = g。③エネルギー：E = −3.2000/−1.6000/−0.8000×10⁹ J、KE = −E、U = 2E。④周期・脱出・監査：T = 5026.5482/14217.2254/40212.3860 s、脱出速度 11313.7085 m/s、低軌道→2R で ΔKE = −1.6000・ΔU = +3.2000・ΔE = +1.6000×10⁹ J。g = 10 のまま √(g·2R) とする、高い軌道ほど速いと思う、軌道を上げると KE も増えると思う、r に高度 h を使う、T ∝ r とする、脱出速度を 2v とするのもまちがい。4R では v = 4000.0000 m/s・T は8倍、m = 200 kg ではエネルギーは2倍・v は不変、静止軌道は r = 4.2626×10⁷ m・v = 3099.8596 m/s、2R からの脱出は Δv = 2343.1458 m/s。橋渡し量は「v」。</p>
+  <p><a href="content/mechanics/orbit-energy-map.html">切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出のドリルを開く →</a></p>
+  <p id="progress-combo-orbit-energy-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -1991,6 +1998,8 @@
       p.comboDecayHeatingMapDone ? '進捗：組み合わせ問題GO：切り分けマップ第18問 放射性崩壊→放射能→崩壊熱→温度上昇を完了済み ✓' : '進捗：まだ組み合わせ問題GO：切り分けマップ第18問 放射性崩壊→放射能→崩壊熱→温度上昇は未完了';
     document.getElementById('progress-combo-excitation-emission-grating-map').textContent =
       p.comboExcitationEmissionGratingMapDone ? '進捗：組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子を完了済み ✓' : '進捗：まだ組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子は未完了';
+    document.getElementById('progress-combo-orbit-energy-map').textContent =
+      p.comboOrbitEnergyMapDone ? '進捗：組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出を完了済み ✓' : '進捗：まだ組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2248,6 +2257,7 @@
     document.getElementById('progress-combo-grating-photo-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-decay-heating-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-excitation-emission-grating-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-orbit-energy-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
