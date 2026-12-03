@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GG：切り分けマップ第10問 交流発電→変圧器→抵抗発熱</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GG：切り分けマップ第10問 交流発電→変圧器→抵抗発熱</h1>
+<p>巻数 N = 100、面積 S = 4.0×10⁻² m² のコイルが、一様な磁場 B = 0.50 T の中を角速度 ω = 100 rad/s で回転しています。コイルには起電力 ε = εmax sin ωt が生じます。この交流を、一次巻数 n1 = 1000、二次巻数 n2 = 100 の理想変圧器（10:1）につなぎます。二次側には抵抗 R = 10 Ω がつながれ、この抵抗で質量 m = 0.10 kg の水（比熱 c = 4.2×10³ J/(kg·K)）を t = 100 s 温めます。熱の逃げはないものとします。求めるものは、起電力の最大値と振動数、一次側と二次側の実効値・電流・電力、そして水の温度上昇です。発電コイルの巻数 N = 100 と、変圧器の二次巻数 n2 = 100 は、別のコイルの巻数です。混同しないように、発電コイルは N、変圧器は n1・n2 と書きます。</p>
+<p>この問題も、3つの現象を一度に解く問題ではありません。発電では磁束の変化が起電力を決め、変圧器では巻数比が電圧を変えて電力をそのまま渡し、発熱では電力が時間とともに熱になって水を温めます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系</strong>（発電／変圧／発熱）で切り分けます。橋渡し量は、系1から系2へは実効値（最大値から直した電圧）、系2から系3へは電力です。最大値・実効値・電力を混同しないことが、この問題の要点です。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="induction.html">第32問・電磁誘導・ファラデーの法則・レンツの法則</a>（磁束の変化と誘導起電力）、<a href="dc-circuit.html">第19問・直流回路</a>（オームの法則と電力 P = VI）、<a href="calorimetry.html">第25問・熱量・比熱</a>（Q = mcΔT）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は系の区切り（発電→変圧→発熱）です。矢印に書いた量が橋渡し量です。系1では回転コイルの起電力の最大値と実効値を求め、系2では巻数比で二次電圧を求めて電力を確かめ、系3では電力から熱量と温度上昇を求めます。まず起電力の最大値は εmax = NBSω = 100×0.50×4.0×10⁻²×100 = 200 V です。</p>
+<svg class="fig" data-scene="scene-genTransHeatMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。系1の発電では最大値 200 V が決まり、実効値 141 V が系2へ渡る。系2の変圧では二次電圧 14.1 V、電力 20 W が系3へ渡る。系3の発熱では温度上昇 4.8 K になる。"></svg>
+<script type="application/json" id="scene-genTransHeatMap-map">{"type":"genTransHeatMap","phase":"map","turnsN":100,"areaM2":0.04,"bT":0.5,"omegaRadS":100,"n1":1000,"n2":100,"rOhm":10,"waterKg":0.1,"specHeat":4200,"heatTimeS":100,"omegaVaryRadS":200,"n2Vary":50,"rVaryOhm":40,"waterVaryKg":0.2}</script>
+<table>
+<tr><th>系</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>系1：発電</td><td>磁場中を回るコイル</td><td>εmax・f・実効値</td><td><strong>実効値 141 V</strong></td></tr>
+<tr><td>系2：変圧</td><td>理想変圧器と抵抗</td><td>V2・I2・P・I1</td><td><strong>電力 P = 20 W</strong></td></tr>
+<tr><td>系3：発熱</td><td>抵抗と水</td><td>Q・ΔT</td><td><strong>Q = 2000 J、ΔT = 4.8 K</strong></td></tr>
+</table>
+<ul>
+<li>① 系1・発電——εmax = 200 V、f = 15.9 Hz、実効値 141 V</li>
+<li>② 系2・変圧——V2 = 14.1 V、I2 = 1.41 A、P = 20 W、I1 = 0.141 A</li>
+<li>③ 系3・発熱——Q = 2000 J、ΔT = 4.8 K</li>
+<li>④ 罠：最大値を実効値とする、巻数比を逆にする、電流が両側で同じとする、N を忘れる</li>
+<li>⑤ 変えたら：ω を 2 倍、巻数比を 20:1、R を 40 Ω、水を 2 倍にする</li>
+</ul>
+<p>図の縮尺：起電力のグラフは横軸が約 2499 px/s（0〜0.126 s）、縦軸が 0.39 px/V（振幅 78 px で 200 V）です。温度のグラフは横軸が 3 px/s、縦軸が 30 px/K です。罠の図の棒は 1.1 px/W、変えたらの図の棒は電力が 2.5 px/W、温度上昇が 11 px/K です。設定図と変圧器の図は模式図で、コイルの弧は半径 40 px、θ の弧は半径 44 px です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① 系1：発電</h2>
+<p>まず系を決めます。見るのは、磁場中を回るコイルです。先に全体の配置を確かめます。左が発電コイル、中央が変圧器、右が水の中の抵抗です。</p>
+<svg class="fig" data-scene="scene-genTransHeatMap-setup" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="設定。磁場 B=0.50 T の中を巻数 100、面積 0.040 平方メートルのコイルが回転し、1000 対 100 の変圧器を通して、10 オームの抵抗が水 0.10 kg を 100 s 温める。"></svg>
+<script type="application/json" id="scene-genTransHeatMap-setup">{"type":"genTransHeatMap","phase":"setup","turnsN":100,"areaM2":0.04,"bT":0.5,"omegaRadS":100,"n1":1000,"n2":100,"rOhm":10,"waterKg":0.1,"specHeat":4200,"heatTimeS":100,"omegaVaryRadS":200,"n2Vary":50,"rVaryOhm":40,"waterVaryKg":0.2}</script>
+<p>コイルを貫く磁束は、コイル面の法線と磁場のなす角 θ で Φ = BS cosθ と書けます。コイルが回ると θ が変わり、磁束が変わります。巻数 N のコイルでは起電力の最大値が εmax = NBSω になります。数値を入れると εmax = 100×0.50×4.0×10⁻²×100 = 200 V です。振動数は f = ω/2π = 100/2π ≈ 15.9155 Hz で、表示は 15.9 Hz、周期は約 0.0628 s です。</p>
+<svg class="fig" data-scene="scene-genTransHeatMap-coil" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回転コイル。磁場 B の向きとコイル面の法線のなす角が θ で、磁束は BS cosθ。起電力の最大値は NBSω = 200 V。"></svg>
+<script type="application/json" id="scene-genTransHeatMap-coil">{"type":"genTransHeatMap","phase":"coil","turnsN":100,"areaM2":0.04,"bT":0.5,"omegaRadS":100,"n1":1000,"n2":100,"rOhm":10,"waterKg":0.1,"specHeat":4200,"heatTimeS":100,"omegaVaryRadS":200,"n2Vary":50,"rVaryOhm":40,"waterVaryKg":0.2}</script>
+<p>起電力は ε = 200 sin ωt と、正弦波で変わります。変圧器や抵抗の計算で使うのは最大値ではなく実効値です。実効値は、同じ電力になる直流の値で、正弦波では最大値の 1/√2 倍です。一次側の実効値は V1 = 200/√2 ≈ 141.4214 V で、表示は 141 V です。グラフの山（200 V）と、緑の実効値の線（141 V）を分けて見てください。</p>
+<svg class="fig" data-scene="scene-genTransHeatMap-emf" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="起電力の時間変化。最大値は 200 V、実効値は 141 V の線で示す。周期は 0.063 s、振動数は 15.9 Hz。"></svg>
+<script type="application/json" id="scene-genTransHeatMap-emf">{"type":"genTransHeatMap","phase":"emf","turnsN":100,"areaM2":0.04,"bT":0.5,"omegaRadS":100,"n1":1000,"n2":100,"rOhm":10,"waterKg":0.1,"specHeat":4200,"heatTimeS":100,"omegaVaryRadS":200,"n2Vary":50,"rVaryOhm":40,"waterVaryKg":0.2}</script>
+<div class="bridge"><strong>橋渡し量（系1→2）：</strong>一次実効値 V1 = 141 V（最大値 200 V から直した値）。次の区間では、この電圧が変圧器の一次側にかかります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① εmax = NBSω = 200 V、f = 15.9 Hz、実効値 V1 = 141 V を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 系2：変圧</h2>
+<p>系が変わりました。見るのは、理想変圧器と二次側の抵抗です。変圧器は電圧を巻数比で変えます。二次電圧は V2 = V1×n2/n1 = 141.4214×100/1000 ≈ 14.1421 V で、表示は 14.1 V です。二次側の最大値は 200×100/1000 = 20 V ですが、電力の計算に使うのは実効値 14.1 V です。二次電流は I2 = V2/R = 14.1421/10 ≈ 1.4142 A で、表示は 1.41 A です。電力は P = V2·I2 = 20 W です。理想変圧器では電力が保存するので、一次側でも P1 = 20 W で、一次電流は I1 = P/V1 = 20/141.4214 ≈ 0.14142 A、表示は 0.141 A です。電流の比 I1/I2 = 0.10 は、巻数比 n2/n1 と同じ値です。電圧が 10 分の 1 になると、電流は 10 倍になります。</p>
+<svg class="fig" data-scene="scene-genTransHeatMap-trans" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="理想変圧器。一次は 141 V、0.141 A、二次は 14.1 V、1.41 A。電力は両側とも 20 W で、電流比は巻数比の逆になる。"></svg>
+<script type="application/json" id="scene-genTransHeatMap-trans">{"type":"genTransHeatMap","phase":"trans","turnsN":100,"areaM2":0.04,"bT":0.5,"omegaRadS":100,"n1":1000,"n2":100,"rOhm":10,"waterKg":0.1,"specHeat":4200,"heatTimeS":100,"omegaVaryRadS":200,"n2Vary":50,"rVaryOhm":40,"waterVaryKg":0.2}</script>
+<div class="bridge"><strong>橋渡し量（系2→3）：</strong>電力 P = 20 W（V2 = 14.1 V、I2 = 1.41 A）。次の区間では、この電力が抵抗で熱になります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② V2 = 14.1 V、I2 = 1.41 A、P = 20 W、I1 = 0.141 A、電力保存を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 系3：発熱</h2>
+<p>系がまた変わりました。見るのは、抵抗と水です。抵抗では電力 P = 20 W が熱に変わります。100 s では熱量 Q = Pt = 20×100 = 2000 J です。熱の逃げがなければ、この熱がそのまま水の温度を上げます。温度上昇は ΔT = Q/(mc) = 2000/(0.10×4.2×10³) ≈ 4.7619 K で、表示は 4.8 K です。電力が一定なので、温度は時間に比例して直線で上がります。傾きは P/(mc) で、100 s で 4.8 K に届きます。</p>
+<svg class="fig" data-scene="scene-genTransHeatMap-heat" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="水の温度上昇のグラフ。温度は直線で上がり、100 s で 4.8 K 上昇する。熱量は 2000 J。"></svg>
+<script type="application/json" id="scene-genTransHeatMap-heat">{"type":"genTransHeatMap","phase":"heat","turnsN":100,"areaM2":0.04,"bT":0.5,"omegaRadS":100,"n1":1000,"n2":100,"rOhm":10,"waterKg":0.1,"specHeat":4200,"heatTimeS":100,"omegaVaryRadS":200,"n2Vary":50,"rVaryOhm":40,"waterVaryKg":0.2}</script>
+<div class="bridge"><strong>答え：</strong>発電では εmax = 200 V、f = 15.9 Hz、実効値 141 V。変圧では V2 = 14.1 V、I2 = 1.41 A、P = 20 W、I1 = 0.141 A。発熱では Q = 2000 J、水は 4.8 K 上昇します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Q = Pt = 2000 J、ΔT = Q/(mc) = 4.8 K、温度は直線で上がることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 罠</h2>
+<p>罠1：最大値を実効値と間違える——まちがいです。二次側の最大値 20 V を実効値として使うと、P = 20²/10 = 40 W になり、ΔT ≈ 9.5238 K と正解の 2 倍になります。電力は電圧の 2 乗に比例するので、√2 倍の取り違えが 2 倍の誤差になります。正しくは実効値 14.1 V で P = 20 W です。</p>
+<p>罠2：巻数比を逆にする——まちがいです。V2 = V1×n1/n2 = 1414 V とすると、P = 200000 W という、ありえない大きさになります。二次巻数 n2 = 100 は一次巻数 n1 = 1000 より小さいので、電圧は下がります。答えの大きさが桁違いになったら、比の向きを疑ってください。</p>
+<p>罠3：電流が両側で同じだと思う——まちがいです。一次電流も I2 = 1.41 A だとすると、P1 = V1·I2 = 200 W になり、P2 = 20 W と合いません。理想変圧器では電力が保存するので、電圧が 10 分の 1 になれば電流は 10 倍になります。正しくは I1 = 0.141 A で、電流比は巻数比の逆です。</p>
+<p>罠4：εmax = NBSω の N を忘れる——まちがいです。N を落とすと 2.0 V になってしまいます。磁束の変化は 1 巻き分ではなく、N 巻き分が直列に足し合わされます。また、ω を 2 倍にしたら P も 2 倍だと思うのもまちがいです。εmax が 2 倍、電圧が 2 倍、電力は電圧の 2 乗で 4 倍になります。これは変えたら (A) の答えです。</p>
+<svg class="fig" data-scene="scene-genTransHeatMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比べ図。電力は正解 20 W、罠1では 40 W、罠3では一次側が 200 W になってしまう。罠2では 200000 W と桁違いになる。"></svg>
+<script type="application/json" id="scene-genTransHeatMap-trap">{"type":"genTransHeatMap","phase":"trap","turnsN":100,"areaM2":0.04,"bT":0.5,"omegaRadS":100,"n1":1000,"n2":100,"rOhm":10,"waterKg":0.1,"specHeat":4200,"heatTimeS":100,"omegaVaryRadS":200,"n2Vary":50,"rVaryOhm":40,"waterVaryKg":0.2}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 実効値で計算する、比の向き、電流比は逆比、N を忘れない・P は電圧の2乗を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 変えたら</h2>
+<p>(A) 角速度を 2 倍（ω = 200 rad/s）にします。εmax = 400 V、V1 ≈ 282.8427 V、V2 ≈ 28.2843 V、I2 ≈ 2.8284 A、P = 80 W、ΔT ≈ 19.0476 K で、表示は 19 K です。振動数は約 31.8310 Hz です。ω が 2 倍で電圧が 2 倍、電力と温度上昇は 4 倍になります。</p>
+<p>(B) 巻数比を 20:1（n2 = 50）にします。V2 ≈ 7.0711 V、I2 ≈ 0.7071 A、P = 5.0 W、ΔT ≈ 1.1905 K で、表示は 1.2 K です。電圧が半分になったので、電力は 4 分の 1 になります。</p>
+<p>(C) 抵抗を R = 40 Ω にします。V2 は 14.1421 V のまま、I2 ≈ 0.3536 A、P = 5.0 W、ΔT ≈ 1.1905 K です。(B) と同じ 5 W ですが、理由が違います。(B) は電圧が下がったため、(C) は電流が下がったためです。同じ電力でも、どの系の何が変わったかで説明が変わります。</p>
+<p>(D) 水を m = 0.20 kg にします。P = 20 W のまま、ΔT ≈ 2.3810 K で、表示は 2.4 K です。同じ熱量でも、温める水が 2 倍なら温度上昇は半分になります。発電と変圧の系は変わっていません。</p>
+<svg class="fig" data-scene="scene-genTransHeatMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。電力はもと 20 W、A で 80 W、B と C で 5 W、D で 20 W。温度上昇はもと 4.8 K、A で 19 K、B と C で 1.2 K、D で 2.4 K。"></svg>
+<script type="application/json" id="scene-genTransHeatMap-vary">{"type":"genTransHeatMap","phase":"vary","turnsN":100,"areaM2":0.04,"bT":0.5,"omegaRadS":100,"n1":1000,"n2":100,"rOhm":10,"waterKg":0.1,"specHeat":4200,"heatTimeS":100,"omegaVaryRadS":200,"n2Vary":50,"rVaryOhm":40,"waterVaryKg":0.2}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ (A) P = 80 W・ΔT = 19 K、(B) 電圧で P = 5 W、(C) 電流で P = 5 W、(D) ΔT = 2.4 K を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第10問です。系1（発電）では、εmax = NBSω = 200 V、f = 15.9 Hz、実効値 141 V を求めました。系2（変圧）では、V2 = 14.1 V、I2 = 1.41 A、P = 20 W、I1 = 0.141 A を求め、電力が保存することを確かめました。系3（発熱）では、Q = 2000 J、ΔT = 4.8 K を求めました。系で切り分け、実効値と電力を橋渡し量として渡すこと、そして最大値と実効値を分けることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="induction.html">第32問・電磁誘導・ファラデーの法則・レンツの法則</a>、<a href="dc-circuit.html">第19問・直流回路</a>、<a href="calorimetry.html">第25問・熱量・比熱</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGenTransHeatMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
