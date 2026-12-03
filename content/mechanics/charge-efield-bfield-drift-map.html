@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題FY：切り分けマップ第2問 電場で加速→磁場で半円→スクリーン</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題FY：切り分けマップ第2問 電場で加速→磁場で半円→スクリーン</h1>
+<p>正の電荷をもつ粒子があります。電荷 q と質量 m は別々には与えず、比電荷 q/m = 1.0×10⁷ C/kg だけが分かっています。x 軸を右向き、y 軸を上向きにとり、粒子は軸（y = 0）の上の x = −0.20 m の点で静止した状態から出発します。x = −0.20 m と x = 0 の所には小さな極板があり、極板は軸の近く（|y| が 0.05 m 程度まで）にだけあります。極板のあいだ（−0.20 ≤ x ≤ 0、軸の近く）には +x 向きの一様な電場 E = 1.0×10⁴ V/m があり、極板間の電位差は 2000 V です。右の極板には軸の所に小さな穴があります。x ≥ 0 の半平面には、紙面の裏向き（⊗）の一様な磁場 B = 0.20 T があります。境界 x = 0 での磁場の乱れ（フリンジ）は無視します。x = −0.30 m には x 軸に垂直なスクリーンがあり、粒子が当たる位置（スポット）を測ります。粒子が戻ってくる経路は y = 0.20 m の直線で、極板の外を通ります。重力加速度は g = 10 m/s² とし、重力が無視できるかどうかは途中で確かめます。求めるものは、(1) x = 0 に着くときの速さと電場の中にいた時間、(2) 磁場の中での軌道の半径、磁場から出る位置と向き、磁場の中にいた時間、(3) スクリーンでのスポットの位置と、出発からスポットまでの全時間です。</p>
+<p>この問題は、3つの領域がつながった問題です。領域ごとに「系」（何を見るか）が変わり、使える式も変わります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。時間で切り、領域（系）で切り、領域と領域をつなぐ<strong>橋渡し量</strong>を決めてから、1領域ずつ解いていきます。今回の橋渡し量は速度ベクトルです。大きさだけでなく向きも次の領域の初期条件になります。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="cathode-ray.html">組み合わせ問題AN・陰極線管</a>（電圧で加速し、場のない場所を進んでスクリーンに当てる骨格。フェーズ1とフェーズ3の土台）、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>（正電荷が裏向きの磁場に入って円運動する場面そのもの。フェーズ2の土台）、<a href="mass-spec.html">組み合わせ問題T・速度選別＋質量分析計</a>（加速してから半円を描いて検出器に当たる流れと r = mv/qB）、<a href="cyclotron.html">組み合わせ問題Z・サイクロトロン</a>（周期が速さによらないことと、磁場が仕事をしないこと）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は時間の区切り（フェーズ1→2→3）、下の段は系です。矢印に書いた量が橋渡し量で、次のフェーズの初期条件になります。フェーズ2では、速さは変わらず向きだけが逆転し、位置が +y 側へ直径ぶんずれます。</p>
+<svg class="fig" data-scene="scene-chargeEfieldBfieldDriftMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。フェーズ1は粒子と電場で、橋渡し量は速さ 2.0×10⁵ m/s。フェーズ2は粒子と磁場で半円を描き、向きが逆転して Δy は 0.20 m。フェーズ3は粒子のみで、スポットは y=0.20 m。"></svg>
+<script type="application/json" id="scene-chargeEfieldBfieldDriftMap-map">{"type":"chargeEfieldBfieldDriftMap","phase":"map","qmCkG":10000000,"eVm":10000,"gapM":0.2,"bT":0.2,"driftM":0.3,"voltVaryV":4000,"bVaryT":0.4,"qmVaryCkG":5000000,"g":10}</script>
+<table>
+<tr><th>フェーズ（時間）</th><th>系</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>フェーズ1：電場の領域</td><td>粒子＋電場</td><td>等加速度で加速し、出口の速さと時間を求める</td><td><strong>v₁ = 2.0×10⁵ m/s（+x 向き）、t₁ = 2.0 µs</strong></td></tr>
+<tr><td>フェーズ2：磁場の領域</td><td>粒子＋磁場</td><td>半円の半径、出口の位置と向き、時間を求める</td><td><strong>速さは同じまま向きが逆転、Δy = 0.20 m、t₂ = 1.57 µs</strong></td></tr>
+<tr><td>フェーズ3：場のない領域</td><td>粒子のみ</td><td>等速で戻り、スポットの位置と全時間を求める</td><td><strong>スポットは軸から +0.20 m、全時間 5.07 µs</strong></td></tr>
+</table>
+<ul>
+<li>① フェーズ1・系：粒子＋電場——a = 1.0×10¹¹ m/s²、v₁ = 2.0×10⁵ m/s、t₁ = 2.0 µs</li>
+<li>② フェーズ2・系：粒子＋磁場（半円）——r = 0.10 m、中心 (0, 0.10 m)、出口 (0, 0.20 m) から −x 向き</li>
+<li>③ フェーズ2・系：粒子＋磁場（力と速さ不変）——ローレンツ力は常に v に垂直で仕事をしない、t₂ = 1.57 µs</li>
+<li>④ フェーズ3・系：粒子のみ——0.30 m を等速で 1.5 µs、スポットは +0.20 m、全時間 5.07 µs</li>
+<li>⑤ 罠：d/v₁ で時間を求める、磁場で速さが増える、力の向きを逆にする、ずれを半径とする</li>
+<li>⑥ 変えたら：電位差2倍、磁場の向き逆、磁場2倍、比電荷半分</li>
+</ul>
+<p>図の縮尺：速さの矢印は電場・半円・戻りの図で 60 px、力の図で 44 px、罠・変えたらの図で 48 px です（いずれも 2.0×10⁵ m/s）。力の矢印は qE が 48 px、ローレンツ力が 36 px です。半円と力の図では 600 px が 1.0 m、全体図と変えたらの図では 500 px が 1.0 m、罠の図では 400 px が 1.0 m です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① フェーズ1・系：粒子＋電場</h2>
+<p>まず系を決めます。見るのは電場の中の粒子です。粒子にはたらく力は、電場からの力 qE だけです（重力はあとで確かめます）。q と m は別々に分からないので、運動方程式を m で割った形で解きます。加速度は a = qE/m = (q/m)E = 1.0×10⁷ × 1.0×10⁴ = 1.0×10¹¹ m/s²（+x 向き）です。電場は一様なので加速度は一定で、等加速度直線運動です。</p>
+<p>極板間の距離は d = 0.20 m です。出口（x = 0）での速さは、v₁² = 2ad = 2 × 1.0×10¹¹ × 0.20 = 4.0×10¹⁰ から v₁ = 2.0×10⁵ m/s（+x 向き）です。エネルギーでも確かめられます。電場がする仕事は q × 2000 V で、単位質量あたりでは (q/m) × 2000 = 2.0×10¹⁰ J/kg です。運動エネルギーは単位質量あたり (1/2)v₁² = 2.0×10¹⁰ J/kg で、一致します。v₁ = √(2(q/m)·2000 V) と書いても同じです。</p>
+<svg class="fig" data-scene="scene-chargeEfieldBfieldDriftMap-efield" data-show="elecForce,velExit" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極板のあいだの電場。粒子は静止から qE の力で加速され、出口では速さ 2.0×10⁵ m/s になる。極板間は 0.20 m、電位差は 2000 V。"></svg>
+<script type="application/json" id="scene-chargeEfieldBfieldDriftMap-efield">{"type":"chargeEfieldBfieldDriftMap","phase":"efield","qmCkG":10000000,"eVm":10000,"gapM":0.2,"bT":0.2,"driftM":0.3,"voltVaryV":4000,"bVaryT":0.4,"qmVaryCkG":5000000,"g":10}</script>
+<p>かかる時間は t₁ = v₁/a = 2.0×10⁵ / 1.0×10¹¹ = 2.0×10⁻⁶ s（2.0 µs）です。速さは 0 から 2.0×10⁵ m/s まで増えるので、平均の速さはその半分の 1.0×10⁵ m/s です。0.20 m ÷ 1.0×10⁵ m/s = 2.0 µs とも求められます。検算：(1/2)at₁² = (1/2) × 1.0×10¹¹ × (2.0×10⁻⁶)² = 0.20 m で、極板間距離と一致します。時間を d/v₁ = 1.0 µs とするのは罠1です（⑤で扱います）。</p>
+<svg class="fig" data-scene="scene-chargeEfieldBfieldDriftMap-vt" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="v-t グラフ。速さは 0 から 2.0×10⁵ m/s まで直線で増え、三角形の面積が距離 0.20 m になる。罠の考え方では時間は 1.0 µs になってしまう。"></svg>
+<script type="application/json" id="scene-chargeEfieldBfieldDriftMap-vt">{"type":"chargeEfieldBfieldDriftMap","phase":"vt","qmCkG":10000000,"eVm":10000,"gapM":0.2,"bT":0.2,"driftM":0.3,"voltVaryV":4000,"bVaryT":0.4,"qmVaryCkG":5000000,"g":10}</script>
+<p>重力を確かめます。電場による加速度は 1.0×10¹¹ m/s² で、重力加速度 g = 10 m/s² との比は 1.0×10⁻¹⁰ です。全時間（約 5 µs）のあいだに重力で落ちる距離は (1/2)gt² ≈ 1.3×10⁻¹⁰ m で、0.20 m のずれに比べて無視できます。以後は重力を無視します。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ1→2）：</strong>x = 0 での速度ベクトルは大きさ v₁ = 2.0×10⁵ m/s、向きは +x。位置は原点 (0, 0)。これがフェーズ2の初期条件です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① a = (q/m)E = 1.0×10¹¹ m/s²、v₁ = 2.0×10⁵ m/s、t₁ = 2.0 µs、重力は無視できることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② フェーズ2・系：粒子＋磁場（半円）</h2>
+<p>系が変わりました。見るのは磁場の中の粒子です。粒子は原点から +x 向きに速さ 2.0×10⁵ m/s で磁場に入ります。磁場は紙面の裏向き（⊗）で、粒子は正電荷です。ローレンツ力の向きは、フレミングの左手の法則（中指を正電荷の速度の向き、人差し指を磁場の向きに合わせると、親指が力の向き）で決まります。速度は +x、磁場は裏向きなので、力は +y 向きです。力は速度に垂直で、円の中心は力の向きにあります。入口で力は +y 向きなので、円の中心は原点から +y 側に半径ぶん離れた点です。</p>
+<p>半径は、ローレンツ力が向心力になることから求めます。単位質量あたりで書くと、(q/m)v₁B = v₁²/r です。角振動数で書くと ω = (q/m)B = 1.0×10⁷ × 0.20 = 2.0×10⁶ rad/s で、半径は r = v₁/ω = 2.0×10⁵ / 2.0×10⁶ = 0.10 m です。円の中心は (0, 0.10 m) です。粒子は半円を描いて、(0, 0.20 m) の点から −x 向きに磁場を出ます。入口から出口までのずれは直径 2r = 0.20 m です。半径 r = 0.10 m をずれとするのは罠4です。</p>
+<svg class="fig" data-scene="scene-chargeEfieldBfieldDriftMap-bcircle" data-show="velIn,velTop,velOut" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁場の中の半円軌道。半径は 0.10 m、中心は入口から直径の半分の高さにあり、出口は入口から 0.20 m ずれている。入口、右端、出口の速さの矢印はすべて同じ長さ。"></svg>
+<script type="application/json" id="scene-chargeEfieldBfieldDriftMap-bcircle">{"type":"chargeEfieldBfieldDriftMap","phase":"bcircle","qmCkG":10000000,"eVm":10000,"gapM":0.2,"bT":0.2,"driftM":0.3,"voltVaryV":4000,"bVaryT":0.4,"qmVaryCkG":5000000,"g":10}</script>
+<p>半円を描く時間は周期の半分です。周期は T = 2π/ω = 2π/(2.0×10⁶) ≈ 3.14×10⁻⁶ s（3.14 µs）で、半円の時間は t₂ = T/2 = π/ω ≈ 1.57 µs です。周期の式には速さが入っていません。速さが大きいと半径も大きくなるので、1周の時間は変わりません。この点は⑥の変えたらAで効いてきます。時間を周期まるごとの 3.14 µs とするのは罠4のもう1つです。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ2→3）：</strong>速さは 2.0×10⁵ m/s のまま、向きは −x に逆転し、位置は (0, 0.20 m)。速さの大きさは変わらず、向きと位置が変わりました。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 力は +y 向き、r = 0.10 m、中心 (0, 0.10 m)、出口 (0, 0.20 m) から −x 向き、t₂ = 1.57 µs を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ フェーズ2・系：粒子＋磁場（力と速さ不変）</h2>
+<p>系は同じ粒子＋磁場ですが、ここでは「なぜ速さが変わらないか」を確かめます。ローレンツ力は常に速度に垂直です。入口では速度は +x 向き、力は +y 向きです。半円の右端（0.10 m, 0.10 m）では速度は +y 向き、力は −x 向き（中心向き）です。出口では速度は −x 向き、力は −y 向きです。どの点でも力は円の中心を向き、速度と垂直です。</p>
+<p>力が速度に垂直なあいだ、力は仕事をしません。仕事は力の、変位と同じ向きの成分で決まりますが、その成分は常に 0 です。だから運動エネルギーは変わらず、速さは 2.0×10⁵ m/s のままです。変わるのは向きだけです。「磁場で速さが増える」と思い込むのは罠2です。速さが増えれば半径 r = v/ω も増えて、軌道は半円ではなく渦巻きになってしまいます。</p>
+<svg class="fig" data-scene="scene-chargeEfieldBfieldDriftMap-bforce" data-show="velIn,fIn,velTop,fTop,velOut,fOut" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="半円の3点でのローレンツ力。入口では力は上向き、右端では左向き、出口では下向きで、どの点でも力は速さに垂直で中心を向く。速さの矢印はすべて同じ長さ。"></svg>
+<script type="application/json" id="scene-chargeEfieldBfieldDriftMap-bforce">{"type":"chargeEfieldBfieldDriftMap","phase":"bforce","qmCkG":10000000,"eVm":10000,"gapM":0.2,"bT":0.2,"driftM":0.3,"voltVaryV":4000,"bVaryT":0.4,"qmVaryCkG":5000000,"g":10}</script>
+<p>力の大きさも確かめます。単位質量あたりのローレンツ加速度は (q/m)v₁B = 1.0×10⁷ × 2.0×10⁵ × 0.20 = 4.0×10¹¹ m/s² です。向心加速度 v₁²/r = (2.0×10⁵)² / 0.10 = 4.0×10¹¹ m/s² と一致します。力の向きを逆にすると中心が −y 側になり、スポットは −0.20 m になってしまいます。向きはフレミングの左手の法則で毎回確かめます。これが罠3です。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ2→3、再確認）：</strong>磁場は仕事をしないので、出口の速さは入口と同じ 2.0×10⁵ m/s。フェーズ3はこの速さで等速直線運動をします。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ローレンツ力は常に v に垂直で仕事をせず、速さは 2.0×10⁵ m/s のまま、向きだけが回ることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ フェーズ3・系：粒子のみ</h2>
+<p>系が変わりました。見るのは粒子だけです。粒子は (0, 0.20 m) から −x 向きに速さ 2.0×10⁵ m/s で磁場を出ました。x &lt; 0 で極板の外は場のない領域です。戻りの経路 y = 0.20 m は極板（|y| が 0.05 m 程度まで）の外を通るので、電場の影響も受けません。力ははたらかないので、粒子は等速直線運動をし、y は 0.20 m のまま変わりません。</p>
+<p>スクリーン x = −0.30 m までの距離は 0.30 m です。かかる時間は t₃ = 0.30 / (2.0×10⁵) = 1.5×10⁻⁶ s（1.5 µs）です。スポットは入射軸（y = 0）から +y 側に 0.20 m の位置です。全時間は t₁ + t₂ + t₃ = 2.0 + 1.57 + 1.5 ≈ 5.07 µs です。</p>
+<svg class="fig" data-scene="scene-chargeEfieldBfieldDriftMap-drift" data-show="velReturn" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="全体図。粒子は電場で加速され、磁場で半円を描き、場のない領域を等速で戻ってスクリーンの y=0.20 m の位置に当たる。スクリーンまでは 0.30 m。"></svg>
+<script type="application/json" id="scene-chargeEfieldBfieldDriftMap-drift">{"type":"chargeEfieldBfieldDriftMap","phase":"drift","qmCkG":10000000,"eVm":10000,"gapM":0.2,"bT":0.2,"driftM":0.3,"voltVaryV":4000,"bVaryT":0.4,"qmVaryCkG":5000000,"g":10}</script>
+<div class="bridge"><strong>答え：</strong>スポットは入射軸から +y 側に 0.20 m。全時間は約 5.07 µs（t₁ = 2.0 µs、t₂ = 1.57 µs、t₃ = 1.5 µs）。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 場のない領域では等速で y は変わらず、t₃ = 1.5 µs、スポットは +0.20 m、全時間 5.07 µs を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：フェーズ1の時間を d/v₁ = 0.20 / (2.0×10⁵) = 1.0 µs とする——まちがいです。速さは 0 から増えるので、平均の速さは v₁/2 = 1.0×10⁵ m/s です。正しくは 0.20 / 1.0×10⁵ = 2.0 µs で、罠の値はちょうど半分になります。v–t グラフでは、距離は三角形の面積（0.20 m）で、長方形の面積ではありません。</p>
+<p>罠2：磁場で速さが増えると思う——まちがいです。ローレンツ力は常に速度に垂直で仕事をしません。速さは 2.0×10⁵ m/s のままで、向きだけが回ります。速さが増えれば半径も増えて半円にならず、出口の位置も変わってしまいます。</p>
+<p>罠3：ローレンツ力の向きを逆にする——まちがいです。B は裏向き、粒子は正電荷、速度は +x 向きなので、力は +y 向きです。逆にすると半円は下側に描かれ、スポットは −0.20 m になります。向きはフレミングの左手の法則で確かめます。</p>
+<p>罠4：ずれを半径 r = 0.10 m とする、時間を周期まるごと 3.14 µs とする——どちらもまちがいです。半円のずれは入口から出口までの直径 2r = 0.20 m で、時間は周期の半分の 1.57 µs です。</p>
+<svg class="fig" data-scene="scene-chargeEfieldBfieldDriftMap-trap" data-show="velIn" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比較。正しい半円は上側でスポットは +0.20 m。力の向きを逆にすると半円は下側でスポットは −0.20 m。ずれは半径ではなく直径 2r。"></svg>
+<script type="application/json" id="scene-chargeEfieldBfieldDriftMap-trap">{"type":"chargeEfieldBfieldDriftMap","phase":"trap","qmCkG":10000000,"eVm":10000,"gapM":0.2,"bT":0.2,"driftM":0.3,"voltVaryV":4000,"bVaryT":0.4,"qmVaryCkG":5000000,"g":10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 平均の速さは v₁/2、磁場は仕事をしない、力の向きは +y、ずれは直径 2r で時間は周期の半分であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(a) 電位差を 2 倍にします（4000 V、E = 2.0×10⁴ V/m）。加速度は 2.0×10¹¹ m/s² になり、出口の速さは v = √(2(q/m)·4000) = 2√2×10⁵ ≈ 2.83×10⁵ m/s です。半径は r = v/ω = 0.10√2 ≈ 0.141 m で、スポットは 0.283 m です。時間は t₁ = √2 µs ≈ 1.41 µs、t₂ = 1.57 µs、t₃ = 1.5/√2 µs ≈ 1.06 µs で、全時間は約 4.05 µs です。速くなっても t₂ が変わらない点に注目してください。周期は速さによらないからです。</p>
+<p>(b) 磁場の向きを逆にします（表向き ⊙）。ローレンツ力は −y 向きになり、半円は下側に描かれます。スポットは −0.20 m で、時間はすべて同じ（全時間 5.07 µs）です。向きだけが鏡映しになります。</p>
+<p>(c) 磁場を 2 倍にします（0.40 T）。角振動数は ω = 4.0×10⁶ rad/s になり、半径は r = 0.050 m、スポットは 0.10 m です。半円の時間は t₂ = 0.79 µs で、全時間は約 4.29 µs です。磁場が強いほど円は小さく、回る時間も短くなります。</p>
+<p>(d) 比電荷を半分にします（q/m = 0.50×10⁷ C/kg）。加速度は 5.0×10¹⁰ m/s²、出口の速さは v = √2×10⁵ ≈ 1.41×10⁵ m/s です。角振動数は ω = 1.0×10⁶ rad/s で、半径は r = 0.141 m、スポットは 0.283 m です。(a) と同じ位置に当たります。ただし時間は t₁ = 2.83 µs、t₂ = 3.14 µs、t₃ = 2.12 µs で、全時間は約 8.09 µs です。スポットの位置だけでは (a) と区別できず、時間が効くことが分かります。</p>
+<svg class="fig" data-scene="scene-chargeEfieldBfieldDriftMap-vary" data-show="velIn" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの重ね描き。A（電位差2倍）のスポットは 0.283 m、もとは 0.20 m、C（磁場2倍）のスポットは 0.10 m。半径が大きいほどスポットは遠くなる。"></svg>
+<script type="application/json" id="scene-chargeEfieldBfieldDriftMap-vary">{"type":"chargeEfieldBfieldDriftMap","phase":"vary","qmCkG":10000000,"eVm":10000,"gapM":0.2,"bT":0.2,"driftM":0.3,"voltVaryV":4000,"bVaryT":0.4,"qmVaryCkG":5000000,"g":10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (a) スポット 0.283 m・t₂ 不変・全時間 4.05 µs、(b) スポット −0.20 m、(c) スポット 0.10 m・t₂ は半分、(d) スポットは (a) と同じで全時間 8.09 µs を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第2問です。フェーズ1（粒子＋電場）では a = 1.0×10¹¹ m/s² で加速し、v₁ = 2.0×10⁵ m/s、t₁ = 2.0 µs で磁場へ渡りました。フェーズ2（粒子＋磁場）では r = 0.10 m の半円を描き、速さは変わらないまま向きが逆転して Δy = 0.20 m ずれ、t₂ = 1.57 µs かかりました。フェーズ3（粒子のみ）では等速で戻り、スポットは入射軸から +0.20 m、全時間は約 5.07 µs でした。橋渡し量は速度ベクトルで、フェーズ2では大きさが保たれて向きだけが回ることが要点です。領域が変わる所で使える式が変わることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="cathode-ray.html">組み合わせ問題AN・陰極線管</a>、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>、<a href="mass-spec.html">組み合わせ問題T・速度選別＋質量分析計</a>、<a href="cyclotron.html">組み合わせ問題Z・サイクロトロン</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboChargeEfieldBfieldDriftMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
