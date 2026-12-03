@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GF：切り分けマップ第9問 弦の振動→空気中の音→うなり</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GF：切り分けマップ第9問 弦の振動→空気中の音→うなり</h1>
+<p>長さ L = 0.50 m の弦が、両端を固定されて張られています。弦の線密度（単位長さあたりの質量）は μ = 0.0040 kg/m、張力は T = 40 N です。弦の中央をはじくと、弦は基本振動（両端が節、中央が腹）で振動します。この弦の音が空気中を伝わります。空気中の音速は 340 m/s です。さらに、振動数 102 Hz の音叉を同時に鳴らします。求めるものは、弦を伝わる波の速さと波長と振動数、空気中での音の波長、そして弦の音と音叉の音を重ねたときのうなりの振動数とうなりの周期です。</p>
+<p>この問題も、3つの現象を一度に解く問題ではありません。弦の上では波の速さが張力と線密度で決まり、空気中では音速が決まっています。媒質が変わると波の速さも波長も変わりますが、振動数だけは変わりません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系</strong>（弦／空気／重ね合わせ）で切り分けます。橋渡し量は振動数 f です。弦が決めた f がそのまま空気へ渡り、最後に音叉の振動数との差としてうなりになります。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="standing-wave.html">第14問・定常波・共鳴</a>（両端固定の弦の基本振動と λ = 2L）、<a href="travelling-wave.html">第23問・進行波・位相</a>（v = fλ の使い方）、<a href="gas-sound-pipe.html">組み合わせ問題BI・気体＋音速＋開管の共鳴</a>（空気中の音波と波長）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は系の区切り（弦→空気→重ね合わせ）です。矢印に書いた量が橋渡し量です。系1では弦の定常波から振動数を求め、系2ではその振動数のまま空気中での波長を求め、系3では音叉の音と重ねてうなりを求めます。まず弦を伝わる波の速さは v = √(T/μ) = √(40/0.0040) = 100 m/s です。</p>
+<svg class="fig" data-scene="scene-stringSoundBeatMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。系1の弦では振動数 100 Hz が決まり、系2の空気では波長 3.4 m になり、系3の重ね合わせではうなり 2 Hz になる。橋渡し量は振動数 f。"></svg>
+<script type="application/json" id="scene-stringSoundBeatMap-map">{"type":"stringSoundBeatMap","phase":"map","lengthM":0.5,"muKgM":0.004,"tensionN":40,"vAirMS":340,"fForkHz":102,"muFactor":2,"tensionFactor":4,"lengthFactor":0.5,"fForkVaryHz":98}</script>
+<table>
+<tr><th>系</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>系1：弦</td><td>両端固定の弦の定常波</td><td>v・λ弦・f（基本振動）</td><td><strong>f = 100 Hz</strong></td></tr>
+<tr><td>系2：空気</td><td>空気中を進む音波</td><td>λ空気（V = 340 m/s）</td><td><strong>f = 100 Hz のまま、λ空気 = 3.4 m</strong></td></tr>
+<tr><td>系3：重ね合わせ</td><td>弦の音＋音叉の音</td><td>うなりの振動数と周期</td><td><strong>うなり 2 Hz、周期 0.50 s</strong></td></tr>
+</table>
+<ul>
+<li>① 系1・弦——v = 100 m/s、λ弦 = 1.0 m、f = 100 Hz</li>
+<li>② 系2・空気——f = 100 Hz のまま、λ空気 = 3.4 m</li>
+<li>③ 系3・重ね合わせ——うなり 2 Hz、うなりの周期 0.50 s</li>
+<li>④ 罠：λ弦を空気でも使う、340/1.0 = 340 Hz とする、和 202 Hz とする、基本振動で λ = L とする</li>
+<li>⑤ 変えたら：μ を 2 倍、張力を 4 倍、長さを半分、音叉を 98 Hz にする</li>
+</ul>
+<p>図の縮尺：設定図と弦の図の弦は 560 px/m（L = 0.50 m で 280 px）で、振幅は 55 px です。空気の図は 1 波長分を 320 px で描くので 94.1 px/m で、弦の波長の棒も同じ縮尺です。うなりの図は横軸が 320 px/s（0〜1.0 s）、振幅は 62 px です。比べる図の棒は、速さが 0.7 px/(m/s)、波長が 60 px/m、振動数が 1.6 px/Hz です。変えたらの図の棒は、振動数が 1.05 px/Hz、空気の波長が 44 px/m です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① 系1：弦</h2>
+<p>まず系を決めます。見るのは、両端を固定された弦です。弦の上を波が往復し、両端では動けないので節になり、中央が最も大きく動く腹になります。先に全体の配置を確かめます。左が弦、右が音叉です。</p>
+<svg class="fig" data-scene="scene-stringSoundBeatMap-setup" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="設定。長さ 0.50 m の弦が両端固定され、中央をはじく。線密度 0.0040 kg/m、張力 40 N。右に 102 Hz の音叉。"></svg>
+<script type="application/json" id="scene-stringSoundBeatMap-setup">{"type":"stringSoundBeatMap","phase":"setup","lengthM":0.5,"muKgM":0.004,"tensionN":40,"vAirMS":340,"fForkHz":102,"muFactor":2,"tensionFactor":4,"lengthFactor":0.5,"fForkVaryHz":98}</script>
+<p>弦を伝わる波の速さを求めます。弦の波の速さは、張力 T と線密度 μ で v = √(T/μ) と決まります。v = √(40/0.0040) = √10000 = 100 m/s です。次に波長を求めます。両端が節の基本振動では、弦の長さ L がちょうど波長の半分（節から節まで）になります。つまり L = λ/2 なので、λ弦 = 2L = 1.0 m です。振動数は f = v/λ = 100/1.0 = 100 Hz で、周期は 0.010 s です。弦は 1 秒間に 100 回振動します。</p>
+<svg class="fig" data-scene="scene-stringSoundBeatMap-string" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="弦の基本振動。両端が節、中央が腹。弦の長さ 0.50 m は波長の半分で、波長は 1.0 m。波の速さ 100 m/s、振動数 100 Hz。"></svg>
+<script type="application/json" id="scene-stringSoundBeatMap-string">{"type":"stringSoundBeatMap","phase":"string","lengthM":0.5,"muKgM":0.004,"tensionN":40,"vAirMS":340,"fForkHz":102,"muFactor":2,"tensionFactor":4,"lengthFactor":0.5,"fForkVaryHz":98}</script>
+<div class="bridge"><strong>橋渡し量（系1→2）：</strong>振動数 f = 100 Hz。次の区間では、この振動数の音が空気中を伝わります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① v = 100 m/s、λ弦 = 2L = 1.0 m、f = 100 Hz、周期 0.010 s を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 系2：空気</h2>
+<p>系が変わりました。見るのは、空気中を進む音波です。弦の振動が空気を 1 秒間に 100 回押し縮めるので、空気中の音の振動数も 100 Hz のままです。音源の振動数が、そのまま音の振動数になります。変わるのは波の速さと波長です。空気中の音速は V = 340 m/s なので、波長は λ空気 = V/f = 340/100 = 3.4 m です。弦の上の波長 1.0 m とは違います。速さが 3.4 倍になった分、波長も 3.4 倍に伸びています。</p>
+<svg class="fig" data-scene="scene-stringSoundBeatMap-air" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="空気中の音波の 1 波長。波長は 3.4 m。同じ縮尺で弦の波長 1.0 m の棒を比べると、空気の波長の方が 3.4 倍長い。振動数は 100 Hz のまま。"></svg>
+<script type="application/json" id="scene-stringSoundBeatMap-air">{"type":"stringSoundBeatMap","phase":"air","lengthM":0.5,"muKgM":0.004,"tensionN":40,"vAirMS":340,"fForkHz":102,"muFactor":2,"tensionFactor":4,"lengthFactor":0.5,"fForkVaryHz":98}</script>
+<div class="bridge"><strong>橋渡し量（系2→3）：</strong>振動数 f = 100 Hz（λ空気 = 3.4 m）。次の区間では、この音に音叉の音を重ねます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② f = 100 Hz のまま、λ空気 = 340/100 = 3.4 m を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 系3：重ね合わせ</h2>
+<p>系がまた変わりました。見るのは、弦の音（100 Hz）と音叉の音（102 Hz）を重ねた音です。振動数が少しだけ違う 2 つの音を重ねると、音の強さがゆっくり強くなったり弱くなったりします。これがうなりです。2 つの波が同じ位相で重なると強くなり、逆の位相で重なると弱くなります。うなりの振動数は、2 つの振動数の差の絶対値で、|100 − 102| = 2 Hz です。音は 1 秒間に 2 回強くなります。うなりの周期は 1/2 = 0.50 s です。</p>
+<svg class="fig" data-scene="scene-stringSoundBeatMap-beat" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="うなりの波形。100 Hz と 102 Hz の重ね合わせで、音の強さは 0.50 s ごとに最大になる。0.25 s と 0.75 s では弱くなる。"></svg>
+<script type="application/json" id="scene-stringSoundBeatMap-beat">{"type":"stringSoundBeatMap","phase":"beat","lengthM":0.5,"muKgM":0.004,"tensionN":40,"vAirMS":340,"fForkHz":102,"muFactor":2,"tensionFactor":4,"lengthFactor":0.5,"fForkVaryHz":98}</script>
+<p>包絡線で確かめます。重ねた波の振幅の包み（包絡線）は、振動数の差で決まるゆっくりした変化をします。包絡線が最大になるのは t = 0 s、0.50 s、1.0 s で、その間隔がうなりの周期 0.50 s です。包絡線が 0 になるのは t = 0.25 s と 0.75 s で、このとき音は最も弱くなります。細かい振動そのものは、平均の 101 Hz ほどで振動しています。</p>
+<svg class="fig" data-scene="scene-stringSoundBeatMap-envelope" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="うなりの包絡線。最大は t=0、0.50、1.0 s、0 になるのは 0.25 s と 0.75 s。山の間隔がうなりの周期 0.50 s で、うなりは 2 Hz。"></svg>
+<script type="application/json" id="scene-stringSoundBeatMap-envelope">{"type":"stringSoundBeatMap","phase":"envelope","lengthM":0.5,"muKgM":0.004,"tensionN":40,"vAirMS":340,"fForkHz":102,"muFactor":2,"tensionFactor":4,"lengthFactor":0.5,"fForkVaryHz":98}</script>
+<p>全体を比べます。弦から空気へ移ると、波の速さは 100 m/s から 340 m/s へ 3.4 倍になり、波長も 1.0 m から 3.4 m へ 3.4 倍になります。しかし振動数は 100 Hz のまま変わりません。v = fλ のうち、f が橋渡し量で、v と λ が系ごとに変わる量です。</p>
+<svg class="fig" data-scene="scene-stringSoundBeatMap-compare" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="比べる図。速さは弦 100 m/s、空気 340 m/s。波長は弦 1.0 m、空気 3.4 m。振動数はどちらも 100 Hz で等しい。"></svg>
+<script type="application/json" id="scene-stringSoundBeatMap-compare">{"type":"stringSoundBeatMap","phase":"compare","lengthM":0.5,"muKgM":0.004,"tensionN":40,"vAirMS":340,"fForkHz":102,"muFactor":2,"tensionFactor":4,"lengthFactor":0.5,"fForkVaryHz":98}</script>
+<div class="bridge"><strong>答え：</strong>弦では v = 100 m/s、λ弦 = 1.0 m、f = 100 Hz。空気では f = 100 Hz のまま λ空気 = 3.4 m。音叉と重ねるとうなりは 2 Hz で、うなりの周期は 0.50 s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ うなり = |100 − 102| = 2 Hz、うなりの周期 0.50 s、f は不変を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 罠</h2>
+<p>罠1：空気中でも波長は弦の波長 1.0 m のままだとする——まちがいです。波長は媒質ごとに変わります。弦の上の波長は弦の長さで決まりますが、空気中の波長は音速と振動数で決まります。正しくは λ空気 = 340/100 = 3.4 m です。変わらないのは波長ではなく振動数です。</p>
+<p>罠2：空気中の振動数を f = 340/1.0 = 340 Hz とする——まちがいです。空気の速さ 340 m/s を弦の波長 1.0 m で割っています。速さと波長は、同じ系のものを組にしなければいけません。弦では 100/1.0 = 100 Hz、空気では 340/3.4 = 100 Hz で、どちらも 100 Hz です。</p>
+<p>罠3：うなりの振動数を和 100 + 102 = 202 Hz とする——まちがいです。うなりは強弱の繰り返しで、その速さは振動数の差で決まります。正しくは |100 − 102| = 2 Hz です。202 Hz の周期は約 0.00495 s で、これは音そのものの振動の速さの桁であり、強弱の繰り返しではありません。</p>
+<p>罠4：基本振動で λ = L = 0.50 m とする——まちがいです。両端が節の基本振動では、節から節までの距離が波長の半分です。弦の長さ L = 0.50 m は λ/2 なので、λ弦 = 2L = 1.0 m です。λ = L とすると f = 100/0.50 = 200 Hz になってしまいますが、これは変えたら (c)（長さを半分）の答えです。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 波長は変わり振動数は不変、速さと波長は同じ系で組にする、うなりは差、基本振動は λ=2L を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 変えたら</h2>
+<p>(a) 線密度を 2 倍（μ = 0.0080 kg/m）にします。波の速さは v = √(40/0.0080) ≈ 70.7 m/s になり、振動数は f ≈ 70.7 Hz です。空気中での波長は λ空気 = 340/70.7 ≈ 4.81 m です。102 Hz の音叉とのうなりは約 31.3 Hz で、もとのゆっくりしたうなりにはなりません。重い弦ほど音は低くなります。</p>
+<p>(b) 張力を 4 倍（T = 160 N）にします。波の速さは v = √(160/0.0040) = 200 m/s で 2 倍になり、振動数は f = 200 Hz です。空気中での波長は λ空気 = 340/200 = 1.7 m です。102 Hz の音叉とのうなりは 98 Hz で、強弱の繰り返しとしては速すぎて、ゆっくりしたうなりには聞こえません。</p>
+<p>(c) 弦の長さを半分（L = 0.25 m）にします。波の速さは 100 m/s のままですが、波長が λ弦 = 2L = 0.50 m になるので、振動数は f = 200 Hz です。空気中での波長は 1.7 m、音叉とのうなりは 98 Hz です。(b) と同じ振動数ですが、(b) は速さが変わり、(c) は波長が変わっています。罠4の答えは、この設定の答えでした。</p>
+<p>(d) 音叉を 98 Hz に変えます。うなりは |100 − 98| = 2 Hz で、うなりの周期は 0.50 s のままです。うなりは差の絶対値で決まるので、音叉が弦の音より高くても低くても、差が同じならうなりは同じです。うなりだけでは、どちらが高いかは分かりません。</p>
+<svg class="fig" data-scene="scene-stringSoundBeatMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比較。振動数はもと 100 Hz、μ 2 倍で 70.7 Hz、張力 4 倍と長さ半分で 200 Hz、音叉 98 Hz では 100 Hz のまま。空気の波長はもと 3.4 m、μ 2 倍で 4.81 m、張力 4 倍と長さ半分で 1.70 m。"></svg>
+<script type="application/json" id="scene-stringSoundBeatMap-vary">{"type":"stringSoundBeatMap","phase":"vary","lengthM":0.5,"muKgM":0.004,"tensionN":40,"vAirMS":340,"fForkHz":102,"muFactor":2,"tensionFactor":4,"lengthFactor":0.5,"fForkVaryHz":98}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ (a) f ≈ 70.7 Hz・λ空気 ≈ 4.81 m、(b) f = 200 Hz、(c) 波長で f = 200 Hz、(d) うなり 2 Hz のままを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第9問です。系1（弦）では、v = √(T/μ) = 100 m/s、基本振動の λ弦 = 2L = 1.0 m から f = 100 Hz を求めました。系2（空気）では、振動数が 100 Hz のまま、λ空気 = 340/100 = 3.4 m になることを求めました。系3（重ね合わせ）では、102 Hz の音叉とのうなりが |100 − 102| = 2 Hz で、うなりの周期が 0.50 s であることを求めました。系で切り分け、振動数を橋渡し量として渡すこと、そして速さと波長は系ごとに変わることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="standing-wave.html">第14問・定常波・共鳴</a>、<a href="travelling-wave.html">第23問・進行波・位相</a>、<a href="gas-sound-pipe.html">組み合わせ問題BI・気体＋音速＋開管の共鳴</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboStringSoundBeatMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
