@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出</h1>
+<p>質量 m = 100 kg の人工衛星が、地球のまわりを円軌道で回っています。地球の半径は R = 6.4×10⁶ m、地表の重力加速度は g<sub>0</sub> = 10 m/s² です。地表すれすれの軌道（r = R）と、高度が地球半径に等しい軌道（r = 2R）を比べます。どちらの衛星が速いでしょうか。軌道を上げると、エネルギーはどう変わるでしょうか。周期と、地球から逃げるための速さはどうなるでしょうか。</p>
+<p>問題文で与えます：万有引力は GMm/r²、位置エネルギーは無限遠を基準に U = −GMm/r とします。GM は地表の条件から GM = g<sub>0</sub>R² で求めます。本問の数値はすべてこれで計算します。</p>
+<p>この問題は、重力と円運動とエネルギーと周期を一度に解く問題ではありません。まず場所ごとの重力を決め、つぎに円軌道の速さ、エネルギーの収支、周期と脱出と、系の順に切り分けます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。橋渡し量は<strong>速さ v</strong>（と GM = g<sub>0</sub>R²）です。v は②の円運動で決まり、③の運動エネルギー KE = ½mv² と④の周期 T = 2πr/v の両方に入ります。②で v をまちがえると、③と④の両方がずれます。</p>
+<p><strong>モデルの明記：</strong>地球の自転と空気抵抗は無視します。軌道はすべて円軌道です。軌道半径は地球の中心からの距離 r で、高度 h とは r = R + h の関係にあります。この区別が罠の一つになります（⑤の罠4）。地表すれすれの r = R の軌道は、実際には空気抵抗で保てない仮想の軌道ですが、比べる基準として使います。</p>
+<p>既存の問題との違いも明記しておきます。<a href="orbit-transfer.html">組み合わせ問題Y・人工衛星の軌道遷移</a>は、低軌道から遷移楕円に乗り、近地点と遠地点の2回の加速で静止軌道へ移る問題でした。Y の中心は楕円軌道の加速量 Δv と遷移時間です。GQ は<strong>楕円軌道を扱わず、円軌道そのものを系で切り、橋渡し量 v でエネルギー監査と周期までつなぐ</strong>問題です。静止軌道の量は⑥で計算しますが、そこへの移り方は Y の側で扱います。</p>
+<p>土台になっている問題：<a href="gravitation.html">第13問・万有引力・人工衛星</a>（円軌道の条件「重力＝向心力」と、g = g<sub>0</sub>(R/r)² で重力が変わることの土台。低軌道 8000 m/s、2R で 5657 m/s、静止軌道 約6.66R を求めた問題）、<a href="orbit-transfer.html">組み合わせ問題Y・人工衛星の軌道遷移</a>（遷移楕円の加速量と遷移時間。GQ は楕円を使わず、円軌道の量と監査に集中するところが違う）。GQ では、系で切って v を橋にし、エネルギーの出入りを監査するところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横はスライスの区切り（地球と距離→衛星の運動→エネルギーの収支→時間と無限遠）です。矢印に書いた量が橋渡し量です。①では場所ごとの重力 g(r) を求め、②では円軌道の条件から速さ v を求め、③では KE・U・E を求め、④では周期 T と脱出速度を求めて、最後にエネルギーの出入りを監査します。</p>
+<svg class="fig" data-scene="scene-orbitEnergyMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①重力では 2R で g=2.50。②円運動では v=5657 m/s。③エネルギーでは KE=-E、U=2E。④周期では T=14217 s と脱出。橋渡し量は速さ v。"></svg>
+<script type="application/json" id="scene-orbitEnergyMap-map">{"type":"orbitEnergyMap","phase":"map","radiusM":6400000,"g0":10,"massKg":100,"factors":[1,2,4],"massVaryKg":200,"periodGeoS":86400}</script>
+<table>
+<tr><th>スライス</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①重力</td><td>地球＋距離・g = GM/r²</td><td>場所ごとの重力 g(r)</td><td><strong>g(2R) = 2.5000 m/s²</strong></td></tr>
+<tr><td>②円運動</td><td>衛星の運動・mv²/r = GMm/r²</td><td>円軌道の速さ v = √(GM/r)</td><td><strong>v(2R) = 5656.8542 m/s</strong></td></tr>
+<tr><td>③エネルギー</td><td>KE・U・E</td><td>KE = GMm/(2r)、U = −GMm/r、E = −GMm/(2r)</td><td><strong>E(2R) = −1.6000×10⁹ J</strong></td></tr>
+<tr><td>④周期・脱出と監査</td><td>時間と無限遠・T = 2πr/v</td><td>周期、脱出速度、エネルギーの出入り</td><td><strong>T(2R) = 14217.2254 s</strong></td></tr>
+</table>
+<ul>
+<li>① 重力——GM = 4.096×10¹⁴ m³/s²。g は R で 10.0000、2R で 2.5000、4R で 0.6250 m/s²</li>
+<li>② 円運動——v は R で 8000.0000、2R で 5656.8542、4R で 4000.0000 m/s。高い軌道ほど遅い</li>
+<li>③ エネルギー——E は R で −3.2000、2R で −1.6000、4R で −0.8000（×10⁹ J）。KE = −E、U = 2E</li>
+<li>④ 周期・脱出・監査——T は 5026.5482/14217.2254/40212.3860 s。地表の脱出速度は 11313.7085 m/s。低軌道→2R で ΔE = +1.6000×10⁹ J（ΔKE は負）</li>
+<li>⑤ 罠：g = 10 のまま計算する、高い軌道ほど速いと思う、軌道を上げると KE も増えると思う、r に高度 h を使う、T ∝ r とする、脱出速度を 2v とする</li>
+<li>⑥ 変えたら：r = 4R、m = 200 kg、静止軌道（T = 86400 s）、2R 軌道からの脱出</li>
+</ul>
+<p>図の縮尺：①の軌道は 18 px/R、②の速度の矢印は 0.009 px/(m/s)、重力の矢印は 8 px/(m/s²)、③の棒は 14 px/(10⁹ J)、④の周期の棒は 0.006 px/s、脱出の棒は 0.016 px/(m/s)、監査の棒は 22 px/(10⁹ J)、⑤の矢印は 0.009 px/(m/s)、⑥の軌道は 15 px/R です。</p>
+
+<div class="step" id="step1">
+<h2>① 重力：場所ごとの重力を決める</h2>
+<p>まずスライスを決めます。見るのは地球と距離だけです。衛星の運動は、ここではまだ登場しません。GM は地表の条件から GM = g<sub>0</sub>R² = 10 × (6.4×10⁶)² = 4.096×10¹⁴ m³/s² です。距離 r での重力加速度は g(r) = GM/r² です。r = R では 10.0000 m/s²、r = 2R では 2.5000 m/s²（地表の 1/4）、r = 4R では 0.6250 m/s²（地表の 1/16）です。重力は距離の2乗で減ります。</p>
+<p>ここで高度と軌道半径を区別します。軌道半径は中心からの距離で、r = R + h です。高度 h = R の軌道は r = 2R であって、r = R ではありません。地表の g<sub>0</sub> = 10 m/s² を軌道上の重力としてそのまま使ってはいけません（⑤の罠1）。</p>
+<svg class="fig" data-scene="scene-orbitEnergyMap-gravity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="地球と同心の軌道。r=R で g=10.00、r=2R で g=2.50、r=4R で g=0.625 m/s²。r=R+h で、h=R なら r=2R。"></svg>
+<script type="application/json" id="scene-orbitEnergyMap-gravity">{"type":"orbitEnergyMap","phase":"gravity","radiusM":6400000,"g0":10,"massKg":100,"factors":[1,2,4],"massVaryKg":200,"periodGeoS":86400}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>GM = 4.096×10¹⁴ m³/s² と、場所ごとの g(r)。次の円運動では、重力が向心力になる条件を立てます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① GM = 4.096×10¹⁴ m³/s²、g は 10.0000/2.5000/0.6250 m/s² で、r = R + h（h = R なら r = 2R）になることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 円運動：円軌道の速さを決める</h2>
+<p>スライスが変わりました。見るのは衛星の運動です。円軌道の条件は、重力が向心力になることです：mv²/r = GMm/r²。m が消えて、v = √(GM/r) になります。r = R では v = 8000.0000 m/s、r = 2R では v = 5656.8542 m/s、r = 4R では v = 4000.0000 m/s です。速さは v ∝ 1/√r で、2R では 1/√2 倍（比 0.707107）、4R では 1/2 倍です。高い軌道ほど遅くなります（⑤の罠2）。</p>
+<p>向心加速度 v²/r が、その場所の重力 g(r) と一致することも確かめます。2R では v²/r = 2.5000 m/s² で、①の g(2R) と同じです。重力の矢印は中心向き、速度の矢印は接線向きで、互いに直交しています。重力は速さの大きさを変えず、向きだけを曲げ続けます。</p>
+<svg class="fig" data-scene="scene-orbitEnergyMap-orbit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="2R 軌道上の衛星。速度は接線向きで 5657 m/s、重力は中心向きで g=2.50 m/s²。v²/r が g と一致する。"></svg>
+<script type="application/json" id="scene-orbitEnergyMap-orbit">{"type":"orbitEnergyMap","phase":"orbit","radiusM":6400000,"g0":10,"massKg":100,"factors":[1,2,4],"massVaryKg":200,"periodGeoS":86400}</script>
+<div class="bridge"><strong>橋渡し量（②→③④）：</strong>v(2R) = 5656.8542 m/s。この v が③の KE = ½mv² と④の T = 2πr/v の両方に入ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② v = √(GM/r) で 8000.0000/5656.8542/4000.0000 m/s になり、2R で v²/r = 2.5000 m/s² が g と一致することを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ エネルギー：KE・U・E を決める</h2>
+<p>スライスがまた変わりました。見るのはエネルギーの収支です。②の v を使うと、運動エネルギーは KE = ½mv² = GMm/(2r) です。位置エネルギーは U = −GMm/r、全エネルギーは E = KE + U = −GMm/(2r) です（単位は 10⁹ J）。r = R では KE 3.2000、U −6.4000、E −3.2000。r = 2R では KE 1.6000、U −3.2000、E −1.6000。r = 4R では KE 0.8000、U −1.6000、E −0.8000 です。</p>
+<p>円軌道では KE = −E、U = 2E という関係が成り立ちます。運動エネルギーは全エネルギーの符号を反転したもので、位置エネルギーはその2倍です。E が負なのは、衛星が地球に束縛されていることを表します。軌道を上げると E は 0 に近づきますが、KE は減ります。この点が監査の要点です。</p>
+<svg class="fig" data-scene="scene-orbitEnergyMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="KE・U・E の棒グラフ。r=R では 3.20、-6.40、-3.20。r=2R では 1.60、-3.20、-1.60。r=4R では 0.80、-1.60、-0.80（×10⁹ J）。KE=-E、U=2E。"></svg>
+<script type="application/json" id="scene-orbitEnergyMap-energy">{"type":"orbitEnergyMap","phase":"energy","radiusM":6400000,"g0":10,"massKg":100,"factors":[1,2,4],"massVaryKg":200,"periodGeoS":86400}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>E(2R) = −1.6000×10⁹ J。次の④では、周期と脱出を求め、この E の出入りを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ KE/U/E が R で 3.2000/−6.4000/−3.2000、2R で 1.6000/−3.2000/−1.6000、4R で 0.8000/−1.6000/−0.8000（×10⁹ J）で、KE = −E、U = 2E になることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 周期・脱出とエネルギー監査</h2>
+<p>最後のスライスです。見るのは時間と無限遠です。周期は T = 2πr/v です。r = R では T = 5026.5482 s（83.7758 min）、r = 2R では T = 14217.2254 s（236.9538 min = 3.9492 h）、r = 4R では T = 40212.3860 s（670.2064 min = 11.1701 h）です。比は T(2R)/T(R) = 2.828427（= 2√2）、T(4R)/T(R) = 8.000000 で、T² ∝ r³（ケプラーの第三法則）が成り立ちます。T ∝ r ではありません（⑤の罠5）。</p>
+<p>脱出速度は、同じ r の円軌道の速さの √2 倍です：v<sub>esc</sub> = √2·v。地表では 11313.7085 m/s、2R 軌道では 8000.0000 m/s で、これは地表すれすれの軌道の速さ v(R) と一致します。脱出に必要な追加エネルギーは、低軌道から 3.2000×10⁹ J、2R 軌道から 1.6000×10⁹ J で、ちょうど |E| の分です。脱出とは KE を2倍にすることであり、速さを2倍にすることではありません（⑤の罠6）。</p>
+<svg class="fig" data-scene="scene-orbitEnergyMap-period" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="周期の比べ図。5027 s、14217 s、40212 s で比は 1 対 2√2 対 8。破線は罠の2倍 10053 s。脱出速度 11314 m/s は円軌道 8000 m/s の √2 倍。"></svg>
+<script type="application/json" id="scene-orbitEnergyMap-period">{"type":"orbitEnergyMap","phase":"period","radiusM":6400000,"g0":10,"massKg":100,"factors":[1,2,4],"massVaryKg":200,"periodGeoS":86400}</script>
+<p>エネルギーの監査をします。地表で静止している衛星は KE = 0、U = −6.4000×10⁹ J で、E = −6.4000×10⁹ J です。低軌道（E = −3.2000×10⁹ J）へ上げるには ΔE = +3.2000×10⁹ J が要ります。低軌道から 2R 軌道へは ΔE = +1.6000×10⁹ J ですが、内訳は ΔKE = −1.6000×10⁹ J、ΔU = +3.2000×10⁹ J です。軌道を上げると KE は半分に減り、U がその2倍増えるので、合計は増えます（⑤の罠3）。地表静止から 2R 軌道までは ΔE = +4.8000×10⁹ J です。</p>
+<svg class="fig" data-scene="scene-orbitEnergyMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギー監査。地表静止 E=-6.40、低軌道 E=-3.20、2R 軌道 E=-1.60（×10⁹ J）。低軌道から 2R では KE が減り、U がその2倍増える。"></svg>
+<script type="application/json" id="scene-orbitEnergyMap-audit">{"type":"orbitEnergyMap","phase":"audit","radiusM":6400000,"g0":10,"massKg":100,"factors":[1,2,4],"massVaryKg":200,"periodGeoS":86400}</script>
+<div class="bridge"><strong>答え：</strong>2R 軌道では g = 2.5000 m/s²、v = 5656.8542 m/s、KE/U/E = 1.6000/−3.2000/−1.6000×10⁹ J、T = 14217.2254 s です。地表の脱出速度は 11313.7085 m/s。低軌道→2R では ΔE = +1.6000×10⁹ J で、KE は減り U が2倍増えます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ T が 5026.5482/14217.2254/40212.3860 s で比が 2√2 倍と8倍、脱出速度が √2 倍で地表 11313.7085 m/s、監査で ΔKE = −1.6000・ΔU = +3.2000・ΔE = +1.6000（×10⁹ J）になることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：g = 10 のまま v = √(g·2R) = 11313.7085 m/s とする——まちがいです。2R では g = 2.5000 m/s² を使います。11313.7085 m/s は地表の脱出速度であり、2R でこの速さを与えると円軌道にならず脱出してしまいます（2R の脱出速度 8000.0000 m/s を超えています）。</p>
+<p>罠2：「高い軌道ほど速い」とする——まちがいです。v ∝ 1/√r で、2R では 5656.8542 m/s と 1/√2 倍に遅くなります。遠い軌道ほど、重力が弱く、ゆっくり回ります。</p>
+<p>罠3：「軌道を上げると運動エネルギーも増える」とする——まちがいです。KE は 3.2000 から 1.6000×10⁹ J へ半分になります。全エネルギーが増えるのは、U の増加（+3.2000×10⁹ J）が KE の減少を上回るためです。</p>
+<p>罠4：r に高度 h を使い、h = R を r = R とする——まちがいです。v = 8000.0000 m/s、T = 5026.5482 s という地表軌道の値になってしまいます。正しくは r = R + h = 2R です。</p>
+<p>罠5：T ∝ r として、T(2R) を2倍の 10053.0965 s とする——まちがいです。正しくは T ∝ r<sup>3/2</sup> で、2√2 倍の 14217.2254 s です。</p>
+<p>罠6：脱出速度を v<sub>esc</sub> = 2v として 16000 m/s とする——まちがいです。正しくは √2 倍の 11313.7085 m/s です。脱出は KE を2倍にすることであり、速さを2倍にすることではありません。</p>
+<svg class="fig" data-scene="scene-orbitEnergyMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠1の対比。g=10 のままの速さ 11314 m/s では脱出してしまい、正しい 5657 m/s で 2R の円軌道になる。"></svg>
+<script type="application/json" id="scene-orbitEnergyMap-trap">{"type":"orbitEnergyMap","phase":"trap","radiusM":6400000,"g0":10,"massKg":100,"factors":[1,2,4],"massVaryKg":200,"periodGeoS":86400}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ g は場所で変わり 11313.7085 m/s は脱出速度、高い軌道ほど遅く KE は減る、r = R + h、T ∝ r<sup>3/2</sup>、脱出速度は √2 倍であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) r = 4R（高度 3R）にします。v = 4000.0000 m/s、g = 0.6250 m/s²、E = −0.8000×10⁹ J、T = 40212.3860 s（低軌道の8倍）です。半径が4倍で、速さは半分、周期は8倍になります。</p>
+<p>(B) m = 200 kg にします。2R では KE/U/E がすべて2倍の 3.2000/−6.4000/−3.2000×10⁹ J になります。v・T・g は質量によらず不変です。円軌道の条件で m が消えるためです。</p>
+<p>(C) 周期 T = 86400 s の静止軌道を求めます。T² = 4π²r³/GM から r = 4.2626×10⁷ m（6.6603 R）、高度は 3.6226×10⁷ m、v = 3099.8596 m/s、g = 0.2254 m/s² です。ここでは円軌道の量を求めただけです。この軌道へどう移るか（加速量と遷移時間）は、組み合わせ問題Y の側で扱います。</p>
+<p>(D) 2R 軌道から脱出します。速さを 5656.8542 から 8000.0000 m/s まで上げる必要があり、Δv = 2343.1458 m/s です。追加エネルギーは 1.6000×10⁹ J で、|E| と同じです。脱出速度 8000.0000 m/s が地表軌道の速さと一致する点にも注目します。</p>
+<svg class="fig" data-scene="scene-orbitEnergyMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。4R では v=4000 m/s、T=40212 s。静止軌道は r=6.66R で v=3100 m/s。m=200 kg では E が2倍で v は不変。2R からの脱出は Δv=2343 m/s。"></svg>
+<script type="application/json" id="scene-orbitEnergyMap-vary">{"type":"orbitEnergyMap","phase":"vary","radiusM":6400000,"g0":10,"massKg":100,"factors":[1,2,4],"massVaryKg":200,"periodGeoS":86400}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) 4R で v = 4000.0000 m/s・T = 40212.3860 s、(B) m = 200 kg でエネルギーは2倍・v は不変、(C) 静止軌道 r = 4.2626×10⁷ m・v = 3099.8596 m/s、(D) 2R からの脱出 Δv = 2343.1458 m/s になることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第20問です。①重力では、GM = 4.096×10¹⁴ m³/s² と g(2R) = 2.5000 m/s² を求めました。②円運動では、v(2R) = 5656.8542 m/s を求めました。③エネルギーでは、KE = −E、U = 2E を確かめました。④周期・脱出・監査では、T(2R) = 14217.2254 s、脱出速度 11313.7085 m/s、ΔKE が負であることを確かめました。系で切り、橋渡し量 v でつなぐことが、この問題の要点です。Y では遷移楕円の加速量を扱いましたが、GQ では円軌道の量と監査に集中するところが新しいところです。</p>
+<p>土台で確かめる：<a href="gravitation.html">第13問・万有引力・人工衛星</a>（円軌道の条件と g の変化の土台）、<a href="orbit-transfer.html">組み合わせ問題Y・人工衛星の軌道遷移</a>（遷移楕円の加速量と遷移時間。GQ は楕円を使わない）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboOrbitEnergyMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
