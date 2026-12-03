@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなり</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなり</h1>
+<p>長さ L = 0.85 m の開管（両端が開いている管）があります。空気中の音速は、温度 t [°C] に対して v = 331 + 0.6t [m/s] で与えられます。音叉は 200 Hz で、温度が変わっても振動数は変わらないものとします。15°C で開管の基本振動数は音叉とちょうど合います。温度が 40°C や −10°C になったら、共鳴はどうずれ、うなりはどう聞こえ、管の長さをどう調整すれば共鳴に戻るでしょうか。同じ長さの閉管（片端が閉じた管）と比べると、何が違うでしょうか。</p>
+<p>この問題は、温度と管と音叉を一度に解く問題ではありません。まず温度から音速だけを決め、つぎに管の中の定常波、温度変化によるずれ、閉管との対比と、系の順に切り分けます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。橋渡し量は<strong>音速 v</strong> です。v は①で決まり、②の基本振動数 v/(2L) にも、③のずれ・うなり・長さ調整にも、④の閉管の基本振動数 v/(4L) にも入ります。①で v をまちがえると、その後の全部がずれます。</p>
+<p><strong>モデルの明記：</strong>開口端補正は考えません。管の両端ちょうどで変位が最大（腹）になるものとします。音速の式 v = 331 + 0.6t は、音速が絶対温度の平方根に比例することの近似ですが、本問の数値はすべてこの式で計算します。音叉の振動数は温度で変わらないものとします。</p>
+<p>既存の問題との違いも明記しておきます。<a href="string-sound-beat-map.html">組み合わせ問題GF・切り分けマップ第9問</a>は、弦の振動→空気中の音→うなりと進む問題で、橋渡し量は振動数 f でした。GM は逆に、温度から音速 v を決めて管の共鳴に入る問題で、橋渡し量は v です。GF では音速は与えられた定数でしたが、GM では音速そのものが温度で変わり、その変化が共鳴のずれとうなりと長さ調整を生みます。</p>
+<p>土台になっている問題：<a href="standing-wave.html">第14問・定常波・共鳴</a>（気柱の共鳴の単一モデル。開管・閉管の境界条件）、<a href="kinetic-theory.html">第22問・分子運動論</a>（温度と分子の速さ。音速が温度で変わる理由の土台）、<a href="string-sound-beat-map.html">組み合わせ問題GF・切り分けマップ第9問</a>（弦→音→うなり。橋渡し量は f だった。GM は橋渡し量が v で、温度から入る）、<a href="travelling-wave.html">第23問・進行波・位相</a>（波の基本 v = fλ）。GM では、温度を切り分けの入口に置き、開管と閉管の境界条件の違いまで進むところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横はスライスの区切り（空気→管の中の定常波→管＋音叉→境界条件）です。矢印に書いた量が橋渡し量です。①では温度から音速を求め、②では開管の定常波から基本振動数を求め、③では温度変化で生じるずれ・うなり・長さ調整を求め、④では閉管の境界条件と比べます。</p>
+<svg class="fig" data-scene="scene-tempSoundPipeMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①温度では音速 340 m/s が決まる。②開管では基本振動数 200 Hz で音叉と共鳴する。③ずれでは 40 度で 208.8 Hz になりうなりが出る。④閉管では基本振動数 100 Hz で 200 Hz が欠ける。橋渡し量は音速。"></svg>
+<script type="application/json" id="scene-tempSoundPipeMap-map">{"type":"tempSoundPipeMap","phase":"map","lM":0.85,"tBaseC":15,"tWarmC":40,"tColdC":-10,"tVaryC":30,"forkHz":200,"lShortM":0.68,"lClosedHalfM":0.425,"forkVaryHz":300}</script>
+<table>
+<tr><th>スライス</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①温度→音速</td><td>空気</td><td>v = 331 + 0.6t</td><td><strong>v = 340 m/s</strong></td></tr>
+<tr><td>②開管の共鳴</td><td>管の中の定常波</td><td>f<sub>1</sub> = v/(2L)</td><td><strong>f<sub>1</sub> = 200 Hz</strong></td></tr>
+<tr><td>③ずれ・うなり・調整</td><td>管＋音叉</td><td>うなり・L′</td><td><strong>v = 355 m/s</strong></td></tr>
+<tr><td>④閉管との対比</td><td>境界条件</td><td>f<sub>1</sub> = v/(4L)</td><td><strong>200 Hz の欠け</strong></td></tr>
+</table>
+<ul>
+<li>① 温度——15°C で v = 340 m/s、40°C で 355 m/s、−10°C で 325 m/s</li>
+<li>② 開管——λ<sub>1</sub> = 1.7 m、f<sub>1</sub> = 200 Hz。倍音は 200, 400, 600 Hz で、音叉とちょうど共鳴</li>
+<li>③ ずれ——40°C で f<sub>1</sub> = 208.8 Hz、うなり 8.8 Hz（周期 0.11 s）、共鳴に戻すには 3.75 cm 伸ばす</li>
+<li>④ 閉管——f<sub>1</sub> = 100 Hz、奇数倍のみ 100, 300, 500 Hz。200 Hz は欠けて共鳴しない</li>
+<li>⑤ 罠：摂氏比の比例、開管に λ = 4L、うなりを和、長さの比を逆</li>
+<li>⑥ 変えたら：30°C、管を短く、閉管で半分の長さ、音叉 300 Hz</li>
+</ul>
+<p>図の縮尺：音速の図は温度が 4 px/°C、音速が 4 px/(m/s) です。開管の図は管が 260 px（約306 px/m）で、定常波の腹・節の位置は cos の式から計算しています。倍音の図は 0.45 px/Hz です。うなりの図は時間が 1150 px/s、包絡の振幅が 50 px です。長さ調整の図は管が約306 px/m で、伸ばす 3.75 cm は約11 px です。罠の棒は音速が 0.20 px/(m/s)、振動数が 0.7 px/Hz、うなりが 0.42 px/Hz、長さが 200 px/m、変えたらの棒は長さが 240 px/m です。</p>
+
+<div class="step" id="step1">
+<h2>① 温度→音速：v = 331 + 0.6t</h2>
+<p>まずスライスを決めます。見るのは空気だけです。管も音叉も、ここではまだ登場しません。音速は v = 331 + 0.6t で決まります。t = 15°C では v = 331 + 9 = 340 m/s です。t = 40°C では v = 331 + 24 = 355 m/s、t = −10°C では v = 331 − 6 = 325 m/s、t = 30°C では 349 m/s、t = 0°C では 331 m/s です。15°C を中心に、40°C は +25°C で +15 m/s、−10°C は −25°C で −15 m/s と、対称にずれます。この対称性が、③でうなりが同じになる理由です。</p>
+<p>音速が温度で変わるのは、温度が高いほど空気の分子が速く運動し、音の伝わりが速くなるためです（<a href="kinetic-theory.html">第22問・分子運動論</a>）。式 v = 331 + 0.6t は、絶対温度の平方根比例の近似です。摂氏温度の比で比例させるのはまちがいです（⑤の罠1）。図で、直線の傾きが 0.6 m/s 毎 °C であることと、点 (−10, 325)、(15, 340)、(40, 355) が直線上にあることを確かめてください。</p>
+<svg class="fig" data-scene="scene-tempSoundPipeMap-vspeed" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音速と温度の直線。マイナス10度で 325、15度で 340、40度で 355 m/s。傾きは毎度 0.6 m/s。摂氏に比例するのではなく、331 に 0.6t を足す。"></svg>
+<script type="application/json" id="scene-tempSoundPipeMap-vspeed">{"type":"tempSoundPipeMap","phase":"vspeed","lM":0.85,"tBaseC":15,"tWarmC":40,"tColdC":-10,"tVaryC":30,"forkHz":200,"lShortM":0.68,"lClosedHalfM":0.425,"forkVaryHz":300}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v = 340 m/s（15°C）。次の開管の共鳴では、この v が f<sub>1</sub> = v/(2L) に入ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① v = 331 + 0.6t から、15°C で 340 m/s、40°C で 355 m/s、−10°C で 325 m/s になることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 開管の共鳴：両端が腹で λ<sub>1</sub> = 2L</h2>
+<p>スライスが変わりました。見るのは管の中の定常波です。開管は両端が開いているので、両端で空気の変位が最大（腹）になります。基本振動では、管の長さ L の中に半波長がちょうど入ります。つまり λ<sub>1</sub> = 2L = 1.7 m です。基本振動数は f<sub>1</sub> = v/λ<sub>1</sub> = v/(2L) = 340/1.7 = 200 Hz で、音叉の 200 Hz とちょうど一致します。200 Hz の音の波長は 340/200 = 1.7 m で、λ<sub>1</sub> と同じです。</p>
+<p>開管の倍音は基本振動数の整数倍で、200, 400, 600 Hz です。第2倍音では管の中に1波長、第3倍音では1.5波長が入ります。いずれも両端が腹です。図で、両端が腹、中央が節であることと、波長の半分が管の長さに等しいことを確かめてください。開管に閉管の式 λ = 4L を使うのはまちがいです（⑤の罠2）。</p>
+<svg class="fig" data-scene="scene-tempSoundPipeMap-openpipe" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管の定常波。両端が腹、中央が節。管の長さ 0.85 m に半波長が入り、波長は 1.7 m、基本振動数は 200 Hz で音叉と共鳴する。"></svg>
+<script type="application/json" id="scene-tempSoundPipeMap-openpipe">{"type":"tempSoundPipeMap","phase":"openpipe","lM":0.85,"tBaseC":15,"tWarmC":40,"tColdC":-10,"tVaryC":30,"forkHz":200,"lShortM":0.68,"lClosedHalfM":0.425,"forkVaryHz":300}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>f<sub>1</sub> = 200 Hz は v = 340 m/s のときの値です。温度が変わって v が変わると、f<sub>1</sub> も同じ割合でずれます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② λ<sub>1</sub> = 2L = 1.7 m、f<sub>1</sub> = 200 Hz、倍音は 200, 400, 600 Hz で音叉と共鳴することを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 温度変化：ずれ・うなり・長さ調整</h2>
+<p>スライスがまた変わりました。見るのは管と音叉の組み合わせです。管の長さ L は変わりませんが、音速 v が変わるので、管の基本振動数 f<sub>1</sub> = v/(2L) がずれます。40°C では v = 355 m/s なので、f<sub>1</sub> = 355/1.7 ≈ 208.8 Hz（正確には 208.8235 Hz）です。音叉は 200 Hz のままなので、2つの音が重なってうなりが聞こえます。うなりの振動数は差で、208.8235 − 200 = 8.8235 Hz（約 8.8 Hz）、周期は 1/8.8235 ≈ 0.11 s（0.1133 s）です。和にするのはまちがいです（⑤の罠3）。</p>
+<svg class="fig" data-scene="scene-tempSoundPipeMap-warm" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="うなりの包絡。音の強さは周期 0.11 秒で強弱を繰り返す。40度では管は 208.8 Hz、音叉は 200 Hz で、うなりは差の 8.8 Hz。"></svg>
+<script type="application/json" id="scene-tempSoundPipeMap-warm">{"type":"tempSoundPipeMap","phase":"warm","lM":0.85,"tBaseC":15,"tWarmC":40,"tColdC":-10,"tVaryC":30,"forkHz":200,"lShortM":0.68,"lClosedHalfM":0.425,"forkVaryHz":300}</script>
+<p>共鳴に戻すには、管の長さを調整します。40°C で 200 Hz の波長は 355/200 = 1.775 m なので、必要な長さはその半分の L′ = 355/(2×200) = 0.8875 m です。今の 0.85 m から 0.0375 m、つまり 3.75 cm 伸ばします。v が増えると波長が伸びるので、管も伸ばすのが正解です。比を逆にして縮めるのはまちがいです（⑤の罠4）。</p>
+<p>−10°C では v = 325 m/s で、f<sub>1</sub> = 325/1.7 ≈ 191.2 Hz（191.1765 Hz）です。うなりは 200 − 191.1765 = 8.8235 Hz で、40°C と同じです。15°C から ±25°C の対称なずれだからです。共鳴に戻す長さは 325/400 = 0.8125 m で、3.75 cm 縮めます。30°C では v = 349 m/s、f<sub>1</sub> ≈ 205.3 Hz、うなり 5.3 Hz（周期 0.19 s）、L′ = 0.8725 m（2.25 cm 伸ばす）です（⑥の A）。図で、伸ばす分が波長の伸びの半分であることを確かめてください。</p>
+<svg class="fig" data-scene="scene-tempSoundPipeMap-adjust" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="長さ調整の図。15度では管 0.85 m、波長 1.7 m。40度では波長が 1.775 m に伸びるので、管を 0.8875 m に 3.75 cm 伸ばして共鳴に戻す。"></svg>
+<script type="application/json" id="scene-tempSoundPipeMap-adjust">{"type":"tempSoundPipeMap","phase":"adjust","lM":0.85,"tBaseC":15,"tWarmC":40,"tColdC":-10,"tVaryC":30,"forkHz":200,"lShortM":0.68,"lClosedHalfM":0.425,"forkVaryHz":300}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>v は管の種類によらない空気の性質です。次は同じ v、同じ L で、管の境界条件だけを閉管に変えます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 40°C で f<sub>1</sub> = 208.8 Hz、うなり 8.8 Hz（周期 0.11 s）、L′ = 0.8875 m（+3.75 cm）、−10°C でもうなりが同じ 8.8 Hz になることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 閉管との対比：奇数倍のみで 200 Hz は欠ける</h2>
+<p>最後のスライスです。見るのは管の境界条件です。閉管は片端が閉じているので、閉端では変位がゼロ（節）、開端では腹になります。基本振動では、管の長さ L の中に4分の1波長が入ります。つまり λ<sub>1</sub> = 4L = 3.4 m、f<sub>1</sub> = v/(4L) = 340/3.4 = 100 Hz です。開管の半分です。</p>
+<p>閉管の倍音は奇数倍のみで、100, 300, 500 Hz です。偶数倍の 200 Hz、400 Hz は欠けます。したがって、同じ長さの閉管は音叉 200 Hz とは共鳴しません。開管では 200 Hz が基本振動でしたが、閉管では 200 Hz は基本振動数の2倍（偶数倍）で、境界条件を満たす定常波が存在しません。図で、開管の行には 200 Hz があるのに、閉管の行にはないことを確かめてください。</p>
+<svg class="fig" data-scene="scene-tempSoundPipeMap-harmonics" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開管と閉管の倍音の対比。開管は整数倍 200、400、600 Hz で 200 Hz が音叉と共鳴する。閉管は奇数倍のみ 100、300、500 Hz で 200 Hz が欠ける。"></svg>
+<script type="application/json" id="scene-tempSoundPipeMap-harmonics">{"type":"tempSoundPipeMap","phase":"harmonics","lM":0.85,"tBaseC":15,"tWarmC":40,"tColdC":-10,"tVaryC":30,"forkHz":200,"lShortM":0.68,"lClosedHalfM":0.425,"forkVaryHz":300}</script>
+<div class="bridge"><strong>答え：</strong>15°C で v = 340 m/s、開管は f<sub>1</sub> = 200 Hz で音叉と共鳴します。40°C では f<sub>1</sub> = 208.8 Hz、うなり 8.8 Hz（周期 0.11 s）、共鳴に戻すには 3.75 cm 伸ばします。−10°C でもうなりは 8.8 Hz で、3.75 cm 縮めます。閉管は f<sub>1</sub> = 100 Hz、奇数倍のみで 200 Hz は欠け、共鳴しません。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 閉管は λ<sub>1</sub> = 4L、f<sub>1</sub> = 100 Hz、倍音は奇数倍のみ 100, 300, 500 Hz で、200 Hz が欠けて共鳴しないことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：音速を摂氏温度の比で比例させ、v = 340 × 40/15 ≈ 906.7 m/s、f<sub>1</sub> ≈ 533.3 Hz とする——まちがいです。音速は摂氏に比例しません。0°C でも音速は 331 m/s あります。絶対温度の平方根比例の近似式 v = 331 + 0.6t を使います。正しくは v = 355 m/s、f<sub>1</sub> = 208.8 Hz です。</p>
+<p>罠2：開管に閉管の式 λ = 4L を使い、f<sub>1</sub> = 340/3.4 = 100 Hz とする——まちがいです。開管は両端が腹で、λ<sub>1</sub> = 2L です。100 Hz は閉管の基本振動数です。正しくは 200 Hz です。</p>
+<p>罠3：うなりを和にし、208.8 + 200 = 408.8 Hz とする——まちがいです。うなりは2つの音の強め合い・弱め合いの繰り返しで、振動数は差です。正しくは 8.8 Hz です。</p>
+<p>罠4：長さ調整の比を逆にし、L′ = 0.85 × 340/355 ≈ 0.8141 m に縮める——まちがいです。縮めると f<sub>1</sub> = 355/(2×0.8141) ≈ 218.0 Hz になり、ずれがかえって大きくなります。v が増えたら波長が伸びるので、管も伸ばします。正しくは 0.8875 m です。</p>
+<svg class="fig" data-scene="scene-tempSoundPipeMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比べ図。音速は正解 355、罠1では 906.7。基本振動数は正解 200、罠2では 100。うなりは正解 8.8、罠3では 408.8。長さは正解 0.8875 m、罠4では 0.8141 m に縮めてしまう。"></svg>
+<script type="application/json" id="scene-tempSoundPipeMap-trap">{"type":"tempSoundPipeMap","phase":"trap","lM":0.85,"tBaseC":15,"tWarmC":40,"tColdC":-10,"tVaryC":30,"forkHz":200,"lShortM":0.68,"lClosedHalfM":0.425,"forkVaryHz":300}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 音速は 331 + 0.6t、開管は λ<sub>1</sub> = 2L、うなりは差、v が増えたら管も伸ばすことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 温度を 30°C にします。v = 349 m/s、f<sub>1</sub> = 349/1.7 ≈ 205.3 Hz（205.2941 Hz）、うなりは 5.3 Hz（5.2941 Hz、周期 0.19 s）です。共鳴に戻すには L′ = 349/400 = 0.8725 m、つまり 2.25 cm 伸ばします。40°C よりずれが小さいので、うなりも調整量も小さくなります。</p>
+<p>(B) 管を L = 0.68 m に短くします（15°C）。f<sub>1</sub> = 340/(2×0.68) = 250 Hz、倍音は 250, 500, 750 Hz です。音叉 200 Hz とは共鳴しません。200 Hz に合わせるには 0.85 m が必要です。管を短くすると、すべての倍音が同じ割合で高くなります。</p>
+<p>(C) 閉管にして長さを半分の L = 0.425 m にします。f<sub>1</sub> = 340/(4×0.425) = 200 Hz で、音叉と共鳴します。閉管は半分の長さで、開管と同じ基本音が出ます。λ<sub>1</sub> = 4L の 4 と、長さの半分が打ち消し合うためです。</p>
+<p>(D) 音叉を 300 Hz に変えます（開管、15°C）。必要な長さは L = 340/(2×300) ≈ 0.567 m（0.5667 m）です。今の管の倍音 200, 400, 600 Hz に 300 Hz はないので、共鳴しません。ところが閉管（L = 0.85 m）なら、300 Hz は第3倍音（奇数倍）で共鳴します。開管で共鳴しない音が閉管で共鳴するのは、倍音の並びが違うためです。</p>
+<svg class="fig" data-scene="scene-tempSoundPipeMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。音叉と共鳴する長さは、もと 0.85 m、A 30度で 0.8725 m、B 管を短くしても必要な長さは 0.85 m、C 閉管半分で 0.425 m、D 音叉 300 Hz で 0.567 m。"></svg>
+<script type="application/json" id="scene-tempSoundPipeMap-vary">{"type":"tempSoundPipeMap","phase":"vary","lM":0.85,"tBaseC":15,"tWarmC":40,"tColdC":-10,"tVaryC":30,"forkHz":200,"lShortM":0.68,"lClosedHalfM":0.425,"forkVaryHz":300}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) f<sub>1</sub> = 205.3 Hz・うなり 5.3 Hz・L′ = 0.8725 m、(B) f<sub>1</sub> = 250 Hz で共鳴しない、(C) 閉管 0.425 m で 200 Hz 共鳴、(D) L = 0.567 m・閉管なら 300 Hz 共鳴を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第16問です。①温度では、v = 331 + 0.6t から 15°C で 340 m/s、40°C で 355 m/s、−10°C で 325 m/s を求めました。②開管では、λ<sub>1</sub> = 2L = 1.7 m、f<sub>1</sub> = 200 Hz で音叉と共鳴することを確かめました。③温度変化では、40°C で f<sub>1</sub> = 208.8 Hz、うなり 8.8 Hz（周期 0.11 s）、共鳴に戻す長さ 0.8875 m（+3.75 cm）を求め、−10°C でもうなりが同じになることを確かめました。④閉管では、f<sub>1</sub> = 100 Hz、奇数倍のみで 200 Hz が欠けることを確かめました。系で切り、橋渡し量 v でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="standing-wave.html">第14問・定常波・共鳴</a>、<a href="kinetic-theory.html">第22問・分子運動論</a>（温度と分子の速さ）、<a href="string-sound-beat-map.html">組み合わせ問題GF・切り分けマップ第9問</a>（橋渡し量は f。GM は v で温度から入る）、<a href="travelling-wave.html">第23問・進行波・位相</a>（v = fλ）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTempSoundPipeMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
