@@ -1222,6 +1222,12 @@
   <p><a href="content/mechanics/slope-spring-fric-thirteenth-harmonic-doppler-res-pipe.html">斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴のドリルを開く →</a></p>
   <p id="progress-combo-slope-spring-fric-thirteenth-harmonic-doppler-res-pipe">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題FX：切り分けマップ第1問 ベルト→斜面ばね→合体単振動</h2>
+  <p>Phase 3「切り分けマップ」形式の第1問。時間で切り、系で切り、橋渡し量でつなぐ。フェーズ1（系：ベルト上の物体）：ベルト V = 2√6 ≈ 4.90 m/s、摩擦は前方 4.0 N、そろうまでに物体 3.0 m・ベルト 6.0 m・すべり 3.0 m、運動エネルギー 12 J・熱 12 J・モーターの仕事 24 J。フェーズ2（系：物体＋ばね）：sinθ = 0.60 の斜面で最大圧縮 0.40 m、下向き 26 N が最大静止摩擦 4.0 N に勝って戻り、下端で速さ 4.0 m/s・運動量 4.0 kg·m/s。フェーズ3（系：2物体＋水平ばね）：運動量保存で合体直後の速さ 2.0 m/s、運動エネルギーは 8.0 J → 4.0 J、振幅 0.40 m・周期 1.26 s・ばねの力の最大 20 N。「摩擦はいつも後方」はまちがい（ベルトが速い間は前方）。戻りの摩擦を忘れると 4.47 m/s、合体でエネルギー保存を使うと振幅 0.57 m になる。ベルト μk = 0.20 では端でも滑って振幅 0.355 m、物体2が 3.0 kg では振幅 0.283 m・周期 1.78 s、斜面摩擦なしでは下端 4.90 m/s・振幅 0.490 m。橋渡し量は速さ（運動エネルギー）と運動量。</p>
+  <p><a href="content/mechanics/belt-slope-spring-collide-shm-map.html">切り分けマップ第1問 ベルト→斜面ばね→合体単振動のドリルを開く →</a></p>
+  <p id="progress-combo-belt-slope-spring-collide-shm-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -1817,6 +1823,8 @@
       p.comboSlopeSpringFricTwelfthHarmonicTurnDopplerResPipeDone ? '進捗：組み合わせ問題FV・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴を完了済み ✓' : '進捗：まだ組み合わせ問題FV・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴は未完了';
     document.getElementById('progress-combo-slope-spring-fric-thirteenth-harmonic-doppler-res-pipe').textContent =
       p.comboSlopeSpringFricThirteenthHarmonicDopplerResPipeDone ? '進捗：組み合わせ問題FW・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴を完了済み ✓' : '進捗：まだ組み合わせ問題FW・斜面上のばね振り子＋摩擦＋ドップラー＋開管の共鳴は未完了';
+    document.getElementById('progress-combo-belt-slope-spring-collide-shm-map').textContent =
+      p.comboBeltSlopeSpringCollideShmMapDone ? '進捗：組み合わせ問題FX・切り分けマップ第1問 ベルト→斜面ばね→合体単振動を完了済み ✓' : '進捗：まだ組み合わせ問題FX・切り分けマップ第1問 ベルト→斜面ばね→合体単振動は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2055,6 +2063,7 @@
     document.getElementById('progress-combo-slope-spring-fric-twelfth-harmonic-recede-doppler-res-pipe').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-slope-spring-fric-twelfth-harmonic-turn-doppler-res-pipe').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-slope-spring-fric-thirteenth-harmonic-doppler-res-pipe').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-belt-slope-spring-collide-shm-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
