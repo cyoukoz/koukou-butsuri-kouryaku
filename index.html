@@ -1240,6 +1240,12 @@
   <p><a href="content/mechanics/slope-rail-induction-terminal-map.html">切り分けマップ第3問 斜面レールの棒→電磁誘導→終端速度のドリルを開く →</a></p>
   <p id="progress-combo-slope-rail-induction-terminal-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題GA：切り分けマップ第4問 振り子→合体衝突→粗い斜面</h2>
+  <p>Phase 3「切り分けマップ」形式の第4問。時間で切り、系で切り、橋渡し量（速さ v→v′→距離 s）でつなぐ。フェーズ1（系：おもり＋重力）：L = 0.80 m を水平から放し、落下 0.80 m で v = 4.0 m/s、運動エネルギー 8.0 J、最下点の張力 30 N。フェーズ2（系：2物体）：等質量の合体衝突で運動量保存から v′ = 2.0 m/s、運動エネルギーは 8.0 J → 4.0 J。フェーズ3（系：合体＋斜面）：sinθ = 0.60、μk = 0.25 で mg sinθ = 12 N・N = 16 N・f = 4.0 N、a = 8.0 m/s²、s = 0.25 m、h = 0.15 m、4.0 J = 3.0 J + 1.0 J。フェーズ4（系：合体＋斜面）：tanθ = 0.75 > μs = 0.25 で滑り戻り、a = 4.0 m/s²、戻りは √2 ≈ 1.41 m/s。「合体でエネルギー保存」はまちがい（v′ = 2.83 m/s、s = 0.50 m になる）。摩擦を忘れると s = 0.33 m、折り返しで止まると思うのもまちがい。弾性衝突では s = 1.00 m、なめらかでは戻り 2.0 m/s、60° からでは s = 0.125 m。橋渡し量は「速さと距離」。</p>
+  <p><a href="content/mechanics/pendulum-collide-slope-map.html">切り分けマップ第4問 振り子→合体衝突→粗い斜面のドリルを開く →</a></p>
+  <p id="progress-combo-pendulum-collide-slope-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -1841,6 +1847,8 @@
       p.comboChargeEfieldBfieldDriftMapDone ? '進捗：組み合わせ問題FY・切り分けマップ第2問 電場で加速→磁場で半円→スクリーンを完了済み ✓' : '進捗：まだ組み合わせ問題FY・切り分けマップ第2問 電場で加速→磁場で半円→スクリーンは未完了';
     document.getElementById('progress-combo-slope-rail-induction-terminal-map').textContent =
       p.comboSlopeRailInductionTerminalMapDone ? '進捗：組み合わせ問題FZ・切り分けマップ第3問 斜面レールの棒→電磁誘導→終端速度を完了済み ✓' : '進捗：まだ組み合わせ問題FZ・切り分けマップ第3問 斜面レールの棒→電磁誘導→終端速度は未完了';
+    document.getElementById('progress-combo-pendulum-collide-slope-map').textContent =
+      p.comboPendulumCollideSlopeMapDone ? '進捗：組み合わせ問題GA・切り分けマップ第4問 振り子→合体衝突→粗い斜面を完了済み ✓' : '進捗：まだ組み合わせ問題GA・切り分けマップ第4問 振り子→合体衝突→粗い斜面は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2082,6 +2090,7 @@
     document.getElementById('progress-combo-belt-slope-spring-collide-shm-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-charge-efield-bfield-drift-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-slope-rail-induction-terminal-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-pendulum-collide-slope-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

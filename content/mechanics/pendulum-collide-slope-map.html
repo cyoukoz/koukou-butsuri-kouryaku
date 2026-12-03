@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GA：切り分けマップ第4問 振り子→合体衝突→粗い斜面</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GA：切り分けマップ第4問 振り子→合体衝突→粗い斜面</h1>
+<p>長さ L = 0.80 m の糸に、質量 m = 1.0 kg のおもりがついた振り子があります。糸を水平にして、おもりを静かに放します。最下点で、おもりは水平な床の上に静止していた質量 M = 1.0 kg の物体に当たり、そのままくっついて合体します（完全非弾性衝突）。合体した物体は短い水平な床をそのままの速さで進み、すぐに傾き θ（sinθ = 0.60、cosθ = 0.80）の斜面を登り始めます。斜面は粗く、動摩擦係数も静止摩擦係数も 0.25 です。水平な床はなめらかで、衝突の場所から斜面の下端までは短いので、速さは変わらないものとします。糸は軽くて伸びず、空気抵抗は無視し、重力加速度は g = 10 m/s² とします。求めるものは、(1) 最下点でのおもりの速さ、(2) 合体直後の速さ、(3) 斜面を登って止まるまでの距離と高さ、(4) 斜面の下端へ戻ってきたときの速さです。</p>
+<p>この問題は、運動全体を一度に解く問題ではありません。振り子の落下、瞬間の衝突、摩擦のある斜面の登りと戻りでは、使える保存則がそれぞれ違います。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>時間</strong>で切り分けます。落下のあいだ、衝突の瞬間、登りのあいだ、戻りのあいだと、区間ごとに系を切り替えて解きます。橋渡し量は速さで、最下点の速さ v が衝突へ、合体直後の速さ v′ が斜面へ、止まるまでの距離 s が戻りへ渡ります。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="pendulum.html">単振り子の動きを見る（シミュレータ）</a>（振り子の速さと張力が角度でどう変わるか。最下点で速さが最大になることを動きで確かめられます）、<a href="collision.html">第12問・運動量・衝突</a>（合体衝突では運動量が保存し、運動エネルギーは減ること）、<a href="slope.html">第1問・斜面上の物体の力の図示</a>（重力を斜面方向と斜面に垂直な方向へ分解すること）、<a href="slope-energy.html">組み合わせ問題K・斜面＋摩擦＋エネルギー</a>（摩擦のある斜面で、仕事とエネルギーの収支を取ること）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は時間の区切り（フェーズ1→2→3→4）、下の段は系です。矢印に書いた量が橋渡し量です。フェーズ1ではエネルギーが、フェーズ2では運動量が、フェーズ3と4では仕事とエネルギーが主役です。同じ「速さ」でも、区間が変われば求め方が変わります。</p>
+<svg class="fig" data-scene="scene-pendulumCollideSlopeMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。フェーズ1はおもりと重力で落下し v=4.0 m/s、フェーズ2は2物体の合体衝突で v′=2.0 m/s、フェーズ3は合体と斜面で s=0.25 m 登り、フェーズ4は滑り戻って v=1.41 m/s。橋渡し量は速さと距離。"></svg>
+<script type="application/json" id="scene-pendulumCollideSlopeMap-map">{"type":"pendulumCollideSlopeMap","phase":"map","mKg":1,"blockMKg":1,"lengthM":0.8,"releaseDeg":90,"releaseVaryDeg":60,"sinTheta":0.6,"cosTheta":0.8,"muK":0.25,"muS":0.25,"g":10}</script>
+<table>
+<tr><th>フェーズ（時間）</th><th>系</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>フェーズ1：振り子の落下</td><td>おもり＋重力</td><td>落下の高さから最下点の速さ（エネルギー保存）</td><td><strong>v = 4.0 m/s、運動エネルギー 8.0 J</strong></td></tr>
+<tr><td>フェーズ2：合体衝突の瞬間</td><td>2物体</td><td>合体直後の速さ（運動量保存）</td><td><strong>v′ = 2.0 m/s、運動エネルギー 4.0 J</strong></td></tr>
+<tr><td>フェーズ3：斜面を登る</td><td>合体＋斜面</td><td>止まるまでの距離と高さ（仕事とエネルギー）</td><td><strong>s = 0.25 m、h = 0.15 m</strong></td></tr>
+<tr><td>フェーズ4：滑り戻り</td><td>合体＋斜面</td><td>止まらず戻る条件と、戻りの速さ</td><td><strong>戻りの速さ √2 ≈ 1.41 m/s</strong></td></tr>
+</table>
+<ul>
+<li>① フェーズ1・系：おもり＋重力（落下）——v = 4.0 m/s、運動エネルギー 8.0 J</li>
+<li>② フェーズ2・系：2物体（合体衝突）——v′ = 2.0 m/s、運動エネルギーは 4.0 J へ</li>
+<li>③ フェーズ3・系：合体＋斜面（登り）——s = 0.25 m、h = 0.15 m、4.0 J = 3.0 J + 1.0 J</li>
+<li>④ フェーズ4・系：合体＋斜面（戻り）——mg sinθ = 12 N が勝って滑り戻り、速さ √2 ≈ 1.41 m/s</li>
+<li>⑤ 罠：落下に運動量保存を使う、合体にエネルギー保存を使う、摩擦の仕事を忘れる、折り返しで止まると思う</li>
+<li>⑥ 変えたら：弾性衝突、なめらかな斜面、60° から放す</li>
+</ul>
+<p>図の縮尺：斜面の力の矢印は 3 px/N（合体の重力 20 N は 60 px、mg sinθ = 12 N は 36 px、垂直抗力 16 N は 48 px、摩擦 4.0 N は 12 px）、振り子の力は 1.2 px/N（重力 10 N は 12 px、張力 30 N は 36 px）、速さの矢印は 12 px/(m/s)（4.0 m/s は 48 px、2.0 m/s は 24 px）、加速度の矢印は 4 px/(m/s²)（8.0 は 32 px、4.0 は 16 px）です。斜面方向の長さは 760 px/m（s = 0.25 m は 190 px）、エネルギーの棒は 14 px/J、変えたらの距離の棒は 160 px/m です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① フェーズ1・系：おもり＋重力（落下）</h2>
+<p>まず系を決めます。放してから最下点までは、見るのは重力だけを受けたおもりです。糸の張力は常に運動の向きと垂直なので、仕事をしません。だから、この区間では力学的エネルギーが保存します。先に全体の配置を確かめます。糸を水平にして放すので、おもりは支点と同じ高さから出発し、最下点までに L = 0.80 m だけ下がります。最下点では糸は鉛直になり、おもりは水平に動いて、床の上の物体に当たります。</p>
+<svg class="fig" data-scene="scene-pendulumCollideSlopeMap-setup" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="全体の配置。糸を水平にして放したおもりは最下点で物体に合体し、水平な床を進んで粗い斜面を登る。"></svg>
+<script type="application/json" id="scene-pendulumCollideSlopeMap-setup">{"type":"pendulumCollideSlopeMap","phase":"setup","mKg":1,"blockMKg":1,"lengthM":0.8,"releaseDeg":90,"releaseVaryDeg":60,"sinTheta":0.6,"cosTheta":0.8,"muK":0.25,"muS":0.25,"g":10}</script>
+<p>落下の高さは L = 0.80 m です。位置エネルギーの減少は mgL = 1.0 × 10 × 0.80 = 8.0 J で、これが最下点の運動エネルギーになります。(1/2)mv² = mgL から v = √(2gL) = √16 = 4.0 m/s です。糸の長さと落下の高さが同じになるのは、水平から放したからです。一般には、鉛直から φ だけ傾けて放すと落下は L(1 − cosφ) になります（変えたら C で使います）。</p>
+<p>最下点での力も確かめておきます。重力は mg = 10 N（下向き）です。糸の張力は、向心方向の運動方程式 T − mg = mv²/L から T = 10 + 1.0 × 16 / 0.80 = 30 N（上向き）です。重力の 3 倍です。放した瞬間は糸が水平で、重力は糸と垂直なので張力は 0 で、おもりは重力だけを受けて落ち始めます。張力は落下とともに増えますが、仕事はしません。</p>
+<svg class="fig" data-scene="scene-pendulumCollideSlopeMap-swing" data-show="tension,gravity,velocity" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="最下点のおもり。重力 10 N と張力 30 N、速さは右向き 4.0 m/s。落下 L=0.80 m で運動エネルギーは 8.0 J。"></svg>
+<script type="application/json" id="scene-pendulumCollideSlopeMap-swing">{"type":"pendulumCollideSlopeMap","phase":"swing","mKg":1,"blockMKg":1,"lengthM":0.8,"releaseDeg":90,"releaseVaryDeg":60,"sinTheta":0.6,"cosTheta":0.8,"muK":0.25,"muS":0.25,"g":10}</script>
+<div class="bridge"><strong>橋渡し量（フェーズ1→2）：</strong>最下点の速さ v = 4.0 m/s（運動エネルギー 8.0 J、運動量 4.0 kg·m/s）。次の区間では、この速さが衝突の入力になります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 落下 L = 0.80 m、mgL = 8.0 J、v = 4.0 m/s、最下点の張力 30 N を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② フェーズ2・系：2物体（合体衝突）</h2>
+<p>系が変わりました。見るのは、ぶつかる2つの物体です。衝突は一瞬で終わるので、そのあいだに重力や床からの力が与える力積は無視でき、運動量が保存します。逆に、くっつく衝突では運動エネルギーは保存しません。失われた分は熱や変形のエネルギーになります。どちらの保存則が橋渡し量になるかは、区間ごとに決めます。</p>
+<p>衝突前の運動量は mv = 1.0 × 4.0 = 4.0 kg·m/s です。合体後の質量は m + M = 2.0 kg なので、合体直後の速さは v′ = 4.0 / 2.0 = 2.0 m/s です。運動エネルギーは、衝突前が (1/2) × 1.0 × 4.0² = 8.0 J、衝突後が (1/2) × 2.0 × 2.0² = 4.0 J で、4.0 J が失われます。速さが半分になったのは、質量が等しいからです。一般には v′ = mv/(m + M) です。</p>
+<svg class="fig" data-scene="scene-pendulumCollideSlopeMap-collide" data-show="velBefore,velAfter" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="合体衝突。衝突前はおもりだけが 4.0 m/s、衝突後は合体が 2.0 m/s。運動量は 4.0 のまま、運動エネルギーは 8.0 J から 4.0 J へ減る。"></svg>
+<script type="application/json" id="scene-pendulumCollideSlopeMap-collide">{"type":"pendulumCollideSlopeMap","phase":"collide","mKg":1,"blockMKg":1,"lengthM":0.8,"releaseDeg":90,"releaseVaryDeg":60,"sinTheta":0.6,"cosTheta":0.8,"muK":0.25,"muS":0.25,"g":10}</script>
+<p>合体した物体は、なめらかな水平な床を v′ = 2.0 m/s のまま進み、斜面の下端へ着きます。床がなめらかで距離も短いので、この区間では速さは変わりません。斜面へ入る速さは 2.0 m/s です。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ2→3）：</strong>合体直後の速さ v′ = 2.0 m/s（運動エネルギー 4.0 J）。次の区間では、この運動エネルギーが位置エネルギーと摩擦熱に分かれます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 運動量 4.0 → 4.0、v′ = 2.0 m/s、運動エネルギーは 8.0 J → 4.0 J（4.0 J が熱へ）を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ フェーズ3・系：合体＋斜面（登り）</h2>
+<p>系がまた変わりました。見るのは、粗い斜面を登る合体（質量 2.0 kg）です。先に力の図示をします。重力は (m + M)g = 20 N（鉛直下向き）です。斜面に沿う成分は 20 × 0.60 = 12 N（斜面下向き）、斜面に垂直な成分は 20 × 0.80 = 16 N（斜面にめり込む向き）です。垂直抗力は N = 16 N で、斜面に垂直な力はつり合い、仕事をしません。動摩擦力は f = μkN = 0.25 × 16 = 4.0 N で、登る向きと逆、つまり斜面下向きにはたらきます。斜面方向の合力は下向きに 12 + 4.0 = 16 N なので、減速の大きさは a = 16 / 2.0 = 8.0 m/s² です。式で書くと a = g(sinθ + μk cosθ) = 10 × (0.60 + 0.20) = 8.0 m/s² です。</p>
+<svg class="fig" data-scene="scene-pendulumCollideSlopeMap-slopeUp" data-show="gravity,decompSin,decompCos,normal,friction,velocity,accel" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="斜面を登る合体。重力 20 N は斜面方向 12 N と垂直な 16 N に分解され、垂直抗力は 16 N、摩擦は斜面下向き 4.0 N。速さは斜面上向き、加速度は斜面下向き 8.0 m/s²。"></svg>
+<script type="application/json" id="scene-pendulumCollideSlopeMap-slopeUp">{"type":"pendulumCollideSlopeMap","phase":"slopeUp","mKg":1,"blockMKg":1,"lengthM":0.8,"releaseDeg":90,"releaseVaryDeg":60,"sinTheta":0.6,"cosTheta":0.8,"muK":0.25,"muS":0.25,"g":10}</script>
+<p>止まるまでの距離は、等加速度運動の式 v′² = 2as から s = 2.0² / (2 × 8.0) = 0.25 m（斜面に沿って測った距離）です。高さは h = s sinθ = 0.25 × 0.60 = 0.15 m、止まるまでの時間は t = v′/a = 0.25 s です。仕事とエネルギーの言葉でも確かめます。位置エネルギーの増加は 20 × 0.15 = 3.0 J、摩擦の仕事（熱）は 4.0 × 0.25 = 1.0 J で、合計 4.0 J が斜面へ入った運動エネルギーと一致します。摩擦があるので、力学的エネルギーは保存しませんが、収支は合います。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ3→4）：</strong>止まるまでの距離 s = 0.25 m と高さ h = 0.15 m。次の区間では、この距離を滑り戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ mg sinθ = 12 N、N = 16 N、f = 4.0 N、a = 8.0 m/s²、s = 0.25 m、h = 0.15 m、4.0 J = 3.0 J + 1.0 J を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ フェーズ4・系：合体＋斜面（戻り）</h2>
+<p>系は同じ合体＋斜面ですが、見るのは折り返し点から戻る運動です。まず、折り返し点で止まったままかどうかを確かめます。止まっている間にはたらく静止摩擦力の最大は μsN = 0.25 × 16 = 4.0 N（斜面上向き）です。斜面下向きの mg sinθ = 12 N がこれに勝つので、合体は止まらずに滑り戻ります。条件で書くと tanθ = 0.75 > μs = 0.25 です。「止まったらそのまま止まる」と思い込むのは罠4です。</p>
+<p>滑り戻る間、動摩擦力は運動と逆の斜面上向き 4.0 N です。斜面方向の合力は下向きに 12 − 4.0 = 8.0 N なので、加速度は a = 4.0 m/s²（g(sinθ − μk cosθ) = 10 × 0.40）です。距離 s = 0.25 m を滑り戻るので、下端での速さは v = √(2as) = √2 ≈ 1.41 m/s、時間は t ≈ 0.35 s です。登りより時間がかかるのは、加速度が小さいからです。</p>
+<svg class="fig" data-scene="scene-pendulumCollideSlopeMap-turn" data-show="decompSin,normal,fsMax,accel" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="折り返し点。mg sinθ の 12 N が最大静止摩擦 4.0 N に勝つので滑り戻る。距離は s=0.25 m、高さは h=0.15 m、戻りの加速度は 4.0 m/s²。"></svg>
+<script type="application/json" id="scene-pendulumCollideSlopeMap-turn">{"type":"pendulumCollideSlopeMap","phase":"turn","mKg":1,"blockMKg":1,"lengthM":0.8,"releaseDeg":90,"releaseVaryDeg":60,"sinTheta":0.6,"cosTheta":0.8,"muK":0.25,"muS":0.25,"g":10}</script>
+<p>エネルギー収支を全体で確かめます。最下点の運動エネルギー 8.0 J のうち、合体で 4.0 J が熱になり、残り 4.0 J が斜面へ入りました。最高点では位置エネルギー 3.0 J と摩擦熱 1.0 J に分かれ、戻りでは位置エネルギー 3.0 J のうち 1.0 J が摩擦熱になり、運動エネルギーは 2.0 J（速さ √2 m/s）で下端へ戻ります。摩擦熱は往復で 2.0 J、合体の熱と合わせて、初めの 8.0 J のうち 6.0 J が熱になり、2.0 J が運動エネルギーとして残ります。</p>
+<svg class="fig" data-scene="scene-pendulumCollideSlopeMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギー収支。最下点 8.0 J、合体後 4.0 J（熱 4.0 J）、最高点は位置 3.0 J と熱 1.0 J、戻りは 2.0 J。"></svg>
+<script type="application/json" id="scene-pendulumCollideSlopeMap-energy">{"type":"pendulumCollideSlopeMap","phase":"energy","mKg":1,"blockMKg":1,"lengthM":0.8,"releaseDeg":90,"releaseVaryDeg":60,"sinTheta":0.6,"cosTheta":0.8,"muK":0.25,"muS":0.25,"g":10}</script>
+<div class="bridge"><strong>答え：</strong>最下点の速さ 4.0 m/s、合体直後 2.0 m/s、斜面を 0.25 m（高さ 0.15 m）登って折り返し、√2 ≈ 1.41 m/s で下端へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ mg sinθ = 12 N > 最大静止摩擦 4.0 N で滑り戻り、a = 4.0 m/s²、戻りの速さ √2 ≈ 1.41 m/s、エネルギー収支 8.0 = 4.0 + 1.0 + 1.0 + 2.0 J を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：振り子の落下に運動量保存を使う——まちがいです。落下のあいだ、おもりには重力と張力がはたらき続け、外からの力積を受けます。運動量は保存しません。張力は仕事をしないので、この区間の橋渡し量はエネルギーです。「保存則は区間ごとに選ぶ」が切り分けの要点です。</p>
+<p>罠2：合体衝突にエネルギー保存を使う——まちがいです。エネルギー保存で解くと (1/2)(m + M)v′² = 8.0 J から v′ = 2.83 m/s になり、斜面では s = 0.50 m まで登ってしまいます。くっつく衝突では運動エネルギーは減ります。橋渡し量は運動量で、正しくは v′ = 2.0 m/s、s = 0.25 m です。</p>
+<p>罠3：斜面で摩擦の仕事を忘れる——まちがいです。摩擦を忘れると減速は g sinθ = 6.0 m/s² になり、s = 0.33 m、h = 0.20 m になってしまいます。これは変えたら B（なめらかな斜面）の答えです。摩擦熱 1.0 J を数えると s = 0.25 m になります。</p>
+<p>罠4：折り返し点で止まったままになると思う——まちがいです。最大静止摩擦は 4.0 N で、mg sinθ = 12 N に勝てません（tanθ = 0.75 > μs = 0.25）。合体は滑り戻り、√2 ≈ 1.41 m/s で下端へ戻ります。止まるかどうかは、力の大小で毎回確かめます。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 落下はエネルギー、合体は運動量、摩擦熱 1.0 J を数える、折り返しでは滑り戻ることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(a) 弾性衝突にします。質量が等しい弾性衝突では速度が交換され、おもりは止まり、物体が 4.0 m/s で進みます。斜面へ入る運動エネルギーは 8.0 J のままなので、物体は s = 1.00 m（h = 0.60 m）まで登り、2.83 m/s で戻ります。合体の場合の 4 倍の距離です。運動エネルギーが減るかどうかで、結果は大きく変わります。</p>
+<p>(b) 斜面をなめらかにします（μk = 0）。減速は g sinθ = 6.0 m/s² になり、s = 0.33 m、h = 0.20 m まで登ります。摩擦熱がないので、戻りの速さは入った速さと同じ 2.0 m/s です。罠3の答えは、この設定の答えでした。</p>
+<p>(c) 糸を鉛直から 60° 傾けて放します。落下は L(1 − cos60°) = 0.40 m になり、最下点の速さは 2.83 m/s、合体後は 1.41 m/s です。斜面では s = 0.125 m、h = 0.075 m まで登り、1.0 m/s で戻ります。落下が半分になると、速さは √2 分の1、距離は半分になります。</p>
+<svg class="fig" data-scene="scene-pendulumCollideSlopeMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの距離の比較。もと 0.25 m、A 弾性衝突 1.00 m、B なめらか 0.33 m、C 60°から 0.125 m、罠のエネルギー保存では 0.50 m。"></svg>
+<script type="application/json" id="scene-pendulumCollideSlopeMap-vary">{"type":"pendulumCollideSlopeMap","phase":"vary","mKg":1,"blockMKg":1,"lengthM":0.8,"releaseDeg":90,"releaseVaryDeg":60,"sinTheta":0.6,"cosTheta":0.8,"muK":0.25,"muS":0.25,"g":10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (a) s = 1.00 m・h = 0.60 m、(b) s = 0.33 m・戻り 2.0 m/s、(c) v = 2.83 m/s・s = 0.125 m を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第4問です。フェーズ1（おもり＋重力）では、落下 L = 0.80 m のエネルギー保存で v = 4.0 m/s を求めました。フェーズ2（2物体）では、運動量保存で v′ = 2.0 m/s になり、運動エネルギーは 8.0 J から 4.0 J へ減りました。フェーズ3（合体＋斜面）では、摩擦 4.0 N を含めた減速 8.0 m/s² で s = 0.25 m、h = 0.15 m まで登り、4.0 J = 3.0 J + 1.0 J の収支になりました。フェーズ4（合体＋斜面）では、mg sinθ = 12 N が最大静止摩擦 4.0 N に勝って滑り戻り、√2 ≈ 1.41 m/s で戻りました。時間で切り分け、区間ごとに系と保存則を替えることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="pendulum.html">単振り子の動きを見る（シミュレータ）</a>、<a href="collision.html">第12問・運動量・衝突</a>、<a href="slope.html">第1問・斜面上の物体の力の図示</a>、<a href="slope-energy.html">組み合わせ問題K・斜面＋摩擦＋エネルギー</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPendulumCollideSlopeMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
