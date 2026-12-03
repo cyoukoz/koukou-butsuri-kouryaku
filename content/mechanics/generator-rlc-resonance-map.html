@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GK：切り分けマップ第14問 交流発電→RLC共振→エネルギー</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GK：切り分けマップ第14問 交流発電→RLC共振→エネルギー</h1>
+<p>磁場の中で回転するコイルがあります。巻数は N = 100、面積は S = 0.010 m²、磁場は B = 0.50 T で、コイルは角周波数 ω = 200 rad/s で等速回転します。コイルの両端を、抵抗 R = 10 Ω、コイル（インダクタ）L = 0.25 H、コンデンサ C = 100 μF の直列回路につなぎます。求めるものは、起電力の最大値と実効値、リアクタンスと共振条件、共振時の電流・電力・各素子の電圧最大値、そしてコイルとコンデンサのエネルギーの最大値です。</p>
+<p>この問題は、発電と回路を一度に解く問題ではありません。まずコイルの回転から起電力を決め、つぎに回路のリアクタンスを決め、最後にエネルギーを監査します。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。橋渡し量は<strong>角周波数 ω</strong> です。ω は、発電の最大値 ε<sub>max</sub> = NBSω にも、リアクタンス X<sub>L</sub> = ωL と X<sub>C</sub> = 1/(ωC) にも入ります。回転を変えると、電源と回路の両方が同時に変わる——この二重の効き方がこの問題の山場です。</p>
+<p><strong>モデルの明記：</strong>コイルの抵抗は無視し、起電力はそのまま直列回路にかかるものとします。回転は等速で、磁場は一様とします。電圧・電流の「最大値」は正弦波の振幅、「実効値」は最大値を √2 で割った値です。電力は実効値で計算します。</p>
+<p>既存の問題との違いも明記しておきます。<a href="ac-rlc.html">組み合わせ問題AT</a>は、電源の実効値と周波数が与えられた交流RLC回路で、共振と電力を扱います。GK は発電のスライスから入り、ω が電源と回路の両方を決めることと、L と C のあいだのエネルギー往復まで扱います。<a href="generator.html">組み合わせ問題AK</a>は回転コイル発電機だけで、負荷は抵抗だけです。GK は発電機の先に L と C があり、電圧が電源より大きくなる（電圧拡大）ところまで進みます。</p>
+<p>土台になっている問題：<a href="generator.html">組み合わせ問題AK・回転コイル発電機</a>（磁束と起電力）、<a href="ac-rlc.html">組み合わせ問題AT・交流RLC回路＋共振＋電力</a>（リアクタンスとフェーザ）、<a href="capacitor.html">第9問・コンデンサ</a>（電荷とエネルギー）、<a href="rlc-charge.html">組み合わせ問題AR・RLC回路の過渡応答</a>（L と C のエネルギー往復）。GK では、ω を橋渡し量にして発電と共振をつなぐところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横はスライスの区切り（発電→共振条件→電流・電力→エネルギー）です。矢印に書いた量が橋渡し量です。①では磁束の変化から ε<sub>max</sub> を求め、②では X<sub>L</sub> と X<sub>C</sub> を比べて共振かどうかを決め、③では共振時の電流・電力・電圧拡大を求め、④では L と C のエネルギーの最大値を求めます。</p>
+<svg class="fig" data-scene="scene-genRlcResMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①発電では起電力の最大値 100 V が決まる。②共振では XL と XC がどちらも 50 Ω。③電流では最大値 10 A と電力 500 W。④往復では UL と UC がどちらも 12.5 J。橋渡し量は角周波数 ω。"></svg>
+<script type="application/json" id="scene-genRlcResMap-map">{"type":"genRlcResMap","phase":"map","nTurns":100,"sM2":0.01,"bT":0.5,"omegaRadS":200,"rOhm":10,"indH":0.25,"capUF":100,"omegaHalf":100,"omegaDouble":400,"rVaryOhm":20,"capVaryUF":25}</script>
+<table>
+<tr><th>スライス</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①発電</td><td>回転コイル</td><td>ε<sub>max</sub>・実効値</td><td><strong>ω = 200 rad/s</strong></td></tr>
+<tr><td>②共振条件</td><td>X<sub>L</sub>・X<sub>C</sub></td><td>共振かどうか</td><td><strong>X<sub>L</sub> = X<sub>C</sub> = 50 Ω</strong></td></tr>
+<tr><td>③電流・電力</td><td>直列RLC</td><td>I・P・電圧拡大</td><td><strong>Z = R = 10 Ω</strong></td></tr>
+<tr><td>④エネルギー</td><td>L と C の往復</td><td>U<sub>Lmax</sub>・U<sub>Cmax</sub></td><td><strong>12.5 J</strong></td></tr>
+</table>
+<ul>
+<li>① 発電——ε<sub>max</sub> = 100 V、実効値 70.7 V、f = 31.8 Hz、T = 0.0314 s</li>
+<li>② 共振条件——X<sub>L</sub> = X<sub>C</sub> = 50 Ω、ω<sub>0</sub> = 200 rad/s でちょうど共振</li>
+<li>③ 電流・電力——I<sub>max</sub> = 10 A、I<sub>rms</sub> = 7.07 A、P = 500 W、V<sub>Lmax</sub> = V<sub>Cmax</sub> = 500 V（Q = 5.00）</li>
+<li>④ エネルギー——U<sub>Lmax</sub> = U<sub>Cmax</sub> = 12.5 J、Q<sub>max</sub> = 0.050 C、P·T = 15.7 J</li>
+<li>⑤ 罠：最大値で電力、電圧のスカラー和、Z = R + X<sub>L</sub> + X<sub>C</sub>、共振で電流ゼロ</li>
+<li>⑥ 変えたら：ω を半分・2倍、R を2倍、C を 25 μF</li>
+</ul>
+<p>図の縮尺：コイル図の法線は 72 px、θ の弧は半径 36 px です。起電力の図は振幅 80 px（0.8 px/V）、1周期が 150 px です。フェーザ図は 0.22 px/V（500 V が 110 px、100 V が 22 px）です。共振曲線は ω が 0.5 px/(rad/s)、電流が 25 px/A です。エネルギーの図は 12 px/J（12.5 J が 150 px）です。罠の棒は電力・電圧とも 0.2 px/単位、変えたらの棒は 0.4 px/W です。</p>
+
+<div class="step" id="step1">
+<h2>① 発電：磁束の変化が起電力を決める</h2>
+<p>まずスライスを決めます。見るのは、回転コイルの発電です。コイルの法線と磁場のなす角を θ = ωt とすると、コイルを貫く磁束は Φ = NBS cosθ です。起電力は磁束の変化率で、ε = −dΦ/dt = NBSω sinωt となります。最大値は ε<sub>max</sub> = NBSω = 100 × 0.50 × 0.010 × 200 = 100 V です。磁束の最大値は NBS = 0.50 Wb で、これに ω = 200 rad/s をかけたものが起電力の最大値です。図で、法線と磁場のなす角 θ と、磁束が cosθ で変わることを確かめてください。</p>
+<svg class="fig" data-scene="scene-genRlcResMap-coil" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回転コイルの図。磁場 B=0.50 T の中を、巻数 100、面積 0.010 平方メートルのコイルが角周波数 200 rad/s で回転する。法線と磁場の角が θ で、磁束は NBS cosθ、起電力の最大値は NBSω=100 V。"></svg>
+<script type="application/json" id="scene-genRlcResMap-coil">{"type":"genRlcResMap","phase":"coil","nTurns":100,"sM2":0.01,"bT":0.5,"omegaRadS":200,"rOhm":10,"indH":0.25,"capUF":100,"omegaHalf":100,"omegaDouble":400,"rVaryOhm":20,"capVaryUF":25}</script>
+<p>起電力は正弦波です。実効値は最大値を √2 で割って、ε<sub>rms</sub> = 100/√2 ≈ 70.7 V です。周波数は f = ω/2π ≈ 31.8 Hz、周期は T = 2π/ω ≈ 0.0314 s です。実効値は「同じ電力を出す直流の値」で、電力の計算ではこちらを使います（⑤の罠1）。図で、最大値 100 V の線と実効値 70.7 V の線の位置を確かめてください。</p>
+<svg class="fig" data-scene="scene-genRlcResMap-emf" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="起電力の時間変化。最大値 100 V の正弦波で、実効値は 70.7 V、周期は 0.0314 s、周波数は 31.8 Hz。"></svg>
+<script type="application/json" id="scene-genRlcResMap-emf">{"type":"genRlcResMap","phase":"emf","nTurns":100,"sM2":0.01,"bT":0.5,"omegaRadS":200,"rOhm":10,"indH":0.25,"capUF":100,"omegaHalf":100,"omegaDouble":400,"rVaryOhm":20,"capVaryUF":25}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>ω = 200 rad/s と ε<sub>max</sub> = 100 V。次のリアクタンスでも、同じ ω が X<sub>L</sub> = ωL と X<sub>C</sub> = 1/(ωC) に入ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① ε<sub>max</sub> = NBSω = 100 V、実効値 70.7 V、f = 31.8 Hz、T = 0.0314 s になることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② リアクタンスと共振条件：X<sub>L</sub> と X<sub>C</sub> を比べる</h2>
+<p>スライスが変わりました。見るのは、直列回路のリアクタンスです。コイルのリアクタンスは X<sub>L</sub> = ωL = 200 × 0.25 = 50 Ω、コンデンサのリアクタンスは X<sub>C</sub> = 1/(ωC) = 1/(200 × 100×10⁻⁶) = 50 Ω です。2つは等しくなっています。共振角周波数は ω<sub>0</sub> = 1/√(LC) = 1/√(0.25 × 100×10⁻⁶) = 200 rad/s で、回転の ω とちょうど一致します。つまり、この回路は共振しています。</p>
+<p>共振曲線でも確かめます。横軸を ω、縦軸を電流の実効値 I<sub>rms</sub> とすると、ω<sub>0</sub> = 200 rad/s でピーク 7.07 A になります。注意したいのは、電源が発電機なので ε<sub>max</sub> も ω に比例することです。そのため、高 ω 側では電流は 0 に落ちず、ε<sub>rms</sub>/X<sub>L</sub> の一定値に近づきます。電源固定の共振曲線（AT）とは、右側の落ち方が違います。図の A（ω = 100）と B（ω = 400）は⑥で使います。</p>
+<svg class="fig" data-scene="scene-genRlcResMap-rescurve" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="共振曲線。角周波数 200 rad/s で電流の実効値が最大 7.07 A になる。点Aは ω=100 で 0.47 A、点Bは ω=400 で 1.87 A。高 ω 側では起電力も増えるため電流は 0 に落ちない。"></svg>
+<script type="application/json" id="scene-genRlcResMap-rescurve">{"type":"genRlcResMap","phase":"rescurve","nTurns":100,"sM2":0.01,"bT":0.5,"omegaRadS":200,"rOhm":10,"indH":0.25,"capUF":100,"omegaHalf":100,"omegaDouble":400,"rVaryOhm":20,"capVaryUF":25}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>X<sub>L</sub> = X<sub>C</sub> = 50 Ω（共振）。次の電流では、インピーダンスが Z = R だけになります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② X<sub>L</sub> = X<sub>C</sub> = 50 Ω で、ω<sub>0</sub> = 1/√(LC) = 200 rad/s と一致して共振していることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 共振時の電流・電力・電圧拡大：Z = R になる</h2>
+<p>スライスがまた変わりました。見るのは、共振時の回路です。インピーダンスは Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) で、共振では X<sub>L</sub> − X<sub>C</sub> = 0 なので Z = R = 10 Ω です。電流の最大値は I<sub>max</sub> = ε<sub>max</sub>/R = 100/10 = 10 A、実効値は I<sub>rms</sub> = 10/√2 ≈ 7.07 A です。電力は実効値で計算して、P = I<sub>rms</sub>²R = 7.07² × 10 = 500 W です。ε<sub>rms</sub> × I<sub>rms</sub> = 70.7 × 7.07 = 500 W でも同じです（共振では電流と起電力が同相なので、力率は 1 です）。</p>
+<p>各素子の電圧最大値は、V<sub>Rmax</sub> = I<sub>max</sub>R = 100 V、V<sub>Lmax</sub> = I<sub>max</sub>X<sub>L</sub> = 500 V、V<sub>Cmax</sub> = I<sub>max</sub>X<sub>C</sub> = 500 V です。コイルとコンデンサの電圧は、電源の 100 V の 5 倍になっています。電圧拡大率は Q = X<sub>L</sub>/R = 5.00 です。実効値では V<sub>Lrms</sub> = V<sub>Crms</sub> ≈ 354 V です。フェーザ図では、V<sub>R</sub> は電流と同じ向き、V<sub>L</sub> は 90° 進み、V<sub>C</sub> は 90° 遅れます。V<sub>L</sub> と V<sub>C</sub> は逆位相で打ち消し合い、合成は V<sub>R</sub> = ε = 100 V になります。電圧の最大値をそのまま足して 1100 V とするのはまちがいです（⑤の罠2）。</p>
+<svg class="fig" data-scene="scene-genRlcResMap-phasor" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="フェーザ図。VR=100 V は電流と同じ向き、VL=500 V は上向き、VC=500 V は下向きで、VL と VC は打ち消し合う。合成は電源の 100 V で、電圧拡大率は 5.0。"></svg>
+<script type="application/json" id="scene-genRlcResMap-phasor">{"type":"genRlcResMap","phase":"phasor","nTurns":100,"sM2":0.01,"bT":0.5,"omegaRadS":200,"rOhm":10,"indH":0.25,"capUF":100,"omegaHalf":100,"omegaDouble":400,"rVaryOhm":20,"capVaryUF":25}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>I<sub>max</sub> = 10 A と V<sub>Cmax</sub> = 500 V。次のエネルギーでは、この2つから U<sub>Lmax</sub> と U<sub>Cmax</sub> が決まります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Z = R = 10 Ω、I<sub>max</sub> = 10 A、P = 500 W、V<sub>Lmax</sub> = V<sub>Cmax</sub> = 500 V（Q = 5.00）になることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ エネルギー：L と C のあいだを往復する</h2>
+<p>最後のスライスです。見るのは、エネルギーの監査です。コイルのエネルギーの最大値は U<sub>Lmax</sub> = ½L·I<sub>max</sub>² = ½ × 0.25 × 10² = 12.5 J です。コンデンサのエネルギーの最大値は U<sub>Cmax</sub> = ½C·V<sub>Cmax</sub>² = ½ × 100×10⁻⁶ × 500² = 12.5 J です。2つは等しくなっています。電荷の最大値は Q<sub>max</sub> = C·V<sub>Cmax</sub> = 0.050 C で、I<sub>max</sub>/ω = 10/200 = 0.050 C でも同じです。</p>
+<p>時間変化では、電流が最大のときに U<sub>L</sub> が最大で U<sub>C</sub> は 0、電流が 0 のときに U<sub>C</sub> が最大で U<sub>L</sub> は 0 になります。和 U<sub>L</sub> + U<sub>C</sub> は常に 12.5 J で、エネルギーは L と C のあいだを往復しているだけです。電源が供給するのは、抵抗で消費される分だけです。1周期に供給するエネルギーは P·T = 500 × 0.0314 ≈ 15.7 J で、これは R の消費分です。L と C の往復する 12.5 J は、電源が供給するものではありません。図で、2つの曲線の和が一定の線になっていることを確かめてください。</p>
+<svg class="fig" data-scene="scene-genRlcResMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの時間変化。UL と UC は交互に最大 12.5 J になり、和は常に 12.5 J。電源が1周期に供給する 15.7 J は抵抗の消費分で、L と C の往復分は電源が供給しない。"></svg>
+<script type="application/json" id="scene-genRlcResMap-energy">{"type":"genRlcResMap","phase":"energy","nTurns":100,"sM2":0.01,"bT":0.5,"omegaRadS":200,"rOhm":10,"indH":0.25,"capUF":100,"omegaHalf":100,"omegaDouble":400,"rVaryOhm":20,"capVaryUF":25}</script>
+<div class="bridge"><strong>答え：</strong>ε<sub>max</sub> = 100 V（実効値 70.7 V）。X<sub>L</sub> = X<sub>C</sub> = 50 Ω で共振し、I<sub>max</sub> = 10 A、P = 500 W、V<sub>Lmax</sub> = V<sub>Cmax</sub> = 500 V（Q = 5.00）。エネルギーは U<sub>Lmax</sub> = U<sub>Cmax</sub> = 12.5 J です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ U<sub>Lmax</sub> = U<sub>Cmax</sub> = 12.5 J で和が一定、P·T = 15.7 J は R の消費分であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：最大値で電力を計算して P = ε<sub>max</sub>²/R = 1000 W とする——まちがいです。電力は実効値で計算します。正しくは P = ε<sub>rms</sub>²/R = 500 W で、罠1はちょうど2倍です。最大値は瞬間の値で、平均の電力には √2 の割り算が要ります。</p>
+<p>罠2：電圧最大値をスカラーで足して 100 + 500 + 500 = 1100 V とし、「V<sub>Cmax</sub> = 500 V が電源 100 V より大きいのはあり得ない」と言う——まちがいです。V<sub>L</sub> と V<sub>C</sub> は逆位相で、最大になる時刻がずれています。足せるのはフェーザ（位相を込めたベクトル）で、合成は 100 V です。共振では、素子の電圧が電源より大きくなるのが普通です。</p>
+<p>罠3：インピーダンスを Z = R + X<sub>L</sub> + X<sub>C</sub> = 110 Ω とする——まちがいです。X<sub>L</sub> と X<sub>C</sub> は逆向きに効くので、Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) です。罠3では I<sub>max</sub> = 0.909 A、P = 4.13 W になってしまいます。共振では X<sub>L</sub> − X<sub>C</sub> = 0 で、Z = R = 10 Ω です。</p>
+<p>罠4：「共振では X<sub>L</sub> と X<sub>C</sub> が消えるので、電流も流れない」として P = 0 とする——まちがいです。消えるのは電圧の和 V<sub>L</sub> + V<sub>C</sub> で、電流は最大になります。インピーダンスが最小（Z = R）になるからこそ、電流は最大です。</p>
+<svg class="fig" data-scene="scene-genRlcResMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比べ図。電力は正解 500 W、罠1では 1000 W、罠3では 4.13 W、罠4では 0 W。電圧は合成が 100 V なのに、罠2ではスカラー和 1100 V になってしまう。"></svg>
+<script type="application/json" id="scene-genRlcResMap-trap">{"type":"genRlcResMap","phase":"trap","nTurns":100,"sM2":0.01,"bT":0.5,"omegaRadS":200,"rOhm":10,"indH":0.25,"capUF":100,"omegaHalf":100,"omegaDouble":400,"rVaryOhm":20,"capVaryUF":25}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 電力は実効値、電圧はフェーザで足す、Z は差で効く、共振で電流は最大になることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 回転を半分（ω = 100 rad/s）にします。ここが橋渡し量 ω の二重作用です。発電側も半分になって ε<sub>max</sub> = 50 V になり、回路側は X<sub>L</sub> = 25 Ω、X<sub>C</sub> = 100 Ω になります。Z = √(10² + 75²) ≈ 75.7 Ω、I<sub>rms</sub> ≈ 0.467 A、P ≈ 2.18 W です。位相は φ ≈ −82.4° で、電流が進みます（容量性）。V<sub>Cmax</sub> ≈ 66.1 V です。ω を半分にすると、起電力の半減と共振からのずれが重なって、電力は 500 W から 2.18 W へ大きく落ちます。</p>
+<p>(B) 回転を2倍（ω = 400 rad/s）にします。ε<sub>max</sub> = 200 V、X<sub>L</sub> = 100 Ω、X<sub>C</sub> = 25 Ω で、Z ≈ 75.7 Ω と A と同じです。ところが I<sub>rms</sub> ≈ 1.87 A、P ≈ 34.9 W で、A の16倍です。位相は φ ≈ +82.4° で電流が遅れます（誘導性）。Z が同じでも P が16倍違うのは、ε<sub>max</sub> ∝ ω のためです。ω は電源と回路の両方に効く——これが橋渡し量の二重作用の証拠です。</p>
+<p>(C) 抵抗を2倍（R = 20 Ω）にします。X<sub>L</sub> = X<sub>C</sub> のままなので共振のままです。I<sub>rms</sub> ≈ 3.54 A、P = 250 W、V<sub>Cmax</sub> = 250 V、U<sub>Lmax</sub> ≈ 3.13 J です。R は共振条件には入らず、電流と電圧拡大（Q = X<sub>L</sub>/R = 2.5）を決めます。</p>
+<p>(D) コンデンサを C = 25 μF にします。X<sub>C</sub> = 200 Ω になり、共振から外れます。Z ≈ 150 Ω、I<sub>rms</sub> ≈ 0.470 A、P ≈ 2.21 W、φ ≈ −86.2° です。C を変えると ω<sub>0</sub> = 1/√(LC) が 400 rad/s へ移るので、ω = 200 rad/s では共振しません。</p>
+<svg class="fig" data-scene="scene-genRlcResMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。電力はもと 500 W、A（ω半分）で 2.18 W、B（ω2倍）で 34.9 W、C（R2倍）で 250 W、D（C=25 μF）で 2.21 W。A と B は Z が同じでも電力が16倍違う。"></svg>
+<script type="application/json" id="scene-genRlcResMap-vary">{"type":"genRlcResMap","phase":"vary","nTurns":100,"sM2":0.01,"bT":0.5,"omegaRadS":200,"rOhm":10,"indH":0.25,"capUF":100,"omegaHalf":100,"omegaDouble":400,"rVaryOhm":20,"capVaryUF":25}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) P = 2.18 W、(B) P = 34.9 W（A の16倍）、(C) P = 250 W、(D) P = 2.21 W を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第14問です。①発電では、ε<sub>max</sub> = NBSω = 100 V（実効値 70.7 V）を求めました。②共振条件では、X<sub>L</sub> = X<sub>C</sub> = 50 Ω で ω<sub>0</sub> = 200 rad/s と一致することを確かめました。③電流・電力では、Z = R = 10 Ω、I<sub>max</sub> = 10 A、P = 500 W、V<sub>Lmax</sub> = V<sub>Cmax</sub> = 500 V（Q = 5.00）を求めました。④エネルギーでは、U<sub>Lmax</sub> = U<sub>Cmax</sub> = 12.5 J の往復と、電源の供給 P·T = 15.7 J（R の消費分）を分けました。橋渡し量 ω が電源と回路の両方に効くことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="generator.html">組み合わせ問題AK・回転コイル発電機</a>、<a href="ac-rlc.html">組み合わせ問題AT・交流RLC回路＋共振＋電力</a>、<a href="capacitor.html">第9問・コンデンサ</a>、<a href="rlc-charge.html">組み合わせ問題AR・RLC回路の過渡応答</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGenRlcResMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
