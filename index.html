@@ -1287,6 +1287,13 @@
   <p id="progress-combo-gen-trans-heat-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GH：切り分けマップ第11問 光電効果→加速電場→磁場半円→スクリーン</h2>
+  <p>Phase 3「切り分けマップ」形式の第11問。系（光子＋金属板／電子＋加速電場／電子＋磁場）で切り、橋渡し量（Kmax[eV] → K → v → r）でつなぐ。設定は λ = 310 nm、W = 2.00 eV、加速 6.00 V・d = 0.10 m、B = 9.5×10⁻⁵ T（奥向き）。系1（光電効果）：E = 4.00 eV、Kmax = 2.00 eV、阻止電圧 2.00 V、限界波長 620 nm。系2（加速）：K = 8.00 eV、v = 1.68×10⁶ m/s、加速時間 7.95×10⁻⁸ s（電場は左向き、電子への力は右向き）。系3（磁場半円）：電子は下へ曲がり r = 0.100 m、ずれ 2r = 0.201 m（入射点の真下）、T = 3.76×10⁻⁷ s、全時間 2.68×10⁻⁷ s。W を引かずに K = 10.0 eV としてずれ 0.225 m とする、初速を忘れて K = 6.00 eV としてずれ 0.174 m とする、ずれを r = 0.100 m とする、T が v で変わると思う、d/v = 5.96×10⁻⁸ s とするのもまちがい。λ = 248 nm ではずれ 0.213 m・T 不変、λ = 620 nm では光電子が出ない、加速なしでは r 半分・T 同じ、B 2倍では r は加速なしと同じで T 半分。橋渡し量は「Kmax（eVのまま）→ v」。</p>
+  <p><a href="content/mechanics/photoelectric-accel-circle-map.html">切り分けマップ第11問 光電効果→加速電場→磁場半円→スクリーンのドリルを開く →</a></p>
+  <p id="progress-combo-photoelectric-accel-circle-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -1903,6 +1910,8 @@
       p.comboStringSoundBeatMapDone ? '進捗：組み合わせ問題GF・切り分けマップ第9問 弦の振動→空気中の音→うなりを完了済み ✓' : '進捗：まだ組み合わせ問題GF・切り分けマップ第9問 弦の振動→空気中の音→うなりは未完了';
     document.getElementById('progress-combo-gen-trans-heat-map').textContent =
       p.comboGenTransHeatMapDone ? '進捗：組み合わせ問題GG・切り分けマップ第10問 交流発電→変圧器→抵抗発熱を完了済み ✓' : '進捗：まだ組み合わせ問題GG・切り分けマップ第10問 交流発電→変圧器→抵抗発熱は未完了';
+    document.getElementById('progress-combo-photoelectric-accel-circle-map').textContent =
+      p.comboPhotoAccelCircleMapDone ? '進捗：組み合わせ問題GH・切り分けマップ第11問 光電効果→加速電場→磁場半円→スクリーンを完了済み ✓' : '進捗：まだ組み合わせ問題GH・切り分けマップ第11問 光電効果→加速電場→磁場半円→スクリーンは未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2151,6 +2160,7 @@
     document.getElementById('progress-combo-gas-process-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-string-sound-beat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-gen-trans-heat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-photoelectric-accel-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
