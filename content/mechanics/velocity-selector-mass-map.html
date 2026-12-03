@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GY：切り分けマップ第28問 速度選別器→磁場半円→同位体の分離</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GY：切り分けマップ第28問 速度選別器→磁場半円→同位体の分離</h1>
+<p>質量数が 20 と 22 の同位体のイオンを分けます。イオンはどちらも 1 価の正イオンで、電荷は q = 1.60×10<sup>−19</sup> C、質量は質量数に 1.66×10<sup>−27</sup> kg をかけたものとします。イオンはまず速度選別器に入ります。選別器は、間隔 1.0 cm の平行板に電圧 500 V をかけた電場と、磁束密度 B<sub>1</sub> = 0.25 T の磁場を重ねた場所で、板の長さは 10 cm、出口のスリットは中心軸上にあります。選別器をまっすぐ抜けたイオンは、次に磁束密度 B<sub>2</sub> = 0.50 T の磁場だけの場所に入り、半円を描いて、入口と同じ平面にある検出板に着地します。求めるものは、(1) 選別器をまっすぐ抜ける速さ、(2) 2 種のイオンの半円の半径と着地点の間隔、(3) 半円にかかる時間、です。</p>
+<p>この問題は、r = mv/(qB) をいきなり使う問題ではありません。半径の式の v は、選別器が決めた速さです。選別器が何を選ぶのかを決めなければ、半径も決まりません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（速度選別器→磁場セクター→分離の監査→時間の監査）</strong>で切り分けます。橋渡し量は、①で決まる速さ v から半径 r へ、さらに着地点 x = 2r と分離 Δx へとつながります。③では、運動エネルギーが同じ v でも違うことを監査し、④では、半円の時間が v によらないことを監査します。</p>
+<p><strong>モデルの明記：</strong>イオンの重力は無視します。選別器の電場は平行板のあいだで一様とし、磁場は電場と直交して紙面の奥向きとします。イオンは中心軸に沿って入射します。セクターの磁場も一様で、イオンは検出板に垂直な向きに入り、半円を描いて同じ検出板に戻ります。検出板上の着地点は、入口のスリットからの距離 x で測ります。2 種のイオンは電荷が同じで、質量だけが違います。</p>
+<p>既存の問題との違いも明記しておきます。<a href="selector-circle.html">組み合わせ問題AX・加速＋速度選別＋磁場円運動</a>は、電圧で加速した陽子と重水素を扱い、選別器を通れるかどうかが主題です。GY では、加速の段はなく、選別器が決めた速さが同位体の分離の間隔と時間にどうつながるかを監査するところが新しいところです。磁場中の円運動そのものは<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>で扱います。</p>
+<p>土台になっている問題：<a href="selector-circle.html">組み合わせ問題AX・加速＋速度選別＋磁場円運動</a>（電気の力と磁気の力のつり合い qE = qvB の土台）、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>（ローレンツ力が向心力になる半径 r = mv/(qB) と周期の土台）。GY では、選別器の速さを橋渡しにして、分離の間隔と時間までつなぐところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で選別器を抜ける速さ v が決まります。②でその v が半径 r に変わります。③で着地点の間隔 Δx を監査します。④では、半円の時間が v によらないことを監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-velocitySelectorMassMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①選別器ではE/B1からv=2.0×10⁵m/s。②セクター半円ではr=8.30/9.13cm。③分離の監査ではΔx=1.66cm。④時間の監査ではt=πm/(qB2)。橋渡し量はv→r→Δxで、tはvによらない。"></svg>
+<script type="application/json" id="scene-velocitySelectorMassMap-map">{"type":"velocitySelectorMassMap","phase":"map","VV":500,"dM":0.01,"B1T":0.25,"B2T":0.5,"LM":0.1,"uKg":1.66e-27,"qC":1.6e-19,"A1":20,"A2":22}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①選別器</td><td>qE と qvB<sub>1</sub> のつり合い</td><td>E = V/d と v = E/B<sub>1</sub></td><td><strong>v = 2.0×10<sup>5</sup> m/s</strong></td></tr>
+<tr><td>②セクター</td><td>ローレンツ力 = 向心力</td><td>r = mv/(qB<sub>2</sub>)</td><td><strong>r = 8.30 / 9.13 cm</strong></td></tr>
+<tr><td>③分離</td><td>着地点 x = 2r</td><td>Δx = 2(r<sub>22</sub> − r<sub>20</sub>)</td><td><strong>Δx = 1.66 cm</strong></td></tr>
+<tr><td>④時間</td><td>半円は周期の半分</td><td>t = πm/(qB<sub>2</sub>)</td><td><strong>t = 1.304 / 1.434 µs</strong></td></tr>
+</table>
+<ul>
+<li>① 選別器——E = 5.0×10<sup>4</sup> V/m、v = E/B<sub>1</sub> = 2.0×10<sup>5</sup> m/s、力は qE = qvB<sub>1</sub> = 8.0×10<sup>−15</sup> N</li>
+<li>② セクター——r<sub>20</sub> = 8.30 cm、r<sub>22</sub> = 9.13 cm、着地点は 16.60 cm と 18.26 cm</li>
+<li>③ 分離——Δx = 1.66 cm、運動エネルギーは 4150 eV と 4565 eV で違う</li>
+<li>④ 時間——t<sub>20</sub> = 1.304 µs、t<sub>22</sub> = 1.434 µs、v を変えても t は変わらない</li>
+<li>⑤ 罠：選別器は重いイオンをはじくと思う、速さが 10% ずれても通ると思う、x = r とする、r が √m に比例すると思う、t が v で変わると思う、選別条件に q や m が入ると思う</li>
+<li>⑥ 変えたら：E を 2 倍、B<sub>1</sub> を 2 倍、B<sub>2</sub> を 2 倍、q = 2e、B<sub>2</sub> を半分</li>
+</ul>
+<p>図の縮尺：板の長さは 2600 px/m、板の半間隔と偏向は 10 px/mm（板間隔は誇張して描いています）、力の矢印は 8.75×10<sup>15</sup> px/N、半円の半径は 900 px/m、着地点の棒は 1100 px/m、時間の棒は 130 px/µs、運動エネルギーの棒は 0.045 px/eV、分離の棒は 60 px/cm です。</p>
+
+<div class="step" id="step1">
+<h2>① 速度選別器：v = E/B<sub>1</sub>（質量によらない）</h2>
+<p>まずスライスを決めます。見るのは、選別器の中だけです。平行板の電場は E = V/d = 500/0.010 = 5.0×10<sup>4</sup> V/m です。イオンには、電場から電気の力 qE がはたらき、磁場から磁気の力 qvB<sub>1</sub> がはたらきます。図では、電場は下向き、磁場は紙面の奥向きなので、電気の力は下向き、磁気の力は上向きで、2 つの力は逆向きです。まっすぐ進むのは、2 つの力がつり合うとき、つまり qE = qvB<sub>1</sub> のときです。両辺の q が消えて、v = E/B<sub>1</sub> = 5.0×10<sup>4</sup>/0.25 = 2.0×10<sup>5</sup> m/s になります。力の大きさは qE = 1.60×10<sup>−19</sup> × 5.0×10<sup>4</sup> = 8.0×10<sup>−15</sup> N で、qvB<sub>1</sub> も同じ 8.0×10<sup>−15</sup> N です。</p>
+<svg class="fig" data-scene="scene-velocitySelectorMassMap-selector" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="速度選別器。平行板500V・間隔1.0cmの電場E=5.0×10⁴V/mと、奥向きの磁場B1=0.25Tが重なっている。イオンは中心軸をまっすぐ進み、v=E/B1=2.0×10⁵m/sで出射する。"></svg>
+<script type="application/json" id="scene-velocitySelectorMassMap-selector">{"type":"velocitySelectorMassMap","phase":"selector","VV":500,"dM":0.01,"B1T":0.25,"B2T":0.5,"LM":0.1,"uKg":1.66e-27,"qC":1.6e-19,"A1":20,"A2":22}</script>
+<p>ここがこの問題の肝です。つり合いの式 qE = qvB<sub>1</sub> には、質量 m が入っていません。電荷 q も両辺で消えます。だから、質量数 20 のイオンも 22 のイオンも、速さが 2.0×10<sup>5</sup> m/s であれば、どちらもまっすぐ進んで出口のスリットを抜けます。選別器が選ぶのは速さであって、質量ではありません。「重いイオンははじかれる」と思うのはまちがいです（⑤の罠1）。選別器を通る時間は L/v = 0.10/(2.0×10<sup>5</sup>) = 0.500 µs です。力の矢印の図では、2 つの力が同じ長さであることと、式に m が入らないことを確かめます。</p>
+<svg class="fig" data-scene="scene-velocitySelectorMassMap-balance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="力のつり合い。電気の力qE=8.0×10⁻¹⁵Nと磁気の力qvB1=8.0×10⁻¹⁵Nが逆向きでつり合う。qE=qvB1からv=E/B1となり、質量は式に入らない。"></svg>
+<script type="application/json" id="scene-velocitySelectorMassMap-balance">{"type":"velocitySelectorMassMap","phase":"balance","VV":500,"dM":0.01,"B1T":0.25,"B2T":0.5,"LM":0.1,"uKg":1.66e-27,"qC":1.6e-19,"A1":20,"A2":22}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v = 2.0×10<sup>5</sup> m/s（両同位体共通）。次の②では、この v を使ってセクターの半径を求めます。質量の違いは、ここから先で効いてきます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① E = 5.0×10<sup>4</sup> V/m、qE = qvB<sub>1</sub> = 8.0×10<sup>−15</sup> N から v = E/B<sub>1</sub> = 2.0×10<sup>5</sup> m/s となり、式に質量が入らないので 20u も 22u も同じ速さで通過し、通過時間は 0.500 µs であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 磁場セクター：r = mv/(qB<sub>2</sub>)</h2>
+<p>スライスが変わりました。今度は、磁場だけのセクターの中を見ます。イオンは検出板に垂直な向きに入り、ローレンツ力 qvB<sub>2</sub> を向心力として円運動します。qvB<sub>2</sub> = mv<sup>2</sup>/r から、半径は r = mv/(qB<sub>2</sub>) です。ここで初めて質量が効きます。質量数 20 のイオンの質量は m<sub>20</sub> = 20 × 1.66×10<sup>−27</sup> = 3.320×10<sup>−26</sup> kg、22 のイオンは m<sub>22</sub> = 3.652×10<sup>−26</sup> kg です。①の v = 2.0×10<sup>5</sup> m/s を使うと、r<sub>20</sub> = 3.320×10<sup>−26</sup> × 2.0×10<sup>5</sup>/(1.60×10<sup>−19</sup> × 0.50) = 0.0830 m、つまり 8.30 cm です。r<sub>22</sub> は質量の比の分だけ大きく、8.30 × 22/20 = 9.13 cm になります。半径の比が質量の比に等しいのは、v と q と B<sub>2</sub> が共通だからです。</p>
+<svg class="fig" data-scene="scene-velocitySelectorMassMap-sector" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁場セクターの半円。20uはr=8.30cmでx=16.60cmに、22uはr=9.13cmでx=18.26cmに着地する。着地点の間隔はΔx=1.66cmで、B2=0.50T。"></svg>
+<script type="application/json" id="scene-velocitySelectorMassMap-sector">{"type":"velocitySelectorMassMap","phase":"sector","VV":500,"dM":0.01,"B1T":0.25,"B2T":0.5,"LM":0.1,"uKg":1.66e-27,"qC":1.6e-19,"A1":20,"A2":22}</script>
+<p>イオンは半円を描いて、入口と同じ検出板に戻ります。半円の直径が着地点までの距離になるので、着地点は x = 2r です。20u は x<sub>20</sub> = 16.60 cm、22u は x<sub>22</sub> = 18.26 cm に着地します。x = r とするのはまちがいです（⑤の罠3）。図の半円は、半径の縮尺どおりに描いてあり、着地点が入口から直径の分だけ離れていることを確かめられます。運動量 p = mv で書くと r = p/(qB<sub>2</sub>) となり、セクターは運動量の大きさで分ける装置だともいえます。p<sub>20</sub> = 6.640×10<sup>−21</sup> kg·m/s、p<sub>22</sub> = 7.304×10<sup>−21</sup> kg·m/s です。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>r<sub>20</sub> = 8.30 cm、r<sub>22</sub> = 9.13 cm。次の③では、着地点の間隔 Δx を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② m<sub>20</sub> = 3.320×10<sup>−26</sup> kg・m<sub>22</sub> = 3.652×10<sup>−26</sup> kg から r = mv/(qB<sub>2</sub>) で r<sub>20</sub> = 8.30 cm・r<sub>22</sub> = 9.13 cm（比は質量の比 22/20）となり、着地点は x = 2r で 16.60 cm と 18.26 cm であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 分離の監査：Δx = 2(r<sub>22</sub> − r<sub>20</sub>) = 1.66 cm</h2>
+<p>スライスがまた変わりました。今度は、2 つの着地点の間隔を見ます。Δx = x<sub>22</sub> − x<sub>20</sub> = 2(r<sub>22</sub> − r<sub>20</sub>) = 2 × (9.13 − 8.30) = 1.66 cm です。半径の差 0.83 cm が、直径の分だけ 2 倍になって着地点の間隔になります。Δx を半径の差そのまま 0.83 cm とするのはまちがいです（⑤の罠3）。検出板の上で 2 種のイオンは 1.66 cm 離れて着地するので、この間隔で同位体を分けることができます。図の棒は、x = 2r の内訳を r + r で示し、差が Δx になることを確かめるためのものです。</p>
+<svg class="fig" data-scene="scene-velocitySelectorMassMap-landing" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="着地点の分離。20uの着地点16.60cmはr+r、22uの着地点18.26cmはr+rで、差はΔx=2×(9.13−8.30)=1.66cm。"></svg>
+<script type="application/json" id="scene-velocitySelectorMassMap-landing">{"type":"velocitySelectorMassMap","phase":"landing","VV":500,"dM":0.01,"B1T":0.25,"B2T":0.5,"LM":0.1,"uKg":1.66e-27,"qC":1.6e-19,"A1":20,"A2":22}</script>
+<p>監査をもう1つ行います。2 種のイオンの運動エネルギーは、同じ v でも違います。K = ½mv<sup>2</sup> から、20u は ½ × 3.320×10<sup>−26</sup> × (2.0×10<sup>5</sup>)<sup>2</sup> = 6.640×10<sup>−16</sup> J、電子ボルトでは 4150 eV です。22u は 7.304×10<sup>−16</sup> J、4565 eV です。比は 4565/4150 = 1.10 で、質量の比 22/20 に等しくなります。選別器を通ったイオンのエネルギーはそろっていません。選別器は速度を選ぶのであって、エネルギーをそろえる装置ではない、という監査です。セクターが分けるのは、v が共通のもとでの質量の違いです。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Δx = 1.66 cm、K = 4150 / 4565 eV。次の④では、半円にかかる時間を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Δx = 2(r<sub>22</sub> − r<sub>20</sub>) = 1.66 cm で、運動エネルギーは 20u が 4150 eV・22u が 4565 eV（比は質量の比 1.10）と違い、選別器はエネルギーをそろえていないことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 時間の監査：t = πm/(qB<sub>2</sub>) は v によらない</h2>
+<p>最後のスライスです。半円にかかる時間を求めます。円運動の周期は T = 2πm/(qB<sub>2</sub>) で、半円はその半分なので、t = πm/(qB<sub>2</sub>) です。20u では t<sub>20</sub> = π × 3.320×10<sup>−26</sup>/(1.60×10<sup>−19</sup> × 0.50) = 1.304 µs（正確には 1.3038 µs）、22u では t<sub>22</sub> = 1.434 µs（1.4341 µs）です。周期で書くと T<sub>20</sub> = 2.608 µs、T<sub>22</sub> = 2.868 µs です。半円の時間は周期の半分であり、周期そのものと取り違えないようにします（⑤の罠5）。</p>
+<svg class="fig" data-scene="scene-velocitySelectorMassMap-time" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="半円の時間の監査。20uは1.304µs、22uは1.434µs。Eを2倍にしてvが2倍になっても、時間の棒の長さは変わらない。t=πm/(qB2)=πr/v。"></svg>
+<script type="application/json" id="scene-velocitySelectorMassMap-time">{"type":"velocitySelectorMassMap","phase":"time","VV":500,"dM":0.01,"B1T":0.25,"B2T":0.5,"LM":0.1,"uKg":1.66e-27,"qC":1.6e-19,"A1":20,"A2":22}</script>
+<p>監査の要点は、t の式に v が入っていないことです。半円の長さは πr で、速さ v で割ると t = πr/v になりますが、r = mv/(qB<sub>2</sub>) を入れると v が消えて t = πm/(qB<sub>2</sub>) に戻ります。速いイオンは大きな半円を描くので、かかる時間は変わりません。図の棒は、E を 2 倍にして v を 2 倍にした場合でも、時間の棒の長さが変わらないことを示しています（⑥の変奏A）。時間の比 t<sub>22</sub>/t<sub>20</sub> も質量の比 1.10 に等しくなります。</p>
+<div class="bridge"><strong>答え：</strong>選別器を抜ける速さは v = 2.0×10<sup>5</sup> m/s です。半径は r<sub>20</sub> = 8.30 cm、r<sub>22</sub> = 9.13 cm、着地点の間隔は Δx = 1.66 cm です。半円の時間は t<sub>20</sub> = 1.304 µs、t<sub>22</sub> = 1.434 µs で、v によらず質量と B<sub>2</sub> で決まります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ t = πm/(qB<sub>2</sub>) から t<sub>20</sub> = 1.304 µs・t<sub>22</sub> = 1.434 µs（周期は 2.608 µs・2.868 µs）で、t = πr/v でも同じになり、v が 2 倍になっても r が 2 倍になるので t は変わらないことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：選別器は重いイオンをはじく、同じ v なら運動エネルギーも同じだと思う——まちがいです。つり合い qE = qvB<sub>1</sub> に質量は入らないので、22u も 2.0×10<sup>5</sup> m/s で通過します。運動エネルギーは 20u が 4150 eV、22u が 4565 eV と違います。図の棒は、正しい 4565 eV と、同じだと思った 4150 eV を比べています。選別器は速度を選ぶのであって、質量やエネルギーを選ぶのではありません。</p>
+<svg class="fig" data-scene="scene-velocitySelectorMassMap-trapEnergy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠1の対比。同じvでも運動エネルギーは20uが4150eV、22uが4565eVで違う。同じだと思った4150eVはまちがい。KEの比は質量の比22/20=1.10。"></svg>
+<script type="application/json" id="scene-velocitySelectorMassMap-trapEnergy">{"type":"velocitySelectorMassMap","phase":"trapEnergy","VV":500,"dM":0.01,"B1T":0.25,"B2T":0.5,"LM":0.1,"uKg":1.66e-27,"qC":1.6e-19,"A1":20,"A2":22}</script>
+<p>罠2：速さが 10% ずれたイオンも、板に当たらなければ通ると思う——まちがいです。v が 0.9 倍のイオンでは、合力は q(E − vB<sub>1</sub>) = +8.0×10<sup>−16</sup> N で電場の向きに曲がり、板の長さ 10 cm を通るあいだに 20u で +3.719 mm 偏向します。1.1 倍では合力は −8.0×10<sup>−16</sup> N で磁場の向きに曲がり、−2.489 mm 偏向します。偏向は ½a(L/v)<sup>2</sup> で計算し、22u では +3.381 mm と −2.263 mm です。板の半間隔は 5 mm なので板には当たりませんが、出口のスリットは中心軸上にあるので、軸から数 mm ずれたイオンはスリットを外れて通れません。出口での傾きは 20u で 4.25° と 2.85° です。偏向の向きが 0.9 倍と 1.1 倍で逆になること、大きさが対称でないこと（通る時間が違うため）に注意します。</p>
+<svg class="fig" data-scene="scene-velocitySelectorMassMap-trapDeflect" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠2の偏向。0.9v0のイオンは電場側に+3.72mm、1.1v0のイオンは磁場側に−2.49mm偏向する。板の半間隔5mmには当たらないが、軸上の出口スリットを外れる。合力は±8.0×10⁻¹⁶N。"></svg>
+<script type="application/json" id="scene-velocitySelectorMassMap-trapDeflect">{"type":"velocitySelectorMassMap","phase":"trapDeflect","VV":500,"dM":0.01,"B1T":0.25,"B2T":0.5,"LM":0.1,"uKg":1.66e-27,"qC":1.6e-19,"A1":20,"A2":22}</script>
+<p>罠3：着地点を x = r とし、Δx = 0.83 cm とする——まちがいです。半円の着地点は直径の分だけ離れるので x = 2r で、Δx = 1.66 cm です。半径の差と着地点の差を取り違えると、分離の間隔を半分に見積もります。</p>
+<p>罠4：半径が √m に比例すると思う——まちがいです。√m の比例は、電圧で加速してエネルギーがそろった場合の話です。GY では v がそろっているので、r は m に比例し、r<sub>22</sub> = 9.13 cm です。√m で計算すると r<sub>22</sub> = 8.71 cm、Δx = 0.81 cm になってしまいます。何がそろっているか（v か K か）で、比例の形が変わります。</p>
+<p>罠5：半円の時間は速いイオンほど短いと思う、周期 T を半円の時間とする——まちがいです。t = πm/(qB<sub>2</sub>) に v は入らず、v が 2 倍になっても r が 2 倍になるので t は変わりません。また、半円の時間は周期の半分で、20u では T = 2.608 µs に対して t = 1.304 µs です。</p>
+<p>罠6：選別条件に電荷 q や質量 m が入ると思う——まちがいです。qE = qvB<sub>1</sub> の両辺で q が消え、m は式に現れません。2 価のイオン（q = 2e）でも、選ばれる速さは同じ 2.0×10<sup>5</sup> m/s です（⑥の変奏D）。変わるのはセクターでの半径と時間です。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ KE は 4150 eV と 4565 eV で違い、v が 0.9 倍で +3.719 mm・1.1 倍で −2.489 mm 偏向して軸上のスリットを外れ（合力 ±8.0×10<sup>−16</sup> N、板には当たらない）、Δx は 0.83 cm でも 0.81 cm でもなく 1.66 cm で、t は v によらず周期の半分であり、選別条件に q と m は入らないことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 電場を 2 倍にする場合です（電圧 1000 V、E = 1.0×10<sup>5</sup> V/m）。選ばれる速さは v = 4.0×10<sup>5</sup> m/s と 2 倍になります。半径は r<sub>20</sub> = 16.60 cm、r<sub>22</sub> = 18.26 cm と 2 倍になり、Δx = 3.32 cm と 2 倍になります。運動エネルギーは 4 倍の 16600 eV と 18260 eV です。半円の時間は変わらず、1.304 µs と 1.434 µs です。分離を広げたいなら、速さを上げるのが効きます。</p>
+<p>(B) 選別器の磁場を B<sub>1</sub> = 0.50 T と 2 倍にする場合です。v = E/B<sub>1</sub> = 1.0×10<sup>5</sup> m/s と半分になります。半径は 4.15 cm と 4.565 cm、Δx = 0.83 cm と半分になり、運動エネルギーは 4 分の 1 の 1037.5 eV と 1141.25 eV です。時間は変わりません。E と B<sub>1</sub> は、比 E/B<sub>1</sub> としてだけ効きます。</p>
+<p>(C) セクターの磁場を B<sub>2</sub> = 1.0 T と 2 倍にする場合です。v は変わりません。半径は 4.15 cm と 4.565 cm と半分になり、Δx = 0.83 cm です。時間も半分になり、0.652 µs と 0.717 µs です。B<sub>2</sub> は半径と時間の両方に効きます。</p>
+<p>(D) イオンが 2 価（q = 2e）の場合です。選別器では q が消えるので、v = 2.0×10<sup>5</sup> m/s は変わりません。セクターでは半径が半分の 4.15 cm と 4.565 cm、Δx = 0.83 cm、時間は半分の 0.652 µs と 0.717 µs です。(C) と同じ結果になるのは、r と t が qB<sub>2</sub> の積で決まるからです。</p>
+<p>(E) セクターの磁場を B<sub>2</sub> = 0.25 T と半分にする場合です。半径は 16.60 cm と 18.26 cm と 2 倍になり、Δx = 3.32 cm です。時間は 2 倍の 2.608 µs と 2.868 µs です。(A) と同じ Δx ですが、こちらは時間が長くなります。Δx だけでは、どちらの変え方かは区別できません。</p>
+<svg class="fig" data-scene="scene-velocitySelectorMassMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの分離Δxの比べ。本問は1.66cm、E×2では3.32cm、B1×2では0.83cm、B2×2では0.83cm、q=2eでは0.83cm、B2÷2では3.32cm。"></svg>
+<script type="application/json" id="scene-velocitySelectorMassMap-vary">{"type":"velocitySelectorMassMap","phase":"vary","VV":500,"dM":0.01,"B1T":0.25,"B2T":0.5,"LM":0.1,"uKg":1.66e-27,"qC":1.6e-19,"A1":20,"A2":22}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) E×2 で v = 4.0×10<sup>5</sup> m/s・Δx = 3.32 cm・t 不変、(B) B<sub>1</sub>×2 で v = 1.0×10<sup>5</sup> m/s・Δx = 0.83 cm、(C) B<sub>2</sub>×2 で Δx = 0.83 cm・t は 0.652 / 0.717 µs、(D) q = 2e で v 不変・Δx = 0.83 cm、(E) B<sub>2</sub>÷2 で Δx = 3.32 cm・t は 2.608 / 2.868 µs であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第28問です。①選別器では、qE = qvB<sub>1</sub> から v = E/B<sub>1</sub> = 2.0×10<sup>5</sup> m/s を求めました。質量は式に入りません。②セクターでは、r = mv/(qB<sub>2</sub>) から r<sub>20</sub> = 8.30 cm、r<sub>22</sub> = 9.13 cm を求めました。③分離では、Δx = 2(r<sub>22</sub> − r<sub>20</sub>) = 1.66 cm と、運動エネルギーが 4150 / 4565 eV で違うことを監査しました。④時間では、t = πm/(qB<sub>2</sub>) = 1.304 / 1.434 µs が v によらないことを監査しました。系で切り、橋渡し量 v→r→Δx でつなぐことが、この問題の要点です。AX では選別器を通れるかが主題でしたが、GY では分離の間隔と時間まで監査します。</p>
+<p>土台で確かめる：<a href="selector-circle.html">組み合わせ問題AX・加速＋速度選別＋磁場円運動</a>（力のつり合いの土台）、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>（半径と周期の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboVelocitySelectorMassMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
