@@ -1397,6 +1397,13 @@
   <p><a href="content/mechanics/rl-energy-heat-map.html">切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査のドリルを開く →</a></p>
   <p id="progress-combo-rl-energy-heat-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題GY：切り分けマップ第28問 速度選別器→磁場半円→同位体の分離</h2>
+  <p>Phase 3「切り分けマップ」形式の第28問。系（速度選別器→磁場セクター→分離の監査→時間の監査）で切り、橋渡し量（速さ v = E/B1→半径 r = mv/(qB2)→着地点 x = 2r と分離 Δx）でつなぐ。設定は平行板 500 V・間隔 1.0 cm、B1 = 0.25 T、B2 = 0.50 T、同位体 A = 20/22、q = 1.60×10⁻¹⁹ C。AX（選別器を通れるかが主題）との違いを明記し、GY は分離の間隔と時間まで監査する。①選別器：E = 5.0×10⁴ V/m、v = 2.0×10⁵ m/s、qE = qvB1 = 8.0×10⁻¹⁵ N、質量は式に入らない。②セクター：r = 8.30 / 9.13 cm、着地点は 16.60 / 18.26 cm。③分離：Δx = 1.66 cm、運動エネルギーは 4150 / 4565 eV で違う。④時間：t = πm/(qB2) = 1.304 / 1.434 µs、v によらない。選別器は重いイオンをはじくと思う、v が 10% ずれる（+3.719 / −2.489 mm 偏向して軸上のスリットを外れる）、x = r とする（Δx = 0.83 cm）、r が √m に比例すると思う（Δx = 0.81 cm）、t が v で変わると思う、選別条件に q や m が入ると思うのもまちがい。E×2 では v = 4.0×10⁵ m/s・Δx = 3.32 cm・t 不変、B1×2 では Δx = 0.83 cm、B2×2 では Δx = 0.83 cm・t 半分、q = 2e では v 不変・Δx = 0.83 cm、B2÷2 では Δx = 3.32 cm・t 2倍。橋渡し量は「v→r→Δx」。</p>
+  <p><a href="content/mechanics/velocity-selector-mass-map.html">切り分けマップ第28問 速度選別器→磁場半円→同位体の分離のドリルを開く →</a></p>
+  <p id="progress-combo-velocity-selector-mass-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2057,6 +2064,8 @@
       p.comboElevatorStringBeatMapDone ? '進捗：組み合わせ問題GW：切り分けマップ第26問 加速する張力→弦の振動数→うなりを完了済み ✓' : '進捗：まだ組み合わせ問題GW：切り分けマップ第26問 加速する張力→弦の振動数→うなりは未完了';
     document.getElementById('progress-combo-rl-energy-heat-map').textContent =
       p.comboRlEnergyHeatMapDone ? '進捗：組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査を完了済み ✓' : '進捗：まだ組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査は未完了';
+    document.getElementById('progress-combo-velocity-selector-mass-map').textContent =
+      p.comboVelocitySelectorMassMapDone ? '進捗：組み合わせ問題GY：切り分けマップ第28問 速度選別器→磁場半円→同位体の分離を完了済み ✓' : '進捗：まだ組み合わせ問題GY：切り分けマップ第28問 速度選別器→磁場半円→同位体の分離は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2322,6 +2331,7 @@
     document.getElementById('progress-combo-xray-bragg-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-elevator-string-beat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-rl-energy-heat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-velocity-selector-mass-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

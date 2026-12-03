@@ -5229,6 +5229,139 @@ function rlEnergyHeatMapForces(data) {
   return []; // 矢印・棒・曲線は drawBase が描く（長さは derived の縮尺で決まる）。
 }
 
+function velocitySelectorMassMapDerived(data) {
+  const V = data.VV, dGap = data.dM, B1 = data.B1T, B2 = data.B2T, L = data.LM;
+  const u = data.uKg, q = data.qC, A1 = data.A1, A2 = data.A2;
+  const E = V / dGap;
+  const v = E / B1;
+  const mk = (A, vv, qq, BB2) => {
+    const m = A * u;
+    const r = (m * vv) / (qq * BB2);
+    const t = (Math.PI * m) / (qq * BB2);
+    const KEJ = 0.5 * m * vv * vv;
+    return { A, m, r, rCm: r * 100, xCm: 2 * r * 100, t, tUs: t * 1e6, KEJ, KEeV: KEJ / q, omega: (qq * BB2) / m, T: 2 * t, p: m * vv, tViaRv: (Math.PI * r) / vv };
+  };
+  const i1 = mk(A1, v, q, B2), i2 = mk(A2, v, q, B2);
+  const dxCm = i2.xCm - i1.xCm;
+  const FE = q * E, FB = q * v * B1, transit = L / v;
+  // 罠2：v が ±10% ずれたイオン。合力 q(E−vB1)、偏向は ½a(L/v)²（a=F/m、質量で変わる）。
+  const trapMk = (f, A) => {
+    const vv = f * v, F = q * (E - vv * B1), m = A * u;
+    const a = F / m, tt = L / vv, y = 0.5 * a * tt * tt, vy = a * tt;
+    return { f, A, vv, F, a, t: tt, y, yMm: y * 1000, vy, angDeg: (Math.atan2(Math.abs(vy), vv) * 180) / Math.PI };
+  };
+  const tr09a = trapMk(0.9, A1), tr11a = trapMk(1.1, A1), tr09b = trapMk(0.9, A2), tr11b = trapMk(1.1, A2);
+  const halfGapMm = (dGap / 2) * 1000;
+  // 罠：x=r とする、r∝√m とする（加速型の混同）。
+  const trapXRdx = i2.rCm - i1.rCm;
+  const trapSqrtR2 = i1.rCm * Math.sqrt(A2 / A1), trapSqrtDx = 2 * (trapSqrtR2 - i1.rCm);
+  // 変奏：E×2、B1×2、B2×2、q=2e、B2÷2。
+  const vE2 = { v: (2 * E) / B1, i1: mk(A1, (2 * E) / B1, q, B2), i2: mk(A2, (2 * E) / B1, q, B2) };
+  vE2.dxCm = vE2.i2.xCm - vE2.i1.xCm;
+  const vB1x2 = { v: E / (2 * B1), i1: mk(A1, E / (2 * B1), q, B2), i2: mk(A2, E / (2 * B1), q, B2) };
+  vB1x2.dxCm = vB1x2.i2.xCm - vB1x2.i1.xCm;
+  const vB2x2 = { v, i1: mk(A1, v, q, 2 * B2), i2: mk(A2, v, q, 2 * B2) };
+  vB2x2.dxCm = vB2x2.i2.xCm - vB2x2.i1.xCm;
+  const vQx2 = { v, i1: mk(A1, v, 2 * q, B2), i2: mk(A2, v, 2 * q, B2) };
+  vQx2.dxCm = vQx2.i2.xCm - vQx2.i1.xCm;
+  const vB2h = { v, i1: mk(A1, v, q, B2 / 2), i2: mk(A2, v, q, B2 / 2) };
+  vB2h.dxCm = vB2h.i2.xCm - vB2h.i1.xCm;
+  // ---- 図の幾何（400×300）。物理量の長さはすべて上の値×縮尺で決まる。----
+  const mapBox1 = { x: 118, y: 40, w: 164, h: 54 };
+  const mapBox2 = { x: 14, y: 130, w: 172, h: 54 };
+  const mapBox3 = { x: 214, y: 130, w: 172, h: 54 };
+  const mapBox4 = { x: 118, y: 218, w: 164, h: 54 };
+  const mapArrows = [
+    { x1: 168, y1: 94, x2: 100, y2: 130 }, { x1: 232, y1: 94, x2: 300, y2: 130 },
+    { x1: 100, y1: 184, x2: 168, y2: 218 }, { x1: 300, y1: 184, x2: 232, y2: 218 },
+  ];
+  // selector / trapDeflect 共通：板は 2600px/m（L=10cm→260px）、板間隔は誇張して半間隔 50px（10px/mm）。
+  const plateX0 = 70, plateX1 = plateX0 + L * 2600, axisY = 160;
+  const plateTopY = 110, plateBotY = 210, plateH = 10, mmScale = 10;
+  const eArrowXs = [120, 200, 280], eArrowY1 = 125, eArrowY2 = 195;
+  const selBMarks = [{ x: 100, y: 140 }, { x: 160, y: 185 }, { x: 300, y: 185 }];
+  const selIon = { x: 200, y: axisY, r: 5 };
+  const selVArrow = { x1: 206, x2: 262, y: axisY };
+  const axisLine = { x1: 40, x2: 345, y: axisY };
+  const entryWall = { x: 55, segs: [[60, 150], [170, 240]] };
+  const exitWall = { x: 345, segs: [[60, 152], [168, 260]] };
+  // balance：力の矢印は 8.75×10¹⁵ px/N（8.0×10⁻¹⁵N→70px）、v は 4.5×10⁻⁴ px/(m/s)。
+  const balDot = { x: 200, y: 155, r: 6 };
+  const fScale = 8.75e15, fLen = FE * fScale;
+  const balFB = { x: 200, y1: balDot.y - balDot.r - 2, y2: balDot.y - balDot.r - 2 - fLen };
+  const balFE = { x: 200, y1: balDot.y + balDot.r + 2, y2: balDot.y + balDot.r + 2 + fLen };
+  const balV = { x1: 206, x2: 206 + v * 4.5e-4, y: balDot.y };
+  const eqBox = { x: 24, y: 70, w: 124, h: 72 };
+  const balBMarks = [{ x: 330, y: 90 }, { x: 330, y: 220 }];
+  // sector：900px/m（9px/cm）。入口 (60,250) から上向きに入り、半円を描いて検出板 y=250 に着地。
+  const detY = 250, ox = 60, sScale = 900;
+  const r1px = i1.r * sScale, r2px = i2.r * sScale;
+  const cx1 = ox + r1px, cx2 = ox + r2px, x1px = ox + 2 * r1px, x2px = ox + 2 * r2px;
+  const arc = (cx, rpx) => {
+    const pts = [];
+    for (let i = 0; i <= 40; i++) {
+      const th = Math.PI - (Math.PI * i) / 40;
+      pts.push({ x: cx + rpx * Math.cos(th), y: detY - rpx * Math.sin(th) });
+    }
+    return pts;
+  };
+  const arc1 = arc(cx1, r1px), arc2 = arc(cx2, r2px);
+  const entryArrow = { x: ox, y1: detY - 2, y2: detY - 38 };
+  const rDash1 = { x: cx1, y1: detY, y2: detY - r1px };
+  const rDash2 = { x: cx2, y1: detY, y2: detY - r2px };
+  const dxArrow = { x1: x1px, x2: x2px, y: 262 };
+  const secBMarks = [{ x: 90, y: 215 }, { x: 320, y: 215 }];
+  // landing：着地点の棒は 1100px/m（11px/cm）。x=2r の内訳を r+r で示す。
+  const laX = 110, lScale = 1100, laBarH = 18, laRowsY = [80, 140];
+  const laW = { x1: 2 * i1.r * lScale, x2: 2 * i2.r * lScale, r1: i1.r * lScale, r2: i2.r * lScale };
+  const laEnd1 = laX + laW.x1, laEnd2 = laX + laW.x2, laDxY = 186;
+  // time：時間の棒は 130px/µs。
+  const tiX = 110, tScale = 130, tiBarH = 16, tiRowsY = [70, 112, 154, 196];
+  const tiW = [i1.tUs * tScale, i2.tUs * tScale, vE2.i1.tUs * tScale, vE2.i2.tUs * tScale];
+  // trapEnergy：運動エネルギーの棒は 0.045px/eV。
+  const teX = 110, eScale = 0.045, teBarH = 18, teRowsY = [80, 140, 200];
+  const teW = { k1: i1.KEeV * eScale, k2: i2.KEeV * eScale, wrong: i1.KEeV * eScale };
+  // trapDeflect：偏向の軌道 y(x)=yEnd·(x/L)²（t=x/v、y=½at² から）。縦は 10px/mm。
+  const curve = (yMm) => {
+    const pts = [];
+    for (let i = 0; i <= 40; i++) {
+      const fx = i / 40;
+      pts.push({ x: plateX0 + (plateX1 - plateX0) * fx, y: axisY + yMm * mmScale * fx * fx });
+    }
+    return pts;
+  };
+  const cur09a = curve(tr09a.yMm), cur11a = curve(tr11a.yMm), cur09b = curve(tr09b.yMm), cur11b = curve(tr11b.yMm);
+  const halfGapArrow = { x: 55, y1: plateTopY, y2: axisY };
+  // vary：分離 Δx の棒は 60px/cm。
+  const vaX = 130, vaScale = 60, vaBarH = 14, vaRowsY = [38, 82, 126, 170, 214, 258];
+  const vaCases = [
+    { dx: dxCm, label: '本問' }, { dx: vE2.dxCm, label: 'E×2' },
+    { dx: vB1x2.dxCm, label: 'B1×2' }, { dx: vB2x2.dxCm, label: 'B2×2' },
+    { dx: vQx2.dxCm, label: 'q=2e' }, { dx: vB2h.dxCm, label: 'B2÷2' },
+  ];
+  const vaW = vaCases.map((c) => c.dx * vaScale);
+  return {
+    V, dGap, B1, B2, L, u, q, A1, A2, E, v, i1, i2, dxCm, FE, FB, transit,
+    tr09a, tr11a, tr09b, tr11b, halfGapMm, trapXRdx, trapSqrtR2, trapSqrtDx,
+    vE2, vB1x2, vB2x2, vQx2, vB2h,
+    mapBox1, mapBox2, mapBox3, mapBox4, mapArrows,
+    plateX0, plateX1, axisY, plateTopY, plateBotY, plateH, mmScale,
+    eArrowXs, eArrowY1, eArrowY2, selBMarks, selIon, selVArrow, axisLine, entryWall, exitWall,
+    balDot, fScale, fLen, balFB, balFE, balV, eqBox, balBMarks,
+    detY, ox, sScale, r1px, r2px, cx1, cx2, x1px, x2px, arc1, arc2, entryArrow, rDash1, rDash2, dxArrow, secBMarks,
+    laX, lScale, laBarH, laRowsY, laW, laEnd1, laEnd2, laDxY,
+    tiX, tScale, tiBarH, tiRowsY, tiW,
+    teX, eScale, teBarH, teRowsY, teW,
+    cur09a, cur11a, cur09b, cur11b, halfGapArrow,
+    vaX, vaScale, vaBarH, vaRowsY, vaCases, vaW,
+  };
+}
+
+function velocitySelectorMassMapForces(data) {
+  velocitySelectorMassMapDerived(data);
+  return []; // 矢印・軌道・棒は drawBase が描く（長さは derived の縮尺で決まる）。
+}
+
 function xrayBraggMapDerived(data) {
   const hJs = data.hJs, cMs = data.cMs, eC = data.eC, mKg = data.mKg;
   const mk = (VV, dM) => {
@@ -21314,6 +21447,17 @@ if (type === 'slopeRailInductionTerminalMap') {
       forces: rlEnergyHeatMapForces(data),
     };
   }
+  if (type === 'velocitySelectorMassMap') {
+    const d = velocitySelectorMassMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      VV: data.VV, dM: data.dM, B1T: data.B1T, B2T: data.B2T, LM: data.LM,
+      uKg: data.uKg, qC: data.qC, A1: data.A1, A2: data.A2,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: velocitySelectorMassMapForces(data),
+    };
+  }
   if (type === 'xrayBraggMap') {
     const d = xrayBraggMapDerived(data);
     return {
@@ -26316,6 +26460,72 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
     if (!near(d.trW.okHeat / d.trScale, d.trapHeat, 1e-12) || !(d.trW.half < d.trW.okU && d.trW.okU < d.trW.prop)) return ['罠の棒の大小関係が一致しません'];
     for (let i = 0; i < 6; i++) { if (!near(d.vaW[i] / d.vaScale, d.vaCases[i].U, 1e-12)) return ['変奏の棒が縮尺と一致しません']; }
     if (!near(d.vaCases[0].U, b.Uinf, 1e-15) || !near(d.vaCases[1].U, d.vL04.Uinf, 1e-15) || !near(d.vaCases[5].U, d.vV40.Uinf, 1e-15)) return ['変奏の棒の対応が一致しません'];
+  }
+  if (scene.type === 'velocitySelectorMassMap') {
+    const d = scene.derived, a = d.i1, b = d.i2;
+    const near = (x, c, tol) => Math.abs(x - c) <= tol;
+    const rel = (x, c) => Math.abs(x - c) <= Math.abs(c) * 1e-9 + 1e-30;
+    // ①選別器：E=500/0.01=5.0×10⁴V/m、v=E/B1=2.0×10⁵m/s（質量によらない）。力は qE=qvB1=8.0×10⁻¹⁵N。
+    if (!rel(d.E, scene.VV / scene.dM) || !rel(d.E, 5.0e4)) return ['電場がブリーフと一致しません'];
+    if (!rel(d.v, d.E / scene.B1T) || !rel(d.v, 2.0e5)) return ['選別速度がブリーフと一致しません'];
+    if (!rel(d.FE, scene.qC * d.E) || !rel(d.FE, 8.0e-15) || !rel(d.FB, scene.qC * d.v * scene.B1T) || !rel(d.FE, d.FB)) return ['qE=qvB1 が一致しません'];
+    if (!rel(a.m, scene.A1 * scene.uKg) || !rel(a.m, 3.32e-26) || !rel(b.m, 3.652e-26)) return ['同位体の質量がブリーフと一致しません'];
+    if (!rel(d.transit, scene.LM / d.v) || !rel(d.transit, 5.0e-7)) return ['選別器の通過時間が一致しません'];
+    // ②セクター：r=mv/(qB2)、着地点 x=2r、Δx=1.66cm。
+    if (!rel(a.r, (a.m * d.v) / (scene.qC * scene.B2T)) || !near(a.rCm, 8.30, 1e-9) || !near(b.rCm, 9.13, 1e-9)) return ['半径がブリーフと一致しません'];
+    if (!near(a.xCm, 16.60, 1e-9) || !near(b.xCm, 18.26, 1e-9) || !near(d.dxCm, 1.66, 1e-9)) return ['着地点・分離がブリーフと一致しません'];
+    if (!rel(a.r, a.p / (scene.qC * scene.B2T)) || !rel(b.r, b.p / (scene.qC * scene.B2T))) return ['r=p/(qB2) が一致しません'];
+    if (!rel(b.r / a.r, scene.A2 / scene.A1)) return ['半径の比が質量の比になっていません'];
+    // ③監査：KE は同じ v でも質量で違う（4150 / 4565 eV）。選別器は速度を選ぶ。
+    if (!near(a.KEeV, 4150, 1e-6) || !near(b.KEeV, 4565, 1e-6)) return ['運動エネルギーがブリーフと一致しません'];
+    if (!rel(a.KEJ, 0.5 * a.m * d.v * d.v) || !rel(b.KEeV / a.KEeV, scene.A2 / scene.A1)) return ['KE=½mv² が一致しません'];
+    // ④時間：t=πm/(qB2)=πr/v は v によらない（1.3038 / 1.4341 µs）。
+    if (!near(a.tUs, 1.303761, 1e-5) || !near(b.tUs, 1.434137, 1e-5)) return ['半円の時間がブリーフと一致しません'];
+    if (!rel(a.t, (Math.PI * a.m) / (scene.qC * scene.B2T)) || !rel(a.t, a.tViaRv) || !rel(b.t, b.tViaRv)) return ['t=πm/(qB2)=πr/v が一致しません'];
+    if (!rel(a.T, 2 * a.t) || !near(a.T * 1e6, 2.607522, 1e-5)) return ['周期が一致しません'];
+    // 罠2：±10% で合力 ∓8.0×10⁻¹⁶N、偏向 +3.719/−2.489mm（A=20）。板（5mm）には当たらずスリットを外れる。
+    if (!rel(d.tr09a.F, 8.0e-16) || !rel(d.tr11a.F, -8.0e-16)) return ['ずれたイオンの合力がブリーフと一致しません'];
+    if (!near(d.tr09a.yMm, 3.718578, 1e-5) || !near(d.tr11a.yMm, -2.489296, 1e-5)) return ['偏向（A=20）がブリーフと一致しません'];
+    if (!near(d.tr09b.yMm, 3.380525, 1e-5) || !near(d.tr11b.yMm, -2.262996, 1e-5)) return ['偏向（A=22）が一致しません'];
+    if (!near(d.halfGapMm, 5.0, 1e-12) || !(Math.abs(d.tr09a.yMm) < d.halfGapMm && Math.abs(d.tr11a.yMm) < d.halfGapMm)) return ['偏向が半間隔を超えています'];
+    for (const tr of [d.tr09a, d.tr11a, d.tr09b, d.tr11b]) {
+      if (!rel(tr.y, 0.5 * tr.a * tr.t * tr.t) || !rel(tr.F, scene.qC * (d.E - tr.vv * scene.B1T))) return ['偏向の式が一致しません'];
+      if (!rel(tr.t, scene.LM / tr.vv) || !rel(tr.vy, tr.a * tr.t)) return ['偏向の時間・横速度が一致しません'];
+    }
+    if (!near(d.tr09a.angDeg, 4.2533, 1e-3) || !near(d.tr11a.angDeg, 2.8502, 1e-3)) return ['出口の傾きが一致しません'];
+    if (!near(d.trapXRdx, 0.83, 1e-9) || !near(d.trapSqrtDx, 0.810227, 1e-5)) return ['罠（x=r・√m）の値が一致しません'];
+    // 変奏：E×2（v=4.0×10⁵、r・Δx は2倍、t 不変）、B1×2、B2×2、q=2e、B2÷2。
+    if (!rel(d.vE2.v, 4.0e5) || !near(d.vE2.i1.rCm, 16.60, 1e-9) || !near(d.vE2.i2.rCm, 18.26, 1e-9) || !near(d.vE2.dxCm, 3.32, 1e-9)) return ['変奏（E×2）がブリーフと一致しません'];
+    if (!rel(d.vE2.i1.t, a.t) || !rel(d.vE2.i2.t, b.t)) return ['変奏（E×2）で時間が変わっています'];
+    if (!near(d.vE2.i1.KEeV, 16600, 1e-6) || !near(d.vE2.i2.KEeV, 18260, 1e-6)) return ['変奏（E×2）の KE が一致しません'];
+    if (!rel(d.vB1x2.v, 1.0e5) || !near(d.vB1x2.dxCm, 0.83, 1e-9) || !near(d.vB1x2.i1.KEeV, 1037.5, 1e-6)) return ['変奏（B1×2）が一致しません'];
+    if (!near(d.vB2x2.i1.rCm, 4.15, 1e-9) || !near(d.vB2x2.i1.tUs, 0.651880, 1e-5) || !near(d.vB2x2.dxCm, 0.83, 1e-9)) return ['変奏（B2×2）が一致しません'];
+    if (!near(d.vQx2.i1.rCm, 4.15, 1e-9) || !rel(d.vQx2.v, d.v)) return ['変奏（q=2e）が一致しません'];
+    if (!near(d.vB2h.dxCm, 3.32, 1e-9) || !near(d.vB2h.i1.tUs, 2.607522, 1e-5)) return ['変奏（B2÷2）が一致しません'];
+    // 図の幾何：板の長さ・半間隔、力の矢印の長さ、半円の両端と頂点、着地点、軌道の終点、棒の縮尺。
+    if (!near(d.plateX1 - d.plateX0, scene.LM * 2600, 1e-9)) return ['板の長さが縮尺と一致しません'];
+    if (!near(d.axisY - d.plateTopY, d.halfGapMm * d.mmScale, 1e-9) || !near(d.plateBotY - d.axisY, d.halfGapMm * d.mmScale, 1e-9)) return ['半間隔が縮尺と一致しません'];
+    if (!near(d.selIon.y, d.axisY, 1e-12) || !near(d.selVArrow.y, d.axisY, 1e-12)) return ['イオンが中心軸の上にありません'];
+    if (!near(d.fLen, d.FE * d.fScale, 1e-9) || !near(d.balFB.y1 - d.balFB.y2, d.fLen, 1e-9) || !near(d.balFE.y2 - d.balFE.y1, d.fLen, 1e-9)) return ['力の矢印の長さが一致しません'];
+    if (!near(d.balFB.y1 - d.balFB.y2, d.balFE.y2 - d.balFE.y1, 1e-12)) return ['2つの力の矢印が等しくありません'];
+    if (!near(d.r1px, a.r * d.sScale, 1e-9) || !near(d.r2px, b.r * d.sScale, 1e-9)) return ['半円の半径が縮尺と一致しません'];
+    if (!near(d.arc1[0].x, d.ox, 1e-9) || !near(d.arc1[0].y, d.detY, 1e-9) || !near(d.arc2[0].x, d.ox, 1e-9)) return ['半円が入口から始まっていません'];
+    const arc1End = d.arc1[d.arc1.length - 1], arc2End = d.arc2[d.arc2.length - 1];
+    if (!near(arc1End.x, d.x1px, 1e-9) || !near(arc1End.y, d.detY, 1e-9) || !near(arc2End.x, d.x2px, 1e-9)) return ['半円の着地点が検出板の上にありません'];
+    if (!near(d.arc1[20].y, d.detY - d.r1px, 1e-9) || !near(d.arc1[20].x, d.cx1, 1e-9)) return ['半円の頂点が半径と一致しません'];
+    if (!near(d.x1px - d.ox, 2 * d.r1px, 1e-9) || !near(d.x2px - d.x1px, d.dxCm * 9, 1e-9)) return ['着地点 x=2r が一致しません'];
+    if (!near(d.rDash1.y2, d.detY - d.r1px, 1e-9) || !near(d.rDash2.y2, d.detY - d.r2px, 1e-9)) return ['半径の破線が頂点に達していません'];
+    if (!near(d.laW.x1 / d.lScale, 2 * a.r, 1e-12) || !near(d.laW.r1 * 2, d.laW.x1, 1e-9) || !near(d.laW.r2 * 2, d.laW.x2, 1e-9)) return ['着地点の棒が x=2r と一致しません'];
+    if (!near(d.laEnd2 - d.laEnd1, d.dxCm * 11, 1e-9)) return ['着地点の棒の差が Δx と一致しません'];
+    if (!near(d.tiW[0] / d.tScale, a.tUs, 1e-12) || !near(d.tiW[0], d.tiW[2], 1e-12) || !near(d.tiW[1], d.tiW[3], 1e-12)) return ['時間の棒が t の不変と一致しません'];
+    if (!near(d.teW.k1 / d.eScale, a.KEeV, 1e-9) || !near(d.teW.k2 / d.eScale, b.KEeV, 1e-9) || !near(d.teW.wrong, d.teW.k1, 1e-12)) return ['KE の棒が縮尺と一致しません'];
+    const curEnd = (pts) => pts[pts.length - 1];
+    if (!near(curEnd(d.cur09a).y, d.axisY + d.tr09a.yMm * d.mmScale, 1e-9) || !near(curEnd(d.cur11a).y, d.axisY + d.tr11a.yMm * d.mmScale, 1e-9)) return ['偏向軌道の終点が偏向と一致しません'];
+    if (!near(curEnd(d.cur09a).x, d.plateX1, 1e-9) || !near(d.cur09a[0].y, d.axisY, 1e-12)) return ['偏向軌道が板の範囲と一致しません'];
+    if (!(curEnd(d.cur09a).y < d.plateBotY && curEnd(d.cur11a).y > d.plateTopY)) return ['偏向軌道が板に当たっています'];
+    if (!near(d.halfGapArrow.y2 - d.halfGapArrow.y1, d.halfGapMm * d.mmScale, 1e-9)) return ['半間隔の矢印が一致しません'];
+    for (let i = 0; i < 6; i++) { if (!near(d.vaW[i] / d.vaScale, d.vaCases[i].dx, 1e-12)) return ['変奏の棒が縮尺と一致しません']; }
+    if (!near(d.vaCases[0].dx, d.dxCm, 1e-12) || !near(d.vaCases[1].dx, d.vE2.dxCm, 1e-12)) return ['変奏の棒の対応が一致しません'];
   }
   if (scene.type === 'xrayBraggMap') {
     const d = scene.derived, b = d.base;
@@ -47570,6 +47780,186 @@ function drawBase(svg, scene) {
         rect(d.vaX, d.vaRowsY[i], d.vaW[i], d.vaBarH, i === 0 ? '#b7e1b0' : '#cfe3ff');
         txtEnd(122, d.vaRowsY[i] + 11, c.label);
         txt(d.vaX + d.vaW[i] + 8, d.vaRowsY[i] + 11, c.U.toFixed(c.U < 0.2 ? 3 : 2) + 'J');
+        txt(d.vaX, d.vaRowsY[i] + 33, subs[i], '#555');
+      });
+    }
+  } else if (scene.type === 'velocitySelectorMassMap') {
+    const d = scene.derived, a = d.i1, b = d.i2;
+    const txt = (x, y, s, fill) => { const t = el('text', fill ? { x, y, fill } : { x, y }); t.textContent = s; svg.appendChild(t); return t; };
+    const txtEnd = (x, y, s, fill) => { const t = el('text', fill ? { x, y, fill, 'text-anchor': 'end' } : { x, y, 'text-anchor': 'end' }); t.textContent = s; svg.appendChild(t); return t; };
+    const txtMid = (x, y, s, fill) => { const t = el('text', fill ? { x, y, fill, 'text-anchor': 'middle' } : { x, y, 'text-anchor': 'middle' }); t.textContent = s; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const circ = (cx, cy, r, fill) => svg.appendChild(el('circle', { cx, cy, r, fill, stroke: '#333', 'stroke-width': 2 }));
+    const poly = (pts, stroke, attrs) => svg.appendChild(el('path', Object.assign({ d: pts.map((pt, i) => (i === 0 ? 'M ' : 'L ') + pt.x.toFixed(2) + ' ' + pt.y.toFixed(2)).join(' '), fill: 'none', stroke: stroke || '#333', 'stroke-width': 2 }, attrs || {})));
+    const cross = (cx, cy) => { line(cx - 5, cy - 5, cx + 5, cy + 5, { 'stroke-width': 1.5 }); line(cx - 5, cy + 5, cx + 5, cy - 5, { 'stroke-width': 1.5 }); };
+    if (scene.phase === 'map') {
+      txt(24, 28, '切り分けマップ：系と橋渡し量', '#555');
+      rect(d.mapBox1.x, d.mapBox1.y, d.mapBox1.w, d.mapBox1.h, '#eef4ff');
+      rect(d.mapBox2.x, d.mapBox2.y, d.mapBox2.w, d.mapBox2.h, '#eef4ff');
+      rect(d.mapBox3.x, d.mapBox3.y, d.mapBox3.w, d.mapBox3.h, '#eef4ff');
+      rect(d.mapBox4.x, d.mapBox4.y, d.mapBox4.w, d.mapBox4.h, '#eef4ff');
+      txt(128, 60, '①選別器 E/B1');
+      txt(128, 84, 'v=' + (d.v / 1e5).toFixed(1) + '×10⁵m/s');
+      txt(24, 150, '②セクター半円');
+      txt(24, 174, 'r=' + a.rCm.toFixed(2) + '/' + b.rCm.toFixed(2) + 'cm');
+      txt(224, 150, '③分離の監査');
+      txt(224, 174, 'Δx=' + d.dxCm.toFixed(2) + 'cm');
+      txt(128, 238, '④時間の監査');
+      txt(128, 262, 't=πm/(qB2)');
+      for (const ar of d.mapArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txtMid(94, 110, 'v', '#b00');
+      txtMid(306, 110, 'r', '#b00');
+      txtMid(80, 212, 'x=2r', '#b00');
+      txtMid(320, 212, 'Δx', '#b00');
+      txt(24, 290, '橋渡し量はv→r→Δx・tはvによらない', '#555');
+    } else if (scene.phase === 'selector') {
+      txt(24, 28, '①速度選別器：交差電場・磁場', '#555');
+      txt(70, 60, 'B1=' + scene.B1T.toFixed(2) + 'T（奥向き×）');
+      rect(d.plateX0, d.plateTopY - d.plateH, d.plateX1 - d.plateX0, d.plateH, '#cfe3ff');
+      rect(d.plateX0, d.plateBotY, d.plateX1 - d.plateX0, d.plateH, '#cfe3ff');
+      txt(70, 92, '上の板（+）');
+      txt(300, 92, scene.VV.toFixed(0) + 'V');
+      txt(70, 240, '下の板（−）');
+      line(d.entryWall.x, d.entryWall.segs[0][0], d.entryWall.x, d.entryWall.segs[0][1]);
+      line(d.entryWall.x, d.entryWall.segs[1][0], d.entryWall.x, d.entryWall.segs[1][1]);
+      line(d.exitWall.x, d.exitWall.segs[0][0], d.exitWall.x, d.exitWall.segs[0][1]);
+      line(d.exitWall.x, d.exitWall.segs[1][0], d.exitWall.x, d.exitWall.segs[1][1]);
+      line(d.axisLine.x1, d.axisLine.y, d.axisLine.x2, d.axisLine.y, { stroke: '#999', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      for (const x of d.eArrowXs) line(x, d.eArrowY1, x, d.eArrowY2, { stroke: '#0066cc', 'marker-end': 'url(#fig-arrow)' });
+      for (const m of d.selBMarks) cross(m.x, m.y);
+      circ(d.selIon.x, d.selIon.y, d.selIon.r, '#ffd24d');
+      line(d.selVArrow.x1, d.selVArrow.y, d.selVArrow.x2, d.selVArrow.y, { stroke: '#b00', 'marker-end': 'url(#fig-arrow)' });
+      txtMid(234, 150, 'v', '#b00');
+      txt(286, 140, 'E', '#0066cc');
+      txt(8, 150, '入射');
+      txt(356, 150, '出射');
+      txt(24, 264, 'E=' + scene.VV.toFixed(0) + 'V÷1.0cm=' + (d.E / 1e4).toFixed(1) + '×10⁴V/m');
+      txt(24, 290, 'v=E/B1=' + (d.v / 1e5).toFixed(1) + '×10⁵m/s（20uも22uも）', '#555');
+    } else if (scene.phase === 'balance') {
+      txt(24, 28, '①力のつり合い：qE=qvB1', '#555');
+      rect(d.eqBox.x, d.eqBox.y, d.eqBox.w, d.eqBox.h, '#eef4ff');
+      txt(34, 102, 'qE=qvB1');
+      txt(34, 128, 'v=E/B1');
+      for (const m of d.balBMarks) cross(m.x, m.y);
+      txtEnd(388, 60, 'B1は奥向き');
+      circ(d.balDot.x, d.balDot.y, d.balDot.r, '#ffd24d');
+      line(d.balFB.x, d.balFB.y1, d.balFB.x, d.balFB.y2, { stroke: '#0066cc', 'marker-end': 'url(#fig-arrow)' });
+      line(d.balFE.x, d.balFE.y1, d.balFE.x, d.balFE.y2, { stroke: '#b00', 'marker-end': 'url(#fig-arrow)' });
+      line(d.balV.x1, d.balV.y, d.balV.x2, d.balV.y, { stroke: '#333', 'marker-end': 'url(#fig-arrow)' });
+      txtMid(251, 174, 'v');
+      txt(208, 118, 'qvB1', '#0066cc');
+      txt(208, 142, (d.FB / 1e-15).toFixed(1) + '×10⁻¹⁵N', '#0066cc');
+      txt(208, 192, 'qE', '#b00');
+      txt(208, 214, (d.FE / 1e-15).toFixed(1) + '×10⁻¹⁵N', '#b00');
+      txt(24, 264, '力の式に質量mは入らない');
+      txt(24, 290, '同じvなら20uも22uもまっすぐ進む', '#555');
+    } else if (scene.phase === 'sector') {
+      txt(24, 28, '②磁場セクター：半円で分ける', '#555');
+      txtEnd(388, 28, 'B2=' + scene.B2T.toFixed(2) + 'T ×');
+      txt(24, 60, '20u r=' + a.rCm.toFixed(2) + 'cm', '#0066cc');
+      txt(24, 84, '22u r=' + b.rCm.toFixed(2) + 'cm', '#b00');
+      for (const m of d.secBMarks) cross(m.x, m.y);
+      line(40, d.detY, 360, d.detY, { 'stroke-width': 2.5 });
+      line(d.rDash1.x, d.rDash1.y1, d.rDash1.x, d.rDash1.y2, { stroke: '#999', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+      line(d.rDash2.x, d.rDash2.y1, d.rDash2.x, d.rDash2.y2, { stroke: '#999', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+      poly(d.arc1, '#0066cc');
+      poly(d.arc2, '#b00');
+      line(d.entryArrow.x, d.entryArrow.y1, d.entryArrow.x, d.entryArrow.y2, { 'marker-end': 'url(#fig-arrow)' });
+      line(d.x1px, d.detY, d.x1px, d.detY + 2);
+      line(d.x2px, d.detY, d.x2px, d.detY + 2);
+      line(d.dxArrow.x1, d.dxArrow.y, d.dxArrow.x2, d.dxArrow.y, { stroke: '#b00', 'marker-end': 'url(#fig-arrow)' });
+      txtMid(d.cx2, 158, 'r22', '#b00');
+      txt(150, 218, 'r20', '#0066cc');
+      txt(8, 240, '入射');
+      txtEnd(d.x1px - 6, 270, '20u', '#0066cc');
+      txt(d.x2px + 6, 270, '22u', '#b00');
+      txt(264, 270, 'Δx=' + d.dxCm.toFixed(2) + 'cm', '#b00');
+      txt(24, 268, 'x20=' + a.xCm.toFixed(2) + 'cm');
+      txt(24, 290, 'x22=' + b.xCm.toFixed(2) + 'cm');
+      txtEnd(388, 60, '検出板');
+    } else if (scene.phase === 'landing') {
+      txt(24, 28, '③分離：着地点 x=2r', '#555');
+      rect(d.laX, d.laRowsY[0], d.laW.r1, d.laBarH, '#cfe3ff');
+      rect(d.laX + d.laW.r1, d.laRowsY[0], d.laW.r1, d.laBarH, '#9ec2f0');
+      rect(d.laX, d.laRowsY[1], d.laW.r2, d.laBarH, '#f2b8b5');
+      rect(d.laX + d.laW.r2, d.laRowsY[1], d.laW.r2, d.laBarH, '#e88f8a');
+      txtEnd(102, d.laRowsY[0] + 13, '20u');
+      txtEnd(102, d.laRowsY[1] + 13, '22u');
+      txtMid(d.laX + d.laW.r1 / 2, d.laRowsY[0] - 8, 'r20', '#0066cc');
+      txtMid(d.laX + d.laW.r1 + d.laW.r1 / 2, d.laRowsY[0] - 8, 'r20', '#0066cc');
+      txtMid(d.laX + d.laW.r2 / 2, d.laRowsY[1] - 8, 'r22', '#b00');
+      txtMid(d.laX + d.laW.r2 + d.laW.r2 / 2, d.laRowsY[1] - 8, 'r22', '#b00');
+      txt(d.laEnd1 + 8, d.laRowsY[0] + 13, a.xCm.toFixed(2) + 'cm');
+      txt(d.laEnd2 + 8, d.laRowsY[1] + 13, b.xCm.toFixed(2) + 'cm');
+      line(d.laEnd1, d.laRowsY[1] + d.laBarH + 6, d.laEnd1, d.laDxY);
+      line(d.laEnd2, d.laRowsY[1] + d.laBarH + 6, d.laEnd2, d.laDxY);
+      line(d.laEnd1, d.laDxY, d.laEnd2, d.laDxY, { stroke: '#b00', 'marker-end': 'url(#fig-arrow)' });
+      txtMid((d.laEnd1 + d.laEnd2) / 2, d.laDxY + 26, 'Δx=' + d.dxCm.toFixed(2) + 'cm', '#b00');
+      txt(24, 236, 'x=2r だから Δx=2(r22−r20)');
+      txt(24, 260, '=2×(' + b.rCm.toFixed(2) + '−' + a.rCm.toFixed(2) + ')=' + d.dxCm.toFixed(2) + 'cm');
+      txt(24, 284, '検出板の上で離れて着地する', '#555');
+    } else if (scene.phase === 'time') {
+      txt(24, 28, '④時間の監査：t=πm/(qB2)', '#555');
+      const tlabels = ['20u', '22u', '20u E×2', '22u E×2'];
+      const tvals = [a.tUs, b.tUs, d.vE2.i1.tUs, d.vE2.i2.tUs];
+      const tfills = ['#cfe3ff', '#f2b8b5', '#cfe3ff', '#f2b8b5'];
+      for (let i = 0; i < 4; i++) {
+        rect(d.tiX, d.tiRowsY[i], d.tiW[i], d.tiBarH, tfills[i]);
+        txtEnd(102, d.tiRowsY[i] + 12, tlabels[i]);
+        txt(d.tiX + d.tiW[i] + 8, d.tiRowsY[i] + 12, tvals[i].toFixed(3) + 'µs');
+      }
+      txt(110, 238, 'vが2倍でも同じ長さ', '#b00');
+      txt(24, 264, 't=πr/v でも同じ（rも2倍）');
+      txt(24, 290, '周期T=2t：' + (a.T * 1e6).toFixed(3) + 'µs / ' + (b.T * 1e6).toFixed(3) + 'µs', '#555');
+    } else if (scene.phase === 'trapEnergy') {
+      txt(24, 28, '⑤罠1：選別器は速度を選ぶ', '#555');
+      rect(d.teX, d.teRowsY[0], d.teW.k1, d.teBarH, '#cfe3ff');
+      rect(d.teX, d.teRowsY[1], d.teW.k2, d.teBarH, '#f2b8b5');
+      rect(d.teX, d.teRowsY[2], d.teW.wrong, d.teBarH, '#999999');
+      txtEnd(102, d.teRowsY[0] + 13, '20u');
+      txtEnd(102, d.teRowsY[1] + 13, '22u');
+      txtEnd(102, d.teRowsY[2] + 13, '22u（誤）');
+      txt(d.teX + d.teW.k1 + 8, d.teRowsY[0] + 13, a.KEeV.toFixed(0) + 'eV');
+      txt(d.teX + d.teW.k2 + 8, d.teRowsY[1] + 13, b.KEeV.toFixed(0) + 'eV');
+      txt(d.teX + d.teW.wrong + 8, d.teRowsY[2] + 13, a.KEeV.toFixed(0) + 'eV?', '#b00');
+      txt(24, 252, '同じvでもKEは質量で違う');
+      txt(24, 278, 'KEの比は質量の比 22/20=1.10', '#555');
+    } else if (scene.phase === 'trapDeflect') {
+      txt(24, 28, '⑤罠2：速さがずれると外れる', '#555');
+      rect(d.plateX0, d.plateTopY - d.plateH, d.plateX1 - d.plateX0, d.plateH, '#cfe3ff');
+      rect(d.plateX0, d.plateBotY, d.plateX1 - d.plateX0, d.plateH, '#cfe3ff');
+      line(d.axisLine.x1, d.axisLine.y, d.axisLine.x2, d.axisLine.y, { stroke: '#999', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      line(d.exitWall.x, d.exitWall.segs[0][0], d.exitWall.x, d.exitWall.segs[0][1]);
+      line(d.exitWall.x, d.exitWall.segs[1][0], d.exitWall.x, d.exitWall.segs[1][1]);
+      poly(d.cur09b, '#b00', { 'stroke-dasharray': '4 3' });
+      poly(d.cur11b, '#0066cc', { 'stroke-dasharray': '4 3' });
+      poly(d.cur09a, '#b00');
+      poly(d.cur11a, '#0066cc');
+      line(d.halfGapArrow.x, d.halfGapArrow.y1, d.halfGapArrow.x, d.halfGapArrow.y2, { 'marker-end': 'url(#fig-arrow)' });
+      line(348, 165, 370, 262, { stroke: '#999', 'stroke-width': 1.5 });
+      txt(8, 140, '5mm');
+      txt(64, 150, 'v0（軸上）', '#555');
+      txt(150, 200, '0.9v0 +' + d.tr09a.yMm.toFixed(2) + 'mm', '#b00');
+      txt(150, 132, '1.1v0 −' + Math.abs(d.tr11a.yMm).toFixed(2) + 'mm', '#0066cc');
+      txt(24, 250, '板には当たらない');
+      txt(24, 276, '合力±' + (Math.abs(d.tr09a.F) / 1e-16).toFixed(1) + '×10⁻¹⁶N');
+      txtEnd(388, 290, '出口スリットは軸上');
+    } else if (scene.phase === 'vary') {
+      txt(24, 26, '⑥変えたら：分離 Δx', '#555');
+      const rf = (x) => String(Math.round(x * 1000) / 1000);
+      const subs = [
+        'r=' + rf(a.rCm) + '/' + rf(b.rCm) + 'cm・t=' + a.tUs.toFixed(3) + '/' + b.tUs.toFixed(3) + 'µs',
+        'v×2・r=' + rf(d.vE2.i1.rCm) + '/' + rf(d.vE2.i2.rCm) + 'cm・t不変',
+        'v×½・r=' + rf(d.vB1x2.i1.rCm) + '/' + rf(d.vB1x2.i2.rCm) + 'cm・t不変',
+        'r=' + rf(d.vB2x2.i1.rCm) + '/' + rf(d.vB2x2.i2.rCm) + '・t半分',
+        'v不変・r=' + rf(d.vQx2.i1.rCm) + '/' + rf(d.vQx2.i2.rCm) + 'cm・t半分',
+        'r=' + rf(d.vB2h.i1.rCm) + '/' + rf(d.vB2h.i2.rCm) + '・t=' + d.vB2h.i1.tUs.toFixed(3) + '/' + d.vB2h.i2.tUs.toFixed(3) + 'µs',
+      ];
+      d.vaCases.forEach((c, i) => {
+        rect(d.vaX, d.vaRowsY[i], d.vaW[i], d.vaBarH, i === 0 ? '#b7e1b0' : '#cfe3ff');
+        txtEnd(122, d.vaRowsY[i] + 11, c.label);
+        txt(d.vaX + d.vaW[i] + 8, d.vaRowsY[i] + 11, c.dx.toFixed(2) + 'cm');
         txt(d.vaX, d.vaRowsY[i] + 33, subs[i], '#555');
       });
     }
@@ -84427,4 +84817,4 @@ function pendulumApexDopplerResPipeForces(data) {
 
 if (typeof module !== 'undefined') module.exports = { slopeForces, ladderForces, pullForces, hangForces, springForces, pulleyForces, slopePulleyForces, collisionSpringDerived, collisionSpringLayout, collisionSpringForces, chargedCircleDerived, chargedCircleForces, lcDerived, lcForces, gasPistonDerived, gasPistonForces, youngDerived, youngLayout, youngForces, capacitorDerived, capacitorForces, circleDerived, circleForces, shmDerived, shmForces, collisionDerived, collisionForces, gravitationDerived, gravitationForces, standingWaveDerived, photoelectricDerived, photoelectricForces, heatCycleDerived, heatCycleForces, railRodDerived, railRodForces, dopplerDerived, dopplerForces, dcCircuitDerived, dcCircuitForces, refractionLensDerived, refractionLensForces, bohrDerived, bohrForces, kineticTheoryDerived, kineticTheoryForces, travellingWaveDerived, travellingWaveForces, coulombFieldDerived, coulombFieldForces, calorimetryDerived, calorimetryForces, dragDerived, dragForces, decayDerived, decayForces, momentDerived, momentForces, solenoidDerived, solenoidForces, transientDerived, transientForces, twoBodyDerived, twoBodyForces, inductionDerived, inductionForces, ballisticDerived, ballisticForces, loopDerived, loopForces, projEnergyDerived, projEnergyForces, youngWaterDerived, youngWaterForces, dopplerShmDerived, dopplerShmForces, capSpringDerived, capSpringForces, slopeEnergyDerived, slopeEnergyForces, inductionLCDerived, inductionLCForces, gasResonanceDerived, gasResonanceForces, railCapCoilDerived, railCapCoilForces, capSpringGravDerived, capSpringGravForces, gasSpringCycleDerived, gasSpringCycleForces, slopeSpringDerived, slopeSpringForces, fallLoopDerived, fallLoopForces, beltSpringDerived, beltSpringForces, massSpecDerived, massSpecForces, coilHallDerived, coilHallForces, platformChargeDerived, platformChargeForces, pendulumCollideDerived, pendulumCollideForces, photoCapDerived, photoCapForces, orbitTransferDerived, orbitTransferForces, cyclotronDerived, cyclotronForces, slopeSpringFricDerived, slopeSpringFricForces, projWallDerived, projWallForces, railSpringDampDerived, railSpringDampForces, pendulumSpringDerived, pendulumSpringForces, gasPistonOscDerived, gasPistonOscForces, photoCircleDerived, photoCircleForces, earthTunnelDerived, earthTunnelForces, heaterGasDerived, heaterGasForces, specPhotoCircleDerived, specPhotoCircleForces, ottoCycleDerived, ottoCycleForces, generatorACDerived, generatorACForces, explodeProjectileDerived, explodeProjectileForces, slopePulleySpringDerived, slopePulleySpringForces, cathodeRayDerived, cathodeRayForces, conicalPendulumDerived, conicalPendulumForces, conicalDopplerResPipeDerived, conicalDopplerResPipeForces, conicalDopplerRecedeResPipeDerived, conicalDopplerRecedeResPipeForces, vertSpringDopplerResPipeDerived, vertSpringDopplerResPipeForces, vertSpringRecedeDopplerResPipeDerived, vertSpringRecedeDopplerResPipeForces, vertSpringFricDopplerResPipeDerived, vertSpringFricDopplerResPipeForces, vertSpringFricRecedeDopplerResPipeDerived, vertSpringFricRecedeDopplerResPipeForces, horizSpringFricDopplerResPipeDerived, horizSpringFricDopplerResPipeForces, horizSpringFricRecedeDopplerResPipeDerived, horizSpringFricRecedeDopplerResPipeForces, slopeSpringFricDownDopplerResPipeDerived, slopeSpringFricDownDopplerResPipeForces, slopeSpringFricRecedeDopplerResPipeDerived, slopeSpringFricRecedeDopplerResPipeForces, slopeSpringFricThirdCentreDopplerResPipeDerived, slopeSpringFricThirdCentreDopplerResPipeForces, slopeSpringFricTurnDopplerResPipeDerived, slopeSpringFricTurnDopplerResPipeForces, slopeSpringFricSecondCentreDopplerResPipeDerived, slopeSpringFricSecondCentreDopplerResPipeForces, slopeSpringFricFourthCentreDopplerResPipeDerived, slopeSpringFricFourthCentreDopplerResPipeForces, 
 slopeSpringFricSecondHarmonicDopplerResPipeDerived, slopeSpringFricSecondHarmonicDopplerResPipeForces, slopeSpringFricSecondHarmonicUpDopplerResPipeDerived, slopeSpringFricSecondHarmonicUpDopplerResPipeForces, slopeSpringFricThirdHarmonicDopplerResPipeDerived, slopeSpringFricThirdHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicDopplerResPipeDerived, slopeSpringFricFourthHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicUpDopplerResPipeDerived, slopeSpringFricFourthHarmonicUpDopplerResPipeForces, slopeSpringFricFifthHarmonicDopplerResPipeDerived, slopeSpringFricFifthHarmonicDopplerResPipeForces, slopeSpringFricFifthHarmonicUpDopplerResPipeDerived, slopeSpringFricFifthHarmonicUpDopplerResPipeForces, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSecondHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicRecedeDopplerResPipeDerived, slopeSpringFricThirdHarmonicRecedeDopplerResPipeForces, slopeSpringFricSecondHarmonicTurnDopplerResPipeDerived, slopeSpringFricSecondHarmonicTurnDopplerResPipeForces, slopeSpringFricThirdHarmonicTurnDopplerResPipeDerived, slopeSpringFricThirdHarmonicTurnDopplerResPipeForces, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFourthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFourthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFourthHarmonicTurnDopplerResPipeForces, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFifthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFifthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFifthHarmonicTurnDopplerResPipeForces, slopeSpringFricSixthHarmonicDopplerResPipeDerived, slopeSpringFricSixthHarmonicDopplerResPipeForces, slopeSpringFricSixthHarmonicUpDopplerResPipeDerived, slopeSpringFricSixthHarmonicUpDopplerResPipeForces, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSixthHarmonicRecedeDopplerResPipeForces, slopeSpringFricSixthHarmonicTurnDopplerResPipeDerived, slopeSpringFricSixthHarmonicTurnDopplerResPipeForces, slopeSpringFricSeventhHarmonicDopplerResPipeDerived, slopeSpringFricSeventhHarmonicDopplerResPipeForces, slopeSpringFricSeventhHarmonicUpDopplerResPipeDerived, slopeSpringFricSeventhHarmonicUpDopplerResPipeForces, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricSeventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricSeventhHarmonicTurnDopplerResPipeForces, slopeSpringFricEighthHarmonicDopplerResPipeDerived, slopeSpringFricEighthHarmonicDopplerResPipeForces, slopeSpringFricEighthHarmonicUpDopplerResPipeDerived, slopeSpringFricEighthHarmonicUpDopplerResPipeForces, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEighthHarmonicRecedeDopplerResPipeForces, slopeSpringFricEighthHarmonicTurnDopplerResPipeDerived, slopeSpringFricEighthHarmonicTurnDopplerResPipeForces, slopeSpringFricNinthHarmonicDopplerResPipeDerived, slopeSpringFricNinthHarmonicDopplerResPipeForces, slopeSpringFricNinthHarmonicUpDopplerResPipeDerived, slopeSpringFricNinthHarmonicUpDopplerResPipeForces, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricNinthHarmonicRecedeDopplerResPipeForces, slopeSpringFricNinthHarmonicTurnDopplerResPipeDerived, slopeSpringFricNinthHarmonicTurnDopplerResPipeForces, slopeSpringFricTenthHarmonicDopplerResPipeDerived, slopeSpringFricTenthHarmonicDopplerResPipeForces, slopeSpringFricTenthHarmonicUpDopplerResPipeDerived, slopeSpringFricTenthHarmonicUpDopplerResPipeForces, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTenthHarmonicRecedeDopplerResPipeForces, slopeSpringFricTenthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTenthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricEleventhHarmonicTurnDopplerResPipeForces, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicDopplerResPipeDerived, slopeSpringFricEleventhHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicDopplerResPipeForces, slopeSpringFricThirteenthHarmonicDopplerResPipeDerived, slopeSpringFricThirteenthHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTwelfthHarmonicUpDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicUpDopplerResPipeForces, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicUpDopplerResPipeDerived, slopeSpringFricEleventhHarmonicUpDopplerResPipeForces, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicUpDopplerResPipeDerived, slopeSpringFricThirdHarmonicUpDopplerResPipeForces, rcChargeDerived, rcChargeForces, projWallFricDerived, projWallFricForces, rlcChargeDerived, rlcChargeForces, photoCapCircleDerived, photoCapCircleForces, acRlcDerived, acRlcForces, projDragIntegrate, projDragDerived, projDragForces, pendulumSpringFricDerived, pendulumSpringFricForces, slopePulleyFricDerived, slopePulleyFricForces, selectorCircleDerived, selectorCircleForces, fallLoopCapDerived, fallLoopCapForces, genTransformerDerived, genTransformerForces, projWallSpringDerived, projWallSpringForces, genRectSmoothDerived, genRectSmoothForces, projDragWallIntegrate, projDragWallDerived, projDragWallForces, photoDopplerCircleDerived, photoDopplerCircleForces, dopplerResonanceDerived, dopplerResonanceForces, fallDragSpringDerived, fallDragSpringForces, projDragWallSpringDerived, projDragWallSpringForces, pendulumDopplerDerived, pendulumDopplerForces, gasSoundPipeDerived, gasSoundPipeForces, photoDopplerCapDerived, photoDopplerCapForces, pendulumDopplerSpringDerived, pendulumDopplerSpringForces, genRectRcDerived, genRectRcForces, slopePulleyDopplerDerived, slopePulleyDopplerForces, slopePulleyResPipeDerived, slopePulleyResPipeForces,
- slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, ballisticPendulumMapDerived, ballisticPendulumMapForces, tempSoundPipeMapDerived, tempSoundPipeMapForces, gratingPhotoMapDerived, gratingPhotoMapForces, decayHeatingMapDerived, decayHeatingMapForces, excitationEmissionGratingMapDerived, excitationEmissionGratingMapForces, orbitEnergyMapDerived, orbitEnergyMapForces, turntableReleaseMapDerived, turntableReleaseMapForces, capDielectricMapDerived, capDielectricMapForces, alphaRecoilCircleMapDerived, alphaRecoilCircleMapForces, elevatorStringBeatMapDerived, elevatorStringBeatMapForces, rlEnergyHeatMapDerived, rlEnergyHeatMapForces, xrayBraggMapDerived, xrayBraggMapForces, verticalSpringSlackMapDerived, verticalSpringSlackMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, sceneFor, validateScene, renderFigure };
+ slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, ballisticPendulumMapDerived, ballisticPendulumMapForces, tempSoundPipeMapDerived, tempSoundPipeMapForces, gratingPhotoMapDerived, gratingPhotoMapForces, decayHeatingMapDerived, decayHeatingMapForces, excitationEmissionGratingMapDerived, excitationEmissionGratingMapForces, orbitEnergyMapDerived, orbitEnergyMapForces, turntableReleaseMapDerived, turntableReleaseMapForces, capDielectricMapDerived, capDielectricMapForces, alphaRecoilCircleMapDerived, alphaRecoilCircleMapForces, elevatorStringBeatMapDerived, elevatorStringBeatMapForces, rlEnergyHeatMapDerived, rlEnergyHeatMapForces, velocitySelectorMassMapDerived, velocitySelectorMassMapForces, xrayBraggMapDerived, xrayBraggMapForces, verticalSpringSlackMapDerived, verticalSpringSlackMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, sceneFor, validateScene, renderFigure };
