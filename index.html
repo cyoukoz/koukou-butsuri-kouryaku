@@ -1308,6 +1308,13 @@
   <p id="progress-combo-gas-spring-osc-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GK：切り分けマップ第14問 交流発電→RLC共振→エネルギー</h2>
+  <p>Phase 3「切り分けマップ」形式の第14問。ω（発電／共振条件／電流・電力／エネルギー）で切り、橋渡し量（角周波数 ω：εmax = NBSω と XL = ωL、XC = 1/(ωC) の両方に入る）でつなぐ。設定は回転コイル N = 100、S = 0.010 m²、B = 0.50 T、ω = 200 rad/s、直列 RLC は R = 10 Ω、L = 0.25 H、C = 100 μF。AT（電源固定の交流RLC＋共振＋電力）、AK（発電機＋抵抗負荷）との違いを明記。①発電：εmax = 100 V、実効値 70.7 V、f = 31.8 Hz、T = 0.0314 s。②共振条件：XL = XC = 50 Ω、ω0 = 200 rad/s でちょうど共振。③電流・電力：Z = R = 10 Ω、Imax = 10 A、Irms = 7.07 A、P = 500 W、VLmax = VCmax = 500 V（Q = 5.00）。④エネルギー：ULmax = UCmax = 12.5 J、Qmax = 0.050 C、P·T = 15.7 J は R の消費分。最大値で P = 1000 W とする、電圧を足して 1100 V とする、Z = R + XL + XC = 110 Ω とする、共振で電流ゼロとするのもまちがい。ω半分では P = 2.18 W、ω2倍では Z が同じでも P = 34.9 W（16倍）、R2倍では P = 250 W、C = 25 μF では P = 2.21 W。橋渡し量は「ω」。</p>
+  <p><a href="content/mechanics/generator-rlc-resonance-map.html">切り分けマップ第14問 交流発電→RLC共振→エネルギーのドリルを開く →</a></p>
+  <p id="progress-combo-gen-rlc-res-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -1932,6 +1939,8 @@
       p.comboPlateLensMapDone ? '進捗：組み合わせ問題GI・切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーンを完了済み ✓' : '進捗：まだ組み合わせ問題GI・切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーンは未完了';
     document.getElementById('progress-combo-gas-spring-osc-map').textContent =
       p.comboGasSpringOscMapDone ? '進捗：組み合わせ問題GJ：切り分けマップ第13問 水平ピストン＋ばね：ゆっくり加熱→エネルギー→速い振動を完了済み ✓' : '進捗：まだ組み合わせ問題GJ：切り分けマップ第13問 水平ピストン＋ばね：ゆっくり加熱→エネルギー→速い振動は未完了';
+    document.getElementById('progress-combo-gen-rlc-res-map').textContent =
+      p.comboGenRlcResMapDone ? '進捗：組み合わせ問題GK：切り分けマップ第14問 交流発電→RLC共振→エネルギーを完了済み ✓' : '進捗：まだ組み合わせ問題GK：切り分けマップ第14問 交流発電→RLC共振→エネルギーは未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2183,6 +2192,7 @@
     document.getElementById('progress-combo-photoelectric-accel-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-plate-lens-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-gas-spring-osc-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-gen-rlc-res-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
