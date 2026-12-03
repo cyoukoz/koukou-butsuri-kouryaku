@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子</h1>
+<p>電子銃で加速した電子を、基底状態の水素原子に衝突させます。加速電圧は V = 12.5 V で、電子は静止状態から加速されます。衝突で励起した原子が出す光を、600 本/mm の回折格子（垂直入射）で測ります。原子はどの準位まで励起できるでしょうか。どんな波長の光が出て、回折格子のどの角度に線が現れるでしょうか。</p>
+<p>問題文で与えます：水素原子のエネルギー準位 E<sub>n</sub> = −13.6/n² eV（n = 1, 2, 3, …）、hc = 1240 eV·nm、e = 1.602×10⁻¹⁹ C、m<sub>e</sub> = 9.11×10⁻³¹ kg。回折格子では d sinθ = mλ を使います。本問の数値はすべてこれで計算します。</p>
+<p>この問題は、加速と励起と発光と格子を一度に解く問題ではありません。まず電子の運動エネルギーだけを決め、つぎに衝突で届く準位、発光の経路、格子の角度と、系の順に切り分けます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。橋渡し量は<strong>エネルギー</strong> です。運動エネルギー 12.5 eV が準位差 12.0889 eV に渡り、光子 1.8889 eV になって、波長 656.47 nm、角度 23.20° と形を変えながら渡ります。①でエネルギーをまちがえると、その後の全部がずれます。</p>
+<p><strong>モデルの明記：</strong>衝突は1回だけ起こり、原子の反跳は無視します。励起に使われなかったエネルギーは、電子の運動エネルギーとして残ります。この「余りが残る」ことが、光子吸収との決定的な違いです。衝突励起は、電子の運動エネルギーが準位差以上あれば起こります。ちょうどのエネルギーを要求するのは光子吸収の側です。</p>
+<p>既存の問題との違いも明記しておきます。<a href="grating-photo-map.html">組み合わせ問題GN・切り分けマップ第17問</a>は、回折格子の角度から波長を読み、光子のエネルギーと光電効果へ進む向きでした。GP は<strong>エネルギーの側から波長と角度を予言する逆向き</strong>で、格子の式は同じでも橋渡しの向きが逆です。<a href="bohr.html">第21問・ボーア模型</a>は遷移が与えられて発光を計算する問題でした。GP は衝突エネルギーの側から「どの遷移が起こり得るか」を先に決めます。</p>
+<p>土台になっている問題：<a href="bohr.html">第21問・ボーア模型</a>（準位と発光の土台）、<a href="grating-photo-map.html">組み合わせ問題GN・切り分けマップ第17問</a>（格子の式は同じだが測定からエネルギーを読む逆向き。GP はエネルギーから角度の予言）、<a href="photoelectric-accel-circle-map.html">組み合わせ問題GH・切り分けマップ第11問</a>（加速電場で eV から運動エネルギーを得る土台）。GP では、衝突エネルギーの閾値判定で到達できる準位を決め、エネルギーを橋にして発光と格子まで進むところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横はスライスの区切り（電子の加速→電子と原子の衝突→原子の発光→光と格子）です。矢印に書いた量が橋渡し量です。①では加速電圧から運動エネルギーと速さを求め、②では準位差と比べて届く準位を決め、③では準位差から光子の波長を求め、④では波長から回折の角度と次数の上限を求め、最後にエネルギーの合計を監査します。</p>
+<svg class="fig" data-scene="scene-excitationEmissionGratingMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①加速では運動エネルギー 12.5 eV が決まる。②閾値判定では n=3 まで届く。③発光では 656 nm の赤い光。④格子では 23.2 度。橋渡し量はエネルギー。"></svg>
+<script type="application/json" id="scene-excitationEmissionGratingMap-map">{"type":"excitationEmissionGratingMap","phase":"map","voltV":12.5,"e0Ev":13.6,"hcEvNm":1240,"eC":1.602e-19,"meKg":9.11e-31,"linesPerMm":600,"voltAV":11,"voltBV":15,"linesCVary":300,"photonDEv":12,"electronDEv":12,"trapVoltV":10}</script>
+<table>
+<tr><th>スライス</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①加速</td><td>電子・K = eV</td><td>K と速さ v = √(2eV/m<sub>e</sub>)</td><td><strong>K = 12.5 eV</strong></td></tr>
+<tr><td>②衝突励起の閾値判定</td><td>電子＋原子・K ≥ ΔE か</td><td>準位差と比べて到達できる準位</td><td><strong>ΔE = 12.0889 eV（n=3）</strong></td></tr>
+<tr><td>③発光の経路</td><td>原子・準位差→光子</td><td>λ = hc/ΔE、カスケードと直接遷移</td><td><strong>λ = 656.47 nm</strong></td></tr>
+<tr><td>④回折格子の測定と監査</td><td>光＋格子・d sinθ = mλ</td><td>角度 θ と次数の上限、エネルギーの合計</td><td><strong>θ<sub>1</sub> = 23.20°、合計 12.5000 eV</strong></td></tr>
+</table>
+<ul>
+<li>① 加速——K = 12.5 eV、v = 2.0967×10⁶ m/s</li>
+<li>② 閾値——準位差は 10.2000/12.0889/12.7500 eV。n=3 まで届き、残り 0.4111 eV</li>
+<li>③ 発光——3→2 が 656.47 nm（赤）。2→1 の 121.57 nm と 3→1 の 102.57 nm は紫外線</li>
+<li>④ 格子——d = 1666.67 nm。θ<sub>1</sub> = 23.20°、θ<sub>2</sub> = 51.98°、m=3 は存在しない。監査の合計は 12.5000 eV</li>
+<li>⑤ 罠：光子吸収の「ちょうど」を衝突に持ち込む、|E<sub>3</sub>| で波長を出す、52.0° を m=1 と読む、閾値を「だいたい」で済ませる</li>
+<li>⑥ 変えたら：V=11 V、V=15 V、格子を 300 本/mm、入射を光子に変える</li>
+</ul>
+<p>図の縮尺：準位図は基底から 13 px/eV、閾値の棒は 11 px/eV、速さの矢印は 20 px/(10⁶ m/s)、監査の棒は 20 px/eV です。回折光の長さは 140 px で、角度は計算値どおりです。罠の棒は残りが 16 px/eV、波長が 0.28 px/nm と 0.17 px/nm、電圧が 18 px/eV、変えたらの棒は 40 px/準位、角度軸は 3 px/度です。</p>
+
+<div class="step" id="step1">
+<h2>① 加速：運動エネルギーを決める</h2>
+<p>まずスライスを決めます。見るのは電子だけです。原子も光も、ここではまだ登場しません。電子の運動エネルギーは K = eV = 12.5 eV です。eV 単位では、電圧の数値がそのまま運動エネルギーになります。速さは v = √(2eV/m<sub>e</sub>) = √(2 × 1.602×10⁻¹⁹ × 12.5 / 9.11×10⁻³¹) = 2.0967×10⁶ m/s（表示 2.10×10⁶ m/s）です。</p>
+<svg class="fig" data-scene="scene-excitationEmissionGratingMap-accel" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電子銃での加速。12.5 V で電子は運動エネルギー 12.5 eV、速さ 2.10×10⁶ m/s になり、水素原子へ向かう。"></svg>
+<script type="application/json" id="scene-excitationEmissionGratingMap-accel">{"type":"excitationEmissionGratingMap","phase":"accel","voltV":12.5,"e0Ev":13.6,"hcEvNm":1240,"eC":1.602e-19,"meKg":9.11e-31,"linesPerMm":600,"voltAV":11,"voltBV":15,"linesCVary":300,"photonDEv":12,"electronDEv":12,"trapVoltV":10}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>K = 12.5 eV。次の閾値判定では、この K を準位差と比べます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① K = eV = 12.5 eV、v = 2.0967×10⁶ m/s になることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 衝突励起の閾値判定：届く準位を決める</h2>
+<p>スライスが変わりました。見るのは電子と原子です。準位は E<sub>1</sub> = −13.6000 eV、E<sub>2</sub> = −3.4000 eV、E<sub>3</sub> = −1.5111 eV、E<sub>4</sub> = −0.8500 eV です。基底状態からの励起に要るエネルギーは、1→2 が 10.2000 eV、1→3 が 12.0889 eV、1→4 が 12.7500 eV、電離が 13.6000 eV です。</p>
+<p>衝突励起は K ≥ ΔE で起こります。K = 12.5 eV は 12.0889 eV 以上なので n=3 まで届きます。12.7500 eV には届かないので n=4 には励起できず、電離（13.6 eV）もできません。n=3 に励起した電子の残りは 12.5 − 12.0889 = 0.4111 eV で、速さは 3.8025×10⁵ m/s（表示 3.80×10⁵ m/s）です。n=2 に励起した場合は残り 12.5 − 10.2000 = 2.3000 eV（速さ 8.9940×10⁵ m/s）です。余りは電子の運動エネルギーに残るので、「ちょうど合わないから励起しない」にはなりません（⑤の罠1）。</p>
+<svg class="fig" data-scene="scene-excitationEmissionGratingMap-threshold" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="閾値判定。準位差は 10.20、12.09、12.75、13.6 eV で、K=12.5 eV の目印は n=3 と n=4 のあいだにある。n=3 の残りは 0.41 eV。"></svg>
+<script type="application/json" id="scene-excitationEmissionGratingMap-threshold">{"type":"excitationEmissionGratingMap","phase":"threshold","voltV":12.5,"e0Ev":13.6,"hcEvNm":1240,"eC":1.602e-19,"meKg":9.11e-31,"linesPerMm":600,"voltAV":11,"voltBV":15,"linesCVary":300,"photonDEv":12,"electronDEv":12,"trapVoltV":10}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>原子は n=3 に励起し、準位差 12.0889 eV を受け取ります。次は、この準位差が光子に分かれる経路を見ます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 準位差 10.2000/12.0889/12.7500 eV と比べて n=3 まで届き、残りは n=3 で 0.4111 eV（3.80×10⁵ m/s）、n=2 で 2.3000 eV になることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 発光の経路：光子の波長を決める</h2>
+<p>スライスがまた変わりました。見るのは原子だけです。光子は準位そのものではなく、準位の「差」を運びます。n=3 からの発光経路は2つあります。カスケード 3→2→1 と、直接 3→1 です。</p>
+<p>3→2 の光子は 1.8889 eV で、λ = 1240/1.8889 = 656.47 nm の赤い光です。2→1 の光子は 10.2000 eV で λ = 121.57 nm、3→1 の光子は 12.0889 eV で λ = 102.57 nm、どちらも紫外線です。可視光は 656.47 nm だけです。カスケードでは 1.8889 + 10.2000 = 12.0889 eV と、直接遷移の光子と同じ合計になります。準位の絶対値 |E<sub>3</sub>| = 1.5111 eV で波長を出すと 820.6 nm になりますが、それはまちがいです（⑤の罠2）。</p>
+<svg class="fig" data-scene="scene-excitationEmissionGratingMap-emission" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="発光経路。3→2 は 656 nm の赤い光、2→1 は 122 nm、3→1 は 103 nm の紫外線。カスケードと直接遷移の2つの経路がある。"></svg>
+<script type="application/json" id="scene-excitationEmissionGratingMap-emission">{"type":"excitationEmissionGratingMap","phase":"emission","voltV":12.5,"e0Ev":13.6,"hcEvNm":1240,"eC":1.602e-19,"meKg":9.11e-31,"linesPerMm":600,"voltAV":11,"voltBV":15,"linesCVary":300,"photonDEv":12,"electronDEv":12,"trapVoltV":10}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>λ = 656.47 nm。次の格子では、d sinθ = mλ にこの λ を入れます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 3→2 が 1.8889 eV で 656.47 nm、2→1 が 121.57 nm、3→1 が 102.57 nm で、可視光は 656 nm だけになることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 回折格子の測定とエネルギー監査</h2>
+<p>最後のスライスです。見るのは光と格子です。格子定数は d = 1 mm/600 = 1666.67 nm です。656.47 nm の光では、m=1 で sinθ = 0.3939 となり θ<sub>1</sub> = 23.20°、m=2 で sinθ = 0.7878 となり θ<sub>2</sub> = 51.98°（表示 52.0°）です。m=3 は sinθ = 1.1816 &gt; 1 で存在しません。次数の上限は m<sub>max</sub> = 2（d/λ = 2.5388）です。紫外線の 121.57 nm は θ<sub>1</sub> = 4.18°（m<sub>max</sub> = 13）、102.57 nm は θ<sub>1</sub> = 3.53°（m<sub>max</sub> = 16）で、計算上の角度として示します。</p>
+<svg class="fig" data-scene="scene-excitationEmissionGratingMap-grating" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回折格子。656 nm の光は 23.2 度と 52.0 度に回折し、3次は sinθ が 1 を超えるので存在しない。"></svg>
+<script type="application/json" id="scene-excitationEmissionGratingMap-grating">{"type":"excitationEmissionGratingMap","phase":"grating","voltV":12.5,"e0Ev":13.6,"hcEvNm":1240,"eC":1.602e-19,"meKg":9.11e-31,"linesPerMm":600,"voltAV":11,"voltBV":15,"linesCVary":300,"photonDEv":12,"electronDEv":12,"trapVoltV":10}</script>
+<p>エネルギーの監査をします。入ったのは 12.5 eV です。カスケード経路では、電子の残り 0.4111 eV ＋ 656 nm の光子 1.8889 eV ＋ 紫外光子 10.2000 eV = 12.5000 eV です。直接経路では 0.4111 ＋ 12.0889 = 12.5000 eV、n=2 経路では 2.3000 ＋ 10.2000 = 12.5000 eV です。どの経路でも合計は 12.5 eV に一致します。52.0° の線を m=1 と読むと λ = 1312.9 nm になりますが、正解は 656.47 nm の m=2 です（⑤の罠3）。</p>
+<svg class="fig" data-scene="scene-excitationEmissionGratingMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギー監査。カスケード、直接、n=2 の3経路とも、電子の残りと光子の合計が 12.50 eV になる。"></svg>
+<script type="application/json" id="scene-excitationEmissionGratingMap-audit">{"type":"excitationEmissionGratingMap","phase":"audit","voltV":12.5,"e0Ev":13.6,"hcEvNm":1240,"eC":1.602e-19,"meKg":9.11e-31,"linesPerMm":600,"voltAV":11,"voltBV":15,"linesCVary":300,"photonDEv":12,"electronDEv":12,"trapVoltV":10}</script>
+<div class="bridge"><strong>答え：</strong>K = 12.5 eV（v = 2.10×10⁶ m/s）で原子は n=3 まで励起でき、電子には 0.4111 eV が残ります。発光は 656.47 nm（赤）、121.57 nm、102.57 nm で、656 nm の線は θ = 23.20° と 51.98° に現れます。エネルギーの合計はどの経路でも 12.5000 eV です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ d = 1666.67 nm、θ<sub>1</sub> = 23.20°・θ<sub>2</sub> = 51.98°、m=3 は sinθ = 1.1816 で存在せず、監査の合計が 3経路とも 12.5000 eV になることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：光子吸収の規則を衝突に持ち込み、「12.5 eV はどの準位差ともちょうど合わないから励起しない」とする——まちがいです。衝突励起は K ≥ ΔE で起こり、余り 0.4111 eV は電子の運動エネルギーに残ります。ちょうどのエネルギーを要求するのは光子吸収の側です（⑥の D で比べます）。</p>
+<p>罠2：光子のエネルギーを準位そのものにして、|E<sub>3</sub>| = 1.5111 eV から λ = 820.6 nm とする——まちがいです。光子は「差」を運びます。正しくは準位差 1.8889 eV から λ = 656.47 nm です。</p>
+<p>罠3：52.0° の線を m=1 と読み、λ = d sinθ = 1312.9 nm とする——まちがいです。正しくは 656.47 nm の m=2 です。m=3 は sinθ = 1.1816 &gt; 1 で存在しないことも合わせて確認します。</p>
+<p>罠4：閾値を「だいたい」で済ませ、V = 10 V でも「10.2000 eV に近いから n=2 に励起する」とする——まちがいです。10 &lt; 10.2000 なので励起は一切起こりません。閾値は鋭く、少しでも届かなければ励起しません。</p>
+<svg class="fig" data-scene="scene-excitationEmissionGratingMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比べ図。残りは正解 0.41 eV、罠1では励起なしで 12.5 eV。波長は正解 656 nm、罠2では 821 nm、罠3では 1313 nm。K=10.0 eV は閾値 10.20 eV に届かない。"></svg>
+<script type="application/json" id="scene-excitationEmissionGratingMap-trap">{"type":"excitationEmissionGratingMap","phase":"trap","voltV":12.5,"e0Ev":13.6,"hcEvNm":1240,"eC":1.602e-19,"meKg":9.11e-31,"linesPerMm":600,"voltAV":11,"voltBV":15,"linesCVary":300,"photonDEv":12,"electronDEv":12,"trapVoltV":10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 衝突励起は K ≥ ΔE で余りが残る、光子は準位差を運ぶ、52.0° は m=2、閾値は鋭く 10 V では励起しないことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) V = 11 V にします。K = 11 eV は 10.2000 eV 以上、12.0889 eV 未満なので、n=2 のみ到達できます（残り 0.8000 eV）。発光は 121.57 nm の紫外線だけで、656 nm の赤い線は消えます。格子では θ<sub>1</sub> = 4.18° です。電圧を下げると、線が消えることが分かります。</p>
+<p>(B) V = 15 V にします。n=4 まで到達でき（12.7500 eV、残り 2.2500 eV）、電離も可能になります（余り 1.4000 eV）。新しい可視線 4→2（2.5500 eV、486.27 nm、青緑）が現れます：θ<sub>1</sub> = 16.96°、θ<sub>2</sub> = 35.70°、θ<sub>3</sub> = 61.08°、m<sub>max</sub> = 3 です。656 nm 線の位置は変わりません。線の位置は準位差で決まり、電圧は到達可能性だけを決めます。</p>
+<p>(C) 格子を 300 本/mm にします。d = 3333.33 nm になります。656.47 nm の線は θ = 11.36°、23.20°、36.22°、51.98°、79.97° の5本です（m<sub>max</sub> = 5）。原子側の数字は変わりません。格子を粗くすると、次数が増えて線が増えます。</p>
+<p>(D) 入射を電子でなく光子に変えます。12.0 eV の光子は吸収されません。準位差 10.2000/12.0889/12.7500 eV のどれとも合わず、電離 13.6 eV にも届かないからです。同じ 12.0 eV の電子なら n=2 に励起できます（残り 1.8000 eV）。光子が 12.0889 eV ちょうどなら n=3 に励起し、13.6 eV 以上なら電離します。光子と電子で、励起の規則が違うことがこの対比の要点です。</p>
+<svg class="fig" data-scene="scene-excitationEmissionGratingMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。A は n=2 のみで赤線消滅、B は n=4 までで 486 nm が出現。C では 656 nm の線が5本。D では 12.0 eV の光子は吸収されず、電子は n=2 に励起する。"></svg>
+<script type="application/json" id="scene-excitationEmissionGratingMap-vary">{"type":"excitationEmissionGratingMap","phase":"vary","voltV":12.5,"e0Ev":13.6,"hcEvNm":1240,"eC":1.602e-19,"meKg":9.11e-31,"linesPerMm":600,"voltAV":11,"voltBV":15,"linesCVary":300,"photonDEv":12,"electronDEv":12,"trapVoltV":10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) 11 V で n=2 のみ・赤線消滅、(B) 15 V で n=4 と電離・486.27 nm 出現、(C) 300 本/mm で線が5本、(D) 12.0 eV の光子は吸収されず電子は n=2 に励起することを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第19問です。①加速では、K = 12.5 eV、v = 2.0967×10⁶ m/s を求めました。②閾値判定では、準位差と比べて n=3 まで届き、残り 0.4111 eV を求めました。③発光では、3→2 の 656.47 nm を求めました。④格子と監査では、θ<sub>1</sub> = 23.20°、θ<sub>2</sub> = 51.98°、合計 12.5000 eV を確かめました。系で切り、橋渡し量エネルギーでつなぐことが、この問題の要点です。GN では測定からエネルギーを読みましたが、GP ではエネルギーから角度を予言するところが新しいところです。</p>
+<p>土台で確かめる：<a href="bohr.html">第21問・ボーア模型</a>（準位と発光の土台）、<a href="grating-photo-map.html">組み合わせ問題GN・切り分けマップ第17問</a>（格子の式は同じだが測定からエネルギーを読む逆向き）、<a href="photoelectric-accel-circle-map.html">組み合わせ問題GH・切り分けマップ第11問</a>（加速電場で eV から運動エネルギーを得る土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboExcitationEmissionGratingMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
