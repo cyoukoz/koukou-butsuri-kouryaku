@@ -1280,6 +1280,14 @@
   <p id="progress-combo-string-sound-beat-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GG：切り分けマップ第10問 交流発電→変圧器→抵抗発熱</h2>
+  <p>Phase 3「切り分けマップ」形式の第10問。系（発電／変圧／発熱）で切り、橋渡し量（実効値→電力→熱量）でつなぐ。設定は回転コイル N = 100、S = 4.0×10⁻² m²、B = 0.50 T、ω = 100 rad/s、理想変圧器 n1 = 1000、n2 = 100（10:1）、二次側 R = 10 Ω、水 m = 0.10 kg、c = 4.2×10³ J/(kg·K)、t = 100 s。系1（発電）：εmax = NBSω = 200 V、f = 15.9 Hz、実効値 V1 = 141 V。系2（変圧）：V2 = 14.1 V（最大値 20 V）、I2 = 1.41 A、P = 20 W、I1 = 0.141 A で電力保存。系3（発熱）：Q = Pt = 2000 J、ΔT = 4.8 K。最大値 20 V を実効値として P = 40 W・ΔT = 9.5 K とする、巻数比を逆にして V2 = 1414 V・P = 200000 W とする、電流が両側で同じとして P1 = 200 W とする、N を忘れて 2.0 V とするのもまちがい。ω を 2 倍にすると P = 80 W・ΔT = 19 K、巻数比 20:1 では電圧が下がって P = 5 W、R = 40 Ω では電流が下がって P = 5 W、水を 2 倍にすると ΔT = 2.4 K。橋渡し量は「実効値と電力」。</p>
+  <p><a href="content/mechanics/generator-transformer-heat-map.html">切り分けマップ第10問 交流発電→変圧器→抵抗発熱のドリルを開く →</a></p>
+  <p id="progress-combo-gen-trans-heat-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -1893,6 +1901,8 @@
       p.comboGasProcessMapDone ? '進捗：組み合わせ問題GE・切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱を完了済み ✓' : '進捗：まだ組み合わせ問題GE・切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱は未完了';
     document.getElementById('progress-combo-string-sound-beat-map').textContent =
       p.comboStringSoundBeatMapDone ? '進捗：組み合わせ問題GF・切り分けマップ第9問 弦の振動→空気中の音→うなりを完了済み ✓' : '進捗：まだ組み合わせ問題GF・切り分けマップ第9問 弦の振動→空気中の音→うなりは未完了';
+    document.getElementById('progress-combo-gen-trans-heat-map').textContent =
+      p.comboGenTransHeatMapDone ? '進捗：組み合わせ問題GG・切り分けマップ第10問 交流発電→変圧器→抵抗発熱を完了済み ✓' : '進捗：まだ組み合わせ問題GG・切り分けマップ第10問 交流発電→変圧器→抵抗発熱は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2140,6 +2150,7 @@
     document.getElementById('progress-combo-slope-loop-proj-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-gas-process-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-string-sound-beat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-gen-trans-heat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
