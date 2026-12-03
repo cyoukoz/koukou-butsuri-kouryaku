@@ -1273,6 +1273,14 @@
   <p id="progress-combo-gas-process-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GF：切り分けマップ第9問 弦の振動→空気中の音→うなり</h2>
+  <p>Phase 3「切り分けマップ」形式の第9問。系（弦／空気／重ね合わせ）で切り、橋渡し量（振動数 f）でつなぐ。設定は両端固定の弦 L = 0.50 m、線密度 μ = 0.0040 kg/m、張力 T = 40 N、基本振動。系1（弦）：v = √(T/μ) = 100 m/s、λ弦 = 2L = 1.0 m、f = 100 Hz。系2（空気）：音速 340 m/s で、f = 100 Hz のまま λ空気 = 3.4 m。系3（重ね合わせ）：102 Hz の音叉と重ねてうなり 2 Hz、うなりの周期 0.50 s。空気でも λ = 1.0 m とする、340/1.0 = 340 Hz とする、和 202 Hz とする、基本振動で λ = L として f = 200 Hz とするのもまちがい。μ を 2 倍にすると f ≈ 70.7 Hz・λ空気 ≈ 4.81 m、張力を 4 倍にすると f = 200 Hz、長さを半分にすると波長が変わって f = 200 Hz、音叉を 98 Hz にしてもうなりは 2 Hz のまま。橋渡し量は「振動数 f（不変）」。</p>
+  <p><a href="content/mechanics/string-sound-beat-map.html">切り分けマップ第9問 弦の振動→空気中の音→うなりのドリルを開く →</a></p>
+  <p id="progress-combo-string-sound-beat-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -1883,6 +1891,8 @@
       p.comboSlopeLoopProjMapDone ? '進捗：組み合わせ問題GD・切り分けマップ第7問 粗い斜面→ループ→水平投射を完了済み ✓' : '進捗：まだ組み合わせ問題GD・切り分けマップ第7問 粗い斜面→ループ→水平投射は未完了';
     document.getElementById('progress-combo-gas-process-map').textContent =
       p.comboGasProcessMapDone ? '進捗：組み合わせ問題GE・切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱を完了済み ✓' : '進捗：まだ組み合わせ問題GE・切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱は未完了';
+    document.getElementById('progress-combo-string-sound-beat-map').textContent =
+      p.comboStringSoundBeatMapDone ? '進捗：組み合わせ問題GF・切り分けマップ第9問 弦の振動→空気中の音→うなりを完了済み ✓' : '進捗：まだ組み合わせ問題GF・切り分けマップ第9問 弦の振動→空気中の音→うなりは未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2129,6 +2139,7 @@
     document.getElementById('progress-combo-fric-slope-proj-cart-spring-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-slope-loop-proj-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-gas-process-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-string-sound-beat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
