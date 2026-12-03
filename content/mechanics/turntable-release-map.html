@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GR：切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GR：切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査</h1>
+<p>水平な回転台の縁に、質量 m = 0.50 kg の小さな物体を置きます。物体の回転半径は r = 0.80 m、台と物体のあいだの静止摩擦係数は μ = 0.50、台の上面は地面から H = 1.25 m の高さにあります。台の角速度 ω をゆっくり上げていくと、物体はいつ滑り出すでしょうか。滑り出した物体は、どの向きに、どれだけ飛んで、どこに落ちるでしょうか。重力加速度は g = 10 m/s² とします。</p>
+<p>この問題は、回転と投射を一度に解く問題ではありません。まず回転の系で摩擦の限界を決め、つぎに限界の瞬間に飛び出しの速さを求め、それから投射の系で水平と鉛直を分け、最後に着地を監査します。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。橋渡し量は<strong>飛び出しの速さ v = ωr</strong>（接線方向）と<strong>落下時間 t</strong> です。v は②で決まり、③の水平到達距離 x = vt と④の運動エネルギー ½mv² の両方に入ります。t は鉛直の運動だけで決まり、v にはよりません。②で v をまちがえると、③と④の両方がずれます。</p>
+<p><strong>モデルの明記：</strong>角速度はゆっくり上げるので、各瞬間は円運動とみなします（準静的）。静止摩擦は、必要な分だけ向きと大きさが調整される力で、上限は μN です。滑り出した瞬間に、物体は台の縁から接線方向に飛び出すものとします。台の縁を離れたあとは水平投射で、空気抵抗は無視します。</p>
+<p>既存の問題との違いも明記しておきます。<a href="slope-loop-proj-map.html">組み合わせ問題GD・粗い斜面→ループ→水平投射</a>は、ループ頂点の垂直抗力から速さが決まり、ループを出て水平投射になる問題でした。GR は<strong>静止摩擦の上限 μN が向心力の上限になり、限界の角速度が決まるところが新しいところ</strong>です。飛び出しはループからではなく、台の縁からの接線方向です。投射の部分は GD と同じ水平投射ですが、速さの決まり方が違います。</p>
+<p>土台になっている問題：<a href="circle.html">第10問・円運動</a>（「向心力は新しい力ではない」ことの土台。GR では静止摩擦が向心力の役割を果たします）、<a href="projectile.html">放物運動シミュレータ</a>（横向きの速度は変わらず、縦向きだけが変わることを動きで確かめるページ。③で水平と鉛直を分けるときの土台）。GR では、系で切って v と t を橋にし、着地を監査するところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横はスライスの区切り（台と物体→限界の瞬間→水平投射→着地の監査）です。矢印に書いた量が橋渡し量です。①では必要な向心力と摩擦の上限を比べ、②では限界の角速度と飛び出しの速さを求め、③では水平と鉛直を分けて到達距離を求め、④では着地の速さ・角度・エネルギー・位置を監査します。</p>
+<svg class="fig" data-scene="scene-turntableReleaseMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①回転では f=1.60 N、上限 2.50 N。②限界では v=2.00 m/s、ω=2.50 rad/s。③投射では t=0.50 s、x=1.00 m。④監査では速さ 5.39 m/s、角度 68.2°。橋渡し量は速さ v と落下時間 t。"></svg>
+<script type="application/json" id="scene-turntableReleaseMap-map">{"type":"turntableReleaseMap","phase":"map","g":10,"massKg":0.5,"radiusM":0.8,"mu":0.5,"heightM":1.25,"omegaSlow":2,"omegaFast":3,"radiusSmallM":0.2,"radiusLargeM":1.6,"muSmall":0.2,"heightLargeM":5,"massLargeKg":2}</script>
+<table>
+<tr><th>スライス</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①回転</td><td>台＋物体・静止摩擦が向心力</td><td>必要な向心力 f = mω²r と上限 μN の比較</td><td><strong>f_max = 2.5000 N</strong></td></tr>
+<tr><td>②限界</td><td>限界の瞬間・f = μN</td><td>限界の角速度と飛び出しの速さ v = ωr</td><td><strong>v = 2.0000 m/s</strong></td></tr>
+<tr><td>③投射</td><td>水平投射・水平と鉛直を分ける</td><td>落下時間 t と水平到達距離 x = vt</td><td><strong>t = 0.5000 s、x = 1.0000 m</strong></td></tr>
+<tr><td>④着地の監査</td><td>速さ・角度・エネルギー・位置</td><td>着地の速さ、向き、KE の収支、着地点</td><td><strong>速さ 5.3852 m/s、68.1986°</strong></td></tr>
+</table>
+<ul>
+<li>① 回転——N = 5.0000 N、f_max = 2.5000 N。ω = 2.0 rad/s では f = 1.6000 N（上限の 0.64 倍）でまだ滑らない。ω = 3.0 rad/s では必要な f = 3.6000 N で到達できない</li>
+<li>② 限界——ω_max = 2.5000 rad/s（0.3979 rev/s、周期 2.5133 s）、v = 2.0000 m/s。m は消える</li>
+<li>③ 投射——t = 0.5000 s、x = 1.0000 m、着地直前の vy = 5.0000 m/s</li>
+<li>④ 監査——着地の速さ 5.3852 m/s、水平から下向きに 68.1986°。KE は 1.0000 + 6.2500 = 7.2500 J。中心軸からの距離は 1.2806 m</li>
+<li>⑤ 罠：摩擦が外向きにはたらくと思う、半径方向に飛ぶと思う、ω の単位を取り違える、落下時間を着地の速さで割る、重い物体ほど滑りにくいと思う、r を大きくすると飛距離も短くなると思う</li>
+<li>⑥ 変えたら：r = 0.20 m、r = 1.60 m、μ = 0.20、H = 5.00 m、m = 2.00 kg</li>
+</ul>
+<p>図の縮尺：①の力の矢印は 20 px/N、速さの矢印は 20 px/(m/s)、②の ω は 80 px/(rad/s)、f は 40 px/N、③の水平は 140 px/m、鉛直は 120 px/m、速さの矢印は 20 px/(m/s)、④の位置は 112.5 px/m、速度の矢印は 20 px/(m/s)、監査の棒は 22 px/J、⑤の位置は 75 px/m、⑥の ω の棒は 36 px/(rad/s)、x の棒は 140 px/m です。</p>
+
+<div class="step" id="step1">
+<h2>① 回転：必要な向心力と摩擦の上限を比べる</h2>
+<p>まずスライスを決めます。見るのは台と物体の回転だけです。物体にはたらく水平方向の力は、台とのあいだの静止摩擦だけです。物体が円運動を続けるためには、中心向きの向心力 f = mω²r が必要で、その役割を静止摩擦が果たします。向心力は新しい力ではありません（第10問と同じ要点です）。鉛直方向では垂直抗力 N = mg = 5.0000 N で、静止摩擦の上限は f_max = μN = 2.5000 N です。</p>
+<p>静止摩擦は、必要な分だけ大きさが調整されます。ω = 2.0 rad/s では、必要な向心力は f = 1.6000 N で、上限の 0.64 倍です。まだ滑りません。このとき物体の速さは v = ωr = 1.6000 m/s です。ω = 3.0 rad/s では、必要な向心力は 3.6000 N となり、上限 2.5000 N を超えるので、この角速度には到達できません。途中で滑り出します。</p>
+<svg class="fig" data-scene="scene-turntableReleaseMap-rotate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="真上から見た回転台。物体の速度は接線方向で 1.60 m/s、静止摩擦は中心向きで 1.60 N、上限は 2.50 N。r=0.80 m、ω=2.0 rad/s。"></svg>
+<script type="application/json" id="scene-turntableReleaseMap-rotate">{"type":"turntableReleaseMap","phase":"rotate","g":10,"massKg":0.5,"radiusM":0.8,"mu":0.5,"heightM":1.25,"omegaSlow":2,"omegaFast":3,"radiusSmallM":0.2,"radiusLargeM":1.6,"muSmall":0.2,"heightLargeM":5,"massLargeKg":2}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>f_max = 2.5000 N。次の②では、必要な向心力がこの上限に達する角速度を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① N = 5.0000 N、f_max = 2.5000 N で、ω = 2.0 rad/s では f = 1.6000 N（上限の 0.64 倍）で滑らず、ω = 3.0 rad/s では必要な 3.6000 N に到達できないことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 限界：滑り出す角速度と飛び出しの速さ</h2>
+<p>スライスが変わりました。見るのは限界の瞬間です。滑り出すのは、必要な向心力が上限に達したときです：mω²r = μmg。両辺の m が消えて、ω_max = √(μg/r) = 2.5000 rad/s になります。1秒あたりの回転数では 0.3979 rev/s、周期は 2.5133 s です。rad/s と rev/s を取り違えないことが大切です（⑤の罠3）。</p>
+<p>この瞬間の速さは v = ω_max·r = √(μgr) = 2.0000 m/s で、向きは接線方向です。向心加速度 v²/r = 5.0000 m/s² が μg と一致することも確かめます。質量 m が消えるので、限界の角速度と飛び出しの速さは物体の重さによません（⑤の罠5）。この v が、次の投射と監査への橋渡し量になります。</p>
+<svg class="fig" data-scene="scene-turntableReleaseMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="f=mω²r の曲線と上限 μN=2.50 N の交点。ω=2.0 では f=1.60 N で上限より下、ω=2.5 で交わり、ω=3.0 では 3.60 N で上限より上。"></svg>
+<script type="application/json" id="scene-turntableReleaseMap-limit">{"type":"turntableReleaseMap","phase":"limit","g":10,"massKg":0.5,"radiusM":0.8,"mu":0.5,"heightM":1.25,"omegaSlow":2,"omegaFast":3,"radiusSmallM":0.2,"radiusLargeM":1.6,"muSmall":0.2,"heightLargeM":5,"massLargeKg":2}</script>
+<div class="bridge"><strong>橋渡し量（②→③④）：</strong>v = 2.0000 m/s（接線方向）。この v が③の x = vt と④の運動エネルギー ½mv² の両方に入ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② mω²r = μmg から ω_max = 2.5000 rad/s（0.3979 rev/s、周期 2.5133 s）、v = 2.0000 m/s になり、v²/r = 5.0000 m/s² が μg と一致し、m が消えることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 投射：水平と鉛直を分ける</h2>
+<p>スライスがまた変わりました。見るのは、台を離れたあとの運動です。物体は速さ v = 2.0000 m/s で水平に飛び出し、高さ H = 1.25 m から落ちます。水平投射では、水平と鉛直を分けて考えます。落下時間は鉛直の運動だけで決まります：H = ½gt² から t = 0.5000 s です。水平方向は等速で、到達距離は x = vt = 1.0000 m です。着地直前の鉛直成分は vy = gt = 5.0000 m/s です。</p>
+<p>落下時間 t は、飛び出しの速さ v にはよりません。v が変わっても、高さが同じなら t は同じです。この点が罠になります（⑤の罠4）。軌跡の途中でも、水平成分は 2.0000 m/s のまま変わらず、鉛直成分だけが増えていきます。</p>
+<svg class="fig" data-scene="scene-turntableReleaseMap-flight" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="横から見た水平投射。高さ 1.25 m、落下時間 0.50 s、水平到達距離 1.00 m。途中で水平成分 vx と鉛直成分 vy に分解できる。"></svg>
+<script type="application/json" id="scene-turntableReleaseMap-flight">{"type":"turntableReleaseMap","phase":"flight","g":10,"massKg":0.5,"radiusM":0.8,"mu":0.5,"heightM":1.25,"omegaSlow":2,"omegaFast":3,"radiusSmallM":0.2,"radiusLargeM":1.6,"muSmall":0.2,"heightLargeM":5,"massLargeKg":2}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>t = 0.5000 s、x = 1.0000 m、vy = 5.0000 m/s。次の④では、着地の速さ・角度・エネルギー・位置を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ H = ½gt² から t = 0.5000 s、x = vt = 1.0000 m、vy = gt = 5.0000 m/s になり、t は v によらないことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 着地の監査：速さ・角度・エネルギー・位置</h2>
+<p>最後のスライスです。見るのは着地の監査です。まず速さと向きです。着地直前の速度は、水平成分 2.0000 m/s と鉛直成分 5.0000 m/s の合成で、大きさは √(v² + vy²) = √29 = 5.3852 m/s、向きは水平から下向きに 68.1986° です。次に位置です。真上から見ると、半径（0.80 m）と接線方向の進み（1.0000 m）は直交します。着地点は飛び出し点から接線方向に 1.0000 m の場所で、台の中心軸からの距離は √(r² + x²) = √1.64 = 1.2806 m です。</p>
+<svg class="fig" data-scene="scene-turntableReleaseMap-landing" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="真上から見た着地点。半径 0.80 m と接線 1.00 m の直角三角形で、斜辺は 1.28 m。着地速度は vx=2.00、vy=5.00 m/s、速さ 5.39 m/s、角度 68.2°。"></svg>
+<script type="application/json" id="scene-turntableReleaseMap-landing">{"type":"turntableReleaseMap","phase":"landing","g":10,"massKg":0.5,"radiusM":0.8,"mu":0.5,"heightM":1.25,"omegaSlow":2,"omegaFast":3,"radiusSmallM":0.2,"radiusLargeM":1.6,"muSmall":0.2,"heightLargeM":5,"massLargeKg":2}</script>
+<p>エネルギーの監査をします。飛び出しの運動エネルギーは ½mv² = 1.0000 J、落下で得る分は mgH = 6.2500 J、着地の運動エネルギーは 7.2500 J です。1.0000 + 6.2500 = 7.2500 で、監査が閉じます。着地の速さから求めた ½m × (5.3852)² も同じ 7.2500 J になります。速さの合成とエネルギーの両方で、同じ着地を確かめることが監査の要点です。</p>
+<svg class="fig" data-scene="scene-turntableReleaseMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギー監査の棒グラフ。飛び出しの運動エネルギー 1.00 J と mgH 6.25 J を足すと、着地の運動エネルギー 7.25 J になる。"></svg>
+<script type="application/json" id="scene-turntableReleaseMap-audit">{"type":"turntableReleaseMap","phase":"audit","g":10,"massKg":0.5,"radiusM":0.8,"mu":0.5,"heightM":1.25,"omegaSlow":2,"omegaFast":3,"radiusSmallM":0.2,"radiusLargeM":1.6,"muSmall":0.2,"heightLargeM":5,"massLargeKg":2}</script>
+<div class="bridge"><strong>答え：</strong>滑り出すのは ω_max = 2.5000 rad/s のときで、飛び出しの速さは v = 2.0000 m/s です。落下時間 t = 0.5000 s、飛距離 x = 1.0000 m。着地の速さは 5.3852 m/s、水平から下向きに 68.1986°。エネルギーは 1.0000 + 6.2500 = 7.2500 J で監査が閉じ、中心軸からの距離は 1.2806 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 着地の速さ 5.3852 m/s・角度 68.1986°、KE が 1.0000 + 6.2500 = 7.2500 J、中心軸からの距離 √1.64 = 1.2806 m になることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：「摩擦は外向きにはたらく。遠心力が外へ押す」とする——まちがいです。静止摩擦は中心向きで、それが向心力の役割を果たします。外向きの力は存在しません。物体が外へ飛ぶのは、外向きの力に押されるからではなく、中心向きの力が足りなくなって、接線方向の速度のまま進むからです。</p>
+<p>罠2：「滑り出したら半径方向（外向き）に飛ぶ」とする——まちがいです。速度は接線方向です。着地点は飛び出し点から接線方向に 1.0000 m の場所で、中心軸からの距離は 1.2806 m です。半径方向に飛ぶとすると、中心軸からの距離は r + x = 1.8000 m になり、着地点がずれます。</p>
+<p>罠3：ω の単位を取り違え、2.5000 rad/s を 2.5 rev/s と読む——まちがいです。その読み方では ω = 15.7080 rad/s になり、必要な向心力は 98.6960 N になってしまいます。正しくは 0.3979 rev/s、周期 2.5133 s です。</p>
+<p>罠4：落下時間を着地の速さで割り、t = 2H / 5.3852 = 0.4642 s とする——まちがいです。t は鉛直成分だけで決まり、0.5000 s です。着地の速さには水平成分が含まれているので、落下の計算にそのまま使えません。</p>
+<p>罠5：「重い物体ほど滑りにくい」とする——まちがいです。限界の条件 mω²r = μmg で m が消えます。m = 2.00 kg でも ω_max = 2.5000 rad/s、v = 2.0000 m/s、x = 1.0000 m は変わりません。上限 f_max は 10.0000 N になりますが、必要な向心力も質量に比例して増えるためです。</p>
+<p>罠6：「r を大きくすると滑りやすくなる（ω_max が下がる）から、飛距離も短くなる」とする——まちがいです。ω_max = √(μg/r) は下がりますが、v = √(μgr) は増えます。r = 1.60 m では ω_max = 1.7678 rad/s、v = 2.8284 m/s、x = 1.4142 m と、飛距離は伸びます。</p>
+<svg class="fig" data-scene="scene-turntableReleaseMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠2の対比。半径方向に飛ぶと中心軸からの距離は 1.80 m になるが、正しくは接線方向で 1.28 m。r=0.80 m。"></svg>
+<script type="application/json" id="scene-turntableReleaseMap-trap">{"type":"turntableReleaseMap","phase":"trap","g":10,"massKg":0.5,"radiusM":0.8,"mu":0.5,"heightM":1.25,"omegaSlow":2,"omegaFast":3,"radiusSmallM":0.2,"radiusLargeM":1.6,"muSmall":0.2,"heightLargeM":5,"massLargeKg":2}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 摩擦は中心向きで外向きの力はなく、飛ぶ向きは接線方向（中心軸から 1.2806 m、半径方向なら 1.8000 m）、ω は 0.3979 rev/s、t = 0.5000 s、m によらず、r を大きくすると飛距離は伸びることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) r = 0.20 m にします。ω_max = 5.0000 rad/s、v = 1.0000 m/s、x = 0.5000 m、着地の速さは 5.0990 m/s、着地の運動エネルギーは 6.5000 J です。小さい半径では、速く回せるのに飛距離は短くなります。</p>
+<p>(B) r = 1.60 m にします。ω_max = 1.7678 rad/s、v = 2.8284 m/s、x = 1.4142 m、着地の速さは 5.7446 m/s、着地の運動エネルギーは 8.2500 J です。ω_max は下がるのに、飛距離は伸びます（罠6）。</p>
+<p>(C) μ = 0.20 にします。f_max = 1.0000 N、ω_max = 1.5811 rad/s、v = 1.2649 m/s、x = 0.6325 m、着地の運動エネルギーは 6.6500 J です。摩擦が小さいと、早く滑り出して飛距離も短くなります。</p>
+<p>(D) H = 5.00 m にします。t = 1.0000 s、x = 2.0000 m、vy = 10.0000 m/s、着地の速さは 10.1980 m/s、着地の運動エネルギーは 26.0000 J です。飛び出しの運動エネルギー 1.0000 J は変わりません。高さは t と x を通して効きます。</p>
+<p>(E) m = 2.00 kg にします。f_max = 10.0000 N になりますが、ω_max・v・x は変わりません。飛び出しの運動エネルギーは 4.0000 J、着地の運動エネルギーは 29.0000 J です。エネルギーは質量に比例しますが、滑り出しの条件は質量によません（罠5）。</p>
+<svg class="fig" data-scene="scene-turntableReleaseMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。r=0.20 では ω の上限 5.00 rad/s、飛距離 0.50 m。r=0.80 では 2.50 rad/s、1.00 m。r=1.60 では 1.77 rad/s、1.41 m。ω は下がるのに飛距離は伸びる。"></svg>
+<script type="application/json" id="scene-turntableReleaseMap-vary">{"type":"turntableReleaseMap","phase":"vary","g":10,"massKg":0.5,"radiusM":0.8,"mu":0.5,"heightM":1.25,"omegaSlow":2,"omegaFast":3,"radiusSmallM":0.2,"radiusLargeM":1.6,"muSmall":0.2,"heightLargeM":5,"massLargeKg":2}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) r = 0.20 m で ω_max = 5.0000 rad/s・x = 0.5000 m、(B) r = 1.60 m で ω_max = 1.7678 rad/s・x = 1.4142 m、(C) μ = 0.20 で ω_max = 1.5811 rad/s・x = 0.6325 m、(D) H = 5.00 m で t = 1.0000 s・x = 2.0000 m、(E) m = 2.00 kg で ω_max・v・x は不変になることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第21問です。①回転では、静止摩擦が向心力の役割を果たし、上限は 2.5000 N であることを求めました。②限界では、ω_max = 2.5000 rad/s と v = 2.0000 m/s を求めました。③投射では、t = 0.5000 s と x = 1.0000 m を求めました。④監査では、着地の速さ 5.3852 m/s、角度 68.1986°、エネルギーの収支、中心軸からの距離 1.2806 m を確かめました。系で切り、橋渡し量 v と t でつなぐことが、この問題の要点です。GD ではループ頂点の垂直抗力から速さが決まりましたが、GR では静止摩擦の上限から速さが決まるところが新しいところです。</p>
+<p>土台で確かめる：<a href="circle.html">第10問・円運動</a>（向心力は新しい力ではないことの土台）、<a href="projectile.html">放物運動シミュレータ</a>（横向きの速度は変わらないことの土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTurntableReleaseMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
