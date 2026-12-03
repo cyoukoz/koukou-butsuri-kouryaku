@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>単振り子の動きを見る — 高校物理攻略</title>
+<style>
+  body { font-family: sans-serif; line-height: 1.8; max-width: 760px; margin: 2em auto; padding: 0 1em 4em; }
+  canvas { border: 1px solid #333; width: 100%; background: #f8f8f8; }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 1em; margin: 1em 0; }
+  .top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+  label { display: block; margin: .5em 0; }
+  button { margin: .2em .5em .2em 0; }
+  table { border-collapse: collapse; margin: .5em 0; }
+  th, td { border: 1px solid #ccc; padding: .2em .6em; text-align: right; }
+  th { background: #f2f2f2; }
+  tr.now td { background: #ffe9a8; font-weight: bold; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<p><a href="../../index.html">← トップに戻る</a></p>
+<h1>単振り子の動きを見る</h1>
+<p>「振り子の周期は振幅によらない」——これは小さい振れのときだけの話だ。振幅を大きくするほど、周期は伸びていく。その違いを、動きそのもので確かめる。1周期で最初に戻るループ再生だ。</p>
+<p>灰色のおもりは、小振幅近似（θ = θ<sub>0</sub> cos ω<sub>0</sub>t、周期 T<sub>0</sub> = 2π√(L/g)）で動く「近似の振り子」だ。振幅が小さいときは黒いおもりと重なるが、大きく振るとだんだんずれてくる。周期の違いが、そのまま見える。</p>
+<p>長さ L = 1.0 m、重力加速度 g = 10 m/s²、空気抵抗なし。90°より大きく振ると糸ではたるんでしまうので、ここでは軽い棒でつないだ振り子として扱う（運動の方程式は θ'' = −(g/L) sinθ）。</p>
+
+<canvas id="cv" width="720" height="440"></canvas>
+<p id="readout">読み込み中…</p>
+
+<div class="card">
+  <h2>条件を変える</h2>
+  <label>振幅 θ<sub>0</sub>：<input type="range" id="amp" min="5" max="150" step="0.5" value="78.5"> <span id="ampv">78.5°</span></label>
+  <p>
+    <button class="preset" data-deg="5">5°（小さい振れ）</button>
+    <button class="preset" data-deg="30">30°</button>
+    <button class="preset" data-deg="78.5">78.5°（組み合わせ問題BT）</button>
+    <button class="preset" data-deg="90">90°</button>
+    <button class="preset" data-deg="150">150°</button>
+  </p>
+  <label>再生速度：<input type="range" id="spd" min="0.5" max="2" step="0.5" value="1"> <span id="spdv">1倍</span></label>
+  <label><input type="checkbox" id="ghost" checked> 小振幅近似の動き（灰色）を重ねる</label>
+  <p>
+    <button id="play">一時停止</button>
+    <button id="restart">最初から</button>
+    <button id="download">データを JSON で出す</button>
+  </p>
+  <p id="theory"></p>
+  <table id="cmp">
+    <tr><th>振幅</th><th>厳密な周期 T</th><th>T / T<sub>0</sub></th><th>最下点の速さ</th></tr>
+  </table>
+  <p>表の数字は、このページの計算（motion.js）がその場で出している。T<sub>0</sub> = 1.9869 s は小振幅近似の周期だ。</p>
+</div>
+
+<div class="card">
+  <h2>ここで確かめること</h2>
+  <ol>
+    <li>振幅 5° では、厳密な周期は 1.9879 s で、近似の 1.9869 s とほぼ同じ（0.05% だけ長い）。「周期は振幅によらない」は、この小さい振れの範囲の話だ</li>
+    <li>振幅を大きくすると周期は伸びる。90° で 1.18 倍、150° で 1.76 倍になる。灰色の近似のおもりが、先に進んでしまうのを見よう</li>
+    <li>周期が伸びる理由：戻す力は g sinθ で、θ に比例しない（sinθ は θ より小さい）。大きく振るほど、端の近くでゆっくり戻る</li>
+    <li>端では速さは 0 だが、接線方向の加速度（緑の矢印）は最大 g sinθ<sub>0</sub> になる。最下点では速さが最大で、接線方向の加速度は 0 になる</li>
+    <li>最下点の速さはエネルギー保存で √(2gL(1−cosθ<sub>0</sub>))。振幅 78.5° では 4.002 m/s になる</li>
+  </ol>
+  <p>組み合わせ問題BT（<a href="pendulum-doppler-res-pipe.html">振り子＋弾性衝突＋ばね＋摩擦＋ドップラー＋開管の共鳴</a>）では、おもりを高さ 0.80 m まで持ち上げて放す。cosθ = (L−h)/L = 0.20 だから θ ≈ 78.5° だ。スライダーを 78.5° にすると、このページの周期は 2.2487 s、最下点の速さは 4.002 m/s で、BT の「周期は約 2.2 s、最下点で 4.0 m/s」と一致する。近似の周期 2.0 s を使うと 13% ずれる、という BT の罠がここで見える。</p>
+  <p><a href="shm.html">第11問：単振動・振り子へ</a> / <a href="freefall.html">自由落下・鉛直投げ上げの動きへ</a> / <a href="projectile.html">投げ上げ・斜方投射の動きへ</a> / <a href="../../index.html">トップへ戻る</a></p>
+</div>
+
+<script src="../../assets/js/motion.js"></script>
+<script>
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const L_M = 1.0;      // 振り子の長さ [m]
+  const G_P = 10;       // このページの g [m/s²]（ドリルの慣習に合わせる）
+  const PX = 360, PY = 210;  // 支点の位置 [px]
+  const LPX = 165;      // 1.0 m = 165 px
+  let t = 0, playing = true, last = null, trail = [];
+  let speed = 1;
+  let table = null, period = 0, period0 = 0, theta0 = 0;
+
+  function params() {
+    return { ampDeg: Number(document.getElementById('amp').value) };
+  }
+  function rebuild() {
+    const p = params();
+    theta0 = deg2rad(p.ampDeg);
+    period = pendulumExactPeriod(L_M, theta0, G_P);
+    period0 = pendulumPeriod(L_M, G_P);
+    table = pendulumExactTable(L_M, theta0, 0.002, G_P);
+    t = 0; trail = [];
+    updateLabels(p);
+  }
+  // 表を線形補間して時刻 tt の状態を出す（表は 1 周期分、刻みは等間隔）。
+  function stateAt(tt) {
+    const n = table.length - 1;
+    const x = ((tt % period) + period) % period / period * n;
+    const i = Math.min(n - 1, Math.floor(x));
+    const f = x - i;
+    const a = table[i], b = table[i + 1];
+    const theta = a.theta + (b.theta - a.theta) * f;
+    const omega = a.omegaAngular + (b.omegaAngular - a.omegaAngular) * f;
+    return { theta, omegaAngular: omega, v: L_M * omega, aT: -G_P * Math.sin(theta), t: tt % period };
+  }
+  function updateLabels(p) {
+    document.getElementById('ampv').textContent = p.ampDeg + '°';
+    document.getElementById('spdv').textContent = speed + '倍';
+    const ratio = period / period0;
+    const vBot = pendulumBottomSpeed(L_M, theta0, G_P);
+    const h = L_M * (1 - Math.cos(theta0));
+    document.getElementById('theory').textContent =
+      '理論値：厳密な周期 T = ' + period.toFixed(4) + ' s、小振幅近似 T0 = ' + period0.toFixed(4) +
+      ' s、比 T/T0 = ' + ratio.toFixed(4) + '（' + ((ratio - 1) * 100).toFixed(2) + '% 長い）、' +
+      '最下点の速さ ' + vBot.toFixed(3) + ' m/s、放す高さ h = ' + h.toFixed(3) + ' m' +
+      '（L = 1.0 m、g = 10 m/s²、空気抵抗なし）';
+    // 比較表：数字は計算から出す。スライダーと同じ振幅の行を光らせる。
+    const rows = [5, 10, 30, 60, 78.5, 90, 120, 150].map((deg) => {
+      const th = deg2rad(deg);
+      const T = pendulumExactPeriod(L_M, th, G_P);
+      const v = pendulumBottomSpeed(L_M, th, G_P);
+      const now = Math.abs(deg - p.ampDeg) < 1e-9 ? ' class="now"' : '';
+      return '<tr' + now + '><td>' + deg + '°</td><td>' + T.toFixed(4) + ' s</td><td>' +
+        (T / period0).toFixed(4) + '</td><td>' + v.toFixed(3) + ' m/s</td></tr>';
+    }).join('');
+    document.getElementById('cmp').innerHTML =
+      '<tr><th>振幅</th><th>厳密な周期 T</th><th>T / T<sub>0</sub></th><th>最下点の速さ</th></tr>' + rows;
+  }
+  function bobXY(theta) {
+    return { x: PX + LPX * Math.sin(theta), y: PY + LPX * Math.cos(theta) };
+  }
+  function arrow(x1, y1, x2, y2, color) {
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 7 * Math.cos(ang - 0.45), y2 - 7 * Math.sin(ang - 0.45));
+    ctx.lineTo(x2 - 7 * Math.cos(ang + 0.45), y2 - 7 * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+  }
+  function draw(st) {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    // 支えと支点
+    ctx.beginPath(); ctx.moveTo(PX - 90, PY); ctx.lineTo(PX + 90, PY);
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 3; ctx.stroke();
+    // つり合いの鉛直線（破線）
+    ctx.beginPath(); ctx.setLineDash([4, 4]);
+    ctx.moveTo(PX, PY); ctx.lineTo(PX, PY + LPX + 18);
+    ctx.strokeStyle = '#bbb'; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+    // おもりが通る円弧
+    ctx.beginPath();
+    ctx.arc(PX, PY, LPX, Math.PI / 2 - theta0, Math.PI / 2 + theta0);
+    ctx.strokeStyle = '#ddd'; ctx.lineWidth = 1; ctx.stroke();
+    // 軌跡
+    ctx.beginPath();
+    trail.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.strokeStyle = '#999'; ctx.lineWidth = 1; ctx.stroke();
+    // 近似のおもり（灰色）
+    if (document.getElementById('ghost').checked) {
+      const ap = pendulumAt(L_M, theta0, st.t, G_P);
+      const gb = bobXY(ap.theta);
+      ctx.beginPath(); ctx.moveTo(PX, PY); ctx.lineTo(gb.x, gb.y);
+      ctx.strokeStyle = '#bbb'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(gb.x, gb.y, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#bbb'; ctx.fill();
+      ctx.fillStyle = '#888'; ctx.fillText('近似', gb.x + 9, gb.y + 4);
+    }
+    // 棒とおもり
+    const b = bobXY(st.theta);
+    ctx.beginPath(); ctx.moveTo(PX, PY); ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(PX, PY, 4, 0, Math.PI * 2); ctx.fillStyle = '#333'; ctx.fill();
+    // 角度の弧と θ の表示
+    ctx.beginPath();
+    ctx.arc(PX, PY, 34, Math.PI / 2, Math.PI / 2 - st.theta, st.theta > 0);
+    ctx.strokeStyle = '#666'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#333';
+    ctx.fillText('θ', PX + 40 * Math.sin(st.theta / 2) + 4, PY + 40 * Math.cos(st.theta / 2));
+    // 速度ベクトル（青）：接線方向、1 m/s = 12 px
+    const tx = Math.cos(st.theta), ty = -Math.sin(st.theta); // 接線方向（画面座標）
+    if (Math.abs(st.v) > 0.02) {
+      arrow(b.x, b.y, b.x + tx * st.v * 12, b.y + ty * st.v * 12, 'blue');
+      ctx.fillStyle = 'blue'; ctx.fillText('速度 v', b.x + tx * st.v * 12 + 6, b.y + ty * st.v * 12);
+    }
+    // 接線方向の加速度（緑）：1 m/s² = 6 px
+    if (Math.abs(st.aT) > 0.05) {
+      arrow(b.x, b.y, b.x + tx * st.aT * 6, b.y + ty * st.aT * 6, 'green');
+      ctx.fillStyle = 'green'; ctx.fillText('接線加速度', b.x + tx * st.aT * 6 + 6, b.y + ty * st.aT * 6 + 12);
+    }
+    // 重力（赤）：いつも同じ長さ 30 px
+    arrow(b.x, b.y, b.x, b.y + 30, 'red');
+    ctx.fillStyle = 'red'; ctx.fillText('重力 mg', b.x + 6, b.y + 34);
+    // おもり
+    ctx.beginPath(); ctx.arc(b.x, b.y, 9, 0, Math.PI * 2); ctx.fillStyle = '#333'; ctx.fill();
+    document.getElementById('readout').textContent =
+      't = ' + st.t.toFixed(2) + ' s（周期 ' + period.toFixed(4) + ' s）　θ = ' +
+      (st.theta * 180 / Math.PI).toFixed(1) + '°　速さ ' + Math.abs(st.v).toFixed(2) +
+      ' m/s　接線加速度 ' + Math.abs(st.aT).toFixed(2) + ' m/s²';
+  }
+  function frame(ts) {
+    if (last === null) last = ts;
+    const dt = Math.min(0.05, (ts - last) / 1000) * speed;
+    last = ts;
+    if (playing) {
+      t += dt;
+      // ループ再生：1 周期で最初に戻る
+      if (t >= period) { t = t % period; trail = []; }
+      const st = stateAt(t);
+      trail.push(bobXY(st.theta));
+      if (trail.length > 90) trail.shift();
+      draw(st);
+    }
+    requestAnimationFrame(frame);
+  }
+  document.getElementById('amp').oninput = () => { rebuild(); draw(stateAt(0)); };
+  document.querySelectorAll('.preset').forEach((btn) => {
+    btn.onclick = () => {
+      document.getElementById('amp').value = btn.dataset.deg;
+      rebuild(); draw(stateAt(0));
+    };
+  });
+  document.getElementById('spd').oninput = (e) => { speed = Number(e.target.value); updateLabels(params()); };
+  document.getElementById('ghost').onchange = () => { draw(stateAt(t)); };
+  document.getElementById('play').onclick = (e) => { playing = !playing; e.target.textContent = playing ? '一時停止' : '再生'; last = null; };
+  document.getElementById('restart').onclick = () => { t = 0; trail = []; draw(stateAt(0)); };
+  document.getElementById('download').onclick = () => {
+    const p = params();
+    const data = {
+      mode: 'pendulumExact', lengthM: L_M, theta0Deg: p.ampDeg, g: G_P,
+      periodS: period, periodSmallAngleS: period0, periodRatio: period / period0,
+      bottomSpeedMs: pendulumBottomSpeed(L_M, theta0, G_P),
+      points: pendulumExactTable(L_M, theta0, 0.005, G_P),
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'pendulum.json'; a.click();
+  };
+  rebuild();
+  draw(stateAt(0));
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
