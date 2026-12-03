@@ -1361,6 +1361,12 @@
   <p><a href="content/mechanics/turntable-release-map.html">切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査のドリルを開く →</a></p>
   <p id="progress-combo-turntable-release-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題GS：切り分けマップ第22問 鉛直ばね振り子→自然長でたるむ→鉛直投げ上げ→再び張る</h2>
+  <p>Phase 3「切り分けマップ」形式の第22問。時間（ばね＋重力のつり合い／張る間の単振動／たるんだ後の自由飛行／再び張る）で切り、橋渡し量（自然長到達速度 v）でつなぐ。設定は m = 0.50 kg、k = 50 N/m、つり合いから 0.30 m 下へ引いて放す、g = 10 m/s²。第5問・第11問（ばねはずっと張る）との違いを明記し、GS は振幅がつり合いの伸びを超えて途中で単振動が終わる。①つり合い：x0 = 0.1000 m、ω = 10.0000 rad/s、単振動だけなら T = 0.6283 s。②自然長：v = 2.8284 m/s、放出から 0.1911 s。③投げ上げ：上昇 0.4000 m、飛行 0.5657 s、最高点は放出点から 0.8000 m 上。④監査：周期 0.9478 s、エネルギーは重力と弾性を分けて 2.5000 J（有効ポテンシャル 2.2500 J は張る間だけ）。½kA² が全部運動エネルギーになるとして v = 3.0000 m/s とする、最高点を 0.4500 m とする、周期を 0.6283 s のままにするのもまちがい。A = 0.08 m ではたるまず T = 0.6283 s、m = 1.0 kg では周期 0.9669 s、k = 200 N/m では周期 1.3612 s、境界 A = x0 では速度 0 で触れる。橋渡し量は「v」。</p>
+  <p><a href="content/mechanics/vertical-spring-slack-map.html">切り分けマップ第22問 鉛直ばね振り子→自然長でたるむ→鉛直投げ上げ→再び張るのドリルを開く →</a></p>
+  <p id="progress-combo-vertical-spring-slack-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2009,6 +2015,8 @@
       p.comboOrbitEnergyMapDone ? '進捗：組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出を完了済み ✓' : '進捗：まだ組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出は未完了';
     document.getElementById('progress-combo-turntable-release-map').textContent =
       p.comboTurntableReleaseMapDone ? '進捗：組み合わせ問題GR：切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査を完了済み ✓' : '進捗：まだ組み合わせ問題GR：切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査は未完了';
+    document.getElementById('progress-combo-vertical-spring-slack-map').textContent =
+      p.comboVerticalSpringSlackMapDone ? '進捗：組み合わせ問題GS：切り分けマップ第22問 鉛直ばね振り子→自然長でたるむ→鉛直投げ上げ→再び張るを完了済み ✓' : '進捗：まだ組み合わせ問題GS：切り分けマップ第22問 鉛直ばね振り子→自然長でたるむ→鉛直投げ上げ→再び張るは未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2268,6 +2276,7 @@
     document.getElementById('progress-combo-excitation-emission-grating-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-orbit-energy-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-turntable-release-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-vertical-spring-slack-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

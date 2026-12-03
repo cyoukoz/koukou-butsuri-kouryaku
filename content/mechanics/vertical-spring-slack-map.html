@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GS：切り分けマップ第22問 鉛直ばね振り子→自然長でたるむ→鉛直投げ上げ→再び張る</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GS：切り分けマップ第22問 鉛直ばね振り子→自然長でたるむ→鉛直投げ上げ→再び張る</h1>
+<p>天井から、ばね定数 k = 50 N/m のばねで質量 m = 0.50 kg のおもりをつるします。おもりをつり合いの位置から 0.30 m 下へ引いて、静かに放します。おもりはどこまで上がるでしょうか。1周期はどれだけかかるでしょうか。重力加速度は g = 10 m/s² とします。</p>
+<p>この問題は、単振動の公式をそのまま当てはめる問題ではありません。おもりが上がってばねが自然長に達すると、ばねの力は 0 になり、ばねはたるみます。そこから先は、ばねのない鉛直投げ上げです。落ちてきて自然長の位置に戻ると、ばねは再び張り、単振動に戻ります。つまり運動は<strong>時間で切り分け</strong>ます。まず<strong>切り分けマップ</strong>を作ります。橋渡し量は<strong>自然長に到達したときの速さ v</strong> です。v は②で決まり、③の上昇高さ v²/2g と飛行時間の両方に入ります。②で v をまちがえると、最高点も周期もずれます。</p>
+<p><strong>モデルの明記：</strong>このばねは、自然長より縮む側では力が働かないものとします（糸のようにたるむ、と考える）。自然長に達したらばねの力は 0 になります。空気抵抗は無視します。たるんでいる間、おもりにはたらく力は重力だけです。ばねが再び張るとき、衝撃のような速さの変化はないものとします（張り始める瞬間に力は 0 から連続的に増えます）。</p>
+<p>既存の問題との違いも明記しておきます。<a href="spring.html">第5問・ばねのつり合い</a>と<a href="shm.html">第11問・単振動・振り子</a>では、ばねはずっと張っていて、運動は最初から最後まで単振動でした。GS は<strong>振幅がつり合いの伸びを超えるため、途中で単振動が終わって投げ上げに切り替わるところが新しいところ</strong>です。単振動の有効ポテンシャル ½kx² が使えるのは、ばねが張っている間だけです。</p>
+<p>土台になっている問題：<a href="spring.html">第5問・ばねのつり合い</a>（自然長からの伸びで力が決まることの土台。GS では自然長が切り替えの境界になります）、<a href="shm.html">第11問・単振動・振り子</a>（つり合いまわりの単振動と ω = √(k/m) の土台）、<a href="projectile.html">投げ上げの動きを見る</a>（重力だけの運動では、上がる時間と落ちる時間が等しいことの土台）。GS では、時間で切って v を橋にし、周期とエネルギーを監査するところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横はスライスの区切り（ばね＋重力→単振動→自由飛行→再び張る）です。矢印に書いた量が橋渡し量です。①ではつり合いの伸びと振幅を比べ、②では自然長に到達する速さと時刻を求め、③では重力だけの投げ上げとして最高点と飛行時間を求め、④では周期を組み立て、エネルギーを監査します。</p>
+<svg class="fig" data-scene="scene-verticalSpringSlackMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①つり合いでは x0=0.10 m、ω=10。②自然長では v=2.83 m/s、t=0.19 s。③投げ上げでは上昇 0.40 m、0.57 s。④周期監査では T=0.95 s、E=2.50 J。橋渡し量は自然長の速さ v。"></svg>
+<script type="application/json" id="scene-verticalSpringSlackMap-map">{"type":"verticalSpringSlackMap","phase":"map","g":10,"massKg":0.5,"springKNm":50,"ampM":0.3,"ampSmallM":0.08,"massLargeKg":1,"springLargeKNm":200}</script>
+<table>
+<tr><th>スライス</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①つり合い・振幅</td><td>ばね＋重力・伸び</td><td>つり合いの伸び x0 = mg/k と振幅 A の比較</td><td><strong>x0 = 0.1000 m</strong></td></tr>
+<tr><td>②自然長到達</td><td>単振動・自然長の位置</td><td>自然長での速さ v と、放出からの時間</td><td><strong>v = 2.8284 m/s</strong></td></tr>
+<tr><td>③投げ上げ・再び張る</td><td>自由飛行・重力だけ</td><td>上昇高さ、飛行時間、戻りの速さ</td><td><strong>上昇 0.4000 m、0.5657 s</strong></td></tr>
+<tr><td>④周期・監査</td><td>周期の組み立て・エネルギー</td><td>1周期と、重力と弾性を分けた監査</td><td><strong>T = 0.9478 s、E = 2.50 J</strong></td></tr>
+</table>
+<ul>
+<li>① つり合い——x0 = 0.1000 m、ω = 10.0000 rad/s。A = 0.30 m は x0 より大きいので、たるむ。単振動だけなら T = 0.6283 s</li>
+<li>② 自然長——v = 2.8284 m/s（上向き）、放出から 0.1911 s。ばねの力はここで 0 になる</li>
+<li>③ 投げ上げ——自然長から 0.4000 m 上がり、最高点はつり合いから 0.5000 m 上、放出点から 0.8000 m 上。飛行は 0.5657 s</li>
+<li>④ 監査——周期は 0.9478 s。エネルギーは放出 2.50 J、自然長で KE 2.00 J＋mgh 0.50 J、最高点で mgh 2.50 J</li>
+<li>⑤ 罠：½kA² が全部運動エネルギーになるとして v = 3.0000 m/s とする、最高点を放出点から 0.45 m 上とする、有効ポテンシャルをたるんだ後にも使う、周期を単振動のまま 0.6283 s とする</li>
+<li>⑥ 変えたら：A = 0.08 m、m = 1.0 kg、k = 200 N/m、境界 A = x0</li>
+</ul>
+<p>図の縮尺：位置は 180 px/m、力の矢印は 3 px/N、速さの矢印は 20 px/(m/s)、周期の棒は 280 px/s、監査の棒は 40 px/J、変えたらの周期の棒は 150 px/s です。</p>
+
+<div class="step" id="step1">
+<h2>① つり合い・振幅：たるむかどうかを決める</h2>
+<p>まずスライスを決めます。見るのは、ばねと重力のつり合いだけです。つり合いの伸びは、ばねの力と重力が等しくなる伸びです：kx0 = mg から x0 = mg/k = 0.1000 m です。つり合いまわりの角振動数は ω = √(k/m) = 10.0000 rad/s で、単振動だけなら周期は T = 0.6283 s です。</p>
+<p>放出点では、おもりはつり合いから A = 0.30 m 下にあります。ばねの伸びは x0 + A = 0.4000 m で、ばねの力は 20.0000 N（上向き）、重力は 5.0000 N（下向き）、合力は 15.0000 N 上向き、加速度は 30.0000 m/s² です。大切なのは比較です：A = 0.30 m は x0 = 0.1000 m より大きいので、おもりはつり合いを通り過ぎ、自然長の位置まで届きます。つまり、たるみます。A が x0 以下なら、ばねはずっと張ったままで、運動は純粋な単振動です（⑥の変奏A）。</p>
+<svg class="fig" data-scene="scene-verticalSpringSlackMap-equilibrium" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="つり合いの位置。自然長からの伸び x0=0.10 m で、ばねの力 5.00 N と重力 5.00 N がつり合う。ω=10 rad/s、T=0.63 s。"></svg>
+<script type="application/json" id="scene-verticalSpringSlackMap-equilibrium">{"type":"verticalSpringSlackMap","phase":"equilibrium","g":10,"massKg":0.5,"springKNm":50,"ampM":0.3,"ampSmallM":0.08,"massLargeKg":1,"springLargeKNm":200}</script>
+<svg class="fig" data-scene="scene-verticalSpringSlackMap-release" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="放出点。伸び 0.40 m、ばねの力 20 N、重力 5.00 N、合力 15 N 上向き、加速度 30 m/s²。つり合いから 0.30 m 下。"></svg>
+<script type="application/json" id="scene-verticalSpringSlackMap-release">{"type":"verticalSpringSlackMap","phase":"release","g":10,"massKg":0.5,"springKNm":50,"ampM":0.3,"ampSmallM":0.08,"massLargeKg":1,"springLargeKNm":200}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>x0 = 0.1000 m、ω = 10.0000 rad/s。次の②では、つり合いから下向きを正として x = A cos ωt と置き、x = −x0（自然長）での速さと時刻を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① x0 = mg/k = 0.1000 m、ω = 10.0000 rad/s、放出点の伸び 0.4000 m で合力 15.0000 N 上向き（a = 30.0000 m/s²）になり、A = 0.30 m が x0 より大きいのでたるむことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 自然長到達：橋渡し量 v を求める</h2>
+<p>スライスが変わりました。見るのは、ばねが張っている間の単振動です。つり合いから下向きを正として、位置は x = A cos ωt です。自然長は x = −x0 = −0.1000 m の位置です。速さは v = ω√(A² − x²) で、自然長では v = ω√(A² − x0²) = 2.8284 m/s（上向き）になります。放出から自然長までの時間は、cos ωt = −x0/A から t = 0.1911 s です。</p>
+<p>ここが罠の入口です。自然長でも速さは最大にはなりません。単振動の速さが最大になるのはつり合い（x = 0）で、3.0000 m/s です。自然長では、有効ポテンシャル ½kx0² = 0.2500 J が残っているので、速さは少し小さくなります（⑤の罠1）。自然長に着いた瞬間、ばねの力は 0 になり、ここでスライスが切り替わります。速さ 2.8284 m/s が、次の投げ上げへの橋渡し量です。</p>
+<svg class="fig" data-scene="scene-verticalSpringSlackMap-natural" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="自然長の位置。速さ 2.83 m/s 上向き、ばねの力は 0、重力だけがはたらく。放出から 0.19 s。ここでばねがたるむ。"></svg>
+<script type="application/json" id="scene-verticalSpringSlackMap-natural">{"type":"verticalSpringSlackMap","phase":"natural","g":10,"massKg":0.5,"springKNm":50,"ampM":0.3,"ampSmallM":0.08,"massLargeKg":1,"springLargeKNm":200}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>v = 2.8284 m/s（上向き）、放出から 0.1911 s。この v が③の上昇高さ v²/2g と飛行時間の両方に入ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② x = A cos ωt で x = −x0 のとき v = ω√(A² − x0²) = 2.8284 m/s、t = 0.1911 s になり、つり合いでの最大 3.0000 m/s より小さいことを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ たるんだ後の投げ上げ：最高点と、再び張るまで</h2>
+<p>スライスがまた変わりました。見るのは、ばねのない自由飛行です。おもりは速さ 2.8284 m/s で上向きに飛び出し、重力だけを受けます。上昇高さは v²/2g = 0.4000 m（自然長の位置から）で、頂点までは v/g = 0.2828 s、上がって落ちて自然長の位置に戻るまでの飛行時間は 0.5657 s です。最高点は、つり合いから 0.5000 m 上、放出点から 0.8000 m 上です。</p>
+<p>落ちてきて自然長の位置に戻ったとき、速さは下向きに 2.8284 m/s で、飛び出したときと同じ大きさです。ここでばねは再び張り始めます。張り始める瞬間にばねの力は 0 なので、速さは連続につながり、運動は単振動に戻ります。戻りの単振動（自然長から放出点まで）にも、行きと同じ 0.1911 s かかります。</p>
+<svg class="fig" data-scene="scene-verticalSpringSlackMap-flight" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="最高点。速さ 0、自然長から 0.40 m 上、つり合いから 0.50 m 上。ばねはたるみ、重力だけがはたらく。頂点まで 0.28 s。"></svg>
+<script type="application/json" id="scene-verticalSpringSlackMap-flight">{"type":"verticalSpringSlackMap","phase":"flight","g":10,"massKg":0.5,"springKNm":50,"ampM":0.3,"ampSmallM":0.08,"massLargeKg":1,"springLargeKNm":200}</script>
+<svg class="fig" data-scene="scene-verticalSpringSlackMap-reengage" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="再び張る瞬間。自然長の位置に下向き 2.83 m/s で戻り、ばねが張り始めて単振動に戻る。飛行は 0.57 s。"></svg>
+<script type="application/json" id="scene-verticalSpringSlackMap-reengage">{"type":"verticalSpringSlackMap","phase":"reengage","g":10,"massKg":0.5,"springKNm":50,"ampM":0.3,"ampSmallM":0.08,"massLargeKg":1,"springLargeKNm":200}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>上昇 0.4000 m、飛行 0.5657 s、最高点は放出点から 0.8000 m 上。次の④では、周期を組み立て、エネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 上昇 v²/2g = 0.4000 m、頂点まで 0.2828 s、飛行 0.5657 s、最高点はつり合いから 0.5000 m 上・放出点から 0.8000 m 上で、戻りの速さも 2.8284 m/s であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 周期・エネルギー監査</h2>
+<p>最後のスライスです。まず周期を組み立てます。1周期は、放出→自然長（0.1911 s）＋飛行（0.5657 s）＋自然長→放出（0.1911 s）＝ 0.9478 s です。単振動だけの 0.6283 s より長くなります。たるんでいる間、おもりは重力だけに任せてゆっくり上がって落ちるので、その分だけ時間が延びます。</p>
+<svg class="fig" data-scene="scene-verticalSpringSlackMap-period" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="周期の比べ。単振動だけなら 0.63 s。実際は張る間 0.19 s、飛行 0.57 s、張る間 0.19 s で合計 0.95 s。"></svg>
+<script type="application/json" id="scene-verticalSpringSlackMap-period">{"type":"verticalSpringSlackMap","phase":"period","g":10,"massKg":0.5,"springKNm":50,"ampM":0.3,"ampSmallM":0.08,"massLargeKg":1,"springLargeKNm":200}</script>
+<p>エネルギーの監査をします。ここでは重力と弾性を分けて数えます（つり合いを基準にします）。放出点では、弾性エネルギーは ½k(0.40)² = 4.0000 J、重力の分は −mg(0.30) = −1.5000 J で、合計は 2.5000 J です。自然長では、運動エネルギーが 2.0000 J、重力の分が mg(0.10) = 0.5000 J で、合計は同じ 2.5000 J です。最高点では、運動エネルギーは 0 で、重力の分が mg(0.50) = 2.5000 J です。2.50 J が三つの場所で閉じます。</p>
+<p>有効ポテンシャル ½kx²（放出点で 2.2500 J）は、重力と弾性をまとめた便利な量ですが、<strong>ばねが張っている間だけ</strong>有効です。自然長では、運動エネルギー 2.0000 J と ½kx0² = 0.2500 J の合計が 2.2500 J になり、張っている間は監査が閉じます。しかし、たるんだ後はばねの力が 0 なので、½kx² で数えてはいけません。たるんだ後の監査は、運動エネルギーと重力だけで行います。この切り替えが、この問題の監査の核です。</p>
+<svg class="fig" data-scene="scene-verticalSpringSlackMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギー監査。放出では弾性 4.00 J と重力 −1.50 J で合計 2.50 J。自然長では運動エネルギー 2.00 J と重力 0.50 J。最高点では重力 2.50 J。有効ポテンシャル 2.25 J は張る間だけ。"></svg>
+<script type="application/json" id="scene-verticalSpringSlackMap-audit">{"type":"verticalSpringSlackMap","phase":"audit","g":10,"massKg":0.5,"springKNm":50,"ampM":0.3,"ampSmallM":0.08,"massLargeKg":1,"springLargeKNm":200}</script>
+<div class="bridge"><strong>答え：</strong>おもりは自然長で速さ 2.8284 m/s になり、たるんで 0.4000 m 上がります。最高点は放出点から 0.8000 m 上です。1周期は 0.9478 s で、単振動だけの 0.6283 s より長くなります。エネルギーは、重力と弾性を分けて 2.5000 J で監査が閉じます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 周期が 0.1911 + 0.5657 + 0.1911 = 0.9478 s で単振動の 0.6283 s より長く、エネルギーが放出 4.0000 − 1.5000 = 2.5000 J、自然長 2.0000 + 0.5000 J、最高点 2.5000 J で閉じ、有効ポテンシャル 2.2500 J は張る間だけ有効であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：自然長の速さを「½kA² が全部運動エネルギーになる」として v = 3.0000 m/s とする——まちがいです。3.0000 m/s はつり合いでの最大速度です。自然長では有効ポテンシャル ½kx0² = 0.2500 J が残るので、運動エネルギーは 2.0000 J、速さは 2.8284 m/s です。½kA² = 2.2500 J の全部が運動エネルギーになるのは、つり合いを通るときだけです。</p>
+<p>罠2：最高点を「放出点から ½kA²/mg = 0.4500 m 上」とする——まちがいです。正しくは 0.8000 m 上です。有効ポテンシャル ½kx² は、たるんだ後には使えません。たるんだ後は、運動エネルギーと重力だけで数えます。自然長での運動エネルギー 2.0000 J が、そこから 0.4000 m 上がる分になり、放出点から測ると 0.8000 m になります。</p>
+<p>罠3：周期を単振動のまま 0.6283 s とする——まちがいです。たるんでいる 0.5657 s の間、おもりは単振動の軌道から外れています。単振動なら、自然長から上へ行って戻るまでにかかる時間は短いのに、実際は重力だけのゆっくりした往復になります。周期は 0.9478 s です。</p>
+<p>罠4：自然長で「ばねの力が 0 だから速さも 0 になる」とする——まちがいです。力が 0 になることと、速さが 0 になることは別です。自然長では速さは 2.8284 m/s で、その速さのまま飛び出します。速さが 0 になるのは最高点だけです。</p>
+<svg class="fig" data-scene="scene-verticalSpringSlackMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の対比。最高点は放出点から正しくは 0.80 m 上、誤りでは 0.45 m 上。自然長の速さは正しくは 2.83 m/s、誤りでは 3.00 m/s。"></svg>
+<script type="application/json" id="scene-verticalSpringSlackMap-trap">{"type":"verticalSpringSlackMap","phase":"trap","g":10,"massKg":0.5,"springKNm":50,"ampM":0.3,"ampSmallM":0.08,"massLargeKg":1,"springLargeKNm":200}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 自然長の速さは 2.8284 m/s（3.0000 m/s はつり合いでの最大）、最高点は放出点から 0.8000 m 上（0.4500 m は誤り）、周期は 0.9478 s、自然長で速さは 0 にならないことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 引く長さを 0.08 m にします。A = 0.08 m は x0 = 0.1000 m より小さいので、ばねはたるみません。運動は純粋な単振動で、周期は 0.6283 s、つり合いでの速さは 0.8000 m/s です。たるむかどうかは、A と x0 の比較で決まります。</p>
+<p>(B) 質量を m = 1.0 kg にします。x0 = 0.2000 m、ω = 7.0711 rad/s、自然長の速さは 1.5811 m/s、上昇は 0.1250 m、周期は 0.9669 s です（単振動だけなら 0.8886 s）。重いと x0 が大きくなるので、たるむ量は小さくなります。</p>
+<p>(C) ばね定数を k = 200 N/m にします。x0 = 0.0250 m、ω = 20.0000 rad/s、自然長の速さは 5.9791 m/s、上昇は 1.7875 m、周期は 1.3612 s です（単振動だけなら 0.3142 s）。硬いばねでは単振動は速いのに、飛行が長いので、周期はかえって長くなります。</p>
+<p>(境界) A = x0 = 0.1000 m ちょうどでは、おもりは自然長に速さ 0 で触れるだけです。たるむ直前で、周期は単振動の 0.6283 s のままです。A が x0 を少しでも超えると、飛行が始まります。</p>
+<svg class="fig" data-scene="scene-verticalSpringSlackMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの周期の比べ。A=0.08 では 0.63 s でたるまない。本問は 0.95 s、m=1.0 では 0.97 s、k=200 では 1.36 s。境界 A=x0 では速度 0 で触れる。"></svg>
+<script type="application/json" id="scene-verticalSpringSlackMap-vary">{"type":"verticalSpringSlackMap","phase":"vary","g":10,"massKg":0.5,"springKNm":50,"ampM":0.3,"ampSmallM":0.08,"massLargeKg":1,"springLargeKNm":200}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) A = 0.08 m ではたるまず T = 0.6283 s・中心速度 0.8000 m/s、(B) m = 1.0 kg で x0 = 0.2000 m・v = 1.5811 m/s・上昇 0.1250 m・周期 0.9669 s、(C) k = 200 N/m で x0 = 0.0250 m・v = 5.9791 m/s・上昇 1.7875 m・周期 1.3612 s、境界 A = x0 では速度 0 で触れることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第22問です。①つり合いでは、x0 = 0.1000 m と A = 0.30 m を比べて、たるむことを決めました。②自然長では、v = 2.8284 m/s と 0.1911 s を求めました。③投げ上げでは、上昇 0.4000 m と飛行 0.5657 s を求めました。④監査では、周期 0.9478 s と、重力と弾性を分けた 2.5000 J の収支を確かめました。時間で切り、橋渡し量 v でつなぐことが、この問題の要点です。第5問・第11問ではばねはずっと張っていましたが、GS では途中で単振動が終わるところが新しいところです。</p>
+<p>土台で確かめる：<a href="spring.html">第5問・ばねのつり合い</a>（自然長からの伸びで力が決まることの土台）、<a href="shm.html">第11問・単振動・振り子</a>（ω = √(k/m) の土台）、<a href="projectile.html">投げ上げの動きを見る</a>（重力だけの運動の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboVerticalSpringSlackMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
