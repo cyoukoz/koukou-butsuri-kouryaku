@@ -1301,6 +1301,14 @@
   <p id="progress-combo-plate-lens-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GJ：切り分けマップ第13問 水平ピストン＋ばね：ゆっくり加熱→エネルギー→速い振動</h2>
+  <p>Phase 3「切り分けマップ」形式の第13問。過程の速さ（準静的加熱／エネルギー監査／断熱微小振動）で切り、橋渡し量（pS = k(L − 0.20) → W → k_gas = γpS/L）でつなぐ。設定は水平シリンダー S = 1.0×10⁻² m²、ばね k = 1.0×10⁴ N/m（自然長 L = 0.20 m）、二原子分子 nR = 1.0 J/K、ピストン 17 kg、ピストン外側は真空（気体の力とばねの力だけがつり合うモデルを明記）。P（縦型・大気圧＋重力＋ばね、サイクル効率）、AE（機械ばねなし・等温比較）、GE（等圧→断熱→定積サイクル）との違いを明記。①つり合い：A は 1000 N・1.0×10⁵ Pa・300 K、B は 2000 N・2.0×10⁵ Pa・800 K。②仕事：W = 150 J（p–V 図の台形、平均圧力 1.5×10⁵ Pa × ΔV、ばねのエネルギーの差でも同じ）。③熱量：ΔU = 1250 J、Q = 1400 J。④振動：k_gas = 7000 N/m が機械ばねと並列で k_eff = 17000 N/m、T = 0.199 s、v_max = 0.632 m/s、E = 3.4 J。等圧とみなして W = 100 J とする、½k(Δx)² = 50 J とする、ばねだけで T = 0.259 s とする、等温の気体ばねで T = 0.212 s とするのもまちがい。L = 0.35 m で止めると Q = 625 J・T = 0.205 s、単原子分子では Q = 900 J・T = 0.191 s、質量4倍では T = 0.397 s、振幅2倍では T 不変・E = 13.6 J。橋渡し量は「p と L の関係」。</p>
+  <p><a href="content/mechanics/gas-spring-osc-map.html">切り分けマップ第13問 水平ピストン＋ばね：ゆっくり加熱→エネルギー→速い振動のドリルを開く →</a></p>
+  <p id="progress-combo-gas-spring-osc-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -1922,6 +1930,8 @@
       p.comboPhotoAccelCircleMapDone ? '進捗：組み合わせ問題GH・切り分けマップ第11問 光電効果→加速電場→磁場半円→スクリーンを完了済み ✓' : '進捗：まだ組み合わせ問題GH・切り分けマップ第11問 光電効果→加速電場→磁場半円→スクリーンは未完了';
     document.getElementById('progress-combo-plate-lens-map').textContent =
       p.comboPlateLensMapDone ? '進捗：組み合わせ問題GI・切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーンを完了済み ✓' : '進捗：まだ組み合わせ問題GI・切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーンは未完了';
+    document.getElementById('progress-combo-gas-spring-osc-map').textContent =
+      p.comboGasSpringOscMapDone ? '進捗：組み合わせ問題GJ：切り分けマップ第13問 水平ピストン＋ばね：ゆっくり加熱→エネルギー→速い振動を完了済み ✓' : '進捗：まだ組み合わせ問題GJ：切り分けマップ第13問 水平ピストン＋ばね：ゆっくり加熱→エネルギー→速い振動は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2172,6 +2182,7 @@
     document.getElementById('progress-combo-gen-trans-heat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-photoelectric-accel-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-plate-lens-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-gas-spring-osc-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
