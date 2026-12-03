@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HC：切り分けマップ第32問 コンプトン散乱→反跳電子→円運動→スクリーン変位の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HC：切り分けマップ第32問 コンプトン散乱→反跳電子→円運動→スクリーン変位の監査</h1>
+<p>波長 λ = 0.50 nm の光子が、境界線（x 軸）上の点 O で静止している自由電子と衝突します。入射光子は +x 方向に進みます。散乱光子は +x 軸から θ = 90° 上向き（磁場のない上半面）へ出ていきます。反跳した電子は +x 軸から φ 下向きに、下半面（y &lt; 0）へ入ります。下半面には、紙面に垂直で奥向き（⊗）の一様な磁場 B = 1.0×10⁻³ T があります。電子は磁場の中で円運動をして境界線 y = 0 に戻り、境界線上の検出帯が、O から −x 側へ Δx だけ離れた位置で電子を捉えます。定数は問題文で与えます：h = 6.63×10⁻³⁴ J·s、c = 3.00×10⁸ m/s、e = 1.6×10⁻¹⁹ C、m = 9.1×10⁻³¹ kg、hc = 1240 eV·nm。コンプトン散乱の公式 Δλ = (h/mc)(1 − cosθ) も使ってよいものとします。求めるものは、(1) 散乱光子の波長 λ′ とエネルギー E′、電子の運動エネルギー K<sub>e</sub>、(2) 反跳電子の運動量 p<sub>e</sub> と向き φ、速さ v、(3) 磁場中での半径 r、スクリーンの変位 Δx、境界線に戻るまでの時間 t、です。</p>
+<p>この問題は、コンプトン散乱の公式に数を入れるだけの問題ではありません。散乱で決まるのは光子の波長の変化までで、電子の向きは運動量保存をベクトルで解かなければ決まりません。電子の向きが決まって初めて、磁場への入射角が決まり、スクリーンの変位が半円の直径 2r ではなく 2r sinφ になることが分かります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（光子と散乱→反跳電子→円運動→スクリーンと監査）</strong>で切り分けます。橋渡し量は、①の E → λ′、②の p → p<sub>e</sub>（ベクトル）と φ、③の p<sub>e</sub> → r、④の φ → Δx と弧の角度です。</p>
+<p><strong>モデルの明記：</strong>電子は散乱の前、静止しています。相手は自由電子で、束縛や仕事関数は考えません（光電効果とは違います。光子は消えずに、波長を変えて残ります）。散乱は一瞬で、外力の力積は無視できるので、光子と電子の運動量の合計は保存します。電子の運動エネルギーは、速さが光速よりずっと小さいことを確かめたうえで、非相対論の p<sub>e</sub>²/2m で求めます。磁場は下半面だけにあり、境界線で急に切り替わるものとします。磁場中ではローレンツ力だけがはたらき、速さの大きさは変わりません。重力は無視します。検出帯は境界線上にあり、電子が境界線に戻った位置を記録します。</p>
+<p>土台になっている問題：<a href="photoelectric.html">第15問・光電効果</a>（E = hc/λ の土台）、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>（r = mv/(qB) = p/(eB) と周期の土台）。前任の切り分けマップ<a href="photoelectric-accel-circle-map.html">組み合わせ問題GH・切り分けマップ第11問</a>と<a href="alpha-recoil-circle-map.html">組み合わせ問題GU・切り分けマップ第24問</a>も磁場中の円運動とスクリーンを使いますが、GH・GU では粒子が境界に垂直に入るので軌道は半円になり、ずれは直径 2r です。HC では電子が角度 φ で斜めに入るので、ずれは 2r sinφ、弧は半円ではなく 360° − 2φ になります。そこが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で光子のエネルギーと運動量を求め、コンプトン散乱で λ′ を決めます。②で運動量保存をベクトルで解いて、反跳電子の p<sub>e</sub>・φ・K<sub>e</sub>・v を決めます。③で半径 r と円の中心を求め、回る向きから弧の角度を決めます。④でスクリーンの変位 Δx と時間 t を求め、エネルギーの監査をします。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-comptonRecoilCircleMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①光子と散乱ではE=2480eV・θ=90°。②反跳電子ではKe12.0eV・φ44.9°。③円運動ではr=1.17cm。④スクリーンではΔx=1.65cm・t監査。橋渡し量はE→λ′→pe→r→Δx。"></svg>
+<script type="application/json" id="scene-comptonRecoilCircleMap-map">{"type":"comptonRecoilCircleMap","phase":"map","lambdaNm":0.5,"thetaDeg":90,"BT":0.001,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.1e-31,"hcEvNm":1240,"thetaVaryDeg":120,"BVaryT":0.002,"lambdaVaryNm":1}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①光子と散乱</td><td>入射光子と静止電子、θ = 90°</td><td>E、p、Δλ、λ′、E′</td><td><strong>E = 2480 eV → λ′ = 0.502 nm</strong></td></tr>
+<tr><td>②反跳電子</td><td>運動量保存（ベクトル）</td><td>p<sub>e</sub>、φ、K<sub>e</sub>、v</td><td><strong>p<sub>e</sub> = 1.87×10⁻²⁴ kg·m/s、φ = 44.9°</strong></td></tr>
+<tr><td>③円運動</td><td>下半面の磁場 B = 1.0×10⁻³ T（⊗）</td><td>r、円の中心、弧の角度</td><td><strong>r = 1.17 cm、弧 270°</strong></td></tr>
+<tr><td>④スクリーンと監査</td><td>境界線上の検出帯</td><td>Δx、t、エネルギーの監査</td><td><strong>Δx = 1.65 cm、t = 2.68×10⁻⁸ s</strong></td></tr>
+</table>
+<ul>
+<li>① 光子と散乱——E = hc/λ = 2480 eV、p = h/λ = 1.33×10⁻²⁴ kg·m/s。Δλ = (h/mc)(1 − cosθ) = 0.00243 nm、λ′ = 0.502 nm、E′ = 2470 eV</li>
+<li>② 反跳電子——運動量保存から p<sub>ex</sub> = p、p<sub>ey</sub> = −p′。p<sub>e</sub> = 1.87×10⁻²⁴ kg·m/s、φ = 44.9°、K<sub>e</sub> = 12.0 eV（2経路で一致）、v = 2.06×10⁶ m/s</li>
+<li>③ 円運動——r = p<sub>e</sub>/(eB) = 1.17 cm。中心は (−r sinφ, −r cosφ)。入射速度に +x 成分があるため、戻りまでは長い側の弧 360° − 2φ = 270° を回る</li>
+<li>④ スクリーンと監査——戻り位置は x = −2r sinφ、Δx = 1.65 cm。t = (270°/360°)T = 2.68×10⁻⁸ s。エネルギーは E = E′ + K<sub>e</sub> で監査する</li>
+<li>⑤ 罠：電子が光子の全エネルギーを受け取る、Δλ が λ に比例する、ずれを 2r とする、光電効果の式を使う、弧を 2φ とする</li>
+<li>⑥ 変えたら：θ = 120°、B を2倍、λ = 1.00 nm</li>
+</ul>
+<p>図の縮尺：光子の波は 180 px/nm（λ = 0.50 nm → 90 px）、エネルギーの帯は 0.105 px/eV です。コンプトン散乱の波長の棒は 300 px/nm で、Δλ は ×100 に拡大して同じ縮尺で描きます。運動量の矢印は 75 px/(10⁻²⁴ kg·m/s)、K<sub>e</sub> の棒は 12 px/eV、v の棒は 70 px/(10⁶ m/s) です。円運動の図では r = 1.17 cm が 80 px です。監査のエネルギーの帯は 0.11 px/eV、K<sub>e</sub> の拡大棒は 10 px/eV、Δx の棒は 70 px/cm、変えたらの棒は 90 px/cm です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① 光子と散乱：Δλ は θ だけで決まる</h2>
+<p>まずスライスを決めます。見るのは、入射光子と、静止した電子との散乱です。入射光子のエネルギーは E = hc/λ = 1240/0.50 = 2480 eV です。光子の運動量は p = h/λ = 6.63×10⁻³⁴/(0.50×10⁻⁹) = 1.326×10⁻²⁴ kg·m/s（表示 1.33×10⁻²⁴）です。光子はエネルギーだけでなく運動量も持つことが、次の②で効いてきます。</p>
+<svg class="fig" data-scene="scene-comptonRecoilCircleMap-photon" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="入射光子。波長0.50nm、E=2480eV、p=1.33×10⁻²⁴。電子は静止している。光子はエネルギーと運動量を持つ。"></svg>
+<script type="application/json" id="scene-comptonRecoilCircleMap-photon">{"type":"comptonRecoilCircleMap","phase":"photon","lambdaNm":0.5,"thetaDeg":90,"BT":0.001,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.1e-31,"hcEvNm":1240,"thetaVaryDeg":120,"BVaryT":0.002,"lambdaVaryNm":1}</script>
+<p>散乱では、光子は消えずに波長が伸びます。波長の変化はコンプトン散乱の公式 Δλ = (h/mc)(1 − cosθ) で決まります。コンプトン波長 h/(mc) = 6.63×10⁻³⁴/(9.1×10⁻³¹ × 3.00×10⁸) = 0.0024285714 nm（表示 0.00243 nm）です。θ = 90° では 1 − cosθ = 1 なので、Δλ = 0.00243 nm、λ′ = 0.50 + 0.0024285714 = 0.5024285714 nm（表示 0.502 nm）です。Δλ は入射波長 λ にはよらず、散乱角 θ だけで決まることに注意してください（⑤の罠2）。散乱光子のエネルギーは E′ = hc/λ′ = 1240/0.5024285714 = 2468.0125 eV（表示 2470 eV）です。電子が受け取るエネルギーは、エネルギー保存から K<sub>e</sub> = E − E′ = 11.9875 eV（表示 12.0 eV）です。光子は 2470 eV の大半を持ち去り、電子は 12.0 eV だけを受け取ります（⑤の罠1）。</p>
+<svg class="fig" data-scene="scene-comptonRecoilCircleMap-compton" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="コンプトン散乱。散乱光子はθ=90°上向き、反跳電子はφ=44.9°下向き。波長の棒はλ=0.50nm、λ′=0.502nm、Δλ=0.00243nmを100倍に拡大して示す。"></svg>
+<script type="application/json" id="scene-comptonRecoilCircleMap-compton">{"type":"comptonRecoilCircleMap","phase":"compton","lambdaNm":0.5,"thetaDeg":90,"BT":0.001,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.1e-31,"hcEvNm":1240,"thetaVaryDeg":120,"BVaryT":0.002,"lambdaVaryNm":1}</script>
+<p>図の下の棒は、λ と λ′ を同じ縮尺で並べたものです。λ′ の棒は λ の棒よりわずかに長く、その差が Δλ です。Δλ の棒は ×100 に拡大して描いてあります。次の②では、散乱光子の運動量 p′ = h/λ′ を使って、運動量保存から電子の運動量と向きを決めます。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>E = 2480 eV、λ′ = 0.502 nm、E′ = 2470 eV、K<sub>e</sub> = 12.0 eV（エネルギーの経路）。次の②では、p′ = h/λ′ から電子の p<sub>e</sub> と φ を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① E = 2480 eV、p = 1.33×10⁻²⁴ kg·m/s、Δλ = 0.00243 nm は θ だけで決まり、λ′ = 0.502 nm、E′ = 2470 eV、K<sub>e</sub> = E − E′ = 12.0 eV であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 反跳電子：運動量はベクトルで保存する</h2>
+<p>スライスが変わりました。今度は、散乱の前後の運動量だけを見ます。散乱光子の運動量は p′ = h/λ′ = 1.31959056×10⁻²⁴ kg·m/s で、向きは +y 方向です。運動量保存 p = p′ + p<sub>e</sub> を成分で書くと、x 成分は p<sub>ex</sub> = p − p′cosθ、y 成分は p<sub>ey</sub> = −p′sinθ です。θ = 90° では cosθ = 0、sinθ = 1 なので、p<sub>ex</sub> = p = 1.326×10⁻²⁴ kg·m/s、p<sub>ey</sub> = −p′ = −1.31959056×10⁻²⁴ kg·m/s になります。電子の運動量の大きさは p<sub>e</sub> = √(p<sub>ex</sub>² + p<sub>ey</sub>²) = 1.870720515×10⁻²⁴ kg·m/s（表示 1.87×10⁻²⁴）です。向きは、+x 軸から下向きに測った角 φ について tanφ = |p<sub>ey</sub>|/p<sub>ex</sub> = p′/p で、φ = 44.86119049°（表示 44.9°）です。p と p′ がほぼ等しいので、φ は 45° に近くなります。</p>
+<svg class="fig" data-scene="scene-comptonRecoilCircleMap-momentum" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="運動量保存の三角形。pは右向き、p′は上向き、peはφ=44.9°下向きでpe=1.87×10⁻²⁴。pex=p、pey=−p′。"></svg>
+<script type="application/json" id="scene-comptonRecoilCircleMap-momentum">{"type":"comptonRecoilCircleMap","phase":"momentum","lambdaNm":0.5,"thetaDeg":90,"BT":0.001,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.1e-31,"hcEvNm":1240,"thetaVaryDeg":120,"BVaryT":0.002,"lambdaVaryNm":1}</script>
+<p>電子の運動エネルギーを、運動量の経路でも求めて監査します。K<sub>e</sub> = p<sub>e</sub>²/2m = (1.870720515×10⁻²⁴)²/(2 × 9.1×10⁻³¹) = 12.01784082 eV（表示 12.0 eV）です。①のエネルギーの経路 11.98748934 eV と3桁で一致します。差は 0.25% で、これは hc = 1240 eV·nm という丸めた定数を使ったことによる差です。定数を h、c、e から作り直して相対論の厳密な式で計算すると K<sub>e</sub> = 12.01769974 eV となり、運動量の経路とほぼ一致します。電子の速さは v = p<sub>e</sub>/m = 2.05573683×10⁶ m/s（表示 2.06×10⁶ m/s）で、v/c = 0.00685 と光速よりずっと小さいので、非相対論の式で十分です。</p>
+<svg class="fig" data-scene="scene-comptonRecoilCircleMap-electron" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="反跳電子の監査。KeはE−E′でもpe²/2mでも12.0eVで3桁一致。厳密値は11.99eVと12.02eV。v=2.06×10⁶m/s。"></svg>
+<script type="application/json" id="scene-comptonRecoilCircleMap-electron">{"type":"comptonRecoilCircleMap","phase":"electron","lambdaNm":0.5,"thetaDeg":90,"BT":0.001,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.1e-31,"hcEvNm":1240,"thetaVaryDeg":120,"BVaryT":0.002,"lambdaVaryNm":1}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>p<sub>e</sub> = 1.87×10⁻²⁴ kg·m/s、φ = 44.9°、K<sub>e</sub> = 12.0 eV、v = 2.06×10⁶ m/s。次の③では、p<sub>e</sub> と φ を使って円運動の半径と中心を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② p<sub>ex</sub> = p、p<sub>ey</sub> = −p′ から p<sub>e</sub> = 1.87×10⁻²⁴ kg·m/s、φ = 44.9°、K<sub>e</sub> = p<sub>e</sub>²/2m = 12.0 eV が①の 12.0 eV と3桁で一致し、v = 2.06×10⁶ m/s（v/c = 0.00685）であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 円運動：中心は左下、弧は長い側の 270°</h2>
+<p>スライスがまた変わりました。今度は、下半面の磁場の中の電子だけを見ます。電子は O から、+x 軸から φ = 44.9° 下向きに磁場へ入ります。磁場中ではローレンツ力 evB が向心力 mv²/r になるので、半径は r = mv/(eB) = p<sub>e</sub>/(eB) = 1.870720515×10⁻²⁴/(1.6×10⁻¹⁹ × 1.0×10⁻³) = 0.01169200322 m（表示 1.17 cm）です。周期は T = 2πm/(eB) = 3.573561643×10⁻⁸ s（表示 3.57×10⁻⁸ s）で、式に速さが入っていません。</p>
+<p>円の中心の位置を決めます。入射点 O では、速度は (cosφ, −sinφ) の向きです。磁場は紙面の奥向きで、電子の電荷は負なので、ローレンツ力は速度と直角に、中心の向き (−sinφ, −cosφ)、つまり左下を向きます。中心は O からこの向きに r だけ進んだ点 (−r sinφ, −r cosφ) です。ここで回る向きを確かめます。電子は最初、右下へ進みます。中心が左下にあるので、電子は右へ少し張り出してから下へ回り、左側を通って境界線に戻ります。戻り位置は、円と境界線 y = 0 のもう一方の交点で、x = −2r sinφ です。中心から見ると、O の方向と戻り位置の方向のあいだの小さい側の角度は 2φ = 89.7° ですが、その短い側の弧は境界線より上（磁場のない側）を通ります。電子が実際に回るのは長い側の弧で、中心角は 360° − 2φ = 270.277619°（表示 270°）です。短い側の弧を使うと時間も変位の意味も間違えます（⑤の罠5）。軌道の最も深い点は境界線から (1 + cosφ)r = 2.00 cm 下、最も右へ張り出す点は O から (1 − sinφ)r = 0.345 cm 右です。</p>
+<svg class="fig" data-scene="scene-comptonRecoilCircleMap-circle" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁場中の円運動。B=1.0×10⁻³T奥向き。電子はOからφ=44.9°下向きに入り、中心は左下、半径r=1.17cmの円を長い側の弧で回って検出帯に戻る。力Fは常に中心向き。"></svg>
+<script type="application/json" id="scene-comptonRecoilCircleMap-circle">{"type":"comptonRecoilCircleMap","phase":"circle","lambdaNm":0.5,"thetaDeg":90,"BT":0.001,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.1e-31,"hcEvNm":1240,"thetaVaryDeg":120,"BVaryT":0.002,"lambdaVaryNm":1}</script>
+<p>図では、速度の矢印は円の接線向き、力の矢印は中心向きで、どちらも入射点と最深点に描いてあります。ローレンツ力は速度に垂直で仕事をしないので、速さは 2.06×10⁶ m/s のまま変わらず、速度の矢印の長さも一定です。戻り位置では、電子は φ = 44.9° 上向きに境界線を横切って出ていきます。次の④では、変位 Δx と時間 t を求めます。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>r = 1.17 cm、中心 (−r sinφ, −r cosφ)、弧の中心角 360° − 2φ = 270°、T = 3.57×10⁻⁸ s。次の④では、Δx = 2r sinφ と t を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ r = p<sub>e</sub>/(eB) = 1.17 cm、中心は (−r sinφ, −r cosφ) で左下、入射速度に +x 成分があるため弧は長い側の 360° − 2φ = 270° で、短い側の弧は磁場のない側を通るので使えず、T = 3.57×10⁻⁸ s であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ スクリーンと監査：Δx = 2r sinφ、t は φ と B で決まる</h2>
+<p>最後のスライスです。検出帯は境界線上にあります。電子が戻る位置は x = −2r sinφ なので、O からの変位は Δx = 2r sinφ = 2 × 0.01169200322 × sin44.86119049° = 0.016494882 m（表示 1.65 cm）です。半円の直径 2r = 2.34 cm ではありません（⑤の罠3）。入射角 φ のため、変位は直径に sinφ をかけたものになります。GH・GU のように垂直に入射すれば φ = 90° で Δx = 2r になり、半円と一致します。HC はその一般化です。</p>
+<p>境界線に戻るまでの時間は、弧の中心角の割合で決まります。t = (270.277619°/360°) × T = 2.682927035×10⁻⁸ s（表示 2.68×10⁻⁸ s）です。T が速さによらないのと同じ理由で、t も速さでは決まらず、φ（弧の割合）と B（周期）で決まります。速い電子は大きな円を速く回るだけで、同じ角度を回る時間は変わりません。このことは⑥の変えたら C で監査します。</p>
+<svg class="fig" data-scene="scene-comptonRecoilCircleMap-screen" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="スクリーンの変位。Δx=2r sinφ=1.65cm。弧は270°、t=(270°/360°)T=2.68×10⁻⁸s。検出帯はOから左へ1.65cm。"></svg>
+<script type="application/json" id="scene-comptonRecoilCircleMap-screen">{"type":"comptonRecoilCircleMap","phase":"screen","lambdaNm":0.5,"thetaDeg":90,"BT":0.001,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.1e-31,"hcEvNm":1240,"thetaVaryDeg":120,"BVaryT":0.002,"lambdaVaryNm":1}</script>
+<p>監査をします。まずエネルギーの監査です。E = 2480 eV、E′ = 2468.0125 eV、K<sub>e</sub> = 11.9875 eV で、E′ + K<sub>e</sub> = 2480 eV と E に戻ります。次に運動量の監査です。p<sub>ex</sub> + p′cosθ = p、p<sub>ey</sub> + p′sinθ = 0 で、散乱の前後で運動量が保存しています。最後に軌道の監査です。弧のすべての点は境界線より下（磁場のある側）にあり、戻り位置の速度は φ = 44.9° 上向きで、速さは入射時と同じ 2.06×10⁶ m/s です。円の上端そのものは境界線より上にありますが、電子はその部分を通りません。</p>
+<div class="bridge"><strong>答え：</strong>λ′ = 0.502 nm、E′ = 2470 eV、K<sub>e</sub> = 12.0 eV。p<sub>e</sub> = 1.87×10⁻²⁴ kg·m/s、φ = 44.9°、v = 2.06×10⁶ m/s。r = 1.17 cm、Δx = 2r sinφ = 1.65 cm、弧は 270°、t = 2.68×10⁻⁸ s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Δx = 2r sinφ = 1.65 cm（2r = 2.34 cm ではない）、t = (270°/360°)T = 2.68×10⁻⁸ s は速さでなく φ と B で決まり、E = E′ + K<sub>e</sub> と運動量保存で監査できることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠と監査</h2>
+<p>罠1：電子が光子の全エネルギー 2480 eV を受け取る——まちがいです。散乱光子が E′ = 2470 eV を持ち去るので、電子は K<sub>e</sub> = 12.0 eV だけを受け取ります。光子は消えません。</p>
+<p>罠2：Δλ は λ に比例する——まちがいです。Δλ = (h/mc)(1 − cosθ) は θ だけで決まります。λ = 1.00 nm でも θ = 90° なら Δλ = 0.00243 nm で同じです。K<sub>e</sub> が λ で変わるのは、E = hc/λ を通じてです（⑥の C）。</p>
+<p>罠3：スクリーン変位は 2r = 2.34 cm——まちがいです。2r は半円（垂直入射）のときの変位です。入射角 φ があるので、正しくは Δx = 2r sinφ = 1.65 cm です。φ = 90° のときにだけ 2r と一致します。</p>
+<p>罠4：光電効果の式 K = hc/λ − W を使う——まちがいです。相手は自由電子で仕事関数 W はなく、光子は吸収されずに波長を変えて残ります。光電効果では光子が消えて電子が飛び出しますが、コンプトン散乱では光子と電子の両方が残り、運動量も保存します。</p>
+<p>罠5：弧の中心角を 2φ = 89.7° として t = 8.91×10⁻⁹ s とする——まちがいです。2φ は中心から見た小さい側の角度で、その弧は境界線より上（磁場のない側）を通ります。電子は入射速度に +x 成分があるため、中心が左下に来て、長い側の弧 360° − 2φ = 270° を回ります。正しくは t = 2.68×10⁻⁸ s です。中心の位置と回る向きを確かめずに角度だけを拾うと、この罠にかかります。</p>
+<svg class="fig" data-scene="scene-comptonRecoilCircleMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="監査と罠の対比。E=2480eVはE′=2470eVとKe=12.0eVに分かれる。罠1はKe=2480eVではない。Δxの正しい値は1.65cm、罠3の2rは2.34cm。罠2はΔλがλによらないこと、罠4は光電効果の式を使わないこと。"></svg>
+<script type="application/json" id="scene-comptonRecoilCircleMap-audit">{"type":"comptonRecoilCircleMap","phase":"audit","lambdaNm":0.5,"thetaDeg":90,"BT":0.001,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.1e-31,"hcEvNm":1240,"thetaVaryDeg":120,"BVaryT":0.002,"lambdaVaryNm":1}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 電子は 12.0 eV だけを受け取り（罠1）、Δλ は θ だけで決まり（罠2）、Δx = 2r sinφ = 1.65 cm で 2r = 2.34 cm ではなく（罠3）、仕事関数はなく光子は残り（罠4）、弧は 2φ = 89.7° でなく 360° − 2φ = 270° で t = 2.68×10⁻⁸ s であること（罠5）を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 散乱角を θ = 120° にする場合です（他は本問）。Δλ = (h/mc)(1 − cos120°) = 0.0036428571 nm（表示 0.00364 nm）、λ′ = 0.5036428571 nm（表示 0.504 nm）、E′ = 2462.0621 eV（表示 2460 eV）です。K<sub>e</sub> はエネルギーの経路で 17.93788115 eV（表示 17.9 eV）、運動量の経路で 17.98340339 eV（表示 18.0 eV）です。3桁表示が 0.1 eV ずれるのは hc = 1240 eV·nm の丸めによるもので、相対論の厳密値 17.98308751 eV は運動量の経路と一致します。丸めの範囲（0.3% 以内）で2経路は一致すると書くのが正しく、3桁で一致するとは書きません。p<sub>e</sub> = 2.288398363×10⁻²⁴ kg·m/s（表示 2.29×10⁻²⁴）、φ = 29.87993282°（表示 29.9°）、v = 2.514723476×10⁶ m/s（表示 2.51×10⁶ m/s）、r = 1.43 cm です。2sinφ = 0.996 とほぼ 1 なので、Δx = 2r sinφ = 1.43 cm と r にほぼ等しくなります。弧は 360° − 2φ = 300.2401344°（表示 300°）で、本問より長くなります。電子は本問より速いのに、t = 2.980351744×10⁻⁸ s（表示 2.98×10⁻⁸ s）と本問より長くなります。t は速さでなく、φ と B で決まることの監査になります。</p>
+<p>(B) 磁場を B = 2.0×10⁻³ T にする場合です（他は本問）。散乱は変わらないので、K<sub>e</sub>・φ・v は本問と同じです。r = p<sub>e</sub>/(eB) は半分の 0.585 cm、Δx も半分の 0.825 cm になります。周期 T も半分になるので、弧の割合は同じまま t = 1.341463517×10⁻⁸ s（表示 1.34×10⁻⁸ s）と半分になります。</p>
+<p>(C) 波長を λ = 1.00 nm にする場合です（θ = 90°、B は本問）。Δλ は本問と同じ 0.00243 nm で、λ′ = 1.002428571 nm（表示 1.002 nm）です。E = 1240 eV、E′ = 1236.995867 eV です。E′ は3桁では 1240 eV と E と同じ表示になってしまうので、ここでは E′ = 1237 eV と4桁で示してから K<sub>e</sub> を出します。K<sub>e</sub> はエネルギーの経路で 3.00413282 eV（表示 3.00 eV）、運動量の経路で 3.011712579 eV（表示 3.01 eV）です。(A) と同じく、丸めの範囲（0.3% 以内）で一致します。p<sub>e</sub> = 9.36488496×10⁻²⁵ kg·m/s（表示 9.36×10⁻²⁵）、φ = 44.93051097°（表示 44.9°）、v = 1.029108237×10⁶ m/s（表示 1.03×10⁶ m/s）、r = 0.585 cm、Δx = 0.827 cm です。φ と B が本問とほぼ同じなので、t = 2.681550807×10⁻⁸ s（表示 2.68×10⁻⁸ s）と本問とほぼ同じになります。速さは半分なのに時間は同じです。t は速さでなく φ と B で決まる、という監査がここでも効きます。</p>
+<svg class="fig" data-scene="scene-comptonRecoilCircleMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらのΔxと時間。本問1.65cm、A θ=120°で1.43cm、B=2.0mTで0.825cm、C λ=1.00で0.827cm。tは本問2.68・A2.98・B1.34・C2.68（×10⁻⁸s）。"></svg>
+<script type="application/json" id="scene-comptonRecoilCircleMap-vary">{"type":"comptonRecoilCircleMap","phase":"vary","lambdaNm":0.5,"thetaDeg":90,"BT":0.001,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.1e-31,"hcEvNm":1240,"thetaVaryDeg":120,"BVaryT":0.002,"lambdaVaryNm":1}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) θ = 120° で Δλ = 0.00364 nm、K<sub>e</sub> は 17.9 eV と 18.0 eV で丸めの範囲で一致し、φ = 29.9°、Δx = 1.43 cm、弧 300° で t = 2.98×10⁻⁸ s と本問より長く、(B) B を2倍で r・Δx・t が半分（0.585 cm・0.825 cm・1.34×10⁻⁸ s）、(C) λ = 1.00 nm で Δλ は同じ、E′ = 1237 eV と4桁で示し、K<sub>e</sub> = 3.00 eV、t = 2.68×10⁻⁸ s と本問とほぼ同じであることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第32問です。①光子と散乱では、E = 2480 eV、Δλ = 0.00243 nm、λ′ = 0.502 nm、E′ = 2470 eV を求めました。②反跳電子では、運動量保存をベクトルで解いて p<sub>e</sub> = 1.87×10⁻²⁴ kg·m/s、φ = 44.9°、K<sub>e</sub> = 12.0 eV（2経路で監査）、v = 2.06×10⁶ m/s を求めました。③円運動では、r = 1.17 cm と中心 (−r sinφ, −r cosφ) を決め、弧が長い側の 360° − 2φ = 270° であることを確かめました。④スクリーンと監査では、Δx = 2r sinφ = 1.65 cm、t = 2.68×10⁻⁸ s を求め、E = E′ + K<sub>e</sub> と運動量保存で監査しました。系で切り、橋渡し量「E → λ′ → p<sub>e</sub> → r → Δx」でつなぐことが、この問題の要点です。斜め入射では、変位は 2r ではなく 2r sinφ、弧は 2φ ではなく 360° − 2φ です。中心の位置と回る向きを図で確かめることが、罠を避ける鍵です。</p>
+<p>土台で確かめる：<a href="photoelectric.html">第15問・光電効果</a>（E = hc/λ の土台）、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>（r = p/(eB) の土台）、<a href="photoelectric-accel-circle-map.html">組み合わせ問題GH・切り分けマップ第11問</a>（垂直入射で半円 2r の前任）、<a href="alpha-recoil-circle-map.html">組み合わせ問題GU・切り分けマップ第24問</a>（反跳→半円の前任）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboComptonRecoilCircleMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

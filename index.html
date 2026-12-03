@@ -1421,6 +1421,12 @@
   <p><a href="content/mechanics/thin-film-interference-map.html">切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査のドリルを開く →</a></p>
   <p id="progress-combo-thin-film-interference-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HC：切り分けマップ第32問 コンプトン散乱→反跳電子→円運動→スクリーン変位の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第32問。系（光子と散乱→反跳電子→円運動→スクリーンと監査）で切り、橋渡し量（E → λ′→p<sub>e</sub>（ベクトル）と φ→r = p<sub>e</sub>/(eB)→Δx = 2r sinφ）でつなぐ。設定は λ = 0.50 nm、θ = 90°、下半面に B = 1.0×10⁻³ T（⊗）、h = 6.63×10⁻³⁴ J·s、hc = 1240 eV·nm。GH・GU（垂直入射で半円 2r）との違いを明記し、HC は斜め入射で Δx = 2r sinφ、弧は 360° − 2φ。①光子と散乱：E = 2480 eV、Δλ = 0.00243 nm（θ のみで決まる）、λ′ = 0.502 nm、E′ = 2470 eV。②反跳電子：p<sub>ex</sub> = p、p<sub>ey</sub> = −p′、p<sub>e</sub> = 1.87×10⁻²⁴ kg·m/s、φ = 44.9°、K<sub>e</sub> = 12.0 eV（E − E′ と p<sub>e</sub>²/2m の2経路、差0.25%は hc = 1240 の丸め）、v = 2.06×10⁶ m/s。③円運動：r = 1.17 cm、中心 (−r sinφ, −r cosφ)、入射速度に +x 成分があるため弧は長い側の 270°（短い側の 2φ = 89.7° は磁場のない側を通る）。④スクリーン：Δx = 1.65 cm、t = 2.68×10⁻⁸ s、t は速さでなく φ と B で決まる。電子が全エネルギー 2480 eV を受け取る、Δλ が λ に比例する、ずれを 2r = 2.34 cm とする、光電効果の式を使う、弧を 2φ として t = 8.91×10⁻⁹ s とするのもまちがい。θ = 120° では K<sub>e</sub> = 17.9/18.0 eV（丸めの範囲で一致）・φ = 29.9°・Δx = 1.43 cm・t = 2.98×10⁻⁸ s、B を2倍では r・Δx・t が半分、λ = 1.00 nm では Δλ 同じ・E′ = 1237 eV（4桁）・K<sub>e</sub> = 3.00 eV・t = 2.68×10⁻⁸ s。橋渡し量は「E→λ′→p<sub>e</sub>→r→Δx」。</p>
+  <p><a href="content/mechanics/compton-recoil-circle-map.html">切り分けマップ第32問 コンプトン散乱→反跳電子→円運動→スクリーン変位の監査のドリルを開く →</a></p>
+  <p id="progress-combo-compton-recoil-circle-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2091,6 +2097,8 @@
       p.comboParallelWireForceMapDone ? '進捗：組み合わせ問題HA：切り分けマップ第30問 直流回路→直線電流の磁場→平行導線の力→摩擦の閾値を完了済み ✓' : '進捗：まだ組み合わせ問題HA：切り分けマップ第30問 直流回路→直線電流の磁場→平行導線の力→摩擦の閾値は未完了';
     document.getElementById('progress-combo-thin-film-interference-map').textContent =
       p.comboThinFilmInterferenceMapDone ? '進捗：組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査は未完了';
+    document.getElementById('progress-combo-compton-recoil-circle-map').textContent =
+      p.comboComptonRecoilCircleMapDone ? '進捗：組み合わせ問題HC：切り分けマップ第32問 コンプトン散乱→反跳電子→円運動→スクリーン変位の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HC：切り分けマップ第32問 コンプトン散乱→反跳電子→円運動→スクリーン変位の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2360,6 +2368,7 @@
     document.getElementById('progress-combo-electron-broglie-slit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-parallel-wire-force-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-thin-film-interference-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-compton-recoil-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
