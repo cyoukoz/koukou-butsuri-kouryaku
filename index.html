@@ -1294,6 +1294,14 @@
   <p id="progress-combo-photoelectric-accel-circle-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GI：切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーン</h2>
+  <p>Phase 3「切り分けマップ」形式の第12問。界面（入射面／出射面／レンズ面／スクリーン面）で切り、橋渡し量（光線の横位置 Δ → |m|·Δ）でつなぐ。設定は平行平板 d = 3.0 cm、n = 1.50、sinθ1 = 0.80、凸レンズ f = 10 cm、物体距離 a = 15 cm、物体高 1.0 cm。薄い平板を物体近くに置き、主光線の横ずれ Δ が物体の横位置のずれとしてレンズに渡る近似モデルを明記。界面1（入射面）：sinθ2 = 0.533、θ2 = 32.23°。界面2（出射面）：出射光は入射光と平行、Δ = 1.27 cm、臨界角 41.81° より小さいので出射する。界面3（レンズ面）：b = 30 cm、m = −2.0、像高 2.0 cm。界面4（スクリーン面）：像の横ずれ 2.53 cm（反対側）。出射でさらに曲がると思う、θ1 で全反射と誤る、符号を落として同じ側にする、Δ のまま像のずれ 1.27 cm とするのもまちがい。n = 1.25 では像ずれ 1.80 cm、sinθ1 = 0.60 では 1.51 cm、f = 7.5 cm では b = 15 cm・m = −1.0・像ずれ 1.27 cm、d = 6.0 cm では Δ 2倍・像ずれ 5.06 cm。橋渡し量は「横位置 Δ」。</p>
+  <p><a href="content/mechanics/plate-lens-map.html">切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーンのドリルを開く →</a></p>
+  <p id="progress-combo-plate-lens-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -1912,6 +1920,8 @@
       p.comboGenTransHeatMapDone ? '進捗：組み合わせ問題GG・切り分けマップ第10問 交流発電→変圧器→抵抗発熱を完了済み ✓' : '進捗：まだ組み合わせ問題GG・切り分けマップ第10問 交流発電→変圧器→抵抗発熱は未完了';
     document.getElementById('progress-combo-photoelectric-accel-circle-map').textContent =
       p.comboPhotoAccelCircleMapDone ? '進捗：組み合わせ問題GH・切り分けマップ第11問 光電効果→加速電場→磁場半円→スクリーンを完了済み ✓' : '進捗：まだ組み合わせ問題GH・切り分けマップ第11問 光電効果→加速電場→磁場半円→スクリーンは未完了';
+    document.getElementById('progress-combo-plate-lens-map').textContent =
+      p.comboPlateLensMapDone ? '進捗：組み合わせ問題GI・切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーンを完了済み ✓' : '進捗：まだ組み合わせ問題GI・切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーンは未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2161,6 +2171,7 @@
     document.getElementById('progress-combo-string-sound-beat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-gen-trans-heat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-photoelectric-accel-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-plate-lens-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

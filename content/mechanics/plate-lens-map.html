@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GI：切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーン</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GI：切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーン</h1>
+<p>厚さ d = 3.0 cm、屈折率 n = 1.50 の平行平板ガラスがあります。空気（屈折率 1.0）からこの平板へ、sinθ1 = 0.80 の入射角で光が入ります（θ1 ≈ 53°、cosθ1 = 0.60）。平板を通った光は、焦点距離 f = 10 cm の凸レンズへ進みます。レンズから a = 15 cm の位置には、高さ 1.0 cm の矢印の物体があります。求めるものは、ガラスの中の屈折角、平板を出た光の横ずれ、レンズによる像の位置と倍率、そしてスクリーン上での像の横位置のずれです。</p>
+<p>この問題も、屈折とレンズを一度に解く問題ではありません。平板では光の向きは元に戻り、位置だけがずれます。レンズでは、その位置のずれが倍率倍されて像の位置になります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>界面</strong>（入射面／出射面／レンズ面／スクリーン面）で切り分けます。橋渡し量は、光線の横位置（横ずれ Δ）です。界面1と2で Δ を求め、界面3で倍率を求め、界面4で Δ に倍率をかけて像のずれにします。</p>
+<p><strong>モデルの明記：</strong>この問題では、薄い平板を物体の近くに置き、物体の先端から出る主光線の横ずれ Δ が、そのまま物体の横位置のずれとしてレンズに渡る、という近似モデルで考えます。平板が物体から離れている場合の厳密な光線追跡は扱いません。この近似のもとで、像の横ずれは |m|·Δ になります。</p>
+<p>土台になっている問題：<a href="refraction-lens.html">第20問・屈折・レンズ</a>（スネルの法則、臨界角、レンズの式と倍率）。第20問では屈折とレンズを別々に解きました。GI では、平板の横ずれ Δ を橋渡し量にして、屈折の結果をレンズの像位置へつなぐところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は界面の区切り（入射面→出射面→レンズ面→スクリーン面）です。矢印に書いた量が橋渡し量です。界面1では屈折角 θ2 を求め、界面2では横ずれ Δ を求め、界面3では像距離 b と倍率 m を求め、界面4では像の横ずれ |m|·Δ を求めます。まず入射角は sinθ1 = 0.80 から θ1 = 53.13° です。</p>
+<svg class="fig" data-scene="scene-plateLensMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。界面1の入射面では屈折角 32.23 度が決まる。界面2の出射面では横ずれ 1.27 cm が決まる。界面3のレンズでは像距離 30 cm と倍率マイナス 2.0 が決まる。界面4のスクリーンでは像のずれが 2.53 cm になる。"></svg>
+<script type="application/json" id="scene-plateLensMap-map">{"type":"plateLensMap","phase":"map","dCm":3,"n":1.5,"sinTheta1":0.8,"fCm":10,"aCm":15,"objHCm":1,"nVary":1.25,"sinVary":0.6,"fVaryCm":7.5,"dVaryCm":6}</script>
+<table>
+<tr><th>界面</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>界面1：入射面</td><td>空気とガラスの境</td><td>θ2（スネルの法則）</td><td><strong>θ2 = 32.23°</strong></td></tr>
+<tr><td>界面2：出射面</td><td>ガラスと空気の境</td><td>出射の確認・横ずれ Δ</td><td><strong>Δ = 1.27 cm</strong></td></tr>
+<tr><td>界面3：レンズ面</td><td>物体と凸レンズ</td><td>b・m・像高</td><td><strong>m = −2.0</strong></td></tr>
+<tr><td>界面4：スクリーン面</td><td>像とスクリーン</td><td>像の横ずれ</td><td><strong>|m|·Δ = 2.53 cm（反対側）</strong></td></tr>
+</table>
+<ul>
+<li>① 界面1・入射面——sinθ2 = 0.533、θ2 = 32.23°</li>
+<li>② 界面2・出射面——出射光は入射光と平行、Δ = 1.27 cm、臨界角 41.81° より小さいので出射する</li>
+<li>③ 界面3・レンズ面——b = 30 cm、m = −2.0、像高 2.0 cm（倒立）</li>
+<li>④ 界面4・スクリーン面——像の横ずれ 2.53 cm（物体のずれと反対側）</li>
+<li>⑤ 罠：出射でさらに曲がる、全反射する、倍率の符号、Δ のまま像のずれにする</li>
+<li>⑥ 変えたら：n = 1.25、sinθ1 = 0.60、f = 7.5 cm、d = 6.0 cm</li>
+</ul>
+<p>図の縮尺：平板の図は 30 px/cm（厚さ 3.0 cm が 90 px、横ずれ 1.27 cm が約 38 px）、レンズの図は光軸方向 6 px/cm（a = 15 cm が 90 px、b = 30 cm が 180 px）で高さ方向 30 px/cm（物体高 1.0 cm が 30 px、像高 2.0 cm が 60 px）、スクリーンの図のずれは 20 px/cm、罠の棒は 55 px/cm、変えたらの棒は 44 px/cm です。角度はすべて sin/cos から計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① 界面1：入射面</h2>
+<p>まず界面を決めます。見るのは、空気とガラスの境です。角度はすべて法線から測ります。入射角は sinθ1 = 0.80 から θ1 = 53.13° です。スネルの法則 sinθ1/sinθ2 = n から、sinθ2 = 0.80/1.50 = 0.533 です。よって θ2 = 32.23°、cosθ2 = 0.846 です。空気からガラスへ入るとき、光は法線に近づきます。θ2 &lt; θ1 であることを確かめてください。ここでは横ずれはまだ求めません。橋渡し量は θ2 = 32.23° です。</p>
+<svg class="fig" data-scene="scene-plateLensMap-enter" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="入射面の図。入射角 53.13 度の光は、ガラスの中で屈折角 32.23 度になり、法線に近づく。"></svg>
+<script type="application/json" id="scene-plateLensMap-enter">{"type":"plateLensMap","phase":"enter","dCm":3,"n":1.5,"sinTheta1":0.8,"fCm":10,"aCm":15,"objHCm":1,"nVary":1.25,"sinVary":0.6,"fVaryCm":7.5,"dVaryCm":6}</script>
+<div class="bridge"><strong>橋渡し量（界面1→2）：</strong>θ2 = 32.23°（ガラスの中の角度）。次の界面では、この角度で出射面に当たります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① sinθ2 = 0.533、θ2 = 32.23° で法線に近づくことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 界面2：出射面</h2>
+<p>界面が変わりました。見るのは、ガラスと空気の境です。まず全反射しないか確かめます。ガラスから空気への臨界角は arcsin(1/1.50) = 41.81° です。ガラスの中の角度 θ2 = 32.23° はこれより小さいので、光は出射します。出射面でもスネルの法則を使えば、出射角は入射角 θ1 = 53.13° に戻ります。つまり<strong>出射光は入射光と平行</strong>で、向きは変わらず、位置だけがずれます。</p>
+<p>横ずれ Δ は、入射光をまっすぐ伸ばした線と出射光線との、光線に垂直な距離です。ガラスの中の光路の長さは d/cosθ2 で、その両端のずれのうち光線に垂直な成分が Δ になります。sin(θ1 − θ2) = 0.357 を使って、Δ = d·sin(θ1 − θ2)/cosθ2 = 3.0 × 0.357/0.846 ≈ 1.2651 cm、表示は 1.27 cm です。cosθ2 で割ることを忘れると Δ = 1.07 cm になってしまいます（⑤の罠1）。</p>
+<svg class="fig" data-scene="scene-plateLensMap-exit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="出射面の図。出射光は入射光と平行で、横ずれは 1.27 cm。入射光の延長線と出射光線の垂直距離が横ずれになる。"></svg>
+<script type="application/json" id="scene-plateLensMap-exit">{"type":"plateLensMap","phase":"exit","dCm":3,"n":1.5,"sinTheta1":0.8,"fCm":10,"aCm":15,"objHCm":1,"nVary":1.25,"sinVary":0.6,"fVaryCm":7.5,"dVaryCm":6}</script>
+<svg class="fig" data-scene="scene-plateLensMap-crit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="全反射のチェック図。ガラスの中の角度 32.23 度は臨界角 41.81 度より小さいので、光は空気へ出射する。臨界角ちょうどでは出射光は表面に沿う。"></svg>
+<script type="application/json" id="scene-plateLensMap-crit">{"type":"plateLensMap","phase":"crit","dCm":3,"n":1.5,"sinTheta1":0.8,"fCm":10,"aCm":15,"objHCm":1,"nVary":1.25,"sinVary":0.6,"fVaryCm":7.5,"dVaryCm":6}</script>
+<div class="bridge"><strong>橋渡し量（界面2→3）：</strong>Δ = 1.27 cm（光線の横位置のずれ）。次の界面では、このずれが物体の横位置のずれとしてレンズに渡ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 出射光は入射光と平行、Δ = 1.27 cm、θ2 = 32.23° &lt; 臨界角 41.81° で出射することを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 界面3：レンズ面</h2>
+<p>界面がまた変わりました。見るのは、物体と凸レンズです。レンズの式 1/b = 1/f − 1/a = 1/10 − 1/15 = 1/30 から、像距離は b = 30 cm です。倍率は m = −b/a = −30/15 = −2.0 です。負号は像が倒立であることを表します。像高は |m| × 1.0 = 2.0 cm です。中心光線はレンズ中心をまっすぐ通り、平行光線は焦点を通ります。図で、2本の光線が像の先端で交わることを確かめてください。</p>
+<svg class="fig" data-scene="scene-plateLensMap-lens" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="レンズ結像の図。物体距離 15 cm、像距離 30 cm、倍率マイナス 2.0 で、像高 2.0 cm の倒立像ができる。"></svg>
+<script type="application/json" id="scene-plateLensMap-lens">{"type":"plateLensMap","phase":"lens","dCm":3,"n":1.5,"sinTheta1":0.8,"fCm":10,"aCm":15,"objHCm":1,"nVary":1.25,"sinVary":0.6,"fVaryCm":7.5,"dVaryCm":6}</script>
+<div class="bridge"><strong>橋渡し量（界面3→4）：</strong>m = −2.0（倍率）。次の界面では、横ずれ Δ にこの倍率がかかります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ b = 30 cm、m = −2.0、像高 2.0 cm で倒立像になることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 界面4：スクリーン面</h2>
+<p>最後の界面です。見るのは、像とスクリーンです。近似モデルでは、主光線の横ずれ Δ = 1.27 cm が、物体の横位置のずれとしてレンズに渡ります。レンズは横位置を倍率倍するので、像の横ずれは |m|·Δ = 2.0 × 1.2651 ≈ 2.53 cm です。倍率が負なので、像は物体のずれと<strong>反対側</strong>に出ます。中心光線で考えると、物体側で下へずれた点は、レンズ中心を通る直線の先で上側に像を作ります。スクリーンを像面（レンズから 30 cm）に置くと、像は光軸から 2.53 cm ずれた位置に、高さ 2.0 cm の倒立像として映ります。</p>
+<svg class="fig" data-scene="scene-plateLensMap-screen" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="スクリーンの図。物体の横ずれ 1.27 cm は、倍率 2.0 倍されて、像の横ずれ 2.53 cm になる。像はずれと反対側に出る。"></svg>
+<script type="application/json" id="scene-plateLensMap-screen">{"type":"plateLensMap","phase":"screen","dCm":3,"n":1.5,"sinTheta1":0.8,"fCm":10,"aCm":15,"objHCm":1,"nVary":1.25,"sinVary":0.6,"fVaryCm":7.5,"dVaryCm":6}</script>
+<div class="bridge"><strong>答え：</strong>θ2 = 32.23°。出射光は入射光と平行で、横ずれ Δ = 1.27 cm（臨界角 41.81° より小さいので出射）。レンズでは b = 30 cm、m = −2.0、像高 2.0 cm。スクリーン上では像の横ずれ 2.53 cm（物体のずれと反対側）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 像の横ずれは |m|·Δ = 2.53 cm で、物体のずれと反対側に出ることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：出射光がさらに曲がると思う——まちがいです。平行平板では、出射面で角度が θ1 に戻るので、出射光は入射光と平行です。向きは変わらず、位置だけがずれます。幾何でも、Δ = d·sin(θ1 − θ2)/cosθ2 の cosθ2 を落として Δ = 1.07 cm、像のずれ 2.14 cm とするのはまちがいです。ガラスの中の光路は厚さ d より長く、d/cosθ2 です。</p>
+<p>罠2：ガラスの中で全反射すると誤る——まちがいです。全反射するのは、ガラスの中の角度が臨界角 41.81° を超えたときだけです。本問では θ2 = 32.23° &lt; 41.81° なので、光は出射します。入射角 θ1 = 53.13° が臨界角より大きいことと混同しないでください。全反射の判定に使うのは、ガラスの中の角度 θ2 です。</p>
+<p>罠3：倍率の符号を落として正立像にする——まちがいです。m = −2.0 の負号は倒立を表します。符号を落とすと、像の横ずれは物体のずれと同じ側 2.53 cm になってしまいます。正しくは反対側です。像高の大きさ 2.0 cm は同じでも、出る側が違います。</p>
+<p>罠4：横ずれ Δ をそのまま像のずれにする——まちがいです。Δ = 1.27 cm はレンズへ渡る物体側のずれで、像のずれは |m|·Δ = 2.53 cm です。倍率をかけ忘れると半分になってしまいます。橋渡し量 Δ は、レンズで倍率倍されて初めて像の位置になります。</p>
+<svg class="fig" data-scene="scene-plateLensMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比べ図。像の横ずれは正解が反対側 2.53 cm、罠1では反対側 2.14 cm、罠3では同じ側 2.53 cm、罠4では反対側 1.27 cm になってしまう。"></svg>
+<script type="application/json" id="scene-plateLensMap-trap">{"type":"plateLensMap","phase":"trap","dCm":3,"n":1.5,"sinTheta1":0.8,"fCm":10,"aCm":15,"objHCm":1,"nVary":1.25,"sinVary":0.6,"fVaryCm":7.5,"dVaryCm":6}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 出射光は平行、θ2 で全反射を判定する、m の符号で側が決まる、像のずれは |m|·Δ であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 屈折率を n = 1.25 にします。sinθ2 = 0.80/1.25 = 0.640、θ2 = 39.79° です。法線から離れるぶん、横ずれは Δ ≈ 0.9007 cm（0.90 cm）と小さくなり、像のずれは 1.80 cm です。レンズは同じなので m = −2.0 のままです。n が 1 に近いほど、平板は光を曲げません。</p>
+<p>(B) 入射を sinθ1 = 0.60 にします。θ1 = 36.87°、sinθ2 = 0.400、θ2 = 23.58° です。Δ ≈ 0.7526 cm（0.75 cm）、像のずれは 1.51 cm です。入射角が小さいほど θ1 − θ2 も小さく、横ずれは小さくなります。θ1 = 0（垂直入射）では Δ = 0 です。</p>
+<p>(C) 焦点距離を f = 7.5 cm にします。1/b = 1/7.5 − 1/15 = 1/15 から b = 15 cm、m = −1.0 です。像高は 1.0 cm、像のずれは |m|·Δ = 1.27 cm です。平板は同じなので Δ は変わらず、倍率だけが変わります。像のずれが Δ と同じ値になるのは、|m| = 1 のときだけです。</p>
+<p>(D) 厚さを d = 6.0 cm にします。角度は同じで、Δ は厚さに比例して 2.5302 cm（2.53 cm）と2倍になり、像のずれは 5.06 cm です。Δ の式で d に比例することから、厚さを2倍にすればずれも2倍になります。</p>
+<svg class="fig" data-scene="scene-plateLensMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。像の横ずれはもと 2.53 cm、A で 1.80 cm、B で 1.51 cm、C で 1.27 cm、D で 5.06 cm。"></svg>
+<script type="application/json" id="scene-plateLensMap-vary">{"type":"plateLensMap","phase":"vary","dCm":3,"n":1.5,"sinTheta1":0.8,"fCm":10,"aCm":15,"objHCm":1,"nVary":1.25,"sinVary":0.6,"fVaryCm":7.5,"dVaryCm":6}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) 像ずれ 1.80 cm、(B) 1.51 cm、(C) b = 15 cm・m = −1.0・像ずれ 1.27 cm、(D) Δ 2倍・像ずれ 5.06 cm を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第12問です。界面1（入射面）では、θ2 = 32.23° を求めました。界面2（出射面）では、出射光が入射光と平行であること、横ずれ Δ = 1.27 cm、臨界角 41.81° より小さいので出射することを確かめました。界面3（レンズ面）では、b = 30 cm、m = −2.0、像高 2.0 cm を求めました。界面4（スクリーン面）では、像の横ずれ 2.53 cm（物体のずれと反対側）を求めました。界面で切り分け、横位置 Δ を橋渡し量にして倍率倍することが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="refraction-lens.html">第20問・屈折・レンズ</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPlateLensMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
