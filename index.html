@@ -1252,6 +1252,12 @@
   <p><a href="content/mechanics/cap-share-lc-map.html">切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動のドリルを開く →</a></p>
   <p id="progress-combo-cap-share-lc-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題GC：切り分けマップ第6問 粗い床→斜面→水平投射→台車のばね</h2>
+  <p>Phase 3「切り分けマップ」形式の第6問。時間で切り、系で切り、橋渡し量（速さ v1→v2→水平成分 vx）でつなぐ。設定は小球 m = 0.50 kg、台車 M = 0.50 kg、初速 8.0 m/s、粗い床 μ = 0.20・L = 6.0 m、台地の高さ h = 1.5 m、ばね k = 20 N/m。フェーズ1（系：小球＋粗い床）：f = 1.0 N、a = 2.0 m/s²、v1 = √40 ≈ 6.32 m/s、熱 6.0 J、運動エネルギー 16 J → 10 J。フェーズ2（系：小球＋斜面）：エネルギー保存で v2 = √10 ≈ 3.16 m/s、mgh = 7.5 J。フェーズ3（系：小球＋重力）：t ≈ 0.55 s、R = √3 ≈ 1.73 m、vy ≈ 5.48 m/s、着地の速さ √40 ≈ 6.32 m/s。フェーズ4（系：小球＋台車＋ばね）：水平の運動量だけ保存し u ≈ 1.58 m/s、ω = √20 ≈ 4.47 rad/s、T ≈ 1.405 s、A ≈ 0.354 m、収支は 16.0 = 6.0 + 7.5 + 1.25 + 1.25 J。「着地の速さ全体で運動量保存」はまちがい（u = 3.16 m/s、A = 0.71 m になる）。飛び出しに v1 を使うと R = 3.46 m、捕獲でエネルギー保存では A = 1.00 m、ω に m だけ使うと A = 0.25 m もまちがい。μ = 0.40 では斜面の高さ 0.80 m で止まり飛び出さない、μ = 0.10 では R ≈ 2.57 m・A ≈ 0.524 m、μ = 0 では A ≈ 0.652 m。橋渡し量は「速さの水平成分」。</p>
+  <p><a href="content/mechanics/fric-slope-proj-cart-spring-map.html">切り分けマップ第6問 粗い床→斜面→水平投射→台車のばねのドリルを開く →</a></p>
+  <p id="progress-combo-fric-slope-proj-cart-spring-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -1857,6 +1863,8 @@
       p.comboPendulumCollideSlopeMapDone ? '進捗：組み合わせ問題GA・切り分けマップ第4問 振り子→合体衝突→粗い斜面を完了済み ✓' : '進捗：まだ組み合わせ問題GA・切り分けマップ第4問 振り子→合体衝突→粗い斜面は未完了';
     document.getElementById('progress-combo-cap-share-lc-map').textContent =
       p.comboCapShareLcMapDone ? '進捗：組み合わせ問題GB・切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動を完了済み ✓' : '進捗：まだ組み合わせ問題GB・切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動は未完了';
+    document.getElementById('progress-combo-fric-slope-proj-cart-spring-map').textContent =
+      p.comboFricSlopeProjCartSpringMapDone ? '進捗：組み合わせ問題GC・切り分けマップ第6問 粗い床→斜面→水平投射→台車のばねを完了済み ✓' : '進捗：まだ組み合わせ問題GC・切り分けマップ第6問 粗い床→斜面→水平投射→台車のばねは未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2100,6 +2108,7 @@
     document.getElementById('progress-combo-slope-rail-induction-terminal-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-pendulum-collide-slope-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-cap-share-lc-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-fric-slope-proj-cart-spring-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
