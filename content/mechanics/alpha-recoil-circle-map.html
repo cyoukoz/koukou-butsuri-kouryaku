@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GU：切り分けマップ第24問 α崩壊の反跳→磁場中の半円→スクリーン</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GU：切り分けマップ第24問 α崩壊の反跳→磁場中の半円→スクリーン</h1>
+<p>静止した親核（質量数 210）が α崩壊して、質量数 206 の娘核と α粒子（質量数 4、電荷 +2e）になります。崩壊で解放される運動エネルギーの合計は Q = 5.40 MeV です。定数は、原子質量単位 u = 1.66×10⁻²⁷ kg、電気素量 e = 1.60×10⁻¹⁹ C、1 eV = 1.60×10⁻¹⁹ J とします。α粒子は、磁束密度 B = 1.00 T の一様磁場に垂直に入り、半円を描いてスクリーンに当たります。求めるものは、(1) α粒子と娘核が受け取る運動エネルギーの分け方と、それぞれの速さ、(2) 磁場中での半径、スクリーン上のずれ、半円を描く時間、(3) B や Q を変えたときや、同じ運動エネルギーの陽子ではどうなるか、です。</p>
+<p>この問題は、磁場中の円運動の公式 r = mv/(qB) をいきなり使う問題ではありません。速さ v がまだ分かりません。速さは、崩壊の反跳で決まります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（親核→α＋娘核）</strong>と<strong>運動量の橋渡し</strong>で切り分けます。橋渡し量は、①で決まる運動量 p（αと娘核で大きさが共通）から速度 v へ、さらに半径 r へとつながります。④では、エネルギーの合計と時間の不変性で監査します。</p>
+<p><strong>モデルの明記：</strong>親核は崩壊の前、静止しています。崩壊は一瞬で、外力の力積は無視できるので、αと娘核の運動量は大きさが等しく逆向きです。質量は質量数×u で近似します（α粒子は 4u、娘核は 206u）。Q は、2つの運動エネルギーの合計です（ガンマ線などへの分配は考えません）。磁場はスクリーンの面に垂直（紙面の裏向き）で、α粒子はスクリーンの面に沿って磁場へ入ります。磁場中ではローレンツ力だけがはたらき、速さの大きさは変わりません。スクリーンは磁場の境界の面で、α粒子は半円を描いて同じ面に戻ってきます。</p>
+<p>既存の問題との違いも明記しておきます。<a href="decay-heating-map.html">組み合わせ問題GO・切り分けマップ第18問</a>も放射性崩壊から始まりますが、GO の橋渡し量は放射能 A（崩壊→発熱→温度上昇）で、GU の橋渡し量は運動量 p です。<a href="charge-efield-bfield-drift-map.html">組み合わせ問題FY・切り分けマップ第2問</a>と<a href="photoelectric-accel-circle-map.html">組み合わせ問題GH・切り分けマップ第11問</a>も磁場中の半円とスクリーンを使いますが、FY・GH では電場で加速して速さが決まります。GU では、崩壊の反跳が速さを決めるところが新しいところです。</p>
+<p>土台になっている問題：<a href="decay.html">第27問・放射性崩壊</a>（原子核が崩壊して別の原子核に変わることの土台）、<a href="collision.html">第12問・運動量・衝突</a>（外力の力積がないとき運動量が保存することの土台）、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>（ローレンツ力が向心力になり、r = mv/(qB)、T = 2πm/(qB) になることの土台）。GU では、崩壊の反跳で速さを求め、半円のずれと時間を監査するところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で親核が分かれ、運動量保存からエネルギーの分け方と速さが決まります。②でその速さを使って半円の半径とずれを求めます。④では、エネルギーの合計が Q に戻ることと、半円の時間が速さによらないことを監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-alphaRecoilCircleMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①崩壊では親核210、Q=5.40MeV。②分け方ではEα=5.30MeV。③半円ではB=1.00T、r=0.332m。④監査では2r=0.663m。橋渡し量はp→v→r。"></svg>
+<script type="application/json" id="scene-alphaRecoilCircleMap-map">{"type":"alphaRecoilCircleMap","phase":"map","massParentU":210,"massAlphaU":4,"massDaughterU":206,"QMeV":5.4,"uKg":1.66e-27,"eC":1.6e-19,"eVJ":1.6e-19,"BT":1,"BVaryT":2,"QVaryMeV":10.8}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①崩壊・分け方</td><td>静止した親核→α＋娘核、運動量保存</td><td>Eα、E娘 と合計の監査</td><td><strong>p = 1.06×10⁻¹⁹ kg·m/s（共通）</strong></td></tr>
+<tr><td>②速さ</td><td>E = ½mv²</td><td>vα、v娘 と比</td><td><strong>vα = 1.60×10⁷ m/s</strong></td></tr>
+<tr><td>③半円</td><td>ローレンツ力＝向心力、B = 1.00 T</td><td>r、ずれ 2r、F</td><td><strong>r = 0.332 m、2r = 0.663 m</strong></td></tr>
+<tr><td>④時間・監査</td><td>T = 2πm/(qB)</td><td>半円の時間と不変性の監査</td><td><strong>半円 6.52×10⁻⁸ s</strong></td></tr>
+</table>
+<ul>
+<li>① 分け方——Eα = 5.30 MeV、E娘 = 0.103 MeV、合計 5.40 MeV（監査）</li>
+<li>② 速さ——vα = 1.60×10⁷ m/s、v娘 = 3.10×10⁵ m/s（約 310 km/s）、比 51.5、p = 1.06×10⁻¹⁹ kg·m/s</li>
+<li>③ 半円——r = 0.332 m、ずれ 2r = 0.663 m、F = qvB = 5.11×10⁻¹² N</li>
+<li>④ 時間・監査——T = 1.30×10⁻⁷ s、半円は 6.52×10⁻⁸ s。Q を変えても時間は不変</li>
+<li>⑤ 罠：エネルギーを半分ずつ分ける、α粒子の電荷を e とする、速いほど半円の時間が短いとする、ずれを r とする</li>
+<li>⑥ 変えたら：B = 2.00 T、Q = 10.8 MeV、同じ運動エネルギーの陽子</li>
+</ul>
+<p>図の縮尺：運動量の矢印は両方とも 70 px（p が共通）、エネルギーの帯は 280 px が Q = 5.40 MeV（下の行は 48 px/MeV）、速度の矢印は α が 170 px で娘核は同じ縮尺で 3.3 px（拡大枠は 10 倍で 33 px）、半円の半径は 100 px が r = 0.332 m、時間の棒は本問の半円が 160 px、罠の棒は半径が 300 px/m・時間が 25 px/(10⁻⁸ s)、変奏の半円は本問の半径が 90 px です。</p>
+
+<div class="step" id="step1">
+<h2>① 崩壊とエネルギーの分け方：運動量が共通なので、E は質量に逆比例</h2>
+<p>まずスライスを決めます。見るのは、静止した親核が αと娘核に分かれる瞬間だけです。崩壊の前、運動量は 0 です。外力の力積は無視できるので、崩壊の後も運動量の合計は 0 です。つまり、αと娘核は逆向きに飛び、運動量の大きさは等しくなります：mαvα = m娘v娘 = p です。図の運動量の矢印が等長なのはそのためです。</p>
+<svg class="fig" data-scene="scene-alphaRecoilCircleMap-decay" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="崩壊の図。静止した親核210が娘核206とα粒子4（+2e）に分かれる。運動量の矢印は等長で逆向き、p=1.06×10⁻¹⁹kg·m/s。"></svg>
+<script type="application/json" id="scene-alphaRecoilCircleMap-decay">{"type":"alphaRecoilCircleMap","phase":"decay","massParentU":210,"massAlphaU":4,"massDaughterU":206,"QMeV":5.4,"uKg":1.66e-27,"eC":1.6e-19,"eVJ":1.6e-19,"BT":1,"BVaryT":2,"QVaryMeV":10.8}</script>
+<p>次に、エネルギーの分け方を求めます。運動エネルギーは E = p²/(2m) と書けます。p が共通なので、E は質量に逆比例します。軽い α粒子が、エネルギーのほとんどを受け取ります：Eα = Q×206/210 = 5.30 MeV、E娘 = Q×4/210 = 0.103 MeV です。合計は 5.30 + 0.103 = 5.40 MeV で、Q に戻ります（監査）。エネルギーを半分ずつ分けるのはまちがいです（⑤の罠1）。重い娘核は、運動量は同じでも、エネルギーは 51.5 分の 1 しか受け取りません。</p>
+<svg class="fig" data-scene="scene-alphaRecoilCircleMap-split" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの分け方。Q=5.40MeVのうちα粒子が5.30MeV、娘核が0.103MeV。Eは質量に逆比例し、合計はQに戻る。"></svg>
+<script type="application/json" id="scene-alphaRecoilCircleMap-split">{"type":"alphaRecoilCircleMap","phase":"split","massParentU":210,"massAlphaU":4,"massDaughterU":206,"QMeV":5.4,"uKg":1.66e-27,"eC":1.6e-19,"eVJ":1.6e-19,"BT":1,"BVaryT":2,"QVaryMeV":10.8}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Eα = 5.30 MeV、E娘 = 0.103 MeV。次の②では、E = ½mv² から速さを求めます。p が共通であることが、比 51.5 の理由です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 運動量が共通なので E = p²/2m は質量に逆比例し、Eα = Q×206/210 = 5.30 MeV、E娘 = Q×4/210 = 0.103 MeV で、合計が Q = 5.40 MeV に戻ることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 速さ：軽い α は速く、重い娘核はゆっくり反跳する</h2>
+<p>スライスが変わりました。今度は、分けられたエネルギーから速さを求めます。v = √(2E/m) です。α粒子は vα = √(2Eα/mα) = 1.60×10⁷ m/s、娘核は v娘 = √(2E娘/m娘) = 3.10×10⁵ m/s（約 310 km/s）です。比は 51.5 で、質量の比 206/4 と同じです。運動量は p = mαvα = m娘v娘 = 1.06×10⁻¹⁹ kg·m/s で、両者で共通です。</p>
+<p>図の速度の矢印は、同じ縮尺で描いています。α の矢印が 170 px のとき、娘核の矢印は 3.3 px しかありません。拡大枠は娘核だけを 10 倍にしたもので、33 px です。娘核の反跳は遅いように見えますが、運動量は α と同じ大きさです。「遅い＝運動量が小さい」ではありません。質量が 51.5 倍あるので、遅くても運動量は同じになります。</p>
+<svg class="fig" data-scene="scene-alphaRecoilCircleMap-velocity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="速さの比べ。α粒子は1.60×10⁷m/s、娘核は3.10×10⁵m/sで比は51.5。同じ縮尺では娘核の矢印は3.3px、拡大枠では10倍の33px。"></svg>
+<script type="application/json" id="scene-alphaRecoilCircleMap-velocity">{"type":"alphaRecoilCircleMap","phase":"velocity","massParentU":210,"massAlphaU":4,"massDaughterU":206,"QMeV":5.4,"uKg":1.66e-27,"eC":1.6e-19,"eVJ":1.6e-19,"BT":1,"BVaryT":2,"QVaryMeV":10.8}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>vα = 1.60×10⁷ m/s（p = 1.06×10⁻¹⁹ kg·m/s）。次の③では、この速さで磁場に入る α粒子の半径を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② vα = √(2Eα/mα) = 1.60×10⁷ m/s、v娘 = 3.10×10⁵ m/s で比が 51.5 になり、p = mαvα = m娘v娘 = 1.06×10⁻¹⁹ kg·m/s であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 磁場中の半円：半径と、スクリーン上のずれ 2r</h2>
+<p>スライスがまた変わりました。今度は、磁場に入った α粒子だけを見ます。ローレンツ力 F = qvB は、速度と直角にはたらきます。速さの大きさは変わらず、向きだけが変わるので、α粒子は円運動をします。ローレンツ力が向心力になるので、qvB = mv²/r、つまり r = mv/(qB) です。α粒子の電荷は +2e なので、r = mαvα/(2eB) = 0.332 m です。電荷を e とすると半径は 2 倍になります（⑤の罠2）。ローレンツ力の大きさは F = qvB = 5.11×10⁻¹² N です。</p>
+<svg class="fig" data-scene="scene-alphaRecoilCircleMap-enter" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁場への入射。B=1.00Tの領域（×は裏向き）へα粒子が入り、ローレンツ力F=qvBで曲がり始める。速さは変わらず向きだけ変わる。"></svg>
+<script type="application/json" id="scene-alphaRecoilCircleMap-enter">{"type":"alphaRecoilCircleMap","phase":"enter","massParentU":210,"massAlphaU":4,"massDaughterU":206,"QMeV":5.4,"uKg":1.66e-27,"eC":1.6e-19,"eVJ":1.6e-19,"BT":1,"BVaryT":2,"QVaryMeV":10.8}</script>
+<p>α粒子は半円を描いて、スクリーンの面に戻ってきます。入った場所から当たった場所までのずれは、半円の直径です：2r = 0.663 m です。ずれを r とするのはまちがいです（⑤の罠4）。図では、半径の線が中心から円弧まで引かれ、直径の寸法が下に書かれています。入射の向きと出射の向きは逆向きで、速さの大きさは入るときと同じです（ローレンツ力は仕事をしません）。</p>
+<svg class="fig" data-scene="scene-alphaRecoilCircleMap-semicircle" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="半円軌道。B=1.00Tで半径r=0.332mの半円を描き、スクリーン上のずれは直径2r=0.663m。入射と出射は逆向き。"></svg>
+<script type="application/json" id="scene-alphaRecoilCircleMap-semicircle">{"type":"alphaRecoilCircleMap","phase":"semicircle","massParentU":210,"massAlphaU":4,"massDaughterU":206,"QMeV":5.4,"uKg":1.66e-27,"eC":1.6e-19,"eVJ":1.6e-19,"BT":1,"BVaryT":2,"QVaryMeV":10.8}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>r = 0.332 m、ずれ 2r = 0.663 m、F = 5.11×10⁻¹² N。次の④では、半円を描く時間を求め、速さによらないことを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ r = mαvα/(2eB) = 0.332 m、ずれは直径 2r = 0.663 m、F = qvB = 5.11×10⁻¹² N が向心力 mv²/r と一致することを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 時間・監査：半円の時間は速さによらない</h2>
+<p>最後のスライスです。円運動の周期は T = 2πr/v で、r = mv/(qB) を入れると v が消えて、T = 2πm/(qB) になります。周期は、質量・電荷・磁束密度だけで決まり、速さにはよりません。本問では T = 2πmα/(2eB) = 1.30×10⁻⁷ s で、半円の時間はその半分の 6.52×10⁻⁸ s です。</p>
+<p>速い粒子は、大きな円を速く回ります。半径は速さに比例して大きくなり、円周も比例して長くなるので、1 周の時間は変わりません。図の棒は、Q を 2 倍にしても半円の時間が同じであることを示しています。監査をまとめます。エネルギーは Eα + E娘 = 5.40 MeV で Q に戻り、運動量は両者で等しく、ローレンツ力は向心力と一致し、時間は速さによらない、という4つの監査が閉じます。</p>
+<svg class="fig" data-scene="scene-alphaRecoilCircleMap-time" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="半円の時間。α粒子はQ=5.40でもQ=10.8でも6.52×10⁻⁸sで同じ。同じエネルギーの陽子は3.26×10⁻⁸s。T=2πm/(qB)は速さによらない。"></svg>
+<script type="application/json" id="scene-alphaRecoilCircleMap-time">{"type":"alphaRecoilCircleMap","phase":"time","massParentU":210,"massAlphaU":4,"massDaughterU":206,"QMeV":5.4,"uKg":1.66e-27,"eC":1.6e-19,"eVJ":1.6e-19,"BT":1,"BVaryT":2,"QVaryMeV":10.8}</script>
+<div class="bridge"><strong>答え：</strong>エネルギーは α粒子が 5.30 MeV、娘核が 0.103 MeV を受け取り、速さは α粒子が 1.60×10⁷ m/s、娘核が 3.10×10⁵ m/s です。B = 1.00 T では半径 0.332 m の半円を描き、スクリーン上のずれは 0.663 m、半円の時間は 6.52×10⁻⁸ s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ T = 2πmα/(2eB) = 1.30×10⁻⁷ s、半円は 6.52×10⁻⁸ s で、速さによらず、Q を 2 倍にしても不変であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：エネルギーを半分ずつ分ける——まちがいです。Q = 5.40 MeV を 2.70 MeV ずつ分けると、vα = 1.14×10⁷ m/s、r = 0.237 m になります。運動量が等しいとき、エネルギーは質量に逆比例します。軽い α が 5.30 MeV を受け取るのが正しく、娘核は 0.103 MeV です。「運動量が等しい」と「エネルギーが等しい」は別のことです。</p>
+<p>罠2：α粒子の電荷を e とする——まちがいです。α粒子はヘリウムの原子核で、電荷は +2e です。e とすると r = 0.663 m と 2 倍になります。偶然にも、正しいずれ 2r と同じ数になるので、混同しやすいところです。半径は 0.332 m、ずれはその 2 倍の 0.663 m です。</p>
+<p>罠3：速い粒子ほど半円の時間が短いとする——まちがいです。周期 T = 2πm/(qB) に速さは入っていません。Q を 2 倍にすると速さは √2 倍になりますが、半径も √2 倍になるので、半円の時間は 6.52×10⁻⁸ s のままです。時間 ∝ 1/v と考えると 4.61×10⁻⁸ s になりますが、これは円の大きさが変わることを忘れた計算です。</p>
+<p>罠4：スクリーンのずれを r とする——まちがいです。半円では、入った場所と当たった場所は直径の両端です。ずれは 2r = 0.663 m で、r = 0.332 m ではありません。図の寸法は、中心をはさんで両端まで引かれています。</p>
+<svg class="fig" data-scene="scene-alphaRecoilCircleMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の対比。等分ではr=0.237m（正しくは0.332m）、電荷eではr=0.663m、時間は正しくは6.52×10⁻⁸sで不変（誤りでは4.61×10⁻⁸s）、ずれは正しくは0.663m（誤りでは0.332m）。"></svg>
+<script type="application/json" id="scene-alphaRecoilCircleMap-trap">{"type":"alphaRecoilCircleMap","phase":"trap","massParentU":210,"massAlphaU":4,"massDaughterU":206,"QMeV":5.4,"uKg":1.66e-27,"eC":1.6e-19,"eVJ":1.6e-19,"BT":1,"BVaryT":2,"QVaryMeV":10.8}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 等分では r = 0.237 m（正しくは 0.332 m）、電荷 e では r = 0.663 m と 2 倍になり、半円の時間は速さによらず 6.52×10⁻⁸ s で、ずれは直径 2r = 0.663 m であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 磁束密度を B = 2.00 T にします。速さは変わらないので、半径は半分の r = 0.166 m、ずれは 2r = 0.332 m になります。周期も半分になり、半円の時間は 3.26×10⁻⁸ s です。B は、半径と時間の両方を 1/B で変えます。</p>
+<p>(B) Q を 2 倍の 10.8 MeV にします。Eα = 10.6 MeV になり、vα = 2.26×10⁷ m/s（√2 倍）、r = 0.469 m（√2 倍）、ずれは 0.938 m になります。しかし半円の時間は 6.52×10⁻⁸ s のまま変わりません。Q は半径を変えますが、時間は変えません（⑤の罠3）。</p>
+<p>(C) 同じ運動エネルギー Eα = 5.30 MeV の陽子（質量 1u、電荷 e）を B = 1.00 T に入れます。速さは v = 3.20×10⁷ m/s で、α粒子の 2 倍です。半径は r = mv/(eB) = 0.332 m で、α粒子と同じになります。質量が 4 分の 1、速さが 2 倍、電荷が半分なので、mv/(qB) は同じになるためです。周期は T = 6.52×10⁻⁸ s で α粒子の半分、半円の時間は 3.26×10⁻⁸ s です。同じ半径でも、回る速さは違います。</p>
+<svg class="fig" data-scene="scene-alphaRecoilCircleMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの半円の比べ。B=2.00Tではずれ0.332m、本問は0.663m、Qを2倍では0.938m。時間はBで半分、Qでは不変。陽子はrが同じでTが半分。"></svg>
+<script type="application/json" id="scene-alphaRecoilCircleMap-vary">{"type":"alphaRecoilCircleMap","phase":"vary","massParentU":210,"massAlphaU":4,"massDaughterU":206,"QMeV":5.4,"uKg":1.66e-27,"eC":1.6e-19,"eVJ":1.6e-19,"BT":1,"BVaryT":2,"QVaryMeV":10.8}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) B = 2.00 T で r = 0.166 m・2r = 0.332 m・半円 3.26×10⁻⁸ s、(B) Q = 10.8 MeV で vα = 2.26×10⁷ m/s・r = 0.469 m・2r = 0.938 m・時間は不変、(C) 同じ E の陽子は v = 3.20×10⁷ m/s・r = 0.332 m で同じ・T は半分であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第24問です。①分け方では、運動量が共通なのでエネルギーは質量に逆比例し、α粒子が 5.30 MeV、娘核が 0.103 MeV を受け取りました。②速さでは、vα = 1.60×10⁷ m/s、v娘 = 3.10×10⁵ m/s で、比は 51.5 でした。③半円では、r = mαvα/(2eB) = 0.332 m、ずれは直径 2r = 0.663 m でした。④監査では、半円の時間 6.52×10⁻⁸ s が速さによらないことを確かめました。系（親核→α＋娘核）で切り、橋渡し量 p→v→r でつなぐことが、この問題の要点です。GO では橋渡し量が放射能でしたが、GU では運動量が橋渡し量です。</p>
+<p>土台で確かめる：<a href="decay.html">第27問・放射性崩壊</a>（原子核が崩壊して別の原子核に変わることの土台）、<a href="collision.html">第12問・運動量・衝突</a>（運動量保存の土台）、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>（r = mv/(qB) と T = 2πm/(qB) の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAlphaRecoilCircleMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
