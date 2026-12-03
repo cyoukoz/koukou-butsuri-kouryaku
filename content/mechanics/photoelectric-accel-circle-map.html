@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GH：切り分けマップ第11問 光電効果→加速電場→磁場半円→スクリーン</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GH：切り分けマップ第11問 光電効果→加速電場→磁場半円→スクリーン</h1>
+<p>仕事関数 W = 2.00 eV の金属板に、波長 λ = 310 nm の光を当てます。飛び出した光電子のうち最も速いものを、間隔 d = 0.10 m の平行板のあいだで加速します。平行板の電位差は 6.00 V で、電子が進む向きに電位が上がります。加速された電子は、紙面の奥向き（×印）の一様な磁場 B = 9.5×10⁻⁵ T の領域へ右向きに入射し、半円を描いて、入射点を通る鉛直なスクリーンに当たります。定数は問題文で与えます：hc = 1240 eV·nm、e = 1.6×10⁻¹⁹ C、m = 9.1×10⁻³¹ kg。求めるものは、光電子の最大運動エネルギーと阻止電圧、磁場へ入る速さと加速にかかる時間、到達点の入射点からのずれと半円にかかる時間、そして全所要時間です。</p>
+<p>この問題も、3つの現象を一度に解く問題ではありません。光電効果では光子のエネルギーの収支が運動エネルギーを決め、加速電場では電位差が運動エネルギーを増やし、磁場では速さは変わらず向きだけが回ります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系</strong>（光子＋金属板／電子＋加速電場／電子＋磁場）で切り分けます。橋渡し量は、系1から系2へは最大運動エネルギー Kmax（速さに直さず eV のまま渡します）、系2から系3へは速さ v（運動量 mv）です。エネルギーを eV のまま渡し、速さへ直すのは加速のあとで1回だけ、という進め方がこの問題の要点です。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="photoelectric.html">第15問・光電効果</a>（E = hc/λ と Kmax = E − W、阻止電圧）、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>（r = mv/qB と周期）、<a href="cathode-ray.html">組み合わせ問題AN・陰極線管</a>（電圧で電子を加速する骨格）、<a href="charge-efield-bfield-drift-map.html">組み合わせ問題FY・切り分けマップ第2問</a>（電場で加速して磁場で半円を描く流れ）、<a href="photo-circle.html">組み合わせ問題AF・光電効果＋磁場円運動</a>（光電効果の速さのまま円運動する問題）</p>
+<p>似た問題との違いを先に押さえます。AF（光電効果＋磁場円運動）には加速段階がなく、Kmax の速さのまま円運動します。FY（切り分けマップ第2問）は初速ゼロの正粒子を電場で加速します。GH は、初速が光電効果のエネルギー収支で決まる点と、電子（負電荷）なので同じ奥向き磁場でも FY と逆向き（下向き）に曲がる点が新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は系の区切り（光電効果→加速→磁場半円）です。矢印に書いた量が橋渡し量です。系1では光子のエネルギーから Kmax を求め、系2では電位差の分を足して速さに直し、系3では速さから半径とずれを求めます。まず光子のエネルギーは E = hc/λ = 1240/310 = 4.00 eV です。</p>
+<svg class="fig" data-scene="scene-photoAccelCircleMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。系1の光電効果では最大運動エネルギー 2.00 eV が決まり、系2へ渡る。系2の加速では運動エネルギーが 8.00 eV になり、速さ 1.68×10⁶ m/s が系3へ渡る。系3の磁場半円ではずれが 0.201 m になる。"></svg>
+<script type="application/json" id="scene-photoAccelCircleMap-map">{"type":"photoAccelCircleMap","phase":"map","hcEvNm":1240,"eC":1.6e-19,"mKg":9.1e-31,"lambdaNm":310,"workEv":2,"accelV":6,"gapM":0.1,"bT":9.5e-5,"lambdaVaryNm":248,"lambdaThrNm":620,"lambdaLongNm":700}</script>
+<table>
+<tr><th>系</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>系1：光電効果</td><td>光子と金属板</td><td>E・Kmax・阻止電圧</td><td><strong>Kmax = 2.00 eV（eVのまま）</strong></td></tr>
+<tr><td>系2：加速</td><td>電子と加速電場</td><td>K・v・加速時間</td><td><strong>K = 8.00 eV → v = 1.68×10⁶ m/s</strong></td></tr>
+<tr><td>系3：磁場半円</td><td>電子と一様磁場</td><td>r・ずれ 2r・時間</td><td><strong>r = 0.100 m、ずれ 0.201 m（真下）</strong></td></tr>
+</table>
+<ul>
+<li>① 系1・光電効果——E = 4.00 eV、Kmax = 2.00 eV、阻止電圧 2.00 V、限界波長 620 nm</li>
+<li>② 系2・加速——K = 8.00 eV、v = 1.68×10⁶ m/s、加速時間 7.95×10⁻⁸ s</li>
+<li>③ 系3・磁場半円——r = 0.100 m、ずれ 2r = 0.201 m（真下）、T = 3.76×10⁻⁷ s、全時間 2.68×10⁻⁷ s</li>
+<li>④ 罠：仕事関数を引かない、初速を忘れる、半径と直径を取り違える、周期が速さで変わると思う</li>
+<li>⑤ 変えたら：λ = 248 nm、λ = 620 nm、加速なし、B を2倍にする</li>
+</ul>
+<p>図の縮尺：エネルギーの棒は 30 px/eV、磁場半円は約 697 px/m（r = 0.100 m が 70 px）、周期の対比図は約 697 px/m（r = 0.0502 m が 35 px）、罠と変えたらの棒は 700 px/m です。速さの矢印は磁場半円の図で 44 px（1.68×10⁶ m/s）、加速の図で出口が 48 px・入射がその半分の 24 px です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① 系1：光電効果</h2>
+<p>まず系を決めます。見るのは、光子と金属板です。光子のエネルギーは E = hc/λ = 1240/310 = 4.00 eV です。このエネルギーは、金属から電子を取り出す仕事 W = 2.00 eV と、飛び出した電子の運動エネルギーに分かれます。最も速い電子では Kmax = E − W = 4.00 − 2.00 = 2.00 eV です。エネルギー収支は 4.00 = 2.00 + 2.00 と、棒の長さでも確かめられます。ここでは速さはまだ求めません。橋渡し量は Kmax = 2.00 eV のまま、次の系へ渡します。</p>
+<svg class="fig" data-scene="scene-photoAccelCircleMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの棒図。光子のエネルギー 4.00 eV は、仕事関数 2.00 eV と最大運動エネルギー 2.00 eV に分かれる。限界波長は 620 nm。"></svg>
+<script type="application/json" id="scene-photoAccelCircleMap-energy">{"type":"photoAccelCircleMap","phase":"energy","hcEvNm":1240,"eC":1.6e-19,"mKg":9.1e-31,"lambdaNm":310,"workEv":2,"accelV":6,"gapM":0.1,"bT":9.5e-5,"lambdaVaryNm":248,"lambdaThrNm":620,"lambdaLongNm":700}</script>
+<p>阻止電圧も求めます。集電板側を金属板より低い電位にすると、電子は電場に逆らって進み、運動エネルギーを失います。最も速い電子がちょうど止まる電位差が阻止電圧で、e × V阻止 = Kmax から V阻止 = 2.00 V です。数値が Kmax（eV）と一致するのは、1 eV が「電子1個が 1 V で得るエネルギー」だからです。遅い電子は、もっと小さい逆電圧でも手前で止まります。また、Kmax = 0 になる波長が限界波長で、λ限界 = hc/W = 1240/2.00 = 620 nm です。λ = 310 nm はこれより短いので、光電子が出ます。</p>
+<svg class="fig" data-scene="scene-photoAccelCircleMap-stop" data-show="velStop,stopForce" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="阻止電圧の図。金属板から出た最も速い電子は、阻止電圧 2.00 V の逆向き電位差で集電板の手前で止まる。止める力は左向き。"></svg>
+<script type="application/json" id="scene-photoAccelCircleMap-stop">{"type":"photoAccelCircleMap","phase":"stop","hcEvNm":1240,"eC":1.6e-19,"mKg":9.1e-31,"lambdaNm":310,"workEv":2,"accelV":6,"gapM":0.1,"bT":9.5e-5,"lambdaVaryNm":248,"lambdaThrNm":620,"lambdaLongNm":700}</script>
+<div class="bridge"><strong>橋渡し量（系1→2）：</strong>Kmax = 2.00 eV（エネルギー。速さに直さない）。次の区間では、このエネルギーに加速電圧の分が足されます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① E = 4.00 eV、Kmax = 2.00 eV、阻止電圧 2.00 V、限界波長 620 nm を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 系2：加速</h2>
+<p>系が変わりました。見るのは、電子と加速電場です。電子は電位の高い側へ引き付けられるので、加速されるためには進む向きに電位が上がらなければなりません。電場 E の向きは高電位から低電位へ、つまり左向きです。電子への力は E と逆向きで、右向きになります。電場と力の向きが逆であることが、電子（負電荷）の特徴です。電場の大きさは E場 = 6.00/0.10 = 60 V/m、加速度は a = eE場/m ≈ 1.054945×10¹³ m/s² で、表示は 1.05×10¹³ m/s² です。</p>
+<p>エネルギーは eV のまま足せます。加速後の運動エネルギーは K = Kmax + 6.00 = 2.00 + 6.00 = 8.00 eV です。ここで初めて速さに直します。入射時の速さは v0 = √(2Kmax/m) ≈ 8.386279×10⁵ m/s（表示 8.39×10⁵ m/s）、磁場へ入る速さは v = √(2K/m) ≈ 1.677256×10⁶ m/s（表示 1.68×10⁶ m/s）です。K が 4 倍になったので、v はちょうど 2 倍です。加速にかかる時間は t = (v − v0)/a ≈ 7.949493×10⁻⁸ s（表示 7.95×10⁻⁸ s）です。速さは v0 から v まで増えるので、平均速さ (v0 + v)/2 で距離 0.10 m を割っても同じ値になります。d/v ≈ 5.96×10⁻⁸ s とするのは罠です（④で扱います）。運動量は p = mv ≈ 1.526303×10⁻²⁴ kg·m/s です。v/c ≈ 0.00559 なので、非相対論の式で十分です。</p>
+<svg class="fig" data-scene="scene-photoAccelCircleMap-accel" data-show="velIn,elecForce,velOut" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="加速電場の図。電位は右が高く、電場の矢印は左向き、電子への力は右向き。電子は運動エネルギー 2.00 eV から 8.00 eV へ加速され、速さは 2 倍になる。極板間は 0.10 m、電位差は 6.00 V。"></svg>
+<script type="application/json" id="scene-photoAccelCircleMap-accel">{"type":"photoAccelCircleMap","phase":"accel","hcEvNm":1240,"eC":1.6e-19,"mKg":9.1e-31,"lambdaNm":310,"workEv":2,"accelV":6,"gapM":0.1,"bT":9.5e-5,"lambdaVaryNm":248,"lambdaThrNm":620,"lambdaLongNm":700}</script>
+<div class="bridge"><strong>橋渡し量（系2→3）：</strong>K = 8.00 eV → v = 1.68×10⁶ m/s（右向き）。次の区間では、この速さ（運動量 mv）が半径を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② K = 8.00 eV、v = 1.68×10⁶ m/s、E場は左向きで力は右向き、加速時間 7.95×10⁻⁸ s を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 系3：磁場半円</h2>
+<p>系がまた変わりました。見るのは、電子と一様磁場です。電子は右向きに速さ 1.68×10⁶ m/s で、奥向き磁場に入ります。正電荷ならローレンツ力は上向きになりますが、電子は負電荷なので力は逆向き、つまり下向きです。円の中心は力の向きにあるので、中心は入射点の真下にあります。FY の正粒子が上へ曲がったのと逆に、GH の電子は下へ曲がります。半径は、ローレンツ力が向心力になることから r = mv/(eB) ≈ 0.100415 m で、表示は 0.100 m です。</p>
+<p>電子は半円を描いて、入射点を通る鉛直なスクリーンに当たります。到達点は入射点から下へ直径ぶん、つまり 2r ≈ 0.200829 m（表示 0.201 m）ずれます。到達時の速度は左向きです。どの点でもローレンツ力は円の中心を向き、速度は接線向きです。力は速度に垂直で仕事をしないので、速さは 1.68×10⁶ m/s のまま変わらず、速度の矢印の長さも一定です。周期は T = 2πm/(eB) ≈ 3.761644×10⁻⁷ s（表示 3.76×10⁻⁷ s）で、式に速さが入っていません。速い電子は大きな円を速く回るだけで、1周の時間は変わりません。半円にかかる時間は T/2 ≈ 1.880822×10⁻⁷ s（表示 1.88×10⁻⁷ s）です。全所要時間は加速時間と合わせて 7.95×10⁻⁸ + 1.88×10⁻⁷ ≈ 2.675771×10⁻⁷ s（表示 2.68×10⁻⁷ s）です。</p>
+<svg class="fig" data-scene="scene-photoAccelCircleMap-circle" data-show="velIn,fIn,velMid,fMid,velOut,fOut" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁場の中の半円軌道。電子は下へ曲がり、中心は入射点の真下 0.100 m、到達点は入射点の真下 0.201 m。力の矢印は常に中心向き、速度の矢印は接線向きで長さ一定。"></svg>
+<script type="application/json" id="scene-photoAccelCircleMap-circle">{"type":"photoAccelCircleMap","phase":"circle","hcEvNm":1240,"eC":1.6e-19,"mKg":9.1e-31,"lambdaNm":310,"workEv":2,"accelV":6,"gapM":0.1,"bT":9.5e-5,"lambdaVaryNm":248,"lambdaThrNm":620,"lambdaLongNm":700}</script>
+<p>周期が速さによらないことを、⑤の (C) と (D) の対比で先に確かめます。(C) 加速なしでは速さが半分になり半径も半分になりますが、周期は本問と同じです。(D) B を2倍にすると半径は (C) と同じ半分になりますが、周期も半分になります。同じ半径でも、速さが違うのか磁場が違うのかで、かかる時間が変わります。</p>
+<svg class="fig" data-scene="scene-photoAccelCircleMap-period" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="周期の対比図。C（加速なし）と D（磁場2倍）は半径が同じ 0.0502 m だが、周期は C が 3.76×10⁻⁷ s、D が 1.88×10⁻⁷ s と違う。"></svg>
+<script type="application/json" id="scene-photoAccelCircleMap-period">{"type":"photoAccelCircleMap","phase":"period","hcEvNm":1240,"eC":1.6e-19,"mKg":9.1e-31,"lambdaNm":310,"workEv":2,"accelV":6,"gapM":0.1,"bT":9.5e-5,"lambdaVaryNm":248,"lambdaThrNm":620,"lambdaLongNm":700}</script>
+<div class="bridge"><strong>答え：</strong>Kmax = 2.00 eV、阻止電圧 2.00 V。加速後は K = 8.00 eV、v = 1.68×10⁶ m/s、加速時間 7.95×10⁻⁸ s。磁場では r = 0.100 m、ずれ 2r = 0.201 m（入射点の真下）、T = 3.76×10⁻⁷ s、全時間 2.68×10⁻⁷ s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 力は下向きで中心は真下、r = 0.100 m、ずれ 2r = 0.201 m、T は v によらず全時間 2.68×10⁻⁷ s を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 罠</h2>
+<p>罠1：仕事関数を引かない（阻止電圧 2.00 V を加速に二重に足す）——まちがいです。K = 4.00 + 6.00 = 10.0 eV とすると、v ≈ 1.875229×10⁶ m/s（1.88×10⁶ m/s）、r ≈ 0.112267 m（0.112 m）、ずれ ≈ 0.224534 m（0.225 m）になります。光子のエネルギーのうち W の分は金属を出るのに使われ、運動エネルギーにはなりません。阻止電圧 2.00 V は Kmax の測り方であって、加速電圧に足す量ではありません。</p>
+<p>罠2：初速（Kmax）を忘れて加速分だけにする——まちがいです。K = 6.00 eV とすると、v ≈ 1.452546×10⁶ m/s（1.45×10⁶ m/s）、r ≈ 0.086962 m（0.0870 m）、ずれ ≈ 0.173923 m（0.174 m）になります。これは橋渡し量 Kmax = 2.00 eV を落とす罠です。FY の粒子は初速ゼロでしたが、GH の電子は光電効果で既に運動エネルギーを持って加速電場へ入ります。</p>
+<p>罠3：半径と直径を取り違える——まちがいです。ずれを r = 0.100 m と答えてはいけません。入射点から到達点までは半円の直径で、正しくは 2r = 0.201 m です。半径は中心から軌道までの距離、ずれは入射点から到達点までの距離です。</p>
+<p>罠4：周期が速さで変わると思う——まちがいです。T = 2πm/(eB) には速さが入っていません。速い電子は大きな円を速く回るだけです。あわせて加速時間の罠も押さえます。d/v ≈ 5.96×10⁻⁸ s はまちがいで、平均速さ (v0 + v)/2 を使う正しい値は 7.95×10⁻⁸ s です。速さは加速のあいだ増え続けるので、出口の速さで割ると短くなりすぎます。</p>
+<svg class="fig" data-scene="scene-photoAccelCircleMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比べ図。ずれは正解 0.201 m、罠1では 0.225 m、罠2では 0.174 m、罠3では半径そのものの 0.100 m になってしまう。"></svg>
+<script type="application/json" id="scene-photoAccelCircleMap-trap">{"type":"photoAccelCircleMap","phase":"trap","hcEvNm":1240,"eC":1.6e-19,"mKg":9.1e-31,"lambdaNm":310,"workEv":2,"accelV":6,"gapM":0.1,"bT":9.5e-5,"lambdaVaryNm":248,"lambdaThrNm":620,"lambdaLongNm":700}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ W を引く、Kmax を落とさない、ずれは直径 2r、T は v によらず平均速さで時間を出すことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 変えたら</h2>
+<p>(A) 波長を λ = 248 nm にします。E = 1240/248 = 5.00 eV、Kmax = 3.00 eV、K = 9.00 eV です。v ≈ 1.778998×10⁶ m/s（1.78×10⁶ m/s）、r ≈ 0.106506 m（0.107 m）、ずれ ≈ 0.213012 m（0.213 m）です。B が同じなので T は不変です。加速時間は約 7.127321×10⁻⁸ s で、入射時の速さが大きいぶん短くなります。</p>
+<p>(B) 波長を λ = 620 nm にします。E = 2.00 eV = W ちょうどで、光電子は出ません。これが限界波長です。λ = 700 nm では E ≈ 1.77 eV &lt; W で、やはり出ません。光を明るくしても、光子1個のエネルギーは変わらないので出ません。光電効果は光子の数ではなく、光子1個のエネルギーで決まります。</p>
+<p>(C) 加速なし（0 V）にします。K = 2.00 eV のまま、v ≈ 8.386279×10⁵ m/s（8.39×10⁵ m/s）、r ≈ 0.050207 m（0.0502 m）、ずれ ≈ 0.100415 m（0.100 m）です。ずれの値が本問の r と同じになることに注意してください。本問では加速で K が 4 倍、v が 2 倍、r が 2 倍になっています。T は本問と同じ 3.76×10⁻⁷ s です。</p>
+<p>(D) B を2倍（1.9×10⁻⁴ T）にします。r ≈ 0.050207 m で (C) と同じ、ずれも 0.100 m です。ただし T ≈ 1.880822×10⁻⁷ s と半分になり、半円の時間は約 9.404110×10⁻⁸ s（0.94×10⁻⁷ s）です。(C) と (D) は r が同じでも T が違います。半径だけでは、速さが半分なのか磁場が2倍なのか区別できず、時間が効いてきます。</p>
+<svg class="fig" data-scene="scene-photoAccelCircleMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。ずれはもと 0.201 m、A で 0.213 m、C と D で 0.100 m。C と D は半径が同じだが周期が違う。B では光電子が出ない。"></svg>
+<script type="application/json" id="scene-photoAccelCircleMap-vary">{"type":"photoAccelCircleMap","phase":"vary","hcEvNm":1240,"eC":1.6e-19,"mKg":9.1e-31,"lambdaNm":310,"workEv":2,"accelV":6,"gapM":0.1,"bT":9.5e-5,"lambdaVaryNm":248,"lambdaThrNm":620,"lambdaLongNm":700}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ (A) ずれ 0.213 m・T不変、(B) 620 nm で出ない、(C) r 半分・T同じ、(D) r は C と同じで T 半分を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第11問です。系1（光電効果）では、E = 4.00 eV、Kmax = 2.00 eV、阻止電圧 2.00 V を求めました。系2（加速）では、K = 8.00 eV、v = 1.68×10⁶ m/s、加速時間 7.95×10⁻⁸ s を求めました。系3（磁場半円）では、r = 0.100 m、ずれ 2r = 0.201 m（入射点の真下）、T = 3.76×10⁻⁷ s、全時間 2.68×10⁻⁷ s を求めました。系で切り分け、Kmax を eV のまま渡して速さへ直すのは1回だけにすること、そして電子は FY の正粒子と逆向きに曲がることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="photoelectric.html">第15問・光電効果</a>、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>、<a href="cathode-ray.html">組み合わせ問題AN・陰極線管</a>、<a href="charge-efield-bfield-drift-map.html">組み合わせ問題FY・切り分けマップ第2問</a>、<a href="photo-circle.html">組み合わせ問題AF・光電効果＋磁場円運動</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPhotoAccelCircleMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
