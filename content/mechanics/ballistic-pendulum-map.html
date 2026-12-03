@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GL：切り分けマップ第15問 弾道振り子→張力→周期</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GL：切り分けマップ第15問 弾道振り子→張力→周期</h1>
+<p>糸の長さ L = 1.0 m で天井からつるされた木片 M = 0.45 kg があります。木片は最下点で静止し、糸は鉛直です。そこへ弾丸 m = 0.050 kg が速さ v = 40 m/s で水平に打ち込まれ、木片にめり込んで一体になります。g = 10 m/s² とします。求めるものは、衝突直後の速さと失われた運動エネルギー、最下点での糸の張力、振れ上がりの高さと最大の振れ角、振れ角 60° の点での速さと張力、最高点での張力、そして振り子の周期です。</p>
+<p>この問題は、衝突と振り子を一度に解く問題ではありません。まず衝突の瞬間だけを切り取って速さを決め、つぎに最下点の力、振れ上がりの高さ、周期と、時間の順に切り分けます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。橋渡し量は<strong>衝突直後の速さ v′</strong> です。v′ は①で決まり、②の向心力 (M+m)v′²/L にも、③の高さ v′²/(2g) にも、④の振幅（最大の振れ角）にも入ります。衝突で v′ をまちがえると、その後の全部がずれます。</p>
+<p><strong>モデルの明記：</strong>衝突は一瞬で終わり、そのあいだ木片はほとんど動かないものとします。糸は伸びず、空気抵抗は無視します。弾丸は木片にめり込んで一体になるので、衝突後は質量 M+m の1つの物体として運動します。周期の「厳密値」は、楕円積分を AGM（算術幾何平均）で計算した値です。</p>
+<p>既存の問題との違いも明記しておきます。<a href="ballistic.html">組み合わせ問題E・弾道振り子</a>は、m = 0.010 kg、v₀ = 400 m/s、M = 1.99 kg の設定で、衝突直後の速さ・高さ・振れ角・張力を求める問題です。GL は数値が違う（m = 0.050 kg、v = 40 m/s、M = 0.45 kg）だけでなく、切り分けマップ形式で「時間で切る」解き方を明示し、運動エネルギーの損失の監査、振れ角 60° の途中点、最高点の張力、小角近似の限界（周期の厳密値）、速さを2倍にしたときの1回転まで扱います。</p>
+<p>土台になっている問題：<a href="collision.html">第12問・運動量・衝突</a>（衝突で運動量だけが保存すること）、<a href="ballistic.html">組み合わせ問題E・弾道振り子</a>（衝突＋振り子の基本形。数値は GL と違う）、<a href="pendulum.html">単振り子シミュレータ</a>（78.5° のプリセットで周期の厳密値を確かめられる）、<a href="pendulum-collide-slope-map.html">組み合わせ問題GA・切り分けマップ第4問</a>（振り子→衝突の逆向きの切り分け）。GL では、衝突→張力→周期の順に時間で切り、周期の近似の限界まで進むところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横はスライスの区切り（衝突の瞬間→最下点の力→振れ上がり→周期）です。矢印に書いた量が橋渡し量です。①では運動量保存から v′ を求め、②では最下点の半径方向の運動方程式から張力を求め、③では力学的エネルギー保存から高さと振れ角を求め、④では周期の小角近似がどれだけずれるかを確かめます。</p>
+<svg class="fig" data-scene="scene-ballisticPendulumMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①衝突では衝突直後の速さ 4.0 m/s が決まる。②最下点では張力 13 N。③上昇では高さ 0.80 m、振れ角 78.5 度。④周期では厳密値 2.25 s、小角近似 1.99 s。橋渡し量は衝突直後の速さ。"></svg>
+<script type="application/json" id="scene-ballisticPendulumMap-map">{"type":"ballisticPendulumMap","phase":"map","mKg":0.05,"blockKg":0.45,"vMs":40,"lM":1.0,"g":10,"thetaMidDeg":60,"vHalfMs":20,"vDoubleMs":80,"lVaryM":2.0,"blockVaryKg":0.95}</script>
+<table>
+<tr><th>スライス</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①衝突の瞬間</td><td>弾丸＋木片</td><td>v′・KE の損失</td><td><strong>v′ = 4.0 m/s</strong></td></tr>
+<tr><td>②最下点の力</td><td>半径方向</td><td>張力 T</td><td><strong>T = 13 N</strong></td></tr>
+<tr><td>③振れ上がり</td><td>力学的エネルギー</td><td>h・θ<sub>max</sub></td><td><strong>h = 0.80 m</strong></td></tr>
+<tr><td>④周期</td><td>小角近似の限界</td><td>厳密周期</td><td><strong>θ<sub>max</sub> = 78.5°</strong></td></tr>
+</table>
+<ul>
+<li>① 衝突——p = 2.0 kg·m/s、v′ = 4.0 m/s、KE は 40 J → 4.0 J（損失 36 J、90%）</li>
+<li>② 最下点——T = 5.0 + 8.0 = 13 N（重さ 5.0 N の 2.6 倍）</li>
+<li>③ 振れ上がり——h = 0.80 m、θ<sub>max</sub> = 78.5°、60° 点で v = 2.45 m/s・T = 5.5 N、最高点で T = 1.0 N</li>
+<li>④ 周期——小角 T₀ = 1.9869 s、厳密値 2.2484 s（小角近似は約13%小さい）</li>
+<li>⑤ 罠：KE 保存、M だけで張力、h = L sinθ、最高点で T = 0</li>
+<li>⑥ 変えたら：弾丸の速さ半分・2倍（1回転）、糸の長さ2倍、木片を重く</li>
+</ul>
+<p>図の縮尺：衝突の図は速さの矢印が 2.0 px/(m/s)（40 m/s が 80 px、4.0 m/s が 8 px）、運動量の矢印が 30 px/(kg·m/s)（前後とも 60 px）です。エネルギーの棒は 3.4 px/J（40 J が 136 px）です。最下点の力の矢印と積み上げ棒は 4 px/N（13 N が 52 px）、速さの矢印は 12 px/(m/s) です。振れ上がりの図は糸が 130 px（130 px/m）で、おもりの位置は sinθ・cosθ から計算しています。周期の曲線は振れ角が 3.1 px/°、周期が 360 px/s です。罠の棒は v′ と張力が 16 px/単位、角度が 2.6 px/°、変えたらの棒は張力が 6 px/N です。</p>
+
+<div class="step" id="step1">
+<h2>① 衝突の瞬間：運動量だけが保存する</h2>
+<p>まずスライスを決めます。見るのは、弾丸が木片にめり込む一瞬です。この一瞬では、糸の張力や重力の力積は無視できるほど小さく、水平方向の運動量だけが保存します。衝突前の運動量は p = mv = 0.050 × 40 = 2.0 kg·m/s です。一体になった後の質量は M+m = 0.50 kg なので、衝突直後の速さは v′ = p/(M+m) = 2.0/0.50 = 4.0 m/s です。図で、速さの矢印が 40 m/s から 4.0 m/s へ10分の1になることと、運動量の矢印が前後で同じ長さであることを確かめてください。</p>
+<svg class="fig" data-scene="scene-ballisticPendulumMap-collide" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="衝突前後の図。衝突前は弾丸 0.050 kg が 40 m/s で進み、運動量は 2.0。衝突後は合計 0.50 kg が 4.0 m/s で進み、運動量は同じ 2.0。速さは10分の1になるが運動量は保存する。"></svg>
+<script type="application/json" id="scene-ballisticPendulumMap-collide">{"type":"ballisticPendulumMap","phase":"collide","mKg":0.05,"blockKg":0.45,"vMs":40,"lM":1.0,"g":10,"thetaMidDeg":60,"vHalfMs":20,"vDoubleMs":80,"lVaryM":2.0,"blockVaryKg":0.95}</script>
+<p>運動エネルギーは保存しません。衝突前は ½mv² = ½ × 0.050 × 40² = 40 J、衝突後は ½(M+m)v′² = ½ × 0.50 × 4.0² = 4.0 J です。失われた 36 J（90%）は、木片の変形や熱になりました。残る割合は m/(M+m) = 0.050/0.50 = 10% で、これは運動量保存から決まります。衝突で運動エネルギー保存を使うと、答えが不可能な値になります（⑤の罠1）。図で、4.0 J + 36 J = 40 J の合計が保存することと、残るのが10%だけであることを確かめてください。</p>
+<svg class="fig" data-scene="scene-ballisticPendulumMap-kebar" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="運動エネルギーの棒。衝突前 40 J、衝突後 4.0 J、失われた分 36 J。合計は保存するが、残る割合は 10% だけ。失われた 36 J は熱と変形へ。"></svg>
+<script type="application/json" id="scene-ballisticPendulumMap-kebar">{"type":"ballisticPendulumMap","phase":"kebar","mKg":0.05,"blockKg":0.45,"vMs":40,"lM":1.0,"g":10,"thetaMidDeg":60,"vHalfMs":20,"vDoubleMs":80,"lVaryM":2.0,"blockVaryKg":0.95}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v′ = 4.0 m/s。次の最下点の力では、この v′ が向心力 (M+m)v′²/L に入ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① p = mv = 2.0 kg·m/s、v′ = 4.0 m/s、KE は 40 J → 4.0 J（損失 36 J、90%）になることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 最下点の力：張力は重さと向心分の和</h2>
+<p>スライスが変わりました。見るのは、衝突直後の最下点です。ここでは糸は鉛直で、物体は速さ v′ = 4.0 m/s で円運動の最下点を通過しています。半径方向（鉛直方向）の運動方程式は、T − (M+m)g = (M+m)v′²/L です。重さは (M+m)g = 0.50 × 10 = 5.0 N、向心分は (M+m)v′²/L = 0.50 × 16/1.0 = 8.0 N なので、張力は T = 5.0 + 8.0 = 13 N です。重さの 2.6 倍で、静止しているときの張力 5.0 N よりかなり大きくなります。図の右の積み上げ棒で、13 N が重さ分 5.0 N と向心分 8.0 N の和であることを確かめてください。</p>
+<svg class="fig" data-scene="scene-ballisticPendulumMap-bottom" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="最下点の力の図。張力 13 N は上向き、重さ 5.0 N は下向きで、差の 8.0 N が向心力になる。速さは 4.0 m/s。張力は重さの 2.6 倍。"></svg>
+<script type="application/json" id="scene-ballisticPendulumMap-bottom">{"type":"ballisticPendulumMap","phase":"bottom","mKg":0.05,"blockKg":0.45,"vMs":40,"lM":1.0,"g":10,"thetaMidDeg":60,"vHalfMs":20,"vDoubleMs":80,"lVaryM":2.0,"blockVaryKg":0.95}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>v′ = 4.0 m/s のまま、次は力からエネルギーへ切り替えます。③では ½(M+m)v′² が高さに変わります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② T − (M+m)g = (M+m)v′²/L から T = 5.0 + 8.0 = 13 N（重さの 2.6 倍）になることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 振れ上がり：高さは L(1−cosθ)</h2>
+<p>スライスがまた変わりました。見るのは、衝突後の振れ上がりです。衝突が終わったあとは、張力は仕事をしないので、力学的エネルギーが保存します。最下点の運動エネルギー 4.0 J が、最高点の位置エネルギー (M+m)gh に変わります。h = v′²/(2g) = 16/20 = 0.80 m です。高さと振れ角の関係は h = L(1−cosθ<sub>max</sub>) なので、cosθ<sub>max</sub> = 1 − 0.80/1.0 = 0.20、θ<sub>max</sub> ≈ 78.5° です。h = L sinθ とするのはまちがいです（⑤の罠3）。</p>
+<p>途中の振れ角 60° の点でも確かめます。高さは L(1−cos60°) = 0.50 m なので、v² = v′² − 2gh = 16 − 10 = 6.0、v ≈ 2.45 m/s です。張力は半径方向の式 T = (M+m)g cosθ + (M+m)v²/L = 2.5 + 3.0 = 5.5 N です。最高点では v = 0 ですが、張力はゼロではありません。半径方向は T − (M+m)g cosθ<sub>max</sub> = 0 なので、T = 5.0 × 0.20 = 1.0 N です。図で、θ の弧、60° 点、最高点の位置と、それぞれの張力を確かめてください。</p>
+<svg class="fig" data-scene="scene-ballisticPendulumMap-swing" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="振れ上がりの図。最大の振れ角は 78.5 度、高さは 0.80 m。60 度の点では速さ 2.45 m/s、張力 5.5 N。最高点では速さゼロでも張力は 1.0 N でゼロではない。"></svg>
+<script type="application/json" id="scene-ballisticPendulumMap-swing">{"type":"ballisticPendulumMap","phase":"swing","mKg":0.05,"blockKg":0.45,"vMs":40,"lM":1.0,"g":10,"thetaMidDeg":60,"vHalfMs":20,"vDoubleMs":80,"lVaryM":2.0,"blockVaryKg":0.95}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>θ<sub>max</sub> = 78.5°。次の周期では、この振幅が小角近似のずれを決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ h = 0.80 m、θ<sub>max</sub> = 78.5°、60° 点で v = 2.45 m/s・T = 5.5 N、最高点で T = 1.0 N になることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 周期：小角近似は約13%小さい</h2>
+<p>最後のスライスです。見るのは、振り子の周期です。小角近似では T₀ = 2π√(L/g) = 2π√(1.0/10) ≈ 1.9869 s です。ところが振幅が 78.5° もあると、小角近似は成り立ちません。厳密周期は楕円積分で決まり、AGM で計算すると 2.2484 s です。比は 2.2484/1.9869 ≈ 1.1316 で、小角近似は約13%小さい値を与えます。振幅が大きいほど、周期は長くなります。</p>
+<p>図の曲線は、振幅 θ<sub>max</sub> に対する厳密周期です。点 A（36.9°、2.0396 s）は⑥の A の場合で、小角近似との差は約2.7%しかありません。点 B（78.5°、2.2484 s）が本問です。<a href="pendulum.html">単振り子シミュレータ</a>の 78.5° プリセットでも確かめられます。シミュレータはちょうど 78.5° で周期 2.2487 s を表示し、本問の θ<sub>max</sub> = 78.4630° の 2.2484 s との差は、角度の丸めによる 0.0003 s だけです。図で、曲線が T₀ の水平線より上にあることと、振幅が増えると曲線が上がることを確かめてください。</p>
+<svg class="fig" data-scene="scene-ballisticPendulumMap-period" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="周期と振幅の曲線。小角周期 1.9869 s の水平線より、厳密周期の曲線は上にある。点Aは振幅 36.9 度で 2.0396 s、点Bは振幅 78.5 度で 2.2484 s。小角近似は約13%小さい。"></svg>
+<script type="application/json" id="scene-ballisticPendulumMap-period">{"type":"ballisticPendulumMap","phase":"period","mKg":0.05,"blockKg":0.45,"vMs":40,"lM":1.0,"g":10,"thetaMidDeg":60,"vHalfMs":20,"vDoubleMs":80,"lVaryM":2.0,"blockVaryKg":0.95}</script>
+<div class="bridge"><strong>答え：</strong>v′ = 4.0 m/s（KE は 40 J → 4.0 J、損失 36 J）。最下点の張力は 13 N。高さは 0.80 m、θ<sub>max</sub> = 78.5°、60° 点で v = 2.45 m/s・T = 5.5 N、最高点で T = 1.0 N。周期は厳密値 2.2484 s で、小角近似 1.9869 s より約13%長いです。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ T₀ = 1.9869 s、厳密周期 2.2484 s（比 1.1316）で、小角近似が約13%小さいことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：衝突で運動エネルギー保存として v′ = 40√(0.050/0.50) ≈ 12.6 m/s とする——まちがいです。この v′ では h = 8.0 m になり、cosθ = −7 で不可能です。最下点の張力も 85 N になってしまいます。めり込む衝突では、運動量だけが保存します。</p>
+<p>罠2：最下点の張力で弾丸の質量を忘れ、M だけで T = 4.5 + 7.2 = 11.7 N とする——まちがいです。一体になったあとの質量は M+m = 0.50 kg です。正しくは 13 N です。</p>
+<p>罠3：高さを h = L sinθ として sinθ = 0.80 から θ ≈ 53.1° とする——まちがいです。高さは最下点からの鉛直距離で、h = L(1−cosθ) です。正しくは 78.5° です。</p>
+<p>罠4：最高点で v = 0 だから張力も 0 とする——まちがいです。最高点でも半径方向の力のつり合いはあり、T = (M+m)g cosθ<sub>max</sub> = 1.0 N です。v = 0 は向心力がゼロという意味で、張力がゼロという意味ではありません。</p>
+<svg class="fig" data-scene="scene-ballisticPendulumMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比べ図。v は正解 4.0 m/s、罠1では 12.6 m/s。張力は正解 13 N、罠2では 11.7 N。角度は正解 78.5 度、罠3では 53.1 度。最高点の張力は正解 1.0 N、罠4では 0 N。"></svg>
+<script type="application/json" id="scene-ballisticPendulumMap-trap">{"type":"ballisticPendulumMap","phase":"trap","mKg":0.05,"blockKg":0.45,"vMs":40,"lM":1.0,"g":10,"thetaMidDeg":60,"vHalfMs":20,"vDoubleMs":80,"lVaryM":2.0,"blockVaryKg":0.95}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 衝突では運動量だけ保存、一体化後は M+m、高さは L(1−cosθ)、最高点でも T = 1.0 N であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 弾丸の速さを半分（20 m/s）にします。v′ = 2.0 m/s、KE は 10 J → 1.0 J（損失 9.0 J、90%）です。h = 0.20 m、θ<sub>max</sub> ≈ 36.9°、最下点の張力は 7.0 N、最高点の張力は 4.0 N です。厳密周期は 2.0396 s で、小角近似との比は 1.0265——振幅が小さいので、小角近似がよく合います（④の点 A）。</p>
+<p>(B) 弾丸の速さを2倍（80 m/s）にします。v′ = 8.0 m/s、KE は 160 J → 16 J（損失 144 J）、最下点の張力は 37 N です。ところが h = 3.2 m は円の直径 2.0 m を超えるので、振れ上がりではなく1回転します。最上点では v² = 24、v ≈ 4.90 m/s、張力は 7.0 N で、糸はたるみません。たるまない条件は v′² ≥ 5gL = 50 で、8.0² = 64 がこれを満たします。弾丸の速さの境目は約 70.7 m/s です。</p>
+<p>(C) 糸の長さを2倍（L = 2.0 m）にします。v′ = 4.0 m/s のままで h = 0.80 m、cosθ<sub>max</sub> = 0.60、θ<sub>max</sub> ≈ 53.1° です。最下点の張力は 9.0 N（向心分が半分になる）、最高点の張力は 3.0 N です。小角周期は 2.8099 s、厳密周期は 2.9688 s です。L は衝突には入らず、振れ角と周期と張力に入ります。</p>
+<p>(D) 木片を M = 0.95 kg（合計 1.00 kg）にします。v′ = 2.0 m/s、KE は 40 J → 2.0 J（損失 38 J、95%）です。h = 0.20 m、θ<sub>max</sub> ≈ 36.9°、最下点の張力は 14 N、最高点の張力は 8.0 N、厳密周期は 2.0396 s です。A と θ<sub>max</sub> と周期は同じでも、張力は違います。損失の割合は M/(M+m) で決まります。</p>
+<svg class="fig" data-scene="scene-ballisticPendulumMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。最下点の張力は、もと 13 N、A（速さ半分）7.0 N、B（速さ2倍）37 N、C（糸2倍）9.0 N、D（木片を重く）14 N。B では振れ上がりでなく1回転する。"></svg>
+<script type="application/json" id="scene-ballisticPendulumMap-vary">{"type":"ballisticPendulumMap","phase":"vary","mKg":0.05,"blockKg":0.45,"vMs":40,"lM":1.0,"g":10,"thetaMidDeg":60,"vHalfMs":20,"vDoubleMs":80,"lVaryM":2.0,"blockVaryKg":0.95}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) T = 7.0 N・周期 2.0396 s、(B) 1回転して最上点 T = 7.0 N、(C) T = 9.0 N・周期 2.9688 s、(D) T = 14 N・損失95% を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第15問です。①衝突では、運動量保存から v′ = 4.0 m/s を求め、KE が 40 J → 4.0 J（損失 36 J、90%）になることを確かめました。②最下点では、半径方向の式から T = 13 N を求めました。③振れ上がりでは、h = 0.80 m、θ<sub>max</sub> = 78.5°、60° 点の v = 2.45 m/s・T = 5.5 N、最高点の T = 1.0 N を求めました。④周期では、厳密値 2.2484 s と小角近似 1.9869 s の差（約13%）を確かめました。時間で切り、橋渡し量 v′ でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="collision.html">第12問・運動量・衝突</a>、<a href="ballistic.html">組み合わせ問題E・弾道振り子</a>（数値が違い、GL は張力・周期・1回転まで切る）、<a href="pendulum.html">単振り子シミュレータ</a>（78.5° プリセット）、<a href="pendulum-collide-slope-map.html">組み合わせ問題GA・切り分けマップ第4問</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBallisticPendulumMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
