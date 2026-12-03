@@ -1379,6 +1379,12 @@
   <p><a href="content/mechanics/alpha-recoil-circle-map.html">切り分けマップ第24問 α崩壊の反跳→磁場中の半円→スクリーンのドリルを開く →</a></p>
   <p id="progress-combo-alpha-recoil-circle-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題GV：切り分けマップ第25問 X線管→最短波長→ブラッグ回折</h2>
+  <p>Phase 3「切り分けマップ」形式の第25問。系（電子→光子→結晶／エネルギーの橋渡し／波長の橋渡し／監査）で切り、橋渡し量（エネルギー eV→波長 λmin→sinθ）でつなぐ。設定は V = 2.0×10⁴ V、I = 2.0 mA、d = 0.20 nm、h = 6.63×10⁻³⁴ J·s、c = 3.00×10⁸ m/s。GN（回折格子で波長を測る）とは向きが逆、GP（準位差の光子）とは光子の作り方が違うことを明記し、GV は制動放射の上限 eV から波長を決める。①加速：K = eV = 3.20×10⁻¹⁵ J（20.0 keV）、v = 8.38×10⁷ m/s（0.279c）。②光子：λmin = hc/eV = 0.06216 nm、実際の X線は λ ≥ λmin の連続スペクトル。③回折：θ = 8.94°、18.11°、27.79°、38.43°、50.98°、68.80°（n = 1〜6）、法線からは 81.06°。④監査：P = VI = 40 W、到達率 1.25×10¹⁶ 個/s、上限の光子電力も 40 W で実際は大部分が熱、相対論では速さが 2.8% 小さいが λmin は不変。電子のド・ブロイ波長を使う（1.24°）、2 を落とす（18.11°で n = 2 の位置）、λmin を X線の波長と思う、θ を法線から測る、n を無限に数えるのもまちがい。V = 10 kV では λmin = 0.12431 nm・θ1 = 18.11°・n は 3 まで、V = 40 kV では λmin = 0.03108 nm・θ1 = 4.46°・n は 12 まで、d = 0.30 nm では θ1 = 5.95°・n は 9 まで。橋渡し量は「eV→λmin→sinθ」。</p>
+  <p><a href="content/mechanics/xray-bragg-map.html">切り分けマップ第25問 X線管→最短波長→ブラッグ回折のドリルを開く →</a></p>
+  <p id="progress-combo-xray-bragg-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2033,6 +2039,8 @@
       p.comboCapacitorDielectricMapDone ? '進捗：組み合わせ問題GT：切り分けマップ第23問 平行板コンデンサ＋誘電体——孤立と電池接続で仕事が変わるを完了済み ✓' : '進捗：まだ組み合わせ問題GT：切り分けマップ第23問 平行板コンデンサ＋誘電体——孤立と電池接続で仕事が変わるは未完了';
     document.getElementById('progress-combo-alpha-recoil-circle-map').textContent =
       p.comboAlphaRecoilCircleMapDone ? '進捗：組み合わせ問題GU：切り分けマップ第24問 α崩壊の反跳→磁場中の半円→スクリーンを完了済み ✓' : '進捗：まだ組み合わせ問題GU：切り分けマップ第24問 α崩壊の反跳→磁場中の半円→スクリーンは未完了';
+    document.getElementById('progress-combo-xray-bragg-map').textContent =
+      p.comboXrayBraggMapDone ? '進捗：組み合わせ問題GV：切り分けマップ第25問 X線管→最短波長→ブラッグ回折を完了済み ✓' : '進捗：まだ組み合わせ問題GV：切り分けマップ第25問 X線管→最短波長→ブラッグ回折は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2295,6 +2303,7 @@
     document.getElementById('progress-combo-vertical-spring-slack-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-capacitor-dielectric-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-alpha-recoil-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-xray-bragg-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
