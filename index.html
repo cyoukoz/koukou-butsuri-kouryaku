@@ -1391,6 +1391,12 @@
   <p><a href="content/mechanics/elevator-string-beat-map.html">切り分けマップ第26問 加速する張力→弦の振動数→うなりのドリルを開く →</a></p>
   <p id="progress-combo-elevator-string-beat-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第27問。時間（充電のはじめ→t = τ→仕事の監査→定常と放電）で切り、橋渡し量（電流 I→磁気エネルギー U = ½LI²→放電の熱、時定数 τ = L/R）でつなぐ。設定は V = 20 V、R = 10 Ω、L = 0.20 H、e⁻¹ = 0.368。第30問（τ と電流の値まで）との違いを明記し、GX はエネルギーの行き先まで監査する。①充電：I最大 = 2.0 A、τ = 0.020 s、入れた瞬間は dI/dt = 100 A/s。②t = τ：I = 1.26 A（63.2%）、VR = 12.6 V・VL = 7.36 V、U = 0.160 J（定常の 40.0%）。③監査：電池の仕事 0.294 J = 熱 0.134 J + 蓄積 0.160 J、電力でも 25.3 W = 16.0 W + 9.30 W。④放電：U最大 = 0.40 J、はじめの電力 40 W、熱の合計 0.40 J（τ までに 0.346 J）。I(τ) を半分とする（U = 0.100 J）、U も 63.2% とする（0.253 J）、電池の仕事を熱だけとする、放電の抵抗を変えると熱も変わると思う（R = 20 Ω でも 0.40 J）、τ = L·R とする、放電の電力を V²/R とするのもまちがい。L = 0.40 H では τ = 0.040 s・U最大 = 0.80 J、t = τ で切り替えると熱は 0.160 J、R = 20 Ω では I最大 = 1.0 A・U最大 = 0.100 J、V = 10 V では U最大 = 0.100 J、V = 40 V では U最大 = 1.60 J。橋渡し量は「I→U→熱」。</p>
+  <p><a href="content/mechanics/rl-energy-heat-map.html">切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査のドリルを開く →</a></p>
+  <p id="progress-combo-rl-energy-heat-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2049,6 +2055,8 @@
       p.comboXrayBraggMapDone ? '進捗：組み合わせ問題GV：切り分けマップ第25問 X線管→最短波長→ブラッグ回折を完了済み ✓' : '進捗：まだ組み合わせ問題GV：切り分けマップ第25問 X線管→最短波長→ブラッグ回折は未完了';
     document.getElementById('progress-combo-elevator-string-beat-map').textContent =
       p.comboElevatorStringBeatMapDone ? '進捗：組み合わせ問題GW：切り分けマップ第26問 加速する張力→弦の振動数→うなりを完了済み ✓' : '進捗：まだ組み合わせ問題GW：切り分けマップ第26問 加速する張力→弦の振動数→うなりは未完了';
+    document.getElementById('progress-combo-rl-energy-heat-map').textContent =
+      p.comboRlEnergyHeatMapDone ? '進捗：組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査を完了済み ✓' : '進捗：まだ組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2313,6 +2321,7 @@
     document.getElementById('progress-combo-alpha-recoil-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-xray-bragg-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-elevator-string-beat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-rl-energy-heat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
