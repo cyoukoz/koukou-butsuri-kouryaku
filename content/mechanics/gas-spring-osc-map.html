@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GJ：切り分けマップ第13問 水平ピストン＋ばね：ゆっくり加熱→エネルギー→速い振動</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GJ：切り分けマップ第13問 水平ピストン＋ばね：ゆっくり加熱→エネルギー→速い振動</h1>
+<p>水平に置かれたシリンダーがあります。断面積は S = 1.0×10⁻² m² で、左端は閉じ、右側に質量 m = 17 kg のピストンが摩擦なく動きます。ピストンと右端の間には、ばね定数 k = 1.0×10⁴ N/m のばねがつながっています。気体の長さを L とすると、ばねは L = 0.20 m のときに自然長で、L がそれより長いぶんだけ圧縮されます。中の気体は二原子分子の理想気体（γ = 7/5、定積モル比熱 C<sub>V</sub> = 5R/2）で、nR = 1.0 J/K です（物質量 n そのものは問わず、pV/T = 1.0 として扱います）。はじめ、L = 0.30 m、温度 300 K の状態Aにあります。これをゆっくり加熱して L = 0.40 m の状態Bにし、つぎに状態Bでピストンを 2.0 cm ずらして放します。求めるものは、状態Bの圧力と温度、加熱のあいだに気体がした仕事、加えた熱量、そして放した後の振動の周期・最大の速さ・エネルギーです。</p>
+<p>この問題は、加熱と振動を一度に解く問題ではありません。加熱はゆっくり（準静的）なので、ピストンはいつもつり合っています。振動は速いので、熱の出入りはなく断熱です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>過程の速さ</strong>（準静的加熱／エネルギー監査／断熱微小振動）で切り分けます。橋渡し量は、つり合いの関係 pS = k(L − 0.20) です。この関係から圧力が決まり、仕事が決まり、最後に気体ばね定数 k<sub>gas</sub> = γpS/L が決まって、機械ばねと並列に効きます。</p>
+<p><strong>モデルの明記：</strong>ピストンの外側（ばねのある側）は真空とします。つまり、大気圧はなく、気体の力 pS とばねの力 k(L − 0.20) だけがつり合うモデルです。ピストンの重さは水平方向の運動に効きません。加熱は十分ゆっくりで、各瞬間にこのつり合いが成り立ちます。振動は十分速く、1周期のあいだに熱は出入りしない（断熱）ものとします。</p>
+<p>既存の問題との違いも明記しておきます。<a href="gas-spring-cycle.html">組み合わせ問題P</a>は縦型シリンダーで、大気圧と重力とばねがつり合い、サイクルの効率まで求めます。GJ は水平で、ばねだけが気体とつり合い、効率ではなく振動へつなぎます。<a href="gas-piston-osc.html">組み合わせ問題AE</a>は機械ばねがなく、大気圧とつり合うピストンの振動で、等温との比較が山です。GJ は機械ばねと気体ばねが並列に効く点が山です。<a href="gas-process-map.html">組み合わせ問題GE</a>は等圧→断熱→定積の3過程サイクルです。GJ の加熱は等圧でも等積でもなく、p も V も両方変わります。</p>
+<p>土台になっている問題：<a href="gas-piston.html">第7問・気体＋ピストン</a>（状態方程式と仕事）、<a href="gas-spring-cycle.html">組み合わせ問題P</a>（気体とばねのつり合い）、<a href="gas-piston-osc.html">組み合わせ問題AE</a>（気体ばねと断熱振動）、<a href="gas-process-map.html">組み合わせ問題GE</a>（過程ごとのエネルギー監査）。GJ では、ばねが圧力を決める関係を橋渡し量にして、加熱の仕事と振動の復元力をつなぐところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は過程の区切り（つり合い→仕事→熱量→振動）です。矢印に書いた量が橋渡し量です。①ではつり合い pS = k(L − 0.20) から状態A・Bの圧力と温度を求め、②では p–V 図の台形の面積から仕事を求め、③では第一法則 Q = ΔU + W から熱量を求め、④では断熱の気体ばね k<sub>gas</sub> = γpS/L を機械ばねと並列にして周期を求めます。</p>
+<svg class="fig" data-scene="scene-gasSpringOscMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①つり合いではばね力 2000 N が決まる。②仕事では W=150 J が決まる。③熱量では ΔU=1250 J と Q=1400 J が決まる。④振動では合成ばね定数 17000 N/m と周期 0.199 s が決まる。"></svg>
+<script type="application/json" id="scene-gasSpringOscMap-map">{"type":"gasSpringOscMap","phase":"map","sM2":0.01,"kNm":10000,"lcM":0.2,"laM":0.3,"lbM":0.4,"taK":300,"nR":1,"gammaNum":7,"gammaDen":5,"cvOverR":2.5,"mKg":17,"ampM":0.02,"lVaryM":0.35,"gammaMonoNum":5,"gammaMonoDen":3,"cvMonoOverR":1.5,"mVaryKg":68,"ampVaryM":0.04}</script>
+<table>
+<tr><th>過程</th><th>見るもの</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①つり合い</td><td>準静的加熱</td><td>p・V・T（状態A・B）</td><td><strong>pS = k(L − 0.20)</strong></td></tr>
+<tr><td>②仕事</td><td>p–V 図の台形</td><td>W</td><td><strong>W = 150 J</strong></td></tr>
+<tr><td>③熱量</td><td>第一法則</td><td>ΔU・Q</td><td><strong>Q = 1400 J</strong></td></tr>
+<tr><td>④振動</td><td>断熱・速い</td><td>k<sub>gas</sub>・T・v<sub>max</sub>・E</td><td><strong>T = 0.199 s</strong></td></tr>
+</table>
+<ul>
+<li>① つり合い——A：1000 N、1.0×10⁵ Pa、300 K。B：2000 N、2.0×10⁵ Pa、800 K</li>
+<li>② 仕事——W = 150 J（台形の面積。平均圧力 1.5×10⁵ Pa × ΔV でも同じ）</li>
+<li>③ 熱量——ΔU = 1250 J、Q = 1400 J</li>
+<li>④ 振動——k<sub>gas</sub> = 7000 N/m、k<sub>eff</sub> = 17000 N/m、T = 0.199 s、v<sub>max</sub> = 0.632 m/s、E = 3.4 J</li>
+<li>⑤ 罠：等圧とみなす、½k(Δx)²、ばねだけ、等温の気体ばね</li>
+<li>⑥ 変えたら：L = 0.35 m で止める、単原子分子、質量4倍、振幅2倍</li>
+</ul>
+<p>図の縮尺：つり合い図の L は 520 px/m（0.30 m が 156 px、0.40 m が 208 px）、力の矢印は 0.03 px/N（1000 N が 30 px、2000 N が 60 px）です。p–V 図は V が 56000 px/m³、p が 2.5×10⁵ Pa で 190 px です。エネルギーの棒は U が 0.09 px/J、Q が 0.16 px/J です。振動図の復元の矢印は 0.15 px/N（140 N が 21 px、200 N が 30 px）で、変位 2.0 cm は 20 px に誇張して描いています。x–t 図は t が 750 px/s、振幅が 55 px です。罠と変えたらの棒は、仕事が 0.9 px/J、周期が 600 px/s です。ばねのジグザグは軸に沿って描かれ、端はピストンの右端と右壁に一致します。</p>
+
+<div class="step" id="step1">
+<h2>① つり合い：ばねが圧力を決める</h2>
+<p>まず過程を決めます。見るのは、ゆっくり加熱するあいだのつり合いです。ピストンの外側は真空なので、つり合いは気体の力 pS とばねの力 k(L − 0.20) の2つだけです。圧縮量を x = L − 0.20 m と書くと、pS = kx、つまり p = kx/S です。圧力は温度ではなく、ばねの圧縮で決まります。</p>
+<p>状態Aでは x = 0.10 m なので、ばねの力は 1.0×10⁴ × 0.10 = 1000 N、圧力は p = 1000/1.0×10⁻² = 1.0×10⁵ Pa です。体積は V = SL = 3.0×10⁻³ m³ で、pV/T = 300/300 = 1.0 となり、与件の温度 300 K と合います。状態Bでは x = 0.20 m なので、ばねの力は 2000 N、圧力は 2.0×10⁵ Pa、体積は 4.0×10⁻³ m³ です。温度は状態方程式から T = pV/(nR) = 800/1.0 = 800 K です。加熱のあいだ、p も V も両方増えます。等圧でも等積でもありません。図で、気体の力の矢印とばねの力の矢印が同じ長さで、状態Bでは状態Aの2倍になっていることを確かめてください。</p>
+<svg class="fig" data-scene="scene-gasSpringOscMap-balance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="つり合いの図。状態Aでは L=0.30 m、気体の力とばねの力がどちらも 1000 N で温度 300 K。状態Bでは L=0.40 m、力がどちらも 2000 N で温度 800 K。ピストンの外側は真空。"></svg>
+<script type="application/json" id="scene-gasSpringOscMap-balance">{"type":"gasSpringOscMap","phase":"balance","sM2":0.01,"kNm":10000,"lcM":0.2,"laM":0.3,"lbM":0.4,"taK":300,"nR":1,"gammaNum":7,"gammaDen":5,"cvOverR":2.5,"mKg":17,"ampM":0.02,"lVaryM":0.35,"gammaMonoNum":5,"gammaMonoDen":3,"cvMonoOverR":1.5,"mVaryKg":68,"ampVaryM":0.04}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>p と L の関係 pS = k(L − 0.20)。p は V の1次関数（直線）になるので、次の仕事は p–V 図の台形の面積で求められます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① A：1000 N・1.0×10⁵ Pa・300 K、B：2000 N・2.0×10⁵ Pa・800 K で、pV/T = 1.0 が合うことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 仕事：p–V 図の台形の面積</h2>
+<p>過程が変わりました。見るのは、加熱のあいだに気体がした仕事です。仕事は p–V 図で曲線の下の面積です。①の関係から p は V の1次関数なので、AからBへの経路は直線で、面積は台形になります。台形の面積は、平均の高さ×幅です。平均圧力は (1.0 + 2.0)/2 ×10⁵ = 1.5×10⁵ Pa、体積の増え方は ΔV = 1.0×10⁻³ m³ なので、W = 150 J です。平均が使えるのは、p が V に対して直線的に増えるからです。p が一定（等圧）なら長方形になって 100 J ですが、実際には p が上がるぶん、台形は長方形より大きくなります。</p>
+<p>別の求め方でも確かめられます。気体がした仕事は、ばねに蓄えられたエネルギーの増え方に等しくなります（ピストンはゆっくり動くので運動エネルギーは増えません）。W = ½k(x<sub>B</sub>² − x<sub>A</sub>²) = ½ × 1.0×10⁴ × (0.20² − 0.10²) = 150 J です。2つの求め方が合うことを確かめてください。ここで ½k(Δx)² = 50 J とするのはまちがいです（⑤の罠2）。エネルギーは圧縮量の2乗の差で決まります。</p>
+<svg class="fig" data-scene="scene-gasSpringOscMap-pv" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="p-V 図。点Aは体積 3.0、圧力 1.0。点Bは体積 4.0、圧力 2.0（単位はそれぞれ 10 のマイナス3乗立方メートルと 10 の5乗パスカル）。直線の下の台形の面積が仕事 150 J。等圧とみなすと 100 J になってしまう。"></svg>
+<script type="application/json" id="scene-gasSpringOscMap-pv">{"type":"gasSpringOscMap","phase":"pv","sM2":0.01,"kNm":10000,"lcM":0.2,"laM":0.3,"lbM":0.4,"taK":300,"nR":1,"gammaNum":7,"gammaDen":5,"cvOverR":2.5,"mKg":17,"ampM":0.02,"lVaryM":0.35,"gammaMonoNum":5,"gammaMonoDen":3,"cvMonoOverR":1.5,"mVaryKg":68,"ampVaryM":0.04}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>W = 150 J（気体がした仕事）。次の熱量の監査では、この W が ΔU に加わります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② W = 150 J で、台形の面積（平均圧力×ΔV）とばねのエネルギーの差の両方で合うことを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 熱量：第一法則で監査する</h2>
+<p>過程がまた変わりました。見るのは、エネルギー収支です。理想気体の内部エネルギーは温度だけで決まります。U = C<sub>V</sub>·nR·T で、二原子分子では C<sub>V</sub> = 5R/2 なので、U = 2.5 × 1.0 × T です。状態Aでは U = 750 J、状態Bでは U = 2000 J なので、増え方は ΔU = 1250 J です。温度の増え方 ΔT = 500 K に 2.5 をかけても同じです。</p>
+<p>第一法則は Q = ΔU + W です（W は気体がした仕事）。②の W = 150 J を加えて、加えた熱量は Q = 1250 + 150 = 1400 J です。入った熱 1400 J のうち、1250 J が内部エネルギーの増え方に、150 J がばねを圧縮する仕事になりました。図の棒で、Q の棒が ΔU と W の積み上げになっていることを確かめてください。圧力も体積も変わる過程でも、監査の形 Q = ΔU + W は変わりません。変わるのは W の求め方（②の台形）だけです。</p>
+<svg class="fig" data-scene="scene-gasSpringOscMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの図。内部エネルギーは状態Aで 750 J、状態Bで 2000 J、増え方は 1250 J。熱量 Q=1400 J は、内部エネルギーの増え方 1250 J と仕事 150 J の積み上げになる。"></svg>
+<script type="application/json" id="scene-gasSpringOscMap-energy">{"type":"gasSpringOscMap","phase":"energy","sM2":0.01,"kNm":10000,"lcM":0.2,"laM":0.3,"lbM":0.4,"taK":300,"nR":1,"gammaNum":7,"gammaDen":5,"cvOverR":2.5,"mKg":17,"ampM":0.02,"lVaryM":0.35,"gammaMonoNum":5,"gammaMonoDen":3,"cvMonoOverR":1.5,"mVaryKg":68,"ampVaryM":0.04}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>状態Bの (p, L) = (2.0×10⁵ Pa, 0.40 m)。次の振動では、この状態のまわりで気体ばね定数 k<sub>gas</sub> = γpS/L が決まります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ΔU = 1250 J、Q = ΔU + W = 1400 J で、熱の行き先が内部エネルギーとばねの仕事に分かれることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 振動：ばねと気体ばねが並列に効く</h2>
+<p>最後の過程です。見るのは、状態Bでピストンを 2.0 cm ずらして放した後の速い振動です。速いので熱は出入りせず、気体の変化は断熱 pV<sup>γ</sup> = 一定です。ピストンが右へ x だけ動くと体積は Sx だけ増え、断熱の関係から圧力は Δp = −γp·(Sx)/V だけ下がります。気体の力の変化は −S·Δp = γpS²x/V で、V = SL なので、これは (γpS/L)·x です。つまり気体もばねのように振る舞い、その定数は k<sub>gas</sub> = γpS/L です。状態Bの値 pS = 2000 N、L = 0.40 m、γ = 7/5 を入れると、k<sub>gas</sub> = 1.4 × 2000/0.40 = 7000 N/m です。</p>
+<p>機械ばねも、ずれたぶんだけ力を変えます。2つの復元は同じ変位 x に対して同時に効くので、ばね定数は並列に加わります。k<sub>eff</sub> = 10000 + 7000 = 17000 N/m です。角振動数は ω = √(k<sub>eff</sub>/m) = √(17000/17) = √1000 ≈ 31.6 rad/s、周期は T = 2π/ω ≈ 0.199 s です。振幅 2.0 cm のとき、最大の速さは v<sub>max</sub> = ωA ≈ 0.632 m/s、振動のエネルギーは E = ½k<sub>eff</sub>A² = 3.4 J です。最大変位での復元の内訳は、ばねが 10000 × 0.020 = 200 N、気体が 7000 × 0.020 = 140 N、合計 340 N です。図で、2つの復元の矢印の長さが 200 N と 140 N の比になっていることを確かめてください。</p>
+<svg class="fig" data-scene="scene-gasSpringOscMap-osc" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="振動の図。状態Bのつり合いからピストンを右へ 2.0 cm ずらすと、ばねの復元 200 N と気体の復元 140 N がどちらも左向きに効き、合計 340 N になる。気体ばね定数は 7000 N/m、合成は 17000 N/m。"></svg>
+<script type="application/json" id="scene-gasSpringOscMap-osc">{"type":"gasSpringOscMap","phase":"osc","sM2":0.01,"kNm":10000,"lcM":0.2,"laM":0.3,"lbM":0.4,"taK":300,"nR":1,"gammaNum":7,"gammaDen":5,"cvOverR":2.5,"mKg":17,"ampM":0.02,"lVaryM":0.35,"gammaMonoNum":5,"gammaMonoDen":3,"cvMonoOverR":1.5,"mVaryKg":68,"ampVaryM":0.04}</script>
+<p>x–t 図でも確かめます。山と山の間隔が周期 T = 0.199 s で、つり合い位置（x = 0）を通過するときに速さが最大 v<sub>max</sub> = 0.632 m/s になります。周期は振幅では決まりません。振幅が決めるのは v<sub>max</sub> と E です（⑥の D）。</p>
+<svg class="fig" data-scene="scene-gasSpringOscMap-xt" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="x-t 図。振幅 2.0 cm の余弦波で、山と山の間隔が周期 0.199 s。つり合い位置を通過するとき速さは最大 0.632 m/s、エネルギーは 3.4 J。"></svg>
+<script type="application/json" id="scene-gasSpringOscMap-xt">{"type":"gasSpringOscMap","phase":"xt","sM2":0.01,"kNm":10000,"lcM":0.2,"laM":0.3,"lbM":0.4,"taK":300,"nR":1,"gammaNum":7,"gammaDen":5,"cvOverR":2.5,"mKg":17,"ampM":0.02,"lVaryM":0.35,"gammaMonoNum":5,"gammaMonoDen":3,"cvMonoOverR":1.5,"mVaryKg":68,"ampVaryM":0.04}</script>
+<div class="bridge"><strong>答え：</strong>状態Bは p = 2.0×10⁵ Pa、T = 800 K。仕事 W = 150 J、熱量 Q = 1400 J（ΔU = 1250 J）。振動は k<sub>gas</sub> = 7000 N/m、k<sub>eff</sub> = 17000 N/m、T = 0.199 s、v<sub>max</sub> = 0.632 m/s、E = 3.4 J です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ k<sub>gas</sub> = 7000 N/m が機械ばねと並列に効き、T = 0.199 s、v<sub>max</sub> = 0.632 m/s、E = 3.4 J になることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：等圧膨張とみなして W = p<sub>A</sub>ΔV = 100 J とする——まちがいです。圧力は 1.0×10⁵ Pa から 2.0×10⁵ Pa へ上がります。p–V 図の面積は長方形ではなく台形で、正しくは 150 J です。ばねが圧力を決める問題では、膨張のあいだ圧力は一定ではありません。</p>
+<p>罠2：W = ½k(Δx)² = 50 J とする——まちがいです。ばねのエネルギーは圧縮量の2乗に比例するので、仕事はエネルギーの差 ½k(x<sub>B</sub>² − x<sub>A</sub>²) = 150 J です。x<sub>A</sub> = 0.10 m から x<sub>B</sub> = 0.20 m への変化では、(Δx)² = 0.01 ではなく、x<sub>B</sub>² − x<sub>A</sub>² = 0.03 を使います。もとの圧縮があるぶん、同じ Δx でも仕事は大きくなります。</p>
+<p>罠3：振動の復元力を機械ばねだけにして T = 0.259 s とする——まちがいです。気体も 7000 N/m のばねとして並列に効くので、k<sub>eff</sub> = 17000 N/m、正しくは T = 0.199 s です。気体の圧力が変わる以上、気体の力の変化を落とすことはできません。</p>
+<p>罠4：気体ばねを等温（k<sub>gas</sub> = pS/L = 5000 N/m、T = 0.212 s）にする——まちがいです。速い振動では熱が間に合わず断熱になるので、気体ばねは γ 倍の 7000 N/m です。等温と断熱の違いは、圧力の変わり方の γ 倍として周期に現れます。加熱は「ゆっくり＝準静的」、振動は「速い＝断熱」。速さで切り分けることが、この問題の要点です。</p>
+<svg class="fig" data-scene="scene-gasSpringOscMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比べ図。仕事は正解 150 J、罠1では 100 J、罠2では 50 J。周期は正解 0.199 s、罠3では 0.259 s、罠4では 0.212 s になってしまう。"></svg>
+<script type="application/json" id="scene-gasSpringOscMap-trap">{"type":"gasSpringOscMap","phase":"trap","sM2":0.01,"kNm":10000,"lcM":0.2,"laM":0.3,"lbM":0.4,"taK":300,"nR":1,"gammaNum":7,"gammaDen":5,"cvOverR":2.5,"mKg":17,"ampM":0.02,"lVaryM":0.35,"gammaMonoNum":5,"gammaMonoDen":3,"cvMonoOverR":1.5,"mVaryKg":68,"ampVaryM":0.04}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 等圧ではない、仕事はエネルギーの差、気体ばねが並列に効く、速い振動は断熱で γ 倍になることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 加熱を L = 0.35 m で止めます。圧縮量は 0.15 m、ばねの力は 1500 N、圧力は 1.5×10⁵ Pa、温度は T = pV/(nR) = 525 K です。仕事は W = ½k(0.15² − 0.10²) = 62.5 J、ΔU = 2.5 × 225 = 562.5 J、Q = 625 J です。止めた状態で振動させると、k<sub>gas</sub> = 1.4 × 1500/0.35 = 6000 N/m、k<sub>eff</sub> = 16000 N/m、周期は T = 0.205 s と少し長くなります。圧力が低いぶん、気体ばねは弱くなります。</p>
+<p>(B) 気体を単原子分子（γ = 5/3、C<sub>V</sub> = 3R/2）にします。つり合いと仕事は変わらず、状態Bは 800 K、W = 150 J のままです。ΔU = 1.5 × 500 = 750 J、Q = 900 J です。気体ばねは γ が大きいぶん強くなり、k<sub>gas</sub> = (5/3) × 2000/0.40 ≈ 8333 N/m、周期は T = 0.191 s と短くなります。分子の種類は、熱量（C<sub>V</sub>）と振動（γ）の両方に効きます。</p>
+<p>(C) ピストンの質量を4倍（68 kg）にします。ばね定数は変わらないので、周期は √4 = 2 倍の T = 0.397 s です。振幅が同じなら、v<sub>max</sub> は半分の 0.316 m/s になります。エネルギーは E = ½k<sub>eff</sub>A² のまま 3.4 J で、質量では変わりません。</p>
+<p>(D) 振幅を2倍（4.0 cm）にします。周期は振幅によらず T = 0.199 s のままです。v<sub>max</sub> = ωA は2倍の 1.26 m/s、エネルギーは A² に比例して4倍の E = 13.6 J です。周期を決めるのは k<sub>eff</sub> と m だけです。</p>
+<svg class="fig" data-scene="scene-gasSpringOscMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比べ図。周期はもと 0.199 s、A で 0.205 s、B で 0.191 s、C で 0.397 s、D で 0.199 s。A の熱量は 625 J、B の熱量は 900 J、C では最大の速さが半分、D ではエネルギーが 13.6 J。"></svg>
+<script type="application/json" id="scene-gasSpringOscMap-vary">{"type":"gasSpringOscMap","phase":"vary","sM2":0.01,"kNm":10000,"lcM":0.2,"laM":0.3,"lbM":0.4,"taK":300,"nR":1,"gammaNum":7,"gammaDen":5,"cvOverR":2.5,"mKg":17,"ampM":0.02,"lVaryM":0.35,"gammaMonoNum":5,"gammaMonoDen":3,"cvMonoOverR":1.5,"mVaryKg":68,"ampVaryM":0.04}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) Q = 625 J・T = 0.205 s、(B) Q = 900 J・T = 0.191 s、(C) T = 0.397 s・v<sub>max</sub> 半分、(D) T 不変・v<sub>max</sub> = 1.26 m/s・E = 13.6 J を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第13問です。①つり合いでは、pS = k(L − 0.20) から状態A（1000 N、1.0×10⁵ Pa、300 K）と状態B（2000 N、2.0×10⁵ Pa、800 K）を求めました。②仕事では、p–V 図の台形の面積から W = 150 J を求め、ばねのエネルギーの差でも確かめました。③熱量では、ΔU = 1250 J、Q = ΔU + W = 1400 J を求めました。④振動では、断熱の気体ばね k<sub>gas</sub> = γpS/L = 7000 N/m が機械ばねと並列に効き、T = 0.199 s、v<sub>max</sub> = 0.632 m/s、E = 3.4 J を求めました。過程の速さで切り分け、p と L の関係を橋渡し量にすることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="gas-piston.html">第7問・気体＋ピストン</a>、<a href="gas-spring-cycle.html">組み合わせ問題P</a>、<a href="gas-piston-osc.html">組み合わせ問題AE</a>、<a href="gas-process-map.html">組み合わせ問題GE</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGasSpringOscMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
