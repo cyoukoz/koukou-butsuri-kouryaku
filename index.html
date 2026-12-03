@@ -1343,6 +1343,14 @@
   <p id="progress-combo-decay-heating-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子</h2>
+  <p>Phase 3「切り分けマップ」形式の第19問。系（電子の加速／電子と原子の衝突／原子の発光／光と格子の測定と監査）で切り、橋渡し量（エネルギー：12.5 eV→準位差→光子→波長→角度）でつなぐ。設定は加速電圧 V = 12.5 V、水素原子 E_n = −13.6/n² eV、格子 600 本/mm。GN（測定からエネルギーを読む向き）との違いを明記し、GP はエネルギーの側から波長と角度を予言する逆向き。①加速：K = 12.5 eV、v = 2.10×10⁶ m/s。②閾値：準位差 10.2000/12.0889/12.7500 eV と比べて n=3 まで届き、残り 0.4111 eV。③発光：3→2 が 656.47 nm（赤）、2→1 が 121.57 nm、3→1 が 102.57 nm。④格子と監査：d = 1666.67 nm、θ1 = 23.20°、θ2 = 51.98°、m=3 は sinθ = 1.1816 で存在せず、合計は 12.5000 eV。光子吸収の「ちょうど」を衝突に持ち込む、|E3| で 820.6 nm とする、52.0° を m=1 と読んで 1312.9 nm とする、V = 10 V で「近いから」励起するのもまちがい。11 V では n=2 のみで赤線消滅、15 V では n=4 と電離で 486.27 nm 出現、300 本/mm では線が5本、12.0 eV の光子は吸収されず電子は n=2 に励起。橋渡し量は「エネルギー」。</p>
+  <p><a href="content/mechanics/excitation-emission-grating-map.html">切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子のドリルを開く →</a></p>
+  <p id="progress-combo-excitation-emission-grating-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -1981,6 +1989,8 @@
       p.comboGratingPhotoMapDone ? '進捗：組み合わせ問題GN：切り分けマップ第17問 回折格子→波長→光子→光電効果を完了済み ✓' : '進捗：まだ組み合わせ問題GN：切り分けマップ第17問 回折格子→波長→光子→光電効果は未完了';
     document.getElementById('progress-combo-decay-heating-map').textContent =
       p.comboDecayHeatingMapDone ? '進捗：組み合わせ問題GO：切り分けマップ第18問 放射性崩壊→放射能→崩壊熱→温度上昇を完了済み ✓' : '進捗：まだ組み合わせ問題GO：切り分けマップ第18問 放射性崩壊→放射能→崩壊熱→温度上昇は未完了';
+    document.getElementById('progress-combo-excitation-emission-grating-map').textContent =
+      p.comboExcitationEmissionGratingMapDone ? '進捗：組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子を完了済み ✓' : '進捗：まだ組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2237,6 +2247,7 @@
     document.getElementById('progress-combo-temp-sound-pipe-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-grating-photo-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-decay-heating-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-excitation-emission-grating-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
