@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GV：切り分けマップ第25問 X線管→最短波長→ブラッグ回折</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GV：切り分けマップ第25問 X線管→最短波長→ブラッグ回折</h1>
+<p>X線管では、陰極から出た電子が加速電圧 V = 2.0×10⁴ V（20 kV）で加速され、陽極（ターゲット）にぶつかって止まります。管電流は I = 2.0 mA です。電子が止まるとき、運動エネルギーの一部が X線の光子になります。光子1個のエネルギーは、電子が1回の衝突でエネルギーを全部渡す場合に最大になり、その上限は電子の運動エネルギー eV です。こうしてできた X線を、格子面の間隔が d = 0.20 nm の結晶に当てると、ブラッグ回折が起こります。定数は、h = 6.63×10⁻³⁴ J·s、c = 3.00×10⁸ m/s、e = 1.60×10⁻¹⁹ C、電子の質量 m = 9.11×10⁻³¹ kg とします。求めるものは、(1) 電子の運動エネルギーと速さ、(2) 光子の最大エネルギーと最短波長 λmin、(3) λmin の X線に対するブラッグ回折のピークの角度と、その個数、(4) 電力の監査と、V や d を変えたときの変化、です。</p>
+<p>この問題は、ブラッグ条件 2d sinθ = nλ をいきなり使う問題ではありません。波長 λ がまだ分かりません。波長は、電圧からエネルギーを経て決まります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（電子→光子→結晶）</strong>で切り分けます。橋渡し量は、①で決まるエネルギー eV から波長 λmin = hc/eV へ、さらに sinθ = nλ/2d へとつながります。④では、電力の行き先と n の上限で監査します。</p>
+<p><strong>モデルの明記：</strong>電子は陰極で静止した状態から出発し、電圧 V で加速されて運動エネルギー eV を得ます（初速度は無視します）。速さは非相対論の式 ½mv² = eV で求め、④で相対論補正の大きさに触れます。陽極では、電子のエネルギーの大部分が熱になり、一部が連続スペクトルの X線になります。光子1個のエネルギーの上限は eV で、そのときの波長が最短波長 λmin です。実際の X線は λ ≥ λmin の連続スペクトルで、λmin の光子は最大エネルギーの少数派です（⑤の罠3）。ブラッグ条件は 2d sinθ = nλ で、θ は格子面とのなす角（すれすれの角）です。法線からの角ではありません（⑤の罠4）。③の回折の計算では、まず λmin の光子についてピークの角度を求めます。</p>
+<p>既存の問題との違いも明記しておきます。<a href="grating-photo-map.html">組み合わせ問題GN・切り分けマップ第17問</a>も回折と波長と光子をつなぎますが、向きが逆です。GN は回折格子で波長を測って光電効果へ進み、GV は電圧から波長を決めて結晶で角度を測ります。<a href="excitation-emission-grating-map.html">組み合わせ問題GP・切り分けマップ第19問</a>とは光子の作り方が違います。GP の光子は原子の準位差でエネルギーが決まりますが、GV の光子は制動放射で、上限 eV までの連続スペクトルになります。</p>
+<p>土台になっている問題：<a href="photoelectric.html">第15問・光電効果</a>（光子のエネルギー E = hc/λ の土台）、<a href="bohr.html">第21問・ボーア模型・ド・ブロイ波長</a>（原子と波長の土台。電子の波長は⑤の罠1で区別します）、<a href="grating-photo-map.html">組み合わせ問題GN・切り分けマップ第17問</a>（回折で波長と角度がつながることの土台）、<a href="photoelectric-accel-circle-map.html">組み合わせ問題GH・切り分けマップ第11問</a>（電子を電場で加速して速さを求めることの土台）。GV では、電圧から波長を決め、結晶の回折で角度に変えるところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で電子が加速され、エネルギー eV が決まります。②でそのエネルギーが光子の波長 λmin に変わります。③で波長が結晶の回折の角度になります。④では、電力の行き先と、ピークが n = 6 までしかないことを監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-xrayBraggMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①加速ではV=20kV、K=20.0keV。②光子ではλmin=0.06216nm。③回折ではd=0.20nm、θ1=8.94°。④監査ではP=40W、nは6まで。橋渡し量はeV→λmin→sinθ。"></svg>
+<script type="application/json" id="scene-xrayBraggMap-map">{"type":"xrayBraggMap","phase":"map","VV":20000,"IA":0.002,"dM":2e-10,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.11e-31,"VVaryLowV":10000,"VVaryHighV":40000,"dVaryM":3e-10}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①電子の加速</td><td>陰極→陽極、V = 20 kV</td><td>K = eV と速さ v</td><td><strong>K = 20.0 keV</strong></td></tr>
+<tr><td>②光子の波長</td><td>E = hc/λ、上限は eV</td><td>λmin とスペクトルの形</td><td><strong>λmin = 0.06216 nm</strong></td></tr>
+<tr><td>③ブラッグ回折</td><td>2d sinθ = nλ、d = 0.20 nm</td><td>ピークの角度と個数</td><td><strong>θ1 = 8.94°、n は 6 まで</strong></td></tr>
+<tr><td>④監査</td><td>P = VI、sinθ ≤ 1</td><td>電力の行き先と n の上限</td><td><strong>P = 40 W、到達率 1.25×10¹⁶ 個/s</strong></td></tr>
+</table>
+<ul>
+<li>① 加速——K = eV = 3.20×10⁻¹⁵ J（20.0 keV）、v = 8.38×10⁷ m/s（0.279c）</li>
+<li>② 光子——λmin = hc/eV = 0.06216 nm。実際の X線は λ ≥ λmin の連続スペクトル</li>
+<li>③ 回折——θ = 8.94°、18.11°、27.79°、38.43°、50.98°、68.80°（n = 1〜6）。n = 7 は sinθ &gt; 1 で存在しない</li>
+<li>④ 監査——P = 40 W、電子の到達率 1.25×10¹⁶ 個/s。上限でも光子電力は 40 W で、実際は大部分が熱</li>
+<li>⑤ 罠：電子のド・ブロイ波長を使う、ブラッグ条件の 2 を落とす、λmin を「X線の波長」と思い込む、θ を法線からの角と取り違える、n を無限に数える</li>
+<li>⑥ 変えたら：V = 10 kV、V = 40 kV、d = 0.30 nm</li>
+</ul>
+<p>図の縮尺：速度の矢印は 75 px、エネルギーの矢印は 200 px、スペクトルの横軸は 1400 px/nm で峰の高さは 150 px、光子のエネルギーの帯は 14 px/keV、格子面の間隔は 50 px（250 px/nm）で回折の図の角度は n = 3 の θ = 27.79°、ピークの横軸は 310 px/90°、罠の棒は 3.2 px/°、変奏の棒は 10 px/°、監査の棒は 7 px/W（熱の棒だけ模式図）です。</p>
+
+<div class="step" id="step1">
+<h2>① X線管と電子の加速：運動エネルギーは eV</h2>
+<p>まずスライスを決めます。見るのは、陰極から陽極まで電子が加速される区間だけです。電子は電圧 V = 2.0×10⁴ V の電場から仕事 eV を受け取り、陽極に着くときの運動エネルギーは K = eV = 1.60×10⁻¹⁹ × 2.0×10⁴ = 3.20×10⁻¹⁵ J です。電子ボルトで書くと 20.0 keV です。速さは ½mv² = eV から、v = √(2eV/m) = 8.38×10⁷ m/s になります。光速との比は 0.279 で、光速の約 28% です。非相対論の式で計算していますが、補正の大きさは④で監査します。</p>
+<svg class="fig" data-scene="scene-xrayBraggMap-tube" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="X線管。陰極から陽極へ電子が加速電圧V=20kVで加速され、K=eV=3.20×10⁻¹⁵J、v=8.38×10⁷m/s（0.279c）で陽極にぶつかり、X線が出る。"></svg>
+<script type="application/json" id="scene-xrayBraggMap-tube">{"type":"xrayBraggMap","phase":"tube","VV":20000,"IA":0.002,"dM":2e-10,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.11e-31,"VVaryLowV":10000,"VVaryHighV":40000,"dVaryM":3e-10}</script>
+<p>陽極にぶつかった電子は止まります。そのとき、運動エネルギーは陽極の熱と X線の光子に分かれます。光子1個が受け取れるエネルギーは、電子が1回の衝突で全部渡す場合が最大で、上限は eV = 20.0 keV です。エネルギーの保存から、これより大きなエネルギーの光子は作れません。次の②では、この上限が波長の下限に変わります。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>K = eV = 20.0 keV、v = 8.38×10⁷ m/s。次の②では、光子のエネルギーの上限 eV を、E = hc/λ で波長に変えます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① K = eV = 3.20×10⁻¹⁵ J（20.0 keV）、v = √(2eV/m) = 8.38×10⁷ m/s（0.279c）で、光子1個のエネルギーの上限が eV であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 光子の最短波長：λmin = hc/eV</h2>
+<p>スライスが変わりました。今度は、陽極で生まれる光子だけを見ます。光子のエネルギーは E = hc/λ です。エネルギーが大きいほど波長は短くなります。エネルギーの上限が eV なので、波長には下限があります：λmin = hc/eV = (6.63×10⁻³⁴ × 3.00×10⁸)/(3.20×10⁻¹⁵) = 6.216×10⁻¹¹ m = 0.06216 nm です。これより短い波長の X線は、この管からは出てきません。</p>
+<svg class="fig" data-scene="scene-xrayBraggMap-spectrum" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="連続スペクトル。λmin=0.06216nmより短い側にはX線が出ず、λ≥λminの側に山が広がる。短波長限界はλminで切れる。"></svg>
+<script type="application/json" id="scene-xrayBraggMap-spectrum">{"type":"xrayBraggMap","phase":"spectrum","VV":20000,"IA":0.002,"dM":2e-10,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.11e-31,"VVaryLowV":10000,"VVaryHighV":40000,"dVaryM":3e-10}</script>
+<p>図の山は連続スペクトルです。λmin のところで強さは 0 から立ち上がり、少し長い側に峰があって、長い側へなだらかに下がります。λmin は「X線の波長」そのものではなく、短い側の限界です（⑤の罠3）。λmin の光子は最大エネルギー 20.0 keV の少数派で、ほとんどの光子はそれより小さいエネルギー、つまり長い波長を持ちます。回折の計算では、まずこの λmin の光子について角度を求めます。波長が長い光子は、③の式で λ を大きくすれば同じように扱えます。</p>
+<svg class="fig" data-scene="scene-xrayBraggMap-photon" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの変換。電子のK=20.0keVがE=hc/λで光子の最大エネルギーになり、λmin=0.06216nmになる。光子のEは0から20.0keVのあいだ。"></svg>
+<script type="application/json" id="scene-xrayBraggMap-photon">{"type":"xrayBraggMap","phase":"photon","VV":20000,"IA":0.002,"dM":2e-10,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.11e-31,"VVaryLowV":10000,"VVaryHighV":40000,"dVaryM":3e-10}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>λmin = 0.06216 nm。次の③では、この波長をブラッグ条件 2d sinθ = nλ に入れて、ピークの角度を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② λmin = hc/eV = 0.06216 nm で、光子のエネルギーは 0〜20.0 keV、実際の X線は λ ≥ λmin の連続スペクトルであることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ ブラッグ回折：2d sinθ = nλ で角度が決まる</h2>
+<p>スライスがまた変わりました。今度は、結晶に当たる X線だけを見ます。格子面は間隔 d = 0.20 nm で並んでいます。上の面で反射した光と、下の面で反射した光の経路差は、往復の分で 2d sinθ です。ここで θ は、光線と格子面とのなす角です。経路差が波長の整数倍になるとき、2つの光は強め合います：2d sinθ = nλ（n = 1、2、3、…）です。経路差の 2 を落とすのはまちがいです（⑤の罠2）。図は、角度が読み取りやすい n = 3 の場合（θ = 27.79°）で描いています。垂線の足から測った経路差が 2d sinθ = 3λ になることを、図で確かめてください。</p>
+<svg class="fig" data-scene="scene-xrayBraggMap-bragg" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ブラッグ回折の幾何。格子面2枚（間隔d=0.20nm）で反射した光の経路差は2dsinθ。図はn=3、θ=27.79°で、経路差は3λになる。θは格子面との角。"></svg>
+<script type="application/json" id="scene-xrayBraggMap-bragg">{"type":"xrayBraggMap","phase":"bragg","VV":20000,"IA":0.002,"dM":2e-10,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.11e-31,"VVaryLowV":10000,"VVaryHighV":40000,"dVaryM":3e-10}</script>
+<p>λ = λmin = 0.06216 nm、d = 0.20 nm を入れると、sinθ = nλ/2d = n × 0.15539 です。n を増やしていくと、θ は次のようになります。</p>
+<table>
+<tr><th>n</th><th>sinθ = nλ/2d</th><th>θ（格子面との角）</th></tr>
+<tr><td>1</td><td>0.15539</td><td>8.94°</td></tr>
+<tr><td>2</td><td>0.31078</td><td>18.11°</td></tr>
+<tr><td>3</td><td>0.46617</td><td>27.79°</td></tr>
+<tr><td>4</td><td>0.62156</td><td>38.43°</td></tr>
+<tr><td>5</td><td>0.77695</td><td>50.98°</td></tr>
+<tr><td>6</td><td>0.93234</td><td>68.80°</td></tr>
+</table>
+<p>n = 7 では sinθ = 1.09 となり、1 を超えるので角度は存在しません。ピークは n = 6 までです。これは 2d/λ = 6.44 から、n ≤ 6.44、つまり n = 6 までと数えることと同じです（⑤の罠5）。θ は格子面との角なので、法線からの角は 90° − θ で、n = 1 では 81.06° です（⑤の罠4）。入射角を法線から測る習慣と混同しないでください。</p>
+<svg class="fig" data-scene="scene-xrayBraggMap-peaks" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ブラッグのピーク。n=1は8.94°、n=2は18.11°、n=3は27.79°、n=4は38.43°、n=5は50.98°、n=6は68.80°。n=7はsinθが1を超えるので無い。"></svg>
+<script type="application/json" id="scene-xrayBraggMap-peaks">{"type":"xrayBraggMap","phase":"peaks","VV":20000,"IA":0.002,"dM":2e-10,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.11e-31,"VVaryLowV":10000,"VVaryHighV":40000,"dVaryM":3e-10}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>θ1 = 8.94°、ピークは n = 6 まで（68.80°）。次の④では、電力の行き先と、n の上限の理由を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ sinθ = nλ/2d = n × 0.15539 から θ = 8.94°、18.11°、27.79°、38.43°、50.98°、68.80° が得られ、n = 7 は sinθ &gt; 1 で存在せず、法線からは 81.06°（n = 1）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 監査：電力 40 W の行き先と、近似の大きさ</h2>
+<p>最後のスライスです。管に入る電力は P = VI = 2.0×10⁴ × 2.0×10⁻³ = 40 W です。電子の到達率は I/e = 1.25×10¹⁶ 個/s です。仮に、すべての電子が λmin の光子を1個ずつ出したとすると、光子の率も 1.25×10¹⁶ 個/s で、光子の電力は 1.25×10¹⁶ × 3.20×10⁻¹⁵ = 40 W になります。入力電力とちょうど一致するので、これは効率 100% の上限です。実際は、電子のエネルギーの大部分が陽極の熱になり、X線になるのは一部だけです。40 W のうち何 W が X線になるかは、この問題の条件だけでは決まりません。監査で言えるのは「上限は 40 W」までです。</p>
+<svg class="fig" data-scene="scene-xrayBraggMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電力の監査。入力電力P=VI=40W。全電子がλmin光子を1個ずつ出す上限でも光子電力は40W。実際は大部分が陽極の熱。電子の到達率は1.25×10¹⁶個/s。非相対論近似では相対論の速さは2.8%小さい。"></svg>
+<script type="application/json" id="scene-xrayBraggMap-audit">{"type":"xrayBraggMap","phase":"audit","VV":20000,"IA":0.002,"dM":2e-10,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.11e-31,"VVaryLowV":10000,"VVaryHighV":40000,"dVaryM":3e-10}</script>
+<p>近似の監査もします。①の速さは非相対論の式で求めました。相対論で計算すると、γ = 1 + eV/mc² = 1.039 となり、速さは 8.15×10⁷ m/s で、非相対論の値より 2.8% 小さくなります。ただし、λmin はエネルギーの保存 eV = hc/λmin から決まるので、速さの近似の影響を受けません。ブラッグ角も λmin と d だけで決まるので、③の答えは近似によらずそのまま成り立ちます。監査をまとめます。エネルギーは eV が上限で λmin を決め、ピークは sinθ ≤ 1 から n = 6 まで、電力は上限 40 W、という3つの監査が閉じます。</p>
+<div class="bridge"><strong>答え：</strong>電子の運動エネルギーは 20.0 keV、速さは 8.38×10⁷ m/s です。光子の最短波長は λmin = 0.06216 nm で、λmin の X線のブラッグ回折のピークは θ = 8.94°、18.11°、27.79°、38.43°、50.98°、68.80°（n = 1〜6）です。入力電力は 40 W で、X線の電力の上限も 40 W です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ P = VI = 40 W、到達率 I/e = 1.25×10¹⁶ 個/s で上限の光子電力が 40 W に一致し、相対論では速さが 2.8% 小さいが λmin とブラッグ角は影響を受けないことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：電子のド・ブロイ波長をブラッグ条件に入れる——まちがいです。電子の波長は λe = h/mv = 0.00868 nm で、これを入れると θ = 1.24° になります。しかし、結晶で回折するのは光子です。使う波長は光子の λmin = 0.06216 nm で、θ1 = 8.94° が正しくなります。電子の波長が効くのは電子回折の話で、この問題では出てきません。</p>
+<p>罠2：ブラッグ条件の 2 を落として d sinθ = λ とする——まちがいです。この計算では θ = 18.11° になります。これは本当は n = 2 のピークの位置で、n = 1 のピーク（8.94°）を見落とします。経路差は、下の面まで行って戻る往復の分で 2d sinθ です。③の図で、垂線の足から測った往復の長さを確認してください。</p>
+<p>罠3：λmin を「X線の波長」と思い込む——まちがいです。λmin は短い側の限界で、実際の X線は λ ≥ λmin の連続スペクトルです。③で求めた角度は λmin の光子に対するもので、波長の長い光子は sinθ = nλ/2d の λ が大きくなる分、大きな角度にピークを持ちます。「この管の X線の波長は 0.06216 nm」とは言えません。</p>
+<p>罠4：θ を法線からの角と取り違える——まちがいです。ブラッグ条件の θ は格子面との角です。法線からの角は 90° − θ で、n = 1 では 81.06° です。屈折や反射で使う法線からの入射角と混同すると、答えが大きくずれます。図の棒は、法線からの角が θ1 の約 9 倍になることを示しています。</p>
+<p>罠5：n を無限に数える——まちがいです。sinθ ≤ 1 なので、n ≤ 2d/λ = 6.44、つまり n = 6 までです。n = 7 では sinθ = 1.09 となり、角度が存在しません。ピークの個数は、波長と面間隔の比で上限が決まります。</p>
+<svg class="fig" data-scene="scene-xrayBraggMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の対比。電子のλeでは1.24°（正しくは8.94°）、2を落とすと18.11°でn=2の位置、法線からは81.06°（正しくは格子面との角8.94°）。罠3と5は本文の監査で確かめる。"></svg>
+<script type="application/json" id="scene-xrayBraggMap-trap">{"type":"xrayBraggMap","phase":"trap","VV":20000,"IA":0.002,"dM":2e-10,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.11e-31,"VVaryLowV":10000,"VVaryHighV":40000,"dVaryM":3e-10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 電子の λe では θ = 1.24°（正しくは λmin で 8.94°）、2 を落とすと 18.11° で n = 2 の位置になり、λmin は短波長側の限界で、法線からは 81.06°、n は 6 までであることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 加速電圧を V = 1.0×10⁴ V（10 kV）に下げます。λmin = hc/eV は 2 倍の 0.12431 nm になり、θ1 = 18.11° になります。これは本問の n = 2 の角度と同じです。2d/λ = 3.22 なので、ピークは n = 3 まで減ります。電圧を下げると波長が長くなり、ピークは大きな角度へ寄って、個数は減ります。</p>
+<p>(B) 加速電圧を V = 4.0×10⁴ V（40 kV）に上げます。λmin は半分の 0.03108 nm になり、θ1 = 4.46° になります。2d/λ = 12.87 なので、ピークは n = 12 まで増えます。電圧を上げると波長が短くなり、ピークは小さな角度に集まって、個数は増えます。θ1 がちょうど半分にならないのは、sinθ が λ に比例し、θ はその逆正弦で決まるためです（小さい角度ではほぼ比例します）。</p>
+<p>(C) 結晶の面間隔を d = 0.30 nm に変えます（V は元のまま）。λmin は変わらないので、sinθ1 = λ/2d が小さくなり、θ1 = 5.95° になります。2d/λ = 9.65 なので、ピークは n = 9 まで増えます。面間隔が広い結晶ほど、ピークは小さな角度に現れて個数が増えます。角度は λ と d の比だけで決まるので、V を変えることと d を変えることは、比 λ/2d を通じて同じ方向に効きます。</p>
+<svg class="fig" data-scene="scene-xrayBraggMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらのθ1の比べ。V=10kVでは18.11°（λ=0.124nm、nは3まで）、本問V=20kVは8.94°（nは6まで）、V=40kVでは4.46°（λ=0.031nm、nは12まで）、d=0.30nmでは5.95°（nは9まで）。"></svg>
+<script type="application/json" id="scene-xrayBraggMap-vary">{"type":"xrayBraggMap","phase":"vary","VV":20000,"IA":0.002,"dM":2e-10,"hJs":6.63e-34,"cMs":300000000,"eC":1.6e-19,"mKg":9.11e-31,"VVaryLowV":10000,"VVaryHighV":40000,"dVaryM":3e-10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) V = 10 kV で λmin = 0.12431 nm・θ1 = 18.11°・n は 3 まで、(B) V = 40 kV で λmin = 0.03108 nm・θ1 = 4.46°・n は 12 まで、(C) d = 0.30 nm で θ1 = 5.95°・n は 9 までであることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第25問です。①加速では、K = eV = 20.0 keV、v = 8.38×10⁷ m/s を求めました。②光子では、E = hc/λ から λmin = 0.06216 nm を求め、実際の X線は λ ≥ λmin の連続スペクトルであることを確かめました。③回折では、2d sinθ = nλ から θ = 8.94°〜68.80°（n = 1〜6）を求めました。④監査では、電力 40 W の上限と、相対論補正が λmin に影響しないことを確かめました。系（電子→光子→結晶）で切り、橋渡し量 eV→λmin→sinθ でつなぐことが、この問題の要点です。GN では回折から波長を測りましたが、GV では電圧から波長を決めて角度を測ります。</p>
+<p>土台で確かめる：<a href="photoelectric.html">第15問・光電効果</a>（E = hc/λ の土台）、<a href="bohr.html">第21問・ボーア模型・ド・ブロイ波長</a>（原子と波長の土台）、<a href="grating-photo-map.html">組み合わせ問題GN・切り分けマップ第17問</a>（回折と波長の土台）、<a href="photoelectric-accel-circle-map.html">組み合わせ問題GH・切り分けマップ第11問</a>（電子の加速の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboXrayBraggMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
