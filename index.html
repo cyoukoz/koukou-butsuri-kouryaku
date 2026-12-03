@@ -1246,6 +1246,12 @@
   <p><a href="content/mechanics/pendulum-collide-slope-map.html">切り分けマップ第4問 振り子→合体衝突→粗い斜面のドリルを開く →</a></p>
   <p id="progress-combo-pendulum-collide-slope-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題GB：切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動</h2>
+  <p>Phase 3「切り分けマップ」形式の第5問。スイッチの状態で切り、系で切り、橋渡し量（電荷 Q0→共通電圧 V′→周期 T）でつなぐ。設定は C1 = C2 = 100 μF（C2 は初め電荷なし）、電池 10 V、Rc = 100 Ω、L = 10 mH（抵抗無視）。フェーズ1（系：電池＋Rc＋C1）：τc = 10 ms、Q0 = 1.00 mC、U1 = 5.00 mJ、電池の仕事 10.0 mJ の半分 5.00 mJ が熱、t = τc で q = 0.632 mC。フェーズ2（系：C1＋C2、孤立系）：電荷保存で V′ = 5.00 V、各 0.500 mC、U′ = 2.50 mJ、損失 2.50 mJ。フェーズ3（系：並列容量＋L）：ω = 707 rad/s、T = 8.89 ms、Imax = 0.707 A、T/8 では UC = UL = 1.25 mJ。収支は電池 10.0 = 熱 5.00 + 損失 2.50 + 振動 2.50 mJ。「分配でエネルギー保存」はまちがい（V′ = 7.07 V、電荷 1.41 mC になる）。C1 だけの周期 6.28 ms、振幅 10 V の Imax = 1.41 A もまちがい。C2 = 300 μF では V′ = 2.50 V・T = 12.6 ms、分配なしでは T = 6.28 ms、20 V では T 不変で Imax = 1.41 A、L = 40 mH では T = 17.8 ms。橋渡し量は「電荷と電圧」。</p>
+  <p><a href="content/mechanics/cap-share-lc-map.html">切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動のドリルを開く →</a></p>
+  <p id="progress-combo-cap-share-lc-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -1849,6 +1855,8 @@
       p.comboSlopeRailInductionTerminalMapDone ? '進捗：組み合わせ問題FZ・切り分けマップ第3問 斜面レールの棒→電磁誘導→終端速度を完了済み ✓' : '進捗：まだ組み合わせ問題FZ・切り分けマップ第3問 斜面レールの棒→電磁誘導→終端速度は未完了';
     document.getElementById('progress-combo-pendulum-collide-slope-map').textContent =
       p.comboPendulumCollideSlopeMapDone ? '進捗：組み合わせ問題GA・切り分けマップ第4問 振り子→合体衝突→粗い斜面を完了済み ✓' : '進捗：まだ組み合わせ問題GA・切り分けマップ第4問 振り子→合体衝突→粗い斜面は未完了';
+    document.getElementById('progress-combo-cap-share-lc-map').textContent =
+      p.comboCapShareLcMapDone ? '進捗：組み合わせ問題GB・切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動を完了済み ✓' : '進捗：まだ組み合わせ問題GB・切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2091,6 +2099,7 @@
     document.getElementById('progress-combo-charge-efield-bfield-drift-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-slope-rail-induction-terminal-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-pendulum-collide-slope-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-cap-share-lc-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
