@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GC：切り分けマップ第6問 粗い床→斜面→水平投射→台車のばね</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GC：切り分けマップ第6問 粗い床→斜面→水平投射→台車のばね</h1>
+<p>質量 m = 0.50 kg の小球が、速さ v0 = 8.0 m/s で右向きに滑っています。はじめに、動摩擦係数 μ = 0.20 の粗い水平な床を L = 6.0 m だけ滑ります。次に、なめらかな斜面を登って、高さ h = 1.5 m の水平な台地へ着き、そこから水平に飛び出します。飛び出した小球は、なめらかな床の上に静止していた質量 M = 0.50 kg の台車に落ちて、そのまま台車にくっつきます。台車はばね定数 k = 20 N/m のばねにつながれていて、捕獲の瞬間にばねは自然長です。斜面はなめらかで、斜面と台地のつなぎ目では速さは変わらないものとします。空気抵抗は無視し、重力加速度は g = 10 m/s² とします。求めるものは、(1) 斜面の下端での速さと摩擦熱、(2) 台地から飛び出す速さ、(3) 落下の時間・台地の端からの水平距離・着地の速さの成分、(4) 捕獲直後の速さと単振動の角振動数・周期・振幅です。</p>
+<p>この問題は、運動全体を一度に解く問題ではありません。摩擦のある床、なめらかな斜面、空中、捕獲とばねでは、使える保存則がそれぞれ違います。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>時間</strong>で切り分けます。床を滑るあいだ、斜面を登るあいだ、空中にいるあいだ、捕獲されて振動するあいだと、区間ごとに系を切り替えて解きます。橋渡し量は速さで、斜面の下端の速さ v1 が斜面へ、飛び出す速さ v2 が投射へ、その水平成分 vx が捕獲へ渡ります。とくに捕獲の区間では、保存するのは運動量の水平成分だけで、鉛直成分は地面が受け止めます。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="slope.html">第1問・斜面上の物体の力の図示</a>（重力を斜面方向と斜面に垂直な方向へ分解すること）、<a href="slope-energy.html">組み合わせ問題K・斜面＋摩擦＋エネルギー</a>（摩擦の仕事とエネルギーの収支を取ること）、<a href="projectile.html">投げ上げの動きを見る（シミュレータ）</a>（横向きの速度は変わらず、下向きの速度だけが大きくなることを動きで確かめられます）、<a href="collision.html">第12問・運動量・衝突</a>（合体衝突では運動量が保存し、運動エネルギーは減ること）、<a href="shm.html">第11問・単振動・振り子</a>（ω = √(k/m)、最大の速さは ωA であること）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は時間の区切り（フェーズ1→2→3→4）、下の段は系です。矢印に書いた量が橋渡し量です。フェーズ1では仕事とエネルギーが、フェーズ2ではエネルギー保存が、フェーズ3では成分ごとの運動が、フェーズ4では水平の運動量と単振動の式が主役です。同じ「速さ」でも、区間が変われば求め方が変わります。</p>
+<svg class="fig" data-scene="scene-fricSlopeProjCartSpringMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。フェーズ1は小球と粗い床で v1=6.32 m/s、フェーズ2は小球と斜面で v2=3.16 m/s、フェーズ3は水平投射で到達距離 1.73 m、フェーズ4は台車とばねで振幅 0.35 m。橋渡し量は速さ。"></svg>
+<script type="application/json" id="scene-fricSlopeProjCartSpringMap-map">{"type":"fricSlopeProjCartSpringMap","phase":"map","mKg":0.5,"cartMKg":0.5,"v0Ms":8,"mu":0.2,"lengthM":6,"heightM":1.5,"kNperM":20,"muVaryHigh":0.4,"muVaryLow":0.1,"g":10}</script>
+<table>
+<tr><th>フェーズ（時間）</th><th>系</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>フェーズ1：粗い床を滑る</td><td>小球＋粗い床</td><td>斜面下の速さと摩擦熱（仕事とエネルギー）</td><td><strong>v1 = 6.32 m/s、熱 6.0 J</strong></td></tr>
+<tr><td>フェーズ2：斜面を登る</td><td>小球＋斜面</td><td>飛び出す速さ（エネルギー保存）</td><td><strong>v2 = 3.16 m/s</strong></td></tr>
+<tr><td>フェーズ3：水平投射</td><td>小球＋重力</td><td>落下の時間と到達距離、着地の成分</td><td><strong>vx = 3.16 m/s、vy = 5.48 m/s、R = 1.73 m</strong></td></tr>
+<tr><td>フェーズ4：捕獲と単振動</td><td>小球＋台車＋ばね</td><td>捕獲直後の速さと振幅（水平の運動量だけ保存）</td><td><strong>u = 1.58 m/s、A = 0.354 m</strong></td></tr>
+</table>
+<ul>
+<li>① フェーズ1・系：小球＋粗い床（摩擦で減速）——v1 = √40 ≈ 6.32 m/s、熱 6.0 J、運動エネルギー 16 J → 10 J</li>
+<li>② フェーズ2・系：小球＋斜面（登る）——v2 = √10 ≈ 3.16 m/s、位置エネルギー +7.5 J</li>
+<li>③ フェーズ3・系：小球＋重力（水平投射）——t ≈ 0.55 s、R = √3 ≈ 1.73 m、vy = √30 ≈ 5.48 m/s</li>
+<li>④ フェーズ4・系：小球＋台車＋ばね（捕獲と単振動）——u ≈ 1.58 m/s、ω = √20 ≈ 4.47 rad/s、T ≈ 1.405 s、A ≈ 0.354 m</li>
+<li>⑤ 罠：着地の速さ全体で運動量保存、飛び出しに v1 を使う、捕獲でエネルギー保存、摩擦熱を忘れる、ω に m だけを使う</li>
+<li>⑥ 変えたら：μ = 0.40（飛び出さない）、μ = 0.10、μ = 0</li>
+</ul>
+<p>図の縮尺：力の矢印は 10 px/N（重力 5.0 N は 50 px、摩擦 1.0 N は 10 px）、速さの矢印は 8 px/(m/s)（v0 = 8.0 m/s は 64 px、v1 は 51 px、v2 は 25 px）、捕獲の図の速さは 14 px/(m/s)、地面の力積は 20 px/(N·s) です。設定図は 30 px/m、斜面と投射の図は 90 px/m、単振動の図の変位は 80 px/m、変えたらの振幅の棒は 240 px/m です。斜面の傾きは図示用の値で、速さの答えは高さ h だけで決まります。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① フェーズ1・系：小球＋粗い床（摩擦で減速）</h2>
+<p>まず系を決めます。出発してから斜面の下端までは、見るのは粗い床を滑る小球です。先に全体の配置を確かめます。小球は粗い床を L = 6.0 m 滑り、なめらかな斜面を登って高さ h = 1.5 m の台地から水平に飛び出し、ばねにつながれた台車に落ちます。台車は、台地の端から水平距離 R の場所にあります。R はフェーズ3で求めます。</p>
+<svg class="fig" data-scene="scene-fricSlopeProjCartSpringMap-setup" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="全体の配置。粗い床 L=6.0 m、なめらかな斜面、台地の高さ h=1.5 m、放物線の先に台車とばね。到達距離 R=1.73 m。"></svg>
+<script type="application/json" id="scene-fricSlopeProjCartSpringMap-setup">{"type":"fricSlopeProjCartSpringMap","phase":"setup","mKg":0.5,"cartMKg":0.5,"v0Ms":8,"mu":0.2,"lengthM":6,"heightM":1.5,"kNperM":20,"muVaryHigh":0.4,"muVaryLow":0.1,"g":10}</script>
+<p>床の上での力を確かめます。重力は mg = 0.50 × 10 = 5.0 N（下向き）、垂直抗力は N = 5.0 N（上向き）で、鉛直方向はつり合います。動摩擦力は f = μN = 0.20 × 5.0 = 1.0 N で、運動と逆の左向きにはたらきます。水平方向の合力は左向き 1.0 N なので、減速の大きさは a = f/m = 2.0 m/s² です。式で書くと a = μg = 2.0 m/s² です。</p>
+<svg class="fig" data-scene="scene-fricSlopeProjCartSpringMap-fric" data-show="gravity,normal,friction,vel0,vel1" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="粗い床の上の小球。重力 5.0 N と垂直抗力 5.0 N がつり合い、摩擦力 1.0 N が左向き。速さは 8.0 m/s から 6.32 m/s へ減る。"></svg>
+<script type="application/json" id="scene-fricSlopeProjCartSpringMap-fric">{"type":"fricSlopeProjCartSpringMap","phase":"fric","mKg":0.5,"cartMKg":0.5,"v0Ms":8,"mu":0.2,"lengthM":6,"heightM":1.5,"kNperM":20,"muVaryHigh":0.4,"muVaryLow":0.1,"g":10}</script>
+<p>L = 6.0 m 滑った後の速さは、等加速度運動の式 v1² = v0² − 2aL = 64 − 24 = 40 から v1 = √40 ≈ 6.32 m/s です。かかった時間は t1 = (8.0 − 6.32)/2.0 ≈ 0.84 s です。エネルギーの言葉でも確かめます。初めの運動エネルギーは (1/2)mv0² = 16 J、斜面下では (1/2)mv1² = 10 J で、減った 6.0 J が摩擦熱です。摩擦力の仕事 fL = 1.0 × 6.0 = 6.0 J とも一致します。摩擦があるので、この区間では力学的エネルギーは保存しませんが、収支は合います。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ1→2）：</strong>斜面の下端での速さ v1 = √40 ≈ 6.32 m/s（運動エネルギー 10 J）。次の区間では、この運動エネルギーが位置エネルギーと運動エネルギーに分かれます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① f = 1.0 N、a = 2.0 m/s²、v1 = √40 ≈ 6.32 m/s、t1 ≈ 0.84 s、熱 6.0 J を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② フェーズ2・系：小球＋斜面（登る）</h2>
+<p>系が変わりました。見るのは、なめらかな斜面を登る小球です。斜面がなめらかなので摩擦はなく、垂直抗力は運動の向きと垂直で仕事をしません。だから、この区間では力学的エネルギーが保存します。先に力の図示をします。重力は mg = 5.0 N（鉛直下向き）で、斜面に沿う成分と斜面に垂直な成分に分解できます。垂直抗力は斜面に垂直な成分とつり合います。図の斜面の傾きは図示用の値で、分解の大きさは傾きで変わりますが、台地での速さは傾きによらず、高さ h だけで決まります。</p>
+<svg class="fig" data-scene="scene-fricSlopeProjCartSpringMap-slope" data-show="gravity,decompSin,decompCos,normal,vel1Slope,vel2Top" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="なめらかな斜面を登る小球。重力 5.0 N の分解と垂直抗力、摩擦はない。下端の速さ 6.32 m/s が上端で 3.16 m/s になる。高さは 1.5 m。"></svg>
+<script type="application/json" id="scene-fricSlopeProjCartSpringMap-slope">{"type":"fricSlopeProjCartSpringMap","phase":"slope","mKg":0.5,"cartMKg":0.5,"v0Ms":8,"mu":0.2,"lengthM":6,"heightM":1.5,"kNperM":20,"muVaryHigh":0.4,"muVaryLow":0.1,"g":10}</script>
+<p>高さ h = 1.5 m 登る間に、位置エネルギーは mgh = 0.50 × 10 × 1.5 = 7.5 J 増えます。運動エネルギーは 10 J から 2.5 J へ減り、台地での速さは (1/2)mv2² = 2.5 J から v2 = √10 ≈ 3.16 m/s です。式で書くと v2² = v1² − 2gh = 40 − 30 = 10 です。台地は水平で、つなぎ目では速さが変わらないので、小球は水平に v2 = 3.16 m/s で飛び出します。斜面が急でも緩やかでも、高さが同じなら v2 は同じです。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ2→3）：</strong>飛び出す速さ v2 = √10 ≈ 3.16 m/s（水平向き、運動エネルギー 2.5 J）。次の区間では、この速さが水平成分のまま保たれます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② mgh = 7.5 J、運動エネルギー 10 J → 2.5 J、v2 = √10 ≈ 3.16 m/s を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ フェーズ3・系：小球＋重力（水平投射）</h2>
+<p>系がまた変わりました。見るのは、重力だけを受けた小球です。水平方向には力がはたらかないので、水平成分 vx は v2 = 3.16 m/s のまま変わりません。鉛直方向は自由落下で、初めの鉛直成分は 0 です。成分ごとに分けて解くのがこの区間の要点です。</p>
+<svg class="fig" data-scene="scene-fricSlopeProjCartSpringMap-proj" data-show="velLaunch,velX,velY,velLand" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="水平投射。台地から水平に飛び出し、放物線を描いて着地する。水平成分は 3.16 m/s のまま、鉛直成分は 5.48 m/s になり、到達距離は 1.73 m。"></svg>
+<script type="application/json" id="scene-fricSlopeProjCartSpringMap-proj">{"type":"fricSlopeProjCartSpringMap","phase":"proj","mKg":0.5,"cartMKg":0.5,"v0Ms":8,"mu":0.2,"lengthM":6,"heightM":1.5,"kNperM":20,"muVaryHigh":0.4,"muVaryLow":0.1,"g":10}</script>
+<p>落下の時間は、高さ h = 1.5 m の自由落下から t = √(2h/g) = √0.3 ≈ 0.55 s です。到達距離は R = v2·t = 3.16 × 0.55 = √3 ≈ 1.73 m で、台車は台地の端から 1.73 m の場所にあります。着地の直前、鉛直成分は vy = gt = √30 ≈ 5.48 m/s になり、水平成分は vx = 3.16 m/s のままです。着地の速さの大きさは √(vx² + vy²) = √40 ≈ 6.32 m/s で、水平から 60° 下向きです。運動エネルギーは、水平成分が 2.5 J、鉛直成分が 7.5 J で、合計 10 J です。斜面で位置エネルギーに変わった 7.5 J が、落下で運動エネルギーに戻りました。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ3→4）：</strong>着地の水平成分 vx = 3.16 m/s（水平の運動量 1.58 kg·m/s）。次の区間では、この水平成分だけが捕獲の入力になります。鉛直成分 vy = 5.48 m/s は、着地の瞬間に地面が受け止めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ t = √0.3 ≈ 0.55 s、R = √3 ≈ 1.73 m、vy = √30 ≈ 5.48 m/s、着地の速さ √40 ≈ 6.32 m/s を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ フェーズ4・系：小球＋台車＋ばね（捕獲と単振動）</h2>
+<p>系がまた変わりました。見るのは、小球と台車とばねです。捕獲は一瞬で終わりますが、着地の瞬間には地面から鉛直上向きの大きな力がはたらきます。だから、保存するのは運動量の水平成分だけです。鉛直成分の運動量 py = 0.50 × 5.48 ≈ 2.74 kg·m/s は、地面の力積 J が受け止めて消します。水平方向には外からの力積がないので、水平の運動量 px = 0.50 × 3.16 ≈ 1.58 kg·m/s が保存します。</p>
+<svg class="fig" data-scene="scene-fricSlopeProjCartSpringMap-capture" data-show="velX,velY,velLand,impulseJ,velU" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="捕獲。着地の水平成分 3.16 m/s と鉛直成分 5.48 m/s、合成は 6.32 m/s。地面の力積 J が鉛直成分を消し、捕獲後の速さは 1.58 m/s。"></svg>
+<script type="application/json" id="scene-fricSlopeProjCartSpringMap-capture">{"type":"fricSlopeProjCartSpringMap","phase":"capture","mKg":0.5,"cartMKg":0.5,"v0Ms":8,"mu":0.2,"lengthM":6,"heightM":1.5,"kNperM":20,"muVaryHigh":0.4,"muVaryLow":0.1,"g":10}</script>
+<p>捕獲後の質量は m + M = 1.0 kg なので、捕獲直後の速さは u = px/(m + M) = 1.58/1.0 ≈ 1.58 m/s（右向き）です。運動エネルギーは、着地の直前が 10 J、捕獲後が (1/2) × 1.0 × 1.58² = 1.25 J です。鉛直成分の 7.5 J は地面へ、水平成分のうち 1.25 J は合体の熱になり、残りの 1.25 J が振動のエネルギーになります。捕獲の瞬間、ばねは自然長で台車はつり合いの位置にいるので、振動は「つり合い位置で速さ最大」から始まります。</p>
+<p>振動する質量は小球と台車を合わせた m + M = 1.0 kg です。角振動数は ω = √(k/(m + M)) = √20 ≈ 4.47 rad/s、周期は T = 2π/ω ≈ 1.405 s、振動数は約 0.71 Hz です。最大の速さは捕獲直後の u = 1.58 m/s なので、振幅は A = u/ω ≈ 0.354 m です。ばねのエネルギーの最大は (1/2)kA² = 1.25 J で、捕獲直後の運動エネルギーと一致します。ばねの力の最大は kA ≈ 7.07 N、加速度の最大は ω²A ≈ 7.07 m/s² です。</p>
+<svg class="fig" data-scene="scene-fricSlopeProjCartSpringMap-shm" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="単振動の瞬間とグラフ。t=0 はつり合いで速さ最大、T/4 は振幅 0.35 m で静止、T/2 はつり合いで逆向き。周期は 1.405 s。"></svg>
+<script type="application/json" id="scene-fricSlopeProjCartSpringMap-shm">{"type":"fricSlopeProjCartSpringMap","phase":"shm","mKg":0.5,"cartMKg":0.5,"v0Ms":8,"mu":0.2,"lengthM":6,"heightM":1.5,"kNperM":20,"muVaryHigh":0.4,"muVaryLow":0.1,"g":10}</script>
+<p>途中の時刻も確かめます。t = T/4 ≈ 0.35 s では台車は右端 x = A ≈ 0.354 m で一瞬止まり、エネルギーは全部ばねのエネルギー 1.25 J です。t = T/2 ≈ 0.70 s ではつり合いの位置に戻り、速さは −1.58 m/s（左向き）です。全体のエネルギー収支を確かめます。初めの運動エネルギー 16 J のうち、摩擦熱が 6.0 J、着地で地面へ 7.5 J、合体の熱が 1.25 J、ばねのエネルギーが 1.25 J で、16.0 = 6.0 + 7.5 + 1.25 + 1.25 と収支が合います。</p>
+<div class="bridge"><strong>答え：</strong>v1 = √40 ≈ 6.32 m/s（熱 6.0 J）、v2 = √10 ≈ 3.16 m/s、t ≈ 0.55 s、R = √3 ≈ 1.73 m、vy ≈ 5.48 m/s。捕獲後は u ≈ 1.58 m/s、ω = √20 ≈ 4.47 rad/s、T ≈ 1.405 s、A ≈ 0.354 m で振動します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 水平の運動量 1.58 が保存し u ≈ 1.58 m/s、ω = √20 ≈ 4.47 rad/s、T ≈ 1.405 s、A ≈ 0.354 m、収支 16.0 = 6.0 + 7.5 + 1.25 + 1.25 J を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：着地の速さ全体で運動量保存を使う——まちがいです。速さ全体 6.32 m/s で計算すると u = 3.16 m/s、A = 0.71 m になってしまいます。着地の瞬間には地面から鉛直の力積がはたらくので、鉛直の運動量は保存しません。保存するのは水平成分だけで、正しくは u = 1.58 m/s、A = 0.354 m です。橋渡し量は「速さ」ではなく「水平成分」です。</p>
+<p>罠2：飛び出す速さに v1 を使う——まちがいです。v1 = 6.32 m/s で飛び出すと R = 3.46 m になり、台車の場所が変わってしまいます。斜面を登る間に運動エネルギーの 7.5 J が位置エネルギーに変わるので、正しくは v2 = 3.16 m/s、R = 1.73 m です。罠1と罠2は、偶然どちらも u = 3.16 m/s、A = 0.71 m になりますが、到達距離が違うので、別のまちがいです。</p>
+<p>罠3：捕獲でエネルギー保存を使う——まちがいです。エネルギー保存で解くと (1/2)(m + M)u² = 10 J から u = 4.47 m/s、A = 1.00 m になってしまいます。くっつく捕獲では運動エネルギーは減ります。橋渡し量は水平の運動量で、正しくは u = 1.58 m/s です。</p>
+<p>罠4：フェーズ1で摩擦熱を忘れる——まちがいです。摩擦を忘れると v1 = 8.0 m/s のままになり、v2 = 5.83 m/s、R = 3.19 m、A = 0.65 m になってしまいます。これは変えたら C（μ = 0）の答えです。摩擦熱 6.0 J を数えると v1 = 6.32 m/s になります。</p>
+<p>罠5：ω に小球の質量だけを使う——まちがいです。ω = √(k/m) = 6.32 rad/s とすると T = 0.99 s、A = 0.25 m になってしまいます。振動するのは小球と台車を合わせた質量 m + M = 1.0 kg なので、正しくは ω = √20 ≈ 4.47 rad/s、T ≈ 1.405 s、A ≈ 0.354 m です。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 保存するのは水平の運動量だけ、飛び出しは v2、捕獲は運動量、摩擦熱 6.0 J を数える、振動の質量は m + M を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(a) μ = 0.40 にします。減速は a = 4.0 m/s² になり、斜面下の速さは v1 = 4.00 m/s、運動エネルギーは 4.0 J、摩擦熱は 12.0 J です。台地へ登るには位置エネルギー 7.5 J が必要ですが、運動エネルギーは 4.0 J しかないので、小球は斜面の高さ 0.80 m の場所で止まります。飛び出しも捕獲も単振動も起こりません。摩擦が大きいと、結論そのものが変わります。</p>
+<p>(b) μ = 0.10 にします。減速は a = 1.0 m/s²、摩擦熱は 3.0 J で、v1 = √52 ≈ 7.21 m/s、v2 = √22 ≈ 4.69 m/s になります。到達距離は R ≈ 2.57 m と長くなり、捕獲後は u ≈ 2.35 m/s、振幅は A ≈ 0.524 m、ばねのエネルギーは 2.75 J です。周期は T ≈ 1.405 s のままで、摩擦は周期を変えません。</p>
+<p>(c) μ = 0（摩擦なし）にします。v1 = 8.0 m/s のまま斜面へ入り、v2 = √34 ≈ 5.83 m/s、R ≈ 3.19 m、u ≈ 2.92 m/s、A ≈ 0.652 m、ばねのエネルギーは 4.25 J です。罠4の答えは、この設定の答えでした。摩擦が減るほど、到達距離と振幅は大きくなります。</p>
+<svg class="fig" data-scene="scene-fricSlopeProjCartSpringMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの振幅の比較。もと 0.35 m、A は飛び出さない、B 0.52 m、C 0.65 m、罠は 0.71 m。"></svg>
+<script type="application/json" id="scene-fricSlopeProjCartSpringMap-vary">{"type":"fricSlopeProjCartSpringMap","phase":"vary","mKg":0.5,"cartMKg":0.5,"v0Ms":8,"mu":0.2,"lengthM":6,"heightM":1.5,"kNperM":20,"muVaryHigh":0.4,"muVaryLow":0.1,"g":10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (a) 高さ 0.80 m で止まり飛ばない、(b) R ≈ 2.57 m・A ≈ 0.524 m、(c) R ≈ 3.19 m・A ≈ 0.652 m を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第6問です。フェーズ1（小球＋粗い床）では、摩擦熱 6.0 J を数えて v1 = √40 ≈ 6.32 m/s を求めました。フェーズ2（小球＋斜面）では、エネルギー保存で v2 = √10 ≈ 3.16 m/s になりました。フェーズ3（小球＋重力）では、成分ごとに解いて t ≈ 0.55 s、R = √3 ≈ 1.73 m、vy ≈ 5.48 m/s を求めました。フェーズ4（小球＋台車＋ばね）では、水平の運動量だけが保存して u ≈ 1.58 m/s、ω = √20 ≈ 4.47 rad/s、T ≈ 1.405 s、A ≈ 0.354 m で振動しました。時間で切り分け、区間ごとに系と保存則を替えること、とくに捕獲では運動量の成分で分けて考えることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="slope.html">第1問・斜面上の物体の力の図示</a>、<a href="slope-energy.html">組み合わせ問題K・斜面＋摩擦＋エネルギー</a>、<a href="projectile.html">投げ上げの動きを見る（シミュレータ）</a>、<a href="collision.html">第12問・運動量・衝突</a>、<a href="shm.html">第11問・単振動・振り子</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboFricSlopeProjCartSpringMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
