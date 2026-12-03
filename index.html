@@ -1415,6 +1415,12 @@
   <p><a href="content/mechanics/parallel-wire-force-map.html">切り分けマップ第30問 直流回路→直線電流の磁場→平行導線の力→摩擦の閾値のドリルを開く →</a></p>
   <p id="progress-combo-parallel-wire-force-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第31問。系（反射と反転→光路差→明暗の条件→色と監査）で切り、橋渡し量（反転1回（位相π）→光路差2nd→明暗の条件→色（波長の列挙））でつなぐ。設定はシャボン膜 n = 1.40、緑 λ0 = 560 nm、可視域約400〜700 nm、垂直入射・吸収なし。①反射と反転：膜の中の波長 λ = λ0/n = 400 nm、表面でπ反転・裏面では反転なし。②光路差：往復は2nd。③明暗の条件：明るい 2nd = (m+1/2)λ0、暗い 2nd = mλ0、緑では明るい最小100 nm・暗い最初200 nm、d = 0は暗い（黒く見える）。④色と監査：d = 300 nmでは2nd = 840 nm、明るい波長1680/560/336 nmで可視では緑だけ、暗い波長840/420/280 nmで青が消え、赤700 nmは1.20で半端、透過では明暗が逆。位相反転を忘れる（200 nm）、屈折率を忘れる（140 nm）、二重に数える（71.4 nm）、d = 0なら何も起きないと思う、透過でも同じ色が明るいと思うのもまちがい。n = 1.33では105.26… nm、赤700 nmでは125 nm、d = 200 nmでは暗い、ガラスの上では反転2回で明暗が入れ替わり明るい最小200 nm・暗い最小100 nm。橋渡し量は「反転1回→2nd→色」。</p>
+  <p><a href="content/mechanics/thin-film-interference-map.html">切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査のドリルを開く →</a></p>
+  <p id="progress-combo-thin-film-interference-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2083,6 +2089,8 @@
       p.comboElectronBroglieSlitMapDone ? '進捗：組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉を完了済み ✓' : '進捗：まだ組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉は未完了';
     document.getElementById('progress-combo-parallel-wire-force-map').textContent =
       p.comboParallelWireForceMapDone ? '進捗：組み合わせ問題HA：切り分けマップ第30問 直流回路→直線電流の磁場→平行導線の力→摩擦の閾値を完了済み ✓' : '進捗：まだ組み合わせ問題HA：切り分けマップ第30問 直流回路→直線電流の磁場→平行導線の力→摩擦の閾値は未完了';
+    document.getElementById('progress-combo-thin-film-interference-map').textContent =
+      p.comboThinFilmInterferenceMapDone ? '進捗：組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2351,6 +2359,7 @@
     document.getElementById('progress-combo-velocity-selector-mass-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-electron-broglie-slit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-parallel-wire-force-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-thin-film-interference-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
