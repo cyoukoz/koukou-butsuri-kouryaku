@@ -1403,6 +1403,12 @@
   <p><a href="content/mechanics/velocity-selector-mass-map.html">切り分けマップ第28問 速度選別器→磁場半円→同位体の分離のドリルを開く →</a></p>
   <p id="progress-combo-velocity-selector-mass-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉</h2>
+  <p>Phase 3「切り分けマップ」形式の第29問。系（加速→運動量と波長→二重スリット→監査）で切り、橋渡し量（運動エネルギー K = eV→運動量 p = √(2meV)→波長 λ = h/p→縞間隔 Δx = λL/d）でつなぐ。設定は V = 150 V、d = 0.40 µm、L = 1.0 m、h = 6.63×10⁻³⁴ J·s、m = 9.1×10⁻³¹ kg。GV（X線管→最短波長→ブラッグ回折）との対比を明記し、GV では電子のド・ブロイ波長を使うのが罠だったが、GZ では電子そのものが干渉するのでそれが正解。①加速：K = eV = 2.40×10⁻¹⁷ J（150 eV）、v = 7.26×10⁶ m/s（v/c = 0.02421）。②運動量と波長：p = 6.61×10⁻²⁴ kg·m/s、λ = h/p = 0.1003 nm。③二重スリット：Δx = 0.2508 mm、x5 = 1.254 mm、最初の暗線 0.1254 mm、θ1 = 0.01437°。④監査：飛行時間 0.1377 µs、相対論の λ は 0.10031 nm で差 −0.0073%、±5 mm 内の明線は中心から 19 本まで。光子の式 λ = hc/eV を使う（8.2875 nm・Δx = 20.72 mm）、λ が 1/V に比例すると思う（600 V で 0.0251 nm）、暗線を nΔx とする、同じ 150 eV の光子と電子で波長が同じだと思う（82.6 倍違う）もまちがい。V = 600 V では λ = 0.0502 nm・Δx = 0.1254 mm、V = 37.5 V では λ = 0.2006 nm・Δx = 0.5016 mm、d = 0.80 µm では λ 不変・Δx = 0.1254 mm、L = 2.0 m では λ 不変・Δx = 0.5016 mm。橋渡し量は「K→p→λ→Δx」。</p>
+  <p><a href="content/mechanics/electron-broglie-slit-map.html">切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉のドリルを開く →</a></p>
+  <p id="progress-combo-electron-broglie-slit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2066,6 +2072,8 @@
       p.comboRlEnergyHeatMapDone ? '進捗：組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査を完了済み ✓' : '進捗：まだ組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査は未完了';
     document.getElementById('progress-combo-velocity-selector-mass-map').textContent =
       p.comboVelocitySelectorMassMapDone ? '進捗：組み合わせ問題GY：切り分けマップ第28問 速度選別器→磁場半円→同位体の分離を完了済み ✓' : '進捗：まだ組み合わせ問題GY：切り分けマップ第28問 速度選別器→磁場半円→同位体の分離は未完了';
+    document.getElementById('progress-combo-electron-broglie-slit-map').textContent =
+      p.comboElectronBroglieSlitMapDone ? '進捗：組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉を完了済み ✓' : '進捗：まだ組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2332,6 +2340,7 @@
     document.getElementById('progress-combo-elevator-string-beat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-rl-energy-heat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-velocity-selector-mass-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-electron-broglie-slit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
