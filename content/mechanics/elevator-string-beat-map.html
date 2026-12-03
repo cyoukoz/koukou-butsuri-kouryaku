@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GW：切り分けマップ第26問 加速する張力→弦の振動数→うなり</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GW：切り分けマップ第26問 加速する張力→弦の振動数→うなり</h1>
+<p>エレベーターの中に、水平に張った弦があります。弦の一端は壁に固定され、他端は壁際の滑車を通って鉛直に垂れ、質量 M = 2.0 kg のおもりがつるされています。振動するのは水平部分で、ブリッジ間の長さは L = 0.50 m です。弦の線密度は μ = 2.4×10⁻³ kg/m で、弦の全質量は μL = 1.2×10⁻³ kg です。エレベーターは上向きに加速度 a = 2.0 m/s² で加速しています（g = 10 m/s²）。弦の基本音と、振動数 f音叉 = 103 Hz の音叉を同時に鳴らすと、うなりが聞こえます。求めるものは、(1) 弦の張力 T、(2) 弦を伝わる波の速さ v と基本振動数 f1、(3) うなりの振動数、(4) 空気中の波長の監査と、条件を変えたときの変化、です。</p>
+<p>この問題は、弦の振動数の式 f1 = (1/2L)√(T/μ) をいきなり使う問題ではありません。張力 T がまだ分かりません。張力は、おもりの運動から決まります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（おもりの運動→弦の波→音の重ね合わせ）</strong>で切り分けます。橋渡し量は、①で決まる張力 T から波の速さ v = √(T/μ) へ、さらに基本振動数 f1 = v/2L へ、最後にうなり |f1 − f音叉| へとつながります。④では、空気中の波長と自由落下の極限で監査します。</p>
+<p><strong>モデルの明記：</strong>弦は軽く、滑車は摩擦がなく軽いものとします。そのため張力は弦全体で同じ T です。おもりはエレベーターと一緒に上向きに加速するので、静止した系から見た運動方程式で扱います（見かけの重力は使いません）。弦は両端固定で、ブリッジの位置が節になります。基本振動は λ1 = 2L です。波の速さは v = √(T/μ) で、μ は線密度です（弦の全質量ではありません。⑤の罠3）。うなりは、2つの音の振動数の差の絶対値です。空気中の音速は 340 m/s とします。</p>
+<p>既存の問題との違いも明記しておきます。<a href="string-sound-beat-map.html">組み合わせ問題GF・切り分けマップ第9問</a>も弦から音とうなりへ進みますが、GF では弦の振動数が与えられたところから出発します。GW では、振動数そのものを力学（加速する系の張力）から決めるところが新しいところです。温度から音速を決める気柱の問題とは、橋渡し量が張力である点が違います。</p>
+<p>土台になっている問題：<a href="standing-wave.html">第14問・定常波・共鳴</a>（両端固定で λ1 = 2L になることの土台）、<a href="travelling-wave.html">第23問・進行波・位相</a>（v = fλ の土台）、<a href="string-sound-beat-map.html">組み合わせ問題GF・切り分けマップ第9問</a>（弦→音→うなりの土台）、<a href="slope-pulley.html">組み合わせ問題A・斜面＋滑車＋摩擦</a>（滑車と張力の土台）。GW では、加速するおもりの運動方程式から張力を決め、その張力が弦の振動数を決めるところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でおもりの運動方程式から張力 T が決まります。②で張力が弦の波の速さと基本振動数に変わります。③で弦の音と音叉の音が重なってうなりになります。④では、空気中の波長が弦の上の波長と違うことと、自由落下の極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-elevatorStringBeatMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①張力ではT=24N。②弦の波ではv=100m/s、f1=100Hz。③うなりでは3.0Hz（音叉103Hz）。④監査では空気中λ=3.40m。橋渡し量はT→v→f1→うなり。"></svg>
+<script type="application/json" id="scene-elevatorStringBeatMap-map">{"type":"elevatorStringBeatMap","phase":"map","MKg":2,"LM":0.5,"muKgM":0.0024,"aUpMs2":2,"gMs2":10,"fForkHz":103,"cAirMs":340}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①張力</td><td>おもりの運動、上向き a = 2.0 m/s²</td><td>T − Mg = Ma から T</td><td><strong>T = 24 N</strong></td></tr>
+<tr><td>②弦の波</td><td>v = √(T/μ)、λ1 = 2L</td><td>v と f1 と倍振動</td><td><strong>v = 100 m/s、f1 = 100 Hz</strong></td></tr>
+<tr><td>③うなり</td><td>弦の音 100 Hz と音叉 103 Hz</td><td>差の絶対値</td><td><strong>うなり 3.0 Hz</strong></td></tr>
+<tr><td>④監査</td><td>空気中は音速 340 m/s</td><td>波長の変化と自由落下の極限</td><td><strong>空気中 3.40 m、自由落下で T = 0</strong></td></tr>
+</table>
+<ul>
+<li>① 張力——T = M(g+a) = 24 N（Mg = 20 N より Ma = 4 N だけ大きい）</li>
+<li>② 弦の波——v = √(T/μ) = 100 m/s、λ1 = 2L = 1.0 m、f1 = 100 Hz</li>
+<li>③ うなり——|100 − 103| = 3.0 Hz（周期 0.333 s、1秒に3回強弱）</li>
+<li>④ 監査——空気中の波長は弦の音で 3.40 m、音叉で 3.30 m。振動数は変わらない。自由落下では T = 0</li>
+<li>⑤ 罠：張力を Mg とする、基本振動の波長を L とする、波の速さに弦の全質量を使う、うなりを和とする、下向き加速の符号を間違える、弦の上の波長を空気中の波長と思う</li>
+<li>⑥ 変えたら：静止・等速、下向き加速、上向き a = 5.0 m/s²、L = 1.0 m、M = 4.0 kg</li>
+</ul>
+<p>図の縮尺：力の矢印は 2 px/N、加速度の矢印は 20 px/(m/s²)、弦の長さは 280 px/m、力の棒は 8 px/N、定常波の振幅は 20 px、振動数の棒は 2.0 px/Hz、うなりの横軸は 480 px/s で振幅は 38 px/単位、罠の棒は 1.05 px/Hz、変奏の棒は 1.3 px/Hz、波長の棒は 62 px/m です。</p>
+
+<div class="step" id="step1">
+<h2>① 張力：運動方程式 T − Mg = Ma</h2>
+<p>まずスライスを決めます。見るのは、おもりの運動だけです。おもりにはたらく力は、上向きの張力 T と下向きの重力 Mg です。おもりはエレベーターと一緒に上向きに a = 2.0 m/s² で加速しているので、上向きを正として運動方程式は T − Mg = Ma です。Mg = 2.0 × 10 = 20 N、Ma = 2.0 × 2.0 = 4 N なので、T = M(g+a) = 2.0 × 12 = 24 N になります。張力を T = Mg = 20 N とするのはまちがいです（⑤の罠1）。加速している分だけ、張力は重力より大きくなります。</p>
+<svg class="fig" data-scene="scene-elevatorStringBeatMap-elevator" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エレベーター内の装置。水平の弦（L=0.50m）が滑車を通っておもりM=2.0kgをつるす。エレベーターは上向きa=2.0m/s²で加速し、張力T=24Nは重力Mg=20Nより大きい。"></svg>
+<script type="application/json" id="scene-elevatorStringBeatMap-elevator">{"type":"elevatorStringBeatMap","phase":"elevator","MKg":2,"LM":0.5,"muKgM":0.0024,"aUpMs2":2,"gMs2":10,"fForkHz":103,"cAirMs":340}</script>
+<p>図の矢印は縮尺どおりです。張力の矢印（24 N）は重力の矢印（20 N）より長く、その差 4 N が Ma に対応します。下向きに加速する場合は符号が変わって T = M(g−a) になります（⑥で確かめます）。符号は、運動方程式 T − Mg = M×（上向きを正とした加速度）で決まります（⑤の罠5）。</p>
+<svg class="fig" data-scene="scene-elevatorStringBeatMap-tension" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="運動方程式の棒の対比。張力T=24N、重力Mg=20N、合力Ma=4N。T−Mg=Maで、T=M(g+a)=24N。静止ならT=Mg=20N。"></svg>
+<script type="application/json" id="scene-elevatorStringBeatMap-tension">{"type":"elevatorStringBeatMap","phase":"tension","MKg":2,"LM":0.5,"muKgM":0.0024,"aUpMs2":2,"gMs2":10,"fForkHz":103,"cAirMs":340}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>T = M(g+a) = 24 N。次の②では、この張力を v = √(T/μ) に入れて、弦の波の速さを求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① T − Mg = Ma から T = M(g+a) = 24 N となり、Mg = 20 N より Ma = 4 N だけ大きいことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 弦の波：v = √(T/μ) と基本振動数 f1 = v/2L</h2>
+<p>スライスが変わりました。今度は、弦の上を伝わる波だけを見ます。弦の波の速さは v = √(T/μ) です。T = 24 N、μ = 2.4×10⁻³ kg/m を入れると、v = √(24/2.4×10⁻³) = √10000 = 100 m/s になります。割るのは線密度 μ で、弦の全質量 μL = 1.2×10⁻³ kg ではありません（⑤の罠3）。弦は両端固定なので、基本振動では両端が節、中央が腹になり、波長は λ1 = 2L = 1.0 m です。λ1 = L とするのはまちがいです（⑤の罠2）。基本振動数は f1 = v/λ1 = v/2L = 100/1.0 = 100 Hz になります。</p>
+<svg class="fig" data-scene="scene-elevatorStringBeatMap-string" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="両端固定の定常波。基本振動はλ1=1.0m・f1=100Hz、第2倍振動はλ2=0.50m・200Hz、第3倍振動はλ3=0.333m・300Hz。両端が節で、腹の数が倍振動の次数になる。"></svg>
+<script type="application/json" id="scene-elevatorStringBeatMap-string">{"type":"elevatorStringBeatMap","phase":"string","MKg":2,"LM":0.5,"muKgM":0.0024,"aUpMs2":2,"gMs2":10,"fForkHz":103,"cAirMs":340}</script>
+<p>倍振動も同じ速さ v = 100 m/s で決まります。第 n 倍振動では腹が n 個でき、波長は λn = 2L/n、振動数は fn = n f1 です。第2倍振動は λ2 = 0.50 m、f2 = 200 Hz、第3倍振動は λ3 = 0.333 m、f3 = 300 Hz、第4倍振動は λ4 = 0.25 m、f4 = 400 Hz です。どの倍振動でも fn × λn = 100 m/s になることを確かめてください。弦の音として聞こえる基本音は f1 = 100 Hz です。</p>
+<svg class="fig" data-scene="scene-elevatorStringBeatMap-wave" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="張力から振動数への変換。T=24Nとμ=2.4×10⁻³からv=√(T/μ)=100m/s、f1=100Hzになる。下の棒は弦のf1=100Hzと音叉103Hzの比べ。"></svg>
+<script type="application/json" id="scene-elevatorStringBeatMap-wave">{"type":"elevatorStringBeatMap","phase":"wave","MKg":2,"LM":0.5,"muKgM":0.0024,"aUpMs2":2,"gMs2":10,"fForkHz":103,"cAirMs":340}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>v = 100 m/s、f1 = 100 Hz。次の③では、この 100 Hz の音と音叉の 103 Hz の音を重ねて、うなりを求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② v = √(T/μ) = 100 m/s、λ1 = 2L = 1.0 m、f1 = v/2L = 100 Hz で、倍振動は 200 Hz・300 Hz・400 Hz（λ は 0.50 m・0.333 m・0.25 m）であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ うなり：差の絶対値 |f1 − f音叉|</h2>
+<p>スライスがまた変わりました。今度は、空気中に出た2つの音の重ね合わせだけを見ます。弦の基本音は 100 Hz、音叉の音は 103 Hz です。2つの音を重ねると、強め合うところと弱め合うところが交互に現れ、音の強さが周期的に変わります。これがうなりで、うなりの振動数は差の絶対値 |100 − 103| = 3.0 Hz です。和 100 + 103 = 203 Hz とするのはまちがいです（⑤の罠4）。うなりの周期は 1/3.0 = 0.333 s で、1秒に3回、音が強くなったり弱くなったりします。図の包絡線は、強さの上限と下限を結んだ曲線で、半周期（0.167 s）のところで2つの音が打ち消し合って静かになります。</p>
+<svg class="fig" data-scene="scene-elevatorStringBeatMap-beats" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="うなりの波形。100Hzと103Hzを重ねると、包絡線がうなり3.0Hzで強弱を作る。うなりの周期は0.333sで、1秒に3回強弱が繰り返す。横軸は0.667sまで。"></svg>
+<script type="application/json" id="scene-elevatorStringBeatMap-beats">{"type":"elevatorStringBeatMap","phase":"beats","MKg":2,"LM":0.5,"muKgM":0.0024,"aUpMs2":2,"gMs2":10,"fForkHz":103,"cAirMs":340}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>うなり 3.0 Hz、周期 0.333 s。次の④では、弦の上の波長 1.0 m と空気中の波長が違うことを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ うなりは |100 − 103| = 3.0 Hz、周期は 0.333 s で、1秒に3回強弱が繰り返すことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 監査：波長は媒質で変わり、振動数は変わらない</h2>
+<p>最後のスライスです。弦の上の波長は λ1 = 1.0 m でしたが、これは弦の上での波長です。音が空気中に出ると、振動数は 100 Hz のまま変わらず、波長は空気中の音速で決まります：340/100 = 3.40 m です。音叉の音も、空気中では 340/103 = 3.30 m になります。弦の上の波長 1.0 m を空気中の音の波長と思い込むのはまちがいです（⑤の罠6）。変わらないのは振動数で、波長は媒質ごとに変わります。うなりが差で決まるのは、空気中でも2つの振動数が 100 Hz と 103 Hz のまま保たれるからです。</p>
+<svg class="fig" data-scene="scene-elevatorStringBeatMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="波長の監査。弦の上ではλ1=1.0m、空気中では弦の音が3.40m、音叉が3.30m。振動数は空気に出ても100Hzのまま。自由落下ではT=0で弦はたるみ、定常波は立たない。"></svg>
+<script type="application/json" id="scene-elevatorStringBeatMap-audit">{"type":"elevatorStringBeatMap","phase":"audit","MKg":2,"LM":0.5,"muKgM":0.0024,"aUpMs2":2,"gMs2":10,"fForkHz":103,"cAirMs":340}</script>
+<p>極限の監査もします。エレベーターが下向きに a = g で加速する自由落下では、T = M(g−g) = 0 になります。張力が 0 では弦はたるんでしまい、定常波は立たず、音も出ません。張力の式 T = M(g+a)（a は上向きを正）は、a = −g の極限でも正しく T = 0 を与えます。監査をまとめます。張力は運動方程式で決まり、振動数は弦から空気へ出ても保たれ、波長だけが媒質で変わる、という3つの監査が閉じます。</p>
+<div class="bridge"><strong>答え：</strong>張力は T = 24 N、弦の波の速さは v = 100 m/s、基本振動数は f1 = 100 Hz です。音叉とのうなりは 3.0 Hz（周期 0.333 s）です。空気中の波長は弦の音で 3.40 m、音叉で 3.30 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 空気中の波長は弦の音で 3.40 m、音叉で 3.30 m で、振動数は変わらず、自由落下では T = 0 で弦がたるんで定常波が立たないことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：張力を T = Mg = 20 N とする——まちがいです。加速を無視した計算では、v = √(20/μ) = 91.2871 m/s、f1 = 91.3 Hz、うなりは 11.7 Hz になります。正しくは、上向き加速で T = M(g+a) = 24 N、f1 = 100 Hz、うなり 3.0 Hz です。図の棒は、91.3 Hz と 100 Hz の差がうなりを大きく変えることを示しています。</p>
+<p>罠2：基本振動の波長を λ = L とする——まちがいです。両端固定では λ1 = 2L です。λ = L で計算すると f1 = v/L = 200 Hz になりますが、これは第2倍振動の値です。基本振動では、弦の長さが波長の半分にあたります。</p>
+<p>罠3：波の速さに弦の全質量を使う——まちがいです。v = √(T/m弦) = √(24/1.2×10⁻³) = 141.4 m/s とすると、f1 = 141.4 Hz になります。正しくは線密度 μ で割って v = √(T/μ) = 100 m/s です。式の μ は「1 m あたりの質量」で、弦全体の質量ではありません。</p>
+<p>罠4：うなりを和 100 + 103 = 203 Hz とする——まちがいです。うなりは差の絶対値 3.0 Hz です。図の棒は、和の 203 Hz と差の 3.0 Hz がまったく違う大きさであることを示しています。</p>
+<p>罠5：下向き加速でも T = M(g+a) とする——まちがいです。下向きに a = 2.0 m/s² で加速する場合は、上向きを正とした加速度が −2.0 m/s² になるので、T = M(g−a) = 16 N です。符号は運動方程式 T − Mg = M×（上向きを正の加速度）で決まります（⑥で計算します）。</p>
+<p>罠6：弦の上の波長 1.0 m を空気中の音の波長と思い込む——まちがいです。空気中では 340/100 = 3.40 m です。変わらないのは振動数で、波長は媒質で変わります（④の監査）。</p>
+<svg class="fig" data-scene="scene-elevatorStringBeatMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の対比。T=Mgでは91.3Hz（正しくは100Hz）、λ=Lでは200Hz、全質量では141.4Hz、うなりを和とすると203Hz（正しい差は3.0Hz）。罠5と6は本文で確かめる。"></svg>
+<script type="application/json" id="scene-elevatorStringBeatMap-trap">{"type":"elevatorStringBeatMap","phase":"trap","MKg":2,"LM":0.5,"muKgM":0.0024,"aUpMs2":2,"gMs2":10,"fForkHz":103,"cAirMs":340}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ T = Mg では f1 = 91.3 Hz・うなり 11.7 Hz（正しくは 100 Hz・3.0 Hz）、λ = L では 200 Hz、全質量では 141.4 Hz、和では 203 Hz になり、下向き加速では T = M(g−a) = 16 N、空気中の波長は 3.40 m であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) エレベーターが静止している、または等速で動いている場合（a = 0）です。T = Mg = 20 N、v = 91.2871 m/s、f1 = 91.3 Hz、うなりは 11.7 Hz になります。エレベーターの速度そのものは効かず、加速度だけが効きます。等速で上昇していても、静止しているときと同じ張力になります。</p>
+<p>(B) エレベーターが下向きに a = 2.0 m/s² で加速する場合です。T = M(g−a) = 16 N、v = 81.6497 m/s、f1 = 81.6 Hz、うなりは 21.4 Hz になります。張力が小さくなる分、弦の音は低くなり、音叉との差は大きくなります。</p>
+<p>(C) 上向きの加速度を a = 5.0 m/s² に強める場合です。T = M(g+a) = 30 N、v = 111.8034 m/s、f1 = 111.8 Hz、うなりは 8.80 Hz になります。弦の音が音叉の 103 Hz を追い越すので、うなりは再び大きくなります。</p>
+<p>(D) 弦の長さを L = 1.0 m に変える場合です（他は元のまま）。v = 100 m/s は変わらず、f1 = v/2L = 50 Hz、うなりは 53 Hz になります。長さが2倍になると、基本振動数は半分になります。</p>
+<p>(E) おもりを M = 4.0 kg に変える場合です（上向き a = 2.0 m/s² のまま）。T = 48 N、v = 141.4214 m/s、f1 = 141.4 Hz、うなりは 38.4 Hz になります。張力が2倍になっても、振動数は √2 倍にしかなりません。</p>
+<svg class="fig" data-scene="scene-elevatorStringBeatMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらのf1の比べ。静止・等速では91.3Hz・うなり11.7Hz、下向きa=2では81.6Hz・21.4Hz、本問は100Hz・3.0Hz、上向きa=5では111.8Hz・8.80Hz、L=1.0mでは50Hz・53Hz、M=4.0kgでは141.4Hz・38.4Hz。"></svg>
+<script type="application/json" id="scene-elevatorStringBeatMap-vary">{"type":"elevatorStringBeatMap","phase":"vary","MKg":2,"LM":0.5,"muKgM":0.0024,"aUpMs2":2,"gMs2":10,"fForkHz":103,"cAirMs":340}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) 静止・等速で T = 20 N・f1 = 91.3 Hz・うなり 11.7 Hz、(B) 下向き加速で T = 16 N・f1 = 81.6 Hz・うなり 21.4 Hz、(C) 上向き a = 5.0 m/s² で T = 30 N・f1 = 111.8 Hz・うなり 8.80 Hz、(D) L = 1.0 m で f1 = 50 Hz・うなり 53 Hz、(E) M = 4.0 kg で T = 48 N・f1 = 141.4 Hz・うなり 38.4 Hz であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第26問です。①張力では、T − Mg = Ma から T = M(g+a) = 24 N を求めました。②弦の波では、v = √(T/μ) = 100 m/s と λ1 = 2L から f1 = 100 Hz を求めました。③うなりでは、|100 − 103| = 3.0 Hz を求めました。④監査では、空気中の波長 3.40 m と自由落下で T = 0 になることを確かめました。系（おもりの運動→弦の波→音の重ね合わせ）で切り、橋渡し量 T→v→f1→うなりでつなぐことが、この問題の要点です。GF では弦の振動数が与えられていましたが、GW では振動数そのものを力学から決めます。</p>
+<p>土台で確かめる：<a href="standing-wave.html">第14問・定常波・共鳴</a>（λ1 = 2L の土台）、<a href="travelling-wave.html">第23問・進行波・位相</a>（v = fλ の土台）、<a href="string-sound-beat-map.html">組み合わせ問題GF・切り分けマップ第9問</a>（弦→音→うなりの土台）、<a href="slope-pulley.html">組み合わせ問題A・斜面＋滑車＋摩擦</a>（滑車と張力の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboElevatorStringBeatMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
