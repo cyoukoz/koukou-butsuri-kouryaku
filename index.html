@@ -1259,6 +1259,13 @@
   <p id="progress-combo-fric-slope-proj-cart-spring-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題GD：切り分けマップ第7問 粗い斜面→ループ→水平投射</h2>
+  <p>Phase 3「切り分けマップ」形式の第7問。時間で切り、系で切り、橋渡し量（速さ v1）でつなぐ。設定は小球 m = 1.0 kg、斜面 θ = 37°（sinθ = 0.60、cosθ = 0.80）・L = 5.0 m・μk = 0.25、ループ R = 0.50 m、台の高さ H = 1.25 m。フェーズ1（系：小球＋粗い斜面）：N = 8.0 N、f = 2.0 N、a = 4.0 m/s²、v1 = √40 ≈ 6.32 m/s、熱 10 J、運動エネルギー 20 J。フェーズ2（系：小球＋ループ）：速さはエネルギー保存、N は円運動の式で、上端の速さ √20 ≈ 4.47 m/s、N上 = 30 N、N横 = 60 N、N下 = 90 N、v上² = 20 ≥ gR = 5.0 で一周できる。フェーズ3（系：小球＋重力）：t = 0.50 s、R = √10 ≈ 3.16 m、着地の速さ √65 ≈ 8.06 m/s。「上端で速さが正なら一周できる」はまちがい（条件は v上² ≥ gR）。落下の時間を水平の速さで割ると R = 1.25 m、上端の速さで飛び出すと R ≈ 2.24 m もまちがい。μk = 0 では N上 = 70 N・R ≈ 3.87 m、R = 0.80 m では N上 = 0 でちょうど一周、μk = 0.50 では高さ約 0.83 m で離れる、H = 5.0 m では R ≈ 6.32 m。橋渡し量は「速さ v1」。</p>
+  <p><a href="content/mechanics/slope-loop-proj-map.html">切り分けマップ第7問 粗い斜面→ループ→水平投射のドリルを開く →</a></p>
+  <p id="progress-combo-slope-loop-proj-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -1865,6 +1872,8 @@
       p.comboCapShareLcMapDone ? '進捗：組み合わせ問題GB・切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動を完了済み ✓' : '進捗：まだ組み合わせ問題GB・切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動は未完了';
     document.getElementById('progress-combo-fric-slope-proj-cart-spring-map').textContent =
       p.comboFricSlopeProjCartSpringMapDone ? '進捗：組み合わせ問題GC・切り分けマップ第6問 粗い床→斜面→水平投射→台車のばねを完了済み ✓' : '進捗：まだ組み合わせ問題GC・切り分けマップ第6問 粗い床→斜面→水平投射→台車のばねは未完了';
+    document.getElementById('progress-combo-slope-loop-proj-map').textContent =
+      p.comboSlopeLoopProjMapDone ? '進捗：組み合わせ問題GD・切り分けマップ第7問 粗い斜面→ループ→水平投射を完了済み ✓' : '進捗：まだ組み合わせ問題GD・切り分けマップ第7問 粗い斜面→ループ→水平投射は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2109,6 +2118,7 @@
     document.getElementById('progress-combo-pendulum-collide-slope-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-cap-share-lc-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-fric-slope-proj-cart-spring-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-slope-loop-proj-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
