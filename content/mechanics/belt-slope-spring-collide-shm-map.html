@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題FX：切り分けマップ第1問 ベルト→斜面ばね→合体単振動</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題FX：切り分けマップ第1問 ベルト→斜面ばね→合体単振動</h1>
+<p>水平なベルトが速さ V = 2√6 m/s（約 4.90 m/s）で右へ動いています。質量 m = 1.0 kg の物体を、ベルトの上に静かに置きました。物体とベルトのあいだの動摩擦係数は μk = 0.40 で、物体を置いた点からベルトの端までは 5.0 m です。ベルトの端は斜面の下端に滑らかにつながっています。斜面は sinθ = 0.60、cosθ = 0.80（3-4-5 の斜面）で、斜面の動摩擦係数は μk = 0.25、静止摩擦係数は μs = 0.50 です。斜面の下端から 0.60 m 上には、ばね定数 k = 50 N/m のばねの自然長の端が固定されています。物体が斜面を下りて水平な床へ出ると、床の上には質量 1.0 kg の物体2が、ばね定数 k2 = 50 N/m の水平ばねに自然長の状態でつながれて静止しています。物体は物体2にぶつかって合体し、そのまま単振動します。床はなめらかで、重力加速度は g = 10 m/s² とします。つながりの場所では、速さの大きさは変わらないものとします。</p>
+<p>この問題は、3つの場面がつながった問題です。場面ごとに「系」（何を見るか）が変わり、使える式も変わります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。時間で切り、系で切り、場面と場面をつなぐ<strong>橋渡し量</strong>を決めてから、1場面ずつ解いていきます。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="belt-spring.html">組み合わせ問題S・斜面＋動くベルト＋ばね＋2物体単振動</a>（ベルトとばねと2物体をつなぐ骨格。ただしSではばねに触れて離れる運動で、この問題では合体して単振動が続きます）、<a href="slope-spring-fric.html">組み合わせ問題AA・斜面上のばね振り子＋摩擦</a>、<a href="collision-spring.html">組み合わせ問題B・衝突＋ばね</a>（合体して単振動する場面の土台）、<a href="slope.html">第1問・斜面上の物体の力の図示</a>、<a href="spring.html">第5問・ばねのつり合い</a>、<a href="shm.html">第11問・単振動・振り子</a>、<a href="collision.html">第12問・運動量・衝突</a>、<a href="two-body.html">第31問・二体問題・重心・相対運動</a></p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は時間の区切り（フェーズ1→2→3）、下の段は系です。矢印に書いた量が橋渡し量で、次のフェーズの初期条件になります。フェーズ2の中では、最大圧縮 0.40 m と「止まるか戻るか」の判定が橋渡しになります。</p>
+<svg class="fig" data-scene="scene-beltSlopeSpringCollideShmMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。フェーズ1はベルト上の物体、橋渡し量は速さ 2√6 m/s。フェーズ2は斜面上の物体とばね、最大圧縮 0.40 m で止まらずに戻り、橋渡し量は運動量 4.0 kg·m/s。フェーズ3は2物体と水平ばねで合体して単振動し、振幅は 0.40 m。"></svg>
+<script type="application/json" id="scene-beltSlopeSpringCollideShmMap-map">{"type":"beltSlopeSpringCollideShmMap","phase":"map","mKg":1,"beltVMs":4.898979485566356,"beltMuK":0.4,"beltLenM":5,"sinTheta":0.6,"cosTheta":0.8,"slopeMuK":0.25,"slopeMuS":0.5,"springKNm":50,"springGapM":0.6,"m2Kg":1,"spring2KNm":50,"beltMuKVary":0.2,"m2VaryKg":3,"g":10}</script>
+<table>
+<tr><th>フェーズ（時間）</th><th>系</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>フェーズ1：ベルトの上</td><td>ベルト上の物体</td><td>摩擦で加速し、ベルトと速さがそろう</td><td><strong>v = 2√6 m/s（約 4.90 m/s）、運動エネルギー 12 J</strong></td></tr>
+<tr><td>フェーズ2：斜面とばね</td><td>物体＋ばね</td><td>ばねを圧縮し、止まるか戻るかを判定して下りる</td><td><strong>最大圧縮 0.40 m、下端で運動量 4.0 kg·m/s</strong></td></tr>
+<tr><td>フェーズ3：合体と単振動</td><td>2物体＋水平ばね</td><td>運動量保存で合体し、単振動の振幅と周期を求める</td><td><strong>振幅 0.40 m、周期 1.26 s</strong></td></tr>
+</table>
+<ul>
+<li>① フェーズ1・系：ベルト上の物体——摩擦は前方、物体 3.0 m・ベルト 6.0 m・すべり 3.0 m</li>
+<li>② フェーズ2・系：物体＋ばね（上り）——最大圧縮 0.40 m、下向き 26 N が最大静止摩擦 4.0 N に勝って戻る</li>
+<li>③ フェーズ2・系：物体＋ばね（戻り）——自然長で 5.6 J、下端で速さ 4.0 m/s</li>
+<li>④ フェーズ3・系：2物体＋水平ばね——合体で速さ 2.0 m/s、振幅 0.40 m、周期 1.26 s</li>
+<li>⑤ 罠：摩擦の向き、戻りの摩擦、止まると思い込む、合体でエネルギー保存</li>
+<li>⑥ 変えたら：ベルトの μk、物体2の質量、斜面の摩擦なし</li>
+</ul>
+<p>図の縮尺：斜面の力の矢印は 3 px/N、ベルトの摩擦力は 8 px/N、速さの矢印は斜面と合体で 12 px/(m/s)、ベルトで 10 px/(m/s) です。斜面の図では 140 px が 1.0 m です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① フェーズ1・系：ベルト上の物体</h2>
+<p>まず系を決めます。見るのはベルトの上の物体だけです。物体にはたらく水平な力は、ベルトとの動摩擦だけです。</p>
+<p>摩擦の向きは、速さの大小で決まります。置いた直後、物体の速さは 0 で、ベルトは 4.90 m/s で右へ動いています。ベルトの表面は物体に対して右へすべっているので、動摩擦はそのすべりをじゃまする向き、つまり物体には<strong>右向き（前方）</strong>にはたらきます。「摩擦はいつも動きと逆」と覚えると、ここで逆にしてしまいます。摩擦が逆向きなのは、ベルトに対する相対的なすべりに対してです。</p>
+<p>摩擦力の大きさは f = μk·mg = 0.40 × 1.0 × 10 = 4.0 N です。水平なベルトでは垂直抗力は mg と等しいので、N = mg で計算できます。物体の加速度は a = f/m = 4.0/1.0 = 4.0 m/s²（右向き）です。</p>
+<p>ベルトと速さがそろうまでの時間は t = V/a = 2√6/4.0 = √6/2 ≈ 1.22 s です。このあいだに物体が進む距離は (1/2)at² = 3.0 m、ベルトの表面が進む距離は Vt = 6.0 m で、すべりは 6.0 − 3.0 = 3.0 m です。物体の距離とベルトの距離は違います。ここを取り違えるのが罠1です。</p>
+<p>速さがそろった瞬間の運動エネルギーは (1/2)mV² = (1/2) × 1.0 × 24 = 12 J です。摩擦が物体にした仕事は f × 物体の距離 = 4.0 × 3.0 = 12 J で、運動エネルギーと一致します。摩擦で熱になったエネルギーは f × すべり = 4.0 × 3.0 = 12 J です。ベルトを動かすモーターの仕事は f × ベルトの距離 = 4.0 × 6.0 = 24 J で、運動エネルギー 12 J と熱 12 J の合計に一致します。熱は「摩擦力 × 物体の距離」ではなく「摩擦力 × すべり」で求めます。この問題では物体の距離とすべりがどちらも 3.0 m なので数値は偶然同じですが、意味は違います。</p>
+<p>ベルトの速さに 2√6 m/s という値を使った理由は、V² = 24 になって計算がきれいになるからです。運動エネルギーは (1/2)V² = 12 J、物体の距離は V²/(2a) = 24/8 = 3.0 m と、どちらもきれいな数になります。表示では 4.90 m/s と書き、厳密値 2√6 を併記します。</p>
+<p>速さがそろったあとは、水平な力は要りません。物体はベルトに運ばれて、残りの 5.0 − 3.0 = 2.0 m を速さ 4.90 m/s のまま進みます。かかる時間は 2.0/(2√6) = 1/√6 ≈ 0.41 s です。物体の距離 3.0 m はベルトの長さ 5.0 m より短いので、物体はベルトの端に着く前にベルトと速さがそろいます。</p>
+<svg class="fig" data-scene="scene-beltSlopeSpringCollideShmMap-belt" data-show="friction,velocityObj" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ベルトの上の物体。ベルトは 4.90 m/s で右へ動き、物体はまだ遅いので摩擦力 4.0 N は前方にはたらく。そろうまでに物体は 3.0 m、ベルトは 6.0 m 進み、すべりは 3.0 m。熱は 12 J、モーターの仕事は 24 J。"></svg>
+<script type="application/json" id="scene-beltSlopeSpringCollideShmMap-belt">{"type":"beltSlopeSpringCollideShmMap","phase":"belt","mKg":1,"beltVMs":4.898979485566356,"beltMuK":0.4,"beltLenM":5,"sinTheta":0.6,"cosTheta":0.8,"slopeMuK":0.25,"slopeMuS":0.5,"springKNm":50,"springGapM":0.6,"m2Kg":1,"spring2KNm":50,"beltMuKVary":0.2,"m2VaryKg":3,"g":10}</script>
+<div class="bridge"><strong>橋渡し量（フェーズ1→2）：</strong>斜面の下端での速さ v = 2√6 m/s（約 4.90 m/s）、運動エネルギー 12 J。これがフェーズ2の初期条件です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 摩擦は前方で 4.0 N、そろうまでに物体 3.0 m・ベルト 6.0 m・すべり 3.0 m、運動エネルギー 12 J を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② フェーズ2・系：物体＋ばね（上りと最大圧縮）</h2>
+<p>系が変わりました。見るのは斜面上の物体とばねです。斜面の下端を原点に、斜面に沿って上向きを正とします。物体は速さ 2√6 m/s で斜面を上がります。</p>
+<p>重力 mg = 10 N を斜面に沿う方向と斜面に垂直な方向に分けます。斜面に沿う成分は mg sinθ = 10 × 0.60 = 6.0 N（下向き）、斜面に垂直な成分は mg cosθ = 10 × 0.80 = 8.0 N です。垂直な成分は垂直抗力 N = 8.0 N とつり合うので、斜面に沿う運動だけを考えればよくなります。2つの成分の和が重力になることは、図の破線の矢印で確かめられます。</p>
+<p>斜面の動摩擦力は f = μk·N = 0.25 × 8.0 = 2.0 N です。斜面では摩擦力は μk·mg ではなく μk·N で求めます（N = mg cosθ = 8.0 N）。物体が上向きに動くあいだ、摩擦は下向きにはたらきます。最大静止摩擦力は μs·N = 0.50 × 8.0 = 4.0 N です。</p>
+<p>ばねに当たるまでの 0.60 m では、重力成分 6.0 N と摩擦 2.0 N の合計 8.0 N が物体を減速させます。ばねに当たるときの速さは、v² = 24 − 2 × 8.0 × 0.60 = 14.4 から v = √14.4 ≈ 3.79 m/s、運動エネルギーは 7.2 J です。ここまで 0.14 s かかります。</p>
+<svg class="fig" data-scene="scene-beltSlopeSpringCollideShmMap-slopeUp" data-show="gravity,normal,friction,decompSin,decompCos" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="斜面を上がる物体。重力 10 N の斜面成分は 6.0 N、垂直抗力は 8.0 N、摩擦力 2.0 N は下向き。ばねに当たるときの速さは 3.79 m/s。"></svg>
+<script type="application/json" id="scene-beltSlopeSpringCollideShmMap-slopeUp">{"type":"beltSlopeSpringCollideShmMap","phase":"slopeUp","mKg":1,"beltVMs":4.898979485566356,"beltMuK":0.4,"beltLenM":5,"sinTheta":0.6,"cosTheta":0.8,"slopeMuK":0.25,"slopeMuS":0.5,"springKNm":50,"springGapM":0.6,"m2Kg":1,"spring2KNm":50,"beltMuKVary":0.2,"m2VaryKg":3,"g":10}</script>
+<p>ばねの圧縮を x とします。下端から最大圧縮までのエネルギーで考えます。はじめの運動エネルギー 12 J は、重力成分と摩擦に逆らう仕事 (6.0 + 2.0)(0.60 + x) と、ばねのエネルギー (1/2)·50·x² = 25x² になります。12 = 8.0(0.60 + x) + 25x² を解くと、25x² + 8.0x − 7.2 = 0 から x = 0.40 m です。これが最大圧縮です。ばねの力は kx = 50 × 0.40 = 20 N、ばねのエネルギーは 4.0 J です。下端から最大圧縮までは 0.32 s かかります。</p>
+<p>最大圧縮で物体が止まるかどうかを判定します。最大圧縮では、ばねの力 20 N（下向き）と重力成分 6.0 N（下向き）の合計 26 N が下向きにはたらきます。これに逆らえる最大静止摩擦は 4.0 N しかありません。26 N &gt; 4.0 N なので、物体は止まらずに斜面を戻ります。「最大圧縮で止まる」と思い込むのが罠3です。止まるには μs が 26/8.0 = 3.25 以上必要で、この問題の 0.50 では足りません。</p>
+<svg class="fig" data-scene="scene-beltSlopeSpringCollideShmMap-slopeMax" data-show="springForce,decompSin,staticMax" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="最大圧縮 0.40 m。ばねの力 20 N と重力成分 6.0 N の合計 26 N が下向きにはたらき、最大静止摩擦 4.0 N では止められないので物体は戻る。"></svg>
+<script type="application/json" id="scene-beltSlopeSpringCollideShmMap-slopeMax">{"type":"beltSlopeSpringCollideShmMap","phase":"slopeMax","mKg":1,"beltVMs":4.898979485566356,"beltMuK":0.4,"beltLenM":5,"sinTheta":0.6,"cosTheta":0.8,"slopeMuK":0.25,"slopeMuS":0.5,"springKNm":50,"springGapM":0.6,"m2Kg":1,"spring2KNm":50,"beltMuKVary":0.2,"m2VaryKg":3,"g":10}</script>
+<div class="bridge"><strong>橋渡し量（フェーズ2の中）：</strong>最大圧縮 0.40 m、ばねのエネルギー 4.0 J、そして「戻る」という判定。次は戻りの運動を解きます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② mg sinθ = 6.0 N、N = 8.0 N、摩擦 2.0 N、最大圧縮 0.40 m、下向き 26 N &gt; 4.0 N で戻ることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ フェーズ2・系：物体＋ばね（戻り）</h2>
+<p>系は同じ物体＋ばねですが、動きの向きが変わりました。下向きに動くあいだ、摩擦は上向きにはたらきます。摩擦の向きは、フェーズ1と同じく「動きと逆」です。戻りで摩擦を忘れるのが罠2です。</p>
+<p>最大圧縮から、ばねの自然長の点まで戻ります。ばねのエネルギー 4.0 J が放たれ、重力成分が 6.0 × 0.40 = 2.4 J の仕事をし、摩擦が 2.0 × 0.40 = 0.8 J を熱に変えます。自然長の点での運動エネルギーは 4.0 + 2.4 − 0.8 = 5.6 J、速さは v = √11.2 ≈ 3.35 m/s です。ここまで 0.20 s かかります。</p>
+<p>自然長の点から斜面の下端までの 0.60 m では、重力成分 6.0 N が加速し、摩擦 2.0 N が減速させます。運動エネルギーは (6.0 − 2.0) × 0.60 = 2.4 J 増えて 5.6 + 2.4 = 8.0 J になり、下端での速さは v = 4.0 m/s、運動量は 1.0 × 4.0 = 4.0 kg·m/s です。戻り全体では 0.36 s かかります。</p>
+<p>エネルギーの検算をします。フェーズ2に入った運動エネルギーは 12 J、下端を出るときは 8.0 J です。減った 4.0 J は、摩擦の熱です。上りで摩擦は 2.0 N × 1.0 m = 2.0 J、下りでも 2.0 J で、合計 4.0 J です。重力とばねは、同じ高さ・同じ長さに戻るので仕事の合計は 0 です。12 − 4.0 = 8.0 J と一致します。</p>
+<svg class="fig" data-scene="scene-beltSlopeSpringCollideShmMap-slopeReturn" data-show="velocity,friction,decompSin" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="斜面を戻る物体。自然長の点で速さ 3.35 m/s、運動エネルギー 5.6 J。摩擦は上向き。下端では運動エネルギー 8.0 J、速さ 4.0 m/s、運動量 4.0 kg·m/s。"></svg>
+<script type="application/json" id="scene-beltSlopeSpringCollideShmMap-slopeReturn">{"type":"beltSlopeSpringCollideShmMap","phase":"slopeReturn","mKg":1,"beltVMs":4.898979485566356,"beltMuK":0.4,"beltLenM":5,"sinTheta":0.6,"cosTheta":0.8,"slopeMuK":0.25,"slopeMuS":0.5,"springKNm":50,"springGapM":0.6,"m2Kg":1,"spring2KNm":50,"beltMuKVary":0.2,"m2VaryKg":3,"g":10}</script>
+<div class="bridge"><strong>橋渡し量（フェーズ2→3）：</strong>水平な床へ出る速さ v = 4.0 m/s、運動量 4.0 kg·m/s、運動エネルギー 8.0 J。合体では運動量が橋渡しになります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 自然長で 5.6 J・3.35 m/s、下端で 8.0 J・4.0 m/s、摩擦の熱は往復で 4.0 J であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ フェーズ3・系：2物体＋水平ばね（合体と単振動）</h2>
+<p>系が変わりました。見るのは、床の上の2物体と水平ばねです。物体は速さ 4.0 m/s で物体2にぶつかって合体します。合体の瞬間は、ばねはまだ自然長で、床はなめらかなので、水平方向の外力の力積は無視できます。合体の前後で保存するのは運動量です。</p>
+<p>運動量保存：1.0 × 4.0 = (1.0 + 1.0)v′ から、合体直後の速さは v′ = 2.0 m/s です。運動エネルギーは、合体前が 8.0 J、合体後が (1/2) × 2.0 × 2.0² = 4.0 J で、4.0 J 失われます。失われた分は衝突の変形や熱などになり、ばねには届きません。合体の前後にエネルギー保存を使うのが罠4です。エネルギー保存が使えるのは、合体直後からです。</p>
+<svg class="fig" data-scene="scene-beltSlopeSpringCollideShmMap-collide" data-show="velBefore,velAfter" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="合体の前後。衝突前は物体1が 4.0 m/s で物体2に近づく。合体直後は2物体が 2.0 m/s で動く。運動量 4.0 kg·m/s は保存し、運動エネルギーは 8.0 J から 4.0 J に減る。"></svg>
+<script type="application/json" id="scene-beltSlopeSpringCollideShmMap-collide">{"type":"beltSlopeSpringCollideShmMap","phase":"collide","mKg":1,"beltVMs":4.898979485566356,"beltMuK":0.4,"beltLenM":5,"sinTheta":0.6,"cosTheta":0.8,"slopeMuK":0.25,"slopeMuS":0.5,"springKNm":50,"springGapM":0.6,"m2Kg":1,"spring2KNm":50,"beltMuKVary":0.2,"m2VaryKg":3,"g":10}</script>
+<p>合体した2物体（合計 2.0 kg）は、自然長の位置から速さ 2.0 m/s で単振動を始めます。振幅 A は、合体後の運動エネルギーが全部ばねのエネルギーになる点で決まります。(1/2)·50·A² = 4.0 から A² = 0.16、A = 0.40 m です。ばねの力の最大は k2·A = 50 × 0.40 = 20 N、加速度の最大は 20/2.0 = 10 m/s² です。</p>
+<p>角振動数は ω = √(k2/M) = √(50/2.0) = 5.0 rad/s、周期は T = 2π/ω = 2π/5 ≈ 1.26 s です。質量は合体した合計 2.0 kg を使います。自然長の位置を原点に、右向きを正とすると、変位は x = −0.40 sin(5.0t) m と変わります。合体直後から T/4 ≈ 0.31 s で最大圧縮 0.40 m に達します。速さの最大は自然長の位置での 2.0 m/s です。</p>
+<svg class="fig" data-scene="scene-beltSlopeSpringCollideShmMap-shm" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="合体後の単振動の変位のグラフ。振幅 0.40 m、周期 1.26 s。合体直後から 0.31 s で最大圧縮に達する。ばねの力の最大は 20 N。"></svg>
+<script type="application/json" id="scene-beltSlopeSpringCollideShmMap-shm">{"type":"beltSlopeSpringCollideShmMap","phase":"shm","mKg":1,"beltVMs":4.898979485566356,"beltMuK":0.4,"beltLenM":5,"sinTheta":0.6,"cosTheta":0.8,"slopeMuK":0.25,"slopeMuS":0.5,"springKNm":50,"springGapM":0.6,"m2Kg":1,"spring2KNm":50,"beltMuKVary":0.2,"m2VaryKg":3,"g":10}</script>
+<div class="bridge"><strong>答え（フェーズ3）：</strong>合体直後の速さ 2.0 m/s、振幅 0.40 m、周期 1.26 s、ばねの力の最大 20 N。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 運動量保存で v′ = 2.0 m/s、運動エネルギーは 8.0 J → 4.0 J、振幅 0.40 m、周期 1.26 s を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：フェーズ1で摩擦の向きを逆にする——まちがいです。物体がベルトより遅い間、ベルトの表面は物体に対して前方へすべるので、摩擦は前方にはたらきます。摩擦を後方にすると、静かに置いた物体は後ろへ加速することになり、斜面にたどり着きません。あわせて、ベルトの移動距離 6.0 m を物体の距離と取り違えると、摩擦の仕事が 4.0 × 6.0 = 24 J になって、速さが √48 ≈ 6.93 m/s になってしまいます。正しくは物体の距離 3.0 m で仕事 12 J、熱はすべり 3.0 m で 12 J です。</p>
+<p>罠2：フェーズ2で戻りの摩擦を忘れる——まちがいです。最大圧縮 0.40 m までは正しく求めても、戻りで摩擦を忘れると、下端の運動エネルギーはばねの 4.0 J と重力の仕事 6.0 × 1.0 = 6.0 J の合計 10 J になって、速さが √20 ≈ 4.47 m/s になってしまいます。正しくは戻りの摩擦が 2.0 J を熱に変えるので 8.0 J、速さ 4.0 m/s です。</p>
+<p>罠3：フェーズ2で最大圧縮のまま止まると思う——まちがいです。最大圧縮では下向きに 26 N がはたらき、最大静止摩擦は 4.0 N しかありません。止まるには μs ≥ 3.25 が必要です。物体は止まらずに戻ります。</p>
+<p>罠4：フェーズ3で合体の前後にエネルギー保存を使う——まちがいです。合体前の 8.0 J をそのままばねのエネルギーにすると、(1/2)·50·A² = 8.0 から A = √0.32 ≈ 0.57 m になってしまいます。合体直後の速さも、エネルギー保存で求めると 2√2 ≈ 2.83 m/s になってしまいます。正しくは運動量保存で v′ = 2.0 m/s、運動エネルギーは 4.0 J に減り、振幅は 0.40 m です。エネルギー保存は合体直後から始めます。</p>
+<p>罠5：フェーズ3の周期で質量を 1.0 kg のままにする——まちがいです。合体したあとは合計 2.0 kg で振動するので、T = 2π√(2.0/50) ≈ 1.26 s です。1.0 kg で計算すると 2π√(1.0/50) ≈ 0.89 s になってしまいます。</p>
+<svg class="fig" data-scene="scene-beltSlopeSpringCollideShmMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の比較。戻りの摩擦を忘れると下端の速さは 4.47 m/s で正しくは 4.0 m/s。合体でエネルギー保存を使うと振幅は 0.57 m で正しくは 0.40 m。最大圧縮では下向き 26 N に対して最大静止摩擦は 4.0 N。"></svg>
+<script type="application/json" id="scene-beltSlopeSpringCollideShmMap-trap">{"type":"beltSlopeSpringCollideShmMap","phase":"trap","mKg":1,"beltVMs":4.898979485566356,"beltMuK":0.4,"beltLenM":5,"sinTheta":0.6,"cosTheta":0.8,"slopeMuK":0.25,"slopeMuS":0.5,"springKNm":50,"springGapM":0.6,"m2Kg":1,"spring2KNm":50,"beltMuKVary":0.2,"m2VaryKg":3,"g":10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 摩擦の向き、戻りの摩擦、止まる判定、合体では運動量保存、周期の質量は合計であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(a) ベルトの動摩擦係数を μk = 0.20 に変えます。摩擦力は 2.0 N、加速度は 2.0 m/s² になります。ベルトと速さがそろうには距離 V²/(2a) = 24/4 = 6.0 m が必要ですが、ベルトは 5.0 m しかないので、物体はベルトの端でもまだ滑っています。端での速さは v² = 2 × 2.0 × 5.0 = 20 から v = √20 ≈ 4.47 m/s、運動エネルギーは 10 J、端に着くまでの時間は √5 ≈ 2.24 s です。ベルトの表面は 2√30 ≈ 11.0 m 進み、すべりは 5.95 m、熱は 11.9 J、モーターの仕事は 21.9 J です。</p>
+<p>フェーズ2では、ばねに当たるときの運動エネルギーは 10 − 8.0 × 0.60 = 5.2 J（速さ √10.4 ≈ 3.22 m/s）です。最大圧縮は 25x² + 8.0x − 5.2 = 0 から x = (−4 + √146)/25 ≈ 0.323 m で、ばねの力は 16.2 N です。下向きの合計は 22.2 N で最大静止摩擦 4.0 N より大きいので、やはり戻ります。自然長での運動エネルギーは 3.91 J（速さ 2.80 m/s）、下端では (206 − 4√146)/25 ≈ 6.31 J、速さ 3.55 m/s、運動量 3.55 kg·m/s です。フェーズ3では合体直後の速さが 1.78 m/s、運動エネルギーが 3.15 J、振幅は 0.355 m、ばねの力の最大は 17.8 N で、周期は質量が同じなので 1.26 s のままです。ベルトの摩擦が小さいと、下流のすべての値が小さくなります。</p>
+<p>(b) 物体2の質量を 3.0 kg に変えます。フェーズ2までは変わらず、運動量 4.0 kg·m/s が橋渡しです。合体直後の速さは 4.0/(1.0 + 3.0) = 1.0 m/s、運動エネルギーは (1/2) × 4.0 × 1.0² = 2.0 J です。振幅は (1/2)·50·A² = 2.0 から A = √0.08 ≈ 0.283 m、周期は T = 2π√(4.0/50) ≈ 1.78 s、ばねの力の最大は 14.1 N です。重い相手と合体すると、速さも振幅も小さくなり、周期は長くなります。</p>
+<p>(c) 斜面の摩擦をなくします（μk = 0、μs = 0）。ばねに当たるときの運動エネルギーは 12 − 6.0 × 0.60 = 8.4 J で、最大圧縮は 25x² + 6.0x − 8.4 = 0 から x ≈ 0.472 m、ばねの力は 23.6 N です。摩擦がないのでエネルギーは保存し、下端の速さはベルトの速さ 4.90 m/s に戻ります。合体直後の速さは 2.45 m/s、運動エネルギーは 6.0 J、振幅は 0.490 m で、周期は 1.26 s のままです。斜面の摩擦は、下端の速さを 4.90 m/s から 4.0 m/s へ減らしていたことがわかります。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (a) 端でも滑り振幅 0.355 m、(b) 振幅 0.283 m・周期 1.78 s、(c) 摩擦なしでは下端 4.90 m/s・振幅 0.490 m を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第1問です。フェーズ1（ベルト上の物体）では摩擦が前方にはたらき、物体は 3.0 m 進んで速さ 2√6 m/s（約 4.90 m/s）、運動エネルギー 12 J で斜面へ渡りました。フェーズ2（物体＋ばね）では最大圧縮 0.40 m、下向き 26 N が最大静止摩擦 4.0 N に勝って戻り、下端では速さ 4.0 m/s、運動量 4.0 kg·m/s になりました。フェーズ3（2物体＋水平ばね）では運動量保存で合体直後の速さが 2.0 m/s、運動エネルギーは 8.0 J から 4.0 J に減り、振幅 0.40 m、周期 1.26 s の単振動になりました。橋渡し量は、フェーズ1→2が速さ（運動エネルギー）、フェーズ2→3が運動量でした。系が変わる所で使える式が変わることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="belt-spring.html">組み合わせ問題S・斜面＋動くベルト＋ばね＋2物体単振動</a>、<a href="slope-spring-fric.html">組み合わせ問題AA・斜面上のばね振り子＋摩擦</a>、<a href="collision-spring.html">組み合わせ問題B・衝突＋ばね</a>、<a href="shm.html">第11問・単振動・振り子</a>、<a href="collision.html">第12問・運動量・衝突</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBeltSlopeSpringCollideShmMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
