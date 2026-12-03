@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査</h1>
+<p>起電力 V = 20 V の電池、抵抗 R = 10 Ω、自己インダクタンス L = 0.20 H のコイルがあります。スイッチ S1 を閉じると、電池・抵抗・コイルの直列回路に電流が流れ始めます。十分に待って電流が一定になったあと、スイッチを S2 に切り替えて、電池を外し、コイルと抵抗だけの回路で放電させます。e<sup>−1</sup> = 0.368 としてよいものとします。求めるものは、(1) 定常の電流と時定数、スイッチを入れた瞬間の電流の増え方、(2) t = τ での電流と、コイルに蓄えられた磁気エネルギー、(3) t = τ までに電池がした仕事の内訳、(4) 定常の蓄積と、放電で出る熱の合計、です。</p>
+<p>この問題は、U = ½LI<sup>2</sup> をいきなり使う問題ではありません。電流 I が時刻とともに変わるので、どの時刻の I なのかを決めなければ、エネルギーも決まりません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>時間（充電のはじめ→t = τ→仕事の監査→定常と放電）</strong>で切り分けます。橋渡し量は、①②で決まる電流 I から磁気エネルギー U = ½LI<sup>2</sup> へ、さらに放電の熱へとつながります。時定数 τ = L/R が、時間の切り分けをつなぐ量です。③では、電池の仕事が熱と蓄積にどう分かれるかを監査し、④では、放電の熱の合計が蓄積と一致することを監査します。</p>
+<p><strong>モデルの明記：</strong>コイル自体の抵抗は無視し、抵抗は R だけとします。電池の内部抵抗も無視します。コイルの電流は急には変われないので、スイッチを切り替えた瞬間も電流は連続です。回路の式は V = L(dI/dt) + RI で、コイルの電圧は VL = L(dI/dt)、抵抗の電圧は VR = RI です。「十分に待つ」とは、t が τ の数倍以上たって、電流が定常の値にほぼ達した状態をいいます。放電では電池がないので、コイルの蓄積が熱に変わるだけです。</p>
+<p>既存の問題との違いも明記しておきます。<a href="transient.html">第30問・RL・RC回路の過渡現象</a>は、時定数 τ と各時刻の電流・電圧の値までを求める問題です。GX では、その先のエネルギーの行き先（電池の仕事が熱と蓄積にどう分かれるか、放電の熱が蓄積とどうつながるか）まで監査するところが新しいところです。交流の共振を扱う<a href="generator-rlc-resonance-map.html">組み合わせ問題GK・切り分けマップ第14問</a>とは違い、GX は直流の過渡現象で、振動はしません。</p>
+<p>土台になっている問題：<a href="transient.html">第30問・RL・RC回路の過渡現象</a>（τ = L/R と、コイルの電流が急に変われないことの土台）、<a href="induction.html">第32問・電磁誘導・ファラデーの法則・レンツの法則</a>（コイルの電圧 VL = L(dI/dt) が変化を妨げる向きに出ることの土台）。GX では、電流の時間変化をエネルギーの監査までつなぐところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で定常の電流と時定数が決まります。②で t = τ の電流が蓄積に変わります。③で電池の仕事の内訳を監査します。④では、定常の蓄積と放電の熱が一致することを監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-rlEnergyHeatMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①充電ではτ=0.020s、I最大=2.0A。②t=τの電流ではI=1.26A、U=0.160J。③仕事の監査では0.294=0.134+0.160。④放電の熱では合計0.40J=U最大。橋渡し量はI→U→熱で、τが時間をつなぐ。"></svg>
+<script type="application/json" id="scene-rlEnergyHeatMap-map">{"type":"rlEnergyHeatMap","phase":"map","VV":20,"ROhm":10,"LH":0.2,"eInvGiven":0.368}</script>
+<table>
+<tr><th>スライス</th><th>時間・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①充電</td><td>t = 0 から、V = L(dI/dt) + RI</td><td>I最大 = V/R と τ = L/R</td><td><strong>τ = 0.020 s、I最大 = 2.0 A</strong></td></tr>
+<tr><td>②t = τ</td><td>e<sup>−1</sup> = 0.368</td><td>I(τ) と U = ½LI<sup>2</sup></td><td><strong>I = 1.26 A、U = 0.160 J</strong></td></tr>
+<tr><td>③監査</td><td>0 から τ までの仕事</td><td>電池の仕事 = 熱 + 蓄積</td><td><strong>0.294 = 0.134 + 0.160 J</strong></td></tr>
+<tr><td>④放電</td><td>定常から電池を外す</td><td>熱の合計と U最大の一致</td><td><strong>熱 = 0.40 J = U最大</strong></td></tr>
+</table>
+<ul>
+<li>① 充電——I最大 = V/R = 2.0 A、τ = L/R = 0.020 s、入れた瞬間は dI/dt = 100 A/s</li>
+<li>② t = τ——I = 1.26 A（定常の 63.2%）、U = ½LI<sup>2</sup> = 0.160 J（定常の 40.0%）</li>
+<li>③ 監査——電池の仕事 0.294 J = 熱 0.134 J + 蓄積 0.160 J</li>
+<li>④ 放電——U最大 = 0.40 J、放電のはじめの電力は 40 W、熱の合計は 0.40 J</li>
+<li>⑤ 罠：I(τ) を半分とする、U も 63.2% たまると思う、電池の仕事を熱だけとする、放電の抵抗を変えると熱も変わると思う、τ = L·R とする、放電の電力を V<sup>2</sup>/R とする</li>
+<li>⑥ 変えたら：L = 0.40 H、t = τ で切り替える、R = 20 Ω、V = 10 V、V = 40 V</li>
+</ul>
+<p>図の縮尺：電流の縦軸は 64 px/A、時間の横軸は 2900 px/s、放電の電力は 2.6 px/W、電圧の棒は 10 px/V、蓄積の棒は 500 px/J、仕事の棒は 600 px/J、電力の棒は 6 px/W、罠の棒は 500 px/J、変奏の棒は 110 px/J です。</p>
+
+<div class="step" id="step1">
+<h2>① 充電：定常の電流 I最大 = V/R と時定数 τ = L/R</h2>
+<p>まずスライスを決めます。見るのは、スイッチ S1 を閉じたあとの充電だけです。回路の式は V = L(dI/dt) + RI です。右辺の第1項がコイルの電圧 VL、第2項が抵抗の電圧 VR で、VR + VL はいつも電池の 20 V です。十分に待つと電流は一定になり、dI/dt = 0 になるので、VL = 0、V = RI最大 から I最大 = V/R = 20/10 = 2.0 A になります。変化の速さの目安が時定数で、τ = L/R = 0.20/10 = 0.020 s です。τ = L·R とするのはまちがいです（⑤の罠5）。スイッチを入れた瞬間は、コイルの電流が急に変われないので I = 0 のままで、VR = 0 V、電池の 20 V が全部コイルにかかります。したがって dI/dt = VL/L = 20/0.20 = 100 A/s で、電流はこの速さで増え始めます。</p>
+<svg class="fig" data-scene="scene-rlEnergyHeatMap-circuit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="充電回路。電池20V、抵抗R=10Ω、コイルL=0.20Hが直列で、S1が閉じている。入れた瞬間はI=0、VR=0V、VL=20Vで、dI/dt=100A/s。定常ではI=2.0A。"></svg>
+<script type="application/json" id="scene-rlEnergyHeatMap-circuit">{"type":"rlEnergyHeatMap","phase":"circuit","VV":20,"ROhm":10,"LH":0.2,"eInvGiven":0.368}</script>
+<p>電流の増え方は、I = I最大(1 − e<sup>−t/τ</sup>) です。図の曲線はこの式から計算したもので、破線の漸近線が I最大 = 2.0 A です。赤い破線は t = 0 での接線で、傾きは dI/dt = 100 A/s の縮尺どおりです。接線はちょうど t = τ で漸近線に達します。もし電流が最初の速さのまま増え続ければ、τ の時間で定常に達する、というのが τ の意味です。実際には、VR が増えるにつれて VL が減り、増え方はだんだん緩やかになります。t = 5τ = 0.10 s では I = 1.99 A で、定常の 99.3% に達します。「十分に待つ」とは、この状態のことです。</p>
+<svg class="fig" data-scene="scene-rlEnergyHeatMap-charge" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="充電の電流の立ち上がり。漸近線はI最大=2.0A。t=τ=0.020sでI=1.26A（63.2%）。t=0の接線はτで漸近線に達する。t=0ではVR=0V、VL=20V、dI/dt=100A/s。"></svg>
+<script type="application/json" id="scene-rlEnergyHeatMap-charge">{"type":"rlEnergyHeatMap","phase":"charge","VV":20,"ROhm":10,"LH":0.2,"eInvGiven":0.368}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>I最大 = 2.0 A、τ = 0.020 s。次の②では、t = τ での電流を求めて、磁気エネルギーに変えます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① I最大 = V/R = 2.0 A、τ = L/R = 0.020 s で、入れた瞬間は I = 0・VR = 0 V・VL = 20 V・dI/dt = 100 A/s であり、接線は τ で漸近線に達することを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② t = τ の電流と磁気エネルギー U = ½LI<sup>2</sup></h2>
+<p>スライスが変わりました。今度は、t = τ という1つの時刻だけを見ます。I(τ) = I最大(1 − e<sup>−1</sup>) = 2.0 × (1 − 0.368) = 1.264 A、つまり 1.26 A です。定常の 63.2% まで増えています。I(τ) を定常の半分 1.0 A とするのはまちがいです（⑤の罠1）。この時刻の電圧の分け方は、VR = RI = 12.6 V、VL = 20 − 12.6 = 7.36 V です。電流の増え方は dI/dt = VL/L = 36.8 A/s まで緩やかになっています。図の棒は、t = 0・t = τ・定常の3つの時刻で、VR と VL の合計がいつも 20 V であることを示しています。</p>
+<svg class="fig" data-scene="scene-rlEnergyHeatMap-tau" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="t=τの電圧の分け方。VR+VL=20V。t=0ではVR=0V、VL=20V。t=τではVR=12.6V、VL=7.36V、dI/dt=36.8A/s。定常ではVR=20V、VL=0V。"></svg>
+<script type="application/json" id="scene-rlEnergyHeatMap-tau">{"type":"rlEnergyHeatMap","phase":"tau","VV":20,"ROhm":10,"LH":0.2,"eInvGiven":0.368}</script>
+<p>コイルに蓄えられた磁気エネルギーは U = ½LI<sup>2</sup> です。t = τ では U = ½ × 0.20 × 1.264<sup>2</sup> = 0.160 J になります（正確には 0.15983 J）。定常の蓄積は U最大 = ½ × 0.20 × 2.0<sup>2</sup> = 0.40 J なので、t = τ の蓄積は定常の 40.0% です。電流は 63.2% まで増えていますが、エネルギーは電流の2乗に比例するので、0.632<sup>2</sup> = 0.400、つまり 40.0% しかたまっていません。U も 63.2% たまっていると思うのはまちがいです（⑤の罠2）。</p>
+<svg class="fig" data-scene="scene-rlEnergyHeatMap-stored" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁気エネルギーU=½LI²の変換。I=1.26A、L=0.20HからU=0.160J（40.0%）。下の棒はt=τの0.160Jと定常の0.40Jの比べ。UはIの2乗に比例する。"></svg>
+<script type="application/json" id="scene-rlEnergyHeatMap-stored">{"type":"rlEnergyHeatMap","phase":"stored","VV":20,"ROhm":10,"LH":0.2,"eInvGiven":0.368}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>I(τ) = 1.26 A、U(τ) = 0.160 J。次の③では、この蓄積が電池の仕事のどこから来たのかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② I(τ) = 1.26 A（63.2%）、VR = 12.6 V・VL = 7.36 V・dI/dt = 36.8 A/s で、U = ½LI<sup>2</sup> = 0.160 J は定常 0.40 J の 40.0%（63.2% の2乗）であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 監査：電池の仕事 = 熱 + 蓄積</h2>
+<p>スライスがまた変わりました。今度は、t = 0 から t = τ までの時間全体のエネルギーの行き先を見ます。電池がした仕事は、電池の電圧 × 流れた電荷です。流れた電荷は I−t グラフの面積で、0 から τ までの面積は I最大·τ·e<sup>−1</sup> = 2.0 × 0.020 × 0.368 = 0.0147 C になります。電池の仕事は 20 × 0.0147 = 0.294 J です（正確には 0.29430 J）。この仕事の行き先は2つあります。抵抗で出た熱は 0.134 J（正確には 0.13447 J）で、コイルに蓄えられた分が 0.160 J です。0.134 + 0.160 = 0.294 J で、電池の仕事と一致します。電池の仕事を抵抗の熱だけと思うのはまちがいです（⑤の罠3）。差の 0.160 J が、②で求めた蓄積そのものです。</p>
+<svg class="fig" data-scene="scene-rlEnergyHeatMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの監査。仕事では電池0.294Jが熱0.134Jと蓄積0.160Jに分かれる。電力(t=τ)では電池25.3Wが熱16.0Wと蓄積9.30Wに分かれる。電池の仕事=熱+蓄積。"></svg>
+<script type="application/json" id="scene-rlEnergyHeatMap-audit">{"type":"rlEnergyHeatMap","phase":"audit","VV":20,"ROhm":10,"LH":0.2,"eInvGiven":0.368}</script>
+<p>同じ監査は、瞬間の電力でも閉じます。t = τ では、電池の電力は VI = 25.3 W、抵抗の電力は I<sup>2</sup>R = 16.0 W、コイルに蓄えられる速さは VL·I = 9.30 W で、16.0 + 9.30 = 25.3 W になります。図の下半分はこの電力の監査です。t = 0 では電流が 0 なので、電池の電力も熱も蓄積の速さもすべて 0 です。VL = 20 V でも、電流がなければ電力は生じません。定常では電池の電力 40 W が全部熱になり、蓄積は増えません。仕事の監査と電力の監査が同じ形で閉じることが、エネルギーの行き先を取り違えていないことの確かめになります。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>電池の仕事 0.294 J = 熱 0.134 J + 蓄積 0.160 J。次の④では、定常の蓄積 0.40 J が放電で熱に変わることを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 電池の仕事は 0.294 J = 熱 0.134 J + 蓄積 0.160 J で、t = τ の電力でも 25.3 W = 16.0 W + 9.30 W になり、t = 0 では電力がすべて 0 であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 定常と放電：熱の合計 = U最大</h2>
+<p>最後のスライスです。十分に待つと電流は I最大 = 2.0 A で一定になり、蓄積は U最大 = 0.40 J になります。この状態でスイッチを S2 に切り替えます。電流は急に変われないので、放電は I = 2.0 A から始まります。抵抗の電圧は VR = RI = 20 V、電力は I<sup>2</sup>R = 40 W です。放電の電流は I = 2.0e<sup>−t/τ</sup> で減り、t = τ では 0.736 A、電力は 5.41 W まで下がります。電力は電流の2乗に比例するので、電流より速く減ります。放電では電池がないので、コイルの蓄積が熱に変わるだけです。したがって、熱の合計は U最大 = 0.40 J に等しくなります。τ までの間に 0.346 J が熱として出て、コイルには 0.054 J が残っています。</p>
+<svg class="fig" data-scene="scene-rlEnergyHeatMap-discharge" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="放電の電流と電力の減衰。Iは2.0Aから、Pは40Wから減る。t=τではI=0.736A。VR0=20V。熱の合計は0.40J=U最大で、τまでに0.346J出て残り0.054J。"></svg>
+<script type="application/json" id="scene-rlEnergyHeatMap-discharge">{"type":"rlEnergyHeatMap","phase":"discharge","VV":20,"ROhm":10,"LH":0.2,"eInvGiven":0.368}</script>
+<p>監査をまとめます。充電では、電池の仕事が熱と蓄積に分かれました。放電では、その蓄積が全部熱に戻ります。充電で電池が出した仕事のうち、蓄積になった分は、放電で熱として回収されます。電流 I が橋渡し量で、U = ½LI<sup>2</sup> が電流をエネルギーに変え、放電の熱がそのエネルギーの行き先を閉じます。τ が充電と放電の両方の時間の目安になることも、同じ τ = L/R が両方の式に入ることから確かめられます。</p>
+<div class="bridge"><strong>答え：</strong>定常の電流は I最大 = 2.0 A、時定数は τ = 0.020 s、入れた瞬間の増え方は dI/dt = 100 A/s です。t = τ では I = 1.26 A、U = 0.160 J です。電池の仕事は 0.294 J = 熱 0.134 J + 蓄積 0.160 J です。定常の蓄積は 0.40 J で、放電の熱の合計も 0.40 J です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ U最大 = 0.40 J、放電は I = 2.0 A・電力 40 W から始まって t = τ で I = 0.736 A・電力 5.41 W になり、熱の合計は 0.40 J（τ までに 0.346 J、残り 0.054 J）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：t = τ で I = I最大/2 = 1.0 A とする——まちがいです。t = τ では定常の 63.2% まで増えて I = 1.26 A です。半分で計算すると U = 0.100 J になりますが、正しくは 0.160 J です。図の棒は、0.100 J と 0.160 J の差を示しています。「τ で半分」ではなく「τ で 63.2%」が、e<sup>−1</sup> = 0.368 から出る正しい割合です。</p>
+<p>罠2：U も定常の 63.2% たまっているとする——まちがいです。U は I の2乗に比例するので、割合は 0.632<sup>2</sup> = 0.400、つまり 40.0% で、U = 0.160 J です。63.2% で計算すると 0.253 J になります。電流の割合とエネルギーの割合は、2乗の分だけずれます。</p>
+<p>罠3：電池の仕事は抵抗の熱だけだと思う——まちがいです。0 から τ までの熱は 0.134 J ですが、電池の仕事は 0.294 J です。差の 0.160 J がコイルの蓄積で、③の監査で確かめたとおりです。充電の途中では、電池の仕事の一部は必ず蓄積に回ります。</p>
+<p>罠4：放電の抵抗を 20 Ω にすると熱も半分になると思う——まちがいです。放電の熱の合計は、抵抗の値によらず U最大 = 0.40 J です。R = 20 Ω では τ = 0.010 s と半分になり、はじめの電力は I<sup>2</sup>R = 80 W と2倍になります。速く出る分だけ時間が短くなり、合計は同じ 0.40 J です。図の棒は、半分だと思った 0.20 J と正しい 0.40 J を比べています。</p>
+<p>罠5：τ = L·R = 2.0 s とする——まちがいです。τ = L/R = 0.020 s です。単位で確かめると、L/R は秒になり、L·R は秒になりません。τ = L·R で計算すると、変化の速さを100倍も取り違えます。</p>
+<p>罠6：放電のはじめの電力を V<sup>2</sup>/R で計算する——まちがいです。放電では電池がないので、電圧を決めるのはコイルです。R = 20 Ω の放電では VR = I·R = 40 V になり、電池の 20 V を超えます。電力は I<sup>2</sup>R = 80 W で、V<sup>2</sup>/R = 20 W ではありません。放電の電圧と電力は、電流 I を橋渡しにして求めます。</p>
+<svg class="fig" data-scene="scene-rlEnergyHeatMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の対比。Iを半分とするとU=0.100J（正しくは0.160J）、U比例では0.253J、熱半分では0.20J（正しい熱は0.40J）。罠3・5・6は本文で確かめる。"></svg>
+<script type="application/json" id="scene-rlEnergyHeatMap-trap">{"type":"rlEnergyHeatMap","phase":"trap","VV":20,"ROhm":10,"LH":0.2,"eInvGiven":0.368}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ I 半分では U = 0.100 J（正しくは 0.160 J）、U 比例では 0.253 J、熱は抵抗を変えても 0.40 J（τ = 0.010 s・電力 80 W・VR = 40 V）で、τ = L/R = 0.020 s、電池の仕事は熱 0.134 J だけではないことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) コイルを L = 0.40 H に変える場合です。I最大 = 2.0 A は変わらず、τ = 0.040 s と2倍になります。入れた瞬間の増え方は dI/dt = 50 A/s と半分です。蓄積は U最大 = 0.80 J と2倍になり、放電の熱も 0.80 J です。放電のはじめの電力は 40 W のままです。L が効くのは、変化の速さと蓄積の大きさです。</p>
+<p>(B) 定常まで待たず、t = τ で放電に切り替える場合です。放電は I = 1.26 A から始まり、熱の合計はそのときの蓄積 0.160 J です。はじめの電力は 16.0 W、抵抗の電圧は 12.6 V です。切り替える時刻で、回収できる熱が決まります。</p>
+<p>(C) 抵抗を R = 20 Ω に変える場合です（充電も放電もこの抵抗）。I最大 = 1.0 A、τ = 0.010 s、U最大 = 0.100 J になります。入れた瞬間の増え方は dI/dt = 100 A/s のままです。t = 0 では VR = 0 なので、R は最初の増え方に効きません。放電のはじめの電力は 20 W です。</p>
+<p>(D) 電池を V = 10 V に変える場合です。I最大 = 1.0 A、τ = 0.020 s は変わらず、U最大 = 0.100 J になります。入れた瞬間の増え方は 50 A/s、放電のはじめの電力は 10 W です。V が半分になると、電流は半分、蓄積は4分の1になります。</p>
+<p>(E) 電池を V = 40 V に変える場合です。I最大 = 4.0 A、τ = 0.020 s は変わらず、U最大 = 1.60 J になります。入れた瞬間の増え方は 200 A/s、放電のはじめの電力は 160 W です。V が2倍になると、蓄積は4倍になります。τ は V によらないことも、(D)(E) で確かめられます。</p>
+<svg class="fig" data-scene="scene-rlEnergyHeatMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの蓄積と熱の比べ。本問は0.40J、L=0.40Hでは0.80J、τで切替では0.160J、R=20Ωでは0.100J、V=10Vでは0.100J、V=40Vでは1.60J。"></svg>
+<script type="application/json" id="scene-rlEnergyHeatMap-vary">{"type":"rlEnergyHeatMap","phase":"vary","VV":20,"ROhm":10,"LH":0.2,"eInvGiven":0.368}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) L = 0.40 H で τ = 0.040 s・U最大 = 0.80 J・dI/dt = 50 A/s、(B) t = τ で切り替えると熱は 0.160 J・電力 16.0 W、(C) R = 20 Ω で I最大 = 1.0 A・τ = 0.010 s・U最大 = 0.100 J、(D) V = 10 V で I最大 = 1.0 A・U最大 = 0.100 J、(E) V = 40 V で I最大 = 4.0 A・U最大 = 1.60 J であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第27問です。①充電では、I最大 = V/R = 2.0 A と τ = L/R = 0.020 s を求めました。②t = τ では、I = 1.26 A から U = ½LI<sup>2</sup> = 0.160 J を求めました。③監査では、電池の仕事 0.294 J = 熱 0.134 J + 蓄積 0.160 J を確かめました。④放電では、熱の合計が U最大 = 0.40 J と一致することを確かめました。時間で切り、橋渡し量 I→U→熱と τ でつなぐことが、この問題の要点です。第30問では電流の値まででしたが、GX ではエネルギーの行き先まで監査します。</p>
+<p>土台で確かめる：<a href="transient.html">第30問・RL・RC回路の過渡現象</a>（τ と電流の土台）、<a href="induction.html">第32問・電磁誘導・ファラデーの法則・レンツの法則</a>（コイルの電圧の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRlEnergyHeatMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
