@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HD：切り分けマップ第33問 はしごの力→モーメント→摩擦の比→滑りの閾値の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HD：切り分けマップ第33問 はしごの力→モーメント→摩擦の比→滑りの閾値の監査</h1>
+<p>長さ L = 5.0 m、質量 m = 10 kg のはしごが、床となす角 θ（sinθ = 0.80、cosθ = 0.60、θ = 53.1°）で壁に立てかけられています。下端は粗い床の上にあり、上端はなめらかな壁に接しています（壁とのあいだに摩擦はありません）。質量 M = 60 kg の人が、下端から梯子に沿って x（0 ≤ x ≤ L）だけ登った位置に立っています。床の静止摩擦係数は μ = 0.40 です。g = 10 m/s² とします。求めるものは、(1) 床からの垂直抗力 N<sub>f</sub>、壁からの垂直抗力 N<sub>w</sub>、床の摩擦力 f を x の関数として表すこと、(2) 人がどこまで登るとはしごが滑り出すか、(3) 頂点（x = L）まで登るのに必要な μ、です。</p>
+<p>この問題は、力のつり合いだけでは解けません。力のつり合いは N<sub>f</sub> と「f = N<sub>w</sub>」しか決めず、N<sub>w</sub> の大きさそのものは決まりません。N<sub>w</sub> を決めるのはモーメントのつり合いで、人が登るほど N<sub>w</sub> は大きくなります。滑るかどうかは、その N<sub>w</sub> と摩擦の上限 μN<sub>f</sub> の比較で決まります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（力のつり合い→モーメントのつり合い→摩擦の比→滑りの閾値と監査）</strong>で切り分けます。橋渡し量は、②のモーメントのつり合い → N<sub>w</sub>(x) → f = N<sub>w</sub> → μ<sub>req</sub> = f/N<sub>f</sub> です。N<sub>f</sub> は人が登っても変わらないことが要です。</p>
+<p><strong>モデルの明記：</strong>はしごは剛体として扱い、重さは中心（下端から L/2 の位置）に作用します。人の重さは、位置 x に作用する質点として扱います。人は静かに登り、静止した状態のつり合いだけを考えます。壁はなめらかなので、壁からの力は水平な垂直抗力 N<sub>w</sub> だけです。床の摩擦力 f は静止摩擦で、実際の大きさはつり合いから決まり、μN<sub>f</sub> はその上限です。滑りは f が上限 μN<sub>f</sub> に達した位置で判定します。はしごの厚さや人の大きさは無視します。</p>
+<p>土台になっている問題：<a href="ladder.html">第2問・梯子の力の図示</a>（壁からの力・床からの力・摩擦力・重力の向きの土台。HD は Q2 の図に人の位置 x とモーメントを足します）、<a href="moment.html">第28問・剛体のモーメント</a>（支点まわりのモーメントのつり合いの土台）。前任の切り分けマップ<a href="parallel-wire-force-map.html">組み合わせ問題HA・切り分けマップ第30問</a>も摩擦の上限 f<sub>max</sub> との比較で「動くかどうか」を判定しますが、HA では電流の力が f を決め、HD ではモーメントが f を決める点が違います。HA の f<sub>max</sub> は動かす力との比較でしたが、HD の f<sub>max</sub> は人が登るにつれて増える N<sub>w</sub> との比較です。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で力のつり合いから N<sub>f</sub> と f = N<sub>w</sub> を決めます。②で下端まわりのモーメントのつり合いから N<sub>w</sub>(x) を決めます。③で摩擦の比 μ<sub>req</sub> = f/N<sub>f</sub> を作り、μ = 0.40 と比べます。④で滑る位置を求め、上端まわりのモーメントで監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-ladderMomentSlipMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①力のつり合いではNf=700N・f=Nw。②モーメントではNw=37.5+90x。③摩擦の比ではμreq=Nw/700。④閾値と監査ではx=2.69m・上端検算。橋渡し量はモーメント→Nw→f/Nf。"></svg>
+<script type="application/json" id="scene-ladderMomentSlipMap-map">{"type":"ladderMomentSlipMap","phase":"map","LM":5,"mKg":10,"MKg":60,"sinT":0.8,"cosT":0.6,"mu":0.4,"g":10,"xExM":2.5,"muVaryA":0.2,"MVaryBKg":80,"sinCVary":0.6,"cosCVary":0.8,"sinDVary":0.96,"cosDVary":0.28}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①力のつり合い</td><td>鉛直・水平のつり合い</td><td>N<sub>f</sub>、f = N<sub>w</sub></td><td><strong>N<sub>f</sub> = 700 N（x によらない）</strong></td></tr>
+<tr><td>②モーメント</td><td>下端まわりのつり合い</td><td>N<sub>w</sub>(x)</td><td><strong>N<sub>w</sub>(x) = 37.5 + 90x N</strong></td></tr>
+<tr><td>③摩擦の比</td><td>f/N<sub>f</sub> と μ の比較</td><td>μ<sub>req</sub>(x)、余裕</td><td><strong>μ<sub>req</sub> = N<sub>w</sub>/700</strong></td></tr>
+<tr><td>④閾値と監査</td><td>f = μN<sub>f</sub>、上端まわり</td><td>x<sub>slip</sub>、検算</td><td><strong>x = 2.69 m（厳密 2.69444 m）</strong></td></tr>
+</table>
+<ul>
+<li>① 力のつり合い——鉛直：N<sub>f</sub> = (m+M)g = 700 N。水平：f = N<sub>w</sub>（f は実際の静止摩擦、μN<sub>f</sub> = 280 N は上限）</li>
+<li>② モーメント——下端まわり：N<sub>w</sub>·L sinθ = mg(L/2)cosθ + Mgx cosθ。N<sub>w</sub>(x) = 37.5 + 90x N</li>
+<li>③ 摩擦の比——μ<sub>req</sub>(x) = N<sub>w</sub>/700。x = 2.5 m で 0.375（余裕 0.025）、頂点で 0.696</li>
+<li>④ 閾値と監査——37.5 + 90x = 280 から x = 2.69 m で滑る。上端まわりのモーメントでも残差 0 を確かめる</li>
+<li>⑤ 罠：f はいつも 280 N、モーメントの腕を L とする、x を水平距離と読む、N<sub>f</sub> = Mg とする、梯子の重さのモーメントを落とす</li>
+<li>⑥ 変えたら：μ = 0.20、M = 80 kg、浅い角度、急な角度</li>
+</ul>
+<p>図の縮尺：梯子は 26 px/m（L = 5.0 m → 130 px）、力の矢印は 0.085 px/N（N<sub>f</sub> = 700 N → 59.5 px、Mg = 600 N → 51 px、mg = 100 N → 8.5 px）です。グラフの x 軸は 52 px/m、N<sub>w</sub> 軸は 0.32 px/N、μ 軸は 200 px/単位です。監査の棒は 0.30 px/N、変えたらの棒は 36 px/m です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① 力のつり合い：N<sub>f</sub> は登っても変わらない</h2>
+<p>まずスライスを決めます。見るのは、はしごと人を合わせた系にはたらく力だけです。力は4つです。はしごの重さ mg = 100 N（中心に作用）、人の重さ Mg = 600 N（位置 x に作用）、壁からの垂直抗力 N<sub>w</sub>（水平、壁はなめらかなので摩擦なし）、床からの垂直抗力 N<sub>f</sub>（鉛直上向き）と床の摩擦力 f（壁向き）です。摩擦力が壁向きになるのは、壁がはしごを床から遠ざける向きに押すので、下端が壁から遠ざかる向きに滑ろうとするからです。</p>
+<svg class="fig" data-scene="scene-ladderMomentSlipMap-forces" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="力の図。x=2.5mの例。mg=100Nは中心、Mg=600Nは人の位置、Nw=263Nは壁から水平、Nf=700Nは床から上向き、f=263Nは壁向き。矢印はニュートンに比例する。"></svg>
+<script type="application/json" id="scene-ladderMomentSlipMap-forces">{"type":"ladderMomentSlipMap","phase":"forces","LM":5,"mKg":10,"MKg":60,"sinT":0.8,"cosT":0.6,"mu":0.4,"g":10,"xExM":2.5,"muVaryA":0.2,"MVaryBKg":80,"sinCVary":0.6,"cosCVary":0.8,"sinDVary":0.96,"cosDVary":0.28}</script>
+<p>図は x = 2.5 m の例です。このとき人は梯子の中心（L/2 = 2.5 m）と同じ位置にいるので、mg と Mg の作用点は重なっています。矢印は mg の分だけ横にずらして描いてありますが、作用点は同じ中心です。鉛直方向のつり合いから N<sub>f</sub> = mg + Mg = (m+M)g = 700 N です。ここが要で、N<sub>f</sub> は人の位置 x によらず 700 N のままです。水平方向のつり合いから f = N<sub>w</sub> です。ただし、これは「実際の摩擦力 f が N<sub>w</sub> と等しい」という意味で、f の大きさそのものはまだ決まっていません。μN<sub>f</sub> = 0.40 × 700 = 280 N は摩擦力の上限で、実際の f ではありません（⑤の罠1）。N<sub>w</sub> を決めるのが次の②です。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>N<sub>f</sub> = 700 N（x によらない）、f = N<sub>w</sub>、上限 μN<sub>f</sub> = 280 N。次の②では、モーメントのつり合いから N<sub>w</sub>(x) を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 鉛直のつり合いから N<sub>f</sub> = (m+M)g = 700 N で x によらず、水平のつり合いから f = N<sub>w</sub> で、280 N は上限であって実際の f ではないことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② モーメント：N<sub>w</sub> は登るほど大きくなる</h2>
+<p>スライスが変わりました。今度は、下端 A まわりのモーメントだけを見ます。下端を選ぶのは、N<sub>f</sub> と f が A に作用するので、この2つのモーメントが 0 になり、未知数が N<sub>w</sub> だけになるからです。モーメントは「力 × 腕（支点から力の作用線までの垂直距離）」です。N<sub>w</sub> は水平な力なので、腕は作用点 B の鉛直距離、つまり高さ L sinθ = 5.0 × 0.80 = 4.0 m です。重さは鉛直な力なので、腕は作用点の水平距離です。はしごの重さの腕は (L/2)cosθ = 2.5 × 0.60 = 1.5 m、人の重さの腕は x cosθ です。x = 2.5 m では人の腕も 1.5 m で、中心と重なっていることと一致します。</p>
+<svg class="fig" data-scene="scene-ladderMomentSlipMap-moment" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="下端Aまわりのモーメント。Nwの腕は鉛直距離Lsinθ=4.0m、重さの腕は水平距離1.5m。Nw×4.0=100×1.5+600×1.5=1050。NfとfはAに作用するのでモーメントは0。"></svg>
+<script type="application/json" id="scene-ladderMomentSlipMap-moment">{"type":"ladderMomentSlipMap","phase":"moment","LM":5,"mKg":10,"MKg":60,"sinT":0.8,"cosT":0.6,"mu":0.4,"g":10,"xExM":2.5,"muVaryA":0.2,"MVaryBKg":80,"sinCVary":0.6,"cosCVary":0.8,"sinDVary":0.96,"cosDVary":0.28}</script>
+<p>つり合いは N<sub>w</sub>·L sinθ = mg(L/2)cosθ + Mgx cosθ です。x = 2.5 m では、右辺は 100 × 1.5 + 600 × 1.5 = 150 + 900 = 1050 N·m、左辺は N<sub>w</sub> × 4.0 なので、N<sub>w</sub> = 1050/4.0 = 262.5 N（表示 263 N）です。一般の x では、両辺を L sinθ で割って N<sub>w</sub>(x) = (mg/2 + Mgx/L)cotθ となります。cotθ = cosθ/sinθ = 0.60/0.80 = 0.750 なので、N<sub>w</sub>(x) = 37.5 + 90x N です。第1項 37.5 N は梯子自身の重さの分、第2項 90x N は人の分で、1 m 登るごとに 90 N 増えます。N<sub>w</sub>(0) = 37.5 N、N<sub>w</sub>(2.5) = 262.5 N、N<sub>w</sub>(5.0) = 487.5 N（表示 488 N）です。</p>
+<p>ここで x の読み方を確かめます。x は梯子に沿った距離で、水平距離でも高さでもありません。高さは x sinθ、水平距離は x cosθ です。x = 2.5 m では高さ 2.0 m、水平距離 1.5 m です。モーメントの腕に使うのは水平距離 x cosθ のほうです。x を水平距離と読み違えると、水平 2.5 m は x = 2.5/0.60 = 4.17 m に相当し、N<sub>w</sub> = 413 N になってしまいます（⑤の罠3）。</p>
+<svg class="fig" data-scene="scene-ladderMomentSlipMap-arms" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="腕の幾何。x=2.5mは梯子に沿う距離、高さは2.0m、水平距離は1.5m。θ=53.1°。水平2.5mの点はx=4.17mに相当する。"></svg>
+<script type="application/json" id="scene-ladderMomentSlipMap-arms">{"type":"ladderMomentSlipMap","phase":"arms","LM":5,"mKg":10,"MKg":60,"sinT":0.8,"cosT":0.6,"mu":0.4,"g":10,"xExM":2.5,"muVaryA":0.2,"MVaryBKg":80,"sinCVary":0.6,"cosCVary":0.8,"sinDVary":0.96,"cosDVary":0.28}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>N<sub>w</sub>(x) = 37.5 + 90x N、f = N<sub>w</sub>。次の③では、μ<sub>req</sub> = f/N<sub>f</sub> を μ = 0.40 と比べます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 下端まわりでは N<sub>f</sub>・f のモーメントが 0 で、N<sub>w</sub> の腕は L sinθ = 4.0 m、重さの腕は水平距離で、N<sub>w</sub>(x) = 37.5 + 90x N、x = 2.5 m で 263 N、x は梯子に沿う距離（高さ 2.0 m・水平 1.5 m）であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 摩擦の比：必要な μ は登るほど大きくなる</h2>
+<p>スライスがまた変わりました。今度は、摩擦が足りるかどうかだけを見ます。滑らないためには f ≤ μN<sub>f</sub>、つまり必要な摩擦係数 μ<sub>req</sub> = f/N<sub>f</sub> = N<sub>w</sub>/700 が、実際の μ = 0.40 以下でなければなりません。N<sub>f</sub> は 700 N で変わらないのに N<sub>w</sub> は登るほど増えるので、μ<sub>req</sub> は登るほど大きくなります。μ<sub>req</sub>(0) = 37.5/700 = 0.0536、μ<sub>req</sub>(2.5) = 262.5/700 = 0.375、μ<sub>req</sub>(5.0) = 487.5/700 = 0.696（厳密 0.696429）です。</p>
+<svg class="fig" data-scene="scene-ladderMomentSlipMap-nwgraph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Nw(x)=37.5+90xとfmax=280Nのグラフ。交点はx=2.69m。Nwはx=0で37.5N、x=5.0で488N。"></svg>
+<script type="application/json" id="scene-ladderMomentSlipMap-nwgraph">{"type":"ladderMomentSlipMap","phase":"nwgraph","LM":5,"mKg":10,"MKg":60,"sinT":0.8,"cosT":0.6,"mu":0.4,"g":10,"xExM":2.5,"muVaryA":0.2,"MVaryBKg":80,"sinCVary":0.6,"cosCVary":0.8,"sinDVary":0.96,"cosDVary":0.28}</script>
+<p>x = 2.5 m では μ<sub>req</sub> = 0.375 で、μ = 0.40 まで 0.025 の余裕があります。力で見ると f = 263 N、上限 280 N まで 17.5 N の余裕です。頂点では μ<sub>req</sub> = 0.696 となり、μ = 0.40 では足りません。頂点まで登るのに必要な μ は 0.696 です。参考までに、μ = 0.40 のまま頂点まで登れる角度は cotθ ≤ 0.431、つまり θ ≥ 66.7° です（⑥の D）。</p>
+<svg class="fig" data-scene="scene-ladderMomentSlipMap-threshold" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="μreq=Nw/700とμ=0.40のグラフ。交点はx=2.69m。x=2.5mではμreq=0.375で余裕0.025。"></svg>
+<script type="application/json" id="scene-ladderMomentSlipMap-threshold">{"type":"ladderMomentSlipMap","phase":"threshold","LM":5,"mKg":10,"MKg":60,"sinT":0.8,"cosT":0.6,"mu":0.4,"g":10,"xExM":2.5,"muVaryA":0.2,"MVaryBKg":80,"sinCVary":0.6,"cosCVary":0.8,"sinDVary":0.96,"cosDVary":0.28}</script>
+<p>はしご単独（人なし）の場合と混同しないでください。人なしでは N<sub>f</sub> = 100 N、N<sub>w</sub> = 37.5 N で、μ<sub>req</sub> = 0.375 です。μ = 0.40 なら単独でも立ちますが、余裕は小さいです。人が下端（x = 0）に立つと、N<sub>f</sub> は 700 N になり、μ<sub>req</sub> は 0.0536 へ下がります。人の重さが下端を押さえるからです。同じ 0.375 という数が「単独」と「x = 2.5 m」の両方に出てきますが、系が違うので意味は別です。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>μ<sub>req</sub>(x) = N<sub>w</sub>/700。x = 2.5 m で 0.375（余裕 0.025）、頂点で 0.696。次の④では、μ<sub>req</sub> = 0.40 になる x を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ μ<sub>req</sub> = N<sub>w</sub>/700 は登るほど大きくなり、x = 2.5 m で 0.375（余裕 0.025・17.5 N）、頂点で 0.696 となり μ = 0.40 では足りず、単独の 0.375 と x = 2.5 m の 0.375 は系が違うことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 滑りの閾値と監査：x = 2.69 m で滑る</h2>
+<p>最後のスライスです。滑り出す位置は f が上限に達する位置で、37.5 + 90x = 280 から x = 242.5/90 = 2.69444 m（表示 2.69 m）です。高さは x sinθ = 2.16 m、水平距離は x cosθ = 1.62 m です。頂点（5.0 m）まであと 2.31 m のところで滑り出すので、μ = 0.40 では頂点に届きません。</p>
+<svg class="fig" data-scene="scene-ladderMomentSlipMap-slip" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="滑る位置。x=2.69m、高さ2.16mでf=fmax=280Nになる。頂点まであと2.31mで、μ=0.40では届かない。Nf=700N。"></svg>
+<script type="application/json" id="scene-ladderMomentSlipMap-slip">{"type":"ladderMomentSlipMap","phase":"slip","LM":5,"mKg":10,"MKg":60,"sinT":0.8,"cosT":0.6,"mu":0.4,"g":10,"xExM":2.5,"muVaryA":0.2,"MVaryBKg":80,"sinCVary":0.6,"cosCVary":0.8,"sinDVary":0.96,"cosDVary":0.28}</script>
+<p>監査をします。まず上端 B まわりのモーメントで検算します。B まわりでは N<sub>w</sub> のモーメントが 0 になり、N<sub>f</sub>·L cosθ − mg(L/2)cosθ − Mg(L−x)cosθ − f·L sinθ = 0 が成り立つはずです。N<sub>w</sub>(x) = 37.5 + 90x と f = N<sub>w</sub> を入れると、この式はすべての x で残差 0 になります。下端まわりで求めた N<sub>w</sub>(x) が、上端まわりでもつり合うことの確認です。次に床の反力の大きさ R = √(N<sub>f</sub>² + f²) を見ます。滑り位置では f = 280 N なので R = 754 N（厳密 753.92 N）、鉛直からの傾きは arctan(f/N<sub>f</sub>) = arctan μ = 21.8° です。この傾きは摩擦角と呼ばれ、滑り位置でちょうど μ に対応する角度になります。x = 2.5 m では R = 748 N・20.6°、頂点（仮想）では R = 853 N・34.9° です。</p>
+<div class="bridge"><strong>答え：</strong>N<sub>f</sub> = 700 N、N<sub>w</sub>(x) = 37.5 + 90x N、f = N<sub>w</sub>。μ = 0.40 では x = 2.69 m（厳密 2.69444 m、高さ 2.16 m）で滑り出し、頂点に届きません。頂点まで登るのに必要な μ は 0.696 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 37.5 + 90x = 280 から x = 2.69444 m（高さ 2.16 m）で滑り、頂点まであと 2.31 m で届かず、上端まわりのモーメントでも残差 0、滑り位置で R = 754 N・傾き 21.8°（摩擦角）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠と監査</h2>
+<p>罠1：摩擦力はいつも μN<sub>f</sub> = 280 N——まちがいです。280 N は上限で、実際の f は N<sub>w</sub>(x) です。x = 2.5 m では f = 263 N で、280 N ではありません。f が 280 N になるのは滑り位置 x = 2.69 m のときだけです。</p>
+<p>罠2：モーメントの腕を梯子の長さ L とする（N<sub>w</sub>·L）——まちがいです。N<sub>w</sub> は水平な力なので、腕は鉛直距離 L sinθ = 4.0 m です。腕を L = 5.0 m とすると頂点で N<sub>w</sub> = 390 N となり、正しい 488 N より小さくなります。腕は「支点から作用線までの垂直距離」で、作用点までの距離そのものではありません。</p>
+<p>罠3：x を水平距離と読む——まちがいです。x は梯子に沿った距離です。水平距離 2.5 m は x = 4.17 m に相当し、N<sub>w</sub> = 413 N になります。高さは x sinθ、水平距離は x cosθ と、3つを区別してください。</p>
+<p>罠4：N<sub>f</sub> = Mg = 600 N とする（梯子の重さを落とす）——まちがいです。N<sub>f</sub> = (m+M)g = 700 N です。600 N とすると頂点の μ は 0.813 となり、正しい 0.696 より大きく出ます。</p>
+<p>罠5：梯子の重さのモーメントを落とす（N<sub>w</sub> = 90x）——まちがいです。梯子の重さの分 37.5 N が抜け、頂点で 450 N、滑る位置は x = 3.11 m となります。正しくは 488 N と 2.69 m です。壁に摩擦を入れるのもまちがいです。壁はなめらかで、壁からの力は水平な N<sub>w</sub> だけです。</p>
+<svg class="fig" data-scene="scene-ladderMomentSlipMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="監査と罠の対比。頂点のNwは正488N、罠2の腕Lは390N、罠3の水平2.5mは413N、罠5の梯子の重さ落としは450N。罠4はμ=0.813、罠1は280Nが上限。滑り位置でR=754N・傾き21.8°。"></svg>
+<script type="application/json" id="scene-ladderMomentSlipMap-audit">{"type":"ladderMomentSlipMap","phase":"audit","LM":5,"mKg":10,"MKg":60,"sinT":0.8,"cosT":0.6,"mu":0.4,"g":10,"xExM":2.5,"muVaryA":0.2,"MVaryBKg":80,"sinCVary":0.6,"cosCVary":0.8,"sinDVary":0.96,"cosDVary":0.28}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ f は N<sub>w</sub>(x) で 280 N は上限（罠1）、N<sub>w</sub> の腕は L sinθ で頂点 488 N（罠2の 390 N ではない）、x は梯子に沿う距離（罠3の 413 N ではない）、N<sub>f</sub> = 700 N で頂点 μ = 0.696（罠4の 0.813 ではない）、梯子の重さの 37.5 N を落とさない（罠5の 450 N・3.11 m ではない）ことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 床を滑りやすくして μ = 0.20 にする場合です（他は本問）。上限は f<sub>max</sub> = 140 N になり、37.5 + 90x = 140 から x = 1.13889 m（表示 1.14 m、高さ 0.911 m）で滑ります。μ が半分になると、滑る位置は本問の半分より手前になります。梯子自身の 37.5 N が上限の大きな部分を占めるからです。</p>
+<p>(B) 人を重くして M = 80 kg にする場合です（μ = 0.40）。N<sub>f</sub> = 900 N、N<sub>w</sub>(x) = 37.5 + 120x、上限は 360 N で、滑る位置は x = 2.6875 m（表示 2.69 m）と、本問の 2.69444 m とほぼ同じです。重い人は N<sub>w</sub> を増やすと同時に N<sub>f</sub>（上限）も増やすので、滑る位置はほとんど動きません。ただし頂点に必要な μ は 637.5/900 = 0.708 と、本問の 0.696 より少し大きくなります。「重い人ほど滑りやすい」とは限らないことの監査になります。</p>
+<p>(C) 角度を浅くして sinθ = 0.60、cosθ = 0.80（θ = 36.9°）にする場合です（μ = 0.40）。cotθ = 1.333 となり、N<sub>w</sub>(x) = 66.7 + 160x、滑る位置は x = 1.33333 m（表示 1.33 m）です。頂点では N<sub>w</sub> = 867 N、必要な μ は 1.24 で、μ = 1 でも頂点に届きません。浅い角度では、同じ重さでも壁を押す力が大きくなります。</p>
+<p>(D) 角度を急にして sinθ = 0.96、cosθ = 0.28（θ = 73.7°）にする場合です（μ = 0.40）。cotθ = 0.292 となり、N<sub>w</sub>(x) = 14.6 + 35.0x、頂点でも N<sub>w</sub> = 190 N、必要な μ は 0.271 で、μ = 0.40 以下です。頂点まで登れます。③で求めた「θ ≥ 66.7° なら頂点まで登れる」という条件（73.7° ≥ 66.7°）と一致します。</p>
+<svg class="fig" data-scene="scene-ladderMomentSlipMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの滑る位置。本問2.69m、A μ=0.20で1.14m、B M=80で2.69m、C 浅い角度で1.33m、D 急な角度では頂点まで到達。Cは頂点μ=1.24で不可能、Dはμ=0.271。"></svg>
+<script type="application/json" id="scene-ladderMomentSlipMap-vary">{"type":"ladderMomentSlipMap","phase":"vary","LM":5,"mKg":10,"MKg":60,"sinT":0.8,"cosT":0.6,"mu":0.4,"g":10,"xExM":2.5,"muVaryA":0.2,"MVaryBKg":80,"sinCVary":0.6,"cosCVary":0.8,"sinDVary":0.96,"cosDVary":0.28}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) μ = 0.20 で x = 1.14 m、(B) M = 80 kg で x = 2.6875 m と本問とほぼ同じ（頂点 μ = 0.708）、(C) 浅い角度で x = 1.33 m・頂点 μ = 1.24 で μ = 1 でも不可能、(D) 急な角度で頂点 μ = 0.271 となり到達可（θ ≥ 66.7° の条件と一致）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第33問です。①力のつり合いでは、N<sub>f</sub> = 700 N（x によらない）と f = N<sub>w</sub> を求めました。②モーメントでは、下端まわりのつり合いから N<sub>w</sub>(x) = 37.5 + 90x N を求めました。③摩擦の比では、μ<sub>req</sub> = N<sub>w</sub>/700 が登るほど大きくなり、x = 2.5 m で 0.375、頂点で 0.696 であることを確かめました。④閾値と監査では、x = 2.69 m（厳密 2.69444 m）で滑り、上端まわりのモーメントでも残差 0 であることを確かめました。系で切り、橋渡し量「モーメント → N<sub>w</sub> → f/N<sub>f</sub>」でつなぐことが、この問題の要点です。力のつり合いだけでは N<sub>w</sub> は決まらず、モーメントが橋渡し量になります。N<sub>f</sub> が変わらないのに N<sub>w</sub> が増えることが、登るほど滑りやすくなる理由です。</p>
+<p>土台で確かめる：<a href="ladder.html">第2問・梯子の力の図示</a>（力の向きの土台）、<a href="moment.html">第28問・剛体のモーメント</a>（モーメントのつり合いの土台）、<a href="parallel-wire-force-map.html">組み合わせ問題HA・切り分けマップ第30問</a>（f<sub>max</sub> との比較の前任。HA は電流の力、HD はモーメントが f を決める）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboLadderMomentSlipMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
