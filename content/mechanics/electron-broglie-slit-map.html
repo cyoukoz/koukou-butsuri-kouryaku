@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉</h1>
+<p>真空の中に電子銃と二重スリットとスクリーンを置きます。電子銃の陰極から出た電子は、加速電圧 V = 150 V で加速されてから、間隔 d = 0.40 µm の二重スリットを通り、スリットから L = 1.0 m 先にあるスクリーンに届きます。スクリーンには、電子の干渉による明暗の縞が現れます。定数は、プランク定数 h = 6.63×10<sup>−34</sup> J·s、電子の質量 m = 9.1×10<sup>−31</sup> kg、電気素量 e = 1.6×10<sup>−19</sup> C、光速 c = 3.00×10<sup>8</sup> m/s とします。求めるものは、(1) 加速後の電子の速さと運動量、(2) 電子のド・ブロイ波長、(3) 縞間隔と 5 番目の明線の位置、(4) 飛行時間と相対論補正の監査、です。</p>
+<p>この問題は、ヤングの式 Δx = λL/d をいきなり使う問題ではありません。その式の λ は、光の波長ではなく、加速された電子の物質波の波長です。電圧から波長までをたどらなければ、縞間隔は決まりません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（加速→運動量と波長→二重スリット→監査）</strong>で切り分けます。橋渡し量は、①で決まる運動エネルギー K = eV から運動量 p = √(2meV) へ、さらに波長 λ = h/p へ、最後に縞間隔 Δx = λL/d へとつながります。④では、飛行時間と、非相対論の式でよいかどうかを監査します。</p>
+<p><strong>モデルの明記：</strong>電子は陰極でほぼ静止した状態から出発し、電圧 V で加速されて運動エネルギー eV を得ます（初速度は無視します）。速さはまず非相対論の式 ½mv<sup>2</sup> = eV で求め、④で相対論補正の大きさを監査します。電子はド・ブロイ波長 λ = h/p の物質波としてふるまい、2 つのスリットを通った波が重なって干渉します。スリットは十分に細く、1 つのスリットによる回折の広がりは縞の範囲では無視できるものとします。スクリーン上の位置 x は、2 つのスリットの中点から下ろした垂線の足（中心）から測ります。角度は小さいので、θ ≈ x/L と近似します。</p>
+<p>既存の問題との違いも明記しておきます。<a href="xray-bragg-map.html">組み合わせ問題GV・切り分けマップ第25問</a>では、加速された電子が陽極で止まって X線の光子を作るので、波長は光子の式 λ = hc/eV で決まり、電子のド・ブロイ波長を使うのが罠でした。GZ では逆です。電子そのものがスリットを通って干渉するので、使う波長は電子のド・ブロイ波長 λ = h/p であり、光子の式を使うのが罠になります（⑤の罠1・4）。<a href="young.html">第8問・ヤングの干渉</a>は光の干渉で波長が与えられますが、GZ では波長そのものを電圧から決めるところが新しいところです。</p>
+<p>土台になっている問題：<a href="bohr.html">第21問・ボーア模型・ド・ブロイ波長</a>（物質波 λ = h/p の土台）、<a href="young.html">第8問・ヤングの干渉</a>（経路差と縞間隔 Δx = λL/d の土台）、<a href="cathode-ray.html">組み合わせ問題AN・陰極線管</a>（電圧で電子を加速して速さを求めることの土台）。GZ では、電圧から波長を決め、干渉の縞までつなぐところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で電子が加速され、運動エネルギー K = eV が決まります。②でそのエネルギーが運動量 p と波長 λ に変わります。③で波長が二重スリットの縞間隔になります。④では、飛行時間と相対論補正を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-electronBroglieSlitMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①加速ではK=150eV、v=7.26×10⁶m/s。②運動量と波長ではλ=0.1003nm。③二重スリットではΔx=0.2508mm。④監査ではt=0.1377µs。橋渡し量はK→p→λ→Δx。"></svg>
+<script type="application/json" id="scene-electronBroglieSlitMap-map">{"type":"electronBroglieSlitMap","phase":"map","VV":150,"dM":4e-7,"LM":1.0,"hJs":6.63e-34,"mKg":9.1e-31,"eC":1.6e-19,"cMs":300000000,"VVaryHighV":600,"VVaryLowV":37.5,"dVaryM":8e-7,"LVaryM":2.0}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①加速</td><td>陰極→陽極、V = 150 V</td><td>K = eV と速さ v</td><td><strong>K = 150 eV</strong></td></tr>
+<tr><td>②運動量と波長</td><td>p = √(2meV)、λ = h/p</td><td>運動量とド・ブロイ波長</td><td><strong>λ = 0.1003 nm</strong></td></tr>
+<tr><td>③二重スリット</td><td>経路差 d sinθ = nλ</td><td>縞間隔と明線・暗線の位置</td><td><strong>Δx = 0.2508 mm</strong></td></tr>
+<tr><td>④監査</td><td>t = L/v、相対論の p</td><td>飛行時間と補正の大きさ</td><td><strong>t = 0.1377 µs、差 −0.0073%</strong></td></tr>
+</table>
+<ul>
+<li>① 加速——K = eV = 2.40×10<sup>−17</sup> J（150 eV）、v = 7.26×10<sup>6</sup> m/s（v/c = 0.02421）</li>
+<li>② 運動量と波長——p = 6.61×10<sup>−24</sup> kg·m/s、λ = h/p = 0.1003 nm</li>
+<li>③ 二重スリット——Δx = 0.2508 mm、5 番目の明線は 1.254 mm、最初の暗線は 0.1254 mm、θ<sub>1</sub> = 0.01437°</li>
+<li>④ 監査——飛行時間は 0.1377 µs、相対論の λ は 0.10031 nm で差は −0.0073%、±5 mm 内の明線は中心から 19 本まで</li>
+<li>⑤ 罠：光子の式 λ = hc/eV を使う、λ が 1/V に比例すると思う、暗線の位置を明線と同じ nΔx とする、同じエネルギーの光子と電子で波長が同じだと思う</li>
+<li>⑥ 変えたら：V = 600 V、V = 37.5 V、d = 0.80 µm、L = 2.0 m</li>
+</ul>
+<p>図の縮尺：速度の矢印は 90 px、エネルギーの棒は 1.4 px/eV、運動量の矢印は 150 px、物質波の周期は 600 px/nm、λ の棒は 1600 px/nm、スリット間隔は誇張して 24 px（6×10<sup>7</sup> px/m）で θ も誇張して描いています、縞の横軸は 28 px/mm で峰の高さは 120 px、Δx の棒は 400 px/mm、時間の棒は 800 px/µs、v/c の棒は 800 px、光子の λ の棒は 28 px/nm（電子の λ の棒は拡大した 1600 px/nm）、Δx の比べの棒は共通に 10 px/mm、√V の罠の棒は 800 px/nm、変奏の棒は 340 px/mm です。</p>
+
+<div class="step" id="step1">
+<h2>① 電子の加速：運動エネルギーは eV</h2>
+<p>まずスライスを決めます。見るのは、陰極から陽極まで電子が加速される区間だけです。電子は電圧 V = 150 V の電場から仕事 eV を受け取り、陽極を通り抜けるときの運動エネルギーは K = eV = 1.6×10<sup>−19</sup> × 150 = 2.40×10<sup>−17</sup> J です。電子ボルトで書くと 150 eV です。速さは ½mv<sup>2</sup> = eV から、v = √(2eV/m) = 7.2627×10<sup>6</sup> m/s になります。光速との比は v/c = 0.02421 で、光速の約 2.4% です。非相対論の式で計算していますが、補正の大きさは④で監査します。</p>
+<svg class="fig" data-scene="scene-electronBroglieSlitMap-accel" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電子銃。陰極から陽極へ電子が加速電圧V=150Vで加速され、K=eV=2.40×10⁻¹⁷J、v=7.26×10⁶m/sで陽極の穴を通り抜ける。"></svg>
+<script type="application/json" id="scene-electronBroglieSlitMap-accel">{"type":"electronBroglieSlitMap","phase":"accel","VV":150,"dM":4e-7,"LM":1.0,"hJs":6.63e-34,"mKg":9.1e-31,"eC":1.6e-19,"cMs":300000000,"VVaryHighV":600,"VVaryLowV":37.5,"dVaryM":8e-7,"LVaryM":2.0}</script>
+<p>図のエネルギーの棒は、K = 150 eV を縮尺どおりに示しています。電子は陽極の穴を通り抜けて、二重スリットへ進みます。ここで大事なのは、電圧が決めるのはエネルギーであって、波長ではない、ということです。波長は、エネルギーを運動量に変えてから決まります。次の②で、その変換を行います。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>K = eV = 150 eV、v = 7.2627×10<sup>6</sup> m/s。次の②では、K から運動量 p を求め、λ = h/p で波長に変えます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① K = eV = 2.40×10<sup>−17</sup> J（150 eV）、v = √(2eV/m) = 7.2627×10<sup>6</sup> m/s（v/c = 0.02421）であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 運動量とド・ブロイ波長：λ = h/p</h2>
+<p>スライスが変わりました。今度は、加速された電子そのものを見ます。運動量は p = mv = 9.1×10<sup>−31</sup> × 7.2627×10<sup>6</sup> = 6.6091×10<sup>−24</sup> kg·m/s です。½mv<sup>2</sup> = eV を使えば、p = √(2meV) とも書けます。2 つの書き方が同じ値になることを確かめてください。電子のド・ブロイ波長は λ = h/p = 6.63×10<sup>−34</sup>/(6.6091×10<sup>−24</sup>) = 1.0032×10<sup>−10</sup> m、つまり 0.1003 nm です。原子の大きさ（約 0.1 nm）と同じくらいの波長です。</p>
+<svg class="fig" data-scene="scene-electronBroglieSlitMap-momentum" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="運動量と物質波。p=mv=6.61×10⁻²⁴kg·m/sの矢印と、周期λ=0.1003nmの物質波。λ=h/p=1.0032×10⁻¹⁰m。"></svg>
+<script type="application/json" id="scene-electronBroglieSlitMap-momentum">{"type":"electronBroglieSlitMap","phase":"momentum","VV":150,"dM":4e-7,"LM":1.0,"hJs":6.63e-34,"mKg":9.1e-31,"eC":1.6e-19,"cMs":300000000,"VVaryHighV":600,"VVaryLowV":37.5,"dVaryM":8e-7,"LVaryM":2.0}</script>
+<p>図の物質波の周期は、λ を縮尺どおりに描いたものです。p が大きいほど λ は短くなります。ここで、光子の式 λ = hc/eV を使ってはいけません。それは、エネルギーが eV の光子の波長であって、電子の波長ではありません。GV では光子の式が正解でしたが、GZ では電子そのものが干渉するので、λ = h/p が正解です（⑤の罠1）。次の③では、この λ を二重スリットの式に入れます。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>p = 6.6091×10<sup>−24</sup> kg·m/s、λ = 0.1003 nm。次の③では、経路差 d sinθ = nλ から縞の位置を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② p = mv = √(2meV) = 6.6091×10<sup>−24</sup> kg·m/s、λ = h/p = 1.0032×10<sup>−10</sup> m = 0.1003 nm であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 二重スリット：Δx = λL/d</h2>
+<p>スライスがまた変わりました。今度は、スリットからスクリーンまでの区間を見ます。2 つのスリットを通った波は、スクリーン上の点 P で重なります。2 つの波の経路差は、角度 θ を使って d sinθ と書けます。経路差が波長の整数倍になるとき、2 つの波は強め合って明線になります：d sinθ = nλ（n = 0、1、2、…）です。θ が小さいので sinθ ≈ θ ≈ x/L と近似でき、明線の位置は x<sub>n</sub> = nλL/d になります。隣り合う明線の間隔は Δx = λL/d = 1.0032×10<sup>−10</sup> × 1.0/(0.40×10<sup>−6</sup>) = 2.5079×10<sup>−4</sup> m、つまり 0.2508 mm です。図では、角度とスリット間隔を誇張して描いています。実際の θ<sub>1</sub> は 2.5079×10<sup>−4</sup> rad、角度では 0.01437° です。</p>
+<svg class="fig" data-scene="scene-electronBroglieSlitMap-slit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="二重スリットの経路差。間隔d=0.40µmの2つのスリットから、L=1.0m先のスクリーンの点Pへ波が届く。経路差d sinθ=nλで明線になる。図のθとdは誇張している。"></svg>
+<script type="application/json" id="scene-electronBroglieSlitMap-slit">{"type":"electronBroglieSlitMap","phase":"slit","VV":150,"dM":4e-7,"LM":1.0,"hJs":6.63e-34,"mKg":9.1e-31,"eC":1.6e-19,"cMs":300000000,"VVaryHighV":600,"VVaryLowV":37.5,"dVaryM":8e-7,"LVaryM":2.0}</script>
+<p>5 番目の明線（n = 5）は、中心から x<sub>5</sub> = 5Δx = 1.254 mm の位置にあります。暗線は、経路差が波長の半整数倍のところ、つまり x = (n + ½)Δx の位置にあります。最初の暗線は 0.1254 mm、2 番目は 0.3762 mm です。暗線を明線と同じ nΔx とするのはまちがいです（⑤の罠3）。図の強さの曲線は cos<sup>2</sup> の形で、峰が明線、零点が暗線です。中心（n = 0）も明線です。</p>
+<svg class="fig" data-scene="scene-electronBroglieSlitMap-fringe" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="干渉縞の強さ。明線はx=nΔx、暗線はx=(n+½)Δxにあり、Δx=0.2508mm、x5=1.254mm、θ1=0.01437°。"></svg>
+<script type="application/json" id="scene-electronBroglieSlitMap-fringe">{"type":"electronBroglieSlitMap","phase":"fringe","VV":150,"dM":4e-7,"LM":1.0,"hJs":6.63e-34,"mKg":9.1e-31,"eC":1.6e-19,"cMs":300000000,"VVaryHighV":600,"VVaryLowV":37.5,"dVaryM":8e-7,"LVaryM":2.0}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Δx = 0.2508 mm、x<sub>5</sub> = 1.254 mm。次の④では、飛行時間と相対論補正を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Δx = λL/d = 0.2508 mm、x<sub>5</sub> = 1.254 mm、最初の暗線は 0.1254 mm、θ<sub>1</sub> = 0.01437° で、明線は x = nΔx・暗線は x = (n + ½)Δx であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 監査：飛行時間と相対論補正</h2>
+<p>最後のスライスです。電子がスリットからスクリーンまで飛ぶ時間は、t = L/v = 1.0/(7.2627×10<sup>6</sup>) = 1.3769×10<sup>−7</sup> s、つまり 0.1377 µs です。次に、非相対論の式でよいかどうかを監査します。電子の静止エネルギーは mc<sup>2</sup> = 5.1188×10<sup>5</sup> eV で、K = 150 eV はその約 0.029% です。相対論の運動量 p = √(2mK(1 + K/(2mc<sup>2</sup>))) で波長を求めると、λ<sub>rel</sub> = 0.10031 nm になり、非相対論の 0.10032 nm との差は −0.0073% です。縞間隔への影響も同じ割合で、無視できます。図の 2 本の λ の棒がほぼ同じ長さであることが、この監査の結果です。</p>
+<svg class="fig" data-scene="scene-electronBroglieSlitMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="監査。飛行時間t=0.1377µs、v/c=0.0242。相対論のλ=0.10031nmは非相対論の0.10032nmとほぼ同じで、差は−0.0073%。±5mm内の明線は中心から19本まで。"></svg>
+<script type="application/json" id="scene-electronBroglieSlitMap-audit">{"type":"electronBroglieSlitMap","phase":"audit","VV":150,"dM":4e-7,"LM":1.0,"hJs":6.63e-34,"mKg":9.1e-31,"eC":1.6e-19,"cMs":300000000,"VVaryHighV":600,"VVaryLowV":37.5,"dVaryM":8e-7,"LVaryM":2.0}</script>
+<p>もう1つの監査です。スクリーンの中心から ±5 mm の範囲に、明線は何本入るでしょうか。19 番目の明線は 19 × 0.2508 = 4.765 mm で範囲内ですが、20 番目は 5.016 mm で範囲外です。だから、中心から数えて 19 本までが ±5 mm の中に入ります。中心の明線も合わせると、範囲内の明線は合計 39 本です。</p>
+<div class="bridge"><strong>答え：</strong>速さは v = 7.2627×10<sup>6</sup> m/s、運動量は p = 6.6091×10<sup>−24</sup> kg·m/s です。波長は λ = 0.1003 nm、縞間隔は Δx = 0.2508 mm、5 番目の明線は 1.254 mm です。飛行時間は 0.1377 µs で、相対論補正は −0.0073% と無視できます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ t = L/v = 0.1377 µs、相対論の λ は 0.10031 nm で差は −0.0073%（mc<sup>2</sup> = 5.1188×10<sup>5</sup> eV に対して K が小さいため）、±5 mm 内の明線は中心から 19 本まで（19 番目は 4.765 mm、20 番目は 5.016 mm）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：光子の式 λ = hc/eV を使う——まちがいです。その式で計算すると λ = 8.2875 nm、Δx = 20.72 mm になってしまいます。hc/eV は、エネルギーが eV の光子の波長です。GZ で干渉するのは電子そのものなので、波長は λ = h/p = 0.1003 nm です。GV では、電子が光子を作るので hc/eV が正解でした。どちらの波が干渉するのかで、使う式が逆になります。図では、光子の λ の棒と電子の λ の棒を比べています（電子の棒は拡大した縮尺です）。Δx の棒は共通の縮尺で、光子の式では縞が 20.72 mm まで広がってしまうことが分かります。</p>
+<svg class="fig" data-scene="scene-electronBroglieSlitMap-trapPhoton" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠1・4の対比。光子のλ=hc/eV=8.2875nmではΔx=20.72mmになるが、正しくは電子のλ=h/p=0.1003nmでΔx=0.2508mm。同じ150eVでも波長は82.6倍違う。"></svg>
+<script type="application/json" id="scene-electronBroglieSlitMap-trapPhoton">{"type":"electronBroglieSlitMap","phase":"trapPhoton","VV":150,"dM":4e-7,"LM":1.0,"hJs":6.63e-34,"mKg":9.1e-31,"eC":1.6e-19,"cMs":300000000,"VVaryHighV":600,"VVaryLowV":37.5,"dVaryM":8e-7,"LVaryM":2.0}</script>
+<p>罠2：λ が 1/V に比例すると思う——まちがいです。p = √(2meV) なので、λ = h/p は 1/√V に比例します。V を 4 倍の 600 V にすると、λ は 4 分の 1 ではなく半分の 0.0502 nm になります。1/V と思うと 0.0251 nm になってしまいます。図の棒は、600 V の正しい λ と、1/V と思った誤りの λ を比べています。Δx も λ と同じ割合で変わります。</p>
+<svg class="fig" data-scene="scene-electronBroglieSlitMap-trapSqrt" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠2の対比。150Vではλ=0.1003nm、600Vの正しいλは0.0502nmだが、1/Vと思うと0.0251nmになる。37.5Vではλ=0.2006nm。λは1/√Vに比例する。"></svg>
+<script type="application/json" id="scene-electronBroglieSlitMap-trapSqrt">{"type":"electronBroglieSlitMap","phase":"trapSqrt","VV":150,"dM":4e-7,"LM":1.0,"hJs":6.63e-34,"mKg":9.1e-31,"eC":1.6e-19,"cMs":300000000,"VVaryHighV":600,"VVaryLowV":37.5,"dVaryM":8e-7,"LVaryM":2.0}</script>
+<p>罠3：暗線の位置を明線と同じ nΔx とする——まちがいです。暗線は経路差が半整数倍のところにあり、x = (n + ½)Δx です。最初の暗線は 0.1254 mm で、nΔx と思うと 0.2508 mm と 2 倍に見積もります。中心（x = 0）は明線であり、暗線ではありません。</p>
+<p>罠4：同じエネルギー 150 eV の光子と電子で、波長が同じだと思う——まちがいです。光子の波長は 8.2875 nm、電子のド・ブロイ波長は 0.1003 nm で、82.6 倍違います。運動量で比べると、光子は p = E/c = 8.0×10<sup>−26</sup> kg·m/s、電子は 6.6091×10<sup>−24</sup> kg·m/s で、やはり 82.6 倍違います。エネルギーが同じでも、質量のある電子のほうが運動量が大きく、波長は短くなります。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 光子の式では λ = 8.2875 nm・Δx = 20.72 mm になるが正しくは λ = 0.1003 nm・Δx = 0.2508 mm で、λ は 1/√V に比例して 600 V では 0.0502 nm（1/V の誤りは 0.0251 nm）、暗線は (n + ½)Δx で最初は 0.1254 mm、同じ 150 eV でも光子と電子の波長は 82.6 倍違うことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 加速電圧を V = 600 V と 4 倍にする場合です。速さは 2 倍の 1.4525×10<sup>7</sup> m/s、運動量は 2 倍の 1.3218×10<sup>−23</sup> kg·m/s になります。λ は半分の 0.0502 nm、Δx は半分の 0.1254 mm、x<sub>5</sub> は 0.627 mm です。飛行時間は半分の 0.0688 µs です。電圧を上げると、縞は細かくなります。</p>
+<p>(B) 加速電圧を V = 37.5 V と 4 分の 1 にする場合です。速さは半分の 3.6314×10<sup>6</sup> m/s、λ は 2 倍の 0.2006 nm、Δx は 2 倍の 0.5016 mm、x<sub>5</sub> は 2.508 mm です。飛行時間は 2 倍の 0.2754 µs です。(A) と合わせると、λ が 1/√V に比例することが確かめられます。</p>
+<p>(C) スリット間隔を d = 0.80 µm と 2 倍にする場合です。電子の λ は変わりません。Δx は半分の 0.1254 mm、x<sub>5</sub> は 0.627 mm、θ<sub>1</sub> は半分の 0.00718° です。飛行時間は変わりません。(A) と同じ Δx ですが、こちらは λ が変わっていないことが違います。</p>
+<p>(D) スクリーンまでの距離を L = 2.0 m と 2 倍にする場合です。λ は変わりません。Δx は 2 倍の 0.5016 mm、x<sub>5</sub> は 2.508 mm です。θ<sub>1</sub> は変わりませんが、飛行時間は 2 倍の 0.2754 µs になります。(B) と同じ Δx ですが、こちらは λ と θ<sub>1</sub> が変わっていないことが違います。Δx だけでは、どの変え方かは区別できません。</p>
+<svg class="fig" data-scene="scene-electronBroglieSlitMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの縞間隔Δxの比べ。本問は0.2508mm、V=600Vでは0.1254mm、V=37.5Vでは0.5016mm、d=0.80µmでは0.1254mm、L=2.0mでは0.5016mm。"></svg>
+<script type="application/json" id="scene-electronBroglieSlitMap-vary">{"type":"electronBroglieSlitMap","phase":"vary","VV":150,"dM":4e-7,"LM":1.0,"hJs":6.63e-34,"mKg":9.1e-31,"eC":1.6e-19,"cMs":300000000,"VVaryHighV":600,"VVaryLowV":37.5,"dVaryM":8e-7,"LVaryM":2.0}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) V = 600 V で λ = 0.0502 nm・Δx = 0.1254 mm・x<sub>5</sub> = 0.627 mm、(B) V = 37.5 V で λ = 0.2006 nm・Δx = 0.5016 mm・x<sub>5</sub> = 2.508 mm、(C) d = 0.80 µm で λ 不変・Δx = 0.1254 mm・θ<sub>1</sub> = 0.00718°、(D) L = 2.0 m で λ 不変・Δx = 0.5016 mm・飛行時間 0.2754 µs であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第29問です。①加速では、K = eV = 150 eV から v = 7.2627×10<sup>6</sup> m/s を求めました。②運動量と波長では、p = √(2meV) = 6.6091×10<sup>−24</sup> kg·m/s から λ = h/p = 0.1003 nm を求めました。③二重スリットでは、Δx = λL/d = 0.2508 mm と x<sub>5</sub> = 1.254 mm を求めました。④監査では、飛行時間 0.1377 µs と、相対論補正 −0.0073% が無視できることを確かめました。系で切り、橋渡し量 K→p→λ→Δx でつなぐことが、この問題の要点です。GV では電子の波長を使うのが罠でしたが、GZ では電子そのものが干渉するので、ド・ブロイ波長を使うのが正解です。</p>
+<p>土台で確かめる：<a href="bohr.html">第21問・ボーア模型・ド・ブロイ波長</a>（物質波の土台）、<a href="young.html">第8問・ヤングの干渉</a>（縞間隔の土台）、<a href="cathode-ray.html">組み合わせ問題AN・陰極線管</a>（加速の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboElectronBroglieSlitMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
