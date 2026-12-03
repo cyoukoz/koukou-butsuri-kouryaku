@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HA：切り分けマップ第30問 直流回路→直線電流の磁場→平行導線の力→摩擦の閾値</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HA：切り分けマップ第30問 直流回路→直線電流の磁場→平行導線の力→摩擦の閾値</h1>
+<p>水平な台の上に、長さ L = 1.0 m の2本の平行導線 A・B を間隔 d = 0.010 m で置きます。A は台に固定され、B は自由に滑ることができます（質量 m = 0.0020 kg、台との静止摩擦係数 μ<sub>s</sub> = 0.080、動摩擦係数 μ<sub>k</sub> = 0.060）。A・B は直列につながれ、起電力 E = 6.0 V、回路全体の抵抗 R = 0.60 Ω の電源によって、同じ向きに電流が流れます。定数は、μ<sub>0</sub>/2π = 2.0×10<sup>−7</sup>、g = 10 m/s<sup>2</sup>、地磁気の大きさは約 5×10<sup>−5</sup> T とします。求めるものは、(1) 電流 I、(2) B の位置での A の磁場 B と向き、(3) B が受ける力 F と向き、B は動き出すか、動き出すなら初めの加速度、(4) 作用・反作用やエネルギーなどの監査、です。</p>
+<p>この問題は、F = BIL の式をいきなり使う問題ではありません。その式の B は、A の電流が B の位置に作る磁場であり、I は回路が決める電流です。電圧から電流、電流から磁場、磁場から力、力から摩擦との比べ、とたどらなければ、B が動くかどうかは決まりません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（回路→磁場→力と摩擦→監査）</strong>で切り分けます。橋渡し量は、①で決まる電流 I = E/R から磁場 B = (μ<sub>0</sub>/2π)I/d へ、さらに力 F = BIL へ、最後に最大静止摩擦 f<sub>max</sub> との比較へとつながります。④では、作用・反作用、接近したときの力の増え方、電源の仕事の行き先を監査します。</p>
+<p><strong>モデルの明記：</strong>導線は十分に細く、電流は導線の中心を流れるとします。長さ L = 1.0 m は間隔 d = 0.010 m の100倍なので、直線電流の磁場の式 B = (μ<sub>0</sub>/2π)I/d（無限に長い導線の式）をそのまま使います（端の効果は無視します）。直列の接続線は平行部分から十分離して配線し、その磁場は無視します。B が受ける力は、A の磁場から受ける力だけを数えます（自分の磁場は自分に力を及ぼしません）。台は水平なので、重力と垂直抗力はつり合います。静止摩擦力は、必要なだけ（最大 f<sub>max</sub> まで）大きさが変わります。地磁気による力は無視します（④で、その大きさが無視できるかどうかを監査します）。</p>
+<p>土台になっている問題：<a href="dc-circuit.html">第19問・直流回路</a>（I = E/R の土台）、<a href="solenoid.html">第29問・ソレノイド・コイルの磁場</a>（電流が磁場を作ることの土台。HA では直線電流の式を使います）、<a href="rail-rod.html">第17問・レール＋棒の電磁誘導</a>（F = BIL の土台）、<a href="slope.html">第1問・斜面上の物体の力の図示</a>（摩擦力と力の図示の土台）。HA では、回路が決めた電流が磁場を作り、その磁場が力を作り、力が摩擦の閾値を越えるかどうかまでつなぐところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で回路の電流が決まります。②でその電流が B の位置に磁場を作ります。③で磁場が B に力を及ぼし、摩擦の閾値と比べます。④では、作用・反作用とエネルギーを監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-parallelWireForceMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①回路ではI=10A、P=60W。②磁場ではB=2.0×10⁻⁴T。③力と摩擦ではF=2.0×10⁻³N。④監査では閾値8.94A。橋渡し量はI→B→F→fmaxとの比較。"></svg>
+<script type="application/json" id="scene-parallelWireForceMap-map">{"type":"parallelWireForceMap","phase":"map","EV":6.0,"ROhm":0.6,"dM":0.01,"LM":1.0,"mKg":0.002,"muS":0.08,"muK":0.06,"g":10,"mu0over2pi":2e-7,"earthT":5e-5,"dVaryM":0.02,"EVaryHighV":12,"EVaryLowV":3.0,"muSVary":0.2}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①回路</td><td>電源 E = 6.0 V、R = 0.60 Ω</td><td>電流 I と電力 P</td><td><strong>I = 10 A</strong></td></tr>
+<tr><td>②磁場</td><td>直線電流、d = 0.010 m</td><td>B の位置での磁場と向き</td><td><strong>B = 2.0×10<sup>−4</sup> T（奥向き）</strong></td></tr>
+<tr><td>③力と摩擦</td><td>F = BIL、f<sub>max</sub> = μ<sub>s</sub>mg</td><td>力と向き、動き出すか、加速度</td><td><strong>F = 2.0×10<sup>−3</sup> N &gt; f<sub>max</sub></strong></td></tr>
+<tr><td>④監査</td><td>作用・反作用、仕事と熱</td><td>閾値とエネルギーの行き先</td><td><strong>I<sub>th</sub> = 8.9443… A</strong></td></tr>
+</table>
+<ul>
+<li>① 回路——I = E/R = 10 A、P = EI = 60 W（10 s で熱 600 J）</li>
+<li>② 磁場——B = (μ<sub>0</sub>/2π)I/d = 2.0×10<sup>−4</sup> T（B の位置では紙面の奥向き、地磁気の約4倍）</li>
+<li>③ 力と摩擦——F = BIL = 2.0×10<sup>−3</sup> N（A への向き＝引力）、f<sub>max</sub> = 1.6×10<sup>−3</sup> N、f<sub>k</sub> = 1.2×10<sup>−3</sup> N、F &gt; f<sub>max</sub> なので動き出し、初めの加速度は 0.40 m/s<sup>2</sup></li>
+<li>④ 監査——閾値電流は 8.9443… A（約8.9 A）、I = 10 A で動く最大の間隔は 0.0125 m、半分の位置で F は 4.0×10<sup>−3</sup> N、等加速度の目安 0.22 s は上限</li>
+<li>⑤ 罠：同方向電流は反発すると思う、F が I に比例すると思う、滑り出しに動摩擦力を使う、自分の磁場も数える、等加速度のまま到達すると断定する</li>
+<li>⑥ 変えたら：d = 0.020 m、I = 20 A、I = 5.0 A、μ<sub>s</sub> = 0.20、B の電流を逆向き</li>
+</ul>
+<p>図の縮尺：導線の間隔は 6000 px/m、電流の矢印は 6 px/A、電力の棒は 4 px/W（監査の図では 3 px/W）、磁場の棒は 600000 px/T、力の矢印は 20000 px/N、力の棒は 60000 px/N（罠・変奏の図では 25000 px/N、監査の図では 30000 px/N）、閾値のグラフは横軸 12 px/A・縦軸 18000 px/N、閾値電流の棒は 12 px/A です。</p>
+
+<div class="step" id="step1">
+<h2>① 回路：電流は I = E/R</h2>
+<p>まずスライスを決めます。見るのは、電源と抵抗と2本の導線からなる回路全体です。A・B は直列なので、2本の導線には同じ大きさの電流が流れます。電流は I = E/R = 6.0/0.60 = 10 A です。電源が供給する電力は P = EI = 6.0 × 10 = 60 W で、10 s では 600 J のエネルギーが抵抗の熱になります（この熱がどこへ行くかは④で監査します）。図の破線は、直列の接続線が平行部分から離れて通ることを示しています。接続線の磁場は、平行部分の磁場に比べて無視できるものとします。</p>
+<svg class="fig" data-scene="scene-parallelWireForceMap-circuit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回路。電源E=6.0Vと抵抗R=0.60Ωで、A（固定）とB（自由）に同じ向きにI=10Aが流れる。電力は60W。接続線は遠くを通る。"></svg>
+<script type="application/json" id="scene-parallelWireForceMap-circuit">{"type":"parallelWireForceMap","phase":"circuit","EV":6.0,"ROhm":0.6,"dM":0.01,"LM":1.0,"mKg":0.002,"muS":0.08,"muK":0.06,"g":10,"mu0over2pi":2e-7,"earthT":5e-5,"dVaryM":0.02,"EVaryHighV":12,"EVaryLowV":3.0,"muSVary":0.2}</script>
+<p>ここで大事なのは、電流の大きさは回路が決める、ということです。磁場も力も、まずこの I = 10 A から決まります。次の②では、A の電流が B の位置に作る磁場を求めます。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>I = 10 A、P = 60 W。次の②では、I から B の位置での磁場 B を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① I = E/R = 10 A、P = EI = 60 W（10 s で熱 600 J）で、A・B には同じ大きさの電流が同じ向きに流れることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 直線電流の磁場：B = (μ<sub>0</sub>/2π)I/d</h2>
+<p>スライスが変わりました。今度は、A の電流だけを見ます。直線電流のまわりの磁場は、右手の法則で向きが決まります。右手の親指を電流の向き（右向き）に合わせると、指の巻く向きが磁場の向きです。A の上側では磁場は紙面の表向き（⊙）、下側では奥向き（⊗）になります。B は A の下側にあるので、B の位置での A の磁場は奥向きです。大きさは B = (μ<sub>0</sub>/2π)I/d = 2.0×10<sup>−7</sup> × 10/0.010 = 2.0×10<sup>−4</sup> T です。地磁気（約 5×10<sup>−5</sup> T）と比べると約4倍の大きさです。B は距離 d に反比例するので、間隔が半分になれば B は2倍になります（このことは④の監査で使います）。</p>
+<svg class="fig" data-scene="scene-parallelWireForceMap-bfield" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="直線電流の磁場。Aの上は表向き、下は奥向き。Bの位置では奥向きで、B=2.0×10⁻⁴T、地磁気の約4倍。"></svg>
+<script type="application/json" id="scene-parallelWireForceMap-bfield">{"type":"parallelWireForceMap","phase":"bfield","EV":6.0,"ROhm":0.6,"dM":0.01,"LM":1.0,"mKg":0.002,"muS":0.08,"muK":0.06,"g":10,"mu0over2pi":2e-7,"earthT":5e-5,"dVaryM":0.02,"EVaryHighV":12,"EVaryLowV":3.0,"muSVary":0.2}</script>
+<p>ここで、磁場の向きを決めるのは A の電流であることを確かめてください。B 自身の電流も B のまわりに磁場を作りますが、自分の磁場は自分に力を及ぼしません。B が受ける力は、A の磁場から受ける力だけです（⑤の罠4）。次の③では、この B の中で B の電流が受ける力を求めます。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>B = 2.0×10<sup>−4</sup> T（B の位置では奥向き）。次の③では、F = BIL で力の大きさと向きを求め、摩擦の閾値と比べます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 右手の法則で B の位置での磁場は奥向き、B = (μ<sub>0</sub>/2π)I/d = 2.0×10<sup>−4</sup> T（地磁気の約4倍）で、B は 1/d に比例することを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 力 F = BIL と摩擦の閾値</h2>
+<p>スライスがまた変わりました。今度は、B の導線だけを見ます。B は、奥向きの磁場 B の中を右向きに電流 I が流れる導線です。電流と磁場は垂直なので、力の大きさは F = BIL = 2.0×10<sup>−4</sup> × 10 × 1.0 = 2.0×10<sup>−3</sup> N です。向きは、電流の向きから磁場の向きへ右手で決めると、A への向き（図の上向き）になります。つまり、同方向の電流どうしは引き合います（⑤の罠1）。</p>
+<svg class="fig" data-scene="scene-parallelWireForceMap-force" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="力と摩擦。BはF=2.0×10⁻³NでAへ引かれ、Aは反作用を受ける。fmax=1.6×10⁻³N、fk=1.2×10⁻³Nで、Fがfmaxを越えるのでa=0.40m/s²で動き出す。"></svg>
+<script type="application/json" id="scene-parallelWireForceMap-force">{"type":"parallelWireForceMap","phase":"force","EV":6.0,"ROhm":0.6,"dM":0.01,"LM":1.0,"mKg":0.002,"muS":0.08,"muK":0.06,"g":10,"mu0over2pi":2e-7,"earthT":5e-5,"dVaryM":0.02,"EVaryHighV":12,"EVaryLowV":3.0,"muSVary":0.2}</script>
+<p>次に、B が動き出すかどうかを判定します。判定に使うのは、最大静止摩擦 f<sub>max</sub> = μ<sub>s</sub>mg = 0.080 × 0.0020 × 10 = 1.6×10<sup>−3</sup> N です。F = 2.0×10<sup>−3</sup> N は f<sub>max</sub> より大きいので、B は A へ動き出します。動き出した後の摩擦力は動摩擦力 f<sub>k</sub> = μ<sub>k</sub>mg = 0.060 × 0.0020 × 10 = 1.2×10<sup>−3</sup> N になり、初めの加速度は a = (F − f<sub>k</sub>)/m = (2.0×10<sup>−3</sup> − 1.2×10<sup>−3</sup>)/0.0020 = 0.40 m/s<sup>2</sup> です。滑り出しの判定に f<sub>k</sub> を使うのはまちがいです（⑤の罠3）。静止している間、静止摩擦力は F とつり合う大きさまでしか出ず、その上限が f<sub>max</sub> です。</p>
+<p>閾値を求めます。F は B を通じて I にも比例するので、F = (μ<sub>0</sub>/2π)(L/d)I<sup>2</sup> と書けます（F は I の2乗に比例します。⑤の罠2）。動き出す境界は F = f<sub>max</sub> のときで、閾値電流は I<sub>th</sub> = √(f<sub>max</sub>d/((μ<sub>0</sub>/2π)L)) = √(80) = 8.9443… A です。約8.9 A と書きますが、8.9 A ちょうどでは F = 1.58×10<sup>−3</sup> N でまだ f<sub>max</sub> に届かず、動き出しません。閾値は正確な値 8.9443… A で判定してください。逆に、I = 10 A のとき動き出す最大の間隔は、F = f<sub>max</sub> から d<sub>th</sub> = 0.0125 m です（d &lt; 0.0125 m で動き出し、d = 0.0125 m ちょうどは境界です）。</p>
+<svg class="fig" data-scene="scene-parallelWireForceMap-threshold" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="閾値のグラフ。FはIの2乗に比例し、fmax=1.6×10⁻³Nとの交点がIth=8.94A。本問のI=10Aは閾値を越えて動き出す。I=10Aで動く最大の間隔は0.0125m。"></svg>
+<script type="application/json" id="scene-parallelWireForceMap-threshold">{"type":"parallelWireForceMap","phase":"threshold","EV":6.0,"ROhm":0.6,"dM":0.01,"LM":1.0,"mKg":0.002,"muS":0.08,"muK":0.06,"g":10,"mu0over2pi":2e-7,"earthT":5e-5,"dVaryM":0.02,"EVaryHighV":12,"EVaryLowV":3.0,"muSVary":0.2}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>F = 2.0×10<sup>−3</sup> N（A への向き）、f<sub>max</sub> = 1.6×10<sup>−3</sup> N、a = 0.40 m/s<sup>2</sup>、I<sub>th</sub> = 8.9443… A。次の④では、作用・反作用とエネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ F = BIL = 2.0×10<sup>−3</sup> N（A への向き＝引力）、f<sub>max</sub> = 1.6×10<sup>−3</sup> N、f<sub>k</sub> = 1.2×10<sup>−3</sup> N、F &gt; f<sub>max</sub> で動き出し a = 0.40 m/s<sup>2</sup>、閾値は F = f<sub>max</sub> の境界で I<sub>th</sub> = 8.9443… A・d<sub>th</sub> = 0.0125 m であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 監査：作用・反作用、接近、エネルギー</h2>
+<p>最後のスライスです。まず作用・反作用を監査します。B が A から 2.0×10<sup>−3</sup> N の力を受けるなら、A も B から同じ大きさ 2.0×10<sup>−3</sup> N の力を B への向きに受けます。A が動かないのは、固定具がこの力を支えているからです。次に、接近したときの力の増え方を監査します。F は 1/d に比例するので、B が A に近づくほど F は大きくなり、加速度も増えます。間隔が半分の 0.0050 m になると、F = 4.0×10<sup>−3</sup> N、加速度は (4.0×10<sup>−3</sup> − 1.2×10<sup>−3</sup>)/0.0020 = 1.4 m/s<sup>2</sup> になります。仕事から速さを求めると、半分の位置までの磁気力の仕事は C·ln2 = 1.39×10<sup>−5</sup> J（C = (μ<sub>0</sub>/2π)I<sup>2</sup>L = 2.0×10<sup>−5</sup>）、摩擦の熱は 6.0×10<sup>−6</sup> J で、速さは 0.0887 m/s です。F 一定とみなした到達時間 √(2d/a) = 0.22 s と速さ 0.089 m/s は、加速度が増える分だけ実際とずれます。0.22 s は到達時間の上限、0.089 m/s は到達速さの下限の目安で、実際はもっと速く着きます（⑤の罠5）。</p>
+<svg class="fig" data-scene="scene-parallelWireForceMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="監査。AとBは同じ2.0×10⁻³Nを受ける。dが半分でFは4.0×10⁻³N。電源は60W、10sの熱は600Jで、磁気の仕事は約2×10⁻⁵J。半分の位置でv=0.0887m/s、0.22sは上限。"></svg>
+<script type="application/json" id="scene-parallelWireForceMap-audit">{"type":"parallelWireForceMap","phase":"audit","EV":6.0,"ROhm":0.6,"dM":0.01,"LM":1.0,"mKg":0.002,"muS":0.08,"muK":0.06,"g":10,"mu0over2pi":2e-7,"earthT":5e-5,"dVaryM":0.02,"EVaryHighV":12,"EVaryLowV":3.0,"muSVary":0.2}</script>
+<p>エネルギーを監査します。電源の消費は 60 W で、10 s では 600 J が抵抗の熱になります。一方、導線を動かす仕事の大きさは F·d 程度、つまり 2.0×10<sup>−5</sup> J の桁で、熱に比べて無視できるほど小さいです。磁気力が仕事をする分のエネルギーは電源がまかなっています。B が動くと誘導起電力 B·L·v が生じますが、その大きさは約 1.8×10<sup>−5</sup> V で、電源の 6.0 V に比べて無視できるので、運動中も電流はほぼ 10 A のままです。地磁気も監査します。地磁気による力は最大でも B<sub>地</sub>IL = 5.0×10<sup>−4</sup> N で、F と f<sub>max</sub> の差 4.0×10<sup>−4</sup> N と同程度になりえます。実際の実験では、導線の向きを地磁気に合わせて選ぶなどの配慮が要りますが、この問題のモデルでは地磁気の力は無視します。</p>
+<div class="bridge"><strong>答え：</strong>電流は I = 10 A、B の位置での磁場は B = 2.0×10<sup>−4</sup> T（奥向き）です。B が受ける力は F = 2.0×10<sup>−3</sup> N（A への向き）で、f<sub>max</sub> = 1.6×10<sup>−3</sup> N を越えるので B は動き出し、初めの加速度は 0.40 m/s<sup>2</sup> です。閾値電流は 8.9443… A、I = 10 A で動く最大の間隔は 0.0125 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ A も 2.0×10<sup>−3</sup> N を受けて固定具が支え、半分の位置で F = 4.0×10<sup>−3</sup> N・a = 1.4 m/s<sup>2</sup>・v = 0.0887 m/s（仕事から）、0.22 s は上限で実際はもっと速く、電源 60 W の大半は熱（10 s で 600 J）で磁気の仕事は約 2×10<sup>−5</sup> J、誘導起電力は約 1.8×10<sup>−5</sup> V、地磁気の力は最大 5.0×10<sup>−4</sup> N であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：同方向の電流は反発すると思う——まちがいです。右手の法則で、B の位置での A の磁場は奥向きです。奥向きの磁場の中で右向きに流れる電流は、A への向きの力を受けます。同方向の電流どうしは引き合います。反発するのは、電流が逆向きのときです（⑥の逆向きの場合）。</p>
+<svg class="fig" data-scene="scene-parallelWireForceMap-trapDirection" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠1の対比。左の反発はまちがい、右のAへの向きの引力が正しい。Aの下は奥向きで、F=BILはAへの向きになる。"></svg>
+<script type="application/json" id="scene-parallelWireForceMap-trapDirection">{"type":"parallelWireForceMap","phase":"trapDirection","EV":6.0,"ROhm":0.6,"dM":0.01,"LM":1.0,"mKg":0.002,"muS":0.08,"muK":0.06,"g":10,"mu0over2pi":2e-7,"earthT":5e-5,"dVaryM":0.02,"EVaryHighV":12,"EVaryLowV":3.0,"muSVary":0.2}</script>
+<p>罠2：F が I に比例すると思う——まちがいです。B も I に比例するので、F = BIL は I の2乗に比例します。I を2倍の 20 A にすると、F は2倍の 4.0×10<sup>−3</sup> N ではなく、4倍の 8.0×10<sup>−3</sup> N になります。閾値電流に平方根が現れるのも、F ∝ I<sup>2</sup> のためです。</p>
+<p>罠3：滑り出しの判定に動摩擦力 f<sub>k</sub> = 1.2×10<sup>−3</sup> N を使う——まちがいです。判定に使うのは最大静止摩擦 f<sub>max</sub> = 1.6×10<sup>−3</sup> N です。f<sub>k</sub> で判定すると閾値電流は 7.7460… A（約7.7 A）になってしまいますが、正しくは 8.9443… A（約8.9 A）です。f<sub>k</sub> は、動き出した後の加速度に使います。</p>
+<svg class="fig" data-scene="scene-parallelWireForceMap-trapSquare" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠2・3の対比。I=20AのFは比例の誤りでは4.0×10⁻³N、正しくは8.0×10⁻³N。閾値電流はfkで判定する誤りでは7.7A、正しくは8.9A。"></svg>
+<script type="application/json" id="scene-parallelWireForceMap-trapSquare">{"type":"parallelWireForceMap","phase":"trapSquare","EV":6.0,"ROhm":0.6,"dM":0.01,"LM":1.0,"mKg":0.002,"muS":0.08,"muK":0.06,"g":10,"mu0over2pi":2e-7,"earthT":5e-5,"dVaryM":0.02,"EVaryHighV":12,"EVaryLowV":3.0,"muSVary":0.2}</script>
+<p>罠4：B の磁場に「自分の磁場」も数えて B を2倍にし、F = 4.0×10<sup>−3</sup> N とする——まちがいです。自分の磁場は自分に力を及ぼしません。B が受ける力は、A の磁場 B = 2.0×10<sup>−4</sup> T から受ける力だけです。</p>
+<p>罠5：動き出したら等加速度のまま 0.22 s で A に着くと断定する——まちがいです。F は 1/d で増えるので、加速度は初めの 0.40 m/s<sup>2</sup> から増えていきます（半分の位置で 1.4 m/s<sup>2</sup>）。0.22 s は到達時間の上限の目安で、実際はもっと速く着きます。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 同方向電流は引き合い（B は奥向きで F は A への向き）、F ∝ I<sup>2</sup> で I = 20 A では 8.0×10<sup>−3</sup> N（比例の誤りは 4.0×10<sup>−3</sup> N）、判定は f<sub>max</sub> で閾値 8.9443… A（f<sub>k</sub> の誤りは 7.7460… A）、自分の磁場は数えず、0.22 s は上限であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 間隔を d = 0.020 m と2倍にする場合です。B = 1.0×10<sup>−4</sup> T、F = 1.0×10<sup>−3</sup> N になります。F は f<sub>max</sub> = 1.6×10<sup>−3</sup> N より小さいので、B は静止したままです。このとき静止摩擦力は F とつり合う 1.0×10<sup>−3</sup> N です。d<sub>th</sub> = 0.0125 m を越えていることと一致します。</p>
+<p>(B) 起電力を2倍にして I = 20 A にする場合です。B = 4.0×10<sup>−4</sup> T、F = 8.0×10<sup>−3</sup> N になります（F ∝ I<sup>2</sup> で4倍）。加速度は a = (8.0×10<sup>−3</sup> − 1.2×10<sup>−3</sup>)/0.0020 = 3.4 m/s<sup>2</sup> です。</p>
+<p>(C) 電流を I = 5.0 A にする場合です。F = 5.0×10<sup>−4</sup> N で、閾値 8.9443… A 未満なので B は静止したままです。</p>
+<p>(D) 静止摩擦係数を μ<sub>s</sub> = 0.20 にする場合です。f<sub>max</sub> = 4.0×10<sup>−3</sup> N になり、F = 2.0×10<sup>−3</sup> N より大きいので B は静止したままです。</p>
+<p>(E) B の電流を逆向きにする場合です。力は反発の向きに変わり、B は初め a = 0.40 m/s<sup>2</sup> で A から離れます。離れるほど F は 1/d で弱まるので、仕事の監査 C·ln(d<sub>1</sub>/d<sub>0</sub>) = f<sub>k</sub>·x（C = 2.0×10<sup>−5</sup>、x = d<sub>1</sub> − d<sub>0</sub>）から、約 1.6 cm 進んで（d ≈ 2.6 cm）止まります。止まった後は、F が f<sub>max</sub> より小さいので静止し続けます。</p>
+<svg class="fig" data-scene="scene-parallelWireForceMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらのFの比べ。本問は2.0で動き出し、d=20mmでは1.0で止まり、I=20Aでは8.0でa=3.4、I=5.0Aでは0.50で止まり、μs=0.20ではfmax=4.0で止まり、逆向きは約1.6cm進んで止まる。Fの単位は×10⁻³N。"></svg>
+<script type="application/json" id="scene-parallelWireForceMap-vary">{"type":"parallelWireForceMap","phase":"vary","EV":6.0,"ROhm":0.6,"dM":0.01,"LM":1.0,"mKg":0.002,"muS":0.08,"muK":0.06,"g":10,"mu0over2pi":2e-7,"earthT":5e-5,"dVaryM":0.02,"EVaryHighV":12,"EVaryLowV":3.0,"muSVary":0.2}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) d = 0.020 m で F = 1.0×10<sup>−3</sup> N・静止、(B) I = 20 A で F = 8.0×10<sup>−3</sup> N・a = 3.4 m/s<sup>2</sup>、(C) I = 5.0 A で F = 5.0×10<sup>−4</sup> N・静止、(D) μ<sub>s</sub> = 0.20 で f<sub>max</sub> = 4.0×10<sup>−3</sup> N・静止、(E) 逆向きでは反発して約 1.6 cm 進んで（d ≈ 2.6 cm）止まることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第30問です。①回路では、I = E/R = 10 A を求めました。②磁場では、右手の法則で奥向きと決め、B = (μ<sub>0</sub>/2π)I/d = 2.0×10<sup>−4</sup> T を求めました。③力と摩擦では、F = BIL = 2.0×10<sup>−3</sup> N が f<sub>max</sub> = 1.6×10<sup>−3</sup> N を越えるので B が動き出し、a = 0.40 m/s<sup>2</sup> であることを求めました。④監査では、作用・反作用と、接近で F が増えること、電源の仕事の大半が熱であることを確かめました。系で切り、橋渡し量 I→B→F→f<sub>max</sub> との比較でつなぐことが、この問題の要点です。F は I の2乗に比例するので、閾値電流には平方根が現れます。</p>
+<p>土台で確かめる：<a href="dc-circuit.html">第19問・直流回路</a>（回路の土台）、<a href="solenoid.html">第29問・ソレノイド・コイルの磁場</a>（磁場の土台）、<a href="rail-rod.html">第17問・レール＋棒の電磁誘導</a>（F = BIL の土台）、<a href="slope.html">第1問・斜面上の物体の力の図示</a>（摩擦の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboParallelWireForceMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
