@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GD：切り分けマップ第7問 粗い斜面→ループ→水平投射</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GD：切り分けマップ第7問 粗い斜面→ループ→水平投射</h1>
+<p>質量 m = 1.0 kg の小球を、傾き θ = 37°（sinθ = 0.60、cosθ = 0.80）、長さ L = 5.0 m の粗い斜面の上端で静かに放します。斜面と小球のあいだの動摩擦係数は μk = 0.25 です。斜面の下端は水平な台の上面につながり、台の上には半径 R = 0.50 m のなめらかな鉛直ループがあります。小球はループを回って台の上面に戻り、そのまま台の端から水平に飛び出します。台の上面から下の地面までの高さは H = 1.25 m です。斜面の下端、ループの最下点、台の上面は同じ高さで、つなぎ目では速さは変わらないものとします。空気抵抗は無視し、重力加速度は g = 10 m/s² とします。求めるものは、(1) 斜面の下端での速さと摩擦熱、(2) ループの上端・横・最下点での垂直抗力と、一周できるかどうか、(3) 落下の時間・台の端からの水平距離・着地の速さです。</p>
+<p>この問題も、運動全体を一度に解く問題ではありません。摩擦のある斜面、なめらかなループ、空中では、使える法則がそれぞれ違います。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>時間</strong>で切り分けます。斜面を下るあいだ、ループを回るあいだ、空中にいるあいだと、区間ごとに系を切り替えて解きます。橋渡し量は速さで、斜面の下端の速さ v1 がループへ渡り、ループを回り終えて最下点に戻った速さ v1 がそのまま投射へ渡ります。とくにループの区間では、速さはエネルギー保存で、垂直抗力は中心向きの運動方程式で求める、と役割を分けるのが要点です。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="slope.html">第1問・斜面上の物体の力の図示</a>（重力を斜面方向と斜面に垂直な方向へ分解すること）、<a href="loop.html">組み合わせ問題F・ループ・ザ・ループ（エネルギー＋円運動）</a>（上端では N + mg が向心力になること）、<a href="projectile.html">投げ上げの動きを見る（シミュレータ）</a>（横向きの速度は変わらず、下向きの速度だけが大きくなることを動きで確かめられます）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は時間の区切り（フェーズ1→2→3）、下の段は系です。矢印に書いた量が橋渡し量です。フェーズ1では仕事とエネルギーが、フェーズ2ではエネルギー保存と円運動の式が、フェーズ3では成分ごとの運動が主役です。同じ「速さ」でも、区間が変われば求め方が変わります。</p>
+<svg class="fig" data-scene="scene-slopeLoopProjMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。フェーズ1は小球と粗い斜面で v1=6.32 m/s、フェーズ2は小球とループで上端の垂直抗力 30 N、フェーズ3は水平投射で到達距離 3.16 m。橋渡し量は速さ v1。"></svg>
+<script type="application/json" id="scene-slopeLoopProjMap-map">{"type":"slopeLoopProjMap","phase":"map","mKg":1,"sinTheta":0.6,"cosTheta":0.8,"slopeLenM":5,"muK":0.25,"loopRM":0.5,"tableHM":1.25,"muVaryHigh":0.5,"rVaryM":0.8,"hVaryM":5,"g":10}</script>
+<table>
+<tr><th>フェーズ（時間）</th><th>系</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>フェーズ1：斜面を下る</td><td>小球＋粗い斜面</td><td>斜面下の速さと摩擦熱（仕事とエネルギー）</td><td><strong>v1 = 6.32 m/s、熱 10 J</strong></td></tr>
+<tr><td>フェーズ2：ループを回る</td><td>小球＋ループ</td><td>各点の速さ（エネルギー保存）と垂直抗力（円運動の式）</td><td><strong>上端 N = 30 N、一周できる</strong></td></tr>
+<tr><td>フェーズ3：水平投射</td><td>小球＋重力</td><td>落下の時間と到達距離、着地の速さ</td><td><strong>R = 3.16 m、着地の速さ 8.06 m/s</strong></td></tr>
+</table>
+<ul>
+<li>① フェーズ1・系：小球＋粗い斜面（下る）——v1 = √40 ≈ 6.32 m/s、熱 10 J、運動エネルギー 20 J</li>
+<li>② フェーズ2・系：小球＋ループ（回る）——上端の速さ √20 ≈ 4.47 m/s、N上 = 30 N、N横 = 60 N、N下 = 90 N</li>
+<li>③ フェーズ3・系：小球＋重力（水平投射）——t = 0.50 s、R = √10 ≈ 3.16 m、着地の速さ √65 ≈ 8.06 m/s</li>
+<li>④ 罠：摩擦熱を忘れる、一周の条件を「速さが正」で判定する、落下の時間を水平の速さから求める、上端の速さで飛び出す</li>
+<li>⑤ 変えたら：μk = 0、R = 0.80 m（ちょうど一周）、μk = 0.50（途中で離れる）、H = 5.0 m</li>
+</ul>
+<p>図の縮尺：力の矢印は斜面の図で 5 px/N（重力 10 N は 50 px、摩擦力 2.0 N は 10 px）、ループの図で 0.8 px/N（最下点の N = 90 N は 72 px）、上端の拡大図で 2 px/N、速さの矢印は 8 px/(m/s)（着地の図は 10 px/(m/s)）です。設定図は 30 px/m、斜面の図は 45 px/m、投射の図は 60 px/m、エネルギーの棒は 4 px/J、変えたらの棒は N が 2.2 px/N、到達距離が 26 px/m です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① フェーズ1・系：小球＋粗い斜面（下る）</h2>
+<p>まず系を決めます。放してから斜面の下端までは、見るのは粗い斜面を下る小球です。先に全体の配置を確かめます。小球は斜面を下り、台の上のループを回り、台の端から水平に飛び出して、下の地面に着地します。斜面の高さは h = L sinθ = 5.0 × 0.60 = 3.0 m です。台の端から着地までの水平距離 R はフェーズ3で求めます。</p>
+<svg class="fig" data-scene="scene-slopeLoopProjMap-setup" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="全体の配置。粗い斜面 L=5.0 m、高さ h=3.0 m、半径 0.50 m のループ、台の高さ H=1.25 m、放物線の先に着地点。到達距離 R=3.16 m。"></svg>
+<script type="application/json" id="scene-slopeLoopProjMap-setup">{"type":"slopeLoopProjMap","phase":"setup","mKg":1,"sinTheta":0.6,"cosTheta":0.8,"slopeLenM":5,"muK":0.25,"loopRM":0.5,"tableHM":1.25,"muVaryHigh":0.5,"rVaryM":0.8,"hVaryM":5,"g":10}</script>
+<p>斜面の上での力を確かめます。重力は mg = 1.0 × 10 = 10 N（鉛直下向き）で、斜面に沿う成分 mg sinθ = 6.0 N と、斜面に垂直な成分 mg cosθ = 8.0 N に分解できます。垂直抗力は斜面に垂直な成分とつり合って N = 8.0 N です。動摩擦力は f = μkN = 0.25 × 8.0 = 2.0 N で、運動と逆の斜面を上る向きにはたらきます。斜面方向の合力は下向きに 6.0 − 2.0 = 4.0 N なので、加速度は a = 4.0 m/s² です。式で書くと a = g(sinθ − μk cosθ) = 10 × (0.60 − 0.20) = 4.0 m/s² です。</p>
+<svg class="fig" data-scene="scene-slopeLoopProjMap-slope" data-show="gravity,decompSin,decompCos,normal,friction,vel,velFoot" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="粗い斜面を下る小球。重力 10 N の分解 6.0 N と 8.0 N、垂直抗力 8.0 N、摩擦力 2.0 N が斜面を上る向き。下端の速さは 6.32 m/s。高さは 3.0 m。"></svg>
+<script type="application/json" id="scene-slopeLoopProjMap-slope">{"type":"slopeLoopProjMap","phase":"slope","mKg":1,"sinTheta":0.6,"cosTheta":0.8,"slopeLenM":5,"muK":0.25,"loopRM":0.5,"tableHM":1.25,"muVaryHigh":0.5,"rVaryM":0.8,"hVaryM":5,"g":10}</script>
+<p>斜面を L = 5.0 m 下った後の速さは、等加速度運動の式 v1² = 2aL = 40 から v1 = √40 ≈ 6.32 m/s です。かかった時間は t1 = √(2L/a) = √2.5 ≈ 1.58 s です。エネルギーの言葉でも確かめます。位置エネルギーの減少は mgh = 30 J、摩擦熱は fL = 2.0 × 5.0 = 10 J、運動エネルギーは (1/2)mv1² = 20 J で、30 = 10 + 20 と収支が合います。摩擦があるので、この区間では力学的エネルギーは保存しませんが、収支は合います。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ1→2）：</strong>斜面の下端での速さ v1 = √40 ≈ 6.32 m/s（運動エネルギー 20 J）。次の区間では、この速さがループへの入り口の速さになります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① N = 8.0 N、f = 2.0 N、a = 4.0 m/s²、v1 = √40 ≈ 6.32 m/s、t1 ≈ 1.58 s、熱 10 J を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② フェーズ2・系：小球＋ループ（回る）</h2>
+<p>系が変わりました。見るのは、なめらかなループを回る小球です。ループがなめらかなので摩擦はなく、垂直抗力は運動の向きと垂直で仕事をしません。だから、この区間では力学的エネルギーが保存し、各点の速さは高さだけで決まります。一方、垂直抗力は速さだけでは決まらず、中心向きの運動方程式（向心力 = mv²/R）で求めます。速さはエネルギー、力は円運動の式、と役割を分けてください。</p>
+<svg class="fig" data-scene="scene-slopeLoopProjMap-loop" data-show="nBot,nSide,nTop,velBot,velSide,velTop" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ループを回る小球。最下点では速さ 6.32 m/s で垂直抗力 90 N が上向き、横では速さ 5.48 m/s で 60 N が中心向き、上端では速さ 4.47 m/s で 30 N が下向き。半径は 0.50 m。"></svg>
+<script type="application/json" id="scene-slopeLoopProjMap-loop">{"type":"slopeLoopProjMap","phase":"loop","mKg":1,"sinTheta":0.6,"cosTheta":0.8,"slopeLenM":5,"muK":0.25,"loopRM":0.5,"tableHM":1.25,"muVaryHigh":0.5,"rVaryM":0.8,"hVaryM":5,"g":10}</script>
+<p>上端の高さは 2R = 1.0 m です。エネルギー保存から v上² = v1² − 4gR = 40 − 20 = 20、v上 = √20 ≈ 4.47 m/s です。上端では、垂直抗力 N上 も重力 mg も中心向き（下向き）で、和が向心力になります。N上 + mg = mv上²/R = 40 N から、N上 = 40 − 10 = 30 N です。N上 が正なので、小球は軌道に押し付けられたまま上端を通り、一周できます。横の点（高さ R = 0.50 m）では v² = 40 − 10 = 30、v ≈ 5.48 m/s で、中心向きの力は垂直抗力だけなので N横 = mv²/R = 60 N です。最下点では N下 − mg = mv1²/R = 80 N から N下 = 90 N です。一周できる最小の入り口の速さは √(5gR) = 5.0 m/s で、v1 ≈ 6.32 m/s はそれより大きいことも確かめられます。</p>
+<svg class="fig" data-scene="scene-slopeLoopProjMap-top" data-show="nTopT,mgTop,velTopT" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ループ上端の拡大。垂直抗力 30 N と重力 10 N がどちらも中心向きで、和 40 N が向心力になる。速さは水平に 4.47 m/s。半径は 0.50 m。"></svg>
+<script type="application/json" id="scene-slopeLoopProjMap-top">{"type":"slopeLoopProjMap","phase":"top","mKg":1,"sinTheta":0.6,"cosTheta":0.8,"slopeLenM":5,"muK":0.25,"loopRM":0.5,"tableHM":1.25,"muVaryHigh":0.5,"rVaryM":0.8,"hVaryM":5,"g":10}</script>
+<p>一周の条件を式で確かめます。上端で軌道から離れない条件は N上 ≥ 0、つまり mv上²/R ≥ mg、v上² ≥ gR = 5.0 です。今回は v上² = 20 で条件を満たします。「上端で速さが正なら一周できる」ではありません。速さが正でも、v上² が gR より小さければ、その手前で垂直抗力が 0 になって軌道から離れます。ループを回り終えて最下点に戻ると、高さが入り口と同じなので、速さは v1 ≈ 6.32 m/s に戻ります。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ2→3）：</strong>ループを出た速さ v1 = √40 ≈ 6.32 m/s（水平向き）。次の区間では、この速さが水平成分のまま保たれます。上端の速さ 4.47 m/s ではありません。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② v上 = √20 ≈ 4.47 m/s、N上 = 30 N、N横 = 60 N、N下 = 90 N、v上² = 20 ≥ gR = 5.0 で一周できることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ フェーズ3・系：小球＋重力（水平投射）</h2>
+<p>系がまた変わりました。見るのは、重力だけを受けた小球です。水平方向には力がはたらかないので、水平成分 vx は v1 ≈ 6.32 m/s のまま変わりません。鉛直方向は自由落下で、初めの鉛直成分は 0 です。成分ごとに分けて解くのがこの区間の要点です。</p>
+<svg class="fig" data-scene="scene-slopeLoopProjMap-proj" data-show="velLaunch,velX,velY,velLand" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="水平投射。台から水平に飛び出し、放物線を描いて着地する。水平成分は 6.32 m/s のまま、鉛直成分は 5.00 m/s になり、到達距離は 3.16 m。高さは 1.25 m。"></svg>
+<script type="application/json" id="scene-slopeLoopProjMap-proj">{"type":"slopeLoopProjMap","phase":"proj","mKg":1,"sinTheta":0.6,"cosTheta":0.8,"slopeLenM":5,"muK":0.25,"loopRM":0.5,"tableHM":1.25,"muVaryHigh":0.5,"rVaryM":0.8,"hVaryM":5,"g":10}</script>
+<p>落下の時間は、高さ H = 1.25 m の自由落下から t = √(2H/g) = √0.25 = 0.50 s です。到達距離は R = v1·t = 6.32 × 0.50 = √10 ≈ 3.16 m です。着地の直前、鉛直成分は vy = gt = 5.0 m/s になり、水平成分は vx ≈ 6.32 m/s のままです。着地の速さの大きさは √(vx² + vy²) = √65 ≈ 8.06 m/s で、水平から約 38° 下向きです。運動エネルギーは (1/2)mv² = 32.5 J で、斜面下の 20 J に、落下で増えた mgH = 12.5 J を加えた値と一致します。</p>
+<svg class="fig" data-scene="scene-slopeLoopProjMap-land" data-show="velX,velY,velLand" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="着地の速さの成分と合成。水平成分 6.32 m/s、鉛直成分 5.00 m/s、合成は 8.06 m/s で角度は約 38 度。エネルギーは斜面上端 30 J、摩擦熱 10 J、斜面下端 20 J、着地 32.5 J。"></svg>
+<script type="application/json" id="scene-slopeLoopProjMap-land">{"type":"slopeLoopProjMap","phase":"land","mKg":1,"sinTheta":0.6,"cosTheta":0.8,"slopeLenM":5,"muK":0.25,"loopRM":0.5,"tableHM":1.25,"muVaryHigh":0.5,"rVaryM":0.8,"hVaryM":5,"g":10}</script>
+<p>全体のエネルギー収支を確かめます。斜面の上端で位置エネルギー 30 J だったものが、摩擦熱 10 J と運動エネルギー 20 J に分かれ、ループでは運動エネルギーと位置エネルギーのあいだを行き来して 20 J のまま、落下で位置エネルギー 12.5 J が加わって、着地では運動エネルギー 32.5 J になります。摩擦熱の 10 J だけが、力学的エネルギーの外へ出ていきました。</p>
+<div class="bridge"><strong>答え：</strong>v1 = √40 ≈ 6.32 m/s（熱 10 J）、上端の速さ √20 ≈ 4.47 m/s、N上 = 30 N、N横 = 60 N、N下 = 90 N で一周できます。落下は t = 0.50 s、R = √10 ≈ 3.16 m、着地の速さ √65 ≈ 8.06 m/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ t = 0.50 s、R = √10 ≈ 3.16 m、vy = 5.0 m/s、着地の速さ √65 ≈ 8.06 m/s、収支 30 = 10 + 20 J と着地 32.5 J を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 罠</h2>
+<p>罠1：フェーズ1で摩擦熱を忘れる——まちがいです。摩擦を忘れると v1 = √(2gh) = √60 ≈ 7.75 m/s になり、N上 = 70 N、R ≈ 3.87 m になってしまいます。これは変えたら (a)（μk = 0）の答えです。摩擦熱 10 J を数えると v1 ≈ 6.32 m/s になります。</p>
+<p>罠2：一周の条件を「上端で速さが正」で判定する——まちがいです。条件は N上 ≥ 0、つまり v上² ≥ gR です。速さが正でも軌道から離れることがあります。変えたら (c) では、小球は高さ約 0.83 m で速さ約 1.83 m/s のまま軌道から離れます。エネルギーだけ見ると、ちょうど上端の高さ 1.0 m まで届く計算になりますが、届く前に離れてしまうのです。</p>
+<p>罠3：落下の時間を水平の速さから求める——まちがいです。t = H/v1 ≈ 0.20 s とすると到達距離は 1.25 m になってしまいます。落下の時間は高さ H だけで決まり、正しくは t = √(2H/g) = 0.50 s です。水平の速さは、時間を決めるのではなく、時間に掛けて距離を決めます。</p>
+<p>罠4：上端の速さで飛び出す——まちがいです。v上 ≈ 4.47 m/s で飛び出すと R ≈ 2.24 m になってしまいます。ループを回り終えた小球は最下点で速さ v1 ≈ 6.32 m/s に戻るので、正しくは R ≈ 3.16 m です。橋渡し量は「ループの途中の速さ」ではなく「ループを出た速さ」です。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 摩擦熱 10 J を数える、一周の条件は v上² ≥ gR、落下の時間は高さだけで決まる、飛び出しは v1 を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 変えたら</h2>
+<p>(a) μk = 0（摩擦なし）にします。v1 = √60 ≈ 7.75 m/s になり、v上² = 40、N上 = 70 N と大きくなります。到達距離は R ≈ 3.87 m です。罠1の答えは、この設定の答えでした。</p>
+<p>(b) ループの半径を R = 0.80 m にします。v上² = 40 − 32 = 8.0 で、N上 = 8.0/0.80 − 10 = 0 N になります。ちょうど一周できる限界で、一周に必要な最小の速さ √(5gR) = √40 ≈ 6.32 m/s が v1 と一致します。これより半径が大きいと、上端の手前で軌道から離れます。到達距離は、ループを回り切れば R ≈ 3.16 m のままです。</p>
+<p>(c) μk = 0.50 にします。加速度は a = 2.0 m/s²、v1² = 20（v1 ≈ 4.47 m/s）で、最小の速さ 5.0 m/s に届きません。小球はループの途中で離れます。離れる点では N = 0 で、v² = v1² − 2gy と v² = g(y − R) を連立すると、高さ y ≈ 0.83 m、速さ v ≈ 1.83 m/s で離れることが分かります。その後は空中を飛んで、ループの内側に落ちます。水平投射は起こりません。</p>
+<p>(d) 台の高さを H = 5.0 m にします。落下の時間は t = √(2H/g) = 1.0 s と 2 倍になり、到達距離は R ≈ 6.32 m、着地の鉛直成分は vy = 10 m/s です。斜面とループの答えは変わりません。</p>
+<svg class="fig" data-scene="scene-slopeLoopProjMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比較。上端の垂直抗力はもと 30 N、摩擦なし 70 N、半径 0.80 m で 0 N、摩擦 0.50 で離れる。到達距離はもと 3.16 m、摩擦なし 3.87 m、高さ 5.0 m で 6.32 m。"></svg>
+<script type="application/json" id="scene-slopeLoopProjMap-vary">{"type":"slopeLoopProjMap","phase":"vary","mKg":1,"sinTheta":0.6,"cosTheta":0.8,"slopeLenM":5,"muK":0.25,"loopRM":0.5,"tableHM":1.25,"muVaryHigh":0.5,"rVaryM":0.8,"hVaryM":5,"g":10}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ (a) N上 = 70 N・R ≈ 3.87 m、(b) N上 = 0 でちょうど一周、(c) 高さ約 0.83 m で離れる、(d) t = 1.0 s・R ≈ 6.32 m を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第7問です。フェーズ1（小球＋粗い斜面）では、摩擦熱 10 J を数えて v1 = √40 ≈ 6.32 m/s を求めました。フェーズ2（小球＋ループ）では、エネルギー保存で速さを求め、円運動の式で N上 = 30 N、N横 = 60 N、N下 = 90 N を求めて、一周できることを確かめました。フェーズ3（小球＋重力）では、成分ごとに解いて t = 0.50 s、R = √10 ≈ 3.16 m、着地の速さ √65 ≈ 8.06 m/s を求めました。時間で切り分け、区間ごとに系と法則を替えること、とくにループでは「速さはエネルギー、力は円運動の式」と役割を分けることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="slope.html">第1問・斜面上の物体の力の図示</a>、<a href="loop.html">組み合わせ問題F・ループ・ザ・ループ（エネルギー＋円運動）</a>、<a href="projectile.html">投げ上げの動きを見る（シミュレータ）</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSlopeLoopProjMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
