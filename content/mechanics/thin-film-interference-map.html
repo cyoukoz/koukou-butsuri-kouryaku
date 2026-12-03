@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査</h1>
+<p>空気中にあるシャボン膜（屈折率 n = 1.40）に、白色光が垂直に入射します。基準の波長は緑 λ<sub>0</sub> = 560 nm（空気中）とします。可視光の目安は約 400〜700 nm です。求めるものは、(1) 膜の中の波長と、2つの反射光の位相の反転の有無、(2) 緑の反射光が明るくなる最小の厚さと、暗くなる最初の厚さ、(3) 厚さ d = 300 nm の膜が反射で何色に見えるか（明るい波長・暗い波長を可視域で列挙します）、(4) 透過光との監査と、厚さが 0 に近づくときの監査、です。</p>
+<p>この問題は、干渉の条件式をいきなり使う問題ではありません。条件式の形は、反射で位相が何回反転するかで決まります。反転の回数を決め、波長が膜の中でどう縮むかを求め、往復の光路差を書き、それから明暗の条件を立てて、最後に波長を列挙して色を決めなければなりません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（反射と反転→光路差→明暗の条件→色と監査）</strong>で切り分けます。橋渡し量は、①で決まる「反転が1回だけ（位相 π）」から、②の光路差 2nd へ、③の明暗の条件へ、④の色（波長の列挙）へとつながります。</p>
+<p><strong>モデルの明記：</strong>入射は垂直入射とし、膜の厚さは場所によらず一定とします（図では、2つの反射光を見分けるために光線を少しずらして描きます）。膜は光を吸収しないものとします。吸収がなければ、反射で消えた分の光は透過に回ります。反射の規則は、屈折率の大きい側の境界面で反射するとき位相が π 反転し、小さい側では反転しない、という規則を使います。空気の屈折率は 1 とします。光の振動数 f は屈折で変わりません。変わるのは波長と速さ（v = c/n）です。色を決めるのは振動数、つまり空気中の波長 λ<sub>0</sub> です。</p>
+<p>土台になっている問題：<a href="travelling-wave.html">第23問・進行波・位相</a>（位相と波の重ね合わせの土台）、<a href="refraction-lens.html">第20問・屈折・レンズ</a>（屈折率 n で波長が縮むことの土台）、<a href="young.html">第8問・ヤングの干渉</a>（光路差と明暗の条件の土台）。HB では、反射の位相反転と光路差を組み合わせて、薄膜の色までつなぐところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で2つの反射光の位相反転を決めます。②で波長の縮みと往復の光路差を求めます。③で明暗の条件を立てます。④では、d = 300 nm の明るい波長・暗い波長を列挙して色を決め、透過光と d = 0 を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-thinFilmInterferenceMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①反射と反転では膜の中の波長400nm・反転1回。②明暗の条件では明るい最小100nm。③色の列挙では緑560が明るい。④監査では透過は逆・d=0は黒。橋渡し量は反転1回→2nd→色。"></svg>
+<script type="application/json" id="scene-thinFilmInterferenceMap-map">{"type":"thinFilmInterferenceMap","phase":"map","nFilm":1.4,"lambda0Nm":560,"dNm":300,"visMinNm":400,"visMaxNm":700,"nWaterVary":1.33,"lambdaRedNm":700,"dVaryNm":200,"nGlass":1.5}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①反射と反転</td><td>表面（空気→膜）と裏面（膜→空気）</td><td>膜の中の波長と反転の有無</td><td><strong>反転1回（位相 π）</strong></td></tr>
+<tr><td>②光路差</td><td>膜の中を往復する光</td><td>波長の縮みと光路差</td><td><strong>光路差 2nd</strong></td></tr>
+<tr><td>③明暗の条件</td><td>2つの反射光の重ね合わせ</td><td>明るい・暗い厚さ</td><td><strong>明るい最小 100 nm</strong></td></tr>
+<tr><td>④色と監査</td><td>d = 300 nm、白色光</td><td>明るい・暗い波長の列挙と透過の監査</td><td><strong>緑 560 nm が明るく青 420 nm が消える</strong></td></tr>
+</table>
+<ul>
+<li>① 反射と反転——膜の中の波長 λ = λ<sub>0</sub>/n = 400 nm。表面で位相が π 反転し、裏面では反転しない。反転は1回だけ</li>
+<li>② 光路差——往復の光路差は 2nd。幾何学の往復 2d は、膜の中の波長 λ の何倍かで数えても同じ</li>
+<li>③ 明暗の条件——反射が明るい条件は 2nd = (m + 1/2)λ<sub>0</sub>、暗い条件は 2nd = mλ<sub>0</sub>。緑では明るい最小の厚さ 100 nm、暗い最初の厚さ 200 nm、d = 0 は暗い（黒く見える）</li>
+<li>④ 色と監査——d = 300 nm では 2nd = 840 nm。可視で明るいのは緑 560 nm だけ、暗いのは青 420 nm。赤 700 nm は半端。透過では明暗が逆</li>
+<li>⑤ 罠：位相反転を忘れる、屈折率を忘れる、λ と 2nd を二重に数える、d = 0 なら何も起きないと思う、透過でも同じ色が明るいと思う</li>
+<li>⑥ 変えたら：n = 1.33、赤 700 nm、d = 200 nm、膜をガラスの上に付ける</li>
+</ul>
+<p>図の縮尺：波長は 0.20 px/nm（λ<sub>0</sub> = 560 nm → 112 px、λ = 400 nm → 80 px）で描き、波長の縮みの比 1/n がそのまま見えます。往復の膜の厚さは 0.16 px/nm、厚さの軸は 0.95 px/nm、波長の軸は 0.55 px/nm（300 nm → 40 px）、罠の厚さの棒は 0.85 px/nm、変えたらの棒は 0.75 px/nm です。色は図では色名と数値で示し、色だけに頼らないようにしています。</p>
+
+<div class="step" id="step1">
+<h2>① 反射と反転：膜の中の波長と位相の反転</h2>
+<p>まずスライスを決めます。見るのは、膜の表面と裏面で反射する2つの光です。反射光は2つあります。1つは表面（空気→膜）で反射する光、もう1つは膜に入って裏面（膜→空気）で反射し、再び表面から出てくる光です。この2つの光が重なって、明るくなったり暗くなったりします。</p>
+<p>膜の中の波長を求めます。振動数 f は屈折で変わらないので、膜の中では速さが v = c/n になり、波長は λ = λ<sub>0</sub>/n = 560/1.40 = 400 nm に縮みます。次に位相の反転を決めます。表面では、空気（屈折率 1）から膜（屈折率 1.40）へ、屈折率の大きい側の境界面で反射するので、位相が π 反転します。裏面では、膜から空気へ、屈折率の小さい側の境界面で反射するので、反転しません。つまり、2つの反射光のあいだには、往復の光路差による位相のずれのほかに、反転1回分の π のずれが最初から入っています。この「反転が1回だけ」が、次の②③へ渡す橋渡し量です。</p>
+<svg class="fig" data-scene="scene-thinFilmInterferenceMap-phase" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="2つの反射と位相の反転。反射1は表面で位相がπ反転し、波形が逆符号になる。反射2は裏面で反転しない。反転は表面の1回だけ。"></svg>
+<script type="application/json" id="scene-thinFilmInterferenceMap-phase">{"type":"thinFilmInterferenceMap","phase":"phase","nFilm":1.4,"lambda0Nm":560,"dNm":300,"visMinNm":400,"visMaxNm":700,"nWaterVary":1.33,"lambdaRedNm":700,"dVaryNm":200,"nGlass":1.5}</script>
+<p>図の波形は位相を表しています。反射1の波形は入射と逆符号（π 反転）で、反射2の波形は入射と同じ符号です。ここで、反転するのは「屈折率の大きい側への反射」のときだけであることを確かめてください。次の②では、裏面で反射する光が膜の中を往復する分だけ、2つの反射光に光路差が生まれることを求めます。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>λ = λ<sub>0</sub>/n = 400 nm、反転は表面の1回だけ（位相 π）。次の②では、往復の光路差 2nd を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 膜の中の波長は λ = λ<sub>0</sub>/n = 400 nm、表面（空気→膜）で位相が π 反転し、裏面（膜→空気）では反転しないので、反転は1回だけであることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 光路差：往復は 2nd</h2>
+<p>スライスが変わりました。今度は、裏面で反射する光の進む道だけを見ます。この光は膜の中を厚さ d だけ進んで裏面で反射し、再び d だけ戻ります。幾何学的な往復の距離は 2d です。光路差は、幾何学的な距離に屈折率をかけたもので、2nd と書きます。位相のずれは、光路差を空気中の波長 λ<sub>0</sub> で割った値で決まります。同じことを幾何学で書くなら、往復 2d を膜の中の波長 λ で割ります。2nd/λ<sub>0</sub> = 2d/λ で、どちらの書き方でも同じ数になります（この2つを混ぜるのが⑤の罠3です）。</p>
+<svg class="fig" data-scene="scene-thinFilmInterferenceMap-path" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="波長の縮みと往復の光路差。空気中は560nmで112px、膜の中は400nmで80px。往復の光路差は2nd=840nmで、幾何学では2dは膜の中の波長の1.5倍。"></svg>
+<script type="application/json" id="scene-thinFilmInterferenceMap-path">{"type":"thinFilmInterferenceMap","phase":"path","nFilm":1.4,"lambda0Nm":560,"dNm":300,"visMinNm":400,"visMaxNm":700,"nWaterVary":1.33,"lambdaRedNm":700,"dVaryNm":200,"nGlass":1.5}</script>
+<p>図の上の波形は、空気中の波長 560 nm と膜の中の波長 400 nm を同じ縮尺で描いたものです。膜の中では波長が 1/n に縮んでいます。下の図は、d = 300 nm の膜の中を往復する光です。光路差は 2nd = 2 × 1.40 × 300 = 840 nm です。幾何学では往復 2d = 600 nm で、膜の中の波長 400 nm の 1.5 倍です。840/560 = 1.5 でも同じ 1.5 になります。次の③では、この光路差と①の反転1回を合わせて、明暗の条件を立てます。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>光路差は 2nd（d = 300 nm では 840 nm、λ<sub>0</sub> の 1.5 倍）。次の③では、反転1回と合わせて明暗の条件を立てます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 波長は膜の中で λ = 400 nm に縮み、往復の光路差は 2nd（d = 300 nm では 840 nm）で、2nd/λ<sub>0</sub> = 2d/λ = 1.5 と同じ数になることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 明暗の条件：反転1回で条件が半分ずれる</h2>
+<p>スライスがまた変わりました。今度は、2つの反射光の重ね合わせだけを見ます。2つの光の位相のずれは、光路差 2nd によるずれと、反転1回分の π のずれの合計です。明るくなるのは、合計のずれが 2π の整数倍のときです。反転の分を移項すると、反射が明るい条件は 2nd = (m + 1/2)λ<sub>0</sub>（m = 0, 1, 2, …）になります。暗い条件は 2nd = mλ<sub>0</sub> です。反転がなければ明暗は逆になります。反転1回で、条件が半波長分だけずれることが要点です。</p>
+<svg class="fig" data-scene="scene-thinFilmInterferenceMap-bright" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="明暗の条件と厚さ。緑560nmでは、d=0は暗く、100nmと300nmで明るく、200nmで暗い。明るい条件は2nd=(m+1/2)λ0、暗い条件は2nd=mλ0。"></svg>
+<script type="application/json" id="scene-thinFilmInterferenceMap-bright">{"type":"thinFilmInterferenceMap","phase":"bright","nFilm":1.4,"lambda0Nm":560,"dNm":300,"visMinNm":400,"visMaxNm":700,"nWaterVary":1.33,"lambdaRedNm":700,"dVaryNm":200,"nGlass":1.5}</script>
+<p>緑 λ<sub>0</sub> = 560 nm で厚さを求めます。明るい最小の厚さは m = 0 のときで、d = λ<sub>0</sub>/(4n) = 560/(4 × 1.40) = 100 nm です。暗い最初の厚さは m = 1 のときで、d = λ<sub>0</sub>/(2n) = 200 nm です。明るい厚さは 100 nm、300 nm、500 nm、…と続きます。d = 0 は暗い条件の m = 0 に当たるので、厚さが 0 に近い部分では反射光が消えて黒く見えます。シャボン膜の上の方に黒い部分ができるのはこのためです（⑤の罠4）。次の④では、d = 300 nm に固定して、波長の方を列挙します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>明るい条件 2nd = (m + 1/2)λ<sub>0</sub>、暗い条件 2nd = mλ<sub>0</sub>。緑では明るい最小 100 nm、暗い最初 200 nm。次の④では、d = 300 nm で波長を列挙して色を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 反転1回により反射が明るい条件は 2nd = (m + 1/2)λ<sub>0</sub>、暗い条件は 2nd = mλ<sub>0</sub> で、緑では明るい最小の厚さが 100 nm、暗い最初の厚さが 200 nm、d = 0 は暗い（黒く見える）ことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 色の列挙と監査：緑が強く、青が消える</h2>
+<p>最後のスライスです。厚さを d = 300 nm に固定し、白色光の波長を列挙します。光路差は 2nd = 840 nm です。明るい波長は 840/(m + 1/2) です。m = 0 では 1680 nm（赤外）、m = 1 では 560 nm（緑）、m = 2 では 336 nm（紫外）です。可視域 400〜700 nm で明るいのは緑 560 nm だけです。暗い波長は 840/m です。m = 1 では 840 nm（赤外）、m = 2 では 420 nm（青）、m = 3 では 280 nm（紫外）です。青 420 nm が消えます。赤 700 nm は 840/700 = 1.20 で、整数でも半整数でもないので、明るくも暗くもない半端な状態です。よって反射では、緑が強く青が消えた色に見えます。</p>
+<svg class="fig" data-scene="scene-thinFilmInterferenceMap-color" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="色の列挙。d=300nmで2nd=840nm。可視400から700nmの中で、明るいのは緑560だけ、暗いのは青420。336は紫外、840は赤外、赤700は半端。"></svg>
+<script type="application/json" id="scene-thinFilmInterferenceMap-color">{"type":"thinFilmInterferenceMap","phase":"color","nFilm":1.4,"lambda0Nm":560,"dNm":300,"visMinNm":400,"visMaxNm":700,"nWaterVary":1.33,"lambdaRedNm":700,"dVaryNm":200,"nGlass":1.5}</script>
+<p>監査をします。まず透過光です。膜は光を吸収しないので、反射で消えた分の光は透過に回ります。透過光では明暗が逆になり、明るい波長は 840/m（m = 2 で青 420 nm）、暗い波長は 840/(m + 1/2)（m = 1 で緑 560 nm）です。反射で緑が強い膜は、透過では緑が弱く青が強く見えます（⑤の罠5）。次に d = 0 の監査です。厚さが 0 でも反転1回は残るので反射は暗く、透過は明るくなります。何もないのと同じになるのは透過の方です。最後に振動数の監査です。振動数 f は屈折で変わりません。条件式に λ<sub>0</sub>（空気中の波長）と光路差 2nd の組で書くのは、色を決めるのが振動数だからです。膜の中の波長 400 nm は、緑の光が膜の中で取る波長であって、色の名前ではありません。</p>
+<svg class="fig" data-scene="scene-thinFilmInterferenceMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="監査。反射では青420が暗く緑560が明るい。透過では逆に青420が明るく緑560が暗い。d=0では反射は黒・透過は明るい。振動数fは屈折で変わらない。"></svg>
+<script type="application/json" id="scene-thinFilmInterferenceMap-audit">{"type":"thinFilmInterferenceMap","phase":"audit","nFilm":1.4,"lambda0Nm":560,"dNm":300,"visMinNm":400,"visMaxNm":700,"nWaterVary":1.33,"lambdaRedNm":700,"dVaryNm":200,"nGlass":1.5}</script>
+<div class="bridge"><strong>答え：</strong>膜の中の波長は 400 nm で、反転は表面の1回だけです。緑では明るい最小の厚さが 100 nm、暗い最初の厚さが 200 nm です。d = 300 nm では 2nd = 840 nm で、反射では緑 560 nm が明るく青 420 nm が消えます。透過では明暗が逆です。d = 0 では反射が黒く見えます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ d = 300 nm では 2nd = 840 nm、明るい波長は 1680・560・336 nm で可視では緑だけ、暗い波長は 840・420・280 nm で青が消え、赤 700 nm は 1.20 で半端、透過では明暗が逆（青が明るく緑が暗い）、d = 0 では反射が黒く透過が明るく、振動数 f は屈折で変わらないことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠1：位相反転を忘れる——まちがいです。反転を忘れると明るい条件を 2nd = λ<sub>0</sub> として、明るい最小の厚さを 200 nm と答えてしまいます。正しくは反転1回で条件が半分ずれ、100 nm です。200 nm は暗い最初の厚さです。</p>
+<p>罠2：屈折率を忘れる——まちがいです。d = λ<sub>0</sub>/4 = 140 nm とするのは、光路差を 2d とした計算です。光路差は 2nd なので、正しくは 100 nm です。</p>
+<svg class="fig" data-scene="scene-thinFilmInterferenceMap-trapPhase" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠1・2の対比。正しい明るい最小の厚さは100nm。罠1の反転忘れでは200nm、罠2の屈折率忘れでは140nmになる。"></svg>
+<script type="application/json" id="scene-thinFilmInterferenceMap-trapPhase">{"type":"thinFilmInterferenceMap","phase":"trapPhase","nFilm":1.4,"lambda0Nm":560,"dNm":300,"visMinNm":400,"visMaxNm":700,"nWaterVary":1.33,"lambdaRedNm":700,"dVaryNm":200,"nGlass":1.5}</script>
+<p>罠3：二重に数える——まちがいです。膜の中の波長 400 nm を光路差の式 2nd = (m + 1/2)·400 に入れると、明るい最小の厚さは 71.4 nm になってしまいます。光路差 2nd には空気中の λ<sub>0</sub> を使うか、幾何学的な往復 2d には膜の中の λ を使うか、どちらか一方だけです。両方を混ぜると屈折率を2回数えることになります。</p>
+<p>罠4：d = 0 なら何も起きない（反射も普通に明るい）と思う——まちがいです。厚さが 0 でも、表面での反転1回は残ります。2つの反射光は逆位相で重なって消えるので、反射では黒く見えます。シャボン膜の黒い部分がその証拠です。</p>
+<p>罠5：透過光でも反射と同じ色が明るいと思う——まちがいです。吸収がなければ、反射で消えた分は透過に回るので、明暗は逆になります。d = 300 nm では、反射で明るい緑 560 nm は透過で暗く、反射で消える青 420 nm は透過で明るくなります。</p>
+<svg class="fig" data-scene="scene-thinFilmInterferenceMap-trapDouble" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠3・4の対比。罠3の二重数えでは71.4nmになるが、正しくは100nm。d=0の膜でも反転1回が残り、反射は暗く黒く見える。"></svg>
+<script type="application/json" id="scene-thinFilmInterferenceMap-trapDouble">{"type":"thinFilmInterferenceMap","phase":"trapDouble","nFilm":1.4,"lambda0Nm":560,"dNm":300,"visMinNm":400,"visMaxNm":700,"nWaterVary":1.33,"lambdaRedNm":700,"dVaryNm":200,"nGlass":1.5}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 反転を忘れると 200 nm、屈折率を忘れると 140 nm、二重に数えると 71.4 nm になり、正しくは 100 nm で、d = 0 でも反転1回が残って反射は黒く、透過では明暗が逆になることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 屈折率を n = 1.33（水の膜）にする場合です。明るい最小の厚さは 560/(4 × 1.33) = 105.26… nm、約 105 nm になります。屈折率が小さいほど、同じ光路差に必要な厚さは大きくなります。</p>
+<p>(B) 光を赤 λ<sub>0</sub> = 700 nm にする場合です。明るい最小の厚さは 700/(4 × 1.40) = 125 nm になります。波長が長いほど、明るい厚さは大きくなります。</p>
+<p>(C) 厚さを d = 200 nm にする場合です（緑）。光路差は 2nd = 560 nm = 1 × λ<sub>0</sub> で、暗い条件の m = 1 に当たるので、緑は反射で暗くなります。③の暗い最初の厚さと一致します。</p>
+<p>(D) 膜をガラス（屈折率 1.50）の上に付ける場合です。裏面は膜（1.40）からガラス（1.50）へ、屈折率の大きい側の境界面になるので、裏面でも位相が反転します。反転は2回で相殺し、明暗の条件が入れ替わります。明るい条件は 2nd = mλ<sub>0</sub> で、最小の明るい厚さは m = 1 の 200 nm です（m = 0 は膜がない場合です）。暗い条件は 2nd = (m + 1/2)λ<sub>0</sub> で、最小は 100 nm です。d = 300 nm では、明るい波長は 840/m で青 420 nm、暗い波長は 840/(m + 1/2) で緑 560 nm になり、本問と色が入れ替わります。</p>
+<svg class="fig" data-scene="scene-thinFilmInterferenceMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの明るい最小の厚さ。本問は100nm、n=1.33では105nm、赤700nmでは125nm、ガラス上では明るい最小200nm・暗い最小100nm。d=200nmでは暗い。"></svg>
+<script type="application/json" id="scene-thinFilmInterferenceMap-vary">{"type":"thinFilmInterferenceMap","phase":"vary","nFilm":1.4,"lambda0Nm":560,"dNm":300,"visMinNm":400,"visMaxNm":700,"nWaterVary":1.33,"lambdaRedNm":700,"dVaryNm":200,"nGlass":1.5}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) n = 1.33 で明るい最小の厚さは 105.26… nm、(B) 赤 700 nm で 125 nm、(C) d = 200 nm では 2nd = 560 nm = λ<sub>0</sub> で暗く、(D) ガラスの上では反転2回で明暗が入れ替わり明るい最小 200 nm・暗い最小 100 nm、d = 300 nm では青 420 nm が明るいことを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第31問です。①反射と反転では、膜の中の波長 λ = 400 nm と、反転が表面の1回だけであることを決めました。②光路差では、往復の光路差 2nd を求めました。③明暗の条件では、反転1回で条件が半分ずれ、緑では明るい最小の厚さが 100 nm、暗い最初の厚さが 200 nm であることを求めました。④色と監査では、d = 300 nm で緑 560 nm が明るく青 420 nm が消えること、透過では明暗が逆であること、d = 0 では反射が黒く見えることを確かめました。系で切り、橋渡し量「反転1回→光路差 2nd→明暗の条件→色」でつなぐことが、この問題の要点です。条件式には、空気中の λ<sub>0</sub> と光路差 2nd の組か、幾何学の 2d と膜の中の λ の組か、どちらか一方だけを使います。</p>
+<p>土台で確かめる：<a href="travelling-wave.html">第23問・進行波・位相</a>（位相の土台）、<a href="refraction-lens.html">第20問・屈折・レンズ</a>（屈折率と波長の土台）、<a href="young.html">第8問・ヤングの干渉</a>（光路差と明暗の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboThinFilmInterferenceMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
