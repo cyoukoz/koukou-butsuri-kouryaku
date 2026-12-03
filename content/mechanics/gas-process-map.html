@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GE：切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GE：切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱</h1>
+<p>なめらかに動くピストンの付いたシリンダーに、単原子分子の理想気体（γ = 5/3、定積モル比熱 CV = (3/2)R、定圧モル比熱 Cp = (5/2)R）が入っています。はじめの状態Aでは、圧力 pA = 1.0×10⁵ Pa、体積 VA = 2.0×10⁻² m³、温度 TA = 300 K です。フェーズ1では、圧力を一定に保ったまま気体を加熱し、体積を VB = 4.0×10⁻² m³ にします（等圧膨張、状態B）。フェーズ2では、シリンダーを断熱材で包み、ピストンをゆっくり動かして体積を VC = 3.2×10⁻¹ m³ にします（断熱膨張、状態C）。フェーズ3では、ピストンを固定し、温度が 300 K に戻るまで加熱します（定積加熱、状態D）。求めるものは、各状態の圧力・体積・温度・内部エネルギー、各過程で気体がした仕事 W・内部エネルギーの変化 ΔU・気体が吸収した熱 Q、そして全体の合計です。符号の約束は、Q = ΔU + W とし、W は気体がした仕事（膨張で正）、Q は気体が吸収した熱（吸収で正）とします。</p>
+<p>この問題も、3つの過程を一度に解く問題ではありません。過程ごとに「何が一定か」が違い、使える法則が切り替わります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>時間</strong>（過程の順序）と「何が一定か」で切り分けます。橋渡し量は各状態の (p, V, T) と内部エネルギー U です。とくに、理想気体の内部エネルギー U は温度だけで決まることが、全体の山です。状態Dは状態Aと圧力も体積も違いますが、温度が同じなので内部エネルギーは同じになります。このページは上から下へだけ進みます。</p>
+<p>土台になっている問題：<a href="gas-piston.html">第7問・気体＋ピストン</a>（状態方程式と Q = ΔU + W の使い方）、<a href="heat-cycle.html">第16問・熱サイクル・熱機関</a>（p–V 図と面積＝仕事、過程ごとの収支）、<a href="kinetic-theory.html">第22問・分子運動論</a>（U が温度で決まる理由）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>横は時間の区切り（フェーズ1→2→3）、下の段は系です。矢印に書いた量が橋渡し量です。フェーズ1では圧力が、フェーズ2では熱の出入りがないことが、フェーズ3では体積が一定です。まず状態方程式から nR = pAVA/TA = (1.0×10⁵ × 2.0×10⁻²)/300 = 20/3 ≈ 6.67 J/K（物質量は約 0.80 mol）と求めます。単原子分子の理想気体では U = (3/2)pV（0 K で 0 とする）なので、状態Aでは pAVA = 2000 J、UA = 3000 J です。</p>
+<svg class="fig" data-scene="scene-gasProcessMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。フェーズ1は等圧膨張で Q=5000 J、フェーズ2は断熱膨張で W=4500 J、フェーズ3は定積加熱で Q=1500 J。橋渡し量は各状態の p、V、T、U。"></svg>
+<script type="application/json" id="scene-gasProcessMap-map">{"type":"gasProcessMap","phase":"map","pAPa":100000,"vAM3":0.02,"tAK":300,"vBM3":0.04,"vCM3":0.32,"gammaNum":5,"gammaDen":3,"tDTargetK":300,"vRatioDiatomic":32,"tStartVaryK":600}</script>
+<table>
+<tr><th>フェーズ（時間）</th><th>系</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>フェーズ1：等圧膨張 A→B</td><td>気体＋自由なピストン</td><td>状態Bと W・ΔU・Q（p 一定）</td><td><strong>B (1.0×10⁵ Pa, 0.040 m³, 600 K, U=6000 J)</strong></td></tr>
+<tr><td>フェーズ2：断熱膨張 B→C</td><td>気体＋断熱材</td><td>状態Cと W・ΔU・Q（Q=0）</td><td><strong>C (3125 Pa, 0.320 m³, 150 K, U=1500 J)</strong></td></tr>
+<tr><td>フェーズ3：定積加熱 C→D</td><td>気体＋固定ピストン</td><td>状態Dと全体の合計（V 一定）</td><td><strong>D (6250 Pa, 0.320 m³, 300 K)、W合計=6500 J</strong></td></tr>
+</table>
+<ul>
+<li>① フェーズ1・系：気体＋自由なピストン（等圧）——TB = 600 K、W = 2000 J、ΔU = 3000 J、Q = 5000 J</li>
+<li>② フェーズ2・系：気体＋断熱材（断熱）——TC = 150 K、pC = 3125 Pa、W = 4500 J、ΔU = −4500 J、Q = 0</li>
+<li>③ フェーズ3・系：気体＋固定ピストン（定積）——pD = 6250 Pa、W = 0、ΔU = 1500 J、Q = 1500 J。全体では W合計 = 6500 J、Q正味 = 6500 J、ΔU合計 = 0</li>
+<li>④ 罠：等圧で Q = ΔU とする、断熱を温度一定とする、定積で仕事を数える、D≠A だから ΔU合計 ≠ 0 とする</li>
+<li>⑤ 変えたら：等温膨張、二原子分子で体積比 32 倍、定積加熱を先にする、600 K から始める</li>
+</ul>
+<p>図の縮尺：設定図の気体の高さは 480 px/m³（A は 9.6 px、B は 19.2 px、C・D は 153.6 px）で、ピストンの位置は体積に比例します。等圧の p–V 図は体積 4500 px/m³、圧力は 110 kPa で 155 px、下の内訳の棒は 0.048 px/J です。断熱と全体の p–V 図は体積 800 px/m³、圧力は 110 kPa で 190 px です。定積の p–V 図は圧力軸を拡大し、体積 750 px/m³、圧力は 8000 Pa で 180 px です。エネルギーの図は U の棒が 0.025 px/J、各過程の棒が 0.03 px/J、変えたらの棒は W合計が 0.013 px/J、TC が 0.28 px/K です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① フェーズ1・系：気体＋自由なピストン（等圧）</h2>
+<p>まず系を決めます。見るのは、自由に動くピストンと、その下の気体です。ピストンがなめらかに動くので、気体の圧力は外の圧力とつり合ったまま一定に保たれます。先に全体の配置を確かめます。4つの状態でピストンの位置（体積）がどう変わるか、温度で色分けして示します。A から B で体積は 2 倍、C・D では A の 16 倍です。</p>
+<svg class="fig" data-scene="scene-gasProcessMap-setup" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="4つの状態のシリンダーとピストン。A は 300 K で体積 0.020 m³、B は 600 K で 0.040 m³、C は 150 K で 0.320 m³、D は 300 K で 0.320 m³。ピストンの高さは体積に比例する。"></svg>
+<script type="application/json" id="scene-gasProcessMap-setup">{"type":"gasProcessMap","phase":"setup","pAPa":100000,"vAM3":0.02,"tAK":300,"vBM3":0.04,"vCM3":0.32,"gammaNum":5,"gammaDen":3,"tDTargetK":300,"vRatioDiatomic":32,"tStartVaryK":600}</script>
+<p>状態Bを求めます。圧力は pB = pA = 1.0×10⁵ Pa のまま、体積が 2 倍になるので、状態方程式 pV = nRT から温度も 2 倍になり、TB = 600 K です。内部エネルギーは UB = (3/2)pBVB = (3/2) × 4000 = 6000 J です。気体がした仕事は、p–V 図で線分の下の長方形の面積として W = pΔV = 1.0×10⁵ × (0.040 − 0.020) = 2000 J です。内部エネルギーの変化は ΔU = UB − UA = 3000 J（式では ΔU = CV·nR·ΔT = (3/2) × (20/3) × 300 = 3000 J）です。吸収した熱は Q = ΔU + W = 5000 J です。等圧では、熱の 5000 J のうち 3000 J が内部エネルギーになり、2000 J が仕事として外へ出ていきます。定圧の熱は Cp を使って Q = Cp·nR·ΔT = (5/2) × (20/3) × 300 = 5000 J とも求められます。</p>
+<svg class="fig" data-scene="scene-gasProcessMap-isobaric" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="等圧膨張の p–V 図。A から B への水平線分の下の長方形の面積が仕事 2000 J。下の棒は Q=5000 J が ΔU=3000 J と W=2000 J に分かれることを示す。"></svg>
+<script type="application/json" id="scene-gasProcessMap-isobaric">{"type":"gasProcessMap","phase":"isobaric","pAPa":100000,"vAM3":0.02,"tAK":300,"vBM3":0.04,"vCM3":0.32,"gammaNum":5,"gammaDen":3,"tDTargetK":300,"vRatioDiatomic":32,"tStartVaryK":600}</script>
+<div class="bridge"><strong>橋渡し量（フェーズ1→2）：</strong>状態B (p = 1.0×10⁵ Pa, V = 0.040 m³, T = 600 K, U = 6000 J)。次の区間では、この状態から断熱膨張が始まります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① TB = 600 K、UB = 6000 J、W = 2000 J、ΔU = 3000 J、Q = 5000 J を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② フェーズ2・系：気体＋断熱材（断熱）</h2>
+<p>系が変わりました。見るのは、断熱材で包まれた気体です。熱の出入りがないので Q = 0 です。ピストンをゆっくり動かすので、過程の途中でも状態方程式が成り立つ準静的な変化として扱えます。断熱変化では pV^γ = 一定、TV^(γ−1) = 一定が成り立ちます。体積は VB = 0.040 m³ から VC = 0.320 m³ へ 8 倍になります。温度は TC = TB × (VB/VC)^(γ−1) = 600 × (1/8)^(2/3) = 600 × (1/4) = 150 K になります。圧力は pC = pB × (1/8)^(5/3) = pB/32 = 3125 Pa です。内部エネルギーは UC = (3/2)pCVC = (3/2) × 1000 = 1500 J です。</p>
+<svg class="fig" data-scene="scene-gasProcessMap-adiabatic" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="断熱膨張の p–V 曲線と等温曲線の比較。断熱曲線は B から C へ急に下がり、C は 150 K で 3125 Pa。曲線下の面積が仕事 4500 J。等温曲線は破線で上に残る。"></svg>
+<script type="application/json" id="scene-gasProcessMap-adiabatic">{"type":"gasProcessMap","phase":"adiabatic","pAPa":100000,"vAM3":0.02,"tAK":300,"vBM3":0.04,"vCM3":0.32,"gammaNum":5,"gammaDen":3,"tDTargetK":300,"vRatioDiatomic":32,"tStartVaryK":600}</script>
+<p>仕事と熱を求めます。Q = 0 なので、第一法則 Q = ΔU + W から W = −ΔU です。ΔU = UC − UB = 1500 − 6000 = −4500 J なので、W = 4500 J です。p–V 図で断熱曲線 p = pB(VB/V)^(5/3) の下の面積を積分しても 4500 J になります。断熱膨張では、気体は自分の内部エネルギーを使って仕事をするので、温度が下がります。図の破線は、もし等温膨張だった場合の曲線です。等温なら温度は 600 K のまま、圧力は 12500 Pa までしか下がらず、仕事は 8318 J ほどになります。断熱曲線の方が急に下がるのは、膨張しながら冷えていくからです。</p>
+<div class="bridge"><strong>橋渡し量（フェーズ2→3）：</strong>状態C (p = 3125 Pa, V = 0.320 m³, T = 150 K, U = 1500 J)。次の区間では、体積をこのままにして加熱します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② TC = 150 K、pC = 3125 Pa、UC = 1500 J、W = 4500 J、ΔU = −4500 J、Q = 0 を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ フェーズ3・系：気体＋固定ピストン（定積）</h2>
+<p>系がまた変わりました。見るのは、固定されたピストンの下の気体です。体積が変わらないので、気体は仕事をしません（W = 0）。温度が 300 K に戻るまで加熱するので TD = 300 K です。圧力は温度に比例して 2 倍になり、pD = 6250 Pa です。内部エネルギーは UD = (3/2)pDVD = (3/2) × 2000 = 3000 J で、ΔU = 1500 J、Q = ΔU + W = 1500 J です。吸収した熱は、そのまま内部エネルギーになります。</p>
+<svg class="fig" data-scene="scene-gasProcessMap-isochoric" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="定積加熱の p–V 図。C から D への鉛直線分で面積は 0、仕事は 0。圧力は 3125 Pa から 6250 Pa へ倍増し、Q=ΔU=1500 J。"></svg>
+<script type="application/json" id="scene-gasProcessMap-isochoric">{"type":"gasProcessMap","phase":"isochoric","pAPa":100000,"vAM3":0.02,"tAK":300,"vBM3":0.04,"vCM3":0.32,"gammaNum":5,"gammaDen":3,"tDTargetK":300,"vRatioDiatomic":32,"tStartVaryK":600}</script>
+<p>全体の経路と収支を確かめます。p–V 図では、A→B は水平線分、B→C は急な曲線、C→D は短い鉛直線分です。仕事の合計は W合計 = 2000 + 4500 + 0 = 6500 J、熱の正味は Q正味 = 5000 + 0 + 1500 = 6500 J です。内部エネルギーの変化の合計は ΔU合計 = 3000 − 4500 + 1500 = 0 です。状態Dは状態Aと圧力も体積も違いますが、温度がどちらも 300 K なので、内部エネルギーはどちらも 3000 J です。Q と W は経路で変わりますが、ΔU は最初と最後の状態だけで決まります。</p>
+<svg class="fig" data-scene="scene-gasProcessMap-pv" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="全体の p–V 経路。A から B は等圧の水平線分、B から C は断熱曲線、C から D は定積の鉛直線分。各状態の圧力・体積・温度を併記する。"></svg>
+<script type="application/json" id="scene-gasProcessMap-pv">{"type":"gasProcessMap","phase":"pv","pAPa":100000,"vAM3":0.02,"tAK":300,"vBM3":0.04,"vCM3":0.32,"gammaNum":5,"gammaDen":3,"tDTargetK":300,"vRatioDiatomic":32,"tStartVaryK":600}</script>
+<svg class="fig" data-scene="scene-gasProcessMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの棒。内部エネルギーは A 3000 J、B 6000 J、C 1500 J、D 3000 J。各過程では等圧で ΔU と W の和が Q、断熱で W と ΔU が打ち消し合い、定積で Q=ΔU。"></svg>
+<script type="application/json" id="scene-gasProcessMap-energy">{"type":"gasProcessMap","phase":"energy","pAPa":100000,"vAM3":0.02,"tAK":300,"vBM3":0.04,"vCM3":0.32,"gammaNum":5,"gammaDen":3,"tDTargetK":300,"vRatioDiatomic":32,"tStartVaryK":600}</script>
+<div class="bridge"><strong>答え：</strong>B (1.0×10⁵ Pa, 0.040 m³, 600 K, U=6000 J)、C (3125 Pa, 0.320 m³, 150 K, U=1500 J)、D (6250 Pa, 0.320 m³, 300 K, U=3000 J)。各過程は A→B で W=2000 J・ΔU=3000 J・Q=5000 J、B→C で W=4500 J・ΔU=−4500 J・Q=0、C→D で W=0・ΔU=1500 J・Q=1500 J。全体では W合計 = 6500 J、Q正味 = 6500 J、ΔU合計 = 0 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ pD = 6250 Pa、W = 0、ΔU = Q = 1500 J、W合計 = Q正味 = 6500 J、ΔU合計 = 0 を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 罠</h2>
+<p>罠1：等圧膨張で Q = ΔU とする——まちがいです。Q = 3000 J になってしまいますが、仕事 2000 J を忘れています。等圧では気体が膨張して仕事をするので、正しくは Q = ΔU + W = 5000 J です。3000 J は、変えたら (c)（定積加熱）の答えです。</p>
+<p>罠2：断熱だから温度が一定だとして、pV 一定で解く——まちがいです。TC = 600 K、pC = 12500 Pa、W = 4000 ln 8 ≈ 8318 J になってしまいますが、これは変えたら (a)（等温膨張）の答えです。断熱では熱が入らないので、仕事の分だけ内部エネルギーが減り、温度は 150 K まで下がります。正しくは TC = 150 K、pC = 3125 Pa、W = 4500 J です。</p>
+<p>罠3：定積加熱で「圧力が変わるから仕事をする」とする——まちがいです。たとえば W = Δp·V = (6250 − 3125) × 0.320 = 1000 J と数えてしまいますが、仕事は p–V 図の面積で、体積の変化 ΔV = 0 なので面積は 0 です。正しくは W = 0、Q = ΔU = 1500 J です。圧力の変化そのものは仕事ではありません。</p>
+<p>罠4：状態Dと状態Aで圧力も体積も違うから ΔU合計 ≠ 0 とする——まちがいです。理想気体の内部エネルギーは温度だけで決まります。TD = TA = 300 K なので UD = UA = 3000 J で、ΔU合計 = 0、Q正味 = W合計 = 6500 J です。Q と W は経路で変わりますが、ΔU は状態だけで決まります。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 等圧では仕事を数える、断熱では温度が下がる、定積では W=0、ΔU は温度だけで決まることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 変えたら</h2>
+<p>(a) フェーズ2を等温膨張（同じ VC = 0.320 m³）に変えます。温度は 600 K のまま、pC′ = 12500 Pa、仕事は W = nRT ln 8 = 4000 ln 8 ≈ 8318 J で、ΔU = 0、Q = 8318 J です。続く定積は 300 K への冷却になり、Q = −3000 J（放熱）です。W合計 ≈ 10318 J、Q正味 ≈ 10318 J です。罠2の答えは、この設定の答えでした。</p>
+<p>(b) 二原子分子気体（γ = 7/5、CV = (5/2)R）にし、断熱膨張の体積比を 32 倍（VC = 1.28 m³）にします。A→B では ΔU = 5000 J、W = 2000 J、Q = 7000 J です。断熱では TC = 600 × (1/32)^(2/5) = 150 K、pC = 781.25 Pa、W = 7500 J です。定積加熱では Q = 2500 J、pD = 1562.5 Pa です。W合計 = 9500 J、Q正味 = 9500 J です。分子の自由度が増えると、同じ温度変化でも内部エネルギーの変化が大きくなります。</p>
+<p>(c) フェーズ1を定積加熱（VA のまま 600 K）に変えます。pB′ = 2.0×10⁵ Pa、W = 0、ΔU = 3000 J、Q = 3000 J です。続く断熱膨張（8 倍）では V = 0.160 m³、T = 150 K、p = 6250 Pa、W = 4500 J です。定積加熱では Q = 1500 J、p = 12500 Pa です。W合計 = 4500 J です。ΔU はもとの等圧と同じ 3000 J なのに、Q は 3000 J と 5000 J で違います。ΔU は状態だけで決まり、Q は経路で決まることの対比です。</p>
+<p>(d) スタートを TA = 600 K（同じ気体量、VA のまま pA = 2.0×10⁵ Pa）に変えます。TB = 1200 K、W_AB = 4000 J、Q_AB = 10000 J、TC = 300 K、W_BC = 9000 J、Q_CD = 3000 J、W合計 = 13000 J です。温度の比も体積の比も同じなので、すべてのエネルギーがもとのちょうど 2 倍になります。</p>
+<svg class="fig" data-scene="scene-gasProcessMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの比較。W合計はもと 6500 J、等温 10318 J、二原子分子 9500 J、定積先行 4500 J、600 K 開始 13000 J。TC はもと 150 K、等温 600 K、二原子分子 150 K、定積先行 150 K、600 K 開始 300 K。"></svg>
+<script type="application/json" id="scene-gasProcessMap-vary">{"type":"gasProcessMap","phase":"vary","pAPa":100000,"vAM3":0.02,"tAK":300,"vBM3":0.04,"vCM3":0.32,"gammaNum":5,"gammaDen":3,"tDTargetK":300,"vRatioDiatomic":32,"tStartVaryK":600}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ (a) W合計 ≈ 10318 J、(b) TC = 150 K・W合計 = 9500 J、(c) Q = 3000 J で経路依存、(d) 全体が 2 倍を確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第8問です。フェーズ1（気体＋自由なピストン）では、等圧膨張で TB = 600 K、W = 2000 J、ΔU = 3000 J、Q = 5000 J を求めました。フェーズ2（気体＋断熱材）では、断熱膨張で TC = 150 K、pC = 3125 Pa、W = 4500 J、ΔU = −4500 J、Q = 0 を求めました。フェーズ3（気体＋固定ピストン）では、定積加熱で pD = 6250 Pa、W = 0、ΔU = Q = 1500 J を求め、全体では W合計 = Q正味 = 6500 J、ΔU合計 = 0 であることを確かめました。時間と「何が一定か」で切り分け、区間ごとに系と法則を替えること、そして U は温度だけで決まることが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="gas-piston.html">第7問・気体＋ピストン</a>、<a href="heat-cycle.html">第16問・熱サイクル・熱機関</a>、<a href="kinetic-theory.html">第22問・分子運動論</a></p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGasProcessMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
