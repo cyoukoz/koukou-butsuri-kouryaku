@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題GT：切り分けマップ第23問 平行板コンデンサ＋誘電体——孤立と電池接続で仕事が変わる</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題GT：切り分けマップ第23問 平行板コンデンサ＋誘電体——孤立と電池接続で仕事が変わる</h1>
+<p>空気のとき電気容量が C0 = 2.0 µF の平行板コンデンサがあります。極板の間隔は d = 1.0 mm です。はじめに 100 V の電池につないで充電します。次に、比誘電率 κ = 5.0 の誘電体の板を、極板のすき間に横からゆっくり差し込みます。誘電体が極板全体を覆うまでの移動距離を L = 0.10 m とし、差し込んだ長さを x とすると、電気容量は C(x) = C0(1 + (κ − 1)x/L) と増えていきます。求めるものは、(1) 充電し終わったときの電荷・静電エネルギー・電場、(2) 電池を切り離してから誘電体を全部入れたときの電圧・エネルギーと、電場がした仕事、(3) 電池につないだまま入れたときの電荷・エネルギーと、電池の仕事・電場の仕事、(4) 誘電体を引き込む力の大きさが、2つの場合でどう違うか、です。誘電体はすき間をちょうど埋める厚さとします。</p>
+<p>この問題は、U = ½CV² の公式をそのまま当てはめる問題ではありません。同じ「誘電体を入れる」という操作でも、電池を切り離したか、つないだままかで、一定に保たれる量が変わります。切り離せば電荷 Q が一定で、つないだままなら電圧 V が一定です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>制約（何が一定か）</strong>で切り分けます。橋渡し量は、①で決まる電荷 Q0 と、②③で使い分ける「Q 一定」「V 一定」という制約そのものです。④では、2つの場合の仕事を力の面積として監査します。</p>
+<p><strong>モデルの明記：</strong>誘電体はゆっくり入れます。速さは無視できるほど小さく、運動エネルギーは考えません。電場がした仕事は、外へ取り出せる仕事として数えます（自由に放せば運動エネルギーになり、止まるときに熱になりますが、仕事の総量は変わりません）。摩擦と導線の抵抗は無視します。誘電体を引き込む力は、実際には誘電体の端で電場が乱れることから生じますが、力の大きさはエネルギーの変化から求めます（④）。極板は等電位なので、誘電体が半分入った状態でも、空気の部分と誘電体の部分の電圧は等しく、電場の強さ E = V/d は両方で同じです。変わるのは電気容量と電荷の分布です。</p>
+<p>既存の問題との違いも明記しておきます。<a href="capacitor.html">第9問・コンデンサ</a>では、極板の間隔 d を変えました。GT では d は変えず、誘電体の出し入れで C を変え、さらに引き込む力と仕事の監査まで進みます。<a href="cap-share-lc-map.html">組み合わせ問題GB・コンデンサ充電→電荷の分配→LC振動</a>では、2つのコンデンサのつなぎ替えで電荷を分けました。GT はコンデンサが1つで、切り替えは「電池を外すか、つないだままか」という制約の切り替えです。</p>
+<p>土台になっている問題：<a href="capacitor.html">第9問・コンデンサ</a>（Q = CV、U = ½CV² と、接続時は V 一定・切り離し時は Q 一定という使い分けの土台）、<a href="cap-share-lc-map.html">組み合わせ問題GB・切り分けマップ第5問</a>（電池の仕事とエネルギーの収支を分けて数える監査の土台）。GT では、制約で切り、力の面積で仕事を監査するところが新しいところです。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で充電し、そこから道が2つに分かれます。②は電池を切り離す道（Q 一定）、③はつないだままの道（V 一定）です。④では2つの道の仕事を、力と移動距離の面積として比べ、エネルギーの収支を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-capDielectricMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①充電ではQ0=200µC、U0=10mJ。②孤立ではQ一定でV=20V、U=2mJ、仕事8mJ。③接続ではV一定でQ=1000µC、U=50mJ。④力・監査では電池の仕事80mJ。橋渡し量はQとV。"></svg>
+<script type="application/json" id="scene-capDielectricMap-map">{"type":"capDielectricMap","phase":"map","C0F":2e-06,"V0V":100,"dM":0.001,"kappa":5,"LM":0.1,"kappaVary":2,"V0VaryV":50}</script>
+<table>
+<tr><th>スライス</th><th>制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①充電</td><td>電池接続・誘電体は外</td><td>Q0、U0、E0 と C(x) の形</td><td><strong>Q0 = 200 µC、U0 = 10 mJ</strong></td></tr>
+<tr><td>②孤立で入れる</td><td>Q 一定</td><td>V1、U1、電場の仕事</td><td><strong>V1 = 20 V、W = +8.0 mJ</strong></td></tr>
+<tr><td>③接続で入れる</td><td>V 一定</td><td>Q1、U1、電池の仕事と電場の仕事</td><td><strong>Q1 = 1000 µC、W電池 = 80 mJ</strong></td></tr>
+<tr><td>④力・監査</td><td>力の面積＝仕事</td><td>F(x) の2つの曲線と収支の監査</td><td><strong>F = 0.40 N（接続・一定）</strong></td></tr>
+</table>
+<ul>
+<li>① 充電——Q0 = 200 µC、U0 = 10 mJ、E0 = 1.0×10⁵ V/m。C(x) = C0(1 + 4x/L)、入れた後は C1 = 10 µF、dC/dx = 8.0×10⁻⁵ F/m</li>
+<li>② 孤立——Q 一定で V1 = 20 V、U1 = 2.0 mJ、電場の仕事は +8.0 mJ（誘電体は引き込まれる）、E1 = 2.0×10⁴ V/m</li>
+<li>③ 接続——V 一定で Q1 = 1000 µC（ΔQ = +800 µC）、U1 = 50 mJ（ΔU = +40 mJ）、電池の仕事 80 mJ、電場の仕事 40 mJ</li>
+<li>④ 力・監査——接続では F = 0.40 N で一定（仕事 40 mJ）。孤立では F は 0.40 N から 0.016 N（1/25）まで減り、面積は 8.0 mJ、平均 0.080 N。半分入れた所では C = 6.0 µF、孤立の V = 33.33 V、F = 0.0444 N</li>
+<li>⑤ 罠：電池の仕事＝ΔU とする、C が増えれば U も増えるとする、引き込む力は2つの場合で同じとする</li>
+<li>⑥ 変えたら：κ = 2、V0 = 50 V、誘電体を抜く場合</li>
+</ul>
+<p>図の縮尺：誘電体の位置は差し込みの割合 x/L のとおり（極板の長さ 170 px が L に対応）、電場の矢印は 1.0×10⁵ V/m を 44 px、力の矢印は 150 px/N、F-x グラフは横 280 px が L・縦 190 px が 0.40 N、監査・罠・変奏の棒は 2.7 px/mJ（罠の力の棒は 540 px/N）です。</p>
+
+<div class="step" id="step1">
+<h2>① 充電：Q0・U0・E0 と、C(x) の形</h2>
+<p>まずスライスを決めます。見るのは、電池につないだ空気のコンデンサだけです。電荷は Q0 = C0V0 = 2.0×10⁻⁶ × 100 = 200 µC、静電エネルギーは U0 = ½C0V0² = 10 mJ、極板間の電場は E0 = V0/d = 100 / 1.0×10⁻³ = 1.0×10⁵ V/m です。</p>
+<p>次に、誘電体を途中まで入れたときの電気容量 C(x) を用意します。差し込んだ長さが x のとき、極板は「空気の部分」と「誘電体の部分」に分かれます。2つの部分は同じ極板につながっているので、電圧は共通です。つまり並列つなぎです。空気の部分の容量は C0(1 − x/L)、誘電体の部分は κC0(x/L) なので、合計は C(x) = C0(1 + (κ − 1)x/L) = C0(1 + 4x/L) になります。全部入れると C1 = κC0 = 10 µF です。増え方は一定で、dC/dx = C0(κ − 1)/L = 8.0×10⁻⁵ F/m（1 m 入れるごとに 80 µF 増える割合）です。この dC/dx が④の力に入ります。</p>
+<svg class="fig" data-scene="scene-capDielectricMap-charge" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="充電したコンデンサ。誘電体は外にあり、C0=2.0µF、V0=100V、Q0=200µC、U0=10mJ、E0=1.0×10⁵V/m。誘電体は0.40Nで引き込まれようとする。"></svg>
+<script type="application/json" id="scene-capDielectricMap-charge">{"type":"capDielectricMap","phase":"charge","C0F":2e-06,"V0V":100,"dM":0.001,"kappa":5,"LM":0.1,"kappaVary":2,"V0VaryV":50}</script>
+<div class="bridge"><strong>橋渡し量（①→②③）：</strong>Q0 = 200 µC、U0 = 10 mJ、C(x) = C0(1 + 4x/L)（C1 = 10 µF、dC/dx = 8.0×10⁻⁵ F/m）。次の②では Q0 を一定に保ち、③では V0 = 100 V を一定に保ちます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Q0 = C0V0 = 200 µC、U0 = ½C0V0² = 10 mJ、E0 = V0/d = 1.0×10⁵ V/m になり、C(x) = C0(1 + 4x/L) で C1 = 10 µF、dC/dx = 8.0×10⁻⁵ F/m であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 孤立で入れる：Q 一定では U が減る</h2>
+<p>スライスが変わりました。電池を切り離してから誘電体を全部入れます。切り離したので、電荷は逃げ場がなく、Q = Q0 = 200 µC のままです。容量は C1 = 10 µF に増えるので、電圧は V1 = Q0/C1 = 20 V に下がります。エネルギーは U = Q²/2C で数えるのが安全です：U1 = Q0²/2C1 = 2.0 mJ。はじめの 10 mJ から 8.0 mJ 減りました。</p>
+<p>減った 8.0 mJ はどこへ行ったのでしょうか。誘電体は電場に引き込まれます。ゆっくり入れるので、電場がした仕事 +8.0 mJ は、外へ取り出せる仕事になります。つまり W場 = U0 − U1 = +8.0 mJ です。電場は E1 = V1/d = 2.0×10⁴ V/m で、はじめの 5 分の 1 です。図の電場の矢印が短くなっているのはそのためです。大切なのは、C が増えたのに U が減ったことです。Q 一定では U = Q²/2C なので、C が増えるほど U は減ります（⑤の罠b）。</p>
+<svg class="fig" data-scene="scene-capDielectricMap-isolated" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="孤立で誘電体を入れた状態。電池は切り離され、C1=10µF、Q=200µC一定、V1=20V、U1=2.0mJ、電場の仕事+8.0mJ、E1=2.0×10⁴V/m、力は0.016N。"></svg>
+<script type="application/json" id="scene-capDielectricMap-isolated">{"type":"capDielectricMap","phase":"isolated","C0F":2e-06,"V0V":100,"dM":0.001,"kappa":5,"LM":0.1,"kappaVary":2,"V0VaryV":50}</script>
+<div class="bridge"><strong>橋渡し量（②→④）：</strong>V1 = 20 V、U1 = 2.0 mJ、W場 = +8.0 mJ。④では、この 8.0 mJ が F-x グラフの孤立の曲線の下の面積と一致することを確かめます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Q 一定で V1 = Q0/C1 = 20 V、U1 = Q0²/2C1 = 2.0 mJ になり、減った 8.0 mJ が電場の仕事 +8.0 mJ になって、E1 = 2.0×10⁴ V/m であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 接続で入れる：V 一定では電池が2倍働く</h2>
+<p>スライスがまた変わりました。今度は電池につないだまま誘電体を入れます。電圧は V = 100 V のままです。容量が C1 = 10 µF に増えるので、電荷は Q1 = C1V0 = 1000 µC に増えます。増えた分 ΔQ = +800 µC は、電池から流れ込んだ分です。エネルギーは U1 = ½C1V0² = 50 mJ で、ΔU = +40 mJ 増えました。</p>
+<p>ここで監査をします。電池がした仕事は、電圧 × 流れ込んだ電荷で、W電池 = V0ΔQ = 100 × 800×10⁻⁶ = 80 mJ です。エネルギーの増え方は 40 mJ しかありません。残りの 40 mJ は、電場が誘電体を引き込む仕事になりました。つまり W電池 = ΔU + W場（80 = 40 + 40）です。電池の仕事のちょうど半分が、場の仕事になります。これは偶然ではありません。V 一定では ΔU = ½V²ΔC、W電池 = V²ΔC なので、いつも電池の仕事は ΔU の 2 倍です（⑤の罠a）。電場は E = V/d = 1.0×10⁵ V/m のままで、図の矢印は①と同じ長さです。</p>
+<svg class="fig" data-scene="scene-capDielectricMap-connected" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="接続で誘電体を入れた状態。電池につないだままで、C1=10µF、V=100V一定、Q1=1000µC、ΔQ=+800µC、U1=50mJ、電池の仕事80mJ、電場の仕事40mJ、力は0.40N。"></svg>
+<script type="application/json" id="scene-capDielectricMap-connected">{"type":"capDielectricMap","phase":"connected","C0F":2e-06,"V0V":100,"dM":0.001,"kappa":5,"LM":0.1,"kappaVary":2,"V0VaryV":50}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>W電池 = 80 mJ = ΔU 40 mJ + W場 40 mJ。④では、場の仕事 40 mJ が F-x グラフの長方形の面積（0.40 N × 0.10 m）と一致することを確かめます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ V 一定で Q1 = C1V0 = 1000 µC（ΔQ = +800 µC）、U1 = 50 mJ（ΔU = +40 mJ）になり、W電池 = V0ΔQ = 80 mJ が ΔU 40 mJ と W場 40 mJ に分かれることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 力・監査：F = ½V²dC/dx と、面積＝仕事</h2>
+<p>最後のスライスです。誘電体を引き込む力を、エネルギーの変化から求めます。誘電体が dx だけ入ると、容量は dC = (dC/dx)dx 増えます。接続の場合（V 一定）：電池の仕事は V²dC、エネルギーの増え方は ½V²dC なので、残りの ½V²dC が場の仕事 Fdx になります。孤立の場合（Q 一定）：エネルギーは U = Q²/2C なので、dU = −(Q²/2C²)dC = −½V²dC となり、場の仕事は −dU = ½V²dC です。どちらの場合も、力は F = ½V²(dC/dx) で、その瞬間の V を入れます。ここがこの問題の核です。</p>
+<p>接続では V = 100 V のままなので、F = ½ × 100² × 8.0×10⁻⁵ = 0.40 N で一定です。仕事は F·L = 0.40 × 0.10 = 40 mJ で、③の W場と一致します。孤立では V が下がっていくので、力も減ります：F(x) = 0.40/(1 + 4x/L)² N です。x = 0 では 0.40 N（接続と同じ）、x = L/4 では C = 4.0 µF・V = 50 V で F = 0.10 N、x = L/2 では C = 6.0 µF・V = 33.33 V で F = 0.0444 N、x = L では V = 20 V で F = 0.016 N（はじめの 1/25）です。面積 ∫Fdx は 8.0 mJ で、②の W場と一致します。平均の力は 8.0 mJ / 0.10 m = 0.080 N です。</p>
+<svg class="fig" data-scene="scene-capDielectricMap-half" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="半分入れた状態。x=L/2でC=6.0µF。孤立ではV=33.3V、F=0.044N。接続ではV=100V、F=0.40N。同じ形でも力が違う。"></svg>
+<script type="application/json" id="scene-capDielectricMap-half">{"type":"capDielectricMap","phase":"half","C0F":2e-06,"V0V":100,"dM":0.001,"kappa":5,"LM":0.1,"kappaVary":2,"V0VaryV":50}</script>
+<svg class="fig" data-scene="scene-capDielectricMap-force" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="F-xグラフ。接続ではF=0.40Nで一定、面積は40mJ。孤立ではFが0.40Nから0.016Nまで減り、面積は8mJ。半分の所ではF=0.044N。"></svg>
+<script type="application/json" id="scene-capDielectricMap-force">{"type":"capDielectricMap","phase":"force","C0F":2e-06,"V0V":100,"dM":0.001,"kappa":5,"LM":0.1,"kappaVary":2,"V0VaryV":50}</script>
+<p>エネルギーの監査をまとめます。孤立では、U0 = U1 + W場（10 = 2.0 + 8.0）です。接続では、W電池 = ΔU + W場（80 = 40 + 40）で、U は 10 mJ から 50 mJ になります。2つの道で場の仕事が違う（8.0 mJ と 40 mJ）のは、力が違うからです。接続では電池が電荷を送り続けて V を保つので、力は弱まりません。孤立では V が下がるので、力は V² に比例して急速に弱まります。</p>
+<svg class="fig" data-scene="scene-capDielectricMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギー監査。初期は10mJ。孤立後はU2mJと仕事8mJで合計10mJ。電池の仕事80mJはΔU40mJと場の仕事40mJに分かれる。接続後は50mJ。"></svg>
+<script type="application/json" id="scene-capDielectricMap-audit">{"type":"capDielectricMap","phase":"audit","C0F":2e-06,"V0V":100,"dM":0.001,"kappa":5,"LM":0.1,"kappaVary":2,"V0VaryV":50}</script>
+<div class="bridge"><strong>答え：</strong>充電では Q0 = 200 µC、U0 = 10 mJ、E0 = 1.0×10⁵ V/m です。孤立で入れると V1 = 20 V、U1 = 2.0 mJ になり、電場が +8.0 mJ の仕事をします。接続で入れると Q1 = 1000 µC、U1 = 50 mJ になり、電池の仕事 80 mJ の半分 40 mJ が電場の仕事になります。力は接続で 0.40 N 一定、孤立では 0.40 N から 0.016 N まで減ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ F = ½V²dC/dx で接続は 0.40 N 一定（仕事 40 mJ）、孤立は 0.40→0.10（L/4）→0.0444（L/2）→0.016 N（L）で面積 8.0 mJ・平均 0.080 N になり、監査が孤立 10 = 2.0 + 8.0、接続 80 = 40 + 40 で閉じることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠</h2>
+<p>罠a：電池の仕事は ΔU に等しいとする——まちがいです。電池の仕事は 80 mJ、ΔU は 40 mJ です。V 一定では、電池の仕事 V²ΔC の半分がエネルギーとして蓄えられ、残りの半分が場の仕事になります。「電池が働いた分だけエネルギーが増える」のは、場の仕事を忘れた計算です。</p>
+<p>罠b：C が増えれば U も増えるとする——孤立ではまちがいです。孤立では U = Q²/2C なので、C が 5 倍になると U は 5 分の 1 の 2.0 mJ になります。U = ½CV² に V = 100 V を入れて 50 mJ とするのは、接続の場合の式を孤立に使った誤りです。使う式は、一定に保たれる量で選んでください。Q 一定なら Q²/2C、V 一定なら ½CV² です。</p>
+<p>罠c：引き込む力は2つの場合で同じとする——まちがいです。力 F = ½V²dC/dx は、x = 0 ではどちらも 0.40 N で等しいのですが、孤立では V が下がるので力は弱まります。全部入れた所では、接続 0.40 N に対して孤立 0.016 N（1/25）です。1/25 は 1/κ² です（V が 1/κ になり、力が V² に比例するため）。力の公式は同じでも、入れる V が制約で変わります。</p>
+<svg class="fig" data-scene="scene-capDielectricMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の対比。電池仕事は正しくは80mJ、誤りでは40mJ。孤立後のUは正しくは2mJ、誤りでは50mJ。x=Lの力は接続0.40N、孤立0.016N。"></svg>
+<script type="application/json" id="scene-capDielectricMap-trap">{"type":"capDielectricMap","phase":"trap","C0F":2e-06,"V0V":100,"dM":0.001,"kappa":5,"LM":0.1,"kappaVary":2,"V0VaryV":50}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 電池の仕事 80 mJ は ΔU 40 mJ の 2 倍で半分が場の仕事になり、孤立では U = Q²/2C で 2.0 mJ に減り（50 mJ は誤り）、力は x = 0 でだけ等しく x = L では 0.016 N と 0.40 N で違うことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 比誘電率を κ = 2 にします。C1 = 4.0 µF、dC/dx = 2.0×10⁻⁵ F/m です。孤立では V1 = 50 V、U1 = 5.0 mJ、電場の仕事は 5.0 mJ です。接続では Q1 = 400 µC、U1 = 20 mJ、電池の仕事は 20 mJ、電場の仕事は 10 mJ です。力は接続で 0.10 N 一定、孤立では 0.10 N から 0.025 N（1/4 = 1/κ²）まで減ります。κ が小さいほど、2つの道の差は小さくなります。</p>
+<p>(B) 充電の電圧を V0 = 50 V にします（κ = 5 のまま）。Q0 = 100 µC、U0 = 2.5 mJ です。孤立では V1 = 10 V、U1 = 0.50 mJ、電場の仕事は 2.0 mJ です。接続では Q1 = 500 µC、U1 = 12.5 mJ、電池の仕事は 20 mJ、電場の仕事は 10 mJ です。力は接続で 0.10 N、孤立では最後に 0.0040 N です。電圧が半分になると、エネルギーは 4 分の 1、力も 4 分の 1 になります（どちらも V² に比例するため）。</p>
+<p>(C) 誘電体を抜きます。孤立のまま抜くには、外から +8.0 mJ の仕事が必要です。抜き終わると V = 100 V、U = 10 mJ に戻ります（入れたときの逆です）。接続のまま抜くと、外の仕事は +40 mJ で、電池は 80 mJ を受け取り（電池の仕事 −80 mJ）、U は 40 mJ 減ります。監査は +40 − 80 = −40 で閉じます。入れる向きと抜く向きで、仕事の符号が逆になることを確かめてください。</p>
+<svg class="fig" data-scene="scene-capDielectricMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの電池仕事の比べ。本問は80mJ、κ=2では20mJ、V0=50Vでは20mJ。κ=2では孤立V=50V、接続Q=400µC。孤立で抜くと外仕事+8mJで復帰する。"></svg>
+<script type="application/json" id="scene-capDielectricMap-vary">{"type":"capDielectricMap","phase":"vary","C0F":2e-06,"V0V":100,"dM":0.001,"kappa":5,"LM":0.1,"kappaVary":2,"V0VaryV":50}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) κ = 2 で孤立 V1 = 50 V・U1 = 5.0 mJ・W = 5.0 mJ、接続 Q1 = 400 µC・U1 = 20 mJ・W電池 = 20 mJ・W場 = 10 mJ、(B) V0 = 50 V で Q0 = 100 µC・U0 = 2.5 mJ・孤立 U1 = 0.50 mJ・接続 U1 = 12.5 mJ・W電池 = 20 mJ、(C) 孤立で抜くには +8.0 mJ で V = 100 V に戻り、接続で抜くと外仕事 +40 mJ・電池 −80 mJ であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第23問です。①充電では、Q0 = 200 µC、U0 = 10 mJ、E0 = 1.0×10⁵ V/m と C(x) を求めました。②孤立では、Q 一定で V1 = 20 V、U1 = 2.0 mJ になり、電場が +8.0 mJ の仕事をしました。③接続では、V 一定で Q1 = 1000 µC、U1 = 50 mJ になり、電池の仕事 80 mJ が ΔU と場の仕事に半分ずつ分かれました。④監査では、F = ½V²dC/dx から、接続 0.40 N 一定・孤立 0.40→0.016 N を求め、面積が仕事と一致することを確かめました。制約（何が一定か）で切り、橋渡し量 Q と V でつなぐことが、この問題の要点です。単体の第9問『コンデンサ』では d を変えましたが、GT では誘電体で C を変え、力まで監査するところが新しいところです。</p>
+<p>土台で確かめる：<a href="capacitor.html">第9問・コンデンサ</a>（Q = CV と、V 一定・Q 一定の使い分けの土台）、<a href="cap-share-lc-map.html">組み合わせ問題GB・切り分けマップ第5問</a>（電池の仕事とエネルギーの収支を分けて数える監査の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCapacitorDielectricMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
