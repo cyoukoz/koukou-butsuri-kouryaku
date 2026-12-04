@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</h1>
+<p>単原子分子の理想気体が、状態A（p<sub>A</sub> = 2.0×10<sup>5</sup> Pa、V<sub>A</sub> = 2.0×10<sup>−2</sup> m<sup>3</sup>、T<sub>h</sub> = 600 K）から出発して、A→B→C→D→A のカルノーサイクルを1周します。A→B は 600 K の等温膨張で V<sub>B</sub> = 4.0×10<sup>−2</sup> m<sup>3</sup>（体積比2）、B→C は断熱膨張で T<sub>c</sub> = 300 K まで冷え、C→D は 300 K の等温圧縮で V<sub>D</sub> = V<sub>C</sub>/2（体積比1/2）、D→A は断熱圧縮でAに戻ります。求めるものは、(1) 等温の仕事、(2) 断熱で決まる体積と仕事、(3) 熱効率、(4) 逆向きに回したときの成績係数、(5) Q/T の釣り合い、(6) 温度や体積比や気体を変えたときの変化、(7) 極限と罠、(8) 測定値から温度と体積比を逆算できるか、です。答えの一部は先に言っておくと、熱効率は η = 0.5000 → 0.500、1周の仕事は W = 1386.2944 J → 1390 J、高温から吸う熱は Q<sub>h</sub> = 2772.5887 J → 2770 J、低温へ捨てる熱は Q<sub>c</sub> = 1386.2944 J → 1390 J、V<sub>C</sub> = 0.113137 m<sup>3</sup> → 0.113 m<sup>3</sup> です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>熱効率の温度は絶対温度（K）で計算する</strong>ことです。摂氏で 1 − 27/327 = 0.9174 → 0.917 とすると、効率を大きく見誤ります。2つ目は、<strong>効率の分母は吸収した熱 Q<sub>h</sub> で、捨てた熱 Q<sub>c</sub> ではない</strong>ことです。W/Q<sub>c</sub> = 1.0000 → 1.00（100%）はまちがいです。3つ目は、<strong>断熱でも仕事は0ではない</strong>ことです。Q = 0 でも内部エネルギーが変わるので、B→C では W = 3000.0000 J → 3000 J の仕事をします。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→変えたら→極限と罠の監査→逆算</strong>で切り分けます。橋渡し量は、高温と低温の温度の組 T<sub>h</sub>・T<sub>c</sub>（効率を決めます）と、吸う熱 Q<sub>h</sub>・捨てる熱 Q<sub>c</sub>（エネルギーの監査を運びます）です。</p>
+<p><strong>モデルの明記：</strong>気体は単原子分子の理想気体で、γ = 5/3、定積モル比熱は C<sub>v</sub> = (3/2)R、内部エネルギーは U = (3/2)pV（0 K で U = 0）とします。4つの過程はすべて準静的（ゆっくり）で、摩擦はありません。符号の約束はGEと同じで、Q = ΔU + W、W は気体がした仕事（膨張で正）、Q は気体が吸収した熱（吸収で正）です。状態Aから nR = p<sub>A</sub>V<sub>A</sub>/T<sub>h</sub> = 20/3 = 6.6667 J/K → 6.67 J/K が決まります（約0.80 mol ですが、R そのものの値は使いません）。摂氏に直すときは273を引くものとし、600 K = 327 °C、300 K = 27 °C です。効率の計算には必ず絶対温度を使います。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>状態</th><th>p (Pa)</th><th>V (m<sup>3</sup>)</th><th>T (K)</th><th>U (J)</th></tr>
+<tr><td>A</td><td>200000.0000</td><td>0.020000</td><td>600</td><td>6000.0000</td></tr>
+<tr><td>B</td><td>100000.0000</td><td>0.040000</td><td>600</td><td>6000.0000</td></tr>
+<tr><td>C</td><td>17677.6695</td><td>0.113137</td><td>300</td><td>3000.0000</td></tr>
+<tr><td>D</td><td>35355.3391</td><td>0.056569</td><td>300</td><td>3000.0000</td></tr>
+<tr><td>式</td><td colspan="4">pV = nRT（nR = 6.6667 J/K）、U = (3/2)pV、等温の仕事 W = nRT ln(V<sub>2</sub>/V<sub>1</sub>)、断熱では TV<sup>γ−1</sup> = 一定・pV<sup>γ</sup> = 一定、Q = ΔU + W、η = W/Q<sub>h</sub> = 1 − T<sub>c</sub>/T<sub>h</sub></td></tr>
+</table>
+<p>土台になっている問題：<a href="gas-process-map.html">組み合わせ問題GE：切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱</a>（断熱で TV<sup>γ−1</sup> = 一定を使う土台。GE は3過程の開いた連鎖でサイクルにはならず、HY の新しい点は、等温2本と断熱2本が閉じて1周することです）、<a href="gas-carnot-cycle.html">組み合わせ問題BN：気体＋ピストン＋ばね＋カルノー効率</a>（カルノーでないサイクルの効率7.9%をカルノー効率39%と比べる土台。HY の新しい点は、カルノーサイクルそのものを監査し、逆サイクルと Q/T の釣り合いまで見ることです）。前問：<a href="rlc-resonance-map.html">組み合わせ問題HW：切り分けマップ第52問 RLC直列共鳴：リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算測定</a>（HW は共通の電流と位相で切り分け、HY は温度と熱で切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で等温 A→B の仕事と熱を求めます。②で断熱の温度比から V<sub>C</sub> を決め、C→D・D→A まで進んでサイクルが閉じることを監査します。③で仕事の2経路と効率を監査します。④で逆向きのサイクル（冷凍機とヒートポンプ）を監査します。⑤で Q/T の釣り合いを監査します。⑥で温度・体積比・気体を変えた場合を見ます。⑦で極限と罠を監査します。⑧で効率と熱の測定から逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-carnotCycleMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①等温ではQh=2772.5887。②断熱ではVC=0.113137。③熱効率ではη=0.5000。④逆向きではCOP2.0000。⑤Q/T監査では4.620981。⑥変えたらでは0.3333。⑦極限・罠では罠6つ。⑧逆算では300.0000K。下段はp-V図のサイクルで、A・B・C・Dの角とη=0.5000、Qh=2772.5887、W=1386.2944。橋渡し量はTh・Tc・Qh・Qc。"></svg>
+<script type="application/json" id="scene-carnotCycleMap-map">{"type":"carnotCycleMap","phase":"map","pA":200000,"VA":0.02,"Th":600,"Tc":300,"VB":0.04,"gamma":1.6666666666666667,"cvCoef":1.5,"ThA":450,"VB4":0.08,"gammaDi":1.4,"cvDi":2.5,"TcLim":60,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①等温の仕事</td><td>T = T<sub>h</sub> 一定、W = nRT<sub>h</sub> ln2</td><td>仕事と熱（ΔU = 0）</td><td><strong>Q<sub>h</sub> = 2772.5887 J、p<sub>B</sub> = 100000.0000 Pa</strong></td></tr>
+<tr><td>②断熱の温度比</td><td>TV<sup>γ−1</sup> = 一定、Q = 0</td><td>V<sub>C</sub>・V<sub>D</sub> と閉包</td><td><strong>V<sub>C</sub> = 0.113137 m<sup>3</sup>、比 2.8284</strong></td></tr>
+<tr><td>③熱効率</td><td>W = Q<sub>h</sub> − Q<sub>c</sub>、η = W/Q<sub>h</sub></td><td>2経路と η = 1 − T<sub>c</sub>/T<sub>h</sub></td><td><strong>η = 0.5000、W = 1386.2944 J</strong></td></tr>
+<tr><td>④逆サイクル</td><td>同じ |W| を入れる</td><td>COP の監査</td><td><strong>COP<sub>冷</sub> = 1.0000、COP<sub>暖</sub> = 2.0000</strong></td></tr>
+<tr><td>⑤Q/Tの監査</td><td>Q<sub>h</sub>/T<sub>h</sub> と Q<sub>c</sub>/T<sub>c</sub></td><td>釣り合いと和0</td><td><strong>4.620981 J/K = nR ln2</strong></td></tr>
+<tr><td>⑥変えたら</td><td>T<sub>h</sub>・体積比・γ を変える</td><td>η が何で決まるか</td><td><strong>η は温度だけで決まる</strong></td></tr>
+<tr><td>⑦極限と罠</td><td>T<sub>c</sub>→0、摂氏、分母</td><td>極限と6つの罠</td><td><strong>誤 0.9174 ≠ 正 0.5000</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>η = 1 − T<sub>c</sub>/T<sub>h</sub>、Q<sub>h</sub> = nRT<sub>h</sub> ln(比)</td><td>T<sub>c</sub> と体積比の復元</td><td><strong>T<sub>c</sub> = 300.0000 K、比 2.0000</strong></td></tr>
+</table>
+<ul>
+<li>① 等温——W<sub>h</sub> = Q<sub>h</sub> = 2772.5887 J、ΔU = 0。仕事は p-V 曲線の下の面積</li>
+<li>② 断熱——体積比は 2<sup>3/2</sup> = 2.8284、V<sub>C</sub> = 0.113137 m<sup>3</sup>、W<sub>bc</sub> = 3000.0000 J は内部エネルギーから</li>
+<li>③ 閉包——V<sub>D</sub>/V<sub>A</sub> = V<sub>C</sub>/V<sub>B</sub> = 2.8284 でサイクルが閉じる。Q<sub>c</sub> = 1386.2944 J、W<sub>da</sub> = −3000.0000 J</li>
+<li>④ 効率——W = 1386.2944 J の2経路が一致し、断熱の仕事は相殺。η = 0.5000 = 1 − 300/600</li>
+<li>⑤ 逆サイクル——COP<sub>冷</sub> = 1.0000、COP<sub>暖</sub> = 2.0000 で、COP<sub>暖</sub> = COP<sub>冷</sub> + 1</li>
+<li>⑥ Q/T——Q<sub>h</sub>/T<sub>h</sub> = Q<sub>c</sub>/T<sub>c</sub> = 4.620981 J/K、符号つきの和は0</li>
+<li>⑦ 極限——T<sub>c</sub> = 60 K では η = 0.9000 でも V<sub>C</sub> = 1.2649 m<sup>3</sup>、T<sub>c</sub>→0 で V<sub>C</sub>→∞</li>
+<li>⑧ 罠：摂氏で 0.9174、分母を Q<sub>c</sub> にして 1.0000、断熱で W = 0、V<sub>C</sub> = 2V<sub>B</sub>、Q<sub>c</sub> = Q<sub>h</sub>、η = 0.6000 の主張</li>
+<li>⑨ 変えたら：A T<sub>h</sub> = 450 K（η = 0.3333）、B 体積比4（η は不変）、C 2原子分子（η は不変）</li>
+</ul>
+<p>図の縮尺：主 p-V 図は V が 0.12 m<sup>3</sup> で 290 px、p が 200000 Pa で 190 px です。③の小 p-V 図は V が 0.12 m<sup>3</sup> で 195 px、p が 200000 Pa で 180 px、棒は 0.03 px/J です。切り分けマップ下段の小 p-V 図は V が 0.12 m<sup>3</sup> で 160 px、p が 200000 Pa で 70 px です。⑤の Q/T の棒は本問の値が 180 px です。⑥の3つの p-V 図は共通の軸で、V が 0.24 m<sup>3</sup> で 92 px、p が 200000 Pa で 140 px です。⑧の η 軸は 1 あたり 13000 px です。④と⑦の箱は模式図で、縮尺はありません。p-V 曲線はすべて、等温 p = nRT/V と断熱 p = p<sub>ref</sub>(V<sub>ref</sub>/V)<sup>γ</sup> で計算した折れ線です。</p>
+
+<div class="step" id="step1">
+<h2>① 等温の仕事：A→B で熱を仕事に変える</h2>
+<p>まずスライスを決めます。A→B は温度 T<sub>h</sub> = 600 K の等温膨張です。理想気体の内部エネルギーは温度だけで決まるので、ΔU = 0 です（U<sub>A</sub> = U<sub>B</sub> = 6000.0000 J → 6000 J）。仕事は p-V 曲線の下の面積で、W = ∫p dV = nRT<sub>h</sub> ln(V<sub>B</sub>/V<sub>A</sub>) です。V<sub>B</sub>/V<sub>A</sub> = 2、ln2 = 0.693147 → 0.693 なので、W<sub>h</sub> = 6.6667 × 600 × 0.693147 = 2772.5887 J → 2770 J です。Q = ΔU + W から、吸収する熱は Q<sub>h</sub> = 2772.5887 J → 2770 J です。B の圧力は p<sub>B</sub> = nRT<sub>h</sub>/V<sub>B</sub> = 100000.0000 Pa → 100000 Pa で、A の半分です（温度が同じで体積が2倍だからです）。図の薄く塗った面積が W<sub>h</sub> です。等温曲線は p = nRT<sub>h</sub>/V で、どの点でも pV = nRT<sub>h</sub> = 4000.0000 J → 4000 J が成り立ちます。</p>
+<svg class="fig" data-scene="scene-carnotCycleMap-isotherm" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="等温の仕事。p-V図でA（0.02、200000）からB（0.04、100000）への等温曲線が赤く、曲線の下の面積がWh=2772.5887J。Th=600K、ΔU=0、Qh=Wh。他の3辺は灰色。"></svg>
+<script type="application/json" id="scene-carnotCycleMap-isotherm">{"type":"carnotCycleMap","phase":"isotherm","pA":200000,"VA":0.02,"Th":600,"Tc":300,"VB":0.04,"gamma":1.6666666666666667,"cvCoef":1.5,"ThA":450,"VB4":0.08,"gammaDi":1.4,"cvDi":2.5,"TcLim":60,"sensF":1.01}</script>
+<p>等温を監査します。仕事の対数は体積比だけで決まります。比が2なら ln2、比が4なら ln4 = 2 ln2 で仕事は2倍になります（⑥で監査します）。「等温では温度が変わらないから仕事も熱も0」というのはまちがいです。温度が変わらないのは ΔU = 0 という意味で、膨張の仕事の分だけ熱を吸収し続けます。逆に、等温圧縮では仕事をされて熱を捨てます（②の C→D です）。この Q<sub>h</sub> が、効率の分母になる熱です。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Q<sub>h</sub> = 2772.5887 J と p<sub>B</sub> = 100000.0000 Pa。次の②では、B から断熱膨張して 300 K まで冷やすときの体積と仕事を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① ΔU = 0（U<sub>A</sub> = U<sub>B</sub> = 6000.0000 J）、W<sub>h</sub> = nRT<sub>h</sub> ln2 = 2772.5887 J、Q<sub>h</sub> = W<sub>h</sub>、p<sub>B</sub> = 100000.0000 Pa、等温曲線のどの点でも pV = nRT<sub>h</sub> であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 断熱の温度比：体積が決まり、サイクルが閉じる</h2>
+<p>断熱のスライスです。B→C は熱の出入りがない（Q = 0）膨張で、温度が 600 K から 300 K に下がります。断熱では TV<sup>γ−1</sup> = 一定なので、体積比は V<sub>C</sub>/V<sub>B</sub> = (T<sub>h</sub>/T<sub>c</sub>)<sup>1/(γ−1)</sup> = 2<sup>3/2</sup> = 2.8284 → 2.83 です。V<sub>C</sub> = 0.04 × 2.8284 = 0.113137 m<sup>3</sup> → 0.113 m<sup>3</sup> です。p<sub>C</sub> は2つの経路で監査します。状態方程式から p<sub>C</sub> = nRT<sub>c</sub>/V<sub>C</sub> = 17677.6695 Pa → 17700 Pa、断熱の式 pV<sup>γ</sup> = 一定から p<sub>C</sub> = p<sub>B</sub>(V<sub>B</sub>/V<sub>C</sub>)<sup>γ</sup> = 17677.6695 Pa で一致します。仕事は Q = ΔU + W と Q = 0 から W = −ΔU です。ΔU = (3/2)nR(300 − 600) = −3000.0000 J → −3000 J なので、W<sub>bc</sub> = 3000.0000 J → 3000 J です。熱をもらわないのに仕事ができるのは、内部エネルギーが減るからです。途中の点も監査します。V = 0.07 m<sup>3</sup> では p = 39349.2615 Pa → 39300 Pa、T = 413.1672 K → 413 K です。</p>
+<svg class="fig" data-scene="scene-carnotCycleMap-adiabat" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="断熱の温度比。p-V図でBからCへの断熱曲線が赤く、DからAへの断熱曲線が青い。途中点V=0.07ではp=39349.2615、T=413.1672K。VC=0.113137、pC=17677.6695、Wbc=3000.0000J、比2.8284でVD/VA=VC/VBと閉じる。"></svg>
+<script type="application/json" id="scene-carnotCycleMap-adiabat">{"type":"carnotCycleMap","phase":"adiabat","pA":200000,"VA":0.02,"Th":600,"Tc":300,"VB":0.04,"gamma":1.6666666666666667,"cvCoef":1.5,"ThA":450,"VB4":0.08,"gammaDi":1.4,"cvDi":2.5,"TcLim":60,"sensF":1.01}</script>
+<p>残りの2辺で閉包を監査します。C→D は 300 K の等温圧縮で、V<sub>D</sub> = V<sub>C</sub>/2 = 0.056569 m<sup>3</sup> → 0.0566 m<sup>3</sup>、p<sub>D</sub> = 35355.3391 Pa → 35400 Pa です。仕事は W<sub>cd</sub> = nRT<sub>c</sub> ln(1/2) = −1386.2944 J → −1390 J で、捨てる熱は Q<sub>c</sub> = 1386.2944 J → 1390 J です。D→A は断熱圧縮で、V<sub>D</sub>/V<sub>A</sub> = 2.8284 → 2.83 が V<sub>C</sub>/V<sub>B</sub> と等しいので、温度がちょうど 600 K に戻ってサイクルが閉じます。W<sub>da</sub> = −3000.0000 J → −3000 J、ΔU = +3000.0000 J → 3000 J です。4辺をまとめると、ΔU は 0、−3000.0000、0、+3000.0000 J で合計0（1周で元に戻るので当然です）、W は +2772.5887、+3000.0000、−1386.2944、−3000.0000 J、Q は +2772.5887、0、−1386.2944、0 J です。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>V<sub>C</sub> = 0.113137 m<sup>3</sup>、Q<sub>c</sub> = 1386.2944 J、閉包 V<sub>D</sub>/V<sub>A</sub> = V<sub>C</sub>/V<sub>B</sub> = 2.8284。次の③では、1周の仕事と熱効率を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 体積比 2<sup>3/2</sup> = 2.8284、V<sub>C</sub> = 0.113137 m<sup>3</sup>、p<sub>C</sub> = 17677.6695 Pa の2経路が一致、W<sub>bc</sub> = 3000.0000 J（ΔU = −3000.0000 J）、途中点 V = 0.07 で p = 39349.2615 Pa・T = 413.1672 K、V<sub>D</sub> = 0.056569 m<sup>3</sup>・p<sub>D</sub> = 35355.3391 Pa・Q<sub>c</sub> = 1386.2944 J、W<sub>da</sub> = −3000.0000 J でサイクルが閉じることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 熱効率の監査：仕事の2経路と η = 1 − T<sub>c</sub>/T<sub>h</sub></h2>
+<p>効率のスライスです。1周の仕事を2つの経路で監査します。4辺の仕事の和は W = 2772.5887 + 3000.0000 − 1386.2944 − 3000.0000 = 1386.2944 J → 1390 J です。熱の差からも、1周で ΔU = 0 なので W = Q<sub>h</sub> − Q<sub>c</sub> = 2772.5887 − 1386.2944 = 1386.2944 J で一致します。断熱の仕事 +3000.0000 J と −3000.0000 J は相殺します。p-V 図では、この W がサイクルに囲まれた面積です。熱効率は η = W/Q<sub>h</sub> = 1386.2944/2772.5887 = 0.5000 → 0.500 です。温度だけでも監査できます。Q<sub>c</sub>/Q<sub>h</sub> = (nRT<sub>c</sub> ln2)/(nRT<sub>h</sub> ln2) = T<sub>c</sub>/T<sub>h</sub> なので、η = 1 − Q<sub>c</sub>/Q<sub>h</sub> = 1 − T<sub>c</sub>/T<sub>h</sub> = 1 − 300/600 = 0.5000 です。体積比の ln2 が約分されて消えることが、効率が温度だけで決まる理由です。</p>
+<svg class="fig" data-scene="scene-carnotCycleMap-efficiency" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="熱効率の監査。左はp-V図のサイクルで囲まれた面積がW。右の棒はQh=2772.5887、Qc=1386.2944、W=1386.2944で、Qhの棒は他の2倍。断熱は相殺し、η=0.5000、Qh-Qc=1386.2944。"></svg>
+<script type="application/json" id="scene-carnotCycleMap-efficiency">{"type":"carnotCycleMap","phase":"efficiency","pA":200000,"VA":0.02,"Th":600,"Tc":300,"VB":0.04,"gamma":1.6666666666666667,"cvCoef":1.5,"ThA":450,"VB4":0.08,"gammaDi":1.4,"cvDi":2.5,"TcLim":60,"sensF":1.01}</script>
+<p>効率を監査します。分母は吸収した熱 Q<sub>h</sub> です。W/Q<sub>c</sub> = 1.0000 → 1.00 とすると100%になりますが、これは「捨てた熱に対する仕事」で、効率の定義ではありません（罠2）。温度は絶対温度で、1 − 27/327 = 0.9174 → 0.917 は摂氏のまちがいです（罠1）。吸った熱の半分が仕事になり、半分が低温へ捨てられます。捨てる熱を0にはできません。Q<sub>c</sub> = 0 なら W = Q<sub>h</sub> ですが、等温圧縮で熱を捨てることがサイクルを閉じるために必要で、p-V 図の面積とも合いません。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>W = 1386.2944 J（2経路が一致）と η = 0.5000。次の④では、サイクルを逆向きに回して冷凍機とヒートポンプを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ W = 1386.2944 J の2経路（4辺の和と Q<sub>h</sub> − Q<sub>c</sub>）が一致し断熱の仕事が相殺すること、η = W/Q<sub>h</sub> = 0.5000 = 1 − T<sub>c</sub>/T<sub>h</sub>、W/Q<sub>c</sub> = 1.0000 と摂氏の 0.9174 がまちがいであることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 逆サイクルの監査：冷凍機とヒートポンプの成績係数</h2>
+<p>逆向きのスライスです。同じサイクルを逆に回すと、仕事 W = 1386.2944 J → 1390 J を入れて、低温側から Q<sub>c</sub> = 1386.2944 J → 1390 J を汲み上げ、高温側へ Q<sub>h</sub> = 2772.5887 J → 2770 J を運びます。冷凍機としての成績係数は COP<sub>冷</sub> = Q<sub>c</sub>/W = 1.0000 → 1.00、ヒートポンプとしては COP<sub>暖</sub> = Q<sub>h</sub>/W = 2.0000 → 2.00 です。監査します。Q<sub>h</sub> = Q<sub>c</sub> + W なので、両辺を W で割ると COP<sub>暖</sub> = COP<sub>冷</sub> + 1 が成り立ちます。2.0000 = 1.0000 + 1 で閉じます。温度だけでも、COP<sub>冷</sub> = T<sub>c</sub>/(T<sub>h</sub> − T<sub>c</sub>) = 300/300 = 1.0000、COP<sub>暖</sub> = T<sub>h</sub>/(T<sub>h</sub> − T<sub>c</sub>) = 600/300 = 2.0000 です。</p>
+<svg class="fig" data-scene="scene-carnotCycleMap-reverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆サイクルの監査。高温Th=600Kの箱へQh=2772.5887を放熱し、低温Tc=300Kの箱からQc=1386.2944を吸熱する。入れる仕事はW=1386.2944。COP冷1.0000、COP暖2.0000で、COP暖=COP冷+1。"></svg>
+<script type="application/json" id="scene-carnotCycleMap-reverse">{"type":"carnotCycleMap","phase":"reverse","pA":200000,"VA":0.02,"Th":600,"Tc":300,"VB":0.04,"gamma":1.6666666666666667,"cvCoef":1.5,"ThA":450,"VB4":0.08,"gammaDi":1.4,"cvDi":2.5,"TcLim":60,"sensF":1.01}</script>
+<p>逆サイクルを監査します。成績係数が1を超えても、エネルギーが増えたわけではありません。ヒートポンプは、入れた仕事 1386.2944 J に低温から汲み上げた 1386.2944 J を足して、2772.5887 J を高温へ運びます。「COP = 2.0000 は効率200%で不可能」というのは、効率と成績係数の取り違えです。効率は「熱→仕事」の割合で1以下ですが、成績係数は「仕事→運ぶ熱」の割合で、1を超えます。逆向きでも、熱の大きさ Q<sub>h</sub>・Q<sub>c</sub> と仕事の大きさは順向きと同じで、向きだけが逆です。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>COP<sub>冷</sub> = 1.0000、COP<sub>暖</sub> = 2.0000、COP<sub>暖</sub> = COP<sub>冷</sub> + 1。次の⑤では、熱を温度で割った Q/T の釣り合いを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 逆向きでは W = 1386.2944 J を入れて Q<sub>c</sub> = 1386.2944 J を汲み上げ Q<sub>h</sub> = 2772.5887 J を運ぶこと、COP<sub>冷</sub> = 1.0000・COP<sub>暖</sub> = 2.0000 で COP<sub>暖</sub> = COP<sub>冷</sub> + 1 が閉じること、成績係数は効率ではないことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ Q/Tの監査：熱を温度で割ると釣り合う</h2>
+<p>Q/T のスライスです。吸収する熱をその温度で割ると、Q<sub>h</sub>/T<sub>h</sub> = 2772.5887/600 = 4.620981 J/K → 4.62 J/K です。捨てる熱をその温度で割ると、Q<sub>c</sub>/T<sub>c</sub> = 1386.2944/300 = 4.620981 J/K で、同じ値です。どちらも nR ln2 = 6.6667 × 0.693147 = 4.620981 J/K と一致します。符号をつけて1周の和を取ると、+Q<sub>h</sub>/T<sub>h</sub> − Q<sub>c</sub>/T<sub>c</sub> = 0.000000 J/K → 0 J/K です。断熱の2辺は Q = 0 なので、Q/T への寄与はありません。熱そのものは Q<sub>h</sub> ≠ Q<sub>c</sub> で釣り合いませんが、温度で割ると釣り合います。この「可逆サイクルで Q/T の和が0になる」という見方は監査の視点で、この量の和はエントロピーと呼ばれる量につながります。ここでは名前を覚える必要はなく、Q/T が釣り合うこと自体を監査として使います。</p>
+<svg class="fig" data-scene="scene-carnotCycleMap-qtAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Q/Tの監査。Qh/Th=2772.5887/600の棒とQc/Tc=1386.2944/300の棒は等しく4.620981。nR ln2=4.620981と一致し、符号つきの和は0.0000。単位はJ/K。"></svg>
+<script type="application/json" id="scene-carnotCycleMap-qtAudit">{"type":"carnotCycleMap","phase":"qtAudit","pA":200000,"VA":0.02,"Th":600,"Tc":300,"VB":0.04,"gamma":1.6666666666666667,"cvCoef":1.5,"ThA":450,"VB4":0.08,"gammaDi":1.4,"cvDi":2.5,"TcLim":60,"sensF":1.01}</script>
+<p>Q/T を監査します。Q<sub>c</sub>/Q<sub>h</sub> = T<sub>c</sub>/T<sub>h</sub> と Q<sub>h</sub>/T<sub>h</sub> = Q<sub>c</sub>/T<sub>c</sub> は同じ関係の書き換えで、③の効率の監査と一致します。温度で割る相手を取り違えると、Q<sub>h</sub>/T<sub>c</sub> = 9.241962 J/K → 9.24 J/K のように釣り合いが崩れます。Q/T の釣り合いは、効率が温度だけで決まることの、もう1つの顔です。不可逆なサイクル（摩擦がある場合など）ではこの和は0になりませんが、本問は準静的で摩擦がない可逆サイクルなので、和はちょうど0です。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Q<sub>h</sub>/T<sub>h</sub> = Q<sub>c</sub>/T<sub>c</sub> = 4.620981 J/K、和は0。次の⑥では、温度・体積比・気体を変えた場合を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Q<sub>h</sub>/T<sub>h</sub> = Q<sub>c</sub>/T<sub>c</sub> = nR ln2 = 4.620981 J/K で符号つきの和が0であること、熱そのものは釣り合わないが温度で割ると釣り合うこと、この量の和がエントロピーにつながる監査の視点であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら：効率は温度だけで決まる</h2>
+<p>変奏のスライスです。(A) 高温を T<sub>h</sub> = 450 K に下げます（nR と V<sub>A</sub> は同じで、p<sub>A</sub> = 150000.0000 Pa → 150000 Pa）。η = 1 − 300/450 = 0.3333 → 0.333、Q<sub>h</sub> = 2079.4415 J → 2080 J、Q<sub>c</sub> = 1386.2944 J → 1390 J、W = 693.1472 J → 693 J です。断熱の比は 1.8371 → 1.84、V<sub>C</sub> = 0.073485 m<sup>3</sup> → 0.0735 m<sup>3</sup>、断熱の仕事は 1500.0000 J → 1500 J です。成績係数は COP<sub>冷</sub> = 2.0000 → 2.00、COP<sub>暖</sub> = 3.0000 → 3.00 で、温度差が小さいほど汲み上げは楽になります。(B) 等温の体積比を4にします（V<sub>B</sub> = 0.0800 m<sup>3</sup>）。Q<sub>h</sub> = 5545.1774 J → 5550 J、Q<sub>c</sub> = 2772.5887 J → 2770 J、W = 2772.5887 J → 2770 J と熱も仕事も2倍になりますが、η = 0.5000 → 0.500 のままです。p<sub>B</sub> = 50000.0000 Pa → 50000 Pa、V<sub>C</sub> = 0.226274 m<sup>3</sup> → 0.226 m<sup>3</sup>、p<sub>C</sub> = 8838.8348 Pa → 8840 Pa です。(C) 気体を2原子分子（γ = 7/5、C<sub>v</sub> = (5/2)R）に変えます。断熱の比は 2<sup>5/2</sup> = 5.6569 → 5.66、V<sub>C</sub> = 0.226274 m<sup>3</sup> → 0.226 m<sup>3</sup>、断熱の仕事は 5000.0000 J → 5000 J、p<sub>C</sub> = 8838.8348 Pa → 8840 Pa になりますが、Q<sub>h</sub>・Q<sub>c</sub>・W・η は本問と同じで、η = 0.5000 のままです。</p>
+<svg class="fig" data-scene="scene-carnotCycleMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたら。共通の軸の3つのp-V図。A 450Kではη=0.3333、VC=0.073485。B 比4ではη=0.5000、VC=0.226274。C 2原子ではη=0.5000、VC=0.226274。ηは温度だけで決まる。"></svg>
+<script type="application/json" id="scene-carnotCycleMap-vary">{"type":"carnotCycleMap","phase":"vary","pA":200000,"VA":0.02,"Th":600,"Tc":300,"VB":0.04,"gamma":1.6666666666666667,"cvCoef":1.5,"ThA":450,"VB4":0.08,"gammaDi":1.4,"cvDi":2.5,"TcLim":60,"sensF":1.01}</script>
+<p>変奏を監査します。3つの変奏とも、手順（等温で熱、断熱で体積、2経路で仕事、温度で効率）は同じです。変わるのは、(A) では温度の組そのものなので η が変わり、(B) では熱と仕事の大きさだけが変わって η は変わらず、(C) では断熱の形（体積と仕事）だけが変わって η は変わりません。効率を決めるのは T<sub>h</sub> と T<sub>c</sub> の組だけで、体積比も気体の種類も入りません。図の3つの p-V 図は共通の軸なので、サイクルの大きさの違いがそのまま見えます。(B) と (C) は V<sub>C</sub> が同じ 0.226274 m<sup>3</sup> ですが、理由は違います。(B) は等温比が大きいから、(C) は断熱の比が大きいからです。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>(A) η = 0.3333、(B) η は不変で熱と仕事が2倍、(C) η は不変で断熱の形だけが変わる。次の⑦では、極限と罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) T<sub>h</sub> = 450 K では η = 0.3333・Q<sub>h</sub> = 2079.4415 J・W = 693.1472 J・V<sub>C</sub> = 0.073485 m<sup>3</sup>・COP 2.0000/3.0000、(B) 体積比4では Q<sub>h</sub> = 5545.1774 J・W = 2772.5887 J で η = 0.5000 のまま、(C) 2原子分子では比 5.6569・断熱の仕事 5000.0000 J で η = 0.5000 のまま、効率は温度だけで決まることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 極限と罠の監査：効率1に届かない理由</h2>
+<p>極限の監査です。低温を T<sub>c</sub> = 60 K まで下げると、η = 0.9000 → 0.900 になります。しかし断熱の比は 31.6228 → 31.6、V<sub>C</sub> = 1.2649 m<sup>3</sup> → 1.26 m<sup>3</sup> と、必要な体積が大きく膨らみます。T<sub>c</sub>→0 では比と V<sub>C</sub> が無限に大きくなり、T<sub>c</sub> = 0 には届かないので、η = 1 は実現できません。T<sub>h</sub> = T<sub>c</sub> では η = 0、W = 0 で、温度差がなければ仕事は得られません。等温の体積比を1に近づけると、Q<sub>h</sub>・Q<sub>c</sub>・W はすべて0に近づきますが、η = 0.5000 → 0.500 のままです。効率はサイクルの大きさではなく、温度の組で決まります。</p>
+<svg class="fig" data-scene="scene-carnotCycleMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限と罠の監査。罠1は摂氏で誤0.9174に対して正0.5000。罠2は分母をQcにして誤1.0000。罠3は断熱でW=0に対して正Wbc=3000.0000J。罠4はVC=2VBでTc=377.9763K。罠5はQc=QhでW=0は面積と矛盾。罠6はη=0.6000が上限0.5000を超える。極限Tc=60Kではη=0.9000、VC=1.2649。比を1に近づけてもη=0.5000、Tcを0に近づけるとVCは無限大。"></svg>
+<script type="application/json" id="scene-carnotCycleMap-trap">{"type":"carnotCycleMap","phase":"trap","pA":200000,"VA":0.02,"Th":600,"Tc":300,"VB":0.04,"gamma":1.6666666666666667,"cvCoef":1.5,"ThA":450,"VB4":0.08,"gammaDi":1.4,"cvDi":2.5,"TcLim":60,"sensF":1.01}</script>
+<p>罠を監査します。罠1：摂氏で 1 − 27/327 = 0.9174 → 0.917 とする——まちがいです。絶対温度で 0.5000 です。罠2：分母を Q<sub>c</sub> にして W/Q<sub>c</sub> = 1.0000 → 1.00 とする——まちがいです。分母は吸収した熱 Q<sub>h</sub> です。罠3：断熱は Q = 0 だから W = 0 とする——まちがいです。W<sub>bc</sub> = 3000.0000 J → 3000 J は内部エネルギーから来ます。罠4：V<sub>C</sub> = 2V<sub>B</sub> = 0.0800 m<sup>3</sup> とする——まちがいです。その体積では温度は 377.9763 K → 378 K にしか下がらず、300 K のサイクルは閉じません。</p>
+<p>罠5：熱は保存するから Q<sub>c</sub> = Q<sub>h</sub> とする——まちがいです。その場合 W = 0 になり、p-V 図に囲まれた面積（正の仕事）と矛盾します。熱は保存量ではなく、差が仕事になります。罠6：600 K と 300 K のあいだで η = 0.6000 → 0.600 の機関が可能とする——まちがいです。カルノー効率 0.5000 を超えるので不可能で、η = 0.6000 には T<sub>c</sub> ≤ 240.0000 K → 240 K か T<sub>h</sub> ≥ 750.0000 K → 750 K が必要です。6つの罠はすべて、絶対温度・分母の定義・断熱の ΔU・断熱の温度比・面積の監査・効率の上限のどれかで検出できます。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>T<sub>c</sub>→0 で V<sub>C</sub>→∞ となり η = 1 には届かず、T<sub>h</sub> = T<sub>c</sub> では η = 0 です。罠は摂氏、分母、断熱の仕事、体積の決め方、熱の保存、上限超えです。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ T<sub>c</sub> = 60 K では η = 0.9000・比 31.6228・V<sub>C</sub> = 1.2649 m<sup>3</sup>、T<sub>c</sub>→0 で V<sub>C</sub>→∞ となり η = 1 は実現できず、T<sub>h</sub> = T<sub>c</sub> では η = 0、体積比→1 でも η = 0.5000 のままであること、罠1の 0.9174・罠2の 1.0000・罠3の W = 0・罠4の 377.9763 K・罠5の Q<sub>c</sub> = Q<sub>h</sub>・罠6の η = 0.6000（必要条件は T<sub>c</sub> ≤ 240.0000 K か T<sub>h</sub> ≥ 750.0000 K）がすべてまちがいであることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：効率と熱から温度と体積比へ</h2>
+<p>最後のスライスです。今度は向きを逆にします。効率 η = 0.5000 → 0.500 と高温 T<sub>h</sub> = 600 K が分かっていると、η = 1 − T<sub>c</sub>/T<sub>h</sub> から T<sub>c</sub> = T<sub>h</sub>(1 − η) = 300.0000 K → 300 K が復元できます。仕事と熱からも、η = W/Q<sub>h</sub> = 1386.2944/2772.5887 = 0.5000 を経て同じ T<sub>c</sub> に閉じます。熱 Q<sub>h</sub> からは体積比が復元できます。Q<sub>h</sub> = nRT<sub>h</sub> ln(比) なので、比 = exp(Q<sub>h</sub>/(nRT<sub>h</sub>)) = 2.0000 → 2.00 です。効率・仕事・熱の3つの測定が互いを確かめ合います。</p>
+<svg class="fig" data-scene="scene-carnotCycleMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定η=0.5000とTh=600KからTc=300.0000K、Qhから体積比2.0000。η軸ではTc+1%で0.4950、基準0.5000、Th+1%で0.5050、Qh+1%で比2.0139。変えたらAはη=0.3333、BはQh=5545.1774、CはVC=0.226274。"></svg>
+<script type="application/json" id="scene-carnotCycleMap-inverse">{"type":"carnotCycleMap","phase":"inverse","pA":200000,"VA":0.02,"Th":600,"Tc":300,"VB":0.04,"gamma":1.6666666666666667,"cvCoef":1.5,"ThA":450,"VB4":0.08,"gammaDi":1.4,"cvDi":2.5,"TcLim":60,"sensF":1.01}</script>
+<p>逆算を監査します。感度も見ます。T<sub>c</sub> の測定が +1% ずれると（303 K）、η = 0.4950 → 0.495 になります。T<sub>h</sub> が +1% ずれると（606 K）、η = 0.5049505 → 0.505 です。Q<sub>h</sub> が +1% ずれると、体積比は 2.0139 → 2.01 になります。体積比は指数関数で復元するので、熱の誤差は比の誤差にそのまま効きます。(A) T<sub>h</sub> = 450 K の場合です。η = 0.3333 → 0.333、W = 693.1472 J → 693 J です。(B) 体積比4の場合です。Q<sub>h</sub> = 5545.1774 J → 5550 J、η = 0.5000 → 0.500 です。(C) 2原子分子の場合です。V<sub>C</sub> = 0.226274 m<sup>3</sup> → 0.226 m<sup>3</sup>、η = 0.5000 → 0.500 です。3つの変奏とも、手順（等温で熱、断熱で体積、2経路で仕事、温度で効率、Q/T で釣り合い）は同じです。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>η と T<sub>h</sub> から T<sub>c</sub> = 300.0000 K、Q<sub>h</sub> から体積比 2.0000 が復元できます。感度は T<sub>c</sub> +1% で η = 0.4950、T<sub>h</sub> +1% で η = 0.5049505、Q<sub>h</sub> +1% で比 2.0139 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ T<sub>c</sub> = T<sub>h</sub>(1 − η) = 300.0000 K、η = W/Q<sub>h</sub> = 0.5000 でも閉じること、体積比 = exp(Q<sub>h</sub>/(nRT<sub>h</sub>)) = 2.0000、感度が T<sub>c</sub> +1% で η = 0.4950・T<sub>h</sub> +1% で η = 0.5049505・Q<sub>h</sub> +1% で比 2.0139 になること、変えたらA〜Cの値（η = 0.3333 / Q<sub>h</sub> = 5545.1774 J / V<sub>C</sub> = 0.226274 m<sup>3</sup>）であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第54問です。①等温の仕事では、ΔU = 0 で熱がそのまま仕事になることを見ました。②断熱の温度比では、体積比 2.8284 が V<sub>C</sub> を決め、サイクルが閉じることを見ました。③熱効率の監査では、仕事の2経路が一致し、η が温度だけで決まることを見ました。④逆サイクルの監査では、成績係数が1を超えてもエネルギーは増えず、COP<sub>暖</sub> = COP<sub>冷</sub> + 1 が閉じることを見ました。⑤Q/Tの監査では、熱は釣り合わなくても温度で割ると釣り合うことを見ました。⑥変えたらでは、温度を変えたときだけ効率が変わることを見ました。⑦極限と罠の監査では、T<sub>c</sub>→0 で体積が無限に大きくなり η = 1 に届かないことと6つの罠を見ました。⑧逆算測定では、効率と熱から温度と体積比を復元しました。温度と熱で切り分け、橋渡し量「T<sub>h</sub>・T<sub>c</sub>・Q<sub>h</sub>・Q<sub>c</sub>」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="gas-process-map.html">組み合わせ問題GE：切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱</a>（断熱の土台。GE は開いた連鎖、HY は閉じたサイクル）、<a href="gas-carnot-cycle.html">組み合わせ問題BN：気体＋ピストン＋ばね＋カルノー効率</a>（カルノーでないサイクルと上限の比較。HY はカルノーサイクルそのものの監査）、<a href="rlc-resonance-map.html">組み合わせ問題HW：切り分けマップ第52問 RLC直列共鳴：リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算測定</a>（前問。HW は共通の電流と位相、HY は温度と熱）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCarnotCycleMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
