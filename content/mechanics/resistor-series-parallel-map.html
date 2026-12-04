@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</h1>
+<p>理想電池 12.0000 V → 12.0 V（内部抵抗なし）に、抵抗 R<sub>1</sub> = 6.0000 Ω → 6.00 Ω と R<sub>2</sub> = 3.0000 Ω → 3.00 Ω をつなぐ回路を考えます。混合接続では R<sub>3</sub> = 6.0000 Ω → 6.00 Ω も使います。求めるものは、(1) 直列と並列で「共通な量」が何か、(2) 直列の電圧・電力配分、(3) 並列の分流と配分の反転、(4) 混合接続（R<sub>1</sub> 直列＋（R<sub>2</sub>∥R<sub>3</sub>））、(5) 罠4つ、(6) 60 s の発熱と水の温度上昇、(7) 全電流から未知抵抗を逆算できるか、(8) 条件を変えた場合の監査、です。答えの一部は先に言っておくと、直列では大きい R<sub>1</sub> が電力の 66.6667% → 66.7%（P<sub>1</sub> = 10.6667 W → 10.7 W、合計 16.0000 W → 16.0 W）を食い、並列では小さい R<sub>2</sub> が電力の 66.6667% → 66.7%（P<sub>2</sub> = 48.0000 W → 48.0 W、合計 72.0000 W → 72.0 W）を食います。電力配分の大小が直列と並列で反転することが、この問題の核心です。混合接続の合計電力は 18.0000 W → 18.0 W です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>並列の等価抵抗を和 R<sub>1</sub> + R<sub>2</sub> = 9.0000 Ω → 9.00 Ω とする</strong>ことです。正しくは逆数の和から R<sub>eq</sub> = 2.0000 Ω → 2.00 Ω で、全電流は 6.0000 A → 6.00 A です。2つ目は、<strong>直列の R<sub>1</sub> に電池の全電圧で P = V²/R を使う</strong>ことです。直列では R<sub>1</sub> の電圧は 8.0000 V → 8.00 V で、P<sub>1</sub> = 10.6667 W → 10.7 W です。3つ目は、<strong>「大きい抵抗ほど電力を食う」をいつも使う</strong>ことです。これは直列でのみ正しく、並列では逆になります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</strong>で、切り分け軸は「共通量の切り分け（直列は電流 I が共通、並列は電圧 V が共通）」「配分の切り分け（共通量でない量は抵抗に比例するか反比例するか）」「検算の切り分け（Req の大小と電力の2経路一致で確かめる）」です。橋渡し量は、直列の共通量である電流 I、並列の共通量である電圧 V、等価抵抗 R<sub>eq</sub>、電力 P です。</p>
+<p><strong>モデルの明記：</strong>電池は理想電池 12.0000 V → 12.0 V で、内部抵抗はありません（内部抵抗がある場合は端子電圧が下がります。HO で監査します）。抵抗は R<sub>1</sub> = 6.0000 Ω → 6.00 Ω、R<sub>2</sub> = 3.0000 Ω → 3.00 Ω、混合接続用に R<sub>3</sub> = 6.0000 Ω → 6.00 Ω とし、抵抗値は温度で変わらない模型です。導線の抵抗は 0 とします。電力は P = VI = I²R = V²/R の3経路で計算でき、合計電力は「電池の VI」と「各抵抗の P の和」の2経路で一致しなければなりません。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>直列</td><td>R<sub>eq</sub> = 9.0000 Ω、I = 1.3333 A、合計 16.0000 W</td><td>R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub>、V<sub>i</sub> = IR<sub>i</sub>、P<sub>i</sub> = I²R<sub>i</sub></td></tr>
+<tr><td>並列</td><td>R<sub>eq</sub> = 2.0000 Ω、全電流 6.0000 A、合計 72.0000 W</td><td>1/R<sub>eq</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub>、I<sub>i</sub> = V/R<sub>i</sub>、P<sub>i</sub> = V²/R<sub>i</sub></td></tr>
+<tr><td>混合（R<sub>1</sub>＋（R<sub>2</sub>∥R<sub>3</sub>））</td><td>R<sub>eq</sub> = 8.0000 Ω、I = 1.5000 A、合計 18.0000 W</td><td>並列部 2.0000 Ω を先に合成</td></tr>
+<tr><td>発熱（60 s）</td><td>直列 960.0000 J、並列 4320.0000 J</td><td>Q = Pt、ΔT = Q/(mc)</td></tr>
+<tr><td>逆算した未知抵抗</td><td>R<sub>x</sub> = 4.0000 Ω</td><td>1/R<sub>x</sub> = 1/R<sub>eq</sub> − 1/R<sub>known</sub></td></tr>
+</table>
+<p>土台になっている問題：<a href="dc-circuit.html">第19問：直流回路</a>（オームの法則と直列・並列の合成の土台。IL の新しい点は共通量による配分の反転と監査です）、<a href="spring-series-parallel-map.html">組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定</a>（ばねの直列・並列でエネルギー配分が反転する土台。IL はその電気版です）、<a href="capacitor-series-dielectric-map.html">組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定</a>（コンデンサーは直列で逆数の和・並列で和となり抵抗と逆です。IL は抵抗の合成です）、<a href="battery-internal-map.html">組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</a>（内部抵抗がある場合の土台。IL は理想電池です）、<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（⑥の温度上昇の土台。IJ は熱量保存、IL は発熱の供給側です）。前問：<a href="banked-curve-map.html">組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査</a>（IK は摩擦の向きと限界の分岐、IL は共通量の分岐で切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で共通量を切り分けます。②で直列を監査します。③で並列を監査します。④で混合接続を監査します。⑤で罠を監査します。⑥で熱を監査します。⑦で未知抵抗を逆算します。⑧で変化を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-resistorSeriesParallelMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①共通量I・V。②直列16.0000W。③並列72.0000W。④混合18.0000W。⑤罠の監査-77.7778%。⑥熱の監査4320.0000。⑦逆算測定4.0000Ω。⑧変化監査96.0000W。下段の小図は直列（I=1.3333A共通、Req=9.0000Ω）と並列（V=12.0000V共通、Req=2.0000Ω）の回路で、電流の矢印は直列12px/A・並列6px/A。橋渡し量はI・V・Req・P。"></svg>
+<script type="application/json" id="scene-resistorSeriesParallelMap-map">{"type":"resistorSeriesParallelMap","phase":"map","V":12,"R1":6,"R2":3,"R3":6,"Radd":6,"V24":24,"tHeat":60,"mWater":0.1,"cw":4200,"Rknown":6,"ItotMeas":5,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①共通量の切り分け</td><td>直列は I 共通、並列は V 共通</td><td>配分の比例・反比例の判定</td><td><strong>R<sub>eq</sub> = 9.0000 / 2.0000 Ω</strong></td></tr>
+<tr><td>②直列の監査</td><td>V<sub>i</sub> = IR<sub>i</sub>、P<sub>i</sub> = I²R<sub>i</sub></td><td>電圧・電力は抵抗に比例</td><td><strong>P<sub>1</sub> = 10.6667 W</strong></td></tr>
+<tr><td>③並列の監査</td><td>I<sub>i</sub> = V/R<sub>i</sub>、P<sub>i</sub> = V²/R<sub>i</sub></td><td>電流・電力は抵抗に反比例</td><td><strong>P<sub>2</sub> = 48.0000 W</strong></td></tr>
+<tr><td>④混合接続の監査</td><td>並列部を先に合成して直列へ</td><td>部分ごとに切り分ける</td><td><strong>I = 1.5000 A</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>和・全電圧・分流の分子・大小</td><td>罠4つ</td><td><strong>R<sub>eq</sub> = 2.0000 Ω（正しい値）</strong></td></tr>
+<tr><td>⑥熱の監査</td><td>Q = Pt、ΔT = Q/(mc)</td><td>60 s の発熱と温度上昇</td><td><strong>Q = 4320.0000 J（並列）</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>全電流 → R<sub>eq</sub> → R<sub>x</sub></td><td>逆数の差と感度</td><td><strong>R<sub>x</sub> = 4.0000 Ω</strong></td></tr>
+<tr><td>⑧変化の監査</td><td>追加・短絡・電圧・断線</td><td>何が変わり何が変わらないか</td><td><strong>全電流 8.0000 A（追加）</strong></td></tr>
+</table>
+<ul>
+<li>① 共通量——直列は I = 1.3333 A → 1.33 A が共通で R<sub>eq</sub> = 9.0000 Ω → 9.00 Ω、並列は V = 12.0000 V → 12.0 V が共通で R<sub>eq</sub> = 2.0000 Ω → 2.00 Ω。目安は並列 R<sub>eq</sub> &lt; 3.0000 Ω → 3.00 Ω、直列 R<sub>eq</sub> &gt; 6.0000 Ω → 6.00 Ω</li>
+<li>② 直列——V<sub>1</sub> = 8.0000 V → 8.00 V、V<sub>2</sub> = 4.0000 V → 4.00 V、P<sub>1</sub> = 10.6667 W → 10.7 W、P<sub>2</sub> = 5.3333 W → 5.33 W、合計 16.0000 W → 16.0 W。大きい R<sub>1</sub> が 66.6667% → 66.7%</li>
+<li>③ 並列——I<sub>1</sub> = 2.0000 A → 2.00 A、I<sub>2</sub> = 4.0000 A → 4.00 A、全電流 6.0000 A → 6.00 A、P<sub>1</sub> = 24.0000 W → 24.0 W、P<sub>2</sub> = 48.0000 W → 48.0 W、合計 72.0000 W → 72.0 W。小さい R<sub>2</sub> が 66.6667% → 66.7%（反転）</li>
+<li>④ 混合——並列部 2.0000 Ω → 2.00 Ω、R<sub>eq</sub> = 8.0000 Ω → 8.00 Ω、I = 1.5000 A → 1.50 A、V<sub>1</sub> = 9.0000 V → 9.00 V、並列部 3.0000 V → 3.00 V、I<sub>2</sub> = 1.0000 A → 1.00 A、I<sub>3</sub> = 0.5000 A → 0.500 A、合計 18.0000 W → 18.0 W</li>
+<li>⑤ 罠：並列を和で計算（1.3333 A は誤り）、直列の R<sub>1</sub> に全電圧（24.0000 W は誤り）、分流の分子の取り違え（4.0000 A は誤り）、「大きい抵抗ほど食う」（並列では逆）</li>
+<li>⑥ 熱——60 s で直列 960.0000 J → 960 J、並列 4320.0000 J → 4.32×10³ J。水 0.10 kg で ΔT は直列 2.2857 °C → 2.29 °C、並列 10.2857 °C → 10.3 °C（4.5000 倍 → 4.50 倍）</li>
+<li>⑦ 逆算——全電流 5.0000 A → 5.00 A から R<sub>eq</sub> = 2.4000 Ω → 2.40 Ω、R<sub>x</sub> = 4.0000 Ω → 4.00 Ω。電流 ±1% で R<sub>x</sub> = 3.9344 Ω → 3.93 Ω / 4.0678 Ω → 4.07 Ω（逆向き）</li>
+<li>⑧ 変化——並列に 6.0000 Ω → 6.00 Ω 追加で全電流 8.0000 A → 8.00 A、直列の短絡で P<sub>1</sub> は 2.2500 倍 → 2.25 倍、24 V で電力は 4.0000 倍 → 4.00 倍、断線は並列で生き残り直列で全電流 0</li>
+</ul>
+<p>図の縮尺：マップ小図の電流の矢印は直列 12 px/A、並列 6 px/A です。①の直列は 15 px/A・電圧の棒 10 px/V、並列は 12 px/A、Req の数直線は 33 px/Ω です。②は 15 px/A、電圧の棒 14 px/V、電力の棒 12 px/W です。③は 12 px/A、電流の棒 30 px/A、電力の棒 3 px/W です。④は 20 px/A、電圧の棒 16 px/V、電力の棒 12 px/W です。⑤の棒は①③が 30 px/A、②が 6 px/W です。⑥の発熱の棒は 0.05 px/J、温度上昇の棒は 18 px/°C です。⑦の枝電流の棒は 40 px/A、感度の数直線は 1800 px/Ω です。⑧の棒は A が 9 px/A、D が 12 px/A、B が 4 px/W、C が 0.5 px/W です。矢印・棒の長さはすべて値×縮尺で決まります。</p>
+
+<div class="step" id="step1">
+<h2>① 共通量の切り分け：直列はI・並列はV</h2>
+<p>まず、直列と並列で「何が共通か」を切り分けます。直列では、電荷の保存からどの抵抗にも同じ電流が流れます（I が共通）。等価抵抗は和 R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> = 9.0000 Ω → 9.00 Ω で、I = V/R<sub>eq</sub> = 1.3333 A → 1.33 A です。共通でない電圧は V<sub>i</sub> = IR<sub>i</sub> なので抵抗に比例します。並列では、両端が同じ2点につながるので電圧が共通です（V が共通）。等価抵抗は逆数の和 1/R<sub>eq</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> から R<sub>eq</sub> = 2.0000 Ω → 2.00 Ω で、共通でない電流は I<sub>i</sub> = V/R<sub>i</sub> なので抵抗に反比例します。検算の目安は2つです。並列の R<sub>eq</sub> は最小の抵抗より小さく（2.0000 Ω → 2.00 Ω &lt; 3.0000 Ω → 3.00 Ω）、直列の R<sub>eq</sub> は最大の抵抗より大きい（9.0000 Ω → 9.00 Ω &gt; 6.0000 Ω → 6.00 Ω）ことです。図の数直線では、この大小が目盛りの並びで見えます。次の②では、直列の配分を監査します。</p>
+<svg class="fig" data-scene="scene-resistorSeriesParallelMap-common" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="共通量の切り分け。左は直列でI=1.3333A共通（矢印15px/A）、電圧の棒は10px/VでV1=8.0000、V2=4.0000。右は並列でV=12.0000V共通、I1=2.0000、I2=4.0000、合計6.0000A（矢印12px/A）。下段のReq数直線は33px/Ωで2.0000、3.0000、6.0000、9.0000。"></svg>
+<script type="application/json" id="scene-resistorSeriesParallelMap-common">{"type":"resistorSeriesParallelMap","phase":"common","V":12,"R1":6,"R2":3,"R3":6,"Radd":6,"V24":24,"tHeat":60,"mWater":0.1,"cw":4200,"Rknown":6,"ItotMeas":5,"sensF":1.01}</script>
+<p>共通量を切り分けます。大切なのは、式を立てる前に「共通な量は I か V か」を決めることです。共通量が決まれば、配分の比例・反比例は自動的に決まります。直列で V²/R を使うと全電圧を1つの抵抗に押し付けることになり（⑤の罠②）、並列で I²R の I を全電流と取り違えると分流を落とします（⑤の罠③）。監査の手順は「共通量を言えたか」「Req の大小の目安に合うか」です。次の②では、直列の電圧と電力の配分を見ます。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>直列は I = 1.3333 A → 1.33 A が共通で R<sub>eq</sub> = 9.0000 Ω → 9.00 Ω、並列は V = 12.0000 V → 12.0 V が共通で R<sub>eq</sub> = 2.0000 Ω → 2.00 Ω。次の②では、この共通の I から直列の配分を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 直列では I が共通で R<sub>eq</sub> = 9.0000 Ω、I = 1.3333 A であること、並列では V が共通で R<sub>eq</sub> = 2.0000 Ω であること、目安として並列 R<sub>eq</sub> = 2.0000 Ω &lt; 3.0000 Ω、直列 R<sub>eq</sub> = 9.0000 Ω &gt; 6.0000 Ω であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 直列の監査：電圧・電力は抵抗に比例</h2>
+<p>直列を監査します。共通の電流 I = 1.3333 A → 1.33 A から、各抵抗の電圧は V<sub>1</sub> = IR<sub>1</sub> = 8.0000 V → 8.00 V、V<sub>2</sub> = IR<sub>2</sub> = 4.0000 V → 4.00 V で、和は電池の 12.0000 V → 12.0 V に一致します。電圧の比 V<sub>1</sub>/V<sub>2</sub> = 2.0000 → 2.00 は抵抗の比 R<sub>1</sub>/R<sub>2</sub> = 2.0000 → 2.00 と等しく、電圧は抵抗に比例します。電力は P<sub>i</sub> = I²R<sub>i</sub> から P<sub>1</sub> = 10.6667 W → 10.7 W、P<sub>2</sub> = 5.3333 W → 5.33 W で、合計 16.0000 W → 16.0 W です。電池の VI = 16.0000 W → 16.0 W と2経路で一致します。電力の比も P<sub>1</sub>/P<sub>2</sub> = 2.0000 → 2.00 で抵抗に比例し、大きい R<sub>1</sub> が電圧・電力の 66.6667% → 66.7% を占めます。P<sub>1</sub> は V<sub>1</sub>I でも V<sub>1</sub>²/R<sub>1</sub> でも 10.6667 W → 10.7 W となり、3経路が一致します（V<sub>1</sub> は電池の電圧ではなく R<sub>1</sub> の電圧です）。図の積み上げ棒では、電圧の棒も電力の棒も R<sub>1</sub> の区間が R<sub>2</sub> の2倍の長さになっています。次の③では、並列でこの大小がどうなるかを見ます。</p>
+<svg class="fig" data-scene="scene-resistorSeriesParallelMap-series" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="直列の回路と配分の棒。I=1.3333A共通（矢印15px/A）。電圧の棒は14px/VでV1=8.0000V、V2=4.0000V、計12.0000V。電力の棒は12px/WでP1=10.6667W、P2=5.3333W、計16.0000W。Req=9.0000Ω、VI=16.0000W、大きいR1が66.6667%。"></svg>
+<script type="application/json" id="scene-resistorSeriesParallelMap-series">{"type":"resistorSeriesParallelMap","phase":"series","V":12,"R1":6,"R2":3,"R3":6,"Radd":6,"V24":24,"tHeat":60,"mWater":0.1,"cw":4200,"Rknown":6,"ItotMeas":5,"sensF":1.01}</script>
+<p>直列を監査します。直列の配分は「I が共通」という1点から決まります。V<sub>i</sub> = IR<sub>i</sub> と P<sub>i</sub> = I²R<sub>i</sub> はどちらも R<sub>i</sub> に比例するので、電圧も電力も大きい抵抗に多く配分されます。合計電力の2経路一致（VI と各 P の和）は、配分を取り違えていないことの点検になります。監査の手順は「I を先に求めたか」「V<sub>i</sub> の和が電池の電圧に一致するか」です。次の③では、共通量が V に変わる並列を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>直列は I = 1.3333 A → 1.33 A、V<sub>1</sub> = 8.0000 V → 8.00 V、V<sub>2</sub> = 4.0000 V → 4.00 V、P<sub>1</sub> = 10.6667 W → 10.7 W、P<sub>2</sub> = 5.3333 W → 5.33 W、合計 16.0000 W → 16.0 W。次の③では、並列で配分が反転することを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② V<sub>1</sub> が 8.0000 V、V<sub>2</sub> が 4.0000 V で和が 12.0000 V であること、P<sub>1</sub> が 10.6667 W、P<sub>2</sub> が 5.3333 W、合計が 16.0000 W で VI と一致すること、比がどちらも 2.0000 で R<sub>1</sub> が 66.6667% であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 並列の監査：分流と配分の反転</h2>
+<p>並列を監査します。共通の電圧 V = 12.0000 V → 12.0 V から、各枝の電流は I<sub>1</sub> = V/R<sub>1</sub> = 2.0000 A → 2.00 A、I<sub>2</sub> = V/R<sub>2</sub> = 4.0000 A → 4.00 A で、全電流は 6.0000 A → 6.00 A です。電流の比 I<sub>2</sub>/I<sub>1</sub> = 2.0000 → 2.00 は抵抗の比の逆 R<sub>1</sub>/R<sub>2</sub> = 2.0000 → 2.00 と等しく、電流は抵抗に反比例します（分流）。電力は P<sub>i</sub> = V²/R<sub>i</sub> から P<sub>1</sub> = 24.0000 W → 24.0 W、P<sub>2</sub> = 48.0000 W → 48.0 W で、合計 72.0000 W → 72.0 W です。電池の VI = 72.0000 W → 72.0 W と2経路で一致します。今度は小さい R<sub>2</sub> が電流・電力の 66.6667% → 66.7% を占め、②と大小が反転します。並列の合計電力は直列の 4.5000 倍 → 4.50 倍で、これは Req の比 9.0000/2.0000 = 4.5000 → 4.50 と同じです（P = V²/R<sub>eq</sub> だからです）。図の積み上げ棒では、電流の棒も電力の棒も R<sub>2</sub> の区間が R<sub>1</sub> の2倍になっています。次の④では、直列と並列が混ざる場合を監査します。</p>
+<svg class="fig" data-scene="scene-resistorSeriesParallelMap-parallel" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="並列の回路と配分の棒。V=12.0000V共通、I1=2.0000、I2=4.0000、合計6.0000A（矢印12px/A）。電流の棒は30px/A、電力の棒は3px/WでP1=24.0000、P2=48.0000、計72.0000W。Req=2.0000Ω、小さいR2が66.6667%で反転。"></svg>
+<script type="application/json" id="scene-resistorSeriesParallelMap-parallel">{"type":"resistorSeriesParallelMap","phase":"parallel","V":12,"R1":6,"R2":3,"R3":6,"Radd":6,"V24":24,"tHeat":60,"mWater":0.1,"cw":4200,"Rknown":6,"ItotMeas":5,"sensF":1.01}</script>
+<p>並列を監査します。並列の配分は「V が共通」という1点から決まります。I<sub>i</sub> = V/R<sub>i</sub> と P<sub>i</sub> = V²/R<sub>i</sub> はどちらも R<sub>i</sub> に反比例するので、電流も電力も小さい抵抗に多く流れます。②との反転は、ばねの直列・並列（HV）でエネルギー配分が入れ替わるのと同じ構造です。監査の手順は「各枝に V を置いたか」「枝電流の和が全電流に一致するか」です。次の④では、部分ごとに共通量を切り替える混合接続を見ます。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>並列は I<sub>1</sub> = 2.0000 A → 2.00 A、I<sub>2</sub> = 4.0000 A → 4.00 A、全電流 6.0000 A → 6.00 A、P<sub>1</sub> = 24.0000 W → 24.0 W、P<sub>2</sub> = 48.0000 W → 48.0 W、合計 72.0000 W → 72.0 W。次の④では、混合接続を部分ごとに監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ I<sub>1</sub> が 2.0000 A、I<sub>2</sub> が 4.0000 A、全電流が 6.0000 A であること、P<sub>1</sub> が 24.0000 W、P<sub>2</sub> が 48.0000 W、合計が 72.0000 W で VI と一致すること、R<sub>2</sub> が 66.6667% で反転し、合計電力が直列の 4.5000 倍であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 混合接続の監査：部分ごとに切り分ける</h2>
+<p>混合接続（R<sub>1</sub> 直列＋（R<sub>2</sub>∥R<sub>3</sub>））を監査します。手順は、並列部を先に1つの抵抗に合成することです。並列部は 1/(1/R<sub>2</sub> + 1/R<sub>3</sub>) = 2.0000 Ω → 2.00 Ω で、全体は R<sub>eq</sub> = 6.0000 + 2.0000 = 8.0000 Ω → 8.00 Ω です。全体を流れる電流は I = 1.5000 A → 1.50 A で、これは R<sub>1</sub> と並列部で共通です（直列の切り分け）。電圧は V<sub>1</sub> = 9.0000 V → 9.00 V、並列部は 3.0000 V → 3.00 V で、比 3.0000 → 3.00 は抵抗の比 6.0000/2.0000 と一致します。並列部の中では電圧 3.0000 V → 3.00 V が共通で（並列の切り分け）、I<sub>2</sub> = 1.0000 A → 1.00 A、I<sub>3</sub> = 0.5000 A → 0.500 A と分流し、和は I = 1.5000 A → 1.50 A に一致します。電力は P<sub>1</sub> = 13.5000 W → 13.5 W、P<sub>2</sub> = 3.0000 W → 3.00 W、P<sub>3</sub> = 1.5000 W → 1.50 W で、合計 18.0000 W → 18.0 W です。電池の VI = 18.0000 W → 18.0 W と2経路で一致します。配分は P<sub>1</sub> が 75.0000% → 75.0%、P<sub>2</sub> が 16.6667% → 16.7%、P<sub>3</sub> が 8.3333% → 8.33% です。図では、主電流の矢印が枝電流の矢印の和の長さになっています。次の⑤では、罠を監査します。</p>
+<svg class="fig" data-scene="scene-resistorSeriesParallelMap-mixed" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="混合接続の回路と配分の棒。I=1.5000A、I2=1.0000、I3=0.5000（矢印20px/A、枝の和が主電流と一致）。電圧の棒は16px/VでV1=9.0000V、並列部3.0000V。電力の棒は12px/WでP1=13.5000、P2=3.0000、P3=1.5000、計18.0000W。Req=8.0000Ω、並列部2.0000Ω。"></svg>
+<script type="application/json" id="scene-resistorSeriesParallelMap-mixed">{"type":"resistorSeriesParallelMap","phase":"mixed","V":12,"R1":6,"R2":3,"R3":6,"Radd":6,"V24":24,"tHeat":60,"mWater":0.1,"cw":4200,"Rknown":6,"ItotMeas":5,"sensF":1.01}</script>
+<p>混合接続を監査します。混合では、全体は直列の切り分け（I 共通）、並列部の中は並列の切り分け（V 共通）と、共通量が部分ごとに切り替わります。先に並列部を合成して全体の I を求め、次に並列部の電圧から分流する、という順序が手順です。逆に R<sub>1</sub> に全電圧を置いたり、I<sub>2</sub> を全体の I としたりすると、和の点検（V<sub>1</sub> + V<sub>23</sub> = 12.0000 V → 12.0 V、I<sub>2</sub> + I<sub>3</sub> = I）に合わなくなります。次の⑤では、罠4つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>並列部 2.0000 Ω → 2.00 Ω、R<sub>eq</sub> = 8.0000 Ω → 8.00 Ω、I = 1.5000 A → 1.50 A、V<sub>1</sub> = 9.0000 V → 9.00 V、並列部 3.0000 V → 3.00 V、I<sub>2</sub> = 1.0000 A → 1.00 A、I<sub>3</sub> = 0.5000 A → 0.500 A、合計 18.0000 W → 18.0 W。次の⑤では、罠4つを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 並列部が 2.0000 Ω、R<sub>eq</sub> が 8.0000 Ω、I が 1.5000 A であること、V<sub>1</sub> が 9.0000 V、並列部が 3.0000 V で比 3.0000 であること、I<sub>2</sub> が 1.0000 A、I<sub>3</sub> が 0.5000 A で和が I に一致すること、P<sub>1</sub> = 13.5000 W、P<sub>2</sub> = 3.0000 W、P<sub>3</sub> = 1.5000 W、合計 18.0000 W で配分が 75.0000%・16.6667%・8.3333% であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：和・全電圧・分流の分子・大小</h2>
+<p>罠を監査します。罠①：「並列の R<sub>eq</sub> を和で計算する」——R<sub>eq</sub> = 9.0000 Ω → 9.00 Ω、全電流 1.3333 A → 1.33 A と出ますが、まちがいです。正しくは R<sub>eq</sub> = 2.0000 Ω → 2.00 Ω、全電流 6.0000 A → 6.00 A で、−77.7778% → −77.8% の過小です。罠の値は直列の電流そのもので、並列を直列と取り違えたことになります。罠②：「直列の R<sub>1</sub> に全電圧で P = V²/R を使う」——24.0000 W → 24.0 W と出ますが、まちがいです。正しくは V<sub>1</sub> = 8.0000 V → 8.00 V で P<sub>1</sub> = 10.6667 W → 10.7 W、+125.0000% → +125% の過大です。罠の値は並列の P<sub>1</sub> そのものです。罠③：「分流公式の分子を取り違える」——I<sub>1</sub> = I<sub>tot</sub>·R<sub>1</sub>/(R<sub>1</sub> + R<sub>2</sub>) = 4.0000 A → 4.00 A と出ますが、まちがいです。正しくは相手の抵抗が分子で、I<sub>1</sub> = I<sub>tot</sub>·R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>) = 2.0000 A → 2.00 A です（+100.0000% → +100% の誤り。罠の値は I<sub>2</sub> そのものです）。罠④：「大きい抵抗ほど電力を食う」——直列では正しいですが、並列では逆です（③で R<sub>2</sub> が 66.6667% → 66.7%）。検算の目安は、並列 R<sub>eq</sub> が最小の抵抗より小さく直列 R<sub>eq</sub> が最大の抵抗より大きいことと、電力の2経路一致です。図の棒では、誤の棒と正の棒の長さの違いが見えます。次の⑥では、熱を監査します。</p>
+<svg class="fig" data-scene="scene-resistorSeriesParallelMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①誤1.3333A -77.7778%と正6.0000Aの棒（30px/A）。②誤24.0000W +125.0000%と正10.6667Wの棒（6px/W）。③誤4.0000A +100.0000%と正2.0000Aの棒。④大きいRほど食うは直列○・並列×。目安は並列Req2.0000&lt;3.0000、直列Req9.0000&gt;6.0000。"></svg>
+<script type="application/json" id="scene-resistorSeriesParallelMap-trap">{"type":"resistorSeriesParallelMap","phase":"trap","V":12,"R1":6,"R2":3,"R3":6,"Radd":6,"V24":24,"tHeat":60,"mWater":0.1,"cw":4200,"Rknown":6,"ItotMeas":5,"sensF":1.01}</script>
+<p>罠の検出には、共通量の切り分けが必要です。罠①は並列の合成（逆数の和）の落とし、罠②は R<sub>1</sub> の電圧と電池の電圧の取り違え、罠③は分流で「相手の抵抗が分子」の落とし、罠④は配分の比例・反比例の取り違えです。罠①②③の誤の値は、どれももう一方の接続の正しい値そのものであることが特徴です。どれも「共通量は I か V か」「Req の大小の目安に合うか」「電力の2経路が一致するか」に立ち返れば防げます。次の⑥では、発熱と温度上昇を監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠①は 1.3333 A → 1.33 A（正しくは 6.0000 A → 6.00 A、−77.7778% → −77.8%）、罠②は 24.0000 W → 24.0 W（正しくは 10.6667 W → 10.7 W、+125.0000% → +125%）、罠③は 4.0000 A → 4.00 A（正しくは 2.0000 A → 2.00 A、+100.0000% → +100%）、罠④は直列でのみ正しいです。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 罠①の 1.3333 A が −77.7778% の過小で正しくは 6.0000 A であること、罠②の 24.0000 W が +125.0000% の過大で正しくは 10.6667 W であること、罠③の 4.0000 A が +100.0000% の誤りで正しくは 2.0000 A であること、罠④が並列では逆であること、目安（2.0000 &lt; 3.0000、9.0000 &gt; 6.0000）を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 熱の監査：60 s の発熱と水の温度上昇</h2>
+<p>熱を監査します。抵抗で消費された電力は熱になります。60.0000 s → 60.0 s の発熱は Q = Pt から、直列は 960.0000 J → 960 J（内訳は R<sub>1</sub> が 640.0000 J → 640 J、R<sub>2</sub> が 320.0000 J → 320 J）、並列は 4320.0000 J → 4.32×10³ J（内訳は R<sub>1</sub> が 1440.0000 J → 1.44×10³ J、R<sub>2</sub> が 2880.0000 J → 2.88×10³ J）です。発熱の配分も電力配分と同じで、直列では大きい R<sub>1</sub> が、並列では小さい R<sub>2</sub> が多く発熱します。この熱で水 0.1000 kg → 0.100 kg（c = 4200.0000 J/(kg·K) → 4.20×10³ J/(kg·K)、熱容量 C = 420.0000 J/K → 420 J/K）を温めると、温度上昇は ΔT = Q/C から直列で 2.2857 °C → 2.29 °C、並列で 10.2857 °C → 10.3 °C です。比は 4.5000 倍 → 4.50 倍で、電力比と一致します。これは IJ の熱量保存へ熱を供給する側の監査で、容器の熱容量や熱の逃げは考えない模型です。図の棒では、発熱の積み上げ棒の区切りの大小が直列と並列で入れ替わっています。次の⑦では、逆算を監査します。</p>
+<svg class="fig" data-scene="scene-resistorSeriesParallelMap-heat" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="熱の監査。発熱の積み上げ棒は0.05px/Jで直列640.0000+320.0000=960.0000J、並列1440.0000+2880.0000=4320.0000J。水0.1000kg、c=4200.0000、C=420.0000J/K。温度上昇の棒は18px/°Cで直列ΔT=2.2857°C、並列ΔT=10.2857°C、比4.5000倍。"></svg>
+<script type="application/json" id="scene-resistorSeriesParallelMap-heat">{"type":"resistorSeriesParallelMap","phase":"heat","V":12,"R1":6,"R2":3,"R3":6,"Radd":6,"V24":24,"tHeat":60,"mWater":0.1,"cw":4200,"Rknown":6,"ItotMeas":5,"sensF":1.01}</script>
+<p>熱を監査します。Q = Pt と ΔT = Q/C の2段で、電力配分の反転が発熱の配分にもそのまま出ます。直列では R<sub>1</sub> が熱くなり、並列では R<sub>2</sub> が熱くなります。温度上昇の比が電力比 4.5000 倍 → 4.50 倍に一致することは、熱の経路の点検になります。監査の手順は「P を先に確定したか」「C = mc を使ったか」です。次の⑦では、測定値から未知抵抗を逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>発熱は直列 960.0000 J → 960 J、並列 4320.0000 J → 4.32×10³ J、ΔT は直列 2.2857 °C → 2.29 °C、並列 10.2857 °C → 10.3 °C。次の⑦では、全電流の測定から未知抵抗を当てます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 発熱が直列 960.0000 J（640.0000・320.0000）、並列 4320.0000 J（1440.0000・2880.0000）であること、C が 420.0000 J/K で ΔT が直列 2.2857 °C、並列 10.2857 °C、比 4.5000 倍であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：全電流から未知抵抗を当てる</h2>
+<p>逆算を監査します。6.0000 Ω → 6.00 Ω の既知抵抗と未知抵抗 R<sub>x</sub> が並列につながり、全電流が 5.0000 A → 5.00 A（電池 12.0000 V → 12.0 V）と測定されたとします。まず R<sub>eq</sub> = V/I<sub>tot</sub> = 2.4000 Ω → 2.40 Ω です。並列の合成 1/R<sub>eq</sub> = 1/6.0000 + 1/R<sub>x</sub> から、1/R<sub>x</sub> = 1/2.4000 − 1/6.0000 となり、R<sub>x</sub> = 4.0000 Ω → 4.00 Ω です。枝電流の内訳は、既知抵抗に 2.0000 A → 2.00 A、R<sub>x</sub> に 3.0000 A → 3.00 A で、和は全電流 5.0000 A → 5.00 A に一致します（小さい R<sub>x</sub> に多く流れます）。感度を監査します。電流の読みが +1% ずれると R<sub>eq</sub> = 2.3762 Ω → 2.38 Ω、R<sub>x</sub> = 3.9344 Ω → 3.93 Ω（−1.6393% → −1.64%）、−1% で R<sub>eq</sub> = 2.4242 Ω → 2.42 Ω、R<sub>x</sub> = 4.0678 Ω → 4.07 Ω（+1.6949% → +1.69%）です。電流を大きく読むと R<sub>x</sub> は小さく出るという逆向きの効き方で、誤差は約1.67倍の割合に増幅されます。図の数直線では、感度の目盛りが真値の両側に並んでいます。次の⑧では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-resistorSeriesParallelMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。全電流5.0000AからReq=2.4000Ω、逆数の差からRx=4.0000Ω。枝電流の棒は40px/Aで2.0000Aと3.0000A、計5.0000A。感度の数直線は1800px/Ωで3.9344（-1.6393%）、4.0000、4.0678（+1.6949%）。既知6.0000Ωと並列。"></svg>
+<script type="application/json" id="scene-resistorSeriesParallelMap-inverse">{"type":"resistorSeriesParallelMap","phase":"inverse","V":12,"R1":6,"R2":3,"R3":6,"Radd":6,"V24":24,"tHeat":60,"mWater":0.1,"cw":4200,"Rknown":6,"ItotMeas":5,"sensF":1.01}</script>
+<p>逆算を監査します。逆算の手順は③の合成を逆向きに解くことです。全電流から R<sub>eq</sub> を出し、逆数の差で未知の枝を取り出します。枝電流の和が全電流に一致することは、逆算の閉じの点検になります。感度は、電流の誤差が R<sub>x</sub> に逆向きに効くことを示します（電流が大きいほど合成抵抗は小さく見えるためです）。次の⑧では、変化の監査で仕上げます。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>R<sub>x</sub> = 4.0000 Ω → 4.00 Ω です。感度は電流 +1% で 3.9344 Ω → 3.93 Ω（−1.6393% → −1.64%）、−1% で 4.0678 Ω → 4.07 Ω（+1.6949% → +1.69%）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ R<sub>eq</sub> が 2.4000 Ω、R<sub>x</sub> が 4.0000 Ω であること、枝電流が 2.0000 A と 3.0000 A で和が 5.0000 A であること、感度が +1% で 3.9344 Ω（−1.6393%、R<sub>eq</sub> = 2.3762 Ω）、−1% で 4.0678 Ω（+1.6949%、R<sub>eq</sub> = 2.4242 Ω）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化の監査：追加・短絡・電圧・断線</h2>
+<p>変化の監査をします。A：並列に 6.0000 Ω → 6.00 Ω を追加すると、1/R<sub>eq</sub> = 1/6.0000 + 1/3.0000 + 1/6.0000 から R<sub>eq</sub> = 1.5000 Ω → 1.50 Ω、全電流は 8.0000 A → 8.00 A（枝電流 2.0000 A → 2.00 A、4.0000 A → 4.00 A、2.0000 A → 2.00 A）、合計電力は 96.0000 W → 96.0 W です。並列に枝を足すと R<sub>eq</sub> は下がり、既存の枝電流は変わりません（V が共通だからです）。B：直列で R<sub>2</sub> が短絡すると、I = 2.0000 A → 2.00 A（通常の 1.5000 倍 → 1.50 倍）、P<sub>1</sub> = 24.0000 W → 24.0 W（通常の 2.2500 倍 → 2.25 倍）です。全電圧が R<sub>1</sub> にかかるため危険です（電力比は電流比の2乗です）。C：電圧を 24.0000 V → 24.0 V にすると、直列は I = 2.6667 A → 2.67 A、P<sub>1</sub> = 42.6667 W → 42.7 W、P<sub>2</sub> = 21.3333 W → 21.3 W、合計 64.0000 W → 64.0 W、並列は全電流 12.0000 A → 12.0 A、P<sub>1</sub> = 96.0000 W → 96.0 W、P<sub>2</sub> = 192.0000 W → 192 W、合計 288.0000 W → 288 W で、電力はどちらも 4.0000 倍 → 4.00 倍です（P = V²/R<sub>eq</sub> だからです）。D：断線では、並列で R<sub>2</sub> が切れても R<sub>1</sub> の枝は生き残り、全電流 2.0000 A → 2.00 A、電力 24.0000 W → 24.0 W です。直列の断線では全電流 0.0000 A → 0 A、電力 0.0000 W → 0 W になります。図の棒では、A の全電流の増加、B の電力の跳ね上がり、C の4倍、D の対比が見えます。変化の監査では、共通量のどちらが効いているかを確認することが手順です。</p>
+<svg class="fig" data-scene="scene-resistorSeriesParallelMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。A並列に6.0000Ω追加：Req=1.5000Ω、P=96.0000W、全電流の棒は9px/Aで6.0000Aから8.0000A。B直列でR2が短絡：I=2.0000A、2.2500倍、電力の棒は4px/Wで10.6667Wから24.0000W。C電圧24.0000V：電力4.0000倍、棒は0.5px/Wで直列64.0000W、並列288.0000W。D断線：並列2.0000A、直列0.0000A。"></svg>
+<script type="application/json" id="scene-resistorSeriesParallelMap-vary">{"type":"resistorSeriesParallelMap","phase":"vary","V":12,"R1":6,"R2":3,"R3":6,"Radd":6,"V24":24,"tHeat":60,"mWater":0.1,"cw":4200,"Rknown":6,"ItotMeas":5,"sensF":1.01}</script>
+<p>変化の監査をします。Aは並列の V 共通の再確認で、枝を足しても既存の枝電流は変わりません。Bは直列の I 共通の再確認で、短絡は電流を 1.5000 倍 → 1.50 倍、電力を 2.2500 倍 → 2.25 倍に跳ね上げます。Cは P = V²/R<sub>eq</sub> の再確認で、電圧2倍で電力は4倍です。Dは回路のつながり方の再確認で、並列は枝ごとに生き残り、直列は1か所の断線で全体が止まります。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Aは R<sub>eq</sub> = 1.5000 Ω → 1.50 Ω・全電流 8.0000 A → 8.00 A・96.0000 W → 96.0 W、Bは I = 2.0000 A → 2.00 A・P<sub>1</sub> = 24.0000 W → 24.0 W（2.2500 倍 → 2.25 倍）、Cは電力 4.0000 倍 → 4.00 倍で直列 64.0000 W → 64.0 W・並列 288.0000 W → 288 W、Dは並列 2.0000 A → 2.00 A・直列 0.0000 A → 0 A です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Aで R<sub>eq</sub> = 1.5000 Ω、全電流 8.0000 A、96.0000 W であること、Bで I = 2.0000 A（1.5000 倍）、P<sub>1</sub> = 24.0000 W（2.2500 倍）であること、Cで直列 I = 2.6667 A、P<sub>1</sub> = 42.6667 W、P<sub>2</sub> = 21.3333 W、合計 64.0000 W、並列全電流 12.0000 A、P<sub>1</sub> = 96.0000 W、P<sub>2</sub> = 192.0000 W、合計 288.0000 W で4倍であること、Dで並列 2.0000 A・24.0000 W、直列 0.0000 A であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第67問です。①共通量の切り分けでは、直列は I 共通・並列は V 共通で、Req の大小が目安になることを見ました。②直列では、電圧・電力が抵抗に比例し、大きい R<sub>1</sub> が 66.6667% → 66.7% を占めることを見ました。③並列では、電流・電力が抵抗に反比例し、小さい R<sub>2</sub> が 66.6667% → 66.7% を占める反転を見ました。④混合接続では、部分ごとに共通量を切り替えて合成することを見ました。⑤罠の監査では、和・全電圧・分流の分子・大小を取り違えないことを見ました。⑥熱の監査では、電力配分の反転が発熱と温度上昇にも出ることを見ました。⑦逆算測定では、逆数の差で未知抵抗を当て、誤差が逆向きに効くことを見ました。⑧変化の監査では、追加・短絡・電圧・断線で何が変わり何が変わらないかを見ました。共通量で切り、橋渡し量「I・V・Req・P」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="dc-circuit.html">第19問：直流回路</a>（合成の土台。IL は配分の反転の監査）、<a href="spring-series-parallel-map.html">組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定</a>（配分反転のばね版。IL は電気版）、<a href="capacitor-series-dielectric-map.html">組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定</a>（合成が抵抗と逆。IL は抵抗の合成）、<a href="battery-internal-map.html">組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</a>（内部抵抗の土台。IL は理想電池）、<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（温度上昇の土台。IL は発熱の供給側）、<a href="banked-curve-map.html">組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査</a>（前問。IK は向きと限界の分岐、IL は共通量の分岐）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboResistorSeriesParallelMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
