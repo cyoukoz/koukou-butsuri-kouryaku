@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定</h1>
+<p>地球のまわりを回る人工衛星が、低い円軌道から高い円軌道へ乗り換えます。重力の強さは μ = GM = 4.0×10<sup>14</sup> m<sup>3</sup>/s<sup>2</sup> と直接与えます（地表の重力から導くことはしません）。出発の円軌道の半径は r<sub>1</sub> = 1.0×10<sup>7</sup> m、到着の円軌道の半径は r<sub>2</sub> = 4.0×10<sup>7</sup> m です。距離はすべて地球の中心から測ります。乗り換えは、円軌道1の上で進行方向へ1回目の噴射をして楕円軌道に入り、エンジンを止めたまま楕円を半周し、遠点で2回目の噴射をして円軌道2に入る、という手順です。衛星の質量は m = 100 kg としますが、速さと単位質量あたりのエネルギーは質量によらないので、エネルギーの合計を求める⑤でだけ質量を使います。求めるものは、(1) 2つの円軌道の速さと周期、(2) 噴射1の速度変化 Δv<sub>1</sub>、(3) 楕円航行中の保存量と遠点の速さ（2つの経路で）、(4) 噴射2の Δv<sub>2</sub> と合計、(5) エネルギーの増え方（単位質量あたりと 100 kg の合計）、(6) 乗り換えにかかる時間、(7) 罠と、行き先を変えた場合・帰りの場合、(8) 測定した Δv<sub>1</sub> から行き先の半径を逆算できるか、です。答えの一部は先に言っておくと、Δv<sub>1</sub> = 1675.4447 m/s → 1.68×10<sup>3</sup> m/s、Δv<sub>2</sub> = 1162.2777 m/s → 1.16×10<sup>3</sup> m/s、合計は 2837.7223 m/s → 2.84×10<sup>3</sup> m/s、乗り換えの時間は 19634.9541 s → 1.96×10<sup>4</sup> s（5.4542 時間 → 5.45 時間）、エネルギーの増加は単位質量あたり 1.5000×10<sup>7</sup> J/kg → 1.50×10<sup>7</sup> J/kg、100 kg では 1.5000×10<sup>9</sup> J → 1.50×10<sup>9</sup> J です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>遠点でも円軌道2の速さで回っていると思う</strong>ことです。楕円の遠点の速さは 2000.0000 m/s → 2.00×10<sup>3</sup> m/s で、円軌道2の速さ 3162.2777 m/s → 3.16×10<sup>3</sup> m/s より小さいので、遠点でもう1回加速が要ります。2つ目は、<strong>Δv の合計を v<sub>2</sub> − v<sub>1</sub> とすること</strong>です。外側の軌道ほど速さは小さいのに、噴射は2回とも進行方向への加速です。あいだの楕円航行で重力が衛星を 8000.0000 m/s → 8.00×10<sup>3</sup> m/s から 2000.0000 m/s → 2.00×10<sup>3</sup> m/s まで減速させるからです。3つ目は、<strong>乗り換えの時間を楕円の全周期とすること</strong>です。楕円は半周しか回らないので、時間は全周期の半分です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算</strong>で、時間の順に切り分けます。橋渡し量は、各噴射の Δv（噴射の前後をつなぎます）と、楕円航行中に変わらないエネルギー E と角運動量 h = r・v<sub>⊥</sub>（近点と遠点をつなぎます）です。</p>
+<p><strong>モデルの明記：</strong>地球は固定された中心として扱い、衛星は質点です。空気抵抗はなく、楕円航行中は重力だけが働きます。噴射は瞬間的で、噴射の瞬間は位置 r が変わりません（位置エネルギーは変わらず、運動エネルギーだけが跳びます）。楕円の近点は r<sub>1</sub>、遠点は r<sub>2</sub> で、長半径は a = (r<sub>1</sub> + r<sub>2</sub>)/2 = 2.5000×10<sup>7</sup> m → 2.50×10<sup>7</sup> m です。エネルギーは単位質量あたり（J/kg）で先に求め、⑤で m = 100 kg を掛けます。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>段階</th><th>r (m)</th><th>v (m/s)</th><th>E (J/kg)</th><th>周期 (s)</th></tr>
+<tr><td>円軌道1</td><td>1.0000×10<sup>7</sup></td><td>6324.5553</td><td>−2.0000×10<sup>7</sup></td><td>9934.5883</td></tr>
+<tr><td>噴射1の直後（近点）</td><td>1.0000×10<sup>7</sup></td><td>8000.0000</td><td>−8.0000×10<sup>6</sup></td><td>39269.9082（楕円）</td></tr>
+<tr><td>楕円航行の遠点</td><td>4.0000×10<sup>7</sup></td><td>2000.0000</td><td>−8.0000×10<sup>6</sup></td><td>移行は半分の 19634.9541</td></tr>
+<tr><td>円軌道2</td><td>4.0000×10<sup>7</sup></td><td>3162.2777</td><td>−5.0000×10<sup>6</sup></td><td>79476.7061</td></tr>
+<tr><td>式</td><td colspan="4">円軌道 v = √(μ/r)、楕円 v<sup>2</sup> = μ(2/r − 1/a)（vis-viva）、E = −μ/(2r)（楕円は −μ/(2a)）、h = r・v<sub>⊥</sub>、T = 2π√(r<sup>3</sup>/μ)（楕円は a）</td></tr>
+</table>
+<p>土台になっている問題：<a href="gravitation.html">第13問：万有引力・人工衛星</a>（円軌道の速さと周期の土台。IA の新しい点は、円軌道を2回離れて楕円でつなぐことです）、<a href="orbit-energy-map.html">組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出</a>（軌道のエネルギーの監査の土台。IA の新しい点は、噴射でエネルギーが跳ぶことです）、<a href="areal-velocity-map.html">組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定</a>（楕円の近点・遠点の速さの土台。IA の新しい点は、その楕円を乗り換えの橋として使うことです）、<a href="orbit-transfer.html">組み合わせ問題Y：人工衛星の軌道遷移</a>（同じ乗り換えを扱う先行問題で、数値は違います。IA の新しい点は、切り分けマップで監査し、罠・変奏・逆算まで見ることです）。前問：<a href="rolling-race-map.html">組み合わせ問題HZ：切り分けマップ第55問 滑らずに転がるレース：力とトルク→加速度の監査→レースの監査→摩擦の監査→エネルギーの配分の監査→極限と罠の監査→滑りの変奏→逆算測定</a>（HZ は並進と回転で切り分け、IA は時間の順に切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で2つの円軌道を監査します。②で噴射1を監査します。③で楕円航行を監査し、遠点の速さを2つの経路で出します。④で噴射2と Δv の合計を監査します。⑤でエネルギーを監査します。⑥で時間を監査します。⑦で罠と変奏を監査します。⑧で Δv<sub>1</sub> から行き先を逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-orbitTransferMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①円軌道ではv1=6324.5553。②噴射1では1675.4447。③楕円航行ではvp=8000.0000。④噴射2では1162.2777。⑤エネルギーでは-8.0000（10⁶J/kg）。⑥時間では5.4542h。⑦罠・変奏では9.0000（10⁷m）。⑧逆算では4.0000（10⁷m）。下段は小さい軌道図で、μ=4.0000×10¹⁴、r1=1.0000×10⁷、r2=4.0000×10⁷。橋渡し量はΔv・E・h。"></svg>
+<script type="application/json" id="scene-orbitTransferMap-map">{"type":"orbitTransferMap","phase":"map","mu":400000000000000,"r1":10000000,"r2":40000000,"m":100,"r2A":90000000,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①円軌道の監査</td><td>mv<sup>2</sup>/r = μ m/r<sup>2</sup></td><td>v<sub>1</sub>・v<sub>2</sub>・T<sub>1</sub>・T<sub>2</sub></td><td><strong>v<sub>1</sub> = 6324.5553 m/s、周期比 8.0000</strong></td></tr>
+<tr><td>②噴射1の監査</td><td>vis-viva、噴射中は r 一定</td><td>v<sub>p</sub>・Δv<sub>1</sub></td><td><strong>Δv<sub>1</sub> = 1675.4447 m/s</strong></td></tr>
+<tr><td>③楕円航行の監査</td><td>E と h が保存</td><td>v<sub>a</sub> の2経路</td><td><strong>h = 8.0000×10<sup>10</sup> m<sup>2</sup>/s</strong></td></tr>
+<tr><td>④噴射2の監査</td><td>遠点で円軌道の速さへ</td><td>Δv<sub>2</sub>・合計</td><td><strong>合計 2837.7223 m/s</strong></td></tr>
+<tr><td>⑤エネルギーの監査</td><td>ΔE は運動エネルギーの跳び</td><td>ΔE と 100 kg の合計</td><td><strong>ΔE 合計 1.5000×10<sup>7</sup> J/kg</strong></td></tr>
+<tr><td>⑥時間の監査</td><td>楕円の半周、周期は a</td><td>移行時間</td><td><strong>19634.9541 s（5.4542 時間）</strong></td></tr>
+<tr><td>⑦罠と変奏の監査</td><td>行き先変更・帰り</td><td>罠6つと変奏A・B</td><td><strong>変奏A Δv<sub>1</sub> = 2160.7261 m/s</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>Δv<sub>1</sub> → v<sub>p</sub> → a → r<sub>2</sub></td><td>行き先の復元と感度</td><td><strong>r<sub>2</sub> = 4.0000×10<sup>7</sup> m</strong></td></tr>
+</table>
+<ul>
+<li>① 円軌道——v<sub>1</sub> = 6324.5553 m/s、v<sub>2</sub> = 3162.2777 m/s。半径が4倍で速さは半分、周期は8倍</li>
+<li>② 噴射1——楕円の近点の速さ v<sub>p</sub> = 8000.0000 m/s、Δv<sub>1</sub> = 1675.4447 m/s</li>
+<li>③ 航行——E と h が保存し、遠点の速さ v<sub>a</sub> = 2000.0000 m/s が2経路で出る</li>
+<li>④ 噴射2——Δv<sub>2</sub> = 1162.2777 m/s、合計 2837.7223 m/s。2回とも進行方向への加速</li>
+<li>⑤ エネルギー——ΔE<sub>1</sub> = +1.2000×10<sup>7</sup> J/kg、ΔE<sub>2</sub> = +3.0000×10<sup>6</sup> J/kg。外側ほど遅いのに E は大きい</li>
+<li>⑥ 時間——移行は楕円周期 39269.9082 s の半分、19634.9541 s</li>
+<li>⑦ 罠：遠点速さに v<sub>2</sub> を使う、合計を v<sub>2</sub> − v<sub>1</sub> とする、全周期を使う、噴射で E が保存すると思う、周期に r<sub>1</sub> を使う、v<sub>p</sub> = v<sub>a</sub> とする</li>
+<li>⑧ 変奏——行き先 9.0000×10<sup>7</sup> m では Δv<sub>1</sub> が増え、帰りでは2回とも逆向きの噴射になる</li>
+<li>⑨ 逆算——Δv<sub>1</sub> = 1675.4447 m/s から r<sub>2</sub> = 4.0000×10<sup>7</sup> m が復元できる</li>
+</ul>
+<p>図の縮尺：軌道図は 1.0×10<sup>7</sup> m が 20 px（切り分けマップ下段の小図は 15 px）で、地球の半径は模式的に 12 px（小図は 8 px）です。速さの矢印は、噴射の図が 0.012 px/(m/s)、円軌道と航行の図が 0.009 px/(m/s) です。エネルギーの棒は 10<sup>6</sup> J/kg あたり 5 px、時間の棒は 0.0029 px/s、Δv の棒は 0.08 px/(m/s)、逆算の軸は 10<sup>7</sup> m あたり 1200 px です。箱は模式図で、縮尺はありません。矢印と棒の長さはすべて値×縮尺で決まります。</p>
+
+<div class="step" id="step1">
+<h2>① 円軌道の監査：半径が4倍で、速さは半分、周期は8倍</h2>
+<p>まず出発と到着の円軌道を監査します。円軌道では、重力が向心力になります。mv<sup>2</sup>/r = μ m/r<sup>2</sup> から質量が消えて、v = √(μ/r) です。r<sub>1</sub> = 1.0×10<sup>7</sup> m では v<sub>1</sub> = √(4.0×10<sup>14</sup>/1.0×10<sup>7</sup>) = 6324.5553 m/s → 6.32×10<sup>3</sup> m/s、r<sub>2</sub> = 4.0×10<sup>7</sup> m では v<sub>2</sub> = 3162.2777 m/s → 3.16×10<sup>3</sup> m/s です。半径が4倍になると速さはちょうど半分になります。周期は T = 2πr/v = 2π√(r<sup>3</sup>/μ) から、T<sub>1</sub> = 9934.5883 s → 9.93×10<sup>3</sup> s（2.7596 時間 → 2.76 時間）、T<sub>2</sub> = 79476.7061 s → 7.95×10<sup>4</sup> s（22.0769 時間 → 22.1 時間）です。周期の比は (r<sub>2</sub>/r<sub>1</sub>)<sup>3/2</sup> = 4<sup>3/2</sup> = 8.0000 → 8.00 で、T<sub>2</sub>/T<sub>1</sub> = 8.0000 → 8.00 と一致します。</p>
+<svg class="fig" data-scene="scene-orbitTransferMap-circular" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="円軌道の監査。地球を中心に半径の違う2つの円。v1=6324.5553、v2=3162.2777、g1=4.0000、g2=0.2500、T1=9934.5883s、T2=79476.7061s。v²/r=gで、T2/T1=8.0000。"></svg>
+<script type="application/json" id="scene-orbitTransferMap-circular">{"type":"orbitTransferMap","phase":"circular","mu":400000000000000,"r1":10000000,"r2":40000000,"m":100,"r2A":90000000,"sensF":1.01}</script>
+<p>向心加速度でも監査します。その場所の重力加速度は g = μ/r<sup>2</sup> から、g<sub>1</sub> = 4.0000 m/s<sup>2</sup> → 4.00 m/s<sup>2</sup>、g<sub>2</sub> = 0.2500 m/s<sup>2</sup> → 0.250 m/s<sup>2</sup> です。v<sup>2</sup>/r を計算すると、v<sub>1</sub><sup>2</sup>/r<sub>1</sub> = 4.0000 m/s<sup>2</sup> → 4.00 m/s<sup>2</sup>、v<sub>2</sub><sup>2</sup>/r<sub>2</sup> = 0.2500 m/s<sup>2</sup> → 0.250 m/s<sup>2</sup> で、重力とちょうど一致します。円軌道では「速さの2乗を半径で割ったものが、その場所の重力になる」ことが監査の形です。質量 m が式から消えるので、速さと周期は衛星の重さによらず、半径だけで決まります。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v<sub>1</sub> = 6324.5553 m/s、v<sub>2</sub> = 3162.2777 m/s、T<sub>1</sub> = 9934.5883 s、T<sub>2</sub> = 79476.7061 s。次の②では、円軌道1の上で加速して楕円に入る噴射1を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① v<sub>1</sub> = 6324.5553 m/s、v<sub>2</sub> = 3162.2777 m/s で半径4倍で速さが半分になること、g<sub>1</sub> = 4.0000 m/s<sup>2</sup>・g<sub>2</sub> = 0.2500 m/s<sup>2</sup> と v<sup>2</sup>/r が一致すること、T<sub>1</sub> = 9934.5883 s（2.7596 時間）・T<sub>2</sub> = 79476.7061 s（22.0769 時間）で比が 8.0000 であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 噴射1の監査：近点の速さは vis-viva で決まる</h2>
+<p>噴射1のスライスです。噴射の直後、衛星は近点が r<sub>1</sub>、遠点が r<sub>2</sub> の楕円軌道に入ります。楕円の長半径は a = (r<sub>1</sub> + r<sub>2</sub>)/2 = 2.5000×10<sup>7</sup> m → 2.50×10<sup>7</sup> m、中心と焦点の距離は c = (r<sub>2</sub> − r<sub>1</sub>)/2 = 1.5000×10<sup>7</sup> m → 1.50×10<sup>7</sup> m、離心率は e = c/a = 0.6000 → 0.600、短半径は b = √(a<sup>2</sup> − c<sup>2</sup>) = 2.0000×10<sup>7</sup> m → 2.00×10<sup>7</sup> m です。楕円上の速さは vis-viva の式 v<sup>2</sup> = μ(2/r − 1/a) で決まります。近点 r = r<sub>1</sub> では、v<sub>p</sub> = √(μ(2/r<sub>1</sub> − 1/a)) = 8000.0000 m/s → 8.00×10<sup>3</sup> m/s です。噴射1の速度変化は Δv<sub>1</sub> = v<sub>p</sub> − v<sub>1</sub> = 1675.4447 m/s → 1.68×10<sup>3</sup> m/s で、進行方向への加速です。</p>
+<svg class="fig" data-scene="scene-orbitTransferMap-burn1" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="噴射1の監査。近点でv1=6324.5553からvp=8000.0000へ加速し、Δv1=1675.4447。a=2.5000×10⁷m、e=0.6000。脱出速さ8944.2719未満で、v²/r=6.4000。"></svg>
+<script type="application/json" id="scene-orbitTransferMap-burn1">{"type":"orbitTransferMap","phase":"burn1","mu":400000000000000,"r1":10000000,"r2":40000000,"m":100,"r2A":90000000,"sensF":1.01}</script>
+<p>噴射1を2つの側面で監査します。1つ目は脱出との比較です。r<sub>1</sub> での脱出速さは √(2μ/r<sub>1</sub>) = √2・v<sub>1</sub> = 8944.2719 m/s → 8.94×10<sup>3</sup> m/s で、v<sub>p</sub> = 8000.0000 m/s → 8.00×10<sup>3</sup> m/s はこれより小さいので、衛星は楕円に束縛されたままです。脱出までに必要な Δv は 2619.7166 m/s → 2.62×10<sup>3</sup> m/s で、本問の Δv<sub>1</sub> はその約64%です。2つ目は向心加速度です。噴射の直後は v<sub>p</sub><sup>2</sup>/r<sub>1</sub> = 6.4000 m/s<sup>2</sup> → 6.40 m/s<sup>2</sup> で、重力 g<sub>1</sub> = 4.0000 m/s<sup>2</sup> → 4.00 m/s<sup>2</sup> より大きくなります。円軌道に必要な向心力より重力が小さいので、軌道は外側へ膨らみ、半径が増えていきます。これが「加速すると遠くへ行く」仕組みです。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>v<sub>p</sub> = 8000.0000 m/s、Δv<sub>1</sub> = 1675.4447 m/s、a = 2.5000×10<sup>7</sup> m、e = 0.6000。次の③では、エンジンを止めた楕円航行を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② a = 2.5000×10<sup>7</sup> m、c = 1.5000×10<sup>7</sup> m、b = 2.0000×10<sup>7</sup> m、e = 0.6000 であること、vis-viva から v<sub>p</sub> = 8000.0000 m/s、Δv<sub>1</sub> = 1675.4447 m/s であること、脱出速さ 8944.2719 m/s 未満で脱出までの Δv が 2619.7166 m/s であること、v<sub>p</sub><sup>2</sup>/r<sub>1</sub> = 6.4000 m/s<sup>2</sup> が g<sub>1</sub> = 4.0000 m/s<sup>2</sup> より大きいことを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 楕円航行の監査：E と h が保存し、遠点の速さが2経路で出る</h2>
+<p>楕円航行のスライスです。エンジンを止めているあいだは重力だけが働くので、エネルギー E と角運動量 h = r・v<sub>⊥</sub>（v<sub>⊥</sub> は半径に垂直な成分で、面積速度の2倍です）が保存します。楕円のエネルギーは E = −μ/(2a) = −8.0000×10<sup>6</sup> J/kg → −8.00×10<sup>6</sup> J/kg です。角運動量は近点で h = r<sub>1</sub>・v<sub>p</sub> = 8.0000×10<sup>10</sup> m<sup>2</sup>/s → 8.00×10<sup>10</sup> m<sup>2</sup>/s です（近点と遠点では速度が半径に垂直なので、v<sub>⊥</sub> = v です）。遠点の速さは2つの経路で出します。経路1は角運動量から v<sub>a</sub> = h/r<sub>2</sub> = 2000.0000 m/s → 2.00×10<sup>3</sup> m/s、経路2は vis-viva から v<sub>a</sub> = √(μ(2/r<sub>2</sub> − 1/a)) = 2000.0000 m/s → 2.00×10<sup>3</sup> m/s で、2経路が一致します。速さの比は v<sub>p</sub>/v<sub>a</sub> = 4.0000 → 4.00 で、半径の比 r<sub>2</sub>/r<sub>1</sub> = 4.0000 → 4.00 の逆になっています。</p>
+<svg class="fig" data-scene="scene-orbitTransferMap-coast" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="楕円航行の監査。vp=8000.0000、va=2000.0000、h=r1・vp=r2・va=8.0000×10¹⁰、E=-8.0000×10⁶。G点（r=a）ではv=4000.0000、vt=3200.0000、vr=2400.0000。vaは2経路で一致する。"></svg>
+<script type="application/json" id="scene-orbitTransferMap-coast">{"type":"orbitTransferMap","phase":"coast","mu":400000000000000,"r1":10000000,"r2":40000000,"m":100,"r2A":90000000,"sensF":1.01}</script>
+<p>途中点でも監査します。r = a = 2.5000×10<sup>7</sup> m → 2.50×10<sup>7</sup> m の点（楕円の上端、図の G 点）では、vis-viva から v = 4000.0000 m/s → 4.00×10<sup>3</sup> m/s です。横成分は v<sub>⊥</sub> = h/r = 3200.0000 m/s → 3.20×10<sup>3</sup> m/s、半径方向の成分は v<sub>r</sub> = √(v<sup>2</sup> − v<sub>⊥</sub><sup>2</sup>) = 2400.0000 m/s → 2.40×10<sup>3</sup> m/s で、2400・3200・4000 の3-4-5の直角三角形になっています。エネルギーも、運動エネルギー 8.0000×10<sup>6</sup> J/kg → 8.00×10<sup>6</sup> J/kg と位置エネルギー −1.6000×10<sup>7</sup> J/kg → −1.60×10<sup>7</sup> J/kg の和が −8.0000×10<sup>6</sup> J/kg → −8.00×10<sup>6</sup> J/kg で閉じます。遠点では v<sub>a</sub><sup>2</sup>/r<sub>2</sub> = 0.1000 m/s<sup>2</sup> → 0.100 m/s<sup>2</sup> で、重力 g<sub>2</sub> = 0.2500 m/s<sup>2</sup> → 0.250 m/s<sup>2</sup> より小さいので、このままでは軌道が内側へ落ちていきます。遠点で止まるには、もう1回の噴射が要ります。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>v<sub>a</sub> = 2000.0000 m/s、E = −8.0000×10<sup>6</sup> J/kg、h = 8.0000×10<sup>10</sup> m<sup>2</sup>/s。次の④では、遠点での噴射2を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ E = −8.0000×10<sup>6</sup> J/kg、h = 8.0000×10<sup>10</sup> m<sup>2</sup>/s が航行中に保存すること、v<sub>a</sub> = 2000.0000 m/s が h/r<sub>2</sub> と vis-viva の2経路で一致し速さの比が 4.0000 であること、G 点で v = 4000.0000 m/s、v<sub>⊥</sub> = 3200.0000 m/s、v<sub>r</sub> = 2400.0000 m/s の3-4-5になりエネルギーが閉じること、遠点の v<sub>a</sub><sup>2</sup>/r<sub>2</sub> = 0.1000 m/s<sup>2</sup> が g<sub>2</sub> より小さいことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 噴射2の監査：合計は速さの差ではない</h2>
+<p>噴射2のスライスです。遠点で円軌道2に入るには、速さを v<sub>a</sub> = 2000.0000 m/s → 2.00×10<sup>3</sup> m/s から v<sub>2</sub> = 3162.2777 m/s → 3.16×10<sup>3</sup> m/s まで上げる必要があります。Δv<sub>2</sub> = v<sub>2</sub> − v<sub>a</sub> = 1162.2777 m/s → 1.16×10<sup>3</sup> m/s で、これも進行方向への加速です。Δv の合計は Δv<sub>1</sub> + Δv<sub>2</sub> = 2837.7223 m/s → 2.84×10<sup>3</sup> m/s です。ここで素朴な差 v<sub>2</sub> − v<sub>1</sub> = −3162.2777 m/s → −3.16×10<sup>3</sup> m/s と比べます。これは出発と到着の速さの差にすぎず、噴射の合計ではありません。あいだの航行で重力が速さを 8000.0000 m/s → 8.00×10<sup>3</sup> m/s から 2000.0000 m/s → 2.00×10<sup>3</sup> m/s まで落とすので、2回の加速を合わせても、最後の速さは出発より小さくなります。</p>
+<svg class="fig" data-scene="scene-orbitTransferMap-burn2" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="噴射2の監査。遠点でva=2000.0000からv2=3162.2777へ加速し、Δv2=1162.2777。合計2837.7223で、素朴な差3162.2777とは違う。両噴射とも進行方向。"></svg>
+<script type="application/json" id="scene-orbitTransferMap-burn2">{"type":"orbitTransferMap","phase":"burn2","mu":400000000000000,"r1":10000000,"r2":40000000,"m":100,"r2A":90000000,"sensF":1.01}</script>
+<p>Δv の合計を監査します。図の下段の棒は、Δv<sub>1</sub> と Δv<sub>2</sub> の積み上げ（合計 2837.7223 m/s → 2.84×10<sup>3</sup> m/s）と、素朴な差の大きさ 3162.2777 m/s → 3.16×10<sup>3</sup> m/s を比べたものです。素朴な差のほうが大きいのは、重力による減速の分が差に含まれているからです。噴射の合計として数えるのは、エンジンが出した速度変化だけです。2回の噴射のあいだに重力がした仕事は、⑤のエネルギーで監査します。「外側へ行くのに2回とも加速する」という一見の矛盾は、航行中の減速を数に入れると解けます。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Δv<sub>2</sub> = 1162.2777 m/s、合計 2837.7223 m/s、素朴な差 −3162.2777 m/s との区別。次の⑤では、エネルギーの増え方を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Δv<sub>2</sub> = 1162.2777 m/s が進行方向への加速であること、合計が 2837.7223 m/s であること、素朴な差 v<sub>2</sub> − v<sub>1</sub> = −3162.2777 m/s が噴射の合計ではない理由（航行中に重力が 8000.0000 から 2000.0000 m/s へ減速させる）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ エネルギーの監査：遅いのにエネルギーは大きい</h2>
+<p>エネルギーのスライスです。単位質量あたりのエネルギーは、円軌道では E = −μ/(2r)、楕円では E = −μ/(2a) です。円軌道1は E<sub>1</sub> = −2.0000×10<sup>7</sup> J/kg → −2.00×10<sup>7</sup> J/kg、楕円は E<sub>e</sub> = −8.0000×10<sup>6</sup> J/kg → −8.00×10<sup>6</sup> J/kg、円軌道2は E<sub>2</sub> = −5.0000×10<sup>6</sup> J/kg → −5.00×10<sup>6</sup> J/kg です。噴射1での増加は ΔE<sub>1</sub> = +1.2000×10<sup>7</sup> J/kg → +1.20×10<sup>7</sup> J/kg、噴射2では ΔE<sub>2</sub> = +3.0000×10<sup>6</sup> J/kg → +3.00×10<sup>6</sup> J/kg、合計は +1.5000×10<sup>7</sup> J/kg → +1.50×10<sup>7</sup> J/kg です。m = 100 kg では、噴射1が 1.2000×10<sup>9</sup> J → 1.20×10<sup>9</sup> J、噴射2が 3.0000×10<sup>8</sup> J → 3.00×10<sup>8</sup> J、合計 1.5000×10<sup>9</sup> J → 1.50×10<sup>9</sup> J です。</p>
+<svg class="fig" data-scene="scene-orbitTransferMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの監査。E1=-2.0000、Ee=-8.0000、E2=-5.0000（10⁶J/kg）。ΔE1=+1.2000×10⁷、ΔE2=+3.0000×10⁶。100kgでは1.2000×10⁹Jと3.0000×10⁸J。近点KE=3.2000×10⁷、PE=-4.0000×10⁷、遠点KE=2.0000×10⁶、PE=-1.0000×10⁷で、和はどちらも-8.0000×10⁶。"></svg>
+<script type="application/json" id="scene-orbitTransferMap-energy">{"type":"orbitTransferMap","phase":"energy","mu":400000000000000,"r1":10000000,"r2":40000000,"m":100,"r2A":90000000,"sensF":1.01}</script>
+<p>エネルギーを監査します。噴射の瞬間は r が変わらないので、位置エネルギーは変わらず、ΔE は運動エネルギーの跳びとちょうど一致します。噴射1では (v<sub>p</sub><sup>2</sup> − v<sub>1</sub><sup>2</sup>)/2 = 1.2000×10<sup>7</sup> J/kg → 1.20×10<sup>7</sup> J/kg、噴射2では (v<sub>2</sub><sup>2</sup> − v<sub>a</sub><sup>2</sup>)/2 = 3.0000×10<sup>6</sup> J/kg → 3.00×10<sup>6</sup> J/kg です。運動エネルギーと位置エネルギーの内訳も閉じます。近点では運動エネルギー 3.2000×10<sup>7</sup> J/kg → 3.20×10<sup>7</sup> J/kg、位置エネルギー −4.0000×10<sup>7</sup> J/kg → −4.00×10<sup>7</sup> J/kg、遠点では運動エネルギー 2.0000×10<sup>6</sup> J/kg → 2.00×10<sup>6</sup> J/kg、位置エネルギー −1.0000×10<sup>7</sup> J/kg → −1.00×10<sup>7</sup> J/kg で、和はどちらも −8.0000×10<sup>6</sup> J/kg → −8.00×10<sup>6</sup> J/kg です。円軌道では運動エネルギー = −E、位置エネルギー = 2E という関係も成り立ちます（円軌道1：2.0000×10<sup>7</sup> J/kg → 2.00×10<sup>7</sup> J/kg と −4.0000×10<sup>7</sup> J/kg → −4.00×10<sup>7</sup> J/kg）。外側の軌道が遅いのに E が大きいのは、位置エネルギーの増加（−4.0000×10<sup>7</sup> J/kg → −4.00×10<sup>7</sup> J/kg から −1.0000×10<sup>7</sup> J/kg → −1.00×10<sup>7</sup> J/kg へ +3.0000×10<sup>7</sup> J/kg → +3.00×10<sup>7</sup> J/kg）が、運動エネルギーの減少（−1.5000×10<sup>7</sup> J/kg → −1.50×10<sup>7</sup> J/kg）を上回るからです。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>ΔE<sub>1</sub> = +1.2000×10<sup>7</sup> J/kg、ΔE<sub>2</sub> = +3.0000×10<sup>6</sup> J/kg、合計 +1.5000×10<sup>7</sup> J/kg（100 kg で 1.5000×10<sup>9</sup> J）。次の⑥では、乗り換えの時間を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ E<sub>1</sub> = −2.0000×10<sup>7</sup> J/kg、E<sub>e</sub> = −8.0000×10<sup>6</sup> J/kg、E<sub>2</sub> = −5.0000×10<sup>6</sup> J/kg であること、ΔE が運動エネルギーの跳びと一致し合計が +1.5000×10<sup>7</sup> J/kg（100 kg で 1.5000×10<sup>9</sup> J）であること、近点と遠点の運動エネルギー・位置エネルギーの和がどちらも −8.0000×10<sup>6</sup> J/kg に閉じること、円軌道で運動エネルギー = −E・位置エネルギー = 2E であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 時間の監査：移行は楕円周期の半分</h2>
+<p>時間のスライスです。楕円の周期は長半径 a で決まります。T<sub>e</sub> = 2π√(a<sup>3</sup>/μ) = 39269.9082 s → 3.93×10<sup>4</sup> s（10.9083 時間 → 10.9 時間）です。乗り換えでは楕円を半周しか回らないので、移行時間はその半分の 19634.9541 s → 1.96×10<sup>4</sup> s（5.4542 時間 → 5.45 時間）です。周期の比でも監査します。T<sub>e</sub>/T<sub>1</sub> = (a/r<sub>1</sub>)<sup>3/2</sup> = 2.5<sup>3/2</sup> = 3.9528 → 3.95 で、39269.9082 s → 3.93×10<sup>4</sup> s と 9934.5883 s → 9.93×10<sup>3</sup> s の比と一致します。移行時間は T<sub>1</sub> の 1.9764 倍 → 1.98 倍です。</p>
+<svg class="fig" data-scene="scene-orbitTransferMap-time" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="時間の監査。T1=9934.5883s、移行19634.9541s、Te=39269.9082s、T2=79476.7061s。T2/T1=8.0000、Te/T1=3.9528。移行=5.4542時間、T2=22.0769時間。全周期39269.9082sは罠。"></svg>
+<script type="application/json" id="scene-orbitTransferMap-time">{"type":"orbitTransferMap","phase":"time","mu":400000000000000,"r1":10000000,"r2":40000000,"m":100,"r2A":90000000,"sensF":1.01}</script>
+<p>時間を監査します。周期の式に入るのは、円軌道では半径 r、楕円では長半径 a です。移行時間に楕円の全周期 39269.9082 s → 3.93×10<sup>4</sup> s を使うのは罠で、近点から遠点までは半周です。また、周期に r<sub>1</sub> を使うと 9934.5883 s → 9.93×10<sup>3</sup> s、r<sub>2</sub> を使うと 79476.7061 s → 7.95×10<sup>4</sup> s になり、どちらも楕円の周期ではありません。半周という幾何が、時間の監査の要点です。なお、近点から遠点までの半周と、遠点から近点までの半周は、面積速度が一定なので同じ時間です（⑦の帰りでも同じ移行時間になります）。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>T<sub>e</sub> = 39269.9082 s、移行時間 19634.9541 s（5.4542 時間）、T<sub>e</sub>/T<sub>1</sub> = 3.9528。次の⑦では、罠と変奏を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ T<sub>e</sub> = 39269.9082 s（10.9083 時間）、移行時間がその半分の 19634.9541 s（5.4542 時間）であること、T<sub>e</sub>/T<sub>1</sub> = 3.9528 = 2.5<sup>3/2</sup> であること、全周期や r<sub>1</sub>・r<sub>2</sub> の周期を使うのが罠であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠と変奏の監査：行き先を変えると Δv<sub>1</sub> が増える</h2>
+<p>罠を監査します。罠1：遠点の速さに円軌道2の速さ 3162.2777 m/s → 3.16×10<sup>3</sup> m/s を使う——まちがいです。遠点の速さは 2000.0000 m/s → 2.00×10<sup>3</sup> m/s で、罠の値を使うと Δv<sub>2</sub> = 0 になってしまいます。罠2：Δv の合計を v<sub>2</sub> − v<sub>1</sub> = −3162.2777 m/s → −3.16×10<sup>3</sup> m/s とする——まちがいです。合計は +2837.7223 m/s → +2.84×10<sup>3</sup> m/s で、2回とも加速です。罠3：移行時間を楕円の全周期 39269.9082 s → 3.93×10<sup>4</sup> s とする——まちがいです。正しくは半分の 19634.9541 s → 1.96×10<sup>4</sup> s です。罠4：噴射の前後でエネルギーが保存する（ΔE = 0）とする——まちがいです。噴射が仕事をして、ΔE<sub>1</sub> = +1.2000×10<sup>7</sup> J/kg → +1.20×10<sup>7</sup> J/kg だけ増えます。エネルギーが保存するのは、エンジンを止めた航行中だけです。</p>
+<svg class="fig" data-scene="scene-orbitTransferMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠と変奏の監査。罠1は遠点2000.0000に対して誤3162.2777。罠2は合計2837.7223に対して誤-3162.2777。罠3は移行19634.9541に対して誤39269.9082。罠4は噴射でΔE≠0、ΔE1=+1.2000×10⁷。罠5は周期はaで決まるのに対して誤9934.5883。罠6はvp≠va（比4）でh=8.0000×10¹⁰。変奏Aはr2=9.0000×10⁷、Δv1=2160.7261、移行55536.0367s。変奏Bは帰りで先に1162.2777、ΔEは負・時間同じ。"></svg>
+<script type="application/json" id="scene-orbitTransferMap-trap">{"type":"orbitTransferMap","phase":"trap","mu":400000000000000,"r1":10000000,"r2":40000000,"m":100,"r2A":90000000,"sensF":1.01}</script>
+<p>罠5：楕円の周期に r<sub>1</sub>（または r<sub>2</sub>）を使う——まちがいです。周期は長半径 a で決まり、r<sub>1</sub> では 9934.5883 s → 9.93×10<sup>3</sup> s、r<sub>2</sub> では 79476.7061 s → 7.95×10<sup>4</sup> s になってしまいます。罠6：近点と遠点で速さが同じ（v<sub>p</sub> = v<sub>a</sub>）とする——まちがいです。h = r・v<sub>⊥</sub> が保存するので速さの比は半径の比の逆で、v<sub>p</sub>/v<sub>a</sub> = 4.0000 → 4.00 です。v<sub>a</sub> = v<sub>p</sub> とすると h は 3.2000×10<sup>11</sup> m<sup>2</sup>/s → 3.20×10<sup>11</sup> m<sup>2</sup>/s になって保存しません。6つの罠はすべて、保存量の切り分け（航行中だけ保存する）と、噴射の瞬間の条件（r 一定）で検出できます。</p>
+<p>変奏A：行き先を r<sub>2</sub> = 9.0000×10<sup>7</sup> m → 9.00×10<sup>7</sup> m に変えます。a = 5.0000×10<sup>7</sup> m → 5.00×10<sup>7</sup> m、e = 0.8000 → 0.800、b = 3.0000×10<sup>7</sup> m → 3.00×10<sup>7</sup> m です。v<sub>p</sub> = 8485.2814 m/s → 8.49×10<sup>3</sup> m/s、v<sub>a</sub> = 942.8090 m/s → 943 m/s、v<sub>2</sub> = 2108.1851 m/s → 2.11×10<sup>3</sup> m/s で、Δv<sub>1</sub> = 2160.7261 m/s → 2.16×10<sup>3</sup> m/s、Δv<sub>2</sub> = 1165.3761 m/s → 1.17×10<sup>3</sup> m/s、合計 3326.1021 m/s → 3.33×10<sup>3</sup> m/s です。移行時間は 55536.0367 s → 5.55×10<sup>4</sup> s（15.4267 時間 → 15.4 時間）、行き先の周期は 268233.8832 s → 2.68×10<sup>5</sup> s で T<sub>1</sub> の 27.0000 倍 → 27.0 倍です。エネルギーは E<sub>2</sub> = −2.2222×10<sup>6</sup> J/kg → −2.22×10<sup>6</sup> J/kg、ΔE<sub>1</sub> = +1.6000×10<sup>7</sup> J/kg → +1.60×10<sup>7</sup> J/kg、ΔE<sub>2</sub> = +1.7778×10<sup>6</sup> J/kg → +1.78×10<sup>6</sup> J/kg です。注目点として、行き先を遠くすると Δv<sub>1</sub> は大きく増えますが、Δv<sub>2</sub> は 1162.2777 m/s → 1.16×10<sup>3</sup> m/s から 1165.3761 m/s → 1.17×10<sup>3</sup> m/s へほとんど変わりません。遠点の速さと円軌道の速さが、どちらも小さくなるからです。変奏B：帰り（r<sub>2</sub> から r<sub>1</sub> へ）では、同じ楕円を逆向きに使います。噴射は2回とも逆向き（減速）で、大きさは先に 1162.2777 m/s → 1.16×10<sup>3</sup> m/s、次に 1675.4447 m/s → 1.68×10<sup>3</sup> m/s、ΔE は −3.0000×10<sup>6</sup> J/kg → −3.00×10<sup>6</sup> J/kg と −1.2000×10<sup>7</sup> J/kg → −1.20×10<sup>7</sup> J/kg で、移行時間は同じ 19634.9541 s → 1.96×10<sup>4</sup> s です。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>罠は遠点速さ・合計の符号・全周期・ΔE = 0・周期の半径・v<sub>p</sub> = v<sub>a</sub> です。変奏Aでは Δv<sub>1</sub> = 2160.7261 m/s、Δv<sub>2</sub> = 1165.3761 m/s、移行 55536.0367 s で、変奏Bでは逆向きの噴射で ΔE が負になり、時間は同じです。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠1の 3162.2777 の流用・罠2の −3162.2777・罠3の全周期 39269.9082 s・罠4の ΔE = 0・罠5の周期への r<sub>1</sub> の使用・罠6の v<sub>p</sub> = v<sub>a</sub> がすべてまちがいであること、変奏Aで Δv<sub>1</sub> = 2160.7261 m/s・Δv<sub>2</sub> = 1165.3761 m/s・合計 3326.1021 m/s・移行 55536.0367 s・E<sub>2</sub> = −2.2222×10<sup>6</sup> J/kg であること、変奏Bで噴射が逆向きになり ΔE が負で時間が同じであることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：Δv<sub>1</sub> から行き先を当てる</h2>
+<p>最後のスライスです。今度は向きを逆にします。出発の円軌道（r<sub>1</sub> と μ）が分かっていて、噴射1の Δv<sub>1</sub> = 1675.4447 m/s → 1.68×10<sup>3</sup> m/s が測れたとします。近点の速さは v<sub>p</sub> = v<sub>1</sub> + Δv<sub>1</sub> = 8000.0000 m/s → 8.00×10<sup>3</sup> m/s です。vis-viva を a について解くと、1/a = 2/r<sub>1</sub> − v<sub>p</sub><sup>2</sup>/μ = 4.0000×10<sup>−8</sup> m<sup>−1</sup> → 4.00×10<sup>−8</sup> m<sup>−1</sup> となり、a = 2.5000×10<sup>7</sup> m → 2.50×10<sup>7</sup> m が出ます。行き先は r<sub>2</sub> = 2a − r<sub>1</sub> = 4.0000×10<sup>7</sup> m → 4.00×10<sup>7</sup> m と復元できます。もう1つの経路として、移行時間からも閉じます。a = (μ(t/π)<sup>2</sup>)<sup>1/3</sup> に移行時間 19634.9541 s → 1.96×10<sup>4</sup> s を入れると同じ a = 2.5000×10<sup>7</sup> m → 2.50×10<sup>7</sup> m になり、r<sub>2</sub> が同じ値になります。</p>
+<svg class="fig" data-scene="scene-orbitTransferMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定Δv1=1675.4447からvp=8000.0000、a=2.5000、r2=4.0000（10⁷m）。r2軸ではΔv1-1%で3.9177、基準4.0000、Δv1+1%で4.0853。経路1はΔv1から、経路2は移行時間からa=2.5000でr2同じ。感度±1%で最大0.0853×10⁷m以内。"></svg>
+<script type="application/json" id="scene-orbitTransferMap-inverse">{"type":"orbitTransferMap","phase":"inverse","mu":400000000000000,"r1":10000000,"r2":40000000,"m":100,"r2A":90000000,"sensF":1.01}</script>
+<p>逆算を監査します。感度も見ます。Δv<sub>1</sub> の測定が +1% ずれると v<sub>p</sub> = 8016.7544 m/s → 8.02×10<sup>3</sup> m/s、r<sub>2</sub> = 4.0853×10<sup>7</sup> m → 4.09×10<sup>7</sup> m になり、−1% ずれると v<sub>p</sub> = 7983.2456 m/s → 7.98×10<sup>3</sup> m/s、r<sub>2</sub> = 3.9177×10<sup>7</sup> m → 3.92×10<sup>7</sup> m になります。行き先のずれは最大で 0.0853×10<sup>7</sup> m → 8.53×10<sup>5</sup> m で、半径の2%ほどです。逆算が使えるのは、出発の r<sub>1</sub> と μ が分かっていて、噴射が近点で進行方向に行われた場合です。Δv<sub>1</sub> だけでは v<sub>p</sub> が決まらないので、r<sub>1</sub> の情報が要ります。逆算の手順は、②の vis-viva と⑥の周期の式を逆向きにたどることです。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Δv<sub>1</sub> = 1675.4447 m/s から v<sub>p</sub> = 8000.0000 m/s、a = 2.5000×10<sup>7</sup> m、r<sub>2</sub> = 4.0000×10<sup>7</sup> m が復元でき、移行時間の経路でも閉じます。感度は Δv<sub>1</sub> ±1% で r<sub>2</sub> = 4.0853×10<sup>7</sup> m・3.9177×10<sup>7</sup> m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δv<sub>1</sub> = 1675.4447 m/s から v<sub>p</sub> = 8000.0000 m/s、1/a = 4.0000×10<sup>−8</sup> m<sup>−1</sup>、a = 2.5000×10<sup>7</sup> m、r<sub>2</sub> = 4.0000×10<sup>7</sup> m が復元できること、移行時間の経路でも同じ a になること、感度が Δv<sub>1</sub> +1% で r<sub>2</sub> = 4.0853×10<sup>7</sup> m・−1% で 3.9177×10<sup>7</sup> m になること、逆算には r<sub>1</sub> と μ が要ることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第56問です。①円軌道の監査では、半径が4倍で速さが半分・周期が8倍になることを見ました。②噴射1の監査では、vis-viva で近点の速さが決まり、加速すると軌道が外へ膨らむことを見ました。③楕円航行の監査では、E と h が保存し、遠点の速さが2経路で出ることを見ました。④噴射2の監査では、合計が速さの差ではなく、2回とも加速であることを見ました。⑤エネルギーの監査では、外側ほど遅いのにエネルギーが大きい理由を見ました。⑥時間の監査では、移行が楕円周期の半分であることを見ました。⑦罠と変奏の監査では、行き先を遠くすると Δv<sub>1</sub> が増えることと、帰りでは噴射が逆向きになることを見ました。⑧逆算測定では、Δv<sub>1</sub> から行き先を判定しました。時間の順に切り分け、橋渡し量「Δv・E・h」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="gravitation.html">第13問：万有引力・人工衛星</a>（円軌道の土台。IA は円軌道を楕円でつなぐ）、<a href="orbit-energy-map.html">組み合わせ問題GQ：切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出</a>（エネルギーの土台。IA は噴射で跳ぶエネルギー）、<a href="areal-velocity-map.html">組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定</a>（楕円の速さの土台。IA は楕円を橋に使う）、<a href="orbit-transfer.html">組み合わせ問題Y：人工衛星の軌道遷移</a>（先行問題。IA は切り分けマップで監査する）、<a href="rolling-race-map.html">組み合わせ問題HZ：切り分けマップ第55問 滑らずに転がるレース：力とトルク→加速度の監査→レースの監査→摩擦の監査→エネルギーの配分の監査→極限と罠の監査→滑りの変奏→逆算測定</a>（前問。HZ は並進と回転、IA は時間の順）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboOrbitTransferMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
