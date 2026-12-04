@@ -1631,6 +1631,12 @@
   <p><a href="content/mechanics/banked-curve-map.html">切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査のドリルを開く →</a></p>
   <p id="progress-combo-banked-curve-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第67問。共通量の切り分け（直列は電流 I が共通、並列は電圧 V が共通）と配分の切り分け（共通量でない量は抵抗に比例するか反比例するか）と検算の切り分け（Req の大小と電力の2経路一致）（共通量の切り分け→直列→並列→混合→罠→熱→逆算→変化）で切り、橋渡し量（I・V・Req・P）でつなぐ。設定は理想電池 12.0000 V、R<sub>1</sub> = 6.0000 Ω、R<sub>2</sub> = 3.0000 Ω、R<sub>3</sub> = 6.0000 Ω。第19問（直流回路）とは違い、IL は共通量による配分の反転と監査が主題。HV（ばねの直列・並列）とは違い、IL はその電気版で電力配分が反転する。IB（コンデンサーの直列・並列）とは違い、IL は合成が逆の抵抗の合成。HO（内部抵抗）とは違い、IL は理想電池で端子電圧が下がらない。IJ（熱量保存）とは違い、IL は熱を供給する発熱側の監査。①共通量：直列 Req = 9.0000 Ω・I = 1.3333 A、並列 Req = 2.0000 Ω、目安は 2.0000 &lt; 3.0000・9.0000 &gt; 6.0000。②直列：V<sub>1</sub> = 8.0000 V、P<sub>1</sub> = 10.6667 W、合計 16.0000 W、大きい R<sub>1</sub> が 66.6667%。③並列：I<sub>1</sub> = 2.0000 A、I<sub>2</sub> = 4.0000 A、P<sub>2</sub> = 48.0000 W、合計 72.0000 W、小さい R<sub>2</sub> が 66.6667%（反転）。④混合：Req = 8.0000 Ω、I = 1.5000 A、合計 18.0000 W、配分は 75.0000%・16.6667%・8.3333%。⑤罠：並列を和で計算（−77.7778%）、全電圧（+125.0000%）、分流の分子（+100.0000%）、大小は並列で逆。⑥熱：60 s で直列 960.0000 J・並列 4320.0000 J、ΔT は 2.2857/10.2857°C。⑦逆算：全電流 5.0000 A から Rx = 4.0000 Ω、感度は逆向きに約1.67倍。⑧変化：追加で 8.0000 A、短絡で 2.2500 倍、24 V で電力4倍、断線は並列で生き残る。橋渡し量は「I・V・Req・P」。</p>
+  <p><a href="content/mechanics/resistor-series-parallel-map.html">切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査のドリルを開く →</a></p>
+  <p id="progress-combo-resistor-series-parallel-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2374,6 +2380,8 @@
       p.comboCalorimetryMapDone ? '進捗：組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査は未完了';
     document.getElementById('progress-combo-banked-curve-map').textContent =
       p.comboBankedCurveMapDone ? '進捗：組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査は未完了';
+    document.getElementById('progress-combo-resistor-series-parallel-map').textContent =
+      p.comboResistorSeriesParallelMapDone ? '進捗：組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2678,6 +2686,7 @@
     document.getElementById('progress-combo-sound-decibel-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-calorimetry-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-banked-curve-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-resistor-series-parallel-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
