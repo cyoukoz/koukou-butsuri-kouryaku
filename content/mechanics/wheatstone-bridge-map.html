@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HI：切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HI：切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定</h1>
+<p>起電力 V<sub>0</sub> = 6.0 V の電源を上節点 A と下節点 C の間につなぎます。左枝は A−R<sub>1</sub>−B−R<sub>2</sub>−C（R<sub>1</sub> = 100 Ω、R<sub>2</sub> = 200 Ω）、右枝は A−R<sub>3</sub>−D−R<sub>x</sub>−C（R<sub>3</sub> = 150 Ω は値の分かっている標準抵抗、R<sub>x</sub> は未知の抵抗）で、節点 B と D の間に内部抵抗 R<sub>g</sub> = 50 Ω の検流計をつなぎます。標準抵抗 R<sub>3</sub> を調整して検流計が 0 を指した（零位）とき、未知抵抗 R<sub>x</sub> はいくらでしょうか。求めるものは、(1) 左枝の中点 B の電位、(2) 右枝の中点 D の電位が R<sub>x</sub> でどう変わるか、(3) 零位になる条件とそのときの R<sub>x</sub>、(4) 零位からずれたときに検流計に流れる電流と、その向きと大きさから R<sub>x</sub> を逆算できるか、です。答えの一部は先に言っておくと、零位は R<sub>3</sub> = 150 Ω で R<sub>x</sub> = 300 Ω のときで、R<sub>x</sub> が 10% 大きい 330 Ω では検流計に 0.569 mA が D から B へ流れます。</p>
+<p>この問題は、回路全体の合成抵抗を求めるだけでは解けません。検流計の枝があるため、電流は単純な並列分割にならず、零位の条件は「2つの中点の電位が等しい」という電位の比較で決まります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>枝と節点（左枝の分圧→右枝の分圧→零位の比→ずれと逆算）</strong>で切り分けます。橋渡し量は、V<sub>B</sub> → V<sub>D</sub>(R<sub>x</sub>) → 比 → I<sub>g</sub> → R<sub>x</sub> の逆算です。<strong>符号規約は最初に固定します。</strong>電位は C を 0 V とし、検流計の電流 I<sub>g</sub> は B→D を正とします。図と本文でこの規約を一致させます。</p>
+<p><strong>モデルの明記：</strong>電源は内部抵抗のない理想電源とし、A−C 間の電圧は電流によらず V<sub>0</sub> = 6.0 V に保たれます。導線の抵抗は無視します。検流計は内部抵抗 R<sub>g</sub> = 50 Ω の抵抗として扱い、電流が 0 のときだけ「零位」と判定します。主問では R<sub>3</sub> = 150 Ω で零位が得られたものとし、④では R<sub>x</sub> が平衡値からずれた場合を監査します。表示は有効数字3桁とし、厳密値（4〜5桁）を併記します。</p>
+<p>土台になっている問題：<a href="dc-circuit.html">第19問・直流回路</a>（直列・並列の合成抵抗と、枝電流・消費電力の求め方の土台。HI の2つの枝はどちらも直列の分圧で、平衡時の全体はその並列です）、<a href="parallel-wire-force-map.html">組み合わせ問題HA・切り分けマップ第30問 直流回路→直線電流の磁場→平行導線の力→摩擦の閾値</a>（直流回路を切り分けて枝電流を求め、橋渡し量で次の系へつなぐ土台。HA は電流から磁場と力へ進み、HI は電位の比較から抵抗の測定へ進む点が違います）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で左枝の分圧から目標電位 V<sub>B</sub> を決めます。②で右枝の電位 V<sub>D</sub>(R<sub>x</sub>) の関数を作ります。③で V<sub>B</sub> = V<sub>D</sub> の零位条件を比の形にし、R<sub>x</sub> を求めて電力まで監査します。④で零位からずれたときの検流計電流を厳密に求め、向きと大きさから R<sub>x</sub> へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-wheatstoneBridgeMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①左枝の分圧ではVB=4.00V。②右枝の分圧ではVD(Rx)の曲線。③零位の比0.5000からRx=300Ω。④ずれと逆算ではIgからRxへ戻る。橋渡し量はVB→VD(Rx)→比→Ig。"></svg>
+<script type="application/json" id="scene-wheatstoneBridgeMap-map">{"type":"wheatstoneBridgeMap","phase":"map","V0V":6,"R1Ohm":100,"R2Ohm":200,"R3Ohm":150,"RgOhm":50,"RxOffHighOhm":330,"RxOffLowOhm":270,"R1VaryAOhm":200,"R2VaryAOhm":100,"RgVaryBOhm":0,"R3VaryCOhm":300,"V0LowV":3,"V0HighV":12}</script>
+<table>
+<tr><th>スライス</th><th>枝・節点の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①左枝の分圧</td><td>V<sub>B</sub> = V<sub>0</sub>R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)</td><td>目標電位 V<sub>B</sub> と枝電流</td><td><strong>V<sub>B</sub> = 4.00 V</strong></td></tr>
+<tr><td>②右枝の分圧</td><td>V<sub>D</sub> = V<sub>0</sub>R<sub>x</sub>/(R<sub>3</sub>+R<sub>x</sub>)</td><td>V<sub>D</sub>(R<sub>x</sub>) の曲線</td><td><strong>V<sub>D</sub>(R<sub>x</sub>) の関数</strong></td></tr>
+<tr><td>③零位の比</td><td>V<sub>B</sub> = V<sub>D</sub> ⇔ R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub></td><td>R<sub>x</sub>、枝電流、電力監査</td><td><strong>比 0.5000、R<sub>x</sub> = 300 Ω</strong></td></tr>
+<tr><td>④ずれと逆算</td><td>I<sub>g</sub> = (V<sub>B</sub>−V<sub>D</sub>)/(R<sub>th</sub>+R<sub>g</sub>)</td><td>I<sub>g</sub> の厳密値、感度、逆算</td><td><strong>I<sub>g</sub> → R<sub>x</sub> の逆算</strong></td></tr>
+</table>
+<ul>
+<li>① 左枝——V<sub>B</sub> = 6.0 × 200/300 = 4.0000 V、I<sub>L</sub> = 0.02000 A。電圧降下は R<sub>1</sub> が 2.0000 V、R<sub>2</sub> が 4.0000 V</li>
+<li>② 右枝——V<sub>D</sub>(R<sub>x</sub>) = 6R<sub>x</sub>/(150+R<sub>x</sub>) は単調増加。R<sub>x</sub> = 300 Ω で V<sub>D</sub> = 4.0000 V と V<sub>B</sub> に一致</li>
+<li>③ 零位——R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub> = 0.5000 から R<sub>x</sub> = 300.00 Ω。電力は 0.04000+0.08000+0.02667+0.05333 = 0.20000 W</li>
+<li>④ ずれと逆算——R<sub>x</sub> = 330 Ω で I<sub>g</sub> = −0.56872 mA（D→B）、270 Ω で +0.67039 mA（B→D）。±1% の厳密値は −0.06104/+0.06205 mA で、線形近似 ±0.06154 mA とは異なる</li>
+<li>⑤ 罠：比の上下逆転（R<sub>x</sub> = 75 Ω では I<sub>g</sub> = +12.0000 mA）、検流計枝の無視、平衡は電源電圧で変わる、感度は対称</li>
+<li>⑥ 変えたら：比の腕を入れ替え（平衡 R<sub>x</sub> = 75.00 Ω）、理想検流計 R<sub>g</sub> = 0（I<sub>g</sub> = −0.73620 mA）、標準 R<sub>3</sub> = 300 Ω（平衡 R<sub>x</sub> = 600.00 Ω）</li>
+</ul>
+<p>図の縮尺：回路図はひし形の節点 A・B・C・D を結ぶ4辺に抵抗のジグザグを描き、検流計は B−D 間の円で表します。分圧棒と零位の2本棒は 30 px/V で、電圧の分割高さがそのまま電位を表します。V<sub>D</sub>(R<sub>x</sub>) の曲線は横軸 R<sub>x</sub> の 0〜600 Ω を 70〜370 px、縦軸 V<sub>D</sub> の 0〜6 V を 244〜64 px で描きます。電力棒は 750 px/W、感度曲線は横軸 ΔR<sub>x</sub> の −60〜+60 Ω を 70〜370 px、縦軸 I<sub>g</sub> を 50 px/mA で描きます。</p>
+
+<div class="step" id="step1">
+<h2>① 左枝の分圧：目標電位 V<sub>B</sub> = 4.00 V</h2>
+<p>まずスライスを決めます。見るのは左枝だけです。左枝は R<sub>1</sub> = 100 Ω と R<sub>2</sub> = 200 Ω の直列で、両端には V<sub>0</sub> = 6.0 V がかかります。まず設定を確認します。電源は上節点 A と下節点 C の間にあり、検流計は B−D 間をつなぎます。電位は C を 0 V とします。</p>
+<svg class="fig" data-scene="scene-wheatstoneBridgeMap-setup" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="設定。電源V0=6.0Vが上節点Aと下節点Cの間にかかり、左枝はR1=100ΩとR2=200Ω、右枝は標準抵抗R3=150Ωと未知抵抗Rxで、BとDの間に検流計G（Rg=50Ω）がある。電位はCを0V、IgはBからDを正とする。"></svg>
+<script type="application/json" id="scene-wheatstoneBridgeMap-setup">{"type":"wheatstoneBridgeMap","phase":"setup","V0V":6,"R1Ohm":100,"R2Ohm":200,"R3Ohm":150,"RgOhm":50,"RxOffHighOhm":330,"RxOffLowOhm":270,"R1VaryAOhm":200,"R2VaryAOhm":100,"RgVaryBOhm":0,"R3VaryCOhm":300,"V0LowV":3,"V0HighV":12}</script>
+<p>左枝の電流は I<sub>L</sub> = V<sub>0</sub>/(R<sub>1</sub>+R<sub>2</sub>) = 6.0/300 = 0.02000 A → 0.0200 A です。中点 B の電位は、C 側の抵抗 R<sub>2</sub> の電圧降下に等しく、V<sub>B</sub> = V<sub>0</sub>R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) = 6.0 × 200/300 = 4.0000 V → 4.00 V です。R<sub>1</sub> の降下は 2.0000 V、R<sub>2</sub> の降下は 4.0000 V で、抵抗の比 1:2 のとおりに電圧が分かれます。この V<sub>B</sub> = 4.00 V が、右枝の中点 D が目指すべき<strong>目標電位</strong>になります。なお、ここで求めた V<sub>B</sub> は検流計に電流が流れないときの値です。検流計に電流が流れると B の電位はわずかにずれます（④で監査します）。零位では I<sub>g</sub> = 0 なので、この V<sub>B</sub> がそのまま使えます。</p>
+<svg class="fig" data-scene="scene-wheatstoneBridgeMap-leftDivider" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="左枝の分圧棒。電源6.00VがR1の2.00VとR2の4.00Vに分かれ、中点Bの電位VB=4.00V。左枝の電流IL=0.0200Aが下向きに流れる。"></svg>
+<script type="application/json" id="scene-wheatstoneBridgeMap-leftDivider">{"type":"wheatstoneBridgeMap","phase":"leftDivider","V0V":6,"R1Ohm":100,"R2Ohm":200,"R3Ohm":150,"RgOhm":50,"RxOffHighOhm":330,"RxOffLowOhm":270,"R1VaryAOhm":200,"R2VaryAOhm":100,"RgVaryBOhm":0,"R3VaryCOhm":300,"V0LowV":3,"V0HighV":12}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>V<sub>B</sub> = 4.0000 V（I<sub>L</sub> = 0.02000 A）。次の②では、右枝の電位 V<sub>D</sub> がこの目標に一致する R<sub>x</sub> を探します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① I<sub>L</sub> = V<sub>0</sub>/(R<sub>1</sub>+R<sub>2</sub>) = 0.02000 A、V<sub>B</sub> = V<sub>0</sub>R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) = 4.0000 V で、降下は R<sub>1</sub> が 2.0000 V・R<sub>2</sub> が 4.0000 V、電位は C を 0 V・I<sub>g</sub> は B→D を正とする規約であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 右枝の分圧：V<sub>D</sub>(R<sub>x</sub>) は単調増加し、300 Ω で 4.00 V</h2>
+<p>スライスが変わりました。今度は右枝を見ます。右枝は標準抵抗 R<sub>3</sub> = 150 Ω と未知抵抗 R<sub>x</sub> の直列で、中点 D の電位は V<sub>D</sub>(R<sub>x</sub>) = V<sub>0</sub>R<sub>x</sub>/(R<sub>3</sub>+R<sub>x</sub>) = 6R<sub>x</sub>/(150+R<sub>x</sub>) です。R<sub>x</sub> が大きいほど V<sub>D</sub> は大きくなりますが、V<sub>0</sub> = 6.0 V に近づくにつれて増え方は鈍くなります（飽和曲線です）。この非線形性が、④の感度の非対称の原因になります。</p>
+<svg class="fig" data-scene="scene-wheatstoneBridgeMap-rightCurve" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="右枝の電位VD(Rx)の曲線。Rx=75Ωで2.00V、150Ωで3.00V、300ΩでVB=4.00Vとの交点、600Ωで4.80V。75Ωは罠Aの値で零位にならない。"></svg>
+<script type="application/json" id="scene-wheatstoneBridgeMap-rightCurve">{"type":"wheatstoneBridgeMap","phase":"rightCurve","V0V":6,"R1Ohm":100,"R2Ohm":200,"R3Ohm":150,"RgOhm":50,"RxOffHighOhm":330,"RxOffLowOhm":270,"R1VaryAOhm":200,"R2VaryAOhm":100,"RgVaryBOhm":0,"R3VaryCOhm":300,"V0LowV":3,"V0HighV":12}</script>
+<table>
+<tr><th>R<sub>x</sub> [Ω]</th><th>75</th><th>150</th><th>270</th><th>300</th><th>330</th><th>450</th><th>600</th></tr>
+<tr><td>V<sub>D</sub> [V]</td><td>2.0000</td><td>3.0000</td><td>3.8571</td><td>4.0000</td><td>4.1250</td><td>4.5000</td><td>4.8000</td></tr>
+</table>
+<p>V<sub>D</sub> = V<sub>B</sub> = 4.0000 V になるのは R<sub>x</sub> = 300 Ω のときです。曲線は単調増加なので、交点は1つだけです。R<sub>x</sub> が 300 Ω より小さいと V<sub>D</sub> &lt; V<sub>B</sub>、大きいと V<sub>D</sub> &gt; V<sub>B</sub> となります。検流計の電流は電位の高い方から低い方へ流れるので、<strong>I<sub>g</sub> の向きだけで R<sub>x</sub> が平衡より大きいか小さいかが分かります</strong>。R<sub>x</sub> &gt; 300 Ω なら D が高く I<sub>g</sub> は D→B（負）、R<sub>x</sub> &lt; 300 Ω なら B が高く I<sub>g</sub> は B→D（正）です。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>V<sub>D</sub>(R<sub>x</sub>) = 6R<sub>x</sub>/(150+R<sub>x</sub>)（単調増加、R<sub>x</sub> = 300 Ω で 4.0000 V）。次の③では、交点の条件を抵抗の比の形に書き直します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② V<sub>D</sub>(R<sub>x</sub>) = 6R<sub>x</sub>/(150+R<sub>x</sub>) は単調増加で、75 Ω→2.0000 V、150 Ω→3.0000 V、300 Ω→4.0000 V、450 Ω→4.5000 V、600 Ω→4.8000 V、交点は R<sub>x</sub> = 300 Ω の1つだけであり、I<sub>g</sub> の向きで R<sub>x</sub> の大小が判定できることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 零位の比：R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub> = 0.5000、R<sub>x</sub> = 300 Ω</h2>
+<p>スライスがまた変わりました。今度は2つの枝を比べます。零位（I<sub>g</sub> = 0）では B と D が同電位です。V<sub>B</sub> = V<sub>D</sub> を分圧の式で書くと R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) = R<sub>x</sub>/(R<sub>3</sub>+R<sub>x</sub>) となり、両辺を整理すると R<sub>2</sub>R<sub>3</sub> = R<sub>x</sub>R<sub>1</sub>、すなわち<strong>上側の抵抗同士・下側の抵抗同士の比が等しい</strong> R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub> が得られます。数値では R<sub>1</sub>/R<sub>2</sub> = 100/200 = 0.5000 なので、R<sub>x</sub> = R<sub>3</sub>R<sub>2</sub>/R<sub>1</sub> = 150 × 200/100 = 300.00 Ω → 300 Ω です。零位では検流計の枝に電流が流れないので、回路は左枝と右枝の並列として扱えます。右枝の電流は I<sub>R</sub> = V<sub>0</sub>/(R<sub>3</sub>+R<sub>x</sub>) = 6.0/450 = 0.013333 A → 0.01333 A、全体は I<sub>tot</sub> = I<sub>L</sub>+I<sub>R</sub> = 0.033333 A → 0.03333 A です。節点解析（節点 B・D の電流収支を連立する計算）でも V<sub>B</sub> = V<sub>D</sub> = 4.0000 V、I<sub>g</sub> = 0 が厳密に得られます。</p>
+<svg class="fig" data-scene="scene-wheatstoneBridgeMap-balance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="零位の2本の分圧棒。左枝はR1の2.00VとR2の4.00V、右枝はR3の2.00VとRxの4.00Vに分かれ、分割の高さがVB=VD=4.00Vで一致してIg=0。比R1/R2=R3/Rx=0.5000。"></svg>
+<script type="application/json" id="scene-wheatstoneBridgeMap-balance">{"type":"wheatstoneBridgeMap","phase":"balance","V0V":6,"R1Ohm":100,"R2Ohm":200,"R3Ohm":150,"RgOhm":50,"RxOffHighOhm":330,"RxOffLowOhm":270,"R1VaryAOhm":200,"R2VaryAOhm":100,"RgVaryBOhm":0,"R3VaryCOhm":300,"V0LowV":3,"V0HighV":12}</script>
+<p>電力も監査します。各抵抗の消費電力は I<sup>2</sup>R で、R<sub>1</sub> が 0.04000 W、R<sub>2</sub> が 0.08000 W、R<sub>3</sub> が 0.02667 W、R<sub>x</sub> が 0.05333 W です。合計は 0.20000 W → 0.200 W で、電源が出す電力 V<sub>0</sub>I<sub>tot</sub> = 6.0 × 0.033333 = 0.20000 W と一致します。検流計の消費電力は I<sub>g</sub> = 0 なので 0 です。</p>
+<svg class="fig" data-scene="scene-wheatstoneBridgeMap-branchPower" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電力監査。電源の電力0.20000Wは、R1の0.04000W、R2の0.08000W、R3の0.02667W、Rxの0.05333Wの合計に等しい。枝電流はIL=0.0200A、IR=0.01333A、Itot=0.03333A。"></svg>
+<script type="application/json" id="scene-wheatstoneBridgeMap-branchPower">{"type":"wheatstoneBridgeMap","phase":"branchPower","V0V":6,"R1Ohm":100,"R2Ohm":200,"R3Ohm":150,"RgOhm":50,"RxOffHighOhm":330,"RxOffLowOhm":270,"R1VaryAOhm":200,"R2VaryAOhm":100,"RgVaryBOhm":0,"R3VaryCOhm":300,"V0LowV":3,"V0HighV":12}</script>
+<table>
+<tr><th>抵抗</th><th>R<sub>1</sub> = 100 Ω</th><th>R<sub>2</sub> = 200 Ω</th><th>R<sub>3</sub> = 150 Ω</th><th>R<sub>x</sub> = 300 Ω</th><th>合計</th></tr>
+<tr><td>電流 [A]</td><td>0.02000</td><td>0.02000</td><td>0.013333</td><td>0.013333</td><td>I<sub>tot</sub> = 0.033333</td></tr>
+<tr><td>電圧降下 [V]</td><td>2.0000</td><td>4.0000</td><td>2.0000</td><td>4.0000</td><td>—</td></tr>
+<tr><td>電力 [W]</td><td>0.04000</td><td>0.08000</td><td>0.02667</td><td>0.05333</td><td>0.20000</td></tr>
+</table>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>比 R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub> = 0.5000、平衡 R<sub>x</sub> = 300.00 Ω（電力合計 0.20000 W = V<sub>0</sub>I<sub>tot</sub>）。次の④では、R<sub>x</sub> が平衡からずれたときの I<sub>g</sub> を厳密に求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ V<sub>B</sub> = V<sub>D</sub> ⇔ R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub> = 0.5000 から R<sub>x</sub> = R<sub>3</sub>R<sub>2</sub>/R<sub>1</sub> = 300.00 Ω、I<sub>R</sub> = 0.013333 A・I<sub>tot</sub> = 0.033333 A、電力は 0.04000+0.08000+0.02667+0.05333 = 0.20000 W = V<sub>0</sub>I<sub>tot</sub> で、節点解析でも I<sub>g</sub> = 0 が厳密に得られることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ ずれの電流監査と逆算測定：I<sub>g</sub> の厳密値と感度</h2>
+<p>最後のスライスです。R<sub>x</sub> が平衡値 300 Ω からずれた場合を監査します。検流計を取り外したときの B−D 間の電位差（開路電位差）を V<sub>th</sub> = V<sub>B</sub>−V<sub>D</sub>、B−D 間から見た抵抗（電源を短絡して測る合成抵抗）を R<sub>th</sub> = R<sub>1</sub>‖R<sub>2</sub> + R<sub>3</sub>‖R<sub>x</sub> とすると、検流計の電流は I<sub>g</sub> = V<sub>th</sub>/(R<sub>th</sub>+R<sub>g</sub>) と書けます（テブナンの等価回路）。R<sub>x</sub> = 330 Ω（+10%）では V<sub>D</sub> = 4.1250 V なので V<sub>th</sub> = −0.12500 V（D が高い）、R<sub>th</sub> = 66.6667+103.1250 = 169.7917 Ω → 169.79 Ω、I<sub>g</sub> = −0.12500/219.7917 = −0.56872 mA → −0.569 mA です。負号は D→B の向きを表します。節点解析の厳密値でも V<sub>B</sub> = 4.03791 V、V<sub>D</sub> = 4.06635 V となり、I<sub>g</sub> = (V<sub>B</sub>−V<sub>D</sub>)/R<sub>g</sub> = −0.56872 mA と一致します。検流計に電流が流れると、節点電位は開路の値（4.0000 V と 4.1250 V）から互いに近づく向きにずれます。</p>
+<svg class="fig" data-scene="scene-wheatstoneBridgeMap-offBalance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ずれの回路。Rx=330Ωでは節点電位はBが4.0379V、Dが4.0664VでDが高く、検流計電流Ig=-0.56872mAがDからBへ流れる。開路電位差Vth=-0.12500V、Rth=169.79Ω。"></svg>
+<script type="application/json" id="scene-wheatstoneBridgeMap-offBalance">{"type":"wheatstoneBridgeMap","phase":"offBalance","V0V":6,"R1Ohm":100,"R2Ohm":200,"R3Ohm":150,"RgOhm":50,"RxOffHighOhm":330,"RxOffLowOhm":270,"R1VaryAOhm":200,"R2VaryAOhm":100,"RgVaryBOhm":0,"R3VaryCOhm":300,"V0LowV":3,"V0HighV":12}</script>
+<p>枝電流と電力も監査します。R<sub>x</sub> = 330 Ω では、R<sub>1</sub> の電流は 0.019621 A、R<sub>2</sub> は 0.020190 A で、差の 0.000569 A が検流計から B へ流れ込んでいます。R<sub>3</sub> は 0.012891 A、R<sub>x</sub> は 0.012322 A です。電力は R<sub>1</sub> が 0.03850 W、R<sub>2</sub> が 0.08152 W、R<sub>3</sub> が 0.02493 W、R<sub>x</sub> が 0.05011 W、検流計が 0.000016 W で、合計 0.19507 W → 0.195 W は V<sub>0</sub>I<sub>tot</sub>（I<sub>tot</sub> = 0.032512 A）と一致します。反対側の R<sub>x</sub> = 270 Ω（−10%）では V<sub>th</sub> = +0.14286 V、R<sub>th</sub> = 163.0952 Ω、I<sub>g</sub> = +0.67039 mA → +0.670 mA（B→D）です。<strong>+10% と −10% で |I<sub>g</sub>| は等しくありません</strong>（0.56872 mA と 0.67039 mA、比は 1.1788）。理由は2つあります。V<sub>D</sub>(R<sub>x</sub>) が飽和曲線で、R<sub>x</sub> が大きい側ほど同じ ΔR<sub>x</sub> での電位変化が小さいことと、R<sub>th</sub> 自体が R<sub>x</sub> とともに変わることです。R<sub>th</sub> を平衡値に凍結すると I<sub>g</sub> は −0.57692/+0.65934 mA となり、非対称の大部分は V<sub>D</sub> の非線形性、残りは R<sub>th</sub> の変化によることが分かります（⑤の罠D）。</p>
+<p>感度を調べます。平衡付近では dV<sub>D</sub>/dR<sub>x</sub> = V<sub>0</sub>R<sub>3</sub>/(R<sub>3</sub>+R<sub>x</sub>)<sup>2</sup> = 4.444444×10<sup>−3</sup> V/Ω、R<sub>th</sub>（平衡）= 166.6667 Ω なので、I<sub>g</sub> の傾きは −0.0205128 mA/Ω です。±1%（±3 Ω）の<strong>厳密値</strong>は −0.06104 mA（R<sub>x</sub> = 303 Ω）と +0.06205 mA（297 Ω）です。傾きから求めた<strong>線形近似</strong>は ∓0.06154 mA で、厳密値とは 0.0005 mA ほど異なります。線形近似は近似であって厳密値ではありません。ずれが大きくなると差は広がり、ΔR<sub>x</sub> = ±30 Ω では厳密値 −0.56872/+0.67039 mA に対して線形近似は ∓0.61538 mA、±60 Ω では厳密値 −1.05727/+1.47239 mA に対して ∓1.23077 mA です。検流計が 0.01 mA まで読めるとすると、検出できるずれは ΔR<sub>x</sub> ≈ +0.4882 Ω / −0.4869 Ω（約 0.163%）です。</p>
+<svg class="fig" data-scene="scene-wheatstoneBridgeMap-sensitivity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度曲線。Igの厳密値はΔRx=-30Ωで+0.67039mA、+30Ωで-0.56872mAと非対称で、破線の線形近似（傾き-0.0205128mA/Ω）とはずれる。線形近似は近似であり厳密値ではない。"></svg>
+<script type="application/json" id="scene-wheatstoneBridgeMap-sensitivity">{"type":"wheatstoneBridgeMap","phase":"sensitivity","V0V":6,"R1Ohm":100,"R2Ohm":200,"R3Ohm":150,"RgOhm":50,"RxOffHighOhm":330,"RxOffLowOhm":270,"R1VaryAOhm":200,"R2VaryAOhm":100,"RgVaryBOhm":0,"R3VaryCOhm":300,"V0LowV":3,"V0HighV":12}</script>
+<table>
+<tr><th>ΔR<sub>x</sub> [Ω]</th><th>−60</th><th>−30</th><th>−3</th><th>+3</th><th>+30</th><th>+60</th></tr>
+<tr><td>I<sub>g</sub> 厳密値 [mA]</td><td>+1.47239</td><td>+0.67039</td><td>+0.06205</td><td>−0.06104</td><td>−0.56872</td><td>−1.05727</td></tr>
+<tr><td>I<sub>g</sub> 線形近似 [mA]</td><td>+1.23077</td><td>+0.61538</td><td>+0.06154</td><td>−0.06154</td><td>−0.61538</td><td>−1.23077</td></tr>
+</table>
+<p>逆算測定を監査します。零位法では、R<sub>3</sub> = 150 Ω で零位が得られれば R<sub>x</sub> = R<sub>3</sub>R<sub>2</sub>/R<sub>1</sub> = 300 Ω と直ちに逆算できます。零位でなくても、I<sub>g</sub> の向きと大きさから R<sub>x</sub> が逆算できます。I<sub>g</sub> = −0.56872 mA なら、V<sub>th</sub> と R<sub>th</sub> の式を R<sub>x</sub> について解いて R<sub>x</sub> = 330.00 Ω が得られます。この R<sub>x</sub> を零位に戻すには R<sub>3</sub> = R<sub>x</sub>R<sub>1</sub>/R<sub>2</sub> = 165 Ω に調整します。電源電圧の影響も監査します。平衡条件は比だけで決まるので、V<sub>0</sub> を 3 V にしても 12 V にしても平衡 R<sub>x</sub> は 300 Ω のままです。変わるのは電流と感度だけで、R<sub>x</sub> = 330 Ω の I<sub>g</sub> は −0.28436 mA（3 V）と −1.13744 mA（12 V）と V<sub>0</sub> に比例します（⑤の罠C）。</p>
+<svg class="fig" data-scene="scene-wheatstoneBridgeMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。零位でR3=150Ωなら比0.5000からRx=300Ω。Ig=-0.56872mAの向きDからBからRxは平衡より大きいと分かり、R3を165Ωにすれば零位に戻る。電源を3Vや12Vに変えても平衡Rxは不変で、ずれ電流だけが比例する。"></svg>
+<script type="application/json" id="scene-wheatstoneBridgeMap-inverse">{"type":"wheatstoneBridgeMap","phase":"inverse","V0V":6,"R1Ohm":100,"R2Ohm":200,"R3Ohm":150,"RgOhm":50,"RxOffHighOhm":330,"RxOffLowOhm":270,"R1VaryAOhm":200,"R2VaryAOhm":100,"RgVaryBOhm":0,"R3VaryCOhm":300,"V0LowV":3,"V0HighV":12}</script>
+<div class="bridge"><strong>答え：</strong>V<sub>B</sub> = 4.00 V。零位の条件は R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub> = 0.5000 で、R<sub>x</sub> = 300 Ω（I<sub>L</sub> = 0.0200 A、I<sub>R</sub> = 0.01333 A、電力合計 0.200 W）。ずれでは R<sub>x</sub> = 330 Ω で I<sub>g</sub> = −0.56872 mA（D→B）、270 Ω で +0.67039 mA（B→D）と感度は非対称で、±1% の厳密値は −0.06104/+0.06205 mA（線形近似 ∓0.06154 mA とは異なる）。零位からも I<sub>g</sub> の向きと大きさからも R<sub>x</sub> が逆算でき、平衡は電源電圧によらない。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ R<sub>x</sub> = 330 Ω で V<sub>th</sub> = −0.12500 V・R<sub>th</sub> = 169.7917 Ω・I<sub>g</sub> = −0.56872 mA（節点解析 V<sub>B</sub> = 4.03791 V・V<sub>D</sub> = 4.06635 V と一致、電力合計 0.19507 W）、270 Ω で I<sub>g</sub> = +0.67039 mA、感度の傾きは −0.0205128 mA/Ω で ±1% の厳密値 −0.06104/+0.06205 mA は線形近似 ∓0.06154 mA と異なり、I<sub>g</sub> から R<sub>x</sub> = 330 Ω へ逆算でき、V<sub>0</sub> = 3/12 V でも平衡は不変であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠と監査</h2>
+<p>罠A：比を上下逆転して R<sub>x</sub> = R<sub>3</sub>R<sub>1</sub>/R<sub>2</sub> = 75 Ω である——まちがいです。R<sub>x</sub> = 75 Ω では V<sub>D</sub> = 2.0000 V で V<sub>B</sub> = 4.0000 V と一致せず、検流計には I<sub>g</sub> = +12.0000 mA もの電流が流れます。比は「上/下」同士が等しい R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub> です。</p>
+<p>罠B：全体の抵抗は (R<sub>1</sub>+R<sub>2</sub>)‖(R<sub>3</sub>+R<sub>x</sub>) で求められる——零位のときだけ正しく、ずれがあるとまちがいです。R<sub>x</sub> = 330 Ω でこの式を使うと合成抵抗は 184.6154 Ω、全体の電流は 0.032500 A となりますが、厳密値は 184.5481 Ω、0.032512 A です。枝電流も単純な並列分割（0.020000 A と 0.012500 A）にはならず、厳密値は R<sub>1</sub> が 0.019621 A、R<sub>3</sub> が 0.012891 A です。検流計の枝を外してよいのは I<sub>g</sub> = 0 のときだけです。</p>
+<p>罠C：電源電圧を上げると平衡する R<sub>x</sub> も変わる——まちがいです。平衡条件 R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub> に V<sub>0</sub> は含まれません。V<sub>0</sub> を 2 倍の 12 V にしても平衡 R<sub>x</sub> は 300 Ω のままで、変わるのは電流と感度（ずれ電流は 2 倍の −1.13744 mA）だけです。零位法が電源の安定さに強いのはこのためです。</p>
+<p>罠D：+10% と −10% で検流計電流の大きさは等しい——まちがいです。厳密値は 0.56872 mA と 0.67039 mA で、比は 1.1788 です。V<sub>D</sub>(R<sub>x</sub>) が飽和曲線のため、R<sub>x</sub> が大きい側ほど同じ ΔR<sub>x</sub> での電位変化が小さくなります。さらに R<sub>th</sub> も R<sub>x</sub> とともに変わり、非対称を強めます。線形近似は対称な ±0.61538 mA を与えますが、それは近似の性質であって厳密値ではありません。</p>
+<p>向きの監査をします。R<sub>x</sub> が平衡より大きいと V<sub>D</sub> &gt; V<sub>B</sub> となり I<sub>g</sub> は D→B（負）、小さいと B→D（正）です。測定では、検流計の針の振れる向きを見て R<sub>3</sub> を増やすか減らすかを決めます。R<sub>x</sub> = 330 Ω の場合、I<sub>g</sub> が D→B なので R<sub>x</sub> は平衡より大きく、R<sub>3</sub> を 165 Ω まで増やすと零位に戻ります。調整の刻みも監査します。R<sub>x</sub> = 2R<sub>3</sub> なので、R<sub>3</sub> の 1 Ω の刻みは R<sub>x</sub> の 2 Ω の刻みに対応します。検流計の検出限界（0.01 mA で約 0.49 Ω）より刻みの方が粗い場合は、刻みが測定精度を決めます。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 比は上/下同士が等しく R<sub>x</sub> = 75 Ω では I<sub>g</sub> = +12.0000 mA（罠Aではない）、検流計枝を外せるのは零位のときだけで厳密な合成抵抗は 184.5481 Ω（罠Bではない）、平衡は V<sub>0</sub> によらない（罠Cではない）、感度は非対称で 0.56872 と 0.67039 mA（罠Dではない）、I<sub>g</sub> の向きから R<sub>x</sub> の大小が判定でき R<sub>3</sub> = 165 Ω で零位に戻ることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 比の腕を入れ替えて R<sub>1</sub> = 200 Ω、R<sub>2</sub> = 100 Ω にする場合です。目標電位は V<sub>B</sub> = 6.0 × 100/300 = 2.0000 V → 2.00 V となり、平衡は R<sub>x</sub> = R<sub>3</sub>R<sub>2</sub>/R<sub>1</sub> = 75.00 Ω → 75.0 Ω です。同じ標準抵抗 R<sub>3</sub> = 150 Ω でも、比の腕の向きで測れる範囲が変わります。枝電流は I<sub>L</sub> = 0.02000 A、I<sub>R</sub> = 0.026667 A → 0.02667 A で、電力の合計は 0.08000+0.04000+0.10667+0.05333 = 0.28000 W → 0.280 W です。</p>
+<p>(B) 理想検流計 R<sub>g</sub> = 0 の場合です。R<sub>x</sub> = 330 Ω では I<sub>g</sub> = V<sub>th</sub>/R<sub>th</sub> = −0.73620 mA → −0.736 mA となり、R<sub>g</sub> = 50 Ω の −0.56872 mA より 1.2945 倍大きくなります。B と D は同電位 4.04908 V になります。感度は検流計の内部抵抗にもよるので、内部抵抗の小さい検流計ほどずれを検出しやすくなります。ただし平衡条件そのものは R<sub>g</sub> によらず、R<sub>x</sub> = 300 Ω のままです。</p>
+<p>(C) 標準抵抗を R<sub>3</sub> = 300 Ω にする場合です。平衡は R<sub>x</sub> = 600.00 Ω → 600 Ω、右枝の電流は I<sub>R</sub> = 0.006667 A → 0.00667 A です。比が同じでも標準抵抗を変えれば測定範囲が比例して移ります。電力の合計は 0.04000+0.08000+0.01333+0.02667 = 0.16000 W → 0.160 W です。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) R<sub>1</sub> = 200 Ω・R<sub>2</sub> = 100 Ω では V<sub>B</sub> = 2.0000 V・平衡 R<sub>x</sub> = 75.00 Ω・電力合計 0.28000 W、(B) R<sub>g</sub> = 0 では I<sub>g</sub> = −0.73620 mA（1.2945 倍）で平衡は不変、(C) R<sub>3</sub> = 300 Ω では平衡 R<sub>x</sub> = 600.00 Ω・I<sub>R</sub> = 0.006667 A・電力合計 0.16000 W であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第38問です。①左枝の分圧では、目標電位 V<sub>B</sub> = 4.0000 V と I<sub>L</sub> = 0.02000 A を求めました。②右枝の分圧では、V<sub>D</sub>(R<sub>x</sub>) の単調増加する曲線を作り、交点が R<sub>x</sub> = 300 Ω の1つだけであることを確かめました。③零位の比では、R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub> = 0.5000 から R<sub>x</sub> = 300.00 Ω を求め、電力合計 0.20000 W = V<sub>0</sub>I<sub>tot</sub> を監査しました。④ずれと逆算では、テブナンの等価回路と節点解析の両方で I<sub>g</sub> = −0.56872 mA（330 Ω）と +0.67039 mA（270 Ω）を求め、感度の非対称と線形近似との差を確かめ、I<sub>g</sub> から R<sub>x</sub> へ逆算しました。枝と節点で切り、橋渡し量「V<sub>B</sub> → V<sub>D</sub>(R<sub>x</sub>) → 比 → I<sub>g</sub> → R<sub>x</sub> の逆算」でつなぐことが、この問題の要点です。零位法は、電流の大きさではなく電位の一致を測るため、電源電圧や検流計の内部抵抗によらずに抵抗の比を決められます。</p>
+<p>土台で確かめる：<a href="dc-circuit.html">第19問・直流回路</a>（直列・並列の合成抵抗と分流・電力の土台。HI の零位では全体が2枝の並列になる）、<a href="parallel-wire-force-map.html">組み合わせ問題HA・切り分けマップ第30問 直流回路→直線電流の磁場→平行導線の力→摩擦の閾値</a>（直流回路を切り分けて橋渡し量でつなぐ土台。HA は電流から力へ、HI は電位の比較から測定へ進む）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboWheatstoneBridgeMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

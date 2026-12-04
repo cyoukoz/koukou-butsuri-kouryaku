@@ -1457,6 +1457,12 @@
   <p><a href="content/mechanics/induction-capacitor-charge-map.html">切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査のドリルを開く →</a></p>
   <p id="progress-combo-induction-capacitor-charge-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HI：切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第38問。枝と節点（左枝の分圧→右枝の分圧→零位の比→ずれと逆算）で切り、橋渡し量（V<sub>B</sub>→V<sub>D</sub>(R<sub>x</sub>)→比→I<sub>g</sub>→R<sub>x</sub>の逆算）でつなぐ。設定は V<sub>0</sub> = 6.0 V、R<sub>1</sub> = 100 Ω、R<sub>2</sub> = 200 Ω、標準抵抗 R<sub>3</sub> = 150 Ω、R<sub>x</sub> 未知、検流計 R<sub>g</sub> = 50 Ω。電位は C を 0 V、I<sub>g</sub> は B→D を正とする。第19問（直列・並列の合成と分流・電力）とは違い、HI は検流計の枝があるため単純な並列分割にならず、電位の一致（零位）で抵抗の比を測ることが主題。①左枝：V<sub>B</sub> = V<sub>0</sub>R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) = 4.0000 V、I<sub>L</sub> = 0.02000 A。②右枝：V<sub>D</sub>(R<sub>x</sub>) = 6R<sub>x</sub>/(150+R<sub>x</sub>) は単調増加し、300 Ω で 4.0000 V。③零位：R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>x</sub> = 0.5000 から R<sub>x</sub> = 300.00 Ω、電力は 0.04000+0.08000+0.02667+0.05333 = 0.20000 W。④ずれと逆算：R<sub>x</sub> = 330 Ω で I<sub>g</sub> = −0.56872 mA（D→B、節点解析 V<sub>B</sub> = 4.03791 V・V<sub>D</sub> = 4.06635 V と一致）、270 Ω で +0.67039 mA と感度は非対称。±1% の厳密値は −0.06104/+0.06205 mA で、線形近似 ∓0.06154 mA とは異なる。I<sub>g</sub> から R<sub>x</sub> = 330 Ω へ逆算でき、R<sub>3</sub> = 165 Ω で零位に戻る。V<sub>0</sub> = 3/12 V でも平衡は不変で I<sub>g</sub> だけが比例する。比の上下逆転（75 Ω では I<sub>g</sub> = +12.0000 mA）、検流計枝の無視、平衡は電源で変わる、感度は対称もまちがい。比の腕を入れ替えると平衡 R<sub>x</sub> = 75.00 Ω、R<sub>g</sub> = 0 では I<sub>g</sub> = −0.73620 mA、R<sub>3</sub> = 300 Ω では平衡 R<sub>x</sub> = 600.00 Ω。橋渡し量は「V<sub>B</sub>→V<sub>D</sub>(R<sub>x</sub>)→比→I<sub>g</sub>」。</p>
+  <p><a href="content/mechanics/wheatstone-bridge-map.html">切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-wheatstone-bridge-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2140,6 +2146,8 @@
       p.comboPrismRefractionMapDone ? '進捗：組み合わせ問題HG：切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HG：切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査は未完了';
     document.getElementById('progress-combo-induction-capacitor-charge-map').textContent =
       p.comboInductionCapacitorChargeMapDone ? '進捗：組み合わせ問題HH：切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HH：切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査は未完了';
+    document.getElementById('progress-combo-wheatstone-bridge-map').textContent =
+      p.comboWheatstoneBridgeMapDone ? '進捗：組み合わせ問題HI：切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HI：切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2415,6 +2423,7 @@
     document.getElementById('progress-combo-grating-missing-order-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-prism-refraction-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-induction-capacitor-charge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-wheatstone-bridge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
