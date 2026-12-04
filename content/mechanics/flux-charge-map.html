@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定</h1>
+<p>静止したコイルに、一様な磁場をかけます。コイルの巻数は N = 200、面積は S = 1.0×10<sup>−2</sup> m<sup>2</sup> で、コイル面は磁場に垂直です（磁場はコイル面の法線方向）。コイルを含む回路全体の抵抗は R = 20 Ω で一定です。磁場は B<sub>i</sub> = 0.50 T から B<sub>f</sub> = 0.10 T へ直線的に変化します。本問の変化時間は Δt = 0.20 s（遅い変化）で、比較として Δt = 0.050 s（速い変化）も扱います。求めるものは、(1) 磁束と磁束鎖交、(2) 本問の誘導起電力・電流・流れる電気量・熱、(3) 速い変化では何が変わって何が変わらないか、(4) 2段階の変化では熱がどう決まるか、(5) 符号とレンツの法則の監査（減少・増加・反転）、(6) 測定した電気量から元の磁場を逆算できるか、です。答えの一部は先に言っておくと、本問の誘導起電力は ε = 4.0000 V、流れる電気量は Q = 0.0400 C、熱は 0.1600 J です。速く変えると起電力は 16.0000 V になり熱は 0.6400 J に増えますが、電気量は 0.0400 C のまま変わりません。</p>
+<p>電磁誘導の問題で取り違えやすいのは、「起電力の大きさ」と「積分した量」です。起電力は変化の速さで決まりますが、流れる電気量と熱は、時間で積分して初めて決まります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>磁束鎖交（磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算）</strong>で切り分けます。橋渡し量は磁束鎖交 λ = NΦ で、その変化 Δλ が決まれば、起電力は「速さ」（Δλ/Δt）、電気量 Q は「面積」（∫I dt = |Δλ|/R）、熱は「2乗の面積」（∫ε<sup>2</sup>/R dt）で決まります。同じ Δλ でも、速く変えると ε と熱は増えるが Q は変わらない、が主題です。</p>
+<p><strong>モデルの明記：</strong>コイルの自己インダクタンスは無視し、電流は誘導起電力にすぐ追随する（I = ε/R）ものとします。磁場の変化は各区間で直線的とします。符号の約束を最初に固定します。正の電流は、右ねじの法則で +B 方向の磁場を作る向きとします。磁束 Φ = BS、磁束鎖交 λ = NΦ、誘導起電力 ε = −Δλ/Δt（区間が直線変化ならその区間の値）です。この約束では、B が減るとき ε は正、B が増えるとき ε は負になります。表示は有効数字3桁とし、厳密値（4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>コイル</th><th>磁場</th><th>共通</th></tr>
+<tr><td>与件</td><td>N = 200、S = 1.0×10<sup>−2</sup> m<sup>2</sup></td><td>B<sub>i</sub> = 0.50 T → B<sub>f</sub> = 0.10 T</td><td>R = 20 Ω（一定）、自己インダクタンスは無視</td></tr>
+<tr><td>式</td><td colspan="3">Φ = BS、λ = NΦ、ε = −Δλ/Δt、I = ε/R、Q = ∫I dt = −Δλ/R（符号つき）、熱 = ∫ε<sup>2</sup>/R dt（直線区間では (Δλ)<sup>2</sup>/(R・Δt)）</td></tr>
+</table>
+<p>土台になっている問題：<a href="induction.html">第32問・電磁誘導・ファラデーの法則・レンツの法則</a>（誘導起電力の大きさ自体は第32問の復習として扱い、HP の新しい点は「積分した量（Q と熱）の切り分け」です）、<a href="dc-circuit.html">第19問・直流回路</a>（オームの法則と電力の土台。I = ε/R と熱 ε<sup>2</sup>/R はここから来ます）。<a href="induction-capacitor-charge-map.html">組み合わせ問題HH・切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査</a>との違いも押さえておきます。HH は動く棒の起電力でコンデンサーを充電し Q = Cε が橋渡しですが、HP は静止コイルと抵抗で、抵抗を通過する総電気量 Q = |Δλ|/R が変化の速さによらないことが橋渡しです。前問：<a href="battery-internal-map.html">組み合わせ問題HO・切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</a>（HO は定常直流の電源を切り分け、HP は時間変化する磁場の積分量を切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で磁束と磁束鎖交を求めます。②で本問（遅い変化）の起電力・電流・電気量・熱を求めます。③で速い変化を監査し、Q が変わらず熱が4倍になることを見ます。④で2段階変化を監査し、熱が平均起電力では決まらないことを見ます。⑤で符号とレンツの法則を監査します。⑥で測定した電気量から元の磁場へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-fluxChargeMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①磁束鎖交ではΔλ=-0.8000V·s。②本問・遅いではε=4.0000V。③速い監査ではQ=0.0400C。④2段階では熱=0.4000J。⑤符号監査ではε=-4.0000V。⑥逆算ではBi=0.5000T。下段はコイルN=200と磁場B=0.5000から0.1000T、回路の抵抗R=20Ω。橋渡し量はλ=NΦ。"></svg>
+<script type="application/json" id="scene-fluxChargeMap-map">{"type":"fluxChargeMap","phase":"map","N":200,"S":0.01,"R":20,"Bi":0.5,"Bf":0.1,"dtSlow":0.2,"dtFast":0.05,"Bmid":0.3,"dt1":0.1,"dt2":0.025,"Bflip":-0.1,"RVaryA":40,"NVaryB":100,"sensF":1.01,"eC":1.6e-19}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①磁束鎖交</td><td>Φ = BS、λ = NΦ（N 回分で数える）</td><td>Φ<sub>i</sub>、Φ<sub>f</sub>、λ<sub>i</sub>、λ<sub>f</sub></td><td><strong>Δλ = −0.8000 V·s</strong></td></tr>
+<tr><td>②本問（遅い）</td><td>ε = −Δλ/Δt、I = ε/R</td><td>ε、I、Q、熱</td><td><strong>Q = 0.0400 C、熱 0.1600 J</strong></td></tr>
+<tr><td>③速い監査</td><td>Q は ε–t の面積÷R、熱は ε<sup>2</sup> の面積÷R</td><td>Q の不変と熱の4倍</td><td><strong>面積 0.8000 V·s</strong></td></tr>
+<tr><td>④2段階</td><td>熱は区間ごとに ε<sup>2</sup> を積分する</td><td>Q の和、熱の和、平均の罠</td><td><strong>熱 0.4000 J（罠 0.2560 J）</strong></td></tr>
+<tr><td>⑤符号監査</td><td>妨げるのは磁束の「変化」</td><td>減少・増加・反転の符号</td><td><strong>ε の符号</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>|ΔB| = |Q|R/(NS)、向きが枝を決める</td><td>B<sub>i</sub> の復元、感度</td><td><strong>B<sub>i</sub> = 0.5000 T</strong></td></tr>
+</table>
+<ul>
+<li>① 磁束鎖交——Φ<sub>i</sub> = 5.0000×10<sup>−3</sup> Wb、Φ<sub>f</sub> = 1.0000×10<sup>−3</sup> Wb、ΔΦ = −4.0000×10<sup>−3</sup> Wb。λ<sub>i</sub> = 1.0000 V·s、λ<sub>f</sub> = 0.2000 V·s、Δλ = −0.8000 V·s</li>
+<li>② 本問（Δt = 0.20 s）——ε = 4.0000 V、I = 0.2000 A、Q = 0.0400 C、熱 0.1600 J。符号は正（B が減るので +B を補う向き）</li>
+<li>③ 速い監査（Δt = 0.050 s）——ε = 16.0000 V、I = 0.8000 A、Q = 0.0400 C（同じ）、熱 0.6400 J（4倍）</li>
+<li>④ 2段階——第1段 ε = 4.0000 V・Q = 0.0200 C・熱 0.0800 J、第2段 ε = 16.0000 V・Q = 0.0200 C・熱 0.3200 J。合計 Q = 0.0400 C、熱 0.4000 J。平均起電力 6.4000 V の罠は 0.2560 J</li>
+<li>⑤ 符号監査——増加 0.10 → 0.50 T では ε = −4.0000 V、Q = −0.0400 C、熱は同じ 0.1600 J。反転 0.50 → −0.10 T では Δλ = −1.2000 V·s、ε = 6.0000 V、Q = +0.0600 C、熱 0.3600 J</li>
+<li>⑥ 逆算——|Q| = 0.0400 C から |ΔB| = 0.4000 T。向きが +B を補う向きなら B<sub>i</sub> = 0.5000 T、向きが分からなければ B<sub>i</sub> = −0.3000 T もありえます。感度は 0.5040 / 0.4960 T</li>
+<li>⑦ 罠：N を忘れる（2.0000×10<sup>−4</sup> C）、速いと Q も4倍と思う（0.1600 C）、Q が同じなら熱も同じと思う、平均起電力で熱を出す（0.2560 J）、|B| の差で数える、B と逆向きの磁場を作ると思う</li>
+<li>⑧ 変えたら：R = 40 Ω（ε は不変、Q = 0.0200 C）、N = 100（ε = 2.0000 V、Q = 0.0200 C）、B<sub>f</sub> = −0.10 T（ε = 6.0000 V、Q = 0.0600 C）</li>
+</ul>
+<p>図の縮尺：Φ の棒は 30 px = 1.0×10<sup>−3</sup> Wb、λ の棒は 150 px = 1 V·s、B(t) は横軸 1500 px = 1 s・縦軸 96 px = 1 T、ε–t は横軸 1300 px = 1 s・縦軸 7 px = 1 V、I–t は縦軸 60 px = 1 A、Q の棒は 4000 px = 1 C、熱の棒は 300 px = 1 J、2段階の B(t) は横軸 2000 px = 1 s・縦軸 80 px = 1 T で ε は 4 px = 1 V、誘導磁場の矢印は 30 px = 1 V·s（|Δλ| に比例）、感度の棒は 8000 px = 1 T、変えたらの Q の棒は 3000 px = 1 C です。切り分けマップのコイルと罠・逆算の箱は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① 磁束と磁束鎖交：Δλ = −0.8000 V·s（N 回分で数える）</h2>
+<p>まずスライスを決めます。見るのは、コイルを貫く磁束の変化です。1回巻きの磁束は Φ = BS です。変化前は Φ<sub>i</sub> = 0.50 × 1.0×10<sup>−2</sup> = 5.0000×10<sup>−3</sup> Wb → 5.00×10<sup>−3</sup> Wb、変化後は Φ<sub>f</sub> = 0.10 × 1.0×10<sup>−2</sup> = 1.0000×10<sup>−3</sup> Wb → 1.00×10<sup>−3</sup> Wb で、ΔΦ = −4.0000×10<sup>−3</sup> Wb → −4.00×10<sup>−3</sup> Wb です。ただし、起電力に効くのは1回巻きの磁束ではなく、N 回巻き分の磁束鎖交 λ = NΦ です。λ<sub>i</sub> = 200 × 5.0000×10<sup>−3</sup> = 1.0000 V·s → 1.00 V·s、λ<sub>f</sub> = 0.2000 V·s → 0.200 V·s で、Δλ = −0.8000 V·s → −0.800 V·s です。Δλ = NΔΦ = 200 × (−4.0000×10<sup>−3</sup>) とも一致します。1回巻きの ΔΦ ではなく鎖交 Δλ で数えることが、最初の切り分けです。</p>
+<svg class="fig" data-scene="scene-fluxChargeMap-fluxLinkage" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁束と磁束鎖交。Φの棒はΦi=5.0000、Φf=1.0000（単位は10⁻³Wb、棒は30px=1.0×10⁻³Wb）。λの棒はλi=1.0000、λf=0.2000、Δλ=-0.8000V·s（棒は150px=1V·s）。下段B(t)は横軸1500px=1s、縦軸96px=1Tで、遅い直線と速い直線。"></svg>
+<script type="application/json" id="scene-fluxChargeMap-fluxLinkage">{"type":"fluxChargeMap","phase":"fluxLinkage","N":200,"S":0.01,"R":20,"Bi":0.5,"Bf":0.1,"dtSlow":0.2,"dtFast":0.05,"Bmid":0.3,"dt1":0.1,"dt2":0.025,"Bflip":-0.1,"RVaryA":40,"NVaryB":100,"sensF":1.01,"eC":1.6e-19}</script>
+<p>切り分けを監査します。λ<sub>f</sub> + |Δλ| = 0.2000 + 0.8000 = 1.0000 V·s で、λ<sub>i</sub> に戻ります。図の下段は B(t) で、遅い変化（0.2000 s）と速い変化（0.0500 s）の直線を重ねています。始点と終点は同じで、傾きだけが違います。この傾きの違いが、②と③で「速さ」と「面積」の違いとして現れます。橋渡し量は Δλ です。Δλ が決まれば、起電力も電気量も熱も決まります。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Δλ = −0.8000 V·s。次の②では、この Δλ を Δt = 0.20 s で割って起電力を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Φ<sub>i</sub> = 5.0000×10<sup>−3</sup> Wb、Φ<sub>f</sub> = 1.0000×10<sup>−3</sup> Wb、λ<sub>i</sub> = 1.0000 V·s、λ<sub>f</sub> = 0.2000 V·s、Δλ = NΔΦ = −0.8000 V·s で、λ<sub>f</sub> + |Δλ| = λ<sub>i</sub> であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 本問（遅い変化 Δt = 0.20 s）：ε = 4.0000 V、Q = 0.0400 C、熱 0.1600 J</h2>
+<p>本問のスライスです。誘導起電力は ε = −Δλ/Δt = 0.8000/0.20 = 4.0000 V → 4.00 V です。電流は I = ε/R = 4.0000/20 = 0.2000 A → 0.200 A です。Δt のあいだに流れる電気量は Q = I・Δt = 0.2000 × 0.20 = 0.0400 C → 0.0400 C（40.0 mC）です。熱は ε<sup>2</sup>/R × Δt = 16.0000/20 × 0.20 = 0.1600 J → 0.160 J です。符号は正です。B が減るので、誘導電流は +B 方向の磁場を作って減少を補う向きに流れます（レンツの法則）。Q は Q = |Δλ|/R = 0.8000/20 = 0.0400 C とも書けます。Δt が消えることが、③の監査の伏線です。</p>
+<svg class="fig" data-scene="scene-fluxChargeMap-emfArea" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ε-tとI-tの面積。上段ε-t長方形は遅い4.0000V×0.2000sと速い16.0000V×0.0500sで面積はどちらも0.8000V·s（横軸1300px=1s、縦軸7px=1V）。下段I-tは遅い0.2000A、速い0.8000A（縦軸60px=1A）で、面積÷RがQ=0.0400C。"></svg>
+<script type="application/json" id="scene-fluxChargeMap-emfArea">{"type":"fluxChargeMap","phase":"emfArea","N":200,"S":0.01,"R":20,"Bi":0.5,"Bf":0.1,"dtSlow":0.2,"dtFast":0.05,"Bmid":0.3,"dt1":0.1,"dt2":0.025,"Bflip":-0.1,"RVaryA":40,"NVaryB":100,"sensF":1.01,"eC":1.6e-19}</script>
+<p>面積で監査します。ε–t グラフでは、遅い変化は高さ 4.0000 V・幅 0.2000 s の長方形で、面積は 0.8000 V·s → 0.800 V·s です。これは |Δλ| そのものです。I–t グラフの面積が Q で、I = ε/R なので、Q は ε–t の面積を R で割った量です。起電力は長方形の「高さ」、電気量は「面積」です。高さと面積を取り違えないことが、この問題の切り分けです。図には速い変化の長方形（高さ 16.0000 V・幅 0.0500 s）も重ねています。面積は同じ 0.8000 V·s です。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>ε–t の面積 = 0.8000 V·s = |Δλ|、Q = 0.0400 C。次の③では、長方形を高く細くしたとき、面積と2乗の面積がどう変わるかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② ε = −Δλ/Δt = 4.0000 V、I = 0.2000 A、Q = I・Δt = |Δλ|/R = 0.0400 C、熱 = ε<sup>2</sup>Δt/R = 0.1600 J で、符号が正（+B を補う向き）であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 速い変化の監査（Δt = 0.050 s）：Q は同じ 0.0400 C、熱は4倍の 0.6400 J</h2>
+<p>監査のスライスです。同じ Δλ = −0.8000 V·s を Δt = 0.050 s で変えると、ε = 0.8000/0.050 = 16.0000 V → 16.0 V、I = 0.8000 A → 0.800 A です。電気量は Q = 0.8000 × 0.050 = 0.0400 C → 0.0400 C で、遅い変化と同じです。熱は ε<sup>2</sup>/R × Δt = 256.0000/20 × 0.050 = 0.6400 J → 0.640 J で、4倍になります。一般形で書くと、直線変化では熱 = (Δλ)<sup>2</sup>/(R・Δt) です。遅い変化では 0.6400/(20 × 0.2000) = 0.1600 J、速い変化では 0.6400/(20 × 0.0500) = 0.6400 J と一致します。Q は ε–t の面積（0.8000 V·s）を R で割った量で、長方形の形（高さ×幅）が変わっても面積は同じです。熱は ε<sup>2</sup> の面積なので、高く細い長方形ほど大きくなります。</p>
+<svg class="fig" data-scene="scene-fluxChargeMap-chargeHeatAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Qと熱の監査。Qの棒は遅い・速いとも0.0400Cで等しい（4000px=1C）。熱の棒は遅い0.1600J、速い0.6400J（300px=1J）。熱=(Δλ)²/(R・Δt)の監査とQ=|Δλ|/R=0.0400C。Qは1乗の面積、熱は2乗の面積。"></svg>
+<script type="application/json" id="scene-fluxChargeMap-chargeHeatAudit">{"type":"fluxChargeMap","phase":"chargeHeatAudit","N":200,"S":0.01,"R":20,"Bi":0.5,"Bf":0.1,"dtSlow":0.2,"dtFast":0.05,"Bmid":0.3,"dt1":0.1,"dt2":0.025,"Bflip":-0.1,"RVaryA":40,"NVaryB":100,"sensF":1.01,"eC":1.6e-19}</script>
+<p>「4倍速く変えたから Q も4倍」（Q = 0.1600 C）は誤りです（⑦の罠B）。ε と I は4倍ですが時間は 1/4 なので、Q は同じです。「Q が同じだから熱も同じ」（熱 0.1600 J）も誤りです（⑦の罠C）。熱は ε<sup>2</sup> に比例し時間は 1/4 なので、4倍の 0.6400 J になります。Q は1乗の面積、熱は2乗の面積です。この区別が、④の2段階監査でも効いてきます。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Q = |Δλ|/R は速さによらず、熱 = (Δλ)<sup>2</sup>/(R・Δt) は速さで変わる。次の④では、速さが途中で変わる2段階変化を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 速い変化では ε = 16.0000 V、I = 0.8000 A、Q = 0.0400 C（遅い変化と同じ）、熱 = 0.6400 J（4倍）で、熱 = (Δλ)<sup>2</sup>/(R・Δt) が両方で成り立つことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 2段階変化の監査：Q = 0.0400 C、熱 0.4000 J（平均起電力の罠は 0.2560 J）</h2>
+<p>区間の監査です。0.50 → 0.30 T を 0.10 s で、つづいて 0.30 → 0.10 T を 0.025 s で変えます。各段階の Δλ は −0.4000 V·s → −0.400 V·s ずつです。第1段は ε = 4.0000 V → 4.00 V、Q = 0.0200 C → 0.0200 C、熱 0.0800 J → 0.0800 J です。第2段は ε = 16.0000 V → 16.0 V、Q = 0.0200 C → 0.0200 C、熱 0.3200 J → 0.320 J です。合計は Q = 0.0400 C → 0.0400 C、熱 0.4000 J → 0.400 J、総時間 0.1250 s → 0.125 s です。Q の合計は本問と一致します（Δλ の合計が同じだからです）。熱は、遅い変化の 0.1600 J と速い変化の 0.6400 J のあいだにあります。</p>
+<svg class="fig" data-scene="scene-fluxChargeMap-twoStep" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="2段階変化の監査。上段B(t)は0.5から0.3を0.10s、0.3から0.1を0.125sまで（横軸2000px=1s、縦軸80px=1T）。中段εの長方形は第1段4.0000V、第2段16.0000V（縦軸4px=1V）。Q=0.0200+0.0200=0.0400C、熱=0.0800+0.3200=0.4000J。平均εの罠は0.2560J。"></svg>
+<script type="application/json" id="scene-fluxChargeMap-twoStep">{"type":"fluxChargeMap","phase":"twoStep","N":200,"S":0.01,"R":20,"Bi":0.5,"Bf":0.1,"dtSlow":0.2,"dtFast":0.05,"Bmid":0.3,"dt1":0.1,"dt2":0.025,"Bflip":-0.1,"RVaryA":40,"NVaryB":100,"sensF":1.01,"eC":1.6e-19}</script>
+<p>平均起電力の罠を監査します。平均起電力は ε̄ = 0.8000/0.1250 = 6.4000 V → 6.40 V です。これを熱の式に入れると ε̄<sup>2</sup>/R × T = 0.2560 J → 0.256 J となり、正しい熱 0.4000 J と一致しません（⑦の罠D）。熱は「平均の2乗」ではなく「2乗の平均（区間ごとの和）」で決まります。一方 Q は、∫ε dt = ε̄・T なので平均でも正しく出ます。平均は Q（1乗の面積）には使えても、熱（2乗の面積）には使えません。区間ごとに ε<sup>2</sup> を積分することが、2段階監査の要点です。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Q は区間の和でも平均でも 0.0400 C、熱は区間ごとの和 0.4000 J。次の⑤では、変化の向きを変えて符号を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 第1段 ε = 4.0000 V・Q = 0.0200 C・熱 0.0800 J、第2段 ε = 16.0000 V・Q = 0.0200 C・熱 0.3200 J で、合計 Q = 0.0400 C・熱 0.4000 J、平均起電力 6.4000 V の罠値 0.2560 J とは一致しないことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 符号とレンツの法則の監査：妨げるのは磁場ではなく「変化」</h2>
+<p>符号の監査です。まず逆向き 0.10 → 0.50 T（0.20 s）では、Δλ = +0.8000 V·s → +0.800 V·s、ε = −4.0000 V → −4.00 V、Q = −0.0400 C → −0.0400 C（電流の向きが逆）で、熱は同じ 0.1600 J → 0.160 J です。次に磁場が反転する 0.50 → −0.10 T では、ΔB = −0.6000 T → −0.600 T、Δλ = −1.2000 V·s → −1.20 V·s、ε = 6.0000 V → 6.00 V（0.20 s）、Q = +0.0600 C → +0.0600 C、熱 0.3600 J → 0.360 J です（0.050 s では ε = 24.0000 V → 24.0 V、Q は同じ +0.0600 C、熱 1.4400 J → 1.44 J）。減少・増加・反転の3ケースで、誘導電流が妨げるのは磁場そのものではなく磁束の「変化」であることを監査します。</p>
+<svg class="fig" data-scene="scene-fluxChargeMap-signLenz" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="符号とレンツの法則の監査。減少はΔB=-0.4000、Δλ=-0.8000、ε=+4.0000V、Q=+0.0400C、熱0.1600Jで誘導Bは上向き。増加はΔB=+0.4000、Δλ=+0.8000、ε=-4.0000V、Q=-0.0400C、熱0.1600Jで誘導Bは下向き。反転はΔB=-0.6000、Δλ=-1.2000、ε=+6.0000V、Q=+0.0600C、熱0.3600Jで誘導Bは上向き。矢印は30px=1V·s。"></svg>
+<script type="application/json" id="scene-fluxChargeMap-signLenz">{"type":"fluxChargeMap","phase":"signLenz","N":200,"S":0.01,"R":20,"Bi":0.5,"Bf":0.1,"dtSlow":0.2,"dtFast":0.05,"Bmid":0.3,"dt1":0.1,"dt2":0.025,"Bflip":-0.1,"RVaryA":40,"NVaryB":100,"sensF":1.01,"eC":1.6e-19}</script>
+<p>図の誘導磁場の矢印は |Δλ| に比例し、向きは ε の符号で決まります。減少と反転では誘導磁場は +B 方向（元の B と同じ向き）で、増加では −B 方向です。レンツの法則を「磁場と逆向きの磁場を作る」と覚えると、B が減るときも逆向き電流としてしまいます（⑦の罠F）。正しくは、妨げるのは変化です。B が減るとき、誘導電流は元の B と同じ向きの磁場を作ります（Q = +0.0400 C）。熱は ε<sup>2</sup> で決まるので、符号によらず常に正です。反転では、|B| の差 0.40 T ではなく符号つき ΔB = −0.6000 T で数えることが要点です（⑦の罠E）。磁束は符号つきで数えます。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>本問 ε = 4.0000 V、Q = 0.0400 C、熱 0.1600 J。速い変化でも Q = 0.0400 C で熱は 0.6400 J。増加では ε = −4.0000 V、反転では ε = 6.0000 V で Q = +0.0600 C です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 増加では Δλ = +0.8000 V·s、ε = −4.0000 V、Q = −0.0400 C、熱 0.1600 J、反転では ΔB = −0.6000 T、Δλ = −1.2000 V·s、ε = 6.0000 V、Q = +0.0600 C、熱 0.3600 J で、誘導磁場は減少・反転で +B 方向、増加で −B 方向であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：|Q| から |ΔB| = 0.4000 T、向きが枝を決める</h2>
+<p>最後のスライスです。今度は向きを逆にします。R = 20 Ω、N = 200、S = 1.0×10<sup>−2</sup> m<sup>2</sup>、B<sub>f</sub> = 0.10 T が分かっていて、通過した電気量の大きさ |Q| = 0.0400 C → 0.0400 C を測ったとします。|ΔB| = |Q|・R/(N・S) = 0.8000/2.0000 = 0.4000 T → 0.400 T です。電流の向きが「+B を補う向き」なら B は減ったので、B<sub>i</sub> = B<sub>f</sub> + 0.4000 = 0.5000 T → 0.500 T です。向きが分からなければ、B<sub>i</sub> = −0.3000 T → −0.300 T（−0.30 → 0.10 の増加）も同じ |Q| を与えます。大きさだけでは枝が決まらず、向き（符号）が枝を決めることが要点です。</p>
+<svg class="fig" data-scene="scene-fluxChargeMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。|Q|=0.0400Cから|ΔB|=0.4000T、減少ならBi=0.5000T、増加ならBi=-0.3000T。感度はQ+1%で+0.0040T、Q-1%で-0.0040T（棒は8000px=1T）。Qは電子2.5000×10¹⁷個分。大きさだけでは枝は決まらない。"></svg>
+<script type="application/json" id="scene-fluxChargeMap-inverse">{"type":"fluxChargeMap","phase":"inverse","N":200,"S":0.01,"R":20,"Bi":0.5,"Bf":0.1,"dtSlow":0.2,"dtFast":0.05,"Bmid":0.3,"dt1":0.1,"dt2":0.025,"Bflip":-0.1,"RVaryA":40,"NVaryB":100,"sensF":1.01,"eC":1.6e-19}</script>
+<p>逆算を監査します。復元した B<sub>i</sub> = 0.5000 T から①を計算し直すと、Δλ = −0.8000 V·s、Q = 0.0400 C に戻ります。感度も見ます。Q が1%大きい 0.0404 C → 0.0404 C だと B<sub>i</sub> = 0.5040 T → 0.504 T、1%小さいと 0.4960 T → 0.496 T です。|ΔB| は Q に比例するので、誤差もそのまま比例します（増幅はありません）。規模の監査として、Q = 0.0400 C は電子 2.5000×10<sup>17</sup> 個分の電気量（e = 1.60×10<sup>−19</sup> C）です。Q の測定は変化の速さによらないので、速さが分からなくても |ΔB| が測れることが、この逆算の強みです。ただし向きの情報がなければ、枝は決まりません。</p>
+<div class="bridge"><strong>橋渡し量（⑥の答え）：</strong>|Q| = 0.0400 C → |ΔB| = |Q|R/(NS) = 0.4000 T → 向きが +B を補う向きなら B<sub>i</sub> = 0.5000 T、逆なら B<sub>i</sub> = −0.3000 T。感度は Q±1% で 0.5040 / 0.4960 T。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ |ΔB| = |Q|R/(NS) = 0.4000 T で、減少なら B<sub>i</sub> = 0.5000 T、増加なら B<sub>i</sub> = −0.3000 T と枝が分かれ、感度は Q+1% で 0.5040 T・Q−1% で 0.4960 T、Q は電子 2.5000×10<sup>17</sup> 個分であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠と変えたら</h2>
+<p>罠A：巻数 N を忘れて Q = |ΔΦ|/R = 2.0000×10<sup>−4</sup> C → 2.00×10<sup>−4</sup> C（0.200 mC）とする——まちがいです。正しくは鎖交 Δλ = NΔΦ で数え、Q = 0.0400 C です。200倍違います。罠B：「4倍速く変えたから Q も4倍」（Q = 0.1600 C → 0.160 C）——まちがいです。ε と I は4倍ですが時間は 1/4 なので、Q は同じ 0.0400 C です。Q は ε–t の面積で決まります。罠C：「Q が同じだから熱も同じ」（速い変化の熱を 0.1600 J）——まちがいです。熱は ε<sup>2</sup> に比例し時間は 1/4 なので、0.6400 J（4倍）です。Q は1乗の面積、熱は2乗の面積です。</p>
+<svg class="fig" data-scene="scene-fluxChargeMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の対比。罠Aは誤0.0002Cに対して正0.0400C。罠Bは誤0.1600Cに対して正0.0400C。罠Cは誤0.1600Jに対して正0.6400J。罠Dは誤0.2560Jに対して正0.4000J。罠Eは誤0.0400Cに対して正0.0600C。罠Fは誤Q=-0.0400に対して正Q=0.0400。"></svg>
+<script type="application/json" id="scene-fluxChargeMap-traps">{"type":"fluxChargeMap","phase":"traps","N":200,"S":0.01,"R":20,"Bi":0.5,"Bf":0.1,"dtSlow":0.2,"dtFast":0.05,"Bmid":0.3,"dt1":0.1,"dt2":0.025,"Bflip":-0.1,"RVaryA":40,"NVaryB":100,"sensF":1.01,"eC":1.6e-19}</script>
+<p>罠D：2段階変化で平均起電力 ε̄ = 6.4000 V を熱に使う（0.2560 J）——まちがいです。熱は区間ごとに ε<sup>2</sup> を積分して 0.4000 J です。平均は Q には使えても熱には使えません。罠E：0.50 → −0.10 T で |B| の差 0.40 T を使って Q = 0.0400 C とする——まちがいです。正しくは符号つき ΔB = −0.6000 T で、Q = 0.0600 C です。磁束は符号つきで数えます。罠F：レンツの法則を「磁場と逆向きの磁場を作る」と覚え、B が減るときも逆向き電流とする——まちがいです。妨げるのは変化です。B が減るとき、誘導電流は元の B と同じ向きの磁場を作ります（Q = +0.0400 C）。</p>
+<p>(A) 回路抵抗 R = 40 Ω にする場合です。ε は変わりません（遅い変化で 4.0000 V → 4.00 V、速い変化で 16.0000 V → 16.0 V）。I = 0.1000 A → 0.100 A / 0.4000 A → 0.400 A、Q = 0.0200 C → 0.0200 C（半分）、熱 = 0.0800 J → 0.0800 J / 0.3200 J → 0.320 J です。起電力は回路によらず、Q と熱は R で変わります。(B) 巻数 N = 100 にする場合です。λ<sub>i</sub> = 0.5000 V·s → 0.500 V·s、λ<sub>f</sub> = 0.1000 V·s → 0.100 V·s、Δλ = −0.4000 V·s → −0.400 V·s です。遅い変化では ε = 2.0000 V → 2.00 V、I = 0.1000 A → 0.100 A、Q = 0.0200 C → 0.0200 C、熱 0.0400 J → 0.0400 J です。速い変化では ε = 8.0000 V → 8.00 V、Q は同じ 0.0200 C、熱 0.1600 J → 0.160 J です。N は Δλ を通して ε・Q の両方に効きます。(C) 磁場を反転させる B<sub>f</sub> = −0.10 T にする場合です。⑤のとおり Δλ = −1.2000 V·s、遅い変化で ε = 6.0000 V、Q = 0.0600 C、熱 0.3600 J、速い変化で ε = 24.0000 V、Q は同じ 0.0600 C、熱 1.4400 J です。B<sub>f</sub> の符号が変わると、Δλ は |B<sub>i</sub>| + |B<sub>f</sub>| の分になります。3つの変奏とも、手順（鎖交で切る、Δλ を橋渡しにする、面積と2乗の面積を監査する、符号でふるう）は同じです。</p>
+<svg class="fig" data-scene="scene-fluxChargeMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらA〜C。AはR=40.0000でε=4.0000V、Q=0.0200C、熱0.0800J、速い熱0.3200J。BはN=100でε=2.0000V、Q=0.0200C、熱0.0400J、速い熱0.1600J。CはBf=-0.1000でε=6.0000V、Q=0.0600C、熱0.3600J、速い熱1.4400J。下段Qの対比棒は3000px=1C。"></svg>
+<script type="application/json" id="scene-fluxChargeMap-vary">{"type":"fluxChargeMap","phase":"vary","N":200,"S":0.01,"R":20,"Bi":0.5,"Bf":0.1,"dtSlow":0.2,"dtFast":0.05,"Bmid":0.3,"dt1":0.1,"dt2":0.025,"Bflip":-0.1,"RVaryA":40,"NVaryB":100,"sensF":1.01,"eC":1.6e-19}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠Aの 2.0000×10<sup>−4</sup> C に対して正は 0.0400 C、罠Bの 0.1600 C に対して正は 0.0400 C、罠Cの 0.1600 J に対して正は 0.6400 J、罠Dの 0.2560 J に対して正は 0.4000 J、罠Eの 0.0400 C に対して正は 0.0600 C、罠Fの Q = −0.0400 C に対して正は +0.0400 C で、変えたらA〜Cの値（Q = 0.0200 C、ε = 2.0000 V、ε = 6.0000 V など）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第45問です。①磁束鎖交では、1回巻きの Φ ではなく N 回分の λ で数え、Δλ = −0.8000 V·s を求めました。②本問では、ε = 4.0000 V、Q = 0.0400 C、熱 0.1600 J を求め、Q が ε–t の面積÷R であることを見ました。③速い変化の監査では、Q が変わらず熱が4倍になることを、1乗の面積と2乗の面積の区別で確認しました。④2段階監査では、熱が平均起電力では決まらず区間ごとの和で決まることを見ました。⑤符号監査では、妨げるのは磁場ではなく変化であることを、減少・増加・反転で確認しました。⑥逆算測定では、|Q| から |ΔB| を求め、向きが枝を決めることを見ました。磁束鎖交で切り、橋渡し量「Δλ」でつなぐことが、この問題の要点です。起電力は速さ、電気量は面積、熱は2乗の面積です。</p>
+<p>土台で確かめる：<a href="induction.html">第32問・電磁誘導・ファラデーの法則・レンツの法則</a>（誘導起電力の土台。HP の新しい点は積分した量 Q と熱の切り分け）、<a href="dc-circuit.html">第19問・直流回路</a>（オームの法則と電力の土台。I = ε/R と熱 ε<sup>2</sup>/R はここから来る）、<a href="induction-capacitor-charge-map.html">組み合わせ問題HH・切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査</a>（HH は動く棒でコンデンサーを充電し Q = Cε が橋渡し、HP は静止コイルで Q = |Δλ|/R が速さによらないことが橋渡し）、<a href="battery-internal-map.html">組み合わせ問題HO・切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</a>（前問。HO は定常直流、HP は時間変化する磁場の積分量）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboFluxChargeMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
