@@ -1529,6 +1529,12 @@
   <p><a href="content/mechanics/bohr-orbit-map.html">切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-bohr-orbit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第50問。エネルギーと半径方向の式（エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算）で切り、橋渡し量（v(θ)・T(θ)・θ<sub>s</sub>）でつなぐ。設定は m = 0.50 kg の小球を L = 0.80 m の糸でつなぎ、最下点から v<sub>0</sub> = 8.0 m/s で打ち出す（g = 10、θ は鉛直下向きから、摩擦なし）。第10問（円運動）とは違い、HU は速さが高さで変わり張力が場所で変わる。F（ループ）とは違い、HU は糸・棒・ループの条件の違いとたるんだ後の放物運動まで切り分ける。HQ（円錐振り子）とは違い、HU は鉛直面内で速さが変わる。①エネルギー：v<sup>2</sup> は 64.0000 / 48.0000 / 32.0000、v<sub>上</sub> = 5.6569 m/s、K + U = 16.0000 J。②張力：T<sub>下</sub> = 45.0000・T<sub>横</sub> = 30.0000・T<sub>上</sub> = 15.0000 N、T = 30 + 15cosθ、差は 6mg。③閾値：糸とループは 6.3246 m/s、棒は 5.6569 m/s で 5.0000 N 押す。④放物運動：v<sub>0</sub> = 5.0 は 112.0243° でたるみ、最高点 1.2289 m、0.3211 s で戻り水平に 0.2086 m。⑤棒とループ：棒は 124.2289° で 2.8125 N 押して折り返す。⑥逆算：45.0000 N から 8.0000 m/s、112.0243° から 5.0000 m/s（感度は θ<sub>s</sub> の ±1° で 4.9609 / 5.0385 m/s）。最上点で mg を忘れる（20.0000 N）、v<sub>上</sub> = v<sub>0</sub> とする（35.0000 N）、T<sub>上</sub> = 0 なら v<sub>上</sub> = 0 とする、糸に棒の閾値を使うもまちがい。閾値ちょうどでは T<sub>上</sub> = 0.0000 N、m = 1.0000 kg では張力が2倍で速さは不変、v<sub>0</sub> = 10.0000 では T<sub>上</sub> = 37.5000 N でも差は 6mg のまま。橋渡し量は「v(θ)・T(θ)・θ<sub>s</sub>」。</p>
+  <p><a href="content/mechanics/vertical-circle-map.html">切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-vertical-circle-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2236,6 +2242,8 @@
       p.comboDopplerReflectBeatMapDone ? '進捗：組み合わせ問題HS：切り分けマップ第48問 反射ドップラー：直接音→壁の音源化→うなり→波長と時刻の監査→極限の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HS：切り分けマップ第48問 反射ドップラー：直接音→壁の音源化→うなり→波長と時刻の監査→極限の監査→逆算測定は未完了';
     document.getElementById('progress-combo-bohr-orbit-map').textContent =
       p.comboBohrOrbitMapDone ? '進捗：組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-vertical-circle-map').textContent =
+      p.comboVerticalCircleMapDone ? '進捗：組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2523,6 +2531,7 @@
     document.getElementById('progress-combo-two-body-spring-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-doppler-reflect-beat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-bohr-orbit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-vertical-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
