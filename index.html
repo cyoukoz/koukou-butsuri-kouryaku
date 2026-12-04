@@ -1523,6 +1523,12 @@
   <p><a href="content/mechanics/doppler-reflect-beat-map.html">切り分けマップ第48問 反射ドップラー：直接音→壁の音源化→うなり→波長と時刻の監査→極限の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-doppler-reflect-beat-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第49問。軌道と準位（軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算）で切り、橋渡し量（r<sub>n</sub>・E<sub>n</sub>・ΔE）でつなぐ。設定は水素原子のボーア模型で、E<sub>n</sub> = −13.6/n<sup>2</sup> eV、a<sub>0</sub> = 0.0529 nm、hc = 1240 eV·nm、主遷移は 4→2（h = 6.63×10<sup>−34</sup> J·s、m<sub>e</sub> = 9.11×10<sup>−31</sup> kg、e = 1.602×10<sup>−19</sup> C、c = 3.00×10<sup>8</sup> m/s）。第21問（ボーア模型）とは違い、HT は軌道半径と速さの量子化、K と U の内訳、系列限界、対応原理、波長からの逆算までを切り分ける。GP（励起と放出経路）とは違い、HT は水素原子そのものの準位構造を監査する。①軌道：r<sub>4</sub> = 0.8464 nm（n<sup>2</sup> に比例）、v<sub>1</sub> = 2.187039×10<sup>6</sup> m/s（1/n に比例）、mvr/ħ = 0.998842n は差 −0.1158% の丸めの範囲で一致。②エネルギー：E = −K・U = 2E、n=2 で −3.4000 / 3.4000 / −6.8000 eV。下へ落ちると速くなる。③光子：ΔE = 2.5500 eV、λ = 486.2745 nm（hc の直接計算 1241.5730 との差 0.1269% は丸め）。④系列と対応原理：バルマー系列は限界 364.7059 nm へ詰まり、リュードベリ式と一致。比は n=100 で 1.015203 まで 1 に近づく（直接計算との差 0.0109% は丸め）。⑤極限：n=100 で間隔 0.000028 eV、イオン化は n=2 から 3.4000 eV。⑥逆算：656.4706 nm から n = 3.000000（感度 ±1% で 2.981606 / 3.019121、同定範囲 541.5330〜1013.0719 nm）。ΔE の符号を逆にする（−2.5500 eV）、−13.6/n と読む（364.7059 nm）、13.6000 eV を使う（91.1765 nm）、r ∝ n とする、n=2 からのイオン化に 13.6000 eV とするもまちがい。3→2 では 656.4706 nm、5→2 では 434.1737 nm、He<sup>+</sup> の 4→2 は 121.5686 nm で水素の 2→1 と同じ波長。橋渡し量は「r<sub>n</sub>・E<sub>n</sub>・ΔE」。</p>
+  <p><a href="content/mechanics/bohr-orbit-map.html">切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-bohr-orbit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2228,6 +2234,8 @@
       p.comboTwoBodySpringMapDone ? '進捗：組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定は未完了';
     document.getElementById('progress-combo-doppler-reflect-beat-map').textContent =
       p.comboDopplerReflectBeatMapDone ? '進捗：組み合わせ問題HS：切り分けマップ第48問 反射ドップラー：直接音→壁の音源化→うなり→波長と時刻の監査→極限の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HS：切り分けマップ第48問 反射ドップラー：直接音→壁の音源化→うなり→波長と時刻の監査→極限の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-bohr-orbit-map').textContent =
+      p.comboBohrOrbitMapDone ? '進捗：組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2514,6 +2522,7 @@
     document.getElementById('progress-combo-conical-pendulum-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-two-body-spring-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-doppler-reflect-beat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-bohr-orbit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
