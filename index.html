@@ -1499,6 +1499,12 @@
   <p><a href="content/mechanics/battery-internal-map.html">切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-battery-internal-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第45問。磁束鎖交（磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算）で切り、橋渡し量（λ = NΦ、その変化 Δλ）でつなぐ。設定は静止コイル N = 200・S = 1.0×10<sup>−2</sup> m<sup>2</sup>・回路の抵抗 R = 20 Ω で、一様な磁場 B<sub>i</sub> = 0.50 T から B<sub>f</sub> = 0.10 T へ直線的に変化する（自己インダクタンスは無視、符号は右ねじで +B 方向の磁場を作る電流を正とする）。第32問（電磁誘導）とは違い、HP は起電力の大きさではなく積分した量（Q と熱）を切り分ける。第19問（直流回路）とは違い、HP は電源が時間変化する磁場である。HH（動く棒でコンデンサーを充電）とは違い、HP は静止コイルで Q = |Δλ|/R が変化の速さによらないことが橋渡しである。①磁束鎖交：Φ<sub>i</sub> = 5.0000×10<sup>−3</sup> Wb、Φ<sub>f</sub> = 1.0000×10<sup>−3</sup> Wb、λ<sub>i</sub> = 1.0000 V·s、λ<sub>f</sub> = 0.2000 V·s、Δλ = −0.8000 V·s。②本問（Δt = 0.20 s）：ε = 4.0000 V、I = 0.2000 A、Q = 0.0400 C、熱 0.1600 J。③速い監査（Δt = 0.050 s）：ε = 16.0000 V、Q = 0.0400 C（同じ）、熱 0.6400 J（4倍）。④2段階：Q = 0.0200 + 0.0200 = 0.0400 C、熱 = 0.0800 + 0.3200 = 0.4000 J、平均起電力 6.4000 V の罠は 0.2560 J。⑤符号監査：増加では ε = −4.0000 V・Q = −0.0400 C、反転では Δλ = −1.2000 V·s・ε = 6.0000 V・Q = +0.0600 C・熱 0.3600 J。⑥逆算：|Q| = 0.0400 C から |ΔB| = 0.4000 T、向きで B<sub>i</sub> = 0.5000 / −0.3000 T、感度は 0.5040 / 0.4960 T。N を忘れる（2.0000×10<sup>−4</sup> C）、速いと Q も4倍と思う（0.1600 C）、Q が同じなら熱も同じと思う、平均起電力で熱を出す、|B| の差で数える、B と逆向きの磁場を作ると思うもまちがい。R = 40 Ω では ε は不変で Q = 0.0200 C、N = 100 では ε = 2.0000 V・Q = 0.0200 C、B<sub>f</sub> = −0.10 T では ε = 6.0000 V・Q = 0.0600 C。橋渡し量は「Δλ」。</p>
+  <p><a href="content/mechanics/flux-charge-map.html">切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-flux-charge-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2196,6 +2202,8 @@
       p.comboPointChargeMapDone ? '進捗：組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定は未完了';
     document.getElementById('progress-combo-battery-internal-map').textContent =
       p.comboBatteryInternalMapDone ? '進捗：組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定は未完了';
+    document.getElementById('progress-combo-flux-charge-map').textContent =
+      p.comboFluxChargeMapDone ? '進捗：組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2478,6 +2486,7 @@
     document.getElementById('progress-combo-areal-velocity-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-point-charge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-battery-internal-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-flux-charge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
