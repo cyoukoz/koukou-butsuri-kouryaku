@@ -11214,6 +11214,246 @@ function polarizationMalusMapForces(data) {
   ];
 }
 
+function buoyancyArchimedesMapDerived(data) {
+  const g = data.g, rhoW = data.rhoW, L = data.L, mA = data.mA, mB = data.mB;
+  const rhoOil = data.rhoOil, rhoSalt = data.rhoSalt, rhoLight = data.rhoLight;
+  const dm1 = data.dm1, draftMeasCm = data.draftMeasCm, dDraftMm = data.dDraftMm;
+  // 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠→液体の変化→逆算→積載・仕事・拡大縮小。
+  // 切り分け軸は「圧力と力の切り分け（圧力は深さで増えるが差は一定）」と「全体積と水没体積の切り分け」。
+  // 橋渡し量は ρ・V_sub・F_b・p・喫水。与件：1辺 L=0.10 m の立方体、A は m=0.60 kg、B は同体積で m=2.70 kg、水 ρ=1000 kg/m³、g=10。
+  const V = L * L * L, Aface = L * L;
+  const rhoA = mA / V, rhoB = mB / V;
+  const mgA = mA * g, mgB = mB * g;
+  const FbFull = rhoW * V * g;
+  // ①圧力監査：上面の深さ h で p_top=ρgh、p_bot=ρg(h+L)。差は ρgL で深さによらない。合力=(p_bot-p_top)×A=ρVg。
+  const pressureAt = (hTop) => {
+    const pTop = rhoW * g * hTop, pBot = rhoW * g * (hTop + L);
+    return { hTop, hBot: hTop + L, pTop, pBot, dp: pBot - pTop, netF: (pBot - pTop) * Aface };
+  };
+  const prShallow = pressureAt(0.20), prDeep = pressureAt(1.20);
+  const step1 = { shallow: prShallow, deep: prDeep, dpTheory: rhoW * g * L, rhoVg: rhoW * V * g };
+  // ②全没：F_b=ρ_wVg=10.0000、正味は上向き 4.0000、放した直後の加速度（抵抗・付加質量は無視する模型）。
+  const step2 = { Fb: FbFull, mg: mgA, netUp: FbFull - mgA, a0: (FbFull - mgA) / mA };
+  // ③浮上平衡：水没率 f=ρ_A/ρ_w、喫水=fL、F_b=ρ_w・V_sub・g=mg。
+  const floatIn = (rhoL) => {
+    const FbF = rhoL * V * g;
+    if (rhoL > rhoA) {
+      const f = rhoA / rhoL, Vsub = f * V, draft = f * L;
+      return { rhoL, FbFull: FbF, floats: true, f, Vsub, draft, draftCm: draft * 100, freeboard: L - draft, freeboardCm: (L - draft) * 100, Fb: rhoL * Vsub * g, N: 0 };
+    }
+    return { rhoL, FbFull: FbF, floats: false, f: 1, Vsub: V, draft: L, draftCm: L * 100, freeboard: 0, freeboardCm: 0, Fb: FbF, N: mgA - FbF };
+  };
+  const step3 = floatIn(rhoW);
+  // ④見かけの重さ：B は空中 27.0000→水中 17.0000。A を全没に保つ押し下げは F_b-mg。
+  const step4 = {
+    mgB, Tapp: mgB - FbFull, apparentMass: (mgB - FbFull) / g,
+    holdDownA: FbFull - mgA, rhoB, Fb: FbFull,
+  };
+  // ⑤罠：A 浮上時にも全 V（10.0000、正しくは V_sub で 6.0000）。B ρ_A・V・g を浮力とする（6.0000、全没では正しくは 10.0000）。
+  // C 深いほど浮力が大きい（圧力は増えるが差は一定で 10.0000）。
+  const trap = {
+    aWrong: FbFull, aTrue: step3.Fb, aExcess: FbFull - step3.Fb,
+    bWrong: rhoA * V * g, bTrue: FbFull, bShort: FbFull - rhoA * V * g,
+    cShallow: prShallow.netF, cDeep: prDeep.netF,
+    pTopShallow: prShallow.pTop, pTopDeep: prDeep.pTop,
+  };
+  // ⑥液体の変化：油 800・塩水 1200 は浮き、500 は沈んで底の垂直抗力 1.0000。
+  const step6 = { oil: floatIn(rhoOil), water: step3, salt: floatIn(rhoSalt), light: floatIn(rhoLight) };
+  // ⑦逆算：喫水→f→ρ。+1 mm の感度。B の2つの重さ→V と ρ_B。
+  const rhoFromDraftCm = (cm) => (cm / 100 / L) * rhoW;
+  const inv = {
+    draftCm: draftMeasCm, f: draftMeasCm / 100 / L, rho: rhoFromDraftCm(draftMeasCm),
+    draftCmPlus: draftMeasCm + dDraftMm / 10, rhoPlus: rhoFromDraftCm(draftMeasCm + dDraftMm / 10),
+    sensPct: (rhoFromDraftCm(draftMeasCm + dDraftMm / 10) / rhoFromDraftCm(draftMeasCm) - 1) * 100,
+    sensPerMm: (rhoFromDraftCm(draftMeasCm + dDraftMm / 10) - rhoFromDraftCm(draftMeasCm)) / dDraftMm,
+    dF: mgB - step4.Tapp, Vinv: (mgB - step4.Tapp) / (rhoW * g), rhoBinv: mB / ((mgB - step4.Tapp) / (rhoW * g)),
+  };
+  // ⑧積載・仕事・拡大縮小：Δm_max=ρ_wV-m_A。押し込む仕事は F-x 三角形 ½(F_b-mg)(L-喫水)。半分の体積でも f は同じ。
+  const load = (dm) => {
+    const f = (mA + dm) / (rhoW * V);
+    return { dm, f, draftCm: f * L * 100, Fb: rhoW * f * V * g, mg: (mA + dm) * g };
+  };
+  const pushDist = L - step3.draft;
+  const step8 = {
+    dmMax: rhoW * V - mA, load1: load(dm1), loadMax: load(rhoW * V - mA),
+    pushDist, pushFmax: FbFull - mgA, Wpush: 0.5 * (FbFull - mgA) * pushDist,
+    halfV: V / 2, halfM: rhoA * V / 2, halfFb: rhoW * (V / 2) * g, halfMg: rhoA * (V / 2) * g, halfF: rhoA / rhoW,
+  };
+  // ---- 図の幾何（矢印・棒・寸法はすべて物理量×縮尺で決まる）----
+  const seg = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
+  const forceScale = 4; // 力ベクトル：1 N あたり 4 px
+  const mapBoxes = [
+    { x: 6, y: 44, w: 90, h: 54 }, { x: 105, y: 44, w: 90, h: 54 },
+    { x: 204, y: 44, w: 90, h: 54 }, { x: 303, y: 44, w: 90, h: 54 },
+    { x: 303, y: 116, w: 90, h: 54 }, { x: 204, y: 116, w: 90, h: 54 },
+    { x: 105, y: 116, w: 90, h: 54 }, { x: 6, y: 116, w: 90, h: 54 },
+  ];
+  const mapArrows = [
+    { x1: 96, y1: 71, x2: 105, y2: 71 }, { x1: 195, y1: 71, x2: 204, y2: 71 },
+    { x1: 294, y1: 71, x2: 303, y2: 71 }, { x1: 348, y1: 98, x2: 348, y2: 116 },
+    { x1: 303, y1: 143, x2: 294, y2: 143 }, { x1: 204, y1: 143, x2: 195, y2: 143 },
+    { x1: 105, y1: 143, x2: 96, y2: 143 },
+  ];
+  // マップ小図：浮く立方体（1辺60px、喫水は f×60px、水面上は (1-f)×60px）。
+  const miniCubePx = 60;
+  const mini = {
+    tank: { x: 170, y: 196, w: 200, h: 96 },
+    waterY: 240,
+    cube: { x: 240, y: 240 - (1 - step3.f) * miniCubePx, w: miniCubePx, h: miniCubePx },
+    draftPx: step3.f * miniCubePx, freePx: (1 - step3.f) * miniCubePx,
+    dimDraft: seg(312, 240, 312, 240 + step3.f * miniCubePx),
+    dimFree: seg(312, 240 - (1 - step3.f) * miniCubePx, 312, 240),
+  };
+  // ①圧力：p=ρgh の直線（原点70,258、横200px/m、縦0.0135px/Pa）＋2つの区間の Δp＋合力の棒（8px/N）。
+  const pr = {
+    x0: 70, yBase: 258, sx: 200, syUnit: 0.0135,
+    axisX: seg(70, 258, 352, 258), axisY: seg(70, 258, 70, 66),
+    pts: [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4].map((h) => ({ h, p: rhoW * g * h, x: 70 + h * 200, y: 258 - rhoW * g * h * 0.0135 })),
+  };
+  pr.dotS1 = { x: 70 + 0.2 * 200, y: 258 - prShallow.pTop * 0.0135, p: prShallow.pTop, h: 0.2 };
+  pr.dotS2 = { x: 70 + 0.3 * 200, y: 258 - prShallow.pBot * 0.0135, p: prShallow.pBot, h: 0.3 };
+  pr.dotD1 = { x: 70 + 1.2 * 200, y: 258 - prDeep.pTop * 0.0135, p: prDeep.pTop, h: 1.2 };
+  pr.dotD2 = { x: 70 + 1.3 * 200, y: 258 - prDeep.pBot * 0.0135, p: prDeep.pBot, h: 1.3 };
+  pr.brS = seg(142, pr.dotS1.y, 142, pr.dotS2.y);
+  pr.brD = seg(342, pr.dotD1.y, 342, pr.dotD2.y);
+  pr.barScale = 8;
+  pr.barS = { x: 150, y: 280, w: prShallow.netF * 8, h: 12, val: prShallow.netF };
+  pr.barD = { x: 150, y: 280, w: prDeep.netF * 8, h: 12, val: prDeep.netF };
+  // ②全没：水槽＋立方体90px＋力の矢印（5px/N）。中心 (200,165)。
+  const sbScale = 5;
+  const sb = {
+    tank: { x: 60, y: 80, w: 280, h: 200 }, waterY: 80,
+    cube: { x: 155, y: 120, w: 90, h: 90 }, cx: 200, cy: 165, scale: sbScale,
+    fbArrow: seg(200, 165, 200, 165 - step2.Fb * sbScale),
+    mgArrow: seg(200, 165, 200, 165 + step2.mg * sbScale),
+    netArrow: seg(292, 165, 292, 165 - step2.netUp * sbScale),
+  };
+  // ③浮上：立方体100px、水面 y=170、喫水 f×100px。力の矢印は 5px/N で等しい。
+  const flCubePx = 100;
+  const fl = {
+    tank: { x: 60, y: 170, w: 280, h: 110 }, waterY: 170,
+    cube: { x: 150, y: 170 - (1 - step3.f) * flCubePx, w: flCubePx, h: flCubePx },
+    cx: 200, cy: 170 - (1 - step3.f) * flCubePx + flCubePx / 2, scale: 5,
+    draftPx: step3.f * flCubePx, freePx: (1 - step3.f) * flCubePx,
+    dimFree: seg(268, 170 - (1 - step3.f) * flCubePx, 268, 170),
+    dimDraft: seg(268, 170, 268, 170 + step3.f * flCubePx),
+    tickTop: seg(262, 170 - (1 - step3.f) * flCubePx, 274, 170 - (1 - step3.f) * flCubePx),
+    tickMid: seg(262, 170, 274, 170),
+    tickBot: seg(262, 170 + step3.f * flCubePx, 274, 170 + step3.f * flCubePx),
+  };
+  fl.fbArrow = seg(200, fl.cy, 200, fl.cy - step3.Fb * 5);
+  fl.mgArrow = seg(200, fl.cy, 200, fl.cy + mgA * 5);
+  // ④見かけの重さ：3つの小場面（矢印 2px/N）＋棒（8px/N）。
+  const apScale = 2;
+  const ap = {
+    scale: apScale, barScale: 6,
+    airCube: { x: 45, y: 96, w: 56, h: 56 }, airCx: 73, airCy: 124,
+    airString: seg(73, 56, 73, 96),
+    airT: seg(73, 124, 73, 124 - mgB * apScale),
+    airMg: seg(73, 124, 73, 124 + mgB * apScale),
+    watTank: { x: 140, y: 84, w: 110, h: 110 }, watWaterY: 84,
+    watCube: { x: 167, y: 110, w: 56, h: 56 }, watCx: 195, watCy: 138,
+    watString: seg(195, 56, 195, 110),
+    watT: seg(195, 138, 195, 138 - step4.Tapp * apScale),
+    watMg: seg(195, 138, 195, 138 + mgB * apScale),
+    watFb: seg(232, 138, 232, 138 - FbFull * apScale),
+    pushTank: { x: 282, y: 84, w: 104, h: 110 }, pushWaterY: 84,
+    pushCube: { x: 306, y: 110, w: 56, h: 56 }, pushCx: 334, pushCy: 138,
+    pushDown: seg(334, 110 - step4.holdDownA * apScale * 3, 334, 110),
+    pushFb: seg(334, 138, 334, 138 - FbFull * apScale),
+    pushMg: seg(334, 138, 334, 138 + mgA * apScale),
+  };
+  ap.pushScale = apScale * 3;
+  ap.bars = [
+    { id: 'air', y: 222, val: mgB }, { id: 'water', y: 242, val: step4.Tapp },
+    { id: 'diff', y: 262, val: FbFull }, { id: 'push', y: 282, val: step4.holdDownA },
+  ].map((b) => ({ ...b, x: 150, h: 14, w: b.val * 6, endX: 150 + b.val * 6 }));
+  // ⑤罠：縦棒4本（基準248、11px/N）＋正しい高さの破線2本。
+  const trScale = 11, trBase = 248;
+  const trBars = [
+    { id: 'floatTrue', cx: 62, val: trap.aTrue }, { id: 'trapA', cx: 152, val: trap.aWrong },
+    { id: 'fullTrue', cx: 252, val: trap.bTrue }, { id: 'trapB', cx: 342, val: trap.bWrong },
+  ].map((b) => ({ ...b, x: b.cx - 26, w: 52, h: b.val * trScale, y: trBase - b.val * trScale }));
+  const tr = {
+    scale: trScale, baseY: trBase, base: seg(24, trBase, 376, trBase), bars: trBars,
+    lineFloat: seg(28, trBase - trap.aTrue * trScale, 190, trBase - trap.aTrue * trScale),
+    lineFull: seg(214, trBase - trap.bTrue * trScale, 376, trBase - trap.bTrue * trScale),
+  };
+  // ⑥液体：4つの小水槽（立方体50px、喫水は f×50px。沈む場合は底に置く）。
+  const liqCubePx = 50;
+  const liqTank = (cx, fl6) => {
+    const waterY = 150, bottomY = 240;
+    const cubeY = fl6.floats ? waterY - (1 - fl6.f) * liqCubePx : bottomY - liqCubePx;
+    return {
+      cx, waterY, bottomY,
+      tank: { x: cx - 42, y: waterY, w: 84, h: bottomY - waterY },
+      cube: { x: cx - liqCubePx / 2, y: cubeY, w: liqCubePx, h: liqCubePx },
+      draftPx: fl6.floats ? fl6.f * liqCubePx : liqCubePx,
+      dimDraft: seg(cx + 32, waterY, cx + 32, fl6.floats ? waterY + fl6.f * liqCubePx : bottomY),
+      cy: cubeY + liqCubePx / 2,
+    };
+  };
+  const lq = {
+    cubePx: liqCubePx, scale: 3,
+    oil: liqTank(58, step6.oil), water: liqTank(152, step6.water),
+    salt: liqTank(246, step6.salt), light: liqTank(340, step6.light),
+  };
+  lq.lightFb = seg(340, lq.light.cy, 340, lq.light.cy - step6.light.Fb * 3);
+  lq.lightMg = seg(340, lq.light.cy, 340, lq.light.cy + mgA * 3);
+  lq.lightN = seg(322, 240, 322, 240 - step6.light.N * 10);
+  // ⑦逆算：連鎖3箱＋喫水-密度の直線（原点80,262、横26px/cm、縦0.14px/(kg/m³)）。
+  const iv = {
+    chainBoxes: [{ x: 10, y: 32, w: 120, h: 52 }, { x: 140, y: 32, w: 120, h: 52 }, { x: 270, y: 32, w: 120, h: 52 }],
+    chainArrows: [{ x1: 130, y1: 58, x2: 140, y2: 58 }, { x1: 260, y1: 58, x2: 270, y2: 58 }],
+    x0: 80, yBase: 262, sx: 26, syUnit: 0.14,
+    axisX: seg(80, 262, 344, 262), axisY: seg(80, 262, 80, 112),
+    pts: [0, 2, 4, 6, 8, 10].map((cm) => ({ cm, rho: rhoFromDraftCm(cm), x: 80 + cm * 26, y: 262 - rhoFromDraftCm(cm) * 0.14 })),
+  };
+  iv.pMain = { cm: inv.draftCm, rho: inv.rho, x: 80 + inv.draftCm * 26, y: 262 - inv.rho * 0.14 };
+  iv.pPlus = { cm: inv.draftCmPlus, rho: inv.rhoPlus, x: 80 + inv.draftCmPlus * 26, y: 262 - inv.rhoPlus * 0.14 };
+  iv.hDash = seg(80, iv.pMain.y, iv.pMain.x, iv.pMain.y);
+  iv.vDash = seg(iv.pMain.x, iv.pMain.y, iv.pMain.x, 262);
+  iv.vPlus = seg(iv.pPlus.x, iv.pPlus.y, iv.pPlus.x, 262);
+  // ⑧変化：F-x 三角形（原点66,246、横3000px/m、縦28px/N）＋積載の棒（9px/cm）。
+  const va = {
+    x0: 66, yBase: 246, sx: 3000, syUnit: 28,
+    axisX: seg(66, 246, 206, 246), axisY: seg(66, 246, 66, 118),
+    tri: [
+      { x: 66, y: 246, dx: 0, F: 0 },
+      { x: 66 + pushDist * 3000, y: 246 - step8.pushFmax * 28, dx: pushDist, F: step8.pushFmax },
+      { x: 66 + pushDist * 3000, y: 246, dx: pushDist, F: 0 },
+    ],
+    area: 0.5 * pushDist * step8.pushFmax,
+    barScale: 9,
+    barLoad1: { x: 260, y: 150, h: 18, w: step8.load1.draftCm * 9, val: step8.load1.draftCm, endX: 260 + step8.load1.draftCm * 9 },
+    barLoadMax: { x: 260, y: 186, h: 18, w: step8.loadMax.draftCm * 9, val: step8.loadMax.draftCm, endX: 260 + step8.loadMax.draftCm * 9 },
+  };
+  return { g, rhoW, L, mA, mB, rhoOil, rhoSalt, rhoLight, dm1, draftMeasCm, dDraftMm,
+    V, Aface, rhoA, rhoB, mgA, mgB, FbFull, step1, step2, step3, step4, trap, step6, inv, step8,
+    forceScale, mapBoxes, mapArrows, mini, pr, sb, fl, ap, tr, lq, iv, va };
+}
+
+function buoyancyArchimedesMapForces(data) {
+  const d = buoyancyArchimedesMapDerived(data);
+  const sc = d.forceScale;
+  // 力ベクトル（px、y 下向き正）。長さは力の値×4px/N で、比が F_b/mg・T+F_b=mg_B などと一致することを監査する。
+  // data-show が空なので汎用描画はされず、図の矢印は drawBase が各図の縮尺で描く。
+  const mk = (id, short, color, F, up) => ({ id, short, color, vector: [0, (up ? -1 : 1) * F * sc], dashed: false, labelDx: 6, labelDy: -6, from: { x: d.sb.cx, y: d.sb.cy } });
+  return [
+    mk('fbFull', '全没の浮力', '#06c', d.FbFull, true),
+    mk('mgA', 'Aの重力', '#b00', d.mgA, false),
+    mk('netUp', '全没の正味', '#2e8b57', d.step2.netUp, true),
+    mk('fbFloat', '浮上の浮力', '#06c', d.step3.Fb, true),
+    mk('mgB', 'Bの重力', '#b00', d.mgB, false),
+    mk('tApp', 'Bの見かけの重さ', '#d35400', d.step4.Tapp, true),
+    mk('holdDown', 'Aの押し下げ', '#7d3c98', d.step4.holdDownA, false),
+    mk('fbOil', '油での浮力（全没）', '#06c', d.step6.oil.FbFull, true),
+    mk('fbSalt', '塩水での浮力（全没）', '#06c', d.step6.salt.FbFull, true),
+    mk('fbLight', '軽い液体での浮力', '#06c', d.step6.light.Fb, true),
+    mk('nLight', '底の垂直抗力', '#2e8b57', d.step6.light.N, true),
+  ];
+}
+
 function twoBodySpringMapDerived(data) {
   const m1 = data.m1, m2 = data.m2, k = data.k, delta = data.delta, v0 = data.v0;
   // 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限→逆算。
@@ -27957,6 +28197,19 @@ if (type === 'slopeRailInductionTerminalMap') {
     };
   }
 
+  if (type === 'buoyancyArchimedesMap') {
+    const d = buoyancyArchimedesMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      g: data.g, rhoW: data.rhoW, L: data.L, mA: data.mA, mB: data.mB,
+      rhoOil: data.rhoOil, rhoSalt: data.rhoSalt, rhoLight: data.rhoLight,
+      dm1: data.dm1, draftMeasCm: data.draftMeasCm, dDraftMm: data.dDraftMm,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: buoyancyArchimedesMapForces(data),
+    };
+  }
+
   if (type === 'twoBodySpringMap') {
     const d = twoBodySpringMapDerived(data);
     return {
@@ -36554,6 +36807,109 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
     for (const b of [d.va.barA, d.va.barB30, d.va.barB15, d.va.barC3030, d.va.barC60, d.va.barC4545]) { if (!near(b.w, b.val * b.scale, 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return ['⑧棒が縮尺と一致しません']; }
     if (!rel(d.va.barC4545.w, d.va.barC60.w) || !(d.va.barC3030.w > d.va.barC60.w) || !(d.va.barB15.w < d.va.barB30.w)) return ['⑧棒の比が一致しません'];
     if (d.mapBoxes.length !== 8 || d.ab.rows.length !== 4 || d.iv.chainBoxes.length !== 3 || d.th3.plates.length !== 3) return ['マップ・吸収・逆算・3枚の箱の数が一致しません'];
+  }
+
+  if (scene.type === 'buoyancyArchimedesMap') {
+    const d = scene.derived;
+    const near = (x, c, tol) => Math.abs(x - c) <= tol;
+    const rel = (x, c) => Math.abs(x - c) <= Math.abs(c) * 1e-9 + 1e-30;
+    const near4 = (x, c) => Math.abs(x - c) <= 5.1e-5; // 小数4桁の表示値との一致
+    // 与件：g=10、ρ_w=1000、L=0.10、m_A=0.60、m_B=2.70、油800・塩水1200・軽い液体500、Δm=0.20、喫水測定6.00cm±1mm。
+    if (!rel(d.g, 10) || !rel(d.rhoW, 1000) || !rel(d.L, 0.10) || !rel(d.mA, 0.60) || !rel(d.mB, 2.70)) return ['与件（g・ρ_w・L・m）が検算値と一致しません'];
+    if (!rel(d.rhoOil, 800) || !rel(d.rhoSalt, 1200) || !rel(d.rhoLight, 500) || !rel(d.dm1, 0.20)) return ['与件（液体・Δm）が一致しません'];
+    if (!rel(d.draftMeasCm, 6.0) || !rel(d.dDraftMm, 1)) return ['与件（逆算の測定）が一致しません'];
+    // 基本量：V=1.0000×10^-3、A=0.0100、ρ_A=600.0000、ρ_B=2700.0000、mg_A=6.0000、F_b(全没)=10.0000。
+    if (!near(d.V, 0.001, 1e-12) || !near4(d.Aface, 0.0100) || !rel(d.V, d.L * d.L * d.L)) return ['体積・面積が一致しません'];
+    if (!near4(d.rhoA, 600.0000) || !near4(d.rhoB, 2700.0000) || !rel(d.rhoA, d.mA / d.V) || !rel(d.rhoB, d.mB / d.V)) return ['密度が一致しません'];
+    if (!near4(d.mgA, 6.0000) || !near4(d.mgB, 27.0000) || !near4(d.FbFull, 10.0000) || !rel(d.FbFull, d.rhoW * d.V * d.g)) return ['重さ・全没浮力が一致しません'];
+    // ①圧力監査：浅い 2000/3000、深い 12000/13000、差はどちらも1000で合力10.0000。2経路（Δp×A と ρVg）一致。
+    const s1 = d.step1;
+    if (!near4(s1.shallow.pTop, 2000.0000) || !near4(s1.shallow.pBot, 3000.0000) || !near4(s1.shallow.dp, 1000.0000)) return ['①浅い圧力が一致しません'];
+    if (!near4(s1.deep.pTop, 12000.0000) || !near4(s1.deep.pBot, 13000.0000) || !near4(s1.deep.dp, 1000.0000)) return ['①深い圧力が一致しません'];
+    if (!near4(s1.shallow.netF, 10.0000) || !near4(s1.deep.netF, 10.0000) || !rel(s1.shallow.netF, s1.deep.netF)) return ['①合力が深さによらないことが一致しません'];
+    if (!rel(s1.shallow.netF, s1.rhoVg) || !rel(s1.dpTheory, d.rhoW * d.g * d.L) || !rel(s1.shallow.dp, s1.dpTheory)) return ['①Δp×A=ρVg の2経路が一致しません'];
+    if (!rel(s1.shallow.pTop, d.rhoW * d.g * 0.20) || !rel(s1.deep.pBot, d.rhoW * d.g * 1.30)) return ['①p=ρgh が一致しません'];
+    if (!(s1.deep.pTop > s1.shallow.pTop) || !near(s1.deep.hBot - s1.deep.hTop, d.L, 1e-12)) return ['①深さの関係が一致しません'];
+    // ②全没：正味4.0000上向き、初加速度6.6667（抵抗・付加質量を無視する模型）。
+    if (!near4(d.step2.netUp, 4.0000) || !rel(d.step2.netUp, d.FbFull - d.mgA) || !(d.step2.netUp > 0)) return ['②正味が一致しません'];
+    if (!near4(d.step2.a0, 6.6667) || !rel(d.step2.a0, d.step2.netUp / d.mA) || !rel(d.step2.a0 * d.mA, d.step2.netUp)) return ['②初加速度が一致しません'];
+    // ③浮上平衡：f=0.6000、V_sub=6.0000×10^-4、喫水6.0000cm、水面上4.0000cm、F_b=mg。
+    const s3 = d.step3;
+    if (!near4(s3.f, 0.6000) || !rel(s3.f, d.rhoA / d.rhoW) || !near(s3.Vsub, 0.0006, 1e-12)) return ['③水没率・水没体積が一致しません'];
+    if (!near4(s3.draftCm, 6.0000) || !near4(s3.freeboardCm, 4.0000) || !rel(s3.draft + s3.freeboard, d.L)) return ['③喫水・水面上高さが一致しません'];
+    if (!near4(s3.Fb, 6.0000) || !rel(s3.Fb, d.mgA) || !rel(s3.Fb, d.rhoW * s3.Vsub * d.g)) return ['③浮上のつり合いが一致しません'];
+    if (!rel(s3.draft, s3.Vsub / d.Aface) || !(s3.floats)) return ['③喫水=V_sub/A が一致しません'];
+    // ④見かけの重さ：B 27.0000→17.0000、見かけの質量1.7000、Aの押し下げ4.0000。
+    const s4 = d.step4;
+    if (!near4(s4.Tapp, 17.0000) || !rel(s4.Tapp + d.FbFull, d.mgB) || !near4(s4.apparentMass, 1.7000)) return ['④見かけの重さが一致しません'];
+    if (!near4(s4.holdDownA, 4.0000) || !rel(s4.holdDownA, d.FbFull - d.mgA) || !rel(s4.holdDownA, d.step2.netUp)) return ['④押し下げが一致しません'];
+    if (!rel(s4.Tapp, (d.rhoB - d.rhoW) * d.V * d.g)) return ['④T=(ρ_B-ρ_w)Vg が一致しません'];
+    // ⑤罠：A 全Vで10.0000（正しくは6.0000）、B ρ_AVg=6.0000（全没では正しくは10.0000）、C 深くても10.0000。
+    const tp = d.trap;
+    if (!near4(tp.aWrong, 10.0000) || !near4(tp.aTrue, 6.0000) || !near4(tp.aExcess, 4.0000) || !(tp.aWrong > tp.aTrue)) return ['罠A（全V）が一致しません'];
+    if (!near4(tp.bWrong, 6.0000) || !near4(tp.bTrue, 10.0000) || !near4(tp.bShort, 4.0000) || !rel(tp.bWrong, d.mgA)) return ['罠B（ρ_AVg）が一致しません'];
+    if (!rel(tp.cShallow, tp.cDeep) || !near4(tp.cDeep, 10.0000) || !(tp.pTopDeep > tp.pTopShallow)) return ['罠C（深さ依存）が一致しません'];
+    if (!rel(tp.aWrong, d.FbFull) || !rel(tp.bTrue, d.FbFull)) return ['罠の基準値が一致しません'];
+    // ⑥液体：油 f=0.7500・喫水7.5000cm・F_b(全没)8.0000、塩水 f=0.5000・5.0000cm・12.0000、500は沈んで N=1.0000。
+    const s6 = d.step6;
+    if (!near4(s6.oil.FbFull, 8.0000) || !near4(s6.oil.f, 0.7500) || !near4(s6.oil.draftCm, 7.5000) || !rel(s6.oil.Fb, d.mgA)) return ['⑥油が一致しません'];
+    if (!near4(s6.salt.FbFull, 12.0000) || !near4(s6.salt.f, 0.5000) || !near4(s6.salt.draftCm, 5.0000) || !rel(s6.salt.Fb, d.mgA)) return ['⑥塩水が一致しません'];
+    if (!near4(s6.light.Fb, 5.0000) || !near4(s6.light.N, 1.0000) || !rel(s6.light.Fb + s6.light.N, d.mgA) || s6.light.floats) return ['⑥沈む場合が一致しません'];
+    if (!(s6.oil.draftCm > s6.water.draftCm) || !(s6.water.draftCm > s6.salt.draftCm)) return ['⑥喫水の順序が一致しません'];
+    if (!rel(s6.oil.f * d.rhoOil, d.rhoA) || !rel(s6.salt.f * d.rhoSalt, d.rhoA)) return ['⑥f・ρ_液=ρ_A が一致しません'];
+    // ⑦逆算：喫水6.0000cm→600.0000、+1mmで610.0000（+1.6667%）。Bの2つの重さ→V=1.0000×10^-3・ρ_B=2700.0000。
+    const ivv = d.inv;
+    if (!near4(ivv.rho, 600.0000) || !near4(ivv.f, 0.6000) || !rel(ivv.rho, d.rhoA)) return ['⑦逆算（喫水→密度）が一致しません'];
+    if (!near4(ivv.rhoPlus, 610.0000) || !near4(ivv.sensPct, 1.6667) || !near4(ivv.sensPerMm, 10.0000)) return ['⑦感度（+1mm）が一致しません'];
+    if (!near4(ivv.dF, 10.0000) || !near(ivv.Vinv, 0.001, 1e-12) || !near4(ivv.rhoBinv, 2700.0000) || !rel(ivv.rhoBinv, d.rhoB)) return ['⑦逆算（重さ→V・ρ_B）が一致しません'];
+    if (!rel(ivv.Vinv, d.V) || !rel(ivv.rhoPlus - ivv.rho, ivv.sensPerMm * d.dDraftMm)) return ['⑦逆算の整合が一致しません'];
+    // ⑧積載・仕事・拡大縮小：Δm_max=0.4000、Δm=0.20で f=0.8000・喫水8.0000cm、仕事0.0800J、半分でも f=0.6000。
+    const s8 = d.step8;
+    if (!near4(s8.dmMax, 0.4000) || !rel(s8.dmMax, d.rhoW * d.V - d.mA)) return ['⑧最大積載が一致しません'];
+    if (!near4(s8.load1.f, 0.8000) || !near4(s8.load1.draftCm, 8.0000) || !rel(s8.load1.Fb, s8.load1.mg)) return ['⑧Δm=0.20の積載が一致しません'];
+    if (!near4(s8.loadMax.f, 1.0000) || !near4(s8.loadMax.draftCm, 10.0000) || !rel(s8.loadMax.mg, d.FbFull)) return ['⑧最大積載の喫水が一致しません'];
+    if (!near4(s8.Wpush, 0.0800) || !near4(s8.pushDist, 0.0400) || !rel(s8.Wpush, 0.5 * s8.pushFmax * s8.pushDist)) return ['⑧押し込む仕事が一致しません'];
+    if (!near4(s8.halfM, 0.3000) || !near4(s8.halfFb, 5.0000) || !near4(s8.halfMg, 3.0000) || !near4(s8.halfF, 0.6000)) return ['⑧半分サイズが一致しません'];
+    if (!rel(s8.halfFb / s8.halfMg, d.FbFull / d.mgA) || !rel(s8.pushDist, s3.freeboard)) return ['⑧拡大縮小・押し込み距離が一致しません'];
+    // 力ベクトルの監査：長さは力×4px/N、向きと比が F_b/mg・T+F_b=mg_B・F_b+N=mg_A と一致する。
+    const byId = Object.fromEntries(scene.forces.map((x) => [x.id, x]));
+    const vlen = (x) => Math.hypot(x.vector[0], x.vector[1]);
+    if (!rel(vlen(byId.fbFull), d.FbFull * d.forceScale) || !rel(vlen(byId.mgA), d.mgA * d.forceScale)) return ['力ベクトル（F_b・mg）が一致しません'];
+    if (!(byId.fbFull.vector[1] < 0) || !(byId.mgA.vector[1] > 0) || !(byId.netUp.vector[1] < 0) || !(byId.holdDown.vector[1] > 0)) return ['力ベクトルの向きが一致しません'];
+    if (!rel(vlen(byId.fbFull) - vlen(byId.mgA), vlen(byId.netUp)) || !rel(vlen(byId.holdDown), vlen(byId.netUp))) return ['力ベクトル（正味）が一致しません'];
+    if (!rel(vlen(byId.tApp) + vlen(byId.fbFull), vlen(byId.mgB)) || !rel(vlen(byId.fbFloat), vlen(byId.mgA))) return ['力ベクトル（見かけ・浮上）が一致しません'];
+    if (!rel(vlen(byId.fbLight) + vlen(byId.nLight), vlen(byId.mgA)) || !rel(vlen(byId.fbOil), 8 * d.forceScale) || !rel(vlen(byId.fbSalt), 12 * d.forceScale)) return ['力ベクトル（液体）が一致しません'];
+    if (!(byId.fbFull.color !== byId.mgA.color) || !(byId.tApp.color !== byId.mgB.color)) return ['矢印の色が区別されることと一致しません'];
+    // 図の幾何：矢印は力×縮尺、寸法は f×立方体px、棒は縮尺どおり、点は直線の上、三角形の面積は仕事。
+    if (!near(d.mini.draftPx, s3.f * 60, 1e-9) || !near(d.mini.freePx, (1 - s3.f) * 60, 1e-9) || !near(d.mini.draftPx + d.mini.freePx, 60, 1e-9)) return ['マップ小図の喫水が一致しません'];
+    if (!near(d.mini.cube.y + d.mini.cube.h - d.mini.waterY, d.mini.draftPx, 1e-9)) return ['マップ小図の立方体位置が一致しません'];
+    for (const p of d.pr.pts) { if (!near(p.x, d.pr.x0 + p.h * d.pr.sx, 1e-9) || !near(p.y, d.pr.yBase - p.p * d.pr.syUnit, 1e-9) || !rel(p.p, d.rhoW * d.g * p.h)) return ['①p=ρgh の直線が一致しません']; }
+    if (!near(d.pr.brS.y2 - d.pr.brS.y1, -s1.shallow.dp * d.pr.syUnit, 1e-9) || !near(d.pr.brD.y2 - d.pr.brD.y1, -s1.deep.dp * d.pr.syUnit, 1e-9)) return ['①Δpの区間が一致しません'];
+    if (!near(d.pr.barS.w, s1.shallow.netF * d.pr.barScale, 1e-9) || !rel(d.pr.barS.w, d.pr.barD.w)) return ['①合力の棒が一致しません'];
+    const arrowLen = (s) => Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+    if (!near(arrowLen(d.sb.fbArrow), d.step2.Fb * d.sb.scale, 1e-9) || !near(arrowLen(d.sb.mgArrow), d.step2.mg * d.sb.scale, 1e-9)) return ['②矢印が縮尺と一致しません'];
+    if (!near(arrowLen(d.sb.fbArrow) - arrowLen(d.sb.mgArrow), arrowLen(d.sb.netArrow), 1e-9) || !(d.sb.fbArrow.y2 < d.sb.mgArrow.y2)) return ['②正味の矢印が一致しません'];
+    if (!near(d.fl.draftPx, s3.f * 100, 1e-9) || !near(d.fl.cube.y + d.fl.cube.h - d.fl.waterY, d.fl.draftPx, 1e-9)) return ['③喫水の寸法が一致しません'];
+    if (!near(arrowLen(d.fl.fbArrow), s3.Fb * d.fl.scale, 1e-9) || !near(arrowLen(d.fl.fbArrow), arrowLen(d.fl.mgArrow), 1e-9)) return ['③矢印が等しいことが一致しません'];
+    if (!near(arrowLen(d.ap.airT), d.mgB * d.ap.scale, 1e-9) || !near(arrowLen(d.ap.watT), s4.Tapp * d.ap.scale, 1e-9)) return ['④張力の矢印が一致しません'];
+    if (!near(arrowLen(d.ap.watT) + arrowLen(d.ap.watFb), arrowLen(d.ap.watMg), 1e-9)) return ['④水中Bのつり合いが一致しません'];
+    if (!near(arrowLen(d.ap.pushDown), s4.holdDownA * d.ap.pushScale, 1e-9) || !near(arrowLen(d.ap.pushFb) - arrowLen(d.ap.pushMg), s4.holdDownA * d.ap.scale, 1e-9)) return ['④押し下げの矢印が一致しません'];
+    for (const b of d.ap.bars) { if (!near(b.w, b.val * d.ap.barScale, 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return ['④棒が縮尺と一致しません']; }
+    if (!near(d.ap.bars[0].w - d.ap.bars[1].w, d.ap.bars[2].w, 1e-9)) return ['④棒の差が一致しません'];
+    for (const b of d.tr.bars) { if (!near(b.h, b.val * d.tr.scale, 1e-9) || !near(b.y + b.h, d.tr.baseY, 1e-9)) return ['⑤棒が縮尺と一致しません']; }
+    if (!near(d.tr.lineFloat.y1, d.tr.bars[0].y, 1e-9) || !near(d.tr.lineFull.y1, d.tr.bars[2].y, 1e-9)) return ['⑤正しい高さの破線が一致しません'];
+    if (!(d.tr.bars[1].h > d.tr.bars[0].h) || !(d.tr.bars[3].h < d.tr.bars[2].h)) return ['⑤棒の順序が一致しません'];
+    if (!near(d.lq.oil.draftPx, s6.oil.f * d.lq.cubePx, 1e-9) || !near(d.lq.salt.draftPx, s6.salt.f * d.lq.cubePx, 1e-9)) return ['⑥喫水の寸法が一致しません'];
+    if (!near(d.lq.light.cube.y + d.lq.light.cube.h, d.lq.light.bottomY, 1e-9) || !(d.lq.light.cube.y > d.lq.light.waterY)) return ['⑥沈んだ立方体の位置が一致しません'];
+    if (!near(arrowLen(d.lq.lightFb), s6.light.Fb * d.lq.scale, 1e-9) || !near(arrowLen(d.lq.lightFb) + arrowLen(d.lq.lightN) / 10 * 3, arrowLen(d.lq.lightMg), 1e-9)) return ['⑥沈む場合の矢印が一致しません'];
+    for (const p of d.iv.pts) { if (!near(p.x, d.iv.x0 + p.cm * d.iv.sx, 1e-9) || !near(p.y, d.iv.yBase - p.rho * d.iv.syUnit, 1e-9) || !rel(p.rho, p.cm * 100)) return ['⑦喫水-密度の直線が一致しません']; }
+    if (!near(d.iv.pMain.rho, ivv.rho, 1e-9) || !near(d.iv.pPlus.rho, ivv.rhoPlus, 1e-9) || !(d.iv.pPlus.x > d.iv.pMain.x) || !(d.iv.pPlus.y < d.iv.pMain.y)) return ['⑦逆算の点が一致しません'];
+    if (!near(d.iv.hDash.y1, d.iv.pMain.y, 1e-9) || !near(d.iv.vDash.x1, d.iv.pMain.x, 1e-9)) return ['⑦逆算の破線が一致しません'];
+    if (!near(d.va.tri[1].x - d.va.tri[0].x, s8.pushDist * d.va.sx, 1e-9) || !near(d.va.tri[0].y - d.va.tri[1].y, s8.pushFmax * d.va.syUnit, 1e-9)) return ['⑧三角形が縮尺と一致しません'];
+    if (!rel(d.va.area, s8.Wpush) || !rel(d.va.area, 0.5 * s8.pushDist * s8.pushFmax)) return ['⑧三角形の面積=仕事が一致しません'];
+    if (!near(d.va.barLoad1.w, s8.load1.draftCm * d.va.barScale, 1e-9) || !near(d.va.barLoadMax.w, s8.loadMax.draftCm * d.va.barScale, 1e-9)) return ['⑧積載の棒が一致しません'];
+    if (!(d.va.barLoadMax.w > d.va.barLoad1.w) || !rel(d.va.barLoad1.w / d.va.barLoadMax.w, 0.8)) return ['⑧積載の棒の比が一致しません'];
+    if (d.mapBoxes.length !== 8 || d.tr.bars.length !== 4 || d.ap.bars.length !== 4 || d.iv.chainBoxes.length !== 3) return ['マップ・罠・見かけ・逆算の箱の数が一致しません'];
   }
 
   if (scene.type === 'twoBodySpringMap') {
@@ -65320,6 +65676,250 @@ function drawBase(svg, scene) {
       txt(s.barC4545.endX + 8, 278, f4(d.vary.seq4545), '#d35400');
       txtEnd(392, 278, '90°1回は0', '#b00');
       txt(24, 308, '角度は単純に足せない：' + f4(d.vary.seq3030) + '≠' + f4(d.vary.single60), '#555');
+    }
+  } else if (scene.type === 'buoyancyArchimedesMap') {
+    const d = scene.derived;
+    const txt = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill } : { x, y }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtEnd = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill, 'text-anchor': 'end' } : { x, y, 'text-anchor': 'end' }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtMid = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill, 'text-anchor': 'middle' } : { x, y, 'text-anchor': 'middle' }); t.textContent = str; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const circ = (cx, cy, r, fill) => svg.appendChild(el('circle', { cx, cy, r, fill, stroke: '#333', 'stroke-width': 2 }));
+    const segL = (s, attrs) => line(s.x1, s.y1, s.x2, s.y2, attrs);
+    const pathOpen = (pts, stroke, w, attrs) => svg.appendChild(el('path', Object.assign({ d: 'M ' + pts.map((p) => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' L '), fill: 'none', stroke: stroke || '#333', 'stroke-width': w || 1.5 }, attrs || {})));
+    const f4 = (x) => x.toFixed(4);
+    if (scene.phase === 'map') {
+      txt(24, 24, '切り分けマップ：圧力と水没体積で切る', '#555');
+      const rows = [
+        ['①圧力差', f4(d.step1.shallow.netF)], ['②全没', f4(d.step2.netUp)],
+        ['③浮上平衡', f4(d.step3.Fb)], ['④見かけ', f4(d.step4.Tapp)],
+        ['⑤罠監査', f4(d.trap.aWrong)], ['⑥液体変化', f4(d.step6.oil.draftCm)],
+        ['⑦逆算測定', f4(d.inv.rho)], ['⑧積載・仕事', f4(d.step8.Wpush)],
+      ];
+      d.mapBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, rows[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 44, rows[i][1], '#b00');
+      });
+      for (const ar of d.mapArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txt(24, 188, '橋渡し：ρ・Vsub・Fb・p・喫水', '#555');
+      txt(24, 216, 'ρA=' + f4(d.rhoA));
+      txt(24, 240, '喫水 ' + f4(d.step3.draftCm) + ' cm', '#b00');
+      txt(24, 264, 'Fb=mg=' + f4(d.step3.Fb));
+      const mn = d.mini;
+      rect(mn.tank.x, mn.tank.y, mn.tank.w, mn.tank.h, '#dff0ff', { 'stroke-width': 1.5 });
+      rect(mn.cube.x, mn.cube.y, mn.cube.w, mn.cube.h, '#ffe9b8');
+      segL(mn.dimDraft, { stroke: '#b00', 'stroke-width': 1.5 });
+      segL(mn.dimFree, { stroke: '#2e8b57', 'stroke-width': 1.5 });
+      txt(176, 232, '水面', '#06c');
+      txt(176, 262, '物体A');
+      txt(314, 226, f4(d.step3.freeboardCm), '#2e8b57');
+      txt(314, 262, f4(d.step3.draftCm), '#b00');
+    } else if (scene.phase === 'pressure') {
+      txt(24, 22, '①圧力差から浮力を導く', '#555');
+      txt(24, 44, 'p=ρgh（ゲージ圧）', '#b00');
+      const s = d.pr;
+      segL(s.axisX, { 'stroke-width': 1.5 });
+      segL(s.axisY, { 'stroke-width': 1.5 });
+      pathOpen(s.pts, '#06c', 2);
+      circ(s.dotS1.x, s.dotS1.y, 4, '#b00');
+      circ(s.dotS2.x, s.dotS2.y, 4, '#b00');
+      circ(s.dotD1.x, s.dotD1.y, 4, '#b00');
+      circ(s.dotD2.x, s.dotD2.y, 4, '#b00');
+      segL(s.brS, { stroke: '#b00', 'stroke-width': 2 });
+      segL(s.brD, { stroke: '#b00', 'stroke-width': 2 });
+      txtEnd(64, 80, 'p');
+      txt(150, 230, f4(d.step1.shallow.pBot), '#b00');
+      txt(112, 252, f4(d.step1.shallow.pTop), '#b00');
+      txt(204, 246, 'Δp=1000', '#b00');
+      txt(268, 140, f4(d.step1.deep.pTop), '#b00');
+      txt(288, 62, f4(d.step1.deep.pBot), '#b00');
+      txt(348, 92, 'Δp', '#b00');
+      txtMid(70, 274, '0');
+      txtMid(110, 274, '0.20');
+      txtMid(310, 274, '1.20');
+      txtEnd(392, 250, '深さ h [m]', '#555');
+      txt(150, 274, f4(d.step1.shallow.netF) + ' N', '#06c');
+      rect(s.barS.x, s.barS.y, s.barS.w, s.barS.h, '#06c', { 'stroke-width': 1.5 });
+      txtEnd(142, 292, '合力');
+      txt(238, 292, '浅くても深くても同じ', '#555');
+    } else if (scene.phase === 'submerged') {
+      txt(24, 22, '②全没の合力：浮力が勝つ', '#555');
+      const s = d.sb;
+      rect(s.tank.x, s.tank.y, s.tank.w, s.tank.h, '#dff0ff', { 'stroke-width': 1.5 });
+      rect(s.cube.x, s.cube.y, s.cube.w, s.cube.h, '#ffe9b8');
+      segL(s.fbArrow, { stroke: '#06c', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.mgArrow, { stroke: '#b00', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.netArrow, { stroke: '#2e8b57', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      txt(66, 104, '水', '#06c');
+      txtEnd(148, 118, 'Fb', '#06c');
+      txtEnd(148, 136, f4(d.step2.Fb), '#06c');
+      txtEnd(148, 182, 'mg', '#b00');
+      txtEnd(148, 200, f4(d.step2.mg), '#b00');
+      txtMid(200, 232, 'A（全没）');
+      txtMid(292, 134, '正味', '#2e8b57');
+      txtMid(292, 196, f4(d.step2.netUp), '#2e8b57');
+      txt(60, 294, '放すと a=' + f4(d.step2.a0) + ' m/s²', '#555');
+    } else if (scene.phase === 'float') {
+      txt(24, 22, '③浮上平衡：喫水は密度比で決まる', '#555');
+      const s = d.fl;
+      rect(s.tank.x, s.tank.y, s.tank.w, s.tank.h, '#dff0ff', { 'stroke-width': 1.5 });
+      rect(s.cube.x, s.cube.y, s.cube.w, s.cube.h, '#ffe9b8');
+      segL(s.fbArrow, { stroke: '#06c', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.mgArrow, { stroke: '#b00', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.dimFree, { stroke: '#2e8b57', 'stroke-width': 1.5 });
+      segL(s.dimDraft, { stroke: '#b00', 'stroke-width': 1.5 });
+      segL(s.tickTop, { 'stroke-width': 1.5 });
+      segL(s.tickMid, { 'stroke-width': 1.5 });
+      segL(s.tickBot, { 'stroke-width': 1.5 });
+      txtMid(200, 122, 'Fb=' + f4(d.step3.Fb), '#06c');
+      txtMid(200, 252, 'mg=' + f4(d.mgA), '#b00');
+      txt(66, 162, '水面', '#06c');
+      txt(278, 124, 'cm', '#555');
+      txt(278, 154, f4(d.step3.freeboardCm), '#2e8b57');
+      txt(278, 204, f4(d.step3.draftCm), '#b00');
+      txt(60, 294, 'f=' + f4(d.step3.f) + '、Fb=mg=' + f4(d.step3.Fb), '#555');
+    } else if (scene.phase === 'apparent') {
+      txt(24, 22, '④見かけの重さ：水中では軽くなる', '#555');
+      const s = d.ap;
+      segL(s.airString, { 'stroke-width': 1.5 });
+      rect(s.airCube.x, s.airCube.y, s.airCube.w, s.airCube.h, '#ffd9d9');
+      segL(s.airT, { stroke: '#d35400', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.airMg, { stroke: '#b00', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      rect(s.watTank.x, s.watTank.y, s.watTank.w, s.watTank.h, '#dff0ff', { 'stroke-width': 1.5 });
+      segL(s.watString, { 'stroke-width': 1.5 });
+      rect(s.watCube.x, s.watCube.y, s.watCube.w, s.watCube.h, '#ffd9d9');
+      segL(s.watT, { stroke: '#d35400', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.watMg, { stroke: '#b00', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.watFb, { stroke: '#06c', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      rect(s.pushTank.x, s.pushTank.y, s.pushTank.w, s.pushTank.h, '#dff0ff', { 'stroke-width': 1.5 });
+      rect(s.pushCube.x, s.pushCube.y, s.pushCube.w, s.pushCube.h, '#ffe9b8');
+      segL(s.pushDown, { stroke: '#7d3c98', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.pushFb, { stroke: '#06c', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.pushMg, { stroke: '#b00', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      txtMid(73, 48, f4(d.mgB), '#d35400');
+      txtMid(195, 48, f4(d.step4.Tapp), '#d35400');
+      txtMid(334, 48, f4(d.step4.holdDownA), '#7d3c98');
+      txt(226, 100, 'Fb', '#06c');
+      txt(340, 100, '押す', '#7d3c98');
+      txtMid(73, 212, 'B（空中）');
+      txtMid(195, 212, 'B（水中）');
+      txtMid(334, 212, 'A（押し下げ）');
+      rect(s.bars[0].x, s.bars[0].y, s.bars[0].w, s.bars[0].h, '#b00', { 'stroke-width': 1.5 });
+      rect(s.bars[1].x, s.bars[1].y, s.bars[1].w, s.bars[1].h, '#d35400', { 'stroke-width': 1.5 });
+      rect(s.bars[2].x, s.bars[2].y, s.bars[2].w, s.bars[2].h, '#06c', { 'stroke-width': 1.5 });
+      rect(s.bars[3].x, s.bars[3].y, s.bars[3].w, s.bars[3].h, '#7d3c98', { 'stroke-width': 1.5 });
+      txtEnd(142, 234, 'B空中');
+      txtEnd(142, 254, 'B水中');
+      txtEnd(142, 274, '差=Fb');
+      txtEnd(142, 294, 'A押下');
+      txt(318, 234, f4(d.mgB), '#b00');
+      txt(258, 254, f4(d.step4.Tapp), '#d35400');
+      txt(216, 274, f4(d.FbFull), '#06c');
+      txt(180, 294, f4(d.step4.holdDownA), '#7d3c98');
+    } else if (scene.phase === 'trap') {
+      txt(24, 22, '⑤罠の監査：全VとρAVgを取り違える', '#555');
+      const s = d.tr;
+      segL(s.base, { 'stroke-width': 1.5 });
+      rect(s.bars[0].x, s.bars[0].y, s.bars[0].w, s.bars[0].h, '#2e8b57', { 'stroke-width': 1.5 });
+      rect(s.bars[1].x, s.bars[1].y, s.bars[1].w, s.bars[1].h, '#b00', { 'stroke-width': 1.5 });
+      rect(s.bars[2].x, s.bars[2].y, s.bars[2].w, s.bars[2].h, '#2e8b57', { 'stroke-width': 1.5 });
+      rect(s.bars[3].x, s.bars[3].y, s.bars[3].w, s.bars[3].h, '#d35400', { 'stroke-width': 1.5 });
+      segL(s.lineFloat, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.lineFull, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      txtMid(107, 40, '浮上の場合', '#555');
+      txtMid(297, 40, '全没の場合', '#555');
+      txtMid(62, 172, f4(d.trap.aTrue), '#2e8b57');
+      txtMid(152, 128, f4(d.trap.aWrong), '#b00');
+      txtMid(252, 128, f4(d.trap.bTrue), '#2e8b57');
+      txtMid(342, 172, f4(d.trap.bWrong), '#d35400');
+      txt(196, 186, '正', '#b00');
+      txtEnd(208, 142, '正', '#b00');
+      txtMid(62, 268, '浮上・正', '#2e8b57');
+      txtMid(152, 268, '罠A 全V', '#b00');
+      txtMid(252, 268, '全没・正', '#2e8b57');
+      txtMid(342, 268, '罠B ρAVg', '#d35400');
+      txt(24, 292, '罠C：深くても' + f4(d.trap.cDeep) + 'のまま', '#555');
+    } else if (scene.phase === 'liquid') {
+      txt(24, 22, '⑥液体を変える：喫水は密度比で動く', '#555');
+      const s = d.lq;
+      const drawTank = (t, fill) => {
+        rect(t.tank.x, t.tank.y, t.tank.w, t.tank.h, '#dff0ff', { 'stroke-width': 1.5 });
+        rect(t.cube.x, t.cube.y, t.cube.w, t.cube.h, fill);
+        segL(t.dimDraft, { stroke: '#b00', 'stroke-width': 1.5 });
+      };
+      drawTank(s.oil, '#ffe9b8');
+      drawTank(s.water, '#ffe9b8');
+      drawTank(s.salt, '#ffe9b8');
+      drawTank(s.light, '#ffe9b8');
+      segL(s.lightFb, { stroke: '#06c', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.lightMg, { stroke: '#b00', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.lightN, { stroke: '#2e8b57', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' });
+      txtMid(58, 116, '油 800');
+      txtMid(152, 116, '水 1000');
+      txtMid(246, 116, '塩水 1200');
+      txtMid(340, 116, '軽い液体 500');
+      txtEnd(313, 234, 'N', '#2e8b57');
+      txtMid(58, 262, f4(d.step6.oil.draftCm) + ' cm', '#b00');
+      txtMid(152, 262, f4(d.step6.water.draftCm) + ' cm', '#b00');
+      txtMid(246, 262, f4(d.step6.salt.draftCm) + ' cm', '#b00');
+      txtMid(340, 262, 'N=' + f4(d.step6.light.N), '#2e8b57');
+      txtMid(58, 284, 'f=' + f4(d.step6.oil.f));
+      txtMid(152, 284, 'f=' + f4(d.step6.water.f));
+      txtMid(246, 284, 'f=' + f4(d.step6.salt.f));
+      txtMid(340, 284, 'Fb=' + f4(d.step6.light.Fb), '#06c');
+    } else if (scene.phase === 'inverse') {
+      txt(24, 20, '⑦逆算測定：喫水から密度を当てる', '#555');
+      const s = d.iv;
+      const crows = [
+        ['喫水', f4(d.inv.draftCm) + ' cm'],
+        ['f=喫水/L', f4(d.inv.f)],
+        ['ρ=ρw・f', f4(d.inv.rho)],
+      ];
+      s.chainBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, crows[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 44, crows[i][1], '#b00');
+      });
+      for (const ar of s.chainArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      segL(s.axisX, { 'stroke-width': 1.5 });
+      segL(s.axisY, { 'stroke-width': 1.5 });
+      pathOpen(s.pts, '#06c', 2);
+      segL(s.hDash, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.vDash, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.vPlus, { stroke: '#06c', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      circ(s.pPlus.x, s.pPlus.y, 3.5, '#06c');
+      circ(s.pMain.x, s.pMain.y, 4, '#b00');
+      txtEnd(72, 122, 'ρ');
+      txtEnd(228, 238, f4(d.inv.rho), '#b00');
+      txt(256, 196, f4(d.inv.rhoPlus), '#06c');
+      txt(256, 220, '+1mm', '#06c');
+      txtMid(80, 276, '0');
+      txtMid(236, 276, '6', '#b00');
+      txtEnd(392, 250, '喫水 [cm]', '#555');
+      txt(24, 294, 'B：ΔF=' + f4(d.inv.dF) + '→V=' + d.inv.Vinv.toFixed(6) + '、ρB=' + f4(d.inv.rhoBinv), '#555');
+    } else if (scene.phase === 'vary') {
+      txt(24, 22, '⑧積載・仕事・拡大縮小の監査', '#555');
+      const s = d.va;
+      segL(s.axisX, { 'stroke-width': 1.5 });
+      segL(s.axisY, { 'stroke-width': 1.5 });
+      svg.appendChild(el('polygon', { points: s.tri.map((p) => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' '), fill: '#ffe9b8', stroke: '#b00', 'stroke-width': 2 }));
+      txtEnd(58, 128, 'F');
+      txtEnd(178, 128, f4(d.step8.pushFmax) + ' N', '#b00');
+      txtMid(186, 266, f4(d.step8.pushDist) + ' m', '#b00');
+      txtMid(126, 286, '押し込む距離', '#555');
+      txt(216, 96, '積載と喫水', '#555');
+      txt(216, 120, 'W=' + f4(d.step8.Wpush) + ' J', '#b00');
+      txt(216, 144, '三角形の面積', '#555');
+      txtEnd(254, 164, 'Δm=0.20');
+      rect(s.barLoad1.x, s.barLoad1.y, s.barLoad1.w, s.barLoad1.h, '#06c', { 'stroke-width': 1.5 });
+      txtMid(296, 163, f4(d.step8.load1.draftCm), '#fff');
+      txtEnd(254, 200, 'Δm最大');
+      rect(s.barLoadMax.x, s.barLoadMax.y, s.barLoadMax.w, s.barLoadMax.h, '#b00', { 'stroke-width': 1.5 });
+      txtMid(305, 199, f4(d.step8.loadMax.draftCm), '#fff');
+      txt(228, 234, '半分でも f=' + f4(d.step8.halfF), '#555');
+      txt(228, 258, '密度比だけが決める', '#555');
+      txt(228, 282, 'Δm最大=' + f4(d.step8.dmMax) + ' kg', '#555');
     }
   } else if (scene.type === 'twoBodySpringMap') {
     const d = scene.derived, a = d.main;
