@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</h1>
+<p>二原子分子の理想気体を、容器に入れて考えます。物質量は n = 0.50 mol、モル質量は M = 28 g/mol = 0.028 kg/mol（総質量は 0.0140 kg）、体積は V = 0.010 m³、温度は T = 300 K です。気体定数は R = 8.31 J/(mol·K)、アボガドロ定数は N<sub>A</sub> = 6.02×10²³ /mol とします。この問題では、分子が壁にぶつかることから圧力がどう決まるか、温度が分子の速さとどうつながるか、内部エネルギーが並進と回転にどう分かれるかまでを監査します。求めるものは、(1) 1分子が壁に与える力積と平均の力、(2) 圧力の導出と等方性の 1/3、(3) 温度と二乗平均速度の関係、(4) 内部エネルギーの並進・回転の切り分け、(5) 代表速度（最頻速度・平均の速さ・二乗平均速度）の順序、(6) 罠4つ、(7) 加熱した場合と等温膨張した場合、(8) 測定値からモル質量と温度を逆算できるか、です。答えの一部は先に言っておくと、圧力は p = 124650.0000 Pa → 1.25×10⁵ Pa、二乗平均速度は v<sub>rms</sub> = 516.8241 m/s → 517 m/s、内部エネルギーは U = 3116.2500 J → 3.12×10³ J です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>速さの平均の2乗 〈v〉² を、2乗の平均 〈v²〉 と同じだと思う</strong>ことです。圧力を決めるのは 〈v²〉 の方で、〈v〉² を使うと圧力は 105806.2062 Pa → 1.06×10⁵ Pa と小さく出てしまいます（正しくは 124650.0000 Pa → 1.25×10⁵ Pa）。2つ目は、<strong>等方性の 1/3 を忘れる</strong>ことです。分子の運動は x・y・z の3方向に等しく分かれるので、壁に効くのは 〈v²〉 の 1/3 だけです。忘れると圧力は3倍の 373950.0000 Pa → 3.74×10⁵ Pa になります。3つ目は、<strong>二原子分子の内部エネルギーに (3/2)nRT を使う</strong>ことです。これは単原子分子の式で、二原子分子には回転の分が加わります。正しくは (5/2)nRT = 3116.2500 J → 3.12×10³ J です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算</strong>で、切り分け軸は「平均の取り方（〈v²〉か〈v〉²か、等方性の 1/3）」と「並進と回転の切り分け」です。橋渡し量は、圧力 p、温度 T、二乗平均速度 v<sub>rms</sub>、内部エネルギー U です。</p>
+<p><strong>モデルの明記：</strong>気体は理想気体とし、分子同士の衝突と分子の大きさは無視します。壁との衝突は完全弾性で、壁に垂直な速度成分だけが符号反転します。分子の速さの分布は等方的（x・y・z の各成分の2乗平均が等しい）とします。二原子分子の回転は2軸分を数え、振動は室温では凍結している（効かない）ものとします。ステップ①の壁の監査では、1辺 L<sub>b</sub> = 0.10 m の箱の中で1分子だけを見ます。圧力の導出（ステップ②）では箱の1辺は消えて、体積 V だけが残ります。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>圧力 p・pV</td><td>124650.0000 Pa・1246.5000 J</td><td>nRT/V、nRT</td></tr>
+<tr><td>分子1個の質量 m・分子数 N</td><td>4.6512×10⁻²⁶ kg・3.0100×10²³</td><td>M/N<sub>A</sub>、nN<sub>A</sub></td></tr>
+<tr><td>〈v²〉・〈v<sub>x</sub>²〉</td><td>267107.1429 (m/s)²・89035.7143 (m/s)²</td><td>3RT/M、〈v²〉/3</td></tr>
+<tr><td>v<sub>rms</sub>・〈v〉・v<sub>mp</sub></td><td>516.8241・476.1592・421.9851 m/s</td><td>√(3RT/M)、√(8RT/πM)、√(2RT/M)</td></tr>
+<tr><td>1分子の並進KE平均</td><td>6.2118×10⁻²¹ J</td><td>(3/2)kT（k = R/N<sub>A</sub>）</td></tr>
+<tr><td>U（並進・回転・合計）</td><td>1869.7500・1246.5000・3116.2500 J</td><td>(3/2)nRT、nRT、(5/2)nRT</td></tr>
+<tr><td>C<sub>v</sub>・C<sub>p</sub>・γ</td><td>20.7750・29.0850 J/(mol·K)・1.4000</td><td>(5/2)R、(7/2)R、C<sub>p</sub>/C<sub>v</sub></td></tr>
+</table>
+<p>土台になっている問題：<a href="gas-process-map.html">組み合わせ問題GE：切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱</a>（気体の状態変化の土台。IE の新しい点は、状態方程式の背後にある分子の運動まで切り分けることです）、<a href="carnot-cycle-map.html">組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</a>（熱効率と温度の土台。HY はサイクルの巨視的な監査で、IE は温度そのものを分子の速さとして監査します）、<a href="gas-spring-osc-map.html">組み合わせ問題GJ：切り分けマップ第13問 水平ピストン＋ばね：ゆっくり加熱→エネルギー→速い振動</a>（気体と力学の橋渡しの土台。GJ はピストンの運動、IE は分子の運動が主題です）。前問：<a href="restitution-bounce-map.html">組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定</a>（ID は衝突の列、IE は分子の衝突の平均で切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で壁の衝突を監査します。②で圧力の導出を監査します。③で温度と速さを監査します。④で内部エネルギーを監査します。⑤で代表速度を監査します。⑥で罠を監査します。⑦で変化を監査します。⑧でモル質量と温度を逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-kineticTheoryMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①壁の衝突では300.0000。②圧力の導出では298.3885。③温度と速さでは516.8241。④内部エネルギーでは3116.2500。⑤代表速度では421.9851。⑥罠では0.8488。⑦変化では1033.6482。⑧逆算では0.028000。下段は容器と分子の小図で、速度矢印は0.35px/(m/s)。橋渡し量はp・T・v・U。"></svg>
+<script type="application/json" id="scene-kineticTheoryMap-map">{"type":"kineticTheoryMap","phase":"map","n":0.5,"M":0.028,"V":0.01,"T":300,"R":8.31,"NA":6.02e23,"vxW":300,"Lb":0.1,"Thi":1200,"Tlo":75,"V2":0.02,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①壁の衝突の監査</td><td>1分子・弾性反射</td><td>力積と平均の力</td><td><strong>F = 4.1860×10⁻²⁰ N</strong></td></tr>
+<tr><td>②圧力の導出の監査</td><td>等方性 〈v<sub>x</sub>²〉=〈v²〉/3</td><td>p の3経路の一致</td><td><strong>p = 124650.0000 Pa</strong></td></tr>
+<tr><td>③温度と速さの監査</td><td>v<sub>rms</sub>∝√T、p∝T</td><td>75K・300K・1200K</td><td><strong>v<sub>rms</sub> = 516.8241 m/s</strong></td></tr>
+<tr><td>④内部エネルギーの切り分け</td><td>並進3軸＋回転2軸</td><td>U と C<sub>v</sub>・γ</td><td><strong>U = 3116.2500 J</strong></td></tr>
+<tr><td>⑤代表速度の監査</td><td>マクスウェル分布</td><td>v<sub>mp</sub>〈〈v〉〈v<sub>rms</sub></td><td><strong>421.9851〈476.1592〈516.8241</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>平均と自由度の誤り</td><td>罠4つ</td><td><strong>罠Aは 105806.2062 Pa</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>T=1200K／等温膨張</td><td>p・v・U の変化</td><td><strong>p は4倍・v は2倍</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>p・V・T・質量 → M</td><td>M と T の2経路</td><td><strong>M = 0.028000 kg/mol</strong></td></tr>
+</table>
+<ul>
+<li>① 壁の衝突——往復 Δt = 6.6667×10⁻⁴ s、力積 2.7907×10⁻²³ kg·m/s、平均の力 4.1860×10⁻²⁰ N</li>
+<li>② 圧力の導出——〈v²〉 = 267107.1429、〈v<sub>x</sub>²〉 = 89035.7143、p = Nm〈v<sub>x</sub>²〉/V = 124650.0000 Pa</li>
+<li>③ 温度と速さ——v<sub>rms</sub> は 75K で 258.4120、300K で 516.8241、1200K で 1033.6482 m/s（√T）</li>
+<li>④ 内部エネルギー——並進 1869.7500 J＋回転 1246.5000 J＝3116.2500 J、C<sub>v</sub> = 20.7750、γ = 1.4000</li>
+<li>⑤ 代表速度——v<sub>mp</sub> = 421.9851〈〈v〉 = 476.1592〈v<sub>rms</sub> = 516.8241 m/s、比は √(3/2) = 1.2247</li>
+<li>⑥ 罠：〈v〉² の使用、1/3 なし、二原子に (3/2)nRT、v<sub>rms</sub>∝T</li>
+<li>⑦ 変化——T = 1200K で p = 498600.0000 Pa・v = 1033.6482 m/s・U = 12465.0000 J。等温膨張では p = 62325.0000 Pa、U と v は不変</li>
+<li>⑧ 逆算——M = 0.028000 kg/mol、T = 300.0000 K。感度は p の +1% で M が −0.9901%</li>
+</ul>
+<p>図の縮尺：マップ小図の速度矢印は 0.35 px/(m/s) です。①の箱幅は 2600 px/m（L<sub>b</sub> = 0.10 m で 260 px）、速度矢印は 0.35 px/(m/s)（v<sub>x</sub> = 105 px）です。②の成分の棒は 0.0009 px/(m/s)²（成分 80.1 px、合計 240.4 px）、③の v<sub>rms</sub> の棒は 0.19 px/(m/s)、④の U の棒は 0.062 px/J、⑤の速度軸は 0.30 px/(m/s)（分布の峰は 170 px）、⑥の圧力の棒は 0.0007 px/Pa、⑦の棒は p が 0.00055 px/Pa・v が 0.24 px/(m/s)・U が 0.021 px/J、⑧の T 軸は 1 K あたり 22 px です。矢印と棒の長さはすべて値×縮尺で決まります。</p>
+
+<div class="step" id="step1">
+<h2>① 壁の衝突の監査：1分子が壁を押す力</h2>
+<p>まず、1分子だけを見ます。分子1個の質量は m = M/N<sub>A</sub> = 4.6512×10⁻²⁶ kg → 4.65×10⁻²⁶ kg です。1辺 L<sub>b</sub> = 0.10 m の箱の中で、x 方向の速度成分が v<sub>x</sub> = 300 m/s の分子を考えます。分子は右の壁にぶつかって反射し、左の壁まで行って戻ってきます。同じ壁に次にぶつかるまでの時間は、往復距離 2L<sub>b</sub> を v<sub>x</sub> で割って Δt = 2L<sub>b</sub>/v<sub>x</sub> = 6.6667×10⁻⁴ s → 6.67×10⁻⁴ s です（正確には 6.666667×10⁻⁴ s）。1回の衝突で分子の運動量は +mv<sub>x</sub> から −mv<sub>x</sub> に変わるので、壁が受け取る力積は 2mv<sub>x</sub> = 2.7907×10⁻²³ kg·m/s → 2.79×10⁻²³ kg·m/s です。平均の力は力積を Δt で割って F = 2mv<sub>x</sub>/Δt = mv<sub>x</sub>²/L<sub>b</sub> = 4.1860×10⁻²⁰ N → 4.19×10⁻²⁰ N です。図では、入射の矢印と反射の矢印の長さが等しく、向きだけが逆になっています。分子は1秒間に 1/Δt = 1500 回 → 1.50×10³ 回も同じ壁にぶつかります。</p>
+<svg class="fig" data-scene="scene-kineticTheoryMap-wallHit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="壁の衝突の監査。箱幅はLb=0.1000mで260px。入射の矢印vx=300.0000と反射の矢印−vxは各105pxで長さが等しい。往復Δt=6.6667e-4s、力積2.7907e-23、平均の力F=4.1860e-20N。分子は壁で弾性反射する。"></svg>
+<script type="application/json" id="scene-kineticTheoryMap-wallHit">{"type":"kineticTheoryMap","phase":"wallHit","n":0.5,"M":0.028,"V":0.01,"T":300,"R":8.31,"NA":6.02e23,"vxW":300,"Lb":0.1,"Thi":1200,"Tlo":75,"V2":0.02,"sensF":1.01}</script>
+<p>壁の衝突を監査します。大切なのは、平均の力が mv<sub>x</sub>²/L<sub>b</sub> と、v<sub>x</sub> の2乗に比例することです。速い分子は、1回の力積も大きく、ぶつかる回数も多いので、力は速さの2乗で効きます。ここで見たのは1分子・1方向の監査です。次の②では、すべての分子について平均を取り、3方向に等しく分かれることを使って圧力を導きます。箱の1辺 L<sub>b</sub> は、圧力の式では消えます。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Δt = 6.6667×10⁻⁴ s、力積 2.7907×10⁻²³ kg·m/s、F = mv<sub>x</sub>²/L<sub>b</sub> = 4.1860×10⁻²⁰ N。次の②では、この力を全分子で平均して圧力にします。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① m = 4.6512×10⁻²⁶ kg、Δt = 2L<sub>b</sub>/v<sub>x</sub> = 6.6667×10⁻⁴ s、力積 2mv<sub>x</sub> = 2.7907×10⁻²³ kg·m/s、平均の力 F = mv<sub>x</sub>²/L<sub>b</sub> = 4.1860×10⁻²⁰ N であること、力が v<sub>x</sub> の2乗に比例すること、入射と反射の矢印の長さが等しいことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 圧力の導出の監査：等方性の 1/3</h2>
+<p>圧力の導出を監査します。分子の速さの2乗平均は 〈v²〉 = 3RT/M = 267107.1429 (m/s)² → 2.67×10⁵ (m/s)² です。運動は x・y・z の3方向に等しく分かれる（等方性）ので、各成分の2乗平均は 〈v<sub>x</sub>²〉 = 〈v<sub>y</sub>²〉 = 〈v<sub>z</sub>²〉 = 〈v²〉/3 = 89035.7143 (m/s)² → 8.90×10⁴ (m/s)² で、v<sub>x</sub> の二乗平均は 298.3885 m/s → 298 m/s です。右の壁（面積 A）には x 成分だけが効きます。N 個の分子の平均の力は Nm〈v<sub>x</sub>²〉/L<sub>b</sub> で、圧力はこれを面積 A で割ります。L<sub>b</sub>×A = V なので、p = Nm〈v<sub>x</sub>²〉/V = 124650.0000 Pa → 1.25×10⁵ Pa です。〈v<sub>x</sub>²〉 = 〈v²〉/3 を使うと p = (1/3)Nm〈v²〉/V とも書け、状態方程式 p = nRT/V とも一致します。3経路がすべて 124650.0000 Pa → 1.25×10⁵ Pa です。図の棒では、3成分の棒の合計が 〈v²〉 の棒と一致します。</p>
+<svg class="fig" data-scene="scene-kineticTheoryMap-pressureDerive" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="圧力の導出の監査。成分の棒は〈vx²〉=89035.7143、〈vy²〉=89035.7143、〈vz²〉=89035.7143で等しく、合計〈v²〉=267107.1429。p=Nm〈vx²〉/V=124650.0000で、(1/3)Nm〈v²〉/V=nRT/Vと一致する。vx,rms=298.3885。"></svg>
+<script type="application/json" id="scene-kineticTheoryMap-pressureDerive">{"type":"kineticTheoryMap","phase":"pressureDerive","n":0.5,"M":0.028,"V":0.01,"T":300,"R":8.31,"NA":6.02e23,"vxW":300,"Lb":0.1,"Thi":1200,"Tlo":75,"V2":0.02,"sensF":1.01}</script>
+<p>圧力の導出を監査します。1/3 は「3方向への等しい配分」から来ます。壁に効くのは壁に垂直な成分だけで、残りの2成分は壁を押しません。〈v²〉 をそのまま使うと3倍大きく出ます（⑥の罠B）。また、圧力を決めるのは速さの2乗の平均 〈v²〉 であって、平均の2乗 〈v〉² ではありません。速い分子ほど2乗で重く効くからです（⑥の罠A）。分子数 N = 3.0100×10²³ → 3.01×10²³ と1分子の力の積が、巨視的な圧力になります。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>〈v²〉 = 267107.1429 (m/s)²、〈v<sub>x</sub>²〉 = 89035.7143 (m/s)²、p = 124650.0000 Pa（3経路一致）。次の③では、〈v²〉 と温度のつながりを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 〈v²〉 = 3RT/M = 267107.1429 (m/s)²、等方性で 〈v<sub>x</sub>²〉 = 89035.7143 (m/s)²・v<sub>x,rms</sub> = 298.3885 m/s であること、p = Nm〈v<sub>x</sub>²〉/V = (1/3)Nm〈v²〉/V = nRT/V = 124650.0000 Pa と3経路が一致すること、L<sub>b</sub> が消えることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 温度と速さの監査：v<sub>rms</sub> は √T</h2>
+<p>温度と速さの関係を監査します。二乗平均速度は v<sub>rms</sub> = √〈v²〉 = √(3RT/M) = 516.8241 m/s → 517 m/s です。温度を変えると、〈v²〉 は T に比例し、v<sub>rms</sub> は √T に比例します。T = 75 K では 〈v²〉 = 66776.7857 (m/s)² → 6.68×10⁴ (m/s)²、v<sub>rms</sub> = 258.4120 m/s → 258 m/s（300 K の半分）、p = 31162.5000 Pa → 3.12×10⁴ Pa（4分の1）です。T = 1200 K では v<sub>rms</sub> = 1033.6482 m/s → 1.03×10³ m/s（2倍）、p = 498600.0000 Pa → 4.99×10⁵ Pa（4倍）です。温度が4倍になっても速さは2倍にしかなりません。図の棒では、1200 K の棒が 300 K の棒のちょうど2倍の高さになっています。圧力の方は、速さの2乗に比例するので4倍になります。</p>
+<svg class="fig" data-scene="scene-kineticTheoryMap-tempSpeed" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="温度と速さの監査。v_rmsの棒は75Kで258.4120、300Kで516.8241、1200Kで1033.6482。温度4倍で速さは2倍（√T）。圧力は31162.5000、124650.0000、498600.0000で温度に比例する。"></svg>
+<script type="application/json" id="scene-kineticTheoryMap-tempSpeed">{"type":"kineticTheoryMap","phase":"tempSpeed","n":0.5,"M":0.028,"V":0.01,"T":300,"R":8.31,"NA":6.02e23,"vxW":300,"Lb":0.1,"Thi":1200,"Tlo":75,"V2":0.02,"sensF":1.01}</script>
+<p>温度と速さを監査します。温度は、分子の並進運動エネルギーの平均に比例する量です。エネルギーは速さの2乗に比例するので、速さは √T に比例します。「温度4倍で速さ4倍」と読むのが⑥の罠Dです。圧力は速さの2乗に比例するので、温度に比例します。同じ温度でも、モル質量 M が大きい気体ほど v<sub>rms</sub> は小さくなります（v<sub>rms</sub> = √(3RT/M)）。温度が決めるのは速さそのものではなく、運動エネルギーの平均です。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>v<sub>rms</sub> = 516.8241 m/s、T = 1200 K で 1033.6482 m/s（2倍）、p = 498600.0000 Pa（4倍）。次の④では、運動エネルギーの平均から内部エネルギーを切り分けます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ v<sub>rms</sub> = √(3RT/M) = 516.8241 m/s、75 K で 258.4120 m/s・p = 31162.5000 Pa、1200 K で 1033.6482 m/s・p = 498600.0000 Pa であること、v<sub>rms</sub> が √T・〈v²〉 と p が T に比例すること、棒の高さの比が 0.5 : 1 : 2 であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 内部エネルギーの切り分け：並進と回転</h2>
+<p>内部エネルギーを監査します。ボルツマン定数は k = R/N<sub>A</sub> = 1.3804×10⁻²³ J/K → 1.38×10⁻²³ J/K です。1分子の並進運動エネルギーの平均は (3/2)kT = 6.2118×10⁻²¹ J → 6.21×10⁻²¹ J で、1軸あたり (1/2)kT = 2.0706×10⁻²¹ J → 2.07×10⁻²¹ J です（3軸分で (3/2)kT）。二原子分子には回転が2軸分あり、回転のエネルギーは1分子あたり kT = 4.1412×10⁻²¹ J → 4.14×10⁻²¹ J です。全体では、並進が U<sub>並進</sub> = (3/2)nRT = 1869.7500 J → 1.87×10³ J、回転が U<sub>回転</sub> = nRT = 1246.5000 J → 1.25×10³ J、合計 U = (5/2)nRT = 3116.2500 J → 3.12×10³ J です。定積モル比熱は C<sub>v</sub> = (5/2)R = 20.7750 J/(mol·K) → 20.8 J/(mol·K)、定圧モル比熱は C<sub>p</sub> = C<sub>v</sub> + R = (7/2)R = 29.0850 J/(mol·K) → 29.1 J/(mol·K)、比熱比は γ = C<sub>p</sub>/C<sub>v</sub> = 1.4000 → 1.40 です。図の棒では、二原子の棒の上に回転の分が乗っています。</p>
+<svg class="fig" data-scene="scene-kineticTheoryMap-internalEnergy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="内部エネルギーの切り分け。単原子の棒は並進1869.7500のみ。二原子の棒は並進1869.7500の上に回転1246.5000が乗り、合計U=3116.2500。Cv=20.7750、Cp=29.0850、γ=1.4000。(3/2)kT=6.2118e-21J。"></svg>
+<script type="application/json" id="scene-kineticTheoryMap-internalEnergy">{"type":"kineticTheoryMap","phase":"internalEnergy","n":0.5,"M":0.028,"V":0.01,"T":300,"R":8.31,"NA":6.02e23,"vxW":300,"Lb":0.1,"Thi":1200,"Tlo":75,"V2":0.02,"sensF":1.01}</script>
+<p>内部エネルギーを監査します。切り分けは「自由度の数」です。並進3軸に回転2軸を加えた5自由度で、1自由度あたり (1/2)nRT ずつです。単原子分子は並進だけの3自由度で U = (3/2)nRT = 1869.7500 J → 1.87×10³ J です。二原子分子に単原子の式を使うと、回転の 1246.5000 J → 1.25×10³ J を落とします（⑥の罠C）。単原子の U は二原子の U の 0.6000 → 0.600 倍です。温度は並進のエネルギーで決まるので、回転があっても v<sub>rms</sub> と圧力は変わりません。圧力に効くのは並進だけです。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>U<sub>並進</sub> = 1869.7500 J、U<sub>回転</sub> = 1246.5000 J、U = 3116.2500 J、C<sub>v</sub> = 20.7750、γ = 1.4000。次の⑤では、速さの分布の代表値を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ k = 1.3804×10⁻²³ J/K、1分子の並進KE平均が (3/2)kT = 6.2118×10⁻²¹ J（1軸 (1/2)kT）であること、U<sub>並進</sub> = 1869.7500 J・U<sub>回転</sub> = 1246.5000 J・U = 3116.2500 J であること、C<sub>v</sub> = 20.7750・C<sub>p</sub> = 29.0850・γ = 1.4000 であること、圧力に効くのは並進だけであることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 代表速度の監査：v<sub>mp</sub>〈〈v〉〈v<sub>rms</sub></h2>
+<p>代表速度を監査します。分子の速さは1つに定まらず、マクスウェル分布に広がります。代表値は3つあります。分布の峰の位置である最頻速度は v<sub>mp</sub> = √(2RT/M) = 421.9851 m/s → 422 m/s、速さの平均は 〈v〉 = √(8RT/πM) = 476.1592 m/s → 476 m/s、二乗平均速度は v<sub>rms</sub> = √(3RT/M) = 516.8241 m/s → 517 m/s です。順序は v<sub>mp</sub>〈〈v〉〈v<sub>rms</sub> です。比は v<sub>rms</sub>/v<sub>mp</sub> = √(3/2) = 1.2247 → 1.22、〈v〉/v<sub>mp</sub> = 2/√π = 1.1284 → 1.13 で、温度や気体の種類によらず一定です。図の曲線はマクスウェル分布で、峰が v<sub>mp</sub> の位置にあり、曲線の下の面積は1です。v<sub>rms</sub> が一番大きいのは、2乗の平均では速い分子が重く効くからです。</p>
+<svg class="fig" data-scene="scene-kineticTheoryMap-repSpeeds" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="代表速度の監査。マクスウェル分布の曲線で、峰はv_mp=421.9851。〈v〉=476.1592、v_rms=516.8241の順に右にあり、v_mp〈〈v〉〈v_rms。比v_rms/v_mp=√(3/2)=1.2247。速度軸は0.30px/(m/s)、峰の高さは170px。"></svg>
+<script type="application/json" id="scene-kineticTheoryMap-repSpeeds">{"type":"kineticTheoryMap","phase":"repSpeeds","n":0.5,"M":0.028,"V":0.01,"T":300,"R":8.31,"NA":6.02e23,"vxW":300,"Lb":0.1,"Thi":1200,"Tlo":75,"V2":0.02,"sensF":1.01}</script>
+<p>代表速度を監査します。3つの代表値は、同じ分布の違う読み方です。峰の位置 v<sub>mp</sub>、平均 〈v〉、2乗平均の平方根 v<sub>rms</sub> の順に大きくなります。圧力と温度に直接つながるのは v<sub>rms</sub>（正確には 〈v²〉）です。〈v〉 を2乗した 〈v〉² = 226727.5846 (m/s)² → 2.27×10⁵ (m/s)² は、〈v²〉 = 267107.1429 (m/s)² → 2.67×10⁵ (m/s)² より小さく、比は 8/(3π) = 0.8488 → 0.849 です。この比が、⑥の罠Aの大きさになります。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>v<sub>mp</sub> = 421.9851 m/s、〈v〉 = 476.1592 m/s、v<sub>rms</sub> = 516.8241 m/s、〈v〉²/〈v²〉 = 0.8488。次の⑥では、この平均の取り違えを罠として監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ v<sub>mp</sub> = 421.9851 m/s〈〈v〉 = 476.1592 m/s〈v<sub>rms</sub> = 516.8241 m/s であること、比が v<sub>rms</sub>/v<sub>mp</sub> = 1.2247・〈v〉/v<sub>mp</sub> = 1.1284 であること、分布の峰が v<sub>mp</sub> にあり面積が1であること、〈v〉²/〈v²〉 = 0.8488 であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：平均と自由度の誤りを検出する</h2>
+<p>罠を監査します。罠A：「圧力に 〈v〉² を使う」——まちがいです。p = (1/3)Nm〈v〉²/V とすると、〈v〉²/〈v²〉 = 8/(3π) = 0.8488 → 0.849 倍になって、p = 105806.2062 Pa → 1.06×10⁵ Pa と小さく出ます。正しくは 〈v²〉 を使って 124650.0000 Pa → 1.25×10⁵ Pa です。図の棒では、罠Aの棒が正しい棒より短くなっています。罠B：「1/3 を付けない」——まちがいです。p = Nm〈v²〉/V = 373950.0000 Pa → 3.74×10⁵ Pa と3倍になります。等方性で、壁に効くのは3成分のうち1つだけです。罠C：「二原子分子の U に (3/2)nRT を使う」——まちがいです。U = 1869.7500 J → 1.87×10³ J になってしまいます。正しくは回転を加えた (5/2)nRT = 3116.2500 J → 3.12×10³ J です。</p>
+<svg class="fig" data-scene="scene-kineticTheoryMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。上段は圧力の棒で、正124650.0000、罠A105806.2062（短い）、罠B373950.0000（3倍）。下段は罠の箱4つ：罠Aは〈v〉²使用、罠Bは1/3なし、罠Cは二原子に3/2で1869.7500は誤り、罠Dはv∝Tで2067.2964は誤り。正しくはU=3116.2500、v=1033.6482。"></svg>
+<script type="application/json" id="scene-kineticTheoryMap-traps">{"type":"kineticTheoryMap","phase":"traps","n":0.5,"M":0.028,"V":0.01,"T":300,"R":8.31,"NA":6.02e23,"vxW":300,"Lb":0.1,"Thi":1200,"Tlo":75,"V2":0.02,"sensF":1.01}</script>
+<p>罠D：「v<sub>rms</sub> は T に比例する」——まちがいです。T = 1200 K で v<sub>rms</sub> = 2067.2964 m/s → 2.07×10³ m/s（4倍）になってしまいます。正しくは √T に比例して 1033.6482 m/s → 1.03×10³ m/s（2倍）です。4つの罠は、平均の取り方（〈v²〉か〈v〉²か）、等方性の 1/3、自由度の数、√T と T の区別で検出できます。圧力の監査では「どの平均を使ったか」「1/3 はあるか」を、内部エネルギーの監査では「自由度はいくつか」を確認するのが手順です。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠は、〈v〉² の使用（105806.2062 Pa は誤り）、1/3 なし（373950.0000 Pa は誤り）、二原子に (3/2)nRT（1869.7500 J は誤り）、v<sub>rms</sub>∝T（2067.2964 m/s は誤り）です。正しくは 124650.0000 Pa、3116.2500 J、1033.6482 m/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠Aの 105806.2062 Pa が 〈v〉²/〈v²〉 = 0.8488 倍の誤りであること、罠Bの 373950.0000 Pa が1/3なしの3倍の誤りであること、罠Cの 1869.7500 J が回転を落とした誤りであること、罠Dの 2067.2964 m/s が √T を T と読み違えた誤りであることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：加熱と等温膨張</h2>
+<p>変化を監査します。まず変化A：体積一定で T = 1200 K まで加熱します。温度が4倍なので、圧力は p = 498600.0000 Pa → 4.99×10⁵ Pa（4倍）、v<sub>rms</sub> = 1033.6482 m/s → 1.03×10³ m/s（2倍）、内部エネルギーは U = 12465.0000 J → 1.25×10⁴ J（4倍）です。図の棒では、p と U の棒が4倍、v の棒が2倍になっています。次に変化B：T = 300 K のまま体積を V = 0.020 m³ → 2.00×10⁻² m³ に膨張させます（等温膨張）。圧力は p = 62325.0000 Pa → 6.23×10⁴ Pa と半分になります。内部エネルギーは U = 3116.2500 J → 3.12×10³ J のままで変わりません。理想気体の U は温度だけで決まるからです。v<sub>rms</sub> も 516.8241 m/s → 517 m/s のままです。pV は 1246.5000 J → 1.25×10³ J で一定です。</p>
+<svg class="fig" data-scene="scene-kineticTheoryMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。加熱（300K→1200K）の棒：pは124650.0000から498600.0000（4倍）、v_rmsは516.8241から1033.6482（2倍）、Uは3116.2500から12465.0000（4倍）。等温膨張ではV=0.0200でp=62325.0000、U不変3116.2500、v不変。"></svg>
+<script type="application/json" id="scene-kineticTheoryMap-vary">{"type":"kineticTheoryMap","phase":"vary","n":0.5,"M":0.028,"V":0.01,"T":300,"R":8.31,"NA":6.02e23,"vxW":300,"Lb":0.1,"Thi":1200,"Tlo":75,"V2":0.02,"sensF":1.01}</script>
+<p>変化を監査します。加熱では、分子の速さが √T で増え、圧力と内部エネルギーは T で増えます。等温膨張では、分子の速さは変わらず、壁への衝突の回数が減るので圧力だけが下がります。内部エネルギーが変わらないのは、温度が変わらないからです。「体積が増えたから U も増える」という読みは、ここで検出できます。変化の監査では、どの量が T で決まり、どの量が V で決まるかを切り分けます。p は両方に、v<sub>rms</sub> と U は T だけに依存します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>T = 1200 K で p = 498600.0000 Pa（4倍）・v<sub>rms</sub> = 1033.6482 m/s（2倍）・U = 12465.0000 J（4倍）。等温膨張では p = 62325.0000 Pa（半分）、U = 3116.2500 J と v<sub>rms</sub> は不変です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ T = 1200 K で p = 498600.0000 Pa・v<sub>rms</sub> = 1033.6482 m/s・U = 12465.0000 J であること（p×4・v×2・U×4）、等温膨張で p = 62325.0000 Pa・U = 3116.2500 J 不変・v<sub>rms</sub> 不変・pV 一定であること、U と v が T だけに依存することを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：M と T を当てる</h2>
+<p>最後のスライスです。今度は向きを逆にします。経路1はモル質量の逆算です。p = 124650 Pa、V = 0.010 m³、総質量 0.0140 kg、T = 300 K が測れたとします。pV = nRT と n = 質量/M から、M = mRT/(pV) = 0.028000 kg/mol → 0.0280 kg/mol です。感度は、p の読みが +1% ずれると M = 0.027723 kg/mol → 0.0277 kg/mol（−0.9901% → −0.990%）、T の読みが +1% ずれると M = 0.028280 kg/mol → 0.0283 kg/mol（+1.0000% → +1.00%）です。経路2は温度の逆算です。v<sub>rms</sub> = 516.8241 m/s → 517 m/s が測れたとすると、T = Mv<sub>rms</sub>²/(3R) = 300.0000 K → 300 K です。感度は、v<sub>rms</sub> の読みが +1% ずれると T = 306.0300 K → 306 K（+2.0100% → +2.01%）、−1% ずれると T = 294.0300 K → 294 K です。速さの読みのずれは、2乗で温度に伝わります。</p>
+<svg class="fig" data-scene="scene-kineticTheoryMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定p=124650.0000と質量0.0140からM=mRT/(pV)=0.028000。T=Mv²/(3R)=300.0000。T軸ではv−1%が294.0300、基準300.0000、v+1%が306.0300。経路1はMでp+1%なら−0.9901%、経路2はTでv+1%なら+2.0100%、2経路一致。"></svg>
+<script type="application/json" id="scene-kineticTheoryMap-inverse">{"type":"kineticTheoryMap","phase":"inverse","n":0.5,"M":0.028,"V":0.01,"T":300,"R":8.31,"NA":6.02e23,"vxW":300,"Lb":0.1,"Thi":1200,"Tlo":75,"V2":0.02,"sensF":1.01}</script>
+<p>逆算を監査します。2経路とも、元の M = 0.028 kg/mol と T = 300 K に戻ります。感度は、p の読みのずれが M にほぼ同じ割合で逆向きに伝わり（−0.9901% → −0.990%）、v<sub>rms</sub> の読みのずれが T に2倍の割合で伝わります（+2.0100% → +2.01%）。2乗が入る逆算は、読みのずれに弱い測定です。逆算が使えるのは、気体が理想気体で、測った量がどの平均かを取り違えていない場合です。〈v〉 を v<sub>rms</sub> と取り違えると、T は 0.8488 → 0.849 倍にずれます。逆算の手順は、②と③の関係を逆向きにたどることです。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>M = mRT/(pV) = 0.028000 kg/mol、T = Mv<sub>rms</sub>²/(3R) = 300.0000 K です。感度は p の +1% で M が −0.9901%、v<sub>rms</sub> の +1% で T が +2.0100% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ M が mRT/(pV) から 0.028000 kg/mol、T が Mv<sub>rms</sub>²/(3R) から 300.0000 K になること、感度が p +1% で M = 0.027723 kg/mol（−0.9901%）、T +1% で M = 0.028280 kg/mol（+1.0000%）、v<sub>rms</sub> +1% で T = 306.0300 K（+2.0100%）であること、2乗の入る逆算が読みのずれに弱いことを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第60問です。①壁の衝突の監査では、1分子の平均の力が mv<sub>x</sub>²/L<sub>b</sub> であることを見ました。②圧力の導出の監査では、等方性の 1/3 を入れて p の3経路が一致することを見ました。③温度と速さの監査では、v<sub>rms</sub> が √T に比例することを見ました。④内部エネルギーの切り分けでは、並進と回転を分けて U = (5/2)nRT であることを見ました。⑤代表速度の監査では、v<sub>mp</sub>〈〈v〉〈v<sub>rms</sub> の順序を見ました。⑥罠の監査では、平均と自由度の誤りを検出しました。⑦変化の監査では、加熱と等温膨張でどの量が変わるかを見ました。⑧逆算測定では、M と T を2経路で判定しました。平均の取り方と並進・回転で切り分け、橋渡し量「p・T・v<sub>rms</sub>・U」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="gas-process-map.html">組み合わせ問題GE：切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱</a>（状態変化の土台。IE は状態方程式の背後の分子運動を切り分ける）、<a href="carnot-cycle-map.html">組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</a>（熱効率の土台。IE は温度を分子の速さとして監査する）、<a href="gas-spring-osc-map.html">組み合わせ問題GJ：切り分けマップ第13問 水平ピストン＋ばね：ゆっくり加熱→エネルギー→速い振動</a>（気体と力学の土台。IE は分子の運動が主題）、<a href="restitution-bounce-map.html">組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定</a>（前問。ID は衝突の列、IE は分子の衝突の平均）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboKineticTheoryMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
