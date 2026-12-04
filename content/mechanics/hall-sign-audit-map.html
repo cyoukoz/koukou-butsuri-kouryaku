@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HE：切り分けマップ第34問 ドリフト速度→ホール電場のつり合い→極性の符号監査→逆算測定の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HE：切り分けマップ第34問 ドリフト速度→ホール電場のつり合い→極性の符号監査→逆算測定の監査</h1>
+<p>幅 w = 1.0 cm、厚さ t = 1.0 mm の半導体板に、長さ方向へ電流 I = 0.10 A を流します。板に垂直な方向（厚さ方向）に、外部磁場 B = 0.50 T をかけます。キャリアは電子で、密度は n = 1.0×10<sup>21</sup> m<sup>−3</sup> です。素電荷 e = 1.60×10<sup>−19</sup> C とします。求めるものは、(1) 電子のドリフト速度 v、(2) ホール電場 E<sub>H</sub> とホール電圧 V<sub>H</sub>、(3) どちらの側が正・負になるか（電子と正孔の符号監査）、(4) V<sub>H</sub> から n や B を逆算できるか、です。</p>
+<p>この問題は、公式 V<sub>H</sub> = IB/(net) を覚えているだけでは解けません。公式は大きさしか教えてくれず、符号（どちらの側が正か）と、w と t のどちらが公式に入るかは、系を切り分けて追わないと決まりません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（ドリフト→力のつり合い→極性の符号監査→逆算測定の監査）</strong>で切り分けます。橋渡し量は、v → E<sub>H</sub> → 符号 → R<sub>H</sub> = 1/(ne) です。座標を固定します。慣習電流の向きを +x、幅方向を +y（上側を +y とします）、磁場 B は紙面奥向き（−z、⊗）です。</p>
+<p><strong>モデルの明記：</strong>キャリアは1種類だけで、すべて同じドリフト速度 v で動くとします。定常状態では横方向（y 方向）の電流は 0 で、ホール電場がローレンツ力をちょうど打ち消します。電極は幅方向の両端（上側と下側）に付け、V<sub>H</sub> はそのあいだの電圧です。<strong>符号つきの V<sub>H</sub> は「上側の電位 − 下側の電位」と定義します。</strong>上側が負なら V<sub>H</sub> は負です。大きさだけを言うときは「大きさ」と明記します。板の長さ方向の端の効果や、キャリアの速さのばらつきは無視します。</p>
+<p>土台になっている問題：<a href="coil-hall.html">組み合わせ問題U・円形コイル＋干渉計＋ホール効果</a>（ホール効果の前任。U はコイル中心の B ≈ 1.26 mT・I<sub>H</sub> = 0.10 A・d = 1.0 mm で V<sub>H</sub> ≈ 0.785 mV を求め、磁場を測る道具として使います。HE は外部磁場 B = 0.50 T で V<sub>H</sub> = 0.313 V と設定が違い、コイルではなくホール効果そのものの符号と逆算（n・B の測定）を監査する点が主題です）、<a href="velocity-selector-mass-map.html">組み合わせ問題GY・切り分けマップ第28問</a>（eE = evB の力のつり合いの土台。GY は選別器の内部で電気の力と磁気の力をつり合わせ、HE は同じつり合いを板の内部で使います）、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>（ローレンツ力 qvB の大きさと向きの土台。C はローレンツ力が向心力になる円運動、HE はローレンツ力が電荷を片側に寄せる現象です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でドリフト速度 v を決めます。②でローレンツ力とホール電場の力のつり合いから E<sub>H</sub> と V<sub>H</sub> を決めます。③で電子と正孔の符号を外積で監査します。④で V<sub>H</sub> から n・B を逆算し、幾何（w と t の役割）を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-hallSignAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①ドリフトではv=62.5m/s。②力のつり合いではEH=31.3V/m。③符号監査では電子は上側が負。④逆算・監査ではVH=0.313V。橋渡し量はv→EH→符号→RH。"></svg>
+<script type="application/json" id="scene-hallSignAuditMap-map">{"type":"hallSignAuditMap","phase":"map","IA":0.1,"BT":0.5,"nMain":1e21,"wM":0.01,"tM":0.001,"eC":1.6e-19,"eps0":8.85e-12,"nHole":5e20,"tVaryM":0.002,"wVaryM":0.02,"nCu":8.5e28,"IVaryA":0.2,"BUnknownT":0.8}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①ドリフト</td><td>I = nevS（S = w·t）</td><td>v</td><td><strong>v = 62.5 m/s（電子は −x）</strong></td></tr>
+<tr><td>②力のつり合い</td><td>eE<sub>H</sub> = evB</td><td>E<sub>H</sub>、V<sub>H</sub></td><td><strong>E<sub>H</sub> = 31.3 V/m、V<sub>H</sub> の大きさ 0.313 V</strong></td></tr>
+<tr><td>③符号監査</td><td>q(v×B) の向き</td><td>集まる側・上側の符号</td><td><strong>電子も正孔も +y 側、上側の符号は逆</strong></td></tr>
+<tr><td>④逆算・監査</td><td>V<sub>H</sub> = IB/(net)</td><td>n の逆算、B メーター、幾何</td><td><strong>R<sub>H</sub> = 6.25×10<sup>−3</sup> m<sup>3</sup>/C</strong></td></tr>
+</table>
+<ul>
+<li>① ドリフト——S = w·t = 1.00×10<sup>−5</sup> m<sup>2</sup>、v = I/(neS) = 62.5 m/s。電子の速度は −x</li>
+<li>② 力のつり合い——E<sub>H</sub> = vB = 31.3 V/m、V<sub>H</sub> = E<sub>H</sub>·w = 0.313 V（厳密 0.3125 V）。公式 IB/(net) の分母は t</li>
+<li>③ 符号監査——電子は +y 側に集まり上側が負（V<sub>H</sub> = −0.313 V）。正孔も +y 側に集まるが上側は正</li>
+<li>④ 逆算・監査——n = IB/(etV<sub>H</sub>) は入力に戻る。感度 V<sub>H</sub>/B = 0.625 V/T。w を変えても V<sub>H</sub> は不変</li>
+<li>⑤ 罠：V<sub>H</sub> = E<sub>H</sub>·t、電子は +x に動く、正孔は反対側に集まる、w を2倍で V<sub>H</sub> も変わる、金属でも同じ V<sub>H</sub></li>
+<li>⑥ 変えたら：B 反転、p 型正孔、t = 2.0 mm、w = 2.0 cm、銅、I = 0.20 A</li>
+</ul>
+<p>図の縮尺：板は上面図で、横が電流方向 x、縦が幅方向 y（上が +y）です。電子の速度の矢印は 0.64 px/(m/s)（62.5 m/s → 40 px）、力と電場の矢印は 1.28 px/(V/m)（31.25 V/m → 40 px）、逆算グラフは B が 280 px/T・V<sub>H</sub> が 220 px/V、幾何と監査の棒は 300 px/V、変えたらの符号つき棒は 130 px/V です。図は入力データから計算して描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① ドリフト：電子は電流と逆向きに 62.5 m/s</h2>
+<p>まずスライスを決めます。見るのは、板の幾何と電流の定義だけです。電流は長さ方向（+x）に流れ、断面積は S = w·t です。w = 1.0 cm はホール電圧を測る方向（幅方向 y）の長さ、t = 1.0 mm は磁場 B と平行な方向（厚さ）の長さです。この2つの役割の違いが④の要になります。電極は上側と下側に付けます。</p>
+<svg class="fig" data-scene="scene-hallSignAuditMap-slab" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="板の幾何。電流I=0.10Aは+x、B=0.50Tは紙面奥向き⊗。幅w=1.0cmは上下方向、厚さt=1.0mmは奥行きでBと平行。電極は上側と下側にある。"></svg>
+<script type="application/json" id="scene-hallSignAuditMap-slab">{"type":"hallSignAuditMap","phase":"slab","IA":0.1,"BT":0.5,"nMain":1e21,"wM":0.01,"tM":0.001,"eC":1.6e-19,"eps0":8.85e-12,"nHole":5e20,"tVaryM":0.002,"wVaryM":0.02,"nCu":8.5e28,"IVaryA":0.2,"BUnknownT":0.8}</script>
+<p>断面積は S = w·t = 0.010 × 0.0010 = 1.00×10<sup>−5</sup> m<sup>2</sup> です。電流の定義 I = nevS から、v = I/(neS) = 0.10/(1.0×10<sup>21</sup> × 1.60×10<sup>−19</sup> × 1.00×10<sup>−5</sup>) = 0.10/0.0016 = 62.5 m/s です。ここで向きを確かめます。慣習電流は +x ですが、電子の電荷は負なので、電子のドリフト速度は −x 向きです。v は速さ（大きさ）で、電子の速度ベクトルは (−62.5, 0, 0) m/s です。この向きが③の符号を決めるので、電子は電流の向きに動くと思わないでください（⑤の罠2）。</p>
+<svg class="fig" data-scene="scene-hallSignAuditMap-drift" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ドリフト。S=1.00×10⁻⁵m²、v=I/(neS)=62.5m/s。電子は電流と逆向きの−xに動き、慣習電流I=0.10Aは+x。"></svg>
+<script type="application/json" id="scene-hallSignAuditMap-drift">{"type":"hallSignAuditMap","phase":"drift","IA":0.1,"BT":0.5,"nMain":1e21,"wM":0.01,"tM":0.001,"eC":1.6e-19,"eps0":8.85e-12,"nHole":5e20,"tVaryM":0.002,"wVaryM":0.02,"nCu":8.5e28,"IVaryA":0.2,"BUnknownT":0.8}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v = 62.5 m/s（電子の速度は −x 向き）。次の②では、この v がローレンツ力 evB を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① S = w·t = 1.00×10<sup>−5</sup> m<sup>2</sup> で v = I/(neS) = 62.5 m/s、電子の速度は電流と逆向きの −x であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 力のつり合い：E<sub>H</sub> = vB、V<sub>H</sub> = E<sub>H</sub>·w</h2>
+<p>スライスが変わりました。今度は、横方向（y 方向）の力だけを見ます。磁場 B は −z 向きです。電子の速度は −x 向きなので、外積 v×B は −y 向きになります（(−x)×(−z) = −y）。電子の電荷は −e なので、ローレンツ力 −e(v×B) は +y 向きです。電子は +y 側（上側）に寄ります。上側に電子がたまると上側が負、下側が正になり、下（正）から上（負）へ向かうホール電場 E<sub>H</sub> ができます。E<sub>H</sub> は +y 向きで、電子への力 −eE<sub>H</sub> は −y 向きとなり、ローレンツ力と逆向きに働きます。電荷がたまるほど E<sub>H</sub> が強くなり、2つの力がつり合ったところで定常になります。定常では横方向の電流は 0 です（⑤の罠5の後半）。</p>
+<svg class="fig" data-scene="scene-hallSignAuditMap-balance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="力のつり合い。ローレンツ力evBは+y向き、−eEは−y向きで同じ大きさ。EH=vB=31.3V/m、VH=EH·w=0.313V。上側が負、下側が正。定常では横電流は0。"></svg>
+<script type="application/json" id="scene-hallSignAuditMap-balance">{"type":"hallSignAuditMap","phase":"balance","IA":0.1,"BT":0.5,"nMain":1e21,"wM":0.01,"tM":0.001,"eC":1.6e-19,"eps0":8.85e-12,"nHole":5e20,"tVaryM":0.002,"wVaryM":0.02,"nCu":8.5e28,"IVaryA":0.2,"BUnknownT":0.8}</script>
+<p>つり合いは eE<sub>H</sub> = evB なので、E<sub>H</sub> = vB = 62.5 × 0.50 = 31.25 V/m（表示 31.3 V/m）です。ホール電圧は、電場に電極間の距離、つまり幅 w を掛けたもので、V<sub>H</sub> の大きさは E<sub>H</sub>·w = 31.25 × 0.010 = 0.3125 V（表示 0.313 V）です。厚さ t を掛けてはいけません（⑤の罠1）。公式で確かめると、V<sub>H</sub> = IB/(net) = 0.10 × 0.50/(1.0×10<sup>21</sup> × 1.60×10<sup>−19</sup> × 0.0010) = 0.050/0.16 = 0.3125 V で一致します。公式の分母が t であることと、V<sub>H</sub> = E<sub>H</sub>·w で w を掛けることは、v = I/(newt) を代入すると w が相殺されて両立します（④で監査します）。ホール係数 R<sub>H</sub> = 1/(ne) = 6.25×10<sup>−3</sup> m<sup>3</sup>/C と書くと、V<sub>H</sub> = R<sub>H</sub>·IB/t とも表せます。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>E<sub>H</sub> = 31.3 V/m（+y 向き）、V<sub>H</sub> の大きさ 0.313 V（厳密 0.3125 V）。次の③では、符号を外積で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 電子へのローレンツ力は +y、−eE<sub>H</sub> は −y で、eE<sub>H</sub> = evB から E<sub>H</sub> = 31.3 V/m、V<sub>H</sub> = E<sub>H</sub>·w = 0.313 V（厳密 0.3125 V）で公式 IB/(net) と一致し、定常では横電流が 0 であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 符号監査：集まる側は同じ、上側の符号は逆</h2>
+<p>スライスがまた変わりました。今度は符号だけを監査します。符号は暗記ではなく外積で決めます。電子の場合：速度は −x、B は −z なので v×B は −y、力 −e(v×B) は +y です。電子は +y 側（上側）に集まり、上側が負になります。符号つきの定義（上側の電位 − 下側の電位）では、V<sub>H</sub> = −0.313 V です。E<sub>H</sub> は下（正）から上（負）への +y 向きで、−eE<sub>H</sub> は −y となり、②のつり合いと一致します。</p>
+<p>正孔（p 型）の場合を、同じ密度 n = 1.0×10<sup>21</sup> m<sup>−3</sup> で比べます。正孔の電荷は +e で、速度は電流と同じ +x 向きです。v×B は (+x)×(−z) = +y、力 +e(v×B) も +y です。正孔も +y 側（上側）に集まります。ただし集まる電荷が正なので、上側は正になります。符号つきでは V<sub>H</sub> = +0.313 V です。集まる側は電子と同じで、上側の符号だけが逆です。ここが符号監査の核心です（⑤の罠3）。速度の向きと電荷の符号が両方反転するので、力の向きは変わらない、と見ると分かりやすいです。E<sub>H</sub> は上（正）から下（負）への −y 向きになり、正孔への力 +eE<sub>H</sub> は −y で、ローレンツ力とつり合います。</p>
+<svg class="fig" data-scene="scene-hallSignAuditMap-polarity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="符号監査。電子は上側が負、正孔は上側が正。集まる側はどちらも上（+y側）で同じ。VH（上−下）は電子−0.313V、正孔+0.313V。"></svg>
+<script type="application/json" id="scene-hallSignAuditMap-polarity">{"type":"hallSignAuditMap","phase":"polarity","IA":0.1,"BT":0.5,"nMain":1e21,"wM":0.01,"tM":0.001,"eC":1.6e-19,"eps0":8.85e-12,"nHole":5e20,"tVaryM":0.002,"wVaryM":0.02,"nCu":8.5e28,"IVaryA":0.2,"BUnknownT":0.8}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>符号。電子：+y 側に集まり上側負、V<sub>H</sub> = −0.313 V。正孔：+y 側に集まり上側正、V<sub>H</sub> = +0.313 V（同じ n の場合）。次の④では、この符号でキャリアの種類まで読み取れることを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 外積から電子は v×B が −y・力は +y で +y 側に集まり上側が負（V<sub>H</sub> = −0.313 V）、正孔は v×B が +y・力も +y で同じ +y 側に集まるが上側は正（V<sub>H</sub> = +0.313 V）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 逆算測定の監査：n・B を読み、w と t の役割を分ける</h2>
+<p>最後のスライスです。V<sub>H</sub> = IB/(net) を n について解くと、n = IB/(etV<sub>H</sub>) です。本問の V<sub>H</sub> の大きさ 0.3125 V を入れると、n = 0.10 × 0.50/(1.60×10<sup>−19</sup> × 0.0010 × 0.3125) = 1.00×10<sup>21</sup> m<sup>−3</sup> と、入力の n に戻ります。符号まで読めば、電子か正孔かも分かります（③）。これがホール効果でキャリア密度と種類を測る原理です。逆に n が分かれば B メーターになります。感度は V<sub>H</sub>/B = 0.625 V/T で、未知の B = 0.80 T なら V<sub>H</sub> の大きさは 0.500 V です。</p>
+<svg class="fig" data-scene="scene-hallSignAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算。VH=0.625·Bの直線。本問はB=0.50TでVH=0.313V、未知のB=0.80Tでは0.500V。n=IB/(etVH)=1.00×10²¹m⁻³と入力に戻る。感度は0.625V/T。"></svg>
+<script type="application/json" id="scene-hallSignAuditMap-inverse">{"type":"hallSignAuditMap","phase":"inverse","IA":0.1,"BT":0.5,"nMain":1e21,"wM":0.01,"tM":0.001,"eC":1.6e-19,"eps0":8.85e-12,"nHole":5e20,"tVaryM":0.002,"wVaryM":0.02,"nCu":8.5e28,"IVaryA":0.2,"BUnknownT":0.8}</script>
+<p>幾何を監査します。公式 V<sub>H</sub> = IB/(net) には w がありません。厚さ t を2倍（2.0 mm）にすると、S が2倍になって v = 31.3 m/s（厳密 31.25 m/s）、E<sub>H</sub> = 15.6 V/m（厳密 15.625 V/m）、V<sub>H</sub> の大きさは 0.156 V と半分になります。一方、幅 w を2倍（2.0 cm）にすると、S が2倍になって v と E<sub>H</sub> は同じく半分（31.3 m/s、15.6 V/m）になりますが、V<sub>H</sub> = E<sub>H</sub>·w では w が2倍になるので、V<sub>H</sub> の大きさは 0.313 V のまま不変です。t は S を通して v を決め、公式の分母に残ります。w は S と V<sub>H</sub> = E<sub>H</sub>·w の両方に入って相殺されます。役割が違うので、混同しないでください（⑤の罠4）。</p>
+<svg class="fig" data-scene="scene-hallSignAuditMap-geometry" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="幾何の監査。VH=IB/(net)でwを含まない。本問0.313V、t=2.0mmでは0.156Vと半分、w=2.0cmでは0.313Vで不変。v=31.3m/s・EH=15.6V/mはC・C2共通。"></svg>
+<script type="application/json" id="scene-hallSignAuditMap-geometry">{"type":"hallSignAuditMap","phase":"geometry","IA":0.1,"BT":0.5,"nMain":1e21,"wM":0.01,"tM":0.001,"eC":1.6e-19,"eps0":8.85e-12,"nHole":5e20,"tVaryM":0.002,"wVaryM":0.02,"nCu":8.5e28,"IVaryA":0.2,"BUnknownT":0.8}</script>
+<div class="bridge"><strong>答え：</strong>v = 62.5 m/s、E<sub>H</sub> = 31.3 V/m、V<sub>H</sub> の大きさ 0.313 V（厳密 0.3125 V）。電子は +y 側に集まって上側が負（符号つき V<sub>H</sub> = −0.313 V）、正孔は同じ側に集まって上側が正です。逆算 n = IB/(etV<sub>H</sub>) は入力に戻り、感度は 0.625 V/T、w を変えても V<sub>H</sub> は不変です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ n = IB/(etV<sub>H</sub>) = 1.00×10<sup>21</sup> m<sup>−3</sup> と入力に戻り、感度 0.625 V/T で B = 0.80 T なら 0.500 V、t を2倍では V<sub>H</sub> が半分、w を2倍では v・E<sub>H</sub> が半分でも V<sub>H</sub> は不変であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠と監査</h2>
+<p>罠1：V<sub>H</sub> = E<sub>H</sub>·t と厚さを掛ける（公式を IB/(new) とするのも同じ誤り）——まちがいです。電極間の距離は幅 w です。E<sub>H</sub>·t = 31.25 × 0.0010 = 0.0313 V（厳密 0.03125 V）と10倍小さくなります。正しくは E<sub>H</sub>·w = 0.313 V です。</p>
+<p>罠2：電子は電流の向き（+x）に動くと考える——まちがいです。電子の速度は −x です。+x と誤ると v×B が +y、力 −e(v×B) が −y となり、集まる側を逆に誤ります。正しくは電子は +y 側に集まります。</p>
+<p>罠3：正孔は電子と反対側に集まると考える——まちがいです。速度の向きと電荷の符号が両方反転するので、力は同じ +y です。集まる側は同じ +y 側で、逆になるのは上側の符号（極性）だけです。</p>
+<p>罠4：幅を2倍にすると V<sub>H</sub> も2倍（または半分）になる——まちがいです。v と E<sub>H</sub> が半分になる一方、V<sub>H</sub> = E<sub>H</sub>·w は不変です。厚さ t の変更（V<sub>H</sub> が半分）とは役割が違います。</p>
+<p>罠5：金属でも同じ V<sub>H</sub> が出る——まちがいです。銅（n = 8.5×10<sup>28</sup> m<sup>−3</sup>）では v = 7.35×10<sup>−7</sup> m/s、V<sub>H</sub> の大きさは 3.68×10<sup>−9</sup> V で測れません。ホール素子に半導体を使う理由です。定常で横方向の電流が流れ続けると考えるのもまちがいで、ホール電場が止めます。</p>
+<p>表面電荷で監査します。定常の E<sub>H</sub> を作る表面電荷密度は σ = ε<sub>0</sub>E<sub>H</sub> = 8.85×10<sup>−12</sup> × 31.25 = 2.77×10<sup>−10</sup> C/m<sup>2</sup>、面密度は σ/e = 1.73×10<sup>9</sup> m<sup>−2</sup> です。板の柱密度 n·t = 1.0×10<sup>18</sup> m<sup>−2</sup> と比べると約 1.7×10<sup>−9</sup> 倍しかなく、ごくわずかな電荷の偏りで定常に達します。</p>
+<svg class="fig" data-scene="scene-hallSignAuditMap-audit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="監査と罠の対比。VHの大きさは正0.313V、罠1は0.0313V、銅は3.68×10⁻⁹V。罠2は電子の向き、罠3は正孔の側の誤り。σ=2.77×10⁻¹⁰C/m²、σ/e=1.73×10⁹m⁻²でごくわずか。"></svg>
+<script type="application/json" id="scene-hallSignAuditMap-audit">{"type":"hallSignAuditMap","phase":"audit","IA":0.1,"BT":0.5,"nMain":1e21,"wM":0.01,"tM":0.001,"eC":1.6e-19,"eps0":8.85e-12,"nHole":5e20,"tVaryM":0.002,"wVaryM":0.02,"nCu":8.5e28,"IVaryA":0.2,"BUnknownT":0.8}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ V<sub>H</sub> は E<sub>H</sub>·w で 0.313 V（罠1の 0.0313 V ではない）、電子の速度は −x で +y 側に集まる（罠2ではない）、正孔も同じ側で極性だけ逆（罠3ではない）、w を2倍でも V<sub>H</sub> は不変（罠4ではない）、銅では 3.68×10<sup>−9</sup> V で横電流は定常で 0（罠5ではない）、σ/e = 1.73×10<sup>9</sup> m<sup>−2</sup> とごくわずかであることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 磁場を反転して B を +z 向きにする場合です（他は本問）。v×B が +y、力 −e(v×B) が −y となり、電子は −y 側（下側）に集まって上側が正になります。符号つき V<sub>H</sub> = +0.313 V で、大きさは同じ、極性が反転します。</p>
+<p>(B) p 型にして正孔 n = 5.0×10<sup>20</sup> m<sup>−3</sup> の場合です。v = 125 m/s、E<sub>H</sub> = 62.5 V/m、符号つき V<sub>H</sub> = +0.625 V です。上側が正で、本問（−0.313 V）と符号が逆、大きさは2倍です。③の同じ n の正孔（+0.313 V）から、n が半分になって大きさが2倍になった分です。</p>
+<p>(C) 厚さを t = 2.0 mm にする場合です。v = 31.3 m/s（厳密 31.25 m/s）、E<sub>H</sub> = 15.6 V/m（厳密 15.625 V/m）、符号つき V<sub>H</sub> = −0.156 V（厳密 −0.15625 V）と半分になります。</p>
+<p>(C2) 幅を w = 2.0 cm にする場合です。v = 31.3 m/s、E<sub>H</sub> = 15.6 V/m と C と同じですが、V<sub>H</sub> = E<sub>H</sub>·w = −0.313 V と本問のまま不変です。公式に w がない理由の監査になります。</p>
+<p>(D) 銅 n = 8.5×10<sup>28</sup> m<sup>−3</sup> の場合です。v = 7.35×10<sup>−7</sup> m/s、V<sub>H</sub> の大きさは 3.68×10<sup>−9</sup> V（符号つき −3.68×10<sup>−9</sup> V）で測れません。</p>
+<p>(E) 電流を I = 0.20 A にする場合です。v = 125 m/s、符号つき V<sub>H</sub> = −0.625 V と、I に比例して2倍になります。B の B 型（+0.625 V）と大きさは同じでも符号が逆で、キャリアの種類が違うことを示します。</p>
+<svg class="fig" data-scene="scene-hallSignAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたらの符号つきVH（上−下）。本問−0.313V、A B反転で+0.313V、B 正孔で+0.625V、C t=2mmで−0.156V、C2 w=2cmで−0.313V、D 銅で−3.68×10⁻⁹V、E I=2倍で−0.625V。"></svg>
+<script type="application/json" id="scene-hallSignAuditMap-vary">{"type":"hallSignAuditMap","phase":"vary","IA":0.1,"BT":0.5,"nMain":1e21,"wM":0.01,"tM":0.001,"eC":1.6e-19,"eps0":8.85e-12,"nHole":5e20,"tVaryM":0.002,"wVaryM":0.02,"nCu":8.5e28,"IVaryA":0.2,"BUnknownT":0.8}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) B 反転で電子は −y 側・V<sub>H</sub> = +0.313 V、(B) 正孔 n = 5.0×10<sup>20</sup> で +0.625 V（本問と逆符号・2倍）、(C) t = 2.0 mm で −0.156 V、(C2) w = 2.0 cm で −0.313 V と不変、(D) 銅で −3.68×10<sup>−9</sup> V、(E) I = 0.20 A で −0.625 V であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第34問です。①ドリフトでは、S = w·t から v = 62.5 m/s（電子は −x）を求めました。②力のつり合いでは、eE<sub>H</sub> = evB から E<sub>H</sub> = 31.3 V/m、V<sub>H</sub> = E<sub>H</sub>·w = 0.313 V（厳密 0.3125 V）を求めました。③符号監査では、外積から電子も正孔も +y 側に集まり、上側の符号だけが逆であることを確かめました。④逆算・監査では、n = IB/(etV<sub>H</sub>) が入力に戻り、感度 0.625 V/T で B を読め、w を変えても V<sub>H</sub> は不変であることを確かめました。系で切り、橋渡し量「v → E<sub>H</sub> → 符号 → R<sub>H</sub>」でつなぐことが、この問題の要点です。公式は大きさしか与えず、符号と w・t の役割は切り分けて初めて決まります。</p>
+<p>土台で確かめる：<a href="coil-hall.html">組み合わせ問題U・円形コイル＋干渉計＋ホール効果</a>（ホール効果の前任。U は B ≈ 1.26 mT で V<sub>H</sub> ≈ 0.785 mV、HE は B = 0.50 T で符号と逆算の監査）、<a href="velocity-selector-mass-map.html">組み合わせ問題GY・切り分けマップ第28問</a>（eE = evB のつり合いの土台）、<a href="charged-circle.html">組み合わせ問題C・荷電粒子＋円運動</a>（ローレンツ力の土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboHallSignAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
