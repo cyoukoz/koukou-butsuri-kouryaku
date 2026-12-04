@@ -1625,6 +1625,13 @@
   <p><a href="content/mechanics/calorimetry-map.html">切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査のドリルを開く →</a></p>
   <p id="progress-combo-calorimetry-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第66問。力の切り分け（水平方向＝向心力、鉛直方向＝つり合い）と摩擦の向きの切り分け（設計速度 v<sub>0</sub> を境に反転）と限界の切り分け（|f| と μ<sub>s</sub>N、tanθ と μ<sub>s</sub> を比べる）（平坦なカーブ→設計速度→高速側→低速側→罠→必要な摩擦係数→逆算→変化）で切り、橋渡し量（N・f・θ・μ<sub>s</sub>・q・v）でつなぐ。設定は半径 r = 100 m、tanθ = 0.2500（θ = 14.0362°）、m = 1000 kg、μ<sub>s</sub> = 0.4000、g = 10。第10問（円運動）とは違い、IK は傾斜と静止摩擦の向きの反転・限界が主題。第1問（斜面の力の図示）とは違い、IK は円運動と組み合わせて水平成分が向心力になる。HQ（円錐振り子）とは違い、IK は張力ではなく N と f の分解で向心力を作る。GR（回転台の静止摩擦）とは違い、IK は傾斜で摩擦の向きが反転する。IJ（熱量保存）とは違い、IK は分岐判定ではなく摩擦の向きと限界で切り分ける。①平坦：必要摩擦 2500.0000 N、限界 4000.0000 N、v<sub>max</sub> = 20.0000 m/s、v = 25 では 6250.0000 N で滑る。②設計速度：v<sub>0</sub> = 15.8114 m/s、N = 10307.7641 N（mg の 1.0308 倍）、成分は 2500.0000・10000.0000 N。③高速側：N = 11217.2727 N、f = +3638.0344 N、|f|/N = 0.3243、v<sub>max</sub> = 26.8742 m/s。④低速側：f = −1455.2138 N（上向き）、駐車は tanθ = 0.2500 &lt; μ<sub>s</sub> でできる。⑤罠：N = mg（−2.9857%）、sinθ（15.5736 m/s）、向き・質量・v²・平坦の上限（−25.5792%）もまちがい。⑥必要な摩擦係数：μ<sub>req</sub> は −0.2500→0→+0.4000 と符号反転、2経路一致。⑦逆算：v<sub>max</sub> から μ<sub>s</sub> = 0.4000、v<sub>0</sub> から θ = 14.0362°、感度は約2.75倍。⑧変化：半径200で √2 倍、雨では v<sub>min</sub> = 6.9007 m/s が現れる、急傾斜では v<sub>min</sub> = 16.4083 m/s、質量2倍でも速さは不変。橋渡し量は「N・f・θ・μ<sub>s</sub>・q・v」。</p>
+  <p><a href="content/mechanics/banked-curve-map.html">切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査のドリルを開く →</a></p>
+  <p id="progress-combo-banked-curve-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2365,6 +2372,8 @@
       p.comboSoundDecibelMapDone ? '進捗：組み合わせ問題II：切り分けマップ第64問 音の強さ・デシベルの監査——強さの定義→デシベルの定義→距離の監査→2音源の監査→罠の監査→音源数の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題II：切り分けマップ第64問 音の強さ・デシベルの監査——強さの定義→デシベルの定義→距離の監査→2音源の監査→罠の監査→音源数の監査→逆算測定→変化の監査は未完了';
     document.getElementById('progress-combo-calorimetry-map').textContent =
       p.comboCalorimetryMapDone ? '進捗：組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査は未完了';
+    document.getElementById('progress-combo-banked-curve-map').textContent =
+      p.comboBankedCurveMapDone ? '進捗：組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2668,6 +2677,7 @@
     document.getElementById('progress-combo-buoyancy-archimedes-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-sound-decibel-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-calorimetry-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-banked-curve-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
