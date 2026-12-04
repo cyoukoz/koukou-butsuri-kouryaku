@@ -1571,6 +1571,12 @@
   <p><a href="content/mechanics/orbit-transfer-map.html">切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-orbit-transfer-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第57問。電池の有無（直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算）で切り、橋渡し量（Q・V・C・U・W<sub>bat</sub>）でつなぐ。設定は C<sub>1</sub> = 3.0 µF と C<sub>2</sub> = 6.0 µF を 12 V につなぐ直列・並列と、C<sub>0</sub> = 4.0 µF を 10 V に充電してからの再配分・κ = 3.0 の誘電体挿入（理想コンデンサー、挿入は準静的、電池の仕事は W<sub>bat</sub> = V・ΔQ、電場の仕事は V一定で W<sub>bat</sub> − ΔU・Q一定で −ΔU）。第9問（コンデンサ）とは違い、IB はつなぎ方と電池の有無で保存量が切り替わる。GT（平行板コンデンサ＋誘電体）とは違い、IB は直列・並列と再配分まで含めてエネルギー監査を閉じる。GB（電荷の分配→LC振動）とは違い、IB は分配で失われるエネルギーを監査する。IA（人工衛星の軌道乗り換え）とは違い、IB は時間の順ではなく電池の有無で切り分ける。①直並列：直列は C<sub>eq</sub> = 2.0000 µF・Q = 24.0000 µC 共通・V<sub>1</sub> = 8.0000 V・V<sub>2</sub> = 4.0000 V・U = 144.0000 µJ（96.0000 + 48.0000）、並列は C<sub>eq</sub> = 9.0000 µF・Q<sub>1</sub> = 36.0000 µC・Q<sub>2</sub> = 72.0000 µC・U = 648.0000 µJ（216.0000 + 432.0000）。②再配分：Q 保存で V<sub>c</sub> = 5.0000 V、U は 200.0000 から 100.0000 µJ へ半減し損失 100.0000 µJ。③V一定：C = 12.0000 µF・Q = 120.0000 µC・U = 600.0000 µJ、電池の仕事 800.0000 µJ が ΔU 400.0000 と電場の仕事 400.0000 に分かれ、外力は −400.0000 µJ。④Q一定：V = 3.3333 V・U = 66.6667 µJ・ΔU = −133.3333 µJ で符号が反転し、電場の仕事は +133.3333 µJ。⑤監査：800.0000 = 400.0000 + 400.0000 と 200.0000 = 66.6667 + 133.3333 が閉じ、外力の仕事は電場の仕事の逆符号。⑥変奏：引き抜く（Q一定）で V = 30.0000 V・U = 1800.0000 µJ・外力 +1200.0000 µJ、間隔2倍は Q一定で U = 400.0000 µJ（2倍）・V一定で U = 100.0000 µJ・W<sub>bat</sub> = −200.0000 µJ。⑦罠：U 増から外力正とする、再配分で U 保存（7.0711 V）、C 半分で U 半分とするもまちがい。⑧逆算：κ は Q・V・U の3経路で 3.0000 に一致し、読みの ±1% で 2.9700〜3.0303。橋渡し量は「Q・V・C・U・W<sub>bat</sub>」。</p>
+  <p><a href="content/mechanics/capacitor-series-dielectric-map.html">切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-capacitor-series-dielectric-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2292,6 +2298,8 @@
       p.comboRollingRaceMapDone ? '進捗：組み合わせ問題HZ：切り分けマップ第55問 滑らずに転がるレース：力とトルク→加速度の監査→レースの監査→摩擦の監査→エネルギーの配分の監査→極限と罠の監査→滑りの変奏→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HZ：切り分けマップ第55問 滑らずに転がるレース：力とトルク→加速度の監査→レースの監査→摩擦の監査→エネルギーの配分の監査→極限と罠の監査→滑りの変奏→逆算測定は未完了';
     document.getElementById('progress-combo-orbit-transfer-map').textContent =
       p.comboOrbitTransferMapDone ? '進捗：組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-capacitor-series-dielectric-map').textContent =
+      p.comboCapacitorSeriesDielectricMapDone ? '進捗：組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2586,6 +2594,7 @@
     document.getElementById('progress-combo-carnot-cycle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-rolling-race-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-orbit-transfer-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-capacitor-series-dielectric-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
