@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査</h1>
+<p>半径 r = 100 m のカーブを回る車を考えます。傾斜角 θ は tanθ = 0.2500 → 0.250（θ = 14.0362° → 14.0°）を主設定とし、車の質量は m = 1000 kg（mg = 10000.0000 N → 1.00×10⁴ N）、静止摩擦係数は μ<sub>s</sub> = 0.4000 → 0.400、g = 10 m/s² とします。求めるものは、(1) 平坦なカーブでの摩擦の限界、(2) 傾斜で摩擦が要らない設計速度、(3) 設計速度より速い場合の摩擦、(4) 設計速度より遅い場合と駐車の摩擦、(5) 罠6つ、(6) 速さごとに必要な摩擦係数、(7) 滑り出す速さから摩擦係数を逆算できるか、(8) 条件を変えた場合の監査、です。答えの一部は先に言っておくと、摩擦が要らない速さは v<sub>0</sub> = 15.8114 m/s → 15.8 m/s、滑らずに回れる最大の速さは v<sub>max</sub> = 26.8742 m/s → 26.9 m/s で、駐車（v = 0）はできます。v = 25 m/s では摩擦は斜面下向きに f = +3638.0344 N → +3.64×10³ N、v = 10 m/s では斜面上向きに f = −1455.2138 N → −1.46×10³ N です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>傾斜でも垂直抗力を N = mg = 10000.0000 N → 1.00×10⁴ N とする</strong>ことです。正しくは設計速度で N = 10307.7641 N → 1.03×10⁴ N で、mg より大きくなります。2つ目は、<strong>摩擦はいつも円の中心向きとする</strong>ことです。摩擦の向きは設計速度 v<sub>0</sub> を境に反転し、遅い側では斜面上向きで、水平成分は中心と逆向きになります。3つ目は、<strong>平坦なカーブの上限 v<sub>max</sub> = 20.0000 m/s → 20.0 m/s を傾斜にも使う</strong>ことです。傾斜は上限を 26.8742 m/s → 26.9 m/s まで上げます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査</strong>で、切り分け軸は「力の切り分け（水平方向＝向心力、鉛直方向＝つり合い）」「摩擦の向きの切り分け（設計速度 v<sub>0</sub> を境に摩擦の向きが反転する）」「限界の切り分け（式を立てる前に |f| と μ<sub>s</sub>N を比べる、駐車できるかは tanθ と μ<sub>s</sub> を比べる）」です。橋渡し量は、垂直抗力 N、静止摩擦力 f（符号つき：正＝斜面下向き、負＝斜面上向き）、傾斜角 θ、静止摩擦係数 μ<sub>s</sub>、無次元の速さ q = v²/(gr)、速さ v です。</p>
+<p><strong>モデルの明記：</strong>車は質点として扱います。カーブは半径 r = 100 m の円弧で、傾斜角 θ は tanθ = 0.2500 → 0.250（θ = 14.0362° → 14.0°）を主設定とします。外側が高く、路面の法線は円の中心側へ θ だけ傾きます。g = 10 m/s²、車の質量 m = 1000 kg（mg = 10000.0000 N → 1.00×10⁴ N）、静止摩擦係数 μ<sub>s</sub> = 0.4000 → 0.400 とします。空気抵抗・タイヤの変形・荷重移動は考えない模型です。摩擦力 f は符号つきで表します：正＝斜面下向き（中心側・下向きの成分をもつ向き）、負＝斜面上向きで、大きさの限界は |f| ≤ μ<sub>s</sub>N です。N は mg ではありません（傾斜では N &gt; mg になる場合があります）。sinθ・cosθ は tanθ = 0.2500 から計算します（sinθ = 0.2425 → 0.243、cosθ = 0.9701 → 0.970。厳密値は sinθ = 0.2425356、cosθ = 0.9701425 です）。速さの km/h 換算は ×3.6 で併記します。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>平坦の上限（θ = 0）</td><td>v<sub>max</sub> = 20.0000 m/s、限界 4000.0000 N</td><td>v<sub>max</sub> = √(μ<sub>s</sub>gr)、f = mv²/r</td></tr>
+<tr><td>設計速度（摩擦なし）</td><td>v<sub>0</sub> = 15.8114 m/s、N = 10307.7641 N</td><td>tanθ = v<sub>0</sub>²/(gr)、N = mg/cosθ</td></tr>
+<tr><td>高速側（v = 25）</td><td>N = 11217.2727 N、f = +3638.0344 N</td><td>Nsinθ + fcosθ = mv²/r、Ncosθ − fsinθ = mg</td></tr>
+<tr><td>低速側（v = 10）と駐車</td><td>f = −1455.2138 N、駐車できる</td><td>f &lt; 0 は上向き、駐車は tanθ ≤ μ<sub>s</sub></td></tr>
+<tr><td>必要な摩擦係数（v = 25）</td><td>μ<sub>req</sub> = +0.3243</td><td>μ<sub>req</sub> = (q − tanθ)/(1 + q tanθ)</td></tr>
+<tr><td>逆算した摩擦係数</td><td>μ<sub>s</sub> = 0.4000、θ = 14.0362°</td><td>v<sub>max</sub> → μ<sub>s</sub>、v<sub>0</sub> → θ</td></tr>
+</table>
+<p>土台になっている問題：<a href="circle.html">第10問：円運動</a>（向心力 mv²/r の土台。IK の新しい点は傾斜と静止摩擦の向きの反転・限界の監査です）、<a href="slope.html">第1問：斜面上の物体の力の図示</a>（斜面での N・摩擦の分解の土台。IK は円運動と組み合わせます）、<a href="conical-pendulum-map.html">組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定</a>（張力の分解で向心力を作る土台。IK は N と f の分解です）、<a href="turntable-release-map.html">組み合わせ問題GR：切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査</a>（平坦での静止摩擦の限界の土台。IK は傾斜で向きが反転します）。前問：<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（IJ は分岐判定、IK は摩擦の向きと限界の分岐で切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で平坦なカーブを監査します。②で摩擦なしの設計速度を監査します。③で高速側の摩擦を監査します。④で低速側の摩擦と駐車を判定します。⑤で罠を監査します。⑥で必要な摩擦係数を監査します。⑦で摩擦係数と傾斜角を逆算します。⑧で変化を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-bankedCurveMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①平坦では20.0000。②設計速度では15.8114。③高速側では3638.0344。④低速側では-0.1463。⑤罠の監査では-2.9857%。⑥必要なμsでは0.3243。⑦逆算測定では0.4000。⑧変化監査では6.9007。下段の小図は傾斜カーブの断面で、θ=14.0362°、Nとmgの矢印は0.0055px/N。橋渡し量はN・f・θ・μs・q。"></svg>
+<script type="application/json" id="scene-bankedCurveMap-map">{"type":"bankedCurveMap","phase":"map","m":1000,"r":100,"g":10,"muS":0.4,"tanTheta":0.25}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①平坦なカーブ</td><td>f = mv²/r、|f| ≤ μ<sub>s</sub>mg</td><td>摩擦だけが向心力を担う</td><td><strong>v<sub>max</sub> = 20.0000 m/s</strong></td></tr>
+<tr><td>②設計速度</td><td>Nsinθ = mv²/r、Ncosθ = mg</td><td>摩擦が要らない速さ</td><td><strong>v<sub>0</sub> = 15.8114 m/s</strong></td></tr>
+<tr><td>③高速側</td><td>Nsinθ + fcosθ = mv²/r、Ncosθ − fsinθ = mg</td><td>f &gt; 0（下向き）の連立</td><td><strong>f = +3638.0344 N</strong></td></tr>
+<tr><td>④低速側と駐車</td><td>同じ連立、f &lt; 0</td><td>向きの反転と駐車の判定</td><td><strong>f = −1455.2138 N</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>N = mg・sinθ・向き・質量・v²・平坦の上限</td><td>罠6つ</td><td><strong>N = 10307.7641 N（正しい値）</strong></td></tr>
+<tr><td>⑥必要な摩擦係数</td><td>μ<sub>req</sub> = f/N = (q − tanθ)/(1 + q tanθ)</td><td>符号反転と限界</td><td><strong>μ<sub>req</sub>(25) = +0.3243</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>v<sub>max</sub> → μ<sub>s</sub>、v<sub>0</sub> → θ</td><td>2経路と感度</td><td><strong>μ<sub>s</sub> = 0.4000</strong></td></tr>
+<tr><td>⑧変化の監査</td><td>半径・雨・急傾斜・質量・単位</td><td>v<sub>min</sub> の出現と不変量</td><td><strong>v<sub>min</sub> = 6.9007 m/s（雨）</strong></td></tr>
+</table>
+<ul>
+<li>① 平坦——v<sub>0</sub> で必要な摩擦は 2500.0000 N → 2.50×10³ N、限界は 4000.0000 N → 4.00×10³ N、v<sub>max</sub> = 20.0000 m/s → 20.0 m/s（72.0000 km/h → 72.0 km/h）。v = 25 では必要摩擦 6250.0000 N → 6.25×10³ N で滑る。N = mg = 10000.0000 N → 1.00×10⁴ N</li>
+<li>② 設計速度——v<sub>0</sub> = 15.8114 m/s → 15.8 m/s（56.9210 km/h → 56.9 km/h）。N = 10307.7641 N → 1.03×10⁴ N（mg の 1.0308 倍 → 1.03 倍）、Nsinθ = 2500.0000 N → 2.50×10³ N、Ncosθ = 10000.0000 N → 1.00×10⁴ N。θ = 14.0362° → 14.0°</li>
+<li>③ 高速側——v = 25 で N = 11217.2727 N → 1.12×10⁴ N、f = +3638.0344 N → +3.64×10³ N（下向き）。成分は 2720.5882 → 2.72×10³ と 3529.4118 → 3.53×10³ で和 6250.0000 → 6.25×10³。|f|/N = 0.3243 → 0.324 で滑らない。v<sub>max</sub> = 26.8742 m/s → 26.9 m/s（96.7471 km/h → 96.7 km/h）</li>
+<li>④ 低速側——v = 10 で N = 9943.9606 N → 9.94×10³ N、f = −1455.2138 N → −1.46×10³ N（上向き）。駐車は N = 9701.4250 N → 9.70×10³ N、f = −2425.3563 N → −2.43×10³ N、tanθ = 0.2500 &lt; μ<sub>s</sub> = 0.4000 で駐車できる（v<sub>min</sub> = 0）</li>
+<li>⑤ 罠：N = mg（10000.0000 N は誤り）、sinθ 使用（15.5736 m/s は誤り）、摩擦はいつも中心向き（誤り）、質量で上限が変わる（誤り）、速さ2倍で力2倍（誤り）、平坦の上限の流用（20.0000 m/s は誤り）</li>
+<li>⑥ 必要な摩擦係数——μ<sub>req</sub> は v = 0 で −0.2500 → −0.250、v<sub>0</sub> で 0.0000、v = 25 で +0.3243 → +0.324、v<sub>max</sub> で +0.4000。連立と公式の2経路が一致する</li>
+<li>⑦ 逆算——v<sub>max</sub> = 26.8742 m/s → 26.9 m/s から μ<sub>s</sub> = 0.4000、v<sub>0</sub> = 15.8114 m/s → 15.8 m/s から θ = 14.0362° → 14.0°。v<sub>max</sub> の ±1% で μ<sub>s</sub> = 0.4110 → 0.411 / 0.3890 → 0.389</li>
+<li>⑧ 変化——半径200 m で速さは √2 倍、雨（μ<sub>s</sub> = 0.2000）では v<sub>min</sub> = 6.9007 m/s → 6.90 m/s が現れて駐車できない、急傾斜では v<sub>min</sub> = 16.4083 m/s → 16.4 m/s、質量2倍でも速さの限界は不変</li>
+</ul>
+<p>図の縮尺：力の矢印は 0.006 px/N（mg = 10000 N が 60 px）で、マップ小図だけ 0.0055 px/N です。路面の傾きは tanθ = 0.2500 で描き、θ の弧の終点角度は 14.0362° です。①の棒は 0.02 px/N です。③の棒は 0.026 px/N です。⑤の A の棒は 0.011 px/N、B の棒は 6 px/(m/s)、F の棒は 4 px/(m/s) です。⑥の横軸は 290 px/30 m/s、縦軸は 220 px/単位で、曲線は公式から計算します。⑦の棒は 300 px/単位です。⑧の棒は 3 px/(m/s) です。矢印・棒の長さはすべて値×縮尺で決まります。</p>
+
+<div class="step" id="step1">
+<h2>① 平坦なカーブ：向心力は摩擦だけが担う</h2>
+<p>まず、傾斜のない平坦なカーブ（θ = 0）を監査します。平坦では垂直抗力は重力とつり合って N = mg = 10000.0000 N → 1.00×10⁴ N で、水平方向の力は摩擦だけです。向心力 mv²/r は摩擦が担うので、必要な摩擦は f = mv²/r です。あとで設計速度になる v<sub>0</sub> = 15.8114 m/s → 15.8 m/s では、必要な摩擦は f = 2500.0000 N → 2.50×10³ N です。静止摩擦の限界は μ<sub>s</sub>mg = 0.4000×10000.0000 = 4000.0000 N → 4.00×10³ N なので、まだ滑りません。滑らない最大の速さは、mv<sub>max</sub>²/r = μ<sub>s</sub>mg から v<sub>max</sub> = √(μ<sub>s</sub>gr) = 20.0000 m/s → 20.0 m/s（72.0000 km/h → 72.0 km/h）です。v = 25 m/s では必要な摩擦が 6250.0000 N → 6.25×10³ N となり、限界 4000.0000 N → 4.00×10³ N を超えるので滑ります。図の棒では、v<sub>0</sub> の必要な摩擦の棒が限界の棒より短く、v = 25 の棒が限界を超えています。次の②では、路面を傾けて、摩擦なしで回れる速さを作ります。</p>
+<svg class="fig" data-scene="scene-bankedCurveMap-flat" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="平坦なカーブ。N=mg=10000.0000の上下矢印（0.006px/N）、中心向きの摩擦矢印2500.0000。棒は0.02px/Nで2500.0000、4000.0000、6250.0000。vmax=20.0000（72.0000 km/h）。"></svg>
+<script type="application/json" id="scene-bankedCurveMap-flat">{"type":"bankedCurveMap","phase":"flat","m":1000,"r":100,"g":10,"muS":0.4,"tanTheta":0.25}</script>
+<p>平坦なカーブを監査します。大切なのは、向心力を「誰が担うか」を切り分けることです。平坦では担い手は摩擦だけなので、必要な摩擦が限界 μ<sub>s</sub>N を超えた瞬間に滑ります。N = mg が成り立つのは平坦（鉛直方向に他の力が無い場合）だけです。監査の手順は「水平方向の力を全部数えたか」「|f| ≤ μ<sub>s</sub>N か」です。次の②では、N に水平成分を持たせて、摩擦なしでも向心力を作れるようにします。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>平坦では N = 10000.0000 N → 1.00×10⁴ N、v<sub>0</sub> での必要摩擦 2500.0000 N → 2.50×10³ N、限界 4000.0000 N → 4.00×10³ N、v<sub>max</sub> = 20.0000 m/s → 20.0 m/s。次の②では、この 2500.0000 N を N の水平成分でまかなう傾斜を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 平坦では N = 10000.0000 N、v<sub>0</sub> での必要摩擦が 2500.0000 N、限界が 4000.0000 N、v<sub>max</sub> が 20.0000 m/s（72.0000 km/h）であること、v = 25 では必要摩擦 6250.0000 N が限界を超えて滑ることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 摩擦なしの設計速度：Nの水平成分が向心力</h2>
+<p>傾斜で摩擦が要らない速さを監査します。路面を θ だけ傾けると、垂直抗力 N は鉛直から中心側へ θ だけ傾きます。摩擦が無い場合、水平方向は Nsinθ = mv²/r、鉛直方向は Ncosθ = mg です。2式を割ると tanθ = v²/(gr) となり、摩擦が要らない速さ（設計速度）は v<sub>0</sub> = √(gr tanθ) = 15.8114 m/s → 15.8 m/s（56.9210 km/h → 56.9 km/h）です。このとき N = mg/cosθ = 10307.7641 N → 1.03×10⁴ N で、mg の 1.0308 倍 → 1.03 倍です。成分は、水平成分 Nsinθ = 2500.0000 N → 2.50×10³ N が向心力、鉛直成分 Ncosθ = 10000.0000 N → 1.00×10⁴ N が重力とつり合います。θ = 14.0362° → 14.0° で、sinθ = 0.2425 → 0.243、cosθ = 0.9701 → 0.970 です（tanθ = 0.2500 から計算します）。図では、N の矢印が鉛直から θ だけ傾き、破線の成分が水平 2500.0000 N → 2.50×10³ N と鉛直 10000.0000 N → 1.00×10⁴ N を作っています。次の③では、この設計速度より速い場合を監査します。</p>
+<svg class="fig" data-scene="scene-bankedCurveMap-design" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="設計速度の傾斜断面。N=10307.7641（0.006px/N）、θ=14.0362°の弧、成分の破線はNsinθ=2500.0000、Ncosθ=10000.0000。mg=10000.0000とつり合う。v0=15.8114。"></svg>
+<script type="application/json" id="scene-bankedCurveMap-design">{"type":"bankedCurveMap","phase":"design","m":1000,"r":100,"g":10,"muS":0.4,"tanTheta":0.25}</script>
+<p>設計速度を監査します。傾斜の効果は、N に水平成分を持たせて向心力の一部（ここでは全部）を担わせることです。N が mg より大きくなるのは、N の鉛直成分 Ncosθ が mg とつり合わなければならないためです（N = mg/cosθ &gt; mg）。設計速度は摩擦の向きが反転する境目で、③と④の切り分けの基準になります。監査の手順は「水平＝向心力、鉛直＝つり合いに分けたか」「N = mg と置いていないか」です。次の③では、速すぎる場合に摩擦がどちらを向くかを見ます。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>v<sub>0</sub> = 15.8114 m/s → 15.8 m/s、N = 10307.7641 N → 1.03×10⁴ N、Nsinθ = 2500.0000 N → 2.50×10³ N、Ncosθ = 10000.0000 N → 1.00×10⁴ N。次の③では、v &gt; v<sub>0</sub> で摩擦が下向きに加わる連立を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② v<sub>0</sub> が 15.8114 m/s（56.9210 km/h）、N が 10307.7641 N（mg の 1.0308 倍）、Nsinθ が 2500.0000 N、Ncosθ が 10000.0000 N であること、θ が 14.0362° で sinθ = 0.2425、cosθ = 0.9701 であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 高速側の摩擦：摩擦は斜面下向きに加わる</h2>
+<p>設計速度より速い場合を監査します。v = 25 m/s では、必要な向心力は mv²/r = 6250.0000 N → 6.25×10³ N です。N の水平成分だけでは足りないので、摩擦は斜面下向き（中心側）にはたらき、その水平成分も向心力に加わります。摩擦 f を斜面下向きを正として、連立は水平 Nsinθ + fcosθ = mv²/r、鉛直 Ncosθ − fsinθ = mg です。解くと N = 11217.2727 N → 1.12×10⁴ N、f = +3638.0344 N → +3.64×10³ N です。成分は、Nsinθ = 2720.5882 N → 2.72×10³ N、fcosθ = 3529.4118 N → 3.53×10³ N（和 6250.0000 N → 6.25×10³ N）、Ncosθ = 10882.3529 N → 1.09×10⁴ N、fsinθ = 882.3529 N → 882 N（差 10000.0000 N → 1.00×10⁴ N）です。|f|/N = 0.3243 → 0.324 &lt; μ<sub>s</sub> = 0.4000 なので滑りません（限界は μ<sub>s</sub>N = 4486.9091 N → 4.49×10³ N です）。最大の速さは、f = μ<sub>s</sub>N として v<sub>max</sub> = √[gr(tanθ + μ<sub>s</sub>)/(1 − μ<sub>s</sub>tanθ)] = 26.8742 m/s → 26.9 m/s（96.7471 km/h → 96.7 km/h）です。v<sub>max</sub> では N = 11453.0712 N → 1.15×10⁴ N、f = 4581.2285 N → 4.58×10³ N、f/N = 0.4000 です。傾斜は平坦の上限 20.0000 m/s → 20.0 m/s より上限を上げます。図では、N と下向きの f の矢印、成分の破線、|f| と限界の棒が見えます。次の④では、遅い側で摩擦の向きがどう変わるかを見ます。</p>
+<svg class="fig" data-scene="scene-bankedCurveMap-high" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="高速側v=25の傾斜断面。N=11217.2727、f=+3638.0344（下向き）、θ=14.0362°の弧、成分の破線。棒は0.026px/Nで|f|=3638.0344、限界4486.9091。水平成分の和は6250.0000。"></svg>
+<script type="application/json" id="scene-bankedCurveMap-high">{"type":"bankedCurveMap","phase":"high","m":1000,"r":100,"g":10,"muS":0.4,"tanTheta":0.25}</script>
+<p>高速側を監査します。速い側では車は外側へ滑ろうとするので、摩擦は斜面下向き（中心側）にはたらきます。摩擦の下向き成分 fsinθ は鉛直方向では重力に加わるため、Ncosθ は mg より大きくなります（10882.3529 N → 1.09×10⁴ N）。上限 v<sub>max</sub> の式の分母 (1 − μ<sub>s</sub>tanθ) は、摩擦の鉛直成分が N を押し上げる効果を表します。監査の手順は「f の符号を決めてから連立したか」「|f| と μ<sub>s</sub>N を比べたか」です。次の④では、符号が負になる側を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>v = 25 で N = 11217.2727 N → 1.12×10⁴ N、f = +3638.0344 N → +3.64×10³ N、|f|/N = 0.3243 → 0.324、v<sub>max</sub> = 26.8742 m/s → 26.9 m/s。次の④では、v &lt; v<sub>0</sub> で f が負（上向き）になることを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ v = 25 で必要向心力が 6250.0000 N、N が 11217.2727 N、f が +3638.0344 N であること、成分が Nsinθ = 2720.5882、fcosθ = 3529.4118、Ncosθ = 10882.3529、fsinθ = 882.3529 であること、|f|/N = 0.3243 で限界 4486.9091 N 以下であること、v<sub>max</sub> が 26.8742 m/s（96.7471 km/h）で N = 11453.0712、f = 4581.2285 であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 低速側の摩擦と駐車：摩擦は斜面上向きに反転する</h2>
+<p>設計速度より遅い場合を監査します。v = 10 m/s では、必要な向心力は 1000.0000 N → 1.00×10³ N です。同じ連立（水平 Nsinθ + fcosθ = mv²/r、鉛直 Ncosθ − fsinθ = mg）を解くと、N = 9943.9606 N → 9.94×10³ N、f = −1455.2138 N → −1.46×10³ N です。負の符号は、摩擦が斜面上向きに 1455.2138 N → 1.46×10³ N はたらくことを意味します。成分は、Nsinθ = 2411.7647 N → 2.41×10³ N、fcosθ = −1411.7647 N → −1.41×10³ N（和 1000.0000 N → 1.00×10³ N）、Ncosθ = 9647.0588 N → 9.65×10³ N、fsinθ = −352.9412 N → −353 N です。摩擦の水平成分は中心と逆向きで、N の水平成分の一部を打ち消しています。|f|/N = 0.1463 → 0.146 です。駐車（v = 0）では、N = 9701.4250 N → 9.70×10³ N、f = −2425.3563 N → −2.43×10³ N、|f|/N = tanθ = 0.2500 → 0.250 &lt; μ<sub>s</sub> = 0.4000 なので駐車できます（v<sub>min</sub> = 0 です）。分岐の判定は、駐車できる条件 tanθ ≤ μ<sub>s</sub> です。主設定では v<sub>min</sub> の式の分子 tanθ − μ<sub>s</sub> が負になり、v<sub>min</sub>² = −136.3636 → −136 と負になることが「下限なし（0）」の信号です。図では、v = 10 と駐車の両方で摩擦の矢印が③と逆向き（上向き）になっています。次の⑤では、この向きの反転を見落とす罠を監査します。</p>
+<svg class="fig" data-scene="scene-bankedCurveMap-low" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="低速側と駐車の傾斜断面。v=10ではf=-1455.2138（上向き）、駐車ではf=-2425.3563、θ=14.0362°の弧が2か所。tanθ=0.2500、μs=0.4000で駐車できる。"></svg>
+<script type="application/json" id="scene-bankedCurveMap-low">{"type":"bankedCurveMap","phase":"low","m":1000,"r":100,"g":10,"muS":0.4,"tanTheta":0.25}</script>
+<p>低速側を監査します。遅い側では車は斜面を下ろうとするので、摩擦は斜面上向きにはたらきます。符号つきの f で連立すれば、向きは自動的に決まります（v<sub>0</sub> より遅ければ負、速ければ正です）。駐車できるかどうかは、式を解く前に tanθ と μ<sub>s</sub> を比べる分岐判定です。v<sub>min</sub>² が負になるのは計算ミスではなく、下限が存在しないことの信号です。監査の手順は「v と v<sub>0</sub> を比べたか」「tanθ と μ<sub>s</sub> を比べたか」です。次の⑤では、罠6つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>v = 10 で f = −1455.2138 N → −1.46×10³ N（上向き）、駐車は f = −2425.3563 N → −2.43×10³ N で tanθ = 0.2500 &lt; μ<sub>s</sub> = 0.4000 のため駐車できる。次の⑤では、罠6つを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ v = 10 で N が 9943.9606 N、f が −1455.2138 N であること、成分が Nsinθ = 2411.7647、fcosθ = −1411.7647、Ncosθ = 9647.0588、fsinθ = −352.9412 であること、駐車で N = 9701.4250、f = −2425.3563、|f|/N = 0.2500 で駐車できること、v<sub>min</sub>² = −136.3636 が下限なしの信号であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：N = mg・sinθ・向き・質量・v²・平坦の上限</h2>
+<p>罠を監査します。罠A：「傾斜でも N = mg = 10000.0000 N → 1.00×10⁴ N とする」——まちがいです。正しくは設計速度で N = 10307.7641 N → 1.03×10⁴ N で、−2.9857% → −2.99% の過小です。Ncosθ = mg なので N = mg/cosθ &gt; mg です。罠B：「tanθ の代わりに sinθ を使う」——v = √(gr sinθ) = 15.5736 m/s → 15.6 m/s と出ますが、正しくは tanθ を使った 15.8114 m/s → 15.8 m/s で、−1.5042% → −1.50% の誤りです。割る前の2式（Nsinθ と Ncosθ）から tanθ が出ることを確かめてください。罠C：「摩擦はいつも中心向きとする」——まちがいです。正しくは v &lt; v<sub>0</sub> では斜面上向きで、水平成分は中心と逆向きです（v = 10 で fcosθ = −1411.7647 N → −1.41×10³ N です）。罠D：「質量が2倍なら v<sub>max</sub> も変わる」——まちがいです。正しくは N・f が2倍になるだけで、速さの限界は不変です（⑧Dで監査します）。罠E：「速さ2倍で必要な向心力も2倍」——まちがいです。向心力は v² に比例するので4倍です。罠F：「平坦の v<sub>max</sub> = 20.0000 m/s → 20.0 m/s を傾斜にも使う」——まちがいです。正しくは 26.8742 m/s → 26.9 m/s で、−25.5792% → −25.6% の過小です。図の棒では、罠の棒と正しい棒の長さの違いが見え、小図では摩擦の向きの罠（誤：いつも中心向き）が破線で示されています。次の⑥では、必要な摩擦係数を速さの関数として監査します。</p>
+<svg class="fig" data-scene="scene-bankedCurveMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。Aは10000.0000と10307.7641、Bは15.5736と15.8114、Fは20.0000と26.8742の棒の対比。下段の小図は摩擦の向きで、正は上向き、誤は中心向きの破線。D質量2倍、E速さ2倍で力4倍。"></svg>
+<script type="application/json" id="scene-bankedCurveMap-trap">{"type":"bankedCurveMap","phase":"trap","m":1000,"r":100,"g":10,"muS":0.4,"tanTheta":0.25}</script>
+<p>罠の検出には、力の切り分けが必要です。罠Aは鉛直方向のつり合い（Ncosθ = mg）の落とし、罠Bは2式の割り算の取り違え、罠Cは v と v<sub>0</sub> の比較の省略、罠Dは N・f と速さの比例関係の取り違え、罠Eは v² 比例の落とし、罠Fは傾斜の効果の無視です。どれも「水平＝向心力、鉛直＝つり合いに分けたか」「v と v<sub>0</sub> を比べたか」「|f| と μ<sub>s</sub>N を比べたか」に立ち返れば防げます。次の⑥では、必要な摩擦係数を1つの式にまとめます。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠Aは 10000.0000 N → 1.00×10⁴ N（正しくは 10307.7641 N → 1.03×10⁴ N）、罠Bは 15.5736 m/s → 15.6 m/s（正しくは 15.8114 m/s → 15.8 m/s）、罠Cは中心向き（正しくは v &lt; v<sub>0</sub> で上向き）、罠Dは上限が変わる（正しくは不変）、罠Eは2倍（正しくは4倍）、罠Fは 20.0000 m/s → 20.0 m/s（正しくは 26.8742 m/s → 26.9 m/s）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 罠Aの 10000.0000 N が −2.9857% の過小で正しくは 10307.7641 N であること、罠Bの 15.5736 m/s が −1.5042% の誤りで正しくは 15.8114 m/s であること、罠Cの中心向きが誤りで v = 10 では fcosθ = −1411.7647 N であること、罠D・E・Fの正しい値（速さ不変・4倍・26.8742 m/s、−25.5792%）を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 必要な摩擦係数の監査：μ<sub>req</sub>(v) の符号反転と限界</h2>
+<p>必要な摩擦係数を監査します。速さ v で滑らずに回るのに必要な摩擦係数を μ<sub>req</sub>(v) = f/N と定義します。③④の連立から f と N を消去すると、q = v²/(gr) として μ<sub>req</sub>(v) = (q − tanθ)/(1 + q tanθ) となります。値は、v = 0 で −0.2500 → −0.250（斜面上向き）、v = 10 で −0.1463 → −0.146、v = v<sub>0</sub> で 0.0000（符号が反転する点）、v = 20 で +0.1364 → +0.136（このとき N = 10671.5675 N → 1.07×10⁴ N、f = +1455.2138 N → +1.46×10³ N です）、v = 25 で +0.3243 → +0.324、v = v<sub>max</sub> で +0.4000 です。2経路の一致を監査します。v = 25 では、連立から f/N = 3638.0344/11217.2727 = 0.3243 → 0.324、公式から (0.6250 − 0.2500)/(1 + 0.6250×0.2500) = 0.3243 → 0.324 で一致します。滑らない条件は |μ<sub>req</sub>| ≤ μ<sub>s</sub> です。図のグラフでは、曲線が v<sub>0</sub> で0を横切り、v<sub>max</sub> で +0.4000 の限界線に接し、v = 0 で −0.2500 → −0.250 から始まっています。次の⑦では、この関係を逆向きに使います。</p>
+<svg class="fig" data-scene="scene-bankedCurveMap-mureq" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="必要な摩擦係数のグラフ。横軸v、縦軸μ_req。v=0で-0.2500、v=10で-0.1463、v0=15.8114で0、v=20で+0.1364、v=25で+0.3243、vmax=26.8742で+0.4000。限界線は±0.4000。曲線は公式から計算。"></svg>
+<script type="application/json" id="scene-bankedCurveMap-mureq">{"type":"bankedCurveMap","phase":"mureq","m":1000,"r":100,"g":10,"muS":0.4,"tanTheta":0.25}</script>
+<p>必要な摩擦係数を監査します。μ<sub>req</sub> の符号が摩擦の向き（正＝下向き、負＝上向き）を、大きさが限界への近さを表します。μ<sub>req</sub> は v の増加とともに単調に増え、v<sub>0</sub> で0を横切ります。駐車の判定 tanθ ≤ μ<sub>s</sub> は、μ<sub>req</sub>(0) = −tanθ の大きさが μ<sub>s</sub> 以下であることと同じです。2経路一致（連立と公式から同じ μ<sub>req</sub> が出ること）は、模型の整合の点検になります。監査の手順は「μ<sub>req</sub> の符号と大きさを見たか」です。次の⑦では、測定値から μ<sub>s</sub> と θ を逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>μ<sub>req</sub> は −0.2500 → −0.250（v = 0）、−0.1463 → −0.146（v = 10）、0.0000（v<sub>0</sub>）、+0.1364 → +0.136（v = 20）、+0.3243 → +0.324（v = 25）、+0.4000（v<sub>max</sub>）。次の⑦では、この関係を逆向きに解いて μ<sub>s</sub> と θ を当てます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ μ<sub>req</sub> が v = 0 で −0.2500、v = 10 で −0.1463、v<sub>0</sub> で 0.0000、v = 20 で +0.1364（N = 10671.5675、f = +1455.2138）、v = 25 で +0.3243、v<sub>max</sub> で +0.4000 であること、v = 25 で連立と公式の2経路が 0.3243 で一致すること、滑らない条件が |μ<sub>req</sub>| ≤ μ<sub>s</sub> であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：滑り出す速さから摩擦係数を当てる</h2>
+<p>逆算を監査します。滑り出す速さ v<sub>max</sub> = 26.8742 m/s → 26.9 m/s の測定から μ<sub>s</sub> を逆算します。q = v<sub>max</sub>²/(gr) = 0.7222 → 0.722 として、μ<sub>s</sub> = (q − tanθ)/(1 + q tanθ) = 0.4000 です。摩擦なしで回れる速さ v<sub>0</sub> = 15.8114 m/s → 15.8 m/s からは、tanθ = v<sub>0</sub>²/(gr) = 0.2500 → 0.250、θ = 14.0362° → 14.0° と逆算できます。感度を監査します。v<sub>max</sub> の読みが +1% ずれると μ<sub>s</sub> = 0.4110 → 0.411（+2.7582% → +2.76%）、−1% で 0.3890 → 0.389（−2.7475% → −2.75%）です。速さの誤差は約2.75倍の割合で μ<sub>s</sub> に効きます。v<sub>0</sub> が +1% ずれると θ = 14.3069° → 14.3°（+0.2707° → +0.271°）です。図の棒では、感度の棒が真値 0.4000 の破線の両側に並んでいます。次の⑧では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-bankedCurveMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。vmax=26.8742からμs=0.4000、v0=15.8114からθ=14.0362°、q=0.7222からtanθ=0.2500。μsの感度の棒は300px/単位で0.4110、0.4000、0.3890、破線は0.4000。"></svg>
+<script type="application/json" id="scene-bankedCurveMap-inverse">{"type":"bankedCurveMap","phase":"inverse","m":1000,"r":100,"g":10,"muS":0.4,"tanTheta":0.25}</script>
+<p>逆算を監査します。逆算の手順は⑥の関係を逆向きに解くことです。v<sub>max</sub> は μ<sub>s</sub> と θ の両方に依存しますが、v<sub>0</sub> は θ だけに依存するので、2つの測定を組み合わせると両方を分離して当てられます。感度は、v<sub>max</sub> の小さなずれが μ<sub>s</sub> に約2.75倍の割合で効くことを示します（q が v² に比例するためです）。次の⑧では、変化の監査で仕上げます。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>μ<sub>s</sub> = 0.4000、θ = 14.0362° → 14.0° です。感度は v<sub>max</sub> の ±1% で μ<sub>s</sub> = 0.4110 → 0.411 / 0.3890 → 0.389、v<sub>0</sub> の +1% で θ = 14.3069° → 14.3° です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ q = 0.7222 から μ<sub>s</sub> = 0.4000 が逆算できること、tanθ = 0.2500 から θ = 14.0362° が逆算できること、感度が +1% で 0.4110（+2.7582%）、−1% で 0.3890（−2.7475%）であること、v<sub>0</sub> の +1% で θ = 14.3069°（+0.2707°）になることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化の監査：v<sub>min</sub> の出現と速さの不変量</h2>
+<p>変化の監査をします。A：半径 r = 200 m にすると、v<sub>0</sub> = 22.3607 m/s → 22.4 m/s、平坦の v<sub>max</sub> = 28.2843 m/s → 28.3 m/s、傾斜の v<sub>max</sub> = 38.0058 m/s → 38.0 m/s で、すべて √2 倍です（速さは √r に比例します）。B：雨で μ<sub>s</sub> = 0.2000 → 0.200 になると、平坦の v<sub>max</sub> = 14.1421 m/s → 14.1 m/s、傾斜の v<sub>max</sub> = 21.7643 m/s → 21.8 m/s（78.3514 km/h → 78.4 km/h）です。tanθ = 0.2500 &gt; μ<sub>s</sub> なので駐車できず、下限 v<sub>min</sub> = 6.9007 m/s → 6.90 m/s（24.8424 km/h → 24.8 km/h）が現れます。遅すぎると内側へ滑ります。C：急な傾斜 tanθ = 0.7500 → 0.750（θ = 36.8699° → 36.9°）では、v<sub>0</sub> = 27.3861 m/s → 27.4 m/s、v<sub>max</sub> = 40.5322 m/s → 40.5 m/s（145.9158 km/h → 146 km/h）、v<sub>min</sub> = 16.4083 m/s → 16.4 m/s（59.0697 km/h → 59.1 km/h）です。駐車はできません（tanθ &gt; μ<sub>s</sub> です）。D：質量を 2000 kg にすると、v = 25 で N = 22434.5453 N → 2.24×10⁴ N、f = 7276.0688 N → 7.28×10³ N と2倍になりますが、v<sub>0</sub>・v<sub>max</sub>・v<sub>min</sub> は不変です（質量は連立の両辺から消えます）。E：速さの単位では、v<sub>0</sub> = 56.9210 km/h → 56.9 km/h、v<sub>max</sub> = 96.7471 km/h → 96.7 km/h です（m/s の値をそのまま km/h と読む罠に注意してください）。図の棒では、雨と急傾斜で v<sub>min</sub> の棒が現れ、質量2倍の v<sub>max</sub> の棒が主設定と等しくなっています。変化の監査では、何が変わり何が変わらないかを切り分けることが手順です。</p>
+<svg class="fig" data-scene="scene-bankedCurveMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。速さの棒は3px/(m/s)で、r200は22.3607と38.0058、雨は21.7643と6.9007、急傾斜は40.5322と16.4083、質量2倍と主設定のvmaxは26.8742で等しい。"></svg>
+<script type="application/json" id="scene-bankedCurveMap-vary">{"type":"bankedCurveMap","phase":"vary","m":1000,"r":100,"g":10,"muS":0.4,"tanTheta":0.25}</script>
+<p>変化の監査をします。Aは速さの √r 比例の再確認です。BとCは④の分岐判定（tanθ と μ<sub>s</sub> の比較）の再確認で、tanθ &gt; μ<sub>s</sub> になると v<sub>min</sub> が現れて「速さの窓」ができます。Dは質量の消去の再確認で、力は質量に比例しても速さの限界は質量に依りません。Eは単位の監査です。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Aは √2 倍で v<sub>max</sub> = 38.0058 m/s → 38.0 m/s、Bは v<sub>min</sub> = 6.9007 m/s → 6.90 m/s が現れて駐車できない、Cは v<sub>min</sub> = 16.4083 m/s → 16.4 m/s・v<sub>max</sub> = 40.5322 m/s → 40.5 m/s、Dは速さ不変で N・f だけ2倍、Eは v<sub>0</sub> = 56.9210 km/h → 56.9 km/h です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Aで v<sub>0</sub> = 22.3607、平坦 28.2843、傾斜 38.0058（√2 倍）であること、Bで平坦 14.1421、傾斜 v<sub>max</sub> = 21.7643（78.3514 km/h）、v<sub>min</sub> = 6.9007（24.8424 km/h）で駐車できないこと、Cで θ = 36.8699°、v<sub>0</sub> = 27.3861、v<sub>max</sub> = 40.5322（145.9158 km/h）、v<sub>min</sub> = 16.4083（59.0697 km/h）であること、Dで N = 22434.5453、f = 7276.0688 と2倍でも速さが不変であること、Eで v<sub>0</sub> = 56.9210 km/h、v<sub>max</sub> = 96.7471 km/h であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第66問です。①平坦なカーブでは、向心力を摩擦だけが担い、限界 μ<sub>s</sub>N で上限が決まることを見ました。②設計速度では、N の水平成分が向心力となり、N = mg/cosθ &gt; mg であることを見ました。③高速側では、摩擦が斜面下向きに加わり、傾斜が上限を上げることを見ました。④低速側では、摩擦が斜面上向きに反転し、駐車は tanθ と μ<sub>s</sub> の比較で判定することを見ました。⑤罠の監査では、N = mg・sinθ・向き・質量・v²・平坦の上限を取り違えないことを見ました。⑥必要な摩擦係数では、μ<sub>req</sub>(v) の符号反転と限界を見ました。⑦逆算測定では、2つの測定から μ<sub>s</sub> と θ を分離して当てることを見ました。⑧変化の監査では、v<sub>min</sub> の出現と速さの不変量を見ました。力・向き・限界で切り、橋渡し量「N・f・θ・μ<sub>s</sub>・q・v」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="circle.html">第10問：円運動</a>（向心力 mv²/r の土台。IK は傾斜と摩擦の向き・限界の監査）、<a href="slope.html">第1問：斜面上の物体の力の図示</a>（斜面の分解の土台。IK は円運動との組み合わせ）、<a href="conical-pendulum-map.html">組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定</a>（分解で向心力を作る土台。IK は N と f の分解）、<a href="turntable-release-map.html">組み合わせ問題GR：切り分けマップ第21問 回転台の静止摩擦→滑り出し→接線方向の水平投射→着地の監査</a>（平坦の摩擦の限界の土台。IK は傾斜で向きが反転）、<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（前問。IJ は分岐判定、IK は摩擦の向きと限界の分岐）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBankedCurveMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

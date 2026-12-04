@@ -11918,6 +11918,204 @@ function calorimetryMapForces(data) {
 }
 
 
+function bankedCurveMapDerived(data) {
+  const m = data.m, r = data.r, g = data.g, muS = data.muS, tanT = data.tanTheta;
+  // 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→
+  // 低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査。
+  // 切り分け軸は「力の切り分け（水平=向心力、鉛直=つり合い）」「摩擦の向きの切り分け
+  // （設計速度 v0 を境に反転）」「限界の切り分け（|f| と μsN、tanθ と μs を比べる）」。
+  // 橋渡し量は N・f（符号つき：正=斜面下向き）・θ・μs・q=v²/(gr)・v。
+  // 与件：m=1000 kg、r=100 m、g=10、μs=0.4000、tanθ=0.2500。車は質点、空気抵抗なし。
+  // sinθ・cosθ は θ=atan(0.25) から求める（丸めた値を直書きしない）。
+  const th = Math.atan(tanT), s = Math.sin(th), c = Math.cos(th);
+  const thDeg = th * 180 / Math.PI;
+  const mg = m * g;
+  const v0 = Math.sqrt(g * r * tanT);
+  // 傾斜の連立：水平 Nsinθ+fcosθ=mv²/r、鉛直 Ncosθ−fsinθ=mg（f は斜面下向きが正）。
+  const Nf = (v) => { const q = m * v * v / r; return { v, cent: q, N: mg * c + q * s, f: q * c - mg * s }; };
+  const comp = (o) => { o.Nsin = o.N * s; o.fcos = o.f * c; o.Ncos = o.N * c; o.fsin = o.f * s; o.fN = o.f / o.N; o.fmax = muS * o.N; return o; };
+  // ①平坦なカーブ：向心力は摩擦だけ。N=mg、限界 μsmg、vmax=√(μsgr)。
+  const flat = { N: mg, fAtV0: m * v0 * v0 / r, fmax: muS * mg, vmax: Math.sqrt(muS * g * r), fAt25: m * 625 / r };
+  flat.vmaxKmh = flat.vmax * 3.6;
+  // ②設計速度：tanθ=v0²/(gr)、N=mg/cosθ（mg ではない）。
+  const design = comp(Nf(v0));
+  design.v0 = v0; design.v0Kmh = v0 * 3.6; design.ratio = design.N / mg;
+  // ③高速側 v=25：摩擦は斜面下向き（正）。vmax では f/N=μs。
+  const high = comp(Nf(25));
+  const vmax = Math.sqrt(g * r * (tanT + muS) / (1 - muS * tanT));
+  const atMax = comp(Nf(vmax));
+  // ④低速側 v=10 と駐車：摩擦は斜面上向き（負）。tanθ<μs なので駐車でき、vmin² は負になる。
+  const low = comp(Nf(10));
+  const park = comp(Nf(0));
+  const v20 = comp(Nf(20));
+  const vminSq = g * r * (tanT - muS) / (1 + muS * tanT);
+  // ⑥必要な摩擦係数 μ_req(v)=(q−tanθ)/(1+q tanθ)、q=v²/(gr)。v0 で符号が反転する。
+  const mureq = (v) => { const q = v * v / (g * r); return (q - tanT) / (1 + q * tanT); };
+  const mr = { at0: mureq(0), at10: mureq(10), atV0: mureq(v0), at20: mureq(20), at25: mureq(25), atMax: mureq(vmax), q25: 625 / (g * r) };
+  // ⑤罠：A N=mg、B sinθ 使用、F 平坦の vmax 流用。C（向き）・D（質量）・E（v²）は本文と小図で監査。
+  const trap = {
+    nWrong: mg, nTrue: design.N, nErrPct: (mg / design.N - 1) * 100,
+    sinV: Math.sqrt(g * r * s), sinErrPct: (Math.sqrt(g * r * s) / v0 - 1) * 100,
+    flatOnBanked: flat.vmax, flatErrPct: (flat.vmax / vmax - 1) * 100,
+    doubleRatio: (2 * v0) * (2 * v0) / (v0 * v0),
+  };
+  // ⑦逆算測定：vmax から μs、v0 から θ。±1% の感度つき。
+  const muOf = (v) => mureq(v);
+  const inv = {
+    qMax: vmax * vmax / (g * r), mu: muOf(vmax), muPlus: muOf(vmax * 1.01), muMinus: muOf(vmax * 0.99),
+    tanFromV0: v0 * v0 / (g * r), thetaFromV0: Math.atan(v0 * v0 / (g * r)) * 180 / Math.PI,
+    thetaPlus: Math.atan((v0 * 1.01) * (v0 * 1.01) / (g * r)) * 180 / Math.PI,
+  };
+  inv.sensPlusPct = (inv.muPlus / muS - 1) * 100;
+  inv.sensMinusPct = (inv.muMinus / muS - 1) * 100;
+  inv.thetaDiff = inv.thetaPlus - thDeg;
+  // ⑧変化の監査：A 半径200（√2 倍）、B 雨 μs=0.2000（vmin が現れる）、C 急傾斜 tanθ=0.7500、D 質量2倍（速さ不変）。
+  const vary = {
+    r200v0: Math.sqrt(g * 200 * tanT), r200flat: Math.sqrt(muS * g * 200),
+    r200vmax: Math.sqrt(g * 200 * (tanT + muS) / (1 - muS * tanT)),
+    wetFlat: Math.sqrt(0.2 * g * r), wetVmax: Math.sqrt(g * r * (tanT + 0.2) / (1 - 0.2 * tanT)),
+    wetVmin: Math.sqrt(g * r * (tanT - 0.2) / (1 + 0.2 * tanT)),
+    steepTheta: Math.atan(0.75) * 180 / Math.PI, steepV0: Math.sqrt(g * r * 0.75),
+    steepVmax: Math.sqrt(g * r * (0.75 + muS) / (1 - muS * 0.75)),
+    steepVmin: Math.sqrt(g * r * (0.75 - muS) / (1 + muS * 0.75)),
+    m2N: 2 * high.N, m2f: 2 * high.f,
+  };
+  vary.wetVmaxKmh = vary.wetVmax * 3.6; vary.wetVminKmh = vary.wetVmin * 3.6;
+  vary.steepVmaxKmh = vary.steepVmax * 3.6; vary.steepVminKmh = vary.steepVmin * 3.6;
+  vary.sqrt2Ratio = vary.r200v0 / v0;
+  // ---- 図の幾何（矢印・棒の長さはすべて物理量×縮尺で決まる）----
+  const seg = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
+  const aScale = 0.006; // 力の矢印：0.006 px/N（mg=10000 N が 60 px）
+  const fScale = aScale;
+  const nHat = { x: -s, y: -c }; // 法線方向（画面：上・中心側）
+  const downHat = { x: -c, y: s }; // 斜面下向き（画面：下・中心側）
+  const arcPts = (C, R) => { const pts = []; for (let i = 0; i <= 8; i++) { const a = th * i / 8; pts.push({ x: C.x - R * Math.sin(a), y: C.y - R * Math.cos(a) }); } return pts; };
+  const roadThrough = (Px, Py, x1, x2) => seg(x1, Py - (x1 - Px) * tanT, x2, Py - (x2 - Px) * tanT);
+  const section = (Px, Py, N, f, ballR, scale, arcR) => {
+    const P = { x: Px, y: Py };
+    const C = { x: Px + ballR * nHat.x, y: Py + ballR * nHat.y };
+    const nTip = { x: C.x + N * scale * nHat.x, y: C.y + N * scale * nHat.y };
+    const fTip = { x: C.x + f * scale * downHat.x, y: C.y + f * scale * downHat.y };
+    const mgTip = { x: C.x, y: C.y + mg * scale };
+    return {
+      P, C, ballR, scale, N, f, nTip, fTip, mgTip,
+      nArrow: seg(C.x, C.y, nTip.x, nTip.y), fArrow: seg(C.x, C.y, fTip.x, fTip.y), mgArrow: seg(C.x, C.y, mgTip.x, mgTip.y),
+      nH: seg(nTip.x, nTip.y, C.x, nTip.y), nV: seg(C.x, nTip.y, C.x, C.y),
+      fH: seg(fTip.x, fTip.y, C.x, fTip.y), fV: seg(C.x, fTip.y, C.x, C.y),
+      vertRef: seg(C.x, C.y - (N * scale + 8), C.x, C.y),
+      arc: arcPts(C, arcR), arcR, arcC: { x: C.x, y: C.y },
+    };
+  };
+  const mkBars = (list, x0, scaleOf) => list.map((b) => ({ ...b, x: x0, h: 13, w: b.val * scaleOf(b), endX: x0 + b.val * scaleOf(b) }));
+  const mapBoxes = [
+    { x: 6, y: 44, w: 90, h: 54 }, { x: 105, y: 44, w: 90, h: 54 },
+    { x: 204, y: 44, w: 90, h: 54 }, { x: 303, y: 44, w: 90, h: 54 },
+    { x: 303, y: 116, w: 90, h: 54 }, { x: 204, y: 116, w: 90, h: 54 },
+    { x: 105, y: 116, w: 90, h: 54 }, { x: 6, y: 116, w: 90, h: 54 },
+  ];
+  const mapArrows = [
+    { x1: 96, y1: 71, x2: 105, y2: 71 }, { x1: 195, y1: 71, x2: 204, y2: 71 },
+    { x1: 294, y1: 71, x2: 303, y2: 71 }, { x1: 348, y1: 98, x2: 348, y2: 116 },
+    { x1: 303, y1: 143, x2: 294, y2: 143 }, { x1: 204, y1: 143, x2: 195, y2: 143 },
+    { x1: 105, y1: 143, x2: 96, y2: 143 },
+  ];
+  // マップ小図：傾斜カーブの断面（路面の傾きは tanθ、N・mg の矢印、θ の弧）。
+  const miniSec = section(200, 240, design.N, 0, 10, 0.0055, 30);
+  const mini = { sec: miniSec, road: roadThrough(200, 240, 60, 340) };
+  // ①平坦：N=mg の上下矢印、中心向きの摩擦矢印、f と限界の棒（0.02 px/N）。
+  const fl = {
+    C: { x: 205, y: 157 }, ballR: 13, road: seg(40, 170, 370, 170),
+    nArrow: seg(205, 157, 205, 157 - mg * aScale), mgArrow: seg(205, 157, 205, 157 + mg * aScale),
+    fArrow: seg(205, 157, 205 - flat.fAtV0 * aScale, 157),
+    barScale: 0.02,
+    bars: mkBars([{ id: 'f0', y: 226, val: flat.fAtV0 }, { id: 'fmax', y: 249, val: flat.fmax }, { id: 'f25', y: 272, val: flat.fAt25 }], 140, () => 0.02),
+  };
+  // ②設計速度・③高速側：同じ断面配置（P=(205,168)）。③は |f| と限界の棒（0.026 px/N）つき。
+  const ds = { sec: section(205, 168, design.N, 0, 13, aScale, 36), road: roadThrough(205, 168, 40, 370) };
+  const hi = {
+    sec: section(205, 168, high.N, high.f, 13, aScale, 36), road: roadThrough(205, 168, 40, 370),
+    barScale: 0.026,
+    bars: mkBars([{ id: 'f', y: 231, val: high.f }, { id: 'fmax', y: 254, val: high.fmax }], 140, () => 0.026),
+  };
+  // ④低速側：v=10（左）と駐車（右）を1本の路面に並べ、摩擦が上向きであることを示す。
+  const lo = {
+    sec1: section(140, 175, low.N, low.f, 13, aScale, 32),
+    sec2: section(290, 137.5, park.N, park.f, 13, aScale, 32),
+    road: roadThrough(140, 175, 30, 380),
+  };
+  // ⑤罠：値の棒（A は 0.011 px/N、B は 6 px/(m/s)、F は 4 px/(m/s)）と摩擦の向きの小図。
+  const trP = { x: 140, y: 248 };
+  const trC = { x: trP.x + 10 * nHat.x, y: trP.y + 10 * nHat.y };
+  const tr = {
+    bars: mkBars([
+      { id: 'aW', y: 46, val: trap.nWrong, scale: 0.011 }, { id: 'aT', y: 69, val: trap.nTrue, scale: 0.011 },
+      { id: 'bW', y: 92, val: trap.sinV, scale: 6 }, { id: 'bT', y: 115, val: v0, scale: 6 },
+      { id: 'fW', y: 138, val: trap.flatOnBanked, scale: 4 }, { id: 'fT', y: 161, val: vmax, scale: 4 },
+    ], 150, (b) => b.scale),
+    road: roadThrough(140, 248, 60, 220), P: trP, C: trC, ballR: 10,
+    fRight: seg(trC.x, trC.y, trC.x + 26 * c, trC.y - 26 * s),
+    fWrong: seg(trC.x, trC.y, trC.x - 26 * c, trC.y + 26 * s),
+  };
+  // ⑥μ_req(v) のグラフ：横軸 v（290 px/30 m/s）、縦軸 μ_req（220 px/単位）。曲線は公式から計算。
+  const gx0 = 70, gy0 = 190, vxScale = 290 / 30, muScale = 220;
+  const gX = (v) => gx0 + v * vxScale, gY = (mu) => gy0 - mu * muScale;
+  const curve = [];
+  for (let v = 0; v <= 30; v += 1) curve.push({ v, mu: mureq(v), x: gX(v), y: gY(mureq(v)) });
+  const marks = [0, 10, v0, 20, 25, vmax].map((v) => ({ v, mu: mureq(v), x: gX(v), y: gY(mureq(v)) }));
+  const mu = {
+    gx0, gy0, vxScale, muScale, curve, marks,
+    xAxis: seg(gx0, gy0, 365, gy0), yAxis: seg(gx0, gy0, gx0, 60),
+    limUp: seg(gx0, gY(muS), 365, gY(muS)), limDn: seg(gx0, gY(-muS), 365, gY(-muS)),
+    xV0: gX(v0), xVmax: gX(vmax),
+  };
+  // ⑦逆算：測定の鎖（3箱）と μs の感度の棒（300 px/単位、0.4000 の破線つき）。
+  const iv = {
+    chainBoxes: [{ x: 10, y: 44, w: 120, h: 54 }, { x: 140, y: 44, w: 120, h: 54 }, { x: 270, y: 44, w: 120, h: 54 }],
+    chainArrows: [{ x1: 130, y1: 71, x2: 140, y2: 71 }, { x1: 260, y1: 71, x2: 270, y2: 71 }],
+    muScale: 300, xMu: 130 + muS * 300,
+    bars: mkBars([{ id: 'plus', y: 136, val: inv.muPlus }, { id: 'true', y: 160, val: inv.mu }, { id: 'minus', y: 184, val: inv.muMinus }], 130, () => 300),
+    refMu: seg(130 + muS * 300, 130, 130 + muS * 300, 202),
+  };
+  // ⑧変化：速さの棒（3 px/(m/s)）。質量2倍の vmax は主設定と等しい。
+  const va = {
+    vScale: 3,
+    bars: mkBars([
+      { id: 'r200v0', y: 46, val: vary.r200v0 }, { id: 'r200vmax', y: 69, val: vary.r200vmax },
+      { id: 'wetVmax', y: 92, val: vary.wetVmax }, { id: 'wetVmin', y: 115, val: vary.wetVmin },
+      { id: 'steepVmax', y: 138, val: vary.steepVmax }, { id: 'steepVmin', y: 161, val: vary.steepVmin },
+      { id: 'm2vmax', y: 184, val: vmax }, { id: 'mainVmax', y: 207, val: vmax },
+    ], 150, () => 3),
+  };
+  return {
+    m, r, g, muS, tanT, th, s, c, thDeg, mg, v0, flat, design, high, vmax, atMax,
+    low, park, v20, vminSq, mr, trap, inv, vary, mureq,
+    aScale, fScale, nHat, downHat, mapBoxes, mapArrows, mini, fl, ds, hi, lo, tr, mu, iv, va,
+  };
+}
+
+function bankedCurveMapForces(data) {
+  const d = bankedCurveMapDerived(data);
+  const sc = d.fScale;
+  // 力ベクトル（px、画面座標：x 右・y 下）。長さは力×0.006 px/N で、
+  // N+f+mg の水平成分が向心力、鉛直成分が0になることを監査する。
+  // data-show が空なので汎用描画はされず、図は drawBase が描く。
+  const nVec = (N) => [N * sc * d.nHat.x, N * sc * d.nHat.y];
+  const fVec = (f) => [f * sc * d.downHat.x, f * sc * d.downHat.y];
+  const mk = (id, short, color, vector) => ({ id, short, color, vector, dashed: false, labelDx: 6, labelDy: -6, from: { x: 200, y: 150 } });
+  return [
+    mk('mg', '重力', '#333', [0, d.mg * sc]),
+    mk('nDesign', '設計速度のN', '#06c', nVec(d.design.N)),
+    mk('nHigh', '高速側のN', '#06c', nVec(d.high.N)),
+    mk('fHigh', '高速側のf', '#b00', fVec(d.high.f)),
+    mk('nLow', '低速側のN', '#06c', nVec(d.low.N)),
+    mk('fLow', '低速側のf', '#b00', fVec(d.low.f)),
+    mk('nPark', '駐車のN', '#06c', nVec(d.park.N)),
+    mk('fPark', '駐車のf', '#b00', fVec(d.park.f)),
+    mk('nFlat', '平坦のN', '#06c', [0, -d.mg * sc]),
+    mk('fFlat', '平坦のf', '#b00', [-d.flat.fAtV0 * sc, 0]),
+  ];
+}
+
 function twoBodySpringMapDerived(data) {
   const m1 = data.m1, m2 = data.m2, k = data.k, delta = data.delta, v0 = data.v0;
   // 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限→逆算。
@@ -28697,6 +28895,17 @@ if (type === 'slopeRailInductionTerminalMap') {
     };
   }
 
+  if (type === 'bankedCurveMap') {
+    const d = bankedCurveMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      m: data.m, r: data.r, g: data.g, muS: data.muS, tanTheta: data.tanTheta,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: bankedCurveMapForces(data),
+    };
+  }
+
   if (type === 'twoBodySpringMap') {
     const d = twoBodySpringMapDerived(data);
     return {
@@ -37641,6 +37850,152 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
     if (!near(d.va.bars[5].w / d.va.bars[4].w, 0.4, 1e-9) || !(d.va.bars[8].w < d.va.bars[7].w)) return ['⑧時間比とFの棒が一致しません'];
     if (d.mapBoxes.length !== 8 || d.iv.chainBoxes.length !== 3 || d.va.bars.length !== 9) return ['マップ・逆算・変化の箱の数が一致しません'];
   }
+
+  if (scene.type === 'bankedCurveMap') {
+    const d = scene.derived;
+    const near = (x, c, tol) => Math.abs(x - c) <= tol;
+    const rel = (x, c) => Math.abs(x - c) <= Math.abs(c) * 1e-9 + 1e-30;
+    const near4 = (x, c) => Math.abs(x - c) <= 5.1e-5; // 小数4桁の表示値との一致
+    // 与件：m=1000、r=100、g=10、μs=0.4000、tanθ=0.2500。θ=14.0362°、sin/cos は atan から。
+    if (!rel(d.m, 1000) || !rel(d.r, 100) || !rel(d.g, 10) || !rel(d.muS, 0.4) || !rel(d.tanT, 0.25)) return ['与件（m・r・g・μs・tanθ）が検算値と一致しません'];
+    if (!near4(d.thDeg, 14.0362) || !near4(d.s, 0.2425) || !near4(d.c, 0.9701)) return ['θ・sinθ・cosθ が一致しません'];
+    if (!rel(d.s, Math.sin(Math.atan(0.25))) || !rel(d.c, Math.cos(Math.atan(0.25))) || !rel(d.s / d.c, d.tanT)) return ['sin/cos が atan(0.25) から求めた値と一致しません'];
+    if (!rel(d.mg, 10000) || !rel(d.s * d.s + d.c * d.c, 1)) return ['mg と三角関数の恒等式が一致しません'];
+    // ①平坦：f(v0)=2500.0000、限界 4000.0000、vmax=20.0000（72.0000 km/h）、v=25 では 6250 で滑る。
+    if (!rel(d.flat.N, 10000) || !rel(d.flat.fAtV0, 2500) || !rel(d.flat.fmax, 4000)) return ['①平坦の N・f・限界が一致しません'];
+    if (!rel(d.flat.vmax, 20) || !rel(d.flat.vmaxKmh, 72) || !rel(d.flat.vmax, Math.sqrt(d.muS * d.g * d.r))) return ['①平坦の vmax が一致しません'];
+    if (!rel(d.flat.fAt25, 6250) || !(d.flat.fAt25 > d.flat.fmax) || !(d.flat.fAtV0 < d.flat.fmax)) return ['①v=25 で滑る判定が一致しません'];
+    // ②設計速度：v0=15.8114（56.9210 km/h）、N=10307.7641（mg の 1.0308 倍）、成分 2500/10000。
+    if (!near4(d.v0, 15.8114) || !near4(d.design.v0Kmh, 56.9210) || !rel(d.v0, Math.sqrt(d.g * d.r * d.tanT))) return ['②設計速度が一致しません'];
+    if (!near4(d.design.N, 10307.7641) || !rel(d.design.N, d.mg / d.c) || !near4(d.design.ratio, 1.0308)) return ['②N=mg/cosθ が一致しません'];
+    if (!rel(d.design.Nsin, 2500) || !rel(d.design.Ncos, 10000) || !rel(d.design.f, 0)) return ['②成分と摩擦0が一致しません'];
+    // 連立の監査（全ケース）：水平 Nsinθ+fcosθ=mv²/r、鉛直 Ncosθ−fsinθ=mg。
+    for (const o of [d.design, d.high, d.low, d.park, d.v20, d.atMax]) {
+      if (!rel(o.N * d.s + o.f * d.c, o.cent) || !rel(o.N * d.c - o.f * d.s, d.mg)) return ['連立（水平・鉛直）が一致しません'];
+      if (!rel(o.Nsin + o.fcos, o.cent) || !rel(o.Ncos - o.fsin, d.mg)) return ['成分の和が一致しません'];
+      if (!rel(o.fN, o.f / o.N) || !rel(o.fmax, d.muS * o.N)) return ['f/N と限界が一致しません'];
+    }
+    // ③高速側：N=11217.2727、f=+3638.0344、成分、|f|/N=0.3243<0.4000、vmax=26.8742。
+    if (!rel(d.high.cent, 6250) || !near4(d.high.N, 11217.2727) || !near4(d.high.f, 3638.0344)) return ['③N・f が一致しません'];
+    if (!near4(d.high.Nsin, 2720.5882) || !near4(d.high.fcos, 3529.4118) || !near4(d.high.Ncos, 10882.3529) || !near4(d.high.fsin, 882.3529)) return ['③成分が一致しません'];
+    if (!near4(d.high.fN, 0.3243) || !near4(d.high.fmax, 4486.9091) || !(Math.abs(d.high.f) < d.high.fmax)) return ['③滑らない判定が一致しません'];
+    if (!near4(d.vmax, 26.8742) || !near4(d.vmax * 3.6, 96.7471) || !rel(d.vmax, Math.sqrt(d.g * d.r * (d.tanT + d.muS) / (1 - d.muS * d.tanT)))) return ['③vmax が一致しません'];
+    if (!near4(d.atMax.N, 11453.0712) || !near4(d.atMax.f, 4581.2285) || !rel(d.atMax.fN, d.muS)) return ['③vmax での N・f が一致しません'];
+    if (!(d.vmax > d.flat.vmax) || !(d.high.f > 0)) return ['③傾斜が上限を上げることと摩擦の向きが一致しません'];
+    // ④低速側：N=9943.9606、f=−1455.2138、成分。駐車：N=9701.4250、f=−2425.3563、tanθ<μs。
+    if (!rel(d.low.cent, 1000) || !near4(d.low.N, 9943.9606) || !near4(d.low.f, -1455.2138)) return ['④N・f が一致しません'];
+    if (!near4(d.low.Nsin, 2411.7647) || !near4(d.low.fcos, -1411.7647) || !near4(d.low.Ncos, 9647.0588) || !near4(d.low.fsin, -352.9412)) return ['④成分が一致しません'];
+    if (!near4(d.low.fN, -0.1463) || !(d.low.f < 0) || !(d.low.fcos < 0)) return ['④摩擦が上向きであることが一致しません'];
+    if (!near4(d.park.N, 9701.4250) || !near4(d.park.f, -2425.3563) || !rel(d.park.fN, -d.tanT)) return ['④駐車の N・f が一致しません'];
+    if (!(d.tanT < d.muS) || !(Math.abs(d.park.f) < d.park.fmax)) return ['④駐車できる判定が一致しません'];
+    if (!near4(d.vminSq, -136.3636) || !(d.vminSq < 0)) return ['④vmin² が負（下限なし）であることが一致しません'];
+    if (!near4(d.v20.N, 10671.5675) || !near4(d.v20.f, 1455.2138) || !near4(d.v20.fN, 0.1364)) return ['v=20 の N・f が一致しません'];
+    // ⑥μ_req：−0.2500/−0.1463/0/0.1364/0.3243/0.4000。2経路（連立と公式）一致、v0 で符号反転。
+    if (!near4(d.mr.at0, -0.2500) || !near4(d.mr.at10, -0.1463) || !near(d.mr.atV0, 0, 1e-12)) return ['⑥μ_req（低速側）が一致しません'];
+    if (!near4(d.mr.at20, 0.1364) || !near4(d.mr.at25, 0.3243) || !rel(d.mr.atMax, d.muS)) return ['⑥μ_req（高速側）が一致しません'];
+    if (!rel(d.mr.at25, d.high.f / d.high.N) || !rel(d.mr.at25, (d.mr.q25 - d.tanT) / (1 + d.mr.q25 * d.tanT)) || !rel(d.mr.q25, 0.625)) return ['⑥2経路一致が一致しません'];
+    if (!(d.mr.at10 < 0 && d.mr.at20 > 0) || !(Math.abs(d.mr.at25) <= d.muS)) return ['⑥符号反転と滑らない条件が一致しません'];
+    // ⑤罠：A −2.9857%、B 15.5736（−1.5042%）、F −25.5792%、E 速さ2倍で4倍。
+    if (!rel(d.trap.nWrong, 10000) || !near4(d.trap.nTrue, 10307.7641) || !near4(d.trap.nErrPct, -2.9857) || !(d.trap.nWrong < d.trap.nTrue)) return ['罠A（N=mg）が一致しません'];
+    if (!near4(d.trap.sinV, 15.5736) || !near4(d.trap.sinErrPct, -1.5042) || !(d.trap.sinV < d.v0)) return ['罠B（sinθ）が一致しません'];
+    if (!rel(d.trap.flatOnBanked, 20) || !near4(d.trap.flatErrPct, -25.5792) || !(d.trap.flatOnBanked < d.vmax)) return ['罠F（平坦の vmax）が一致しません'];
+    if (!rel(d.trap.doubleRatio, 4)) return ['罠E（v² 比例）が一致しません'];
+    // ⑦逆算：q=0.7222→μs=0.4000、tanθ=0.2500→θ=14.0362°、感度 ±1%。
+    if (!near4(d.inv.qMax, 0.7222) || !rel(d.inv.mu, d.muS) || !near4(d.inv.muPlus, 0.4110) || !near4(d.inv.muMinus, 0.3890)) return ['⑦μs の逆算が一致しません'];
+    if (!near4(d.inv.sensPlusPct, 2.7582) || !near4(d.inv.sensMinusPct, -2.7475)) return ['⑦感度が一致しません'];
+    if (!rel(d.inv.tanFromV0, d.tanT) || !near4(d.inv.thetaFromV0, 14.0362) || !near4(d.inv.thetaPlus, 14.3069) || !near4(d.inv.thetaDiff, 0.2707)) return ['⑦θ の逆算が一致しません'];
+    // ⑧変化：A √2 倍、B 雨で vmin=6.9007、C 急傾斜、D 質量2倍で速さ不変。
+    if (!near4(d.vary.r200v0, 22.3607) || !near4(d.vary.r200flat, 28.2843) || !near4(d.vary.r200vmax, 38.0058)) return ['⑧A半径200が一致しません'];
+    if (!rel(d.vary.sqrt2Ratio, Math.SQRT2) || !rel(d.vary.r200vmax, d.vmax * Math.SQRT2)) return ['⑧A√2 倍が一致しません'];
+    if (!near4(d.vary.wetFlat, 14.1421) || !near4(d.vary.wetVmax, 21.7643) || !near4(d.vary.wetVmaxKmh, 78.3514)) return ['⑧B雨の vmax が一致しません'];
+    if (!near4(d.vary.wetVmin, 6.9007) || !near4(d.vary.wetVminKmh, 24.8424) || !(d.tanT > 0.2) || !(d.vary.wetVmin > 0)) return ['⑧B雨の vmin が一致しません'];
+    if (!near4(d.vary.steepTheta, 36.8699) || !near4(d.vary.steepV0, 27.3861) || !near4(d.vary.steepVmax, 40.5322) || !near4(d.vary.steepVmaxKmh, 145.9158)) return ['⑧C急傾斜が一致しません'];
+    if (!near4(d.vary.steepVmin, 16.4083) || !near4(d.vary.steepVminKmh, 59.0697) || !(0.75 > d.muS)) return ['⑧C急傾斜の vmin が一致しません'];
+    if (!near4(d.vary.m2N, 22434.5453) || !near4(d.vary.m2f, 7276.0688) || !rel(d.vary.m2N / d.high.N, 2)) return ['⑧D質量2倍が一致しません'];
+    // 力ベクトルの監査：長さは力×縮尺、N+f+mg は水平（向心力）だけが残る。
+    const byId = Object.fromEntries(scene.forces.map((x) => [x.id, x]));
+    const vlen = (x) => Math.hypot(x.vector[0], x.vector[1]);
+    const vsum = (ids) => ids.reduce((a, id) => [a[0] + byId[id].vector[0], a[1] + byId[id].vector[1]], [0, 0]);
+    if (!rel(vlen(byId.mg), d.mg * d.fScale) || !rel(vlen(byId.nDesign), d.design.N * d.fScale) || !rel(vlen(byId.fHigh), d.high.f * d.fScale)) return ['力ベクトルの長さが一致しません'];
+    const sumD = vsum(['nDesign', 'mg']);
+    if (!near(sumD[0], -2500 * d.fScale, 1e-9) || !near(sumD[1], 0, 1e-9)) return ['設計速度の合力が一致しません'];
+    const sumH = vsum(['nHigh', 'fHigh', 'mg']);
+    if (!near(sumH[0], -6250 * d.fScale, 1e-9) || !near(sumH[1], 0, 1e-9)) return ['高速側の合力が一致しません'];
+    const sumL = vsum(['nLow', 'fLow', 'mg']);
+    if (!near(sumL[0], -1000 * d.fScale, 1e-9) || !near(sumL[1], 0, 1e-9)) return ['低速側の合力が一致しません'];
+    const sumP = vsum(['nPark', 'fPark', 'mg']);
+    if (!near(sumP[0], 0, 1e-9) || !near(sumP[1], 0, 1e-9)) return ['駐車の合力0が一致しません'];
+    const sumF = vsum(['nFlat', 'fFlat', 'mg']);
+    if (!near(sumF[0], -2500 * d.fScale, 1e-9) || !near(sumF[1], 0, 1e-9)) return ['平坦の合力が一致しません'];
+    if (!(byId.fHigh.vector[0] < 0 && byId.fHigh.vector[1] > 0) || !(byId.fLow.vector[0] > 0 && byId.fLow.vector[1] < 0)) return ['摩擦ベクトルの向きが一致しません'];
+    if (!(byId.mg.color !== byId.nDesign.color) || !(byId.nDesign.color !== byId.fHigh.color)) return ['矢印の色が区別されることと一致しません'];
+    // 図の幾何：路面の傾きは θ、弧の終点角度は θ、成分の和は元の矢印、棒は値×縮尺。
+    const segLen = (sg) => Math.hypot(sg.x2 - sg.x1, sg.y2 - sg.y1);
+    const checkBars = (bars, scaleOf) => { for (const b of bars) { if (!near(b.w, b.val * scaleOf(b), 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return false; } return true; };
+    const roadAngle = (rd) => Math.atan2(-(rd.y2 - rd.y1), rd.x2 - rd.x1);
+    for (const rd of [d.mini.road, d.ds.road, d.hi.road, d.lo.road, d.tr.road]) {
+      if (!near(roadAngle(rd), d.th, 1e-9)) return ['路面の傾きが θ と一致しません'];
+    }
+    if (!near(d.fl.road.y1, d.fl.road.y2, 1e-9)) return ['平坦の路面が水平であることと一致しません'];
+    const checkSection = (sec, N, f) => {
+      if (!near(segLen(sec.nArrow), N * sec.scale, 1e-9) || !near(segLen(sec.mgArrow), d.mg * sec.scale, 1e-9)) return false;
+      if (!near(segLen(sec.fArrow), Math.abs(f) * sec.scale, 1e-9)) return false;
+      const nu = { x: (sec.nTip.x - sec.C.x) / segLen(sec.nArrow), y: (sec.nTip.y - sec.C.y) / segLen(sec.nArrow) };
+      if (!near(nu.x, d.nHat.x, 1e-9) || !near(nu.y, d.nHat.y, 1e-9)) return false;
+      if (f !== 0) {
+        const fu = { x: (sec.fTip.x - sec.C.x) / segLen(sec.fArrow), y: (sec.fTip.y - sec.C.y) / segLen(sec.fArrow) };
+        const sg = Math.sign(f);
+        if (!near(fu.x, sg * d.downHat.x, 1e-9) || !near(fu.y, sg * d.downHat.y, 1e-9)) return false;
+      }
+      // 成分の破線：長さは Nsinθ・Ncosθ・|f|cosθ・|f|sinθ に縮尺を掛けたもの、和は元の矢印。
+      if (!near(segLen(sec.nH), N * d.s * sec.scale, 1e-9) || !near(segLen(sec.nV), N * d.c * sec.scale, 1e-9)) return false;
+      if (!near(segLen(sec.fH), Math.abs(f) * d.c * sec.scale, 1e-9) || !near(segLen(sec.fV), Math.abs(f) * d.s * sec.scale, 1e-9)) return false;
+      // 成分の破線は矢印の先端から中心へ戻る経路なので、和は中心−先端（元の矢印の逆向き）。
+      const nSum = { x: (sec.nH.x2 - sec.nH.x1) + (sec.nV.x2 - sec.nV.x1), y: (sec.nH.y2 - sec.nH.y1) + (sec.nV.y2 - sec.nV.y1) };
+      if (!near(nSum.x, sec.C.x - sec.nTip.x, 1e-9) || !near(nSum.y, sec.C.y - sec.nTip.y, 1e-9)) return false;
+      const fSum = { x: (sec.fH.x2 - sec.fH.x1) + (sec.fV.x2 - sec.fV.x1), y: (sec.fH.y2 - sec.fH.y1) + (sec.fV.y2 - sec.fV.y1) };
+      if (!near(fSum.x, sec.C.x - sec.fTip.x, 1e-9) || !near(fSum.y, sec.C.y - sec.fTip.y, 1e-9)) return false;
+      if (!near(sec.nH.x2, sec.C.x, 1e-9) || !near(sec.fH.x2, sec.C.x, 1e-9) || !near(sec.vertRef.x1, sec.C.x, 1e-9)) return false;
+      // θ の弧：始点は鉛直上、終点の角度（鉛直から）は θ、全点が半径 arcR の上。
+      const a0 = sec.arc[0], aE = sec.arc[sec.arc.length - 1];
+      if (!near(a0.x, sec.C.x, 1e-9) || !near(a0.y, sec.C.y - sec.arcR, 1e-9)) return false;
+      const endAng = Math.atan2(-(aE.x - sec.C.x), -(aE.y - sec.C.y));
+      if (!near(endAng, d.th, 1e-9) || !near4(endAng * 180 / Math.PI, 14.0362)) return false;
+      for (const p of sec.arc) { if (!near(Math.hypot(p.x - sec.C.x, p.y - sec.C.y), sec.arcR, 1e-9)) return false; }
+      // 球は路面に接する：中心から路面（法線方向）までの距離が半径。
+      const distN = (sec.C.x - sec.P.x) * d.nHat.x + (sec.C.y - sec.P.y) * d.nHat.y;
+      if (!near(distN, sec.ballR, 1e-9)) return false;
+      return true;
+    };
+    if (!checkSection(d.mini.sec, d.design.N, 0)) return ['マップ小図の断面が一致しません'];
+    if (!checkSection(d.ds.sec, d.design.N, 0)) return ['②断面が一致しません'];
+    if (!checkSection(d.hi.sec, d.high.N, d.high.f)) return ['③断面が一致しません'];
+    if (!checkSection(d.lo.sec1, d.low.N, d.low.f)) return ['④v=10 の断面が一致しません'];
+    if (!checkSection(d.lo.sec2, d.park.N, d.park.f)) return ['④駐車の断面が一致しません'];
+    if (!(d.hi.sec.fTip.x < d.hi.sec.C.x && d.hi.sec.fTip.y > d.hi.sec.C.y)) return ['③摩擦が斜面下向きであることが一致しません'];
+    if (!(d.lo.sec1.fTip.x > d.lo.sec1.C.x && d.lo.sec1.fTip.y < d.lo.sec1.C.y)) return ['④摩擦が斜面上向きであることが一致しません'];
+    if (!near(segLen(d.fl.nArrow), d.mg * d.aScale, 1e-9) || !near(segLen(d.fl.fArrow), d.flat.fAtV0 * d.aScale, 1e-9)) return ['①矢印が一致しません'];
+    if (!checkBars(d.fl.bars, () => d.fl.barScale) || !(d.fl.bars[0].w < d.fl.bars[1].w) || !(d.fl.bars[2].w > d.fl.bars[1].w)) return ['①棒が一致しません'];
+    if (!checkBars(d.hi.bars, () => d.hi.barScale) || !(d.hi.bars[0].w < d.hi.bars[1].w)) return ['③限界の棒が一致しません'];
+    if (!checkBars(d.tr.bars, (b) => b.scale) || !(d.tr.bars[0].w < d.tr.bars[1].w) || !(d.tr.bars[2].w < d.tr.bars[3].w) || !(d.tr.bars[4].w < d.tr.bars[5].w)) return ['⑤棒が一致しません'];
+    if (!near(segLen(d.tr.fRight), 26, 1e-9) || !near(segLen(d.tr.fWrong), 26, 1e-9)) return ['⑤小図の矢印が一致しません'];
+    if (!(d.tr.fRight.x2 > d.tr.C.x && d.tr.fRight.y2 < d.tr.C.y) || !(d.tr.fWrong.x2 < d.tr.C.x && d.tr.fWrong.y2 > d.tr.C.y)) return ['⑤小図の向きが一致しません'];
+    // ⑥グラフ：曲線の全点が公式の上、v0 で0、vmax で +0.4000、限界線は ±μs、単調増加。
+    for (const p of d.mu.curve) {
+      if (!rel(p.mu, d.mureq(p.v)) || !near(p.x, d.mu.gx0 + p.v * d.mu.vxScale, 1e-9) || !near(p.y, d.mu.gy0 - p.mu * d.mu.muScale, 1e-9)) return ['⑥曲線が公式と一致しません'];
+    }
+    for (let i = 1; i < d.mu.curve.length; i++) { if (!(d.mu.curve[i].mu > d.mu.curve[i - 1].mu)) return ['⑥曲線の単調増加が一致しません']; }
+    if (!near(d.mu.marks[2].y, d.mu.gy0, 1e-9) || !near(d.mu.marks[2].mu, 0, 1e-12) || !rel(d.mu.marks[5].mu, d.muS)) return ['⑥目印（v0・vmax）が一致しません'];
+    if (!near4(d.mu.marks[0].mu, -0.2500) || !near4(d.mu.marks[1].mu, -0.1463) || !near4(d.mu.marks[3].mu, 0.1364) || !near4(d.mu.marks[4].mu, 0.3243)) return ['⑥目印の値が一致しません'];
+    if (!near(d.mu.limUp.y1, d.mu.gy0 - d.muS * d.mu.muScale, 1e-9) || !near(d.mu.limDn.y1, d.mu.gy0 + d.muS * d.mu.muScale, 1e-9)) return ['⑥限界線が一致しません'];
+    if (!near(d.mu.marks[5].y, d.mu.limUp.y1, 1e-9)) return ['⑥vmax の点が限界線上にあることが一致しません'];
+    if (!checkBars(d.iv.bars, () => d.iv.muScale) || !near(d.iv.refMu.x1, d.iv.xMu, 1e-9) || !near(d.iv.bars[1].endX, d.iv.xMu, 1e-9)) return ['⑦感度の棒が一致しません'];
+    if (!(d.iv.bars[0].endX > d.iv.xMu && d.iv.bars[2].endX < d.iv.xMu)) return ['⑦感度の棒の位置が一致しません'];
+    if (!checkBars(d.va.bars, () => d.va.vScale) || !near(d.va.bars[6].w, d.va.bars[7].w, 1e-9)) return ['⑧棒が一致しません'];
+    if (!(d.va.bars[1].w > d.va.bars[7].w) || !(d.va.bars[3].w < d.va.bars[2].w) || !(d.va.bars[4].w > d.va.bars[5].w)) return ['⑧棒の大小が一致しません'];
+    if (d.mapBoxes.length !== 8 || d.iv.chainBoxes.length !== 3 || d.mu.marks.length !== 6) return ['マップ・逆算・グラフの数が一致しません'];
+  }
+
 
   if (scene.type === 'twoBodySpringMap') {
     const d = scene.derived, a = d.main;
@@ -67045,6 +67400,207 @@ function drawBase(svg, scene) {
       });
       txt(24, 262, 'A 0°C・氷残る B 3.5714°C', '#b00');
       txt(24, 286, 'E 20.2381°C不変・横ばい132s');
+    }
+  } else if (scene.type === 'bankedCurveMap') {
+    const d = scene.derived;
+    const txt = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill } : { x, y }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtEnd = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill, 'text-anchor': 'end' } : { x, y, 'text-anchor': 'end' }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtMid = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill, 'text-anchor': 'middle' } : { x, y, 'text-anchor': 'middle' }); t.textContent = str; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const circ = (cx, cy, r, fill) => svg.appendChild(el('circle', { cx, cy, r, fill, stroke: '#333', 'stroke-width': 2 }));
+    const segL = (s, attrs) => line(s.x1, s.y1, s.x2, s.y2, attrs);
+    const arrow = (s, stroke) => line(s.x1, s.y1, s.x2, s.y2, { stroke: stroke || '#333', 'marker-end': 'url(#fig-arrow)' });
+    const pathOpen = (pts, stroke, w, attrs) => svg.appendChild(el('path', Object.assign({ d: 'M ' + pts.map((p) => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' L '), fill: 'none', stroke: stroke || '#333', 'stroke-width': w || 1.5 }, attrs || {})));
+    const f4 = (x) => x.toFixed(4);
+    const drawSection = (sec, road, withF, withComp) => {
+      segL(road, { 'stroke-width': 2.5 });
+      segL(sec.vertRef, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      if (withComp) {
+        segL(sec.nH, { stroke: '#06c', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+        segL(sec.nV, { stroke: '#06c', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+        if (withF) {
+          segL(sec.fH, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+          segL(sec.fV, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+        }
+      }
+      arrow(sec.nArrow, '#06c');
+      arrow(sec.mgArrow, '#333');
+      if (withF) arrow(sec.fArrow, '#b00');
+      pathOpen(sec.arc, '#333', 1.5);
+      circ(sec.C.x, sec.C.y, sec.ballR, '#ffd24d');
+    };
+    if (scene.phase === 'map') {
+      txt(24, 24, '切り分けマップ：力・向き・限界で切る', '#555');
+      const rows = [
+        ['①平坦', f4(d.flat.vmax)], ['②設計速度', f4(d.v0)],
+        ['③高速側', f4(d.high.f)], ['④低速側', f4(d.mr.at10)],
+        ['⑤罠の監査', f4(d.trap.nErrPct) + '%'], ['⑥必要なμs', f4(d.mr.at25)],
+        ['⑦逆算測定', f4(d.inv.mu)], ['⑧変化監査', f4(d.vary.wetVmin)],
+      ];
+      d.mapBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, rows[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 44, rows[i][1], '#b00');
+      });
+      for (const ar of d.mapArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txt(24, 188, '橋渡し：N・f・θ', '#555');
+      const sec = d.mini.sec;
+      drawSection(sec, d.mini.road, false, false);
+      txtEnd(176, 196, 'N', '#06c');
+      txt(210, 278, 'mg');
+      txtEnd(150, 212, 'θ=14.0362°');
+      txt(24, 238, '中心←');
+      txt(300, 192, '外側が高い');
+    } else if (scene.phase === 'flat') {
+      txt(24, 24, '①平坦なカーブ', '#555');
+      txt(280, 24, 'N=mg', '#b00');
+      const s = d.fl;
+      segL(s.road, { 'stroke-width': 2.5 });
+      arrow(s.nArrow, '#06c');
+      arrow(s.mgArrow, '#333');
+      arrow(s.fArrow, '#b00');
+      circ(s.C.x, s.C.y, s.ballR, '#ffd24d');
+      txtEnd(196, 72, 'N', '#06c');
+      txtMid(192, 134, 'f', '#b00');
+      txt(214, 210, 'mg');
+      txt(24, 120, '中心←');
+      txt(24, 214, 'f [N]（v=v0）', '#555');
+      const lab = ['必要f', '限界', 'v=25のf'];
+      const fills = ['#b7e1b0', '#ffe9b8', '#f2b8b5'];
+      s.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, fills[i]);
+        txtEnd(132, b.y + 12, lab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txtEnd(392, 52, 'vmax=20.0000');
+      txtEnd(392, 76, '72.0000 km/h');
+    } else if (scene.phase === 'design') {
+      txt(24, 24, '②摩擦なしの設計速度', '#555');
+      txt(300, 24, 'f=0', '#b00');
+      const sec = d.ds.sec;
+      drawSection(sec, d.ds.road, false, true);
+      txtEnd(178, 92, 'N', '#06c');
+      txtEnd(178, 116, 'Nsinθ', '#06c');
+      txt(210, 128, 'Ncosθ', '#06c');
+      txtEnd(148, 140, 'θ');
+      txt(214, 208, 'mg');
+      txt(24, 120, '中心←');
+      txt(24, 242, 'N=10307.7641 Nsinθ=2500.0000');
+      txt(24, 266, 'Ncosθ=10000.0000=mg v0=15.8114');
+      txt(24, 290, '縮尺 0.006 px/N θ=14.0362°', '#555');
+    } else if (scene.phase === 'high') {
+      txt(24, 24, '③高速側 v=25', '#555');
+      txt(280, 24, 'fは下向き', '#b00');
+      const sec = d.hi.sec;
+      drawSection(sec, d.hi.road, true, true);
+      txtEnd(177, 86, 'N', '#06c');
+      txtEnd(174, 146, 'f', '#b00');
+      txtEnd(148, 140, 'θ');
+      txt(214, 208, 'mg');
+      txt(24, 120, '中心←');
+      const lab = ['|f|', '限界'];
+      const fills = ['#b7e1b0', '#ffe9b8'];
+      d.hi.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, fills[i]);
+        txtEnd(132, b.y + 12, lab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txt(24, 290, '水平 2720.5882+3529.4118=6250.0000');
+    } else if (scene.phase === 'low') {
+      txt(24, 24, '④低速側と駐車', '#555');
+      txt(280, 24, 'fは上向き', '#b00');
+      drawSection(d.lo.sec1, d.lo.road, true, false);
+      drawSection(d.lo.sec2, d.lo.road, true, false);
+      txtMid(140, 82, 'v=10');
+      txtMid(287, 48, '駐車 v=0');
+      txtEnd(114, 100, 'N', '#06c');
+      txtEnd(262, 72, 'N', '#06c');
+      txt(154, 150, 'f', '#b00');
+      txt(308, 114, 'f', '#b00');
+      txtEnd(96, 128, 'θ');
+      txtEnd(240, 92, 'θ');
+      txt(150, 216, 'mg');
+      txt(300, 178, 'mg');
+      txt(24, 262, 'f=-1455.2138（上向き） 駐車-2425.3563');
+      txt(24, 286, 'tanθ=0.2500<μs=0.4000 駐車できる', '#b00');
+    } else if (scene.phase === 'trap') {
+      txt(24, 24, '⑤罠の監査', '#555');
+      txt(250, 24, 'D・Eは下段', '#b00');
+      const s = d.tr;
+      const rowLab = ['A N=mg', 'A正しい', 'B sinθ', 'B正しい', 'F 平坦vmax', 'F正しい'];
+      s.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, i % 2 === 0 ? '#f2b8b5' : '#b7e1b0');
+        txtEnd(142, b.y + 12, rowLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      segL(s.road, { 'stroke-width': 2.5 });
+      arrow(s.fRight, '#2e8b57');
+      line(s.fWrong.x1, s.fWrong.y1, s.fWrong.x2, s.fWrong.y2, { stroke: '#888', 'stroke-width': 2, 'stroke-dasharray': '5 4', 'marker-end': 'url(#fig-arrow)' });
+      circ(s.C.x, s.C.y, s.ballR, '#ffd24d');
+      txt(168, 224, '正', '#2e8b57');
+      txtEnd(106, 240, '誤', '#888');
+      txt(230, 240, 'C: v<v0では上向き');
+      txt(230, 264, '水平成分は中心と逆');
+      txt(24, 290, 'D 質量2倍でも速さ不変 E 速さ2倍で力4倍');
+    } else if (scene.phase === 'mureq') {
+      txt(24, 24, '⑥必要な摩擦係数 μ_req(v)', '#555');
+      const s = d.mu;
+      segL(s.xAxis, { 'stroke-width': 1.5 });
+      segL(s.yAxis, { 'stroke-width': 1.5 });
+      segL(s.limUp, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.limDn, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      pathOpen(s.curve, '#b00', 2);
+      for (const mk of s.marks) circ(mk.x, mk.y, 4, '#06c');
+      txtEnd(62, 52, 'μ_req', '#555');
+      txt(76, 70, 'vmaxで+0.4000', '#b00');
+      txt(76, 94, 'μs=+0.4000', '#555');
+      txtEnd(392, 270, '-0.4000', '#555');
+      txt(78, 266, '-0.2500');
+      txtMid(195, 266, '10: -0.1463');
+      txtMid(230, 238, 'v0=15.8114');
+      txtMid(272, 214, '20');
+      txtMid(330, 214, '26.8742');
+      txtEnd(254, 152, '+0.1364');
+      txtEnd(280, 124, '+0.3243');
+      txtMid(312, 150, '25');
+      txtEnd(392, 180, 'v [m/s]', '#555');
+      txtEnd(62, 214, '0');
+    } else if (scene.phase === 'inverse') {
+      txt(24, 24, '⑦逆算測定', '#555');
+      const s = d.iv;
+      const chainLab = [['vmax=26.8742', 'μs=0.4000'], ['v0=15.8114', 'θ=14.0362°'], ['q=0.7222', 'tanθ=0.2500']];
+      s.chainBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, chainLab[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 44, chainLab[i][1], '#b00');
+      });
+      for (const ar of s.chainArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txt(24, 116, 'μs の感度（vmax±1%）', '#555');
+      const lab = ['+1%', '真値', '-1%'];
+      const fills = ['#ffe9b8', '#b7e1b0', '#ffe9b8'];
+      s.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, fills[i]);
+        txtEnd(122, b.y + 12, lab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      segL(s.refMu, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      txt(24, 242, 'v0+1%でθ=14.3069°（+0.2707°）');
+      txt(24, 266, '感度 μs +2.7582% / -2.7475%');
+      txt(24, 290, '2経路一致：連立と公式', '#b00');
+    } else if (scene.phase === 'vary') {
+      txt(24, 24, '⑧変化の監査', '#555');
+      const s = d.va;
+      const rowLab = ['r200 v0', 'r200 vmax', '雨 vmax', '雨 vmin', '急 vmax', '急 vmin', '質量2倍', '主 vmax'];
+      const fills = ['#cfe3ff', '#cfe3ff', '#ffe9b8', '#f2b8b5', '#ffe9b8', '#f2b8b5', '#b7e1b0', '#b7e1b0'];
+      s.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, fills[i]);
+        txtEnd(142, b.y + 12, rowLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txt(24, 242, '雨：tanθ>μsで駐車できない', '#b00');
+      txt(24, 266, '急傾斜 θ=36.8699° 駐車できない');
+      txt(24, 290, '質量2倍：N・fだけ2倍');
     }
   } else if (scene.type === 'twoBodySpringMap') {
     const d = scene.derived, a = d.main;
