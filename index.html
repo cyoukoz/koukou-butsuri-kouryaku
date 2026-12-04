@@ -1451,6 +1451,12 @@
   <p><a href="content/mechanics/prism-refraction-map.html">切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査のドリルを開く →</a></p>
   <p id="progress-combo-prism-refraction-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HH：切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第37問。系（誘導起電力→RC充電→力とエネルギー→逆算測定）で切り、橋渡し量（ε→Q<sub>∞</sub>とτ→仕事・蓄積・熱→ε→v）でつなぐ。設定は B = 0.50 T（奥向き）、L = 0.40 m、等速 v = 5.0 m/s、R = 10 Ω、C = 2.0 mF（初期電荷なし）。AP（電池充電でも仕事の半分が熱になり R によらない）とは違い、HH は起電力が棒の運動で作られ、力の減衰と仕事の求め方が主題。GB（電荷分配では電圧が半分になる）とは違い、HH は起電力が ε を保つので最終電圧は ε 全体。①誘導起電力：ε = BLv = 1.0000 V、v×B は上向きで棒の上端・コンデンサー上極板が正。②RC充電：τ = RC = 0.0200 s、Q<sub>∞</sub> = Cε = 2.0000 mC、I<sub>0</sub> = 0.1000 A、t = τ で Q = 1.2642 mC（63.2%）・x = 0.100 m、5τ で Q = 1.9865 mC（99.3%）・x = 0.500 m。③力とエネルギー：F<sub>0</sub> = BI<sub>0</sub>L = 0.02000 N、仕事 = εQ<sub>∞</sub> = 2.0000 mJ、蓄積 = 熱 = 1.0000 mJ で仕事の半分が熱になり、熱は R によらない。t = τ で熱はすでに 0.8647 mJ（86.5%）。④逆算：Q<sub>∞</sub>/C = 1.0000 V → v = 5.0000 m/s、熱からも ε = √(2·熱/C) = 1.0000 V、τ/R から C = 2.0000 mF。t = τ の電荷を Q<sub>∞</sub> と取り違えると v = 3.1606 m/s になる。F<sub>0</sub>×距離 = 10.0 mJ（5倍）、最終電圧は ε/2、熱は R に比例、仕事は全部蓄積、棒の下端が正、充電後も仕事が増え続けるもまちがい。自由棒（m = 0.050 kg）では v<sub>f</sub> = 4.99201 m/s、運動E減少 1.9952 mJ = 蓄積 0.9968 + 熱 0.9984 mJ で、等速近似の誤差は 0.160%。R = 20 Ω では τ = 0.0400 s・I<sub>0</sub> = 0.0500 A でエネルギーは不変、v = 10 m/s では ε = 2.000 V でエネルギーは4倍（仕事 8.000 mJ）、C = 4.0 mF では τ = 0.0400 s・Q<sub>∞</sub> = 4.000 mC でエネルギーは2倍（仕事 4.000 mJ）。橋渡し量は「ε→Q<sub>∞</sub>→仕事→v」。</p>
+  <p><a href="content/mechanics/induction-capacitor-charge-map.html">切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査のドリルを開く →</a></p>
+  <p id="progress-combo-induction-capacitor-charge-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2132,6 +2138,8 @@
       p.comboGratingMissingOrderMapDone ? '進捗：組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査は未完了';
     document.getElementById('progress-combo-prism-refraction-map').textContent =
       p.comboPrismRefractionMapDone ? '進捗：組み合わせ問題HG：切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HG：切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査は未完了';
+    document.getElementById('progress-combo-induction-capacitor-charge-map').textContent =
+      p.comboInductionCapacitorChargeMapDone ? '進捗：組み合わせ問題HH：切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HH：切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2406,6 +2414,7 @@
     document.getElementById('progress-combo-hall-sign-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-grating-missing-order-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-prism-refraction-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-induction-capacitor-charge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
