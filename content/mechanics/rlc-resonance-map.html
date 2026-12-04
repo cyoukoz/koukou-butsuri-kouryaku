@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HW：切り分けマップ第52問 RLC直列共鳴：リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HW：切り分けマップ第52問 RLC直列共鳴：リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算測定</h1>
+<p>抵抗 R、コイル L、コンデンサ C を直列につないだ回路に、正弦波の交流電源をつなぎます。R = 20 Ω、L = 0.10 H、C = 10 μF（1.0×10<sup>−5</sup> F）です。電源の電圧は<strong>振幅</strong> V<sub>0</sub> = 20 V で表します（実効値は振幅を √2 で割った 14.1421 V → 14.1 V です）。電源の角周波数 ω を変えていくと、電流の振幅 I<sub>0</sub> がある ω で最大になります。これが共鳴（共振）です。求めるものは、(1) 共鳴の角周波数と周波数、(2) 共鳴での電流と各素子の電圧、(3) 共鳴から外れたときの対称性、(4) 平均電力とエネルギーの往復、(5) 共鳴の鋭さ（帯域幅）、(6) 極限と罠、(7) 測定値から R と C を逆算できるか、です。答えの一部は先に言っておくと、共鳴は ω<sub>0</sub> = 1000.0000 rad/s → 1000 rad/s、周波数では f<sub>0</sub> = 159.1549 Hz → 159 Hz です。共鳴では I<sub>0</sub> = 1.0000 A → 1.00 A で、コイルとコンデンサの電圧振幅はどちらも 100.0000 V → 100 V になり、電源振幅の 5.0000 → 5.00 倍に拡大します。</p>
+<p>取り違えやすいのは3つです。1つ目は、電圧は<strong>位相図（フェーザ）で足され、大きさの単純な和では足されない</strong>ことです。共鳴では 20.0000 + 100.0000 + 100.0000 = 220.0000 V → 220 V にはなりません。2つ目は、平均電力の 1/2 です。振幅で書くと平均電力は P = (V<sub>0</sub>I<sub>0</sub>/2)cosφ で、V<sub>0</sub>I<sub>0</sub> ではありません。3つ目は、ω<sub>0</sub> と f<sub>0</sub> の区別です。1/√(LC) = 1000.0000 は角周波数 ω<sub>0</sub>（rad/s）で、周波数 f<sub>0</sub> はそれを 2π で割った 159.1549 Hz → 159 Hz です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算</strong>で切り分けます。橋渡し量は、直列なので全素子で共通の電流振幅 I<sub>0</sub> と、電圧が電流に対して進む位相 φ です。各素子の電圧振幅は I<sub>0</sub> にその素子の抵抗・リアクタンスを掛けたもので、位相図で合成されます。</p>
+<p><strong>モデルの明記：</strong>L と C は理想的（抵抗なし）とし、R は回路全体の直列抵抗です。電源をつないだ直後の過渡現象が減衰したあとの、正弦波の定常状態だけを見ます（包絡線の時定数は 2L/R = 0.0100 s → 0.0100 s です）。電圧と電流はすべて振幅で書き、平均電力は P = (V<sub>0</sub>I<sub>0</sub>/2)cosφ = I<sub>rms</sub><sup>2</sup>R とします。φ は電源電圧が電流に対して進む位相で、tanφ = (X<sub>L</sub> − X<sub>C</sub>)/R です。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>共鳴（ω = ω<sub>0</sub>）</th><th>共鳴から外れたとき</th><th>共通</th></tr>
+<tr><td>与件</td><td>X<sub>L</sub> = X<sub>C</sub>、φ = 0</td><td>X<sub>L</sub> ≠ X<sub>C</sub>、φ ≠ 0</td><td>R = 20 Ω、L = 0.10 H、C = 10 μF、V<sub>0</sub> = 20 V（振幅）</td></tr>
+<tr><td>式</td><td colspan="3">X<sub>L</sub> = ωL、X<sub>C</sub> = 1/(ωC)、Z = √(R<sup>2</sup> + (X<sub>L</sub> − X<sub>C</sub>)<sup>2</sup>)、I<sub>0</sub> = V<sub>0</sub>/Z、ω<sub>0</sub> = 1/√(LC)、f<sub>0</sub> = ω<sub>0</sub>/(2π)、P = (V<sub>0</sub>I<sub>0</sub>/2)cosφ</td></tr>
+</table>
+<p>土台になっている問題：<a href="transient.html">第30問：RL・RC回路の過渡現象</a>（電源をつないだ直後の時間変化の土台。HW の新しい点は、過渡が減衰したあとの正弦波の定常状態で、ω を変えて共鳴を見ることです）、<a href="capacitor.html">第9問：コンデンサ</a>（電荷と電圧・蓄えたエネルギーの土台。HW の新しい点は、交流ではコンデンサが 1/(ωC) のリアクタンスとして働くことです）、<a href="dc-circuit.html">第19問：直流回路</a>（キルヒホッフの法則と抵抗の土台。HW の新しい点は、電圧の和が位相図の合成になることです）。関連として<a href="rl-energy-heat-map.html">組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査</a>も押さえておきます（GX は直流で充電・放電する過渡のエネルギーを監査し、HW は交流の定常状態で L と C の間をエネルギーが往復する様子を監査します）。前問：<a href="spring-series-parallel-map.html">組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定</a>（HV は共通の力と共通の伸びで切り分け、HW は共通の電流 I<sub>0</sub> と位相 φ で切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でリアクタンス X<sub>L</sub> と X<sub>C</sub> を切り分け、交点 ω<sub>0</sub> を見つけます。②で位相図を監査します（電圧は位相図で足されます）。③で共鳴曲線 I<sub>0</sub>(ω) を見ます。④で電圧拡大と対称性を監査します（ω = 500 と 2000 で V<sub>L</sub> と V<sub>C</sub> が入れ替わります）。⑤で電力とエネルギーを監査します（平均電力の 1/2 と、L↔C の往復です）。⑥で帯域幅と半値幅を監査します。⑦で極限と罠を監査します。⑧で半値幅の測定から R と C へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-rlcResonanceMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①リアクタンスでは交点100.0000Ω。②位相図ではφ=0°。③共鳴曲線ではI0=1.0000A。④電圧拡大では×5.0000。⑤電力・熱では10.0000W。⑥帯域幅では200.0000。⑦極限・罠では220≠20。⑧逆算ではR=20.0000Ω。下段は直列回路の模式図で、電源・R=20Ω・L=0.10H・C=10μFが1つの輪になり、電流I0が全素子で共通。橋渡し量はI0とφ。"></svg>
+<script type="application/json" id="scene-rlcResonanceMap-map">{"type":"rlcResonanceMap","phase":"map","R":20,"L":0.1,"C":0.00001,"V0":20,"R5":5,"R100":100,"C40":0.00004,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①リアクタンス</td><td>X<sub>L</sub> = ωL、X<sub>C</sub> = 1/(ωC)</td><td>交点 ω<sub>0</sub> と X の符号</td><td><strong>ω<sub>0</sub> = 1000.0000 rad/s、X<sub>L</sub> = X<sub>C</sub> = 100.0000 Ω</strong></td></tr>
+<tr><td>②位相図</td><td>Z = √(R<sup>2</sup> + X<sup>2</sup>)、tanφ = X/R</td><td>共鳴と ω = 500 の位相図</td><td><strong>共鳴で φ = 0、ω = 500 で φ = −82.4054°</strong></td></tr>
+<tr><td>③共鳴曲線</td><td>I<sub>0</sub> = V<sub>0</sub>/Z</td><td>I<sub>0</sub>(ω) の最大と遠方</td><td><strong>最大 1.0000 A、遠方 0.0202 A</strong></td></tr>
+<tr><td>④拡大・対称</td><td>V<sub>L</sub> = I<sub>0</sub>X<sub>L</sub>、V<sub>C</sub> = I<sub>0</sub>X<sub>C</sub></td><td>拡大率 Q と 500/2000 の入れ替わり</td><td><strong>V<sub>L</sub> = V<sub>C</sub> = 100.0000 V = 5.0000×V<sub>0</sub></strong></td></tr>
+<tr><td>⑤電力・エネルギー</td><td>P = (V<sub>0</sub>I<sub>0</sub>/2)cosφ</td><td>平均電力と L↔C の往復</td><td><strong>P = 10.0000 W、蓄積 0.0500 J、Q = 5.0000</strong></td></tr>
+<tr><td>⑥帯域幅</td><td>Δω = R/L、半値で |X| = R</td><td>半値の ω<sub>1</sub>・ω<sub>2</sub> と中心</td><td><strong>Δω = 200.0000、√(ω<sub>1</sub>ω<sub>2</sub>) = ω<sub>0</sub></strong></td></tr>
+<tr><td>⑦極限と罠</td><td>ω→0、ω→∞、R→0</td><td>極限と6つの罠</td><td><strong>スカラー和 220.0000 ≠ 20.0000</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>ω<sub>0</sub> = √(ω<sub>1</sub>ω<sub>2</sub>)、R = LΔω</td><td>半値幅から R・C を復元</td><td><strong>R = 20.0000 Ω、C = 10.0000 μF</strong></td></tr>
+</table>
+<ul>
+<li>① リアクタンス——X<sub>L</sub> は ω に比例し、X<sub>C</sub> は 1/ω に比例する。交点は ω<sub>0</sub> = 1000.0000 rad/s で X<sub>L</sub> = X<sub>C</sub> = 100.0000 Ω。ω = 500 では 50.0000 / 200.0000 Ω、ω = 2000 では逆</li>
+<li>② 位相図——共鳴では V<sub>R</sub> = 20.0000 V が電流と同位相で、V<sub>L</sub> = V<sub>C</sub> = 100.0000 V が逆位相で打ち消し合う。ω = 500 では Z = 151.3275 Ω、I<sub>0</sub> = 0.1322 A、φ = −82.4054°（電流が進む）</li>
+<li>③ 共鳴曲線——I<sub>0</sub> は ω<sub>0</sub> で最大 1.0000 A。ω = 500 と 2000 で 0.1322 A、ω = 100 と 10000 で 0.0202 A。f<sub>0</sub> = 159.1549 Hz で、1000 Hz ではない</li>
+<li>④ 拡大・対称——共鳴で V<sub>L</sub> = V<sub>C</sub> = 100.0000 V（×5.0000 = Q）。ω = 500 では V<sub>L</sub> = 6.6082・V<sub>C</sub> = 26.4327 V、ω = 2000 では入れ替わる。遠方でも 20.1979 V と電源を超える</li>
+<li>⑤ 電力・エネルギー——P = (V<sub>0</sub>I<sub>0</sub>/2)cosφ で共鳴 10.0000 W、半値 5.0000 W、ω = 500 で 0.1747 W。蓄積 0.0500 J が L↔C で往復し、1周期の損失 0.0628 J と Q = 5.0000 が閉じる</li>
+<li>⑥ 帯域幅——Δω = 200.0000 rad/s、Δf = 31.8310 Hz。半値は ω<sub>1</sub> = 904.9876・ω<sub>2</sub> = 1104.9876 rad/s で、幾何平均が ω<sub>0</sub>（算術平均 1004.9876 ではない）</li>
+<li>⑦ 極限——ω→0 ではコンデンサが、ω→∞ ではコイルが電流を止める。R = 5 Ω では Q = 20.0000・V<sub>L</sub> = 400.0000 V、R = 100 Ω では Q = 1.0000 で拡大なし</li>
+<li>⑧ 罠：スカラー和 220.0000 V、V<sub>C</sub> は電源以下とする、C を無視する（Z = 101.9804 Ω）、P = V<sub>0</sub>I<sub>0</sub> = 20.0000 W とする、f<sub>0</sub> = 1000 Hz とする、半値の中心を算術平均とする</li>
+<li>⑨ 変えたら：R = 100 Ω（Q = 1.0000）、R = 5 Ω（Q = 20.0000）、C = 40 μF（ω<sub>0</sub> = 500.0000 rad/s、Q = 2.5000）</li>
+</ul>
+<p>図の縮尺：切り分けマップ下段の回路は模式図で、素子の記号の大きさに縮尺はありません。①の横軸は log ω（100 → 60 px、10000 → 380 px）、縦軸は 1 Ω あたり 0.68 px です。②の位相図は共鳴が 1 V あたり 0.9 px、ω = 500 が 1 V あたり 3 px です（縮尺は別々）。③の横軸は log ω、縦軸は 1 A あたり 152 px です。④の棒は 1 V あたり 1.5 px です。⑤の左の曲線は 1 W あたり 12 px、右の棒は 1 J あたり 1600 px です。⑥の横軸は ω = 700〜1300 rad/s を 320 px、縦軸は 1 A あたり 150 px です。⑧の C 軸は 9.7 μF → 60 px で 1 μF あたり 500 px です。⑦の箱は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① リアクタンスの切り分け：X<sub>L</sub> と X<sub>C</sub> の交点が共鳴</h2>
+<p>まずスライスを決めます。見るのは2つのリアクタンスです。コイルのリアクタンスは X<sub>L</sub> = ωL で、ω に比例して大きくなります。コンデンサのリアクタンスは X<sub>C</sub> = 1/(ωC) で、ω が大きいほど小さくなります。直列回路のインピーダンスは Z = √(R<sup>2</sup> + (X<sub>L</sub> − X<sub>C</sub>)<sup>2</sup>) なので、X<sub>L</sub> − X<sub>C</sub> = 0 のとき Z は最小の R になり、電流は最大になります。この交点が共鳴です。X<sub>L</sub> = X<sub>C</sub> から ω<sub>0</sub>L = 1/(ω<sub>0</sub>C)、つまり ω<sub>0</sub> = 1/√(LC) です。数値を入れると ω<sub>0</sub> = 1/√(0.10 × 1.0×10<sup>−5</sup>) = 1000.0000 rad/s → 1000 rad/s です。ここで注意します。1000.0000 は角周波数 ω<sub>0</sub>（rad/s）で、周波数 f<sub>0</sub> ではありません。f<sub>0</sub> = ω<sub>0</sub>/(2π) = 159.1549 Hz → 159 Hz です。f<sub>0</sub> = 1000 Hz とするのは罠5で、2π の割り算を忘れたものです。交点では X<sub>L</sub> = ω<sub>0</sub>L = 100.0000 Ω → 100 Ω、X<sub>C</sub> = 1/(ω<sub>0</sub>C) = 100.0000 Ω で、√(L/C) = 100.0000 Ω と一致します。</p>
+<svg class="fig" data-scene="scene-rlcResonanceMap-reactance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="リアクタンスの切り分け。横軸はlog ω（100から10000）、縦軸は0.68px/Ω。XL=ωLの直線とXC=1/(ωC)の曲線がω0=1000で交わり、交点は100.0000Ω。ω=500ではXL=50.0000・XC=200.0000、ω=2000では逆。ω0より小さい側は容量性、大きい側は誘導性。"></svg>
+<script type="application/json" id="scene-rlcResonanceMap-reactance">{"type":"rlcResonanceMap","phase":"reactance","R":20,"L":0.1,"C":0.00001,"V0":20,"R5":5,"R100":100,"C40":0.00004,"sensF":1.01}</script>
+<p>交点の両側を監査します。ω = 500 rad/s では X<sub>L</sub> = 50.0000 Ω → 50.0 Ω、X<sub>C</sub> = 200.0000 Ω → 200 Ω で、X = X<sub>L</sub> − X<sub>C</sub> = −150.0000 Ω → −150 Ω です。X が負の側はコンデンサが勝つ容量性で、電流は電圧より進みます。ω = 2000 rad/s では X<sub>L</sub> = 200.0000 Ω、X<sub>C</sub> = 50.0000 Ω で、X = +150.0000 Ω → 150 Ω です。X が正の側はコイルが勝つ誘導性で、電流は電圧より遅れます。遠方も見ます。ω = 100 rad/s では X<sub>L</sub> = 10.0000 Ω → 10.0 Ω、X<sub>C</sub> = 1000.0000 Ω → 1000 Ω です。ω = 10000 rad/s では X<sub>L</sub> = 1000.0000 Ω、X<sub>C</sub> = 10.0000 Ω です。ω = 500 と 2000、ω = 100 と 10000 は、X<sub>L</sub> と X<sub>C</sub> が入れ替わる対になっています。この対称性は④で監査します。図の横軸は log ω なので、100・500・1000・2000・10000 の間隔は対数で決まります。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>X = X<sub>L</sub> − X<sub>C</sub>（共鳴で 0、ω = 500 で −150.0000 Ω、ω = 2000 で +150.0000 Ω）と ω<sub>0</sub> = 1000.0000 rad/s。次の②では、X から Z・I<sub>0</sub>・φ を位相図で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① X<sub>L</sub> = ωL と X<sub>C</sub> = 1/(ωC) の交点が ω<sub>0</sub> = 1/√(LC) = 1000.0000 rad/s で X<sub>L</sub> = X<sub>C</sub> = 100.0000 Ω、f<sub>0</sub> = ω<sub>0</sub>/(2π) = 159.1549 Hz で 1000 Hz ではないこと、ω = 500 で X = −150.0000 Ω、ω = 2000 で X = +150.0000 Ω であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 位相図（フェーザ）の監査：電圧は位相図で足される</h2>
+<p>位相図のスライスです。直列回路では電流 I<sub>0</sub> が全素子で共通なので、電流を基準に取ります。抵抗の電圧 V<sub>R</sub> = I<sub>0</sub>R は電流と同位相、コイルの電圧 V<sub>L</sub> = I<sub>0</sub>X<sub>L</sub> は電流より 90° 進み、コンデンサの電圧 V<sub>C</sub> = I<sub>0</sub>X<sub>C</sub> は電流より 90° 遅れます。電源電圧はこの3つの位相図の和で、大きさは V<sub>0</sub> = √(V<sub>R</sub><sup>2</sup> + (V<sub>L</sub> − V<sub>C</sub>)<sup>2</sup>) です。共鳴では Z = R = 20.0000 Ω → 20.0 Ω、I<sub>0</sub> = V<sub>0</sub>/Z = 1.0000 A → 1.00 A、φ = 0° です。V<sub>R</sub> = 20.0000 V → 20.0 V、V<sub>L</sub> = V<sub>C</sub> = 100.0000 V → 100 V です。位相図では V<sub>L</sub> と V<sub>C</sub> が逆向きで打ち消し合い、残りの V<sub>R</sub> = 20.0000 V が電源振幅と一致します。大きさだけを足した 220.0000 V → 220 V は罠1です。</p>
+<svg class="fig" data-scene="scene-rlcResonanceMap-phasor" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="位相図の監査。左は共鳴（0.9px/V）：VR=V=20.0000が電流と同位相、VL=100.0000が上向き、VC=100.0000が下向きで打ち消し合い、合計は20.0000。右はω=500（3px/V）：VR=2.6433、VL=6.6082、VC=26.4327で合成はV=20.0000、φ=-82.4054°で電流が進む。矢印の端点は鎖として一致する。"></svg>
+<script type="application/json" id="scene-rlcResonanceMap-phasor">{"type":"rlcResonanceMap","phase":"phasor","R":20,"L":0.1,"C":0.00001,"V0":20,"R5":5,"R100":100,"C40":0.00004,"sensF":1.01}</script>
+<p>共鳴から外れた位相図も監査します。ω = 500 rad/s では Z = √(20<sup>2</sup> + 150<sup>2</sup>) = 151.3275 Ω → 151 Ω、I<sub>0</sub> = 20/151.3275 = 0.1322 A → 0.132 A です。φ = tan<sup>−1</sup>(X/R) = −82.4054° → −82.4° で、負の符号は電流が電圧より進むことを表します。V<sub>R</sub> = 2.6433 V → 2.64 V、V<sub>L</sub> = 6.6082 V → 6.61 V、V<sub>C</sub> = 26.4327 V → 26.4 V です。正味のリアクタンス電圧は V<sub>C</sub> − V<sub>L</sub> = 19.8246 V → 19.8 V で、√(2.6433<sup>2</sup> + 19.8246<sup>2</sup>) = 20.0000 V と電源振幅に戻ります。瞬時値でも監査できます。共鳴で i = I<sub>0</sub>sinω<sub>0</sub>t とすると、ω<sub>0</sub>t = 0 では v<sub>R</sub> = 0、v<sub>L</sub> = +100.0000 V、v<sub>C</sub> = −100.0000 V で和は 0 です。ω<sub>0</sub>t = π/2 では v<sub>R</sub> = 20.0000 V、v<sub>L</sub> = v<sub>C</sub> = 0 で和は 20.0000 V です。どの瞬間でもキルヒホッフの法則が成り立ち、V<sub>L</sub> と V<sub>C</sub> は逆位相で打ち消し合います。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>共通の電流 I<sub>0</sub> と位相 φ（共鳴で 1.0000 A・0°、ω = 500 で 0.1322 A・−82.4054°）。次の③では、I<sub>0</sub> が ω でどう変わるかを見ます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 共鳴では Z = 20.0000 Ω、I<sub>0</sub> = 1.0000 A、φ = 0°、V<sub>R</sub> = 20.0000 V、V<sub>L</sub> = V<sub>C</sub> = 100.0000 V が逆位相で打ち消し合い、ω = 500 では Z = 151.3275 Ω、I<sub>0</sub> = 0.1322 A、φ = −82.4054°、V<sub>R</sub> = 2.6433・V<sub>L</sub> = 6.6082・V<sub>C</sub> = 26.4327 V で合成が 20.0000 V に戻ること、瞬時値でも和が電源電圧になることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 共鳴曲線：I<sub>0</sub> は ω<sub>0</sub> で最大になる</h2>
+<p>共鳴曲線のスライスです。I<sub>0</sub> = V<sub>0</sub>/Z = V<sub>0</sub>/√(R<sup>2</sup> + (ωL − 1/(ωC))<sup>2</sup>) です。分母は ω = ω<sub>0</sub> で最小の R になるので、I<sub>0</sub> は ω<sub>0</sub> = 1000.0000 rad/s で最大の 1.0000 A → 1.00 A になります。周波数では f<sub>0</sub> = 159.1549 Hz → 159 Hz です。ω<sub>0</sub> を Hz と読み違えると、共鳴の場所を 2π 倍ずらしてしまいます。曲線の形は、ω<sub>0</sub> の両側で対称ではありません。横軸を log ω にすると、ω = 500 と 2000（ω<sub>0</sub> の 1/2 倍と2倍）で I<sub>0</sub> = 0.1322 A → 0.132 A と等しくなります。ω = 100 と 10000（1/10 倍と10倍）では I<sub>0</sub> = 0.0202 A → 0.0202 A です。log 軸では ω<sub>0</sub> を中心に対称で、これは X の符号が入れ替わる対称性です。</p>
+<svg class="fig" data-scene="scene-rlcResonanceMap-resonanceCurve" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="共鳴曲線。横軸はlog ω、縦軸は152px/A。I0はω0=1000で最大1.0000A。半値の0.7071Aの点が両側にあり、ω=500と2000で0.1322A、ω=100と10000で0.0202A。曲線は計算したI0(ω)から描かれている。"></svg>
+<script type="application/json" id="scene-rlcResonanceMap-resonanceCurve">{"type":"rlcResonanceMap","phase":"resonanceCurve","R":20,"L":0.1,"C":0.00001,"V0":20,"R5":5,"R100":100,"C40":0.00004,"sensF":1.01}</script>
+<p>曲線を監査します。最大の I<sub>0</sub> = 1.0000 A は V<sub>0</sub>/R = 20/20 で決まり、L と C は最大の場所 ω<sub>0</sub> だけを決めます。C を無視して Z = √(R<sup>2</sup> + X<sub>L</sub><sup>2</sup>) = 101.9804 Ω → 102 Ω とすると I<sub>0</sub> = 0.1961 A → 0.196 A になり、共鳴の電流を大きく外します（罠3）。共鳴では X<sub>C</sub> が X<sub>L</sub> を打ち消すので、C を落とすことはできません。電荷の振幅も監査します。共鳴では Q<sub>0</sub> = I<sub>0</sub>/ω<sub>0</sub> = 1.0000×10<sup>−3</sup> C で、V<sub>C</sub> = Q<sub>0</sub>/C = 100.0000 V と一致します。半値の 0.7071 A → 0.707 A の点は⑥で監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>I<sub>0</sub>(ω)（最大 1.0000 A、ω = 500/2000 で 0.1322 A、遠方で 0.0202 A）。次の④では、I<sub>0</sub> から各素子の電圧と拡大を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ I<sub>0</sub> = V<sub>0</sub>/√(R<sup>2</sup> + (ωL − 1/(ωC))<sup>2</sup>) は ω<sub>0</sub> = 1000.0000 rad/s（f<sub>0</sub> = 159.1549 Hz）で最大 1.0000 A = V<sub>0</sub>/R、ω = 500 と 2000 で 0.1322 A、ω = 100 と 10000 で 0.0202 A、C を無視すると 0.1961 A と外れること、Q<sub>0</sub> = 1.0000×10<sup>−3</sup> C で V<sub>C</sub> = 100.0000 V になることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 電圧拡大と対称性の監査：V<sub>L</sub> と V<sub>C</sub> は電源を超える</h2>
+<p>拡大のスライスです。各素子の電圧振幅は V<sub>L</sub> = I<sub>0</sub>X<sub>L</sub>、V<sub>C</sub> = I<sub>0</sub>X<sub>C</sub> です。共鳴では I<sub>0</sub> = 1.0000 A、X<sub>L</sub> = X<sub>C</sub> = 100.0000 Ω なので、V<sub>L</sub> = V<sub>C</sub> = 100.0000 V → 100 V です。電源振幅 20.0000 V の 5.0000 → 5.00 倍です。この倍率が Q = ω<sub>0</sub>L/R = 5.0000 → 5.00 です。「コンデンサの電圧は電源を超えない」というのは罠2で、共鳴では V<sub>C</sub> = 100.0000 V と電源の5倍になります。エネルギーの保存に反しません。V<sub>L</sub> と V<sub>C</sub> は逆位相で、電源から見た合計は V<sub>R</sub> = 20.0000 V だけです。拡大は、L と C の間でエネルギーが往復する大きさを表します。</p>
+<svg class="fig" data-scene="scene-rlcResonanceMap-magnification" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電圧拡大の監査。棒は1.5px/V、青がVL、赤がVC、破線は電源振幅V0=20.0000V。ω=100ではVC=20.1979、ω=500ではVC=26.4327・VL=6.6082、共鳴ではVL=VC=100.0000で×5.0000=Q、ω=2000では入れ替わり、ω=10000ではVL=20.1979。500と2000でVLとVCが入れ替わる。"></svg>
+<script type="application/json" id="scene-rlcResonanceMap-magnification">{"type":"rlcResonanceMap","phase":"magnification","R":20,"L":0.1,"C":0.00001,"V0":20,"R5":5,"R100":100,"C40":0.00004,"sensF":1.01}</script>
+<p>対称性を監査します。ω = 500 rad/s では V<sub>L</sub> = 6.6082 V → 6.61 V、V<sub>C</sub> = 26.4327 V → 26.4 V です。ω = 2000 rad/s では V<sub>L</sub> = 26.4327 V、V<sub>C</sub> = 6.6082 V と入れ替わります。Z = 151.3275 Ω、I<sub>0</sub> = 0.1322 A、V<sub>R</sub> = 2.6433 V → 2.64 V は両方で等しく、φ の符号だけが −82.4054° → −82.4° と +82.4054° → 82.4° に入れ替わります。遠方も監査します。ω = 100 rad/s では V<sub>C</sub> = 20.1979 V → 20.2 V で、コンデンサがほぼ全電圧を受けます。V<sub>R</sub> = 0.4040 V → 0.404 V、V<sub>L</sub> = 0.2020 V → 0.202 V です。ω = 10000 rad/s では V<sub>L</sub> = 20.1979 V で、コイルがほぼ全電圧を受けます。遠方でも V<sub>C</sub> と V<sub>L</sub> は 20.1979 V と電源振幅 20.0000 V をわずかに超えます。位相図の合成 √(V<sub>R</sub><sup>2</sup> + (V<sub>L</sub> − V<sub>C</sub>)<sup>2</sup>) = 20.0000 V がすべての ω で成り立つためです。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>拡大率 Q = 5.0000 と対称性（500/2000 で V<sub>L</sub>・V<sub>C</sub> が入れ替わり、Z・I<sub>0</sub> は等しい）。次の⑤では、電力とエネルギーの往復を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 共鳴で V<sub>L</sub> = V<sub>C</sub> = 100.0000 V = 5.0000×V<sub>0</sub>（Q = ω<sub>0</sub>L/R）、ω = 500 で 6.6082 / 26.4327 V、ω = 2000 で入れ替わり Z = 151.3275 Ω・I<sub>0</sub> = 0.1322 A・φ の符号だけが入れ替わること、遠方で 20.1979 V と電源を超えることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 電力とエネルギーの監査：平均は振幅の積の半分</h2>
+<p>電力のスライスです。瞬時電力の平均は、振幅で書くと P = (V<sub>0</sub>I<sub>0</sub>/2)cosφ です。1/2 は、sin<sup>2</sup> の平均が 1/2 であることから来ます。実効値で書けば P = V<sub>rms</sub>I<sub>rms</sub>cosφ = I<sub>rms</sub><sup>2</sup>R で、同じ値になります。共鳴では cosφ = 1 なので P = (20 × 1.0000)/2 = 10.0000 W → 10.0 W です。実効値でも I<sub>rms</sub> = 0.7071 A → 0.707 A、I<sub>rms</sub><sup>2</sup>R = 10.0000 W と一致します。P = V<sub>0</sub>I<sub>0</sub> = 20.0000 W とするのは罠4で、1/2 を忘れたものです。ω = 500 rad/s では cosφ = R/Z = 20/151.3275 で、P = 0.1747 W → 0.175 W です。ω = 2000 rad/s でも同じ 0.1747 W です。遠方の ω = 100 rad/s では P = 0.0041 W → 0.00408 W です。平均電力は R で熱になる分だけで、L と C は平均では電力を消費しません。</p>
+<svg class="fig" data-scene="scene-rlcResonanceMap-powerEnergy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電力とエネルギーの監査。左はP(ω)（12px/W）で共鳴10.0000W、半値5.0000W。右はエネルギーの棒（1600px/J）で蓄積0.0500Jと1周期の損失0.0628J。P=(V0I0/2)cosφでQ=5.0000。蓄積はLとCで往復する。"></svg>
+<script type="application/json" id="scene-rlcResonanceMap-powerEnergy">{"type":"rlcResonanceMap","phase":"powerEnergy","R":20,"L":0.1,"C":0.00001,"V0":20,"R5":5,"R100":100,"C40":0.00004,"sensF":1.01}</script>
+<p>エネルギーを監査します。共鳴では、コイルの磁気エネルギーの最大は (1/2)LI<sub>0</sub><sup>2</sup> = 0.0500 J → 0.0500 J です。コンデンサの静電エネルギーの最大は (1/2)CV<sub>C</sub><sup>2</sup> = 0.0500 J で等しくなります。電流が最大の瞬間はエネルギーがすべて L に、電荷が最大の瞬間はすべて C にあり、合計 0.0500 J のまま L↔C で往復します。②の瞬時値の監査（ω<sub>0</sub>t = 0 で v<sub>L</sub> = +100.0000 V、v<sub>C</sub> = −100.0000 V）は、この往復の端の瞬間です。R で失われるエネルギーは1周期で P×T<sub>0</sub> = 10.0000 × 0.006283 = 0.0628 J → 0.0628 J です（T<sub>0</sub> = 2π/ω<sub>0</sub> = 0.0063 s → 0.00628 s）。Q はエネルギーの比でも書けます。Q = 2π ×（蓄積）/（1周期の損失）= 2π × 0.0500/0.0628 = 5.0000 → 5.00 で、ω<sub>0</sub>L/R と一致します。Q が大きいほど、蓄積に比べて1周期の損失が小さく、往復が長く続きます。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>P = (V<sub>0</sub>I<sub>0</sub>/2)cosφ（共鳴 10.0000 W、半値 5.0000 W）と Q = 5.0000（エネルギーの比でも閉じる）。次の⑥では、Q と帯域幅の関係を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ P = (V<sub>0</sub>I<sub>0</sub>/2)cosφ で共鳴 10.0000 W（実効値の I<sub>rms</sub><sup>2</sup>R でも一致）、ω = 500 で 0.1747 W、遠方で 0.0041 W、V<sub>0</sub>I<sub>0</sub> = 20.0000 W は 1/2 の忘れであること、蓄積 0.0500 J が L↔C で往復し1周期の損失 0.0628 J と Q = 2π×0.0500/0.0628 = 5.0000 が閉じることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 帯域幅と半値幅：中心は幾何平均</h2>
+<p>帯域幅のスライスです。平均電力が共鳴の半分になる ω を半値の角周波数 ω<sub>1</sub>・ω<sub>2</sub> と呼びます。P ∝ I<sub>0</sub><sup>2</sup> なので、半値では I<sub>0</sub> = 1.0000/√2 = 0.7071 A → 0.707 A です。I<sub>0</sub> が 1/√2 になるのは Z = √2 R、つまり |X| = R のときです。|ωL − 1/(ωC)| = R を解くと ω<sub>1</sub> = 904.9876 rad/s → 905 rad/s、ω<sub>2</sub> = 1104.9876 rad/s → 1100 rad/s です。周波数では f<sub>1</sub> = 144.0332 Hz → 144 Hz、f<sub>2</sub> = 175.8642 Hz → 176 Hz です。半値幅は Δω = ω<sub>2</sub> − ω<sub>1</sub> = 200.0000 rad/s → 200 rad/s で、R/L = 20/0.10 と一致します。Δf = 31.8310 Hz → 31.8 Hz です。Q = ω<sub>0</sub>/Δω = 1000.0000/200.0000 = 5.0000 → 5.00 で、⑤のエネルギーの Q と一致します。</p>
+<svg class="fig" data-scene="scene-rlcResonanceMap-bandwidth" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="帯域幅の監査。ω=700から1300の拡大図（横軸は線形、縦軸は150px/A）。I0はω0=1000で1.0000A、半値0.7071Aの点がω1=904.9876とω2=1104.9876にあり、括弧がΔω=200.0000。算術平均1004.9876の目盛りはω0の破線より右にずれている。中心は幾何平均である。"></svg>
+<script type="application/json" id="scene-rlcResonanceMap-bandwidth">{"type":"rlcResonanceMap","phase":"bandwidth","R":20,"L":0.1,"C":0.00001,"V0":20,"R5":5,"R100":100,"C40":0.00004,"sensF":1.01}</script>
+<p>半値の中心を監査します。ω<sub>1</sub> と ω<sub>2</sub> の幾何平均は √(ω<sub>1</sub>ω<sub>2</sub>) = 1000.0000 rad/s で ω<sub>0</sub> に一致します。算術平均は (ω<sub>1</sub> + ω<sub>2</sub>)/2 = 1004.9876 rad/s → 1000 rad/s で、正確な値では ω<sub>0</sub> より 4.9876 rad/s 大きく、一致しません（罠6）。丸めた表示ではどちらも 1000 に見えますが、判定は正確な値から行います。半値では φ = ∓45.0000° → 45.0°、P = 5.0000 W → 5.00 W です。電圧も監査します。ω<sub>1</sub> では V<sub>L</sub> = 63.9923 V → 64.0 V、V<sub>C</sub> = 78.1344 V → 78.1 V です。ω<sub>2</sub> では入れ替わります。半値でも V<sub>L</sub> と V<sub>C</sub> は電源振幅を超えています。帯域幅 Δω = R/L は L と R だけで決まり、C は中心 ω<sub>0</sub> だけを決めます。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Δω = 200.0000 rad/s と半値の対（ω<sub>1</sub> = 904.9876、ω<sub>2</sub> = 1104.9876、幾何平均が ω<sub>0</sub>）。次の⑦では、極限と罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 半値では |X| = R で I<sub>0</sub> = 0.7071 A、φ = ∓45.0000°、P = 5.0000 W、ω<sub>1</sub> = 904.9876・ω<sub>2</sub> = 1104.9876 rad/s（f<sub>1</sub> = 144.0332・f<sub>2</sub> = 175.8642 Hz）、Δω = 200.0000 = R/L、Δf = 31.8310 Hz、Q = ω<sub>0</sub>/Δω = 5.0000、中心は幾何平均 √(ω<sub>1</sub>ω<sub>2</sub>) = 1000.0000 で算術平均 1004.9876 ではないことを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 極限と罠の監査：モデルが破れる場所</h2>
+<p>極限の監査です。ω→0（直流に近づける）と X<sub>C</sub> = 1/(ωC) → ∞ で、I<sub>0</sub> → 0 になります。コンデンサが電流を止め、V<sub>C</sub> → V<sub>0</sub> = 20.0000 V になります。ω = 100 rad/s の V<sub>C</sub> = 20.1979 V → 20.2 V は、この極限に近づく途中です。ω→∞ では X<sub>L</sub> = ωL → ∞ で、I<sub>0</sub> → 0、V<sub>L</sub> → V<sub>0</sub> になります。R を変えます。R = 5 Ω では Q = 20.0000 → 20.0、共鳴の I<sub>0</sub> = 4.0000 A → 4.00 A、V<sub>L</sub> = 400.0000 V → 400 V、Δω = 50.0000 rad/s → 50.0 rad/s、P = (V<sub>0</sub>I<sub>0</sub>/2) = 40.0000 W → 40.0 W です。R→0 では Q→∞ で共鳴の電流は理想モデルでは際限なく大きくなります。実際の回路では電源やコイルの抵抗が R として残るので、理想モデルは R = 0 では破れます。R = 100 Ω では Q = 1.0000 → 1.00、I<sub>0</sub> = 0.2000 A → 0.200 A、V<sub>L</sub> = 20.0000 V で拡大はなく、Δω = 1000.0000 rad/s → 1000 rad/s と広く平らな共鳴になります。</p>
+<svg class="fig" data-scene="scene-rlcResonanceMap-limitTrap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限と罠の監査。罠1はスカラー和220.0000に対して正20.0000。罠2はVC≦20.0000に対して正100.0000。罠3はCを無視したZ=101.9804に対して正20.0000。罠4はP=20.0000に対して正10.0000。極限はω→0でXC→∞・VC→20.0000、ω→∞でXL→∞・VL→20.0000、R=5でQ=20.0000・R=100でQ=1.0000。罠5はf0=1000Hzはω0、罠6は平均1004.9876。"></svg>
+<script type="application/json" id="scene-rlcResonanceMap-limitTrap">{"type":"rlcResonanceMap","phase":"limitTrap","R":20,"L":0.1,"C":0.00001,"V0":20,"R5":5,"R100":100,"C40":0.00004,"sensF":1.01}</script>
+<p>罠を監査します。罠1：電圧の大きさを足して 220.0000 V → 220 V とする——まちがいです。V<sub>L</sub> と V<sub>C</sub> は逆位相で、位相図の合成は 20.0000 V です。瞬時値の和でも検出できます。罠2：V<sub>C</sub> は電源以下とする——まちがいです。共鳴で V<sub>C</sub> = 100.0000 V、遠方でも 20.1979 V と超えます。罠3：共鳴で C を無視して Z = 101.9804 Ω → 102 Ω、I<sub>0</sub> = 0.1961 A → 0.196 A とする——まちがいです。X<sub>C</sub> が X<sub>L</sub> を打ち消すので、正しくは Z = 20.0000 Ω、I<sub>0</sub> = 1.0000 A です。罠4：平均電力を P = V<sub>0</sub>I<sub>0</sub> = 20.0000 W とする——まちがいです。振幅では P = (V<sub>0</sub>I<sub>0</sub>/2)cosφ で、正しくは 10.0000 W です。</p>
+<p>罠5：f<sub>0</sub> = 1/√(LC) = 1000 Hz とする——まちがいです。1000.0000 は ω<sub>0</sub>（rad/s）で、f<sub>0</sub> = ω<sub>0</sub>/(2π) = 159.1549 Hz → 159 Hz です。罠6：半値の中心を算術平均 1004.9876 rad/s とする——まちがいです。正しくは幾何平均 √(ω<sub>1</sub>ω<sub>2</sub>) = 1000.0000 rad/s です。6つの罠はすべて、位相図の合成・瞬時値の和・1/2 の有無・ω<sub>0</sub> と f<sub>0</sub> の区別・幾何平均のどれかで検出できます。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>ω→0 ではコンデンサが、ω→∞ ではコイルが電流を止めます。R = 5 Ω では V<sub>L</sub> = 400.0000 V、R = 100 Ω では拡大なし。罠はスカラー和、拡大の否定、C の無視、1/2 の忘れ、ω<sub>0</sub> と f<sub>0</sub> の混同、算術平均です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ ω→0 で X<sub>C</sub>→∞・I<sub>0</sub>→0・V<sub>C</sub>→20.0000 V、ω→∞ で X<sub>L</sub>→∞・V<sub>L</sub>→20.0000 V、R = 5 Ω で Q = 20.0000・V<sub>L</sub> = 400.0000 V・Δω = 50.0000、R = 100 Ω で Q = 1.0000・拡大なし・Δω = 1000.0000、R→0 では理想モデルが破れること、罠1の 220.0000 V・罠2の電源以下・罠3の 101.9804 Ω・罠4の 20.0000 W・罠5の 1000 Hz・罠6の 1004.9876 がすべてまちがいであることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：半値幅から R と C を復元する</h2>
+<p>最後のスライスです。今度は向きを逆にします。ω を掃引して I<sub>0</sub> が最大になる場所と、電力が半分になる2つの場所を測ります。半値の周波数が f<sub>1</sub> = 144.0332 Hz → 144 Hz、f<sub>2</sub> = 175.8642 Hz → 176 Hz（ω<sub>1</sub> = 904.9876、ω<sub>2</sub> = 1104.9876 rad/s）だったとします。幾何平均から ω<sub>0</sub> = √(ω<sub>1</sub>ω<sub>2</sub>) = 1000.0000 rad/s → 1000 rad/s が復元できます。半値幅から R = L(ω<sub>2</sub> − ω<sub>1</sub>) = 0.10 × 200.0000 = 20.0000 Ω → 20.0 Ω です。ω<sub>0</sub> から C = 1/(ω<sub>0</sub><sup>2</sup>L) = 1.0000×10<sup>−5</sup> F（10.0000 μF → 10.0 μF）です。照合もできます。共鳴で V<sub>L</sub> を測ると 100.0000 V で、Q = V<sub>L</sub>/V<sub>0</sub> = 5.0000 → 5.00 となり、ω<sub>0</sub>/Δω と一致します。共鳴の I<sub>0</sub> = 1.0000 A から R = V<sub>0</sub>/I<sub>0</sub> = 20.0000 Ω とも閉じます。3つの経路（半値幅・電流・電圧拡大）が互いを確かめ合います。</p>
+<svg class="fig" data-scene="scene-rlcResonanceMap-inverseMeasure" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。半値からω0=1000、ΔωからR=20.0000、ω0からC=10μF、VL/V0からQ=5.0000。f1=144.0332・f2=175.8642、I0=1.0000A。C軸は9.7μFが60pxで1μFが500px。f0が+1%ずれるとC=9.8030μF（-1.9704%）、-1%で10.2030μF（+2.0304%）。変えたらAはR=100ΩでQ=1.0000、BはR=5ΩでQ=20.0000、CはC=40μFでω0=500.0000。"></svg>
+<script type="application/json" id="scene-rlcResonanceMap-inverseMeasure">{"type":"rlcResonanceMap","phase":"inverseMeasure","R":20,"L":0.1,"C":0.00001,"V0":20,"R5":5,"R100":100,"C40":0.00004,"sensF":1.01}</script>
+<p>逆算を監査します。感度も見ます。f<sub>0</sub> の測定が +1% ずれると、C は 9.8030×10<sup>−6</sup> F（9.8030 μF、−1.9704% → −1.97%）になります。−1% では 1.0203×10<sup>−5</sup> F（10.2030 μF、+2.0304% → +2.03%）です。C は ω<sub>0</sub> の2乗に反比例するので、周波数の誤差は約2倍に増幅されます。R = LΔω の経路では、Δω の誤差はそのまま R に伝わります。半値の2点は電力が半分になる場所なので、曲線の傾きが大きく、場所を決めやすい点です。</p>
+<p>(A) R = 100 Ω に変える場合です。Q = 1.0000 → 1.00、共鳴の I<sub>0</sub> = 0.2000 A → 0.200 A、V<sub>L</sub> = V<sub>C</sub> = 20.0000 V → 20.0 V で拡大はありません。Δω = 1000.0000 rad/s → 1000 rad/s、P = (V<sub>0</sub>I<sub>0</sub>/2) = 2.0000 W → 2.00 W です。(B) R = 5.0 Ω に変える場合です。Q = 20.0000 → 20.0、I<sub>0</sub> = 4.0000 A → 4.00 A、V<sub>L</sub> = V<sub>C</sub> = 400.0000 V → 400 V、Δω = 50.0000 rad/s → 50.0 rad/s、P = 40.0000 W → 40.0 W です。共鳴は鋭く、電圧拡大は大きくなります。(C) C = 40 μF に変える場合です。ω<sub>0</sub> = 500.0000 rad/s → 500 rad/s、f<sub>0</sub> = 79.5775 Hz → 79.6 Hz、Q = 2.5000 → 2.50 です。共鳴の I<sub>0</sub> は R だけで決まるので 1.0000 A のままで、V<sub>C</sub> = V<sub>L</sub> = 50.0000 V → 50.0 V、Δω = 200.0000 rad/s、P = 10.0000 W です。3つの変奏とも、手順（リアクタンスで切り分け、I<sub>0</sub> と φ を橋渡し量として、位相図・対称性・エネルギー・帯域幅で監査する）は同じです。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 半値から ω<sub>0</sub> = √(ω<sub>1</sub>ω<sub>2</sub>) = 1000.0000、R = LΔω = 20.0000 Ω、C = 1/(ω<sub>0</sub><sup>2</sup>L) = 10.0000 μF、Q = V<sub>L</sub>/V<sub>0</sub> = 5.0000 で閉じること、f<sub>0</sub> の ±1% で C が 9.8030 / 10.2030 μF になること、変えたらA〜Cの値（Q = 1.0000 / 20.0000 / 2.5000、V<sub>L</sub> = 20.0000 / 400.0000 / 50.0000 V）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第52問です。①リアクタンスの切り分けでは、X<sub>L</sub> と X<sub>C</sub> の交点 ω<sub>0</sub> = 1000.0000 rad/s（f<sub>0</sub> = 159.1549 Hz）で共鳴が決まることを見ました。②位相図の監査では、V<sub>L</sub> と V<sub>C</sub> が逆位相で打ち消し合い、合成が電源振幅に戻ることを見ました。③共鳴曲線では、I<sub>0</sub> の最大が V<sub>0</sub>/R で決まることを見ました。④拡大・対称の監査では、V<sub>L</sub> = V<sub>C</sub> = 100.0000 V の拡大と、500/2000 の入れ替わりを見ました。⑤電力とエネルギーの監査では、P = (V<sub>0</sub>I<sub>0</sub>/2)cosφ の 1/2 と、蓄積 0.0500 J の往復・Q = 5.0000 の閉じを見ました。⑥帯域幅では、Δω = 200.0000 と幾何平均の中心を見ました。⑦極限と罠の監査では、R→0 で理想モデルが破れることと6つの罠を見ました。⑧逆算測定では、半値幅から R と C を復元し、3経路で閉じることを見ました。共通の電流 I<sub>0</sub> と位相 φ で切り分け、橋渡し量「I<sub>0</sub>・φ」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="transient.html">第30問：RL・RC回路の過渡現象</a>（過渡の土台。HW の新しい点は定常状態の共鳴）、<a href="capacitor.html">第9問：コンデンサ</a>（電荷とエネルギーの土台）、<a href="dc-circuit.html">第19問：直流回路</a>（キルヒホッフの土台。HW は位相図の合成）、<a href="rl-energy-heat-map.html">組み合わせ問題GX：切り分けマップ第27問 RLコイルの充電→磁気エネルギー→放電の熱の監査</a>（過渡のエネルギーと定常の往復の対照）、<a href="spring-series-parallel-map.html">組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定</a>（前問。HV は共通の力と共通の伸び、HW は共通の電流と位相）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRlcResonanceMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
