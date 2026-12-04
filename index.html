@@ -1481,6 +1481,12 @@
   <p><a href="content/mechanics/cm-collision-map.html">切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-cm-collision-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第42問。瞬間（近点・遠点の2瞬間→一般点の監査→エネルギー→周期→逆算）で切り、橋渡し量（h = r・v<sub>⊥</sub> と E/m）でつなぐ。設定は楕円軌道の人工衛星で、g<sub>0</sub> = 10 m/s<sup>2</sup>・R = 6.4×10<sup>6</sup> m・GM = g<sub>0</sub>R<sup>2</sup> = 4.096×10<sup>14</sup> m<sup>3</sup>/s<sup>2</sup>（与件）、近点 r<sub>p</sub> = 2R・遠点 r<sub>a</sub> = 6R（地球中心から測る。高度ではない）。GQ（円軌道のエネルギー監査）とは違い、HM は1つの楕円軌道の中の速さの変化を扱う。Y（軌道遷移の加速量）とは違い、HM は加速をしない。①楕円：a = 4R、c = 2R、b = 2.2170×10<sup>7</sup> m、e = 0.5000、地球は焦点。②近点・遠点：v<sub>p</sub> = 6928.2032 m/s、v<sub>a</sub> = 2309.4011 m/s（比3）、面積速度 4.4341×10<sup>10</sup> m<sup>2</sup>/s。③r = 4R 点：v = 4000.0000 m/s、v<sub>⊥</sub> = 3464.1016 m/s、v<sub>r</sub> = 2000.0000 m/s（横方向から30°）。④エネルギー：E/m = −8.0000×10<sup>6</sup> J/kg が近点・r = 4R 点・遠点で一致。⑤周期：T = 40212.3860 s ≈ 11.1701 h で 4R 円軌道と一致。⑥逆算：v<sub>p</sub> から r<sub>a</sub> = 6.0000R、感度は v<sub>p</sub> +1% で 6.5134R・−1% で 5.5493R。近点で円軌道の速さ 5656.8542 m/s を使う、比を逆にする（20784.6097 m/s）、周期に r<sub>p</sub> を入れる（14217.2254 s）、K 一定と思うもまちがい。r<sub>a</sub> = 10R では v<sub>p</sub> = 7302.9674 m/s、円軌道 2R では 5656.8542 m/s 一定、r<sub>a</sub> = 3R では v<sub>p</sub> = 6196.7734 m/s。橋渡し量は「h と E/m」。</p>
+  <p><a href="content/mechanics/areal-velocity-map.html">切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-areal-velocity-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2172,6 +2178,8 @@
       p.comboLensMirrorReturnMapDone ? '進捗：組み合わせ問題HK：切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HK：切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定は未完了';
     document.getElementById('progress-combo-cm-collision-map').textContent =
       p.comboCmCollisionMapDone ? '進捗：組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-areal-velocity-map').textContent =
+      p.comboArealVelocityMapDone ? '進捗：組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2451,6 +2459,7 @@
     document.getElementById('progress-combo-binding-energy-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-lens-mirror-return-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-cm-collision-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-areal-velocity-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
