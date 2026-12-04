@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定</h1>
+<p>水素原子のボーア模型を考えます。電子は原子核のまわりを円運動し、許される軌道は主量子数 n = 1, 2, 3, … で決まります。エネルギー準位は E<sub>n</sub> = −13.6/n<sup>2</sup> eV、軌道半径は r<sub>n</sub> = n<sup>2</sup>a<sub>0</sub>（a<sub>0</sub> = 0.529×10<sup>−10</sup> m = 0.0529 nm）です。定数は hc = 1240 eV·nm、h = 6.63×10<sup>−34</sup> J·s、m<sub>e</sub> = 9.11×10<sup>−31</sup> kg、e = 1.602×10<sup>−19</sup> C、c = 3.00×10<sup>8</sup> m/s を使います。主遷移は n = 4 から n = 2 への落下です。求めるものは、(1) 軌道の半径と速さの量子化、(2) 運動エネルギーと位置エネルギーの内訳、(3) 放出される光子の波長、(4) バルマー系列と対応原理による監査、(5) n を大きくしたときの極限、(6) 観測した波長から n を逆算できるか、です。答えの一部は先に言っておくと、4→2 の光子は 2.5500 eV で波長 486.2745 nm（可視光・青緑、Hβ 線）です。電子は下の準位へ落ちると速くなります。それでも全エネルギーが下がるのは、位置エネルギーがその2倍下がるためです。</p>
+<p>ボーア模型で取り違えやすいのは、E<sub>n</sub> の負号と n<sup>2</sup> です。エネルギーの差の符号を逆にすると光子のエネルギーが負になり、n<sup>2</sup> を n と読むと系列限界そのものが出てきます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>軌道の量子化（円軌道）→エネルギーの監査（準位）→光子の放出→系列と対応原理の監査→極限の監査→逆算</strong>で切り分けます。橋渡し量は、軌道半径 r<sub>n</sub>、準位のエネルギー E<sub>n</sub>、準位間の差 ΔE です。r<sub>n</sub> が決まれば角運動量の量子化を監査でき、E<sub>n</sub> が決まれば光子のエネルギーが決まります。</p>
+<p><strong>モデルの明記：</strong>ボーア模型の円軌道だけを扱います。原子核は静止しているとし、電子の軌道は n で決まる円軌道です。光子の放出では、上の準位から下の準位へ落ちたときのエネルギーの差がそのまま光子のエネルギーになります。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。与件（13.6・0.529・6.63 など）は丸められた値なので、定数どうしを組み合わせた監査では完全一致にはならず、「与件の丸めの範囲で一致」と言います。その監査は3件あり、mvr と ħ の差 −0.1158%、hc の直接計算との差 0.1269%、対応原理の直接計算と代数値の差 0.0109% です。</p>
+<table>
+<tr><th>量</th><th>軌道</th><th>準位</th><th>共通</th></tr>
+<tr><td>与件</td><td>a<sub>0</sub> = 0.0529 nm、n = 1, 2, 3, …</td><td>E<sub>n</sub> = −13.6/n<sup>2</sup> eV</td><td>hc = 1240 eV·nm、h = 6.63×10<sup>−34</sup> J·s、m<sub>e</sub> = 9.11×10<sup>−31</sup> kg、e = 1.602×10<sup>−19</sup> C、c = 3.00×10<sup>8</sup> m/s</td></tr>
+<tr><td>式</td><td colspan="3">r<sub>n</sub> = n<sup>2</sup>a<sub>0</sub>、K<sub>n</sub> = +13.6/n<sup>2</sup> eV、U<sub>n</sub> = −27.2/n<sup>2</sup> eV、v<sub>n</sub> = √(2K<sub>n</sub>e/m<sub>e</sub>)、ΔE = E<sub>上</sub> − E<sub>下</sub>、λ = hc/ΔE、1/λ = R(1/n<sub>下</sub><sup>2</sup> − 1/n<sub>上</sub><sup>2</sup>)（R = 13.6/1240 /nm）</td></tr>
+</table>
+<p>土台になっている問題：<a href="bohr.html">第21問：ボーア模型・ド・ブロイ波長</a>（準位と遷移の土台。HT の新しい点は、軌道半径と速さの量子化、K と U の内訳、系列限界、対応原理、波長からの逆算までを切り分けることです）、<a href="excitation-emission-grating-map.html">組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子</a>（励起と放出経路の土台。HT の新しい点は、水素原子そのものの準位構造を監査することです）。関連として<a href="grating-photo-map.html">組み合わせ問題GN：切り分けマップ第17問 回折格子→波長→光子→光電効果</a>も押さえておきます（波長から光子のエネルギーへ進む監査の土台です）。前問：<a href="doppler-reflect-beat-map.html">組み合わせ問題HS：切り分けマップ第48問 反射ドップラー：直接音→壁の音源化→うなり→波長と時刻の監査→極限の監査→逆算測定</a>（HS は音の経路を切り分け、HT は軌道と準位を切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で軌道の量子化を切り分けます（半径は n<sup>2</sup> に比例し、速さは 1/n に比例します）。②でエネルギーの内訳を監査します（E = −K、U = 2E）。③で光子の放出を求めます（符号は「上の準位 − 下の準位」）。④で系列・リュードベリ式・対応原理の3重の監査をします。⑤で n の極限を監査します。⑥で波長から n へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-bohrOrbitMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①軌道の量子化ではr4=0.8464nm。②エネルギーの監査ではE=-K・U=2E。③光子の放出ではλ=486.2745nm。④系列と対応では比1.015203。⑤極限の監査ではE→0。⑥逆算ではn=3.0000。下段は模式図で、核とn=1〜4の軌道（半径はrn×38px/nm）とr4上の電子。橋渡し量はrn・En・ΔEで、ΔE=2.5500eV。"></svg>
+<script type="application/json" id="scene-bohrOrbitMap-map">{"type":"bohrOrbitMap","phase":"map","E1":13.6,"hc":1240,"h":6.63e-34,"me":9.11e-31,"e":1.602e-19,"a0":5.29e-11,"c":300000000,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①軌道の量子化</td><td>r ∝ n<sup>2</sup>、v ∝ 1/n</td><td>r<sub>n</sub>、v<sub>n</sub>、mvr の監査</td><td><strong>r<sub>4</sub> = 0.8464 nm、mvr/ħ = 0.998842n</strong></td></tr>
+<tr><td>②エネルギーの監査</td><td>E = −K、U = 2E</td><td>K と U の内訳</td><td><strong>n=2 で E = −3.4000 eV、K = 3.4000 eV、U = −6.8000 eV</strong></td></tr>
+<tr><td>③光子の放出</td><td>ΔE = E<sub>上</sub> − E<sub>下</sub></td><td>4→2 の ΔE と λ</td><td><strong>ΔE = 2.5500 eV、λ = 486.2745 nm</strong></td></tr>
+<tr><td>④系列と対応原理</td><td>1/λ = R(1/4 − 1/n<sup>2</sup>)</td><td>系列の詰まり、比の接近</td><td><strong>限界 364.7059 nm、n=100 で比 1.015203</strong></td></tr>
+<tr><td>⑤極限の監査</td><td>n→∞ で E→0</td><td>n = 1・10・100・∞ の対照</td><td><strong>間隔は n=100 で 0.000028 eV</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>n = 1/√(1/4 − 1/(Rλ))</td><td>波長から n、感度と同定範囲</td><td><strong>656.4706 nm → n = 3.000000</strong></td></tr>
+</table>
+<ul>
+<li>① 軌道の量子化——r<sub>n</sub> = n<sup>2</sup>a<sub>0</sub> で r<sub>1</sub> = 0.0529 nm、r<sub>4</sub> = 0.8464 nm。v<sub>n</sub> = v<sub>1</sub>/n で v<sub>1</sub> = 2.187039×10<sup>6</sup> m/s。mvr/ħ = 0.998842n は与件の丸めの範囲（差 −0.1158%）で nħ と一致する</li>
+<li>② エネルギーの監査——K<sub>n</sub> = +13.6/n<sup>2</sup>、U<sub>n</sub> = −27.2/n<sup>2</sup> eV。4→2 では K が 2.5500 eV 増え、U が 5.1000 eV 下がり、差し引き E が 2.5500 eV 下がる</li>
+<li>③ 光子の放出——ΔE = (−0.8500) − (−3.4000) = 2.5500 eV、λ = 1240/2.55 = 486.2745 nm。hc の直接計算 1241.5730 eV·nm との差 0.1269% は丸めの範囲</li>
+<li>④ 系列と対応原理——バルマー系列は 656.4706 → 486.2745 → 434.1737 → 410.2941 → 限界 364.7059 nm と詰まる。リュードベリ式と厳密に一致し、f<sub>ph</sub>/f<sub>orb</sub> の比は n=100 で 1.015203 まで 1 に近づく</li>
+<li>⑤ 極限の監査——n=10 で r = 5.2900 nm・E = −0.1360 eV・間隔 0.031901 eV、n=100 で間隔 0.000028 eV。イオン化は n=1 から 13.6000 eV、n=2 から 3.4000 eV、n=4 から 0.8500 eV</li>
+<li>⑥ 逆算——656.4706 nm から Rλ = 7.200000、1/4 − 1/7.2 = 0.111111 = 1/9 で n = 3.000000。波長 ±1% でも最も近い整数は 3 で、同定範囲は 541.5330 nm より大きく 1013.0719 nm 以下</li>
+<li>⑦ 罠：ΔE の符号を逆にする（−2.5500 eV）、E<sub>n</sub> = −13.6/n と読む（364.7059 nm）、13.6000 eV を使う（91.1765 nm）、r ∝ n とする（r<sub>4</sub> = 0.2116 nm）、n=2 からのイオン化に 13.6000 eV とする</li>
+<li>⑧ 変えたら：3→2（1.888889 eV・656.4706 nm）、5→2（2.856000 eV・434.1737 nm）、He<sup>+</sup>（4→2 は 10.2000 eV・121.5686 nm で水素の 2→1 と同じ波長）</li>
+</ul>
+<p>図の縮尺：切り分けマップ下段の軌道の半径は r<sub>n</sub>×38 px/nm、①の軌道の半径は r<sub>4</sub> が 108 px になる縮尺（r<sub>n</sub>×127.6 px/nm）で、速さの矢印は v<sub>1</sub> が 44 px になる縮尺です。②の準位の高さは |E|×12 px/eV、K・U の棒は値×9 px/eV、③の準位の間隔は ΔE×40 px/eV、波の周期は λ×0.09 px/nm です。④の波長軸は 340 nm→60 px・700 nm→380 px、対応原理の棒は比×52 px、⑥の軸は n の連続値 1 単位が 300 px です。⑤の箱と⑦の箱は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① 軌道の量子化：半径は n<sup>2</sup> に比例し、速さは 1/n に比例する</h2>
+<p>まずスライスを決めます。見るのは円軌道です。軌道半径は r<sub>n</sub> = n<sup>2</sup>a<sub>0</sub> で、a<sub>0</sub> = 0.0529 nm に対して r<sub>1</sub> = 0.0529 nm → 0.0529 nm、r<sub>2</sub> = 0.2116 nm → 0.212 nm、r<sub>3</sub> = 0.4761 nm → 0.476 nm、r<sub>4</sub> = 0.8464 nm → 0.846 nm、r<sub>5</sub> = 1.3225 nm → 1.32 nm です。半径は n<sup>2</sup> に比例するので、n が2倍になると半径は4倍になります。速さは運動エネルギー K<sub>n</sub> = 13.6/n<sup>2</sup> eV から v<sub>n</sub> = √(2K<sub>n</sub>e/m<sub>e</sub>) と決まります。n=1 では v<sub>1</sub> = 2.187039×10<sup>6</sup> m/s → 2.19×10<sup>6</sup> m/s、n=2 では v<sub>2</sub> = 1.093519×10<sup>6</sup> m/s → 1.09×10<sup>6</sup> m/s、n=4 では v<sub>4</sub> = 5.467597×10<sup>5</sup> m/s → 5.47×10<sup>5</sup> m/s です。速さは 1/n に比例します（v<sub>1</sub>/v<sub>4</sub> = 4.0000）。外側の軌道ほど大きく、ゆっくり回ります。</p>
+<svg class="fig" data-scene="scene-bohrOrbitMap-orbitQuant" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="軌道の量子化。n=1〜4の円軌道で、半径はrn×127.6px/nm（r4=108px）。r1=0.0529、r2=0.2116、r3=0.4761、r4=0.8464nm。電子の速さの矢印は接線方向で、長さはvn×縮尺（v1=44px）。v1=2.187039e6、v4=0.546760e6m/s。mvrの差は-0.1158%で、vは1/nに比例する。"></svg>
+<script type="application/json" id="scene-bohrOrbitMap-orbitQuant">{"type":"bohrOrbitMap","phase":"orbitQuant","E1":13.6,"hc":1240,"h":6.63e-34,"me":9.11e-31,"e":1.602e-19,"a0":5.29e-11,"c":300000000,"sensF":1.01}</script>
+<p>軌道を監査します。角運動量 m<sub>e</sub>v<sub>n</sub>r<sub>n</sub> は、半径が n<sup>2</sup> に比例し速さが 1/n に比例するので、積は n に比例します。数値は n×1.053976×10<sup>−34</sup> で、ħ = h/2π = 1.055197×10<sup>−34</sup> との比は n×0.998842 です。つまり mvr/ħ は n=1 で 0.998842、n=2 で 1.997685、n=4 で 3.995369 となり、与件（13.6・0.529・6.63 など）の丸めによる −0.1158% の差の範囲で mvr = nħ と一致します。完全一致とは言いません。同じ監査はド・ブロイ波長でもできます。n=1 のド・ブロイ波長 h/(m<sub>e</sub>v<sub>1</sub>) = 0.332766 nm と円周 2πa<sub>0</sub> = 0.332381 nm の比は 1.001159 で、円周に波が1つちょうど入ることが丸めの範囲で確かめられます。半径を r ∝ n と誤ると r<sub>4</sub> = 0.2116 nm になり、mvr は 4ħ の 0.2497 倍しかなく、量子化条件を満たさないことで検出できます（⑦の罠4）。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>r<sub>n</sub> = n<sup>2</sup>a<sub>0</sub>（r<sub>4</sub> = 0.8464 nm）、v<sub>n</sub> = v<sub>1</sub>/n。次の②では、速さのもとである運動エネルギーと、位置エネルギーへの内訳を見ます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① r<sub>1</sub> = 0.0529・r<sub>2</sub> = 0.2116・r<sub>3</sub> = 0.4761・r<sub>4</sub> = 0.8464 nm（n<sup>2</sup> に比例）、v<sub>1</sub> = 2.187039×10<sup>6</sup>・v<sub>4</sub> = 5.467597×10<sup>5</sup> m/s（1/n に比例）、mvr/ħ = 0.998842n が差 −0.1158% の丸めの範囲で n と一致することを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② エネルギーの監査：E = −K、U = 2E で、下へ落ちると速くなる</h2>
+<p>準位のスライスです。全エネルギー E<sub>n</sub> = −13.6/n<sup>2</sup> eV を、運動エネルギーと位置エネルギーに分けます。円運動では向心力がクーロン力とつり合うことから、K<sub>n</sub> = +13.6/n<sup>2</sup> eV、U<sub>n</sub> = −27.2/n<sup>2</sup> eV となります。したがって全準位で E = −K、U = 2E が成り立ちます。n=2 では E = −3.4000 eV → −3.40 eV、K = 3.4000 eV → 3.40 eV、U = −6.8000 eV → −6.80 eV です。n=4 では E = −0.8500 eV → −0.850 eV、K = 0.8500 eV → 0.850 eV、U = −1.7000 eV → −1.70 eV です。n=1 では E = −13.6000 eV、n=3 では E = −1.5111 eV → −1.51 eV です。準位図では、n が大きいほど準位は 0 に近づいて詰まっていきます。</p>
+<svg class="fig" data-scene="scene-bohrOrbitMap-energyLevels" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの監査。左は準位図で、高さは|E|×12px/eV、n=1〜4とn=∞、4→2の矢印。右はKとUの棒で、値は9px/eV。n=2ではU=-6.8000、K=3.4000、E=-3.4000eV。n=4ではU=-1.7000、K=0.8500、E=-0.8500eV。Uの棒はKの棒の2倍で、E=-K・U=2E。下へ落ちるとKは増える。"></svg>
+<script type="application/json" id="scene-bohrOrbitMap-energyLevels">{"type":"bohrOrbitMap","phase":"energyLevels","E1":13.6,"hc":1240,"h":6.63e-34,"me":9.11e-31,"e":1.602e-19,"a0":5.29e-11,"c":300000000,"sensF":1.01}</script>
+<p>内訳を監査します。図の棒では、U の棒の長さは K の棒のちょうど2倍で、E の目盛りは K の棒の先端と軸に対して対称の位置にあります。これが E = −K・U = 2E の図による監査です。4→2 の落下では、K は 0.8500 eV から 3.4000 eV へ 2.5500 eV 増え、U は −1.7000 eV から −6.8000 eV へ 5.1000 eV 下がります。差し引き E は 2.5500 eV 下がります。電子は下の準位へ落ちると速くなります（①で v<sub>2</sub> は v<sub>4</sub> の2倍でした）。それでも全エネルギーが下がるのは、位置エネルギーが運動エネルギーの増加分の2倍下がるためです。「エネルギーを失うのだから遅くなるはず」と考えるのはこの内訳を見落としています。失った分 2.5500 eV が、次の③で光子になります。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>E<sub>4</sub> = −0.8500 eV、E<sub>2</sub> = −3.4000 eV。次の③では、この差が光子のエネルギーになります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② K<sub>n</sub> = +13.6/n<sup>2</sup>・U<sub>n</sub> = −27.2/n<sup>2</sup> eV で E = −K・U = 2E、n=2 で −3.4000 / 3.4000 / −6.8000 eV、4→2 では K が 2.5500 eV 増えて U が 5.1000 eV 下がることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 光子の放出：4→2 で 2.5500 eV、486.2745 nm</h2>
+<p>光子のスライスです。電子が n=4 から n=2 へ落ちると、エネルギーの差が光子として放出されます。符号は「上の準位 − 下の準位」で、ΔE = E<sub>4</sub> − E<sub>2</sub> = (−0.8500) − (−3.4000) = 2.5500 eV → 2.55 eV です。波長は λ = hc/ΔE = 1240/2.55 = 486.2745 nm → 486 nm で、可視光の青緑の光（Hβ 線）です。振動数は f = c/λ = 6.169355×10<sup>14</sup> Hz → 6.17×10<sup>14</sup> Hz です。符号を逆にして E<sub>2</sub> − E<sub>4</sub> = −2.5500 eV とすると光子のエネルギーが負になってしまいます。放出では上の準位の方がエネルギーが高い（負の絶対値が小さい）ので、差は正になることで検出できます（⑦の罠1）。</p>
+<svg class="fig" data-scene="scene-bohrOrbitMap-photonEmission" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光子の放出。n=4（E=-0.8500eV）からn=2（E=-3.4000eV）への矢印で、間隔はΔE×40px/eV、ΔE=2.5500eV。右は光子の波で、周期はλ×0.09px/nm、λ=486.2745nm、f=6.169355e14Hz。E=hf経路では2.553235eV。hcの直接計算1241.5730との差0.1269%は丸め。可視光・青緑。"></svg>
+<script type="application/json" id="scene-bohrOrbitMap-photonEmission">{"type":"bohrOrbitMap","phase":"photonEmission","E1":13.6,"hc":1240,"h":6.63e-34,"me":9.11e-31,"e":1.602e-19,"a0":5.29e-11,"c":300000000,"sensF":1.01}</script>
+<p>光子を監査します。hc を h・c・e から直接計算すると 1241.5730 eV·nm → 1240 eV·nm となり、与件 1240 eV·nm との差は 0.1269% です。このため E = hf の経路では光子のエネルギーが 2.553235 eV → 2.55 eV となり、hc 経路の 2.5500 eV とはこの丸めの範囲で一致します。3桁で完全一致とは言いません。波長 486.2745 nm は、④で見るバルマー系列限界 364.7059 nm より長く、可視光域（およそ 380〜700 nm）の中にあります。光子のエネルギーに基底状態の束縛エネルギー 13.6000 eV を使うと λ = 91.1765 nm の紫外線になってしまい、バルマー系列が可視光域であることと合いません（⑦の罠3）。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>ΔE = 2.5500 eV、λ = 486.2745 nm。次の④では、この遷移を系列全体と対応原理の中で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ΔE = E<sub>4</sub> − E<sub>2</sub> = 2.5500 eV、λ = 486.2745 nm、f = 6.169355×10<sup>14</sup> Hz、hc の直接計算 1241.5730 eV·nm との差 0.1269% が丸めの範囲で、E = hf 経路の 2.553235 eV と一致することを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 系列と対応原理の監査：限界 364.7059 nm と、比が 1 へ近づくこと</h2>
+<p>監査のスライスです。まず系列で監査します。下の準位を n=2 に固定したバルマー系列では、3→2 が 1.888889 eV・656.4706 nm → 656 nm（Hα 線・赤）、4→2 が 2.5500 eV・486.2745 nm、5→2 が 2.856000 eV・434.1737 nm → 434 nm、6→2 が 3.022222 eV・410.2941 nm → 410 nm です。上の準位を上げるほど波長は短くなり、系列限界（n→∞→2）の 3.4000 eV・364.7059 nm → 365 nm へ詰まっていきます。有限の n の遷移では、波長は必ず限界より長くなります。ライマン系列限界（→1）は 13.6000 eV・91.1765 nm、パッシェン限界（→3）は 1.511111 eV・820.5882 nm → 821 nm です。リュードベリ式 1/λ = R(1/2<sup>2</sup> − 1/4<sup>2</sup>)（R = 13.6/1240 = 0.01096774 /nm = 1.096774×10<sup>7</sup> /m）からも λ = 486.274510 nm → 486 nm が得られ、エネルギー経路と厳密に一致します。E<sub>n</sub> = −13.6/n（n<sup>2</sup> でない）と読むと 4→2 の ΔE が 3.4000 eV・λ = 364.7059 nm になりますが、これは系列限界そのもので、有限の遷移では限界より長い波長になることで検出できます（⑦の罠2）。</p>
+<svg class="fig" data-scene="scene-bohrOrbitMap-seriesAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="系列の監査。波長軸は340nmから700nm（60pxから380px）。バルマー系列は3→2が656.4706、4→2が486.2745、5→2が434.1737、6→2が410.2941nmで、限界364.7059nm（n→∞→2）へ詰まる。R=0.01096774/nmで、1/λ=R(1/4-1/16)。可視光域の中にある。"></svg>
+<script type="application/json" id="scene-bohrOrbitMap-seriesAudit">{"type":"bohrOrbitMap","phase":"seriesAudit","E1":13.6,"hc":1240,"h":6.63e-34,"me":9.11e-31,"e":1.602e-19,"a0":5.29e-11,"c":300000000,"sensF":1.01}</script>
+<p>次に対応原理で監査します。軌道の回転数 f<sub>orb</sub>(n) = v<sub>n</sub>/(2πr<sub>n</sub>) と、n→n−1 の光子の振動数 f<sub>ph</sub> の比は、代数的には (2n−1)n/(2(n−1)<sup>2</sup>) になります。n=2 で 3.000000、n=3 で 1.875000、n=10 で 1.172840、n=100 で 1.015203 です。直接計算した比は 3.000328・1.875205・1.172968・1.015314 で、代数値との比は一律 1.000109（与件の丸め 0.0109%）です。n が大きいほど比は 1 に近づきます。大きな n では、光子の振動数が電子の回転数に一致します。これが対応原理で、量子的な遷移が古典的な回転とつながることを示します。準位間隔でも同じ比が現れます。n→n−1 の ΔE は 13.6×(2n−1)/(n<sup>2</sup>(n−1)<sup>2</sup>) で、大きな n では 27.2/n<sup>3</sup> に近づきます。n=10 では間隔 0.031901 eV に対して近似 0.027200 eV で比は 1.172840、n=100 では間隔 0.000028 eV に対して近似 0.000027 eV で比は 1.015203 です。間隔の比と振動数の比が同じ数になることも、2つの経路の監査になります。</p>
+<svg class="fig" data-scene="scene-bohrOrbitMap-correspondence" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="対応原理の監査。fph/forbの代数値の棒で、高さは比×52px、破線は比1。n=2で3.000000、n=3で1.875000、n=10で1.172840、n=100で1.015203。直接計算との差は0.0109%の丸め。nが大きいほど1に近づく（対応原理）。"></svg>
+<script type="application/json" id="scene-bohrOrbitMap-correspondence">{"type":"bohrOrbitMap","phase":"correspondence","E1":13.6,"hc":1240,"h":6.63e-34,"me":9.11e-31,"e":1.602e-19,"a0":5.29e-11,"c":300000000,"sensF":1.01}</script>
+<div class="bridge"><strong>答え（④まで）：</strong>4→2 は 2.5500 eV・486.2745 nm で、バルマー系列限界 364.7059 nm より長く、リュードベリ式と一致します。対応原理の比は n=100 で 1.015203 まで 1 に近づきます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ バルマー系列 656.4706・486.2745・434.1737・410.2941 nm が限界 364.7059 nm へ詰まり、リュードベリ式（R = 0.01096774 /nm）と一致し、f<sub>ph</sub>/f<sub>orb</sub> の比が 3.000000・1.875000・1.172840・1.015203 と 1 へ近づくこと（直接計算との差 0.0109% は丸め）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 極限の監査：n→∞ で E→0、間隔→0、比→1</h2>
+<p>極限の監査です。n=1 では r = 0.0529 nm、E = −13.6000 eV で、最も小さく最も深い準位です。n=10 では r = 5.2900 nm → 5.29 nm、E = −0.1360 eV → −0.136 eV、隣との間隔は 0.031901 eV → 0.0319 eV です。n=100 では r = 529.0000 nm → 529 nm、E = −0.001360 eV、間隔は 0.000028 eV です。n→∞ では E→0（イオン化）、間隔→0、対応原理の比→1 となります。軌道は大きく、準位は連続的になり、古典的な回転と区別がつかなくなります。イオン化エネルギーは準位ごとに違います。n=1 からは 13.6000 eV（91.1765 nm）、n=2 からは 3.4000 eV（364.7059 nm）、n=4 からは 0.8500 eV（1458.8235 nm → 1460 nm）です。n=2 の電子をイオン化するのに 13.6000 eV が必要とするのは罠で、E<sub>2</sub> = −3.4000 eV で 0 まであと 3.4000 eV であることで検出できます（⑦の罠5）。</p>
+<svg class="fig" data-scene="scene-bohrOrbitMap-limitAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。n=1ではr=0.0529nm、E=-13.6000eV、イオン化13.6000eV・91.1765nm。n=10ではr=5.2900nm、E=-0.1360eV、間隔0.031901eV・比1.172840。n=100ではr=529.0000nm、E=-0.001360eV、間隔0.000028eV・比1.015203。n=∞ではE=0.0000eV、間隔0・比1。イオン化は準位ごとに違う。"></svg>
+<script type="application/json" id="scene-bohrOrbitMap-limitAudit">{"type":"bohrOrbitMap","phase":"limitAudit","E1":13.6,"hc":1240,"h":6.63e-34,"me":9.11e-31,"e":1.602e-19,"a0":5.29e-11,"c":300000000,"sensF":1.01}</script>
+<p>極限を監査します。n=1 の間隔は隣の準位との差が大きく、準位は離れています。n が増えると間隔は 27.2/n<sup>3</sup> に近づきながら 0 へ向かいます。E が 0 へ近づくことは、束縛が弱くなることに対応します。対応原理の比が 1 へ近づくことは、大きな n で量子的な描像が古典的な描像へつながることです。極限の監査は、①の r ∝ n<sup>2</sup> と ②の E ∝ −1/n<sup>2</sup> の向きが正しいことの確認にもなります。半径は際限なく大きくなり、エネルギーは 0 へ下から近づきます。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>n=100 で間隔 0.000028 eV・比 1.015203、n→∞ で E→0。次の⑥では、観測した波長を逆向きに使って n を復元します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ n=10 で r = 5.2900 nm・E = −0.1360 eV・間隔 0.031901 eV、n=100 で r = 529.0000 nm・E = −0.001360 eV・間隔 0.000028 eV、イオン化が n=1 から 13.6000・n=2 から 3.4000・n=4 から 0.8500 eV であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：656.4706 nm から n = 3.000000、感度は小さい</h2>
+<p>最後のスライスです。今度は向きを逆にします。バルマー系列の光を観測して波長 656.4706 nm → 656 nm を測ったとします。リュードベリ式 1/λ = R(1/4 − 1/n<sup>2</sup>) を n について解くと n = 1/√(1/4 − 1/(Rλ)) です。Rλ = 0.01096774×656.4706 = 7.200000、1/(Rλ) = 0.138889、1/4 − 0.138889 = 0.111111 = 1/9 となり、n = 3.000000 → 3.00 です。観測波長 486.2745 nm では Rλ = 5.333333 で n = 4.000000 → 4.00 となり、主遷移 4→2 が復元できます。系列限界 364.7059 nm からは、hc/λ = 3.4000 eV と、n=2 からのイオン化エネルギーが逆算できます。波長を測るだけで、どの準位から落ちたかが決まります。</p>
+<svg class="fig" data-scene="scene-bohrOrbitMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。656.4706nmからRλ=7.200000、1/4-0.138889=0.111111=1/9でn=3.0000。486.2745nmではn=4.0000。限界からは3.4000eV。下段はnの連続値の軸（2.5から3.5、1単位300px）で、波長+1%で2.981606、-1%で3.019121、どちらも3.0000の近く。同定範囲は541.5330〜1013.0719nmで、整数は不変。"></svg>
+<script type="application/json" id="scene-bohrOrbitMap-inverse">{"type":"bohrOrbitMap","phase":"inverse","E1":13.6,"hc":1240,"h":6.63e-34,"me":9.11e-31,"e":1.602e-19,"a0":5.29e-11,"c":300000000,"sensF":1.01}</script>
+<p>逆算を監査します。復元した n = 3 から③を計算し直すと λ = 656.4706 nm に戻ります。感度も見ます。波長の測定が +1%（663.0353 nm → 663 nm）ずれると n の連続値は 2.981606、−1%（649.9059 nm → 650 nm）では 3.019121 です。どちらも最も近い整数は 3 で、同定は変わりません。n=3 と同定できる波長範囲は、連続値が 2.5 以上 3.5 未満の範囲で、541.5330 nm より大きく 1013.0719 nm 以下です。測定の余裕が大きいことが分かります。これは、n が整数であること（量子化）が測定の誤差を吸収するためです。波長が少しずれても、答えは整数のままです。</p>
+<div class="bridge"><strong>橋渡し量（⑥の答え）：</strong>656.4706 nm → Rλ = 7.200000 → n = 3.000000（486.2745 nm では n = 4.000000）。感度は ±1% で 2.981606 / 3.019121、同定範囲は 541.5330〜1013.0719 nm です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 656.4706 nm から Rλ = 7.200000・1/4 − 0.138889 = 0.111111 = 1/9 で n = 3.000000、486.2745 nm で n = 4.000000、感度が +1% で 2.981606・−1% で 3.019121、同定範囲が 541.5330〜1013.0719 nm であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠と変えたら</h2>
+<p>罠1：ΔE の符号を逆にして E<sub>2</sub> − E<sub>4</sub> = −2.5500 eV とする——まちがいです。光子のエネルギーが負になってしまいます。放出では「上の準位 − 下の準位」が正になることで検出できます。罠2：E<sub>n</sub> = −13.6/n（n<sup>2</sup> でない）と読む——まちがいです。4→2 の ΔE が 3.4000 eV・λ = 364.7059 nm になりますが、これはバルマー系列限界そのもので、有限の n の遷移では限界より長い波長になることで検出できます。罠3：4→2 の光子エネルギーに 13.6000 eV を使う——まちがいです。λ = 91.1765 nm はライマン限界で紫外線になり、バルマー系列は可視光域（364.7059 nm より長い）であることで検出できます。</p>
+<svg class="fig" data-scene="scene-bohrOrbitMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠と変えたら。罠1は-2.5500eVに対して正2.5500eV。罠2は364.7059nmに対して正486.2745nm。罠3は91.1765nmに対して正486.2745nm。罠4はr4=0.2116に対して正0.8464nm。罠5は13.6000eVに対して正3.4000eV。変えたらAは3→2で1.888889eV・656.4706nm、Bは5→2で2.856000eV・434.1737nm、CはHe+で10.2000eV・121.5686nm。"></svg>
+<script type="application/json" id="scene-bohrOrbitMap-traps">{"type":"bohrOrbitMap","phase":"traps","E1":13.6,"hc":1240,"h":6.63e-34,"me":9.11e-31,"e":1.602e-19,"a0":5.29e-11,"c":300000000,"sensF":1.01}</script>
+<p>罠4：軌道半径を r<sub>n</sub> ∝ n とする——まちがいです。r<sub>4</sub> = 0.2116 nm（正しくは 0.8464 nm）になり、mvr の監査で 4ħ の 0.2497 倍しかなく、量子化条件を満たさないことで検出できます。罠5：n=2 からのイオン化に 13.6000 eV が必要とする——まちがいです。正しくは 3.4000 eV（λ = 364.7059 nm）で、E<sub>2</sub> = −3.4000 eV で 0 まであと 3.4000 eV であることで検出できます。5つの罠はすべて、符号・系列限界・可視光域・mvr の監査・準位の値のどれかで検出できます。</p>
+<p>(A) 遷移を 3→2 に変える場合です。ΔE = 1.888889 eV → 1.89 eV、λ = 656.4706 nm（Hα 線・赤）です。⑥の逆算測定の観測波長はこの遷移のものです。(B) 遷移を 5→2 に変える場合です。ΔE = 2.856000 eV → 2.86 eV、λ = 434.1737 nm です。n を上げるほど波長は系列限界 364.7059 nm に近づきますが、越えることはありません。(C) He<sup>+</sup>（Z = 2、水素様イオン）に変える場合です。E<sub>n</sub> = −54.4/n<sup>2</sup> eV、r<sub>n</sub> = a<sub>0</sub>n<sup>2</sup>/2、v<sub>n</sub> = 2v<sub>1</sub>/n となります。r<sub>1</sub> = 0.026450 nm → 0.0265 nm、v<sub>1</sub> = 4.374078×10<sup>6</sup> m/s → 4.37×10<sup>6</sup> m/s です。4→2 は ΔE = 10.2000 eV → 10.2 eV・λ = 121.5686 nm → 122 nm で、水素の 2→1 とちょうど同じ波長になります（Z<sup>2</sup> の4倍と準位の組み合わせが相殺する監査です）。3→2 は 7.555556 eV・164.1176 nm → 164 nm、イオン化エネルギーは 54.4000 eV → 54.4 eV（22.7941 nm → 22.8 nm）です。3つの変奏とも、手順（軌道と準位で切り分け、ΔE を橋渡し量として、系列と極限で監査する）は同じです。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠1の −2.5500 eV に対して正は 2.5500 eV、罠2の 364.7059 nm は系列限界、罠3の 91.1765 nm はライマン限界、罠4の r<sub>4</sub> = 0.2116 nm は mvr が 4ħ の 0.2497 倍、罠5に対して正は 3.4000 eV、変えたらA〜Cの値（656.4706 nm、434.1737 nm、He<sup>+</sup> の 121.5686 nm）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第49問です。①軌道の量子化では、半径が n<sup>2</sup> に比例し速さが 1/n に比例することを見ました（r<sub>4</sub> = 0.8464 nm、mvr/ħ = 0.998842n は差 −0.1158% の丸めの範囲で一致）。②エネルギーの監査では、E = −K・U = 2E の内訳を見ました（下へ落ちると K は増えますが、U がその2倍下がります）。③光子の放出では、4→2 で 2.5500 eV・486.2745 nm を得ました（hc の差 0.1269% は丸めの範囲）。④系列と対応原理の監査では、バルマー系列が限界 364.7059 nm へ詰まることと、比が n=100 で 1.015203 まで 1 に近づくことを見ました。⑤極限の監査では、n→∞ で E→0・間隔→0・比→1 を見ました。⑥逆算測定では、656.4706 nm から n = 3.000000 を復元し、感度が小さいことを見ました。軌道と準位で切り分け、橋渡し量「r<sub>n</sub>・E<sub>n</sub>・ΔE」でつなぐことが、この問題の要点です。与件の丸めによる3件の差は、完全一致ではなく丸めの範囲の一致として扱います。</p>
+<p>土台で確かめる：<a href="bohr.html">第21問：ボーア模型・ド・ブロイ波長</a>（準位と遷移の土台。HT の新しい点は軌道の量子化と対応原理）、<a href="excitation-emission-grating-map.html">組み合わせ問題GP：切り分けマップ第19問 電子加速→衝突励起の閾値→発光経路→回折格子</a>（放出経路の土台）、<a href="grating-photo-map.html">組み合わせ問題GN：切り分けマップ第17問 回折格子→波長→光子→光電効果</a>（波長から光子への土台）、<a href="doppler-reflect-beat-map.html">組み合わせ問題HS：切り分けマップ第48問 反射ドップラー：直接音→壁の音源化→うなり→波長と時刻の監査→極限の監査→逆算測定</a>（前問。HS は音の経路、HT は軌道と準位）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBohrOrbitMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
