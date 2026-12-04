@@ -1619,6 +1619,12 @@
   <p><a href="content/mechanics/sound-decibel-map.html">切り分けマップ第64問 音の強さ・デシベルの監査——強さの定義→デシベルの定義→距離の監査→2音源の監査→罠の監査→音源数の監査→逆算測定→変化の監査のドリルを開く →</a></p>
   <p id="progress-combo-sound-decibel-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第65問。系の切り分け（熱を出す側と受ける側）と相の切り分け（温度が上がる区間と横ばいの区間）と分岐の切り分け（式の前に Q<sub>rel</sub> と mL を比べる）（熱量と熱容量→混合平衡→横ばい→分岐→罠→容器→逆算→変化）で切り、橋渡し量（Q・C・ΔT・mL・T<sub>eq</sub>・余り/不足の熱量）でつなぐ。設定は断熱された系、水 c = 4200・氷 2100・アルミ 900 J/(kg・K)、融解熱 330000 J/kg、容器の熱容量 120 J/K は⑥⑦のみ。第25問（熱量・比熱）とは違い、IJ は分岐判定・容器・逆算の感度まで監査する。第16問（熱サイクル）とは違い、IJ は仕事ではなく熱量保存が主題。IE（分子運動論）とは違い、IJ は温度変化と熱量の巨視的な監査。HY（カルノー）とは違い、IJ は相転移を含む熱量保存で切り分ける。II（デシベル）とは違い、IJ は対数ではなく分岐判定で切り分ける。①熱量：水 C = 2100.0000 J/K、Q = 84000.0000 J、アルミは 18000.0000 J（比 4.6667）、同じ Q で ΔT = 186.6667 K。②混合：水-水は 44.0000°C（交換 60480.0000 J）、アルミ-水は 29.1139°C、平均 50.0000°C は誤り。③横ばい：8400.0000/66000.0000/33600.0000 J、合計 108000.0000 J・540.0000 s、融解は 61.1111%、傾きは氷 2.3810・水 1.1905 K/kJ。④分岐：場合Aは 20.2381°C（全部とける）、場合Bは 0.0000°C（氷 0.1364 kg 残る）、しきい値は 31.4286°C。⑤罠：単純平均・質量平均・融解熱忘れ（33.3333°C）・ΔT（126000.0000 J）・潜熱無視（29.2857°C）・分岐（−15.3061°C は不可能）。⑥容器：T<sub>eq</sub> = 24.1026°C、内訳は水 8615.3846 J・容器 492.3077 J（5.4054%）。⑦逆算：c = 600.0000 J/(kg・K)（2経路一致）、容器無視は 567.5676、L は 330000.0000 J/kg。⑧変化：氷0.30 kg で分岐反転、水20°C で 3.5714°C、500 W で 216.0000 s、氷 −20°C で 18.5714°C。橋渡し量は「Q・C・ΔT・mL・T<sub>eq</sub>・余り/不足の熱量」。</p>
+  <p><a href="content/mechanics/calorimetry-map.html">切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査のドリルを開く →</a></p>
+  <p id="progress-combo-calorimetry-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2357,6 +2363,8 @@
       p.comboBuoyancyArchimedesMapDone ? '進捗：組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小を完了済み ✓' : '進捗：まだ組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小は未完了';
     document.getElementById('progress-combo-sound-decibel-map').textContent =
       p.comboSoundDecibelMapDone ? '進捗：組み合わせ問題II：切り分けマップ第64問 音の強さ・デシベルの監査——強さの定義→デシベルの定義→距離の監査→2音源の監査→罠の監査→音源数の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題II：切り分けマップ第64問 音の強さ・デシベルの監査——強さの定義→デシベルの定義→距離の監査→2音源の監査→罠の監査→音源数の監査→逆算測定→変化の監査は未完了';
+    document.getElementById('progress-combo-calorimetry-map').textContent =
+      p.comboCalorimetryMapDone ? '進捗：組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2659,6 +2667,7 @@
     document.getElementById('progress-combo-polarization-malus-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-buoyancy-archimedes-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-sound-decibel-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-calorimetry-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

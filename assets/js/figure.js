@@ -11664,6 +11664,260 @@ function soundDecibelMapForces(data) {
   ];
 }
 
+function calorimetryMapDerived(data) {
+  const cw = data.cw, cice = data.cice, cAl = data.cAl, Lf = data.Lf;
+  const Pheat = data.Pheat, Ccont = data.Ccont, cmTrue = data.cmTrue;
+  // 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→
+  // 罠の監査→容器の熱容量→逆算測定→変化の監査。
+  // 切り分け軸は「系の切り分け（熱を出す側と受ける側）」「相の切り分け（温度が上がる区間と
+  // 横ばいの区間）」「分岐の切り分け（式の前に Q_rel と mL を比べる）」。
+  // 橋渡し量は Q・C=mc・ΔT・mL・T_eq・余り/不足の熱量。与件：水 cw=4200、氷 cice=2100、
+  // アルミ cAl=900 J/(kg・K)、融解熱 Lf=330000 J/kg、融点 0°C、ヒーター 200 W。
+  // 断熱された系。容器の熱容量 Ccont=120 J/K は⑥⑦でのみ数える。比熱は温度によらず一定。
+  const C = (m, c) => m * c;
+  const mixT = (C1, T1, C2, T2) => (C1 * T1 + C2 * T2) / (C1 + C2);
+  // ①熱量と熱容量：Q=CΔT。ΔT は変化の幅（°C でも K でも同じ数、273 を足さない）。
+  const step1 = {
+    Cw05: C(0.5, cw), Qw: C(0.5, cw) * 40,
+    CAl05: C(0.5, cAl), QAl: C(0.5, cAl) * 40,
+    ratio: (C(0.5, cw) * 40) / (C(0.5, cAl) * 40),
+    dTAlSameQ: (C(0.5, cw) * 40) / C(0.5, cAl),
+    Cice02: C(0.2, cice), Qice: C(0.2, cice) * 20,
+  };
+  step1.TAlSameQ = 20 + step1.dTAlSameQ;
+  // ②混合平衡：重みは質量ではなく熱容量 C。T_eq=(C1T1+C2T2)/(C1+C2)。
+  const Ch = C(0.4, cw), Cc = C(0.6, cw);
+  const Tww = mixT(Ch, 80, Cc, 20);
+  const CAl03 = C(0.3, cAl), Cw05 = C(0.5, cw);
+  const TAlw = mixT(CAl03, 100, Cw05, 20);
+  const step2 = {
+    Ch, Cc, Tww, QwwHot: Ch * (80 - Tww), QwwCold: Cc * (Tww - 20),
+    avgTrap: 50, avgErr: 50 - Tww,
+    CAl03, Cw05, TAlw, QAlLost: CAl03 * (100 - TAlw), QwGain: Cw05 * (TAlw - 20),
+    massTrap: (0.3 * 100 + 0.5 * 20) / 0.8,
+  };
+  // ③相転移の横ばい：氷 0.20 kg（-20°C）を 200 W で加熱。融解中は 0°C で横ばい。
+  const Qa = C(0.2, cice) * 20, Qb = 0.2 * Lf, Qc = C(0.2, cw) * 40;
+  const step3 = {
+    Qa, ta: Qa / Pheat, Qb, tb: Qb / Pheat, Qc, tc: Qc / Pheat,
+    Qtot: Qa + Qb + Qc, ttot: (Qa + Qb + Qc) / Pheat,
+    meltShare: (Qb / (Qa + Qb + Qc)) * 100,
+    slopeIce: 1000 / C(0.2, cice), slopeWater: 1000 / C(0.2, cw),
+    Qmid: Qa + Qb / 2, tmid: (Qa + Qb / 2) / Pheat, meltedMid: (Qb / 2) / Lf,
+    Q1end: Qa, Q2end: Qa + Qb, t1end: Qa / Pheat, t2end: (Qa + Qb) / Pheat,
+  };
+  // ④氷水混合の分岐判定：式の前に Q_rel（水が 0°C まで冷えて出せる熱量）と mL を比べる。
+  const QrelA = C(0.5, cw) * 40, QmeltA = 0.1 * Lf;
+  const QrelB = C(0.5, cw) * 10, QmeltB = 0.2 * Lf;
+  const step4 = {
+    QrelA, QmeltA, surplusA: QrelA - QmeltA, TA: (QrelA - QmeltA) / C(0.6, cw),
+    QrelB, QmeltB, deficitB: QmeltB - QrelB,
+    meltedB: QrelB / Lf, iceLeftB: 0.2 - QrelB / Lf, waterTotB: 0.5 + QrelB / Lf, TB: 0,
+    thrMass40: QmeltB / (cw * 40), thrTemp02: QmeltB / C(0.5, cw), thrTemp01: QmeltA / C(0.5, cw),
+  };
+  // ⑤罠：A単純平均、B質量平均、C融解熱忘れ、DΔTの取り違え、E潜熱無視、F分岐の選び間違い。
+  const trap = {
+    aWrong: 50, aTrue: Tww,
+    bWrong: step2.massTrap, bTrue: TAlw,
+    cWrong: (0.5 * 40 + 0.1 * 0) / 0.6, cTrue: step4.TA,
+    dWrong60: C(0.5, cw) * 60, dTrue: step1.Qw, dExcessPct: ((C(0.5, cw) * 60) / step1.Qw - 1) * 100,
+    dWrong313: C(0.5, cw) * 313,
+    eWrong: -20 + step3.Qmid / C(0.2, cw), eTrue: 0,
+    fWrong: (QrelB - QmeltB) / C(0.7, cw), fTrue: 0,
+  };
+  // ⑥容器の熱容量：Ccont=120 J/K（最初は水と同じ 20°C）。金属球 0.20 kg・100°C。
+  const Cmetal = 0.2 * cmTrue;
+  const Tf = mixT(Cmetal, 100, Cw05 + Ccont, 20);
+  const step6 = {
+    Cmetal, Tf, dTmetal: 100 - Tf, dTwater: Tf - 20,
+    Qmetal: Cmetal * (100 - Tf), Qwater: Cw05 * (Tf - 20), Qcont: Ccont * (Tf - 20),
+  };
+  step6.sharePct = (step6.Qcont / step6.Qmetal) * 100;
+  // ⑦逆算測定：T_eq から金属の比熱を2経路で逆算。容器無視は系統誤差。感度と L の逆算。
+  const cmOf = (T, withCont) => ((Cw05 + (withCont ? Ccont : 0)) * (T - 20)) / (0.2 * (100 - T));
+  const inv = {
+    Tf, cm1: cmOf(Tf, true),
+    CmetalRec: ((Cw05 + Ccont) * (Tf - 20)) / (100 - Tf),
+    cmIgnore: cmOf(Tf, false),
+    cmPlus: cmOf(Tf + 0.1, true), cmMinus: cmOf(Tf - 0.1, true),
+    cmRounded: cmOf(24.1026, true),
+    Lrec: (QrelA - C(0.6, cw) * step4.TA) / 0.1,
+    Lplus: (QrelA - C(0.6, cw) * (step4.TA + 0.1)) / 0.1,
+  };
+  inv.cm2 = inv.CmetalRec / 0.2;
+  inv.biasPct = (inv.cmIgnore / inv.cm1 - 1) * 100;
+  inv.sensPlusPct = (inv.cmPlus / inv.cm1 - 1) * 100;
+  inv.sensMinusPct = (inv.cmMinus / inv.cm1 - 1) * 100;
+  inv.LsensPct = (inv.Lplus / inv.Lrec - 1) * 100;
+  // ⑧変化の監査：A分岐反転、Bしきい値近く、C時間だけ、Dアルミ増量、E全質量2倍、F氷が-20°C。
+  const CAl06 = C(0.6, cAl);
+  const TD = mixT(CAl06, 100, Cw05, 20);
+  const QrelB2 = C(0.5, cw) * 20;
+  const step8 = {
+    QmeltA03: 0.3 * Lf, meltedA03: QrelA / Lf, iceLeftA03: 0.3 - QrelA / Lf, TA03: 0,
+    QrelB20: QrelB2, surplusB20: QrelB2 - QmeltA, TB20: (QrelB2 - QmeltA) / C(0.6, cw),
+    ttot500: step3.Qtot / 500, tplat500: Qb / 500,
+    CAl06, TD, QD: Cw05 * (TD - 20),
+    QrelX2: 2 * QrelA, TX2: (2 * QrelA - 2 * QmeltA) / C(1.2, cw),
+    QiceWarm01: C(0.1, cice) * 20,
+  };
+  step8.TFice = (QrelA - step8.QiceWarm01 - QmeltA) / C(0.6, cw);
+  step8.TFdiff = step4.TA - step8.TFice;
+  // ---- 図の幾何（棒・線の長さはすべて物理量×縮尺で決まる）----
+  const seg = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
+  const fScale = 60; // 熱量ベクトル：Q=84000 J あたり 60 px
+  const mapBoxes = [
+    { x: 6, y: 44, w: 90, h: 54 }, { x: 105, y: 44, w: 90, h: 54 },
+    { x: 204, y: 44, w: 90, h: 54 }, { x: 303, y: 44, w: 90, h: 54 },
+    { x: 303, y: 116, w: 90, h: 54 }, { x: 204, y: 116, w: 90, h: 54 },
+    { x: 105, y: 116, w: 90, h: 54 }, { x: 6, y: 116, w: 90, h: 54 },
+  ];
+  const mapArrows = [
+    { x1: 96, y1: 71, x2: 105, y2: 71 }, { x1: 195, y1: 71, x2: 204, y2: 71 },
+    { x1: 294, y1: 71, x2: 303, y2: 71 }, { x1: 348, y1: 98, x2: 348, y2: 116 },
+    { x1: 303, y1: 143, x2: 294, y2: 143 }, { x1: 204, y1: 143, x2: 195, y2: 143 },
+    { x1: 105, y1: 143, x2: 96, y2: 143 },
+  ];
+  // マップ小図・③の加熱曲線：横軸 Q、縦軸 T。横ばいは Q=8400〜74400（t=42〜372 s）。
+  const heatPts = (x0, qScale, y0C, tScale) => {
+    const X = (Q) => x0 + Q * qScale, Y = (T) => y0C - T * tScale;
+    return {
+      X, Y,
+      p0: { x: X(0), y: Y(-20), Q: 0, T: -20 },
+      p1: { x: X(step3.Q1end), y: Y(0), Q: step3.Q1end, T: 0 },
+      p2: { x: X(step3.Q2end), y: Y(0), Q: step3.Q2end, T: 0 },
+      p3: { x: X(step3.Qtot), y: Y(40), Q: step3.Qtot, T: 40 },
+      pmid: { x: X(step3.Qmid), y: Y(0), Q: step3.Qmid, T: 0 },
+    };
+  };
+  const miniQScale = 300 / step3.Qtot, miniTScale = 1;
+  const mp = heatPts(60, miniQScale, 248, miniTScale);
+  const mini = {
+    x0: 60, qScale: miniQScale, y0C: 248, tScale: miniTScale,
+    pts: [mp.p0, mp.p1, mp.p2, mp.p3], p1: mp.p1, p2: mp.p2, pmid: mp.pmid,
+    plateau: seg(mp.p1.x, mp.p1.y, mp.p2.x, mp.p2.y),
+    xAxis: seg(60, mp.Y(-20), 365, mp.Y(-20)),
+    yAxis: seg(60, 195, 60, mp.Y(-20)),
+    qTicks: [0, step3.Q1end, step3.Q2end, step3.Qtot].map((Q) => ({ Q, x: mp.X(Q), tick: seg(mp.X(Q), mp.Y(-20), mp.X(Q), mp.Y(-20) + 4) })),
+    tTicks: [40, 0, -20].map((T) => ({ T, y: mp.Y(T), tick: seg(54, mp.Y(T), 60, mp.Y(T)) })),
+  };
+  // ①定義：Q の棒は 0.0015 px/J、C の棒は 0.06 px/(J/K)、ΔT の棒は 0.675 px/K。
+  const df = {
+    qScale: 0.0015, cScale: 0.06, dtScale: 0.675,
+    qBars: [
+      { id: 'qw', y: 60, val: step1.Qw }, { id: 'qal', y: 84, val: step1.QAl },
+    ].map((b) => ({ ...b, x: 140, h: 13, w: b.val * 0.0015, endX: 140 + b.val * 0.0015 })),
+    cBars: [
+      { id: 'cw', y: 134, val: step1.Cw05 }, { id: 'cal', y: 158, val: step1.CAl05 }, { id: 'cice', y: 182, val: step1.Cice02 },
+    ].map((b) => ({ ...b, x: 140, h: 13, w: b.val * 0.06, endX: 140 + b.val * 0.06 })),
+    dtBars: [
+      { id: 'dtw', y: 232, val: 40 }, { id: 'dtal', y: 254, val: step1.dTAlSameQ },
+    ].map((b) => ({ ...b, x: 140, h: 13, w: b.val * 0.675, endX: 140 + b.val * 0.675 })),
+  };
+  // ②混合：T の棒は 3 px/°C、C の棒は 0.06 px/(J/K)。平均 50°C の破線つき。
+  const mx = {
+    tScale: 3, cScale: 0.06, x50: 140 + 50 * 3,
+    tBars: [
+      { id: 'wwT', y: 58, val: step2.Tww }, { id: 'wwTrap', y: 82, val: step2.avgTrap },
+      { id: 'alT', y: 106, val: step2.TAlw }, { id: 'alTrap', y: 130, val: step2.massTrap },
+    ].map((b) => ({ ...b, x: 140, h: 13, w: b.val * 3, endX: 140 + b.val * 3 })),
+    ref50: seg(140 + 50 * 3, 48, 140 + 50 * 3, 52), ref50b: seg(140 + 50 * 3, 144, 140 + 50 * 3, 148),
+    cBars: [
+      { id: 'ch', y: 180, val: step2.Ch }, { id: 'cc', y: 204, val: step2.Cc },
+      { id: 'cal', y: 228, val: step2.CAl03 }, { id: 'cw', y: 252, val: step2.Cw05 },
+    ].map((b) => ({ ...b, x: 140, h: 13, w: b.val * 0.06, endX: 140 + b.val * 0.06 })),
+  };
+  // ③横ばい：Q は 280 px/108000 J、T は 2 px/K。区間の境は Q=8400/74400/108000。
+  const plQScale = 280 / step3.Qtot, plTScale = 2;
+  const pp = heatPts(70, plQScale, 180, plTScale);
+  const pl = {
+    x0: 70, qScale: plQScale, y0C: 180, tScale: plTScale,
+    pts: [pp.p0, pp.p1, pp.p2, pp.p3], p0: pp.p0, p1: pp.p1, p2: pp.p2, p3: pp.p3, pmid: pp.pmid,
+    plateau: seg(pp.p1.x, pp.p1.y, pp.p2.x, pp.p2.y),
+    xAxis: seg(70, pp.Y(-20), 360, pp.Y(-20)),
+    yAxis: seg(70, 90, 70, pp.Y(-20)),
+    qTicks: [0, step3.Q1end, step3.Q2end, step3.Qtot].map((Q) => ({ Q, x: pp.X(Q), tick: seg(pp.X(Q), pp.Y(-20), pp.X(Q), pp.Y(-20) + 6) })),
+    tTicks: [40, 0, -20].map((T) => ({ T, y: pp.Y(T), tick: seg(64, pp.Y(T), 70, pp.Y(T)) })),
+  };
+  // ④分岐：Q の棒は 0.0015 px/J。余り・不足の棒つき。
+  const br = {
+    qScale: 0.0015,
+    aBars: [
+      { id: 'arel', y: 60, val: step4.QrelA }, { id: 'amelt', y: 84, val: step4.QmeltA }, { id: 'asur', y: 108, val: step4.surplusA },
+    ].map((b) => ({ ...b, x: 150, h: 13, w: b.val * 0.0015, endX: 150 + b.val * 0.0015 })),
+    bBars: [
+      { id: 'brel', y: 180, val: step4.QrelB }, { id: 'bmelt', y: 204, val: step4.QmeltB }, { id: 'bdef', y: 228, val: step4.deficitB },
+    ].map((b) => ({ ...b, x: 150, h: 13, w: b.val * 0.0015, endX: 150 + b.val * 0.0015 })),
+  };
+  // ⑤罠：A〜C は 3 px/°C、D は 0.001 px/J。E・F は 0°C の軸（x=210）から 3 px/°C（負は左）。
+  const tr = {
+    tScale: 3, qScaleD: 0.001, zeroX: 210, eScale: 3,
+    bars: [
+      { id: 'aW', y: 50, val: trap.aWrong, scale: 3 }, { id: 'aT', y: 72, val: trap.aTrue, scale: 3 },
+      { id: 'bW', y: 94, val: trap.bWrong, scale: 3 }, { id: 'bT', y: 116, val: trap.bTrue, scale: 3 },
+      { id: 'cW', y: 138, val: trap.cWrong, scale: 3 }, { id: 'cT', y: 160, val: trap.cTrue, scale: 3 },
+      { id: 'dW', y: 182, val: trap.dWrong60, scale: 0.001 }, { id: 'dT', y: 204, val: trap.dTrue, scale: 0.001 },
+    ].map((b) => ({ ...b, x: 140, h: 12, w: b.val * b.scale, endX: 140 + b.val * b.scale })),
+    zeroLine: seg(210, 222, 210, 288),
+    eWrongBar: { x: 210, y: 226, h: 12, w: trap.eWrong * 3, endX: 210 + trap.eWrong * 3, val: trap.eWrong },
+    fWrongBar: { x: 210 + trap.fWrong * 3, y: 270, h: 12, w: -trap.fWrong * 3, endX: 210, val: trap.fWrong },
+  };
+  // ⑥容器：熱の棒は 0.02 px/J（積み上げ棒は水+容器=金属）、C の棒は 0.06 px/(J/K)。
+  const ct = {
+    qScale: 0.02, cScale: 0.06,
+    metalBar: { x: 80, y: 62, h: 20, w: step6.Qmetal * 0.02, endX: 80 + step6.Qmetal * 0.02, val: step6.Qmetal },
+    waterSeg: { x: 80, y: 100, h: 28, w: step6.Qwater * 0.02, endX: 80 + step6.Qwater * 0.02, val: step6.Qwater },
+    contSeg: { x: 80 + step6.Qwater * 0.02, y: 100, h: 28, w: step6.Qcont * 0.02, endX: 80 + (step6.Qwater + step6.Qcont) * 0.02, val: step6.Qcont },
+    cBars: [
+      { id: 'cw', y: 158, val: Cw05 }, { id: 'ccont', y: 182, val: Ccont }, { id: 'cmetal', y: 206, val: step6.Cmetal },
+    ].map((b) => ({ ...b, x: 140, h: 13, w: b.val * 0.06, endX: 140 + b.val * 0.06 })),
+  };
+  // ⑦逆算：配置の箱と c の棒（0.25 px/(J/(kg・K))、600 の破線つき）。
+  const iv = {
+    chainBoxes: [{ x: 10, y: 44, w: 120, h: 48 }, { x: 140, y: 44, w: 120, h: 48 }, { x: 270, y: 44, w: 120, h: 48 }],
+    chainArrows: [{ x1: 130, y1: 68, x2: 140, y2: 68 }, { x1: 260, y1: 68, x2: 270, y2: 68 }],
+    cScale: 0.25, x600: 130 + 600 * 0.25,
+    cBars: [
+      { id: 'plus', y: 136, val: inv.cmPlus }, { id: 'true', y: 160, val: inv.cm1 },
+      { id: 'minus', y: 184, val: inv.cmMinus }, { id: 'ignore', y: 208, val: inv.cmIgnore },
+    ].map((b) => ({ ...b, x: 130, h: 13, w: b.val * 0.25, endX: 130 + b.val * 0.25 })),
+    ref600: seg(130 + 600 * 0.25, 130, 130 + 600 * 0.25, 202),
+  };
+  // ⑧変化：Q は 0.0013 px/J、時間は 0.25 px/s、T は 3 px/°C。
+  const va = {
+    qScale: 0.0013, timeScale: 0.25, tScale: 3,
+    bars: [
+      { id: 'amelt', y: 50, val: step8.QmeltA03, scale: 0.0013 }, { id: 'arel', y: 72, val: step4.QrelA, scale: 0.0013 },
+      { id: 'brel', y: 94, val: step8.QrelB20, scale: 0.0013 }, { id: 'bmelt', y: 116, val: step4.QmeltA, scale: 0.0013 },
+      { id: 'ct200', y: 138, val: step3.ttot, scale: 0.25 }, { id: 'ct500', y: 160, val: step8.ttot500, scale: 0.25 },
+      { id: 'dT', y: 182, val: step8.TD, scale: 3 },
+      { id: 'fT0', y: 204, val: step4.TA, scale: 3 }, { id: 'fTice', y: 226, val: step8.TFice, scale: 3 },
+    ].map((b) => ({ ...b, x: 150, h: 13, w: b.val * b.scale, endX: 150 + b.val * b.scale })),
+  };
+  return { cw, cice, cAl, Lf, Pheat, Ccont, cmTrue, step1, step2, step3, step4, trap, step6, inv, step8,
+    fScale, mapBoxes, mapArrows, mini, df, mx, pl, br, tr, ct, iv, va };
+}
+
+function calorimetryMapForces(data) {
+  const d = calorimetryMapDerived(data);
+  const sc = d.fScale;
+  // 熱量ベクトル（px、x 右）。長さは Q/84000×60 px で、熱量保存（金属=水+容器）と
+  // 分岐の大小（Q_rel と mL）が成り立つことを監査する。data-show が空なので汎用描画はされず、図は drawBase が描く。
+  const mk = (id, short, color, Q) => ({ id, short, color, vector: [(Q / 84000) * sc, 0], dashed: false, labelDx: 6, labelDy: -6, from: { x: 60, y: 240 } });
+  return [
+    mk('qWater', '水の熱量', '#06c', d.step1.Qw),
+    mk('qAl', 'アルミの熱量', '#d35400', d.step1.QAl),
+    mk('qMelt', '融解の熱量', '#7d3c98', d.step3.Qb),
+    mk('qRelA', '場合Aの放熱', '#2e8b57', d.step4.QrelA),
+    mk('qMeltA', '場合Aの融解', '#7d3c98', d.step4.QmeltA),
+    mk('qMetal', '金属の放熱', '#b00', d.step6.Qmetal),
+    mk('qToWater', '水への熱量', '#06c', d.step6.Qwater),
+    mk('qToCont', '容器への熱量', '#d35400', d.step6.Qcont),
+    mk('qExch', '混合の交換熱量', '#2e8b57', d.step2.QwwHot),
+  ];
+}
+
+
 function twoBodySpringMapDerived(data) {
   const m1 = data.m1, m2 = data.m2, k = data.k, delta = data.delta, v0 = data.v0;
   // 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限→逆算。
@@ -28431,6 +28685,18 @@ if (type === 'slopeRailInductionTerminalMap') {
     };
   }
 
+  if (type === 'calorimetryMap') {
+    const d = calorimetryMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      cw: data.cw, cice: data.cice, cAl: data.cAl, Lf: data.Lf,
+      Pheat: data.Pheat, Ccont: data.Ccont, cmTrue: data.cmTrue,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: calorimetryMapForces(data),
+    };
+  }
+
   if (type === 'twoBodySpringMap') {
     const d = twoBodySpringMapDerived(data);
     return {
@@ -37246,6 +37512,134 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
     if (!near(d.va.pBar.w, d.step8.Preq * d.va.pScale, 1e-9) || !near(d.va.pBar.endX, d.va.pBar.x + d.va.pBar.w, 1e-9)) return ['⑧必要 P の棒が縮尺と一致しません'];
     if (!(d.va.bars[0].w > d.va.bars[1].w) || !(d.va.bars[1].w > d.va.bars[2].w)) return ['⑧棒の順序が一致しません'];
     if (d.mapBoxes.length !== 8 || d.di.bars.length !== 6 || d.nm.bars.length !== 6 || d.iv.chainBoxes.length !== 3) return ['マップ・距離・音源数・逆算の箱の数が一致しません'];
+  }
+
+  if (scene.type === 'calorimetryMap') {
+    const d = scene.derived;
+    const near = (x, c, tol) => Math.abs(x - c) <= tol;
+    const rel = (x, c) => Math.abs(x - c) <= Math.abs(c) * 1e-9 + 1e-30;
+    const near4 = (x, c) => Math.abs(x - c) <= 5.1e-5; // 小数4桁の表示値との一致
+    // 与件：cw=4200、cice=2100、cAl=900、Lf=330000、Pheat=200、Ccont=120、cmTrue=600。
+    if (!rel(d.cw, 4200) || !rel(d.cice, 2100) || !rel(d.cAl, 900) || !rel(d.Lf, 330000)) return ['与件（比熱・融解熱）が検算値と一致しません'];
+    if (!rel(d.Pheat, 200) || !rel(d.Ccont, 120) || !rel(d.cmTrue, 600)) return ['与件（ヒーター・容器・金属）が検算値と一致しません'];
+    // ①熱量と熱容量：C=2100/450/420、Q=84000/18000/8400、同じ Q でアルミは ΔT=186.6667。
+    const s1 = d.step1;
+    if (!rel(s1.Cw05, 2100) || !rel(s1.Qw, 84000) || !rel(s1.Qw, s1.Cw05 * 40)) return ['①水の C・Q が一致しません'];
+    if (!rel(s1.CAl05, 450) || !rel(s1.QAl, 18000) || !near4(s1.ratio, 4.6667) || !rel(s1.ratio, s1.Qw / s1.QAl)) return ['①アルミの C・Q・比が一致しません'];
+    if (!near4(s1.dTAlSameQ, 186.6667) || !near4(s1.TAlSameQ, 206.6667) || !rel(s1.dTAlSameQ * s1.CAl05, s1.Qw)) return ['①同じ Q での ΔT が一致しません'];
+    if (!rel(s1.Cice02, 420) || !rel(s1.Qice, 8400) || !rel(s1.Qice, s1.Cice02 * 20)) return ['①氷の C・Q が一致しません'];
+    // ②混合平衡：水-水は 44.0000（交換 60480）、アルミ-水は 29.1139（交換 19139.2405）。重みは C。
+    const s2 = d.step2;
+    if (!rel(s2.Ch, 1680) || !rel(s2.Cc, 2520) || !near4(s2.Tww, 44.0000)) return ['②水-水の平衡温度が一致しません'];
+    if (!rel(s2.Tww, (s2.Ch * 80 + s2.Cc * 20) / (s2.Ch + s2.Cc)) || !rel(s2.QwwHot, 60480) || !rel(s2.QwwHot, s2.QwwCold)) return ['②水-水の熱量保存が一致しません'];
+    if (!near4(s2.avgErr, 6.0000) || !(s2.avgTrap > s2.Tww)) return ['②単純平均の誤差が一致しません'];
+    if (!rel(s2.CAl03, 270) || !near4(s2.TAlw, 29.1139) || !near4(s2.QAlLost, 19139.2405)) return ['②アルミ-水の平衡温度が一致しません'];
+    if (!rel(s2.TAlw, (s2.CAl03 * 100 + s2.Cw05 * 20) / (s2.CAl03 + s2.Cw05)) || !rel(s2.QAlLost, s2.QwGain)) return ['②アルミ-水の熱量保存が一致しません'];
+    if (!near4(s2.massTrap, 50.0000) || !(s2.massTrap > s2.TAlw)) return ['②質量平均の罠が一致しません'];
+    // ③横ばい：8400/66000/33600、42/330/168 s、合計 108000・540 s。傾きは水が氷の半分。
+    const s3 = d.step3;
+    if (!rel(s3.Qa, 8400) || !rel(s3.Qb, 66000) || !rel(s3.Qc, 33600) || !rel(s3.Qtot, 108000)) return ['③区間の熱量が一致しません'];
+    if (!rel(s3.ta, 42) || !rel(s3.tb, 330) || !rel(s3.tc, 168) || !rel(s3.ttot, 540)) return ['③区間の時間が一致しません'];
+    if (!rel(s3.Qa + s3.Qb + s3.Qc, s3.Qtot) || !rel(s3.ta + s3.tb + s3.tc, s3.ttot) || !rel(s3.Qtot, d.Pheat * s3.ttot)) return ['③合計の監査が一致しません'];
+    if (!near4(s3.meltShare, 61.1111) || !rel(s3.meltShare, (s3.Qb / s3.Qtot) * 100)) return ['③融解の割合が一致しません'];
+    if (!near4(s3.slopeIce, 2.3810) || !near4(s3.slopeWater, 1.1905) || !rel(s3.slopeWater * 2, s3.slopeIce)) return ['③加熱曲線の傾きが一致しません'];
+    if (!rel(s3.Qmid, 41400) || !rel(s3.tmid, 207) || !rel(s3.meltedMid, 0.1) || !rel(s3.Q1end, 8400) || !rel(s3.Q2end, 74400)) return ['③融解の真ん中と区間の境が一致しません'];
+    if (!rel(s3.t1end, 42) || !rel(s3.t2end, 372) || !rel(s3.Q1end, d.Pheat * s3.t1end) || !rel(s3.Q2end, d.Pheat * s3.t2end)) return ['③境の Q と t が一致しません'];
+    // ④分岐判定：A は Q_rel>mL で全部とける（20.2381）、B は Q_rel<mL で氷が残る（0°C）。
+    const s4 = d.step4;
+    if (!rel(s4.QrelA, 84000) || !rel(s4.QmeltA, 33000) || !(s4.QrelA > s4.QmeltA) || !rel(s4.surplusA, 51000)) return ['④場合Aの分岐判定が一致しません'];
+    if (!near4(s4.TA, 20.2381) || !rel(s4.TA * 0.6 * d.cw, s4.surplusA)) return ['④場合Aの平衡温度が一致しません'];
+    if (!rel(s4.QrelB, 21000) || !rel(s4.QmeltB, 66000) || !(s4.QrelB < s4.QmeltB) || !rel(s4.deficitB, 45000)) return ['④場合Bの分岐判定が一致しません'];
+    if (!near4(s4.meltedB, 0.0636) || !near4(s4.iceLeftB, 0.1364) || !near4(s4.waterTotB, 0.5636) || !rel(s4.TB, 0)) return ['④場合Bのとける量が一致しません'];
+    if (!rel(s4.meltedB * d.Lf, s4.QrelB) || !rel(s4.meltedB + s4.iceLeftB, 0.2) || !rel(s4.waterTotB, 0.5 + s4.meltedB)) return ['④場合Bの保存が一致しません'];
+    if (!near4(s4.thrMass40, 0.3929) || !near4(s4.thrTemp02, 31.4286) || !near4(s4.thrTemp01, 15.7143)) return ['④しきい値が一致しません'];
+    if (!rel(s4.thrMass40 * d.cw * 40, s4.QmeltB) || !rel(0.5 * d.cw * s4.thrTemp02, s4.QmeltB) || !rel(0.5 * d.cw * s4.thrTemp01, s4.QmeltA)) return ['④しきい値の式が一致しません'];
+    // ⑤罠：A50/B50/C33.3333/D126000・657300/E29.2857/F-15.3061（負＝分岐の信号）。
+    const tp = d.trap;
+    if (!near4(tp.aWrong, 50.0000) || !near4(tp.aTrue, 44.0000) || !(tp.aWrong > tp.aTrue)) return ['罠A（単純平均）が一致しません'];
+    if (!near4(tp.bWrong, 50.0000) || !near4(tp.bTrue, 29.1139) || !(tp.bWrong > tp.bTrue)) return ['罠B（質量平均）が一致しません'];
+    if (!near4(tp.cWrong, 33.3333) || !near4(tp.cTrue, 20.2381) || !(tp.cWrong > tp.cTrue)) return ['罠C（融解熱忘れ）が一致しません'];
+    if (!rel(tp.dWrong60, 126000) || !rel(tp.dTrue, 84000) || !near4(tp.dExcessPct, 50.0000) || !rel(tp.dWrong313, 657300)) return ['罠D（ΔT）が一致しません'];
+    if (!near4(tp.eWrong, 29.2857) || !rel(tp.eTrue, 0) || !(tp.eWrong > tp.eTrue)) return ['罠E（潜熱無視）が一致しません'];
+    if (!near4(tp.fWrong, -15.3061) || !(tp.fWrong < 0) || !rel(tp.fTrue, 0)) return ['罠F（分岐）が一致しません'];
+    if (!rel(tp.fWrong * 0.7 * d.cw, s4.QrelB - s4.QmeltB)) return ['罠Fの式が一致しません'];
+    // ⑥容器：T_eq=24.1026、金属 9107.6923=水 8615.3846+容器 492.3077（取り分 5.4054%）。
+    const s6 = d.step6;
+    if (!rel(s6.Cmetal, 120) || !near4(s6.Tf, 24.1026) || !near(s6.Tf, 24.102564, 1e-6)) return ['⑥平衡温度が一致しません'];
+    if (!rel(s6.Tf, (s6.Cmetal * 100 + (s2.Cw05 + d.Ccont) * 20) / (s6.Cmetal + s2.Cw05 + d.Ccont))) return ['⑥平衡温度の式が一致しません'];
+    if (!near4(s6.Qmetal, 9107.6923) || !near4(s6.Qwater, 8615.3846) || !near4(s6.Qcont, 492.3077)) return ['⑥熱の内訳が一致しません'];
+    if (!rel(s6.Qwater + s6.Qcont, s6.Qmetal) || !near4(s6.sharePct, 5.4054)) return ['⑥熱量保存と取り分が一致しません'];
+    if (!near4(s6.dTmetal, 75.8974) || !near4(s6.dTwater, 4.1026)) return ['⑥温度変化が一致しません'];
+    // ⑦逆算：2経路とも c=600.0000、容器無視 567.5676（-5.4054%）、感度 ±0.1 K、L の逆算。
+    const ivv = d.inv;
+    if (!near4(ivv.cm1, 600.0000) || !near4(ivv.cm2, 600.0000) || !rel(ivv.cm1, ivv.cm2) || !rel(ivv.cm1, d.cmTrue)) return ['⑦2経路一致が一致しません'];
+    if (!rel(ivv.CmetalRec, 120) || !rel(ivv.cm2, ivv.CmetalRec / 0.2)) return ['⑦熱容量の比の経路が一致しません'];
+    if (!near4(ivv.cmIgnore, 567.5676) || !near4(ivv.biasPct, -5.4054) || !(ivv.cmIgnore < ivv.cm1)) return ['⑦容器無視の系統誤差が一致しません'];
+    if (!near4(ivv.cmPlus, 615.4359) || !near4(ivv.sensPlusPct, 2.5726) || !near4(ivv.cmMinus, 584.6047) || !near4(ivv.sensMinusPct, -2.5659)) return ['⑦感度が一致しません'];
+    if (!near4(ivv.cmRounded, 600.0055)) return ['⑦丸めた T_eq の影響が一致しません'];
+    if (!rel(ivv.Lrec, 330000) || !rel(ivv.Lrec, d.Lf) || !rel(ivv.Lplus, 327480) || !near4(ivv.LsensPct, -0.7636)) return ['⑦融解熱の逆算が一致しません'];
+    if (!(ivv.cmPlus > ivv.cm1 && ivv.cm1 > ivv.cmMinus && ivv.cmMinus > ivv.cmIgnore)) return ['⑦感度の順序が一致しません'];
+    // ⑧変化：A反転、B3.5714、C216 s、D36.3636、E不変、F18.5714。
+    const s8 = d.step8;
+    if (!rel(s8.QmeltA03, 99000) || !(s8.QmeltA03 > s4.QrelA) || !near4(s8.meltedA03, 0.2545) || !near4(s8.iceLeftA03, 0.0455) || !rel(s8.TA03, 0)) return ['⑧A分岐反転が一致しません'];
+    if (!rel(s8.QrelB20, 42000) || !rel(s8.surplusB20, 9000) || !near4(s8.TB20, 3.5714) || !(s8.QrelB20 > s4.QmeltA)) return ['⑧Bしきい値近くが一致しません'];
+    if (!rel(s8.ttot500, 216) || !rel(s8.tplat500, 132) || !rel(s8.ttot500 * 500, s3.Qtot) || !rel(s8.tplat500 * 500, s3.Qb)) return ['⑧C時間だけが一致しません'];
+    if (!rel(s8.CAl06, 540) || !near4(s8.TD, 36.3636) || !near4(s8.QD, 34363.6364) || !(s8.TD > s2.TAlw)) return ['⑧Dアルミ増量が一致しません'];
+    if (!rel(s8.QrelX2, 168000) || !near4(s8.TX2, 20.2381) || !rel(s8.TX2, s4.TA)) return ['⑧E全質量2倍が一致しません'];
+    if (!rel(s8.QiceWarm01, 4200) || !near4(s8.TFice, 18.5714) || !near4(s8.TFdiff, 1.6667) || !(s8.TFice < s4.TA)) return ['⑧F氷が-20°Cが一致しません'];
+    // 熱量ベクトルの監査：長さは Q/84000×60 px、保存と分岐の大小が成り立つ。
+    const byId = Object.fromEntries(scene.forces.map((x) => [x.id, x]));
+    const vlen = (x) => Math.hypot(x.vector[0], x.vector[1]);
+    if (!rel(vlen(byId.qWater), d.fScale) || !rel(vlen(byId.qWater) / vlen(byId.qAl), s1.ratio)) return ['熱量ベクトルの比が一致しません'];
+    if (!rel(vlen(byId.qToWater) + vlen(byId.qToCont), vlen(byId.qMetal))) return ['熱量ベクトルの保存が一致しません'];
+    if (!(vlen(byId.qRelA) > vlen(byId.qMeltA)) || !rel(vlen(byId.qRelA), vlen(byId.qWater))) return ['分岐のベクトル監査が一致しません'];
+    if (!rel(vlen(byId.qExch) / d.fScale, s2.QwwHot / 84000)) return ['交換熱量のベクトルが一致しません'];
+    if (!(byId.qWater.color !== byId.qAl.color) || !(byId.qMetal.color !== byId.qToWater.color)) return ['矢印の色が区別されることと一致しません'];
+    // 図の幾何：棒は値×縮尺、加熱曲線の点は式の上、横ばいは 0°C で水平、境は Q=8400/74400。
+    const segLen = (s) => Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+    const checkBars = (bars, scaleOf) => {
+      for (const b of bars) { if (!near(b.w, b.val * scaleOf(b), 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return false; }
+      return true;
+    };
+    if (!checkBars(d.df.qBars, () => d.df.qScale) || !checkBars(d.df.cBars, () => d.df.cScale) || !checkBars(d.df.dtBars, () => d.df.dtScale)) return ['①棒が縮尺と一致しません'];
+    if (!near(d.df.qBars[0].w / d.df.qBars[1].w, s1.ratio, 1e-9) || !near(d.df.dtBars[1].w / d.df.dtBars[0].w, s1.dTAlSameQ / 40, 1e-9)) return ['①棒の比が一致しません'];
+    if (!checkBars(d.mx.tBars, () => d.mx.tScale) || !checkBars(d.mx.cBars, () => d.mx.cScale)) return ['②棒が縮尺と一致しません'];
+    if (!near(d.mx.ref50.x1, d.mx.x50, 1e-9) || !near(d.mx.ref50b.x1, d.mx.x50, 1e-9) || !near(d.mx.tBars[1].endX, d.mx.x50, 1e-9) || !(d.mx.tBars[0].endX < d.mx.x50)) return ['②50°Cの目盛りが一致しません'];
+    if (!(d.mx.tBars[2].w < d.mx.tBars[0].w) || !(d.mx.cBars[1].w > d.mx.cBars[0].w)) return ['②棒の順序が一致しません'];
+    const checkHeat = (h, x0, qScale, y0C, tScale) => {
+      if (!near(h.p1.x, x0 + s3.Q1end * qScale, 1e-9) || !near(h.p2.x, x0 + s3.Q2end * qScale, 1e-9)) return false;
+      if (!near(h.p1.y, y0C, 1e-9) || !near(h.p2.y, y0C, 1e-9) || !near(h.plateau.y1, h.plateau.y2, 1e-9)) return false;
+      if (!near(segLen(h.plateau), s3.Qb * qScale, 1e-9)) return false;
+      if (!near(h.pmid.x, x0 + s3.Qmid * qScale, 1e-9) || !near(h.pmid.y, y0C, 1e-9)) return false;
+      if (!(h.pmid.x > h.p1.x && h.pmid.x < h.p2.x)) return false;
+      for (const t of h.qTicks) { if (!near(t.x, x0 + t.Q * qScale, 1e-9) || !near(t.tick.x1, t.x, 1e-9)) return false; }
+      for (const t of h.tTicks) { if (!near(t.y, y0C - t.T * tScale, 1e-9)) return false; }
+      return true;
+    };
+    if (!checkHeat(d.mini, d.mini.x0, d.mini.qScale, d.mini.y0C, d.mini.tScale)) return ['マップ小図の加熱曲線が一致しません'];
+    if (!checkHeat(d.pl, d.pl.x0, d.pl.qScale, d.pl.y0C, d.pl.tScale)) return ['③加熱曲線が一致しません'];
+    const slopeOf = (p, q) => (q.y - p.y) / (q.x - p.x);
+    if (!near(slopeOf(d.pl.p0, d.pl.p1), (-20 * d.pl.tScale) / (s3.Qa * d.pl.qScale), 1e-9)) return ['③氷の傾きが式と一致しません'];
+    if (!near(slopeOf(d.pl.p2, d.pl.p3), (-40 * d.pl.tScale) / (s3.Qc * d.pl.qScale), 1e-9)) return ['③水の傾きが式と一致しません'];
+    if (!near(Math.abs(slopeOf(d.pl.p0, d.pl.p1)) / Math.abs(slopeOf(d.pl.p2, d.pl.p3)), 2, 1e-9)) return ['③傾きの比2が一致しません'];
+    if (!near(d.pl.p3.x, d.pl.x0 + s3.Qtot * d.pl.qScale, 1e-9) || !near(d.pl.p3.y, d.pl.y0C - 40 * d.pl.tScale, 1e-9)) return ['③曲線の終点が一致しません'];
+    if (!checkBars(d.br.aBars, () => d.br.qScale) || !checkBars(d.br.bBars, () => d.br.qScale)) return ['④棒が縮尺と一致しません'];
+    if (!(d.br.aBars[0].w > d.br.aBars[1].w) || !(d.br.bBars[0].w < d.br.bBars[1].w)) return ['④分岐の棒の大小が一致しません'];
+    if (!near(d.br.aBars[0].w - d.br.aBars[1].w, d.br.aBars[2].w, 1e-9) || !near(d.br.bBars[1].w - d.br.bBars[0].w, d.br.bBars[2].w, 1e-9)) return ['④余り・不足の棒が一致しません'];
+    if (!checkBars(d.tr.bars, (b) => b.scale)) return ['⑤棒が縮尺と一致しません'];
+    if (!(d.tr.bars[0].w > d.tr.bars[1].w) || !(d.tr.bars[2].w > d.tr.bars[3].w) || !(d.tr.bars[4].w > d.tr.bars[5].w) || !(d.tr.bars[6].w > d.tr.bars[7].w)) return ['⑤棒の順序が一致しません'];
+    if (!near(d.tr.eWrongBar.x, d.tr.zeroX, 1e-9) || !near(d.tr.eWrongBar.w, tp.eWrong * d.tr.eScale, 1e-9)) return ['⑤Eの棒が一致しません'];
+    if (!near(d.tr.fWrongBar.endX, d.tr.zeroX, 1e-9) || !(d.tr.fWrongBar.x < d.tr.zeroX) || !near(d.tr.fWrongBar.w, -tp.fWrong * d.tr.eScale, 1e-9)) return ['⑤Fの負の棒が一致しません'];
+    if (!near(d.ct.metalBar.w, s6.Qmetal * d.ct.qScale, 1e-9) || !near(d.ct.waterSeg.w + d.ct.contSeg.w, d.ct.metalBar.w, 1e-9)) return ['⑥積み上げ棒が一致しません'];
+    if (!near(d.ct.contSeg.x, d.ct.waterSeg.endX, 1e-9) || !near(d.ct.contSeg.endX, d.ct.metalBar.endX, 1e-9)) return ['⑥積み上げ棒の継ぎ目が一致しません'];
+    if (!checkBars(d.ct.cBars, () => d.ct.cScale) || !near(d.ct.cBars[1].w, d.ct.cBars[2].w, 1e-9)) return ['⑥Cの棒が一致しません'];
+    if (!checkBars(d.iv.cBars, () => d.iv.cScale)) return ['⑦cの棒が縮尺と一致しません'];
+    if (!near(d.iv.ref600.x1, d.iv.x600, 1e-9) || !near(d.iv.cBars[1].endX, d.iv.x600, 1e-9)) return ['⑦600の破線が一致しません'];
+    if (!(d.iv.cBars[0].endX > d.iv.x600 && d.iv.cBars[3].endX < d.iv.x600)) return ['⑦感度の棒の位置が一致しません'];
+    if (!checkBars(d.va.bars, (b) => b.scale)) return ['⑧棒が縮尺と一致しません'];
+    if (!(d.va.bars[0].w > d.va.bars[1].w) || !(d.va.bars[2].w > d.va.bars[3].w) || !(d.va.bars[4].w > d.va.bars[5].w)) return ['⑧棒の大小が一致しません'];
+    if (!near(d.va.bars[5].w / d.va.bars[4].w, 0.4, 1e-9) || !(d.va.bars[8].w < d.va.bars[7].w)) return ['⑧時間比とFの棒が一致しません'];
+    if (d.mapBoxes.length !== 8 || d.iv.chainBoxes.length !== 3 || d.va.bars.length !== 9) return ['マップ・逆算・変化の箱の数が一致しません'];
   }
 
   if (scene.type === 'twoBodySpringMap') {
@@ -66446,6 +66840,211 @@ function drawBase(svg, scene) {
       txt(24, 222, '振幅は100.0000倍', '#b00');
       txt(24, 248, 'P×10で+10.0000 dB');
       txt(24, 274, 'P×2で+3.0103 dB');
+    }
+  } else if (scene.type === 'calorimetryMap') {
+    const d = scene.derived;
+    const txt = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill } : { x, y }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtEnd = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill, 'text-anchor': 'end' } : { x, y, 'text-anchor': 'end' }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtMid = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill, 'text-anchor': 'middle' } : { x, y, 'text-anchor': 'middle' }); t.textContent = str; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const circ = (cx, cy, r, fill) => svg.appendChild(el('circle', { cx, cy, r, fill, stroke: '#333', 'stroke-width': 2 }));
+    const segL = (s, attrs) => line(s.x1, s.y1, s.x2, s.y2, attrs);
+    const pathOpen = (pts, stroke, w, attrs) => svg.appendChild(el('path', Object.assign({ d: 'M ' + pts.map((p) => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' L '), fill: 'none', stroke: stroke || '#333', 'stroke-width': w || 1.5 }, attrs || {})));
+    const f4 = (x) => x.toFixed(4);
+    if (scene.phase === 'map') {
+      txt(24, 24, '切り分けマップ：系・相・分岐で切る', '#555');
+      const rows = [
+        ['①熱量定義', '84000'], ['②混合平衡', f4(d.step2.Tww)],
+        ['③横ばい', '108000'], ['④分岐判定', f4(d.step4.TA)],
+        ['⑤罠の監査', f4(d.trap.aTrue)], ['⑥容器監査', f4(d.step6.Tf)],
+        ['⑦逆算測定', f4(d.inv.cm1)], ['⑧変化監査', f4(d.step8.TB20)],
+      ];
+      d.mapBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, rows[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 44, rows[i][1], '#b00');
+      });
+      for (const ar of d.mapArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txt(24, 188, '橋渡し：Q・C・ΔT・mL・Teq', '#555');
+      const mn = d.mini;
+      segL(mn.xAxis, { 'stroke-width': 1.5 });
+      segL(mn.yAxis, { 'stroke-width': 1.5 });
+      for (const t of mn.qTicks) segL(t.tick, { 'stroke-width': 1.5 });
+      for (const t of mn.tTicks) segL(t.tick, { 'stroke-width': 1.5 });
+      pathOpen(mn.pts, '#b00', 2);
+      txtEnd(50, 212, '40');
+      txtEnd(50, 252, '0');
+      txtEnd(50, 276, '-20');
+      txtMid(175, 236, '0°C 横ばい', '#b00');
+      txtMid(60, 290, '0');
+      txt(88, 290, '8400');
+      txtMid(mn.qTicks[2].x, 290, '74400');
+      txtMid(mn.qTicks[3].x, 290, '108000');
+      txt(66, 216, 'T', '#555');
+    } else if (scene.phase === 'def') {
+      txt(24, 24, '①熱量と熱容量', '#555');
+      const s = d.df;
+      txt(24, 48, 'Q [J]（ΔT=40）', '#555');
+      const qLab = ['水Q', 'アルミQ'];
+      s.qBars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, '#cfe3ff');
+        txtEnd(132, b.y + 12, qLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txt(24, 120, 'C=mc [J/K]', '#555');
+      const cLab = ['水C', 'アルミC', '氷C'];
+      s.cBars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, '#b7e1b0');
+        txtEnd(132, b.y + 12, cLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txt(24, 218, '同じQのΔT [K]', '#555');
+      const dtLab = ['水ΔT', 'アルミΔT'];
+      s.dtBars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, '#ffe9b8');
+        txtEnd(132, b.y + 12, dtLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txt(24, 290, '比4.6667・氷Q8400・206.6667°C', '#b00');
+    } else if (scene.phase === 'mix') {
+      txt(24, 24, '②混合平衡', '#555');
+      txt(260, 24, '重みはC', '#b00');
+      const s = d.mx;
+      txt(24, 48, 'T_eq [°C]', '#555');
+      const tLab = ['水-水', '単純平均', 'アルミ-水', '質量平均'];
+      const tFills = ['#b7e1b0', '#f2b8b5', '#b7e1b0', '#f2b8b5'];
+      s.tBars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, tFills[i]);
+        txtEnd(132, b.y + 12, tLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      segL(s.ref50, { stroke: '#b00', 'stroke-width': 2 });
+      segL(s.ref50b, { stroke: '#b00', 'stroke-width': 2 });
+      txt(24, 166, '熱容量C [J/K]', '#555');
+      const cLab = ['熱水C', '冷水C', 'アルミC', '水C'];
+      s.cBars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, '#cfe3ff');
+        txtEnd(132, b.y + 12, cLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txt(24, 288, '交換 60480.0000 / 19139.2405');
+    } else if (scene.phase === 'plateau') {
+      txt(24, 24, '③相転移の横ばい', '#555');
+      txt(250, 24, '200 W', '#b00');
+      const s = d.pl;
+      segL(s.xAxis, { 'stroke-width': 1.5 });
+      segL(s.yAxis, { 'stroke-width': 1.5 });
+      for (const t of s.qTicks) segL(t.tick, { 'stroke-width': 1.5 });
+      for (const t of s.tTicks) segL(t.tick, { 'stroke-width': 1.5 });
+      pathOpen(s.pts, '#b00', 2);
+      circ(s.pmid.x, s.pmid.y, 4, '#06c');
+      txtEnd(60, 104, '40');
+      txtEnd(60, 184, '0');
+      txtEnd(60, 224, '-20');
+      txtMid(177, 166, '66000・330s', '#b00');
+      txtMid(177, 204, '207s・0°C', '#06c');
+      txtMid(70, 244, '0');
+      txtMid(s.qTicks[1].x, 268, '8400');
+      txtMid(s.qTicks[2].x, 244, '74400');
+      txtMid(s.qTicks[3].x, 244, '108000');
+      txt(24, 290, '傾き 氷2.3810 水1.1905');
+    } else if (scene.phase === 'branch') {
+      txt(24, 24, '④氷水混合の分岐判定', '#555');
+      const s = d.br;
+      txt(24, 48, '場合A（40°C・氷0.10kg）', '#555');
+      const aLab = ['Q_rel', 'mL', '余り'];
+      const aFills = ['#b7e1b0', '#ffe9b8', '#cfe3ff'];
+      s.aBars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, aFills[i]);
+        txtEnd(142, b.y + 12, aLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txt(24, 144, '全部とける 20.2381°C', '#b00');
+      txt(24, 168, '場合B（10°C・氷0.20kg）', '#555');
+      const bLab = ['Q_rel', 'mL', '不足'];
+      const bFills = ['#b7e1b0', '#ffe9b8', '#f2b8b5'];
+      s.bBars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, bFills[i]);
+        txtEnd(142, b.y + 12, bLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txt(24, 264, '0°C・氷が残る', '#b00');
+      txt(24, 288, 'しきい値 31.4286°C 0.3929kg 15.7143°C');
+    } else if (scene.phase === 'trap') {
+      txt(24, 24, '⑤罠の監査', '#555');
+      txt(230, 24, 'D:313Kは657300', '#b00');
+      const s = d.tr;
+      const rowLab = ['Aまちがい', 'A正しい', 'Bまちがい', 'B正しい', 'Cまちがい', 'C正しい', 'Dまちがい', 'D正しい'];
+      s.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, i % 2 === 0 ? '#f2b8b5' : '#b7e1b0');
+        txtEnd(132, b.y + 11, rowLab[i]);
+        txt(b.endX + 8, b.y + 11, f4(b.val), '#b00');
+      });
+      segL(s.zeroLine, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      rect(s.eWrongBar.x, s.eWrongBar.y, s.eWrongBar.w, s.eWrongBar.h, '#f2b8b5');
+      txtEnd(202, 237, 'Eまちがい');
+      txt(s.eWrongBar.endX + 8, 237, f4(s.eWrongBar.val), '#b00');
+      txtEnd(202, 259, 'E正しい');
+      txt(218, 259, '0.0000', '#b00');
+      rect(s.fWrongBar.x, s.fWrongBar.y, s.fWrongBar.w, s.fWrongBar.h, '#f2b8b5');
+      txtEnd(78, 281, 'Fまちがい');
+      txtEnd(156, 281, f4(s.fWrongBar.val), '#b00');
+      txt(218, 281, 'F正しい 0.0000', '#b00');
+    } else if (scene.phase === 'cont') {
+      txt(24, 24, '⑥容器の熱容量', '#555');
+      const s = d.ct;
+      txt(24, 48, '熱の内訳 [J]', '#555');
+      rect(s.metalBar.x, s.metalBar.y, s.metalBar.w, s.metalBar.h, '#f2b8b5');
+      txtEnd(72, 76, '金属');
+      txt(s.metalBar.endX + 8, 76, f4(s.metalBar.val), '#b00');
+      rect(s.waterSeg.x, s.waterSeg.y, s.waterSeg.w, s.waterSeg.h, '#b7e1b0');
+      rect(s.contSeg.x, s.contSeg.y, s.contSeg.w, s.contSeg.h, '#ffe9b8');
+      txtMid(166, 118, '水 8615.3846');
+      txt(s.contSeg.endX + 8, 118, '容器 492.3077', '#b00');
+      txt(24, 146, '熱容量C [J/K]', '#555');
+      const cLab = ['水C', '容器C', '金属C'];
+      s.cBars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, '#cfe3ff');
+        txtEnd(132, b.y + 12, cLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txt(24, 242, '容器の取り分 5.4054%', '#b00');
+      txt(24, 266, 'T_eq 24.1026°C');
+      txt(24, 290, 'ΔT 金属75.8974 水4.1026');
+    } else if (scene.phase === 'inverse') {
+      txt(24, 24, '⑦逆算測定', '#555');
+      const s = d.iv;
+      const chainLab = ['金属 100°C', '水+容器 20°C', '24.1026°C'];
+      s.chainBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 28, chainLab[i], '#b00');
+      });
+      for (const ar of s.chainArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txt(24, 116, 'c の逆算 [J/(kg・K)]', '#555');
+      const cLab = ['+0.1K', '真値', '-0.1K', '容器無視'];
+      const cFills = ['#ffe9b8', '#b7e1b0', '#ffe9b8', '#f2b8b5'];
+      s.cBars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, cFills[i]);
+        txtEnd(122, b.y + 12, cLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      segL(s.ref600, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      txt(24, 242, '2経路とも 600.0000');
+      txt(24, 266, 'L逆算 330000・+0.1Kで327480');
+      txt(24, 290, '丸め 600.0055', '#b00');
+    } else if (scene.phase === 'vary') {
+      txt(24, 24, '⑧変化の監査', '#555');
+      const s = d.va;
+      const rowLab = ['A融解', 'A放熱', 'B放熱', 'B融解', 'C200W', 'C500W', 'D平衡', 'F0°C', 'F-20°C'];
+      const fills = ['#ffe9b8', '#b7e1b0', '#b7e1b0', '#ffe9b8', '#cfe3ff', '#cfe3ff', '#b7e1b0', '#cfe3ff', '#ffe9b8'];
+      s.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, fills[i]);
+        txtEnd(142, b.y + 12, rowLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.val), '#b00');
+      });
+      txt(24, 262, 'A 0°C・氷残る B 3.5714°C', '#b00');
+      txt(24, 286, 'E 20.2381°C不変・横ばい132s');
     }
   } else if (scene.type === 'twoBodySpringMap') {
     const d = scene.derived, a = d.main;
