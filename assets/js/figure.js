@@ -11454,6 +11454,216 @@ function buoyancyArchimedesMapForces(data) {
   ];
 }
 
+function soundDecibelMapDerived(data) {
+  const I0 = data.I0, I1 = data.I1, rMeas = data.rMeas, Lmeas = data.Lmeas;
+  // 音の強さ・デシベルの監査——強さの定義→デシベルの定義→距離→2音源→罠→音源数→逆算→変化。
+  // 切り分け軸は「強さ I と振幅 A の切り分け（I は A の2乗に比例）」と
+  // 「強さ I とレベル L の切り分け（足せるのは I、L は足せない）」。
+  // 橋渡し量は P・I・L・r・I/I0・N。与件：点音源、r=1.0 m で I=1.0000×10^-4 W/m²、I0=1.0×10^-12 W/m²。
+  // 自由音場の模型（吸収・反射・地面の影響は無視）。複数音源はインコヒーレントとして強さが加わる。
+  const Lof = (I) => 10 * Math.log10(I / I0);
+  const IofL = (lv) => I0 * Math.pow(10, lv / 10);
+  const Iat = (P, r) => P / (4 * Math.PI * r * r);
+  const P = 4 * Math.PI * 1 * 1 * I1;
+  const L1 = Lof(I1);
+  // ①強さの定義：I=P/(4πr²)。1 m²・1 s のエネルギー、I/I0、振幅比はその平方根。振幅2倍で I は4倍。
+  const step1 = {
+    P, L1, ratio: I1 / I0, ampRatio: Math.sqrt(I1 / I0), energy1s: I1 * 1 * 1,
+    area1: 4 * Math.PI * 1 * 1, IdoubleAmp: 4 * I1, LdoubleAmp: Lof(4 * I1),
+  };
+  // ②デシベルの定義：L=10 log10(I/I0)。+10 dB は10倍、×2 は +3.0103 dB、+1 dB は ×1.258925。
+  const dbTable = [0, 20, 40, 60, 80, 100, 120].map((lv) => ({ L: lv, I: IofL(lv) }));
+  const step2 = {
+    table: dbTable,
+    f10dB: Math.pow(10, 10 / 10), dBx2: 10 * Math.log10(2), dBx4: 10 * Math.log10(4),
+    dBx15: 10 * Math.log10(1.5), f1dB: Math.pow(10, 0.1),
+  };
+  // ③距離の監査：I は 1/r²、ΔL=-20 log10(r2/r1)。距離2倍で -6.0206 dB、10倍で -20.0000 dB。
+  const distRows = [0.5, 1, 2, 5, 10, 100].map((r) => ({ r, I: Iat(P, r), L: Lof(Iat(P, r)) }));
+  const rForL = (lv) => Math.sqrt(P / (4 * Math.PI * IofL(lv)));
+  const step3 = { rows: distRows, dLx2: -20 * Math.log10(2), dLx10: -20 * Math.log10(10), r40: rForL(40), r0: rForL(0) };
+  // ④2音源の監査：インコヒーレントでは I が加わる。80+80 は 83.0103 dB。コヒーレント同位相では振幅が加わり 86.0206 dB。
+  const step4 = {
+    I8080: 2 * I1, L8080: Lof(2 * I1),
+    I8070: I1 + IofL(70), L8070: Lof(I1 + IofL(70)), gain8070: Lof(I1 + IofL(70)) - 80,
+    I8060: I1 + IofL(60), L8060: Lof(I1 + IofL(60)), gain8060: Lof(I1 + IofL(60)) - 80,
+    Icoh: 4 * I1, Lcoh: Lof(4 * I1),
+  };
+  // ⑤罠：A Lを足して160（正しくは83.0103）。B 振幅2倍で+3.0103（正しくは+6.0206）。C I∝1/r で76.9897（正しくは73.9794）。
+  // D 0 dB は無音ではない（I=I0、I=I0/10 で -10.0000 dB）。E 振幅比も10^8 とする（正しくは10000.0000）。
+  const trap = {
+    aWrong: 80 + 80, aTrue: Lof(2 * I1), aExcess: (80 + 80) - Lof(2 * I1),
+    bWrong: 10 * Math.log10(2), bTrue: 10 * Math.log10(4),
+    cWrong: Lof(I1 / 2), cTrue: Lof(Iat(P, 2)), cErr: Lof(I1 / 2) - Lof(Iat(P, 2)),
+    dMinus10: Lof(I0 / 10), eWrong: I1 / I0, eTrue: Math.sqrt(I1 / I0),
+  };
+  // ⑥音源数の監査：L(N)=80+10 log10(N)。100.0000 dB には100個。+1 dB には1.258925個で整数にならない。N∝r² の監査つき。
+  const numRows = [1, 2, 4, 10, 100, 1000].map((n) => ({ N: n, I: n * I1, L: Lof(n * I1) }));
+  const step6 = {
+    rows: numRows, nFor100: IofL(100) / I1, nFor1dB: Math.pow(10, 0.1),
+    L100at10: Lof(Iat(100 * P, 10)),
+  };
+  // ⑦逆算測定：r=5.0 m で L=70.0000 dB → I=1.0000×10^-5 → P=3.141593×10^-3 W。感度は L で ×1.258925/dB、r で r²。
+  const Imeas = IofL(Lmeas);
+  const Pmeas = 4 * Math.PI * rMeas * rMeas * Imeas;
+  const inv = {
+    rMeas, Lmeas, Imeas, Pmeas,
+    I1m: Iat(Pmeas, 1), L1m: Lof(Iat(Pmeas, 1)), L10m: Lof(Iat(Pmeas, 10)),
+    areaMeas: 4 * Math.PI * rMeas * rMeas,
+    sensLf: Math.pow(10, 0.1), sensLpct: (Math.pow(10, 0.1) - 1) * 100,
+    sensLhalfF: Math.pow(10, 0.05), sensLhalfPct: (Math.pow(10, 0.05) - 1) * 100,
+    sensRf: 1.01 * 1.01, sensRpct: (1.01 * 1.01 - 1) * 100,
+    PtwoRoute: 4 * Math.PI * 1 * 1 * IofL(Lof(Iat(Pmeas, 1))),
+  };
+  // ⑧変化の監査：P×10 で +10.0000 dB、P×2 で +3.0103 dB。10 m で100.0000 dB には P=12.566371 W。
+  const Preq = 4 * Math.PI * 100 * IofL(100);
+  const step8 = {
+    Lx10: Lof(Iat(10 * P, 1)), Lx2: Lof(Iat(2 * P, 1)),
+    Preq, PreqRatio: Preq / P,
+    L1m10m: Lof(I1 + Iat(P, 10)),
+    ratio120_80: IofL(120) / I1, amp120_80: Math.sqrt(IofL(120) / I1),
+  };
+  // ---- 図の幾何（棒・尺・半径はすべて物理量×縮尺で決まる）----
+  const seg = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
+  const fScale = 40; // 強さベクトル：I1 あたり 40 px（振幅ベクトルも A1 あたり 40 px）
+  const mapBoxes = [
+    { x: 6, y: 44, w: 90, h: 54 }, { x: 105, y: 44, w: 90, h: 54 },
+    { x: 204, y: 44, w: 90, h: 54 }, { x: 303, y: 44, w: 90, h: 54 },
+    { x: 303, y: 116, w: 90, h: 54 }, { x: 204, y: 116, w: 90, h: 54 },
+    { x: 105, y: 116, w: 90, h: 54 }, { x: 6, y: 116, w: 90, h: 54 },
+  ];
+  const mapArrows = [
+    { x1: 96, y1: 71, x2: 105, y2: 71 }, { x1: 195, y1: 71, x2: 204, y2: 71 },
+    { x1: 294, y1: 71, x2: 303, y2: 71 }, { x1: 348, y1: 98, x2: 348, y2: 116 },
+    { x1: 303, y1: 143, x2: 294, y2: 143 }, { x1: 204, y1: 143, x2: 195, y2: 143 },
+    { x1: 105, y1: 143, x2: 96, y2: 143 },
+  ];
+  // マップ小図・②の dB 尺：0〜120 dB を x=30 から 340 px（2.8333 px/dB）。目盛りは20 dB ごと（強さ100倍）。
+  const dbScale = 340 / 120;
+  const dbTicks = dbTable.map((t) => ({ L: t.L, I: t.I, x: 30 + t.L * dbScale }));
+  const mini = { x0: 30, yLine: 238, scale: dbScale, ticks: dbTicks.map((t) => ({ ...t, tick: seg(t.x, 232, t.x, 244) })), line: seg(30, 238, 370, 238) };
+  // ①定義：球面は半径 44 px/m で r=1 m が 44 px。I の矢印は 240000 px/(W/m²) で 1.0×10^-4 が 24 px。
+  const df = {
+    cx: 110, cy: 118, sphereScale: 44, sphereR: 1 * 44, iScale: 240000, iLen: I1 * 240000,
+    radius: seg(110, 118, 110 + 1 * 44, 118),
+    arrowUp: seg(110, 118 - 48, 110, 118 - 48 - I1 * 240000),
+    arrowRight: seg(110 + 48, 118, 110 + 48 + I1 * 240000, 118),
+    arrowDown: seg(110, 118 + 48, 110, 118 + 48 + I1 * 240000),
+    arrowLeft: seg(110 - 48, 118, 110 - 48 - I1 * 240000, 118),
+    baseY: 170, aScale: 20, iBarScale: 10,
+    barA1: { x: 246, w: 22, h: 1 * 20, y: 170 - 1 * 20 },
+    barA2: { x: 282, w: 22, h: 2 * 20, y: 170 - 2 * 20 },
+    barI1: { x: 318, w: 22, h: 1 * 10, y: 170 - 1 * 10 },
+    barI2: { x: 354, w: 22, h: 4 * 10, y: 170 - 4 * 10 },
+    base: seg(240, 170, 384, 170),
+  };
+  // ②デシベル：尺は上と同じ。ΔL の棒は 16 px/dB。
+  const db = {
+    x0: 30, scale: dbScale, bar: { x: 30, y: 92, w: 120 * dbScale, h: 24 },
+    ticks: dbTicks.map((t) => ({ ...t, tick: seg(t.x, 86, t.x, 122) })),
+    dScale: 16,
+    dBars: [
+      { id: 'x10', y: 176, dL: 10 },
+      { id: 'x4', y: 206, dL: step2.dBx4 },
+      { id: 'x2', y: 236, dL: step2.dBx2 },
+    ].map((b) => ({ ...b, x: 120, h: 16, w: b.dL * 16, endX: 120 + b.dL * 16 })),
+  };
+  // ③距離：波面の弧は 11 px/m（r=1,2,5,10 m が 11,22,55,110 px）。L の棒は 1.4 px/dB で2列に並べる。
+  const arcPts = (rPx) => {
+    const pts = [];
+    for (let a = -90; a <= 0; a += 5) {
+      const rad = (a * Math.PI) / 180;
+      pts.push({ x: 90 + rPx * Math.cos(rad), y: 150 + rPx * Math.sin(rad) });
+    }
+    return pts;
+  };
+  const di = {
+    cx: 90, cy: 150, rScale: 11,
+    arcs: [1, 2, 5, 10].map((r) => ({ r, rPx: r * 11, pts: arcPts(r * 11) })),
+    radius: seg(90, 150, 90 + 10 * 11, 150),
+    barScale: 1.4,
+    bars: distRows.map((row, i) => {
+      const col = i < 3 ? 0 : 1, rw = i % 3;
+      const x = col === 0 ? 20 : 210, labelY = 190 + rw * 38;
+      return { r: row.r, I: row.I, L: row.L, col, row: rw, x, y: labelY + 10, labelY, h: 8, w: row.L * 1.4, endX: x + row.L * 1.4 };
+    }),
+  };
+  // ④2音源：L の棒は 2 px/dB（80 dB の破線つき）、増分の棒は 30 px/dB。
+  const tw = {
+    barScale: 2, x80: 130 + 80 * 2,
+    bars: [
+      { id: 's1', y: 64, L: 80 }, { id: 's2', y: 88, L: 80 },
+      { id: 'sum', y: 112, L: step4.L8080 }, { id: 's8070', y: 136, L: step4.L8070 },
+      { id: 'coh', y: 160, L: step4.Lcoh },
+    ].map((b) => ({ ...b, x: 130, h: 14, w: b.L * 2, endX: 130 + b.L * 2 })),
+    ref80: seg(130 + 80 * 2, 58, 130 + 80 * 2, 180),
+    gainScale: 30,
+    gains: [
+      { id: 'g8080', y: 214, dL: step4.L8080 - 80 },
+      { id: 'g8070', y: 238, dL: step4.gain8070 },
+      { id: 'gcoh', y: 262, dL: step4.Lcoh - 80 },
+    ].map((b) => ({ ...b, x: 130, h: 14, w: b.dL * 30, endX: 130 + b.dL * 30 })),
+  };
+  // ⑤罠：A は 1.1 px/dB、B は 28 px/dB（ΔL）、C は 1.9 px/dB。罠の棒と正しい棒を対にする。
+  const tr = {
+    bars: [
+      { id: 'aWrong', y: 52, val: trap.aWrong, scale: 1.1 }, { id: 'aTrue', y: 76, val: trap.aTrue, scale: 1.1 },
+      { id: 'bWrong', y: 108, val: trap.bWrong, scale: 28 }, { id: 'bTrue', y: 132, val: trap.bTrue, scale: 28 },
+      { id: 'cWrong', y: 164, val: trap.cWrong, scale: 1.9 }, { id: 'cTrue', y: 188, val: trap.cTrue, scale: 1.9 },
+    ].map((b) => ({ ...b, x: 140, h: 13, w: b.val * b.scale, endX: 140 + b.val * b.scale })),
+  };
+  // ⑥音源数：L の棒は 1.6 px/dB。100 dB の目盛りつき。
+  const nm = {
+    barScale: 1.6, x100: 110 + 100 * 1.6,
+    bars: numRows.map((row, i) => ({ N: row.N, L: row.L, x: 110, y: 68 + i * 26, h: 15, w: row.L * 1.6, endX: 110 + row.L * 1.6 })),
+    tick100: seg(110 + 100 * 1.6, 56, 110 + 100 * 1.6, 62),
+  };
+  // ⑦逆算：配置は 30 px/m（r=5.0 m が 150 px）。感度の棒は倍率×140 px、×1 の破線つき。
+  const iv = {
+    src: { x: 70, y: 84 }, mic: { x: 70 + rMeas * 30, y: 84 }, rScale: 30,
+    link: seg(70, 84, 70 + rMeas * 30, 84),
+    dim: seg(70, 112, 70 + rMeas * 30, 112),
+    tickL: seg(70, 106, 70, 118), tickR: seg(70 + rMeas * 30, 106, 70 + rMeas * 30, 118),
+    chainBoxes: [{ x: 10, y: 150, w: 120, h: 48 }, { x: 140, y: 150, w: 120, h: 48 }, { x: 270, y: 150, w: 120, h: 48 }],
+    chainArrows: [{ x1: 130, y1: 174, x2: 140, y2: 174 }, { x1: 260, y1: 174, x2: 270, y2: 174 }],
+    sensScale: 140, x1line: 120 + 1 * 140,
+    sens: [
+      { id: 'sL1', y: 216, f: inv.sensLf }, { id: 'sLhalf', y: 240, f: inv.sensLhalfF },
+      { id: 'sR', y: 264, f: inv.sensRf },
+    ].map((b) => ({ ...b, x: 120, h: 13, w: b.f * 140, endX: 120 + b.f * 140 })),
+    ref1: seg(120 + 1 * 140, 210, 120 + 1 * 140, 282),
+  };
+  // ⑧変化：L の棒は 1.6 px/dB、必要 P の棒は 12 px/W。
+  const va = {
+    barScale: 1.6,
+    bars: [
+      { id: 'px10', y: 60, L: step8.Lx10 }, { id: 'px2', y: 86, L: step8.Lx2 },
+      { id: 'mix', y: 112, L: step8.L1m10m },
+    ].map((b) => ({ ...b, x: 110, h: 15, w: b.L * 1.6, endX: 110 + b.L * 1.6 })),
+    pScale: 12,
+    pBar: { x: 110, y: 150, h: 15, w: Preq * 12, endX: 110 + Preq * 12, val: Preq },
+  };
+  return { I0, I1, rMeas, Lmeas, P, L1, step1, step2, step3, step4, trap, step6, inv, step8,
+    fScale, mapBoxes, mapArrows, mini, df, db, di, tw, tr, nm, iv, va };
+}
+
+function soundDecibelMapForces(data) {
+  const d = soundDecibelMapDerived(data);
+  const sc = d.fScale;
+  // 強さ・振幅ベクトル（px、x 右）。長さは I/I1×40 px（振幅は A/A1×40 px）で、
+  // I の和・I∝A² の比が成り立つことを監査する。data-show が空なので汎用描画はされず、図は drawBase が描く。
+  const mk = (id, short, color, ratio) => ({ id, short, color, vector: [ratio * sc, 0], dashed: false, labelDx: 6, labelDy: -6, from: { x: d.df.cx, y: d.df.cy } });
+  return [
+    mk('iOne', '1音源の強さ', '#06c', d.I1 / d.I1),
+    mk('iTwo', '2音源の強さ（和）', '#2e8b57', d.step4.I8080 / d.I1),
+    mk('iCoh', '同位相の強さ', '#7d3c98', d.step4.Icoh / d.I1),
+    mk('i8070', '80+70の強さ', '#d35400', d.step4.I8070 / d.I1),
+    mk('i8060', '80+60の強さ', '#d35400', d.step4.I8060 / d.I1),
+    mk('ampOne', '1音源の振幅', '#06c', 1),
+    mk('ampTwo', '同位相の振幅（和）', '#7d3c98', 2),
+  ];
+}
+
 function twoBodySpringMapDerived(data) {
   const m1 = data.m1, m2 = data.m2, k = data.k, delta = data.delta, v0 = data.v0;
   // 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限→逆算。
@@ -28210,6 +28420,17 @@ if (type === 'slopeRailInductionTerminalMap') {
     };
   }
 
+  if (type === 'soundDecibelMap') {
+    const d = soundDecibelMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      I0: data.I0, I1: data.I1, rMeas: data.rMeas, Lmeas: data.Lmeas,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: soundDecibelMapForces(data),
+    };
+  }
+
   if (type === 'twoBodySpringMap') {
     const d = twoBodySpringMapDerived(data);
     return {
@@ -36910,6 +37131,121 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
     if (!near(d.va.barLoad1.w, s8.load1.draftCm * d.va.barScale, 1e-9) || !near(d.va.barLoadMax.w, s8.loadMax.draftCm * d.va.barScale, 1e-9)) return ['⑧積載の棒が一致しません'];
     if (!(d.va.barLoadMax.w > d.va.barLoad1.w) || !rel(d.va.barLoad1.w / d.va.barLoadMax.w, 0.8)) return ['⑧積載の棒の比が一致しません'];
     if (d.mapBoxes.length !== 8 || d.tr.bars.length !== 4 || d.ap.bars.length !== 4 || d.iv.chainBoxes.length !== 3) return ['マップ・罠・見かけ・逆算の箱の数が一致しません'];
+  }
+
+  if (scene.type === 'soundDecibelMap') {
+    const d = scene.derived;
+    const near = (x, c, tol) => Math.abs(x - c) <= tol;
+    const rel = (x, c) => Math.abs(x - c) <= Math.abs(c) * 1e-9 + 1e-30;
+    const near4 = (x, c) => Math.abs(x - c) <= 5.1e-5; // 小数4桁の表示値との一致
+    const Lof = (I) => 10 * Math.log10(I / d.I0);
+    const IofL = (lv) => d.I0 * Math.pow(10, lv / 10);
+    const Iat = (P, r) => P / (4 * Math.PI * r * r);
+    // 与件：I0=1.0×10^-12、r=1.0 m で I1=1.0000×10^-4、逆算の測定は r=5.0 m・L=70.0000 dB。
+    if (!rel(d.I0, 1e-12) || !rel(d.I1, 1e-4) || !rel(d.rMeas, 5) || !rel(d.Lmeas, 70)) return ['与件（I0・I1・測定）が検算値と一致しません'];
+    // 基本量：P=1.256637×10^-3 W、L(1 m)=80.0000 dB、I/I0=1.0000×10^8、振幅比10000.0000、球面積4π=12.5664 m²。
+    if (!near(d.P * 1e3, 1.256637, 1e-6) || !near4(d.P * 1e3, 1.2566) || !rel(d.P, 4 * Math.PI * d.I1)) return ['音源の出力 P が一致しません'];
+    if (!near4(d.L1, 80.0000) || !rel(d.L1, Lof(d.I1)) || !rel(d.I1, Iat(d.P, 1))) return ['L(1 m)=80.0000 が一致しません'];
+    if (!rel(d.step1.ratio, 1e8) || !near4(d.step1.ampRatio, 10000.0000) || !rel(d.step1.ampRatio * d.step1.ampRatio, d.step1.ratio)) return ['強さの比と振幅比が一致しません'];
+    if (!rel(d.step1.energy1s, 1e-4) || !near(d.step1.area1, 12.566371, 1e-6) || !rel(d.step1.area1, 4 * Math.PI)) return ['エネルギーと球面積が一致しません'];
+    if (!rel(d.step1.IdoubleAmp, 4 * d.I1) || !near4(d.step1.LdoubleAmp, 86.0206) || !rel(d.step1.LdoubleAmp, Lof(4 * d.I1))) return ['振幅2倍で I が4倍になることが一致しません'];
+    // ②デシベルの定義：対応表と換算（+10 dB は10倍、×2 は +3.0103、×4 は +6.0206、×1.5 は +1.7609、+1 dB は ×1.258925）。
+    for (const t of d.step2.table) { if (!rel(t.I, IofL(t.L)) || !near4(Lof(t.I), t.L)) return ['②dB 対応表が一致しません']; }
+    if (!rel(d.step2.table[4].I, d.I1) || !rel(d.step2.table[6].I, 1)) return ['②80 dB・120 dB の強さが一致しません'];
+    if (!rel(d.step2.f10dB, 10) || !near4(d.step2.dBx2, 3.0103) || !near4(d.step2.dBx4, 6.0206)) return ['②×2・×4 の dB 換算が一致しません'];
+    if (!near4(d.step2.dBx15, 1.7609) || !near(d.step2.f1dB, 1.258925, 1e-6) || !rel(d.step2.dBx4, 2 * d.step2.dBx2)) return ['②×1.5・+1 dB の換算が一致しません'];
+    if (!rel(Math.pow(10, d.step2.dBx2 / 10), 2) || !rel(Math.pow(10, d.step2.dBx4 / 10), 4)) return ['②dB から倍率へ戻ることが一致しません'];
+    // ③距離の監査：0.5 m で86.0206、2 m で73.9794、5 m で66.0206、10 m で60.0000、100 m で40.0000。1/r² の監査つき。
+    const wantDist = [[0.5, 4e-4, 86.0206], [1, 1e-4, 80.0000], [2, 2.5e-5, 73.9794], [5, 4e-6, 66.0206], [10, 1e-6, 60.0000], [100, 1e-8, 40.0000]];
+    d.step3.rows.forEach((row, i) => {
+      if (!rel(row.r, wantDist[i][0]) || !rel(row.I, wantDist[i][1]) || !near4(row.L, wantDist[i][2])) return ['③距離ごとの I・L が一致しません'];
+      if (!rel(row.I, Iat(d.P, row.r)) || !rel(row.L, Lof(row.I)) || !rel(row.I * row.r * row.r, d.I1)) return ['③I∝1/r² が一致しません'];
+    });
+    if (!near4(d.step3.dLx2, -6.0206) || !near4(d.step3.dLx10, -20.0000) || !rel(d.step3.dLx2, -20 * Math.log10(2))) return ['③距離の倍率と ΔL が一致しません'];
+    if (!near4(d.step3.r40, 100.0000) || !near4(d.step3.r0, 10000.0000) || !rel(Iat(d.P, d.step3.r40), IofL(40))) return ['③40 dB・0 dB になる距離が一致しません'];
+    if (!rel(d.step3.rows[2].L - d.L1, d.step3.dLx2) || !rel(d.step3.rows[4].L - d.L1, d.step3.dLx10)) return ['③ΔL の式と表が一致しません'];
+    // ④2音源の監査：80+80 は83.0103、80+70 は80.4139（+0.4139）、80+60 は80.0432。同位相では86.0206。
+    if (!rel(d.step4.I8080, 2e-4) || !near4(d.step4.L8080, 83.0103) || !rel(d.step4.L8080, Lof(2 * d.I1))) return ['④80+80 が一致しません'];
+    if (!rel(d.step4.I8070, 1.1e-4) || !near4(d.step4.L8070, 80.4139) || !near4(d.step4.gain8070, 0.4139)) return ['④80+70 が一致しません'];
+    if (!rel(d.step4.I8060, 1.01e-4) || !near4(d.step4.L8060, 80.0432) || !near4(d.step4.gain8060, 0.0432)) return ['④80+60 が一致しません'];
+    if (!rel(d.step4.Icoh, 4e-4) || !near4(d.step4.Lcoh, 86.0206) || !(d.step4.Lcoh > d.step4.L8080)) return ['④同位相との対比が一致しません'];
+    if (!rel(d.step4.L8080 - 80, d.step2.dBx2) || !(d.step4.gain8070 < d.step4.L8080 - 80)) return ['④増分の大小関係が一致しません'];
+    // ⑤罠：A 160（正しくは83.0103、超過76.9897）。B +3.0103（正しくは+6.0206）。C 76.9897（正しくは73.9794、誤差3.0103）。
+    const tp = d.trap;
+    if (!near4(tp.aWrong, 160.0000) || !near4(tp.aTrue, 83.0103) || !near4(tp.aExcess, 76.9897) || !(tp.aWrong > tp.aTrue)) return ['罠A（Lを足す）が一致しません'];
+    if (!near4(tp.bWrong, 3.0103) || !near4(tp.bTrue, 6.0206) || !rel(tp.bTrue, 2 * tp.bWrong)) return ['罠B（振幅2倍）が一致しません'];
+    if (!near4(tp.cWrong, 76.9897) || !near4(tp.cTrue, 73.9794) || !near4(tp.cErr, 3.0103) || !(tp.cWrong > tp.cTrue)) return ['罠C（1/r）が一致しません'];
+    if (!rel(tp.cWrong, Lof(d.I1 / 2)) || !rel(tp.cTrue, Lof(Iat(d.P, 2)))) return ['罠C の式が一致しません'];
+    if (!near4(tp.dMinus10, -10.0000) || !rel(tp.dMinus10, Lof(d.I0 / 10)) || !near4(Lof(d.I0), 0.0000)) return ['罠D（0 dB）が一致しません'];
+    if (!rel(tp.eWrong, 1e8) || !near4(tp.eTrue, 10000.0000) || !rel(tp.eTrue * tp.eTrue, tp.eWrong)) return ['罠E（振幅の比）が一致しません'];
+    // ⑥音源数の監査：N=2 で83.0103、4 で86.0206、10 で90.0000、100 で100.0000、1000 で110.0000。N∝r² の監査つき。
+    const wantNum = [[1, 80.0000], [2, 83.0103], [4, 86.0206], [10, 90.0000], [100, 100.0000], [1000, 110.0000]];
+    d.step6.rows.forEach((row, i) => {
+      if (!rel(row.N, wantNum[i][0]) || !near4(row.L, wantNum[i][1]) || !rel(row.I, row.N * d.I1)) return ['⑥音源数ごとの L が一致しません'];
+      if (!rel(row.L, 80 + 10 * Math.log10(row.N))) return ['⑥L(N)=80+10 log10(N) が一致しません'];
+    });
+    if (!near4(d.step6.nFor100, 100.0000) || !near(d.step6.nFor1dB, 1.258925, 1e-6) || !(d.step6.nFor1dB > 1 && d.step6.nFor1dB < 2)) return ['⑥必要な音源数が一致しません'];
+    if (!near4(d.step6.L100at10, 80.0000) || !rel(d.step6.L100at10, Lof(Iat(100 * d.P, 10))) || !rel(d.step6.L100at10, d.L1)) return ['⑥N∝r² の監査が一致しません'];
+    // ⑦逆算測定：P=3.141593×10^-3 W、1 m で83.9794、10 m で63.9794。感度と2経路一致の監査つき。
+    const ivv = d.inv;
+    if (!rel(ivv.Imeas, 1e-5) || !near(ivv.Pmeas * 1e3, 3.141593, 1e-6) || !near4(ivv.Pmeas * 1e3, 3.1416)) return ['⑦逆算した P が一致しません'];
+    if (!rel(ivv.Pmeas, 4 * Math.PI * 25 * IofL(70)) || !near(ivv.areaMeas, 314.159265, 1e-6)) return ['⑦P=4πr²I の式が一致しません'];
+    if (!rel(ivv.I1m, 2.5e-4) || !near4(ivv.L1m, 83.9794) || !near4(ivv.L10m, 63.9794)) return ['⑦1 m・10 m の読みが一致しません'];
+    if (!rel(ivv.L1m - ivv.L10m, 20) || !rel(ivv.L1m - d.Lmeas, -d.step3.dLx2 * 0 + 20 * Math.log10(5))) return ['⑦距離の換算が一致しません'];
+    if (!near(ivv.sensLf, 1.258925, 1e-6) || !near4(ivv.sensLpct, 25.8925) || !rel(ivv.sensLpct, (ivv.sensLf - 1) * 100)) return ['⑦L の感度が一致しません'];
+    if (!near(ivv.sensLhalfF, 1.122018, 1e-6) || !near4(ivv.sensLhalfPct, 12.2018)) return ['⑦L=70.5 の感度が一致しません'];
+    if (!near4(ivv.sensRf, 1.0201) || !near4(ivv.sensRpct, 2.0100) || !rel(ivv.sensRf, 1.01 * 1.01)) return ['⑦r の感度が一致しません'];
+    if (!rel(ivv.PtwoRoute, ivv.Pmeas) || !near(ivv.PtwoRoute * 1e3, 3.141593, 1e-6)) return ['⑦2経路一致が一致しません'];
+    if (!(ivv.sensLpct > ivv.sensRpct)) return ['⑦感度の大小関係が一致しません'];
+    // ⑧変化の監査：P×10 で90.0000、P×2 で83.0103、必要 P=12.566371 W（元の10000倍）、1 m+10 m で80.0432、比は強さ10000倍・振幅100倍。
+    const s8 = d.step8;
+    if (!near4(s8.Lx10, 90.0000) || !near4(s8.Lx2, 83.0103) || !rel(s8.Lx10 - d.L1, 10)) return ['⑧P×10・P×2 が一致しません'];
+    if (!near(s8.Preq, 12.566371, 1e-6) || !near4(s8.Preq, 12.5664) || !rel(s8.Preq, 4 * Math.PI * 100 * IofL(100))) return ['⑧必要な P が一致しません'];
+    if (!rel(s8.PreqRatio, 10000) || !rel(Iat(s8.Preq, 10), IofL(100))) return ['⑧必要 P の比が一致しません'];
+    if (!near4(s8.L1m10m, 80.0432) || !rel(s8.L1m10m, d.step4.L8060)) return ['⑧1 m+10 m の合成が一致しません'];
+    if (!near4(s8.ratio120_80, 10000.0000) || !near4(s8.amp120_80, 100.0000) || !rel(s8.amp120_80 * s8.amp120_80, s8.ratio120_80)) return ['⑧120 dB と80 dB の比が一致しません'];
+    // 強さ・振幅ベクトルの監査：長さは比×40 px、I の和と I∝A² が成り立つ。
+    const byId = Object.fromEntries(scene.forces.map((x) => [x.id, x]));
+    const vlen = (x) => Math.hypot(x.vector[0], x.vector[1]);
+    if (!rel(vlen(byId.iOne), d.fScale) || !rel(vlen(byId.iTwo), 2 * d.fScale) || !rel(vlen(byId.iCoh), 4 * d.fScale)) return ['強さベクトルが一致しません'];
+    if (!rel(vlen(byId.i8070), 1.1 * d.fScale) || !rel(vlen(byId.i8060), 1.01 * d.fScale)) return ['合成の強さベクトルが一致しません'];
+    if (!rel(vlen(byId.ampTwo), 2 * vlen(byId.ampOne)) || !rel(vlen(byId.iCoh) / vlen(byId.iOne), Math.pow(vlen(byId.ampTwo) / vlen(byId.ampOne), 2))) return ['I∝A² のベクトル監査が一致しません'];
+    if (!rel(vlen(byId.iTwo), 2 * vlen(byId.iOne)) || !(vlen(byId.iCoh) > vlen(byId.iTwo))) return ['強さの和の監査が一致しません'];
+    if (!(byId.iOne.color !== byId.iCoh.color) || !(byId.ampOne.color !== byId.ampTwo.color)) return ['矢印の色が区別されることと一致しません'];
+    // 図の幾何：尺の目盛り・球面と矢印・弧の半径・棒はすべて値×縮尺、点は式の上。
+    for (const t of d.mini.ticks) { if (!near(t.x, d.mini.x0 + t.L * d.mini.scale, 1e-9) || !near(t.tick.x1, t.x, 1e-9)) return ['マップ小図の dB 尺が一致しません']; }
+    if (!near(d.mini.line.x2 - d.mini.line.x1, 120 * d.mini.scale, 1e-9)) return ['マップ小図の尺の長さが一致しません'];
+    const segLen = (s) => Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+    if (!near(d.df.sphereR, 1 * d.df.sphereScale, 1e-9) || !near(segLen(d.df.radius), d.df.sphereR, 1e-9)) return ['①球面の半径が一致しません'];
+    if (!near(d.df.iLen, d.I1 * d.df.iScale, 1e-9) || !near(segLen(d.df.arrowUp), d.df.iLen, 1e-9) || !near(segLen(d.df.arrowRight), d.df.iLen, 1e-9)) return ['①I の矢印が縮尺と一致しません'];
+    if (!near(d.df.barA2.h, 2 * d.df.barA1.h, 1e-9) || !near(d.df.barI2.h, 4 * d.df.barI1.h, 1e-9)) return ['①I∝A² の棒が一致しません'];
+    if (!near(d.df.barA1.h, 1 * d.df.aScale, 1e-9) || !near(d.df.barI2.h, 4 * d.df.iBarScale, 1e-9)) return ['①棒が縮尺と一致しません'];
+    for (const t of d.db.ticks) { if (!near(t.x, d.db.x0 + t.L * d.db.scale, 1e-9)) return ['②dB 尺の目盛りが一致しません']; }
+    if (!near(d.db.bar.w, 120 * d.db.scale, 1e-9)) return ['②dB 尺の棒が一致しません'];
+    for (const b of d.db.dBars) { if (!near(b.w, b.dL * d.db.dScale, 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return ['②ΔL の棒が縮尺と一致しません']; }
+    if (!near(d.db.dBars[0].w / d.db.dBars[2].w, 10 / d.step2.dBx2, 1e-9)) return ['②ΔL の棒の比が一致しません'];
+    for (const a of d.di.arcs) {
+      if (!near(a.rPx, a.r * d.di.rScale, 1e-9)) return ['③弧の半径が縮尺と一致しません'];
+      for (const p of a.pts) { if (!near(Math.hypot(p.x - d.di.cx, p.y - d.di.cy), a.rPx, 1e-6)) return ['③弧の点が円周の上と一致しません']; }
+    }
+    if (!near(segLen(d.di.radius), 10 * d.di.rScale, 1e-9)) return ['③半径の線が一致しません'];
+    for (const b of d.di.bars) { if (!near(b.w, b.L * d.di.barScale, 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return ['③L の棒が縮尺と一致しません']; }
+    if (!(d.di.bars[0].w > d.di.bars[1].w) || !(d.di.bars[5].w < d.di.bars[4].w)) return ['③棒の順序が一致しません'];
+    for (const b of d.tw.bars) { if (!near(b.w, b.L * d.tw.barScale, 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return ['④L の棒が縮尺と一致しません']; }
+    if (!near(d.tw.ref80.x1, d.tw.x80, 1e-9) || !near(d.tw.bars[0].endX, d.tw.x80, 1e-9)) return ['④80 dB の破線が一致しません'];
+    for (const b of d.tw.gains) { if (!near(b.w, b.dL * d.tw.gainScale, 1e-9)) return ['④増分の棒が縮尺と一致しません']; }
+    if (!near(d.tw.gains[0].w / d.tw.gains[2].w, 0.5, 1e-9) || !(d.tw.gains[1].w < d.tw.gains[0].w)) return ['④増分の棒の比が一致しません'];
+    for (const b of d.tr.bars) { if (!near(b.w, b.val * b.scale, 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return ['⑤棒が縮尺と一致しません']; }
+    if (!(d.tr.bars[0].w > d.tr.bars[1].w) || !(d.tr.bars[2].w < d.tr.bars[3].w) || !(d.tr.bars[4].w > d.tr.bars[5].w)) return ['⑤棒の順序が一致しません'];
+    for (const b of d.nm.bars) { if (!near(b.w, b.L * d.nm.barScale, 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return ['⑥L の棒が縮尺と一致しません']; }
+    if (!near(d.nm.tick100.x1, d.nm.x100, 1e-9) || !near(d.nm.bars[4].endX, d.nm.x100, 1e-9)) return ['⑥100 dB の目盛りが一致しません'];
+    if (!near(segLen(d.iv.link), d.rMeas * d.iv.rScale, 1e-9) || !near(d.iv.mic.x - d.iv.src.x, d.rMeas * d.iv.rScale, 1e-9)) return ['⑦配置の距離が縮尺と一致しません'];
+    for (const b of d.iv.sens) { if (!near(b.w, b.f * d.iv.sensScale, 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return ['⑦感度の棒が縮尺と一致しません']; }
+    if (!near(d.iv.ref1.x1, d.iv.x1line, 1e-9) || !(d.iv.sens[0].endX > d.iv.x1line) || !(d.iv.sens[2].endX > d.iv.x1line)) return ['⑦×1 の破線が一致しません'];
+    for (const b of d.va.bars) { if (!near(b.w, b.L * d.va.barScale, 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return ['⑧L の棒が縮尺と一致しません']; }
+    if (!near(d.va.pBar.w, d.step8.Preq * d.va.pScale, 1e-9) || !near(d.va.pBar.endX, d.va.pBar.x + d.va.pBar.w, 1e-9)) return ['⑧必要 P の棒が縮尺と一致しません'];
+    if (!(d.va.bars[0].w > d.va.bars[1].w) || !(d.va.bars[1].w > d.va.bars[2].w)) return ['⑧棒の順序が一致しません'];
+    if (d.mapBoxes.length !== 8 || d.di.bars.length !== 6 || d.nm.bars.length !== 6 || d.iv.chainBoxes.length !== 3) return ['マップ・距離・音源数・逆算の箱の数が一致しません'];
   }
 
   if (scene.type === 'twoBodySpringMap') {
@@ -65920,6 +66256,196 @@ function drawBase(svg, scene) {
       txt(228, 234, '半分でも f=' + f4(d.step8.halfF), '#555');
       txt(228, 258, '密度比だけが決める', '#555');
       txt(228, 282, 'Δm最大=' + f4(d.step8.dmMax) + ' kg', '#555');
+    }
+  } else if (scene.type === 'soundDecibelMap') {
+    const d = scene.derived;
+    const txt = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill } : { x, y }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtEnd = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill, 'text-anchor': 'end' } : { x, y, 'text-anchor': 'end' }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtMid = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill, 'text-anchor': 'middle' } : { x, y, 'text-anchor': 'middle' }); t.textContent = str; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const circ = (cx, cy, r, fill) => svg.appendChild(el('circle', { cx, cy, r, fill, stroke: '#333', 'stroke-width': 2 }));
+    const segL = (s, attrs) => line(s.x1, s.y1, s.x2, s.y2, attrs);
+    const pathOpen = (pts, stroke, w, attrs) => svg.appendChild(el('path', Object.assign({ d: 'M ' + pts.map((p) => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' L '), fill: 'none', stroke: stroke || '#333', 'stroke-width': w || 1.5 }, attrs || {})));
+    const f4 = (x) => x.toFixed(4);
+    if (scene.phase === 'map') {
+      txt(24, 24, '切り分けマップ：I と A、I と L で切る', '#555');
+      const rows = [
+        ['①強さ定義', f4(d.L1)], ['②デシベル', f4(d.step2.dBx2)],
+        ['③距離監査', f4(d.step3.rows[2].L)], ['④2音源', f4(d.step4.L8080)],
+        ['⑤罠の監査', f4(d.trap.aTrue)], ['⑥音源数', f4(d.step6.rows[3].L)],
+        ['⑦逆算測定', '3.1416e-3'], ['⑧変化監査', f4(d.step8.Preq)],
+      ];
+      d.mapBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, rows[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 44, rows[i][1], '#b00');
+      });
+      for (const ar of d.mapArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txt(24, 188, '橋渡し：P・I・L・r・I/I0・N', '#555');
+      const mn = d.mini;
+      segL(mn.line, { 'stroke-width': 1.5 });
+      const iLab = ['1e-12', '1e-10', '1e-8', '1e-6', '1e-4', '1e-2', '1.0'];
+      mn.ticks.forEach((t, i) => {
+        segL(t.tick, { 'stroke-width': 1.5 });
+        txtMid(t.x, 222, String(t.L));
+        txtMid(t.x, 262, iLab[i], '#06c');
+      });
+      txt(24, 290, '上段 L [dB]、下段 I [W/m2]', '#555');
+    } else if (scene.phase === 'def') {
+      txt(24, 24, '①強さの定義', '#555');
+      const s = d.df;
+      circ(s.cx, s.cy, s.sphereR, '#dff0ff');
+      circ(s.cx, s.cy, 5, '#b00');
+      segL(s.radius, { stroke: '#b00', 'stroke-width': 2 });
+      segL(s.arrowUp, { stroke: '#06c', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.arrowRight, { stroke: '#06c', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.arrowDown, { stroke: '#06c', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.arrowLeft, { stroke: '#06c', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      txt(16, 150, '音源');
+      txt(162, 146, 'r=1.0 m', '#b00');
+      txt(162, 96, '4πr²');
+      txt(162, 170, 'I=1.0e-4', '#06c');
+      txt(238, 60, 'I∝A²', '#b00');
+      segL(s.base, { 'stroke-width': 1.5 });
+      rect(s.barA1.x, s.barA1.y, s.barA1.w, s.barA1.h, '#cfe3ff');
+      rect(s.barA2.x, s.barA2.y, s.barA2.w, s.barA2.h, '#cfe3ff');
+      rect(s.barI1.x, s.barI1.y, s.barI1.w, s.barI1.h, '#b7e1b0');
+      rect(s.barI2.x, s.barI2.y, s.barI2.w, s.barI2.h, '#b7e1b0');
+      txtMid(257, 142, 'A=1');
+      txtMid(293, 122, 'A=2');
+      txtMid(329, 152, 'I=1');
+      txtMid(365, 122, 'I=4');
+      txtMid(275, 190, '振幅');
+      txtMid(347, 190, '強さ');
+      txt(24, 228, 'P=1.2566e-3 W');
+      txt(24, 254, '面積 12.5664 m2');
+      txt(24, 280, '振幅比 10000.0000', '#b00');
+    } else if (scene.phase === 'db') {
+      txt(24, 24, '②デシベルの定義', '#555');
+      txt(24, 48, 'L=10 log10(I/I0)', '#b00');
+      const s = d.db;
+      rect(s.bar.x, s.bar.y, s.bar.w, s.bar.h, '#eef4ff', { 'stroke-width': 1.5 });
+      const iLab = ['1e-12', '1e-10', '1e-8', '1e-6', '1e-4', '1e-2', '1.0'];
+      s.ticks.forEach((t, i) => {
+        segL(t.tick, { 'stroke-width': 1.5 });
+        txtMid(t.x, 78, String(t.L));
+        txtMid(t.x, 142, iLab[i], '#06c');
+      });
+      const rowLab = ['×10', '×4', '×2'];
+      s.dBars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, '#cfe3ff');
+        txtEnd(112, b.y + 13, rowLab[i]);
+        txt(b.endX + 8, b.y + 13, '+' + f4(b.dL), '#b00');
+      });
+      txt(24, 282, '+1dB=×1.2589');
+      txt(200, 282, '×1.5=+1.7609');
+    } else if (scene.phase === 'dist') {
+      txt(24, 24, '③距離の監査', '#555');
+      const s = d.di;
+      for (const a of s.arcs) pathOpen(a.pts, '#06c', 1.5);
+      circ(s.cx, s.cy, 4, '#b00');
+      segL(s.radius, { stroke: '#b00', 'stroke-width': 2 });
+      txtEnd(82, 142, '1 m');
+      txtEnd(82, 118, '2 m');
+      txtEnd(82, 94, '5 m');
+      txtEnd(82, 48, '10 m');
+      txtEnd(82, 166, '音源');
+      txt(250, 60, '距離2倍 -6.0206', '#b00');
+      txt(250, 86, '10倍 -20.0000', '#b00');
+      const rowLab = ['0.5m 4e-4 ', '1m 1e-4 ', '2m 2.5e-5 ', '5m 4e-6 ', '10m 1e-6 ', '100m 1e-8 '];
+      s.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, '#cfe3ff', { 'stroke-width': 1.5 });
+        txt(b.x, b.labelY, rowLab[i] + f4(b.L), '#b00');
+      });
+    } else if (scene.phase === 'two') {
+      txt(24, 24, '④2音源の監査', '#555');
+      txt(260, 40, '足せるのは I', '#b00');
+      const s = d.tw;
+      const rowLab = ['音源1', '音源2', '合成', '80+70', '同位相'];
+      const fills = ['#cfe3ff', '#cfe3ff', '#b7e1b0', '#ffe9b8', '#f2b8b5'];
+      s.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, fills[i]);
+        txtEnd(122, b.y + 12, rowLab[i]);
+        txt(b.endX + 8, b.y + 12, f4(b.L), '#b00');
+      });
+      segL(s.ref80, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      txt(24, 200, '増分 ΔL', '#555');
+      const gLab = ['80+80', '80+70', '同位相'];
+      s.gains.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, '#b7e1b0');
+        txtEnd(122, b.y + 12, gLab[i]);
+        txt(b.endX + 8, b.y + 12, '+' + f4(b.dL), '#b00');
+      });
+    } else if (scene.phase === 'trap') {
+      txt(24, 24, '⑤罠の監査', '#555');
+      const s = d.tr;
+      const rowLab = ['Aまちがい', 'A正しい', 'Bまちがい', 'B正しい', 'Cまちがい', 'C正しい'];
+      const valLab = ['160', f4(d.trap.aTrue), '+' + f4(d.trap.bWrong), '+' + f4(d.trap.bTrue), f4(d.trap.cWrong), f4(d.trap.cTrue)];
+      s.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, i % 2 === 0 ? '#f2b8b5' : '#b7e1b0');
+        txtEnd(132, b.y + 11, rowLab[i]);
+        txt(b.endX + 8, b.y + 11, valLab[i], '#b00');
+      });
+      txt(24, 224, '罠D 0dBは I=I0');
+      txt(24, 250, 'I=I0/10 で -10.0000 dB');
+      txt(24, 276, '罠E 振幅比 10000.0000', '#b00');
+    } else if (scene.phase === 'num') {
+      txt(24, 24, '⑥音源数の監査', '#555');
+      const s = d.nm;
+      segL(s.tick100, { stroke: '#b00', 'stroke-width': 2 });
+      txtMid(s.x100, 44, '100dB', '#b00');
+      s.bars.forEach((b) => {
+        rect(b.x, b.y, b.w, b.h, '#cfe3ff');
+        txtEnd(102, b.y + 13, 'N=' + b.N);
+        txt(b.endX + 8, b.y + 13, f4(b.L), '#b00');
+      });
+      txt(24, 240, '100.0000 dB には N=100');
+      txt(24, 266, '+1dB には N=1.2589');
+      txt(24, 290, '100個を10mで 80.0000', '#b00');
+    } else if (scene.phase === 'inverse') {
+      txt(24, 24, '⑦逆算測定', '#555');
+      const s = d.iv;
+      circ(s.src.x, s.src.y, 5, '#b00');
+      circ(s.mic.x, s.mic.y, 6, '#06c');
+      segL(s.link, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.dim, { 'stroke-width': 1.5 });
+      segL(s.tickL, { 'stroke-width': 1.5 });
+      segL(s.tickR, { 'stroke-width': 1.5 });
+      txtMid(s.src.x, 64, '音源');
+      txtMid(s.mic.x, 64, 'マイク');
+      txtMid(145, 132, 'r=5.0 m', '#b00');
+      txt(240, 88, 'L=70.0000 dB', '#b00');
+      const chainLab = ['70.0000 dB', '1.0000e-5', '3.1416e-3 W'];
+      s.chainBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 28, chainLab[i], '#b00');
+      });
+      for (const ar of s.chainArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      const sLab = ['L+1dB', '70.5dB', 'r+1%'];
+      const sVal = ['×1.2589', '×1.1220', '×1.0201'];
+      s.sens.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, '#cfe3ff');
+        txtEnd(112, b.y + 11, sLab[i]);
+        txt(b.endX + 8, b.y + 11, sVal[i], '#b00');
+      });
+      segL(s.ref1, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+    } else if (scene.phase === 'vary') {
+      txt(24, 24, '⑧変化の監査', '#555');
+      const s = d.va;
+      const rowLab = ['P×10', 'P×2', '1m+10m'];
+      s.bars.forEach((b, i) => {
+        rect(b.x, b.y, b.w, b.h, '#cfe3ff');
+        txtEnd(102, b.y + 13, rowLab[i]);
+        txt(b.endX + 8, b.y + 13, f4(b.L), '#b00');
+      });
+      rect(s.pBar.x, s.pBar.y, s.pBar.w, s.pBar.h, '#ffe9b8');
+      txtEnd(102, s.pBar.y + 13, '必要P');
+      txt(s.pBar.endX + 8, s.pBar.y + 13, f4(s.pBar.val) + ' W', '#b00');
+      txt(24, 196, '120dBと80dB：強さ10000.0000倍');
+      txt(24, 222, '振幅は100.0000倍', '#b00');
+      txt(24, 248, 'P×10で+10.0000 dB');
+      txt(24, 274, 'P×2で+3.0103 dB');
     }
   } else if (scene.type === 'twoBodySpringMap') {
     const d = scene.derived, a = d.main;
