@@ -1505,6 +1505,12 @@
   <p><a href="content/mechanics/flux-charge-map.html">切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-flux-charge-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第46問。張力の分解（鉛直のつり合い→水平の向心力→周期と速さ→仕事とエネルギーの監査→しきい値の監査→逆算）で切り、橋渡し量（T・r・ω）でつなぐ。設定は糸の長さ L = 1.25 m・おもりの質量 m = 0.40 kg・g = 10 m/s<sup>2</sup> で、糸と鉛直のなす角は sinθ = 0.60・cosθ = 0.80（θ = 36.8699°）、おもりは水平面内で等速円運動する（糸は伸びず、空気抵抗は無視）。第10問（円運動）とは違い、HQ は向心力を張力の分解で作る。AO（糸が切れて斜方投射に移る）とは違い、HQ は糸が切れず、仕事の監査・回転のしきい値・逆算測定まで監査する。①張力の分解：mg = 4.0000 N、T = mg/cosθ = 5.0000 N、T cosθ = 4.0000 N で鉛直つり合い、T sinθ = 3.0000 N。②向心力：r = 0.7500 m、F = 3.0000 N、v<sup>2</sup> = 5.6250、v = 2.3717 m/s、v<sup>2</sup>/r = 7.5000 m/s<sup>2</sup>。③周期と速さ：L cosθ = 1.0000 m、ω = 3.1623 rad/s、周期 1.9869 s（単振り子 L = 1.0 m と数値が一致するが仕組みは別）。④仕事の監査：1回転で張力・重力の仕事はともに0、60 s で 30.1975 回転・142.3025 m、回し始めの仕事は KE 1.1250 J＋PE 1.0000 J = 2.1250 J。⑤しきい値：cosθ = g/(Lω<sup>2</sup>)、ω<sub>min</sub> = 2.8284 rad/s、ω = 2.5 では cosθ = 1.2800 で不可能、ω = 5.0 では θ = 71.3371°・T = 12.5000 N。⑥逆算：周期から g = 10.0000 m/s<sup>2</sup>（±1%で 9.8030 / 10.2030）、cosθ = 0.8000（+1%で 0.8161・θ = 35.3057°）、L = 1.2500 m。T = mg とする（F = 2.4000 N）、r = L とする（v = 3.0619 m/s）、周期に L を使う（2.2214 s）、sin と cos を取り違える（F = 4.0000 N）、回し始めを KE だけにする（1.1250 J）もまちがい。sinθ = 0.80・cosθ = 0.60 では T = 6.6667 N・周期 1.7207 s、L = 2.50 m では T は不変で周期 2.8099 s、m = 0.80 kg では T = 10.0000 N で v と周期は不変。橋渡し量は「T・r・ω」。</p>
+  <p><a href="content/mechanics/conical-pendulum-map.html">切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-conical-pendulum-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2204,6 +2210,8 @@
       p.comboBatteryInternalMapDone ? '進捗：組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定は未完了';
     document.getElementById('progress-combo-flux-charge-map').textContent =
       p.comboFluxChargeMapDone ? '進捗：組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-conical-pendulum-map').textContent =
+      p.comboConicalPendulumMapDone ? '進捗：組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2487,6 +2495,7 @@
     document.getElementById('progress-combo-point-charge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-battery-internal-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-flux-charge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-conical-pendulum-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

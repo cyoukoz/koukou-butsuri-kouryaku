@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定</h1>
+<p>長さ L = 1.25 m の糸に質量 m = 0.40 kg のおもりをつるし、糸と鉛直のなす角 θ を保ちながら、おもりが水平面内で等速円運動をしています（円錐振り子）。角度は sinθ = 0.60、cosθ = 0.80（θ = 36.8699°）で与え、g = 10 m/s<sup>2</sup> とします。求めるものは、(1) 張力、(2) 向心力と速さ、(3) 周期、(4) 1回転の仕事の監査と、静止した最下点からこの回転まで持ち上げるのに要る外力の仕事、(5) 回転が存在するためのしきい値（遅すぎるとどうなるか、速くすると θ はどこまで大きくなるか）、(6) 測った周期から g・θ・L を逆算できるか、です。答えの一部は先に言っておくと、張力は T = 5.0000 N、速さは v = 2.3717 m/s、周期は 1.9869 s、回し始めの仕事は 2.1250 J です。回転中は張力も重力も仕事をしませんが、回し始めには運動エネルギーだけでなく位置エネルギーの増加分も必要です。</p>
+<p>円錐振り子で取り違えやすいのは、「向心力という別の力が加わる」と思うことと、「周期は糸の長さ L で決まる」と思うことです。向心力は張力の水平成分そのもので、周期を決めるのは L ではなく支点から回転面までの鉛直距離 L cosθ です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>張力の分解（鉛直のつり合い→水平の向心力→周期と速さ→仕事とエネルギーの監査→しきい値の監査→逆算）</strong>で切り分けます。橋渡し量は張力 T と半径 r と角速度 ω です。T が決まれば水平成分が決まり、r が決まれば速さが決まり、ω が決まれば周期としきい値が決まります。</p>
+<p><strong>モデルの明記：</strong>糸は伸びず、支点は固定され、空気抵抗は無視します。おもりにはたらく力は重力 mg と張力 T だけです。θ は鉛直から測り、回転は上から見て反時計回りとします。「向心力」は張力の水平成分 T sinθ のことで、重力・張力のほかに別の力が加わるのではありません。鉛直方向はつり合い（加速度ゼロ）、水平方向は等速円運動（中心向きの加速度 v<sup>2</sup>/r）です。表示は有効数字3桁とし、厳密値（4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>糸とおもり</th><th>回転</th><th>共通</th></tr>
+<tr><td>与件</td><td>L = 1.25 m、m = 0.40 kg</td><td>sinθ = 0.60、cosθ = 0.80（θ = 36.8699°）</td><td>g = 10 m/s<sup>2</sup>、糸は伸びない、空気抵抗は無視</td></tr>
+<tr><td>式</td><td colspan="3">鉛直：T cosθ = mg、水平：T sinθ = mv<sup>2</sup>/r、r = L sinθ、ω<sup>2</sup> = g/(L cosθ)、周期 = 2π/ω、h = L(1 − cosθ)</td></tr>
+</table>
+<p>土台になっている問題：<a href="circle.html">第10問・円運動</a>（等速円運動の向心加速度 v<sup>2</sup>/r と周期の土台。HQ の新しい点は、向心力を張力の分解で作ることです）、<a href="pendulum.html">単振り子の動きを見る（単振り子シミュレータ）</a>（周期の比較。HQ の周期は単振り子 L = 1.0 m の小振幅の周期と数値が一致しますが、仕組みは別です）。<a href="conical-pendulum.html">組み合わせ問題AO：円錐振り子＋糸が切れる＋斜方投射</a>との違いも押さえておきます。AO は θ = 37°（近似）で張力と周期を求めたあと糸が切れて斜方投射に移りますが、HQ は sinθ・cosθ を厳密な与件として糸は切れず、仕事の監査・回転のしきい値・逆算測定まで監査します。前問：<a href="flux-charge-map.html">組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定</a>（HP は磁束鎖交の積分量を切り分け、HQ は張力の成分を切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で鉛直のつり合いから張力を求めます。②で水平成分から向心力と速さを求めます。③で角速度と周期を求め、実効長さが L cosθ であることを見ます。④で仕事とエネルギーを監査します（1回転では仕事ゼロ、回し始めでは KE＋PE）。⑤で回転のしきい値を監査します。⑥で周期から g・θ・L へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-conicalPendulumMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①張力の分解ではT=5.0000N。②向心力ではF=3.0000N。③周期と速さでは1.9869s。④仕事の監査では2.1250J。⑤しきい値ではωmin=2.8284。⑥逆算ではg=10.0000。下段は横から見た模式図で、L=1.2500m、r=0.7500m、θ=36.8699°、m=0.4000kg（縮尺48px/m）。橋渡し量はT・r・ω。"></svg>
+<script type="application/json" id="scene-conicalPendulumMap-map">{"type":"conicalPendulumMap","phase":"map","L":1.25,"m":0.4,"g":10,"sinT":0.6,"cosT":0.8,"omegaLow":2.5,"omegaHigh":5,"sensF":1.01,"tAudit":60,"sinA":0.8,"cosA":0.6,"LB":2.5,"mC":0.8}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①張力の分解</td><td>鉛直はつり合い T cosθ = mg</td><td>張力 T</td><td><strong>T = 5.0000 N</strong></td></tr>
+<tr><td>②向心力</td><td>水平は等速円運動 F = mv<sup>2</sup>/r</td><td>r、F、v</td><td><strong>r = 0.7500 m、v = 2.3717 m/s</strong></td></tr>
+<tr><td>③周期と速さ</td><td>ω<sup>2</sup> = g/(L cosθ)（実効長さは L cosθ）</td><td>ω、周期</td><td><strong>ω = 3.1623 rad/s</strong></td></tr>
+<tr><td>④仕事の監査</td><td>張力・重力は速度と直交する</td><td>1回転の仕事、回し始めの仕事</td><td><strong>2.1250 J（KE＋PE）</strong></td></tr>
+<tr><td>⑤しきい値</td><td>cosθ = g/(Lω<sup>2</sup>) ≤ 1 が必要</td><td>ω<sub>min</sub>、存在しない範囲</td><td><strong>ω<sub>min</sub> = 2.8284 rad/s</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>g = (2π/T<sub>周期</sub>)<sup>2</sup>L cosθ</td><td>g、θ、L の復元と感度</td><td><strong>g = 10.0000 m/s<sup>2</sup></strong></td></tr>
+</table>
+<ul>
+<li>① 張力の分解——mg = 4.0000 N、T = mg/cosθ = 5.0000 N。T cosθ = 4.0000 N で鉛直つり合い、T sinθ = 3.0000 N</li>
+<li>② 向心力——r = L sinθ = 0.7500 m、F = 3.0000 N、v<sup>2</sup> = Fr/m = 5.6250、v = 2.3717 m/s。v<sup>2</sup>/r = 7.5000 m/s<sup>2</sup></li>
+<li>③ 周期と速さ——L cosθ = 1.0000 m、ω = 3.1623 rad/s、周期 1.9869 s。単振り子 L = 1.0 m の周期と数値が一致</li>
+<li>④ 仕事の監査——1回転で張力・重力の仕事はともに0。60 s で 30.1975 回転、142.3025 m。回し始めの仕事は KE 1.1250 J＋PE 1.0000 J = 2.1250 J</li>
+<li>⑤ しきい値——ω<sub>min</sub> = 2.8284 rad/s。ω = 2.5 では cosθ = 1.2800 で不可能、ω = 5.0 では θ = 71.3371°、T = 12.5000 N</li>
+<li>⑥ 逆算——周期から g = 10.0000 m/s<sup>2</sup>（±1%で 9.8030 / 10.2030）、cosθ = 0.8000（+1%で 0.8161・θ = 35.3057°）、L = 1.2500 m</li>
+<li>⑦ 罠：T = mg とする（F = 2.4000 N）、r = L とする（v = 3.0619 m/s）、周期に L を使う（2.2214 s）、sin と cos を取り違える（F = 4.0000 N）、回し始めを KE だけにする（1.1250 J）</li>
+<li>⑧ 変えたら：sinθ = 0.80・cosθ = 0.60（T = 6.6667 N）、L = 2.50 m（周期 2.8099 s）、m = 0.80 kg（T = 10.0000 N、v と周期は不変）</li>
+</ul>
+<p>図の縮尺：切り分けマップの模式図は 48 px/m、①の長さは 150 px/m・力は 16 px/N、②の軌道は 120 px/m・速度は 30 px/(m/s)・力は 16 px/N、③の横図は 80 px/m・周期の棒は 70 px/s、④の上図は軌道半径 70 px・速度 26 px/(m/s)・力 16 px/N、高さの図は 50 px/m、④の回し始めの図は 90 px/m・エネルギーの棒は 60 px/J、⑤のグラフは横軸 50 px/(rad/s)・縦軸 2 px/°、⑥の感度の棒は 400 px/(m/s<sup>2</sup>) です。⑦の箱は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① 張力の分解：鉛直のつり合いから T = 5.0000 N</h2>
+<p>まずスライスを決めます。見るのは鉛直方向です。おもりは水平面内で回り、高さは変わらないので、鉛直方向の加速度はゼロです。鉛直の力は、重力 mg = 0.40 × 10 = 4.0000 N → 4.00 N（下向き）と、張力の鉛直成分 T cosθ（上向き）だけです。つり合い T cosθ = mg から、T = mg/cosθ = 4.0000/0.80 = 5.0000 N → 5.00 N です。張力は重力より大きくなります。cosθ で割ることを忘れて T = mg = 4.0000 N とすると、鉛直成分は 0.8000 N → 0.800 N 不足し、おもりは下向きに加速してしまいます（⑦の罠1）。水平成分は T sinθ = 5.0000 × 0.60 = 3.0000 N → 3.00 N で、これは②の橋渡し量です。</p>
+<svg class="fig" data-scene="scene-conicalPendulumMap-tensionResolve" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="張力の分解。糸はL=1.2500m（150px/m）、θ=36.8699°の弧。力は16px/Nで、T=5.0000N（糸の向き）、Tcosθ=4.0000N（鉛直上向き）、Tsinθ=3.0000N（水平・軸向き）、mg=4.0000N（下向き）。r=0.7500m。鉛直はつり合いTcosθ=mg。"></svg>
+<script type="application/json" id="scene-conicalPendulumMap-tensionResolve">{"type":"conicalPendulumMap","phase":"tensionResolve","L":1.25,"m":0.4,"g":10,"sinT":0.6,"cosT":0.8,"omegaLow":2.5,"omegaHigh":5,"sensF":1.01,"tAudit":60,"sinA":0.8,"cosA":0.6,"LB":2.5,"mC":0.8}</script>
+<p>分解を監査します。成分の大きさの2乗の和は 4.0000<sup>2</sup> + 3.0000<sup>2</sup> = 25.0000 で、T<sup>2</sup> = 25.0000 と一致します（3-4-5 の三角形です）。張力と重力のベクトル和は、鉛直成分が打ち消し合い、水平成分 3.0000 N（回転軸向き）だけが残ります。つまり合力は水平で、これが②の向心力です。「向心力」という別の力が加わるのではなく、張力の水平成分が合力として残ることが、最初の切り分けです。図の張力の矢印は糸の上に重ねて描いています（張力は糸の向きそのものだからです）。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>T = 5.0000 N、その水平成分 T sinθ = 3.0000 N。次の②では、この水平成分が向心力として速さを決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① T cosθ = mg から T = 5.0000 N で、T cosθ = 4.0000 N = mg、T sinθ = 3.0000 N、成分の2乗の和が T<sup>2</sup> と一致することを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 向心力と速さ：r = 0.7500 m、v = 2.3717 m/s</h2>
+<p>水平方向のスライスです。回転の半径は糸の長さそのものではなく、r = L sinθ = 1.25 × 0.60 = 0.7500 m → 0.750 m です。r = L = 1.25 m とすると v = 3.0619 m/s になってしまいます（⑦の罠2）。向心力は F = T sinθ = 3.0000 N → 3.00 N で、等速円運動の式 F = mv<sup>2</sup>/r から v<sup>2</sup> = Fr/m = 3.0000 × 0.7500/0.40 = 5.6250 → 5.63、v = 2.3717 m/s → 2.37 m/s です。向心加速度は v<sup>2</sup>/r = 7.5000 m/s<sup>2</sup> → 7.50 m/s<sup>2</sup> で、g tanθ = 10 × 0.7500 = 7.5000 m/s<sup>2</sup> とも一致します（tanθ = sinθ/cosθ = 0.7500 です）。</p>
+<svg class="fig" data-scene="scene-conicalPendulumMap-centripetal" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="水平面の円運動を上から見た図。軌道はr=0.7500m（120px/m）、速度v=2.3717m/s（30px/(m/s)、接線方向）、向心力F=3.0000N（16px/N、中心向き）。速度と向心力は直角。v²/r=7.5000、円周4.7124m。回転は上から見て反時計回り。"></svg>
+<script type="application/json" id="scene-conicalPendulumMap-centripetal">{"type":"conicalPendulumMap","phase":"centripetal","L":1.25,"m":0.4,"g":10,"sinT":0.6,"cosT":0.8,"omegaLow":2.5,"omegaHigh":5,"sensF":1.01,"tAudit":60,"sinA":0.8,"cosA":0.6,"LB":2.5,"mC":0.8}</script>
+<p>速さを監査します。F = mv<sup>2</sup>/r に戻すと 0.40 × 5.6250/0.7500 = 3.0000 N で、T sinθ と一致します。円周は 2πr = 4.7124 m → 4.71 m です。図は上から見た図で、速度は接線方向、向心力は中心向きで、2つは直角です。向心力が速度と直交することは、④の仕事の監査で効いてきます。sin と cos を取り違えて F = T cosθ = 4.0000 N とすると v = 2.7386 m/s になりますが、そのとき鉛直に残る T sinθ = 3.0000 N が mg = 4.0000 N と 1.0000 N → 1.00 N ずれるので、①のつり合い監査で検出できます（⑦の罠4）。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>F = 3.0000 N、r = 0.7500 m、v = 2.3717 m/s。次の③では、ω = v/r から周期を求め、実効長さ L cosθ を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② r = L sinθ = 0.7500 m、F = T sinθ = 3.0000 N、v<sup>2</sup> = Fr/m = 5.6250、v = 2.3717 m/s、v<sup>2</sup>/r = g tanθ = 7.5000 m/s<sup>2</sup> であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 周期と速さ：実効長さは L cosθ = 1.0000 m、周期 1.9869 s</h2>
+<p>周期のスライスです。①と②を割ると、T sinθ/(T cosθ) = (mv<sup>2</sup>/r)/(mg) から tanθ = v<sup>2</sup>/(rg) が出ます。v = ωr と r = L sinθ を使うと ω<sup>2</sup> = g/(L cosθ) になります。数値を入れると ω<sup>2</sup> = 10/1.0000 = 10.0000、ω = 3.1623 rad/s → 3.16 rad/s、周期は 2π/ω = 1.9869 s → 1.99 s です。ここで効いている長さは糸の長さ L = 1.25 m ではなく、支点から回転面までの鉛直距離 L cosθ = 1.0000 m → 1.00 m です。cosθ を落として 2π√(L/g) = 2.2214 s → 2.22 s とするのは罠です（⑦の罠3）。</p>
+<svg class="fig" data-scene="scene-conicalPendulumMap-periodSpeed" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="周期と速さ。横図はL=1.2500m（80px/m）、Lcosθ=1.0000mの括弧、r=0.7500m、ω=3.1623、v=2.3717m/s、ω²=g/(Lcosθ)。周期の棒は70px/sで、円錐1.9869s、単振り子L=1も1.9869s、罠（Lで計算）2.2214s。実効長さはLcosθ。"></svg>
+<script type="application/json" id="scene-conicalPendulumMap-periodSpeed">{"type":"conicalPendulumMap","phase":"periodSpeed","L":1.25,"m":0.4,"g":10,"sinT":0.6,"cosT":0.8,"omegaLow":2.5,"omegaHigh":5,"sensF":1.01,"tAudit":60,"sinA":0.8,"cosA":0.6,"LB":2.5,"mC":0.8}</script>
+<p>周期を2通りに監査します。v = ωr = 3.1623 × 0.7500 = 2.3717 m/s で、②の速さと一致します。円周を速さで割っても 4.7124/2.3717 = 1.9869 s です。単振り子（小振幅）の周期 2π√(L<sub>単</sub>/g) に L<sub>単</sub> = 1.0 m を入れると同じ 1.9869 s になりますが、これは L cosθ = 1.0000 m という数値の一致で、仕組みは別です。単振り子の周期は小振幅近似で振幅によらず、円錐振り子の周期は θ が変われば L cosθ が変わるので θ によります（⑦の変えたらAで周期が 1.7207 s に変わります）。数値の一致と仕組みの一致を取り違えないことが、この監査の要点です。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>ω = 3.1623 rad/s、周期 1.9869 s、実効長さ L cosθ = 1.0000 m。次の④では、この回転で仕事とエネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ω<sup>2</sup> = g/(L cosθ) = 10.0000、ω = 3.1623 rad/s、周期 = 1.9869 s で、v = ωr と円周÷速さでも一致し、実効長さが L cosθ = 1.0000 m であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 仕事とエネルギーの監査：1回転では0、回し始めでは 2.1250 J</h2>
+<p>仕事の監査です。まず回転中の1回転を見ます。速度は水平面内の接線方向です。張力は糸と回転軸を含む鉛直面内にあり、速度と直交します。重力は鉛直で、やはり水平な速度と直交します。したがって張力の仕事も重力の仕事も、1回転ではともに0です。向心力（張力の水平成分）が仕事をしないのは、この直交の水平成分の言い換えです。高さは一定で、運動エネルギーは KE = ½mv<sup>2</sup> = 1.1250 J → 1.13 J のまま変わりません。60 s では 30.1975 回転 → 30.2 回転し、142.3025 m → 142 m 進みますが、その間も仕事は0で、速さは変わりません。進んだ距離が長いことと、仕事が0であることは矛盾しません（力と変位が直交しているからです）。</p>
+<svg class="fig" data-scene="scene-conicalPendulumMap-energyAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="1回転の仕事の監査。上図は上から見た軌道（半径70px）で、速度v（26px/(m/s)）とTの水平成分（16px/N）が直角。監査箱は張力の仕事=0、重力の仕事=0、ΔKE=0。60sで30.1975回転、距離142.3025m、KE=1.1250J一定。下図は高さ一定（50px/m）でh=0.2500m。"></svg>
+<script type="application/json" id="scene-conicalPendulumMap-energyAudit">{"type":"conicalPendulumMap","phase":"energyAudit","L":1.25,"m":0.4,"g":10,"sinT":0.6,"cosT":0.8,"omegaLow":2.5,"omegaHigh":5,"sensF":1.01,"tAudit":60,"sinA":0.8,"cosA":0.6,"LB":2.5,"mC":0.8}</script>
+<p>次に回し始めを監査します。静止した最下点からこの回転状態まで移すとき、外力がする仕事は、力学的エネルギーの増加に等しくなります。運動エネルギーの増加は 1.1250 J、高さの増加は h = L(1 − cosθ) = 0.2500 m → 0.250 m なので位置エネルギーの増加は mgh = 1.0000 J → 1.00 J です。回し始めの仕事は 1.1250 + 1.0000 = 2.1250 J → 2.13 J です。KE だけの 1.1250 J とするのは罠です（⑦の罠5）。回し始めの途中でも、糸が伸びないのでおもりの変位は常に糸と直交し、張力の仕事は0のままです。重力の仕事は −1.0000 J で、W<sub>外</sub> + W<sub>重力</sub> = 2.1250 − 1.0000 = 1.1250 J = ΔKE と一致します。回転中の仕事0と回し始めの仕事 2.1250 J は、別のスライスの話です。</p>
+<svg class="fig" data-scene="scene-conicalPendulumMap-spinUp" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回し始めの仕事。横図は90px/mで、最下点・静止から回転状態へ、h=0.2500mの括弧。エネルギーの棒は60px/Jで、KE1.1250J、PE1.0000J、仕事2.1250J。積み上げ棒KE+PEは仕事の棒と等しい。W=ΔKE+ΔPE=2.1250J。KEだけは罠。"></svg>
+<script type="application/json" id="scene-conicalPendulumMap-spinUp">{"type":"conicalPendulumMap","phase":"spinUp","L":1.25,"m":0.4,"g":10,"sinT":0.6,"cosT":0.8,"omegaLow":2.5,"omegaHigh":5,"sensF":1.01,"tAudit":60,"sinA":0.8,"cosA":0.6,"LB":2.5,"mC":0.8}</script>
+<div class="bridge"><strong>答え（④まで）：</strong>T = 5.0000 N、v = 2.3717 m/s、周期 1.9869 s。1回転の仕事は張力・重力ともに0、回し始めの仕事は KE 1.1250 J＋PE 1.0000 J = 2.1250 J です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 1回転では張力・重力の仕事はともに0で、60 s で 30.1975 回転・142.3025 m 進んでも KE = 1.1250 J は一定、回し始めの仕事は KE 1.1250 J＋PE 1.0000 J = 2.1250 J であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 回転のしきい値の監査：ω<sub>min</sub> = 2.8284 rad/s、θ は 90° にならない</h2>
+<p>しきい値の監査です。②の F = mω<sup>2</sup>r = mω<sup>2</sup>L sinθ と F = T sinθ から、sinθ ≠ 0 の回転では T = mω<sup>2</sup>L になります。①の T cosθ = mg と合わせると cosθ = g/(Lω<sup>2</sup>) です。本問では 10/(1.25 × 10.0000) = 0.8000 で、与件と一致します。cosθ ≤ 1 が必要なので、回転が存在するのは ω ≥ √(g/L) = 2.8284 rad/s → 2.83 rad/s のときだけです。ω = 2.5 rad/s では cosθ = 1.2800 → 1.28 となり不可能で、θ &gt; 0 の定常回転は存在せず、おもりは鉛直に垂れた状態（θ = 0）にとどまります。ちょうど ω = ω<sub>min</sub> では θ = 0 が境界です。</p>
+<svg class="fig" data-scene="scene-conicalPendulumMap-threshold" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回転のしきい値。横軸ω（50px/(rad/s)）、縦軸θ（2px/°）。曲線はcosθ=g/(Lω²)で、ωmin=2.8284から始まる。本問3.1623でθ=36.8699°、5.0で71.3371°、T=12.5000N。ω=2.5では1.2800で不可能（垂れるだけ、θ=0）。θ→90°の漸近線。"></svg>
+<script type="application/json" id="scene-conicalPendulumMap-threshold">{"type":"conicalPendulumMap","phase":"threshold","L":1.25,"m":0.4,"g":10,"sinT":0.6,"cosT":0.8,"omegaLow":2.5,"omegaHigh":5,"sensF":1.01,"tAudit":60,"sinA":0.8,"cosA":0.6,"LB":2.5,"mC":0.8}</script>
+<p>速い側も監査します。ω = 5.0 rad/s では cosθ = 10/(1.25 × 25) = 0.3200 → 0.320、θ = 71.3371° → 71.3°、T = mg/cosθ = 12.5000 N → 12.5 N です。T = mω<sup>2</sup>L = 0.40 × 25 × 1.25 = 12.5000 N とも一致します。ω をいくら大きくしても θ は 90° に近づくだけで、90° にはなりません。θ = 90° では T cosθ = 0 となり、重力を支えられないからです。有限の張力では水平にはならず、θ → 90° で T → ∞ になります。「速く回せば糸は水平になる」は誤りです。しきい値の下では回転が存在せず、上では θ が単調に大きくなることが、この監査の要点です。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>cosθ = g/(Lω<sup>2</sup>)、ω<sub>min</sub> = 2.8284 rad/s。次の⑥では、この関係を逆向きに使って、周期から g・θ・L を逆算します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ cosθ = g/(Lω<sup>2</sup>) で、ω<sub>min</sub> = 2.8284 rad/s、ω = 2.5 では cosθ = 1.2800 で不可能、ω = 5.0 では cosθ = 0.3200・θ = 71.3371°・T = 12.5000 N であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：周期から g = 10.0000 m/s<sup>2</sup>、誤差は約2倍になる</h2>
+<p>最後のスライスです。今度は向きを逆にします。L = 1.25 m と θ（cosθ = 0.80）が分かっていて、周期 1.9869 s → 1.99 s を測ったとします。g = (2π/T<sub>周期</sub>)<sup>2</sup>L cosθ = 10.0000 × 1.0000 = 10.0000 m/s<sup>2</sup> → 10.0 m/s<sup>2</sup> です。逆に周期と g、L からは cosθ = gT<sub>周期</sub><sup>2</sup>/(4π<sup>2</sup>L) = 0.8000 → 0.800（θ = 36.8699° → 36.9°）が、周期と θ、g からは L = g/(ω<sup>2</sup>cosθ) = 1.2500 m → 1.25 m が復元できます。周期は L cosθ の平方根で決まるので、周期1つでは L と θ の組み合わせしか決まらず、もう1つの量が要ることが要点です。</p>
+<svg class="fig" data-scene="scene-conicalPendulumMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。周期1.9869sからg=10.0000（Lとθから）、θ=36.8699°（周期とgから）。感度の棒は400px/(m/s²)で、周期+1%で9.8030、周期-1%で10.2030。周期+1%でcos0.8161、θ=35.3057°。Lも逆算1.2500m。g=(2π/T)²Lcosθ、cosθ=gT²/(4π²L)。周期の2乗に効くので誤差は約2倍。"></svg>
+<script type="application/json" id="scene-conicalPendulumMap-inverse">{"type":"conicalPendulumMap","phase":"inverse","L":1.25,"m":0.4,"g":10,"sinT":0.6,"cosT":0.8,"omegaLow":2.5,"omegaHigh":5,"sensF":1.01,"tAudit":60,"sinA":0.8,"cosA":0.6,"LB":2.5,"mC":0.8}</script>
+<p>逆算を監査します。復元した g = 10.0000 m/s<sup>2</sup> から③を計算し直すと周期 1.9869 s に戻ります。感度も見ます。周期の測定が +1% ずれると g = 9.8030 m/s<sup>2</sup> → 9.80 m/s<sup>2</sup>、−1% では 10.2030 m/s<sup>2</sup> → 10.2 m/s<sup>2</sup> です。g は周期の2乗に反比例するので、周期の誤差は約2倍になって g に現れます。cosθ は周期の2乗に比例し、+1% で cosθ = 0.8161 → 0.816、θ = 35.3057° → 35.3° になります。周期を測る逆算では、2乗の効き方（誤差の約2倍化）を監査することが要点です。</p>
+<div class="bridge"><strong>橋渡し量（⑥の答え）：</strong>周期 1.9869 s → g = 10.0000 m/s<sup>2</sup>（感度 9.8030 / 10.2030）、cosθ = 0.8000（+1%で 0.8161・θ = 35.3057°）、L = 1.2500 m。周期の誤差は2乗で効きます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 周期から g = 10.0000 m/s<sup>2</sup>、周期+1%で 9.8030・−1%で 10.2030、cosθ = 0.8000（+1%で 0.8161・θ = 35.3057°）、L = 1.2500 m であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠と変えたら</h2>
+<p>罠1：T = mg = 4.0000 N とする（cosθ で割るのを忘れる）——まちがいです。向心力は 2.4000 N → 2.40 N、v = 2.1213 m/s → 2.12 m/s になりますが、鉛直成分が 0.8000 N 不足してつり合いが崩れることで検出できます。正しくは T = 5.0000 N です。罠2：r = L = 1.25 m とする（sinθ を忘れる）——まちがいです。v<sup>2</sup> = 9.3750 → 9.38、v = 3.0619 m/s → 3.06 m/s になります。正しくは r = 0.7500 m です。罠3：周期 = 2π√(L/g) = 2.2214 s とする（cosθ を落とす）——まちがいです。実効長さは L cosθ = 1.0000 m で、正しくは 1.9869 s です。</p>
+<svg class="fig" data-scene="scene-conicalPendulumMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠と変えたら。罠1は誤F2.4000に対して正3.0000。罠2は誤v3.0619に対して正2.3717。罠3は誤2.2214に対して正1.9869。罠4は誤F4.0000に対して正3.0000。罠5は誤1.1250に対して正2.1250。変えたらAはT6.6667・v3.6515・周期1.7207・仕事4.6667、BはT5.0000・v3.3541・周期2.8099・仕事4.2500、CはT10.0000・v2.3717・周期1.9869・仕事4.2500。"></svg>
+<script type="application/json" id="scene-conicalPendulumMap-traps">{"type":"conicalPendulumMap","phase":"traps","L":1.25,"m":0.4,"g":10,"sinT":0.6,"cosT":0.8,"omegaLow":2.5,"omegaHigh":5,"sensF":1.01,"tAudit":60,"sinA":0.8,"cosA":0.6,"LB":2.5,"mC":0.8}</script>
+<p>罠4：向心力 = T cosθ = 4.0000 N とする（sin と cos の取り違え）——まちがいです。v = 2.7386 m/s → 2.74 m/s になりますが、鉛直に残る T sinθ = 3.0000 N が mg = 4.0000 N と 1.0000 N ずれることで検出できます。罠5：回し始めの仕事 = KE だけ = 1.1250 J とする（位置エネルギーの増加 1.0000 J を落とす）——まちがいです。正しくは 2.1250 J です。5つの罠はすべて、鉛直つり合い・半径・実効長さ・成分の対応・エネルギー保存のどれかの監査で検出できます。</p>
+<p>(A) sinθ = 0.80、cosθ = 0.60（θ = 53.1301° → 53.1°）にする場合です。T = 6.6667 N → 6.67 N、r = 1.0000 m → 1.00 m、向心力 5.3333 N → 5.33 N、v<sup>2</sup> = 13.3333 → 13.3、v = 3.6515 m/s → 3.65 m/s、ω = 3.6515 rad/s → 3.65 rad/s（r = 1.0000 m なので v と ω の数値が一致します）、周期 1.7207 s → 1.72 s です。KE = 2.6667 J → 2.67 J、PE = 2.0000 J → 2.00 J、回し始めの仕事は 4.6667 J → 4.67 J です。(B) L = 2.50 m にする場合です（θ は同じ）。T = 5.0000 N → 5.00 N で、張力は角度だけで決まります。r = 1.5000 m → 1.50 m、ω = 2.2361 rad/s → 2.24 rad/s、周期 2.8099 s → 2.81 s、v = 3.3541 m/s → 3.35 m/s です。KE = 2.2500 J → 2.25 J、PE = 2.0000 J、仕事は 4.2500 J → 4.25 J です。(C) m = 0.80 kg にする場合です。T = 10.0000 N → 10.0 N、向心力 6.0000 N → 6.00 N で、v = 2.3717 m/s と周期 1.9869 s は質量によらず変わりません。KE = 2.2500 J、PE = 2.0000 J、仕事は 4.2500 J です。3つの変奏とも、手順（鉛直で切る、水平で切る、実効長さで周期を出し、仕事としきい値を監査する）は同じです。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠1の F = 2.4000 N に対して正は 3.0000 N、罠2の v = 3.0619 m/s に対して正は 2.3717 m/s、罠3の周期 2.2214 s に対して正は 1.9869 s、罠4の F = 4.0000 N に対して正は 3.0000 N、罠5の 1.1250 J に対して正は 2.1250 J で、変えたらA〜Cの値（T = 6.6667 N、周期 2.8099 s、T = 10.0000 N など）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第46問です。①張力の分解では、鉛直のつり合い T cosθ = mg から T = 5.0000 N を求め、合力が水平成分だけになることを見ました。②向心力では、r = 0.7500 m と F = 3.0000 N から v = 2.3717 m/s を求めました。③周期と速さでは、実効長さ L cosθ = 1.0000 m から周期 1.9869 s を求め、単振り子との数値の一致が仕組みの一致ではないことを見ました。④仕事の監査では、1回転の仕事が0であることと、回し始めの仕事が KE＋PE = 2.1250 J であることを区別しました。⑤しきい値の監査では、ω<sub>min</sub> = 2.8284 rad/s より遅い回転が存在せず、θ が 90° にならないことを見ました。⑥逆算測定では、周期から g・θ・L を復元し、誤差が2乗で効くことを見ました。張力を分解し、橋渡し量「T・r・ω」でつなぐことが、この問題の要点です。向心力は張力の水平成分そのもので、周期は L cosθ で決まります。</p>
+<p>土台で確かめる：<a href="circle.html">第10問・円運動</a>（等速円運動の土台。HQ の新しい点は向心力を張力の分解で作ること）、<a href="pendulum.html">単振り子の動きを見る（単振り子シミュレータ）</a>（周期の比較。HQ の周期は L = 1.0 m の単振り子と数値が一致するが仕組みは別）、<a href="conical-pendulum.html">組み合わせ問題AO：円錐振り子＋糸が切れる＋斜方投射</a>（AO は糸が切れて斜方投射に移る、HQ は糸が切れず仕事・しきい値・逆算を監査する）、<a href="flux-charge-map.html">組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定</a>（前問。HP は磁束鎖交の積分量、HQ は張力の成分）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboConicalPendulumMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
