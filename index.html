@@ -1559,6 +1559,12 @@
   <p><a href="content/mechanics/carnot-cycle-map.html">切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-carnot-cycle-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HZ：切り分けマップ第55問 滑らずに転がるレース：力とトルク→加速度の監査→レースの監査→摩擦の監査→エネルギーの配分の監査→極限と罠の監査→滑りの変奏→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第55問。並進と回転（力とトルク→加速度の監査→レースの監査→摩擦の監査→エネルギーの配分の監査→極限と罠の監査→滑りの変奏→逆算）で切り、橋渡し量（v・ω・f）でつなぐ。設定は sinθ = 0.60、cosθ = 0.80（θ = 36.8699°）、L = 5.0 m、h = 3.0 m の斜面を、m = 2.0 kg、R = 0.10 m の輪（β = 1.0）・円柱（β = 0.5）・球（β = 0.4）が滑らずに転がり下りる（剛体、空気抵抗と転がり抵抗なし、g = 10、滑らない条件 v = ωR・a = αR）。第1問（斜面の力の図示）とは違い、HZ は分けた力で並進と回転の両方を決める。第28問（剛体のモーメント）とは違い、HZ は重心まわりのトルク fR が角加速度を決める。K（斜面＋摩擦＋エネルギー）とは違い、HZ は静止摩擦が仕事をしないのに回転を作る。HD（はしごの滑りの閾値）とは違い、HZ は滑りの境目が物体ごとに違う。HY（カルノーサイクル）とは違い、HZ は温度と熱ではなく並進と回転で切り分ける。①力とトルク：mg sinθ = 12.0000 N、N = 16.0000 N、トルクは f だけ（fR は輪 0.6000・円柱 0.4000・球 0.3429 N·m）。②加速度：a = g sinθ/(1+β) が 3.0000・4.0000・4.2857 m/s<sup>2</sup>、v が 5.4772・6.3246・6.5465 m/s、2経路と接点まわりが一致。③レース：球 1.5275 s が1位、球の到着時に輪は残り 1.5000 m・円柱は残り 0.3333 m、m・R は消える。④摩擦：f は上向きで 6.0000・4.0000・3.4286 N、接点の速さ0で仕事は0、必要な μ<sub>s</sub> は 0.3750・0.2500・0.2143。⑤配分：並進:回転 = 1:β、球は 42.8571 J と 17.1429 J、合計はどれも 60.0000 J。⑥極限：μ = 0 では v = 7.7460 m/s・ω = 0 の滑り、β→0 では ω = 77.4597 rad/s でも回転KEは0へ。⑦滑り：μ = 0.2000 では3つとも滑り、a = 4.4000 m/s<sup>2</sup>・v = 6.6332 m/s が共通、熱は輪 10.1818・円柱 4.3636・球 1.4545 J。⑧逆算：a = 4.0000 m/s<sup>2</sup> から β = 0.5000（円柱）、a ±1% で β = 0.4851・0.5152 でも判定は不変。滑りの速さ 7.7460 を使う、摩擦は下向きとする、静止摩擦が仕事をするとする、重い方が速いとする、大きい方が速いとする、輪が速いとするもまちがい。橋渡し量は「v・ω・f」。</p>
+  <p><a href="content/mechanics/rolling-race-map.html">切り分けマップ第55問 滑らずに転がるレース：力とトルク→加速度の監査→レースの監査→摩擦の監査→エネルギーの配分の監査→極限と罠の監査→滑りの変奏→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-rolling-race-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2276,6 +2282,8 @@
       p.comboHelixMotionMapDone ? '進捗：組み合わせ問題HX：切り分けマップ第53問 磁場中のらせん運動：速度の分解→半径の監査→周期の独立性→ピッチと幾何の監査→エネルギーの監査→角度を変えたら→極限と罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HX：切り分けマップ第53問 磁場中のらせん運動：速度の分解→半径の監査→周期の独立性→ピッチと幾何の監査→エネルギーの監査→角度を変えたら→極限と罠の監査→逆算測定は未完了';
     document.getElementById('progress-combo-carnot-cycle-map').textContent =
       p.comboCarnotCycleMapDone ? '進捗：組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-rolling-race-map').textContent =
+      p.comboRollingRaceMapDone ? '進捗：組み合わせ問題HZ：切り分けマップ第55問 滑らずに転がるレース：力とトルク→加速度の監査→レースの監査→摩擦の監査→エネルギーの配分の監査→極限と罠の監査→滑りの変奏→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HZ：切り分けマップ第55問 滑らずに転がるレース：力とトルク→加速度の監査→レースの監査→摩擦の監査→エネルギーの配分の監査→極限と罠の監査→滑りの変奏→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2568,6 +2576,7 @@
     document.getElementById('progress-combo-rlc-resonance-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-helix-motion-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-carnot-cycle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-rolling-race-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
