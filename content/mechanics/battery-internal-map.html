@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</h1>
+<p>起電力 E = 12.0 V、内部抵抗 r = 2.0 Ω の電池に、外側の抵抗 R をつなぎます。本問では R = 4.0 Ω とします。求めるものは、(1) 回路の電流と端子電圧、(2) 出力・電池内部の熱・化学エネルギーの供給と効率、(3) 端子電圧と電流の関係（V–I 特性）、(4) 出力が最大になる条件、(5) 同じ出力になる R の監査、(6) 測定から起電力と内部抵抗を逆算できるか、です。答えの一部は先に言っておくと、電流は I = 2.0000 A、端子電圧は V = 8.0000 V で、起電力 12.0000 V とは一致しません。出力は 16.0000 W、電池内部の熱は 8.0000 W で、化学エネルギーの供給 24.0000 W はこの2つの和です。「電池の電圧」は1つではありません。</p>
+<p>電池の問題で取り違えやすいのは、起電力と端子電圧です。起電力は電池の内部で1クーロンの電気量に与えるエネルギー、端子電圧は外側で1クーロンあたりに使えるエネルギーです。差は電池内部の熱になります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>電源そのもの（起電力→端子電圧→出力と効率の監査→最大出力条件→逆算）</strong>で切り分けます。電池を「起電力 E の理想電源＋直列の内部抵抗 r」として切り分け、橋渡し量は電流 I と端子電圧 V = E − Ir です。I が決まれば、V・出力・内部の熱・効率がすべて決まります。</p>
+<p><strong>モデルの明記：</strong>電池は、起電力 E の理想電源と内部抵抗 r の直列接続として扱います。回路は定常直流とし、導線の抵抗は無視します。外側の抵抗 R はオームの法則に従うものとします。表示は有効数字3桁とし、厳密値（4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>電池</th><th>外側</th><th>共通</th></tr>
+<tr><td>与件</td><td>E = 12.0 V、r = 2.0 Ω</td><td>本問 R = 4.0 Ω</td><td>定常直流、導線の抵抗は無視</td></tr>
+<tr><td>式</td><td colspan="3">I = E/(R+r)、V = IR = E − Ir、P<sub>out</sub> = I<sup>2</sup>R、P<sub>r</sub> = I<sup>2</sup>r、P<sub>total</sub> = EI = P<sub>out</sub> + P<sub>r</sub>、η = R/(R+r)</td></tr>
+</table>
+<p>土台になっている問題：<a href="dc-circuit.html">第19問・直流回路</a>（直流回路の土台。第19問では電源を理想として回路を解きましたが、HO は電源そのものを理想電源と内部抵抗に切り分けて監査します）、<a href="wheatstone-bridge-map.html">組み合わせ問題HI・切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定</a>との違いも押さえておきます。HI はブリッジの比による零位測定ですが、HO は定常直流で電源内部の電圧の落ち方そのものを切り分ける問題です。<a href="induction-capacitor-charge-map.html">組み合わせ問題HH・切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査</a>との違いも押さえます。HH は充電の時間変化を扱いますが、HO は時間変化のない定常状態だけを扱います。前問：<a href="point-charge-map.html">組み合わせ問題HN・切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定</a>（HN は測定から2つの電荷を逆算し、HO は端子電圧の測定から起電力と内部抵抗を逆算します）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で本問の電流と端子電圧を求めます。②で電力と仕事の監査をし、開放と短絡も監査します。③で V–I 特性を監査します。④で最大出力の条件を監査します。⑤で同じ出力になる R を監査します。⑥で測定から起電力と内部抵抗へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-batteryInternalMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①本問ではI=2.0000A。②エネルギー監査ではP=24.0000W。③V-I特性ではV=8.0000V。④最大出力ではPmax=18.0000W。⑤同じ出力ではR=1・4で16.0000W。⑥逆算ではE=12.0000V。下段の回路は理想電源E=12.0000Vとr=2.0000ΩとR=4.0000Ωの直列で、電流I=2.0000A。橋渡し量はIとV。"></svg>
+<script type="application/json" id="scene-batteryInternalMap-map">{"type":"batteryInternalMap","phase":"map","E":12,"r":2,"R":4,"tSec":60,"rVaryA":6,"EVaryB":6,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①本問</td><td>電池は理想電源＋r の直列</td><td>I、V、Ir</td><td><strong>I = 2.0000 A、V = 8.0000 V</strong></td></tr>
+<tr><td>②エネルギー監査</td><td>P<sub>total</sub> = P<sub>out</sub> + P<sub>r</sub>、仕事は電力×時間</td><td>P<sub>out</sub>、P<sub>r</sub>、η、60 s の仕事</td><td><strong>P<sub>total</sub> = 24.0000 W</strong></td></tr>
+<tr><td>③V–I 特性</td><td>V = E − Ir の直線と V = IR の交点</td><td>切片、動作点</td><td><strong>切片 12.0000 V / 6.0000 A</strong></td></tr>
+<tr><td>④最大出力</td><td>P<sub>out</sub>(R) = E<sup>2</sup>R/(R+r)<sup>2</sup> の最大</td><td>P<sub>max</sub>、近傍確認</td><td><strong>P<sub>max</sub> = 18.0000 W（R = r）</strong></td></tr>
+<tr><td>⑤同じ出力</td><td>P<sub>out</sub> = 16.0000 W の2次方程式の2解</td><td>R = 1.0 と 4.0 の対比</td><td><strong>P<sub>out</sub> = 16.0000 W が2点</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>V = E − Ir の2点から傾きと切片</td><td>E、r の逆算、感度</td><td><strong>E = 12.0000 V、r = 2.0000 Ω</strong></td></tr>
+</table>
+<ul>
+<li>① 本問——I = 2.0000 A、V = 8.0000 V、Ir = 4.0000 V、P<sub>out</sub> = 16.0000 W、P<sub>r</sub> = 8.0000 W、P<sub>total</sub> = 24.0000 W、η = 66.6667%</li>
+<li>② エネルギー監査——60 s で Q = 120.0000 C、外側の仕事 960.0000 J、内部の熱 480.0000 J、化学エネルギー 1440.0000 J。開放は V = 12.0000 V、短絡は I<sub>sc</sub> = 6.0000 A で熱 72.0000 W</li>
+<li>③ V–I 特性——V = 12.0000 − 2.0000·I。R = 10 Ω で I = 1.0000 A・V = 10.0000 V、R = 18 Ω で I = 0.6000 A・V = 10.8000 V・η = 90.0000%</li>
+<li>④ 最大出力——R = r = 2.0 Ω で P<sub>max</sub> = 18.0000 W（η = 50.0000%）。近傍は R = 1.9 で 17.9882 W、R = 2.1 で 17.9893 W</li>
+<li>⑤ 同じ出力——P<sub>out</sub> = 16.0000 W は R = 1.0 Ω（P<sub>r</sub> = 32.0000 W、η = 33.3333%）と R = 4.0 Ω の2点</li>
+<li>⑥ 逆算——V<sub>1</sub> = 8.0000 V（R<sub>1</sub> = 4.0 Ω）と V<sub>2</sub> = 10.0000 V（R<sub>2</sub> = 10 Ω）から r = 2.0000 Ω、E = 12.0000 V。感度は V<sub>2</sub>+1% で r = 2.1212 Ω</li>
+<li>⑦ 罠：端子電圧を起電力とみなす（I = 3.0000 A、P = 36.0000 W）、最大出力で効率も最大と思う（η = 50.0000%）、供給を I<sup>2</sup>R だけとみなす（16.0000 W）、短絡電流を無限大と思う、出力から R を一意に決める</li>
+<li>⑧ 変えたら：r = 6.0 Ω（I = 1.2000 A、P<sub>max</sub> = 6.0000 W）、E = 6.0 V（P<sub>out</sub> = 4.0000 W、η は不変）、R = 18 Ω（V = 10.8000 V、η = 90.0000%）</li>
+</ul>
+<p>図の縮尺：電圧の棒は 24 px = 1 V、電力の棒は 8 px = 1 W、60 s の仕事の棒は 0.13 px = 1 J、V–I 特性は横軸 45 px = 1 A・縦軸 17 px = 1 V、曲線の横軸は 26.25 px = 1 Ω で P<sub>out</sub> は 5.5 px = 1 W・η は 1 px = 1%、同じ出力の棒は P<sub>out</sub> が 8 px = 1 W・P<sub>r</sub> が 4 px = 1 W・η が 2 px = 1%、開放と短絡の棒は V が 16 px = 1 V・I が 32 px = 1 A・P<sub>r</sub> が 8/3 px = 1 W、感度の棒は r が 300 px = 1 Ω・E が 250 px = 1 V の変化量です。切り分けマップの回路と罠・逆算の箱は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① 本問（R = 4.0 Ω）：I = 2.0000 A、V = 8.0000 V</h2>
+<p>まずスライスを決めます。見るのは回路全体の電流です。電池を理想電源 E と内部抵抗 r の直列として切り分けると、回路の全抵抗は R + r = 6.0 Ω です。電流は I = E/(R+r) = 12.0/6.0 = 2.0000 A → 2.00 A となります。端子電圧は、外側の抵抗にかかる電圧で、V = IR = 2.0000 × 4.0 = 8.0000 V → 8.00 V です。起電力から引いても、V = E − Ir = 12.0000 − 4.0000 = 8.0000 V → 8.00 V と一致します。内部抵抗での電圧の落ちは Ir = 4.0000 V → 4.00 V です。起電力 12.0000 V のうち、外側で使えるのは 8.0000 V、電池内部で落ちるのは 4.0000 V です。</p>
+<svg class="fig" data-scene="scene-batteryInternalMap-mainCase" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="本問の電圧の切り分け。E=12.0000Vの棒をV=8.0000VとIr=4.0000Vに分ける。棒は24px=1V。I=2.0000A。1クーロンあたり外側8.0000J、内部4.0000J。"></svg>
+<script type="application/json" id="scene-batteryInternalMap-mainCase">{"type":"batteryInternalMap","phase":"mainCase","E":12,"r":2,"R":4,"tSec":60,"rVaryA":6,"EVaryB":6,"sensF":1.01}</script>
+<p>切り分けを監査します。V + Ir = 8.0000 + 4.0000 = 12.0000 V で、起電力に戻ります。1クーロンあたりで読むと、電池内部で 12.0000 J → 12.0 J が与えられ、外側で 8.0000 J → 8.00 J が使われ、4.0000 J → 4.00 J が電池内部の熱になります。端子電圧を起電力とみなして I = E/R = 3.0000 A → 3.00 A とするのは誤りです（⑦の罠A）。内部抵抗の分だけ、全抵抗は R + r でなければなりません。電流 I が橋渡し量です。I が決まれば、V も、出力も、内部の熱も、効率も決まります。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>I = 2.0000 A、V = 8.0000 V。次の②では、この I から電力と仕事を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① I = E/(R+r) = 2.0000 A、V = IR = E − Ir = 8.0000 V、Ir = 4.0000 V で、V + Ir = E = 12.0000 V であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② エネルギー監査：P<sub>total</sub> = 24.0000 W = 16.0000 + 8.0000、60 s で 1440.0000 J</h2>
+<p>監査のスライスです。出力は P<sub>out</sub> = I<sup>2</sup>R = 4.0000 × 4.0 = 16.0000 W → 16.0 W、電池内部の熱は P<sub>r</sub> = I<sup>2</sup>r = 8.0000 W → 8.00 W です。化学エネルギーの供給は P<sub>total</sub> = EI = 12.0 × 2.0000 = 24.0000 W → 24.0 W で、16.0000 + 8.0000 = 24.0000 W と一致します。効率は η = P<sub>out</sub>/P<sub>total</sub> = R/(R+r) = 66.6667% → 66.7% です。60 s のあいだに流れる電気量は Q = It = 120.0000 C → 120 C です。外側の仕事は 960.0000 J → 960 J、内部の熱は 480.0000 J → 480 J、化学エネルギーは 1440.0000 J → 1.44×10<sup>3</sup> J で、E·Q = 12.0 × 120.0000 = 1440.0000 J と一致します。1クーロンあたりの内訳は、外側 8.0000 J、内部 4.0000 J で、①の電圧の切り分けと対応します。</p>
+<svg class="fig" data-scene="scene-batteryInternalMap-powerAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電力と仕事の監査。電力の棒はPtotal=24.0000W、Pout=16.0000W、Pr=8.0000W（棒は8px=1W）。60sの仕事の棒は化学1440.0000J、外側960.0000J、内部熱480.0000J（棒は0.13px=1J）。Q=120.0000C。"></svg>
+<script type="application/json" id="scene-batteryInternalMap-powerAudit">{"type":"batteryInternalMap","phase":"powerAudit","E":12,"r":2,"R":4,"tSec":60,"rVaryA":6,"EVaryB":6,"sensF":1.01}</script>
+<p>極端な場合も監査します。開放時（回路が開いて I = 0）は、内部抵抗で電圧が落ちないので V = E = 12.0000 V → 12.0 V です。端子電圧が起電力に等しいのは、このときだけです。短絡時（R = 0）は、内部抵抗だけが電流を制限し、I<sub>sc</sub> = E/r = 6.0000 A → 6.00 A、V = 0、P<sub>out</sub> = 0 で、全エネルギーが電池内部の熱 72.0000 W → 72.0 W になります。短絡電流は無限大ではありません（⑦の罠D）。化学エネルギーの供給を I<sup>2</sup>R = 16.0000 W だけとみなすのも誤りです（⑦の罠C）。エネルギー保存は電池内部まで含めて閉じます。</p>
+<svg class="fig" data-scene="scene-batteryInternalMap-extremes" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開放と短絡の監査。Vの棒は開放12.0000V・短絡0.0000V（16px=1V）。Iの棒は開放0.0000A・短絡6.0000A（32px=1A）。Prの棒は開放0.0000W・短絡72.0000W（8/3px=1W）。Poutはどちらも0.0000W。"></svg>
+<script type="application/json" id="scene-batteryInternalMap-extremes">{"type":"batteryInternalMap","phase":"extremes","E":12,"r":2,"R":4,"tSec":60,"rVaryA":6,"EVaryB":6,"sensF":1.01}</script>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>P<sub>out</sub> = 16.0000 W、P<sub>r</sub> = 8.0000 W、η = 66.6667%。次の③では、R を変えたときの V と I の関係を直線で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② P<sub>out</sub> = 16.0000 W、P<sub>r</sub> = 8.0000 W、P<sub>total</sub> = EI = 24.0000 W、η = 66.6667% で、60 s の仕事は 960.0000 + 480.0000 = 1440.0000 J = E·Q（Q = 120.0000 C）、開放は V = 12.0000 V、短絡は I<sub>sc</sub> = 6.0000 A で熱 72.0000 W であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ V–I 特性の監査：切片は 12.0000 V と 6.0000 A、動作点は交点</h2>
+<p>関係の監査です。端子電圧と電流の関係は V = E − Ir = 12.0000 − 2.0000·I の直線です。I = 0 の切片が起電力 12.0000 V → 12.0 V、V = 0 の切片が短絡電流 6.0000 A → 6.00 A で、傾きの大きさが内部抵抗 r = 2.0000 Ω → 2.00 Ω です。動作点は、この直線と外側の抵抗の直線 V = IR との交点です。本問（R = 4.0 Ω）の交点は I = 2.0000 A、V = 8.0000 V です。R = 10 Ω では I = 1.0000 A → 1.00 A、V = 10.0000 V → 10.0 V、P<sub>out</sub> = 10.0000 W → 10.0 W、η = 83.3333% → 83.3% です。R = 18 Ω では I = 0.6000 A → 0.600 A、V = 10.8000 V → 10.8 V、P<sub>out</sub> = 6.4800 W → 6.48 W、η = 90.0000% → 90.0% です。R = 6 Ω では I = 1.5000 A → 1.50 A、V = 9.0000 V → 9.00 V、P<sub>out</sub> = 13.5000 W → 13.5 W です。</p>
+<svg class="fig" data-scene="scene-batteryInternalMap-viCurve" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="V-I特性。V=12.0000-2.0000Iの直線、切片はE=12.0000VとIsc=6.0000A。動作点はR=1でI=4.0000・V=4.0000、R=2で3.0000・6.0000、R=4で2.0000・8.0000、R=10で1.0000・10.0000、R=18で0.6000・10.8000。横軸45px=1A、縦軸17px=1V。"></svg>
+<script type="application/json" id="scene-batteryInternalMap-viCurve">{"type":"batteryInternalMap","phase":"viCurve","E":12,"r":2,"R":4,"tSec":60,"rVaryA":6,"EVaryB":6,"sensF":1.01}</script>
+<p>交点を監査します。各動作点は、V = E − Ir と V = IR の両方を満たします。R が大きいほど動作点は左上（電流が小さく、電圧が高い側）へ移り、端子電圧は起電力に近づきます。ただし電流が小さいので、出力は小さくなります。直線の傾きが内部抵抗であることは、⑥の逆算で使います。2つの動作点を測れば、傾きから r、切片から E が読み取れます。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>V = 12.0000 − 2.0000·I、動作点は R の直線との交点。次の④では、R を動かしたときの出力の最大を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ V = E − Ir の切片が 12.0000 V と 6.0000 A（傾きの大きさが r = 2.0000 Ω）で、動作点 R = 10 Ω は I = 1.0000 A・V = 10.0000 V、R = 18 Ω は I = 0.6000 A・V = 10.8000 V・η = 90.0000% であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 最大出力の監査：R = r = 2.0 Ω で P<sub>max</sub> = 18.0000 W、しかし η = 50.0000%</h2>
+<p>最大の監査です。出力は P<sub>out</sub>(R) = E<sup>2</sup>R/(R+r)<sup>2</sup> と書けます。R = 0 では出力は0、R が大きくなると電流が小さくなって出力は0に近づくので、途中に最大があります。最大は R = r = 2.0 Ω で、P<sub>max</sub> = E<sup>2</sup>/(4r) = 18.0000 W → 18.0 W です。そのとき I = 3.0000 A → 3.00 A、V = 6.0000 V → 6.00 V、P<sub>r</sub> = 18.0000 W → 18.0 W、η = 50.0000% → 50.0% です。近傍を監査すると、R = 1.9 Ω で 17.9882 W → 18.0 W、R = 2.1 Ω で 17.9893 W → 18.0 W で、どちらも 18.0000 W 未満です。表示は3桁で同じ 18.0 W でも、正確な値では最大より小さいことが分かります。判定は正確な値から行います。</p>
+<svg class="fig" data-scene="scene-batteryInternalMap-powerCurve" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Pout(R)とη(R)の曲線。上段PoutはR=2.0でPmax=18.0000W、R=1とR=4で同じ16.0000W、R=10で10.0000W。下段ηは単調増加でR=2で50.0000%、R=4で66.6667%、R=10で83.3333%。横軸26.25px=1Ω、Pは5.5px=1W、ηは1px=1%。"></svg>
+<script type="application/json" id="scene-batteryInternalMap-powerCurve">{"type":"batteryInternalMap","phase":"powerCurve","E":12,"r":2,"R":4,"tSec":60,"rVaryA":6,"EVaryB":6,"sensF":1.01}</script>
+<p>「最大出力」と「最大効率」は別物です。効率 η = R/(R+r) は R が大きいほど 100% に近づきますが、出力は0に近づきます。R = 18 Ω では η = 90.0000% → 90.0% と高いのに、P<sub>out</sub> = 6.4800 W → 6.48 W と小さいです。最大出力のとき効率も最大、というのは誤りです（⑦の罠B）。目的が出力か効率かで、最適な R が違います。曲線の上でも、P<sub>out</sub> の山と η の単調増加が分かれて見えます。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>P<sub>max</sub> = 18.0000 W（R = r、η = 50.0000%）。次の⑤では、山の両側で同じ出力になる2点を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ P<sub>max</sub> = E<sup>2</sup>/(4r) = 18.0000 W が R = r = 2.0 Ω で達成され、近傍 R = 1.9 の 17.9882 W・R = 2.1 の 17.9893 W より大きく、最大出力では η = 50.0000% で、R = 18 Ω では η = 90.0000% でも P<sub>out</sub> = 6.4800 W であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 同じ出力の監査：P<sub>out</sub> = 16.0000 W は R = 1.0 Ω と R = 4.0 Ω の2点</h2>
+<p>一意性の監査です。P<sub>out</sub> = 16.0000 W になる R を求めます。E<sup>2</sup>R/(R+r)<sup>2</sup> = 16.0000 に E = 12.0、r = 2.0 を入れると (R+2)<sup>2</sup> = 9R となり、解は R = 1.0 Ω と R = 4.0 Ω の2つです。本問の R = 4.0 Ω のほかに、R = 1.0 Ω でも同じ出力になります。R = 1.0 Ω では I = 4.0000 A → 4.00 A、V = 4.0000 V → 4.00 V、P<sub>r</sub> = 32.0000 W → 32.0 W、P<sub>total</sub> = 48.0000 W → 48.0 W、η = 33.3333% → 33.3% です。出力が同じでも、内部の熱は本問の4倍、効率は半分です。2解の積は R<sub>1</sub>·R<sub>2</sub> = 4.0000 = r<sup>2</sup> で、山の両側にあります。</p>
+<svg class="fig" data-scene="scene-batteryInternalMap-samePower" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="同じ出力の監査。Poutの棒はR=1とR=4で同じ16.0000W（8px=1W）。Prの棒はR=1で32.0000W、R=4で8.0000W（4px=1W）。ηの棒はR=1で33.3333%、R=4で66.6667%（2px=1%）。R=1はI=4.0000A・V=4.0000V、R=4はI=2.0000A・V=8.0000V。"></svg>
+<script type="application/json" id="scene-batteryInternalMap-samePower">{"type":"batteryInternalMap","phase":"samePower","E":12,"r":2,"R":4,"tSec":60,"rVaryA":6,"EVaryB":6,"sensF":1.01}</script>
+<p>出力だけでは動作点は決まりません。P<sub>out</sub> = 16.0000 W から R = 4.0 Ω と一意に決めるのは誤りです（⑦の罠E）。2次方程式の2解は、効率や内部の熱という別の量でふるいます。同じ出力なら、電流の小さい側（R = 4.0 Ω）の方が、内部の熱が少なく効率が高くなります。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>I = 2.0000 A、V = 8.0000 V、P<sub>out</sub> = 16.0000 W、η = 66.6667%、P<sub>max</sub> = 18.0000 W（R = r）。P<sub>out</sub> = 16.0000 W は R = 1.0 Ω でも成り立ちますが、η = 33.3333% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ (R+2)<sup>2</sup> = 9R から R = 1.0 Ω と 4.0 Ω の2解が得られ、R = 1.0 Ω では I = 4.0000 A・V = 4.0000 V・P<sub>r</sub> = 32.0000 W・η = 33.3333% で、出力が同じでも熱と効率が違うことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：2点の測定から r = 2.0000 Ω、E = 12.0000 V</h2>
+<p>最後のスライスです。今度は向きを逆にします。R<sub>1</sub> = 4.0 Ω で端子電圧 V<sub>1</sub> = 8.0000 V → 8.00 V（I<sub>1</sub> = 2.0000 A → 2.00 A）、R<sub>2</sub> = 10 Ω で V<sub>2</sub> = 10.0000 V → 10.0 V（I<sub>2</sub> = 1.0000 A → 1.00 A）を測ったとします。V = E − Ir の2点から、傾きの大きさは r = (V<sub>2</sub>−V<sub>1</sub>)/(I<sub>1</sub>−I<sub>2</sub>) = 2.0000/1.0000 = 2.0000 Ω → 2.00 Ω、切片は E = V<sub>1</sub> + I<sub>1</sub>r = 8.0000 + 4.0000 = 12.0000 V → 12.0 V です。元の起電力と内部抵抗が復元できます。1点の測定だけでは、E と r の2つは決まりません。2点の差が傾きを与えます。</p>
+<svg class="fig" data-scene="scene-batteryInternalMap-inverseVary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算と変えたら。測定V1=8.0000V、V2=10.0000Vからr=2.0000Ω、E=12.0000V。感度はV2+1%でΔr=+0.1212・ΔE=+0.2424、V1+1%でΔr=-0.1176・ΔE=-0.1176（rは300px=1Ω、Eは250px=1V）。変えたらAはr=6.0000でI=1.2000・Pmax=6.0000、BはE=6.0000でP=4.0000・Pmax=4.5000、CはR=18でV=10.8000・P=6.4800。"></svg>
+<script type="application/json" id="scene-batteryInternalMap-inverseVary">{"type":"batteryInternalMap","phase":"inverseVary","E":12,"r":2,"R":4,"tSec":60,"rVaryA":6,"EVaryB":6,"sensF":1.01}</script>
+<p>逆算を監査します。復元した E と r から①を計算し直すと、I = 2.0000 A、V = 8.0000 V に戻ります。感度も見ます。V<sub>2</sub> の測定が1%大きい 10.1000 V → 10.1 V（I<sub>2</sub> = 1.0100 A → 1.01 A）だと、r = 2.1212 Ω → 2.12 Ω、E = 12.2424 V → 12.2 V となります。V<sub>1</sub> が1%大きい 8.0800 V → 8.08 V（I<sub>1</sub> = 2.0200 A → 2.02 A）だと、r = 1.8824 Ω → 1.88 Ω、E = 11.8824 V → 11.9 V です。1%の測定誤差が、r には約6%の誤差になります。傾きは差で測るので、誤差が増幅されることが要点です。2点の電流の差が大きいほど、増幅は小さくなります。</p>
+<div class="bridge"><strong>橋渡し量（⑥の答え）：</strong>V<sub>1</sub> = 8.0000 V、V<sub>2</sub> = 10.0000 V → r = (V<sub>2</sub>−V<sub>1</sub>)/(I<sub>1</sub>−I<sub>2</sub>) = 2.0000 Ω → E = V<sub>1</sub> + I<sub>1</sub>r = 12.0000 V。感度は V<sub>2</sub>+1% で r = 2.1212 Ω・E = 12.2424 V、V<sub>1</sub>+1% で r = 1.8824 Ω・E = 11.8824 V。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ r = (V<sub>2</sub>−V<sub>1</sub>)/(I<sub>1</sub>−I<sub>2</sub>) = 2.0000 Ω、E = V<sub>1</sub> + I<sub>1</sub>r = 12.0000 V が復元でき、感度は V<sub>2</sub>+1% で 2.1212 Ω・12.2424 V、V<sub>1</sub>+1% で 1.8824 Ω・11.8824 V であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠と変えたら</h2>
+<p>罠A：端子電圧を起電力とみなして I = E/R = 3.0000 A、P<sub>out</sub> = 36.0000 W → 36.0 W とする——まちがいです。内部抵抗で電圧が下がり、正しくは I = 2.0000 A、P<sub>out</sub> = 16.0000 W です。罠B：「最大出力のとき効率も最大」と思う——まちがいです。最大出力（R = r）では η = 50.0000% で、効率は R = 18 Ω で 90.0000% と高いですが P<sub>out</sub> = 6.4800 W と小さいです。目的（出力か効率か）で最適な R が違います。</p>
+<svg class="fig" data-scene="scene-batteryInternalMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の対比。罠Aは誤I=3.0000に対して正I=2.0000。罠Bは最大出力でη=50.0000%。罠Cは誤16.0000Wに対して正24.0000W。罠Dは短絡電流6.0000A。罠EはR=1・4の2解。補助は内部熱8.0000W。"></svg>
+<script type="application/json" id="scene-batteryInternalMap-traps">{"type":"batteryInternalMap","phase":"traps","E":12,"r":2,"R":4,"tSec":60,"rVaryA":6,"EVaryB":6,"sensF":1.01}</script>
+<p>罠C：化学エネルギーの供給を I<sup>2</sup>R = 16.0000 W だけとみなす——まちがいです。正しくは EI = 24.0000 W で、差 8.0000 W が電池内部の熱です。エネルギー保存は内部まで含めて閉じます。罠D：短絡電流を無限大と思う（または E/R の R = 0 で止まる）——まちがいです。内部抵抗が電流を制限し、I<sub>sc</sub> = E/r = 6.0000 A で、そのとき P<sub>out</sub> = 0、全エネルギーが内部の熱 72.0000 W になります。罠E：P<sub>out</sub> = 16.0000 W から R = 4.0 Ω と一意に決める——まちがいです。R = 1.0 Ω でも同じ出力になります（ただし η = 33.3333%、内部の熱 32.0000 W）。2次方程式の2解を、効率や熱でふるいます。</p>
+<p>(A) 内部抵抗が劣化して r = 6.0 Ω になる場合です。R = 4.0 Ω では I = 1.2000 A → 1.20 A、V = 4.8000 V → 4.80 V、P<sub>out</sub> = 5.7600 W → 5.76 W、P<sub>r</sub> = 8.6400 W → 8.64 W、η = 40.0000% → 40.0% です。最大出力は R = 6.0 Ω で P<sub>max</sub> = 6.0000 W → 6.00 W（I = 1.0000 A → 1.00 A、V = 6.0000 V → 6.00 V）です。r が3倍になると、P<sub>max</sub> は 18.0000 W から 6.0000 W に落ちます。(B) 起電力 E = 6.0 V にする場合です（r = 2.0 Ω のまま）。R = 4.0 Ω では I = 1.0000 A → 1.00 A、V = 4.0000 V → 4.00 V、P<sub>out</sub> = 4.0000 W → 4.00 W、η = 66.6667% → 66.7% です。効率は E によらず、P<sub>max</sub> = 4.5000 W → 4.50 W と E<sup>2</sup> に比例して 1/4 になります。(C) R = 18 Ω にする場合です。I = 0.6000 A → 0.600 A、V = 10.8000 V → 10.8 V、P<sub>out</sub> = 6.4800 W → 6.48 W、P<sub>r</sub> = 0.7200 W → 0.720 W、η = 90.0000% → 90.0% です。端子電圧は起電力に近いですが、出力は本問の半分以下です。3つの変奏とも、手順（電池を切り分ける、I を橋渡しにする、監査する、逆算する）は同じです。変奏の値は⑥の図の下段にも示しています。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠Aの I = 3.0000 A に対して正は 2.0000 A、罠Bの最大出力では η = 50.0000%、罠Cの 16.0000 W に対して正は 24.0000 W、罠Dの I<sub>sc</sub> = 6.0000 A、罠Eの R = 1.0・4.0 Ω の2解で、変えたらA〜Cの値（I = 1.2000 A・P<sub>max</sub> = 6.0000 W、P<sub>out</sub> = 4.0000 W、η = 90.0000% など）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第44問です。①本問では、電池を理想電源と内部抵抗に切り分けて I = 2.0000 A、V = 8.0000 V を求めました。②エネルギー監査では、P<sub>total</sub> = 24.0000 W が出力と内部の熱に分かれること、開放と短絡の極端を確認しました。③V–I 特性では、切片と動作点の交点を監査しました。④最大出力では、R = r で P<sub>max</sub> = 18.0000 W となり、効率は 50.0000% であることを見ました。⑤同じ出力では、P<sub>out</sub> = 16.0000 W の2解を熱と効率でふるいました。⑥逆算測定では、2点の測定から起電力と内部抵抗を復元し、傾きで測る感度を見ました。電源そのもので切り、橋渡し量「I と V」でつなぐことが、この問題の要点です。起電力は内部で与えるエネルギー、端子電圧は外側で使えるエネルギーです。</p>
+<p>土台で確かめる：<a href="dc-circuit.html">第19問・直流回路</a>（直流回路の土台。HO は電源そのものを理想電源と内部抵抗に切り分けて監査する）、<a href="wheatstone-bridge-map.html">組み合わせ問題HI・切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定</a>（HI はブリッジの比による零位測定、HO は定常直流で電源内部の電圧の落ち方を切り分ける）、<a href="induction-capacitor-charge-map.html">組み合わせ問題HH・切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査</a>（HH は充電の時間変化、HO は時間変化のない定常状態）、<a href="point-charge-map.html">組み合わせ問題HN・切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定</a>（前問。HN は電荷の測定から、HO は端子電圧の測定から逆算する）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBatteryInternalMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
