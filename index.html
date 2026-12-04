@@ -1439,6 +1439,13 @@
   <p><a href="content/mechanics/hall-sign-audit-map.html">切り分けマップ第34問 ドリフト速度→ホール電場のつり合い→極性の符号監査→逆算測定の監査のドリルを開く →</a></p>
   <p id="progress-combo-hall-sign-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第35問。系（格子→単スリット包絡→一致監査→スクリーンと逆算）で切り、橋渡し量（sinθ→β→d/a→x）でつなぐ。設定は λ = 600 nm、格子定数 d = 3.00 μm、スリット幅 a = 1.00 μm、スクリーン距離 L = 1.00 m。GN（格子の角度から λ を決めて光子・光電効果へつなぐ）とは違い、HF は格子が作る方向と各スリットがその方向へ出す強さの2系の積を監査する。①格子：d sinθ = mλ から sinθ<sub>m</sub> = 0.200m（θ = 0° / 11.5° / 23.6° / 36.9° / 53.1°）、m = 5 は sinθ = 1.00 で θ = 90° となりスクリーンに届かず、m = 6 は存在しない。②単スリット包絡：β = πa sinθ/λ = πm/3 で包絡比は 1.00 / 0.684 / 0.171 / 0 / 0.0427、暗線は a sinθ = λ から sinθ = 0.600。③一致監査：格子の m = 3（sinθ = 0.600）と暗線 k = 1（sinθ = 0.600）が厳密に一致し、d sinθ = 3λ と a sinθ = λ が同じ sinθ で成り立つため m = ±3 が欠ける。欠ける条件は m/k = d/a = 3.00。④スクリーンと逆算：x = L tanθ で位置は 0 / 0.204 / 0.436 / 0.750（欠け）/ 1.33 m、明るいピークは 0, ±1, ±2, ±4 の 7 本。逆算では x<sub>1</sub> = 0.204 m から sinθ = x/√(L²+x²) = 0.200 → λ/d = 0.200、欠けた次数 m = 3 から d/a = 3.00 が読める。m = 5 を数えて 11 本とする、欠けは格子のせいとする、λ で欠ける次数が変わる、ピークの高さは等しい、x ≈ Lθ を m = 4 に使う（0.927 m で 30.5% 小さい）もまちがい。λ = 500 nm では欠けは m = 3 のままで m = 5 が現れて 9 本、a = 1.50 μm では偶数 ±2, ±4 が欠けて m = 3 が包絡比 0.0450 で復活し 5 本、d = 4.00 μm では m = ±4 が欠けて m = 6（0.0450）が m = 5（0.0324）より明るく 11 本。橋渡し量は「sinθ→β→d/a→x」。</p>
+  <p><a href="content/mechanics/grating-missing-order-map.html">切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査のドリルを開く →</a></p>
+  <p id="progress-combo-grating-missing-order-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2115,6 +2122,8 @@
       p.comboLadderMomentSlipMapDone ? '進捗：組み合わせ問題HD：切り分けマップ第33問 はしごの力→モーメント→摩擦の比→滑りの閾値の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HD：切り分けマップ第33問 はしごの力→モーメント→摩擦の比→滑りの閾値の監査は未完了';
     document.getElementById('progress-combo-hall-sign-audit-map').textContent =
       p.comboHallSignAuditMapDone ? '進捗：組み合わせ問題HE：切り分けマップ第34問 ドリフト速度→ホール電場のつり合い→極性の符号監査→逆算測定の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HE：切り分けマップ第34問 ドリフト速度→ホール電場のつり合い→極性の符号監査→逆算測定の監査は未完了';
+    document.getElementById('progress-combo-grating-missing-order-map').textContent =
+      p.comboGratingMissingOrderMapDone ? '進捗：組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2387,6 +2396,7 @@
     document.getElementById('progress-combo-compton-recoil-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-ladder-moment-slip-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-hall-sign-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-grating-missing-order-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
