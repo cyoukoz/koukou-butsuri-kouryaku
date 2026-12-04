@@ -1541,6 +1541,12 @@
   <p><a href="content/mechanics/spring-series-parallel-map.html">切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-spring-series-parallel-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HW：切り分けマップ第52問 RLC直列共鳴：リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第52問。リアクタンスと位相図（リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算）で切り、橋渡し量（I<sub>0</sub>・φ）でつなぐ。設定は R = 20 Ω、L = 0.10 H、C = 10 μF の直列回路に振幅 V<sub>0</sub> = 20 V の正弦波電源をつなぐ（L・C は理想的、R は全体の直列抵抗、過渡が減衰した定常状態、電圧・電流は振幅表示で平均電力は (V<sub>0</sub>I<sub>0</sub>/2)cosφ）。第30問（RL・RC回路の過渡現象）とは違い、HW は定常状態で ω を変えて共鳴を見る。第9問（コンデンサ）とは違い、HW は交流のリアクタンス 1/(ωC) として扱う。第19問（直流回路）とは違い、HW は電圧を位相図で合成する。GX（RLの過渡エネルギー）とは違い、HW は L と C の間でエネルギーが往復する定常状態を監査する。HV（ばねの直列・並列）とは違い、HW は共通の電流と位相で切り分ける。①リアクタンス：交点 ω<sub>0</sub> = 1000.0000 rad/s、f<sub>0</sub> = 159.1549 Hz、X<sub>L</sub> = X<sub>C</sub> = 100.0000 Ω。②位相図：共鳴で I<sub>0</sub> = 1.0000 A・φ = 0、V<sub>L</sub> と V<sub>C</sub> が打ち消し合い、ω = 500 では φ = −82.4054°。③共鳴曲線：最大 1.0000 A、500/2000 で 0.1322 A。④拡大・対称：V<sub>L</sub> = V<sub>C</sub> = 100.0000 V（×5.0000 = Q）、500/2000 で入れ替わり遠方でも 20.1979 V。⑤電力・エネルギー：P = 10.0000 W、蓄積 0.0500 J が往復し損失 0.0628 J と Q = 5.0000 が閉じる。⑥帯域幅：Δω = 200.0000、半値は 904.9876 / 1104.9876 で幾何平均が ω<sub>0</sub>。⑦極限：R = 5 Ω で V<sub>L</sub> = 400.0000 V、R = 100 Ω で拡大なし。⑧逆算：半値幅から R = 20.0000 Ω、C = 10.0000 μF（f<sub>0</sub> の ±1% で C は 9.8030 / 10.2030 μF）。スカラー和 220.0000 V、V<sub>C</sub> は電源以下とする、C を無視する、P = V<sub>0</sub>I<sub>0</sub> とする、f<sub>0</sub> = 1000 Hz とする、算術平均 1004.9876 を中心とするもまちがい。R = 100 Ω では Q = 1.0000、R = 5 Ω では Q = 20.0000、C = 40 μF では ω<sub>0</sub> = 500.0000 rad/s。橋渡し量は「I<sub>0</sub>・φ」。</p>
+  <p><a href="content/mechanics/rlc-resonance-map.html">切り分けマップ第52問 RLC直列共鳴：リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-rlc-resonance-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2252,6 +2258,8 @@
       p.comboVerticalCircleMapDone ? '進捗：組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定は未完了';
     document.getElementById('progress-combo-spring-series-parallel-map').textContent =
       p.comboSpringSeriesParallelMapDone ? '進捗：組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-rlc-resonance-map').textContent =
+      p.comboRlcResonanceMapDone ? '進捗：組み合わせ問題HW：切り分けマップ第52問 RLC直列共鳴：リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HW：切り分けマップ第52問 RLC直列共鳴：リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2541,6 +2549,7 @@
     document.getElementById('progress-combo-bohr-orbit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-vertical-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-spring-series-parallel-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-rlc-resonance-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
