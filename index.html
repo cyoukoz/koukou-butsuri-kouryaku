@@ -1577,6 +1577,12 @@
   <p><a href="content/mechanics/capacitor-series-dielectric-map.html">切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-capacitor-series-dielectric-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第58問。座標系と成分の役割（最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算）で切り、橋渡し量（v<sub>y</sub>・v<sub>x</sub>・t）でつなぐ。設定は川幅 W = 60 m、船の水に対する速さ v<sub>b</sub> = 5.0 m/s、流れ u = 3.0 m/s で、針路角 φ は対岸方向から上流側へ測り、船首の向きと地面に対する航跡を区別する（流れは一様、針路は一定、ずれは真向かいから下流側が正）。第31問（二体問題・重心・相対運動）とは違い、IC は座標系の切り替えを河渡りの針路決定に使う。HL（相対運動エネルギーへの切り分け）とは違い、IC は衝突ではなく座標系で切り分ける。IB（コンデンサーの直列・並列と誘電体挿入）とは違い、IC は電池の有無ではなく座標系で切り分ける。①最短時間：φ = 0 で v<sub>y</sub> = 5.0000 m/s、t = 12.0000 s、D = +36.0000 m、地面速さ √34 = 5.8310 m/s、航跡角 30.9638°、航跡長 69.9714 m。②対岸到着：sinφ = 0.6000、φ = 36.8699°、v<sub>y</sub> = 4.0000 m/s、t = 15.0000 s、D = 0 で、最短時間より 3.0000 s 遅く航跡は 9.9714 m 短い。③針路：φ = 53.1301° で t = 20.0000 s・D = −20.0000 m（上流側）、φ = −36.8699° で t = 15.0000 s・D = +90.0000 m。t は cosφ、ずれは sinφ の符号で決まる。④座標系：水の系では船は船首へ直進し岸が上流へ 3.0000 m/s で動き、t = 12.0000 s は系によらない。⑤往復：出発点に戻る最速は対岸型の往復 30.0000 s、行き最短時間→帰還は帰り φ = 61.9275°・25.5000 s で合計 37.5000 s、最短時間型の往復は 24.0000 s だが最終位置 +72.0000 m。⑥流れが速い：u = 6.0 m/s では対岸到着は sinφ = 1.2000 &gt; 1 で不可能、ずれ最小は φ = 56.4427° で D<sub>min</sub> = 39.7995 m、φ + 航跡角 = 90.0000° で船首と航跡が垂直。変奏Bは v<sub>b</sub> = 4.0 m/s で対岸到着 t = 22.6779 s、変奏Cは W = 120 m で時間とずれが2倍。⑦罠：t = W/|v<sub>地面</sub>| = 10.2899 s、針路角と航跡角の混同（D = +5.9829 m）、最短航跡＝最短時間、上流へ向けるほど減る、水の距離 60.0000 m を航跡長とすることもまちがい。⑧逆算：u はずれと t からも針路角からも 3.0000 m/s、v<sub>b</sub> は対岸到着の t から 5.0000 m/s、感度は読みの ±1% で u = 2.9742〜3.0300 m/s。橋渡し量は「v<sub>y</sub>・v<sub>x</sub>・t」。</p>
+  <p><a href="content/mechanics/river-crossing-map.html">切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-river-crossing-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2300,6 +2306,8 @@
       p.comboOrbitTransferMapDone ? '進捗：組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定は未完了';
     document.getElementById('progress-combo-capacitor-series-dielectric-map').textContent =
       p.comboCapacitorSeriesDielectricMapDone ? '進捗：組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-river-crossing-map').textContent =
+      p.comboRiverCrossingMapDone ? '進捗：組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2595,6 +2603,7 @@
     document.getElementById('progress-combo-rolling-race-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-orbit-transfer-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-capacitor-series-dielectric-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-river-crossing-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
