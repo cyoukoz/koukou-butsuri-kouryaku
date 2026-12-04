@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定</h1>
+<p>なめらかな水平面の上に2つの物体があります。物体1は質量 m<sub>1</sub> = 2.0 kg で右向きに v<sub>1</sub> = +6.0 m/s、物体2は質量 m<sub>2</sub> = 1.0 kg で左向きに v<sub>2</sub> = −3.0 m/s で進み、正面から衝突します。右向きを正とします。衝突の反発係数は e = 0.50 です。求めるものは、(1) 全運動量と重心の速度、(2) 重心系で見た2物体の速度と衝突後の速度、(3) 運動エネルギーを重心の運動の分と相対運動の分に切り分けること、(4) 衝突後の速度とエネルギーの損失、(5) 損失の測定から反発係数を逆算できるか、です。答えの一部は先に言っておくと、衝突後は v<sub>1</sub>' = 1.5000 m/s、v<sub>2</sub>' = 6.0000 m/s で、運動エネルギーは 40.5000 J から 20.2500 J へ減り、損失は 20.2500 J です。</p>
+<p>この問題は、運動量保存と反発係数の式を連立させれば解けますが、そのままでは「エネルギーのうちどれだけが失われうるのか」が見えません。運動エネルギーのすべてが衝突で失われるわけではなく、重心が進む分のエネルギーは運動量保存のために残ります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>量（運動量→重心速度→エネルギーの切り分け→反発係数の監査→逆算）</strong>で切り分けます。橋渡し量は、全運動量 p → 重心速度 V → 相対運動エネルギー K<sub>rel</sub> → 反発係数 e → 逆算です。<strong>符号規約は最初に固定します。</strong>右向きを正とし、速度には符号を付けます。反発係数 e は、近づく相対速度と遠ざかる相対速度の比（大きさの比）で定義します。図と本文でこの規約を一致させます。</p>
+<p><strong>モデルの明記：</strong>水平面はなめらかで、衝突の間も外力の力積は無視します。衝突は1次元の正面衝突として扱い、回転は考えません。反発係数は衝突の前後の相対速度だけで決まるものとします。表示は有効数字3桁とし、厳密値（4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>物体1</th><th>物体2</th><th>衝突</th></tr>
+<tr><td>質量・初速度</td><td>m<sub>1</sub> = 2.0 kg、v<sub>1</sub> = +6.0 m/s</td><td>m<sub>2</sub> = 1.0 kg、v<sub>2</sub> = −3.0 m/s</td><td>反発係数 e = 0.50</td></tr>
+<tr><td>式</td><td colspan="3">p = m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub>、V = p/(m<sub>1</sub> + m<sub>2</sub>)、K = K<sub>cm</sub> + K<sub>rel</sub>、損失 = (1 − e<sup>2</sup>)K<sub>rel</sub></td></tr>
+</table>
+<p>土台になっている問題：<a href="two-body.html">第31問・二体問題・重心・相対運動</a>（重心と相対運動への切り分けの土台。HL はその切り分けを衝突のエネルギー損失に使います）、<a href="collision.html">第12問・運動量・衝突</a>（運動量保存と反発係数の土台。HL は連立方程式の先にある「失われうるエネルギーの上限」を切り分けで見ます）。前問：<a href="lens-mirror-return-map.html">組み合わせ問題HK・切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定</a>（HK は像の位置の測定から鏡の焦点を逆算し、HL はエネルギーの損失の測定から反発係数を逆算します）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で全運動量と重心速度を求めます。②で重心系に移り、2物体の速度が衝突でどう変わるかを見ます。③で運動エネルギーを重心の運動の分と相対運動の分に切り分けます。④で衝突後の速度を求め、損失が (1 − e<sup>2</sup>)K<sub>rel</sub> であることを監査します。⑤で損失の測定から反発係数へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-cmCollisionMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①運動量ではp=9.0000。②重心速度ではV=3.0000。③エネルギー切り分けではKrel=27.0000。④反発係数の監査ではe=0.5000。⑤逆算測定では損失20.2500J。橋渡し量はp→V→Krel→e→逆算。"></svg>
+<script type="application/json" id="scene-cmCollisionMap-map">{"type":"cmCollisionMap","phase":"map","m1Kg":2,"v1Ms":6,"m2Kg":1,"v2Ms":-3,"eMain":0.5,"eElastic":1,"eInelastic":0,"varyAM1Kg":1,"varyAM2Kg":1,"varyBV2Ms":0,"eVaryC":0.8,"sensEHigh":0.51,"sensELow":0.49}</script>
+<table>
+<tr><th>スライス</th><th>系の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①運動量と重心速度</td><td>p = m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub>、V = p/M</td><td>p、V</td><td><strong>p = 9.0000 kg·m/s、V = 3.0000 m/s</strong></td></tr>
+<tr><td>②重心系への切り分け</td><td>u<sub>i</sub> = v<sub>i</sub> − V、u<sub>i</sub>' = −e·u<sub>i</sub></td><td>u<sub>1</sub>、u<sub>2</sub>、u<sub>1</sub>'、u<sub>2</sub>'</td><td><strong>u<sub>1</sub> = +3.0000、u<sub>2</sub> = −6.0000 m/s</strong></td></tr>
+<tr><td>③エネルギーの切り分け</td><td>K = K<sub>cm</sub> + K<sub>rel</sub>、K<sub>rel</sub> = (1/2)μ(v<sub>1</sub> − v<sub>2</sub>)<sup>2</sup></td><td>K<sub>cm</sub>、K<sub>rel</sub>、μ</td><td><strong>K<sub>rel</sub> = 27.0000 J</strong></td></tr>
+<tr><td>④衝突後と反発係数の監査</td><td>v<sub>i</sub>' = V + u<sub>i</sub>'、損失 = (1 − e<sup>2</sup>)K<sub>rel</sub></td><td>v<sub>1</sub>'、v<sub>2</sub>'、K'、損失</td><td><strong>e = 0.5000、損失 20.2500 J</strong></td></tr>
+<tr><td>⑤逆算測定</td><td>e = √(1 − 損失/K<sub>rel</sub>)</td><td>e の逆算、感度</td><td><strong>e = 0.5000</strong></td></tr>
+</table>
+<ul>
+<li>① 運動量と重心速度——p = 12.0000 − 3.0000 = 9.0000 kg·m/s、M = 3.0000 kg、V = 3.0000 m/s</li>
+<li>② 重心系——u<sub>1</sub> = +3.0000、u<sub>2</sub> = −6.0000 m/s（運動量の和は0）。衝突後は −e 倍で u<sub>1</sub>' = −1.5000、u<sub>2</sub>' = +3.0000 m/s</li>
+<li>③ エネルギーの切り分け——K = 40.5000 J、K<sub>cm</sub> = 13.5000 J、K<sub>rel</sub> = 27.0000 J（μ = 0.666667 kg）</li>
+<li>④ 監査——v<sub>1</sub>' = 1.5000、v<sub>2</sub>' = 6.0000 m/s、K' = 20.2500 J、損失 = (1 − 0.25) × 27.0000 = 20.2500 J</li>
+<li>⑤ 逆算——損失 20.2500 J → e = √(1 − 0.7500) = 0.5000。感度は e = 0.51 で 19.9773 J、e = 0.49 で 20.5173 J</li>
+<li>⑥ 罠：(1 − e<sup>2</sup>) を K 全体に掛ける（30.375 J）、e を v<sub>1</sub>'/v<sub>1</sub> = 0.2500 と読む、e = 0 で両方止まると読む、弾性の答え 0 と 9.0000 を出す</li>
+<li>⑦ 変えたら：等質量（v<sub>1</sub>' = −0.7500、v<sub>2</sub>' = 3.7500 m/s）、標的静止（v<sub>1</sub>' = 3.0000、v<sub>2</sub>' = 6.0000 m/s）、e = 0.80（v<sub>1</sub>' = 0.6000、v<sub>2</sub>' = 7.8000 m/s）</li>
+</ul>
+<p>図の縮尺：速度の矢印は 10 px = 1 m/s、運動量の矢印は 8 px = 1 kg·m/s、エネルギーの棒は切り分けの図で 6 px = 1 J、損失の監査の図で 5 px = 1 J です。球の大きさは質量の目安を示す模式的なもので、縮尺はありません。重心のマーカーは2球の位置を質量で重み付けした位置に置きます。切り分けマップと逆算の図は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① 運動量と重心速度：p = 9.0000 kg·m/s、V = 3.0000 m/s</h2>
+<p>まずスライスを決めます。見るのは系全体の運動量だけです。物体1の運動量は p<sub>1</sub> = m<sub>1</sub>v<sub>1</sub> = 2.0 × 6.0 = +12.0000 kg·m/s → +12.0 kg·m/s、物体2の運動量は p<sub>2</sub> = m<sub>2</sub>v<sub>2</sub> = 1.0 × (−3.0) = −3.0000 kg·m/s → −3.00 kg·m/s です。全運動量は p = 12.0000 − 3.0000 = 9.0000 kg·m/s → 9.00 kg·m/s で、右向きです。全質量は M = 2.0 + 1.0 = 3.0000 kg → 3.00 kg なので、重心の速度は V = p/M = 9.0000/3.0000 = 3.0000 m/s → 3.00 m/s です。物体2は左へ進んでいますが、系全体の重心は右へ進みます。外力がなければ、p と V は衝突の前後で変わりません。</p>
+<svg class="fig" data-scene="scene-cmCollisionMap-before" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="衝突前。物体1は右へ6.0m/s、物体2は左へ3.0m/sで正面衝突する。重心は質量で重み付けした位置にあり、V=3.0000m/sで右へ進む。速度の矢印は10px=1m/s。"></svg>
+<script type="application/json" id="scene-cmCollisionMap-before">{"type":"cmCollisionMap","phase":"before","m1Kg":2,"v1Ms":6,"m2Kg":1,"v2Ms":-3,"eMain":0.5,"eElastic":1,"eInelastic":0,"varyAM1Kg":1,"varyAM2Kg":1,"varyBV2Ms":0,"eVaryC":0.8,"sensEHigh":0.51,"sensELow":0.49}</script>
+<svg class="fig" data-scene="scene-cmCollisionMap-momentum" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="運動量の和。p1=+12.0000の矢印の先端にp2=-3.0000をつなぐと、和はp=9.0000になる。M=3.0000kg、V=p/M=3.0000m/s。運動量の矢印は8px=1kg·m/s。"></svg>
+<script type="application/json" id="scene-cmCollisionMap-momentum">{"type":"cmCollisionMap","phase":"momentum","m1Kg":2,"v1Ms":6,"m2Kg":1,"v2Ms":-3,"eMain":0.5,"eElastic":1,"eInelastic":0,"varyAM1Kg":1,"varyAM2Kg":1,"varyBV2Ms":0,"eVaryC":0.8,"sensEHigh":0.51,"sensELow":0.49}</script>
+<p>運動量の矢印で監査します。p<sub>1</sub> の矢印（+12.0000）の先端に p<sub>2</sub> の矢印（−3.0000、左向き）を継ぐと、先端は原点から +9.0000 の位置に来ます。これが p です。相対速度は v<sub>1</sub> − v<sub>2</sub> = 6.0 − (−3.0) = 9.0000 m/s → 9.00 m/s で、2物体はこの速さで近づきます。V と相対速度は、衝突を「重心の運動」と「重心に対する運動」に分けるための2つの量です。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>p = 9.0000 kg·m/s、V = 3.0000 m/s。次の②では、V を引いて重心系の速度を作ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① p<sub>1</sub> = +12.0000、p<sub>2</sub> = −3.0000 より p = 9.0000 kg·m/s、M = 3.0000 kg、V = p/M = 3.0000 m/s で、相対速度は 9.0000 m/s であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 重心系への切り分け：u<sub>1</sub> = +3.0000、u<sub>2</sub> = −6.0000 m/s（運動量の和は0）</h2>
+<p>スライスが変わりました。今度は重心と一緒に動く系（重心系）で見ます。重心系の速度は u<sub>i</sub> = v<sub>i</sub> − V です。u<sub>1</sub> = 6.0 − 3.0000 = +3.0000 m/s → +3.00 m/s、u<sub>2</sub> = −3.0 − 3.0000 = −6.0000 m/s → −6.00 m/s です。重心系の運動量の和は 2.0 × 3.0000 + 1.0 × (−6.0000) = 0 で、重心が静止していることと一致します。軽い物体2の方が重心系では速く動きます。運動量が釣り合うため、速さの比は質量の逆比（3.0000 : 6.0000 = 1 : 2）になります。</p>
+<svg class="fig" data-scene="scene-cmCollisionMap-cmFrame" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="重心系。上段の衝突前はu1=+3.0000、u2=-6.0000で運動量の和は0。下段の衝突後は各速度が-e倍になりu1'=-1.5000、u2'=+3.0000で和は0のまま。速度の矢印は10px=1m/s。"></svg>
+<script type="application/json" id="scene-cmCollisionMap-cmFrame">{"type":"cmCollisionMap","phase":"cmFrame","m1Kg":2,"v1Ms":6,"m2Kg":1,"v2Ms":-3,"eMain":0.5,"eElastic":1,"eInelastic":0,"varyAM1Kg":1,"varyAM2Kg":1,"varyBV2Ms":0,"eVaryC":0.8,"sensEHigh":0.51,"sensELow":0.49}</script>
+<p>重心系では衝突の見え方が単純になります。反発係数 e は相対速度の比であり、重心系では2物体の速度がどちらも衝突で −e 倍になります。向きが逆になり、大きさが e 倍になるのです。実際、u<sub>1</sub>' = −0.50 × 3.0000 = −1.5000 m/s → −1.50 m/s、u<sub>2</sub>' = −0.50 × (−6.0000) = +3.0000 m/s → +3.00 m/s です。衝突後の運動量の和も 2.0 × (−1.5000) + 1.0 × 3.0000 = 0 で、保たれています。相対速度は u<sub>1</sub> − u<sub>2</sub> = 9.0000 m/s から u<sub>2</sub>' − u<sub>1</sub>' = 4.5000 m/s へ、ちょうど e = 0.5000 倍になっています。実験室系に戻すには V を足すだけですが、それは④で行います。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>u<sub>1</sub> = +3.0000、u<sub>2</sub> = −6.0000 m/s、衝突後は −e 倍で −1.5000 と +3.0000 m/s。次の③では、この相対運動のエネルギーを切り分けます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② u<sub>1</sub> = +3.0000、u<sub>2</sub> = −6.0000 m/s で運動量の和は0、衝突後は −e 倍の u<sub>1</sub>' = −1.5000、u<sub>2</sub>' = +3.0000 m/s で和も0、相対速度は 9.0000 → 4.5000 m/s であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ エネルギーの切り分け：K = 40.5000 J、K<sub>cm</sub> = 13.5000 J、K<sub>rel</sub> = 27.0000 J</h2>
+<p>スライスがまた変わりました。今度はエネルギーを切り分けます。衝突前の運動エネルギーは K = (1/2)m<sub>1</sub>v<sub>1</sub><sup>2</sup> + (1/2)m<sub>2</sub>v<sub>2</sub><sup>2</sup> = 36.0000 + 4.5000 = 40.5000 J → 40.5 J です。これを2つに分けます。重心の運動の分は K<sub>cm</sub> = (1/2)MV<sup>2</sup> = (1/2) × 3.0000 × 3.0000<sup>2</sup> = 13.5000 J → 13.5 J です。相対運動の分は、換算質量 μ = m<sub>1</sub>m<sub>2</sub>/M = 2.0 × 1.0/3.0000 = 0.666667 kg → 0.667 kg を使って、K<sub>rel</sub> = (1/2)μ(v<sub>1</sub> − v<sub>2</sub>)<sup>2</sup> = (1/2) × 0.666667 × 9.0000<sup>2</sup> = 27.0000 J → 27.0 J です。13.5000 + 27.0000 = 40.5000 J で、K と一致します。</p>
+<svg class="fig" data-scene="scene-cmCollisionMap-energySplit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの切り分け。K=40.5000JはKcm=13.5000JとKrel=27.0000Jに分かれる。破線はKcmの幅を示す。棒は6px=1J。"></svg>
+<script type="application/json" id="scene-cmCollisionMap-energySplit">{"type":"cmCollisionMap","phase":"energySplit","m1Kg":2,"v1Ms":6,"m2Kg":1,"v2Ms":-3,"eMain":0.5,"eElastic":1,"eInelastic":0,"varyAM1Kg":1,"varyAM2Kg":1,"varyBV2Ms":0,"eVaryC":0.8,"sensEHigh":0.51,"sensELow":0.49}</script>
+<p>切り分けの意味を監査します。K<sub>rel</sub> は重心系で見た運動エネルギーそのものです。実際、重心系では (1/2) × 2.0 × 3.0000<sup>2</sup> + (1/2) × 1.0 × 6.0000<sup>2</sup> = 9.0000 + 18.0000 = 27.0000 J となり、K<sub>rel</sub> と一致します。衝突では重心系の各速度が −e 倍になるので、重心系の運動エネルギーは e<sup>2</sup> 倍、すなわち K<sub>rel</sub>' = e<sup>2</sup>K<sub>rel</sub> になります。一方、K<sub>cm</sub> は V が変わらないため衝突で変わりません。したがって、失われうるのは K<sub>rel</sub> の分だけであり、損失は (1 − e<sup>2</sup>)K<sub>rel</sub> と書けます。K<sub>rel</sub> = 27.0000 J が、損失の上限（e = 0 のとき）を決めます。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>K<sub>cm</sub> = 13.5000 J（衝突で変わらない）、K<sub>rel</sub> = 27.0000 J（e<sup>2</sup> 倍になる）。次の④では、衝突後の速度と損失を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ K = 40.5000 J、K<sub>cm</sub> = (1/2)MV<sup>2</sup> = 13.5000 J、μ = 0.666667 kg、K<sub>rel</sub> = (1/2)μ(v<sub>1</sub> − v<sub>2</sub>)<sup>2</sup> = 27.0000 J で和が K に一致し、K<sub>rel</sub> が重心系の運動エネルギーと一致することを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 衝突後と反発係数の監査：v<sub>1</sub>' = 1.5000、v<sub>2</sub>' = 6.0000 m/s、損失 20.2500 J</h2>
+<p>監査のスライスです。重心系の速度に V を足して実験室系に戻します。v<sub>1</sub>' = V + u<sub>1</sub>' = 3.0000 − 1.5000 = 1.5000 m/s → 1.50 m/s、v<sub>2</sub>' = V + u<sub>2</sub>' = 3.0000 + 3.0000 = 6.0000 m/s → 6.00 m/s です。2物体とも右へ進み、物体2の方が速く遠ざかります。運動量は p' = 2.0 × 1.5000 + 1.0 × 6.0000 = 9.0000 kg·m/s で、保存しています。反発係数を監査すると、遠ざかる相対速度は v<sub>2</sub>' − v<sub>1</sub>' = 4.5000 m/s → 4.50 m/s、近づく相対速度は 9.0000 m/s で、比は 4.5000/9.0000 = 0.5000 → 0.500 となり、与えられた e と一致します。</p>
+<svg class="fig" data-scene="scene-cmCollisionMap-after" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="衝突後。v1'=1.5000m/s、v2'=6.0000m/sで両方とも右へ進む。重心はV=3.0000m/sのまま。遠ざかる相対速度は4.5000でe=0.5000。速度の矢印は10px=1m/s。"></svg>
+<script type="application/json" id="scene-cmCollisionMap-after">{"type":"cmCollisionMap","phase":"after","m1Kg":2,"v1Ms":6,"m2Kg":1,"v2Ms":-3,"eMain":0.5,"eElastic":1,"eInelastic":0,"varyAM1Kg":1,"varyAM2Kg":1,"varyBV2Ms":0,"eVaryC":0.8,"sensEHigh":0.51,"sensELow":0.49}</script>
+<p>エネルギーを監査します。衝突後の運動エネルギーは K' = (1/2) × 2.0 × 1.5000<sup>2</sup> + (1/2) × 1.0 × 6.0000<sup>2</sup> = 2.2500 + 18.0000 = 20.2500 J → 20.3 J です。損失は 40.5000 − 20.2500 = 20.2500 J → 20.3 J です。切り分けからも、K' = K<sub>cm</sub> + e<sup>2</sup>K<sub>rel</sub> = 13.5000 + 0.25 × 27.0000 = 20.2500 J、損失 = (1 − e<sup>2</sup>)K<sub>rel</sub> = 0.75 × 27.0000 = 20.2500 J となり、一致します。(1 − e<sup>2</sup>) が掛かるのは K<sub>rel</sub> だけで、K<sub>cm</sub> には掛かりません。</p>
+<svg class="fig" data-scene="scene-cmCollisionMap-lossAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="損失の監査。e=1ではK'=40.5000Jで損失0。e=0.50ではK'=20.2500J、損失20.2500J。e=0ではK'=13.5000J、損失27.0000Jで最大。破線はKcm=13.5000Jの幅。棒は5px=1J。"></svg>
+<script type="application/json" id="scene-cmCollisionMap-lossAudit">{"type":"cmCollisionMap","phase":"lossAudit","m1Kg":2,"v1Ms":6,"m2Kg":1,"v2Ms":-3,"eMain":0.5,"eElastic":1,"eInelastic":0,"varyAM1Kg":1,"varyAM2Kg":1,"varyBV2Ms":0,"eVaryC":0.8,"sensEHigh":0.51,"sensELow":0.49}</script>
+<p>両端も監査します。e = 1（弾性衝突）では u' = −u となり、v<sub>1</sub>' = 0.0000 m/s → 0 m/s、v<sub>2</sub>' = 9.0000 m/s → 9.00 m/s、K' = 40.5000 J で損失は 0 です。重い物体1が止まり、物体2が速く飛び出します。e = 0（完全非弾性衝突）では u' = 0 となり、v<sub>1</sub>' = v<sub>2</sub>' = 3.0000 m/s → 3.00 m/s で一緒に進みます。K' = 13.5000 J、損失は 27.0000 J で最大となり、K の 66.7% です。残りの 13.5000 J は K<sub>cm</sub> で、重心の運動として残ります。本問の e = 0.50 はこの両端の間にあり、損失 20.2500 J は最大損失 27.0000 J の 75.0% です。</p>
+<div class="bridge"><strong>答え：</strong>p = 9.0000 kg·m/s、V = 3.0000 m/s、K<sub>cm</sub> = 13.5000 J、K<sub>rel</sub> = 27.0000 J。衝突後は v<sub>1</sub>' = 1.5000 m/s、v<sub>2</sub>' = 6.0000 m/s、K' = 20.2500 J、損失は (1 − e<sup>2</sup>)K<sub>rel</sub> = 20.2500 J。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ v<sub>1</sub>' = 1.5000、v<sub>2</sub>' = 6.0000 m/s で p' = 9.0000、相対速度の比 4.5000/9.0000 = 0.5000、K' = 20.2500 J、損失 = 0.75 × 27.0000 = 20.2500 J で、e = 1 では損失0、e = 0 では損失 27.0000 J（K<sub>cm</sub> が残る）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 逆算測定：損失 20.2500 J から e = 0.5000</h2>
+<p>最後のスライスです。今度は向きを逆にします。衝突の前後で運動エネルギーを測り、損失が 20.2500 J → 20.3 J だったとします。質量と初速度は分かっているので、③の切り分けから K<sub>rel</sub> = 27.0000 J → 27.0 J が分かります。損失 = (1 − e<sup>2</sup>)K<sub>rel</sub> を e について解くと、e = √(1 − 損失/K<sub>rel</sub>) です。損失/K<sub>rel</sub> = 20.2500/27.0000 = 0.7500 → 0.750、1 − 0.7500 = 0.2500 → 0.250、その平方根は e = 0.5000 → 0.500 です。エネルギーの測定が、反発係数へ戻ります。</p>
+<svg class="fig" data-scene="scene-cmCollisionMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定損失20.2500JとKrel=27.0000Jから比0.7500、1-0.7500=0.2500、平方根でe=0.5000。感度はe=0.51で19.9773J、e=0.49で20.5173J。"></svg>
+<script type="application/json" id="scene-cmCollisionMap-inverse">{"type":"cmCollisionMap","phase":"inverse","m1Kg":2,"v1Ms":6,"m2Kg":1,"v2Ms":-3,"eMain":0.5,"eElastic":1,"eInelastic":0,"varyAM1Kg":1,"varyAM2Kg":1,"varyBV2Ms":0,"eVaryC":0.8,"sensEHigh":0.51,"sensELow":0.49}</script>
+<p>逆算を監査します。衝突後の速度を測っても同じ e が出ます。v<sub>1</sub>' = 1.5000、v<sub>2</sub>' = 6.0000 m/s の測定から、e = (6.0000 − 1.5000)/9.0000 = 0.5000 で、p' = 9.0000 kg·m/s の保存とも整合します。感度も見ます。e = 0.51 なら損失は (1 − 0.2601) × 27.0000 = 19.9773 J → 20.0 J、e = 0.49 なら (1 − 0.2401) × 27.0000 = 20.5173 J → 20.5 J です。e が 0.01 大きくなると損失は約 0.27 J 小さくなります。損失の測定精度が、そのまま e の測定精度を決めます。</p>
+<div class="bridge"><strong>橋渡し量（⑤の答え）：</strong>損失 20.2500 J → 損失/K<sub>rel</sub> = 0.7500 → e = √0.2500 = 0.5000。感度は e = 0.51 で 19.9773 J、e = 0.49 で 20.5173 J。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ e = √(1 − 20.2500/27.0000) = √0.2500 = 0.5000 で、速度の測定 (6.0000 − 1.5000)/9.0000 = 0.5000 とも一致し、感度は e = 0.51 で 19.9773 J、e = 0.49 で 20.5173 J であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠と監査</h2>
+<p>罠A：損失を (1 − e<sup>2</sup>) × K 全体で計算する——まちがいです。0.75 × 40.5000 = 30.375 J → 30.4 J ではありません。(1 − e<sup>2</sup>) が掛かるのは K<sub>rel</sub> = 27.0000 J だけです。K<sub>cm</sub> = 13.5000 J は運動量保存のため衝突で消えません。30.375 J の損失があると K' = 10.125 J となり、K<sub>cm</sub> より小さくなってしまいます。K' が K<sub>cm</sub> を下回ることはありません。</p>
+<p>罠B：e を実験室系の速さの比 v<sub>1</sub>'/v<sub>1</sub> と読む——まちがいです。1.5000/6.0 = 0.2500 → 0.250 は e ではありません。e は相対速度の比です。近づく速さ 9.0000 m/s に対して遠ざかる速さは 4.5000 m/s で、比は 0.5000 です。実験室系の速さには重心の運動 V が混ざっているため、1物体の速さの比では e は測れません。重心系で見れば、各速度が −e 倍になることが e の意味です。</p>
+<p>罠C：e = 0 なら「両方止まる」と読む——まちがいです。e = 0 では重心系の速度が 0 になるだけで、実験室系では v<sub>1</sub>' = v<sub>2</sub>' = V = 3.0000 m/s で一緒に進み続けます。K<sub>cm</sub> = 13.5000 J が残り、損失は最大の 27.0000 J（K の 66.7%）です。両方が止まるには V = 0、すなわち p = 0 が必要ですが、本問では p = 9.0000 kg·m/s です。</p>
+<p>罠D：運動エネルギー保存を仮定して弾性の答えを出す——まちがいです。K' = K と置くと v<sub>1</sub>' = 0.0000 m/s、v<sub>2</sub>' = 9.0000 m/s が出ますが、これは e = 1 の答えです。相対速度の比は 9.0000/9.0000 = 1.0000 となり、測定された e = 0.5000 と矛盾します。e が与えられた問題では、エネルギーは保存しません。保存するのは運動量と、切り分けで見た K<sub>cm</sub> です。</p>
+<p>符号の監査をします。v<sub>2</sub> = −3.0 m/s の負の符号が p<sub>2</sub> = −3.0000 kg·m/s を作り、相対速度 v<sub>1</sub> − v<sub>2</sub> = 9.0000 m/s を作ります。v<sub>2</sub> の符号を落として +3.0 とすると p = 15.0000 kg·m/s、V = 5.0000 m/s となり、別の問題になります。衝突後は両物体とも正の速度で、物体2が先行します。重心系では衝突の前後で向きが逆転し、実験室系では V の分だけ全体が右へ流れています。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (1 − e<sup>2</sup>) は K<sub>rel</sub> のみに掛かり損失は 20.2500 J（罠Aの 30.375 J ではない）、e は相対速度の比 0.5000（罠Bの 0.2500 ではない）、e = 0 でも V = 3.0000 m/s で進み K<sub>cm</sub> が残る（罠Cではない）、弾性の答え 0 と 9.0000 m/s は e = 0.5000 と矛盾する（罠Dではない）ことを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変えたら</h2>
+<p>(A) 等質量 m<sub>1</sub> = m<sub>2</sub> = 1.0 kg にする場合です（v<sub>1</sub> = 6.0、v<sub>2</sub> = −3.0 m/s、e = 0.50）。p = 3.0000 kg·m/s → 3.00 kg·m/s、V = 1.5000 m/s → 1.50 m/s です。K = 22.5000 J → 22.5 J、K<sub>cm</sub> = 2.2500 J → 2.25 J、K<sub>rel</sub> = 20.2500 J → 20.3 J です。重心系では u<sub>1</sub> = +4.5000、u<sub>2</sub> = −4.5000 m/s と対称で、衝突後は ∓2.2500 m/s になります。実験室系では v<sub>1</sub>' = −0.7500 m/s → −0.750 m/s、v<sub>2</sub>' = 3.7500 m/s → 3.75 m/s、K' = 7.3125 J → 7.31 J、損失は 15.1875 J → 15.2 J です。物体1は跳ね返って左へ進みます。</p>
+<svg class="fig" data-scene="scene-cmCollisionMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたら。A等質量ではv1'=-0.7500、v2'=3.7500、損失15.1875J。B標的静止ではv1'=3.0000、v2'=6.0000、損失9.0000J。Cはe=0.80でv1'=0.6000、v2'=7.8000、損失9.7200J。矢印は衝突後の速度で10px=1m/s。"></svg>
+<script type="application/json" id="scene-cmCollisionMap-vary">{"type":"cmCollisionMap","phase":"vary","m1Kg":2,"v1Ms":6,"m2Kg":1,"v2Ms":-3,"eMain":0.5,"eElastic":1,"eInelastic":0,"varyAM1Kg":1,"varyAM2Kg":1,"varyBV2Ms":0,"eVaryC":0.8,"sensEHigh":0.51,"sensELow":0.49}</script>
+<p>(B) 標的が静止している場合です（v<sub>2</sub> = 0、他は本問）。p = 12.0000 kg·m/s → 12.0 kg·m/s、V = 4.0000 m/s → 4.00 m/s、相対速度は 6.0000 m/s → 6.00 m/s です。K = 36.0000 J → 36.0 J、K<sub>cm</sub> = 24.0000 J → 24.0 J、K<sub>rel</sub> = 12.0000 J → 12.0 J です。衝突後は v<sub>1</sub>' = 3.0000 m/s → 3.00 m/s、v<sub>2</sub>' = 6.0000 m/s → 6.00 m/s、K' = 27.0000 J → 27.0 J、損失は 9.0000 J → 9.00 J です。相対速度が小さい分、失われうるエネルギーも小さくなります。</p>
+<p>(C) 反発係数を e = 0.80 にする場合です（質量・速度は本問）。V と切り分けは本問と同じで、K<sub>rel</sub> = 27.0000 J です。衝突後は v<sub>1</sub>' = 0.6000 m/s → 0.600 m/s、v<sub>2</sub>' = 7.8000 m/s → 7.80 m/s、K' = 30.7800 J → 30.8 J、損失は (1 − 0.64) × 27.0000 = 9.7200 J → 9.72 J です。e が大きいほど重心系の速度がよく残り、損失は小さくなります。3つの変奏とも、切り分けの手順（p → V → K<sub>rel</sub> → e）は同じです。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ (A) 等質量では V = 1.5000 m/s、v<sub>1</sub>' = −0.7500、v<sub>2</sub>' = 3.7500 m/s、損失 15.1875 J、(B) 標的静止では V = 4.0000 m/s、v<sub>1</sub>' = 3.0000、v<sub>2</sub>' = 6.0000 m/s、損失 9.0000 J、(C) e = 0.80 では v<sub>1</sub>' = 0.6000、v<sub>2</sub>' = 7.8000 m/s、損失 9.7200 J であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第41問です。①運動量と重心速度では、p = 9.0000 kg·m/s、V = 3.0000 m/s を求めました。②重心系への切り分けでは、u<sub>1</sub> = +3.0000、u<sub>2</sub> = −6.0000 m/s が衝突で −e 倍になることを見ました。③エネルギーの切り分けでは、K = 40.5000 J を K<sub>cm</sub> = 13.5000 J と K<sub>rel</sub> = 27.0000 J に分けました。④反発係数の監査では、v<sub>1</sub>' = 1.5000、v<sub>2</sub>' = 6.0000 m/s、損失 = (1 − e<sup>2</sup>)K<sub>rel</sub> = 20.2500 J を確かめました。⑤逆算測定では、損失から e = 0.5000 を求めました。量で切り、橋渡し量「p → V → K<sub>rel</sub> → e → 逆算」でつなぐことが、この問題の要点です。失われるのは相対運動のエネルギーだけであり、重心の運動のエネルギーは残ります。</p>
+<p>土台で確かめる：<a href="two-body.html">第31問・二体問題・重心・相対運動</a>（重心と相対運動への切り分けの土台。HL はその切り分けを衝突の損失に使う）、<a href="collision.html">第12問・運動量・衝突</a>（運動量保存と反発係数の土台。HL は失われうるエネルギーの上限を切り分けで見る）、<a href="lens-mirror-return-map.html">組み合わせ問題HK・切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定</a>（前問。HK は像の位置の測定から、HL は損失の測定から逆算する）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCmCollisionMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

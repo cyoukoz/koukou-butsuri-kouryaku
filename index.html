@@ -1475,6 +1475,12 @@
   <p><a href="content/mechanics/lens-mirror-return-map.html">切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-lens-mirror-return-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第41問。量（運動量→重心速度→エネルギーの切り分け→反発係数の監査→逆算）で切り、橋渡し量（p→V→K<sub>rel</sub>→e→逆算）でつなぐ。設定はなめらかな水平面で m<sub>1</sub> = 2.0 kg・v<sub>1</sub> = +6.0 m/s、m<sub>2</sub> = 1.0 kg・v<sub>2</sub> = −3.0 m/s の正面衝突、e = 0.50、右向き正。第31問（二体問題・重心・相対運動）とは違い、HL はその切り分けを衝突のエネルギー損失に使う。第12問（運動量・衝突）とは違い、HL は失われうるエネルギーの上限を切り分けで見る。①運動量：p = 9.0000 kg·m/s、V = 3.0000 m/s。②重心系：u<sub>1</sub> = +3.0000、u<sub>2</sub> = −6.0000 m/s（運動量の和は0）、衝突後は −e 倍で −1.5000 と +3.0000 m/s。③切り分け：K = 40.5000 J、K<sub>cm</sub> = 13.5000 J、K<sub>rel</sub> = 27.0000 J（μ = 0.666667 kg）。④監査：v<sub>1</sub>' = 1.5000、v<sub>2</sub>' = 6.0000 m/s、K' = 20.2500 J、損失 = (1 − e<sup>2</sup>)K<sub>rel</sub> = 20.2500 J。e = 1 では v<sub>1</sub>' = 0・v<sub>2</sub>' = 9.0000 m/s で損失0、e = 0 では両方 V = 3.0000 m/s で進み損失 27.0000 J（K の 66.7%、K<sub>cm</sub> が残る）。⑤逆算：損失 20.2500 J → e = √0.2500 = 0.5000、感度は e = 0.51 で 19.9773 J・e = 0.49 で 20.5173 J。(1 − e<sup>2</sup>) を K 全体に掛ける（30.375 J）、e を v<sub>1</sub>'/v<sub>1</sub> = 0.2500 と読む、e = 0 で両方止まると読む、弾性の答えを出すもまちがい。等質量では v<sub>1</sub>' = −0.7500・v<sub>2</sub>' = 3.7500 m/s、標的静止では v<sub>1</sub>' = 3.0000・v<sub>2</sub>' = 6.0000 m/s、e = 0.80 では v<sub>1</sub>' = 0.6000・v<sub>2</sub>' = 7.8000 m/s。橋渡し量は「p→V→K<sub>rel</sub>→e」。</p>
+  <p><a href="content/mechanics/cm-collision-map.html">切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-cm-collision-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2164,6 +2170,8 @@
       p.comboBindingEnergyMapDone ? '進捗：組み合わせ問題HJ：切り分けマップ第39問 質量欠損→結合エネルギー→核子あたり結合エネルギー監査→反応のQ値→運動量配分→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HJ：切り分けマップ第39問 質量欠損→結合エネルギー→核子あたり結合エネルギー監査→反応のQ値→運動量配分→逆算測定は未完了';
     document.getElementById('progress-combo-lens-mirror-return-map').textContent =
       p.comboLensMirrorReturnMapDone ? '進捗：組み合わせ問題HK：切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HK：切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-cm-collision-map').textContent =
+      p.comboCmCollisionMapDone ? '進捗：組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2442,6 +2450,7 @@
     document.getElementById('progress-combo-wheatstone-bridge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-binding-energy-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-lens-mirror-return-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-cm-collision-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
