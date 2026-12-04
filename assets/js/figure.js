@@ -10999,6 +10999,221 @@ function halfLifeAuditMapForces(data) {
   ];
 }
 
+function polarizationMalusMapDerived(data) {
+  const I0 = data.I0, I0Vary = data.I0Vary, Imeas = data.Imeas, dI = data.dI, I3meas = data.I3meas;
+  // 偏光・マリュスの法則の監査——自然光→偏光板→マリュス→吸収→罠→直交→3枚の逆説→逆算→変化。
+  // 切り分け軸は「振幅と強度の切り分け（振幅は cosθ、強度は cos²θ）」と「板の枚数と軸のなす角」。
+  // 橋渡し量は I・θ・cos²θ・吸収量。与件：自然光 I0=800 W/m²、偏光板は理想的（軸方向の成分だけ通し、直交成分は全部吸収）。
+  const DEG = Math.PI / 180;
+  const cosd = (d) => Math.cos(d * DEG), sind = (d) => Math.sin(d * DEG);
+  const I1 = I0 / 2;
+  // ①自然光：偏光板を通る割合は cos²θ の全方向平均 = 1/2。離散（0,30,60,90 の平均）・対の和・数値積分の3経路。
+  const avgDiscrete = (cosd(0) ** 2 + cosd(30) ** 2 + cosd(60) ** 2 + cosd(90) ** 2) / 4;
+  let simp = 0; const nS = 720, hS = Math.PI / nS;
+  for (let i = 0; i <= nS; i++) { const w = (i === 0 || i === nS) ? 1 : (i % 2 === 1 ? 4 : 2); simp += w * Math.cos(i * hS) ** 2; }
+  const integCos2 = simp * hS / 3, avgNumeric = integCos2 / Math.PI;
+  const pairSum30 = cosd(30) ** 2 + cosd(60) ** 2, pairSum45 = cosd(45) ** 2 + cosd(45) ** 2;
+  const step1 = { I1, avgDiscrete, integCos2, avgNumeric, pairSum30, pairSum45, eAmpRatio: Math.sqrt(I1 / I0), absorbed1: I0 - I1 };
+  // 角度 θ の監査：振幅比 cosθ、強度比 cos²θ、I=I1cos²θ、P2吸収=I1sin²θ、合計は常に I0。
+  const at = (th) => {
+    const c = cosd(th), c2 = c * c, s2 = sind(th) ** 2;
+    const I = I1 * c2, abs2 = I1 * s2;
+    return { th, cos: c, cos2: c2, sin2: s2, I, abs2, absTotal: (I0 - I1) + abs2, sum: (I0 - I1) + abs2 + I, fracI0: I / I0, pctI0: I / I0 * 100, eRatio: c };
+  };
+  const pts = { t0: at(0), t30: at(30), t45: at(45), t60: at(60), t90: at(90) };
+  const step2 = { list: [pts.t30, pts.t45, pts.t60, pts.t90] };
+  const step3 = { list: [pts.t30, pts.t45, pts.t60, pts.t90] };
+  // ④罠：A 1/2忘れ（I0cos²θ）、B cosのみ（I1cosθ）。B は θ=90° で正しい値0に隠れる。
+  const trapA = (th) => I0 * cosd(th) ** 2, trapB = (th) => I1 * cosd(th);
+  const trap = {
+    a0: trapA(0), a30: trapA(30), a45: trapA(45), a60: trapA(60), a90: trapA(90),
+    b30: trapB(30), b45: trapB(45), b60: trapB(60), b90: trapB(90),
+    excessA30: trapA(30) - pts.t30.I, excessB30: trapB(30) - pts.t30.I,
+    excessB45: trapB(45) - pts.t45.I, excessB60: trapB(60) - pts.t60.I,
+    ratioB30: trapB(30) / pts.t30.I, ratioA30: trapA(30) / pts.t30.I,
+    true30: pts.t30.I, true45: pts.t45.I, true60: pts.t60.I, true90: pts.t90.I, true0: pts.t0.I,
+  };
+  // ⑤直交2枚：θ=90° で I=0、P2 が 400 を全部吸収し、合計吸収は 800。
+  const step5 = { I: pts.t90.I, abs2: pts.t90.abs2, absTotal: pts.t90.absTotal, cos90: pts.t90.cos, cos2_90: pts.t90.cos2 };
+  // ⑥3枚偏光板：P1とP3が直交、中間P2を φ だけ傾ける。I3=I1cos²φ·cos²(90°-φ)=(I0/8)sin²2φ。最大は φ=45°。
+  const three = (phi) => {
+    const mid = I1 * cosd(phi) ** 2, out = mid * cosd(90 - phi) ** 2;
+    const outSin = (I0 / 8) * sind(2 * phi) ** 2;
+    return { phi, mid, out, outSin, abs2: I1 - mid, abs3: mid - out, sum: (I0 - I1) + (I1 - mid) + (mid - out) + out, fracI0: out / I0, sin2phi2: sind(2 * phi) ** 2 };
+  };
+  let scanBest = { out: -1, phi: 0 };
+  for (let p = 0; p <= 900; p++) { const o = three(p / 10).out; if (o > scanBest.out) scanBest = { out: o, phi: p / 10 }; }
+  const step6 = { p15: three(15), p30: three(30), p45: three(45), p60: three(60), p75: three(75), p0: three(0), p90: three(90), scanBest };
+  // ⑦逆算：I から θ=acos(√(I/I1))。感度は測定 ±10。3枚の逆算は φ と 90°-φ の2解。
+  const thOf = (I) => Math.acos(Math.sqrt(I / I1)) / DEG;
+  const phiOf = (out) => { const two = Math.asin(Math.sqrt(out / (I0 / 8))) / DEG; return { phi1: two / 2, phi2: 90 - two / 2, twoPhi: two }; };
+  const thMain = thOf(Imeas), thHi = thOf(Imeas + dI), thLo = thOf(Imeas - dI);
+  const inv = {
+    cos2Main: Imeas / I1, thMain, thHi, thHiDelta: thHi - thMain, thLo, thLoDelta: thLo - thMain,
+    dIdthPerDeg: -I1 * sind(2 * thMain) * DEG, linDelta: (-dI / (I1 * sind(2 * thMain))) / DEG,
+    three75: phiOf(I3meas), three25: phiOf(25), three100: phiOf(100),
+    Icheck45: I1 * cosd(45) ** 2, IcheckHi: I1 * cosd(thHi) ** 2,
+  };
+  // ⑧変化：A I0=1000・θ=45°。B 3枚 φ=30°（I0比0.093750）と φ=15°。C 30°+30° は 225、60°1回は100（角度は足せない）。
+  const seq = (list) => list.reduce((v, th) => v * cosd(th) ** 2, I1);
+  const vary = {
+    I1v: I0Vary / 2, outA: (I0Vary / 2) * cosd(45) ** 2,
+    outB30: step6.p30.out, fracB30: step6.p30.fracI0, outB15: step6.p15.out, fracB15: step6.p15.fracI0,
+    seq3030: seq([30, 30]), single60: seq([60]), seq4545: seq([45, 45]), single90: seq([90]),
+    seq303030: seq([30, 30, 30]), seq303030Frac: seq([30, 30, 30]) / I1,
+  };
+  // ---- 図の幾何（棒・曲線・矢印・弧はすべて物理量×縮尺で決まる）----
+  const seg = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
+  const fracScale = 180; // 強度ベクトル：I0=800 が 180px
+  const iScale = fracScale / I0;
+  const curvePts = (x0, yBase, sx, syUnit, stepDeg) => {
+    const arr = [];
+    for (let th = 0; th <= 90 + 1e-9; th += stepDeg) { const I = I1 * cosd(th) ** 2; arr.push({ th, I, x: x0 + th * sx, y: yBase - I * syUnit }); }
+    return arr;
+  };
+  const ptAt = (x0, yBase, sx, syUnit, th) => { const I = I1 * cosd(th) ** 2; return { th, I, x: x0 + th * sx, y: yBase - I * syUnit }; };
+  const arcPts = (cx, cy, r, a1, a2) => ({ cx, cy, r, a1, a2, x1: cx + r * cosd(a1), y1: cy + r * sind(a1), x2: cx + r * cosd(a2), y2: cy + r * sind(a2) });
+  const mapBoxes = [
+    { x: 6, y: 44, w: 90, h: 54 }, { x: 105, y: 44, w: 90, h: 54 },
+    { x: 204, y: 44, w: 90, h: 54 }, { x: 303, y: 44, w: 90, h: 54 },
+    { x: 303, y: 116, w: 90, h: 54 }, { x: 204, y: 116, w: 90, h: 54 },
+    { x: 105, y: 116, w: 90, h: 54 }, { x: 6, y: 116, w: 90, h: 54 },
+  ];
+  const mapArrows = [
+    { x1: 96, y1: 71, x2: 105, y2: 71 }, { x1: 195, y1: 71, x2: 204, y2: 71 },
+    { x1: 294, y1: 71, x2: 303, y2: 71 }, { x1: 348, y1: 98, x2: 348, y2: 116 },
+    { x1: 303, y1: 143, x2: 294, y2: 143 }, { x1: 204, y1: 143, x2: 195, y2: 143 },
+    { x1: 105, y1: 143, x2: 96, y2: 143 },
+  ];
+  // マップ小図：I=I1cos²θ 曲線（原点140,282、2.4px/°、0.16px/(W/m²)）。
+  const mini = {
+    x0: 140, yBase: 282, sx: 2.4, syUnit: 0.16,
+    axisX: seg(140, 282, 364, 282), axisY: seg(140, 282, 140, 210),
+    pts: curvePts(140, 282, 2.4, 0.16, 6),
+    dots: [30, 45, 60, 90].map((th) => ptAt(140, 282, 2.4, 0.16, th)),
+  };
+  // ①自然光：E の星（中心70,128、半径40）→P1（x=170）→分解（中心255,118、E=56px、θ=30°）→偏光。棒は0.12px/(W/m²)。
+  const starC = { x: 70, y: 128 }, starR = 40;
+  const starLines = [0, 30, 60, 90, 120, 150].map((a) => {
+    const dx = starR * sind(a), dy = -starR * cosd(a);
+    return { a, x1: starC.x - dx, y1: starC.y - dy, x2: starC.x + dx, y2: starC.y + dy, len: 2 * starR };
+  });
+  const dC = { x: 255, y: 118 }, eLen = 56, dTh = 30;
+  const eTip = { x: dC.x + eLen * sind(dTh), y: dC.y - eLen * cosd(dTh) };
+  const eVert = eLen * cosd(dTh), eHoriz = eLen * sind(dTh);
+  const na = {
+    starC, starR, starLines,
+    rayIn: seg(118, 128, 160, 128), plate: { x: 163, y: 73, w: 14, h: 110 },
+    plateAxis: seg(170, 86, 170, 170),
+    dC, eLen, dTh, eTip, eVert, eHoriz,
+    eArrow: seg(dC.x, dC.y, eTip.x, eTip.y),
+    vArrow: seg(dC.x, dC.y, dC.x, dC.y - eVert),
+    hDash: seg(dC.x, dC.y - eVert, eTip.x, dC.y - eVert),
+    arc: arcPts(dC.x, dC.y, 26, -90, -90 + dTh),
+    rayOut: seg(180, 128, 330, 128),
+    eArrows: [210, 325].map((x) => ({ x, up: seg(x, 128, x, 100), down: seg(x, 128, x, 156) })),
+    barScale: 0.12, baseY: 296, base: seg(30, 296, 162, 296),
+    bar0: { x: 40, w: 40, h: I0 * 0.12, y: 296 - I0 * 0.12, val: I0 },
+    bar1: { x: 110, w: 40, h: I1 * 0.12, y: 296 - I1 * 0.12, val: I1 },
+  };
+  // ②マリュス：曲線（原点64,248、3px/°、0.45px/(W/m²)）＋軸のなす角の小図（中心330,95）。
+  const ma = {
+    x0: 64, yBase: 248, sx: 3, syUnit: 0.45,
+    axisX: seg(64, 248, 356, 248), axisY: seg(64, 248, 64, 60),
+    pts: curvePts(64, 248, 3, 0.45, 3),
+    dots: [30, 45, 60, 90].map((th) => ptAt(64, 248, 3, 0.45, th)),
+    vDash: [30, 45, 60].map((th) => { const p = ptAt(64, 248, 3, 0.45, th); return seg(p.x, p.y, p.x, 248); }),
+    hDash: seg(64, ptAt(64, 248, 3, 0.45, 30).y, ptAt(64, 248, 3, 0.45, 30).x, ptAt(64, 248, 3, 0.45, 30).y),
+    sc: { cx: 330, cy: 95, axis1: seg(330, 65, 330, 125), axis2: seg(330 + 40 * sind(30), 95 - 40 * cosd(30), 330 - 40 * sind(30), 95 + 40 * cosd(30)), arc: arcPts(330, 95, 22, -90, -60) },
+  };
+  // ③吸収：積み上げ棒4本（x=110、0.32px/(W/m²)、合計256px）。
+  const abScale = 0.32, abX = 110;
+  const abRows = [30, 45, 60, 90].map((th, i) => {
+    const s = at(th), y = 56 + i * 52;
+    const w1 = (I0 - I1) * abScale, w2 = s.abs2 * abScale, w3 = s.I * abScale;
+    return { th, y, h: 30, seg1: { x: abX, w: w1, val: I0 - I1 }, seg2: { x: abX + w1, w: w2, val: s.abs2 }, seg3: { x: abX + w1 + w2, w: w3, val: s.I }, totalW: w1 + w2 + w3, sum: s.sum };
+  });
+  const ab = { scale: abScale, x: abX, rows: abRows, legend: [{ x: 24, y: 36, w: 14, h: 14 }, { x: 110, y: 36, w: 14, h: 14 }, { x: 196, y: 36, w: 14, h: 14 }] };
+  // ④罠：縦棒3本（基準252、0.28px/(W/m²)）＋正しい高さの破線。
+  const trScale = 0.28, trBase = 252;
+  const trBars = [
+    { id: 'true', cx: 80, val: pts.t30.I }, { id: 'trapA', cx: 200, val: trap.a30 }, { id: 'trapB', cx: 320, val: trap.b30 },
+  ].map((b) => ({ ...b, x: b.cx - 28, w: 56, h: b.val * trScale, y: trBase - b.val * trScale }));
+  const tr = { scale: trScale, baseY: trBase, base: seg(36, trBase, 364, trBase), bars: trBars, trueLine: seg(40, trBase - pts.t30.I * trScale, 360, trBase - pts.t30.I * trScale) };
+  // ⑤直交：板2枚（70×70）＋軸のなす角の小図（中心320,52）＋段階の棒（0.12px/(W/m²)）。
+  const cr = {
+    starC: { x: 55, y: 130 }, starR: 26,
+    starLines: [0, 60, 120].map((a) => { const dx = 26 * sind(a), dy = -26 * cosd(a); return { a, x1: 55 - dx, y1: 130 - dy, x2: 55 + dx, y2: 130 + dy }; }),
+    rayIn: seg(84, 130, 102, 130),
+    plate1: { x: 105, y: 95, w: 70, h: 70 }, axis1: seg(140, 105, 140, 155),
+    eArrow: { up: seg(210, 130, 210, 112), down: seg(210, 130, 210, 148) },
+    plate2: { x: 245, y: 95, w: 70, h: 70 }, axis2: seg(255, 130, 305, 130),
+    cross: [seg(338, 118, 362, 142), seg(338, 142, 362, 118)],
+    inset: { cx: 320, cy: 52, vRef: seg(320, 30, 320, 74), hAxis: seg(298, 52, 342, 52), arc: arcPts(320, 52, 16, -90, 0) },
+    barScale: 0.12, baseY: 296, base: seg(30, 296, 370, 296),
+    bars: [
+      { cx: 70, val: I0, x: 46, w: 48, h: I0 * 0.12, y: 296 - I0 * 0.12 },
+      { cx: 200, val: I1, x: 176, w: 48, h: I1 * 0.12, y: 296 - I1 * 0.12 },
+      { cx: 330, val: pts.t90.I, x: 306, w: 48, h: pts.t90.I * 0.12, y: 296 - pts.t90.I * 0.12 },
+    ],
+  };
+  // ⑥3枚：板3枚（56×56、中心90/200/310,120）＋φの弧＋φ走査の棒（基準290、0.85px/(W/m²)）。
+  const th3 = {
+    plates: [{ x: 62, y: 92, w: 56, h: 56 }, { x: 172, y: 92, w: 56, h: 56 }, { x: 282, y: 92, w: 56, h: 56 }],
+    axis1: seg(90, 100, 90, 140),
+    axis2: seg(200 + 20 * sind(45), 120 - 20 * cosd(45), 200 - 20 * sind(45), 120 + 20 * cosd(45)),
+    axis3: seg(290, 120, 330, 120),
+    vRef: seg(200, 100, 200, 120), hRef: seg(200, 120, 222, 120),
+    arc1: arcPts(200, 120, 14, -90, -45), arc2: arcPts(200, 120, 14, -45, 0),
+    rays: [seg(16, 120, 58, 120), seg(122, 120, 168, 120), seg(232, 120, 278, 120), seg(342, 120, 384, 120)],
+    e1: { up: seg(145, 120, 145, 104), down: seg(145, 120, 145, 136) },
+    e2: seg(255 - 16 * sind(45), 120 + 16 * cosd(45), 255 + 16 * sind(45), 120 - 16 * cosd(45)),
+    barScale: 0.85, baseY: 290, base: seg(30, 290, 370, 290),
+    bars: [30, 45, 60].map((phi, i) => { const o = three(phi).out; return { phi, cx: 90 + i * 110, val: o, x: 90 + i * 110 - 24, w: 48, h: o * 0.85, y: 290 - o * 0.85 }; }),
+  };
+  // ⑦逆算：連鎖3箱＋曲線（原点64,262、3px/°、0.4px/(W/m²)）＋感度の点。
+  const iv = {
+    chainBoxes: [{ x: 10, y: 34, w: 120, h: 54 }, { x: 140, y: 34, w: 120, h: 54 }, { x: 270, y: 34, w: 120, h: 54 }],
+    chainArrows: [{ x1: 130, y1: 61, x2: 140, y2: 61 }, { x1: 260, y1: 61, x2: 270, y2: 61 }],
+    x0: 64, yBase: 262, sx: 3, syUnit: 0.4,
+    axisX: seg(64, 262, 356, 262), axisY: seg(64, 262, 64, 94),
+    pts: curvePts(64, 262, 3, 0.4, 3),
+    pMain: ptAt(64, 262, 3, 0.4, thMain), pHi: ptAt(64, 262, 3, 0.4, thHi), pLo: ptAt(64, 262, 3, 0.4, thLo),
+    hDash: seg(64, 262 - Imeas * 0.4, 64 + thMain * 3, 262 - Imeas * 0.4),
+    vDash: seg(64 + thMain * 3, 262 - Imeas * 0.4, 64 + thMain * 3, 262),
+    vHi: seg(64 + thHi * 3, 262 - (Imeas + dI) * 0.4, 64 + thHi * 3, 262),
+    vLo: seg(64 + thLo * 3, 262 - (Imeas - dI) * 0.4, 64 + thLo * 3, 262),
+    leader: seg(207, 190, 246, 206),
+  };
+  // ⑧変化：横棒（x=150、0.6px/(W/m²)）。
+  const vaScale = 0.6;
+  const vaBar = (y, val) => ({ x: 150, y, h: 26, w: val * vaScale, val, scale: vaScale, endX: 150 + val * vaScale });
+  const va = {
+    scale: vaScale,
+    barA: vaBar(52, vary.outA), barB30: vaBar(118, vary.outB30), barB15: vaBar(150, vary.outB15),
+    barC3030: vaBar(196, vary.seq3030), barC60: vaBar(228, vary.single60), barC4545: vaBar(260, vary.seq4545),
+  };
+  return { I0, I0Vary, Imeas, dI, I3meas, I1, step1, pts, step2, step3, trap, step5, step6, inv, vary,
+    fracScale, iScale, mapBoxes, mapArrows, mini, na, ma, ab, tr, cr, th3, iv, va };
+}
+
+function polarizationMalusMapForces(data) {
+  const d = polarizationMalusMapDerived(data);
+  const sc = d.iScale;
+  // 強度ベクトル（px、x 右）。I0 が180pxになる縮尺で、比が cos²θ・1/2・1/8 と一致することを監査する。
+  // data-show が空なので汎用描画はされず、図の棒・曲線は drawBase が同じ縮尺で描く。
+  const mk = (id, short, color, I) => ({ id, short, color, vector: [I * sc, 0], dashed: false, labelDx: 6, labelDy: -6, from: { x: d.ma.x0, y: d.ma.yBase } });
+  return [
+    mk('i0', '自然光の強度', '#b00', d.I0),
+    mk('i1', 'P1通過後の強度', '#06c', d.I1),
+    mk('i30', 'θ=30°の強度', '#2e8b57', d.pts.t30.I),
+    mk('i45', 'θ=45°の強度', '#d35400', d.pts.t45.I),
+    mk('i60', 'θ=60°の強度', '#7d3c98', d.pts.t60.I),
+    mk('i90', 'θ=90°の強度', '#555', d.pts.t90.I),
+    mk('i3', '3枚φ=45°の強度', '#b7950b', d.step6.p45.out),
+  ];
+}
+
 function twoBodySpringMapDerived(data) {
   const m1 = data.m1, m2 = data.m2, k = data.k, delta = data.delta, v0 = data.v0;
   // 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限→逆算。
@@ -27731,6 +27946,17 @@ if (type === 'slopeRailInductionTerminalMap') {
     };
   }
 
+  if (type === 'polarizationMalusMap') {
+    const d = polarizationMalusMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      I0: data.I0, I0Vary: data.I0Vary, Imeas: data.Imeas, dI: data.dI, I3meas: data.I3meas,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: polarizationMalusMapForces(data),
+    };
+  }
+
   if (type === 'twoBodySpringMap') {
     const d = twoBodySpringMapDerived(data);
     return {
@@ -36223,6 +36449,111 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
     for (const t of d.iv.ticks) { if (!near(t.x, d.iv.ageX(t.age), 1e-9)) return ['逆算軸の目盛りが縮尺と一致しません']; }
     if (!(d.iv.ticks[0].x < d.iv.ticks[1].x) || !(d.iv.ticks[1].x < d.iv.ticks[2].x) || !near(d.iv.ticks[1].x, 210, 1e-9)) return ['逆算軸の並びが一致しません'];
     if (d.mapBoxes.length !== 8 || d.tr.boxes.length !== 4 || d.la.chainBoxes.length !== 3 || d.iv.chainBoxes.length !== 3 || d.iv.routeBoxes.length !== 3) return ['マップ・罠・逆算の箱の数が一致しません'];
+  }
+
+  if (scene.type === 'polarizationMalusMap') {
+    const d = scene.derived;
+    const near = (x, c, tol) => Math.abs(x - c) <= tol;
+    const rel = (x, c) => Math.abs(x - c) <= Math.abs(c) * 1e-9 + 1e-30;
+    const near4 = (x, c) => Math.abs(x - c) <= 5.1e-5; // 小数4桁の表示値との一致
+    const DEG = Math.PI / 180;
+    const cosd = (a) => Math.cos(a * DEG), sind = (a) => Math.sin(a * DEG);
+    // 与件：自然光 I0=800、変化A I0=1000、逆算の測定200±10、3枚の測定75。
+    if (!rel(d.I0, 800) || !rel(d.I0Vary, 1000) || !rel(d.Imeas, 200) || !rel(d.dI, 10) || !rel(d.I3meas, 75)) return ['与件（I0・変化・逆算）が検算値と一致しません'];
+    // ①自然光：I1=400.0000（必ず1/2）。平均 cos²=0.5000 を離散・対の和・数値積分の3経路で監査。
+    const s1 = d.step1;
+    if (!near4(d.I1, 400.0000) || !rel(d.I1, d.I0 / 2) || !near4(s1.absorbed1, 400.0000)) return ['①I1=I0/2 が一致しません'];
+    if (!near4(s1.avgDiscrete, 0.5000) || !rel(s1.avgDiscrete, (cosd(0) ** 2 + cosd(30) ** 2 + cosd(60) ** 2 + cosd(90) ** 2) / 4)) return ['①平均cos²（離散）が一致しません'];
+    if (!rel(s1.pairSum30, 1) || !rel(s1.pairSum45, 1) || !rel(cosd(17) ** 2 + cosd(73) ** 2, 1)) return ['①cos²θ+cos²(90°-θ)=1 が一致しません'];
+    if (!(Math.abs(s1.integCos2 - Math.PI / 2) <= 1e-9) || !near4(s1.avgNumeric, 0.5000) || !(Math.abs(s1.avgNumeric - 0.5) <= 1e-9)) return ['①平均cos²（数値積分）が一致しません'];
+    if (!near4(s1.eAmpRatio, 0.7071) || !rel(s1.eAmpRatio * s1.eAmpRatio, 0.5)) return ['①振幅比1/√2 が一致しません'];
+    // 全角度の監査：I=I1cos²θ、P2吸収=I1sin²θ、cos²+sin²=1、合計は常に800。
+    const P = d.pts;
+    for (const s of [P.t0, P.t30, P.t45, P.t60, P.t90]) {
+      if (!rel(s.cos2 + s.sin2, 1) || !rel(s.I, d.I1 * s.cos2) || !rel(s.abs2, d.I1 * s.sin2)) return ['I=I1cos²θ・吸収=I1sin²θ が一致しません'];
+      if (!rel(s.sum, d.I0) || !rel(s.absTotal + s.I, d.I0) || !rel(s.fracI0, s.I / d.I0)) return ['吸収+出力=I0 が一致しません'];
+      if (!rel(s.eRatio * s.eRatio, s.cos2) || !(s.I >= 0)) return ['振幅比の2乗=強度比 が一致しません'];
+    }
+    // ②マリュス：30°300.0000、45°200.0000、60°100.0000、90°0.0000。振幅比は0.8660・0.7071・0.5000。
+    if (!near4(P.t30.I, 300.0000) || !near4(P.t30.cos2, 0.7500) || !near4(P.t30.cos, 0.8660) || !near4(P.t30.pctI0, 37.5000)) return ['②θ=30°が一致しません'];
+    if (!near4(P.t45.I, 200.0000) || !near4(P.t45.cos2, 0.5000) || !near4(P.t45.cos, 0.7071) || !near4(P.t45.pctI0, 25.0000)) return ['②θ=45°が一致しません'];
+    if (!near4(P.t60.I, 100.0000) || !near4(P.t60.cos2, 0.2500) || !near4(P.t60.cos, 0.5000) || !near4(P.t60.pctI0, 12.5000)) return ['②θ=60°が一致しません'];
+    if (!near4(P.t90.I, 0.0000) || !near4(P.t0.I, 400.0000) || !rel(P.t0.I, d.I1)) return ['②θ=90°・0°が一致しません'];
+    // ③吸収監査：θ=30°で400+100+300=800。吸収合計は500・600・700・800。
+    if (!near4(P.t30.abs2, 100.0000) || !near4(P.t45.abs2, 200.0000) || !near4(P.t60.abs2, 300.0000) || !near4(P.t90.abs2, 400.0000)) return ['③P2吸収が一致しません'];
+    if (!near4(P.t30.absTotal, 500.0000) || !near4(P.t45.absTotal, 600.0000) || !near4(P.t60.absTotal, 700.0000) || !near4(P.t90.absTotal, 800.0000)) return ['③吸収合計が一致しません'];
+    if (!rel(P.t30.absTotal, 400 + P.t30.abs2) || !(P.t30.absTotal < P.t60.absTotal)) return ['③吸収の単調性が一致しません'];
+    // ④罠：A 600.0000（θ=0°で800.0000）、B 346.4102。B は90°で0に隠れる。
+    const tp = d.trap;
+    if (!near4(tp.a30, 600.0000) || !near4(tp.a0, 800.0000) || !near4(tp.a45, 400.0000) || !near4(tp.a60, 200.0000) || !near4(tp.a90, 0.0000)) return ['罠A（1/2忘れ）が一致しません'];
+    if (!near4(tp.b30, 346.4102) || !near4(tp.b45, 282.8427) || !near4(tp.b60, 200.0000) || !near4(tp.b90, 0.0000)) return ['罠B（cosのみ）が一致しません'];
+    if (!near4(tp.excessA30, 300.0000) || !near4(tp.excessB30, 46.4102) || !near4(tp.excessB45, 82.8427) || !near4(tp.excessB60, 100.0000)) return ['罠の超過量が一致しません'];
+    if (!near4(tp.ratioA30, 2.0000) || !near4(tp.ratioB30, 1.1547) || !rel(tp.ratioB30, 1 / cosd(30))) return ['罠の比が一致しません'];
+    if (!(tp.a30 > tp.true30) || !(tp.b30 > tp.true30) || !near(tp.b90, tp.true90, 1e-9) || !near(tp.a90, 0, 1e-9)) return ['罠が正しい値より大きい・90°で隠れることが一致しません'];
+    // ⑤直交：I=0、P2吸収400、合計吸収800。
+    if (!near4(d.step5.I, 0.0000) || !near4(d.step5.abs2, 400.0000) || !near4(d.step5.absTotal, 800.0000) || !rel(d.step5.cos2_90, 0)) return ['⑤直交2枚が一致しません'];
+    // ⑥3枚：φ=45°で100.0000=I0/8、30°・60°で75.0000、15°・75°で25.0000。2経路（積とsin²2φ）一致、最大は45°。
+    const s6 = d.step6;
+    for (const q of [s6.p0, s6.p15, s6.p30, s6.p45, s6.p60, s6.p75, s6.p90]) {
+      if (!near(q.out, q.outSin, 1e-9) || !near(q.out, (d.I0 / 8) * q.sin2phi2, 1e-9) || !rel(q.sum, d.I0)) return ['⑥I3=(I0/8)sin²2φ・合計が一致しません'];
+      if (!rel(q.mid, d.I1 * cosd(q.phi) ** 2) || !rel(q.out, q.mid * cosd(90 - q.phi) ** 2)) return ['⑥中間・出力の積が一致しません'];
+    }
+    if (!near4(s6.p45.out, 100.0000) || !near4(s6.p45.mid, 200.0000) || !rel(s6.p45.out, d.I0 / 8) || !near4(s6.p45.fracI0, 0.1250)) return ['⑥φ=45°が一致しません'];
+    if (!near4(s6.p30.out, 75.0000) || !near4(s6.p30.mid, 300.0000) || !near4(s6.p30.abs3, 225.0000) || !near4(s6.p30.fracI0, 0.093750)) return ['⑥φ=30°が一致しません'];
+    if (!near4(s6.p60.out, 75.0000) || !near4(s6.p60.mid, 100.0000) || !near4(s6.p60.abs2, 300.0000) || !near4(s6.p60.abs3, 25.0000)) return ['⑥φ=60°が一致しません'];
+    if (!near4(s6.p15.out, 25.0000) || !near4(s6.p75.out, 25.0000) || !near4(s6.p0.out, 0.0000) || !near4(s6.p90.out, 0.0000)) return ['⑥φ=15°・75°・端が一致しません'];
+    if (!rel(s6.p30.out, s6.p60.out) || !rel(s6.p15.out, s6.p75.out) || !(s6.p45.out > s6.p30.out)) return ['⑥φ対称性が一致しません'];
+    if (!near4(s6.scanBest.out, 100.0000) || !near(s6.scanBest.phi, 45, 1e-9)) return ['⑥最大がφ=45°であることが一致しません'];
+    if (!near4(s6.p45.abs2, 200.0000) || !near4(s6.p45.abs3, 100.0000) || !rel(s6.p45.abs2 + s6.p45.abs3 + s6.p45.out + 400, d.I0)) return ['⑥φ=45°の吸収監査が一致しません'];
+    // ⑦逆算：200→45.0000°、210→43.5670°、190→46.4330°。3枚75→φ=30°/60°の2解。
+    const ivv = d.inv;
+    if (!near4(ivv.cos2Main, 0.5000) || !near4(ivv.thMain, 45.0000) || !near4(ivv.Icheck45, 200.0000)) return ['⑦逆算（200→45°）が一致しません'];
+    if (!near4(ivv.thHi, 43.5670) || !near4(ivv.thHiDelta, -1.4330) || !near4(ivv.IcheckHi, 210.0000)) return ['⑦感度（210→43.5670°）が一致しません'];
+    if (!near4(ivv.thLo, 46.4330) || !near4(ivv.thLoDelta, 1.4330) || !(ivv.thHi < ivv.thMain) || !(ivv.thMain < ivv.thLo)) return ['⑦感度（190→46.4330°）が一致しません'];
+    if (!near4(ivv.dIdthPerDeg, -6.9813) || !rel(ivv.dIdthPerDeg, -d.I1 * sind(90) * DEG) || !near4(ivv.linDelta, -1.4324)) return ['⑦感度の傾きが一致しません'];
+    if (!near4(ivv.three75.phi1, 30.0000) || !near4(ivv.three75.phi2, 60.0000) || !near4(ivv.three25.phi1, 15.0000) || !near4(ivv.three25.phi2, 75.0000)) return ['⑦3枚の逆算2解が一致しません'];
+    if (!near4(ivv.three100.phi1, 45.0000) || !near4(ivv.three100.phi2, 45.0000) || !rel(ivv.three75.phi1 + ivv.three75.phi2, 90)) return ['⑦3枚の逆算（最大・和90°）が一致しません'];
+    // ⑧変化：A 250.0000、B 75.0000（比0.093750）と25.0000、C 225.0000≠100.0000、45°+45°=100.0000≠0。
+    const vaa = d.vary;
+    if (!near4(vaa.I1v, 500.0000) || !near4(vaa.outA, 250.0000) || !rel(vaa.outA, (d.I0Vary / 2) * 0.5)) return ['⑧変化Aが一致しません'];
+    if (!near4(vaa.outB30, 75.0000) || !near(vaa.fracB30, 0.093750, 5.1e-7) || !near4(vaa.outB15, 25.0000) || !near(vaa.fracB15, 0.031250, 5.1e-7)) return ['⑧変化Bが一致しません'];
+    if (!near4(vaa.seq3030, 225.0000) || !near4(vaa.single60, 100.0000) || !(vaa.seq3030 !== vaa.single60)) return ['⑧変化C（30°+30°≠60°）が一致しません'];
+    if (!near4(vaa.seq4545, 100.0000) || !near4(vaa.single90, 0.0000) || !rel(vaa.seq4545, s6.p45.out)) return ['⑧変化C（45°+45°=3枚）が一致しません'];
+    if (!near4(vaa.seq303030, 168.7500) || !near4(vaa.seq303030Frac, 0.421875) || !rel(vaa.seq303030, d.I1 * 0.75 ** 3)) return ['⑧変化C（30°×3）が一致しません'];
+    // 強度ベクトルの監査：比が 1/2・cos²θ・1/8 と一致する。
+    const byId = Object.fromEntries(scene.forces.map((x) => [x.id, x]));
+    const vlen = (x) => Math.hypot(x.vector[0], x.vector[1]);
+    if (!rel(vlen(byId.i0), d.fracScale) || !rel(vlen(byId.i1) / vlen(byId.i0), 0.5)) return ['強度ベクトル（1/2）が一致しません'];
+    if (!rel(vlen(byId.i30) / vlen(byId.i1), 0.75) || !rel(vlen(byId.i45) / vlen(byId.i1), 0.5) || !rel(vlen(byId.i60) / vlen(byId.i1), 0.25)) return ['強度ベクトル（cos²θ）が一致しません'];
+    if (!rel(vlen(byId.i90), 0) || !rel(vlen(byId.i3) / vlen(byId.i0), 0.125)) return ['強度ベクトル（直交・1/8）が一致しません'];
+    if (!(byId.i0.color !== byId.i1.color) || !(byId.i30.color !== byId.i60.color)) return ['矢印の色が区別されることと一致しません'];
+    // 図の幾何：曲線は cos² の上、棒は縮尺どおり、分解の成分は E の直交成分、弧の端点は円の上。
+    const onCurve = (g) => { for (const p of g.pts) { if (!near(p.x, g.x0 + p.th * g.sx, 1e-9) || !near(p.y, g.yBase - d.I1 * cosd(p.th) ** 2 * g.syUnit, 1e-9) || !near(p.I, d.I1 * cosd(p.th) ** 2, 1e-9)) return false; } return true; };
+    if (!onCurve(d.mini) || !onCurve(d.ma) || !onCurve(d.iv)) return ['cos²曲線が一致しません'];
+    for (const dot of d.mini.dots) { if (!near(dot.y, d.mini.yBase - dot.I * d.mini.syUnit, 1e-9)) return ['マップ小図の点が曲線の上にありません']; }
+    for (const dot of d.ma.dots) { if (!near(dot.I, d.I1 * cosd(dot.th) ** 2, 1e-9)) return ['②目印の点が一致しません']; }
+    for (const s of d.na.starLines) { if (!near(Math.hypot(s.x2 - s.x1, s.y2 - s.y1), 2 * d.na.starR, 1e-9)) return ['①自然光の星の長さが一致しません']; }
+    if (!near(d.na.eVert, d.na.eLen * cosd(30), 1e-9) || !near(d.na.eHoriz, d.na.eLen * sind(30), 1e-9) || !near(d.na.eVert ** 2 + d.na.eHoriz ** 2, d.na.eLen ** 2, 1e-6)) return ['①E分解の成分が一致しません'];
+    if (!near(d.na.eTip.x, d.na.dC.x + d.na.eHoriz, 1e-9) || !near(d.na.eTip.y, d.na.dC.y - d.na.eVert, 1e-9)) return ['①Eの先端が成分の和と一致しません'];
+    const arcCheck = (a, ang) => near(Math.hypot(a.x1 - a.cx, a.y1 - a.cy), a.r, 1e-9) && near(Math.hypot(a.x2 - a.cx, a.y2 - a.cy), a.r, 1e-9) && near(a.a2 - a.a1, ang, 1e-9);
+    if (!arcCheck(d.na.arc, 30) || !arcCheck(d.ma.sc.arc, 30) || !arcCheck(d.cr.inset.arc, 90)) return ['角度弧（30°・90°）が一致しません'];
+    if (!arcCheck(d.th3.arc1, 45) || !arcCheck(d.th3.arc2, 45)) return ['角度弧（45°）が一致しません'];
+    if (!near(d.na.bar0.h, d.I0 * d.na.barScale, 1e-9) || !near(d.na.bar1.h, d.I1 * d.na.barScale, 1e-9) || !rel(d.na.bar1.h / d.na.bar0.h, 0.5)) return ['①棒が縮尺と一致しません'];
+    for (const r of d.ab.rows) {
+      if (!near(r.seg1.w, r.seg1.val * d.ab.scale, 1e-9) || !near(r.seg2.w, r.seg2.val * d.ab.scale, 1e-9) || !near(r.seg3.w, r.seg3.val * d.ab.scale, 1e-9)) return ['③積み上げ棒が縮尺と一致しません'];
+      if (!near(r.totalW, d.I0 * d.ab.scale, 1e-9) || !rel(r.sum, d.I0)) return ['③棒の合計幅・合計が一致しません'];
+    }
+    for (const b of d.tr.bars) { if (!near(b.h, b.val * d.tr.scale, 1e-9) || !near(b.y + b.h, d.tr.baseY, 1e-9)) return ['④棒が縮尺と一致しません']; }
+    if (!near(d.tr.trueLine.y1, d.tr.bars[0].y, 1e-9) || !(d.tr.bars[1].h > d.tr.bars[2].h) || !(d.tr.bars[2].h > d.tr.bars[0].h)) return ['④棒の順序・破線が一致しません'];
+    for (const b of d.cr.bars) { if (!near(b.h, b.val * d.cr.barScale, 1e-9) || !near(b.y + b.h, d.cr.baseY, 1e-9)) return ['⑤棒が縮尺と一致しません']; }
+    if (!rel(d.cr.bars[2].h, 0) || !rel(d.cr.bars[1].h / d.cr.bars[0].h, 0.5)) return ['⑤棒の比が一致しません'];
+    for (const b of d.th3.bars) { if (!near(b.h, b.val * d.th3.barScale, 1e-9) || !near(b.y + b.h, d.th3.baseY, 1e-9)) return ['⑥φ走査の棒が縮尺と一致しません']; }
+    if (!rel(d.th3.bars[0].h, d.th3.bars[2].h) || !(d.th3.bars[1].h > d.th3.bars[0].h)) return ['⑥棒の対称・最大が一致しません'];
+    if (!near(d.iv.pMain.I, d.Imeas, 1e-9) || !near(d.iv.pHi.I, d.Imeas + d.dI, 1e-9) || !near(d.iv.pLo.I, d.Imeas - d.dI, 1e-9)) return ['⑦逆算の点が曲線の上にありません'];
+    if (!near(d.iv.hDash.y1, d.iv.pMain.y, 1e-9) || !near(d.iv.vDash.x1, d.iv.pMain.x, 1e-9) || !(d.iv.pHi.x < d.iv.pMain.x) || !(d.iv.pMain.x < d.iv.pLo.x)) return ['⑦逆算の破線・並びが一致しません'];
+    for (const b of [d.va.barA, d.va.barB30, d.va.barB15, d.va.barC3030, d.va.barC60, d.va.barC4545]) { if (!near(b.w, b.val * b.scale, 1e-9) || !near(b.endX, b.x + b.w, 1e-9)) return ['⑧棒が縮尺と一致しません']; }
+    if (!rel(d.va.barC4545.w, d.va.barC60.w) || !(d.va.barC3030.w > d.va.barC60.w) || !(d.va.barB15.w < d.va.barB30.w)) return ['⑧棒の比が一致しません'];
+    if (d.mapBoxes.length !== 8 || d.ab.rows.length !== 4 || d.iv.chainBoxes.length !== 3 || d.th3.plates.length !== 3) return ['マップ・吸収・逆算・3枚の箱の数が一致しません'];
   }
 
   if (scene.type === 'twoBodySpringMap') {
@@ -64722,6 +65053,273 @@ function drawBase(svg, scene) {
         txtMid(bx.x + bx.w / 2, bx.y + 42, vrows[i][1]);
         txtMid(bx.x + bx.w / 2, bx.y + 64, vrows[i][2], '#b00');
       });
+    }
+  } else if (scene.type === 'polarizationMalusMap') {
+    const d = scene.derived;
+    const txt = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill } : { x, y }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtEnd = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill, 'text-anchor': 'end' } : { x, y, 'text-anchor': 'end' }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtMid = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill, 'text-anchor': 'middle' } : { x, y, 'text-anchor': 'middle' }); t.textContent = str; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const circ = (cx, cy, r, fill) => svg.appendChild(el('circle', { cx, cy, r, fill, stroke: '#333', 'stroke-width': 2 }));
+    const segL = (s, attrs) => line(s.x1, s.y1, s.x2, s.y2, attrs);
+    const pathOpen = (pts, stroke, w, attrs) => svg.appendChild(el('path', Object.assign({ d: 'M ' + pts.map((p) => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' L '), fill: 'none', stroke: stroke || '#333', 'stroke-width': w || 1.5 }, attrs || {})));
+    const arcDraw = (a, stroke) => svg.appendChild(el('path', { d: 'M ' + a.x1.toFixed(1) + ' ' + a.y1.toFixed(1) + ' A ' + a.r + ' ' + a.r + ' 0 0 1 ' + a.x2.toFixed(1) + ' ' + a.y2.toFixed(1), fill: 'none', stroke: stroke || '#333', 'stroke-width': 1.5 }));
+    const f4 = (x) => x.toFixed(4);
+    if (scene.phase === 'map') {
+      txt(24, 24, '切り分けマップ：振幅と強度で切る', '#555');
+      const rows = [
+        ['①自然光', f4(d.I1)], ['②マリュス', f4(d.pts.t30.I)],
+        ['③吸収監査', f4(d.pts.t30.sum)], ['④罠の監査', f4(d.trap.b30)],
+        ['⑤直交2枚', f4(d.step5.I)], ['⑥3枚の逆説', f4(d.step6.p45.out)],
+        ['⑦逆算測定', f4(d.inv.thMain)], ['⑧変化監査', f4(d.vary.seq3030)],
+      ];
+      d.mapBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, rows[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 44, rows[i][1], '#b00');
+      });
+      for (const ar of d.mapArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txt(24, 188, '橋渡し：I・θ・cos²θ', '#555');
+      txt(24, 212, 'I0=' + f4(d.I0));
+      txt(24, 238, 'I1=' + f4(d.I1), '#b00');
+      txt(24, 264, '3枚で' + f4(d.step6.p45.out));
+      const mn = d.mini;
+      segL(mn.axisX, { 'stroke-width': 1.5 });
+      segL(mn.axisY, { 'stroke-width': 1.5 });
+      pathOpen(mn.pts, '#06c', 2);
+      for (const dot of mn.dots) circ(dot.x, dot.y, 3.5, '#b00');
+      txtMid(248, 188, 'I=I1cos²θ', '#555');
+      txtEnd(392, 262, '90°で0', '#b00');
+    } else if (scene.phase === 'natural') {
+      txt(24, 22, '①自然光と偏光板：なぜ1/2か', '#555');
+      const s = d.na;
+      txt(24, 46, '自然光', '#555');
+      txt(24, 70, '平均cos²=0.5000', '#b00');
+      for (const sl of s.starLines) line(sl.x1, sl.y1, sl.x2, sl.y2, { stroke: '#06c', 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.rayIn, { 'marker-end': 'url(#fig-arrow)' });
+      rect(s.plate.x, s.plate.y, s.plate.w, s.plate.h, '#cfe3ff');
+      segL(s.plateAxis, { stroke: '#06c', 'stroke-width': 2.5 });
+      txtMid(170, 202, 'P1', '#06c');
+      segL(s.eArrow, { stroke: '#333', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.vArrow, { stroke: '#2e8b57', 'stroke-width': 2, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.hDash, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      arcDraw(s.arc, '#b00');
+      txt(272, 60, 'E', '#333');
+      txtEnd(246, 92, 'Ecosθ', '#2e8b57');
+      txt(292, 60, 'Esinθ吸収', '#b00');
+      txt(274, 110, 'θ', '#b00');
+      segL(s.rayOut, { 'marker-end': 'url(#fig-arrow)' });
+      for (const ea of s.eArrows) { segL(ea.up, { stroke: '#06c', 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' }); segL(ea.down, { stroke: '#06c', 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' }); }
+      txt(336, 106, '偏光', '#06c');
+      txt(292, 196, 'I1=' + f4(d.I1), '#b00');
+      segL(s.base, { 'stroke-width': 1.5 });
+      rect(s.bar0.x, s.bar0.y, s.bar0.w, s.bar0.h, '#06c', { 'stroke-width': 1.5 });
+      rect(s.bar1.x, s.bar1.y, s.bar1.w, s.bar1.h, '#2e8b57', { 'stroke-width': 1.5 });
+      txtMid(60, 192, '自然光');
+      txtMid(130, 240, '偏光', '#2e8b57');
+      txtMid(60, 252, '800', '#fff');
+      txtMid(130, 276, '400', '#fff');
+      txt(168, 308, 'I0=' + f4(d.I0) + '→I1=' + f4(d.I1), '#555');
+    } else if (scene.phase === 'malus') {
+      txt(24, 22, '②マリュスの法則：I=I1cos²θ', '#555');
+      txt(24, 46, 'I1=' + f4(d.I1), '#b00');
+      const s = d.ma;
+      segL(s.axisX, { 'stroke-width': 1.5 });
+      segL(s.axisY, { 'stroke-width': 1.5 });
+      pathOpen(s.pts, '#06c', 2);
+      for (const vd of s.vDash) segL(vd, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.hDash, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      for (const dot of s.dots) circ(dot.x, dot.y, 4, '#b00');
+      txtEnd(56, 84, '400');
+      txt(164, 102, f4(d.pts.t30.I), '#b00');
+      txt(209, 150, f4(d.pts.t45.I), '#b00');
+      txt(254, 196, f4(d.pts.t60.I), '#b00');
+      txt(340, 240, '0', '#b00');
+      for (const th of [0, 30, 45, 60, 90]) txtMid(s.x0 + th * s.sx, 270, th + '°');
+      txt(24, 308, 'θ=90°でI=' + f4(d.pts.t90.I), '#555');
+      txtEnd(392, 308, '振幅はcosθ、強度はcos²θ', '#555');
+      segL(s.sc.axis1, { stroke: '#06c', 'stroke-width': 2.5 });
+      segL(s.sc.axis2, { stroke: '#b00', 'stroke-width': 2.5 });
+      arcDraw(s.sc.arc, '#b00');
+      txtEnd(320, 70, 'P1軸', '#06c');
+      txt(356, 64, 'P2軸', '#b00');
+      txt(352, 92, '30°', '#b00');
+      txtMid(330, 148, '軸のなす角', '#555');
+    } else if (scene.phase === 'absorb') {
+      txt(24, 22, '③吸収のエネルギー監査：合計は800', '#555');
+      const s = d.ab;
+      rect(s.legend[0].x, s.legend[0].y, s.legend[0].w, s.legend[0].h, '#888', { 'stroke-width': 1.5 });
+      rect(s.legend[1].x, s.legend[1].y, s.legend[1].w, s.legend[1].h, '#d35400', { 'stroke-width': 1.5 });
+      rect(s.legend[2].x, s.legend[2].y, s.legend[2].w, s.legend[2].h, '#06c', { 'stroke-width': 1.5 });
+      txt(44, 48, 'P1吸収', '#555');
+      txt(130, 48, 'P2吸収', '#d35400');
+      txt(216, 48, '出力', '#06c');
+      txtEnd(392, 48, '合計' + f4(d.I0), '#b00');
+      const seg2Lab = ['100', '200', f4(d.pts.t60.abs2), f4(d.pts.t90.abs2)];
+      const seg3Lab = [f4(d.pts.t30.I), '200', '100', null];
+      s.rows.forEach((r, i) => {
+        txtEnd(102, r.y + 20, 'θ=' + r.th + '°');
+        rect(r.seg1.x, r.y, r.seg1.w, r.h, '#888', { 'stroke-width': 1.5 });
+        rect(r.seg2.x, r.y, r.seg2.w, r.h, '#d35400', { 'stroke-width': 1.5 });
+        if (r.seg3.w > 0) rect(r.seg3.x, r.y, r.seg3.w, r.h, '#06c', { 'stroke-width': 1.5 });
+        txtMid(r.seg1.x + r.seg1.w / 2, r.y + 20, f4(r.seg1.val), '#fff');
+        txtMid(r.seg2.x + r.seg2.w / 2, r.y + 20, seg2Lab[i], '#fff');
+        if (seg3Lab[i]) txtMid(r.seg3.x + r.seg3.w / 2, r.y + 20, seg3Lab[i], '#fff');
+      });
+      txtMid(350, 262, '出力' + f4(d.pts.t90.I), '#b00');
+      txt(24, 308, 'どのθでも400+吸収+出力=' + f4(d.I0), '#555');
+    } else if (scene.phase === 'trap') {
+      txt(24, 22, '④罠の監査：1/2忘れとcosのみ', '#555');
+      const s = d.tr;
+      segL(s.base, { 'stroke-width': 1.5 });
+      rect(s.bars[0].x, s.bars[0].y, s.bars[0].w, s.bars[0].h, '#2e8b57', { 'stroke-width': 1.5 });
+      rect(s.bars[1].x, s.bars[1].y, s.bars[1].w, s.bars[1].h, '#b00', { 'stroke-width': 1.5 });
+      rect(s.bars[2].x, s.bars[2].y, s.bars[2].w, s.bars[2].h, '#d35400', { 'stroke-width': 1.5 });
+      segL(s.trueLine, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      txtMid(80, 134, 'I1cos²θ', '#2e8b57');
+      txtMid(80, 158, f4(d.trap.true30), '#2e8b57');
+      txtMid(200, 50, 'I0cos²θ', '#b00');
+      txtMid(200, 74, f4(d.trap.a30), '#b00');
+      txtMid(320, 121, 'I1cosθ', '#d35400');
+      txtMid(320, 145, f4(d.trap.b30), '#d35400');
+      txt(352, 186, '正', '#b00');
+      txtMid(80, 270, '正しい', '#2e8b57');
+      txtMid(200, 270, '罠A 1/2忘れ', '#b00');
+      txtMid(320, 270, '罠B cosのみ', '#d35400');
+      txt(24, 296, '罠A：θ=0°で' + f4(d.trap.a0), '#555');
+      txt(204, 296, '罠B：90°で0に隠れる', '#555');
+    } else if (scene.phase === 'crossed') {
+      txt(24, 22, '⑤直交2枚：θ=90°で0', '#555');
+      txt(24, 44, 'P2吸収' + f4(d.step5.abs2), '#b00');
+      txt(24, 68, '合計吸収' + f4(d.step5.absTotal), '#555');
+      const s = d.cr;
+      for (const sl of s.starLines) line(sl.x1, sl.y1, sl.x2, sl.y2, { stroke: '#06c', 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.rayIn, { 'marker-end': 'url(#fig-arrow)' });
+      rect(s.plate1.x, s.plate1.y, s.plate1.w, s.plate1.h, '#cfe3ff');
+      segL(s.axis1, { stroke: '#06c', 'stroke-width': 2.5 });
+      segL(s.eArrow.up, { stroke: '#06c', 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.eArrow.down, { stroke: '#06c', 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' });
+      rect(s.plate2.x, s.plate2.y, s.plate2.w, s.plate2.h, '#ffd9d9');
+      segL(s.axis2, { stroke: '#b00', 'stroke-width': 2.5 });
+      for (const cx of s.cross) segL(cx, { stroke: '#b00', 'stroke-width': 2.5 });
+      txtMid(350, 104, '光なし', '#b00');
+      txtMid(55, 186, 'I0=' + f4(d.I0));
+      txtMid(210, 186, 'I1=' + f4(d.I1), '#06c');
+      txtMid(352, 188, 'I=' + f4(d.step5.I), '#b00');
+      txtMid(140, 186, 'P1', '#06c');
+      txtMid(280, 186, 'P2', '#b00');
+      segL(s.inset.vRef, { stroke: '#06c', 'stroke-width': 2, 'stroke-dasharray': '5 4' });
+      segL(s.inset.hAxis, { stroke: '#b00', 'stroke-width': 2.5 });
+      arcDraw(s.inset.arc, '#b00');
+      txtEnd(290, 56, '軸のなす角', '#555');
+      txt(340, 44, '90°', '#b00');
+      segL(s.base, { 'stroke-width': 1.5 });
+      rect(s.bars[0].x, s.bars[0].y, s.bars[0].w, s.bars[0].h, '#06c', { 'stroke-width': 1.5 });
+      rect(s.bars[1].x, s.bars[1].y, s.bars[1].w, s.bars[1].h, '#2e8b57', { 'stroke-width': 1.5 });
+      txtMid(70, 252, '800', '#fff');
+      txtMid(200, 276, '400', '#fff');
+      txtMid(330, 284, '0', '#b00');
+      txtMid(200, 240, '入射→P1後→P2後', '#555');
+    } else if (scene.phase === 'three') {
+      txt(24, 22, '⑥3枚偏光板の逆説：φ=45°で光る', '#555');
+      const s = d.th3;
+      for (const r of s.rays) segL(r, { 'marker-end': 'url(#fig-arrow)' });
+      rect(s.plates[0].x, s.plates[0].y, s.plates[0].w, s.plates[0].h, '#cfe3ff');
+      rect(s.plates[1].x, s.plates[1].y, s.plates[1].w, s.plates[1].h, '#fff4e0');
+      rect(s.plates[2].x, s.plates[2].y, s.plates[2].w, s.plates[2].h, '#ffd9d9');
+      segL(s.axis1, { stroke: '#06c', 'stroke-width': 2.5 });
+      segL(s.axis2, { stroke: '#d35400', 'stroke-width': 2.5 });
+      segL(s.axis3, { stroke: '#b00', 'stroke-width': 2.5 });
+      segL(s.vRef, { stroke: '#06c', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.hRef, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      arcDraw(s.arc1, '#d35400');
+      arcDraw(s.arc2, '#b00');
+      segL(s.e1.up, { stroke: '#06c', 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.e1.down, { stroke: '#06c', 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' });
+      segL(s.e2, { stroke: '#d35400', 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' });
+      txt(210, 84, 'φ', '#d35400');
+      txtMid(36, 104, '800');
+      txtMid(145, 96, '400', '#06c');
+      txtMid(255, 96, '200', '#d35400');
+      txtMid(362, 104, '100', '#b00');
+      txtMid(90, 166, 'P1', '#06c');
+      txtMid(200, 166, 'P2', '#d35400');
+      txtMid(310, 166, 'P3', '#b00');
+      segL(s.base, { 'stroke-width': 1.5 });
+      rect(s.bars[0].x, s.bars[0].y, s.bars[0].w, s.bars[0].h, '#888', { 'stroke-width': 1.5 });
+      rect(s.bars[1].x, s.bars[1].y, s.bars[1].w, s.bars[1].h, '#b00', { 'stroke-width': 1.5 });
+      rect(s.bars[2].x, s.bars[2].y, s.bars[2].w, s.bars[2].h, '#888', { 'stroke-width': 1.5 });
+      txtMid(90, 216, 'φ=30°');
+      txtMid(200, 196, 'φ=45°', '#b00');
+      txtMid(310, 216, 'φ=60°');
+      txtMid(90, 250, '75', '#fff');
+      txtMid(200, 224, '最大', '#fff');
+      txtMid(200, 248, '100', '#fff');
+      txtMid(310, 250, '75', '#fff');
+      txt(24, 308, 'φ=45°で' + f4(d.step6.p45.out) + '=I0/8', '#555');
+      txtEnd(392, 308, 'φ=30°で' + f4(d.step6.p30.out), '#555');
+    } else if (scene.phase === 'inverse') {
+      txt(24, 20, '⑦逆算測定：強度からθを当てる', '#555');
+      const s = d.iv;
+      const crows = [
+        ['測定I', f4(d.Imeas)],
+        ['cos²θ=I/I1', f4(d.inv.cos2Main)],
+        ['θ', f4(d.inv.thMain) + '°'],
+      ];
+      s.chainBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, crows[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 44, crows[i][1], '#b00');
+      });
+      for (const ar of s.chainArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      segL(s.axisX, { 'stroke-width': 1.5 });
+      segL(s.axisY, { 'stroke-width': 1.5 });
+      pathOpen(s.pts, '#06c', 2);
+      segL(s.hDash, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.vDash, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.vHi, { stroke: '#06c', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.vLo, { stroke: '#06c', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+      segL(s.leader, { stroke: '#06c', 'stroke-width': 1.5 });
+      circ(s.pHi.x, s.pHi.y, 3.5, '#06c');
+      circ(s.pLo.x, s.pLo.y, 3.5, '#06c');
+      circ(s.pMain.x, s.pMain.y, 4, '#b00');
+      txtEnd(58, 110, '400');
+      txtEnd(58, 186, '200', '#b00');
+      txt(214, 172, '210', '#06c');
+      txt(252, 208, '190', '#06c');
+      txtEnd(392, 116, 'I=I1cos²θ', '#555');
+      txtMid(64, 280, '0°');
+      txtMid(199, 280, '45°', '#b00');
+      txtMid(334, 280, '90°');
+      txt(24, 308, '210→' + f4(d.inv.thHi) + '°', '#06c');
+      txt(156, 308, '190→' + f4(d.inv.thLo) + '°', '#06c');
+      txtEnd(392, 308, '感度' + f4(d.inv.dIdthPerDeg) + '/°', '#555');
+    } else if (scene.phase === 'vary') {
+      txt(24, 22, '⑧変化の監査：条件を変えても式は同じ', '#555');
+      const s = d.va;
+      txtEnd(142, 70, 'A I0=1000');
+      rect(s.barA.x, s.barA.y, s.barA.w, s.barA.h, '#06c', { 'stroke-width': 1.5 });
+      txt(s.barA.endX + 8, 70, f4(d.vary.outA), '#06c');
+      txt(150, 96, 'I1=' + f4(d.vary.I1v) + '→' + f4(d.vary.outA), '#555');
+      txtEnd(142, 136, 'B 3枚φ=30°');
+      rect(s.barB30.x, s.barB30.y, s.barB30.w, s.barB30.h, '#b00', { 'stroke-width': 1.5 });
+      txt(s.barB30.endX + 8, 136, f4(d.vary.outB30), '#b00');
+      txtEnd(392, 136, 'I0比0.093750', '#555');
+      txtEnd(142, 168, 'φ=15°');
+      rect(s.barB15.x, s.barB15.y, s.barB15.w, s.barB15.h, '#888', { 'stroke-width': 1.5 });
+      txt(s.barB15.endX + 8, 168, f4(d.vary.outB15), '#555');
+      txtEnd(142, 214, 'C 30°+30°');
+      rect(s.barC3030.x, s.barC3030.y, s.barC3030.w, s.barC3030.h, '#2e8b57', { 'stroke-width': 1.5 });
+      txt(s.barC3030.endX + 8, 214, f4(d.vary.seq3030), '#2e8b57');
+      txtEnd(142, 246, '60°1回');
+      rect(s.barC60.x, s.barC60.y, s.barC60.w, s.barC60.h, '#888', { 'stroke-width': 1.5 });
+      txt(s.barC60.endX + 8, 246, f4(d.vary.single60), '#555');
+      txtEnd(142, 278, '45°+45°');
+      rect(s.barC4545.x, s.barC4545.y, s.barC4545.w, s.barC4545.h, '#d35400', { 'stroke-width': 1.5 });
+      txt(s.barC4545.endX + 8, 278, f4(d.vary.seq4545), '#d35400');
+      txtEnd(392, 278, '90°1回は0', '#b00');
+      txt(24, 308, '角度は単純に足せない：' + f4(d.vary.seq3030) + '≠' + f4(d.vary.single60), '#555');
     }
   } else if (scene.type === 'twoBodySpringMap') {
     const d = scene.derived, a = d.main;
