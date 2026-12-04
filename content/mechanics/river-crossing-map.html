@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定</h1>
+<p>流れのある川を船で渡ります。川幅は W = 60 m、船の水に対する速さは v<sub>b</sub> = 5.0 m/s（一定）、流れは下流向きに u = 3.0 m/s です。船首をどちらへ向けるか（針路）で、渡るのにかかる時間と、対岸のどこに着くか（ずれ）が決まります。この問題では、まず岸に垂直に船首を向ける最短時間の場合と、対岸の真向かいに着く場合を監査し、次に針路を変えた場合、座標系を水と地面で切り替えた場合、出発点へ戻る往復、流れが船より速い場合までを監査します。求めるものは、(1) 最短時間とそのときのずれ、(2) 真向かいに着く針路角と時間、(3) 針路を変えたときの時間とずれの変わり方、(4) 水の座標系と地面の座標系での見え方の違い、(5) 出発点へ戻る最速の往復、(6) 流れが速い場合のずれの最小、(7) 罠5つ、(8) 測定値から流れの速さと船の速さを逆算できるか、です。答えの一部は先に言っておくと、岸に垂直に向けると時間は 12.0000 s → 12.0 s で最短ですが、対岸では 36.0000 m → 36.0 m 下流に着きます。真向かいに着くには針路角 36.8699° → 36.9° 上流へ向ける必要があり、時間は 15.0000 s → 15.0 s に増えます。出発点へ戻る往復は、この真向かい型の往復 30.0000 s → 30.0 s が最速で、行きで時間を稼いでも帰りの取り返しで失います。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>船首の向きと、地面に対する進路（航跡）を同じ角度だと思う</strong>ことです。最短時間の場合、船首は岸に垂直（0°）ですが、航跡は 30.9638° → 31.0° 下流側に傾きます。真向かいに着く針路角は 36.8699° → 36.9° で、航跡角 30.9638° → 31.0° とは別の角度です。2つ目は、<strong>渡る時間を川幅÷地面に対する速さで計算する</strong>ことです。渡る速さは対岸方向の成分 v<sub>y</sub> だけで、地面に対する速さ 5.8310 m/s → 5.83 m/s で割ると 10.2899 s → 10.3 s と誤ります。正しくは 12.0000 s → 12.0 s です。3つ目は、<strong>上流へ向けるほどずれは減ると思う</strong>ことです。流れが船より速い場合は、ずれが最小になる針路角があり、それ以上向けるとかえってずれが増えます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算</strong>で、切り分け軸は「どの座標系で見るか（水／地面）」と「成分の役割（v<sub>y</sub> は時間、v<sub>x</sub> はずれ）」です。橋渡し量は、対岸方向の成分 v<sub>y</sub>、流れ方向の成分 v<sub>x</sub>、時間 t です。</p>
+<p><strong>モデルの明記：</strong>流れは川全体で一様に下流向き u、船は水に対して一定の速さ v<sub>b</sub> で進み、針路（船首の向き）は渡っているあいだ一定とします。岸は平行で、川幅 W はどこでも同じです。対岸方向を +y、流れの下流向きを +x とします。針路角 φ は対岸方向（岸に垂直な方向）から上流側へ測り、φ &gt; 0 が上流向きです。船首の向きは水に対する速度の向きで、地面に対する進路（航跡）とは区別します。ずれ D は、対岸で真向かいの点から下流側を正として測ります。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>場合</th><th>φ (°)</th><th>v<sub>y</sub> (m/s)</th><th>v<sub>x</sub>（地面）(m/s)</th><th>t (s)</th><th>D (m)</th></tr>
+<tr><td>A 最短時間（岸に垂直）</td><td>0</td><td>5.0000</td><td>+3.0000</td><td>12.0000</td><td>+36.0000</td></tr>
+<tr><td>B 対岸の真向かい</td><td>36.8699</td><td>4.0000</td><td>0</td><td>15.0000</td><td>0</td></tr>
+<tr><td>針路 53.1301°</td><td>53.1301</td><td>3.0000</td><td>−1.0000</td><td>20.0000</td><td>−20.0000</td></tr>
+<tr><td>針路 −36.8699°（下流向き）</td><td>−36.8699</td><td>4.0000</td><td>+6.0000</td><td>15.0000</td><td>+90.0000</td></tr>
+<tr><td>流れ u = 6.0 のずれ最小</td><td>56.4427</td><td>2.7639</td><td>+1.8333</td><td>21.7088</td><td>+39.7995</td></tr>
+<tr><td>式</td><td colspan="5">v<sub>y</sub> = v<sub>b</sub>cosφ、v<sub>x</sub>（地面）= u − v<sub>b</sub>sinφ、t = W/(v<sub>b</sub>cosφ)、D = v<sub>x</sub>・t = W(u − v<sub>b</sub>sinφ)/(v<sub>b</sub>cosφ)、航跡角 = atan(v<sub>x</sub>/v<sub>y</sub>)</td></tr>
+</table>
+<p>土台になっている問題：<a href="two-body.html">第31問：二体問題・重心・相対運動</a>（相対運動の土台。IC の新しい点は、座標系の切り替えを河渡りの針路決定に使うことです）、<a href="cm-collision-map.html">組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定</a>（相対運動の切り分けの土台。IC は衝突ではなく座標系で切り分けます）。前問：<a href="capacitor-series-dielectric-map.html">組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定</a>（IB は電池の有無、IC は座標系で切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で最短時間を監査します。②で対岸の真向かいに着く針路を監査します。③で針路を変えた場合を監査します。④で座標系（水／地面）を監査します。⑤で往復を監査します。⑥で流れが船より速い場合を監査します。⑦で罠を監査します。⑧で u と v<sub>b</sub> を逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-riverCrossingMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①最短時間では12.0000。②対岸到着では36.8699。③針路の監査では-20.0000。④座標系では12.0000。⑤往復では30.0000。⑥流れ速いでは39.7995。⑦罠では10.2899。⑧逆算では3.0000。下段は川の小図で、船首の矢印と地面速度の矢印を別の色で描く。橋渡し量はvy・vx・t。"></svg>
+<script type="application/json" id="scene-riverCrossingMap-map">{"type":"riverCrossingMap","phase":"map","W":60,"vb":5,"u":3,"uFast":6,"vbSlow":4,"W2":120,"uNear":4.9,"headSin":0.8,"headCos":0.6,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①最短時間の監査</td><td>φ = 0、v<sub>y</sub> が最大</td><td>t とずれ D</td><td><strong>t = 12.0000 s、D = +36.0000 m</strong></td></tr>
+<tr><td>②対岸到着の監査</td><td>v<sub>x</sub>（地面）= 0</td><td>sinφ = u/v<sub>b</sub> と t</td><td><strong>φ = 36.8699°、t = 15.0000 s</strong></td></tr>
+<tr><td>③針路の監査</td><td>一般の φ</td><td>t は cosφ、D は sinφ</td><td><strong>53.1301° で D = −20.0000 m</strong></td></tr>
+<tr><td>④座標系の監査</td><td>水／地面の2つの系</td><td>速度の合成、t は系によらない</td><td><strong>t = 12.0000 s（両系）</strong></td></tr>
+<tr><td>⑤往復の監査</td><td>最終位置 = 出発点</td><td>帰還の最速</td><td><strong>対岸型の往復 30.0000 s</strong></td></tr>
+<tr><td>⑥流れが速い場合の監査</td><td>u &gt; v<sub>b</sub></td><td>ずれの最小と垂直条件</td><td><strong>D<sub>min</sub> = 39.7995 m</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>角度と成分の取り違え</td><td>罠5つ</td><td><strong>罠の t = 10.2899 s</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>D・t・φ → u・v<sub>b</sub></td><td>3経路の一致</td><td><strong>u = 3.0000 m/s</strong></td></tr>
+</table>
+<ul>
+<li>① 最短時間——φ = 0 で v<sub>y</sub> = 5.0000 m/s、t = 12.0000 s、ずれは +36.0000 m。航跡は 30.9638° 傾く</li>
+<li>② 対岸到着——sinφ = 0.6000、φ = 36.8699°、t = 15.0000 s。針路角と航跡角は別の角度</li>
+<li>③ 針路——φ = 53.1301° で上流側 −20.0000 m に着き、φ = −36.8699° では t が同じでずれ +90.0000 m</li>
+<li>④ 座標系——水の系では船は船首へ直進し岸が動く。t はどちらの系でも同じ</li>
+<li>⑤ 往復——出発点に戻る最速は対岸型の往復 30.0000 s。行きの稼ぎは帰りで失う</li>
+<li>⑥ 流れが速い——対岸到着は不可能。ずれ最小は φ = 56.4427° で D<sub>min</sub> = 39.7995 m、船首と航跡が垂直</li>
+<li>⑦ 罠：t = W/|v<sub>地面</sub>|、針路角と航跡角の混同、最短航跡＝最短時間、上流へ向けるほど減る、水の距離を航跡長とする</li>
+<li>⑧ 逆算——u はずれと t からも針路角からも 3.0000 m/s、v<sub>b</sub> は対岸到着の t から 5.0000 m/s</li>
+</ul>
+<p>図の縮尺：川の図は最短時間と対岸到着が 2.5 px/m、針路の監査が 1.3 px/m、座標系の監査が 1.6 px/m です。速度の矢印は 12 px/(m/s)（針路の監査は 10 px/(m/s)、座標系の合成は 8 px/(m/s)）で、船首（水に対する速度）は青、地面速度は赤、流れは緑、成分は灰色の破線です。往復の時間の棒は 5.5 px/s、最終位置の軸は 2.5 px/m、ずれの曲線は φ 軸が 3.4 px/°・D 軸が 3.2 px/m、逆算の u 軸は 1 m/s あたり 2600 px です。矢印と棒と曲線の長さはすべて値×縮尺で決まります。</p>
+
+<div class="step" id="step1">
+<h2>① 最短時間の監査：v<sub>y</sub> が時間を決める</h2>
+<p>まず、船首を岸に垂直に向ける場合（φ = 0）を監査します。水に対する速度は対岸方向そのものなので、対岸方向の成分は v<sub>y</sub> = v<sub>b</sub>cosφ = 5.0000 m/s → 5.00 m/s で、これが取りうる最大です。渡る時間は t = W/v<sub>y</sub> = 12.0000 s → 12.0 s です。流れ方向では、船は水に対して進みませんが、水そのものが下流へ u = 3.0000 m/s → 3.00 m/s で動くので、地面に対する流れ方向の成分は v<sub>x</sub> = +3.0000 m/s → +3.00 m/s です。ずれは D = v<sub>x</sub>・t = +36.0000 m → +36.0 m で、対岸では真向かいから 36.0000 m → 36.0 m 下流に着きます。地面に対する速さは √(5.0000<sup>2</sup> + 3.0000<sup>2</sup>) = √34 = 5.8310 m/s → 5.83 m/s、航跡の角度は対岸方向から下流側へ atan(3/5) = 30.9638° → 31.0° です。地面の航跡長は 5.8310 × 12.0000 = 69.9714 m → 70.0 m で、√(60<sup>2</sup> + 36<sup>2</sup>) = 69.9714 m → 70.0 m と一致します。一方、水に対して船が進んだ距離は 60.0000 m → 60.0 m です。途中 t = 6 s では、対岸方向に y = 30.0000 m → 30.0 m 進み、地面座標では x = +18.0000 m → +18.0 m です（水の座標では x = 0 のままです）。</p>
+<svg class="fig" data-scene="scene-riverCrossingMap-shortestTime" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="最短時間の監査。φ=0でvy=5.0000、t=12.0000、ずれD=+36.0000。地面速さ5.8310、航跡角30.9638°、航跡長69.9714、水の距離60.0000。下段は速度三角形で、船首5.0000と流れ3.0000の合成が地面速度になる。成分vyとvxは破線。"></svg>
+<script type="application/json" id="scene-riverCrossingMap-shortestTime">{"type":"riverCrossingMap","phase":"shortestTime","W":60,"vb":5,"u":3,"uFast":6,"vbSlow":4,"W2":120,"uNear":4.9,"headSin":0.8,"headCos":0.6,"sensF":1.01}</script>
+<p>最短時間を監査します。時間を決めるのは対岸方向の成分 v<sub>y</sub> = v<sub>b</sub>cosφ だけで、φ = 0 で最大になるので、この場合が最短時間です。流れ方向の成分 v<sub>x</sub> は時間には効かず、ずれだけを決めます。図の下段の速度三角形では、青の船首矢印（水に対する速度 5.0000 m/s → 5.00 m/s）と緑の流れ矢印（3.0000 m/s → 3.00 m/s）を継いだ先が、赤の地面速度矢印の先端に一致します。船首は岸に垂直でも、航跡は 30.9638° → 31.0° 傾きます。船首の向きと地面に対する進路は、最初から別の角度です。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v<sub>y</sub> = 5.0000 m/s、t = 12.0000 s、D = +36.0000 m。次の②では、ずれを 0 にする針路を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① φ = 0 で v<sub>y</sub> = 5.0000 m/s、t = 12.0000 s、D = +36.0000 m であること、地面速さが √34 = 5.8310 m/s、航跡角が 30.9638°、航跡長が 69.9714 m で √(60<sup>2</sup>+36<sup>2</sup>) と一致すること、水の距離は 60.0000 m で、t = 6 s では y = 30.0000 m・地面 x = +18.0000 m であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 対岸到着の監査：針路角と航跡角の区別</h2>
+<p>次に、対岸の真向かいに着く場合を監査します。条件は、地面に対する流れ方向の成分が 0 になることです。v<sub>x</sub>（地面）= u − v<sub>b</sub>sinφ = 0 から sinφ = u/v<sub>b</sub> = 0.6000 → 0.600、φ = 36.8699° → 36.9° です。船首の成分は、流れ方向が −3.0000 m/s → −3.00 m/s（上流向き）、対岸方向が v<sub>y</sub> = 4.0000 m/s → 4.00 m/s です。流れの +3.0000 m/s → +3.00 m/s と打ち消し合うので、地面速度は対岸方向の 4.0000 m/s → 4.00 m/s だけになり、船は真向かいへまっすぐ進みます。時間は t = W/v<sub>y</sub> = 15.0000 s → 15.0 s、ずれは D = 0、航跡長は 60.0000 m → 60.0 m です。最短時間より 3.0000 s → 3.00 s 遅い代わりに、航跡は 9.9714 m → 9.97 m 短くなります。</p>
+<svg class="fig" data-scene="scene-riverCrossingMap-shortestPath" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="対岸到着の監査。sinφ=0.6000、φ=36.8699°、vy=4.0000、地面速度は対岸方向4.0000、t=15.0000、D=0。船首矢印は上流へ傾き、成分は破線。破線は最短時間の航跡で、最短時間より+3.0000s遅く航跡は9.9714短い。"></svg>
+<script type="application/json" id="scene-riverCrossingMap-shortestPath">{"type":"riverCrossingMap","phase":"shortestPath","W":60,"vb":5,"u":3,"uFast":6,"vbSlow":4,"W2":120,"uNear":4.9,"headSin":0.8,"headCos":0.6,"sensF":1.01}</script>
+<p>対岸到着を監査します。真向かいに着く条件は sinφ = u/v<sub>b</sub> で、針路角は asin(u/v<sub>b</sub>) = 36.8699° → 36.9° です。①の航跡角は atan(u/v<sub>b</sub>) = 30.9638° → 31.0° で、針路角とは別の角度です。図では青の船首矢印が上流へ 36.8699° → 36.9° 傾き、その流れ方向の成分 −3.0000 m/s → −3.00 m/s が流れと打ち消し合って、赤の地面速度矢印は真上を向きます。「航跡が最短」なのはこの場合ですが、時間は最短ではありません。最短航跡と最短時間は別の条件です。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>φ = 36.8699°、v<sub>y</sub> = 4.0000 m/s、t = 15.0000 s、D = 0。次の③では、針路をさらに変えた場合を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② sinφ = u/v<sub>b</sub> = 0.6000、φ = 36.8699° で船首成分が −3.0000・4.0000 m/s になり、地面 v<sub>x</sub> = 0、t = 15.0000 s、D = 0、航跡長 60.0000 m であること、最短時間より 3.0000 s 遅く航跡は 9.9714 m 短いこと、針路角 asin(u/v<sub>b</sub>) と航跡角 atan(u/v<sub>b</sub>) が別の角度であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 針路の監査：t は cosφ、ずれは sinφ</h2>
+<p>針路を一般に変える場合を監査します。一般式は v<sub>y</sub> = v<sub>b</sub>cosφ、v<sub>x</sub>（地面）= u − v<sub>b</sub>sinφ、t = W/(v<sub>b</sub>cosφ)、D = v<sub>x</sub>・t です。まず φ = 53.1301° → 53.1°（sinφ = 0.8、cosφ = 0.6）の場合です。v<sub>y</sub> = 3.0000 m/s → 3.00 m/s、地面の v<sub>x</sub> = −1.0000 m/s → −1.00 m/s（上流向き）で、t = 20.0000 s → 20.0 s、ずれは D = −20.0000 m → −20.0 m です。真向かいより上流側に着きます。地面速さは √10 = 3.1623 m/s → 3.16 m/s、航跡長は 63.2456 m → 63.2 m です。次に φ = −36.8699° → −36.9°（下流向き）の場合です。v<sub>y</sub> = 4.0000 m/s → 4.00 m/s は②と同じで、t = 15.0000 s → 15.0 s も②と同じです。ところが地面の v<sub>x</sub> = +6.0000 m/s → +6.00 m/s になり、ずれは D = +90.0000 m → +90.0 m です。</p>
+<svg class="fig" data-scene="scene-riverCrossingMap-headingAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="針路の監査。左はφ=53.1301°でvy=3.0000、t=20.0000、D=-20.0000、地面速さ3.1623。右はφ=-36.8699°でvy=4.0000、t=15.0000、D=+90.0000、vx=+6.0000。船首矢印と地面速度矢印を別の色で描き、成分は破線。tはcosφだけ、ずれはsinφの符号で変わる。"></svg>
+<script type="application/json" id="scene-riverCrossingMap-headingAudit">{"type":"riverCrossingMap","phase":"headingAudit","W":60,"vb":5,"u":3,"uFast":6,"vbSlow":4,"W2":120,"uNear":4.9,"headSin":0.8,"headCos":0.6,"sensF":1.01}</script>
+<p>針路を監査します。t は cosφ だけで決まるので、|φ| が同じ ②と下流向きの場合では t が同じ 15.0000 s → 15.0 s になります。ずれは sinφ の符号で変わり、下流向きでは流れと船首の成分が同じ向きに重なって +90.0000 m → +90.0 m になります。上流へ向けすぎると、②を超えて上流側に着きます。針路の監査は、成分の役割の切り分けです。v<sub>y</sub> が時間を、v<sub>x</sub> がずれを決め、2つは独立に監査できます。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>φ = 53.1301° で t = 20.0000 s・D = −20.0000 m、φ = −36.8699° で t = 15.0000 s・D = +90.0000 m。次の④では、同じ運動を水の座標系で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ φ = 53.1301° で v<sub>y</sub> = 3.0000 m/s、地面 v<sub>x</sub> = −1.0000 m/s、t = 20.0000 s、D = −20.0000 m、地面速さ 3.1623 m/s、航跡長 63.2456 m であること、φ = −36.8699° で t = 15.0000 s（②と同じ）、地面 v<sub>x</sub> = +6.0000 m/s、D = +90.0000 m であること、t は cosφ、ずれは sinφ の符号で決まることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 座標系の監査：t は系によらない</h2>
+<p>座標系のスライスです。①の最短時間の場合を、2つの座標系で見ます。地面の座標系では、岸が止まり、船は航跡角 30.9638° → 31.0° の斜めの航跡を進んで、+36.0000 m → +36.0 m 下流に着きます。水の座標系では、船は船首方向（対岸方向）へ 5.0000 m/s → 5.00 m/s で直進し、岸の方が上流へ 3.0000 m/s → 3.00 m/s で動きます。船が対岸に着くまでに岸が上流へ 36.0000 m → 36.0 m ずれるので、地面で見れば船は真向かいから 36.0000 m → 36.0 m 下流に着いたことになります。どちらの系でも、渡る時間は t = 12.0000 s → 12.0 s で同じです。途中 t = 6 s では、水の系では船は x = 0 のまま y = 30.0000 m → 30.0 m にいて、地面の系では x = +18.0000 m → +18.0 m です。</p>
+<svg class="fig" data-scene="scene-riverCrossingMap-frameAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="座標系の監査。左の地面の座標系では航跡は斜めでD=+36.0000、t=12.0000。右の水の座標系では船は船首へ直進し、岸が上流へ3.0000で動き、t=12.0000。真向かいの点は36.0000ずれる。下段は速度の合成v船/地面=v船/水+v水/地面で、船首5.0000と流れ3.0000を継ぐ。"></svg>
+<script type="application/json" id="scene-riverCrossingMap-frameAudit">{"type":"riverCrossingMap","phase":"frameAudit","W":60,"vb":5,"u":3,"uFast":6,"vbSlow":4,"W2":120,"uNear":4.9,"headSin":0.8,"headCos":0.6,"sensF":1.01}</script>
+<p>座標系を監査します。速度の合成は v（船/地面）= v（船/水）+ v（水/地面）で、成分ごとに確認できます。対岸方向は 5.0000 m/s → 5.00 m/s + 0、流れ方向は 0 + 3.0000 m/s → 3.00 m/s です。流れに乗る浮きから見た船の相対速度は、船首方向の 5.0000 m/s → 5.00 m/s です。系を替えても変わらないのは時間 t と、成分の役割の切り分けです。針路の決定は水の系で考え（船首の成分が流れを打ち消すか）、到着点は地面の系で読む、という使い分けがこの問題の核心です。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>t = 12.0000 s は両系で同じ。v（船/地面）= v（船/水）+ v（水/地面）。次の⑤では、出発点へ戻る往復を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 水の系では船が船首方向へ 5.0000 m/s で直進し岸が上流へ 3.0000 m/s で動くこと、どちらの系でも t = 12.0000 s であること、t = 6 s では水の系で x = 0・地面の系で x = +18.0000 m であること、速度の合成が成分ごとに成り立つことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 往復の監査：帰還の最速は対岸型の往復</h2>
+<p>往復のスライスです。対岸へ渡って出発点へ戻る往復を監査します。対岸到着型（②）を往復すると、15.0000 s → 15.0 s + 15.0000 s → 15.0 s = 30.0000 s → 30.0 s で出発点に戻ります。最短時間型（①）を往復すると 24.0000 s → 24.0 s ですが、最終位置は +72.0000 m → +72.0 m 下流で、戻っていません。行きを最短時間型（ずれ +36.0000 m → +36.0 m）にして、帰りで出発点へ戻ろうとすると、帰りはずれ −36.0000 m → −36.0 m が必要で、針路は cosφ = 0.4706 → 0.471（= 8/17）、sinφ = 0.8824 → 0.882、φ = 61.9275° → 61.9° になります。帰りの時間は 25.5000 s → 25.5 s で、合計は 37.5000 s → 37.5 s です。非対称な例として、行き φ = 53.1301° → 53.1°（t = 20.0000 s → 20.0 s、D = −20.0000 m → −20.0 m）で上流側に着き、帰り sinφ = 0.2800 → 0.280・cosφ = 0.9600 → 0.960・φ = 16.2602° → 16.3°（t = 12.5000 s → 12.5 s、D = +20.0000 m → +20.0 m）で戻ると、合計は 32.5000 s → 32.5 s です。行き対岸型＋帰り最短時間型は 27.0000 s → 27.0 s で、最終位置は +36.0000 m → +36.0 m です。</p>
+<svg class="fig" data-scene="scene-riverCrossingMap-roundTrip" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="往復の監査。対岸往復は30.0000sでD=+0.0000、最短往復は24.0000sでD=+72.0000、最短から帰還は37.5000sでD=+0.0000、非対称は32.5000sでD=+0.0000、対岸+最短は27.0000sでD=+36.0000。帰りの針路はφ=61.9275°、cosφ=0.4706。下段は最終位置の軸で、0が出発点。行きの稼ぎは帰りで失う。"></svg>
+<script type="application/json" id="scene-riverCrossingMap-roundTrip">{"type":"riverCrossingMap","phase":"roundTrip","W":60,"vb":5,"u":3,"uFast":6,"vbSlow":4,"W2":120,"uNear":4.9,"headSin":0.8,"headCos":0.6,"sensF":1.01}</script>
+<p>往復を監査します。出発点に戻る往復の中で最速なのは、対岸型の往復 30.0000 s → 30.0 s です。行きで最短時間型を使って 3.0000 s → 3.00 s 稼いでも、帰りでずれを取り返すために大きく上流へ向ける必要があり、帰りが 25.5000 s → 25.5 s かかって、合計は 37.5000 s → 37.5 s と遅くなります。行きで稼いだ時間は、帰りの取り返しで失います。往復の監査では、時間の合計だけでなく最終位置まで見て初めて「戻った」と言えます。最短時間型の往復 24.0000 s → 24.0 s は速いですが、帰還ではありません。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>出発点へ戻る最速は対岸型の往復 30.0000 s です。行き最短時間→帰還は 37.5000 s、非対称は 32.5000 s、最短時間型の往復は 24.0000 s だが最終位置 +72.0000 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 対岸型の往復が 30.0000 s で出発点に戻ること、最短時間型の往復は 24.0000 s だが最終位置が +72.0000 m であること、行き最短時間→帰還は帰り cosφ = 0.4706・φ = 61.9275°・25.5000 s で合計 37.5000 s になること、非対称が 32.5000 s、混合が 27.0000 s・最終 +36.0000 m であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 流れが速い場合の監査：ずれの最小と垂直条件</h2>
+<p>流れが速い場合を監査します。流れを u = 6.0 m/s（v<sub>b</sub> = 5.0 m/s より速い）に変えます。最短時間は t = 12.0000 s → 12.0 s のままで、ずれは D = +72.0000 m → +72.0 m です。対岸の真向かいに着く条件は sinφ = u/v<sub>b</sub> = 1.2000 → 1.20 で、1 を超えるので不可能です。船首を上流へ向けても、流れ方向の成分は打ち消せません。ずれを最小にする針路は sinφ = v<sub>b</sub>/u = 0.8333 → 0.833、φ = 56.4427° → 56.4° です。このとき cosφ = 0.5528 → 0.553、v<sub>y</sub> = 2.7639 m/s → 2.76 m/s、t = 21.7088 s → 21.7 s、地面の v<sub>x</sub> = 1.8333 m/s → 1.83 m/s で、ずれは D<sub>min</sub> = 39.7995 m → 39.8 m です。公式では D<sub>min</sub> = W√(u<sup>2</sup>−v<sub>b</sub><sup>2</sup>)/v<sub>b</sub> = 39.7995 m → 39.8 m と一致します。このとき航跡角は 33.5573° → 33.6° で、φ + 航跡角 = 90.0000° → 90.0° になります。船首と航跡が垂直になるのが、ずれ最小の条件です。φ = 53.1301° → 53.1° では D = 40.0000 m → 40.0 m（最小に近いが最小ではありません）、φ = 36.8699° → 36.9° では D = 45.0000 m → 45.0 m です。φ を 90° に近づけると v<sub>y</sub> が 0 に近づいて渡り切れず、ずれは発散します。</p>
+<svg class="fig" data-scene="scene-riverCrossingMap-threshold" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="流れが速い場合の監査。u=6.0000で対岸到着は不可能、sinφ=1.2000。ずれDの曲線はφ=36.8699で45.0000、φ=53.1301で40.0000、最小はφ=56.4427でDmin=39.7995。φ+航跡角=90.0000°で船首と航跡が垂直。φ→90°で渡り切れない。"></svg>
+<script type="application/json" id="scene-riverCrossingMap-threshold">{"type":"riverCrossingMap","phase":"threshold","W":60,"vb":5,"u":3,"uFast":6,"vbSlow":4,"W2":120,"uNear":4.9,"headSin":0.8,"headCos":0.6,"sensF":1.01}</script>
+<p>流れが速い場合を監査します。u &gt; v<sub>b</sub> では対岸到着は不可能で、ずれには最小値があります。ずれ最小の条件は sinφ = v<sub>b</sub>/u で、幾何的には船首（水に対する速度）と航跡（地面速度）が垂直になることです。変奏も見ます。変奏B：船の速さを v<sub>b</sub> = 4.0 m/s にすると、最短時間は t = 15.0000 s → 15.0 s、ずれは +45.0000 m → +45.0 m、地面速さは 5.0000 m/s → 5.00 m/s です。対岸到着は sinφ = 0.7500 → 0.750、φ = 48.5904° → 48.6°、v<sub>y</sub> = √7 = 2.6458 m/s → 2.65 m/s、t = 22.6779 s → 22.7 s です。変奏C：川幅を W = 120 m にすると、t は 24.0000 s → 24.0 s と 30.0000 s → 30.0 s、ずれは +72.0000 m → +72.0 m と 0 で、角度は変わりません。長さを2倍にすると時間とずれが2倍になるスケールの監査です。極限として、u が v<sub>b</sub> に近づくと対岸到着の時間は発散します。u = 4.9 m/s では v<sub>y</sub> = 0.9950 m/s → 0.995、t = 60.3023 s → 60.3 s です。u = 0 では場合AとBが一致します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>u = 6.0 m/s では対岸到着は不可能（sinφ = 1.2000 &gt; 1）。ずれ最小は φ = 56.4427° で D<sub>min</sub> = 39.7995 m、船首と航跡が垂直です。変奏Bは t = 15.0000 s・対岸到着 22.6779 s、変奏Cは時間とずれが2倍で角度は不変です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ u = 6.0 m/s で最短時間 t = 12.0000 s・D = +72.0000 m、対岸到着は sinφ = 1.2000 &gt; 1 で不可能であること、ずれ最小が sinφ = 0.8333・φ = 56.4427°・D<sub>min</sub> = 39.7995 m で φ + 航跡角 = 90.0000° になること、53.1301° では 40.0000 m・36.8699° では 45.0000 m であること、変奏B・Cと極限（u = 4.9 で t = 60.3023 s）を確認した</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：角度と成分の取り違えを検出する</h2>
+<p>罠を監査します。罠1：「渡る時間は t = W/|v<sub>地面</sub>|」——まちがいです。①では W/5.8310 = 10.2899 s → 10.3 s になってしまいます。渡る速さは対岸方向の成分 v<sub>y</sub> = 5.0000 m/s → 5.00 m/s だけで、正しくは 12.0000 s → 12.0 s です。この誤りではずれも 30.8697 m → 30.9 m と誤ります（正しくは 36.0000 m → 36.0 m）。罠2：「対岸到着の針路角は航跡角 30.9638° → 31.0°」——まちがいです。針路角は asin(u/v<sub>b</sub>) = 36.8699° → 36.9°、航跡角は atan(u/v<sub>b</sub>) = 30.9638° → 31.0° で別の角度です。航跡角で針路を取ると sinφ = 0.5145 → 0.514、v<sub>y</sub> = 4.2875 m/s → 4.29 m/s、t = 13.9943 s → 14.0 s、ずれは D = +5.9829 m → +5.98 m で、真向かいに着きません。罠3：「最短航跡＝最短時間」——まちがいです。最短航跡の②は 15.0000 s → 15.0 s で、最短時間の① 12.0000 s → 12.0 s より遅いです。</p>
+<svg class="fig" data-scene="scene-riverCrossingMap-trapAngles" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。上段は角度の小図で、正しい針路角φ=36.8699と罠の30.9638、航跡角30.9638と地面速さ5.8310を区別する。罠ではD=+5.9829、t=13.9943で、正しくはD=0。下段は罠の箱5つ：罠1は10.2899は誤り、罠2は角度混同でD=+5.9829、罠3は15.0000>12.0000s、罠4はDmin39.7995、罠5は60.0000≠69.9714。"></svg>
+<script type="application/json" id="scene-riverCrossingMap-trapAngles">{"type":"riverCrossingMap","phase":"trapAngles","W":60,"vb":5,"u":3,"uFast":6,"vbSlow":4,"W2":120,"uNear":4.9,"headSin":0.8,"headCos":0.6,"sensF":1.01}</script>
+<p>罠4：「上流へ向けるほどずれは減る」——まちがいです。u &gt; v<sub>b</sub> では φ = 56.4427° → 56.4° でずれが最小になり、それ以上向けると増えて、φ → 90° で発散します。u &lt; v<sub>b</sub> でも、φ = 53.1301° → 53.1° では上流側に着きます。罠5：「水に対して進んだ距離が地面の航跡長」——まちがいです。①では水の距離は 60.0000 m → 60.0 m ですが、地面の航跡長は 69.9714 m → 70.0 m です。5つの罠はすべて、座標系と成分の切り分けで検出できます。時間は v<sub>y</sub> だけ、ずれは v<sub>x</sub> だけ、針路角は asin、航跡角は atan、距離は系ごとに測る、が監査の手順です。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>罠は、t = W/|v<sub>地面</sub>| = 10.2899 s、針路角と航跡角の混同（D = +5.9829 m で真向かいに着かない）、最短航跡＝最短時間、上流へ向けるほど減る、水の距離 60.0000 m を航跡長とすることです。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠1の 10.2899 s・30.8697 m が誤りで正しくは 12.0000 s・36.0000 m であること、罠2の針路角 30.9638° では D = +5.9829 m で真向かいに着かず正しくは 36.8699° であること、罠3・4・5が成分と座標系の切り分けで検出できることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：u と v<sub>b</sub> を3経路で当てる</h2>
+<p>最後のスライスです。今度は向きを逆にします。川幅 W = 60 m が分かっていて、流れ u と船の速さ v<sub>b</sub> が未知だとします。経路1は最短時間のずれと時間からです。φ = 0 で渡ってずれ 36.0000 m → 36.0 m、時間 12.0000 s → 12.0 s が測れたとすると、u = D/t = 3.0000 m/s → 3.00 m/s です。感度は、ずれの読みが +1% ずれると u = 3.0300 m/s → 3.03 m/s（+1.0000% → +1.00%）です。経路2は対岸到着の時間からです。真向かいに着く渡りで t = 15.0000 s → 15.0 s が測れたとすると、v<sub>y</sub> = W/t = 4.0000 m/s → 4.00 m/s で、u = 3.0000 m/s → 3.00 m/s と合わせて v<sub>b</sub> = √(4.0000<sup>2</sup> + 3.0000<sup>2</sup>) = 5.0000 m/s → 5.00 m/s です。感度は、t の読みが +1% ずれると v<sub>y</sub> = 3.9604 m/s → 3.96 m/s、v<sub>b</sub> = 4.9684 m/s → 4.97 m/s（−0.6325% → −0.633%）です。経路3は針路角からです。真向かいに着く針路角 φ = 36.8699° → 36.9° と v<sub>b</sub> = 5.0000 m/s → 5.00 m/s から、u = v<sub>b</sub>sinφ = 3.0000 m/s → 3.00 m/s です。感度は、φ の読みが +1%（37.2386° → 37.2°）ずれると u = 3.0257 m/s → 3.03 m/s（+0.8559% → +0.856%）、−1% ずれると u = 2.9742 m/s → 2.97 m/s（−0.8601% → −0.860%）です。</p>
+<svg class="fig" data-scene="scene-riverCrossingMap-inverseMeasure" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定D=36.0000をt=12.0000で割ってu=3.0000。u軸ではφ-1%で2.9742、基準3.0000、φ+1%で3.0257、ずれ+1%で3.0300。経路1はずれ/tでu=3.0000、経路2はtからvb=5.0000、経路3はφからu=3.0000で、すべて一致する。"></svg>
+<script type="application/json" id="scene-riverCrossingMap-inverseMeasure">{"type":"riverCrossingMap","phase":"inverseMeasure","W":60,"vb":5,"u":3,"uFast":6,"vbSlow":4,"W2":120,"uNear":4.9,"headSin":0.8,"headCos":0.6,"sensF":1.01}</script>
+<p>逆算を監査します。u は経路1と経路3で 3.0000 m/s → 3.00 m/s に一致し、v<sub>b</sub> は経路2で 5.0000 m/s → 5.00 m/s になります。感度は、ずれの読みのずれは u にそのままの割合で伝わり、t の読みのずれは v<sub>b</sub> に弱まって伝わり（−0.6325% → −0.633%）、φ の読みのずれは u にほぼそのまま伝わります（+0.8559% → +0.856%、−0.8601% → −0.860%）。逆算が使えるのは、W が分かっていて、渡り方の条件（φ = 0 か、真向かい到着か）が分かっている場合です。条件を取り違えると、罠2のように角度の混同で u がずれます。逆算の手順は、①と②の関係を逆向きにたどることです。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>u はずれと t から 3.0000 m/s、針路角からも 3.0000 m/s です。v<sub>b</sub> は対岸到着の t から 5.0000 m/s です。感度は読みの ±1% で u = 2.9742〜3.0300 m/s、v<sub>b</sub> は −0.6325% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ u が D/t からも v<sub>b</sub>sinφ からも 3.0000 m/s になること、v<sub>b</sub> が対岸到着の t から 5.0000 m/s になること、感度がずれ +1% で 3.0300 m/s、t +1% で v<sub>b</sub> = 4.9684 m/s（−0.6325%）、φ ±1% で 3.0257・2.9742 m/s になること、逆算には渡り方の条件が要ることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第58問です。①最短時間の監査では、時間を決めるのは対岸方向の成分 v<sub>y</sub> だけで、ずれは流れ方向の成分が決めることを見ました。②対岸到着の監査では、真向かいに着く針路角 asin(u/v<sub>b</sub>) と航跡角 atan(u/v<sub>b</sub>) が別の角度であることを見ました。③針路の監査では、t は cosφ、ずれは sinφ の符号で決まることを見ました。④座標系の監査では、水の系と地面の系で見え方が変わっても t は同じで、速度の合成が成分ごとに成り立つことを見ました。⑤往復の監査では、出発点に戻る最速が対岸型の往復で、行きの稼ぎは帰りで失うことを見ました。⑥流れが速い場合の監査では、対岸到着が不可能になり、ずれ最小は船首と航跡が垂直になる条件で決まることを見ました。⑦罠の監査では、角度と成分の取り違えを検出しました。⑧逆算測定では、u と v<sub>b</sub> を3つの読みから判定しました。座標系と成分の役割で切り分け、橋渡し量「v<sub>y</sub>・v<sub>x</sub>・t」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="two-body.html">第31問：二体問題・重心・相対運動</a>（相対運動の土台。IC は座標系の切り替えを針路決定に使う）、<a href="cm-collision-map.html">組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定</a>（相対運動の切り分けの土台。IC は衝突ではなく座標系で切り分ける）、<a href="capacitor-series-dielectric-map.html">組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定</a>（前問。IB は電池の有無、IC は座標系）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRiverCrossingMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
