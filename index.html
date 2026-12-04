@@ -1583,6 +1583,12 @@
   <p><a href="content/mechanics/river-crossing-map.html">切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-river-crossing-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第59問。衝突の前後で何が e 倍になるか（1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算）で切り、橋渡し量（e・衝突直前の速さ・飛行時間）でつなぐ。設定は m = 0.50 kg の球を h<sub>0</sub> = 1.25 m から落とし、床との反発係数 e = 0.80、g = 10 m/s²（空気抵抗は無視、接触時間は力積の監査でのみ Δt = 0.010 s として扱い、それ以外は無視する）。第12問（運動量・衝突）とは違い、ID は衝突を無限回の列として切り分け、総和の収束まで監査する。AB（斜方投射＋壁との衝突）とは違い、ID は壁への1回衝突ではなく床で繰り返す衝突の列とその総和が主題。IC（河渡り）とは違い、ID は座標系ではなく e と e² の区別で切り分ける。①1回目：v<sub>0</sub> = 5.0000 m/s、t<sub>0</sub> = 0.5000 s、v<sub>1</sub> = 4.0000 m/s、h<sub>1</sub> = 0.8000 m。速さ比は e、高さ比は e² = 0.6400。②列：h<sub>2</sub> = 0.5120 m、h<sub>3</sub> = 0.3277 m、1cm未満は11回目（h<sub>10</sub> = 0.0144 m、h<sub>11</sub> = 0.0092 m）、11回目の衝突は 4.0705 s。③エネルギー：E<sub>0</sub> = 6.2500 J、損失 2.2500 J（36.0000%）、2回目の累計損失 3.6900 J。④無限回：D = 5.6944 m、T = 4.5000 s。無限回跳ねるのに有限時間で止まる。⑤力積：Δp = 4.5000 N·s、重力の力積 0.0500 N·s（1.1111%）、平均垂直抗力 455.0000 N（重さの91倍）。⑥罠：損失率 (1−e)（KE = 5.0000 J は誤り）、高さ比 e（h<sub>1</sub> = 1.0000 m は誤り）、総距離 h<sub>0</sub>/(1−e) = 6.2500 m、無限時間もまちがい。⑦変化：e = 0.50 で D = 2.0833 m・T = 1.5000 s、e = 0.90 で D = 11.9079 m・T = 9.5000 s、e → 1 で発散。水平変形は間隔 2.4000 m・合計 13.5000 m。⑧逆算：e は高さからも総時間からも総距離からも 0.8000、感度は読みの +1% で 0.8018〜0.8040。橋渡し量は「e・衝突直前の速さ・飛行時間」。</p>
+  <p><a href="content/mechanics/restitution-bounce-map.html">切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-restitution-bounce-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2308,6 +2314,8 @@
       p.comboCapacitorSeriesDielectricMapDone ? '進捗：組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定は未完了';
     document.getElementById('progress-combo-river-crossing-map').textContent =
       p.comboRiverCrossingMapDone ? '進捗：組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-restitution-bounce-map').textContent =
+      p.comboRestitutionBounceMapDone ? '進捗：組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2604,6 +2612,7 @@
     document.getElementById('progress-combo-orbit-transfer-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-capacitor-series-dielectric-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-river-crossing-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-restitution-bounce-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
