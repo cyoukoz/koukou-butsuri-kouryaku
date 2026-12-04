@@ -8134,6 +8134,195 @@ function conicalPendulumMapForces(data) {
   return []; // 矢印・棒・曲線は drawBase が描く（長さは derived の縮尺で決まる）。
 }
 
+function dopplerReflectBeatMapDerived(data) {
+  const V = data.V, f0 = data.f0, u = data.u;
+  // 反射ドップラー：直接音→壁の音源化→うなり→波長と時刻の監査→極限の監査→逆算。
+  // 壁は静止しているので、受け取った振動数 fw をそのまま出し直す（反射で波長は変わらない）。
+  const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+  const mk = (uu, ff, uObs) => {
+    const fw = (ff * V) / (V - uu);
+    const fd = (ff * (V + uObs)) / (V + uu);
+    const fr = (fw * (V + uObs)) / V;
+    const beat = fr - fd;
+    const lamFront = (V - uu) / ff;
+    const lamBack = (V + uu) / ff;
+    const lam0 = V / ff;
+    return { u: uu, f0: ff, uObs, fw, fd, fr, beat,
+      beatPeriod: beat > 0 ? 1 / beat : 0,
+      lamFront, lamBack, lam0,
+      hm: 2 / (1 / fd + 1 / fr), am: (fd + fr) / 2, gm: Math.sqrt(fd * fr),
+      ratio: fr / fd, lamRatio: lamBack / lamFront,
+      compress: (V - uu) / V, stretch: (V + uu) / V,
+      densFront: ff / (V - uu), densBack: ff / (V + uu),
+      wallRate: V * (ff / (V - uu)), obsRate: V * (ff / (V + uu)),
+      Td: 1 / fd, Tr: 1 / fr };
+  };
+  const main = mk(u, f0, 0);
+  // 時刻の切り分け：t=0 で音源は壁から distWall、観測者は音源の distObs 後ろ。
+  const timing = {};
+  timing.tDirect = data.distObs / V;
+  timing.tToWall = data.distWall / V;
+  timing.tBack = (data.distWall + data.distObs) / V;
+  timing.tReflect = timing.tToWall + timing.tBack;
+  timing.tSourceWall = data.distWall / u;
+  timing.beatDur = timing.tSourceWall - timing.tReflect;
+  timing.beats = main.beat * timing.beatDur;
+  timing.beats60 = main.beat * data.tAudit;
+  timing.srcPosAtReflect = u * timing.tReflect;
+  timing.srcToWallAtReflect = data.distWall - timing.srcPosAtReflect;
+  timing.obsToSrcAtReflect = data.distObs + timing.srcPosAtReflect;
+  // 極限の監査：u の各値で fd・fr・うなり・波長。
+  const limits = data.uLimits.map((uu) => mk(uu, f0, 0));
+  // 罠：1は二重ドップラー、2は fr-f0、3は符号取り違え、4は差の半分、5は λ0 のまま。
+  const traps = {};
+  traps.t1fr = (f0 * (V + u)) / (V - u);
+  traps.t1beat = traps.t1fr - main.fd;
+  traps.t1lam = V / traps.t1fr;
+  traps.t1lamDiff = main.lamFront - traps.t1lam;
+  traps.t2beat = main.fr - f0;
+  traps.t3fd = main.fw;
+  traps.t3beat = main.fr - traps.t3fd;
+  traps.t4beat = main.beat / 2;
+  traps.t4period = 1 / traps.t4beat;
+  traps.t5lamDiff = main.lam0 - main.lamFront;
+  // 逆算：比 fr/fd=(V+u)/(V-u) から u。うなりからは2次方程式 Bu^2+2f0Vu-BV^2=0。
+  const inv = {};
+  inv.ratio = main.ratio;
+  const gFr = gcd(Math.round(main.fr), Math.round(main.fd));
+  inv.ratioNum = Math.round(main.fr) / gFr;
+  inv.ratioDen = Math.round(main.fd) / gFr;
+  inv.uFromRatio = (V * (inv.ratio - 1)) / (inv.ratio + 1);
+  inv.qB = (2 * f0 * V) / main.beat;
+  inv.qC = V * V;
+  inv.discSqrt = Math.sqrt(inv.qB * inv.qB + 4 * inv.qC);
+  inv.uFromBeat = (-inv.qB + inv.discSqrt) / 2;
+  const uFromBeatB = (B) => (-2 * f0 * V + Math.sqrt(4 * f0 * f0 * V * V + 4 * B * B * V * V)) / (2 * B);
+  const uFromRatioR = (r) => (V * (r - 1)) / (r + 1);
+  inv.beatHi = main.beat * data.sensF;
+  inv.beatLo = main.beat * (2 - data.sensF);
+  inv.uBeatHi = uFromBeatB(inv.beatHi);
+  inv.uBeatLo = uFromBeatB(inv.beatLo);
+  inv.uFrHi = uFromRatioR((main.fr * data.sensF) / main.fd);
+  inv.uFdHi = uFromRatioR(main.fr / (main.fd * data.sensF));
+  inv.pctBeatHi = ((inv.uBeatHi - u) / u) * 100;
+  inv.pctFrHi = ((inv.uFrHi - u) / u) * 100;
+  inv.pctFdHi = ((inv.uFdHi - u) / u) * 100;
+  // 変えたら：Aは u 半分、Bは f0=440、Cは観測者も壁へ向かって同速で追う。
+  const vA = mk(data.uA, f0, 0);
+  const vB = mk(u, data.f0B, 0);
+  const vC = mk(u, f0, data.uObsC);
+  // ---- 図の幾何（400×320 の範囲に収める。波面の間隔と矢印は入力から計算する）----
+  const mapBoxes = [
+    { x: 14, y: 44, w: 116, h: 54 }, { x: 142, y: 44, w: 116, h: 54 }, { x: 270, y: 44, w: 116, h: 54 },
+    { x: 270, y: 122, w: 116, h: 54 }, { x: 142, y: 122, w: 116, h: 54 }, { x: 14, y: 122, w: 116, h: 54 },
+  ];
+  const mapArrows = [
+    { x1: 130, y1: 71, x2: 142, y2: 71 }, { x1: 258, y1: 71, x2: 270, y2: 71 },
+    { x1: 328, y1: 98, x2: 328, y2: 122 }, { x1: 270, y1: 149, x2: 258, y2: 149 },
+    { x1: 142, y1: 149, x2: 130, y2: 149 },
+  ];
+  // マップ下段：波面の間隔は λ×70px/m、u の矢印は u×1.6px/(m/s)。
+  const mpLamScale = 70, mpUScale = 1.6;
+  const mpRoad = { x1: 40, y1: 262, x2: 360, y2: 262 };
+  const mpObs = { cx: 52, cy: 248, r: 9 };
+  const mpSrc = { x: 176, y: 240, w: 38, h: 22 };
+  const mpSrcC = mpSrc.x + mpSrc.w / 2;
+  const mpWall = { x: 332, y: 214, w: 14, h: 48 };
+  const mpUArrow = { x1: mpSrcC, y1: 228, x2: mpSrcC + u * mpUScale, y2: 228 };
+  const mpFrontTicks = [1, 2].map((k2) => ({ x: mpSrc.x + mpSrc.w + k2 * main.lamFront * mpLamScale, y1: 244, y2: 258 }));
+  const mpBackTicks = [1, 2].map((k2) => ({ x: mpSrc.x - k2 * main.lamBack * mpLamScale, y1: 244, y2: 258 }));
+  // ①直接音：後方の波面の間隔は λ_back×60px/m、u の矢印は u×1.8px/(m/s)。
+  const dpLamScale = 60, dpUScale = 1.8;
+  const dpRoad = { x1: 40, y1: 170, x2: 360, y2: 170 };
+  const dpObs = { cx: 52, cy: 156, r: 10 };
+  const dpSrc = { x: 252, y: 148, w: 38, h: 22 };
+  const dpSrcC = dpSrc.x + dpSrc.w / 2;
+  const dpUArrow = { x1: dpSrcC, y1: 132, x2: dpSrcC + u * dpUScale, y2: 132 };
+  const dpTicks = [1, 2, 3, 4].map((k2) => ({ x: dpSrc.x - k2 * main.lamBack * dpLamScale, y1: 142, y2: 166 }));
+  const dpBracket = { x1: dpTicks[1].x, y1: 112, x2: dpTicks[0].x, y2: 112 };
+  const dpBracketTicks = [{ x: dpBracket.x1, y1: 106, y2: 118 }, { x: dpBracket.x2, y1: 106, y2: 118 }];
+  const dpSoundArrow = { x1: 240, y1: 186, x2: 180, y2: 186 };
+  // ②壁の音源化：前方の波面の間隔は λ_front×60px/m。入射・反射の矢印は対照用。
+  const wsLamScale = 60, wsUScale = 1.8;
+  const wsRoad = { x1: 40, y1: 226, x2: 360, y2: 226 };
+  const wsWall = { x: 330, y: 96, w: 16, h: 130 };
+  const wsSrc = { x: 64, y: 204, w: 38, h: 22 };
+  const wsSrcC = wsSrc.x + wsSrc.w / 2;
+  const wsUArrow = { x1: wsSrcC, y1: 188, x2: wsSrcC + u * wsUScale, y2: 188 };
+  const wsTicks = [1, 2, 3, 4, 5, 6].map((k2) => ({ x: wsSrc.x + wsSrc.w + k2 * main.lamFront * wsLamScale, y1: 198, y2: 222 }));
+  const wsBracket = { x1: wsTicks[0].x, y1: 84, x2: wsTicks[1].x, y2: 84 };
+  const wsBracketTicks = [{ x: wsBracket.x1, y1: 78, y2: 90 }, { x: wsBracket.x2, y1: 78, y2: 90 }];
+  const wsInArrow = { x1: 200, y1: 138, x2: 280, y2: 138 };
+  const wsRefArrow = { x1: 320, y1: 178, x2: 240, y2: 178 };
+  // ③うなり：波形は sin の重ね合わせ、横軸は 16000px/s、振幅は1波34px。
+  const bwX0 = 50, bwY0 = 164, bwTScale = 16000, bwAmp = 34, bwTMax = 0.02;
+  const bwXAxis = { x1: bwX0, y1: bwY0, x2: bwX0 + bwTMax * bwTScale, y2: bwY0 };
+  const bwYAxis = { x1: bwX0, y1: 84, x2: bwX0, y2: 244 };
+  const bwPts = [], bwEnvUp = [], bwEnvLo = [];
+  for (let i = 0; i <= 400; i++) {
+    const t = (bwTMax * i) / 400;
+    const x = bwX0 + t * bwTScale;
+    const s = Math.sin(2 * Math.PI * main.fd * t) + Math.sin(2 * Math.PI * main.fr * t);
+    bwPts.push({ x, y: bwY0 - s * bwAmp, t });
+    const env = 2 * Math.abs(Math.cos(Math.PI * main.beat * t)) * bwAmp;
+    bwEnvUp.push({ x, y: bwY0 - env, t });
+    bwEnvLo.push({ x, y: bwY0 + env, t });
+  }
+  const bwPeakTick = { x: bwX0 + main.beatPeriod * bwTScale, y1: 240, y2: 262 };
+  const bwBracket = { x1: bwX0, y1: 262, x2: bwX0 + main.beatPeriod * bwTScale, y2: 262 };
+  const bwBracketTicks = [{ x: bwBracket.x1, y1: 256, y2: 268 }, { x: bwBracket.x2, y1: 256, y2: 268 }];
+  // ④波長の監査：波面の間隔は λ×120px/m（前方・静止・後方を対照する）。
+  const waLamScale = 120, waX0 = 140;
+  const waRows = [
+    { y: 88, lam: main.lamFront, name: 'front' },
+    { y: 148, lam: main.lam0, name: 'zero' },
+    { y: 208, lam: main.lamBack, name: 'back' },
+  ].map((r) => {
+    const s = r.lam * waLamScale;
+    return { y: r.y, lam: r.lam, name: r.name, spacing: s,
+      line: { x1: 130, y1: r.y, x2: 350, y2: r.y },
+      ticks: [0, 1, 2].map((k2) => ({ x: waX0 + k2 * s, y1: r.y - 12, y2: r.y + 12 })),
+      bracket: { x1: waX0, y1: r.y - 20, x2: waX0 + s, y2: r.y - 20 },
+      bracketTicks: [{ x: waX0, y1: r.y - 26, y2: r.y - 14 }, { x: waX0 + s, y1: r.y - 26, y2: r.y - 14 }] };
+  });
+  // ④時刻の切り分け：位置は 0.8px/m、時刻は 32px/s（到達時刻から目盛りを決める）。
+  const tsPosScale = 0.8, tsTScale = 32, tsX0 = 40;
+  const tsRoad = { x1: 40, y1: 78, x2: 366, y2: 78 };
+  const tsObs = { cx: tsX0, cy: 78, r: 5 };
+  const tsSrc = { cx: tsX0 + data.distObs * tsPosScale, cy: 78, r: 5 };
+  const tsWall = { cx: tsX0 + (data.distObs + data.distWall) * tsPosScale, cy: 78, r: 5 };
+  const tsAxis = { x1: tsX0, y1: 200, x2: tsX0 + timing.tSourceWall * tsTScale, y2: 200 };
+  const tsMarks = [
+    { t: 0, name: 'zero' }, { t: timing.tDirect, name: 'direct' },
+    { t: timing.tToWall, name: 'wall' }, { t: timing.tReflect, name: 'reflect' },
+    { t: timing.tSourceWall, name: 'sourceWall' },
+  ].map((m2) => ({ t: m2.t, name: m2.name, x: tsX0 + m2.t * tsTScale, y1: 188, y2: 212 }));
+  const tsReflectLeader = { x1: tsMarks[3].x, y1: 150, x2: tsMarks[3].x, y2: 188 };
+  const tsSourceLeader = { x1: tsMarks[4].x, y1: 150, x2: tsMarks[4].x, y2: 188 };
+  const tsBeatBracket = { x1: tsMarks[3].x, y1: 258, x2: tsMarks[4].x, y2: 258 };
+  const tsBeatTicks = [{ x: tsBeatBracket.x1, y1: 252, y2: 264 }, { x: tsBeatBracket.x2, y1: 252, y2: 264 }];
+  // ⑤極限の監査：u の各値の箱（値は limits から）。罠と変えたら・逆算の箱。
+  const lmBoxes = [56, 112, 168, 224].map((y) => ({ x: 20, y, w: 360, h: 52 }));
+  const trapBoxes = [36, 88, 140, 192, 244].map((y) => ({ x: 10, y, w: 186, h: 50 }));
+  const varyBoxes = [36, 124, 212].map((y) => ({ x: 206, y, w: 184, h: 80 }));
+  const chainBoxes = [10, 140, 270].map((x) => ({ x, y: 36, w: 120, h: 54 }));
+  const chainArrows = [{ x1: 130, y1: 63, x2: 140, y2: 63 }, { x1: 260, y1: 63, x2: 270, y2: 63 }];
+  return { V, f0, u, mk, main, timing, limits, traps, inv, vA, vB, vC,
+    mapBoxes, mapArrows,
+    mpLamScale, mpUScale, mpRoad, mpObs, mpSrc, mpSrcC, mpWall, mpUArrow, mpFrontTicks, mpBackTicks,
+    dpLamScale, dpUScale, dpRoad, dpObs, dpSrc, dpSrcC, dpUArrow, dpTicks, dpBracket, dpBracketTicks, dpSoundArrow,
+    wsLamScale, wsUScale, wsRoad, wsWall, wsSrc, wsSrcC, wsUArrow, wsTicks, wsBracket, wsBracketTicks, wsInArrow, wsRefArrow,
+    bwX0, bwY0, bwTScale, bwAmp, bwTMax, bwXAxis, bwYAxis, bwPts, bwEnvUp, bwEnvLo, bwPeakTick, bwBracket, bwBracketTicks,
+    waLamScale, waX0, waRows,
+    tsPosScale, tsTScale, tsX0, tsRoad, tsObs, tsSrc, tsWall, tsAxis, tsMarks, tsReflectLeader, tsSourceLeader, tsBeatBracket, tsBeatTicks,
+    lmBoxes, trapBoxes, varyBoxes, chainBoxes, chainArrows };
+}
+
+function dopplerReflectBeatMapForces(data) {
+  dopplerReflectBeatMapDerived(data);
+  return []; // 矢印・波面・波形は drawBase が描く（長さと間隔は derived の縮尺で決まる）。
+}
+
 function twoBodySpringMapDerived(data) {
   const m1 = data.m1, m2 = data.m2, k = data.k, delta = data.delta, v0 = data.v0;
   // 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限→逆算。
@@ -24699,6 +24888,18 @@ if (type === 'slopeRailInductionTerminalMap') {
       forces: conicalPendulumMapForces(data),
     };
   }
+  if (type === 'dopplerReflectBeatMap') {
+    const d = dopplerReflectBeatMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      V: data.V, f0: data.f0, u: data.u, distWall: data.distWall, distObs: data.distObs,
+      tAudit: data.tAudit, uA: data.uA, f0B: data.f0B, uObsC: data.uObsC,
+      uLimits: data.uLimits, sensF: data.sensF,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: dopplerReflectBeatMapForces(data),
+    };
+  }
   if (type === 'twoBodySpringMap') {
     const d = twoBodySpringMapDerived(data);
     return {
@@ -31360,6 +31561,131 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
     for (let i = 0; i < 2; i++) { if (!near(d.snBars[i].w, Math.abs(d.snBars[i].dg) * d.snScale, 1e-9)) return ['感度の棒が比例していません']; }
     if (!rel(d.snBars[0].dg, d.inv.gHi - d.inv.g) || !rel(d.snBars[1].dg, d.inv.gLo - d.inv.g)) return ['感度の棒の値が一致しません'];
     if (d.mapBoxes.length !== 6 || d.trapBoxes.length !== 5 || d.varyBoxes.length !== 3 || d.chainBoxes.length !== 3 || d.eaBoxes.length !== 3) return ['マップ・罠・変えたら・逆算・監査の箱の数が一致しません'];
+  }
+  if (scene.type === 'dopplerReflectBeatMap') {
+    const d = scene.derived, a = d.main;
+    const near = (x, c, tol) => Math.abs(x - c) <= tol;
+    const rel = (x, c) => Math.abs(x - c) <= Math.abs(c) * 1e-9 + 1e-30;
+    const near4 = (x, c) => Math.abs(x - c) <= 5.1e-5; // 小数4桁の表示値との一致
+    const near6 = (x, c) => Math.abs(x - c) <= 5.1e-7; // 波長の小数6桁の表示値との一致
+    // 与件：V=340 m/s、f0=495 Hz、u=34 m/s、壁まで340 m、観測者は68 m後ろ。
+    if (!near(d.V, 340, 1e-12) || !near(d.f0, 495, 1e-12) || !near(d.u, 34, 1e-12)) return ['与件（V・f0・u）が検算値と一致しません'];
+    if (!near(scene.distWall, 340, 1e-12) || !near(scene.distObs, 68, 1e-12)) return ['与件（距離）が一致しません'];
+    // ①直接音：fd=450.0000（分母 V+u=374）。後方の波長0.755556は V/fd と一致する。
+    if (!rel(a.fd, 450) || !rel(a.fd, (d.f0 * d.V) / (d.V + d.u))) return ['直接音の振動数が一致しません'];
+    if (!(a.fd < d.f0)) return ['遠ざかる音源で直接音が低くなることと一致しません'];
+    if (!near6(a.lamBack, 0.755556) || !rel(a.lamBack, (d.V + d.u) / d.f0) || !rel(a.lamBack, d.V / a.fd)) return ['後方の波長が一致しません'];
+    if (!near4(a.Td, 0.0022) || !rel(a.Td, 1 / a.fd)) return ['直接音の周期が一致しません'];
+    // ②壁の音源化：fw=550.0000（分母 V-u=306）。壁は静止音源としてそのまま出すので fr=fw。
+    if (!rel(a.fw, 550) || !rel(a.fw, (d.f0 * d.V) / (d.V - d.u))) return ['壁が受け取る振動数が一致しません'];
+    if (!rel(a.fr, 550) || !rel(a.fr, a.fw)) return ['反射音が壁の受け取った振動数のままであることと一致しません'];
+    if (!near6(a.lamFront, 0.618182) || !rel(a.lamFront, (d.V - d.u) / d.f0) || !rel(a.lamFront, d.V / a.fr)) return ['前方の波長が一致しません'];
+    if (!near4(a.Tr, 0.0018) || !rel(a.Tr, 1 / a.fr)) return ['反射音の周期が一致しません'];
+    // ③うなり：100.0000 Hz、周期0.0100 s、60 s の換算で6000回。f0 の音は誰も聞いていない。
+    if (!rel(a.beat, 100) || !rel(a.beat, a.fr - a.fd)) return ['うなりが一致しません'];
+    if (!rel(a.beatPeriod, 0.01) || !rel(a.beatPeriod, 1 / a.beat)) return ['うなりの周期が一致しません'];
+    if (!rel(d.timing.beats60, 6000) || !rel(d.timing.beats60, a.beat * scene.tAudit)) return ['60 s のうなり回数が一致しません'];
+    if (!(a.fd < d.f0 && d.f0 < a.fr)) return ['f0 が直接音と反射音のあいだにあることと一致しません'];
+    // ④波長の監査：λ0=0.686869、圧縮0.9000倍・伸び1.1000倍、比1.2222、調和平均は f0 に戻る。
+    if (!near6(a.lam0, 0.686869) || !rel(a.lam0, d.V / d.f0)) return ['静止時の波長が一致しません'];
+    if (!rel(a.compress, 0.9) || !rel(a.compress, (d.V - d.u) / d.V)) return ['前方波長の圧縮率が一致しません'];
+    if (!rel(a.stretch, 1.1) || !rel(a.stretch, (d.V + d.u) / d.V)) return ['後方波長の伸び率が一致しません'];
+    if (!near4(a.lamRatio, 1.2222) || !rel(a.lamRatio, (d.V + d.u) / (d.V - d.u))) return ['波長の比が一致しません'];
+    if (!rel(a.hm, 495) || !rel(a.hm, d.f0) || !rel(1 / a.fd + 1 / a.fr, 2 / d.f0)) return ['調和平均が f0 に戻ることと一致しません'];
+    if (!rel(a.am, 500) || !near4(a.gm, 497.4937)) return ['算術平均・幾何平均が一致しません'];
+    if (!(a.hm < a.gm && a.gm < a.am)) return ['平均の大小関係が一致しません'];
+    // 波面の数え方の監査：前方306 m・後方374 m に495個、通過率は fw・fd と一致する。
+    if (!near4(a.densFront, 1.6176) || !rel(a.densFront, d.f0 / (d.V - d.u))) return ['前方の波面密度が一致しません'];
+    if (!near4(a.densBack, 1.3235) || !rel(a.densBack, d.f0 / (d.V + d.u))) return ['後方の波面密度が一致しません'];
+    if (!rel(a.wallRate, a.fw) || !rel(a.obsRate, a.fd)) return ['波面の通過率が一致しません'];
+    // ④時刻の切り分け：直接音0.2000 s、壁1.0000 s、戻り1.2000 s、反射音2.2000 s、音源到着10.0000 s、うなり780回。
+    const tm = d.timing;
+    if (!rel(tm.tDirect, 0.2) || !rel(tm.tDirect, scene.distObs / d.V)) return ['直接音の到達時刻が一致しません'];
+    if (!rel(tm.tToWall, 1) || !rel(tm.tToWall, scene.distWall / d.V)) return ['壁への到達時刻が一致しません'];
+    if (!rel(tm.tBack, 1.2) || !rel(tm.tBack, (scene.distWall + scene.distObs) / d.V)) return ['壁からの戻り時間が一致しません'];
+    if (!rel(tm.tReflect, 2.2) || !rel(tm.tReflect, tm.tToWall + tm.tBack)) return ['反射音の到達時刻が一致しません'];
+    if (!rel(tm.tSourceWall, 10) || !rel(tm.tSourceWall, scene.distWall / d.u)) return ['音源が壁に着く時刻が一致しません'];
+    if (!rel(tm.beatDur, 7.8) || !rel(tm.beats, 780) || !rel(tm.beats, a.beat * tm.beatDur)) return ['うなりが聞こえる時間と回数が一致しません'];
+    if (!near4(tm.srcPosAtReflect, 74.8) || !near4(tm.srcToWallAtReflect, 265.2) || !near4(tm.obsToSrcAtReflect, 142.8)) return ['反射音到達時の位置が一致しません'];
+    // ⑤極限の監査：u=0・34・170・306。u が増えると fd は下がり fr は発散へ向かう。
+    const lm = d.limits;
+    if (!rel(lm[0].fd, 495) || !rel(lm[0].fr, 495) || !rel(lm[0].beat, 0)) return ['u=0 の極限が一致しません'];
+    if (!rel(lm[1].fd, a.fd) || !rel(lm[1].fr, a.fr) || !rel(lm[1].beat, a.beat)) return ['u=34 の極限行が本問と一致しません'];
+    if (!rel(lm[2].fd, 330) || !rel(lm[2].fr, 990) || !rel(lm[2].beat, 660)) return ['u=170 の極限が一致しません'];
+    if (!near4(lm[3].fd, 260.5263) || !rel(lm[3].fr, 4950) || !near4(lm[3].beat, 4689.4737)) return ['u=306 の極限が一致しません'];
+    if (!near6(lm[2].lamFront, 0.343434) || !near6(lm[2].lamBack, 1.030303)) return ['u=170 の波長が一致しません'];
+    if (!near6(lm[3].lamFront, 0.068687) || !near6(lm[3].lamBack, 1.305051)) return ['u=306 の波長が一致しません'];
+    for (const c of lm) {
+      if (!rel(c.fd, (d.f0 * d.V) / (d.V + c.u)) || !rel(c.fr, (d.f0 * d.V) / (d.V - c.u))) return ['極限の式が一致しません'];
+      if (!rel(c.hm, d.f0)) return ['極限でも調和平均が f0 に戻ることと一致しません'];
+    }
+    if (!(lm[0].fd > lm[1].fd && lm[1].fd > lm[2].fd && lm[2].fd > lm[3].fd)) return ['fd の単調減少が一致しません'];
+    if (!(lm[0].fr < lm[1].fr && lm[1].fr < lm[2].fr && lm[2].fr < lm[3].fr)) return ['fr の単調増加が一致しません'];
+    // 罠：1は605.0000（波長0.561983で検出）、2は55.0000、3はうなり0、4は50.0000、5は λ0 のまま。
+    if (!rel(d.traps.t1fr, 605) || !rel(d.traps.t1beat, 155) || !near6(d.traps.t1lam, 0.561983)) return ['罠1の値が一致しません'];
+    if (!near6(d.traps.t1lamDiff, 0.056198) || !(d.traps.t1lam < a.lamFront)) return ['罠1の波長による検出が一致しません'];
+    if (!rel(d.traps.t2beat, 55) || !rel(d.traps.t2beat, a.fr - d.f0)) return ['罠2の値が一致しません'];
+    if (!rel(d.traps.t3fd, 550) || !rel(d.traps.t3beat, 0) || !(d.traps.t3fd > d.f0)) return ['罠3の値が一致しません'];
+    if (!rel(d.traps.t4beat, 50) || !rel(d.traps.t4period, 0.02) || !rel(d.traps.t4period, 2 * a.beatPeriod)) return ['罠4の値が一致しません'];
+    if (!near6(d.traps.t5lamDiff, 0.068687) || !rel(a.lam0 - a.lamFront, d.traps.t5lamDiff)) return ['罠5の値が一致しません'];
+    // ⑥逆算測定：比11:9→u=34.0000、2次方程式 u^2+3366u-115600=0、感度。
+    if (!rel(d.inv.ratio, 11 / 9) || d.inv.ratioNum !== 11 || d.inv.ratioDen !== 9) return ['逆算の比が一致しません'];
+    if (!rel(d.inv.uFromRatio, 34) || !rel(d.inv.uFromRatio, d.u)) return ['比からの逆算が一致しません'];
+    if (!rel(d.inv.qB, 3366) || !rel(d.inv.qC, 115600) || !rel(d.inv.discSqrt, 3434)) return ['逆算の2次方程式が一致しません'];
+    if (!rel(d.inv.uFromBeat, 34) || !rel(d.inv.uFromBeat * d.inv.uFromBeat + d.inv.qB * d.inv.uFromBeat - d.inv.qC, 0)) return ['うなりからの逆算が一致しません'];
+    if (!near4(d.inv.uBeatHi, 34.3332) || !near4(d.inv.uBeatLo, 33.6666)) return ['うなりの感度が一致しません'];
+    if (!near4(d.inv.uFrHi, 35.6738) || !near4(d.inv.uFdHi, 32.3245)) return ['振動数測定の感度が一致しません'];
+    if (!near4(d.inv.pctBeatHi, 0.9799) || !near4(d.inv.pctFrHi, 4.9229) || !near4(d.inv.pctFdHi, -4.9278)) return ['感度の百分率が一致しません'];
+    if (!rel(a.beat, (d.f0 * 2 * d.V * d.u) / (d.V * d.V - d.u * d.u))) return ['うなりの式 B=f0·2Vu/(V^2-u^2) が一致しません'];
+    // 変えたらA（u=17）：調和平均はやはり f0。B（f0=440）：うなりは f0 に比例。C（観測者も追う）：罠1の605が正しくなる。
+    if (!near4(d.vA.fd, 471.4286) || !near4(d.vA.fr, 521.0526) || !near4(d.vA.beat, 49.6241) || !rel(d.vA.hm, 495)) return ['変えたらAが一致しません'];
+    if (!rel(d.vB.fd, 400) || !near4(d.vB.fr, 488.8889) || !near4(d.vB.beat, 88.8889) || !rel(d.vB.hm, 440)) return ['変えたらBが一致しません'];
+    if (!rel(d.vB.beat / a.beat, 440 / 495)) return ['変えたらBの比例が一致しません'];
+    if (!rel(d.vC.fd, 495) || !rel(d.vC.fr, 605) || !rel(d.vC.beat, 110)) return ['変えたらCが一致しません'];
+    if (!rel(d.vC.fr, d.traps.t1fr) || !near4(d.vC.hm, 544.5) || !(Math.abs(d.vC.hm - d.f0) > 1)) return ['変えたらCの調和平均が一致しません'];
+    for (const c of [d.vA, d.vB, d.vC]) {
+      if (!rel(c.lamFront, d.V / c.fw) || !rel(c.beat, c.fr - c.fd)) return ['変えたらの式が一致しません'];
+    }
+    // 図の幾何：波面の間隔は λ×縮尺、矢印は値×縮尺、波形は sin の重ね合わせ、目盛りは時刻×縮尺。
+    if (!near(d.mpUArrow.x2 - d.mpUArrow.x1, d.u * d.mpUScale, 1e-9)) return ['マップの u の矢印が縮尺と一致しません'];
+    if (!near(d.mpFrontTicks[0].x - (d.mpSrc.x + d.mpSrc.w), a.lamFront * d.mpLamScale, 1e-9)) return ['マップの前方波面の間隔が一致しません'];
+    if (!near(d.mpBackTicks[1].x - d.mpBackTicks[0].x, -a.lamBack * d.mpLamScale, 1e-9)) return ['マップの後方波面の間隔が一致しません'];
+    if (!near(d.dpUArrow.x2 - d.dpUArrow.x1, d.u * d.dpUScale, 1e-9)) return ['直接音図の u の矢印が縮尺と一致しません'];
+    for (let i = 0; i + 1 < d.dpTicks.length; i++) {
+      if (!near(d.dpTicks[i].x - d.dpTicks[i + 1].x, a.lamBack * d.dpLamScale, 1e-9)) return ['直接音図の波面の間隔が λ_back の縮尺と一致しません'];
+    }
+    if (!near(d.dpBracket.x2 - d.dpBracket.x1, a.lamBack * d.dpLamScale, 1e-9)) return ['直接音図の λ の括弧が縮尺と一致しません'];
+    if (!near(d.wsUArrow.x2 - d.wsUArrow.x1, d.u * d.wsUScale, 1e-9)) return ['壁図の u の矢印が縮尺と一致しません'];
+    for (let i = 0; i + 1 < d.wsTicks.length; i++) {
+      if (!near(d.wsTicks[i + 1].x - d.wsTicks[i].x, a.lamFront * d.wsLamScale, 1e-9)) return ['壁図の波面の間隔が λ_front の縮尺と一致しません'];
+    }
+    if (!near(d.wsBracket.x2 - d.wsBracket.x1, a.lamFront * d.wsLamScale, 1e-9)) return ['壁図の λ の括弧が縮尺と一致しません'];
+    if (!(d.wsTicks[d.wsTicks.length - 1].x < d.wsWall.x)) return ['壁図の波面が壁を越えています'];
+    for (const p of d.bwPts) {
+      const s = Math.sin(2 * Math.PI * a.fd * p.t) + Math.sin(2 * Math.PI * a.fr * p.t);
+      if (!near(p.y, d.bwY0 - s * d.bwAmp, 1e-9)) return ['うなり波形が sin の重ね合わせと一致しません'];
+      if (!near(p.x, d.bwX0 + p.t * d.bwTScale, 1e-9)) return ['うなり波形の横軸が縮尺と一致しません'];
+    }
+    for (let i = 0; i < d.bwPts.length; i++) {
+      const env = 2 * Math.abs(Math.cos(Math.PI * a.beat * d.bwPts[i].t)) * d.bwAmp;
+      if (!near(d.bwEnvUp[i].y, d.bwY0 - env, 1e-9) || !near(d.bwEnvLo[i].y, d.bwY0 + env, 1e-9)) return ['うなりの包絡線が一致しません'];
+      if (Math.abs(d.bwPts[i].y - d.bwY0) > env + 1e-9) return ['うなり波形が包絡線の外に出ています'];
+    }
+    if (!near(d.bwBracket.x2 - d.bwBracket.x1, a.beatPeriod * d.bwTScale, 1e-9)) return ['うなりの周期の括弧が縮尺と一致しません'];
+    for (const r of d.waRows) {
+      if (!near(r.spacing, r.lam * d.waLamScale, 1e-9)) return ['波長監査の間隔が λ の縮尺と一致しません'];
+      if (!near(r.ticks[1].x - r.ticks[0].x, r.spacing, 1e-9) || !near(r.ticks[2].x - r.ticks[1].x, r.spacing, 1e-9)) return ['波長監査の波面が等間隔ではありません'];
+      if (!near(r.bracket.x2 - r.bracket.x1, r.spacing, 1e-9)) return ['波長監査の括弧が縮尺と一致しません'];
+    }
+    if (!near(d.waRows[0].lam, a.lamFront, 1e-12) || !near(d.waRows[1].lam, a.lam0, 1e-12) || !near(d.waRows[2].lam, a.lamBack, 1e-12)) return ['波長監査の行が一致しません'];
+    if (!(d.waRows[0].spacing < d.waRows[1].spacing && d.waRows[1].spacing < d.waRows[2].spacing)) return ['波長の大小関係が一致しません'];
+    for (const m2 of d.tsMarks) {
+      if (!near(m2.x, d.tsX0 + m2.t * d.tsTScale, 1e-9)) return ['時刻目盛りが縮尺と一致しません'];
+    }
+    if (!near(d.tsBeatBracket.x2 - d.tsBeatBracket.x1, tm.beatDur * d.tsTScale, 1e-9)) return ['うなりの時間の括弧が縮尺と一致しません'];
+    if (!near(d.tsSrc.cx - d.tsObs.cx, scene.distObs * d.tsPosScale, 1e-9)) return ['位置図の観測者と音源の間隔が縮尺と一致しません'];
+    if (!near(d.tsWall.cx - d.tsSrc.cx, scene.distWall * d.tsPosScale, 1e-9)) return ['位置図の音源と壁の間隔が縮尺と一致しません'];
+    if (d.mapBoxes.length !== 6 || d.lmBoxes.length !== 4 || d.trapBoxes.length !== 5 || d.varyBoxes.length !== 3 || d.chainBoxes.length !== 3) return ['マップ・極限・罠・変えたら・逆算の箱の数が一致しません'];
   }
   if (scene.type === 'twoBodySpringMap') {
     const d = scene.derived, a = d.main;
@@ -56520,6 +56846,195 @@ function drawBase(svg, scene) {
       txt(220, 252, '周期の2乗に効く', '#555');
       txt(24, 280, 'cosθ=gT²/(4π²L)');
       txt(220, 280, '誤差は約2倍', '#555');
+    }
+  } else if (scene.type === 'dopplerReflectBeatMap') {
+    const d = scene.derived, a = d.main;
+    const txt = (x, y, str, fill) => { const t = el('text', fill ? { x, y, fill } : { x, y }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtEnd = (x, y, str, fill) => { const t = el('text', fill ? { x, y, fill, 'text-anchor': 'end' } : { x, y, 'text-anchor': 'end' }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtMid = (x, y, str, fill) => { const t = el('text', fill ? { x, y, fill, 'text-anchor': 'middle' } : { x, y, 'text-anchor': 'middle' }); t.textContent = str; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const circ = (cx, cy, r, fill) => svg.appendChild(el('circle', { cx, cy, r, fill, stroke: '#333', 'stroke-width': 2 }));
+    const pathOpen = (pts, stroke, w, attrs) => svg.appendChild(el('path', Object.assign({ d: 'M ' + pts.map((p) => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' L '), fill: 'none', stroke: stroke || '#333', 'stroke-width': w || 1.5 }, attrs || {})));
+    if (scene.phase === 'map') {
+      txt(24, 24, '切り分けマップ：壁を音源として切る', '#555');
+      const rows = [
+        ['①直接音', 'fd=' + a.fd.toFixed(4)],
+        ['②壁の音源化', 'fw=' + a.fw.toFixed(4)],
+        ['③うなり', a.beat.toFixed(4) + 'Hz'],
+        ['④波長と時刻', d.timing.tReflect.toFixed(4) + 's'],
+        ['⑤極限の監査', 'u→Vで発散'],
+        ['⑥逆算測定', 'u=' + d.inv.uFromRatio.toFixed(4)],
+      ];
+      d.mapBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, rows[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 44, rows[i][1], '#b00');
+      });
+      for (const ar of d.mapArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txt(24, 200, '橋渡し量はfw・λ前・λ後', '#555');
+      txtEnd(392, 206, 'fw=' + a.fw.toFixed(4), '#b00');
+      txtMid(240, 214, 'u=' + d.u.toFixed(4), '#b00');
+      txt(24, 232, 'fd=' + a.fd.toFixed(4));
+      line(d.mpUArrow.x1, d.mpUArrow.y1, d.mpUArrow.x2, d.mpUArrow.y2, { stroke: '#b00', 'marker-end': 'url(#fig-arrow)' });
+      line(d.mpRoad.x1, d.mpRoad.y1, d.mpRoad.x2, d.mpRoad.y2, { 'stroke-width': 1.5 });
+      for (const tk of d.mpFrontTicks) line(tk.x, tk.y1, tk.x, tk.y2, { stroke: '#b00', 'stroke-width': 1.5 });
+      for (const tk of d.mpBackTicks) line(tk.x, tk.y1, tk.x, tk.y2, { stroke: '#06c', 'stroke-width': 1.5 });
+      circ(d.mpObs.cx, d.mpObs.cy, d.mpObs.r, '#b3e6b3');
+      rect(d.mpSrc.x, d.mpSrc.y, d.mpSrc.w, d.mpSrc.h, '#ffd24d');
+      rect(d.mpWall.x, d.mpWall.y, d.mpWall.w, d.mpWall.h, '#999');
+      txtMid(d.mpObs.cx, 286, '観測者');
+      txtMid(d.mpSrcC, 286, '音源');
+      txtMid(d.mpWall.x + d.mpWall.w / 2, 286, '壁');
+    } else if (scene.phase === 'directPath') {
+      txt(24, 24, '①直接音：遠ざかる音源', '#555');
+      txtMid(184, 94, 'λ_back=' + a.lamBack.toFixed(6) + 'm', '#06c');
+      txtMid(302, 118, 'u=' + d.u.toFixed(4) + 'm/s', '#b00');
+      txtMid(d.dpObs.cx, 132, '観測者');
+      line(d.dpBracket.x1, d.dpBracket.y1, d.dpBracket.x2, d.dpBracket.y2, { stroke: '#06c', 'stroke-width': 1.5 });
+      for (const tk of d.dpBracketTicks) line(tk.x, tk.y1, tk.x, tk.y2, { stroke: '#06c', 'stroke-width': 1.5 });
+      line(d.dpUArrow.x1, d.dpUArrow.y1, d.dpUArrow.x2, d.dpUArrow.y2, { stroke: '#b00', 'marker-end': 'url(#fig-arrow)' });
+      line(d.dpRoad.x1, d.dpRoad.y1, d.dpRoad.x2, d.dpRoad.y2, { 'stroke-width': 1.5 });
+      for (const tk of d.dpTicks) line(tk.x, tk.y1, tk.x, tk.y2, { stroke: '#06c', 'stroke-width': 1.5 });
+      circ(d.dpObs.cx, d.dpObs.cy, d.dpObs.r, '#b3e6b3');
+      rect(d.dpSrc.x, d.dpSrc.y, d.dpSrc.w, d.dpSrc.h, '#ffd24d');
+      txtMid(d.dpSrcC, 192, '音源');
+      line(d.dpSoundArrow.x1, d.dpSoundArrow.y1, d.dpSoundArrow.x2, d.dpSoundArrow.y2, { stroke: '#06c', 'marker-end': 'url(#fig-arrow)' });
+      txtMid(210, 212, '直接音', '#06c');
+      txt(24, 236, 'fd=f0V/(V+u)=' + a.fd.toFixed(4) + 'Hz');
+      txt(24, 262, '分母V+u=' + (d.V + d.u).toFixed(4) + 'm/s');
+      txt(24, 288, (d.V + d.u).toFixed(0) + 'mに' + d.f0.toFixed(0) + '個→' + a.fd.toFixed(0) + '個/s');
+    } else if (scene.phase === 'wallSource') {
+      txt(24, 24, '②壁の音源化：受けた振動数を出す', '#555');
+      txtMid(158, 70, 'λ_front=' + a.lamFront.toFixed(6) + 'm', '#b00');
+      txtEnd(392, 70, '壁は静止音源', '#555');
+      line(d.wsBracket.x1, d.wsBracket.y1, d.wsBracket.x2, d.wsBracket.y2, { stroke: '#b00', 'stroke-width': 1.5 });
+      for (const tk of d.wsBracketTicks) line(tk.x, tk.y1, tk.x, tk.y2, { stroke: '#b00', 'stroke-width': 1.5 });
+      txtMid(240, 124, '入射' + a.fw.toFixed(4) + 'Hz', '#b00');
+      line(d.wsInArrow.x1, d.wsInArrow.y1, d.wsInArrow.x2, d.wsInArrow.y2, { stroke: '#b00', 'marker-end': 'url(#fig-arrow)' });
+      txtMid(260, 166, '反射' + a.fr.toFixed(4) + 'Hz', '#06c');
+      line(d.wsRefArrow.x1, d.wsRefArrow.y1, d.wsRefArrow.x2, d.wsRefArrow.y2, { stroke: '#06c', 'marker-end': 'url(#fig-arrow)' });
+      txtMid(114, 174, 'u=' + d.u.toFixed(4), '#b00');
+      line(d.wsUArrow.x1, d.wsUArrow.y1, d.wsUArrow.x2, d.wsUArrow.y2, { stroke: '#b00', 'marker-end': 'url(#fig-arrow)' });
+      line(d.wsRoad.x1, d.wsRoad.y1, d.wsRoad.x2, d.wsRoad.y2, { 'stroke-width': 1.5 });
+      for (const tk of d.wsTicks) line(tk.x, tk.y1, tk.x, tk.y2, { stroke: '#b00', 'stroke-width': 1.5 });
+      rect(d.wsSrc.x, d.wsSrc.y, d.wsSrc.w, d.wsSrc.h, '#ffd24d');
+      rect(d.wsWall.x, d.wsWall.y, d.wsWall.w, d.wsWall.h, '#999');
+      txtMid(d.wsSrcC, 246, '音源');
+      txtMid(d.wsWall.x + d.wsWall.w / 2, 246, '壁');
+      txt(24, 272, 'fw=f0V/(V-u)=' + a.fw.toFixed(4) + 'Hz');
+      txt(24, 298, (d.V - d.u).toFixed(0) + 'mに' + d.f0.toFixed(0) + '個→' + a.fw.toFixed(0) + '個/s・λ不変');
+    } else if (scene.phase === 'beatWave') {
+      txt(24, 24, '③うなり：2つの音の重ね合わせ', '#555');
+      txt(24, 48, 'fd=' + a.fd.toFixed(4) + 'Hz', '#06c');
+      txtEnd(392, 48, 'fr=' + a.fr.toFixed(4) + 'Hz', '#b00');
+      txtMid(200, 72, 'うなり' + a.beat.toFixed(4) + 'Hz', '#b00');
+      line(d.bwXAxis.x1, d.bwXAxis.y1, d.bwXAxis.x2, d.bwXAxis.y2, { 'stroke-width': 1.5 });
+      line(d.bwYAxis.x1, d.bwYAxis.y1, d.bwYAxis.x2, d.bwYAxis.y2, { 'stroke-width': 1.5 });
+      pathOpen(d.bwEnvUp, '#b00', 1.5, { 'stroke-dasharray': '5 4' });
+      pathOpen(d.bwEnvLo, '#b00', 1.5, { 'stroke-dasharray': '5 4' });
+      pathOpen(d.bwPts, '#333', 1.5);
+      txtEnd(392, 164, 't', '#555');
+      line(d.bwPeakTick.x, d.bwPeakTick.y1, d.bwPeakTick.x, d.bwPeakTick.y2, { stroke: '#b00', 'stroke-width': 1.5 });
+      line(d.bwBracket.x1, d.bwBracket.y1, d.bwBracket.x2, d.bwBracket.y2, { stroke: '#b00', 'stroke-width': 1.5 });
+      for (const tk of d.bwBracketTicks) line(tk.x, tk.y1, tk.x, tk.y2, { stroke: '#b00', 'stroke-width': 1.5 });
+      txtMid(130, 286, '周期' + a.beatPeriod.toFixed(4) + 's', '#b00');
+      txtEnd(392, 286, scene.tAudit.toFixed(0) + 'sで' + d.timing.beats60.toFixed(0) + '回');
+    } else if (scene.phase === 'wavelengthAudit') {
+      txt(24, 24, '④波長の監査：V/fと一致', '#555');
+      txt(24, 48, '比λ後/λ前=' + a.lamRatio.toFixed(4));
+      txtEnd(392, 48, '圧縮' + a.compress.toFixed(4) + '倍', '#b00');
+      const names = ['前方', '静止', '後方'];
+      const vals = ['λ=' + a.lamFront.toFixed(6) + 'm', 'λ0=' + a.lam0.toFixed(6) + 'm', 'λ=' + a.lamBack.toFixed(6) + 'm'];
+      const cols = ['#b00', '#555', '#06c'];
+      d.waRows.forEach((r, i) => {
+        txt(24, r.y + 5, names[i], cols[i]);
+        line(r.line.x1, r.line.y1, r.line.x2, r.line.y2, { 'stroke-width': 1.5 });
+        for (const tk of r.ticks) line(tk.x, tk.y1, tk.x, tk.y2, { stroke: cols[i], 'stroke-width': 1.5 });
+        line(r.bracket.x1, r.bracket.y1, r.bracket.x2, r.bracket.y2, { stroke: cols[i], 'stroke-width': 1.5 });
+        for (const tk of r.bracketTicks) line(tk.x, tk.y1, tk.x, tk.y2, { stroke: cols[i], 'stroke-width': 1.5 });
+        txt(252, r.y + 30, vals[i], cols[i]);
+      });
+      txt(24, 268, 'V/fr=' + (d.V / a.fr).toFixed(6) + '・V/fd=' + (d.V / a.fd).toFixed(6));
+      txt(24, 294, '調和平均' + a.hm.toFixed(4) + '・算術' + a.am.toFixed(4));
+    } else if (scene.phase === 'timingSlice') {
+      txt(24, 24, '④時刻の切り分け：到達時刻で切る', '#555');
+      txtMid(d.tsObs.cx, 56, '観測者');
+      txtMid(d.tsSrc.cx, 56, '音源');
+      txtMid(d.tsWall.cx, 56, '壁');
+      line(d.tsRoad.x1, d.tsRoad.y1, d.tsRoad.x2, d.tsRoad.y2, { 'stroke-width': 1.5 });
+      circ(d.tsObs.cx, d.tsObs.cy, d.tsObs.r, '#b3e6b3');
+      circ(d.tsSrc.cx, d.tsSrc.cy, d.tsSrc.r, '#ffd24d');
+      circ(d.tsWall.cx, d.tsWall.cy, d.tsWall.r, '#999');
+      txtMid((d.tsObs.cx + d.tsSrc.cx) / 2, 100, scene.distObs.toFixed(0) + 'm');
+      txtMid((d.tsSrc.cx + d.tsWall.cx) / 2, 100, scene.distWall.toFixed(0) + 'm');
+      txt(d.tsMarks[3].x, 140, '反射音' + d.timing.tReflect.toFixed(4) + 's', '#06c');
+      txtEnd(392, 140, '音源到着' + d.timing.tSourceWall.toFixed(4) + 's', '#b00');
+      line(d.tsReflectLeader.x1, d.tsReflectLeader.y1, d.tsReflectLeader.x2, d.tsReflectLeader.y2, { stroke: '#06c', 'stroke-width': 1.5 });
+      line(d.tsSourceLeader.x1, d.tsSourceLeader.y1, d.tsSourceLeader.x2, d.tsSourceLeader.y2, { stroke: '#b00', 'stroke-width': 1.5 });
+      txt(36, 176, '0', '#555');
+      line(d.tsAxis.x1, d.tsAxis.y1, d.tsAxis.x2, d.tsAxis.y2, { 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' });
+      for (const m2 of d.tsMarks) line(m2.x, m2.y1, m2.x, m2.y2, { 'stroke-width': 1.5 });
+      txt(40, 236, '直接音' + d.timing.tDirect.toFixed(4) + 's', '#06c');
+      line(d.tsBeatBracket.x1, d.tsBeatBracket.y1, d.tsBeatBracket.x2, d.tsBeatBracket.y2, { stroke: '#b00', 'stroke-width': 1.5 });
+      for (const tk of d.tsBeatTicks) line(tk.x, tk.y1, tk.x, tk.y2, { stroke: '#b00', 'stroke-width': 1.5 });
+      txtMid((d.tsBeatBracket.x1 + d.tsBeatBracket.x2) / 2, 284, 'うなり' + d.timing.beatDur.toFixed(4) + 's・' + d.timing.beats.toFixed(0) + '回', '#b00');
+      txt(40, 308, '壁到達' + d.timing.tToWall.toFixed(4) + 's→観測者まで' + d.timing.tBack.toFixed(4) + 's');
+    } else if (scene.phase === 'limitAudit') {
+      txt(24, 24, '⑤極限の監査：uを大きくすると', '#555');
+      d.lmBoxes.forEach((bx, i) => {
+        const c = d.limits[i];
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(200, bx.y + 20, 'u=' + c.u.toFixed(4) + ' fd=' + c.fd.toFixed(4) + ' fr=' + c.fr.toFixed(4));
+        txtMid(200, bx.y + 42, 'うなり' + c.beat.toFixed(4) + 'Hz', '#b00');
+      });
+      txt(20, 300, 'u→Vでfrは発散・u≥Vでは不成立', '#b00');
+    } else if (scene.phase === 'traps') {
+      txt(10, 24, '⑦罠と変えたら', '#555');
+      const trows = [
+        ['罠1 ' + d.traps.t1fr.toFixed(4), '正' + a.fr.toFixed(4)],
+        ['罠2 ' + d.traps.t2beat.toFixed(4), '正' + a.beat.toFixed(4)],
+        ['罠3 うなり' + d.traps.t3beat.toFixed(4), 'fd' + d.traps.t3fd.toFixed(4)],
+        ['罠4 ' + d.traps.t4beat.toFixed(4), '周期' + d.traps.t4period.toFixed(4)],
+        ['罠5 λ0使用', a.lam0.toFixed(6) + 'm'],
+      ];
+      d.trapBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#fff4e0');
+        txtMid(bx.x + bx.w / 2, bx.y + 19, trows[i][0], '#b00');
+        txtMid(bx.x + bx.w / 2, bx.y + 41, trows[i][1]);
+      });
+      const vrows = [
+        ['A u=' + d.vA.u.toFixed(4), 'fd' + d.vA.fd.toFixed(4), 'うなり' + d.vA.beat.toFixed(4)],
+        ['B f0=' + d.vB.f0.toFixed(4), 'fd' + d.vB.fd.toFixed(4), 'うなり' + d.vB.beat.toFixed(4)],
+        ['C 観測者' + d.vC.uObs.toFixed(4), 'fr' + d.vC.fr.toFixed(4), 'うなり' + d.vC.beat.toFixed(4)],
+      ];
+      d.varyBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, vrows[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 42, vrows[i][1]);
+        txtMid(bx.x + bx.w / 2, bx.y + 64, vrows[i][2], '#b00');
+      });
+    } else if (scene.phase === 'inverse') {
+      txt(24, 24, '⑥逆算測定：比からuを復元', '#555');
+      const crows = [
+        ['fr/fd=' + d.inv.ratioNum + '/' + d.inv.ratioDen, d.inv.ratio.toFixed(4)],
+        ['u=' + d.inv.uFromRatio.toFixed(4), 'm/s'],
+        ['検算OK', '比に戻る'],
+      ];
+      d.chainBoxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMid(bx.x + bx.w / 2, bx.y + 20, crows[i][0]);
+        txtMid(bx.x + bx.w / 2, bx.y + 42, crows[i][1], '#b00');
+      });
+      for (const ar of d.chainArrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txt(20, 124, '2次方程式：u²+' + d.inv.qB.toFixed(0) + 'u-' + d.inv.qC.toFixed(0) + '=0');
+      txt(20, 150, '判別式の√=' + d.inv.discSqrt.toFixed(4));
+      txt(20, 176, '感度：', '#555');
+      txt(20, 202, 'うなり' + d.inv.beatHi.toFixed(0) + 'Hz→' + d.inv.uBeatHi.toFixed(4) + 'm/s');
+      txt(20, 228, 'うなり' + d.inv.beatLo.toFixed(0) + 'Hz→' + d.inv.uBeatLo.toFixed(4) + 'm/s');
+      txt(20, 254, 'fr+1%→' + d.inv.uFrHi.toFixed(4) + 'm/s');
+      txt(20, 280, 'fd+1%→' + d.inv.uFdHi.toFixed(4) + 'm/s');
+      txt(20, 306, '比の経路と一致', '#b00');
     }
   } else if (scene.type === 'twoBodySpringMap') {
     const d = scene.derived, a = d.main;
@@ -93613,4 +94128,4 @@ function pendulumApexDopplerResPipeForces(data) {
 
 if (typeof module !== 'undefined') module.exports = { slopeForces, ladderForces, pullForces, hangForces, springForces, pulleyForces, slopePulleyForces, collisionSpringDerived, collisionSpringLayout, collisionSpringForces, chargedCircleDerived, chargedCircleForces, lcDerived, lcForces, gasPistonDerived, gasPistonForces, youngDerived, youngLayout, youngForces, capacitorDerived, capacitorForces, circleDerived, circleForces, shmDerived, shmForces, collisionDerived, collisionForces, gravitationDerived, gravitationForces, standingWaveDerived, photoelectricDerived, photoelectricForces, heatCycleDerived, heatCycleForces, railRodDerived, railRodForces, dopplerDerived, dopplerForces, dcCircuitDerived, dcCircuitForces, refractionLensDerived, refractionLensForces, bohrDerived, bohrForces, kineticTheoryDerived, kineticTheoryForces, travellingWaveDerived, travellingWaveForces, coulombFieldDerived, coulombFieldForces, calorimetryDerived, calorimetryForces, dragDerived, dragForces, decayDerived, decayForces, momentDerived, momentForces, solenoidDerived, solenoidForces, transientDerived, transientForces, twoBodyDerived, twoBodyForces, inductionDerived, inductionForces, ballisticDerived, ballisticForces, loopDerived, loopForces, projEnergyDerived, projEnergyForces, youngWaterDerived, youngWaterForces, dopplerShmDerived, dopplerShmForces, capSpringDerived, capSpringForces, slopeEnergyDerived, slopeEnergyForces, inductionLCDerived, inductionLCForces, gasResonanceDerived, gasResonanceForces, railCapCoilDerived, railCapCoilForces, capSpringGravDerived, capSpringGravForces, gasSpringCycleDerived, gasSpringCycleForces, slopeSpringDerived, slopeSpringForces, fallLoopDerived, fallLoopForces, beltSpringDerived, beltSpringForces, massSpecDerived, massSpecForces, coilHallDerived, coilHallForces, platformChargeDerived, platformChargeForces, pendulumCollideDerived, pendulumCollideForces, photoCapDerived, photoCapForces, orbitTransferDerived, orbitTransferForces, cyclotronDerived, cyclotronForces, slopeSpringFricDerived, slopeSpringFricForces, projWallDerived, projWallForces, railSpringDampDerived, railSpringDampForces, pendulumSpringDerived, pendulumSpringForces, gasPistonOscDerived, gasPistonOscForces, photoCircleDerived, photoCircleForces, earthTunnelDerived, earthTunnelForces, heaterGasDerived, heaterGasForces, specPhotoCircleDerived, specPhotoCircleForces, ottoCycleDerived, ottoCycleForces, generatorACDerived, generatorACForces, explodeProjectileDerived, explodeProjectileForces, slopePulleySpringDerived, slopePulleySpringForces, cathodeRayDerived, cathodeRayForces, conicalPendulumDerived, conicalPendulumForces, conicalDopplerResPipeDerived, conicalDopplerResPipeForces, conicalDopplerRecedeResPipeDerived, conicalDopplerRecedeResPipeForces, vertSpringDopplerResPipeDerived, vertSpringDopplerResPipeForces, vertSpringRecedeDopplerResPipeDerived, vertSpringRecedeDopplerResPipeForces, vertSpringFricDopplerResPipeDerived, vertSpringFricDopplerResPipeForces, vertSpringFricRecedeDopplerResPipeDerived, vertSpringFricRecedeDopplerResPipeForces, horizSpringFricDopplerResPipeDerived, horizSpringFricDopplerResPipeForces, horizSpringFricRecedeDopplerResPipeDerived, horizSpringFricRecedeDopplerResPipeForces, slopeSpringFricDownDopplerResPipeDerived, slopeSpringFricDownDopplerResPipeForces, slopeSpringFricRecedeDopplerResPipeDerived, slopeSpringFricRecedeDopplerResPipeForces, slopeSpringFricThirdCentreDopplerResPipeDerived, slopeSpringFricThirdCentreDopplerResPipeForces, slopeSpringFricTurnDopplerResPipeDerived, slopeSpringFricTurnDopplerResPipeForces, slopeSpringFricSecondCentreDopplerResPipeDerived, slopeSpringFricSecondCentreDopplerResPipeForces, slopeSpringFricFourthCentreDopplerResPipeDerived, slopeSpringFricFourthCentreDopplerResPipeForces, 
 slopeSpringFricSecondHarmonicDopplerResPipeDerived, slopeSpringFricSecondHarmonicDopplerResPipeForces, slopeSpringFricSecondHarmonicUpDopplerResPipeDerived, slopeSpringFricSecondHarmonicUpDopplerResPipeForces, slopeSpringFricThirdHarmonicDopplerResPipeDerived, slopeSpringFricThirdHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicDopplerResPipeDerived, slopeSpringFricFourthHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicUpDopplerResPipeDerived, slopeSpringFricFourthHarmonicUpDopplerResPipeForces, slopeSpringFricFifthHarmonicDopplerResPipeDerived, slopeSpringFricFifthHarmonicDopplerResPipeForces, slopeSpringFricFifthHarmonicUpDopplerResPipeDerived, slopeSpringFricFifthHarmonicUpDopplerResPipeForces, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSecondHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicRecedeDopplerResPipeDerived, slopeSpringFricThirdHarmonicRecedeDopplerResPipeForces, slopeSpringFricSecondHarmonicTurnDopplerResPipeDerived, slopeSpringFricSecondHarmonicTurnDopplerResPipeForces, slopeSpringFricThirdHarmonicTurnDopplerResPipeDerived, slopeSpringFricThirdHarmonicTurnDopplerResPipeForces, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFourthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFourthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFourthHarmonicTurnDopplerResPipeForces, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFifthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFifthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFifthHarmonicTurnDopplerResPipeForces, slopeSpringFricSixthHarmonicDopplerResPipeDerived, slopeSpringFricSixthHarmonicDopplerResPipeForces, slopeSpringFricSixthHarmonicUpDopplerResPipeDerived, slopeSpringFricSixthHarmonicUpDopplerResPipeForces, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSixthHarmonicRecedeDopplerResPipeForces, slopeSpringFricSixthHarmonicTurnDopplerResPipeDerived, slopeSpringFricSixthHarmonicTurnDopplerResPipeForces, slopeSpringFricSeventhHarmonicDopplerResPipeDerived, slopeSpringFricSeventhHarmonicDopplerResPipeForces, slopeSpringFricSeventhHarmonicUpDopplerResPipeDerived, slopeSpringFricSeventhHarmonicUpDopplerResPipeForces, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricSeventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricSeventhHarmonicTurnDopplerResPipeForces, slopeSpringFricEighthHarmonicDopplerResPipeDerived, slopeSpringFricEighthHarmonicDopplerResPipeForces, slopeSpringFricEighthHarmonicUpDopplerResPipeDerived, slopeSpringFricEighthHarmonicUpDopplerResPipeForces, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEighthHarmonicRecedeDopplerResPipeForces, slopeSpringFricEighthHarmonicTurnDopplerResPipeDerived, slopeSpringFricEighthHarmonicTurnDopplerResPipeForces, slopeSpringFricNinthHarmonicDopplerResPipeDerived, slopeSpringFricNinthHarmonicDopplerResPipeForces, slopeSpringFricNinthHarmonicUpDopplerResPipeDerived, slopeSpringFricNinthHarmonicUpDopplerResPipeForces, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricNinthHarmonicRecedeDopplerResPipeForces, slopeSpringFricNinthHarmonicTurnDopplerResPipeDerived, slopeSpringFricNinthHarmonicTurnDopplerResPipeForces, slopeSpringFricTenthHarmonicDopplerResPipeDerived, slopeSpringFricTenthHarmonicDopplerResPipeForces, slopeSpringFricTenthHarmonicUpDopplerResPipeDerived, slopeSpringFricTenthHarmonicUpDopplerResPipeForces, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTenthHarmonicRecedeDopplerResPipeForces, slopeSpringFricTenthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTenthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricEleventhHarmonicTurnDopplerResPipeForces, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicDopplerResPipeDerived, slopeSpringFricEleventhHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicDopplerResPipeForces, slopeSpringFricThirteenthHarmonicDopplerResPipeDerived, slopeSpringFricThirteenthHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTwelfthHarmonicUpDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicUpDopplerResPipeForces, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicUpDopplerResPipeDerived, slopeSpringFricEleventhHarmonicUpDopplerResPipeForces, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicUpDopplerResPipeDerived, slopeSpringFricThirdHarmonicUpDopplerResPipeForces, rcChargeDerived, rcChargeForces, projWallFricDerived, projWallFricForces, rlcChargeDerived, rlcChargeForces, photoCapCircleDerived, photoCapCircleForces, acRlcDerived, acRlcForces, projDragIntegrate, projDragDerived, projDragForces, pendulumSpringFricDerived, pendulumSpringFricForces, slopePulleyFricDerived, slopePulleyFricForces, selectorCircleDerived, selectorCircleForces, fallLoopCapDerived, fallLoopCapForces, genTransformerDerived, genTransformerForces, projWallSpringDerived, projWallSpringForces, genRectSmoothDerived, genRectSmoothForces, projDragWallIntegrate, projDragWallDerived, projDragWallForces, photoDopplerCircleDerived, photoDopplerCircleForces, dopplerResonanceDerived, dopplerResonanceForces, fallDragSpringDerived, fallDragSpringForces, projDragWallSpringDerived, projDragWallSpringForces, pendulumDopplerDerived, pendulumDopplerForces, gasSoundPipeDerived, gasSoundPipeForces, photoDopplerCapDerived, photoDopplerCapForces, pendulumDopplerSpringDerived, pendulumDopplerSpringForces, genRectRcDerived, genRectRcForces, slopePulleyDopplerDerived, slopePulleyDopplerForces, slopePulleyResPipeDerived, slopePulleyResPipeForces,
- slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, ballisticPendulumMapDerived, ballisticPendulumMapForces, tempSoundPipeMapDerived, tempSoundPipeMapForces, gratingPhotoMapDerived, gratingPhotoMapForces, decayHeatingMapDerived, decayHeatingMapForces, excitationEmissionGratingMapDerived, excitationEmissionGratingMapForces, orbitEnergyMapDerived, orbitEnergyMapForces, turntableReleaseMapDerived, turntableReleaseMapForces, capDielectricMapDerived, capDielectricMapForces, alphaRecoilCircleMapDerived, alphaRecoilCircleMapForces, elevatorStringBeatMapDerived, elevatorStringBeatMapForces, rlEnergyHeatMapDerived, rlEnergyHeatMapForces, velocitySelectorMassMapDerived, velocitySelectorMassMapForces, electronBroglieSlitMapDerived, electronBroglieSlitMapForces, parallelWireForceMapDerived, parallelWireForceMapForces, thinFilmInterferenceMapDerived, thinFilmInterferenceMapForces, comptonRecoilCircleMapDerived, comptonRecoilCircleMapForces, ladderMomentSlipMapDerived, ladderMomentSlipMapForces, hallSignAuditMapDerived, hallSignAuditMapForces, gratingMissingOrderMapDerived, gratingMissingOrderMapForces, prismRefractionMapDerived, prismRefractionMapForces, inductionCapacitorChargeMapDerived, inductionCapacitorChargeMapForces, wheatstoneBridgeMapDerived, wheatstoneBridgeMapForces, bindingEnergyMapDerived, bindingEnergyMapForces, lensMirrorReturnMapDerived, lensMirrorReturnMapForces, cmCollisionMapDerived, cmCollisionMapForces, arealVelocityMapDerived, arealVelocityMapForces, pointChargeMapDerived, pointChargeMapForces, batteryInternalMapDerived, batteryInternalMapForces, fluxChargeMapDerived, fluxChargeMapForces, conicalPendulumMapDerived, conicalPendulumMapForces, twoBodySpringMapDerived, twoBodySpringMapForces, xrayBraggMapDerived, xrayBraggMapForces, verticalSpringSlackMapDerived, verticalSpringSlackMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, sceneFor, validateScene, renderFigure };
+ slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, ballisticPendulumMapDerived, ballisticPendulumMapForces, tempSoundPipeMapDerived, tempSoundPipeMapForces, gratingPhotoMapDerived, gratingPhotoMapForces, decayHeatingMapDerived, decayHeatingMapForces, excitationEmissionGratingMapDerived, excitationEmissionGratingMapForces, orbitEnergyMapDerived, orbitEnergyMapForces, turntableReleaseMapDerived, turntableReleaseMapForces, capDielectricMapDerived, capDielectricMapForces, alphaRecoilCircleMapDerived, alphaRecoilCircleMapForces, elevatorStringBeatMapDerived, elevatorStringBeatMapForces, rlEnergyHeatMapDerived, rlEnergyHeatMapForces, velocitySelectorMassMapDerived, velocitySelectorMassMapForces, electronBroglieSlitMapDerived, electronBroglieSlitMapForces, parallelWireForceMapDerived, parallelWireForceMapForces, thinFilmInterferenceMapDerived, thinFilmInterferenceMapForces, comptonRecoilCircleMapDerived, comptonRecoilCircleMapForces, ladderMomentSlipMapDerived, ladderMomentSlipMapForces, hallSignAuditMapDerived, hallSignAuditMapForces, gratingMissingOrderMapDerived, gratingMissingOrderMapForces, prismRefractionMapDerived, prismRefractionMapForces, inductionCapacitorChargeMapDerived, inductionCapacitorChargeMapForces, wheatstoneBridgeMapDerived, wheatstoneBridgeMapForces, bindingEnergyMapDerived, bindingEnergyMapForces, lensMirrorReturnMapDerived, lensMirrorReturnMapForces, cmCollisionMapDerived, cmCollisionMapForces, arealVelocityMapDerived, arealVelocityMapForces, pointChargeMapDerived, pointChargeMapForces, batteryInternalMapDerived, batteryInternalMapForces, fluxChargeMapDerived, fluxChargeMapForces, conicalPendulumMapDerived, conicalPendulumMapForces, twoBodySpringMapDerived, twoBodySpringMapForces, dopplerReflectBeatMapDerived, dopplerReflectBeatMapForces, xrayBraggMapDerived, xrayBraggMapForces, verticalSpringSlackMapDerived, verticalSpringSlackMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, sceneFor, validateScene, renderFigure };
