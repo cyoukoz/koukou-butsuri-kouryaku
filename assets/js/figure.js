@@ -51125,6 +51125,14 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
 function el(name, attrs) {
   const e = document.createElementNS(SVGNS, name);
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  // ページCSS `.fig text { fill: #333 }` は SVG の fill 属性より優先されるため、
+  // 文字色の指定はインライン style でも与える。属性だけだと、白文字ラベルが
+  // 濃色バーの上で #333 になって読めず、色付きラベルもすべて #333 になる
+  // （IE で発見、2026-12-05 に全タイプへ根本修正）。
+  if (name === 'text' && attrs.fill) {
+    const prev = attrs.style ? attrs.style + ';' : '';
+    e.setAttribute('style', prev + 'fill:' + attrs.fill);
+  }
   return e;
 }
 
