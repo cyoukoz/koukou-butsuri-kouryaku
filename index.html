@@ -1535,6 +1535,12 @@
   <p><a href="content/mechanics/vertical-circle-map.html">切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-vertical-circle-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第51問。共通の量（直列は共通の力→並列は共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算）で切り、橋渡し量（F・x・k<sub>eq</sub>）でつなぐ。設定は k<sub>1</sub> = 100 N/m と k<sub>2</sub> = 300 N/m の2本のばねに m = 3.0 kg をつなぐ（g = 10、ばねと接続点・板は質量0、水平の振動は摩擦なし、鉛直では振幅を小さく取りたるまない）。第5問（ばねのつり合い）とは違い、HV は2本のつなぎ方で共通の量が変わる。第11問（単振動・振り子）とは違い、HV は周期と配分まで監査する。HR（2物体ばね）とは違い、HV は2本のばねを切り分ける。GS（鉛直ばねのたるみ）とは違い、HV はたるまない。①直列：接続点のつり合いから F が共通、k<sub>eq</sub> = 75.0000 N/m、伸びは 0.3000 + 0.1000 = 0.4000 m。②並列：x が共通、k<sub>eq</sub> = 400.0000 N/m、力は 7.5000 + 22.5000 = 30.0000 N、F–x の面積は 6.0000 / 1.1250 J。③周期：直列 1.2566 s、並列 0.5441 s、比は 2.3094 = √(400.0000/75.0000)。④配分：A = 0.2000 m で直列は軟い方が 75.0000%（1.1250 / 0.3750）、並列は硬い方が 75.0000%（2.0000 / 6.0000）。⑤鉛直：13.5000 = 6.0000 + 6.0000 + 1.5000、周期は不変、最小の伸び 0.2000 / 0.0250 m でたるまない。⑥極限：k<sub>2</sub>→∞ で直列は 100.0000 N/m、k<sub>2</sub> を外すと直列はつながらない。⑦逆算：1.2566 s から 75.0000、伸びから 100.0000 / 300.0000、並列で 400.0000 に閉じる（周期の ±1% で 73.5222 / 76.5228）。直列で k を足す、並列で調和を使う、配分を k に比例とする、周期比を 5.3333 とする、各ばねが A 伸びるとするもまちがい。等しいばねでは直列 50.0000・並列 200.0000 N/m、m = 12.0000 kg では周期が2倍、k<sub>3</sub> = 600 の追加では直列 66.6667・並列 1000.0000 N/m。橋渡し量は「F・x・k<sub>eq</sub>」。</p>
+  <p><a href="content/mechanics/spring-series-parallel-map.html">切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-spring-series-parallel-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2244,6 +2250,8 @@
       p.comboBohrOrbitMapDone ? '進捗：組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定は未完了';
     document.getElementById('progress-combo-vertical-circle-map').textContent =
       p.comboVerticalCircleMapDone ? '進捗：組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定は未完了';
+    document.getElementById('progress-combo-spring-series-parallel-map').textContent =
+      p.comboSpringSeriesParallelMapDone ? '進捗：組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2532,6 +2540,7 @@
     document.getElementById('progress-combo-doppler-reflect-beat-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-bohr-orbit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-vertical-circle-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-spring-series-parallel-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
