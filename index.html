@@ -1469,6 +1469,12 @@
   <p><a href="content/mechanics/binding-energy-map.html">切り分けマップ第39問 質量欠損→結合エネルギー→核子あたり結合エネルギー監査→反応のQ値→運動量配分→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-binding-energy-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HK：切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第40問。素子（レンズ1回目→凹面鏡→レンズ2回目→監査→逆算）で切り、橋渡し量（b<sub>1</sub>→a<sub>2</sub>→b<sub>2</sub>→a<sub>3</sub>→b<sub>3</sub>と像の高さ）でつなぐ。設定は物体 h<sub>0</sub> = 4.0 cm・a<sub>1</sub> = 30 cm、凸レンズ f<sub>L</sub> = 10 cm、凹面鏡 f<sub>M</sub> = 10 cm（R = 20 cm）・頂点 x = +35 cm。符号規約は各素子から測り、実物体 a &gt; 0・実像 b &gt; 0（鏡は入射側）、m = −b/a。第20問（屈折・レンズ）とは違い、HK は同じレンズを向きを変えて2回使い、間に鏡が入る。GI（平行平板の横ずれ→レンズ結像）とは違い、HK は素子ごとに距離の原点を取り直すことが主題。①レンズ1回目：b<sub>1</sub> = 15.0000 cm、m<sub>1</sub> = −0.5000、I<sub>1</sub> は −2.0000 cm（倒立）。②凹面鏡：a<sub>2</sub> = 35 − 15 = 20.0000 cm = R（曲率中心 C が I<sub>1</sub> と同位置）、b<sub>2</sub> = 20.0000 cm、m<sub>2</sub> = −1.0000、I<sub>2</sub> は +2.0000 cm。③レンズ2回目：a<sub>3</sub> = 15.0000 cm、b<sub>3</sub> = 30.0000 cm、m<sub>3</sub> = −2.0000、最終像 −4.0000 cm が物体面に一致。④監査：全体倍率 m = (−0.5000)(−1.0000)(−2.0000) = −1.0000、主光線は焦点 (10, 0)、(25, 0)、(−10, 0) を通り中心光線と同じ先端に一致。⑤逆算：b<sub>3</sub> = 30.0000 cm → a<sub>3</sub> = 15.0000 cm → a<sub>2</sub> = b<sub>2</sub> = 20.0000 cm → f<sub>M</sub> = 10.0000 cm、R = 20.0000 cm。a<sub>2</sub> をレンズから測る（虚像 +8.0000 cm でスクリーンに映らない）、鏡で終わりにする、m<sub>2</sub> = +1 とする、倍率を足す（−3.5000）もまちがい。鏡を 5 cm 遠ざけると b<sub>3</sub> = 17.5000 cm・最終像 −1.0000 cm・m = −0.2500、鏡を I<sub>1</sub> の手前に置くと虚物体 a<sub>2</sub> = −5.0000 cm・虚像 −4.0000 cm。橋渡し量は「b<sub>1</sub>→a<sub>2</sub>→b<sub>2</sub>→a<sub>3</sub>→b<sub>3</sub>」。</p>
+  <p><a href="content/mechanics/lens-mirror-return-map.html">切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-lens-mirror-return-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2156,6 +2162,8 @@
       p.comboWheatstoneBridgeMapDone ? '進捗：組み合わせ問題HI：切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HI：切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定は未完了';
     document.getElementById('progress-combo-binding-energy-map').textContent =
       p.comboBindingEnergyMapDone ? '進捗：組み合わせ問題HJ：切り分けマップ第39問 質量欠損→結合エネルギー→核子あたり結合エネルギー監査→反応のQ値→運動量配分→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HJ：切り分けマップ第39問 質量欠損→結合エネルギー→核子あたり結合エネルギー監査→反応のQ値→運動量配分→逆算測定は未完了';
+    document.getElementById('progress-combo-lens-mirror-return-map').textContent =
+      p.comboLensMirrorReturnMapDone ? '進捗：組み合わせ問題HK：切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HK：切り分けマップ第40問 レンズ1回目→凹面鏡→レンズ2回目（戻り光）→全体倍率の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2433,6 +2441,7 @@
     document.getElementById('progress-combo-induction-capacitor-charge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-wheatstone-bridge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-binding-energy-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-lens-mirror-return-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
