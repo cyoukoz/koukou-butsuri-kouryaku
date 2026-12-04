@@ -10214,6 +10214,8 @@ function riverCrossingMapDerived(data) {
     head: seg(miniS.x, miniS.y, miniS.x + B.vxRel * 6, miniS.y - B.vy * 6),
     ground: seg(miniS.x, miniS.y, miniS.x + A.vxG * 6, miniS.y - A.vy * 6),
     flow: seg(320, 252, 320 + u * 12, 252),
+    arcHead: arcPts(miniS.x, miniS.y, 14, 0, B.phi),
+    arcGround: arcPts(miniS.x, miniS.y, 14, 0, -A.track),
   };
   // ①最短時間：川（2.5px/m）と下段の速度三角形（12px/(m/s)）。成分は破線。
   const stScale = 2.5, stS = { x: 90, y: 220 };
@@ -10232,6 +10234,8 @@ function riverCrossingMapDerived(data) {
     ground: seg(stO.x, stO.y, stO.x + groundVec(A).x, stO.y + groundVec(A).y),
     compVy: seg(stO.x + groundVec(A).x, stO.y + groundVec(A).y, stO.x + groundVec(A).x, stO.y),
     compVx: seg(stO.x, stO.y, stO.x + groundVec(A).x, stO.y),
+    arc: arcPts(stS.x, stS.y, 30, 0, -A.track),
+    arcVel: arcPts(stO.x, stO.y, 20, 0, -A.track),
   };
   // ②対岸到着：垂直の航跡と破線の最短時間航跡。船首矢印は上流へ傾き、成分は破線。
   const spScale = 2.5, spS = { x: 150, y: 220 };
@@ -10268,6 +10272,8 @@ function riverCrossingMapDerived(data) {
     flow2: seg(haHead2.x, haHead2.y, haS2.x + Hdown.vxG * haVel, haS2.y - Hdown.vy * haVel),
     compVx2: seg(haS2.x, haS2.y, haHead2.x, haS2.y),
     compVy2: seg(haHead2.x, haS2.y, haHead2.x, haHead2.y),
+    arc1: arcPts(haS1.x, haS1.y, 22, 0, H53.phi),
+    arc2: arcPts(haS2.x, haS2.y, 22, 0, Hdown.phi),
   };
   // ④座標系の監査：左は地面の系（航跡は斜め）、右は水の系（船は直進・岸が動く）。下段は速度の合成。
   const faScale = 1.6;
@@ -10288,6 +10294,8 @@ function riverCrossingMapDerived(data) {
     head: seg(faO.x, faO.y, faO.x + A.vxRel * faVel, faO.y - A.vy * faVel),
     flow: seg(faO.x + A.vxRel * faVel, faO.y - A.vy * faVel, faO.x + A.vxG * faVel, faO.y - A.vy * faVel),
     ground: seg(faO.x, faO.y, faO.x + A.vxG * faVel, faO.y - A.vy * faVel),
+    arcVel: arcPts(faO.x, faO.y, 18, 0, -A.track),
+    arcTrack: arcPts(faS1.x, faS1.y, 24, 0, -A.track),
   };
   // ⑤往復の監査：時間の棒（5.5px/s）と最終位置の軸（2.5px/m、0 が出発点）。
   const rtBarScale = 5.5, rtBarX = 150, rtBarH = 26;
@@ -35185,6 +35193,17 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
     for (const t of d.ivTicks) { if (!near(t.x, d.uX(t.u), 1e-9)) return ['逆算軸の目盛りが縮尺と一致しません']; }
     if (!(d.ivTicks[0].x < d.ivTicks[1].x) || !(d.ivTicks[1].x < d.ivTicks[2].x) || !(d.ivTicks[2].x < d.ivTicks[3].x)) return ['逆算軸の感度の並びが一致しません'];
     if (!near(d.ivTicks[1].x, 200, 1e-9)) return ['逆算軸の基準（u=3）が一致しません'];
+    // 角度の弧：全ての分解図で弧の終点の角度が表示角度と一致する（対岸方向から上流側正）。
+    const arcEndDeg = (pts, cx, cy) => { const p = pts[pts.length - 1]; return Math.atan2(cx - p.x, cy - p.y) * 180 / Math.PI; };
+    if (!near4(arcEndDeg(d.st.arc, d.st.S.x, d.st.S.y), -30.9638)) return ['①航跡の弧が航跡角と一致しません'];
+    if (!near4(arcEndDeg(d.st.arcVel, d.st.O.x, d.st.O.y), -30.9638)) return ['①速度三角形の弧が航跡角と一致しません'];
+    if (!near4(arcEndDeg(d.sp.arc, d.sp.S.x, d.sp.S.y), 36.8699)) return ['②針路の弧が φ と一致しません'];
+    if (!near4(arcEndDeg(d.ha.arc1, d.ha.S1.x, d.ha.S1.y), 53.1301)) return ['③左の弧が φ と一致しません'];
+    if (!near4(arcEndDeg(d.ha.arc2, d.ha.S2.x, d.ha.S2.y), -36.8699)) return ['③右の弧が φ と一致しません'];
+    if (!near4(arcEndDeg(d.fa.arcTrack, d.fa.S1.x, d.fa.S1.y), -30.9638)) return ['④航跡の弧が航跡角と一致しません'];
+    if (!near4(arcEndDeg(d.fa.arcVel, d.fa.O.x, d.fa.O.y), -30.9638)) return ['④速度合成の弧が航跡角と一致しません'];
+    if (!near4(arcEndDeg(d.mini.arcHead, d.mini.S.x, d.mini.S.y), 36.8699)) return ['マップ小図の船首の弧が φ と一致しません'];
+    if (!near4(arcEndDeg(d.mini.arcGround, d.mini.S.x, d.mini.S.y), -30.9638)) return ['マップ小図の地面の弧が航跡角と一致しません'];
     if (d.mapBoxes.length !== 8 || d.rtRows.length !== 5 || d.ta.boxes.length !== 5 || d.ivChainBoxes.length !== 4 || d.ivRouteBoxes.length !== 3) return ['マップ・往復・罠・逆算の箱の数が一致しません'];
   }
 
@@ -62754,6 +62773,8 @@ function drawBase(svg, scene) {
       arrowSeg(mn.head, '#06c');
       arrowSeg(mn.ground, '#b00');
       arrowSeg(mn.flow, '#2e8b57');
+      pathOpen(mn.arcHead, '#06c', 1.5);
+      pathOpen(mn.arcGround, '#b00', 1.5);
       circ(mn.S.x, mn.S.y, 4, '#333');
       circ(mn.endA.x, mn.endA.y, 4, '#b00');
       circ(mn.endB.x, mn.endB.y, 4, '#06c');
@@ -62767,6 +62788,7 @@ function drawBase(svg, scene) {
       segL(s.farBank); segL(s.nearBank);
       line(s.perp.x1, s.perp.y1, s.perp.x2, s.perp.y2, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
       line(s.S.x, s.S.y, s.endA.x, s.endA.y, { stroke: '#b00', 'stroke-width': 2 });
+      pathOpen(s.arc, '#b00', 1.5);
       segL(s.bracket, { 'stroke-width': 1.5 }); segL(s.tickL, { 'stroke-width': 1.5 }); segL(s.tickR, { 'stroke-width': 1.5 });
       circ(s.S.x, s.S.y, 4, '#333'); circ(s.endA.x, s.endA.y, 4, '#b00'); circ(s.mid.x, s.mid.y, 4, '#2e8b57');
       txtMid(135, 50, 'D=' + s4(d.A.D), '#b00');
@@ -62778,6 +62800,7 @@ function drawBase(svg, scene) {
       txt(190, 120, '地面' + f4(d.A.vg), '#b00');
       txt(190, 146, '航跡' + f4(d.A.track) + '°', '#b00');
       arrowSeg(s.head, '#06c'); arrowSeg(s.flow, '#2e8b57'); arrowSeg(s.ground, '#b00');
+      pathOpen(s.arcVel, '#b00', 1.5);
       line(s.compVy.x1, s.compVy.y1, s.compVy.x2, s.compVy.y2, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
       line(s.compVx.x1, s.compVx.y1, s.compVx.x2, s.compVx.y2, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
       txtEnd(114, 272, '船首' + f4(d.vb), '#06c');
@@ -62816,6 +62839,8 @@ function drawBase(svg, scene) {
       line(s.S2.x, s.S2.y, s.endDown.x, s.endDown.y, { stroke: '#b00', 'stroke-width': 2 });
       arrowSeg(s.head1, '#06c'); arrowSeg(s.ground1, '#b00'); arrowSeg(s.flow1, '#2e8b57');
       arrowSeg(s.head2, '#06c'); arrowSeg(s.ground2, '#b00'); arrowSeg(s.flow2, '#2e8b57');
+      pathOpen(s.arc1, '#06c', 1.5);
+      pathOpen(s.arc2, '#06c', 1.5);
       line(s.compVx1.x1, s.compVx1.y1, s.compVx1.x2, s.compVx1.y2, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
       line(s.compVy1.x1, s.compVy1.y1, s.compVy1.x2, s.compVy1.y2, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
       line(s.compVx2.x1, s.compVx2.y1, s.compVx2.x2, s.compVx2.y2, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
@@ -62841,6 +62866,7 @@ function drawBase(svg, scene) {
       segL(s.farBank1); segL(s.nearBank1); segL(s.farBank2); segL(s.nearBank2);
       line(s.perp1.x1, s.perp1.y1, s.perp1.x2, s.perp1.y2, { stroke: '#888', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
       line(s.S1.x, s.S1.y, s.endA1.x, s.endA1.y, { stroke: '#b00', 'stroke-width': 2 });
+      pathOpen(s.arcTrack, '#b00', 1.5);
       line(s.S2.x, s.S2.y, s.endA2.x, s.endA2.y, { stroke: '#06c', 'stroke-width': 2 });
       segL(s.oppTick, { stroke: '#b00', 'stroke-width': 2 });
       arrowSeg(s.bankArrowFar, '#2e8b57'); arrowSeg(s.bankArrowNear, '#2e8b57');
@@ -62860,6 +62886,7 @@ function drawBase(svg, scene) {
       txt(286, 160, 't=' + f4(d.frame.tWater) + 's', '#06c');
       txt(286, 184, '相対速度' + f4(d.frame.relSpeed), '#06c');
       arrowSeg(s.head, '#06c'); arrowSeg(s.flow, '#2e8b57'); arrowSeg(s.ground, '#b00');
+      pathOpen(s.arcVel, '#b00', 1.5);
       txtEnd(54, 284, 'v船/水', '#06c');
       txt(90, 248, 'v水/地面', '#2e8b57');
       txt(90, 276, 'v船/地面', '#b00');
