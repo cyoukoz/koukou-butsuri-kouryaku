@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HJ：切り分けマップ第39問 質量欠損→結合エネルギー→核子あたり結合エネルギー監査→反応のQ値→運動量配分→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HJ：切り分けマップ第39問 質量欠損→結合エネルギー→核子あたり結合エネルギー監査→反応のQ値→運動量配分→逆算測定</h1>
+<p>静止している重水素核 D（²H）と三重水素核 T（³H）が合体して、ヘリウム核 ⁴He と中性子 n になる反応 D + T → ⁴He + n を考えます。求めるものは、(1) ⁴He の質量欠損と結合エネルギー、(2) 核子1個あたりの結合エネルギーの大小と、⁵⁶Fe を割るとエネルギーが出るかどうか、(3) この反応で放出されるエネルギー Q、(4) 生まれた中性子と ⁴He が運動エネルギーをどう分け合うか、(5) 中性子の運動エネルギーの測定値から T の質量を逆算できるか、です。答えの一部は先に言っておくと、Q = 17.5895 MeV で、そのうち中性子が 14.0491 MeV、⁴He が 3.5404 MeV を持ち去ります。軽い方が多くもらうのがこの配分の要点です。</p>
+<p>この問題は、質量の表を引いて引き算するだけでは解けません。質量の差がエネルギーに変わり、そのエネルギーが運動量保存で配分され、最後に測定値から質量へ逆向きに戻ります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（質量欠損→B/A 監査→Q 値→運動量配分→逆算）</strong>で切り分けます。橋渡し量は、Δm → B → B/A → Q → |p| → m<sub>T</sub> の逆算です。<strong>符号規約は最初に固定します。</strong>Q は「反応で放出されるエネルギー」を正とし、質量欠損 Δm は「ばらばらの核子の質量の合計 − 原子核（原子）の質量」とします。図と本文でこの規約を一致させます。</p>
+<p><strong>モデルの明記：</strong>原子質量は電子を含む値です。¹H 原子は陽子1個と電子1個からなるので、Z 個の ¹H 原子と N 個の中性子を合わせると電子は Z 個となり、原子側の電子数と一致します。そのため質量欠損の計算には原子質量をそのまま使えます（③で電子数を監査します）。反応前は D と T が静止しているものとし、④の配分は非相対論を主答として、相対論の厳密解との差を監査します。表示は有効数字3桁とし、厳密値（4〜6桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>原子質量 [u]</th><th>¹H</th><th>n</th><th>²H (D)</th><th>³H (T)</th><th>³He</th><th>⁴He</th></tr>
+<tr><td>値</td><td>1.007825</td><td>1.008665</td><td>2.014102</td><td>3.016049</td><td>3.016029</td><td>4.002603</td></tr>
+<tr><th>原子質量 [u]</th><th>¹²C</th><th>²⁸Si</th><th>⁵⁶Fe</th><th>⁹²Kr</th><th>¹⁴¹Ba</th><th>²³⁵U</th></tr>
+<tr><td>値</td><td>12.000000</td><td>27.976927</td><td>55.934937</td><td>91.926156</td><td>140.914411</td><td>235.043930</td></tr>
+</table>
+<p>定数：1 u = 931.5 MeV/c<sup>2</sup>、電子の質量 m<sub>e</sub> = 0.00054858 u、hc = 1240 eV·nm、h = 6.63×10<sup>−34</sup> J·s、c = 3.00×10<sup>8</sup> m/s、e = 1.602×10<sup>−19</sup> C。このページの計算はすべて上の表と定数だけで閉じます。</p>
+<p>土台になっている問題：<a href="decay.html">第27問・放射性崩壊</a>（原子核の崩壊と半減期の土台。HJ は崩壊ではなく、質量の差がエネルギーになること自体を扱います）、<a href="collision.html">第12問・運動量・衝突</a>（運動量保存と運動エネルギーの土台。HJ の④は、静止した系から2つの粒子が反対向きに飛ぶ配分で、衝突の逆向きの使い方です）。前問：<a href="wheatstone-bridge-map.html">組み合わせ問題HI・切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定</a>（HI は電位の一致から抵抗を逆算し、HJ はエネルギーの測定から質量を逆算します）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で ⁴He の質量欠損 Δm から結合エネルギー B を求めます。②で B/A（核子1個あたり）を比べ、Fe を割る場合と U の核分裂を監査します。③で D+T 反応の Q を質量差と B の差の2経路で求め、電子数を監査します。④で運動量保存から運動エネルギーの配分を求め、相対論の厳密解と比べます。⑤で中性子の運動エネルギーの測定値から T の質量へ逆算し、丸めの伝播を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-bindingEnergyMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①質量欠損ではΔm=0.030377uからBへ。②B/A監査ではFeの8.7904が最大。③Q値ではQ=17.5895MeV。④運動量配分ではEn=14.0491MeV。⑤逆算測定ではmT=3.016117u。橋渡し量はΔm→B→B/A→Q→|p|→mT。"></svg>
+<script type="application/json" id="scene-bindingEnergyMap-map">{"type":"bindingEnergyMap","phase":"map","mH1U":1.007825,"mNU":1.008665,"mDU":2.014102,"mTU":3.016049,"mHe3U":3.016029,"mHe4U":4.002603,"mC12U":12,"mSi28U":27.976927,"mFe56U":55.934937,"mKr92U":91.926156,"mBa141U":140.914411,"mU235U":235.04393,"uMeV":931.5,"meU":0.00054858,"hcEvNm":1240,"hJs":6.63e-34,"cMs":300000000,"eC":1.602e-19,"EnMeasMeV":14.1}</script>
+<table>
+<tr><th>スライス</th><th>系の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①質量欠損→B</td><td>Δm = Z·m(¹H) + N·m<sub>n</sub> − m、B = Δmc<sup>2</sup></td><td>⁴He の Δm、B、B/A</td><td><strong>Δm = 0.030377 u、B = 28.2962 MeV</strong></td></tr>
+<tr><td>②B/A 監査</td><td>B/A = B/A、Q = B<sub>後</sub> − B<sub>前</sub>（核子の種類が保存される場合）</td><td>B/A の大小、Fe 分裂、U 核分裂</td><td><strong>Fe の B/A = 8.7904 MeV が最大</strong></td></tr>
+<tr><td>③Q 値</td><td>Q = (m<sub>前</sub> − m<sub>後</sub>)c<sup>2</sup>、電子数を数える</td><td>D+T の Q、電子数監査</td><td><strong>Q = 17.5895 MeV</strong></td></tr>
+<tr><td>④運動量配分</td><td>|p<sub>n</sub>| = |p<sub>He</sub>|、E<sub>n</sub>+E<sub>He</sub> = Q</td><td>E<sub>n</sub>、E<sub>He</sub>、相対論監査</td><td><strong>|p|c = 162.4816 MeV</strong></td></tr>
+<tr><td>⑤逆算測定</td><td>Q = E<sub>n</sub>(m<sub>He</sub>+m<sub>n</sub>)/m<sub>He</sub></td><td>m<sub>T</sub> の逆算、丸めの伝播</td><td><strong>m<sub>T</sub> = 3.016117 u</strong></td></tr>
+</table>
+<ul>
+<li>① 質量欠損——Δm = 2×1.007825 + 2×1.008665 − 4.002603 = 0.030377 u、B = 28.2962 MeV、B/A = 7.0740 MeV</li>
+<li>② B/A 監査——D 1.1122、⁴He 7.0740、¹²C 7.6802、²⁸Si 8.4478、⁵⁶Fe 8.7904、²³⁵U 7.5910 MeV。Fe→2Si は結合の収支で −19.1861 MeV（吸熱）、U 核分裂は +173.2897 MeV（放出）</li>
+<li>③ Q 値——Δm = 0.018883 u、Q = 17.5895 MeV。電子数は前後とも2個。⁴He だけ核質量にすると 18.6115 MeV になる（罠）</li>
+<li>④ 配分——pc = 162.4816 MeV、E<sub>n</sub> = 14.0491 MeV（0.1729c）、E<sub>He</sub> = 3.5404 MeV（0.04358c）。相対論厳密では E<sub>n</sub> = 14.0294 MeV（−0.140%）、E<sub>He</sub> = 3.5601 MeV（+0.557%）で、E<sub>He</sub> は有効数字3桁が 3.54→3.56 と変わる</li>
+<li>⑤ 逆算——測定 E<sub>n</sub> = 14.1 MeV → Q = 17.6532 MeV → m<sub>T</sub> = 3.016117 u。表の値 3.016049 u との差 +0.000068 u は丸めの伝播</li>
+<li>⑥ 罠：割れば必ず出る、電子数を数え忘れる、エネルギーは半分ずつ、重い方が多くもらう、B/A 最大は一番重い核、非相対論で3桁まで厳密</li>
+<li>⑦ 変えたら：D+D→³He+n（Q = 3.2696 MeV、E<sub>n</sub> = 2.4501 MeV）、γ+D のしきい値（2.2244 MeV、λ = 557.4 fm と 558.2 fm の2経路）</li>
+</ul>
+<p>図の縮尺：①の質量棒は 3.990 u を原点とする拡大軸で 6000 px/u、棒の内部の境界は成分の質量の割合で分けます。B の棒は 7 px/MeV です。②の B/A 棒は 18 px/MeV で、計算した6つの核だけを描きます。Fe 監査の B 棒は 0.42 px/MeV、核分裂の Q 棒は 1.1 px/MeV です。③の質量収支は 5.000 u を原点とする拡大軸で 7500 px/u、Q の棒は 12 px/MeV です。④の運動量矢印は pc×0.8 px で両者同じ長さ、エネルギー棒は 12 px/MeV です。⑦の λ 棒は 550 fm を原点とする拡大軸で 20 px/fm です。拡大軸を使った図では、軸の原点を図の中に明記します。</p>
+
+<div class="step" id="step1">
+<h2>① 質量欠損と結合エネルギー：⁴He は Δm = 0.030377 u、B = 28.2962 MeV</h2>
+<p>まずスライスを決めます。見るのは ⁴He だけです。⁴He の原子核は陽子2個と中性子2個からなります。ばらばらの状態の質量は、陽子2個ぶんとして ¹H 原子2個（2×1.007825 = 2.015650 u）、中性子2個（2×1.008665 = 2.017330 u）で、合計 4.032980 u です。⁴He 原子の質量 4.002603 u はこれより小さく、差 Δm = 4.032980 − 4.002603 = 0.030377 u が<strong>質量欠損</strong>です。ここで ¹H 原子を使うのは、¹H 原子2個に含まれる電子2個が ⁴He 原子の電子2個と一致するからです。電子の数は両側でそろっているので、原子質量をそのまま引いて構いません。</p>
+<svg class="fig" data-scene="scene-bindingEnergyMap-he4mass" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⁴Heの質量収支。2個の¹H原子2.015650uと中性子2個2.017330uの合計4.032980uに対し、⁴He原子は4.002603uで、差Δm=0.030377u。Δm×931.5で結合エネルギーB=28.2962MeV、1核子あたり7.0740MeV。軸は3.990uからの拡大。"></svg>
+<script type="application/json" id="scene-bindingEnergyMap-he4mass">{"type":"bindingEnergyMap","phase":"he4mass","mH1U":1.007825,"mNU":1.008665,"mDU":2.014102,"mTU":3.016049,"mHe3U":3.016029,"mHe4U":4.002603,"mC12U":12,"mSi28U":27.976927,"mFe56U":55.934937,"mKr92U":91.926156,"mBa141U":140.914411,"mU235U":235.04393,"uMeV":931.5,"meU":0.00054858,"hcEvNm":1240,"hJs":6.63e-34,"cMs":300000000,"eC":1.602e-19,"EnMeasMeV":14.1}</script>
+<p>質量の差はエネルギーに換算できます。1 u = 931.5 MeV/c<sup>2</sup> なので、結合エネルギー B = Δmc<sup>2</sup> = 0.030377 × 931.5 = 28.2962 MeV → 28.3 MeV です。B は「⁴He を陽子と中性子にばらすのに必要なエネルギー」であり、逆に「ばらばらの核子から ⁴He ができるときに放出されるエネルギー」でもあります。核子1個あたりでは B/A = 28.2962/4 = 7.0740 MeV → 7.07 MeV です。質量の差は全体の 0.75% ほどしかありませんが、931.5 MeV/c<sup>2</sup> という換算の大きさのために、エネルギーは MeV の桁になります。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Δm = 0.030377 u、B = 28.2962 MeV、B/A = 7.0740 MeV。次の②では、B/A を他の核と比べます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Δm = 2×1.007825 + 2×1.008665 − 4.002603 = 0.030377 u、B = Δmc<sup>2</sup> = 28.2962 MeV、B/A = 7.0740 MeV で、¹H 原子を使うと電子数が両側で一致することを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② B/A 監査：Fe 付近が最大で、Fe を割ってもエネルギーは出ない</h2>
+<p>スライスが変わりました。今度は核の種類を比べます。結合エネルギー B そのものは重い核ほど大きくなりますが、核の安定さの目安は核子1個あたりの B/A です。上の表の核について Δm、B、B/A を計算すると次のようになります。</p>
+<table>
+<tr><th>核</th><th>陽子 Z</th><th>中性子 N</th><th>Δm [u]</th><th>B [MeV]</th><th>B/A [MeV]</th></tr>
+<tr><td>D (²H)</td><td>1</td><td>1</td><td>0.002388</td><td>2.2244</td><td>1.1122</td></tr>
+<tr><td>⁴He</td><td>2</td><td>2</td><td>0.030377</td><td>28.2962</td><td>7.0740</td></tr>
+<tr><td>¹²C</td><td>6</td><td>6</td><td>0.098940</td><td>92.1626</td><td>7.6802</td></tr>
+<tr><td>²⁸Si</td><td>14</td><td>14</td><td>0.253933</td><td>236.5386</td><td>8.4478</td></tr>
+<tr><td>⁵⁶Fe</td><td>26</td><td>30</td><td>0.528463</td><td>492.2633</td><td>8.7904</td></tr>
+<tr><td>²³⁵U</td><td>92</td><td>143</td><td>1.915065</td><td>1783.8830</td><td>7.5910</td></tr>
+</table>
+<svg class="fig" data-scene="scene-bindingEnergyMap-baChart" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="核子あたり結合エネルギーB/Aの棒グラフ。Dは1.1122、⁴Heは7.0740、¹²Cは7.6802、²⁸Siは8.4478、⁵⁶Feは8.7904で最大、²³⁵Uは7.5910MeV。計算した6つの核だけを描く。"></svg>
+<script type="application/json" id="scene-bindingEnergyMap-baChart">{"type":"bindingEnergyMap","phase":"baChart","mH1U":1.007825,"mNU":1.008665,"mDU":2.014102,"mTU":3.016049,"mHe3U":3.016029,"mHe4U":4.002603,"mC12U":12,"mSi28U":27.976927,"mFe56U":55.934937,"mKr92U":91.926156,"mBa141U":140.914411,"mU235U":235.04393,"uMeV":931.5,"meU":0.00054858,"hcEvNm":1240,"hJs":6.63e-34,"cMs":300000000,"eC":1.602e-19,"EnMeasMeV":14.1}</script>
+<p>B/A は D の 1.1122 MeV から増え、⁵⁶Fe の 8.7904 MeV で最大になり、²³⁵U では 7.5910 MeV まで下がります。陽子数と中性子数がそれぞれ保存される反応では、Q は「後の B の合計 − 前の B の合計」で決まるので、B/A が増える向きの反応はエネルギーを放出します。核子の種類が変わる組み替えでは B の差をそのまま Q とは書けず、後で監査します。軽い核同士の融合は B/A が増える向き、重い核の分裂も B/A が増える向きです。ところが Fe は B/A の頂点なので、Fe を割ると B/A は下がります。Fe の56個の核子を2つの ²⁸Si に組み替えた場合、結合エネルギーの合計は 2×236.5386 = 473.0772 MeV で、Fe の 492.2633 MeV より 19.1861 MeV 小さくなります。つまり結合だけの収支は 473.0772 − 492.2633 = −19.1861 MeV → −19.2 MeV で、エネルギーを入れる必要があります。<strong>「原子核を割れば必ずエネルギーが出る」は誤りです。</strong></p>
+<p>この収支を監査します。Fe（陽子26・中性子30）から2つの Si（陽子28・中性子28）への組み替えには、中性子2個が陽子2個に変わることも含まれます。原子質量の差で直接書くと Q = (55.934937 − 2×27.976927) × 931.5 = −17.6212 MeV となります。結合の収支 −19.1861 MeV との差 1.5649 MeV は、2(m<sub>n</sub>−m<sub>H</sub>)c<sup>2</sup> = 2×0.000840×931.5 = 1.5649 MeV、すなわち中性子2個と ¹H 原子2個の質量差に対応します。原子質量の差 −17.6212 MeV が原子同士のエネルギー収支であり、結合だけの収支 −19.1861 MeV との差は、核子の種類が変わる分（中性子2個→陽子2個）の数え方の違いです。どちらの書き方でも吸熱であり、Fe を割ってエネルギーは出ません。</p>
+<svg class="fig" data-scene="scene-bindingEnergyMap-feAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Fe分裂の監査。⁵⁶Feの結合エネルギー492.2633MeVに対し2つの²⁸Siの合計は473.0772MeVで19.1861MeV不足し吸熱。一方²³⁵Uの核分裂はΔm=0.186033uでQ=+173.2897MeVを放出する。"></svg>
+<script type="application/json" id="scene-bindingEnergyMap-feAudit">{"type":"bindingEnergyMap","phase":"feAudit","mH1U":1.007825,"mNU":1.008665,"mDU":2.014102,"mTU":3.016049,"mHe3U":3.016029,"mHe4U":4.002603,"mC12U":12,"mSi28U":27.976927,"mFe56U":55.934937,"mKr92U":91.926156,"mBa141U":140.914411,"mU235U":235.04393,"uMeV":931.5,"meU":0.00054858,"hcEvNm":1240,"hJs":6.63e-34,"cMs":300000000,"eC":1.602e-19,"EnMeasMeV":14.1}</script>
+<p>対照として ²³⁵U の核分裂を監査します。²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n では、電子数は 92 = 56+36 で一致するので原子質量をそのまま使えます。Δm = (235.043930 + 1.008665) − (140.914411 + 91.926156 + 3×1.008665) = 0.186033 u、Q = 0.186033 × 931.5 = 173.2897 MeV → 173 MeV の放出です。B の差からも、B(¹⁴¹Ba) = 1173.9825 MeV、B(⁹²Kr) = 783.1903 MeV の合計 1957.1728 MeV から B(²³⁵U) = 1783.8830 MeV を引いて 173.2897 MeV と一致します。U は B/A が Fe より小さいため、割ることで B/A の大きい側へ移れます。Fe と U で結論が逆になるのは、B/A の頂点のどちら側にいるかで決まります。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>B/A は Fe の 8.7904 MeV が最大。Fe→2Si は −19.1861 MeV（吸熱）、U 核分裂は +173.2897 MeV（放出）。次の③では、軽い核の融合 D+T の Q を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② B/A は D 1.1122・⁴He 7.0740・¹²C 7.6802・²⁸Si 8.4478・⁵⁶Fe 8.7904・²³⁵U 7.5910 MeV で Fe が最大、Fe→2Si の結合収支は −19.1861 MeV（原子質量の収支 −17.6212 MeV との差 1.5649 MeV は 2(m<sub>n</sub>−m<sub>H</sub>)c<sup>2</sup>）で吸熱、U 核分裂は Δm = 0.186033 u・Q = 173.2897 MeV で B の差からも一致することを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ D+T 反応の Q 値：Q = 17.5895 MeV、電子数は前後とも2個</h2>
+<p>スライスがまた変わりました。今度は D+T 反応そのものを見ます。反応前の質量は D + T = 2.014102 + 3.016049 = 5.030151 u、反応後は ⁴He + n = 4.002603 + 1.008665 = 5.011268 u です。質量は Δm = 5.030151 − 5.011268 = 0.018883 u だけ減り、Q = 0.018883 × 931.5 = 17.5895 MeV → 17.6 MeV が放出されます。B の差からも確かめられます。B(T) = 8.4822 MeV なので、Q = B(⁴He) − B(D) − B(T) = 28.2962 − 2.2244 − 8.4822 = 17.5895 MeV と一致します。質量差の経路と B の差の経路は同じ答えを与えます。</p>
+<svg class="fig" data-scene="scene-bindingEnergyMap-dtBalance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="D+T反応の質量収支。反応前はD2.014102uとT3.016049uの合計5.030151u、反応後は⁴He4.002603uと中性子1.008665uの合計5.011268uで、差Δm=0.018883uがQ=17.5895MeVになる。軸は5.000uからの拡大。"></svg>
+<script type="application/json" id="scene-bindingEnergyMap-dtBalance">{"type":"bindingEnergyMap","phase":"dtBalance","mH1U":1.007825,"mNU":1.008665,"mDU":2.014102,"mTU":3.016049,"mHe3U":3.016029,"mHe4U":4.002603,"mC12U":12,"mSi28U":27.976927,"mFe56U":55.934937,"mKr92U":91.926156,"mBa141U":140.914411,"mU235U":235.04393,"uMeV":931.5,"meU":0.00054858,"hcEvNm":1240,"hJs":6.63e-34,"cMs":300000000,"eC":1.602e-19,"EnMeasMeV":14.1}</script>
+<p>電子数を監査します。D 原子は電子1個、T 原子は電子1個で、反応前は合計2個です。⁴He 原子は電子2個、中性子は0個で、反応後も合計2個です。電子の数が前後で一致するので、原子質量をそのまま使って正しい Q が得られます。ここで罠を監査します。⁴He だけ核の質量（原子質量から電子2個分 2×0.00054858 u を引いた値）に置き換えると、反応後の質量が小さくなりすぎて、Q は 2m<sub>e</sub>c<sup>2</sup> = 1.0220 MeV だけ大きく出ます。誤った Q は 17.5895 + 1.0220 = 18.6115 MeV → 18.6 MeV です。原子質量と核質量を混ぜるときは、電子の数を反応の前後で数えることが監査の要点です。①の質量欠損で ¹H 原子を使えたのも、同じ理由です。</p>
+<svg class="fig" data-scene="scene-bindingEnergyMap-electronTrap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電子数監査。Dは電子1個、Tは電子1個で反応前は2個、⁴Heは電子2個、中性子は0個で反応後も2個。正しいQは17.5895MeV、⁴Heだけ電子2個分を引いた罠のQは18.6115MeVで1.0220MeVずれる。"></svg>
+<script type="application/json" id="scene-bindingEnergyMap-electronTrap">{"type":"bindingEnergyMap","phase":"electronTrap","mH1U":1.007825,"mNU":1.008665,"mDU":2.014102,"mTU":3.016049,"mHe3U":3.016029,"mHe4U":4.002603,"mC12U":12,"mSi28U":27.976927,"mFe56U":55.934937,"mKr92U":91.926156,"mBa141U":140.914411,"mU235U":235.04393,"uMeV":931.5,"meU":0.00054858,"hcEvNm":1240,"hJs":6.63e-34,"cMs":300000000,"eC":1.602e-19,"EnMeasMeV":14.1}</script>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Q = 17.5895 MeV（Δm = 0.018883 u、電子数は前後とも2個）。次の④では、この Q が中性子と ⁴He にどう配分されるかを求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Δm = 5.030151 − 5.011268 = 0.018883 u、Q = 17.5895 MeV で B の差 28.2962 − 2.2244 − 8.4822 からも一致し、電子数は前後とも2個、⁴He だけ核質量にした罠は Q = 18.6115 MeV（+1.0220 MeV）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 運動量保存による配分：E<sub>n</sub> = 14.0491 MeV、E<sub>He</sub> = 3.5404 MeV</h2>
+<p>最後から2つ目のスライスです。反応前は D と T が静止しているので、全運動量は 0 です。生まれた中性子と ⁴He は反対向きに飛び、運動量の大きさが等しくなります。|p<sub>n</sub>| = |p<sub>He</sub>| = p と置くと、非相対論では E<sub>n</sub> = p<sup>2</sup>/(2m<sub>n</sub>)、E<sub>He</sub> = p<sup>2</sup>/(2m<sub>He</sub>) なので、エネルギーの比は質量の逆比になります。E<sub>n</sub>：E<sub>He</sub> = m<sub>He</sub>：m<sub>n</sub> = 4.002603：1.008665 = 3.9682：1 です。和が Q = 17.5895 MeV であることから、E<sub>n</sub> = Q×m<sub>He</sub>/(m<sub>He</sub>+m<sub>n</sub>) = 14.0491 MeV → 14.0 MeV、E<sub>He</sub> = Q×m<sub>n</sub>/(m<sub>He</sub>+m<sub>n</sub>) = 3.5404 MeV → 3.54 MeV となります。<strong>軽い中性子の方が多くもらいます。</strong>共通の運動量は pc = √(2m<sub>n</sub>c<sup>2</sup>E<sub>n</sub>) = 162.4816 MeV → 162 MeV で、速さは中性子が v = 0.1729c、⁴He が v = 0.04358c です。速さの比も質量の逆比 3.9682 になります。</p>
+<svg class="fig" data-scene="scene-bindingEnergyMap-split" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="運動量配分。反応点から中性子と⁴Heが反対向きに飛び、運動量の大きさは等しくpc=162.4816MeV。中性子はEn=14.0491MeVでv=0.1729c、⁴HeはEHe=3.5404MeVでv=0.04358c。比は3.9682対1で質量の逆比。相対論厳密ではEn=14.0294、EHe=3.5601MeV。"></svg>
+<script type="application/json" id="scene-bindingEnergyMap-split">{"type":"bindingEnergyMap","phase":"split","mH1U":1.007825,"mNU":1.008665,"mDU":2.014102,"mTU":3.016049,"mHe3U":3.016029,"mHe4U":4.002603,"mC12U":12,"mSi28U":27.976927,"mFe56U":55.934937,"mKr92U":91.926156,"mBa141U":140.914411,"mU235U":235.04393,"uMeV":931.5,"meU":0.00054858,"hcEvNm":1240,"hJs":6.63e-34,"cMs":300000000,"eC":1.602e-19,"EnMeasMeV":14.1}</script>
+<p>相対論の厳密解を監査します。2体への崩壊の運動学で厳密に解くと、E<sub>n</sub> = 14.0294 MeV、E<sub>He</sub> = 3.5601 MeV、pc = 162.9725 MeV となります。和はどちらでも Q = 17.5895 MeV に一致しますが、配分は少し変わります。補正は E<sub>n</sub> が −0.140%、E<sub>He</sub> が +0.557% です。ここで丸めを正確な値から判定します。E<sub>n</sub> は非相対論 14.0491 MeV も厳密 14.0294 MeV も有効数字3桁では 14.0 MeV になります。しかし E<sub>He</sub> は非相対論 3.5404 MeV → 3.54 MeV、厳密 3.5601 MeV → 3.56 MeV と、<strong>有効数字3桁が変わります</strong>。pc も 162.4816 MeV → 162 MeV と 162.9725 MeV → 163 MeV で3桁が変わります。したがって「非相対論の答えは3桁まで厳密」とは言えません。主答は非相対論の 14.0491 MeV と 3.5404 MeV とし、補正量を明示するのがこの監査の結論です。中性子の速さ 0.1729c では相対論の効果が 0.1% の桁で効き始めます。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>pc = 162.4816 MeV、E<sub>n</sub> = 14.0491 MeV（相対論厳密 14.0294 MeV、−0.140%）、E<sub>He</sub> = 3.5404 MeV（厳密 3.5601 MeV、+0.557%）。次の⑤では、E<sub>n</sub> の測定値から質量へ逆算します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ |p<sub>n</sub>| = |p<sub>He</sub>| から E<sub>n</sub>：E<sub>He</sub> = 3.9682：1、E<sub>n</sub> = 14.0491 MeV（0.1729c）・E<sub>He</sub> = 3.5404 MeV（0.04358c）・pc = 162.4816 MeV、相対論厳密では E<sub>n</sub> = 14.0294 MeV（−0.140%）・E<sub>He</sub> = 3.5601 MeV（+0.557%）・pc = 162.9725 MeV で、E<sub>He</sub> と pc は有効数字3桁が変わることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 逆算測定：E<sub>n</sub> = 14.1 MeV から m<sub>T</sub> = 3.016117 u</h2>
+<p>最後のスライスです。今度は向きを逆にします。中性子の運動エネルギーが E<sub>n</sub> = 14.1 MeV と測定されたとします。④の配分の式を逆に解くと、Q = E<sub>n</sub>(m<sub>He</sub>+m<sub>n</sub>)/m<sub>He</sub> = 14.1 × 5.011268/4.002603 = 17.6532 MeV → 17.7 MeV です。質量差は Δm = Q/931.5 = 0.018951 u となり、質量収支 m<sub>T</sub> = m<sub>He</sub> + m<sub>n</sub> + Δm − m<sub>D</sub> = 4.002603 + 1.008665 + 0.018951 − 2.014102 = 3.016117 u → 3.02 u と逆算できます。</p>
+<svg class="fig" data-scene="scene-bindingEnergyMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定En=14.1MeVからQ=17.6532MeV、Δm=0.018951uを経てmT=3.016117u。表の値3.016049uとの差は+0.000068u。丸め範囲±0.05MeVはmTの±0.000067uに対応し、範囲の下限は3.016050u。"></svg>
+<script type="application/json" id="scene-bindingEnergyMap-inverse">{"type":"bindingEnergyMap","phase":"inverse","mH1U":1.007825,"mNU":1.008665,"mDU":2.014102,"mTU":3.016049,"mHe3U":3.016029,"mHe4U":4.002603,"mC12U":12,"mSi28U":27.976927,"mFe56U":55.934937,"mKr92U":91.926156,"mBa141U":140.914411,"mU235U":235.04393,"uMeV":931.5,"meU":0.00054858,"hcEvNm":1240,"hJs":6.63e-34,"cMs":300000000,"eC":1.602e-19,"EnMeasMeV":14.1}</script>
+<p>逆算を監査します。表の値は m<sub>T</sub> = 3.016049 u で、逆算値 3.016117 u との差は +0.000068 u です。これは測定値 14.1 MeV が有効数字3桁に丸められていることの伝播です。感度は dm<sub>T</sub>/dE<sub>n</sub> = (m<sub>He</sub>+m<sub>n</sub>)/(m<sub>He</sub>×931.5) = 0.001344 u/MeV なので、測定値の丸め ±0.05 MeV は m<sub>T</sub> の ±0.000067 u に対応します。E<sub>n</sub> = 14.05 MeV なら m<sub>T</sub> = 3.016050 u、14.15 MeV なら 3.016185 u となり、表の値 3.016049 u は丸め範囲の下限にほぼ一致します。逆算のずれは計算の誤りではなく、入力の丸めが伝播したものです。測定の桁数を増やせば、逆算の精度も上がります。</p>
+<div class="bridge"><strong>答え：</strong>⁴He の Δm = 0.030377 u、B = 28.2962 MeV、B/A = 7.0740 MeV。B/A は Fe の 8.7904 MeV が最大で、Fe を割る反応は −19.1861 MeV の吸熱、U の核分裂は +173.2897 MeV の放出。D+T の Q = 17.5895 MeV は中性子 14.0491 MeV と ⁴He 3.5404 MeV に配分され（相対論補正 −0.140% と +0.557%）、E<sub>n</sub> = 14.1 MeV の測定から m<sub>T</sub> = 3.016117 u と逆算できる（差 +0.000068 u は丸めの伝播）。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ E<sub>n</sub> = 14.1 MeV → Q = 17.6532 MeV → Δm = 0.018951 u → m<sub>T</sub> = 3.016117 u、表との差 +0.000068 u は感度 0.001344 u/MeV による丸めの伝播（±0.05 MeV → ±0.000067 u、範囲 3.016050〜3.016185 u）であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠と監査</h2>
+<p>罠A：原子核を割れば必ずエネルギーが出る——まちがいです。⁵⁶Fe を2つの ²⁸Si に組み替えると結合エネルギーの合計は 492.2633 MeV から 473.0772 MeV へ減り、Q = −19.1861 MeV の吸熱です。割ってエネルギーが出るのは、B/A が小さい側（U の 7.5910 MeV）から大きい側へ移るときだけです。Fe は B/A の頂点にいるため、割っても融合しても B/A は下がります。</p>
+<p>罠B：原子質量と核質量を混ぜてもよい——まちがいです。D+T で ⁴He だけ核質量（電子2個分を引く）にすると Q = 18.6115 MeV となり、正しい 17.5895 MeV から 1.0220 MeV ずれます。原子質量を使うときは、反応の前後で電子の数が一致していることを数えて確かめます。D+T では前後とも2個、U 核分裂では 92 = 56+36 で一致します。</p>
+<p>罠C：エネルギーは半分ずつ分け合う——まちがいです。半分なら 8.7948 MeV ずつですが、正しくは E<sub>n</sub> = 14.0491 MeV、E<sub>He</sub> = 3.5404 MeV です。運動量の大きさが等しいため、E = p<sup>2</sup>/(2m) から軽い方が多くもらいます。比は質量の逆比 3.9682：1 です。</p>
+<p>罠D：重い方が多くもらう（質量に比例して配分する）——まちがいです。質量に比例させると E<sub>n</sub> = 3.5404 MeV、E<sub>He</sub> = 14.0491 MeV と入れ替わります。速さも軽い方が速く、v<sub>n</sub> = 0.1729c に対して v<sub>He</sub> = 0.04358c です。運動量が等しい条件では、E ∝ 1/m です。</p>
+<p>罠E：B/A が最大なのは一番重い核である——まちがいです。²³⁵U の B そのものは 1783.8830 MeV と最大ですが、B/A は 7.5910 MeV で、Fe の 8.7904 MeV より小さいです。核の安定さの目安は合計ではなく1核子あたりです。重い核ほど合計が大きいのは、核子が多いからにすぎません。</p>
+<p>罠F：非相対論の配分は有効数字3桁まで厳密である——まちがいです。E<sub>He</sub> は非相対論 3.5404 MeV（3.54 MeV）と厳密 3.5601 MeV（3.56 MeV）で3桁が変わり、pc も 162 MeV と 163 MeV で変わります。E<sub>n</sub> はどちらも 14.0 MeV になりますが、補正 −0.140% は存在します。3桁で一致するかどうかは量ごとに正確な値から判定します。</p>
+<p>向きの監査をします。Q の符号は「前の質量 − 後の質量」で決まります。D+T では質量が減るので Q &gt; 0（放出）、Fe の組み替えでは結合が減るので Q &lt; 0（吸熱）です。配分では、軽い中性子が速く遠くへ飛び、重い ⁴He はゆっくり反対向きに進みます。逆算では、E<sub>n</sub> が大きいほど Q が大きく、m<sub>T</sub> も大きく出ます。測定値 14.1 MeV は厳密な配分 14.0491 MeV より大きいので、逆算した m<sub>T</sub> が表より +0.000068 u 大きく出る向きと一致します。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Fe を割ると −19.1861 MeV の吸熱（罠Aではない）、電子数を混ぜると Q = 18.6115 MeV（罠Bではない）、配分は半分ずつでなく 14.0491 と 3.5404 MeV（罠Cではない）、軽い方が多くもらい比は質量の逆比 3.9682（罠Dではない）、B/A 最大は Fe で U は 7.5910 MeV（罠Eではない）、E<sub>He</sub> は3桁が 3.54→3.56 と変わる（罠Fではない）ことを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変えたら</h2>
+<p>(A) 反応を D+D → ³He + n に変える場合です。Δm = 2×2.014102 − (3.016029 + 1.008665) = 0.003510 u、Q = 3.2696 MeV → 3.27 MeV です。B の差からも、B(³He) = 7.7184 MeV なので Q = 7.7184 − 2×2.2244 = 3.2696 MeV と一致します。配分は E<sub>n</sub> = 2.4501 MeV → 2.45 MeV（v = 0.0722c）、E<sub>He3</sub> = 0.8194 MeV → 0.819 MeV（v = 0.02415c）、pc = 67.8541 MeV → 67.9 MeV です。D+T より Q が小さいのは、³He の B/A が ⁴He より小さいためです。中性子が多くもらう向きは変わりません。</p>
+<p>(B) 光子で D を割る γ + D → p + n のしきい値を求める場合です。D をばらすには少なくとも B<sub>D</sub> = 2.2244 MeV → 2.22 MeV が必要です。ただし生成物が反跳する分、厳密なしきい値は少し大きく、E<sub>thr</sub> = [(m<sub>H</sub>+m<sub>n</sub>)<sup>2</sup> − m<sub>D</sub><sup>2</sup>]c<sup>2</sup>/(2m<sub>D</sub>) = 2.2257 MeV で、B<sub>D</sub> より +0.059%（0.0013 MeV）大きいです。光子の波長は λ = hc/E です。hc = 1240 eV·nm の経路では λ = 1240/(2.2244×10<sup>6</sup>) nm = 557.4 fm、h = 6.63×10<sup>−34</sup> J·s から直接計算する経路では hc = 1241.5730 eV·nm となり λ = 558.2 fm です。正確な値では 557.4482 fm と 558.1553 fm で、差は 0.7072 fm（0.127%）です。有効数字3桁では 557 fm と 558 fm となり一致しません。この差は物理の差ではなく、hc = 1240 という定数の丸めによるものです。2つの経路は「3桁で一致する」のではなく、<strong>定数の丸めの範囲で一致します</strong>。厳密なしきい値 2.2257 MeV を使うと λ は 557.1 fm と 557.8 fm へ移りますが、経路間の差の帰属は変わりません。</p>
+<svg class="fig" data-scene="scene-bindingEnergyMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたら。(A)D+D→³He+nではEn=2.4501MeV、EHe3=0.8194MeVでQ=3.2696MeV。(B)γ+Dのしきい値は2.2244MeV（反跳込み2.2257MeV）で、波長はhc経路557.4fmと直接経路558.2fm、差は定数の丸めによる。λ軸は550fmからの拡大。"></svg>
+<script type="application/json" id="scene-bindingEnergyMap-vary">{"type":"bindingEnergyMap","phase":"vary","mH1U":1.007825,"mNU":1.008665,"mDU":2.014102,"mTU":3.016049,"mHe3U":3.016029,"mHe4U":4.002603,"mC12U":12,"mSi28U":27.976927,"mFe56U":55.934937,"mKr92U":91.926156,"mBa141U":140.914411,"mU235U":235.04393,"uMeV":931.5,"meU":0.00054858,"hcEvNm":1240,"hJs":6.63e-34,"cMs":300000000,"eC":1.602e-19,"EnMeasMeV":14.1}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ (A) D+D では Δm = 0.003510 u・Q = 3.2696 MeV・E<sub>n</sub> = 2.4501 MeV・E<sub>He3</sub> = 0.8194 MeV・pc = 67.8541 MeV、(B) γ+D のしきい値は B<sub>D</sub> = 2.2244 MeV（厳密 2.2257 MeV、+0.059%）で、λ は 557.4 fm と 558.2 fm の差 0.7072 fm が定数の丸めによるもので3桁一致とは言わないことを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第39問です。①質量欠損では、⁴He の Δm = 0.030377 u から B = 28.2962 MeV、B/A = 7.0740 MeV を求めました。②B/A 監査では、Fe の 8.7904 MeV が最大であること、Fe を割る反応が −19.1861 MeV の吸熱であること、U の核分裂が +173.2897 MeV の放出であることを確かめました。③Q 値では、D+T の Q = 17.5895 MeV を質量差と B の差の2経路で求め、電子数の監査で罠の 18.6115 MeV と区別しました。④運動量配分では、E<sub>n</sub> = 14.0491 MeV と E<sub>He</sub> = 3.5404 MeV を求め、相対論補正 −0.140% と +0.557% を明示しました。⑤逆算測定では、E<sub>n</sub> = 14.1 MeV から m<sub>T</sub> = 3.016117 u を求め、ずれ +0.000068 u が丸めの伝播であることを確かめました。系で切り、橋渡し量「Δm → B → B/A → Q → |p| → m<sub>T</sub> の逆算」でつなぐことが、この問題の要点です。質量の差がエネルギーになり、エネルギーの測定が質量に戻ります。</p>
+<p>土台で確かめる：<a href="decay.html">第27問・放射性崩壊</a>（原子核の崩壊の土台。HJ は質量の差とエネルギーの換算が主題）、<a href="collision.html">第12問・運動量・衝突</a>（運動量保存の土台。HJ の配分は静止した系からの2体の分離）、<a href="wheatstone-bridge-map.html">組み合わせ問題HI・切り分けマップ第38問 左枝の分圧→右枝の分圧→零位の比→ずれの電流監査→逆算測定</a>（前問。HI は電位の一致から、HJ はエネルギーの測定から逆算する）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBindingEnergyMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
