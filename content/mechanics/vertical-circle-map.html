@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定</h1>
+<p>鉛直面内の円運動を考えます。質量 m = 0.50 kg の小球を、長さ L = 0.80 m の軽い糸で固定した支点につなぎ、最下点から水平に v<sub>0</sub> = 8.0 m/s で打ち出します。g = 10 m/s<sup>2</sup> とし、糸は伸びず、摩擦と空気抵抗はないものとします。角度 θ は鉛直下向きから測ります（最下点で θ = 0°、最上点で θ = 180°）。最下点からの高さは h = L(1−cosθ) です。求めるものは、(1) 各点での速さ、(2) 糸の張力とその監査、(3) 糸がたるまないための最小の初速、(4) 初速が足りないときにたるんだ後の運動、(5) 棒とループ（内側のレール）ではどう変わるか、(6) 測定値から初速を逆算できるか、です。答えの一部は先に言っておくと、最上点の張力は 15.0000 N → 15.0 N で、糸がたるまない最小の初速は 6.3246 m/s → 6.32 m/s です。初速を 5.0 m/s に落とすと、糸は θ = 112.0243° → 112° でたるみます。鉛直面内の円運動では、速さが高さで変わることと、張力が場所で変わることが要点です。</p>
+<p>取り違えやすいのは、最上点の張力の式と、たるみの条件です。最上点では重力も向心力の一部を担うので、張力は mv<sup>2</sup>/L より小さくなります。また「張力が0なら速さも0」と考えると、たるみの閾値を間違えます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>エネルギー（速さ）→張力の監査（半径方向）→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算</strong>で切り分けます。橋渡し量は、速さ v(θ)、張力 T(θ)、たるみ角 θ<sub>s</sub> です。v(θ) が決まれば張力が決まり、T(θ) が0になる場所がたるみの始まりです。</p>
+<p><strong>モデルの明記：</strong>糸・棒・ループを区別します。糸は引くことしかできないので、張力 T ≥ 0 が必要です。棒は押すこともできるので、最上点に届けば回れます。ループは内側のレールで、垂直抗力 N ≥ 0 が必要で、糸と同じ条件になります。たるんだ後の放物運動では、糸が再び張る時刻は扱いません。監査する区間（たるんだ高さへ戻るまで）では、支点からの距離が L より小さいことを確かめ、糸はたるんだままであると述べます。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>エネルギー</th><th>張力・半径方向</th><th>共通</th></tr>
+<tr><td>与件</td><td>v<sub>0</sub> = 8.0 m/s（変えたら 5.0 m/s）</td><td>糸は引くのみ T ≥ 0、棒は押せる、ループは N ≥ 0</td><td>m = 0.50 kg、L = 0.80 m、g = 10 m/s<sup>2</sup>、θ は鉛直下向きから</td></tr>
+<tr><td>式</td><td colspan="3">h = L(1−cosθ)、v<sup>2</sup> = v<sub>0</sub><sup>2</sup> − 2gL(1−cosθ)、T = mv<sup>2</sup>/L + mg·cosθ、たるみは T = 0、放物運動は接線方向の初速度で始まる</td></tr>
+</table>
+<p>土台になっている問題：<a href="circle.html">第10問：円運動</a>（円運動の土台。HU の新しい点は、速さが高さで変わり、張力が場所で変わることです）、<a href="loop.html">組み合わせ問題F：ループ・ザ・ループ（エネルギー＋円運動）</a>（ループの土台。HU の新しい点は、糸・棒・ループの条件の違いと、たるんだ後の放物運動、逆算までを切り分けることです）。関連として<a href="conical-pendulum-map.html">組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定</a>も押さえておきます（HQ は水平面内の円運動で速さが一定、HU は鉛直面内で速さが変わります）。前問：<a href="bohr-orbit-map.html">組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定</a>（HT は軌道と準位を切り分け、HU はエネルギーと半径方向の式を切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でエネルギーから速さを求めます（高さが決まれば速さが決まります）。②で半径方向の式から張力を監査します（T は cosθ に比例し、下と上の差は 6mg です）。③でたるみの閾値を求めます（糸とループは √(5gL)、棒は √(4gL)）。④でたるんだ後の放物運動を監査します。⑤で棒とループの極限を監査します。⑥で測定値から初速へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-verticalCircleMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①エネルギーではv上=5.6569m/s。②張力の監査ではT差=30.0000N。③たるみの閾値ではv0≥6.3246m/s。④放物運動ではh=1.2289m。⑤棒とループでは押す力5.0000N。⑥逆算ではv0=8.0000m/s。下段は模式図で、半径L×55px/mの円と下・横・上の球。橋渡し量はv(θ)・T(θ)・θsで、T差=6mg。"></svg>
+<script type="application/json" id="scene-verticalCircleMap-map">{"type":"verticalCircleMap","phase":"map","m":0.5,"L":0.8,"g":10,"v0":8,"v0Vary":5,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①エネルギー</td><td>v<sup>2</sup> = v<sub>0</sub><sup>2</sup> − 2gL(1−cosθ)</td><td>下・横・上の速さ</td><td><strong>v<sub>上</sub> = 5.6569 m/s、v<sup>2</sup> は 64.0000 / 48.0000 / 32.0000</strong></td></tr>
+<tr><td>②張力の監査</td><td>T = mv<sup>2</sup>/L + mg·cosθ</td><td>下・横・上の張力と曲線</td><td><strong>T下 = 45.0000 N、T上 = 15.0000 N、差は 6mg</strong></td></tr>
+<tr><td>③たるみの閾値</td><td>T<sub>上</sub> ≥ 0 ⇔ v<sub>上</sub><sup>2</sup> ≥ gL</td><td>糸・ループ・棒の最小初速</td><td><strong>糸とループは 6.3246 m/s、棒は 5.6569 m/s</strong></td></tr>
+<tr><td>④放物運動</td><td>T = 0 で接線方向へ</td><td>v<sub>0</sub> = 5.0 のたるみと最高点</td><td><strong>θ<sub>s</sub> = 112.0243°、h<sub>max</sub> = 1.2289 m</strong></td></tr>
+<tr><td>⑤棒とループ</td><td>棒は押せる、N ≥ 0 は糸と同じ</td><td>押す力と折り返しの監査</td><td><strong>棒は最上点で 5.0000 N 押す</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>v<sub>0</sub> = √((T/m−g)L)</td><td>T下と θ<sub>s</sub> から初速</td><td><strong>45.0000 N → 8.0000 m/s、112.0243° → 5.0000 m/s</strong></td></tr>
+</table>
+<ul>
+<li>① エネルギー——v<sup>2</sup> は下 64.0000・横 48.0000・上 32.0000 で、v<sub>横</sub> = 6.9282 m/s、v<sub>上</sub> = 5.6569 m/s。K は 16.0000 → 12.0000 → 8.0000 J、U は 0 → 4.0000 → 8.0000 J で和は 16.0000 J のまま</li>
+<li>② 張力の監査——T下 = 45.0000・T横 = 30.0000・T上 = 15.0000 N。T = 30 + 15cosθ と cosθ に比例し、差 T下−T上 = 30.0000 N = 6mg が張ったまま1周する限り成り立つ</li>
+<li>③ たるみの閾値——最上点の最小速さは √(gL) = 2.8284 m/s。糸とループは v<sub>0</sub> ≥ √(5gL) = 6.3246 m/s、棒は v<sub>0</sub> ≥ √(4gL) = 5.6569 m/s で最上点では 5.0000 N 押す</li>
+<li>④ 放物運動——v<sub>0</sub> = 5.0 では θ<sub>s</sub> = 112.0243°・h<sub>s</sub> = 1.1000 m・v<sub>s</sub> = 1.7321 m/s でたるむ。速度は鉛直から 22.0243° 傾き、最高点は 1.2289 m、たるんだ高さへ戻るのは 0.3211 s 後で水平に 0.2086 m 進む</li>
+<li>⑤ 棒とループ——棒で v<sub>0</sub> = 5.0 は θ = 124.2289°・h = 1.2500 m で折り返し、棒は 2.8125 N 押す。棒の閾値を糸に使うと 131.8103° でたるむ。ループは糸と同じ条件でレールを離れる</li>
+<li>⑥ 逆算——T下 = 45.0000 N から v<sub>0</sub> = 8.0000 m/s、θ<sub>s</sub> = 112.0243° から v<sub>0</sub> = 5.0000 m/s。θ<sub>s</sub> の ±1° の誤差では 4.9609 / 5.0385 m/s、T下の ±1% では 7.9549 / 8.0449 m/s で感度は小さい</li>
+<li>⑦ 罠：最上点で mg を忘れる（20.0000 N）、v<sub>上</sub> = v<sub>0</sub> とする（35.0000 N）、T<sub>上</sub> = 0 なら v<sub>上</sub> = 0 とする（正しくは 2.8284 m/s）、糸に棒の閾値 5.6569 m/s を使う</li>
+<li>⑧ 変えたら：閾値ちょうど v<sub>0</sub> = 6.3246 m/s（T上 = 0.0000 N）、m = 1.0000 kg（張力は2倍で速さは不変）、v<sub>0</sub> = 10.0000 m/s（T上 = 37.5000 N でも差は 6mg のまま）</li>
+</ul>
+<p>図の縮尺：切り分けマップ下段の円の半径は L×55 px/m、①②の円の半径は L×105 px/m で、速さの矢印は v×7 px/(m/s)、張力と重力の矢印は力×1.6 px/N です。②の曲線の軸は θ が 0°→60 px・180°→380 px、T が 0 N→240 px で 1 N が 3.2 px です。③の v<sub>0</sub> 軸は 4 m/s→60 px で 1 m/s が 64 px、④の円と弧は 105 px/m で速度矢印は向きだけを示す 36 px、⑤の力の矢印は 4 px/N、⑥の v<sub>0</sub> 軸は 4.8 m/s→60 px で 1 m/s が 750 px です。③⑤⑦の箱は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① エネルギー：速さは高さで決まる</h2>
+<p>まずスライスを決めます。見るのはエネルギーです。張力は糸の方向に働き、運動の向きと直交するので仕事をしません。仕事をするのは重力だけです。最下点を高さの基準とすると、角度 θ の点の高さは h = L(1−cosθ) で、力学的エネルギーの保存から (1/2)mv<sup>2</sup> + mgh = (1/2)mv<sub>0</sub><sup>2</sup>、つまり v<sup>2</sup> = v<sub>0</sub><sup>2</sup> − 2gL(1−cosθ) となります。v<sub>0</sub> = 8.0 m/s では、最下点（θ = 0°）で v<sup>2</sup> = 64.0000 → 64.0、横（θ = 90°）で v<sup>2</sup> = 48.0000 → 48.0、v<sub>横</sub> = 6.9282 m/s → 6.93 m/s、最上点（θ = 180°）で v<sup>2</sup> = 32.0000 → 32.0、v<sub>上</sub> = 5.6569 m/s → 5.66 m/s です。途中も求められます。θ = 60° では v<sup>2</sup> = 56.0000 → 56.0、v = 7.4833 m/s → 7.48 m/s、θ = 120° では v<sup>2</sup> = 40.0000 → 40.0、v = 6.3246 m/s → 6.32 m/s です。高さが決まれば速さが決まり、θ が大きいほど高く、遅くなります。</p>
+<svg class="fig" data-scene="scene-verticalCircleMap-energySpeed" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーのスライス。半径L×105px/mの円と下・横・上の球。速さの矢印は接線方向で長さv×7px/(m/s)。v0=8.0000、v横=6.9282、v上=5.6569m/s。v²は64.0000/48.0000/32.0000。Kは16.0000/12.0000/8.0000J、Uは0.0000/4.0000/8.0000Jで和は16.0000J。"></svg>
+<script type="application/json" id="scene-verticalCircleMap-energySpeed">{"type":"verticalCircleMap","phase":"energySpeed","m":0.5,"L":0.8,"g":10,"v0":8,"v0Vary":5,"sensF":1.01}</script>
+<p>エネルギーを監査します。運動エネルギーは K = (1/2)mv<sup>2</sup> で、下 16.0000 J → 16.0 J、横 12.0000 J → 12.0 J、上 8.0000 J → 8.00 J です。位置エネルギーは U = mgh で、下 0.0000 J、横 4.0000 J → 4.00 J、上 8.0000 J → 8.00 J です。どの点でも K + U = 16.0000 J で、図の右側の数値がその監査です。最上点では K<sub>上</sub> + ΔU = 8.0000 + 8.0000 = 16.0000 J = K<sub>下</sub> となります。向心加速度 v<sup>2</sup>/L も監査できます。下 80.0000 m/s<sup>2</sup> → 80.0 m/s<sup>2</sup>、横 60.0000 m/s<sup>2</sup> → 60.0 m/s<sup>2</sup>、上 40.0000 m/s<sup>2</sup> → 40.0 m/s<sup>2</sup> で、速さの2乗に比例して減ります。次の②では、この向心加速度を半径方向の力で説明します。速さが一定でないことが、水平面内の円運動（HQ）との違いです。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v(θ)（v<sup>2</sup> は下 64.0000・横 48.0000・上 32.0000）。次の②では、v<sup>2</sup>/L に重力の半径成分を組み合わせて張力を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① v<sup>2</sup> = v<sub>0</sub><sup>2</sup> − 2gL(1−cosθ) で下 64.0000・横 48.0000・上 32.0000、v<sub>横</sub> = 6.9282・v<sub>上</sub> = 5.6569 m/s、K + U = 16.0000 J が全点で成り立つことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 張力の監査：半径方向の式と、差 6mg</h2>
+<p>張力のスライスです。半径方向（支点向きを正）では、張力 T と重力の半径成分 mg·cosθ の合力が向心力になります。式は T + mg·cosθ = mv<sup>2</sup>/L、つまり T = mv<sup>2</sup>/L + mg·cosθ です。最下点では cosθ = 1 で、T<sub>下</sub> = 40.0000 + 5.0000 = 45.0000 N → 45.0 N です。横では cosθ = 0 で重力は接線方向に働くので、T<sub>横</sub> = 30.0000 + 0.0000 = 30.0000 N → 30.0 N です。最上点では cosθ = −1 で、T<sub>上</sub> = 20.0000 − 5.0000 = 15.0000 N → 15.0 N です。最上点では重力が支点向きに働き、向心力の一部を担うので、張力は mv<sup>2</sup>/L = 20.0000 N より小さくなります。これを忘れるのが罠1です。途中では θ = 60° で T = 37.5000 N → 37.5 N、θ = 120° で T = 22.5000 N → 22.5 N です。</p>
+<svg class="fig" data-scene="scene-verticalCircleMap-tensionAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="張力の監査。半径L×105px/mの円と下・横・上の球。Tの矢印は支点向きで長さT×1.6px/N（45N=72px）、mgの矢印は下向きで同じ縮尺。T下=45.0000、T横=30.0000、T上=15.0000N。mv²/Lは40.0000/30.0000/20.0000Nで、T下-T上=30.0000N=6mg。"></svg>
+<script type="application/json" id="scene-verticalCircleMap-tensionAudit">{"type":"verticalCircleMap","phase":"tensionAudit","m":0.5,"L":0.8,"g":10,"v0":8,"v0Vary":5,"sensF":1.01}</script>
+<p>張力を監査します。v<sup>2</sup> の式を代入すると、T = (m/L)(v<sub>0</sub><sup>2</sup> − 2gL) + 3mg·cosθ となります。主ケースでは T = 30 + 15cosθ で、T は cosθ に比例する直線です。θ = 60° で 37.5000 N、θ = 120° で 22.5000 N となり、代入した値と一致します。差を取ると T<sub>下</sub> − T<sub>上</sub> = 30.0000 N = 6mg で、v<sub>0</sub> によらず、張ったまま1周する限り成り立ちます。これが監査の不変量です。途中も等間隔で、T<sub>下</sub> − T<sub>横</sub> = 15.0000 N = 3mg、T<sub>横</sub> − T<sub>上</sub> = 15.0000 N = 3mg です。半径方向の式でも監査できます。最下点では T<sub>下</sub> − mg = 40.0000 N = m×80.0000 m/s<sup>2</sup>、最上点では T<sub>上</sub> + mg = 20.0000 N = m×40.0000 m/s<sup>2</sup> で、①の向心加速度と一致します。</p>
+<svg class="fig" data-scene="scene-verticalCircleMap-tensionCurve" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="張力の曲線。θ軸は0°から180°（60pxから380px）、T軸は0Nが240pxで1Nが3.2px。v0=8はT=30+15cosθで15.0000N以上を保つ。v0=5はT=5.625+15cosθでθs=112.0243°で0を切り、破線は124.2289°まで負になる（張ったままでは届かない）。"></svg>
+<script type="application/json" id="scene-verticalCircleMap-tensionCurve">{"type":"verticalCircleMap","phase":"tensionCurve","m":0.5,"L":0.8,"g":10,"v0":8,"v0Vary":5,"sensF":1.01}</script>
+<p>曲線で監査します。v<sub>0</sub> = 8.0 の曲線 T = 30 + 15cosθ は、θ = 180° でも 15.0000 N で、0 には届きません。糸はたるまずに1周します。v<sub>0</sub> = 5.0 の曲線は T = 5.625 + 15cosθ で、θ = 60° で 13.1250 N → 13.1 N、θ = 90° で 5.6250 N → 5.63 N と減り、θ<sub>s</sub> = 112.0243° で 0 を切ります。破線は張ったまま進んだ場合の延長で、折り返しの θ = 124.2289° では T = −2.8125 N → −2.81 N となります。糸は押せないので、この負の領域には入れません。曲線が 0 を切る場所が、次の③④のたるみの始まりです。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>T(θ) = 30 + 15cosθ（v<sub>0</sub> = 8.0）、T<sub>下</sub> − T<sub>上</sub> = 6mg。次の③では、T<sub>上</sub> ≥ 0 の条件から最小の初速を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② T = mv<sup>2</sup>/L + mg·cosθ で T<sub>下</sub> = 45.0000・T<sub>横</sub> = 30.0000・T<sub>上</sub> = 15.0000 N、T = 30 + 15cosθ、T<sub>下</sub> − T<sub>上</sub> = 30.0000 N = 6mg、v<sub>0</sub> = 5.0 の曲線が 112.0243° で 0 を切ることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ たるみの閾値：糸とループは √(5gL)、棒は √(4gL)</h2>
+<p>閾値のスライスです。糸がたるまない条件は、最も張力の小さい最上点で T<sub>上</sub> ≥ 0 であることです。T<sub>上</sub> = mv<sub>上</sub><sup>2</sup>/L − mg ≥ 0 から v<sub>上</sub><sup>2</sup> ≥ gL となり、最上点の最小速さは v<sub>上,min</sub> = √(gL) = 2.8284 m/s → 2.83 m/s です。張力が 0 でも速さは 0 ではありません。重力だけで向心力をまかなう速さが残ります。これを取り違えるのが罠3です。エネルギーから v<sub>上</sub><sup>2</sup> = v<sub>0</sub><sup>2</sup> − 4gL なので、条件は v<sub>0</sub><sup>2</sup> ≥ 5gL、つまり v<sub>0</sub> ≥ √(5gL) = 6.3246 m/s → 6.32 m/s です。ループ（内側のレール）も、垂直抗力 N<sub>上</sub> = mv<sub>上</sub><sup>2</sup>/L − mg ≥ 0 が必要で、糸とまったく同じ条件になります。主ケースの v<sub>0</sub> = 8.0 m/s は閾値より大きく、T<sub>上</sub> = 15.0000 N の余裕があります。</p>
+<svg class="fig" data-scene="scene-verticalCircleMap-slackThreshold" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="たるみの閾値。糸はT上≥0.0000でv上≥2.8284、v0≥6.3246m/s。ループはN上≥0.0000で糸と同じ。棒はv上≥0.0000でv0≥5.6569m/s、最上点で押す力5.0000N。下段はv0軸（4m/s→60px、1m/sが64px）で5.0000・5.6569・6.3246・8.0000の目盛り。"></svg>
+<script type="application/json" id="scene-verticalCircleMap-slackThreshold">{"type":"verticalCircleMap","phase":"slackThreshold","m":0.5,"L":0.8,"g":10,"v0":8,"v0Vary":5,"sensF":1.01}</script>
+<p>棒では条件が変わります。棒は押すことができるので、最上点で速さが 0 でも落ちません。必要なのは最上点に届くことだけで、v<sub>0</sub><sup>2</sup> ≥ 4gL、つまり v<sub>0</sub> ≥ √(4gL) = 5.6569 m/s → 5.66 m/s です。ちょうどこの初速では、最上点で v<sub>上</sub> = 0.0000 m/s となり、棒は重力とつり合う 5.0000 N → 5.00 N（= mg）で球を押します。糸に棒の閾値を使うのが罠4で、糸では √(5gL) が必要です。閾値の大小は 5.0000（変えたら）&lt; 5.6569（棒）&lt; 6.3246（糸・ループ）&lt; 8.0000（主ケース）で、図の軸がその監査です。次の④では、閾値に届かない v<sub>0</sub> = 5.0 m/s で何が起こるかを見ます。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>v<sub>上,min</sub> = 2.8284 m/s、糸とループの閾値 6.3246 m/s、棒の閾値 5.6569 m/s。次の④では、v<sub>0</sub> = 5.0 m/s のたるみ点と、その後の放物運動を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ T<sub>上</sub> ≥ 0 ⇔ v<sub>上</sub><sup>2</sup> ≥ gL で v<sub>上,min</sub> = 2.8284 m/s、糸とループは v<sub>0</sub> ≥ 6.3246 m/s、棒は v<sub>0</sub> ≥ 5.6569 m/s で最上点では 5.0000 N 押すことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ たるんだ後の放物運動：接線方向へ飛び出す</h2>
+<p>放物運動のスライスです。v<sub>0</sub> = 5.0 m/s では、T = 0 の条件から cosθ<sub>s</sub> = (2gL − v<sub>0</sub><sup>2</sup>)/(3gL) = −0.3750 → −0.375、θ<sub>s</sub> = 112.0243° → 112° で糸がたるみます。たるみ点の高さは h<sub>s</sub> = 1.1000 m → 1.10 m、速さは v<sub>s</sub><sup>2</sup> = 3.0000 → 3.00、v<sub>s</sub> = 1.7321 m/s → 1.73 m/s です。エネルギーを監査すると、K = 0.7500 J → 0.750 J、U = 5.5000 J → 5.50 J で、和は 6.2500 J → 6.25 J = (1/2)mv<sub>0</sub><sup>2</sup> と一致します。張ったまま進めば v = 0 になる折り返しは cosθ = −0.5625 → −0.563、θ = 124.2289° → 124°、h = 1.2500 m → 1.25 m ですが、糸はその手前でたるむので、そこには届きません。②の曲線で T が負になる領域に対応します。</p>
+<svg class="fig" data-scene="scene-verticalCircleMap-slackProjectile" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="たるんだ後の放物運動。半径L×105px/mの円。たるみ点はθs=112.0243°でv=1.7321m/s、速度矢印は接線方向で鉛直から22.0243°（向きのみ36px）。放物弧は最高点hmax=1.2289mを経てたるんだ高さへ戻る。vx=0.6495、vy=1.6057m/s、t=0.3211s、水平距離x=0.2086m。"></svg>
+<script type="application/json" id="scene-verticalCircleMap-slackProjectile">{"type":"verticalCircleMap","phase":"slackProjectile","m":0.5,"L":0.8,"g":10,"v0":8,"v0Vary":5,"sensF":1.01}</script>
+<p>たるんだ瞬間、球は円の接線方向へ飛び出します。θ<sub>s</sub> = 112.0243° では、接線は鉛直から 22.0243° → 22.0° 傾き、水平からは 67.9757° → 68.0° の向きです。成分は、水平成分が支点の鉛直線へ戻る向きに 0.6495 m/s → 0.650 m/s、上向き成分が 1.6057 m/s → 1.61 m/s です。横の点（θ = 90°）では速度は真上を向くので、そこを過ぎた 112.0243° では、速度は真上から支点側へ 22.0243° 傾きます。その後は重力だけが働く放物運動です。上向き成分から、たるみ点からの上がり幅は v<sub>y</sub><sup>2</sup>/(2g) = 0.1289 m → 0.129 m で、最高点は h<sub>max</sub> = 1.2289 m → 1.23 m です。たるんだ高さへ戻るのは t = 2v<sub>y</sub>/g = 0.3211 s → 0.321 s 後で、その間に水平へ 0.2086 m → 0.209 m 進みます。最高点でも水平成分の運動エネルギー 0.1055 J → 0.105 J が残るので、最高点は棒の折り返し 1.2500 m より低くなります。監査として、最高点で K + U = 0.1055 + 6.1445 = 6.2500 J となります。</p>
+<p>糸がたるんだままであることを監査します。支点からの距離は、最高点で 0.7682 m → 0.768 m、たるんだ高さへ戻った点で 0.6117 m → 0.612 m で、どちらも L = 0.80 m より小さいです。監査区間全体でも距離は L を越えません。球は円の内側を進み、糸はたるんだままです。糸が再び張る時刻はこの問題の範囲外で、ここでは求めません。接線方向へ飛び出すことと、円の内側へ落ちていくことが、このスライスの要点です。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>θ<sub>s</sub> = 112.0243°、v<sub>s</sub> = 1.7321 m/s、h<sub>max</sub> = 1.2289 m。次の⑤では、同じ v<sub>0</sub> = 5.0 m/s を棒とループで監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ v<sub>0</sub> = 5.0 では θ<sub>s</sub> = 112.0243°・h<sub>s</sub> = 1.1000 m・v<sub>s</sub> = 1.7321 m/s でたるみ、速度は鉛直から 22.0243°（水平成分 0.6495・上向き成分 1.6057 m/s）、最高点 1.2289 m、戻る時刻 0.3211 s、水平距離 0.2086 m、支点からの距離が L 未満で糸がたるんだままであることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 棒とループの極限監査：押せるかどうか</h2>
+<p>極限の監査です。まず最上点を見ます。糸では T<sub>上</sub> ≥ 0 が必要で、閾値ちょうどでは T<sub>上</sub> = 0.0000 N、重力 mg = 5.0000 N だけが向心力になります。ループでも N<sub>上</sub> ≥ 0 で同じです。棒では最上点で v<sub>上</sub> = 0.0000 m/s でもよく、棒が 5.0000 N で押して重力とつり合います。押せるかどうかが、糸と棒の違いです。次に v<sub>0</sub> = 5.0 m/s の棒を見ます。棒ではたるみがなく、球は θ = 124.2289°、h = 1.2500 m で折り返します。折り返しでは v = 0.0000 m/s で、棒は半径方向に 2.8125 N → 2.81 N 押します。重力の半径成分とつり合う力です。糸ではこの点に届かず、112.0243° でたるんで放物運動に入りました。同じ初速でも、棒は円の上を往復し、糸は円を離れます。</p>
+<svg class="fig" data-scene="scene-verticalCircleMap-rodLoopLimit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="棒とループの極限監査。上段は最上点の力で矢印は4px/N。糸はmg=5.0000Nだけが向心力でv0≥6.3246、ループはN=0.0000で同じ、棒は5.0000N押してv0≥5.6569。下段は棒でv0=5.0000の折り返しθ=124.2289°で押す力2.8125N、v=0.0000。糸は112.0243°でたるむ。"></svg>
+<script type="application/json" id="scene-verticalCircleMap-rodLoopLimit">{"type":"verticalCircleMap","phase":"rodLoopLimit","m":0.5,"L":0.8,"g":10,"v0":8,"v0Vary":5,"sensF":1.01}</script>
+<p>極限を監査します。棒の閾値 v<sub>0</sub> = 5.6569 m/s を糸に使うと、cosθ<sub>s</sub> = −0.6667 → −0.667、θ<sub>s</sub> = 131.8103° → 132° でたるみ、たるみ点の速さは 2.3094 m/s → 2.31 m/s です。最上点には届きません。ループでは、v<sub>0</sub> = 5.0 m/s の球は糸と同じ 112.0243° でレールを離れ、ループの内側へ放物運動で落ちます。条件 N ≥ 0 と T ≥ 0 が同じ式になるためです。3つの道具の違いは、最上点で負の力を許すかどうかだけです。糸とループは許さず、棒だけが許します。③の閾値 √(5gL) と √(4gL) の差は、この1点から生じます。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>棒は最上点で 5.0000 N 押せて閾値が 5.6569 m/s、糸とループは押せず閾値が 6.3246 m/s。v<sub>0</sub> = 5.0 m/s の棒は 124.2289° で 2.8125 N 押して折り返します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 糸とループは最上点で押せず閾値 6.3246 m/s、棒は 5.0000 N 押せて閾値 5.6569 m/s、棒の v<sub>0</sub> = 5.0 は 124.2289° で 2.8125 N 押して折り返し、棒の閾値を糸に使うと 131.8103° でたるむことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：測定値から初速を復元する</h2>
+<p>最後のスライスです。今度は向きを逆にします。最下点の張力を測って T<sub>下</sub> = 45.0000 N → 45.0 N を得たとします。T<sub>下</sub> = mv<sub>0</sub><sup>2</sup>/L + mg を v<sub>0</sub> について解くと v<sub>0</sub> = √((T<sub>下</sub>/m − g)L) です。途中値は T<sub>下</sub>/m − g = 80.0000 → 80.0、×L で 64.0000 → 64.0、平方根を取って v<sub>0</sub> = 8.0000 m/s → 8.00 m/s と復元できます。もう1つの経路は、たるみ角の測定です。v<sub>0</sub> = 5.0 m/s の実験で θ<sub>s</sub> = 112.0243° を測ったとすると、v<sub>0</sub> = √(2gL − 3gL·cosθ<sub>s</sub>) = √(16 + 9.0000) = √25.0000 = 5.0000 m/s → 5.00 m/s となります。張力と角度、2つの測定経路がどちらも初速を復元します。</p>
+<svg class="fig" data-scene="scene-verticalCircleMap-inverseMeasure" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。T下=45.0000Nから÷m-g=80.0000、×L=64.0000、√64.0000でv0=8.0000m/s。θs=112.0243°からは16+9.0000=25.0000でv0=5.0000m/s。下段はv0軸（4.8m/s→60px、1m/sが750px）で、θsの-1°で4.9609、+1°で5.0385m/s。T±1%では7.9549〜8.0449m/s。"></svg>
+<script type="application/json" id="scene-verticalCircleMap-inverseMeasure">{"type":"verticalCircleMap","phase":"inverseMeasure","m":0.5,"L":0.8,"g":10,"v0":8,"v0Vary":5,"sensF":1.01}</script>
+<p>逆算を監査します。復元した v<sub>0</sub> = 8.0000 m/s から②を計算し直すと T<sub>下</sub> = 45.0000 N に戻ります。感度も見ます。たるみ角の測定が ±1° ずれると、復元値は 4.9609 m/s → 4.96 m/s（−1°）と 5.0385 m/s → 5.04 m/s（+1°）で、ずれは 0.04 m/s 程度です。張力の測定が ±1% ずれると、7.9549 m/s → 7.95 m/s と 8.0449 m/s → 8.04 m/s です。どちらの経路でも、測定の小さな誤差が初速の大きな誤差にはなりません。たるみ角は、たるむ直前の糸の向きとして測れる量で、初速の測定に使えます。</p>
+<div class="bridge"><strong>橋渡し量（⑥の答え）：</strong>T<sub>下</sub> = 45.0000 N → v<sub>0</sub> = 8.0000 m/s、θ<sub>s</sub> = 112.0243° → v<sub>0</sub> = 5.0000 m/s。感度は θ<sub>s</sub> の ±1° で 4.9609 / 5.0385 m/s、T<sub>下</sub> の ±1% で 7.9549 / 8.0449 m/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ T<sub>下</sub> = 45.0000 N から 80.0000 → 64.0000 → v<sub>0</sub> = 8.0000 m/s、θ<sub>s</sub> = 112.0243° から 16 + 9.0000 = 25.0000 で v<sub>0</sub> = 5.0000 m/s、感度が θ<sub>s</sub> の ±1° で 4.9609 / 5.0385 m/s、T<sub>下</sub> の ±1% で 7.9549 / 8.0449 m/s であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠と変えたら</h2>
+<p>罠1：最上点の張力を mv<sup>2</sup>/L = 20.0000 N とする——まちがいです。最上点では重力も支点向きに働くので、正しくは 20.0000 − 5.0000 = 15.0000 N です。半径方向の式に重力の成分を入れることで検出できます。罠2：最上点の速さを v<sub>上</sub> = v<sub>0</sub> とする——まちがいです。エネルギーを忘れると T<sub>上</sub> = 35.0000 N になりますが、正しくは高さ 1.6000 m → 1.60 m の分だけ遅くなり、v<sub>上</sub> = 5.6569 m/s で T<sub>上</sub> = 15.0000 N です。罠3：T<sub>上</sub> = 0 なら v<sub>上</sub> = 0 とする——まちがいです。張力が 0 でも、重力だけで向心力をまかなう v<sub>上,min</sub> = 2.8284 m/s が残ります。T<sub>上</sub> = 0 の式 mv<sup>2</sup>/L = mg から検出できます。</p>
+<svg class="fig" data-scene="scene-verticalCircleMap-trapAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠と変えたら。罠1は20.0000に対して正15.0000N。罠2は35.0000に対して正15.0000N。罠3はT上=0でv上=0に対して正v上=2.8284m/s。罠4は5.6569に対して正6.3246m/s。変えたらAはv0=6.3246でT上=0.0000N、Bはm=1.0000kgでT下=90.0000N、Cはv0=10.0000でT上=37.5000N。"></svg>
+<script type="application/json" id="scene-verticalCircleMap-trapAudit">{"type":"verticalCircleMap","phase":"trapAudit","m":0.5,"L":0.8,"g":10,"v0":8,"v0Vary":5,"sensF":1.01}</script>
+<p>罠4：糸の閾値に棒の √(4gL) = 5.6569 m/s を使う——まちがいです。糸は押せないので √(5gL) = 6.3246 m/s が必要です。5.6569 m/s の糸は 131.8103° でたるむことで検出できます。4つの罠はすべて、半径方向の式・エネルギー・T = 0 の式・押せるかどうかのどれかで検出できます。</p>
+<p>(A) 初速を閾値ちょうど v<sub>0</sub> = 6.3246 m/s に変える場合です。v<sub>上</sub> = 2.8284 m/s、T<sub>上</sub> = 0.0000 N、T<sub>下</sub> = 30.0000 N → 30.0 N、T<sub>横</sub> = 15.0000 N → 15.0 N です。差は 30.0000 N = 6mg のままです。(B) 質量を m = 1.0000 kg → 1.00 kg に変える場合です。速さは質量によらないので v<sub>上</sub> = 5.6569 m/s のまま、張力は2倍で T<sub>下</sub> = 90.0000 N → 90.0 N、T<sub>横</sub> = 60.0000 N → 60.0 N、T<sub>上</sub> = 30.0000 N → 30.0 N、差は 60.0000 N = 6mg（m = 1.0000 kg の mg）です。K<sub>下</sub> = 32.0000 J → 32.0 J になります。(C) 初速を v<sub>0</sub> = 10.0000 m/s → 10.0 m/s に変える場合です。v<sub>上</sub><sup>2</sup> = 68.0000 → 68.0、v<sub>上</sub> = 8.2462 m/s → 8.25 m/s、T<sub>上</sub> = 37.5000 N → 37.5 N、T<sub>下</sub> = 67.5000 N → 67.5 N、v<sub>横</sub> = 9.1652 m/s → 9.17 m/s、T<sub>横</sub> = 52.5000 N → 52.5 N です。差 T<sub>下</sub> − T<sub>上</sub> = 30.0000 N = 6mg は初速によらず成り立ちます。3つの変奏とも、手順（エネルギーと半径方向の式で切り分け、v(θ)・T(θ)・θ<sub>s</sub> を橋渡し量として、閾値と極限で監査する）は同じです。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠1の 20.0000 N に対して正は 15.0000 N、罠2の 35.0000 N はエネルギーの忘れ、罠3に対して正は v<sub>上</sub> = 2.8284 m/s、罠4の 5.6569 m/s に対して正は 6.3246 m/s、変えたらA〜Cの値（T<sub>上</sub> = 0.0000 N、T<sub>下</sub> = 90.0000 N、T<sub>上</sub> = 37.5000 N でも差は 6mg）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第50問です。①エネルギーでは、速さが高さで決まることを見ました（v<sup>2</sup> は 64.0000 / 48.0000 / 32.0000、K + U = 16.0000 J）。②張力の監査では、半径方向の式から T<sub>下</sub> = 45.0000・T<sub>横</sub> = 30.0000・T<sub>上</sub> = 15.0000 N を得て、T = 30 + 15cosθ と差 6mg の不変量を見ました。③たるみの閾値では、糸とループが 6.3246 m/s、棒が 5.6569 m/s であることを見ました。④放物運動では、v<sub>0</sub> = 5.0 m/s の球が 112.0243° でたるみ、接線方向へ飛び出して最高点 1.2289 m に達することを見ました。⑤棒とループの極限監査では、押せるかどうかが閾値の差を生むことを見ました。⑥逆算測定では、張力とたるみ角の2経路から初速を復元し、感度が小さいことを見ました。エネルギーと半径方向の式で切り分け、橋渡し量「v(θ)・T(θ)・θ<sub>s</sub>」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="circle.html">第10問：円運動</a>（円運動の土台。HU の新しい点は速さと張力の変化）、<a href="loop.html">組み合わせ問題F：ループ・ザ・ループ（エネルギー＋円運動）</a>（ループの土台）、<a href="conical-pendulum-map.html">組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定</a>（水平面内の円運動との対照）、<a href="bohr-orbit-map.html">組み合わせ問題HT：切り分けマップ第49問 ボーア模型：軌道の量子化→エネルギーの監査→光子の放出→系列と対応原理の監査→極限の監査→逆算測定</a>（前問。HT は軌道と準位、HU はエネルギーと半径方向）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboVerticalCircleMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
