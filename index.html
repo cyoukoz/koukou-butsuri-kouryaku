@@ -1589,6 +1589,12 @@
   <p><a href="content/mechanics/restitution-bounce-map.html">切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-restitution-bounce-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第60問。平均の取り方（〈v²〉か〈v〉²か、等方性の1/3）と並進・回転の切り分け（壁の衝突→圧力の導出→温度と速さ→内部エネルギー→代表速度→罠→変化→逆算）で切り、橋渡し量（p・T・v<sub>rms</sub>・U）でつなぐ。設定は二原子分子の理想気体 n = 0.50 mol、M = 0.028 kg/mol、V = 0.010 m³、T = 300 K、R = 8.31 J/(mol·K)（壁の監査は1辺0.10 mの箱で1分子だけを見る。圧力の導出では箱の1辺は消える）。GE（気体ピストンの状態変化）とは違い、IE は状態方程式の背後にある分子の運動まで切り分ける。HY（カルノーサイクル）とは違い、IE はサイクルの熱効率ではなく温度そのものを分子の速さとして監査する。ID（反発係数の列）とは違い、IE は1個の球の衝突の列ではなく多数の分子の衝突の平均で切り分ける。①壁の衝突：Δt = 6.6667×10⁻⁴ s、力積2.7907×10⁻²³ kg·m/s、平均の力4.1860×10⁻²⁰ N。②圧力の導出：〈v²〉 = 267107.1429、〈v<sub>x</sub>²〉 = 89035.7143、p = Nm〈v<sub>x</sub>²〉/V = (1/3)Nm〈v²〉/V = nRT/V = 124650.0000 Pa。③温度と速さ：v<sub>rms</sub> = 516.8241 m/s、75 Kで258.4120、1200 Kで1033.6482（√T）。④内部エネルギー：並進1869.7500 J＋回転1246.5000 J＝3116.2500 J、C<sub>v</sub> = 20.7750、γ = 1.4000。⑤代表速度：v<sub>mp</sub> = 421.9851〈〈v〉 = 476.1592〈v<sub>rms</sub> = 516.8241 m/s、比√(3/2) = 1.2247。⑥罠：〈v〉²使用（105806.2062 Paは誤り）、1/3なし（373950.0000 Paは誤り）、二原子に(3/2)nRT、v<sub>rms</sub>∝Tもまちがい。⑦変化：T = 1200 Kでp = 498600.0000 Pa（4倍）・v = 1033.6482 m/s（2倍）・U = 12465.0000 J。等温膨張ではp = 62325.0000 Pa、Uとvは不変。⑧逆算：M = 0.028000 kg/mol、T = 300.0000 K、感度はpの+1%でMが−0.9901%。橋渡し量は「p・T・v<sub>rms</sub>・U」。</p>
+  <p><a href="content/mechanics/kinetic-theory-map.html">切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-kinetic-theory-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2316,6 +2322,8 @@
       p.comboRiverCrossingMapDone ? '進捗：組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定は未完了';
     document.getElementById('progress-combo-restitution-bounce-map').textContent =
       p.comboRestitutionBounceMapDone ? '進捗：組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-kinetic-theory-map').textContent =
+      p.comboKineticTheoryMapDone ? '進捗：組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2613,6 +2621,7 @@
     document.getElementById('progress-combo-capacitor-series-dielectric-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-river-crossing-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-restitution-bounce-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-kinetic-theory-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
