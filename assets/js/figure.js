@@ -11995,13 +11995,13 @@ function bankedCurveMapDerived(data) {
     const P = { x: Px, y: Py };
     const C = { x: Px + ballR * nHat.x, y: Py + ballR * nHat.y };
     const nTip = { x: C.x + N * scale * nHat.x, y: C.y + N * scale * nHat.y };
-    const fTip = { x: C.x + f * scale * downHat.x, y: C.y + f * scale * downHat.y };
+    const fTip = { x: Px + f * scale * downHat.x, y: Py + f * scale * downHat.y };
     const mgTip = { x: C.x, y: C.y + mg * scale };
     return {
       P, C, ballR, scale, N, f, nTip, fTip, mgTip,
-      nArrow: seg(C.x, C.y, nTip.x, nTip.y), fArrow: seg(C.x, C.y, fTip.x, fTip.y), mgArrow: seg(C.x, C.y, mgTip.x, mgTip.y),
+      nArrow: seg(C.x, C.y, nTip.x, nTip.y), fArrow: seg(Px, Py, fTip.x, fTip.y), mgArrow: seg(C.x, C.y, mgTip.x, mgTip.y),
       nH: seg(nTip.x, nTip.y, C.x, nTip.y), nV: seg(C.x, nTip.y, C.x, C.y),
-      fH: seg(fTip.x, fTip.y, C.x, fTip.y), fV: seg(C.x, fTip.y, C.x, C.y),
+      fH: seg(fTip.x, fTip.y, Px, fTip.y), fV: seg(Px, fTip.y, Px, Py),
       vertRef: seg(C.x, C.y - (N * scale + 8), C.x, C.y),
       arc: arcPts(C, arcR), arcR, arcC: { x: C.x, y: C.y },
     };
@@ -12026,7 +12026,7 @@ function bankedCurveMapDerived(data) {
   const fl = {
     C: { x: 205, y: 157 }, ballR: 13, road: seg(40, 170, 370, 170),
     nArrow: seg(205, 157, 205, 157 - mg * aScale), mgArrow: seg(205, 157, 205, 157 + mg * aScale),
-    fArrow: seg(205, 157, 205 - flat.fAtV0 * aScale, 157),
+    fArrow: seg(205, 170, 205 - flat.fAtV0 * aScale, 170),
     barScale: 0.02,
     bars: mkBars([{ id: 'f0', y: 226, val: flat.fAtV0 }, { id: 'fmax', y: 249, val: flat.fmax }, { id: 'f25', y: 272, val: flat.fAt25 }], 140, () => 0.02),
   };
@@ -37943,7 +37943,7 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
       const nu = { x: (sec.nTip.x - sec.C.x) / segLen(sec.nArrow), y: (sec.nTip.y - sec.C.y) / segLen(sec.nArrow) };
       if (!near(nu.x, d.nHat.x, 1e-9) || !near(nu.y, d.nHat.y, 1e-9)) return false;
       if (f !== 0) {
-        const fu = { x: (sec.fTip.x - sec.C.x) / segLen(sec.fArrow), y: (sec.fTip.y - sec.C.y) / segLen(sec.fArrow) };
+        const fu = { x: (sec.fTip.x - sec.P.x) / segLen(sec.fArrow), y: (sec.fTip.y - sec.P.y) / segLen(sec.fArrow) };
         const sg = Math.sign(f);
         if (!near(fu.x, sg * d.downHat.x, 1e-9) || !near(fu.y, sg * d.downHat.y, 1e-9)) return false;
       }
@@ -37954,8 +37954,11 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
       const nSum = { x: (sec.nH.x2 - sec.nH.x1) + (sec.nV.x2 - sec.nV.x1), y: (sec.nH.y2 - sec.nH.y1) + (sec.nV.y2 - sec.nV.y1) };
       if (!near(nSum.x, sec.C.x - sec.nTip.x, 1e-9) || !near(nSum.y, sec.C.y - sec.nTip.y, 1e-9)) return false;
       const fSum = { x: (sec.fH.x2 - sec.fH.x1) + (sec.fV.x2 - sec.fV.x1), y: (sec.fH.y2 - sec.fH.y1) + (sec.fV.y2 - sec.fV.y1) };
-      if (!near(fSum.x, sec.C.x - sec.fTip.x, 1e-9) || !near(fSum.y, sec.C.y - sec.fTip.y, 1e-9)) return false;
-      if (!near(sec.nH.x2, sec.C.x, 1e-9) || !near(sec.fH.x2, sec.C.x, 1e-9) || !near(sec.vertRef.x1, sec.C.x, 1e-9)) return false;
+      if (!near(fSum.x, sec.P.x - sec.fTip.x, 1e-9) || !near(fSum.y, sec.P.y - sec.fTip.y, 1e-9)) return false;
+      if (!near(sec.nH.x2, sec.C.x, 1e-9) || !near(sec.fH.x2, sec.P.x, 1e-9) || !near(sec.vertRef.x1, sec.C.x, 1e-9)) return false;
+      // 摩擦矢印は接触点 P から描く（中心から描くと球に隠れる）。始点は P、先端は球の外。
+      if (!near(sec.fArrow.x1, sec.P.x, 1e-9) || !near(sec.fArrow.y1, sec.P.y, 1e-9)) return false;
+      if (f !== 0 && !(Math.hypot(sec.fTip.x - sec.C.x, sec.fTip.y - sec.C.y) > sec.ballR)) return false;
       // θ の弧：始点は鉛直上、終点の角度（鉛直から）は θ、全点が半径 arcR の上。
       const a0 = sec.arc[0], aE = sec.arc[sec.arc.length - 1];
       if (!near(a0.x, sec.C.x, 1e-9) || !near(a0.y, sec.C.y - sec.arcR, 1e-9)) return false;
@@ -37972,9 +37975,10 @@ if (scene.type === 'slopeRailInductionTerminalMap') {
     if (!checkSection(d.hi.sec, d.high.N, d.high.f)) return ['③断面が一致しません'];
     if (!checkSection(d.lo.sec1, d.low.N, d.low.f)) return ['④v=10 の断面が一致しません'];
     if (!checkSection(d.lo.sec2, d.park.N, d.park.f)) return ['④駐車の断面が一致しません'];
-    if (!(d.hi.sec.fTip.x < d.hi.sec.C.x && d.hi.sec.fTip.y > d.hi.sec.C.y)) return ['③摩擦が斜面下向きであることが一致しません'];
-    if (!(d.lo.sec1.fTip.x > d.lo.sec1.C.x && d.lo.sec1.fTip.y < d.lo.sec1.C.y)) return ['④摩擦が斜面上向きであることが一致しません'];
+    if (!(d.hi.sec.fTip.x < d.hi.sec.P.x && d.hi.sec.fTip.y > d.hi.sec.P.y)) return ['③摩擦が斜面下向きであることが一致しません'];
+    if (!(d.lo.sec1.fTip.x > d.lo.sec1.P.x && d.lo.sec1.fTip.y < d.lo.sec1.P.y)) return ['④摩擦が斜面上向きであることが一致しません'];
     if (!near(segLen(d.fl.nArrow), d.mg * d.aScale, 1e-9) || !near(segLen(d.fl.fArrow), d.flat.fAtV0 * d.aScale, 1e-9)) return ['①矢印が一致しません'];
+    if (!near(d.fl.fArrow.x1, d.fl.C.x, 1e-9) || !near(d.fl.fArrow.y1, d.fl.C.y + d.fl.ballR, 1e-9) || !(Math.hypot(d.fl.fArrow.x2 - d.fl.C.x, d.fl.fArrow.y2 - d.fl.C.y) > d.fl.ballR)) return ['①摩擦矢印が接触点から球の外へ描かれることと一致しません'];
     if (!checkBars(d.fl.bars, () => d.fl.barScale) || !(d.fl.bars[0].w < d.fl.bars[1].w) || !(d.fl.bars[2].w > d.fl.bars[1].w)) return ['①棒が一致しません'];
     if (!checkBars(d.hi.bars, () => d.hi.barScale) || !(d.hi.bars[0].w < d.hi.bars[1].w)) return ['③限界の棒が一致しません'];
     if (!checkBars(d.tr.bars, (b) => b.scale) || !(d.tr.bars[0].w < d.tr.bars[1].w) || !(d.tr.bars[2].w < d.tr.bars[3].w) || !(d.tr.bars[4].w < d.tr.bars[5].w)) return ['⑤棒が一致しません'];
@@ -67462,7 +67466,7 @@ function drawBase(svg, scene) {
       arrow(s.fArrow, '#b00');
       circ(s.C.x, s.C.y, s.ballR, '#ffd24d');
       txtEnd(196, 72, 'N', '#06c');
-      txtMid(192, 134, 'f', '#b00');
+      txtEnd(186, 160, 'f', '#b00');
       txt(214, 210, 'mg');
       txt(24, 120, '中心←');
       txt(24, 214, 'f [N]（v=v0）', '#555');
@@ -67495,7 +67499,7 @@ function drawBase(svg, scene) {
       const sec = d.hi.sec;
       drawSection(sec, d.hi.road, true, true);
       txtEnd(177, 86, 'N', '#06c');
-      txtEnd(174, 146, 'f', '#b00');
+      txtEnd(178, 164, 'f', '#b00');
       txtEnd(148, 140, 'θ');
       txt(214, 208, 'mg');
       txt(24, 120, '中心←');
@@ -67516,7 +67520,7 @@ function drawBase(svg, scene) {
       txtMid(287, 48, '駐車 v=0');
       txtEnd(114, 100, 'N', '#06c');
       txtEnd(262, 72, 'N', '#06c');
-      txt(154, 150, 'f', '#b00');
+      txt(158, 190, 'f', '#b00');
       txt(308, 114, 'f', '#b00');
       txtEnd(96, 128, 'θ');
       txtEnd(240, 92, 'θ');
