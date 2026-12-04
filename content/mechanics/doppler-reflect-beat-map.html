@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HS：切り分けマップ第48問 反射ドップラー：直接音→壁の音源化→うなり→波長と時刻の監査→極限の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HS：切り分けマップ第48問 反射ドップラー：直接音→壁の音源化→うなり→波長と時刻の監査→極限の監査→逆算測定</h1>
+<p>まっすぐな道の右端に大きな壁があります。振動数 f<sub>0</sub> = 495 Hz の音を出し続ける車（音源）が、壁へ向かって速さ u = 34 m/s で近づきます。観測者は音源の後ろ（壁と反対側）で静止しています。音速は V = 340 m/s（無風）です。壁は音を完全に反射し、壁自身は動きません。時刻の切り分け用に、t = 0 で音源は壁から 340 m の位置にあり、観測者は音源の 68 m 後ろにいます。求めるものは、(1) 観測者が聞く直接音の振動数、(2) 壁で反射して戻る音の振動数、(3) 2つの音のうなり、(4) 波長と到達時刻による監査、(5) 音源の速さを変えたときの極限、(6) 聞こえた振動数から音源の速さを逆算できるか、です。答えの一部は先に言っておくと、直接音は 450.0000 Hz、反射音は 550.0000 Hz、うなりは 100.0000 Hz です。反射音を決めるのは音源の速さそのものではなく、「壁が受け取った振動数をそのまま出す」ことです。</p>
+<p>反射ドップラーで取り違えやすいのは、反射音にもう一度ドップラー効果をかけてしまうことです。壁は動いていないので、反射で変わるのは音の進む向きだけで、波長と振動数は変わりません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>直接音（音源→観測者）→壁の音源化（音源→壁→観測者）→うなり→波長と時刻の監査→極限の監査→逆算</strong>で切り分けます。橋渡し量は、壁が受け取る振動数 f<sub>w</sub> と、前方・後方の波長 λ<sub>front</sub>・λ<sub>back</sub> です。f<sub>w</sub> が決まれば反射音が決まり、波長が決まれば「壁は受け取った振動数をそのまま出す」ことを波長で監査できます。</p>
+<p><strong>モデルの明記：</strong>音はまっすぐな道に沿って1次元で伝わります。壁は静止した完全反射面とし、反射の前後で波長と振動数は変わらず、進む向きだけが逆になります。観測者は静止しています（変えたらCだけ、観測者も壁へ向かって動きます）。音源は壁に着くまで同じ速さで近づき続けます。表示は有効数字3桁とし、厳密値（4桁、波長は6桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>音源</th><th>壁・観測者</th><th>共通</th></tr>
+<tr><td>与件</td><td>f<sub>0</sub> = 495 Hz、u = 34 m/s（壁へ接近）</td><td>壁は静止・完全反射、観測者は静止</td><td>V = 340 m/s、t = 0 で壁まで 340 m、観測者は 68 m 後ろ</td></tr>
+<tr><td>式</td><td colspan="3">f<sub>d</sub> = f<sub>0</sub>V/(V+u)、f<sub>w</sub> = f<sub>0</sub>V/(V−u)、f<sub>r</sub> = f<sub>w</sub>、λ<sub>front</sub> = (V−u)/f<sub>0</sub>、λ<sub>back</sub> = (V+u)/f<sub>0</sub>、うなり = |f<sub>r</sub>−f<sub>d</sub>|</td></tr>
+</table>
+<p>土台になっている問題：<a href="doppler.html">第18問：ドップラー効果</a>（音源が動くときの振動数の土台。HS の新しい点は、壁が受け取った振動数を静止音源として出し直すことです）、<a href="string-sound-beat-map.html">組み合わせ問題GF：切り分けマップ第9問 弦の振動→空気中の音→うなり</a>（うなりの切り分けの土台。HS の新しい点は、うなりの2つの音が直接音と反射音であることです）。関連として<a href="travelling-wave.html">第23問：進行波・位相</a>も押さえておきます（波面の間隔＝波長を数える監査の土台です）。前問：<a href="two-body-spring-map.html">組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定</a>（HR は重心と相対運動を切り分け、HS は音の経路を切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で直接音を切り分けます（音源が観測者から遠ざかるので分母は V+u です）。②で壁の音源化を切り分けます（壁は受け取った振動数をそのまま出します）。③で2つの音のうなりを求めます。④で波長と到達時刻を使って4重に監査します。⑤で速さの極限を監査します。⑥で聞こえた振動数から速さへ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-dopplerReflectBeatMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①直接音ではfd=450.0000。②壁の音源化ではfw=550.0000。③うなりでは100.0000Hz。④波長と時刻では2.2000s。⑤極限の監査ではu→Vで発散。⑥逆算ではu=34.0000。下段は模式図で、観測者・音源・壁と波面。波面の間隔はλ×70px/m、uの矢印はu×1.6px/(m/s)。橋渡し量はfw・λ前・λ後。"></svg>
+<script type="application/json" id="scene-dopplerReflectBeatMap-map">{"type":"dopplerReflectBeatMap","phase":"map","V":340,"f0":495,"u":34,"distWall":340,"distObs":68,"tAudit":60,"uA":17,"f0B":440,"uObsC":34,"uLimits":[0,34,170,306],"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①直接音</td><td>音源が遠ざかる（分母 V+u）</td><td>f<sub>d</sub>、λ<sub>back</sub></td><td><strong>f<sub>d</sub> = 450.0000 Hz、λ<sub>back</sub> = 0.755556 m</strong></td></tr>
+<tr><td>②壁の音源化</td><td>壁は静止（反射で λ・f は不変）</td><td>f<sub>w</sub>、f<sub>r</sub>、λ<sub>front</sub></td><td><strong>f<sub>w</sub> = f<sub>r</sub> = 550.0000 Hz、λ<sub>front</sub> = 0.618182 m</strong></td></tr>
+<tr><td>③うなり</td><td>2つの音を同時に聞く</td><td>うなりの振動数と周期</td><td><strong>100.0000 Hz、周期 0.0100 s</strong></td></tr>
+<tr><td>④波長と時刻の監査</td><td>λ = V/f、波面の数、到達時刻</td><td>調和平均、波面の通過率、到達時刻</td><td><strong>調和平均 495.0000 Hz、反射音 2.2000 s 到達</strong></td></tr>
+<tr><td>⑤極限の監査</td><td>u &lt; V が必要</td><td>u = 0・34・170・306 の対照</td><td><strong>u → V で f<sub>r</sub> は発散</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>f<sub>r</sub>/f<sub>d</sub> = (V+u)/(V−u)</td><td>比と、うなりの2次方程式</td><td><strong>u = 34.0000 m/s</strong></td></tr>
+</table>
+<ul>
+<li>① 直接音——f<sub>d</sub> = 495×340/374 = 450.0000 Hz。後方の波長 λ<sub>back</sub> = 0.755556 m は V/f<sub>d</sub> と一致し、静止時の 1.1000 倍に伸びている</li>
+<li>② 壁の音源化——壁は f<sub>w</sub> = 495×340/306 = 550.0000 Hz を受け取り、そのまま出すので f<sub>r</sub> = 550.0000 Hz。前方の波長 0.618182 m は反射後もそのまま</li>
+<li>③ うなり——|550.0000 − 450.0000| = 100.0000 Hz、周期 0.0100 s。f<sub>0</sub> = 495 Hz の音は誰も聞いていない（壁も 550.0000 Hz を聞く）</li>
+<li>④ 波長と時刻の監査——λ<sub>front</sub> = V/f<sub>r</sub>、λ<sub>back</sub> = V/f<sub>d</sub>、調和平均 495.0000 Hz、波面の数え方（306 m に 495 個→550 個/s）、到達時刻（直接音 0.2000 s・反射音 2.2000 s・うなり 780 回）で4重に確かめる</li>
+<li>⑤ 極限の監査——u = 0 でうなり 0、u = 170 m/s でうなり 660.0000 Hz、u = 306 m/s で f<sub>r</sub> = 4950.0000 Hz。u → V で発散し、u ≥ V では設定自体が成り立たない</li>
+<li>⑥ 逆算——比 11:9 から u = 34.0000 m/s。うなりだけからも2次方程式 u<sup>2</sup> + 3366u − 115600 = 0 で同じ値。感度は、うなり+1%で 34.3332 m/s、f<sub>r</sub> の測定+1%で 35.6738 m/s</li>
+<li>⑦ 罠：反射音を二重にドップラーさせる（605.0000 Hz）、うなりを f<sub>r</sub>−f<sub>0</sub> とする（55.0000 Hz）、直接音の符号を取り違える（うなり 0）、うなりを差の半分とする（50.0000 Hz）、前方の波長を λ<sub>0</sub> のままにする</li>
+<li>⑧ 変えたら：u = 17 m/s（うなり 49.6241 Hz、調和平均はやはり 495.0000 Hz）、f<sub>0</sub> = 440 Hz（うなり 88.8889 Hz）、観測者も追う（f<sub>r</sub> = 605.0000 Hz で罠1が正しくなる）</li>
+</ul>
+<p>図の縮尺：切り分けマップと①②の波面の間隔は λ×70 px/m（マップ）・λ×60 px/m（①②）、u の矢印は u×1.6〜1.8 px/(m/s)、③の波形は横軸 16000 px/s・振幅1波 34 px、④の波長の対照は λ×120 px/m、④の時刻図は位置 0.8 px/m・時刻 32 px/s です。⑤の箱と⑦の箱は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① 直接音：遠ざかる音源で f<sub>d</sub> = 450.0000 Hz</h2>
+<p>まずスライスを決めます。見るのは音源から観測者へ直接届く音です。音源は観測者から遠ざかっているので、音源が後ろへ出した波面の間隔は広がります。音源は1秒に 495 個の波面を出しますが、その1秒のあいだに音源自身が 34 m 進むので、後方の波面は (V+u) = 374 m の範囲に広がります。したがって後方の波長は λ<sub>back</sub> = (V+u)/f<sub>0</sub> = 374/495 = 0.755556 m → 0.756 m です。観測者が聞く振動数は、波長から f<sub>d</sub> = V/λ<sub>back</sub> = 340/0.755556 = 450.0000 Hz → 450 Hz、式で書けば f<sub>d</sub> = f<sub>0</sub>V/(V+u) = 495×340/374 = 450.0000 Hz です。静止時の波長 λ<sub>0</sub> = V/f<sub>0</sub> = 0.686869 m → 0.687 m に対して、後方は 1.1000 倍 → 1.10 倍に伸びています。遠ざかる音源の音が低くなるのは、この波長の伸びのためです。直接音の周期は 0.0022 s（正確には 1/450 = 0.002222 s）です。</p>
+<svg class="fig" data-scene="scene-dopplerReflectBeatMap-directPath" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="直接音。遠ざかる音源の後方の波面の間隔はλ_back=0.755556mで、波面の間隔はλ×60px/m、uの矢印はu×1.8px/(m/s)。fd=f0V/(V+u)=450.0000Hz。分母V+u=374.0000m/s。374mに495個で450個/s。"></svg>
+<script type="application/json" id="scene-dopplerReflectBeatMap-directPath">{"type":"dopplerReflectBeatMap","phase":"directPath","V":340,"f0":495,"u":34,"distWall":340,"distObs":68,"tAudit":60,"uA":17,"f0B":440,"uObsC":34,"uLimits":[0,34,170,306],"sensF":1.01}</script>
+<p>直接音を監査します。後方の波面の密度は 495/374 = 1.3235 個/m → 1.32 個/m で、観測者を1秒に通過する波面は 340×1.3235 = 450.0000 個、つまり 450.0000 Hz です。V/f<sub>d</sub> = 340/450 = 0.755556 m が λ<sub>back</sub> と一致することも同じ監査です。符号を取り違えて分母を V−u にすると f<sub>d</sub> = 550.0000 Hz → 550 Hz になり、遠ざかっているのに音が高く（495 Hz より上）なってしまいます。これが⑦の罠3で、この場合は反射音と等しくなってうなりが 0 になってしまいます。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>f<sub>d</sub> = 450.0000 Hz、λ<sub>back</sub> = 0.755556 m。次の②では、音源の前方で波面が詰まっている側を見ます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 音源が遠ざかるので分母は V+u = 374.0000 m/s、f<sub>d</sub> = 450.0000 Hz、λ<sub>back</sub> = 0.755556 m が V/f<sub>d</sub> と一致し、波面の通過率が 450.0000 個/s であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 壁の音源化：壁は 550.0000 Hz をそのまま出す</h2>
+<p>壁のスライスです。音源の前方では、音源が進む分だけ波面が詰まります。1秒に 495 個の波面が (V−u) = 306 m の範囲に詰まるので、前方の波長は λ<sub>front</sub> = (V−u)/f<sub>0</sub> = 306/495 = 0.618182 m → 0.618 m です。静止時の 0.686869 m に対して 0.9000 倍 → 0.900 倍に圧縮されています。壁が受け取る振動数は f<sub>w</sub> = V/λ<sub>front</sub> = 340/0.618182 = 550.0000 Hz → 550 Hz、式では f<sub>w</sub> = f<sub>0</sub>V/(V−u) = 495×340/306 = 550.0000 Hz です。ここが核心です。壁は静止しているので、反射で変わるのは音の進む向きだけです。壁は受け取った 550.0000 Hz を、静止した音源としてそのまま出し直します。したがって観測者が聞く反射音は f<sub>r</sub> = f<sub>w</sub> = 550.0000 Hz で、波長も λ<sub>front</sub> = 0.618182 m のままです。反射音の周期は 0.0018 s（正確には 1/550 = 0.001818 s）です。</p>
+<svg class="fig" data-scene="scene-dopplerReflectBeatMap-wallSource" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="壁の音源化。前方の波面の間隔はλ_front=0.618182mで、波面の間隔はλ×60px/m。壁は静止音源として入射550.0000Hzを反射550.0000Hzのまま出す。fw=f0V/(V-u)=550.0000Hz。306mに495個で550個/s、λは不変。"></svg>
+<script type="application/json" id="scene-dopplerReflectBeatMap-wallSource">{"type":"dopplerReflectBeatMap","phase":"wallSource","V":340,"f0":495,"u":34,"distWall":340,"distObs":68,"tAudit":60,"uA":17,"f0B":440,"uObsC":34,"uLimits":[0,34,170,306],"sensF":1.01}</script>
+<p>壁の音源化を監査します。前方の波面の密度は 495/306 = 1.6176 個/m → 1.62 個/m で、壁を1秒に通過する波面は 340×1.6176 = 550.0000 個です。反射音にもう一度ドップラー効果をかけて f<sub>r</sub> = f<sub>0</sub>(V+u)/(V−u) = 605.0000 Hz → 605 Hz とするのは罠です（⑦の罠1）。この値では波長が 340/605 = 0.561983 m → 0.562 m になり、λ<sub>front</sub> = 0.618182 m と 0.056198 m ずれてしまいます。静止した壁の反射で波長が変わるはずがないことで検出できます。前方の波長を λ<sub>0</sub> = 0.686869 m のままにするのも罠で（⑦の罠5）、V/f<sub>w</sub> = 0.618182 m と 0.068687 m ずれることで検出できます。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>f<sub>w</sub> = f<sub>r</sub> = 550.0000 Hz、λ<sub>front</sub> = 0.618182 m。次の③では、450.0000 Hz と 550.0000 Hz の2つの音を重ねます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 前方の波長 λ<sub>front</sub> = 0.618182 m（0.9000 倍に圧縮）、壁は f<sub>w</sub> = 550.0000 Hz を受け取ってそのまま出すので f<sub>r</sub> = 550.0000 Hz、波面の通過率が 550.0000 個/s であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ うなり：450.0000 Hz と 550.0000 Hz で 100.0000 Hz</h2>
+<p>うなりのスライスです。観測者は、直接音 450.0000 Hz と反射音 550.0000 Hz の2つの音を同時に聞きます。2つの波を重ねると、強め合う瞬間と弱め合う瞬間が周期的に現れ、音の強さがうなります。うなりの振動数は差の |f<sub>r</sub> − f<sub>d</sub>| = 100.0000 Hz → 100 Hz、うなりの周期は 0.0100 s → 0.0100 s です。1秒に 100.0000 回、60 s の換算では 6000 回うなります（実際にうなりが聞こえる時間は④の時刻の監査で切り分けます）。大事な点は、f<sub>0</sub> = 495 Hz の音は誰も聞いていないことです。観測者が聞くのは 450.0000 Hz と 550.0000 Hz で、壁が聞くのは 550.0000 Hz です。音源が出している 495 Hz は、どの受け手にもそのままでは届きません。</p>
+<svg class="fig" data-scene="scene-dopplerReflectBeatMap-beatWave" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="うなりの波形。fd=450.0000Hzとfr=550.0000Hzの重ね合わせで、うなり100.0000Hz。波形はsinの重ね合わせ、横軸は16000px/s、振幅は1波34px。包絡線の周期は0.0100s。60sで6000回。"></svg>
+<script type="application/json" id="scene-dopplerReflectBeatMap-beatWave">{"type":"dopplerReflectBeatMap","phase":"beatWave","V":340,"f0":495,"u":34,"distWall":340,"distObs":68,"tAudit":60,"uA":17,"f0B":440,"uObsC":34,"uLimits":[0,34,170,306],"sensF":1.01}</script>
+<p>うなりを監査します。図の波形は sin の重ね合わせそのもので、包絡線（破線）の山と山の間隔がうなりの周期 0.0100 s です。うなりを f<sub>r</sub> − f<sub>0</sub> = 55.0000 Hz → 55.0 Hz とするのは罠です（⑦の罠2）。495 Hz の音は観測者に届いていないので、うなりの相手にはなりません。うなりを差の半分 (f<sub>r</sub>−f<sub>d</sub>)/2 = 50.0000 Hz → 50.0 Hz とするのも罠で（⑦の罠4）、その場合うなりの周期は 0.0200 s → 0.0200 s になってしまいますが、包絡線の周期は 0.0100 s です。包絡線は2つの波の位相がそろうたびに山を作り、その間隔は差の逆数 1/100.0000 = 0.0100 s です。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>うなり 100.0000 Hz、周期 0.0100 s。次の④では、波長・波面の数・到達時刻でこれまでの値を4重に監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 観測者は 450.0000 Hz と 550.0000 Hz を聞き、うなりは差の 100.0000 Hz・周期 0.0100 s で、f<sub>0</sub> = 495 Hz の音は誰も聞いていないことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 波長と時刻の監査：調和平均が 495.0000 Hz に戻り、うなりは 780 回</h2>
+<p>監査のスライスです。まず波長で監査します。λ<sub>front</sub> = 0.618182 m は V/f<sub>r</sub> = 340/550 = 0.618182 m と一致し、λ<sub>back</sub> = 0.755556 m は V/f<sub>d</sub> = 340/450 = 0.755556 m と一致します。λ<sub>back</sub>/λ<sub>front</sub> = 1.2222 → 1.22 は (V+u)/(V−u) = 374/306 = 1.2222 と一致します。次に平均で監査します。2つの振動数の調和平均 2/(1/f<sub>d</sub> + 1/f<sub>r</sub>) = 495.0000 Hz → 495 Hz で、ちょうど f<sub>0</sub> に戻ります。これは、直接音と反射音の分母が V+u と V−u で対になっているためで、1/f<sub>d</sub> + 1/f<sub>r</sub> = 2/f<sub>0</sub> が成り立ちます。算術平均は 500.0000 Hz → 500 Hz、幾何平均は 497.4937 Hz → 497 Hz で、どちらも f<sub>0</sub> ではありません。調和平均だけが f<sub>0</sub> に戻ることが、2つの分母が対であることの監査になります。波面の数え方（①②の通過率）も同じ監査です。</p>
+<svg class="fig" data-scene="scene-dopplerReflectBeatMap-wavelengthAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="波長の監査。比λ後/λ前=1.2222、圧縮0.9000倍。前方の波面の間隔はλ=0.618182m、静止はλ0=0.686869m、後方はλ=0.755556mで、間隔はλ×120px/m。V/fr=0.618182、V/fd=0.755556。調和平均495.0000、算術500.0000。"></svg>
+<script type="application/json" id="scene-dopplerReflectBeatMap-wavelengthAudit">{"type":"dopplerReflectBeatMap","phase":"wavelengthAudit","V":340,"f0":495,"u":34,"distWall":340,"distObs":68,"tAudit":60,"uA":17,"f0B":440,"uObsC":34,"uLimits":[0,34,170,306],"sensF":1.01}</script>
+<p>次に時刻で監査します。t = 0 に出た直接音は、68 m を 340 m/s で進んで 0.2000 s → 0.200 s に観測者へ届きます。反射音は、壁まで 340 m を 1.0000 s → 1.00 s で進み、壁から観測者まで 408 m を 1.2000 s → 1.20 s で戻るので、t = 2.2000 s → 2.20 s に初めて届きます。音源が壁に着くのは t = 340/34 = 10.0000 s → 10.0 s です。したがってうなりが聞こえるのは 2.2000 s から 10.0000 s までの 7.8000 s → 7.80 s で、うなりは 100.0000×7.8000 = 780 回です。③の「60 s で 6000 回」は率の換算であり、実際に聞こえる回数はこの 780 回です。反射音が届いた瞬間（t = 2.2000 s）には音源は 74.8000 m → 74.8 m 進んでいて、壁まで 265.2000 m → 265 m、観測者から音源までは 142.8000 m → 143 m です。それでも直接音と反射音の振動数は変わりません。振動数は音源の速さだけで決まり、距離にはよらないことも時刻の監査で確かめられます。</p>
+<svg class="fig" data-scene="scene-dopplerReflectBeatMap-timingSlice" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="時刻の切り分け。上段はt=0の位置で、観測者・音源・壁、間隔は68mと340m（0.8px/m）。下段は時刻軸（32px/s）で、直接音0.2000s、反射音2.2000s、音源到着10.0000s。うなりは7.8000sで780回。壁到達1.0000s、観測者まで1.2000s。"></svg>
+<script type="application/json" id="scene-dopplerReflectBeatMap-timingSlice">{"type":"dopplerReflectBeatMap","phase":"timingSlice","V":340,"f0":495,"u":34,"distWall":340,"distObs":68,"tAudit":60,"uA":17,"f0B":440,"uObsC":34,"uLimits":[0,34,170,306],"sensF":1.01}</script>
+<div class="bridge"><strong>答え（④まで）：</strong>f<sub>d</sub> = 450.0000 Hz、f<sub>r</sub> = 550.0000 Hz、うなり 100.0000 Hz。調和平均は 495.0000 Hz に戻り、うなりは 2.2000 s から 10.0000 s までの 780 回です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ λ<sub>front</sub> = V/f<sub>r</sub> = 0.618182 m・λ<sub>back</sub> = V/f<sub>d</sub> = 0.755556 m、調和平均 495.0000 Hz が f<sub>0</sub> に戻り、直接音 0.2000 s・反射音 2.2000 s・うなり 780 回であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 極限の監査：u → V で反射音は発散する</h2>
+<p>極限の監査です。音源の速さ u を変えていくと、f<sub>d</sub> = f<sub>0</sub>V/(V+u) は単調に下がり、f<sub>r</sub> = f<sub>0</sub>V/(V−u) は単調に上がります。u = 0（音源が止まっている）では f<sub>d</sub> = f<sub>r</sub> = 495.0000 Hz → 495 Hz でうなりは 0 です。本問の u = 34 m/s では f<sub>d</sub> = 450.0000 Hz、f<sub>r</sub> = 550.0000 Hz、うなり 100.0000 Hz です。u = 170 m/s（音速の半分）では f<sub>d</sub> = 330.0000 Hz → 330 Hz、f<sub>r</sub> = 990.0000 Hz → 990 Hz、うなり 660.0000 Hz → 660 Hz で、前方の波長は 0.343434 m → 0.343 m、後方は 1.030303 m → 1.03 m です。u = 306 m/s では f<sub>d</sub> = 260.5263 Hz → 261 Hz、f<sub>r</sub> = 4950.0000 Hz → 4950 Hz、うなり 4689.4737 Hz → 4690 Hz で、前方の波長は 0.068687 m → 0.0687 m まで詰まります。u → V では分母 V−u が 0 に近づき、f<sub>r</sub> は発散します。これは波面が音源の前に積み重なることに対応します。u ≥ V では音が壁へ先に届かず、この設定自体が成り立ちません。どの u でも調和平均は 495.0000 Hz に戻ります（分母の対は速さによらないためです）。</p>
+<svg class="fig" data-scene="scene-dopplerReflectBeatMap-limitAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。u=0.0000ではfd=495.0000、fr=495.0000、うなり0.0000Hz。u=34.0000ではfd=450.0000、fr=550.0000、うなり100.0000Hz。u=170.0000ではfd=330.0000、fr=990.0000、うなり660.0000Hz。u=306.0000ではfd=260.5263、fr=4950.0000、うなり4689.4737Hz。u→Vでfrは発散し、u≥Vでは不成立。"></svg>
+<script type="application/json" id="scene-dopplerReflectBeatMap-limitAudit">{"type":"dopplerReflectBeatMap","phase":"limitAudit","V":340,"f0":495,"u":34,"distWall":340,"distObs":68,"tAudit":60,"uA":17,"f0B":440,"uObsC":34,"uLimits":[0,34,170,306],"sensF":1.01}</script>
+<p>極限を監査します。u = 0 でうなりが消えることは、うなりが音源の運動そのものから生じることを示します。f<sub>d</sub> の下がり方は緩やかで、u → V でも f<sub>d</sub> は f<sub>0</sub>/2 = 247.5000 Hz → 248 Hz へ近づくだけです。一方 f<sub>r</sub> は発散します。この非対称性は、後方の波長が最大でも 2 倍にしか伸びないのに、前方の波長は 0 へ詰まるためです。極限の監査は、①と②の分母 V+u と V−u の対が正しい向きであることの確認にもなります。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>u = 0 でうなり 0、u = 306 m/s で f<sub>r</sub> = 4950.0000 Hz、u → V で発散。次の⑥では、聞こえた振動数を逆向きに使って u を復元します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ u = 0 で f<sub>d</sub> = f<sub>r</sub> = 495.0000 Hz・うなり 0、u = 170 m/s で 330.0000 / 990.0000 Hz・うなり 660.0000 Hz、u = 306 m/s で 260.5263 / 4950.0000 Hz・うなり 4689.4737 Hz、u → V で発散することを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：比 11:9 から u = 34.0000 m/s、感度は経路で違う</h2>
+<p>最後のスライスです。今度は向きを逆にします。観測者が f<sub>d</sub> = 450.0000 Hz と f<sub>r</sub> = 550.0000 Hz を測ったとします。比は f<sub>r</sub>/f<sub>d</sub> = 550/450 = 11/9 = 1.2222 → 1.22 で、この比は (V+u)/(V−u) に等しくなります。解くと u = V×(11−9)/(11+9) = 340×2/20 = 34.0000 m/s → 34.0 m/s です。比を使うと f<sub>0</sub> が消えるので、音源の振動数を知らなくても速さが復元できます。うなりだけからも逆算できます。うなり B は B = f<sub>0</sub>·2Vu/(V<sup>2</sup>−u<sup>2</sup>) と書けるので、B = 100.0000 Hz を代入すると 2次方程式 u<sup>2</sup> + 3366u − 115600 = 0 になります。判別式の平方根はちょうど 3434 で、正の解は (−3366+3434)/2 = 34.0000 m/s です。2つの経路が同じ u を与えることが逆算の監査です。ただし、うなりだけの経路は f<sub>0</sub> を知っていることが前提になります。</p>
+<svg class="fig" data-scene="scene-dopplerReflectBeatMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。fr/fd=11/9=1.2222からu=34.0000m/s。2次方程式はu²+3366u-115600=0で、判別式の√=3434.0000。感度は、うなり101Hzで34.3332m/s、99Hzで33.6666m/s、fr+1%で35.6738m/s、fd+1%で32.3245m/s。比の経路と一致する。"></svg>
+<script type="application/json" id="scene-dopplerReflectBeatMap-inverse">{"type":"dopplerReflectBeatMap","phase":"inverse","V":340,"f0":495,"u":34,"distWall":340,"distObs":68,"tAudit":60,"uA":17,"f0B":440,"uObsC":34,"uLimits":[0,34,170,306],"sensF":1.01}</script>
+<p>逆算を監査します。復元した u = 34.0000 m/s から①②を計算し直すと f<sub>d</sub> = 450.0000 Hz、f<sub>r</sub> = 550.0000 Hz に戻ります。感度も見ます。うなりの測定が +1%（101 Hz）ずれると u = 34.3332 m/s → 34.3 m/s（+0.9799%）、−1%（99 Hz）では u = 33.6666 m/s → 33.7 m/s です。うなりの誤差はほぼそのまま u に移ります。一方、比の経路では f<sub>r</sub> の測定が +1% ずれると u = 35.6738 m/s → 35.7 m/s（+4.9229%）、f<sub>d</sub> の測定が +1% ずれると u = 32.3245 m/s → 32.3 m/s（−4.9278%）です。比は1に近い量（11/9）の差を取るため、振動数の誤差が約5倍に増幅されます。速さを精密に測るなら、うなりの経路の方が感度がよいことが分かります。</p>
+<div class="bridge"><strong>橋渡し量（⑥の答え）：</strong>比 11:9 → u = 34.0000 m/s（うなりの2次方程式でも一致）。感度は、うなり+1%で 34.3332 m/s、f<sub>r</sub> 測定+1%で 35.6738 m/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 比 f<sub>r</sub>/f<sub>d</sub> = 11/9 から u = 34.0000 m/s、うなりの2次方程式 u<sup>2</sup> + 3366u − 115600 = 0 でも同じ値、感度がうなり+1%で 34.3332・f<sub>r</sub> 測定+1%で 35.6738・f<sub>d</sub> 測定+1%で 32.3245 m/s であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠と変えたら</h2>
+<p>罠1：反射音を f<sub>r</sub> = f<sub>0</sub>(V+u)/(V−u) = 605.0000 Hz と二重にドップラーさせる（うなりは 155.0000 Hz → 155 Hz）——まちがいです。壁は静止しているので反射で波長は変わりません。605.0000 Hz では波長が 0.561983 m になり、λ<sub>front</sub> = 0.618182 m と合わないことで検出できます。罠2：うなりを f<sub>r</sub> − f<sub>0</sub> = 55.0000 Hz とする——まちがいです。観測者が聞くのは 450.0000 Hz と 550.0000 Hz で、495 Hz の音はどこにも届いていないことで検出できます。罠3：直接音の符号を取り違えて f<sub>d</sub> = f<sub>0</sub>V/(V−u) = 550.0000 Hz とする——まちがいです。うなりが 0 になり、遠ざかっているのに音が高くなる（495 Hz より上）ことで検出できます。</p>
+<svg class="fig" data-scene="scene-dopplerReflectBeatMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠と変えたら。罠1は605.0000に対して正550.0000。罠2は55.0000に対して正100.0000。罠3はうなり0.0000でfd550.0000。罠4は50.0000で周期0.0200。罠5はλ0使用で0.686869m。変えたらAはu=17.0000、fd471.4286、うなり49.6241。Bはf0=440.0000、fd400.0000、うなり88.8889。Cは観測者34.0000、fr605.0000、うなり110.0000。"></svg>
+<script type="application/json" id="scene-dopplerReflectBeatMap-traps">{"type":"dopplerReflectBeatMap","phase":"traps","V":340,"f0":495,"u":34,"distWall":340,"distObs":68,"tAudit":60,"uA":17,"f0B":440,"uObsC":34,"uLimits":[0,34,170,306],"sensF":1.01}</script>
+<p>罠4：うなりを差の半分 (f<sub>r</sub>−f<sub>d</sub>)/2 = 50.0000 Hz とする——まちがいです。その場合うなりの周期は 0.0200 s になりますが、包絡線の周期は 0.0100 s であることで検出できます。罠5：前方の波長を λ<sub>0</sub> = 0.686869 m のままにする——まちがいです。音源が進む分だけ波面が 0.9000 倍に詰まることを落としていて、V/f<sub>w</sub> = 0.618182 m と合わないことで検出できます。5つの罠はすべて、波長・波面の数・到達時刻・調和平均のどれかの監査で検出できます。</p>
+<p>(A) u = 17 m/s（速さを半分）に場合です。f<sub>d</sub> = 471.4286 Hz → 471 Hz、f<sub>r</sub> = 521.0526 Hz → 521 Hz、うなり 49.6241 Hz → 49.6 Hz です。調和平均はやはり 495.0000 Hz → 495 Hz に戻ります（監査は速さによらないためです）。うなりは速さを半分にしても半分にはなりません（100.0000 Hz の半分は 50.0000 Hz で、49.6241 Hz と少しずれます）。分母の V<sup>2</sup>−u<sup>2</sup> が効くためです。(B) f<sub>0</sub> = 440 Hz（u = 34 m/s のまま）に場合です。f<sub>d</sub> = 400.0000 Hz → 400 Hz、f<sub>r</sub> = 488.8889 Hz → 489 Hz、うなり 88.8889 Hz → 88.9 Hz で、調和平均は 440.0000 Hz → 440 Hz です。うなりは f<sub>0</sub> に比例します（88.8889/100.0000 = 440/495）。(C) 観測者も壁へ向かって 34 m/s で動く（音源と同速で追う）場合です。直接音は相対速度が 0 になるので f<sub>d</sub> = 495.0000 Hz → 495 Hz、反射音は観測者が近づく分だけ上がって f<sub>r</sub> = 605.0000 Hz → 605 Hz、うなり 110.0000 Hz → 110 Hz です。罠1の 605.0000 Hz がここでは正しくなります。調和平均は 544.5000 Hz → 545 Hz で f<sub>0</sub> には戻りません。観測者が動くと分母の対が崩れるためです。3つの変奏とも、手順（経路ごとに切り分け、壁を静止音源として扱い、波長と時刻で監査する）は同じです。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠1の 605.0000 Hz は波長 0.561983 m で検出、罠2の 55.0000 Hz に対して正は 100.0000 Hz、罠3ではうなり 0、罠4の周期 0.0200 s に対して正は 0.0100 s、罠5は λ<sub>0</sub> = 0.686869 m のまま、変えたらA〜Cの値（うなり 49.6241 Hz、88.8889 Hz、Cでは f<sub>r</sub> = 605.0000 Hz）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第48問です。①直接音では、遠ざかる音源の分母が V+u になることを見ました（f<sub>d</sub> = 450.0000 Hz、λ<sub>back</sub> = 0.755556 m）。②壁の音源化では、壁が受け取った 550.0000 Hz をそのまま出すことを見ました（λ<sub>front</sub> = 0.618182 m は反射後も不変）。③うなりでは、450.0000 Hz と 550.0000 Hz の差が 100.0000 Hz になることを見ました。④波長と時刻の監査では、λ = V/f の一致・調和平均 495.0000 Hz・波面の数・到達時刻（反射音 2.2000 s、うなり 780 回）で4重に確かめました。⑤極限の監査では、u → V で反射音が発散することを見ました。⑥逆算測定では、比 11:9 から u = 34.0000 m/s を復元し、感度が経路で違うことを見ました。音の経路で切り分け、橋渡し量「f<sub>w</sub>・λ<sub>front</sub>・λ<sub>back</sub>」でつなぐことが、この問題の要点です。壁は受け取った振動数をそのまま出すので、反射音にドップラー効果は二重にかかりません。</p>
+<p>土台で確かめる：<a href="doppler.html">第18問：ドップラー効果</a>（音源が動くときの振動数の土台。HS の新しい点は壁の音源化）、<a href="string-sound-beat-map.html">組み合わせ問題GF：切り分けマップ第9問 弦の振動→空気中の音→うなり</a>（うなりの土台）、<a href="travelling-wave.html">第23問：進行波・位相</a>（波面の間隔＝波長の土台）、<a href="two-body-spring-map.html">組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定</a>（前問。HR は重心と相対運動、HS は音の経路）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboDopplerReflectBeatMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
