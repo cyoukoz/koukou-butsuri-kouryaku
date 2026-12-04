@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定</h1>
+<p>地球の周りを楕円軌道で回る人工衛星があります。地球の半径を R = 6.4×10<sup>6</sup> m、地表の重力加速度を g<sub>0</sub> = 10 m/s<sup>2</sup> とし、GM = g<sub>0</sub>R<sup>2</sup> = 4.096×10<sup>14</sup> m<sup>3</sup>/s<sup>2</sup> を与件とします。衛星が地球に最も近づく点（近点）までの距離は地球の中心から測って r<sub>p</sub> = 2R = 1.28×10<sup>7</sup> m、最も遠ざかる点（遠点）までの距離は r<sub>a</sub> = 6R = 3.84×10<sup>7</sup> m です。求めるものは、(1) 楕円の形（長半径・短半径・離心率）、(2) 近点と遠点での速さ、(3) 地球から 4R の点での速さの向きと成分、(4) 単位質量あたりのエネルギーの監査、(5) 周期、(6) 近点の速さの測定から遠点を逆算できるか、です。答えの一部は先に言っておくと、近点の速さは v<sub>p</sub> = 6928.2032 m/s、遠点の速さは v<sub>a</sub> = 2309.4011 m/s で、周期は T = 40212.3860 s（約11.2時間）です。</p>
+<p>楕円軌道では、衛星の速さは場所ごとに変わります。公式を1つ覚えて代入するだけでは、「なぜ近点で速く、遠点で遅いのか」「周期は何で決まるのか」が見えません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>瞬間（近点・遠点の2瞬間→一般の点の監査→エネルギー→周期→逆算）</strong>で切り分けます。近点と遠点では速度が動径（地球から衛星へ引いた線）に垂直になるため、この2瞬間では速さの扱いが単純になります。橋渡し量は、面積速度の2倍 h = r・v<sub>⊥</sub>（v<sub>⊥</sub> は速度の横成分）と、単位質量あたりのエネルギー E/m です。<strong>距離の測り方は最初に固定します。</strong>r<sub>p</sub>・r<sub>a</sub> はすべて地球の中心からの距離であり、高度（地表からの高さ）ではありません。図と本文でこの約束を一致させます。</p>
+<p><strong>モデルの明記：</strong>衛星は質点とし、地球は楕円の焦点に静止しているものとします。空気抵抗や他の天体の影響は無視します。中心力のもとでは面積速度（角運動量）が一定に保たれること（ケプラーの第2法則）は、ここでは「面積速度」の言葉で扱い、回転力学の詳しい議論には踏み込みません。表示は有効数字3桁とし、厳密値（4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>近点</th><th>遠点</th><th>共通</th></tr>
+<tr><td>距離・速さ</td><td>r<sub>p</sub> = 2R = 1.28×10<sup>7</sup> m、v<sub>p</sub> = ?</td><td>r<sub>a</sub> = 6R = 3.84×10<sup>7</sup> m、v<sub>a</sub> = ?</td><td>GM = 4.096×10<sup>14</sup> m<sup>3</sup>/s<sup>2</sup>（与件）</td></tr>
+<tr><td>式</td><td colspan="3">a = (r<sub>p</sub> + r<sub>a</sub>)/2、r<sub>p</sub>v<sub>p</sub> = r<sub>a</sub>v<sub>a</sub>、E/m = v<sup>2</sup>/2 − GM/r = −GM/(2a)、T = 2π√(a<sup>3</sup>/GM)</td></tr>
+</table>
+<p>土台になっている問題：<a href="orbit-energy-map.html">組み合わせ問題GQ・切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出</a>（円軌道のエネルギー監査の土台。GQ は円軌道だけを扱い、HM は1つの楕円軌道の中の速さの変化を扱います。GQ の 2R 円軌道の速さと 4R 円軌道の周期が、そのまま HM の罠と監査に使えます）、<a href="gravitation.html">第13問・万有引力・人工衛星</a>（万有引力と円軌道の土台）。<a href="orbit-transfer.html">組み合わせ問題Y・人工衛星の軌道遷移</a>との違いも押さえておきます。Y は軌道を変えるための加速量（Δv）を求める問題ですが、HM は加速をしません。1つの楕円軌道の中で、速さがどう切り分けられるかを見る問題です。前問：<a href="cm-collision-map.html">組み合わせ問題HL・切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定</a>（HL はエネルギーの損失の測定から反発係数を逆算し、HM は近点の速さの測定から遠点を逆算します）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で楕円の形を決めます。②で近点・遠点の2瞬間を切り取り、速さを求めます。③で一般の点（r = 4R）に移り、速度の分解で監査します。④でエネルギーを3点で監査します。⑤で周期を求め、円軌道と比べます。⑥で測定から遠点へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-arealVelocityMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①楕円ではa=4R、e=0.5000。②近点・遠点ではvp/va=3.0000。③r=4R点ではv=4000.0000。④エネルギーではE/m=-8.0000（10の6乗J/kg）。⑤周期ではT=40212.3860。⑥逆算ではra=6.0000R。橋渡し量はhとE/m。"></svg>
+<script type="application/json" id="scene-arealVelocityMap-map">{"type":"arealVelocityMap","phase":"map","g0":10,"radiusM":6400000,"rpR":2,"raR":6,"raVaryAR":10,"raVaryBR":2,"raVaryCR":3,"sensHighF":1.01,"sensLowF":0.99}</script>
+<table>
+<tr><th>スライス</th><th>系の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①楕円の形</td><td>a = (r<sub>p</sub> + r<sub>a</sub>)/2、c = (r<sub>a</sub> − r<sub>p</sub>)/2、b = √(a<sup>2</sup> − c<sup>2</sup>)</td><td>a、c、b、e</td><td><strong>a = 4R、e = 0.5000</strong></td></tr>
+<tr><td>②近点・遠点の速さ</td><td>r<sub>p</sub>v<sub>p</sub> = r<sub>a</sub>v<sub>a</sub>、E/m の保存</td><td>v<sub>p</sub>、v<sub>a</sub></td><td><strong>h = 8.8681×10<sup>10</sup> m<sup>2</sup>/s</strong></td></tr>
+<tr><td>③一般点の監査（r = 4R）</td><td>v<sub>⊥</sub> = h/r、v<sup>2</sup> = v<sub>⊥</sub><sup>2</sup> + v<sub>r</sub><sup>2</sup></td><td>v、v<sub>⊥</sub>、v<sub>r</sub></td><td><strong>(1/2)r・v<sub>⊥</sub> = 4.4341×10<sup>10</sup> m<sup>2</sup>/s</strong></td></tr>
+<tr><td>④エネルギー監査</td><td>E/m = −GM/(2a)</td><td>K/m、U/m（3点）</td><td><strong>E/m = −8.0000×10<sup>6</sup> J/kg</strong></td></tr>
+<tr><td>⑤周期</td><td>T = 2π√(a<sup>3</sup>/GM)</td><td>T</td><td><strong>T = 40212.3860 s</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>E/m = v<sub>p</sub><sup>2</sup>/2 − GM/r<sub>p</sub>、r<sub>a</sub> = 2a − r<sub>p</sub></td><td>r<sub>a</sub> の逆算、感度</td><td><strong>r<sub>a</sub> = 6.0000R</strong></td></tr>
+</table>
+<ul>
+<li>① 楕円の形——a = 4R = 2.5600×10<sup>7</sup> m、c = 2R、b = 2.2170×10<sup>7</sup> m、e = 0.5000。地球は焦点にある</li>
+<li>② 近点・遠点——v<sub>p</sub> = 6928.2032 m/s、v<sub>a</sub> = 2309.4011 m/s、比はちょうど3。面積速度は 4.4341×10<sup>10</sup> m<sup>2</sup>/s</li>
+<li>③ r = 4R 点——v = 4000.0000 m/s、v<sub>⊥</sub> = 3464.1016 m/s、v<sub>r</sub> = 2000.0000 m/s。横方向から30°傾く</li>
+<li>④ エネルギー——E/m = −8.0000×10<sup>6</sup> J/kg。近点・r = 4R 点・遠点の3点で K + U が一致する</li>
+<li>⑤ 周期——T = 40212.3860 s ≈ 11.1701 h。4R 円軌道とちょうど同じ（周期は a だけで決まる）</li>
+<li>⑥ 逆算——v<sub>p</sub> から r<sub>a</sub> = 6.0000R。v<sub>p</sub> が1%大きいと r<sub>a</sub> = 6.5134R、1%小さいと 5.5493R</li>
+<li>⑦ 罠：近点で円軌道の速さ 5656.8542 m/s を使う、速さの比を逆にする（20784.6097 m/s）、周期に r<sub>p</sub> を入れる（14217.2254 s）、運動エネルギーが一定だと思う</li>
+<li>⑧ 変えたら：r<sub>a</sub> = 10R（v<sub>p</sub> = 7302.9674 m/s）、円軌道 2R（5656.8542 m/s 一定）、r<sub>a</sub> = 3R（v<sub>p</sub> = 6196.7734 m/s）</li>
+</ul>
+<p>図の縮尺：楕円の図は 27 px = R（地球の半径も同じ縮尺で描きます）、速度の矢印は近点・遠点の図で 0.008 px = 1 m/s、速度分解の図で 0.02 px = 1 m/s、エネルギーの棒は 3.0 px = 10<sup>6</sup> J/kg、周期の棒は 0.005 px = 1 s、速さの棒は周期の図で 0.03 px = 1 m/s、罠の図で 0.012 px = 1 m/s、感度の棒は 30 px = R です。衛星の点の大きさは模式的なもので、縮尺はありません。切り分けマップと逆算の図は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① 楕円の形：a = 4R、c = 2R、b = 2.2170×10<sup>7</sup> m、e = 0.5000（地球は焦点）</h2>
+<p>まずスライスを決めます。見るのは軌道の形だけです。近点と遠点は楕円の長軸の両端にあるので、長半径は a = (r<sub>p</sub> + r<sub>a</sub>)/2 = (2R + 6R)/2 = 4R = 2.5600×10<sup>7</sup> m → 2.56×10<sup>7</sup> m です。楕円の中心から焦点（地球）までの距離は c = (r<sub>a</sub> − r<sub>p</sub>)/2 = (6R − 2R)/2 = 2R = 1.2800×10<sup>7</sup> m → 1.28×10<sup>7</sup> m です。短半径は b = √(a<sup>2</sup> − c<sup>2</sup>) = √(16 − 4)R = √12 R = 3.4641R = 2.2170×10<sup>7</sup> m → 2.22×10<sup>7</sup> m、離心率は e = c/a = 0.5000 → 0.500 です。地球は楕円の中心ではなく、近点側に寄った焦点にあります。近点までの距離が a − c = 2R、遠点までの距離が a + c = 6R になることが、この配置の確認になります。</p>
+<svg class="fig" data-scene="scene-arealVelocityMap-ellipse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="楕円軌道。地球は中心からc=2Rずれた焦点にあり、近点rp=2R、遠点ra=6R、a=4R、b=3.4641R、e=0.5000。縮尺は27px=Rで地球の半径も同じ縮尺。"></svg>
+<script type="application/json" id="scene-arealVelocityMap-ellipse">{"type":"arealVelocityMap","phase":"ellipse","g0":10,"radiusM":6400000,"rpR":2,"raR":6,"raVaryAR":10,"raVaryBR":2,"raVaryCR":3,"sensHighF":1.01,"sensLowF":0.99}</script>
+<p>形を監査します。短軸の上端では、楕円の中心からの距離は b = 3.4641R ですが、地球（焦点）からの距離は √(c<sup>2</sup> + b<sup>2</sup>) = √(4 + 12)R = 4R = a です。この「地球から 4R の点」が③の監査点になります。中心からの距離と地球からの距離を取り違えないことが、楕円軌道の第一の注意点です。r<sub>p</sub> = 2R は地球中心からの距離であり、地表からの高度は 2R − R = R です。高度を r に使うと、別の軌道の計算になってしまいます。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>a = 4R = 2.5600×10<sup>7</sup> m、c = 2R、b = 2.2170×10<sup>7</sup> m、e = 0.5000。次の②では、a を使って近点・遠点の速さを求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① a = (2R + 6R)/2 = 4R、c = 2R、b = √12 R = 2.2170×10<sup>7</sup> m、e = 0.5000 で、地球は焦点にあり、短軸の上端では地球から 4R であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 近点・遠点の速さ：v<sub>p</sub> = 6928.2032 m/s、v<sub>a</sub> = 2309.4011 m/s（比は3）</h2>
+<p>スライスが変わりました。今度は近点と遠点の2瞬間だけを切り取ります。この2瞬間では速度が動径に垂直なので、面積速度は (1/2)r・v と書けます。面積速度が一定であることから、r<sub>p</sub>v<sub>p</sub> = r<sub>a</sub>v<sub>a</sub> が成り立ち、速さの比は距離の比の逆、v<sub>p</sub>/v<sub>a</sub> = r<sub>a</sub>/r<sub>p</sub> = 3.0000 → 3.00 になります。もう1つの式はエネルギーの保存です。単位質量あたりで、v<sub>p</sub><sup>2</sup>/2 − GM/r<sub>p</sub> = v<sub>a</sub><sup>2</sup>/2 − GM/r<sub>a</sub> と置きます。v<sub>a</sub> = v<sub>p</sub>/3 を代入すると、v<sub>p</sub><sup>2</sup> = 4.8000×10<sup>7</sup> → v<sub>p</sub> = 6928.2032 m/s → 6.93×10<sup>3</sup> m/s が得られます。遠点では v<sub>a</sub><sup>2</sup> = 5.3333×10<sup>6</sup> → v<sub>a</sub> = 2309.4011 m/s → 2.31×10<sup>3</sup> m/s です。</p>
+<svg class="fig" data-scene="scene-arealVelocityMap-apsides" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="近点・遠点の速度。近点vp=6928.2032m/sの矢印は遠点va=2309.4011m/sの矢印の3倍の長さ。矢印は0.008px=1m/sで速さに比例。rp・vp=ra・va。"></svg>
+<script type="application/json" id="scene-arealVelocityMap-apsides">{"type":"arealVelocityMap","phase":"apsides","g0":10,"radiusM":6400000,"rpR":2,"raR":6,"raVaryAR":10,"raVaryBR":2,"raVaryCR":3,"sensHighF":1.01,"sensLowF":0.99}</script>
+<p>別の道でも監査します。楕円軌道の速さは v<sup>2</sup> = GM(2/r − 1/a) とも書けます（この式は上の2式から導けます）。近点では v<sub>p</sub><sup>2</sup> = GM(2/(2R) − 1/(4R)) = 4.8000×10<sup>7</sup>、遠点では v<sub>a</sub><sup>2</sup> = GM(2/(6R) − 1/(4R)) = 5.3333×10<sup>6</sup> となり、同じ値が出ます。面積速度は (1/2)r<sub>p</sub>v<sub>p</sub> = (1/2) × 1.28×10<sup>7</sup> × 6928.2032 = 4.4341×10<sup>10</sup> m<sup>2</sup>/s → 4.43×10<sup>10</sup> m<sup>2</sup>/s で、遠点でも (1/2)r<sub>a</sub>v<sub>a</sub> = 4.4341×10<sup>10</sup> m<sup>2</sup>/s と一致します。その2倍 h = r<sub>p</sub>v<sub>p</sub> = 8.8681×10<sup>10</sup> m<sup>2</sup>/s → 8.87×10<sup>10</sup> m<sup>2</sup>/s が、次の③へ渡す橋渡し量です。</p>
+<svg class="fig" data-scene="scene-arealVelocityMap-areal" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="面積速度の扇形。近点側の扇形と遠点側の扇形はΔt=1947.1sで面積が等しく、面積速度は4.4341×10の10乗m2/s。近点側は半径が短く弧が長く、遠点側は半径が長く弧が短い。"></svg>
+<script type="application/json" id="scene-arealVelocityMap-areal">{"type":"arealVelocityMap","phase":"areal","g0":10,"radiusM":6400000,"rpR":2,"raR":6,"raVaryAR":10,"raVaryBR":2,"raVaryCR":3,"sensHighF":1.01,"sensLowF":0.99}</script>
+<p>面積速度の意味を図で監査します。同じ時間 Δt = 1947.1 s → 1.95×10<sup>3</sup> s の間に衛星が掃く扇形の面積は、近点側でも遠点側でも 8.6334×10<sup>13</sup> m<sup>2</sup> → 8.63×10<sup>13</sup> m<sup>2</sup> で等しくなります。近点側の扇形は半径が短い代わりに弧が長く（速い）、遠点側の扇形は半径が長い代わりに弧が短く（遅い）なります。面積が等しいことが、速さの比が距離の比の逆になる理由です。近点の速さ 6928.2032 m/s は、近点での円軌道の速さ √(GM/r<sub>p</sub>) = 5656.8542 m/s → 5.66×10<sup>3</sup> m/s より速く、脱出速度 8000.0000 m/s → 8.00×10<sup>3</sup> m/s より遅くなります。円軌道より速いからこそ、衛星は遠点まで離れていきます。脱出速度より遅いので、束縛された楕円軌道になります。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>v<sub>p</sub> = 6928.2032 m/s、v<sub>a</sub> = 2309.4011 m/s、h = 8.8681×10<sup>10</sup> m<sup>2</sup>/s、面積速度 4.4341×10<sup>10</sup> m<sup>2</sup>/s。次の③では、h を使って一般の点の横成分を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② v<sub>p</sub>/v<sub>a</sub> = r<sub>a</sub>/r<sub>p</sub> = 3.0000 とエネルギーの保存から v<sub>p</sub> = 6928.2032、v<sub>a</sub> = 2309.4011 m/s で、v<sup>2</sup> = GM(2/r − 1/a) でも一致し、面積速度は 4.4341×10<sup>10</sup> m<sup>2</sup>/s であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 一般点の監査（r = 4R）：v = 4000.0000 m/s、v<sub>⊥</sub> = 3464.1016 m/s、v<sub>r</sub> = 2000.0000 m/s</h2>
+<p>スライスがまた変わりました。今度は近点でも遠点でもない一般の点です。短軸の上端、地球から r = 4R = a の点を取ります。この点では速度は動径に垂直ではありません。まず速さの大きさは、②の式 v<sup>2</sup> = GM(2/r − 1/a) に r = a を入れると v = √(GM/a) = 4000.0000 m/s → 4.00×10<sup>3</sup> m/s になります。次に速度を、動径に垂直な横成分 v<sub>⊥</sub> と、動径方向の成分 v<sub>r</sub> に分けます。面積速度に効くのは横成分だけなので、v<sub>⊥</sub> = h/r = 8.8681×10<sup>10</sup>/(2.5600×10<sup>7</sup>) = 3464.1016 m/s → 3.46×10<sup>3</sup> m/s です。残りが動径成分で、v<sub>r</sub> = √(v<sup>2</sup> − v<sub>⊥</sub><sup>2</sup>) = 2000.0000 m/s → 2.00×10<sup>3</sup> m/s となり、遠点へ向かう側では外向きです。</p>
+<svg class="fig" data-scene="scene-arealVelocityMap-generalPoint" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="r=4R点の速度分解。v=4000.0000m/sは横成分v⊥=3464.1016と動径成分vr=2000.0000に分かれ、横方向から30度傾く。矢印は0.02px=1m/s。(1/2)r・v⊥が面積速度。"></svg>
+<script type="application/json" id="scene-arealVelocityMap-generalPoint">{"type":"arealVelocityMap","phase":"generalPoint","g0":10,"radiusM":6400000,"rpR":2,"raR":6,"raVaryAR":10,"raVaryBR":2,"raVaryCR":3,"sensHighF":1.01,"sensLowF":0.99}</script>
+<p>分解を監査します。v<sub>⊥</sub><sup>2</sup> + v<sub>r</sub><sup>2</sup> = 3464.1016<sup>2</sup> + 2000.0000<sup>2</sup> = 1.6000×10<sup>7</sup> = v<sup>2</sup> となり、大きさが戻ります。面積速度は (1/2)r・v<sub>⊥</sub> = (1/2) × 2.5600×10<sup>7</sup> × 3464.1016 = 4.4341×10<sup>10</sup> m<sup>2</sup>/s で、②の値と一致します。速度の向きは、横方向（動径に垂直な方向）から外向きに 30.0000° → 30.0° 傾いています。動径方向との角で測れば 60.0000° → 60.0° です。ここが要点です。(1/2)rv と書けるのは、速度が動径に垂直な近点・遠点だけです。一般の点では (1/2)r・v<sub>⊥</sub> と書かなければなりません。(1/2)rv = 5.1200×10<sup>10</sup> m<sup>2</sup>/s は面積速度ではありません。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>r = 4R 点では v = 4000.0000 m/s、v<sub>⊥</sub> = 3464.1016 m/s、v<sub>r</sub> = 2000.0000 m/s で、(1/2)r・v<sub>⊥</sub> = 4.4341×10<sup>10</sup> m<sup>2</sup>/s。次の④では、この点も含めてエネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ r = 4R 点では v = √(GM/a) = 4000.0000 m/s、v<sub>⊥</sub> = h/r = 3464.1016 m/s、v<sub>r</sub> = 2000.0000 m/s で v<sup>2</sup> = v<sub>⊥</sub><sup>2</sup> + v<sub>r</sub><sup>2</sup>、(1/2)r・v<sub>⊥</sub> = 4.4341×10<sup>10</sup> m<sup>2</sup>/s、傾きは横方向から 30.0000° であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ エネルギー監査：E/m = −8.0000×10<sup>6</sup> J/kg（3点で一致）</h2>
+<p>監査のスライスです。単位質量あたりの全エネルギーは E/m = −GM/(2a) = −4.096×10<sup>14</sup>/(2 × 2.5600×10<sup>7</sup>) = −8.0000×10<sup>6</sup> J/kg → −8.00×10<sup>6</sup> J/kg です。E/m は a だけで決まります。近点では運動エネルギーが K/m = v<sub>p</sub><sup>2</sup>/2 = 2.4000×10<sup>7</sup> J/kg → 2.40×10<sup>7</sup> J/kg、位置エネルギーが U/m = −GM/r<sub>p</sub> = −3.2000×10<sup>7</sup> J/kg → −3.20×10<sup>7</sup> J/kg で、和は −8.0000×10<sup>6</sup> J/kg です。r = 4R 点では K/m = 8.0000×10<sup>6</sup> J/kg → 8.00×10<sup>6</sup> J/kg、U/m = −1.6000×10<sup>7</sup> J/kg → −1.60×10<sup>7</sup> J/kg で、和は同じです。遠点では K/m = 2.6667×10<sup>6</sup> J/kg → 2.67×10<sup>6</sup> J/kg、U/m = −1.0667×10<sup>7</sup> J/kg → −1.07×10<sup>7</sup> J/kg で、和はやはり −8.0000×10<sup>6</sup> J/kg です。</p>
+<svg class="fig" data-scene="scene-arealVelocityMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの棒（単位質量あたり、10の6乗J/kg）。近点はK=24.0000、U=-32.0000。r=4R点はK=8.0000、U=-16.0000。遠点はK=2.6667、U=-10.6667。3点とも和はE/m=-8.0000。棒は3.0px=10の6乗J/kg。"></svg>
+<script type="application/json" id="scene-arealVelocityMap-energy">{"type":"arealVelocityMap","phase":"energy","g0":10,"radiusM":6400000,"rpR":2,"raR":6,"raVaryAR":10,"raVaryBR":2,"raVaryCR":3,"sensHighF":1.01,"sensLowF":0.99}</script>
+<p>監査の意味を確認します。近点から遠点へ進む間、K/m は 2.4000×10<sup>7</sup> から 2.6667×10<sup>6</sup> J/kg へ減り、その分だけ U/m が −3.2000×10<sup>7</sup> から −1.0667×10<sup>7</sup> J/kg へ増えます。K が変わる分だけ U が逆に変わり、和は一定です。E/m が負であることが、衛星が束縛されていることの表れです。E/m = 0 が脱出の境目になります。GQ の円軌道では E = −GMm/(2r) でしたが、楕円軌道では r の代わりに a が入ります。円軌道は a = r の特別な場合です。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>E/m = −8.0000×10<sup>6</sup> J/kg（a だけで決まる）。次の⑤では、同じ a から周期を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ E/m = −GM/(2a) = −8.0000×10<sup>6</sup> J/kg で、近点（24.0000 − 32.0000）、r = 4R 点（8.0000 − 16.0000）、遠点（2.6667 − 10.6667）の3点とも和が −8.0000（単位は10<sup>6</sup> J/kg）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 周期：T = 40212.3860 s ≈ 11.1701 h（4R 円軌道と同じ）</h2>
+<p>周期のスライスです。楕円軌道の周期は T = 2π√(a<sup>3</sup>/GM) = 2π√((2.5600×10<sup>7</sup>)<sup>3</sup>/4.096×10<sup>14</sup>) = 40212.3860 s → 4.02×10<sup>4</sup> s、時間に直すと 11.1701 h → 11.2 h です。周期に入るのは近点距離 r<sub>p</sub> でも遠点距離 r<sub>a</sub> でもなく、長半径 a だけです。監査として、GQ で求めた 4R 円軌道の周期と比べます。円軌道の周期は T = 2π√(r<sup>3</sup>/GM) で、r = 4R を入れると 40212.3860 s となり、楕円の周期とちょうど一致します。形が違っても、a（円軌道では r）が同じなら周期は同じです。</p>
+<svg class="fig" data-scene="scene-arealVelocityMap-period" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="周期と近点の速さの監査。楕円の周期40212.3860sと4R円軌道の周期40212.3860sは同じ長さ。罠の14217.2254sは短い。近点の速さは円軌道5656.8542と脱出8000.0000の間にある6928.2032。"></svg>
+<script type="application/json" id="scene-arealVelocityMap-period">{"type":"arealVelocityMap","phase":"period","g0":10,"radiusM":6400000,"rpR":2,"raR":6,"raVaryAR":10,"raVaryBR":2,"raVaryCR":3,"sensHighF":1.01,"sensLowF":0.99}</script>
+<p>脱出の監査もここで行います。近点での脱出速度は √(2GM/r<sub>p</sub>) = 8000.0000 m/s → 8.00×10<sup>3</sup> m/s です。近点の速さ v<sub>p</sub> = 6928.2032 m/s は、円軌道の速さ 5656.8542 m/s と脱出速度 8000.0000 m/s の間にあります。円軌道より速いので衛星は外へ離れていき、脱出速度より遅いので戻ってきます。この「間にある」ことが楕円軌道の条件です。遠点でも、v<sub>a</sub> = 2309.4011 m/s は遠点での脱出速度 4618.8022 m/s → 4.62×10<sup>3</sup> m/s より遅く、束縛されています。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>a = 4R、v<sub>p</sub> = 6928.2032 m/s、v<sub>a</sub> = 2309.4011 m/s、E/m = −8.0000×10<sup>6</sup> J/kg、T = 40212.3860 s。周期とエネルギーはどちらも a だけで決まります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ T = 2π√(a<sup>3</sup>/GM) = 40212.3860 s ≈ 11.1701 h で 4R 円軌道と一致し、v<sub>p</sub> = 6928.2032 m/s は円軌道 5656.8542 m/s と脱出 8000.0000 m/s の間にあることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：v<sub>p</sub> = 6928.2032 m/s から r<sub>a</sub> = 6.0000R</h2>
+<p>最後のスライスです。今度は向きを逆にします。近点の速さを測ったら v<sub>p</sub> = 6928.2032 m/s → 6.93×10<sup>3</sup> m/s、近点距離は r<sub>p</sub> = 2R と分かっているとします。まずエネルギーを作ります。E/m = v<sub>p</sub><sup>2</sup>/2 − GM/r<sub>p</sub> = 2.4000×10<sup>7</sup> − 3.2000×10<sup>7</sup> = −8.0000×10<sup>6</sup> J/kg → −8.00×10<sup>6</sup> J/kg です。次に a を出します。a = −GM/(2(E/m)) = 2.5600×10<sup>7</sup> m → 2.56×10<sup>7</sup> m です。最後に遠点は r<sub>a</sub> = 2a − r<sub>p</sub> = 3.8400×10<sup>7</sup> m = 6.0000R → 6.00R となります。近点の速さの測定が、軌道の反対側の遠点まで届きます。</p>
+<svg class="fig" data-scene="scene-arealVelocityMap-inverseVary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算と変えたら。vp=6928.2032からE/m=-8.0000（10の6乗J/kg）を経てra=6.0000R。感度はvp-1%で5.5493R、vp+1%で6.5134R。変えたらAはvp=7302.9674、va=1460.5935。Bは5656.8542。Cは6196.7734と4131.1822。"></svg>
+<script type="application/json" id="scene-arealVelocityMap-inverseVary">{"type":"arealVelocityMap","phase":"inverseVary","g0":10,"radiusM":6400000,"rpR":2,"raR":6,"raVaryAR":10,"raVaryBR":2,"raVaryCR":3,"sensHighF":1.01,"sensLowF":0.99}</script>
+<p>逆算を監査します。周期を測っても同じ遠点が出ます。T = 40212.3860 s から a = (GM(T/2π)<sup>2</sup>)<sup>1/3</sup> = 2.5600×10<sup>7</sup> m となり、r<sub>a</sub> = 2a − r<sub>p</sub> = 6.0000R で一致します。感度も見ます。v<sub>p</sub> が1%大きい 6997.4853 m/s → 7.00×10<sup>3</sup> m/s だと r<sub>a</sub> = 6.5134R → 6.51R、1%小さい 6858.9212 m/s → 6.86×10<sup>3</sup> m/s だと r<sub>a</sub> = 5.5493R → 5.55R です。近点の速さの1%の誤差が、遠点を約0.5R 動かします。脱出速度に近いほど、この感度はさらに大きくなります。測定の精度が、そのまま軌道の決定精度を決めます。</p>
+<div class="bridge"><strong>橋渡し量（⑥の答え）：</strong>v<sub>p</sub> = 6928.2032 m/s → E/m = −8.0000×10<sup>6</sup> J/kg → a = 4R → r<sub>a</sub> = 6.0000R。感度は v<sub>p</sub> +1% で 6.5134R、−1% で 5.5493R。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ E/m = v<sub>p</sub><sup>2</sup>/2 − GM/r<sub>p</sub> = −8.0000×10<sup>6</sup> J/kg、a = −GM/(2(E/m)) = 2.5600×10<sup>7</sup> m、r<sub>a</sub> = 2a − r<sub>p</sub> = 6.0000R で、周期からの逆算とも一致し、感度は +1% で 6.5134R・−1% で 5.5493R であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠と変えたら</h2>
+<p>罠A：近点で円軌道の速さ √(GM/r<sub>p</sub>) = 5656.8542 m/s を使う——まちがいです。その速さでは衛星は 2R の円軌道を回り続け、楕円にはなりません。その円軌道の周期は 14217.2254 s → 1.42×10<sup>4</sup> s、E/m = −1.6000×10<sup>7</sup> J/kg → −1.60×10<sup>7</sup> J/kg です。楕円の近点の速さ 6928.2032 m/s は円軌道の速さより速く、その余分が遠点までの距離を作ります。GQ の 2R 円軌道の値は、楕円の近点の答えではありません。</p>
+<p>罠B：速さの比を距離の比の逆にし忘れ、v<sub>a</sub> = 3・v<sub>p</sub> = 20784.6097 m/s → 2.08×10<sup>4</sup> m/s とする——まちがいです。遠点での脱出速度は 4618.8022 m/s で、20784.6097 m/s はそれをはるかに超えます。そのとき E/m = +2.0533×10<sup>8</sup> J/kg → +2.05×10<sup>8</sup> J/kg &gt; 0 となり、衛星は束縛されません。遠い点ほど遅いのが面積速度一定の帰結であり、比は v<sub>p</sub>/v<sub>a</sub> = r<sub>a</sub>/r<sub>p</sub> = 3.0000 です。</p>
+<svg class="fig" data-scene="scene-arealVelocityMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の対比。vp（正）6928.2032、罠A円軌道5656.8542、va（正）2309.4011、脱出（ra）4618.8022、罠B20784.6097。罠Cは周期にrpを入れた14217.2254s。罠DはK一定でE/m=+13.3333（10の6乗J/kg）で脱出。棒は0.012px=1m/s。"></svg>
+<script type="application/json" id="scene-arealVelocityMap-traps">{"type":"arealVelocityMap","phase":"traps","g0":10,"radiusM":6400000,"rpR":2,"raR":6,"raVaryAR":10,"raVaryBR":2,"raVaryCR":3,"sensHighF":1.01,"sensLowF":0.99}</script>
+<p>罠C：周期の式に r<sub>p</sub> を入れる——まちがいです。T = 2π√(r<sub>p</sub><sup>3</sup>/GM) = 14217.2254 s → 1.42×10<sup>4</sup> s ではなく、正しくは a を入れた 40212.3860 s です。比は 2.8284 → 2.83 倍違います。周期は近点距離ではなく長半径で決まります。罠D：運動エネルギーが一定だと思い v<sub>a</sub> = v<sub>p</sub> とする——まちがいです。遠点で K/m = 2.4000×10<sup>7</sup> J/kg のままなら、E/m = 2.4000×10<sup>7</sup> − 1.0667×10<sup>7</sup> = +1.3333×10<sup>7</sup> J/kg → +1.33×10<sup>7</sup> J/kg &gt; 0 となり、束縛されません。K が変わる分だけ U が逆に変わるのが正しい監査です。</p>
+<p>補助のまちがいも押さえます。r に高度を使う（近点の高度は R であり、r<sub>p</sub> = 2R ではありません）、地球を楕円の中心に置く（地球は焦点にあり、中心から c = 2R ずれています）、(1/2)rv を一般の点でも面積速度とする（一般の点では (1/2)r・v<sub>⊥</sub> です）もまちがいです。距離の原点（地球中心）、地球の位置（焦点）、横成分だけが面積速度に効くこと。この3つが楕円軌道の読み違いの元です。</p>
+<p>(A) 遠点を r<sub>a</sub> = 10R に変える場合です（r<sub>p</sub> = 2R）。a = 6R となり、v<sub>p</sub> = 7302.9674 m/s → 7.30×10<sup>3</sup> m/s、v<sub>a</sub> = 1460.5935 m/s → 1.46×10<sup>3</sup> m/s で、比は 5.0000 → 5.00 です。E/m = −5.3333×10<sup>6</sup> J/kg → −5.33×10<sup>6</sup> J/kg、T = 73874.8702 s → 7.39×10<sup>4</sup> s ≈ 20.5208 h → 20.5 h、面積速度は 4.6739×10<sup>10</sup> m<sup>2</sup>/s → 4.67×10<sup>10</sup> m<sup>2</sup>/s です。遠点が遠いほど近点の速さは脱出速度 8000.0000 m/s に近づき、周期は長くなります。(B) 円軌道 r<sub>p</sub> = r<sub>a</sub> = 2R の場合です。速さは 5656.8542 m/s 一定で、E/m = −1.6000×10<sup>7</sup> J/kg、T = 14217.2254 s ≈ 3.9492 h → 3.95 h、面積速度は 3.6204×10<sup>10</sup> m<sup>2</sup>/s → 3.62×10<sup>10</sup> m<sup>2</sup>/s です。比が1で切り分けが自明になる対照であり、GQ の 2R 円軌道そのものです。(C) 遠点を r<sub>a</sub> = 3R に変える場合です。a = 2.5R、v<sub>p</sub> = 6196.7734 m/s → 6.20×10<sup>3</sup> m/s、v<sub>a</sub> = 4131.1822 m/s → 4.13×10<sup>3</sup> m/s で比は 1.5000 → 1.50、E/m = −1.2800×10<sup>7</sup> J/kg → −1.28×10<sup>7</sup> J/kg、T = 19869.1765 s → 1.99×10<sup>4</sup> s ≈ 5.5192 h → 5.52 h です。3つの変奏とも、手順（a → h と E/m → T → 逆算）は同じです。変奏の速さは⑥の図の下段にも示しています。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠Aの 5656.8542 m/s では 2R 円軌道になる、罠Bの 20784.6097 m/s は脱出速度 4618.8022 m/s を超え E &gt; 0、罠Cの 14217.2254 s は正の 1/2.8284、罠Dでは E/m = +1.3333×10<sup>7</sup> J/kg &gt; 0 で束縛されず、変えたらA〜Cの値（7302.9674・5656.8542・6196.7734 m/s など）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第42問です。①楕円の形では、a = 4R、c = 2R、b = 2.2170×10<sup>7</sup> m、e = 0.5000 を求め、地球が焦点にあることを確認しました。②近点・遠点の速さでは、面積速度一定とエネルギーの保存から v<sub>p</sub> = 6928.2032 m/s、v<sub>a</sub> = 2309.4011 m/s を求めました。③一般点の監査では、r = 4R 点で v = 4000.0000 m/s を v<sub>⊥</sub> = 3464.1016 m/s と v<sub>r</sub> = 2000.0000 m/s に分け、(1/2)r・v<sub>⊥</sub> が面積速度であることを確かめました。④エネルギー監査では、E/m = −8.0000×10<sup>6</sup> J/kg が3点で一致することを見ました。⑤周期では、T = 40212.3860 s が 4R 円軌道と一致することを確かめました。⑥逆算測定では、近点の速さから遠点 6.0000R を求めました。瞬間で切り、橋渡し量「h と E/m」でつなぐことが、この問題の要点です。周期もエネルギーも、決めるのは長半径 a だけです。</p>
+<p>土台で確かめる：<a href="orbit-energy-map.html">組み合わせ問題GQ・切り分けマップ第20問 重力→円軌道→エネルギー監査→周期・脱出</a>（円軌道のエネルギー監査の土台。HM は楕円軌道へ広げ、GQ の 2R・4R の値が罠と監査に使える）、<a href="gravitation.html">第13問・万有引力・人工衛星</a>（万有引力と円軌道の土台）、<a href="orbit-transfer.html">組み合わせ問題Y・人工衛星の軌道遷移</a>（Y は軌道を変える加速量、HM は1つの楕円軌道の中の速さの切り分けで加速はしない）、<a href="cm-collision-map.html">組み合わせ問題HL・切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定</a>（前問。HL は損失の測定から、HM は近点の速さの測定から逆算する）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboArealVelocityMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
