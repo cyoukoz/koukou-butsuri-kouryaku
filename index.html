@@ -1601,6 +1601,12 @@
   <p><a href="content/mechanics/half-life-audit-map.html">切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-half-life-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IG：切り分けマップ第62問 偏光・マリュスの法則の監査——自然光と偏光板→マリュスの法則→吸収の監査→罠の監査→直交2枚→3枚偏光板の逆説→逆算測定→変化の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第62問。振幅と強度の切り分け（振幅は cosθ、強度は cos²θ）と板の枚数・軸のなす角の切り分け（自然光→マリュス→吸収→罠→直交→3枚の逆説→逆算→変化）で切り、橋渡し量（I・θ・cos²θ・吸収量）でつなぐ。設定は自然光 I<sub>0</sub> = 800 W/m²、理想的な偏光板（軸方向の成分だけ通し直交成分は全部吸収）。第8問（ヤングの干渉）とは違い、IG は干渉ではなく振動方向で光を切り分ける。HB（薄膜干渉）とは違い、IG は位相ではなく偏光方向が主題。IF（半減期）とは違い、IG は指数関数ではなく cos²θ の減衰で切り分ける。①自然光：平均 cos²θ = 0.5000 で I<sub>1</sub> = 400.0000 W/m²、振幅は 0.7071 倍。②マリュス：θ = 30°・45°・60°・90° で 300.0000・200.0000・100.0000・0.0000 W/m²。③吸収：θ = 30° で 400.0000＋100.0000＋300.0000＝800.0000 W/m²、どの θ でも合計は同じ。④罠：1/2忘れ（600.0000 W/m² は誤り）、cosのみ（346.4102 W/m² は誤り、90°で隠れる）。⑤直交：I = 0.0000 W/m²、合計吸収 800.0000 W/m²。⑥3枚：φ = 45° で 100.0000 W/m² = I<sub>0</sub>/8、φ = 30°・60° で 75.0000 W/m²、最大は45°。⑦逆算：200.0000 W/m² から θ = 45.0000°、210.0000 W/m² で 43.5670°、3枚は75.0000 W/m² で φ = 30.0000°/60.0000° の2解。⑧変化：I<sub>0</sub> = 1000 W/m²・θ = 45° で 250.0000 W/m²、30°+30° は 225.0000 W/m² で60°1回の 100.0000 W/m² とは違う。橋渡し量は「I・θ・cos²θ・吸収量」。</p>
+  <p><a href="content/mechanics/polarization-malus-map.html">切り分けマップ第62問 偏光・マリュスの法則の監査——自然光と偏光板→マリュスの法則→吸収の監査→罠の監査→直交2枚→3枚偏光板の逆説→逆算測定→変化の監査のドリルを開く →</a></p>
+  <p id="progress-combo-polarization-malus-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2333,6 +2339,8 @@
       p.comboKineticTheoryMapDone ? '進捗：組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定は未完了';
     document.getElementById('progress-combo-half-life-audit-map').textContent =
       p.comboHalfLifeAuditMapDone ? '進捗：組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-polarization-malus-map').textContent =
+      p.comboPolarizationMalusMapDone ? '進捗：組み合わせ問題IG：切り分けマップ第62問 偏光・マリュスの法則の監査——自然光と偏光板→マリュスの法則→吸収の監査→罠の監査→直交2枚→3枚偏光板の逆説→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IG：切り分けマップ第62問 偏光・マリュスの法則の監査——自然光と偏光板→マリュスの法則→吸収の監査→罠の監査→直交2枚→3枚偏光板の逆説→逆算測定→変化の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2632,6 +2640,7 @@
     document.getElementById('progress-combo-restitution-bounce-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-kinetic-theory-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-half-life-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-polarization-malus-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
