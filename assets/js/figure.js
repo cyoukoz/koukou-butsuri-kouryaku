@@ -7009,7 +7009,7 @@ function bindingEnergyMapDerived(data) {
   // ⑤逆算：3行×3箱（112×54 px）。
   const chainRows = [48, 128, 208].map((y) => [16, 144, 272].map((x) => ({ x, y, w: 112, h: 54 })));
   const chainArrows = chainRows.flatMap((row) => [{ x1: row[0].x + row[0].w, y: row[0].y + 27, x2: row[1].x }, { x1: row[1].x + row[1].w, y: row[1].y + 27, x2: row[2].x }]);
-  // ⑥変えたら：A のエネルギー棒 40 px/MeV、B の λ 棒は 550 fm を原点とする拡大軸（20 px/fm）。
+  // ⑦変えたら：A のエネルギー棒 40 px/MeV、B の λ 棒は 550 fm を原点とする拡大軸（20 px/fm）。
   const vEnBar = { x: 150, y: 64, h: 18, scale: 40, w: spA.E1 * 40 };
   const vEheBar = { x: 150, y: 92, h: 18, scale: 40, w: spA.E2 * 40 };
   const lx = (lam) => 70 + (lam - 550) * 20;
@@ -52769,7 +52769,7 @@ function drawBase(svg, scene) {
       for (const a of d.chainArrows) line(a.x1, a.y, a.x2, a.y, { 'marker-end': 'url(#fig-arrow)' });
       txt(24, 284, '丸めの伝播：±0.05 MeV → ±' + (d.invSens * 0.05).toFixed(6) + ' u', '#555');
     } else if (scene.phase === 'vary') {
-      txt(24, 20, '⑥変えたら：D+Dとγ+D', '#555');
+      txt(24, 20, '⑦変えたら：D+Dとγ+D', '#555');
       txt(24, 48, '(A) D+D→³He+n');
       txtEnd(142, 79, 'E_n');
       rect(d.vEnBar.x, d.vEnBar.y, d.vEnBar.w, d.vEnBar.h, '#cfe3ff');
