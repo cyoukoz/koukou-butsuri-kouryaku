@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小</h1>
+<p>1辺 0.10 m の立方体を考えます。体積は V = 1.0000×10⁻³ m³ → 1.00×10⁻³ m³、1つの面の面積は 0.0100 m² → 0.0100 m² です。物体Aは質量 m = 0.60 kg、密度 ρ<sub>A</sub> = 600.0000 kg/m³ → 600 kg/m³ です。水の密度は ρ<sub>w</sub> = 1000 kg/m³、g = 10 m/s² とします。求めるものは、(1) 上面と下面の圧力差から浮力を導くこと、(2) 全部沈めたときの合力と初加速度、(3) 浮いてつり合うときの喫水（沈んでいる深さ）、(4) 見かけの重さ、(5) 罠3つ、(6) 液体を変えた場合、(7) 喫水や重さから密度を逆算できるか、(8) 積載・押し込む仕事・拡大縮小の監査、です。答えの一部は先に言っておくと、全没の浮力は 10.0000 N → 10.0 N、浮いたときの喫水は 6.0000 cm → 6.00 cm（水面上 4.0000 cm → 4.00 cm）、積める最大の荷物は 0.4000 kg → 0.400 kg です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>浮いているときにも全体積 V を使う</strong>ことです。浮力は「押しのけた水の重さ」で、使うのは水没した体積 V<sub>sub</sub> だけです。全 V を使うと 10.0000 N → 10.0 N と出ますが、正しくは 6.0000 N → 6.00 N です。2つ目は、<strong>物体の密度で浮力を計算する</strong>ことです。ρ<sub>A</sub>Vg = 6.0000 N → 6.00 N は物体A自身の重さで、浮力ではありません。全没では正しくは 10.0000 N → 10.0 N です。3つ目は、<strong>深いほど浮力が大きいと思う</strong>ことです。圧力は深さとともに増えますが、上面と下面の差は一定で、合力は深さによらず 10.0000 N → 10.0 N です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>圧力差→全没→浮上平衡→見かけの重さ→罠→液体の変化→逆算→積載・仕事・拡大縮小</strong>で、切り分け軸は「圧力と力の切り分け（圧力は増えるが差は一定）」と「全体積と水没体積の切り分け」です。橋渡し量は、密度 ρ、水没体積 V<sub>sub</sub>、浮力 F<sub>b</sub>、圧力 p、喫水です。</p>
+<p><strong>モデルの明記：</strong>水は静止していて密度は深さによらず一定とします。圧力はゲージ圧（大気圧を0とする）で p = ρgh です。立方体は面が水平になる向きで浮き沈みし、傾きません。放した直後の加速度では、水の抵抗と付加質量（物体と一緒に動く水の慣性）は無視する模型とします。糸やばねばかりは質量を無視します。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>圧力監査（上面0.20 m・下面0.30 m）</td><td>2000.0000・3000.0000 Pa、合力 10.0000 N</td><td>(p<sub>bot</sub>−p<sub>top</sub>)A</td></tr>
+<tr><td>全没の浮力と正味</td><td>F<sub>b</sub> = 10.0000 N、正味 4.0000 N、a = 6.6667 m/s²</td><td>ρ<sub>w</sub>Vg、(F<sub>b</sub>−mg)/m</td></tr>
+<tr><td>浮上平衡</td><td>f = 0.6000、喫水 6.0000 cm、水面上 4.0000 cm</td><td>f = ρ<sub>A</sub>/ρ<sub>w</sub></td></tr>
+<tr><td>見かけの重さ（B）</td><td>27.0000 → 17.0000 N</td><td>mg − F<sub>b</sub></td></tr>
+<tr><td>液体の変化（油・塩水）</td><td>喫水 7.5000・5.0000 cm</td><td>f = ρ<sub>A</sub>/ρ<sub>液</sub></td></tr>
+<tr><td>積載・仕事</td><td>Δm<sub>max</sub> = 0.4000 kg、W = 0.0800 J</td><td>ρ<sub>w</sub>V − m、½×4.0000×0.0400</td></tr>
+</table>
+<p>土台になっている問題：<a href="slope.html">第1問：斜面上の物体の力の図示</a>（力の矢印を正しく描く土台。IH の新しい点は、力そのものが圧力差から生まれることです）、<a href="gas-piston.html">第7問：気体＋ピストン</a>（圧力×面積＝力の土台。IH は気体ではなく液体の圧力で同じ関係を使います）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（圧力を導出する土台。IE は分子の衝突、IH は深さによる圧力差が主題です）。前問：<a href="polarization-malus-map.html">組み合わせ問題IG：切り分けマップ第62問 偏光・マリュスの法則の監査——自然光と偏光板→マリュスの法則→吸収の監査→罠の監査→直交2枚→3枚偏光板の逆説→逆算測定→変化の監査</a>（IG は振幅と強度の切り分け、IH は圧力と水没体積の切り分けです）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で圧力差から浮力を導きます。②で全没の合力を監査します。③で浮上平衡を監査します。④で見かけの重さを監査します。⑤で罠を監査します。⑥で液体の変化を監査します。⑦で密度を逆算します。⑧で積載・仕事・拡大縮小を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-buoyancyArchimedesMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①圧力差では10.0000。②全没では4.0000。③浮上平衡では6.0000。④見かけでは17.0000。⑤罠監査では10.0000。⑥液体変化では7.5000。⑦逆算測定では600.0000。⑧積載・仕事では0.0800。下段の小図は浮く立方体で、1辺60px、喫水36px・水面上24px。橋渡し量はρ・Vsub・Fb・p・喫水。"></svg>
+<script type="application/json" id="scene-buoyancyArchimedesMap-map">{"type":"buoyancyArchimedesMap","phase":"map","g":10,"rhoW":1000,"L":0.1,"mA":0.6,"mB":2.7,"rhoOil":800,"rhoSalt":1200,"rhoLight":500,"dm1":0.2,"draftMeasCm":6,"dDraftMm":1}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①圧力差から浮力</td><td>p = ρgh、Δp = ρgL</td><td>圧力差×面積</td><td><strong>F<sub>b</sub> = 10.0000 N</strong></td></tr>
+<tr><td>②全没の合力</td><td>F<sub>b</sub> = ρ<sub>w</sub>Vg</td><td>正味と初加速度</td><td><strong>正味 4.0000 N</strong></td></tr>
+<tr><td>③浮上平衡</td><td>F<sub>b</sub> = mg</td><td>水没率と喫水</td><td><strong>喫水 6.0000 cm</strong></td></tr>
+<tr><td>④見かけの重さ</td><td>T = mg − F<sub>b</sub></td><td>Bの2つの重さ</td><td><strong>17.0000 N</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>全V・ρ<sub>A</sub>Vg・深さ依存</td><td>罠3つ</td><td><strong>10.0000 N（誤り）</strong></td></tr>
+<tr><td>⑥液体の変化</td><td>f = ρ<sub>A</sub>/ρ<sub>液</sub></td><td>油・塩水・沈む場合</td><td><strong>喫水 7.5000 cm（油）</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>喫水 → ρ</td><td>密度の逆算と感度</td><td><strong>ρ = 600.0000 kg/m³</strong></td></tr>
+<tr><td>⑧積載・仕事・拡大縮小</td><td>Δm<sub>max</sub>、F-x三角形</td><td>積載と押し込む仕事</td><td><strong>W = 0.0800 J</strong></td></tr>
+</table>
+<ul>
+<li>① 圧力差——2000.0000・3000.0000 Pa の差 1000.0000 Pa → 1000 Pa × 0.0100 m² = 10.0000 N → 10.0 N。深くしても差は同じ</li>
+<li>② 全没——F<sub>b</sub> = 10.0000 N → 10.0 N、mg = 6.0000 N → 6.00 N、正味 4.0000 N → 4.00 N、a = 6.6667 m/s² → 6.67 m/s²</li>
+<li>③ 浮上——f = 0.6000 → 0.600、喫水 6.0000 cm → 6.00 cm、水面上 4.0000 cm → 4.00 cm、F<sub>b</sub> = 6.0000 N → 6.00 N = mg</li>
+<li>④ 見かけ——Bは 27.0000 N → 27.0 N から 17.0000 N → 17.0 N。Aを沈めるには 4.0000 N → 4.00 N の押し下げ</li>
+<li>⑤ 罠：全V（10.0000 N は誤り）、ρ<sub>A</sub>Vg（6.0000 N は誤り）、深さ依存（深くても 10.0000 N）</li>
+<li>⑥ 液体——油 f = 0.7500 → 0.750・喫水 7.5000 cm → 7.50 cm、塩水 f = 0.5000 → 0.500・5.0000 cm → 5.00 cm、ρ = 500 は沈んで N = 1.0000 N → 1.00 N</li>
+<li>⑦ 逆算——喫水 6.0000 cm → 6.00 cm から ρ = 600.0000 kg/m³ → 600 kg/m³。+1 mm で 610.0000 kg/m³ → 610 kg/m³</li>
+<li>⑧ 積載——Δm<sub>max</sub> = 0.4000 kg → 0.400 kg、Δm = 0.20 kg で喫水 8.0000 cm → 8.00 cm、仕事 0.0800 J → 0.0800 J、半分でも f = 0.6000 → 0.600</li>
+</ul>
+<p>図の縮尺：マップ小図の立方体は1辺 60 px で、喫水は f×60 px です。①の直線は横軸 200 px/m、縦軸は 1 Pa あたり 0.0135 px、合力の棒は 1 N あたり 8 px です。②の力の矢印は 1 N あたり 5 px です。③の立方体は1辺 100 px で喫水は f×100 px、矢印は 1 N あたり 5 px です。④の矢印は 1 N あたり 2 px（押し下げだけ 6 px）、棒は 1 N あたり 6 px です。⑤の棒は 1 N あたり 11 px です。⑥の立方体は1辺 50 px で喫水は f×50 px です。⑦の直線は横軸 26 px/cm、縦軸は 1 kg/m³ あたり 0.14 px です。⑧の三角形は横軸 3000 px/m、縦軸は 1 N あたり 28 px、棒は 1 cm あたり 9 px です。矢印・棒・寸法の長さはすべて値×縮尺で決まります。</p>
+
+<div class="step" id="step1">
+<h2>① 圧力差から浮力を導く：差は深さによらない</h2>
+<p>まず、浮力の正体を圧力から監査します。水の圧力（ゲージ圧）は深さ h で p = ρ<sub>w</sub>gh です。立方体の上面が深さ 0.20 m のとき、下面は 0.30 m です。上面の圧力は p<sub>top</sub> = 1000×10×0.20 = 2000.0000 Pa → 2000 Pa、下面は p<sub>bot</sub> = 3000.0000 Pa → 3000 Pa です。上面を下向きに押す力は 2000.0000×0.0100 = 20.0000 N → 20.0 N、下面を上向きに押す力は 30.0000 N → 30.0 N で、合力は (3000.0000−2000.0000)×0.0100 = 10.0000 N → 10.0 N 上向きです。側面の圧力は左右で打ち消し合います。次に、上面を深さ 1.20 m（下面 1.30 m）まで沈めます。圧力は 12000.0000 Pa → 12000 Pa と 13000.0000 Pa → 13000 Pa に増えますが、差は 1000.0000 Pa → 1000 Pa のままで、合力も 10.0000 N → 10.0 N です。差が ρ<sub>w</sub>gL = 1000×10×0.10 = 1000.0000 Pa → 1000 Pa で決まり、深さ h が消えるからです。図の直線 p = ρ<sub>w</sub>gh では、2つの区間の縦の差が等しくなっています。この合力 10.0000 N → 10.0 N が浮力で、ρ<sub>w</sub>Vg = 1000×1.0000×10⁻³×10 = 10.0000 N → 10.0 N と一致します（2経路一致）。「押しのけた水の重さ」という言い方は、この圧力差の言い換えです。</p>
+<svg class="fig" data-scene="scene-buoyancyArchimedesMap-pressure" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="圧力差から浮力を導く。直線p=ρghは横軸200px/m・縦軸0.0135px/Pa。浅い区間は2000.0000と3000.0000、深い区間は12000.0000と13000.0000で、Δpの区間が等しい。下の棒は8px/Nで合力10.0000。圧力は増えるが差は一定。"></svg>
+<script type="application/json" id="scene-buoyancyArchimedesMap-pressure">{"type":"buoyancyArchimedesMap","phase":"pressure","g":10,"rhoW":1000,"L":0.1,"mA":0.6,"mB":2.7,"rhoOil":800,"rhoSalt":1200,"rhoLight":500,"dm1":0.2,"draftMeasCm":6,"dDraftMm":1}</script>
+<p>圧力差を監査します。大切なのは、浮力が「水が物体を押し上げる特別な力」ではなく、上面と下面の圧力の差であることです。圧力そのものは深さで増えますが、浮力を決めるのは差だけです。差は物体の高さ L と ρ<sub>w</sub>g で決まります。だから、全部沈んでいる限り、浮力は深さによらず一定です。次の②では、この浮力と重さを比べます。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>F<sub>b</sub> = 10.0000 N → 10.0 N（Δp = 1000.0000 Pa → 1000 Pa、深さによらない）。次の②では、重さ mg = 6.0000 N → 6.00 N と比べます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 上面0.20 m・下面0.30 m で圧力が 2000.0000・3000.0000 Pa、合力が 10.0000 N であること、上面1.20 m・下面1.30 m で 12000.0000・13000.0000 Pa でも合力が 10.0000 N であること、Δp = ρ<sub>w</sub>gL = 1000.0000 Pa で深さによらないこと、Δp×A と ρ<sub>w</sub>Vg の2経路が一致することを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 全没の合力：10対6で浮力が勝つ</h2>
+<p>全没の合力を監査します。物体Aを全部沈めると、浮力は F<sub>b</sub> = ρ<sub>w</sub>Vg = 10.0000 N → 10.0 N、重さは mg = 6.0000 N → 6.00 N です。正味は上向きに 4.0000 N → 4.00 N です。図の矢印では、浮力の矢印（10.0000 N → 10.0 N）が重さの矢印（6.0000 N → 6.00 N）より長く、正味の矢印がその差になっています。静かに放せば、初加速度は a = 4.0000/0.60 = 6.6667 m/s² → 6.67 m/s² 上向きです。ただし、これは水の抵抗と付加質量を無視する模型での値です。実際の水の中では、動き出すと抵抗が働き、加速度はこれより小さくなります。模型の明記どおり、ここでは抵抗なしの初加速度を監査します。正味が上向きなので、Aは浮き上がり、水面に近づくにつれて水没体積が減り、浮力が減っていきます。次の③では、浮力が重さと等しくなる位置を監査します。</p>
+<svg class="fig" data-scene="scene-buoyancyArchimedesMap-submerged" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="全没の合力。矢印は5px/Nで、Fb=10.0000が上向き、mg=6.0000が下向き、正味4.0000が上向き。放すとa=6.6667 m/s²（抵抗・付加質量を無視する模型）。"></svg>
+<script type="application/json" id="scene-buoyancyArchimedesMap-submerged">{"type":"buoyancyArchimedesMap","phase":"submerged","g":10,"rhoW":1000,"L":0.1,"mA":0.6,"mB":2.7,"rhoOil":800,"rhoSalt":1200,"rhoLight":500,"dm1":0.2,"draftMeasCm":6,"dDraftMm":1}</script>
+<p>全没の合力を監査します。浮力が重さより大きいのは、ρ<sub>A</sub> = 600.0000 kg/m³ → 600 kg/m³ が ρ<sub>w</sub> = 1000 kg/m³ より小さいからです。同じ体積で比べれば、浮力は「水の重さ」、重さは「物体の重さ」で、密度の小さい方が軽くなります。浮き上がる途中で水面から出始めると、水没体積が減って浮力が下がります。浮力がちょうど重さと等しくなる位置が、浮上のつり合いです。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>全没では F<sub>b</sub> = 10.0000 N → 10.0 N、mg = 6.0000 N → 6.00 N、正味 4.0000 N → 4.00 N。次の③では、F<sub>b</sub> = mg になる水没体積を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② F<sub>b</sub> = 10.0000 N、mg = 6.0000 N、正味が上向き 4.0000 N であること、初加速度が 6.6667 m/s² であること、抵抗と付加質量を無視する模型であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 浮上平衡：喫水は密度比で決まる</h2>
+<p>浮上平衡を監査します。浮いて静止するときは F<sub>b</sub> = mg です。水没率を f（体積のうち水没している割合）とすると、浮力は ρ<sub>w</sub>・fV・g、重さは ρ<sub>A</sub>Vg なので、つり合いは f = ρ<sub>A</sub>/ρ<sub>w</sub> = 600.0000/1000 = 0.6000 → 0.600 です。水没体積は V<sub>sub</sub> = 0.6000×1.0000×10⁻³ = 6.0000×10⁻⁴ m³ → 6.00×10⁻⁴ m³、喫水は V<sub>sub</sub>/A = 6.0000×10⁻⁴/0.0100 = 0.0600 m、つまり 6.0000 cm → 6.00 cm です。水面上の高さは 10.0000−6.0000 = 4.0000 cm → 4.00 cm です。浮力は 1000×6.0000×10⁻⁴×10 = 6.0000 N → 6.00 N で、mg と一致します。図の寸法では、喫水が1辺の 0.6000 → 0.600 倍、水面上が 0.4000 → 0.400 倍になっています。矢印は浮力と重さが等しい長さです。喫水を決めるのは密度比だけで、物体の大きさは関係しません（⑧で監査します）。</p>
+<svg class="fig" data-scene="scene-buoyancyArchimedesMap-float" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="浮上平衡。立方体は1辺100px、喫水60px・水面上40px。矢印は5px/NでFb=6.0000とmg=6.0000が等しい。f=0.6000、喫水6.0000 cm、水面上4.0000 cm。"></svg>
+<script type="application/json" id="scene-buoyancyArchimedesMap-float">{"type":"buoyancyArchimedesMap","phase":"float","g":10,"rhoW":1000,"L":0.1,"mA":0.6,"mB":2.7,"rhoOil":800,"rhoSalt":1200,"rhoLight":500,"dm1":0.2,"draftMeasCm":6,"dDraftMm":1}</script>
+<p>浮上平衡を監査します。ここで使う浮力は、全体積 V ではなく水没体積 V<sub>sub</sub> で計算した 6.0000 N → 6.00 N です。全 V で計算した 10.0000 N → 10.0 N は、全没のときだけの値です。水面から出た部分は水を押しのけていないので、浮力に寄与しません。この取り違えが⑤の罠Aです。次の④では、浮力を「軽くなった分」として測る方法を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>f = 0.6000 → 0.600、喫水 6.0000 cm → 6.00 cm、F<sub>b</sub> = 6.0000 N → 6.00 N = mg。次の④では、ばねばかりの読みで浮力を測ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ f = ρ<sub>A</sub>/ρ<sub>w</sub> = 0.6000 であること、V<sub>sub</sub> = 6.0000×10⁻⁴ m³、喫水 6.0000 cm、水面上 4.0000 cm であること、F<sub>b</sub> = 6.0000 N = mg であること、喫水が V<sub>sub</sub>/A でも出ることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 見かけの重さ：差が浮力そのもの</h2>
+<p>見かけの重さを監査します。物体BはAと同じ体積で、質量 2.70 kg、密度 ρ<sub>B</sub> = 2700.0000 kg/m³ → 2700 kg/m³ です。空中でばねばかりに吊るすと、読みは mg = 27.0000 N → 27.0 N です。全部沈めると、浮力 10.0000 N → 10.0 N が上向きに働くので、糸の張力（読み）は 27.0000−10.0000 = 17.0000 N → 17.0 N になります。見かけの質量は 1.7000 kg → 1.70 kg です。図の棒では、空中の 27.0000 N → 27.0 N と水中の 17.0000 N → 17.0 N の差が、浮力 10.0000 N → 10.0 N と等しくなっています。T = (ρ<sub>B</sub>−ρ<sub>w</sub>)Vg = 1700×1.0000×10⁻³×10 = 17.0000 N → 17.0 N でも同じ値が出ます（2経路一致）。物体Aの場合は逆です。Aは浮力が勝つので、糸で吊るすことはできず、全没に保つには 4.0000 N → 4.00 N の押し下げが必要です。図の右の場面では、押し下げの矢印が浮力と重さの差になっています。見かけの重さの差を測ることは、浮力を直接測ることと同じです。</p>
+<svg class="fig" data-scene="scene-buoyancyArchimedesMap-apparent" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="見かけの重さ。矢印は2px/N（押し下げは6px/N）。B空中27.0000、B水中17.0000、Aの押し下げ4.0000。下の棒は6px/Nで、差10.0000が浮力と等しい。"></svg>
+<script type="application/json" id="scene-buoyancyArchimedesMap-apparent">{"type":"buoyancyArchimedesMap","phase":"apparent","g":10,"rhoW":1000,"L":0.1,"mA":0.6,"mB":2.7,"rhoOil":800,"rhoSalt":1200,"rhoLight":500,"dm1":0.2,"draftMeasCm":6,"dDraftMm":1}</script>
+<p>見かけの重さを監査します。Bが沈むのは ρ<sub>B</sub> が ρ<sub>w</sub> より大きいからで、Aが浮くのは ρ<sub>A</sub> が ρ<sub>w</sub> より小さいからです。見かけの重さは、密度の差 (ρ<sub>B</sub>−ρ<sub>w</sub>) で決まります。2つの読み（空中と水中）があれば、差から浮力、浮力から体積、体積から密度が求まります（⑦で逆算します）。次の⑤では、ここまでの取り違えを罠として監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Bは 27.0000 N → 27.0 N から 17.0000 N → 17.0 N、差 10.0000 N → 10.0 N が浮力。次の⑤では、罠3つを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Bの空中が 27.0000 N、水中が 17.0000 N、見かけの質量が 1.7000 kg であること、差 10.0000 N が浮力と等しいこと、T = (ρ<sub>B</sub>−ρ<sub>w</sub>)Vg でも 17.0000 N になること、Aには 4.0000 N の押し下げが必要であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：全V・物体密度・深さ依存</h2>
+<p>罠を監査します。罠A：「浮いているときにも F<sub>b</sub> = ρ<sub>w</sub>Vg と全体積で計算する」——まちがいです。浮上では正しくは V<sub>sub</sub> で 6.0000 N → 6.00 N です。全 V の 10.0000 N → 10.0 N を使うと、正味が上向き 4.0000 N → 4.00 N あるように見え、「浮いたまま加速し続ける」というありえない結論になります。超過は 4.0000 N → 4.00 N です。罠B：「浮力を ρ<sub>A</sub>Vg で計算する」——まちがいです。ρ<sub>A</sub>Vg = 6.0000 N → 6.00 N は物体A自身の重さで、mg と等しいのは当然です。これを浮力とすると、全没でも中立（正味0）と誤ります。正しくは全没で 10.0000 N → 10.0 N、正味 4.0000 N → 4.00 N 上向きです。不足は 4.0000 N → 4.00 N です。罠Bは浮上の場面では正しい値 6.0000 N → 6.00 N と一致してしまうので、浮上だけでは検出できません。全没で監査する必要があります。罠C：「深いほど浮力が大きい」——まちがいです。①のとおり、圧力は 2000.0000 Pa → 2000 Pa から 12000.0000 Pa → 12000 Pa に増えますが、差は 1000.0000 Pa → 1000 Pa のままで、浮力は 10.0000 N → 10.0 N のままです。図の棒では、罠Aの棒が正しい棒より高く、罠Bの棒が正しい棒より低くなっています。</p>
+<svg class="fig" data-scene="scene-buoyancyArchimedesMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。棒は11px/N。浮上の正しい6.0000に対して罠A（全V）は10.0000。全没の正しい10.0000に対して罠B（ρAVg）は6.0000。破線は正しい高さ。罠Cは深くても10.0000のまま。"></svg>
+<script type="application/json" id="scene-buoyancyArchimedesMap-trap">{"type":"buoyancyArchimedesMap","phase":"trap","g":10,"rhoW":1000,"L":0.1,"mA":0.6,"mB":2.7,"rhoOil":800,"rhoSalt":1200,"rhoLight":500,"dm1":0.2,"draftMeasCm":6,"dDraftMm":1}</script>
+<p>罠の検出には、場面の切り分けが必要です。罠Aは浮上の場面で、罠Bは全没の場面で検出できます。どちらも「浮力は押しのけた水（液体）の重さ」という定義に立ち返れば防げます。式で書けば F<sub>b</sub> = ρ<sub>液</sub>V<sub>sub</sub>g で、密度は液体のもの、体積は水没した分だけです。罠Cは、圧力と圧力差を取り違えたものです。監査の手順は「密度は液体か」「体積は水没分だけか」「圧力ではなく差を見ているか」です。次の⑥では、液体の密度そのものを変えます。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠Aは 10.0000 N → 10.0 N（正しくは 6.0000 N → 6.00 N）、罠Bは 6.0000 N → 6.00 N（正しくは 10.0000 N → 10.0 N）、罠Cは深くても 10.0000 N → 10.0 N のままです。F<sub>b</sub> = ρ<sub>液</sub>V<sub>sub</sub>g が正しい形です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 罠Aの 10.0000 N が誤りで超過が 4.0000 N であること、罠Bの 6.0000 N が誤りで不足が 4.0000 N であること、罠Bが浮上では正しい値と一致して隠れること、罠Cで圧力が 12000.0000 Pa でも浮力が 10.0000 N のままであること、F<sub>b</sub> = ρ<sub>液</sub>V<sub>sub</sub>g が正しい形であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 液体を変える：密度比が喫水を動かす</h2>
+<p>液体の変化を監査します。油（ρ = 800 kg/m³）では、全没の浮力は 8.0000 N → 8.00 N、水没率は f = 600.0000/800 = 0.7500 → 0.750、喫水は 7.5000 cm → 7.50 cm です。水より深く沈みます。塩水（ρ = 1200 kg/m³）では、全没の浮力は 12.0000 N → 12.0 N、f = 0.5000 → 0.500、喫水は 5.0000 cm → 5.00 cm です。浮く場合はどれも F<sub>b</sub> = 6.0000 N → 6.00 N = mg で、変わるのは喫水だけです。f×ρ<sub>液</sub> = 600.0000 kg/m³ → 600 kg/m³ = ρ<sub>A</sub> が、どの液体でも成り立ちます。密度 500 kg/m³ の液体では、全没でも浮力は 5.0000 N → 5.00 N で mg = 6.0000 N → 6.00 N に届かず、物体Aは沈みます。底に置かれたとき、垂直抗力は N = 6.0000−5.0000 = 1.0000 N → 1.00 N で、F<sub>b</sub> + N = mg です。図の4つの水槽では、喫水の寸法が f×50 px で、軽い液体では立方体が底にあります。浮くか沈むかの境目は ρ<sub>液</sub> = ρ<sub>A</sub> = 600.0000 kg/m³ → 600 kg/m³ です。</p>
+<svg class="fig" data-scene="scene-buoyancyArchimedesMap-liquid" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="液体の変化。立方体は1辺50px、喫水はf×50px。油800で7.5000 cm・f=0.7500、水1000で6.0000 cm・f=0.6000、塩水1200で5.0000 cm・f=0.5000。軽い液体500では沈んでN=1.0000、Fb=5.0000。"></svg>
+<script type="application/json" id="scene-buoyancyArchimedesMap-liquid">{"type":"buoyancyArchimedesMap","phase":"liquid","g":10,"rhoW":1000,"L":0.1,"mA":0.6,"mB":2.7,"rhoOil":800,"rhoSalt":1200,"rhoLight":500,"dm1":0.2,"draftMeasCm":6,"dDraftMm":1}</script>
+<p>液体の変化を監査します。変わるものと変わらないものを切り分けます。液体を変えても、浮いている限り浮力は mg = 6.0000 N → 6.00 N のままです。変わるのは、同じ浮力を得るために必要な水没体積、つまり喫水です。液体が軽いほど、多く沈まなければ同じ浮力が得られません。ρ<sub>液</sub> が ρ<sub>A</sub> を下回ると、全部沈めても浮力が足りず、底の垂直抗力が不足分を補います。次の⑦では、この関係を逆向きに使います。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>油は喫水 7.5000 cm → 7.50 cm、塩水は 5.0000 cm → 5.00 cm、軽い液体では N = 1.0000 N → 1.00 N。次の⑦では、喫水から密度を逆算します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 油で全没浮力 8.0000 N・f = 0.7500・喫水 7.5000 cm であること、塩水で 12.0000 N・f = 0.5000・喫水 5.0000 cm であること、浮く場合はどれも F<sub>b</sub> = 6.0000 N であること、密度500の液体で F<sub>b</sub> = 5.0000 N・N = 1.0000 N で沈むこと、境目が ρ<sub>液</sub> = 600.0000 kg/m³ であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：喫水と重さから密度を当てる</h2>
+<p>逆算を監査します。水に浮かべた物体Aの喫水が 6.0000 cm → 6.00 cm と測れれば、f = 6.0000/10.0000 = 0.6000 → 0.600 なので、ρ<sub>A</sub> = f×ρ<sub>w</sub> = 600.0000 kg/m³ → 600 kg/m³ です。図の連鎖は「喫水 6.0000 cm → 6.00 cm → f = 0.6000 → 0.600 → ρ = 600.0000 kg/m³ → 600 kg/m³」です。感度は、喫水が 1 mm 大きく測れると（6.1000 cm → 6.10 cm）、密度は 610.0000 kg/m³ → 610 kg/m³ となり、+1.6667% → +1.67% のずれになります。1 mm あたり 10.0000 kg/m³ → 10.0 kg/m³ の感度です。図の直線 ρ = 100×喫水[cm] では、2つの点が近接しています。もう1つの逆算は、④の見かけの重さです。Bの2つの読み 27.0000 N → 27.0 N と 17.0000 N → 17.0 N の差 ΔF = 10.0000 N → 10.0 N から、V = ΔF/(ρ<sub>w</sub>g) = 1.0000×10⁻³ m³ → 1.00×10⁻³ m³、ρ<sub>B</sub> = 2.70/1.0000×10⁻³ = 2700.0000 kg/m³ → 2700 kg/m³ が求まります。喫水の逆算は密度比を、重さの逆算は体積を経由しますが、どちらも③と④の関係を逆向きにたどるだけです。</p>
+<svg class="fig" data-scene="scene-buoyancyArchimedesMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。連鎖は喫水6.0000 cmからf=0.6000、ρ=600.0000。直線は横軸26px/cm・縦軸0.14px/(kg/m³)で、+1mmの点が610.0000。BはΔF=10.0000からV=0.001000、ρB=2700.0000。"></svg>
+<script type="application/json" id="scene-buoyancyArchimedesMap-inverse">{"type":"buoyancyArchimedesMap","phase":"inverse","g":10,"rhoW":1000,"L":0.1,"mA":0.6,"mB":2.7,"rhoOil":800,"rhoSalt":1200,"rhoLight":500,"dm1":0.2,"draftMeasCm":6,"dDraftMm":1}</script>
+<p>逆算を監査します。喫水の逆算が使えるのは、物体が浮いている場合だけです。沈んだ物体では喫水が1辺と等しくなり、密度は「ρ<sub>w</sub> 以上」としか分かりません。重さの逆算は、沈む物体でも使えます。感度は、喫水の読みの誤差がそのまま密度の誤差になります（比例関係なので、相対誤差が等しくなります）。逆算の手順は、③と④の関係を逆向きにたどり、使える条件（浮いているか）を確認することです。次の⑧では、積載と仕事で仕上げます。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>喫水 6.0000 cm → 6.00 cm から ρ = 600.0000 kg/m³ → 600 kg/m³ です。+1 mm で 610.0000 kg/m³ → 610 kg/m³（+1.6667% → +1.67%）。Bの2つの重さから V = 1.0000×10⁻³ m³ → 1.00×10⁻³ m³、ρ<sub>B</sub> = 2700.0000 kg/m³ → 2700 kg/m³ です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 喫水 6.0000 cm から f = 0.6000・ρ = 600.0000 kg/m³ になること、+1 mm で 610.0000 kg/m³（+1.6667%、感度 10.0000 kg/m³/mm）であること、Bの差 10.0000 N から V = 1.0000×10⁻³ m³・ρ<sub>B</sub> = 2700.0000 kg/m³ になること、喫水の逆算は浮いている場合だけ使えることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 積載・仕事・拡大縮小：密度比だけが決める</h2>
+<p>積載・仕事・拡大縮小を監査します。積載：物体Aの上に荷物を載せると、全体の質量が増え、喫水が増えます。ちょうど水面と一致する（f = 1.0000 → 1.00）ときが最大で、Δm<sub>max</sub> = ρ<sub>w</sub>V − m<sub>A</sub> = 1.0000−0.6000 = 0.4000 kg → 0.400 kg です。Δm = 0.20 kg では f = 0.8000 → 0.800、喫水は 8.0000 cm → 8.00 cm です。図の棒では、喫水が荷物に比例して増えています。仕事：浮上位置から水面と一致するまでゆっくり押し込むと、必要な力は0から 4.0000 N → 4.00 N まで直線的に増えます（押し込む距離は水面上の高さ 0.0400 m → 0.0400 m）。仕事は F-x グラフの三角形の面積で、W = ½×4.0000×0.0400 = 0.0800 J → 0.0800 J です。図の三角形では、底辺が押し込む距離、高さが最大の力になっています。拡大縮小：同じ密度で体積を半分にすると、質量は 0.3000 kg → 0.300 kg、全没の浮力は 5.0000 N → 5.00 N、重さは 3.0000 N → 3.00 N で、f は 0.6000 → 0.600 のままです。浮力と重さの比も 10.0000/6.0000 と同じです。喫水の割合を決めるのは密度比だけで、大きさは関係しません。</p>
+<svg class="fig" data-scene="scene-buoyancyArchimedesMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="積載・仕事・拡大縮小。三角形は横軸3000px/m・縦軸28px/Nで、底辺0.0400 m・高さ4.0000 N、面積W=0.0800 J。棒は9px/cmで、Δm=0.20の喫水8.0000、最大積載で10.0000。半分でもf=0.6000。"></svg>
+<script type="application/json" id="scene-buoyancyArchimedesMap-vary">{"type":"buoyancyArchimedesMap","phase":"vary","g":10,"rhoW":1000,"L":0.1,"mA":0.6,"mB":2.7,"rhoOil":800,"rhoSalt":1200,"rhoLight":500,"dm1":0.2,"draftMeasCm":6,"dDraftMm":1}</script>
+<p>積載・仕事・拡大縮小を監査します。積載の上限は「押しのけられる水の重さ − 物体の重さ」で、④の押し下げ 4.0000 N → 4.00 N と同じ量が質量に換算されたものです。押し込む仕事の三角形は、力が直線的に増えることから来ます。力の最大値は全没の正味 4.0000 N → 4.00 N、距離は水面上の高さ 0.0400 m → 0.0400 m で、どちらも③と②の値です。拡大縮小では、浮力も重さも体積に比例して変わるので、比と喫水の割合は変わりません。変化の監査では、密度比で読むことが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Δm<sub>max</sub> = 0.4000 kg → 0.400 kg、Δm = 0.20 kg で喫水 8.0000 cm → 8.00 cm、押し込む仕事は 0.0800 J → 0.0800 J、半分の体積でも f = 0.6000 → 0.600 です。喫水は密度比だけが決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δm<sub>max</sub> = 0.4000 kg であること、Δm = 0.20 kg で f = 0.8000・喫水 8.0000 cm であること、最大積載で喫水 10.0000 cm になること、押し込む仕事が三角形 ½×4.0000×0.0400 = 0.0800 J であること、半分の体積で質量 0.3000 kg・浮力 5.0000 N・重さ 3.0000 N・f = 0.6000 であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第63問です。①圧力差では、圧力は増えても差は一定で合力が 10.0000 N であることを見ました。②全没では、浮力 10.0000 N と重さ 6.0000 N の正味 4.0000 N を見ました。③浮上平衡では、喫水が密度比で決まることを見ました。④見かけの重さでは、差が浮力そのものであることを見ました。⑤罠の監査では、全V・物体密度・深さ依存を取り違えないことを見ました。⑥液体の変化では、喫水が密度比で動き、軽い液体では沈むことを見ました。⑦逆算測定では、喫水と重さから密度を当てることを見ました。⑧積載・仕事・拡大縮小では、密度比だけが決めることを見ました。圧力と力の切り分けと、全体積と水没体積の切り分けで切り、橋渡し量「ρ・V<sub>sub</sub>・F<sub>b</sub>・p・喫水」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="slope.html">第1問：斜面上の物体の力の図示</a>（力の図示の土台。IH は圧力差から力を作る）、<a href="gas-piston.html">第7問：気体＋ピストン</a>（圧力×面積の土台。IH は液体の圧力で同じ関係を使う）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（圧力の導出の土台。IE は分子の衝突、IH は圧力差が主題）、<a href="polarization-malus-map.html">組み合わせ問題IG：切り分けマップ第62問 偏光・マリュスの法則の監査——自然光と偏光板→マリュスの法則→吸収の監査→罠の監査→直交2枚→3枚偏光板の逆説→逆算測定→変化の監査</a>（前問。IG は振幅と強度、IH は圧力と水没体積の切り分け）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBuoyancyArchimedesMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
