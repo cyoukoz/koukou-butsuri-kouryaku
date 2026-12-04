@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HG：切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HG：切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査</h1>
+<p>屈折率 n = 1.50 のガラス製・頂角 A = 60.0° の正三角形プリズムに、空気（屈折率 1.00）から単色光（真空中の波長 λ<sub>0</sub> = 600 nm）が第1面へ入射角 i<sub>1</sub> = 45.0° で入射します。求めるものは、(1) 第1面での屈折角 r<sub>1</sub> とガラス中の速さ・波長、(2) 第2面から出射するか全反射するかと出射角 i<sub>2</sub>、(3) 光が曲がる角度（偏角 δ）とその最小値、(4) 同じ全反射の考え方で光ファイバーが光を導く条件と、測定から屈折率を逆算できるか、です。答えの一部は先に言っておくと、本問の光は第2面から出射し、偏角は δ = 37.4° で、最小偏角 37.2° にかなり近い値です。</p>
+<p>この問題は、スネルの法則を1回使うだけでは解けません。第1面で決まった屈折角 r<sub>1</sub> が、第2面への入射角 r<sub>2</sub> を決め、その r<sub>2</sub> と臨界角 θ<sub>c</sub> の大小で「出射するか、全反射するか」が分かれます。出射すれば偏角 δ が決まり、δ には最小値があります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（第1面の屈折→第2面と臨界角→偏角と最小偏角→ファイバーと逆算）</strong>で切り分けます。橋渡し量は、r<sub>1</sub> → r<sub>2</sub> と θ<sub>c</sub> の大小 → δ・δ<sub>min</sub> → 臨界角→φ<sub>max</sub>→NA です。<strong>角度はすべて面の法線から測ります。</strong>ただしファイバーの軸角 φ だけは「軸から」測る量として明記し、臨界角（法線から）と取り違えないようにします。</p>
+<p><strong>モデルの明記：</strong>プリズムは頂角 A = 60.0° の正三角形で、屈折率 n = 1.50 は波長によらないものとします（分散は扱いません）。光は細い光線として扱い、面での反射光（第1面・第2面での弱い反射）は考えません。真空中の光速は c = 3.00×10<sup>8</sup> m/s とします。ファイバーはコア屈折率 n<sub>1</sub> = 1.50、クラッド屈折率 n<sub>2</sub> = 1.40 のステップインデックス型で、光線は軸を含む面内を進むものとします。表示は有効数字3桁とし、厳密値（角度4桁・sin の値）を併記します。</p>
+<p>土台になっている問題：<a href="plate-lens-map.html">組み合わせ問題GI・切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーン</a>（屈折の土台。GI は平行平板で屈折角 θ<sub>2</sub> を求め、第2面でも θ<sub>2</sub> &lt; 臨界角 41.81° で出射することを確かめますが、2つの面が平行なので第2面への入射角は θ<sub>2</sub> のままで、出射角は入射角に戻り、向きは変わらず位置だけがずれます。HG は面が平行でないため r<sub>2</sub> = A − r<sub>1</sub> となり、出射／全反射の閾値と偏角・最小偏角が主題になる点が違います）、<a href="thin-film-interference-map.html">組み合わせ問題HB・切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査</a>（光の波としての干渉の土台。HB は反射光どうしの位相と色を扱い、HG は光線としての屈折・全反射・偏角を扱う点が違います）、<a href="refraction-lens.html">第20問・屈折・レンズ</a>（スネルの法則と臨界角の単一モデルの土台。第20問の臨界角 arcsin(1/1.50) = 41.81° が、HG の②の判定基準になります）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で第1面の屈折角 r<sub>1</sub> を決めます。②で r<sub>2</sub> = A − r<sub>1</sub> を臨界角 θ<sub>c</sub> と比べ、出射するか全反射するかを決めます。③で偏角 δ = i<sub>1</sub> + i<sub>2</sub> − A と最小偏角 δ<sub>min</sub> を求めます。④で同じ臨界角の考え方を光ファイバーに移し、導光条件と逆算を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-prismRefractionMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①第1面の屈折ではr1=28.1°。②第2面と臨界角ではr2がθcより小さく出射。③偏角と最小偏角ではδmin=37.2°。④ファイバーと逆算ではNA=0.539。橋渡し量はr1→r2とθc→δ→φmax。"></svg>
+<script type="application/json" id="scene-prismRefractionMap-map">{"type":"prismRefractionMap","phase":"map","n":1.5,"apexDeg":60,"i1Deg":45,"lam0Nm":600,"cMs":300000000,"nCore":1.5,"nClad":1.4,"i1VaryADeg":30,"i1VaryBDeg":25,"nVaryC":1.6,"nCladVaryD":1.46,"phiGuidedDeg":15,"phiLeakDeg":25,"endInGuidedDeg":20,"endInLeakDeg":40}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①第1面の屈折</td><td>sin i<sub>1</sub> = n sin r<sub>1</sub></td><td>r<sub>1</sub>、ガラス中の v・λ</td><td><strong>r<sub>1</sub> = 28.1°</strong></td></tr>
+<tr><td>②第2面と臨界角</td><td>r<sub>2</sub> = A − r<sub>1</sub>、θ<sub>c</sub> = arcsin(1/n)</td><td>出射／全反射、i<sub>2</sub></td><td><strong>r<sub>2</sub> = 31.9° &lt; θ<sub>c</sub> = 41.8°</strong></td></tr>
+<tr><td>③偏角と最小偏角</td><td>δ = i<sub>1</sub> + i<sub>2</sub> − A</td><td>δ、δ<sub>min</sub>、出射の閾値</td><td><strong>δ = 37.4°、δ<sub>min</sub> = 37.2°</strong></td></tr>
+<tr><td>④ファイバーと逆算</td><td>θ<sub>c</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>)、NA = √(n<sub>1</sub><sup>2</sup>−n<sub>2</sub><sup>2</sup>)</td><td>φ<sub>max</sub>、受光角、n・n<sub>2</sub> の逆算</td><td><strong>φ<sub>max</sub> = 21.0°、NA = 0.539</strong></td></tr>
+</table>
+<ul>
+<li>① 第1面——sin r<sub>1</sub> = sin45.0°/1.50 = 0.471405、r<sub>1</sub> = 28.1255°。v = 2.00×10<sup>8</sup> m/s、λ = 400 nm、f は不変</li>
+<li>② 第2面——r<sub>2</sub> = 60.0° − 28.1255° = 31.8745° &lt; θ<sub>c</sub> = 41.8103° なので出射し、i<sub>2</sub> = 52.3813°</li>
+<li>③ 偏角——δ = 45.0° + 52.3813° − 60.0° = 37.3813°。最小は対称通過 i<sub>1</sub> = 48.5904° で δ<sub>min</sub> = 37.1808°。出射の閾値は i<sub>1</sub> = 27.9205°</li>
+<li>④ ファイバー——境界の臨界角 68.9605°（法線から）、φ<sub>max</sub> = 21.0395°（軸から）、NA = 0.538516、受光角 32.5827°。δ<sub>min</sub> から n = 1.50、受光角から n<sub>2</sub> = 1.40 に戻る</li>
+<li>⑤ 罠：第1面でも全反射、r<sub>2</sub> は臨界角に近いので全反射、δ は単調に減る、全反射した光は閉じ込められる、臨界角は軸から測る、ガラス中でも λ は 600 nm</li>
+<li>⑥ 変えたら：i<sub>1</sub> = 30°（差 1.2815° でも出射）、i<sub>1</sub> = 25°（全反射→底面から 25.0° で出射）、n = 1.60（閾値 35.5678°）、n<sub>2</sub> = 1.46（受光角 20.1264°）</li>
+</ul>
+<p>図の縮尺：プリズムの図は半底辺 95 px・高さ 164.5 px（95√3 px）の正三角形で描き、光線の向きは入力角から計算した角度どおりに描きます（目分量ではありません）。最小偏角のグラフは横軸 i<sub>1</sub> を 70〜370 px（25〜90°）、縦軸 δ を 240〜60 px（35〜60°）で描きます。ファイバーの図はコアの高さ 40 px の模式図で、光線は軸角 φ どおりに描きます。逆算図のミニプリズムは半底辺 55 px、変えたらの図のミニプリズムは半底辺 42 px です。角度の弧はすべての角度の図に描かれています。</p>
+
+<div class="step" id="step1">
+<h2>① 第1面の屈折：r<sub>1</sub> = 28.1°、ガラス中では λ = 400 nm</h2>
+<p>まずスライスを決めます。見るのは第1面だけです。空気からガラスへ入る光は、スネルの法則 sin i<sub>1</sub> = n sin r<sub>1</sub> に従って法線側へ曲がります。角度は法線から測ります。まず設定を確認します。プリズムの頂角は A = 60.0°、入射角は i<sub>1</sub> = 45.0° です。</p>
+<svg class="fig" data-scene="scene-prismRefractionMap-setup" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="設定。頂角60°の正三角形プリズム（ガラスn=1.50）に、空気から入射角45.0°（法線から）で光が入る。第1面と底面の法線を破線で示す。"></svg>
+<script type="application/json" id="scene-prismRefractionMap-setup">{"type":"prismRefractionMap","phase":"setup","n":1.5,"apexDeg":60,"i1Deg":45,"lam0Nm":600,"cMs":300000000,"nCore":1.5,"nClad":1.4,"i1VaryADeg":30,"i1VaryBDeg":25,"nVaryC":1.6,"nCladVaryD":1.46,"phiGuidedDeg":15,"phiLeakDeg":25,"endInGuidedDeg":20,"endInLeakDeg":40}</script>
+<p>sin r<sub>1</sub> = sin45.0°/1.50 = 0.707107/1.50 = 0.471405 なので、r<sub>1</sub> = 28.1255° → 28.1° です。入射角 45.0° より小さく、光は法線側へ曲がってガラスに入ります。ここで全反射は起こりません。全反射は屈折率の大きい側から小さい側へ進むときだけ起こる現象で、空気→ガラスでは入射角が 90° でも r<sub>1</sub> は臨界角 41.8103° が上限になり、必ず屈折して入ります（⑤の罠1）。ガラス中では光の速さが v = c/n = 3.00×10<sup>8</sup>/1.50 = 2.00×10<sup>8</sup> m/s になります。境界面で振動数は変わらないので、f = c/λ<sub>0</sub> = 5.00×10<sup>14</sup> Hz のまま、波長だけが λ = λ<sub>0</sub>/n = 600/1.50 = 400 nm に縮みます（⑤の罠6）。</p>
+<svg class="fig" data-scene="scene-prismRefractionMap-firstFace" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="第1面の屈折。入射角45.0°から屈折角28.1°へ法線側に曲がる。ガラス中ではv=2.00×10⁸m/s、λ=400nm、振動数は不変。内部光線は第2面へ向かう。"></svg>
+<script type="application/json" id="scene-prismRefractionMap-firstFace">{"type":"prismRefractionMap","phase":"firstFace","n":1.5,"apexDeg":60,"i1Deg":45,"lam0Nm":600,"cMs":300000000,"nCore":1.5,"nClad":1.4,"i1VaryADeg":30,"i1VaryBDeg":25,"nVaryC":1.6,"nCladVaryD":1.46,"phiGuidedDeg":15,"phiLeakDeg":25,"endInGuidedDeg":20,"endInLeakDeg":40}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>r<sub>1</sub> = 28.1255°（sin r<sub>1</sub> = 0.471405）。次の②では、この r<sub>1</sub> が第2面への入射角 r<sub>2</sub> を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① sin r<sub>1</sub> = sin45.0°/1.50 = 0.471405 から r<sub>1</sub> = 28.1255°、ガラス中では v = 2.00×10<sup>8</sup> m/s・λ = 400 nm・f = 5.00×10<sup>14</sup> Hz（不変）で、第1面では全反射が起こらないことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 第2面と臨界角：r<sub>2</sub> = 31.9° &lt; θ<sub>c</sub> = 41.8° なので出射する</h2>
+<p>スライスが変わりました。今度は、ガラスの中の光線が第2面に当たる点を見ます。第2面への入射角 r<sub>2</sub> は、プリズムの幾何から決まります。内部光線と頂点で作る三角形では、第1面での角が 90° − r<sub>1</sub>、第2面での角が 90° − r<sub>2</sub>、頂点の角が A なので、内角の和 (90° − r<sub>1</sub>) + (90° − r<sub>2</sub>) + A = 180° から <strong>r<sub>1</sub> + r<sub>2</sub> = A</strong> が得られます。本問では r<sub>2</sub> = 60.0° − 28.1255° = 31.8745° → 31.9° です。</p>
+<svg class="fig" data-scene="scene-prismRefractionMap-secondFace" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="第2面。内部光線の入射角r2=31.9°は臨界角θc=41.8°より小さいので出射し、出射角i2=52.4°になる。破線は臨界角の方向。r1+r2=A。"></svg>
+<script type="application/json" id="scene-prismRefractionMap-secondFace">{"type":"prismRefractionMap","phase":"secondFace","n":1.5,"apexDeg":60,"i1Deg":45,"lam0Nm":600,"cMs":300000000,"nCore":1.5,"nClad":1.4,"i1VaryADeg":30,"i1VaryBDeg":25,"nVaryC":1.6,"nCladVaryD":1.46,"phiGuidedDeg":15,"phiLeakDeg":25,"endInGuidedDeg":20,"endInLeakDeg":40}</script>
+<p>出射するか全反射するかは、r<sub>2</sub> と臨界角 θ<sub>c</sub> = arcsin(1/n) = arcsin(1/1.50) = 41.8103° → 41.8° の大小で決まります。厳密値で比べると r<sub>2</sub> = 31.8745° &lt; 41.8103° で、差は 9.9358° → 9.94° あります。したがって光は第2面から出射します。「31.9° は臨界角に近いので全反射する」というのは誤りで、比べるのは厳密値です（⑤の罠2）。⑥の変化Aでは差が 1.2815° しかなくてもまだ出射し、全反射に切り替わるのは i<sub>1</sub> が閾値 27.9205° を下回ったときだけです。出射角は n sin r<sub>2</sub> = sin i<sub>2</sub> から、sin i<sub>2</sub> = 1.50 × sin31.8745° = 0.792091、i<sub>2</sub> = 52.3813° → 52.4° です。ガラスから空気へ出るので、今度は法線から離れる向きに曲がります。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>r<sub>2</sub> = 31.8745° &lt; θ<sub>c</sub> = 41.8103°（差 9.9358°）なので出射し、i<sub>2</sub> = 52.3813°。次の③では、この i<sub>2</sub> が偏角 δ を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② r<sub>1</sub> + r<sub>2</sub> = A から r<sub>2</sub> = 31.8745°、θ<sub>c</sub> = arcsin(1/1.50) = 41.8103° と厳密値で比べて r<sub>2</sub> &lt; θ<sub>c</sub>（差 9.9358°）なので出射し、sin i<sub>2</sub> = 0.792091 から i<sub>2</sub> = 52.3813° であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 偏角と最小偏角：δ = 37.4°、最小は対称通過で 37.2°</h2>
+<p>スライスがまた変わりました。今度は、入射方向と出射方向のなす角、偏角 δ を見ます。第1面での曲がりは i<sub>1</sub> − r<sub>1</sub>、第2面での曲がりは i<sub>2</sub> − r<sub>2</sub> で、どちらも同じ向き（底面側）へ曲がるので、偏角はその和 δ = (i<sub>1</sub> − r<sub>1</sub>) + (i<sub>2</sub> − r<sub>2</sub>) = i<sub>1</sub> + i<sub>2</sub> − A となります（r<sub>1</sub> + r<sub>2</sub> = A を使いました）。本問では δ = 45.0° + 52.3813° − 60.0° = 37.3813° → 37.4° です。</p>
+<svg class="fig" data-scene="scene-prismRefractionMap-deviation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="偏角δ=37.4°の定義。入射方向の延長（破線）と出射光のなす角がδで、δ=i1+i2−A。頂角A=60°。"></svg>
+<script type="application/json" id="scene-prismRefractionMap-deviation">{"type":"prismRefractionMap","phase":"deviation","n":1.5,"apexDeg":60,"i1Deg":45,"lam0Nm":600,"cMs":300000000,"nCore":1.5,"nClad":1.4,"i1VaryADeg":30,"i1VaryBDeg":25,"nVaryC":1.6,"nCladVaryD":1.46,"phiGuidedDeg":15,"phiLeakDeg":25,"endInGuidedDeg":20,"endInLeakDeg":40}</script>
+<p>δ は i<sub>1</sub> に対して単調には減りません。光路の可逆性から、i<sub>1</sub> と i<sub>2</sub> を入れ替えた入射でも δ は同じ値になるので、δ の最小は対称通過（r<sub>1</sub> = r<sub>2</sub> = A/2、i<sub>1</sub> = i<sub>2</sub>）のときに現れます。対称通過では sin i = n sin30.0° = 0.750 から i = 48.5904° → 48.6°、δ<sub>min</sub> = 2 × 48.5904° − 60.0° = 37.1808° → 37.2° です。本問の δ = 37.3813° は δ<sub>min</sub> より厳密値で 0.2006° 大きいだけです。i<sub>1</sub> = 45.0° が対称入射 48.5904° に近いためです。δ が δ<sub>min</sub> を下回ることはありません（⑤の罠3）。</p>
+<svg class="fig" data-scene="scene-prismRefractionMap-minimum" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="偏角δの入射角依存。δはi1=48.5904°の対称通過で最小37.1808°となり、本問i1=45°では37.3813°。出射の閾値i1=27.9205°ではδ=57.9205°で、i1=90°でも同じ値になる。"></svg>
+<script type="application/json" id="scene-prismRefractionMap-minimum">{"type":"prismRefractionMap","phase":"minimum","n":1.5,"apexDeg":60,"i1Deg":45,"lam0Nm":600,"cMs":300000000,"nCore":1.5,"nClad":1.4,"i1VaryADeg":30,"i1VaryBDeg":25,"nVaryC":1.6,"nCladVaryD":1.46,"phiGuidedDeg":15,"phiLeakDeg":25,"endInGuidedDeg":20,"endInLeakDeg":40}</script>
+<table>
+<tr><th>i<sub>1</sub></th><th>i<sub>2</sub></th><th>δ = i<sub>1</sub> + i<sub>2</sub> − A</th></tr>
+<tr><td>28.0°</td><td>87.4864°</td><td>55.4864°</td></tr>
+<tr><td>30.0°</td><td>77.0958°</td><td>47.0958°</td></tr>
+<tr><td>35.0°</td><td>65.9975°</td><td>40.9975°</td></tr>
+<tr><td>40.0°</td><td>58.4656°</td><td>38.4656°</td></tr>
+<tr><td>45.0°（本問）</td><td>52.3813°</td><td>37.3813°</td></tr>
+<tr><td>48.5904°（対称通過）</td><td>48.5904°</td><td>37.1808°（最小）</td></tr>
+<tr><td>55.0°</td><td>42.7385°</td><td>37.7385°</td></tr>
+<tr><td>60.0°</td><td>38.8768°</td><td>38.8768°</td></tr>
+<tr><td>70.0°</td><td>32.8671°</td><td>42.8671°</td></tr>
+<tr><td>80.0°</td><td>29.1732°</td><td>49.1732°</td></tr>
+<tr><td>90.0°</td><td>27.9205°</td><td>57.9205°</td></tr>
+</table>
+<p>出射の閾値も監査します。r<sub>2</sub> = θ<sub>c</sub> となるのは r<sub>1</sub> = 60.0° − 41.8103° = 18.1897° のときで、sin i<sub>1</sub> = 1.50 × sin18.1897° = 0.468246 から i<sub>1,crit</sub> = 27.9205° → 27.9° です。i<sub>1</sub> ≥ 27.9° で第2面から出射し、i<sub>1</sub> &lt; 27.9° では全反射します。閾値では i<sub>2</sub> = 90°（面に沿うかすめ出射）で δ = 57.9205° となり、i<sub>1</sub> = 90° の δ = 57.9205° と一致します。これは光路の可逆性（入射と出射を入れ替えても同じ光路になること）の表れです。i<sub>1</sub> = 60.0° で δ = i<sub>2</sub> = 38.8768° になるのは、δ = i<sub>1</sub> + i<sub>2</sub> − A で i<sub>1</sub> = A の場合の偶然です。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>δ = 37.3813° ≥ δ<sub>min</sub> = 37.1808°、出射の閾値は i<sub>1,crit</sub> = 27.9205°。次の④では、臨界角との大小で決まる出射／全反射を、ファイバーの導光条件として読み替えます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ δ = i<sub>1</sub> + i<sub>2</sub> − A = 37.3813°、最小は対称通過 i<sub>1</sub> = 48.5904° で δ<sub>min</sub> = 37.1808°（本問との差は厳密値で 0.2006°）、δ は両側で大きくなり δ<sub>min</sub> を下回らず、出射の閾値は i<sub>1,crit</sub> = 27.9205° で δ = 57.9205°（i<sub>1</sub> = 90° と一致）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ ファイバーと逆算：臨界角→軸角→NA、測定から屈折率へ戻る</h2>
+<p>最後のスライスです。同じ臨界角の考え方を、コア n<sub>1</sub> = 1.50・クラッド n<sub>2</sub> = 1.40 の光ファイバーに移します。コアとクラッドの境界の臨界角は、法線から測って θ<sub>c</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>) = arcsin(1.40/1.50) = 68.9605° → 69.0° です。境界への入射角がこれより大きい光線は全反射してコアの中に導かれます。ここで軸に対する角度 φ（軸から測る）を使うと、境界への入射角は 90° − φ なので、導光の条件は 90° − φ &gt; 68.9605°、すなわち φ &lt; φ<sub>max</sub> = 90° − 68.9605° = 21.0395° → 21.0° です。臨界角 69.0° は法線から、φ<sub>max</sub> = 21.0° は軸から測った量で、取り違えると導光条件が逆になります（⑤の罠5）。</p>
+<svg class="fig" data-scene="scene-prismRefractionMap-fiber" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光ファイバー。上段は軸角15°の光線で境界入射角75°が臨界角69.0°より大きく全反射して導光される。下段は軸角25°で境界入射角65°が臨界角より小さく、クラッドへ76.2°で屈折して漏れる。φmax=21.0°は軸から測る。"></svg>
+<script type="application/json" id="scene-prismRefractionMap-fiber">{"type":"prismRefractionMap","phase":"fiber","n":1.5,"apexDeg":60,"i1Deg":45,"lam0Nm":600,"cMs":300000000,"nCore":1.5,"nClad":1.4,"i1VaryADeg":30,"i1VaryBDeg":25,"nVaryC":1.6,"nCladVaryD":1.46,"phiGuidedDeg":15,"phiLeakDeg":25,"endInGuidedDeg":20,"endInLeakDeg":40}</script>
+<p>φ = 15.0°（軸から）の光線は境界入射角 75.0° &gt; 69.0° で全反射し、導光されます。φ = 25.0° では境界入射角 65.0° &lt; 69.0° で、クラッドへ法線から 76.1783° の向きに屈折して漏れます。端面から入る光については、端面での屈折で sin（端面入射角）= n<sub>1</sub> sin φ となるので、導光できる端面入射角の上限（受光角）は sin（受光角）= n<sub>1</sub> sin φ<sub>max</sub> = √(n<sub>1</sub><sup>2</sup> − n<sub>2</sub><sup>2</sup>) = √0.290 = 0.538516 → 0.539（この値を開口数 NA と呼びます）から、受光角 = arcsin(0.538516) = 32.5827° → 32.6°（空気中・軸から）です。端面入射 20.0° の光線は φ = 13.1801° で導光され、40.0° では φ = 25.3740° で漏れます。</p>
+<p>逆算を監査します。最小偏角の測定からは、対称通過の sin i = n sin(A/2) と i = (A + δ<sub>min</sub>)/2 を組み合わせて n = sin((A + δ<sub>min</sub>)/2)/sin(A/2) = sin48.5904°/sin30.0° = 1.500000 → n = 1.50 と入力に戻ります。δ<sub>min</sub> の表示値 37.2° を使っても n = 1.500222 → 1.50 です。受光角 32.5827° からは NA = sin32.5827° = 0.538516、n<sub>1</sub> = 1.50 が既知なら n<sub>2</sub> = √(1.50<sup>2</sup> − 0.538516<sup>2</sup>) = 1.400000 → n<sub>2</sub> = 1.40 と入力に戻ります。注意として、最小偏角の公式に本問の δ = 37.3813°（最小でない）を入れると n = 1.502313 となり、表示上は 1.50 と同じに見えますが、公式が成り立つのは対称通過（最小偏角）のときだけであり、厳密には 1.5023 とずれます。逆算では「測った δ が最小偏角であること」が前提になります。</p>
+<svg class="fig" data-scene="scene-prismRefractionMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算。左は対称通過のプリズムでδmin=37.1808°からn=sin48.5904°/sin30°=1.50に戻る。右はファイバー端面の受光角32.6°からNA=0.538516、n2=1.40に戻る。最小でないδでは公式は使えない。"></svg>
+<script type="application/json" id="scene-prismRefractionMap-inverse">{"type":"prismRefractionMap","phase":"inverse","n":1.5,"apexDeg":60,"i1Deg":45,"lam0Nm":600,"cMs":300000000,"nCore":1.5,"nClad":1.4,"i1VaryADeg":30,"i1VaryBDeg":25,"nVaryC":1.6,"nCladVaryD":1.46,"phiGuidedDeg":15,"phiLeakDeg":25,"endInGuidedDeg":20,"endInLeakDeg":40}</script>
+<div class="bridge"><strong>答え：</strong>r<sub>1</sub> = 28.1°（ガラス中 v = 2.00×10<sup>8</sup> m/s、λ = 400 nm）。r<sub>2</sub> = 31.9° &lt; θ<sub>c</sub> = 41.8° なので第2面から出射し、i<sub>2</sub> = 52.4°、偏角 δ = 37.4°（最小偏角は対称通過で 37.2°、出射の閾値は i<sub>1</sub> = 27.9°）。ファイバーでは φ<sub>max</sub> = 21.0°（軸から）、NA = 0.539、受光角 32.6°。逆算では δ<sub>min</sub> から n = 1.50、受光角から n<sub>2</sub> = 1.40 に戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 境界の臨界角 68.9605°（法線から）から φ<sub>max</sub> = 21.0395°（軸から）、φ = 15° は境界 75° で導光・φ = 25° は境界 65° で漏れ（クラッド内 76.1783°）、NA = 0.538516・受光角 32.5827°、逆算で δ<sub>min</sub> から n = 1.50・受光角から n<sub>2</sub> = 1.40 に戻り、最小でない δ を入れると 1.502313 になることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠と監査</h2>
+<p>罠1：空気→ガラスの第1面でも全反射が起こりうる——まちがいです。全反射は屈折率の大きい側から小さい側へ進むときだけ起こります。第1面では入射角 90° でも r<sub>1</sub> = θ<sub>c</sub> = 41.8103° が上限で、光は必ず屈折して入ります。③の表で i<sub>1</sub> = 90° の光が第2面から i<sub>2</sub> = 27.9205° で出ることが、その証拠です。</p>
+<p>罠2：r<sub>2</sub> = 31.9° は臨界角に近いので全反射する——まちがいです。比べるのは厳密値で、31.8745° &lt; 41.8103°（差 9.9358°）なので出射します。⑥の変化A（r<sub>2</sub> = 40.5288°、差 1.2815°）でもまだ出射し、全反射に切り替わるのは i<sub>1</sub> = 27.9205° を下回ったときだけです。</p>
+<p>罠3：偏角 δ は i<sub>1</sub> が大きいほど小さい（単調に減る）——まちがいです。δ は対称通過 i<sub>1</sub> = 48.5904° で最小 37.1808° となり、両側で大きくなります（i<sub>1</sub> = 30° で 47.0958°、i<sub>1</sub> = 80° で 49.1732°）。δ が δ<sub>min</sub> を下回ることはありません。</p>
+<p>罠4：第2面で全反射した光はプリズムの中に閉じ込められる——まちがいです。⑥の変化Bでは反射光が底面に法線から 16.3644° で入射し、底面から法線に対して 25.0000° で出射します。全反射は「その面から出ない」だけで、別の面から出ることがあります。</p>
+<p>罠5：ファイバーの臨界角 69.0° は軸から測った角度である——まちがいです。臨界角は法線から測ります。軸から測った導光の上限は 90° − 68.9605° = 21.0395° であり、69.0° と 21.0° を取り違えると導光条件が逆になります。</p>
+<p>罠6：ガラス中でも波長は 600 nm のままである／振動数が変わる——まちがいです。境界面で振動数は変わらず、速さが c/n = 2.00×10<sup>8</sup> m/s になるため、波長は λ<sub>0</sub>/n = 400 nm になります。</p>
+<p>判定の監査をもう一度確かめます。出射／全反射の判定は、表示値（31.9° と 41.8°）ではなく厳密値（31.8745° &lt; 41.8103°）に基づきます。偏角の監査では δ = 37.3813° ≥ δ<sub>min</sub> = 37.1808° で、差は厳密値で 0.2006° です。逆算の監査では、δ<sub>min</sub> を使ったときだけ n = 1.50 に戻り、最小でない δ では 1.502313 になることを確認しました。ファイバーの監査では、臨界角（法線から 68.9605°）と軸角の上限（軸から 21.0395°）を区別し、φ = 15°（境界 75°）は導光、φ = 25°（境界 65°）は漏れることを確認しました。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 第1面では全反射しない（罠1ではない）、r<sub>2</sub> は厳密値で θ<sub>c</sub> より小さく出射する（罠2ではない）、δ は対称通過で最小になる（罠3ではない）、全反射した光は底面から出る（罠4ではない）、臨界角は法線から・φ<sub>max</sub> は軸から測る（罠5ではない）、ガラス中では λ = 400 nm で f は不変（罠6ではない）ことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 入射角を i<sub>1</sub> = 30.0° にする場合です（閾値 27.9205° のすぐ上）。r<sub>1</sub> = 19.4712°、r<sub>2</sub> = 40.5288° で、θ<sub>c</sub> = 41.8103° との差は 1.2815° しかありませんが、r<sub>2</sub> &lt; θ<sub>c</sub> なので出射します。i<sub>2</sub> = 77.0958° → 77.1° と面に近い向きに出て、δ = 47.0958° → 47.1°（最小偏角より約 10° 大きい）です。閾値に近いほど出射光は第2面に沿う向きに近づきます。</p>
+<p>(B) 入射角を i<sub>1</sub> = 25.0° にする場合です（閾値の下）。r<sub>1</sub> = 16.3644°、r<sub>2</sub> = 43.6356° &gt; θ<sub>c</sub> なので第2面で全反射し、第2面からは出射しません。反射光は底面に法線から 16.3644°（= r<sub>1</sub>）で入射し、底面から法線に対して 25.0000°（= i<sub>1</sub>）で出射します。全反射しても光はプリズム内に閉じ込められず、底面から出ます（⑤の罠4）。底面の入射角が r<sub>1</sub> に等しく、出射角が i<sub>1</sub> に等しいのは、正三角形の幾何と反射の法則から方向ベクトルで確かめられます。</p>
+<p>(C) 屈折率を n = 1.60 のプリズムに変える場合です（A・i<sub>1</sub> は同じ）。θ<sub>c</sub> = 38.6822°、r<sub>1</sub> = 26.2278°、r<sub>2</sub> = 33.7722° &lt; θ<sub>c</sub> なので出射し、i<sub>2</sub> = 62.8013°、δ = 47.8013° です。δ<sub>min</sub> = 46.2602°（対称入射 53.1301°）と大きくなります。出射の閾値は i<sub>1,crit</sub> = 35.5678° と高くなり、n = 1.50 では出射した i<sub>1</sub> = 30.0° でも、r<sub>2</sub> = 41.7900° &gt; 38.6822° で全反射します。この 41.7900° は n = 1.50 の臨界角 41.8103° に近い値ですが、比べる相手は n = 1.60 の臨界角 38.6822° である点に注意します。</p>
+<p>(D) 光ファイバーのクラッドを n<sub>2</sub> = 1.46 に変える場合です。境界の臨界角（法線から）は arcsin(1.46/1.50) = 76.7385°、軸に対する最大角は 13.2615°、NA = √(1.50<sup>2</sup> − 1.46<sup>2</sup>) = 0.344093、受光角（空気中・軸から）は 20.1264° です。n<sub>2</sub> が n<sub>1</sub> に近づくほど、導光できる角度範囲は狭くなります。本問で導光された端面入射 20.0° の光線は、この受光角 20.1264° のすぐ内側で、かろうじて導光されます。</p>
+<svg class="fig" data-scene="scene-prismRefractionMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたら。A i1=30°では差1.2815°でも出射する。B i1=25°では第2面で全反射し底面から25.0°で出射する。C n=1.60ではδ=47.8°で閾値は35.6°。D n2=1.46では受光角20.1°に狭くなる。"></svg>
+<script type="application/json" id="scene-prismRefractionMap-vary">{"type":"prismRefractionMap","phase":"vary","n":1.5,"apexDeg":60,"i1Deg":45,"lam0Nm":600,"cMs":300000000,"nCore":1.5,"nClad":1.4,"i1VaryADeg":30,"i1VaryBDeg":25,"nVaryC":1.6,"nCladVaryD":1.46,"phiGuidedDeg":15,"phiLeakDeg":25,"endInGuidedDeg":20,"endInLeakDeg":40}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) i<sub>1</sub> = 30° では差 1.2815° でも出射し δ = 47.0958°、(B) i<sub>1</sub> = 25° では全反射して底面から 25.0000° で出射、(C) n = 1.60 では δ = 47.8013°・閾値 35.5678° で i<sub>1</sub> = 30° でも全反射、(D) n<sub>2</sub> = 1.46 では受光角 20.1264° に狭くなることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第36問です。①第1面では、sin i<sub>1</sub> = n sin r<sub>1</sub> から r<sub>1</sub> = 28.1255° と、ガラス中の v = 2.00×10<sup>8</sup> m/s・λ = 400 nm を求めました。②第2面では、r<sub>1</sub> + r<sub>2</sub> = A から r<sub>2</sub> = 31.8745° を求め、θ<sub>c</sub> = 41.8103° と厳密値で比べて出射することと i<sub>2</sub> = 52.3813° を確かめました。③偏角では、δ = i<sub>1</sub> + i<sub>2</sub> − A = 37.3813° と、対称通過での最小 δ<sub>min</sub> = 37.1808°、出射の閾値 i<sub>1,crit</sub> = 27.9205° を求めました。④ファイバーと逆算では、臨界角 68.9605°（法線から）→ φ<sub>max</sub> = 21.0395°（軸から）→ NA = 0.538516・受光角 32.5827° とつなぎ、δ<sub>min</sub> から n = 1.50、受光角から n<sub>2</sub> = 1.40 に戻ることを確かめました。系で切り、橋渡し量「r<sub>1</sub> → r<sub>2</sub> と θ<sub>c</sub> の大小 → δ・δ<sub>min</sub> → 臨界角→φ<sub>max</sub>→NA」でつなぐことが、この問題の要点です。第1面で決まった r<sub>1</sub> が第2面の運命を決め、臨界角との大小が出射と全反射を分けます。</p>
+<p>土台で確かめる：<a href="plate-lens-map.html">組み合わせ問題GI・切り分けマップ第12問 平行平板の横ずれ→凸レンズ結像→スクリーン</a>（平行平板では第2面への入射角が θ<sub>2</sub> のままで向きが戻り、HG は r<sub>2</sub> = A − r<sub>1</sub> で偏角が主題）、<a href="thin-film-interference-map.html">組み合わせ問題HB・切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査</a>（HB は波としての干渉、HG は光線としての屈折・全反射）、<a href="refraction-lens.html">第20問・屈折・レンズ</a>（スネルの法則と臨界角の単一モデルの土台）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPrismRefractionMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

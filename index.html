@@ -1445,6 +1445,12 @@
   <p><a href="content/mechanics/grating-missing-order-map.html">切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査のドリルを開く →</a></p>
   <p id="progress-combo-grating-missing-order-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HG：切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第36問。系（第1面の屈折→第2面と臨界角→偏角と最小偏角→ファイバーと逆算）で切り、橋渡し量（r<sub>1</sub>→r<sub>2</sub>とθ<sub>c</sub>の大小→δ・δ<sub>min</sub>→臨界角→φ<sub>max</sub>→NA）でつなぐ。設定は n = 1.50・頂角 A = 60.0° の正三角形プリズム、i<sub>1</sub> = 45.0°、λ<sub>0</sub> = 600 nm、ファイバーは n<sub>1</sub> = 1.50／n<sub>2</sub> = 1.40。角度は法線から測り、ファイバーの軸角 φ だけは軸から測る。GI（平行平板では第2面への入射角が θ<sub>2</sub> のままで向きが戻り横ずれだけが残る）とは違い、HG は面が平行でないため r<sub>2</sub> = A − r<sub>1</sub> となり、出射／全反射の閾値と偏角・最小偏角が主題。①第1面：sin r<sub>1</sub> = sin45.0°/1.50 = 0.471405、r<sub>1</sub> = 28.1255°、ガラス中 v = 2.00×10<sup>8</sup> m/s・λ = 400 nm・f 不変。②第2面：r<sub>2</sub> = 31.8745° &lt; θ<sub>c</sub> = 41.8103°（差 9.9358°）で出射し、i<sub>2</sub> = 52.3813°。③偏角：δ = i<sub>1</sub> + i<sub>2</sub> − A = 37.3813°、最小は対称通過 i<sub>1</sub> = 48.5904° で δ<sub>min</sub> = 37.1808°（差は厳密値で 0.2006°）、出射の閾値は i<sub>1,crit</sub> = 27.9205° で δ = 57.9205°（i<sub>1</sub> = 90° と一致）。④ファイバーと逆算：境界の臨界角 68.9605°（法線から）→ φ<sub>max</sub> = 21.0395°（軸から）、NA = 0.538516、受光角 32.5827°。δ<sub>min</sub> から n = 1.50、受光角から n<sub>2</sub> = 1.40 に戻り、最小でない δ を入れると 1.502313 になる。第1面でも全反射する、r<sub>2</sub> は臨界角に近いので全反射する、δ は単調に減る、全反射した光は閉じ込められる、臨界角は軸から測る、ガラス中でも λ は 600 nm のままもまちがい。i<sub>1</sub> = 30° では差 1.2815° でも出射し δ = 47.0958°、i<sub>1</sub> = 25° では全反射して底面から 25.0000° で出射、n = 1.60 では δ = 47.8013°・閾値 35.5678° で i<sub>1</sub> = 30° でも全反射、n<sub>2</sub> = 1.46 では受光角 20.1264° に狭くなる。橋渡し量は「r<sub>1</sub>→r<sub>2</sub>とθ<sub>c</sub>→δ→φ<sub>max</sub>→NA」。</p>
+  <p><a href="content/mechanics/prism-refraction-map.html">切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査のドリルを開く →</a></p>
+  <p id="progress-combo-prism-refraction-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2124,6 +2130,8 @@
       p.comboHallSignAuditMapDone ? '進捗：組み合わせ問題HE：切り分けマップ第34問 ドリフト速度→ホール電場のつり合い→極性の符号監査→逆算測定の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HE：切り分けマップ第34問 ドリフト速度→ホール電場のつり合い→極性の符号監査→逆算測定の監査は未完了';
     document.getElementById('progress-combo-grating-missing-order-map').textContent =
       p.comboGratingMissingOrderMapDone ? '進捗：組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査は未完了';
+    document.getElementById('progress-combo-prism-refraction-map').textContent =
+      p.comboPrismRefractionMapDone ? '進捗：組み合わせ問題HG：切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査を完了済み ✓' : '進捗：まだ組み合わせ問題HG：切り分けマップ第36問 第1面の屈折→第2面の臨界角・全反射の監査→プリズムの偏角と最小偏角→光ファイバーの導光と逆算測定の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2397,6 +2405,7 @@
     document.getElementById('progress-combo-ladder-moment-slip-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-hall-sign-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-grating-missing-order-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-prism-refraction-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
