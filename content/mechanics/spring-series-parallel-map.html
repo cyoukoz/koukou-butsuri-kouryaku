@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HV：切り分けマップ第51問 ばねの直列・並列：共通の力→共通の伸び→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算測定</h1>
+<p>ばねの直列と並列を考えます。ばね定数 k<sub>1</sub> = 100 N/m と k<sub>2</sub> = 300 N/m の2本のばねに、質量 m = 3.0 kg の物体をつなぎます。g = 10 m/s<sup>2</sup> とします。直列は2本のばねを端と端でつないだ形で、ばねの間には質量のない接続点があります。並列は2本のばねを同じ板（物体側）につないだ形です。求めるものは、(1) それぞれの等価ばね定数と静止したときの伸び・力、(2) 振動の周期、(3) エネルギーの配分、(4) 鉛直につるしたときの監査、(5) 極限と罠、(6) 測定値からばね定数を逆算できるか、です。答えの一部は先に言っておくと、等価ばね定数は直列で 75.0000 N/m → 75.0 N/m、並列で 400.0000 N/m → 400 N/m です。周期は直列で 1.2566 s → 1.26 s、並列で 0.5441 s → 0.544 s です。直列と並列では、等価ばね定数の作り方がまったく逆になります。</p>
+<p>取り違えやすいのは、直列と並列で「何が共通か」です。直列では2本のばねにかかる力が等しく、並列では2本のばねの伸びが等しくなります。ここを取り違えると、等価ばね定数も周期もエネルギーの配分もすべて逆になります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>直列（共通の力）→並列（共通の伸び）→周期の監査→エネルギーの配分監査→鉛直つり下げの監査→極限と罠の監査→逆算</strong>で切り分けます。橋渡し量は、直列の共通の力 F、並列の共通の伸び x、等価ばね定数 k<sub>eq</sub> です。k<sub>eq</sub> が決まれば、周期もエネルギーも決まります。</p>
+<p><strong>モデルの明記：</strong>ばねは質量がなく、弾性限界の範囲でフックの法則に従うものとします。接続点と板の質量も 0 とします。水平方向の振動のスライスでは摩擦がなく、ばねは両端とも物体と壁（または板）に固定されています。鉛直のスライスでは重力を入れ、振幅は伸びが常に正になる大きさに選びます（直列では最小の伸びが 0.2000 m → 0.200 m、並列では 0.0250 m → 0.0250 m で、ばねがたるむことはありません）。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>直列</th><th>並列</th><th>共通</th></tr>
+<tr><td>与件</td><td>接続点は質量0、力 F が共通</td><td>同じ板につなぐ、伸び x が共通</td><td>k<sub>1</sub> = 100 N/m、k<sub>2</sub> = 300 N/m、m = 3.0 kg、g = 10 m/s<sup>2</sup></td></tr>
+<tr><td>式</td><td colspan="3">直列：x = x<sub>1</sub> + x<sub>2</sub>、1/k<sub>eq</sub> = 1/k<sub>1</sub> + 1/k<sub>2</sub>。並列：F = F<sub>1</sub> + F<sub>2</sub>、k<sub>eq</sub> = k<sub>1</sub> + k<sub>2</sub>。振動：ω = √(k<sub>eq</sub>/m)、T = 2π/ω、E = (1/2)k<sub>eq</sub>A<sup>2</sup></td></tr>
+</table>
+<p>土台になっている問題：<a href="spring.html">第5問：ばねのつり合い</a>（ばね1本のつり合いの土台。HV の新しい点は、2本をどうつなぐかで共通の量が変わることです）、<a href="shm.html">第11問：単振動・振り子</a>（単振動の土台。HV の新しい点は、周期が k<sub>eq</sub> で決まり、配分まで監査することです）。関連として<a href="two-body-spring-map.html">組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定</a>も押さえておきます（HR は2つの物体を重心と相対運動で切り分け、HV は2本のばねを共通の力と共通の伸びで切り分けます）。<a href="vertical-spring-slack-map.html">組み合わせ問題GS：切り分けマップ第22問 鉛直ばね振り子→自然長でたるむ→鉛直投げ上げ→再び張る</a>とは違い、HV の鉛直のスライスでは振幅を小さく取り、ばねはたるみません。前問：<a href="vertical-circle-map.html">組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定</a>（HU はエネルギーと半径方向の式を切り分け、HV は共通の力と共通の伸びを切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で直列を解きます（接続点のつり合いから力 F が共通です）。②で並列を解きます（伸び x が共通で、F–x グラフの傾きが k<sub>eq</sub> です）。③で周期を監査します（周期比は k<sub>eq</sub> の比の平方根です）。④でエネルギーの配分を監査します（直列では軟い方が、並列では硬い方が 75.0000% → 75.0% を持ちます）。⑤で鉛直つり下げを監査します（重力は平衡をずらすだけで周期は変えません）。⑥で極限と罠を監査します。⑦で測定値から k<sub>1</sub>・k<sub>2</sub> へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-springSeriesParallelMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①直列ではkeq=75.0000。②並列ではkeq=400.0000。③周期では比2.3094。④配分では75%が反転。⑤鉛直ではv最大=1.0000。⑥極限・罠では直列は弱い方に支配される。⑦逆算ではk1=100、k2=300。下段は模式図で、直列は壁からk1のばね・接続点・k2のばね・物体（伸び×300px/m）、並列は天井から2本のばね・板・物体（伸び×600px/m）。橋渡し量はF共通・x共通・keq。"></svg>
+<script type="application/json" id="scene-springSeriesParallelMap-map">{"type":"springSeriesParallelMap","phase":"map","k1":100,"k2":300,"m":3,"g":10,"A":0.2,"AvS":0.2,"AvP":0.05,"k2A":100,"mB":12,"k3":600,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①直列</td><td>接続点で F<sub>1</sub> = F<sub>2</sub> = F、x = x<sub>1</sub> + x<sub>2</sub></td><td>1/k<sub>eq</sub> = 1/k<sub>1</sub> + 1/k<sub>2</sub> と静止の伸び</td><td><strong>k<sub>eq</sub> = 75.0000 N/m、x = 0.4000 m</strong></td></tr>
+<tr><td>②並列</td><td>伸び x が共通、F = F<sub>1</sub> + F<sub>2</sub></td><td>k<sub>eq</sub> = k<sub>1</sub> + k<sub>2</sub> と F–x グラフ</td><td><strong>k<sub>eq</sub> = 400.0000 N/m、x = 0.0750 m</strong></td></tr>
+<tr><td>③周期の監査</td><td>ω = √(k<sub>eq</sub>/m)、T = 2π/ω</td><td>直列・並列・単独の周期と比</td><td><strong>T<sub>直</sub>/T<sub>並</sub> = 2.3094 = √(k<sub>p</sub>/k<sub>s</sub>)</strong></td></tr>
+<tr><td>④配分監査</td><td>直列は 1/k に、並列は k に比例</td><td>A = 0.2000 m での配分と静止の配分</td><td><strong>直列は軟い方 75.0000%、並列は硬い方 75.0000%</strong></td></tr>
+<tr><td>⑤鉛直の監査</td><td>平衡のまわりでは重力が打ち消し合う</td><td>ばねと重力の位置エネルギーの和</td><td><strong>13.5000 = 6.0000 + 6.0000 + 1.5000、周期は不変</strong></td></tr>
+<tr><td>⑥極限と罠</td><td>k<sub>2</sub>→∞、k<sub>2</sub>→0、k<sub>2</sub> を外す</td><td>直列は弱い方、並列は強い方に支配される</td><td><strong>k<sub>2</sub>→∞ で直列は 100.0000 N/m</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>T → k<sub>eq</sub>、x<sub>1</sub>・x<sub>2</sub> → k<sub>1</sub>・k<sub>2</sub></td><td>周期と伸びの測定から復元</td><td><strong>75.0000 → 100.0000 / 300.0000、並列で 400.0000 に閉じる</strong></td></tr>
+</table>
+<ul>
+<li>① 直列——接続点は質量0なので合力は常に0で、F<sub>1</sub> = F<sub>2</sub> = F。F = 30.0000 N では x<sub>1</sub> = 0.3000・x<sub>2</sub> = 0.1000・合計 0.4000 m、k<sub>eq</sub> = 75.0000 N/m</li>
+<li>② 並列——伸び x が共通で、F<sub>1</sub> = 7.5000・F<sub>2</sub> = 22.5000 N（合計 30.0000 N）、x = 0.0750 m、k<sub>eq</sub> = 400.0000 N/m。F–x グラフの面積は直列 6.0000 J、並列 1.1250 J</li>
+<li>③ 周期——直列は ω = 5.0000 rad/s・T = 1.2566 s、並列は ω = 11.5470 rad/s・T = 0.5441 s。比は 2.3094 で、k<sub>eq</sub> の比 5.3333 の平方根。単独では k<sub>1</sub> のみ 1.0883 s、k<sub>2</sub> のみ 0.6283 s</li>
+<li>④ 配分——A = 0.2000 m で直列は E = 1.5000 J（1.1250 / 0.3750）、並列は E = 8.0000 J（2.0000 / 6.0000）。直列では軟い k<sub>1</sub> が、並列では硬い k<sub>2</sub> が 75.0000% を持ち、配分が入れ替わる</li>
+<li>⑤ 鉛直——直列は平衡の伸び 0.4000 m、放す位置のばねの位置エネルギー 13.5000 J が、平衡で 6.0000 + 6.0000 + 1.5000 に分かれる。最小の伸び 0.2000 m（並列 0.0250 m）でたるまない</li>
+<li>⑥ 極限——k<sub>2</sub>→∞ で直列は k<sub>1</sub> のみ（100.0000 N/m、T = 1.0883 s）、並列は剛体。k<sub>2</sub>→0 で直列は復元力なし、並列は k<sub>1</sub> のみ。k<sub>2</sub> を外すと直列はつながらない</li>
+<li>⑦ 逆算——T<sub>直</sub> = 1.2566 s から k<sub>eq</sub> = 75.0000、x<sub>1</sub> = 0.3000 から k<sub>1</sub> = 100.0000、x<sub>2</sub> = 0.1000 から k<sub>2</sub> = 300.0000。並列の周期で 400.0000 に閉じる</li>
+<li>⑧ 罠：直列で k を足す（T = 0.5441 s）、並列で調和を使う（T = 1.2566 s）、配分は k に比例とする、周期比 = k<sub>eq</sub> 比 5.3333 とする、各ばねが A 伸びるとする、静的伸びを 0.0750 m とする</li>
+<li>⑨ 変えたら：等しいばね（直列 50.0000・並列 200.0000 N/m）、m = 12.0000 kg（周期は2倍）、k<sub>3</sub> = 600 を追加（直列 66.6667・並列 1000.0000 N/m）</li>
+</ul>
+<p>図の縮尺：切り分けマップ下段の模式図は、直列が伸び×300 px/m、並列が伸び×600 px/m です。①の伸びは×500 px/m、力の矢印は 2 px/N です。②の伸びは×800 px/m、力の矢印は 2 px/N です。②の F–x グラフは、x 軸が 0.45 m → 320 px、F 軸が 1 N あたり 5 px です。③の周期の棒は 1 s あたり 200 px、④の配分の棒は 1 J あたり 30 px です。⑤は直列が伸び×250 px/m、並列が伸び×800 px/m です。⑦の k<sub>eq</sub> 軸は 73 → 60 px で 1 N/m あたり 75 px です。⑥の箱は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① 直列：力は共通、伸びは足される</h2>
+<p>まずスライスを決めます。見るのは直列の接続点です。接続点の質量は 0 なので、接続点にかかる合力は常に 0 です。k<sub>1</sub> のばねが接続点を引く力 F<sub>1</sub> と、k<sub>2</sub> のばねが引く力 F<sub>2</sub> は、つり合って等しくなります。つまり直列では、2本のばねにかかる力が共通です。これが直列の橋渡し量 F です。伸びはそれぞれ x<sub>1</sub> = F/k<sub>1</sub>、x<sub>2</sub> = F/k<sub>2</sub> で、全体の伸びは x = x<sub>1</sub> + x<sub>2</sub> = F(1/k<sub>1</sub> + 1/k<sub>2</sub>) となります。等価ばね定数は 1/k<sub>eq</sub> = 1/k<sub>1</sub> + 1/k<sub>2</sub> = 1/100 + 1/300 から k<sub>eq</sub> = 75.0000 N/m → 75.0 N/m です。逆数の和を取るので、k<sub>eq</sub> は弱い方の k<sub>1</sub> = 100 N/m よりも小さくなります。直列は弱い方に支配されます。</p>
+<svg class="fig" data-scene="scene-springSeriesParallelMap-seriesForce" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="直列のスライス。壁からk1のばね・接続点・k2のばね・物体。伸びは×500px/mでx1=0.3000mが150px、x2=0.1000mが50px。接続点の両側にF1=F2=30.0000Nの矢印（2px/Nで60px）、物体を引く力F=30.0000N。合計の伸びx=0.4000m。1/keq=1/k1+1/k2でkeq=75.0000N/m。"></svg>
+<script type="application/json" id="scene-springSeriesParallelMap-seriesForce">{"type":"springSeriesParallelMap","phase":"seriesForce","k1":100,"k2":300,"m":3,"g":10,"A":0.2,"AvS":0.2,"AvP":0.05,"k2A":100,"mB":12,"k3":600,"sensF":1.01}</script>
+<p>静止した状態を監査します。物体をつるす力 F = mg = 30.0000 N → 30.0 N がかかると、x<sub>1</sub> = 30.0000/100 = 0.3000 m → 0.300 m、x<sub>2</sub> = 30.0000/300 = 0.1000 m → 0.100 m で、合計は x = 0.4000 m → 0.400 m です。k<sub>eq</sub> から計算しても x = F/k<sub>eq</sub> = 30.0000/75.0000 = 0.4000 m で一致します。伸びは軟い k<sub>1</sub> の方が 3.0000 → 3.00 倍大きく、力は両方とも 30.0000 N で等しくなります。図の接続点の両側の矢印が同じ長さであることが、この監査です。蓄えたエネルギーは U<sub>1</sub> = (1/2)k<sub>1</sub>x<sub>1</sub><sup>2</sup> = 4.5000 J → 4.50 J、U<sub>2</sub> = 1.5000 J → 1.50 J で、合計 6.0000 J → 6.00 J = (1/2)Fx と一致します。軟い k<sub>1</sub> が 75.0000% → 75.0% を持ちます。この配分は④で監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>共通の力 F（接続点で F<sub>1</sub> = F<sub>2</sub> = F）と k<sub>eq</sub> = 75.0000 N/m。次の②では、並列で何が共通になるかを見ます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 接続点（質量0）のつり合いから F<sub>1</sub> = F<sub>2</sub> = F、1/k<sub>eq</sub> = 1/k<sub>1</sub> + 1/k<sub>2</sub> で k<sub>eq</sub> = 75.0000 N/m、F = 30.0000 N で x<sub>1</sub> = 0.3000・x<sub>2</sub> = 0.1000・合計 0.4000 m、エネルギーは 4.5000 / 1.5000 J で合計 6.0000 J であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 並列：伸びは共通、力は足される</h2>
+<p>並列のスライスです。2本のばねは天井と板の間に並んでつながるので、両方の伸びは板の位置で決まり、等しくなります。つまり並列では伸び x が共通です。これが並列の橋渡し量です。力は F<sub>1</sub> = k<sub>1</sub>x、F<sub>2</sub> = k<sub>2</sub>x で、全体は F = F<sub>1</sub> + F<sub>2</sub> = (k<sub>1</sub> + k<sub>2</sub>)x となります。等価ばね定数は k<sub>eq</sub> = k<sub>1</sub> + k<sub>2</sub> = 400.0000 N/m → 400 N/m です。今度は強い方の k<sub>2</sub> = 300 N/m よりも大きくなります。並列は強い方に支配されます。F = mg = 30.0000 N では x = 30.0000/400.0000 = 0.0750 m → 0.0750 m で、F<sub>1</sub> = 7.5000 N → 7.50 N、F<sub>2</sub> = 22.5000 N → 22.5 N です。力の比は F<sub>2</sub>/F<sub>1</sub> = 3.0000 → 3.00 = k<sub>2</sub>/k<sub>1</sub> で、硬い方が多く受けます。</p>
+<svg class="fig" data-scene="scene-springSeriesParallelMap-parallelExtension" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="並列のスライス。天井からk1・k2のばねが同じ板につながり、物体をつるす。伸びは×800px/mでx=0.0750mが60px、両ばねで共通。力の矢印は2px/NでF1=7.5000Nが15px、F2=22.5000Nが45px、mg=30.0000Nが60px。F=F1+F2=30.0000N、keq=k1+k2=400.0000N/m。"></svg>
+<script type="application/json" id="scene-springSeriesParallelMap-parallelExtension">{"type":"springSeriesParallelMap","phase":"parallelExtension","k1":100,"k2":300,"m":3,"g":10,"A":0.2,"AvS":0.2,"AvP":0.05,"k2A":100,"mB":12,"k3":600,"sensF":1.01}</script>
+<p>並列を監査します。F<sub>1</sub> + F<sub>2</sub> = 7.5000 + 22.5000 = 30.0000 N = mg で、図の力の矢印の長さの和が mg の矢印と一致します。蓄えたエネルギーは U<sub>1</sub> = (1/2)k<sub>1</sub>x<sup>2</sup> = 0.28125 J → 0.281 J、U<sub>2</sub> = 0.84375 J → 0.844 J で、合計 1.1250 J → 1.13 J = (1/2)Fx と一致します。今度は硬い k<sub>2</sub> が 75.0000% → 75.0% を持ちます。直列とは逆です。直列では伸びが分かれて軟い方が多く伸び、並列では力が分かれて硬い方が多く受けます。共通の量が F か x かで、配分が入れ替わります。</p>
+<svg class="fig" data-scene="scene-springSeriesParallelMap-fxGraph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="F-xグラフ。x軸は0.45mが320px、F軸は1Nが5px。直列の線は傾き75で(0.4000, 30.0000)を通り、並列の線は傾き400で(0.0750, 30.0000)を通る。F=15.0000では直列0.2000、並列0.0375。線の下の面積は直列6.0000J、並列1.1250Jで、蓄えたエネルギーに等しい。"></svg>
+<script type="application/json" id="scene-springSeriesParallelMap-fxGraph">{"type":"springSeriesParallelMap","phase":"fxGraph","k1":100,"k2":300,"m":3,"g":10,"A":0.2,"AvS":0.2,"AvP":0.05,"k2A":100,"mB":12,"k3":600,"sensF":1.01}</script>
+<p>F–x グラフで監査します。直列の線は傾き 75.0000 → 75.0、並列の線は傾き 400.0000 → 400 で、傾きがそのまま k<sub>eq</sub> です。F = 15.0000 N → 15.0 N では直列の伸びは 0.2000 m → 0.200 m、並列は 0.0375 m → 0.0375 m です。線の下の面積は、F = 30.0000 N までで直列が (1/2)×30.0000×0.4000 = 6.0000 J、並列が (1/2)×30.0000×0.0750 = 1.1250 J となり、①②のエネルギーと一致します。同じ力でも、直列の方が大きく伸びて多くのエネルギーを蓄えます。傾きが小さい直列の線が、面積では大きくなります。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>共通の伸び x と k<sub>eq</sub> = 400.0000 N/m（直列は 75.0000 N/m）。次の③では、k<sub>eq</sub> から周期を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 並列では伸び x が共通で F = F<sub>1</sub> + F<sub>2</sub>、k<sub>eq</sub> = k<sub>1</sub> + k<sub>2</sub> = 400.0000 N/m、x = 0.0750 m で F<sub>1</sub> = 7.5000・F<sub>2</sub> = 22.5000 N、エネルギーは 0.28125 / 0.84375 J で合計 1.1250 J、F–x グラフの傾きが k<sub>eq</sub> で面積がエネルギーであることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 周期の監査：周期比は k<sub>eq</sub> 比の平方根</h2>
+<p>周期のスライスです。水平方向の振動では、等価ばね定数 k<sub>eq</sub> の1本のばねと同じ運動になります。角振動数は ω = √(k<sub>eq</sub>/m)、周期は T = 2π/ω です。直列では ω = √(75.0000/3.0) = 5.0000 rad/s → 5.00 rad/s、T = 1.2566 s → 1.26 s です。並列では ω = √(400.0000/3.0) = 11.5470 rad/s → 11.5 rad/s、T = 0.5441 s → 0.544 s です。単独のばねも監査します。k<sub>1</sub> のみでは ω = 5.7735 rad/s → 5.77 rad/s、T = 1.0883 s → 1.09 s、k<sub>2</sub> のみでは ω = 10.0000 rad/s → 10.0 rad/s、T = 0.6283 s → 0.628 s です。周期の並びは直列 &gt; k<sub>1</sub> のみ &gt; k<sub>2</sub> のみ &gt; 並列で、k<sub>eq</sub> の大小と逆向きです。</p>
+<svg class="fig" data-scene="scene-springSeriesParallelMap-periodAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="周期の監査。Tの棒は1sが200px。直列75はT=1.2566s・ω=5.0000、k1のみ100はT=1.0883s・ω=5.7735、k2のみ300はT=0.6283s・ω=10.0000、並列400はT=0.5441s・ω=11.5470。Ts/Tp=2.3094=√(kp/ks)で、keq比5.3333ではない。60sで直列47.7465回、並列110.2658回。"></svg>
+<script type="application/json" id="scene-springSeriesParallelMap-periodAudit">{"type":"springSeriesParallelMap","phase":"periodAudit","k1":100,"k2":300,"m":3,"g":10,"A":0.2,"AvS":0.2,"AvP":0.05,"k2A":100,"mB":12,"k3":600,"sensF":1.01}</script>
+<p>周期比を監査します。T<sub>直</sub>/T<sub>並</sub> = 1.2566/0.5441 = 2.3094 → 2.31 です。k<sub>eq</sub> の比は 400.0000/75.0000 = 5.3333 → 5.33 ですが、周期は √(m/k<sub>eq</sub>) に比例するので、比は平方根の 2.3094 になります。5.3333 とするのは罠4です。振幅 A = 0.2000 m → 0.200 m の振動も監査します。最大速さは直列で 1.0000 m/s → 1.00 m/s、並列で 2.3094 m/s → 2.31 m/s です。最大加速度は直列で 5.0000 m/s<sup>2</sup> → 5.00 m/s<sup>2</sup>、並列で 26.6667 m/s<sup>2</sup> → 26.7 m/s<sup>2</sup>、最大の力は直列で 15.0000 N → 15.0 N、並列で 80.0000 N → 80.0 N です。1/4周期は直列で 0.3142 s → 0.314 s、並列で 0.1360 s → 0.136 s です。60 s の間に直列は 47.7465 → 47.7 回、並列は 110.2658 → 110 回振動します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>ω と T（直列 5.0000 / 1.2566、並列 11.5470 / 0.5441）、周期比 2.3094。次の④では、同じ振幅でのエネルギーの配分を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ω = √(k<sub>eq</sub>/m) で直列は 5.0000 rad/s・T = 1.2566 s、並列は 11.5470 rad/s・T = 0.5441 s、単独では 1.0883 s と 0.6283 s、周期比は 2.3094 = √(400.0000/75.0000) で 5.3333 ではないこと、最大速さ 1.0000 / 2.3094 m/s、60 s で 47.7465 / 110.2658 回であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ エネルギーの配分監査：75% が入れ替わる</h2>
+<p>配分のスライスです。振幅 A = 0.2000 m → 0.200 m の振動では、全エネルギーは E = (1/2)k<sub>eq</sub>A<sup>2</sup> です。直列では E = 1.5000 J → 1.50 J、並列では E = 8.0000 J → 8.00 J で、比は 5.3333 → 5.33 = k<sub>eq</sub> の比です。内訳を見ます。直列の最大伸びでは力 F = 15.0000 N → 15.0 N が共通で、伸びは x<sub>1</sub> = 0.1500 m → 0.150 m、x<sub>2</sub> = 0.0500 m → 0.0500 m に分かれます。エネルギーは E<sub>1</sub> = 1.1250 J → 1.13 J、E<sub>2</sub> = 0.3750 J → 0.375 J で、軟い k<sub>1</sub> が 75.0000% → 75.0% を持ちます。力 F が共通のとき E = F<sup>2</sup>/(2k) なので、配分は 1/k に比例します。並列では伸び A が共通で、力は F<sub>1</sub> = 20.0000 N → 20.0 N、F<sub>2</sub> = 60.0000 N → 60.0 N に分かれます。エネルギーは E<sub>1</sub> = 2.0000 J → 2.00 J、E<sub>2</sub> = 6.0000 J → 6.00 J で、硬い k<sub>2</sub> が 75.0000% を持ちます。伸び x が共通のとき E = (1/2)kx<sup>2</sup> なので、配分は k に比例します。</p>
+<svg class="fig" data-scene="scene-springSeriesParallelMap-energyShare" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの配分監査。積み上げ棒は1Jが30px、黄色がk1、青がk2。振動A=0.2000mでは直列が計1.5000J（E1=1.1250で75%、E2=0.3750）、並列が計8.0000J（E1=2.0000、E2=6.0000で75%）。静止では直列が計6.0000J（U1=4.5000で75%、U2=1.5000）、並列が計1.1250J（U1=0.2813、U2=0.8438で75%）。直列では軟い方が、並列では硬い方が75%を持つ。"></svg>
+<script type="application/json" id="scene-springSeriesParallelMap-energyShare">{"type":"springSeriesParallelMap","phase":"energyShare","k1":100,"k2":300,"m":3,"g":10,"A":0.2,"AvS":0.2,"AvP":0.05,"k2A":100,"mB":12,"k3":600,"sensF":1.01}</script>
+<p>配分を監査します。直列の配分の比は E<sub>1</sub>/E<sub>2</sub> = 1.1250/0.3750 = 3.0000 → 3.00 = k<sub>2</sub>/k<sub>1</sub> で、k の逆比です。並列の比は E<sub>2</sub>/E<sub>1</sub> = 6.0000/2.0000 = 3.0000 = k<sub>2</sub>/k<sub>1</sub> で、k の比そのものです。静止の配分も同じ向きで、直列は 4.5000 / 1.5000 J、並列は 0.28125 / 0.84375 J です。どちらも 75.0000% と 25.0000% → 25.0% に分かれますが、持つ側が入れ替わります。直列の配分を k に比例すると E<sub>1</sub> = 0.3750 J、E<sub>2</sub> = 1.1250 J となり、正しい配分のちょうど逆になります。これが罠3です。共通の量が F か x かを確かめることで検出できます。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>配分の向き（直列は 1/k に比例して軟い方が 75.0000%、並列は k に比例して硬い方が 75.0000%）。次の⑤では、重力を入れた鉛直つり下げを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ A = 0.2000 m で直列は E = 1.5000 J（1.1250 / 0.3750、軟い方が 75.0000%）、並列は E = 8.0000 J（2.0000 / 6.0000、硬い方が 75.0000%）、配分は直列で 1/k・並列で k に比例し、静止の配分（4.5000 / 1.5000 と 0.28125 / 0.84375）も同じ向きであることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 鉛直つり下げの監査：重力は平衡をずらすだけ</h2>
+<p>鉛直のスライスです。物体をつるすと、平衡の伸びは直列で 0.4000 m → 0.400 m、並列で 0.0750 m → 0.0750 m です。平衡からさらに引き下げて放すと、平衡のまわりで単振動します。重力は平衡の位置をずらすだけで、平衡のまわりではばねの力の変化と重力が打ち消し合うので、周期は水平の場合と同じです。直列では平衡から A = 0.2000 m → 0.200 m 引き下げます。放す位置の伸びは 0.6000 m → 0.600 m で、ばねの位置エネルギーは 13.5000 J → 13.5 J です。平衡では 6.0000 J → 6.00 J、最上点（伸び 0.2000 m → 0.200 m）では 1.5000 J → 1.50 J です。放す位置から平衡へ上がる間に、ばねの位置エネルギーは 7.5000 J → 7.50 J 減ります。その内訳は、重力の位置エネルギーの増加 6.0000 J → 6.00 J と、運動エネルギーの最大 1.5000 J → 1.50 J です。最上点では、ばねの 1.5000 J と重力の増加 12.0000 J → 12.0 J の和が 13.5000 J に戻ります。最大速さは 1.0000 m/s → 1.00 m/s、周期は 1.2566 s → 1.26 s のままです。</p>
+<svg class="fig" data-scene="scene-springSeriesParallelMap-verticalAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="鉛直つり下げの監査。直列は伸び×250px/mで、平衡の伸び0.4000m、放す位置0.6000m、最上点0.2000m、振幅A=0.2000m。並列は伸び×800px/mで、平衡0.0750m、放す位置0.1250m、最上点0.0250m、振幅A=0.0500m。直列のばねの位置エネルギーは13.5000=6.0000+6.0000+1.5000、並列は3.1250=1.1250+1.5000+0.5000。最小の伸びは正で、たるまない。"></svg>
+<script type="application/json" id="scene-springSeriesParallelMap-verticalAudit">{"type":"springSeriesParallelMap","phase":"verticalAudit","k1":100,"k2":300,"m":3,"g":10,"A":0.2,"AvS":0.2,"AvP":0.05,"k2A":100,"mB":12,"k3":600,"sensF":1.01}</script>
+<p>並列も監査します。平衡から A = 0.0500 m → 0.0500 m 引き下げます。放す位置の伸びは 0.1250 m → 0.125 m で、ばねの位置エネルギーは 3.1250 J → 3.13 J です。平衡では 1.1250 J → 1.13 J、最上点（伸び 0.0250 m → 0.0250 m）では 0.1250 J → 0.125 J です。放す位置から平衡への減少 2.0000 J → 2.00 J は、重力の増加 1.5000 J → 1.50 J と運動エネルギーの最大 0.5000 J → 0.500 J に分かれます。最上点の和は 0.1250 + 3.0000 = 3.1250 J → 3.13 J に戻ります。最大速さは 0.5774 m/s → 0.577 m/s、周期は 0.5441 s → 0.544 s です。平衡からのずれを y とすると、実効的な位置エネルギーは直列で (1/2)×75.0000×y<sup>2</sup>、並列で (1/2)×400.0000×y<sup>2</sup> となり、水平の振動と同じ形です。最小の伸びは直列で 0.2000 m、並列で 0.0250 m と正なので、ばねはたるみません。GS（鉛直ばねのたるみ）とは違い、ここでは振幅を平衡の伸びより小さく取っています。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>平衡の伸び（直列 0.4000 m、並列 0.0750 m）と監査の和（13.5000 = 6.0000 + 6.0000 + 1.5000）。次の⑥では、極限と罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 直列は放す位置 13.5000 J が平衡で 6.0000 + 6.0000 + 1.5000 に分かれ、最上点の和も 13.5000 J、並列は 3.1250 = 1.1250 + 1.5000 + 0.5000、最大速さは 1.0000 / 0.5774 m/s、周期は水平と同じで、最小の伸び 0.2000 / 0.0250 m でたるまないことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 極限と罠の監査：直列は弱い方、並列は強い方</h2>
+<p>極限の監査です。k<sub>2</sub> を無限に硬く（k<sub>2</sub>→∞）すると、直列では k<sub>2</sub> が伸びなくなるので k<sub>eq</sub> → 100.0000 N/m → 100 N/m（k<sub>1</sub> のみ、T = 1.0883 s → 1.09 s）になります。並列では剛体に近づき、k<sub>eq</sub>→∞ で周期は 0 に近づきます。k<sub>2</sub> を 0 に近づける（k<sub>2</sub>→0、切れたばね）と、直列では復元力がなくなり k<sub>eq</sub>→0 で周期は無限大になります。並列では k<sub>1</sub> のみが支えて k<sub>eq</sub> → 100.0000 N/m です。k<sub>2</sub> を外す場合は注意が必要です。並列から k<sub>2</sub> を外すと k<sub>1</sub> のみ（T = 1.0883 s）ですが、直列から k<sub>2</sub> を外すと物体は壁につながらず、振動そのものがありません。直列は弱い方に、並列は強い方に支配されます。</p>
+<svg class="fig" data-scene="scene-springSeriesParallelMap-limitTrap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限と罠の監査。罠1は直列でkを足すとT=0.5441に対して正1.2566。罠2は並列で調和を使うとT=1.2566に対して正0.5441。罠3は配分をkに比例とするとE1=0.3750に対して正1.1250。罠4は周期比=keq比5.3333に対して正2.3094。極限はk2→∞で直列keq→100.0000・並列keq→∞、k2→0で直列keq→0・並列keq→100.0000、k2を外すと並列はk1のみ1.0883s・直列はつながらない。罠5は各ばねがA伸びるとF1≠F2、罠6は静的伸びは0.4000。"></svg>
+<script type="application/json" id="scene-springSeriesParallelMap-limitTrap">{"type":"springSeriesParallelMap","phase":"limitTrap","k1":100,"k2":300,"m":3,"g":10,"A":0.2,"AvS":0.2,"AvP":0.05,"k2A":100,"mB":12,"k3":600,"sensF":1.01}</script>
+<p>罠を監査します。罠1：直列で k を足して k<sub>eq</sub> = 400.0000 N/m とする——まちがいです。周期は 0.5441 s になりますが、それは並列の値です。正しくは逆数の和で 75.0000 N/m、T = 1.2566 s です。罠2：並列で調和（逆数の和）を使う——まちがいです。T = 1.2566 s になりますが、それは直列の値です。罠3：直列の配分を k に比例とする——まちがいです。E<sub>1</sub> = 0.3750 J、E<sub>2</sub> = 1.1250 J となり、正しい配分の逆になります。力 F が共通のとき配分は 1/k に比例することで検出できます。罠4：周期比を k<sub>eq</sub> の比 5.3333 とする——まちがいです。周期は √(m/k<sub>eq</sub>) に比例するので、正しくは平方根の 2.3094 です。</p>
+<p>罠5：直列で各ばねが A = 0.2000 m ずつ伸びるとする——まちがいです。力が F<sub>1</sub> = 20.0000 N → 20.0 N、F<sub>2</sub> = 60.0000 N → 60.0 N と等しくなくなり、質量0の接続点でつり合いません。接続点のつり合いで検出できます。正しくは F = 15.0000 N が共通で、伸びは 0.1500 / 0.0500 m です。罠6：直列の静的な伸びを mg/400 = 0.0750 m とする——まちがいです。それは並列の値で、正しくは mg/75 = 0.4000 m です。6つの罠はすべて、接続点のつり合い・共通の量・平方根のどれかで検出できます。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>k<sub>2</sub>→∞ で直列は 100.0000 N/m、k<sub>2</sub>→0 で並列は 100.0000 N/m。罠は直列と並列の取り違え、配分の逆転、平方根の忘れ、接続点の不つり合いです。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ k<sub>2</sub>→∞ で直列は k<sub>1</sub> のみ（100.0000 N/m、T = 1.0883 s）、k<sub>2</sub>→0 で並列は k<sub>1</sub> のみ、k<sub>2</sub> を外すと直列はつながらないこと、罠1の 0.5441 s・罠2の 1.2566 s・罠3の逆転した配分・罠4の 5.3333・罠5の F<sub>1</sub> ≠ F<sub>2</sub>・罠6の 0.0750 m がすべてまちがいであることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：測定値から k<sub>1</sub>・k<sub>2</sub> を復元する</h2>
+<p>最後のスライスです。今度は向きを逆にします。直列の周期を測って T<sub>直</sub> = 1.2566 s → 1.26 s を得たとします。k<sub>eq</sub> = m(2π/T)<sup>2</sup> から k<sub>eq</sub> = 75.0000 N/m → 75.0 N/m が復元できます。次に mg = 30.0000 N をつるして各ばねの伸びを測ります。x<sub>1</sub> = 0.3000 m → 0.300 m から k<sub>1</sub> = 30.0000/0.3000 = 100.0000 N/m → 100 N/m、x<sub>2</sub> = 0.1000 m → 0.100 m から k<sub>2</sub> = 300.0000 N/m → 300 N/m です。並列に組み替えて周期を測ると T<sub>並</sub> = 0.5441 s → 0.544 s で、k<sub>eq</sub> = 400.0000 N/m → 400 N/m = 100.0000 + 300.0000 となり、監査が閉じます。直列の測定と並列の測定が、互いを確かめ合います。</p>
+<svg class="fig" data-scene="scene-springSeriesParallelMap-inverseMeasure" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Ts=1.2566sからkeq=75.0000、x1=0.3000からk1=100.0000、x2=0.1000からk2=300.0000、並列で確認すると400.0000。keq軸は73→60pxで1N/mが75px。Tが+1%ずれるとkeq=73.5222（-1.9704%）、-1%で76.5228（+2.0304%）。x1が+1%でk1=99.0099。変えたらAは等しいばねで直列T=1.5391・並列T=0.7695、Bは質量12kgで直列T=2.5133・並列T=1.0883、Cはk3=600で直列T=1.3329・並列T=0.3441。"></svg>
+<script type="application/json" id="scene-springSeriesParallelMap-inverseMeasure">{"type":"springSeriesParallelMap","phase":"inverseMeasure","k1":100,"k2":300,"m":3,"g":10,"A":0.2,"AvS":0.2,"AvP":0.05,"k2A":100,"mB":12,"k3":600,"sensF":1.01}</script>
+<p>逆算を監査します。感度も見ます。周期の測定が +1% ずれると、k<sub>eq</sub> は 73.5222 N/m → 73.5 N/m（−1.9704% → −1.97%）になります。−1% では 76.5228 N/m → 76.5 N/m（+2.0304% → +2.03%）です。k<sub>eq</sub> は T の2乗に反比例するので、周期の誤差は約2倍に増幅されます。伸びの測定では、x<sub>1</sub> が +1% ずれると k<sub>1</sub> = 99.0099 N/m → 99.0 N/m（−0.9901% → −0.990%）で、誤差はほぼそのまま伝わります。周期の測定は速くて手軽ですが、感度は伸びの測定の約2倍です。</p>
+<p>(A) 等しいばね k<sub>2</sub> = 100 N/m に変える場合です。直列は k<sub>eq</sub> = 50.0000 N/m → 50.0 N/m、T = 1.5391 s → 1.54 s、静的な伸びは 0.6000 m → 0.600 m（0.3000 + 0.3000）です。並列は k<sub>eq</sub> = 200.0000 N/m → 200 N/m、T = 0.7695 s → 0.770 s、伸びは 0.1500 m → 0.150 m です。(B) 質量を m = 12.0000 kg → 12.0 kg に変える場合です。周期は2倍で直列 2.5133 s → 2.51 s、並列 1.0883 s → 1.09 s です。静的な伸びは直列で 1.6000 m → 1.60 m（1.2000 + 0.4000）、並列で 0.3000 m → 0.300 m です。(C) k<sub>3</sub> = 600 N/m を追加する場合です。直列は k<sub>eq</sub> = 66.6667 N/m → 66.7 N/m、T = 1.3329 s → 1.33 s、伸びは 0.4500 m → 0.450 m（0.3000 / 0.1000 / 0.0500）です。並列は k<sub>eq</sub> = 1000.0000 N/m → 1000 N/m、T = 0.3441 s → 0.344 s、伸びは 0.0300 m → 0.0300 m で、力は 3.0000 / 9.0000 / 18.0000 N に分かれます。3つの変奏とも、手順（共通の量で切り分け、F・x・k<sub>eq</sub> を橋渡し量として、周期・配分・極限で監査する）は同じです。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ T<sub>直</sub> = 1.2566 s から k<sub>eq</sub> = 75.0000、x<sub>1</sub> = 0.3000 から k<sub>1</sub> = 100.0000、x<sub>2</sub> = 0.1000 から k<sub>2</sub> = 300.0000、並列で 400.0000 に閉じること、周期の ±1% で k<sub>eq</sub> が 73.5222 / 76.5228 になること、変えたらA〜Cの値（T = 1.5391 / 0.7695、2.5133 / 1.0883、1.3329 / 0.3441）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第51問です。①直列では、接続点のつり合いから力 F が共通で、k<sub>eq</sub> = 75.0000 N/m、伸びは 0.3000 + 0.1000 = 0.4000 m であることを見ました。②並列では、伸び x が共通で、k<sub>eq</sub> = 400.0000 N/m、力は 7.5000 + 22.5000 = 30.0000 N に分かれ、F–x グラフの傾きと面積が k<sub>eq</sub> とエネルギーであることを見ました。③周期の監査では、比 2.3094 が k<sub>eq</sub> 比の平方根であることを見ました。④配分監査では、直列で軟い方が、並列で硬い方が 75.0000% を持つ入れ替わりを見ました。⑤鉛直の監査では、重力が平衡をずらすだけで周期は変えず、13.5000 = 6.0000 + 6.0000 + 1.5000 の監査が閉じることを見ました。⑥極限と罠の監査では、直列が弱い方に、並列が強い方に支配されることを見ました。⑦逆算測定では、周期と伸びの2経路から k<sub>1</sub>・k<sub>2</sub> を復元し、並列で閉じることを見ました。共通の量（直列は F、並列は x）で切り分け、橋渡し量「F・x・k<sub>eq</sub>」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="spring.html">第5問：ばねのつり合い</a>（ばね1本の土台。HV の新しい点は共通の量の切り分け）、<a href="shm.html">第11問：単振動・振り子</a>（単振動の土台）、<a href="two-body-spring-map.html">組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定</a>（2物体と2本のばねの対照）、<a href="vertical-spring-slack-map.html">組み合わせ問題GS：切り分けマップ第22問 鉛直ばね振り子→自然長でたるむ→鉛直投げ上げ→再び張る</a>（たるむ場合との対照。HV はたるまない）、<a href="vertical-circle-map.html">組み合わせ問題HU：切り分けマップ第50問 鉛直面内の円運動：エネルギー→張力の監査→たるみの閾値→たるんだ後の放物運動→棒とループの極限監査→逆算測定</a>（前問。HU はエネルギーと半径方向、HV は共通の力と共通の伸び）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSpringSeriesParallelMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
