@@ -1595,6 +1595,13 @@
   <p><a href="content/mechanics/kinetic-theory-map.html">切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-kinetic-theory-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第61問。時間の切り方（半減期の整数回か半端か）と N・A の切り分け（崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠→変化→逆算）で切り、橋渡し量（N・A・λ・τ）でつなぐ。設定は半減期 T<sub>½</sub> = 8.0 日の核種X、N<sub>0</sub> = 8.0×10¹⁷ 個、ln2 = 0.6931471806（⑧の炭素14は半減期5730年、⑦の核種Yは半減期4.0日）。第27問（放射性崩壊）とは違い、IF は λ の導出・半端な時刻・平均寿命・放射能の積分まで監査する。GO（崩壊熱）とは違い、IF は発熱ではなく N と A の監査で止まる。IE（分子運動論）とは違い、IF は分子ではなく原子核の平均で切り分ける。①崩壊定数：λ = 0.086643 /日、A<sub>0</sub> = 8.0225×10¹¹ Bq、接線は τ で横軸に届く。②整数回：f は 0.5000・0.2500・0.1250・0.0625、A と N の割合は同じ。③半端な時刻：12日 f = 0.3536・N = 2.8284×10¹⁷ 個、20日 f = 0.1768（2経路一致）。④平均寿命：τ = 11.5416 日、τ で残るのは 1/e = 0.3679（崩壊63.2121%）、100日でも 1.3811×10¹⁴ 個。⑤放射能と総崩壊数：0〜8日の崩壊 4.0000×10¹⁷ 個 = ∫A dt、平均 5.7870×10¹¹ Bq は端点平均 6.0169×10¹¹ Bq と等しくない（比0.9618）。⑥罠：直線で0（16日で0.2500残る）、直線補間（+6.0660%高い）、τ = T<sub>½</sub>、量で半減期が変わるもまちがい。⑦変化：N<sub>0</sub> を2倍すると到達は 32.0000 日（半減期1回分遅れる）、核種Yは24日で f = 0.015625、A = 1.0000×10¹¹ Bq 到達は 24.0325 日。⑧逆算：14C の比0.1250で 17190.0000 年、比0.4000で 7574.6480 年、感度は比の+1%で −82.2558 年。橋渡し量は「N・A・λ・τ」。</p>
+  <p><a href="content/mechanics/half-life-audit-map.html">切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-half-life-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2324,6 +2331,8 @@
       p.comboRestitutionBounceMapDone ? '進捗：組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定は未完了';
     document.getElementById('progress-combo-kinetic-theory-map').textContent =
       p.comboKineticTheoryMapDone ? '進捗：組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-half-life-audit-map').textContent =
+      p.comboHalfLifeAuditMapDone ? '進捗：組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2622,6 +2631,7 @@
     document.getElementById('progress-combo-river-crossing-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-restitution-bounce-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-kinetic-theory-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-half-life-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
