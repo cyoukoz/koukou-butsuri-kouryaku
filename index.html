@@ -1487,6 +1487,12 @@
   <p><a href="content/mechanics/areal-velocity-map.html">切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-areal-velocity-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第43問。量（電場のベクトル和→電位のスカラー和→ゼロ点の監査→仕事→逆算）で切り、橋渡し量（E→V→ΔV）でつなぐ。設定は k = 9.0×10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>（与件）、q<sub>A</sub> = +8.0×10<sup>−9</sup> C（x = 0）、q<sub>B</sub> = −2.0×10<sup>−9</sup> C（x = 0.30 m）、試験電荷 q<sub>0</sub> = +2.0×10<sup>−9</sup> C、電位の基準は無限遠。第24問（クーロンの法則・電場）とは違い、HN は大きさの違う電荷でゼロの点がどこへ分かれるかまで監査する。FY（一様電場の中の運動）とは違い、HN は点電荷の重ね合わせで場そのものを切り分ける。①中点の電場：E<sub>A</sub> = 3200.0000、E<sub>B</sub> = +800.0000（B に向かう向き）で E(M) = 4000.0000 N/C。②中点の電位：V<sub>A</sub> = +480.0000、V<sub>B</sub> = −120.0000 で V(M) = 360.0000 V。③E = 0 の監査：候補 x = 0.20 m では E = 3600.0000 N/C で打ち消さず、P = 0.60 m で E = 0、V(P) = 60.0000 V。④V = 0 の監査：Q1 = 0.24 m で E = 6250.0000 N/C、Q2 = 0.40 m で E = −1350.0000 N/C。E = 0 の点は1つ、V = 0 の点は2つ。⑤仕事：U(M) = 7.2000×10<sup>−7</sup> J、W<sub>外</sub>(P→M) = +6.0000×10<sup>−7</sup> J、F(M) = 8.0000×10<sup>−6</sup> N。⑥逆算：和 +6.0000×10<sup>−9</sup> C、差 +10.0000×10<sup>−9</sup> C から q<sub>A</sub> = +8.0000×10<sup>−9</sup> C、q<sub>B</sub> = −2.0000×10<sup>−9</sup> C。感度は V+1% で 8.0300・−1.9700、E+1% で 8.0500・−2.0500（単位は10<sup>−9</sup> C）。E = 0 で V も0と思う、V = 0 で E も0と思う、B の向きを逆にする（2400.0000 N/C）、V を大きさで足す（600.0000 V）もまちがい。q<sub>B</sub> の符号反転では E(M) = 2400.0000 N/C で E = 0 は x = 0.20 m、間隔 0.60 m では E(M) = 1000.0000 N/C、q<sub>A</sub> = +18.0×10<sup>−9</sup> C では E(M) = 8000.0000 N/C。橋渡し量は「EとVとΔV」。</p>
+  <p><a href="content/mechanics/point-charge-map.html">切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-point-charge-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2180,6 +2186,8 @@
       p.comboCmCollisionMapDone ? '進捗：組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定は未完了';
     document.getElementById('progress-combo-areal-velocity-map').textContent =
       p.comboArealVelocityMapDone ? '進捗：組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定は未完了';
+    document.getElementById('progress-combo-point-charge-map').textContent =
+      p.comboPointChargeMapDone ? '進捗：組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2460,6 +2468,7 @@
     document.getElementById('progress-combo-lens-mirror-return-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-cm-collision-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-areal-velocity-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-point-charge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

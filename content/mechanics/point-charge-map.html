@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定</h1>
+<p>x 軸上に2つの点電荷があります。クーロン定数を k = 9.0×10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup> とします（与件）。電荷Aは q<sub>A</sub> = +8.0×10<sup>−9</sup> C で位置 x = 0、電荷Bは q<sub>B</sub> = −2.0×10<sup>−9</sup> C で位置 x = 0.30 m です。2つの電荷の中点を M（x = 0.15 m）とします。仕事の節では、試験電荷 q<sub>0</sub> = +2.0×10<sup>−9</sup> C をゆっくり運びます。求めるものは、(1) 中点 M の電場、(2) 中点 M の電位、(3) 電場が0になる点、(4) 電位が0になる点、(5) 試験電荷を運ぶ仕事と位置エネルギー、(6) 中点の測定から2つの電荷を逆算できるか、です。答えの一部は先に言っておくと、E(M) = 4000.0000 N/C、V(M) = 360.0000 V で、電場が0になる点では電位が 60.0000 V、電位が0になる点では電場が 6250.0000 N/C あります。「ゼロの点」は1つではありません。</p>
+<p>点電荷が2つあると、「足し算」が2種類出てきます。電場は向きのある量なので、向きをそろえてから足します。電位は向きのない量なので、符号のまま足します。この2種類の足し算を取り違えると、ゼロになる点まで取り違えます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>量の種類（電場のベクトル和→電位のスカラー和→ゼロ点の監査→仕事→逆算）</strong>で切り分けます。橋渡し量は、電場 E（ベクトル和）と電位 V（スカラー和）、そして仕事で使う電位の差 ΔV です。<strong>電位の基準は最初に固定します。</strong>無限遠の電位を0とし、点電荷の電位は V = kq/r（r は電荷からの距離、q の符号つき）と書きます。図と本文でこの約束を一致させます。</p>
+<p><strong>モデルの明記：</strong>2つの点電荷は x 軸上に固定されているものとし、調べる点はすべて x 軸上にとります。試験電荷は、元の電場を乱さないほど小さいものとして扱い、運ぶときは運動エネルギーが変わらないよう、ゆっくり（準静的に）運びます。表示は有効数字3桁とし、厳密値（4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>電荷A</th><th>電荷B</th><th>共通</th></tr>
+<tr><td>電荷・位置</td><td>q<sub>A</sub> = +8.0×10<sup>−9</sup> C、x = 0</td><td>q<sub>B</sub> = −2.0×10<sup>−9</sup> C、x = 0.30 m</td><td>k = 9.0×10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>（与件）</td></tr>
+<tr><td>式</td><td colspan="3">電場は E = kq/r<sup>2</sup>（向きつきで足す）、電位は V = kq/r（符号で足す、無限遠が0）、U = q<sub>0</sub>V、W<sub>外</sub> = q<sub>0</sub>ΔV</td></tr>
+</table>
+<p>土台になっている問題：<a href="coulomb-field.html">第24問・クーロンの法則・電場</a>（点電荷の電場 E = kq/r<sup>2</sup> と電位の土台。第24問では大きさの等しい正負の電荷の中点で「電位は0でも電場は0でない」ことを見ましたが、HN は大きさの違う電荷で、ゼロの点がどこへ分かれるかまで監査します）、<a href="charge-efield-bfield-drift-map.html">組み合わせ問題FY・切り分けマップ第2問 電場で加速→磁場で半円→スクリーン</a>との違いも押さえておきます。FY は一様電場の中を電荷が運動する問題ですが、HN は点電荷の重ね合わせで場そのものを切り分ける問題です。運動は、試験電荷をゆっくり運ぶ仕事の節だけに出てきます。前問：<a href="areal-velocity-map.html">組み合わせ問題HM・切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定</a>（HM は近点の速さの測定から遠点を逆算し、HN は中点の電場と電位の測定から2つの電荷を逆算します）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で中点の電場をベクトル和で求めます。②で中点の電位をスカラー和で求めます。③で電場ゼロの点を監査します。④で電位ゼロの点を監査し、曲線でも確かめます。⑤で仕事と位置エネルギーを求めます。⑥で測定から電荷へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-pointChargeMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①中点の電場ではE=4000.0000。②中点の電位ではV=360.0000。③E=0監査ではV(P)=60.0000。④V=0監査ではE=6250.0000。⑤仕事ではW=6.0000（10の-7乗J）。⑥逆算ではqA=+8.0000（10の-9乗C）。下段の軸にA・M・Q1・B・Q2・Pの位置（0、0.15、0.24、0.30、0.40、0.60m）。橋渡し量はEとVとΔV。"></svg>
+<script type="application/json" id="scene-pointChargeMap-map">{"type":"pointChargeMap","phase":"map","k":9000000000,"qA":8e-9,"qB":-2e-9,"xB":0.3,"q0":2e-9,"qBVaryA":2e-9,"xBVaryB":0.6,"qAVaryC":1.8e-8,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①中点の電場</td><td>E はベクトル和（向きで足す）</td><td>E<sub>A</sub>、E<sub>B</sub>、E(M)</td><td><strong>E(M) = 4000.0000 N/C</strong></td></tr>
+<tr><td>②中点の電位</td><td>V はスカラー和（符号で足す）</td><td>V<sub>A</sub>、V<sub>B</sub>、V(M)</td><td><strong>V(M) = 360.0000 V</strong></td></tr>
+<tr><td>③E = 0 の監査</td><td>大きさの等式＋向きのふるい</td><td>P、V(P)</td><td><strong>E(P) = 0、V(P) = 60.0000 V</strong></td></tr>
+<tr><td>④V = 0 の監査</td><td>符号つきの等式、曲線の監査</td><td>Q1、Q2、E(Q1)、E(Q2)</td><td><strong>E(Q1) = 6250.0000 N/C</strong></td></tr>
+<tr><td>⑤仕事と位置エネルギー</td><td>U = q<sub>0</sub>V、W<sub>外</sub> = q<sub>0</sub>ΔV</td><td>U、W<sub>外</sub>、F</td><td><strong>W<sub>外</sub>(P→M) = +6.0000×10<sup>−7</sup> J</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>V は和、E は差を測る</td><td>q<sub>A</sub>、q<sub>B</sub> の逆算、感度</td><td><strong>q<sub>A</sub> = +8.0000×10<sup>−9</sup> C</strong></td></tr>
+</table>
+<ul>
+<li>① 中点の電場——E<sub>A</sub> = 3200.0000、E<sub>B</sub> = +800.0000（B に向かう向き）、E(M) = 4000.0000 N/C</li>
+<li>② 中点の電位——V<sub>A</sub> = +480.0000、V<sub>B</sub> = −120.0000、V(M) = 360.0000 V</li>
+<li>③ E = 0 の監査——候補は x = 0.20 m と 0.60 m。0.20 m では E = 3600.0000 N/C で打ち消さず、P = 0.60 m で E = 0、V(P) = 60.0000 V</li>
+<li>④ V = 0 の監査——Q1 = 0.24 m で E = 6250.0000 N/C、Q2 = 0.40 m で E = −1350.0000 N/C。E = 0 の点は1つ、V = 0 の点は2つ</li>
+<li>⑤ 仕事——U(M) = 7.2000×10<sup>−7</sup> J、U(P) = 1.2000×10<sup>−7</sup> J、W<sub>外</sub>(P→M) = +6.0000×10<sup>−7</sup> J、F(M) = 8.0000×10<sup>−6</sup> N</li>
+<li>⑥ 逆算——和 +6.0000×10<sup>−9</sup> C、差 +10.0000×10<sup>−9</sup> C から q<sub>A</sub> = +8.0000×10<sup>−9</sup> C、q<sub>B</sub> = −2.0000×10<sup>−9</sup> C</li>
+<li>⑦ 罠：E = 0 で V も0と思う（V = 60.0000 V）、V = 0 で E も0と思う（6250.0000 N/C）、B の向きを逆にする（2400.0000 N/C）、V を大きさで足す（600.0000 V）、候補 x = 0.20 m を答える（3600.0000 N/C）</li>
+<li>⑧ 変えたら：q<sub>B</sub> の符号反転（E(M) = 2400.0000 N/C、E = 0 は x = 0.20 m）、間隔 0.60 m（E(M) = 1000.0000 N/C）、q<sub>A</sub> = +18.0×10<sup>−9</sup> C（E(M) = 8000.0000 N/C）</li>
+</ul>
+<p>図の縮尺：x 軸は 443.75 px = 1 m（x = −0.10 m を左端とします）、中点の電場の矢印は 0.03 px = 1 N/C、電位の棒は 0.22 px = 1 V、E = 0 監査の候補の矢印は 0.03 px = 1 N/C で P の矢印は 0.15 px = 1 N/C、V = 0 監査の矢印は Q1 側が 0.02 px = 1 N/C で Q2 側が 0.04 px = 1 N/C、曲線の横軸は約314 px = 1 m で V は 0.11 px = 1 V（±620 V で切り取ります）、E は 0.008 px = 1 N/C（上は6800、下は5800で切り取ります）、位置エネルギーの棒は 16 px = 10<sup>−7</sup> J、仕事の棒は 30 px = 10<sup>−7</sup> J、感度の棒は 700 px = 10<sup>−9</sup> C の変化量です。電荷の円の大きさは模式的なもので、縮尺はありません。切り分けマップと罠・逆算の箱は模式図で、縮尺はありません。</p>
+
+<div class="step" id="step1">
+<h2>① 中点Mの電場：E(M) = 4000.0000 N/C（+x向き）</h2>
+<p>まずスライスを決めます。見るのは電場だけです。中点 M からは、どちらの電荷も距離 0.15 m です。電荷Aの電場は、正電荷から離れる向き、つまり +x 向きで、大きさは E<sub>A</sub> = k|q<sub>A</sub>|/0.15<sup>2</sup> = 9.0×10<sup>9</sup> × 8.0×10<sup>−9</sup>/0.0225 = 3200.0000 N/C → 3.20×10<sup>3</sup> N/C です。電荷Bは負電荷なので、その電場は電荷Bに向かう向きを向きます。M から見て B は +x 側にあるので、B の電場も +x 向きで、大きさは E<sub>B</sub> = k|q<sub>B</sub>|/0.15<sup>2</sup> = 800.0000 N/C → 8.00×10<sup>2</sup> N/C です。符号つきで書けば E<sub>B</sub> = +800.0000 N/C です。向きが同じなので、和は E(M) = 3200.0000 + 800.0000 = 4000.0000 N/C → 4.00×10<sup>3</sup> N/C（+x向き）となります。</p>
+<svg class="fig" data-scene="scene-pointChargeMap-fieldMid" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="中点Mの電場の重ね合わせ。EA=3200.0000の矢印とEB=800.0000の矢印はどちらも+x向きで、和E=4000.0000。矢印は0.03px=1N/Cで大きさに比例。負電荷Bの電場はBに向かう向き。"></svg>
+<script type="application/json" id="scene-pointChargeMap-fieldMid">{"type":"pointChargeMap","phase":"fieldMid","k":9000000000,"qA":8e-9,"qB":-2e-9,"xB":0.3,"q0":2e-9,"qBVaryA":2e-9,"xBVaryB":0.6,"qAVaryC":1.8e-8,"sensF":1.01}</script>
+<p>向きを監査します。負電荷の電場は「電荷に向かう向き」です。M は B の左側にあるので、B に向かう向きは +x 向きです。ここを取り違えて E<sub>B</sub> を −800.0000 N/C とすると、E(M) = 2400.0000 N/C という誤った値が出ます（⑦の罠C）。大きさの比も監査になります。距離が等しいので、電場の比は電荷の比そのもので、E<sub>A</sub> : E<sub>B</sub> = 8.0 : 2.0 = 4 : 1 です。3200.0000 : 800.0000 = 4 : 1 で一致します。電場は、置く試験電荷がなくても決まる量です。試験電荷 q<sub>0</sub> が受ける力は⑤で F = q<sub>0</sub>E として出てきます。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>E(M) = 4000.0000 N/C（+x向き）。次の②では、同じ中点で電位を求めます。足し方がベクトル和からスカラー和に変わります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① E<sub>A</sub> = 3200.0000、E<sub>B</sub> = +800.0000（B に向かう +x 向き）で、E(M) = 4000.0000 N/C（+x向き）であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 中点Mの電位：V(M) = 360.0000 V</h2>
+<p>スライスが変わりました。今度は電位だけを見ます。電位には向きがありません。無限遠を0として、点電荷の電位は V = kq/r と、電荷の符号のまま書けます。中点では V<sub>A</sub> = kq<sub>A</sub>/0.15 = 72/0.15 = +480.0000 V → +480 V、V<sub>B</sub> = kq<sub>B</sub>/0.15 = −18/0.15 = −120.0000 V → −120 V です。和は符号のまま足して、V(M) = 480.0000 − 120.0000 = 360.0000 V → 360 V となります。電場のときと違い、向きを考える必要はありません。負の電位は「無限遠より低い」ことを表します。</p>
+<svg class="fig" data-scene="scene-pointChargeMap-potentialMid" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="中点Mの電位の重ね合わせ。VA=+480.0000Vの棒は上向き、VB=-120.0000Vの棒は下向き、和V=+360.0000V。棒は0.22px=1V。電位は符号で足す。"></svg>
+<script type="application/json" id="scene-pointChargeMap-potentialMid">{"type":"pointChargeMap","phase":"potentialMid","k":9000000000,"qA":8e-9,"qB":-2e-9,"xB":0.3,"q0":2e-9,"qBVaryA":2e-9,"xBVaryB":0.6,"qAVaryC":1.8e-8,"sensF":1.01}</script>
+<p>符号を監査します。大きさで足して 480.0000 + 120.0000 = 600.0000 V とするのは誤りです（⑦の罠D）。電位は高さのような量で、正の電荷は高く、負の電荷は低くします。中点では、A の高さ +480.0000 V と B の低さ −120.0000 V が重なって、差し引き +360.0000 V です。電場との違いを押さえておきます。電場は「坂の傾き」にあたる向きのある量で、電位は「高さ」にあたる向きのない量です。傾きが0でも高さが0とは限らず、高さが0でも傾きが0とは限りません。その監査が③と④です。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>V(M) = 360.0000 V。次の③では、電場が0になる点を探し、その点の電位を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② V<sub>A</sub> = +480.0000、V<sub>B</sub> = −120.0000 で、V(M) = 360.0000 V（符号で足す）であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ E = 0 の監査：P = 0.60 m で E = 0、しかし V(P) = 60.0000 V</h2>
+<p>監査のスライスです。電場が0になるには、2つの電場の大きさが等しく、向きが逆でなければなりません。まず大きさの等式 |q<sub>A</sub>|/x<sup>2</sup> = |q<sub>B</sub>|/(x − 0.30)<sup>2</sup> を解きます。|q<sub>A</sub>|/|q<sub>B</sub>| = 4 なので、2|x − 0.30| = |x| となり、候補は x = 0.20 m と x = 0.60 m の2つです。候補は向きでふるいます。x = 0.20 m では、A の電場は +x 向きに 1800.0000 N/C → 1.80×10<sup>3</sup> N/C、B の電場も B に向かう +x 向きに 1800.0000 N/C で、和は E = 3600.0000 N/C → 3.60×10<sup>3</sup> N/C です。大きさは等しくても向きが同じなので、打ち消しません。x = 0.60 m（点 P）では、A の電場は +x 向きに 200.0000 N/C → 200 N/C、B の電場は B に向かう −x 向きに 200.0000 N/C で、E(P) = 0 です。</p>
+<svg class="fig" data-scene="scene-pointChargeMap-zeroField" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="E=0の監査。候補x=0.20mではEA=1800.0000とEB=1800.0000が同じ+x向きでE=3600.0000、V=180.0000V。P=0.60mではEA=200.0000とEB=-200.0000が打ち消してE=0、しかしV=60.0000V。候補の矢印は0.03px=1N/C、Pの矢印は0.15px=1N/C。"></svg>
+<script type="application/json" id="scene-pointChargeMap-zeroField">{"type":"pointChargeMap","phase":"zeroField","k":9000000000,"qA":8e-9,"qB":-2e-9,"xB":0.3,"q0":2e-9,"qBVaryA":2e-9,"xBVaryB":0.6,"qAVaryC":1.8e-8,"sensF":1.01}</script>
+<p>電位を監査します。P では V<sub>A</sub> = 72/0.60 = +120.0000 V → +120 V、V<sub>B</sub> = −18/0.30 = −60.0000 V → −60 V で、V(P) = 60.0000 V → 60.0 V です。E(P) = 0 でも V(P) ≠ 0 です。電位は無限遠からの積み重ね（高さ）であり、力のつり合い（傾きが0）とは別の量だからです。候補 x = 0.20 m の電位は、V = 360.0000 − 180.0000 = 180.0000 V → 180 V です。ゼロの点が1つだけであることも監査します。電荷の間では両電場とも +x 向きなので打ち消せず、A の左では |E<sub>A</sub>| が |E<sub>B</sub>| の4倍より大きいままなので、E = 0 の点は P の1つだけです。電場ゼロの点は、小さい方の電荷（B）の外側にあります。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>P = 0.60 m で E(P) = 0、V(P) = 60.0000 V。次の④では、電位が0になる点を探し、その点の電場を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 大きさの候補 x = 0.20 m では E = 3600.0000 N/C で打ち消さず、P = 0.60 m で EA = +200.0000・EB = −200.0000 から E(P) = 0、V(P) = 120.0000 − 60.0000 = 60.0000 V であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ V = 0 の監査：Q1 = 0.24 m で E = 6250.0000 N/C、Q2 = 0.40 m で E = −1350.0000 N/C</h2>
+<p>監査が続きます。今度は電位が0になる点を探します。V = 0 は、符号つきで 8/x = 2/|x − 0.30| と書けます（単位は10<sup>−9</sup> C を落とした比です）。電荷の間では 8/x = 2/(0.30 − x) から x = 0.24 m（点 Q1）が得られます。B の右では 8/x = 2/(x − 0.30) から x = 0.40 m（点 Q2）が得られます。Q1 では V<sub>A</sub> = 72/0.24 = +300.0000 V → +300 V、V<sub>B</sub> = −18/0.06 = −300.0000 V → −300 V で、確かに打ち消します。Q2 では V<sub>A</sub> = +180.0000 V → +180 V、V<sub>B</sub> = −180.0000 V → −180 V です。A の左では V &gt; 0 のままなので、V = 0 の点はこの2つです。E = 0 の点が1つだったのに対し、V = 0 の点は2つあります。数が違うことも監査になります。</p>
+<svg class="fig" data-scene="scene-pointChargeMap-zeroPotential" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="V=0の監査。Q1=0.24mではEA=1250.0000とEB=5000.0000が同じ向きでE=6250.0000。Q2=0.40mではEA=450.0000とEB=-1800.0000でE=-1350.0000。Q1側の矢印は0.02px=1N/C、Q2側は0.04px=1N/C。V=0でも電場は残る。"></svg>
+<script type="application/json" id="scene-pointChargeMap-zeroPotential">{"type":"pointChargeMap","phase":"zeroPotential","k":9000000000,"qA":8e-9,"qB":-2e-9,"xB":0.3,"q0":2e-9,"qBVaryA":2e-9,"xBVaryB":0.6,"qAVaryC":1.8e-8,"sensF":1.01}</script>
+<p>電場を監査します。Q1 では、A からの距離が 0.24 m、B からの距離が 0.06 m です。E<sub>A</sub> = 72/0.24<sup>2</sup> = 1250.0000 N/C → 1.25×10<sup>3</sup> N/C（+x向き）、E<sub>B</sub> = 18/0.06<sup>2</sup> = 5000.0000 N/C → 5.00×10<sup>3</sup> N/C（B に向かう +x 向き）で、E(Q1) = 6250.0000 N/C → 6.25×10<sup>3</sup> N/C です。Q2 では、距離が 0.40 m と 0.10 m で、E<sub>A</sub> = +450.0000 N/C → +450 N/C、E<sub>B</sub> = −1800.0000 N/C → −1.80×10<sup>3</sup> N/C、E(Q2) = −1350.0000 N/C → −1.35×10<sup>3</sup> N/C です。V = 0 でも E ≠ 0 です。V = 0 は符号の打ち消しであり、傾き（電場）は残ります。x 軸上では E = −dV/dx と書けるので、V が0を横切る点では傾きが残る、と読めます。</p>
+<svg class="fig" data-scene="scene-pointChargeMap-curves" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="x軸上のV(x)とE(x)の曲線。上段V(x)はQ1=0.24mとQ2=0.40mで0を横切り、Mで360、Pで60。下段E(x)はP=0.60mで0を横切り、Mで4000、Q1で6250、Q2で-1350。電荷の位置の特異点は描画範囲で切っている。Vは0.11px=1Vで±620V、Eは0.008px=1N/Cで上6800・下5800で切り取り。"></svg>
+<script type="application/json" id="scene-pointChargeMap-curves">{"type":"pointChargeMap","phase":"curves","k":9000000000,"qA":8e-9,"qB":-2e-9,"xB":0.3,"q0":2e-9,"qBVaryA":2e-9,"xBVaryB":0.6,"qAVaryC":1.8e-8,"sensF":1.01}</script>
+<p>曲線で監査します。V(x) の曲線は Q1 と Q2 で0を横切り、E(x) の曲線は P で0を横切ります。ゼロの点が曲線の上でも分かれていることが見えます。電荷の位置では両曲線とも発散するので、図では描画範囲で切り取っています。参考点として A の左 x = −0.15 m を読むと、E<sub>A</sub> = −3200.0000 N/C、E<sub>B</sub> = +88.8889 N/C → +88.9 N/C で、E = −3111.1111 N/C → −3.11×10<sup>3</sup> N/C、V = 480.0000 − 40.0000 = 440.0000 V → 440 V です。左側では電場は −x 向き、電位は正のままです。曲線の左端の符号と一致します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Q1 = 0.24 m で V = 0・E = 6250.0000 N/C、Q2 = 0.40 m で V = 0・E = −1350.0000 N/C。次の⑤では、電位に q<sub>0</sub> を掛けて仕事を求めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Q1 = 0.24 m では V = +300.0000 − 300.0000 = 0・E = 1250.0000 + 5000.0000 = 6250.0000 N/C、Q2 = 0.40 m では V = +180.0000 − 180.0000 = 0・E = 450.0000 − 1800.0000 = −1350.0000 N/C で、曲線でも V のゼロ（Q1・Q2）と E のゼロ（P）が分かれていることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 仕事と位置エネルギー：W<sub>外</sub>(P→M) = +6.0000×10<sup>−7</sup> J</h2>
+<p>仕事のスライスです。試験電荷 q<sub>0</sub> = +2.0×10<sup>−9</sup> C の位置エネルギーは U = q<sub>0</sub>V です。中点では U(M) = 2.0×10<sup>−9</sup> × 360.0000 = 7.2000×10<sup>−7</sup> J → 7.20×10<sup>−7</sup> J、P では U(P) = 1.2000×10<sup>−7</sup> J → 1.20×10<sup>−7</sup> J、Q1 では V = 0 なので U(Q1) = 0 です。試験電荷をゆっくり運ぶとき、運動エネルギーは変わらないので、外力の仕事は位置エネルギーの変化に等しく、W<sub>外</sub> = q<sub>0</sub>ΔV と書けます。P から M へ運ぶと、ΔV = 360.0000 − 60.0000 = +300.0000 V → +300 V なので、W<sub>外</sub> = +6.0000×10<sup>−7</sup> J → +6.00×10<sup>−7</sup> J です。電位の高い方へ運ぶので、外力が正の仕事をします。電場の仕事は逆符号で −6.0000×10<sup>−7</sup> J です。</p>
+<svg class="fig" data-scene="scene-pointChargeMap-work" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="仕事と位置エネルギー。Uの棒はMで7.2000、Pで1.2000、Q1で0（単位は10の-7乗J、棒は16px=10の-7乗J）。W外の棒はPからMで6.0000、Q1からMで7.2000、Q1からPで1.2000（棒は30px=10の-7乗J）。F(M)=8.0000×10の-6乗N。"></svg>
+<script type="application/json" id="scene-pointChargeMap-work">{"type":"pointChargeMap","phase":"work","k":9000000000,"qA":8e-9,"qB":-2e-9,"xB":0.3,"q0":2e-9,"qBVaryA":2e-9,"xBVaryB":0.6,"qAVaryC":1.8e-8,"sensF":1.01}</script>
+<p>経路を監査します。Q1 から M へは W<sub>外</sub> = +7.2000×10<sup>−7</sup> J → +7.20×10<sup>−7</sup> J、Q1 から P へは W<sub>外</sub> = +1.2000×10<sup>−7</sup> J → +1.20×10<sup>−7</sup> J です。Q1→P と P→M を足すと 1.2000×10<sup>−7</sup> + 6.0000×10<sup>−7</sup> = 7.2000×10<sup>−7</sup> J となり、Q1→M の仕事と一致します。仕事は経路によらず、両端の ΔV だけで決まります。力も監査します。M での力は F = q<sub>0</sub>E(M) = 8.0000×10<sup>−6</sup> N → 8.00×10<sup>−6</sup> N（+x向き）です。P では E = 0 なので力は0ですが、位置エネルギーは U(P) = 1.2000×10<sup>−7</sup> J あります。「力が0」と「エネルギーが0」は別のことです。Q1 では F = 1.2500×10<sup>−5</sup> N → 1.25×10<sup>−5</sup> N、Q2 では F = −2.7000×10<sup>−6</sup> N → −2.70×10<sup>−6</sup> N で、V = 0 でも力はあります。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>E(M) = 4000.0000 N/C、V(M) = 360.0000 V、E = 0 の点は P = 0.60 m（V = 60.0000 V）、V = 0 の点は Q1 = 0.24 m と Q2 = 0.40 m、W<sub>外</sub>(P→M) = +6.0000×10<sup>−7</sup> J。仕事を決めるのは ΔV だけです。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ U(M) = 7.2000×10<sup>−7</sup> J、U(P) = 1.2000×10<sup>−7</sup> J、U(Q1) = 0 で、W<sub>外</sub>(P→M) = q<sub>0</sub>ΔV = +6.0000×10<sup>−7</sup> J（電場の仕事は −6.0000×10<sup>−7</sup> J）、Q1→M = Q1→P + P→M で経路によらず、F(M) = 8.0000×10<sup>−6</sup> N であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：E = 4000.0000 N/C、V = 360.0000 V から q<sub>A</sub> = +8.0000×10<sup>−9</sup> C、q<sub>B</sub> = −2.0000×10<sup>−9</sup> C</h2>
+<p>最後のスライスです。今度は向きを逆にします。中点 M で電場と電位を測ったら、E = 4000.0000 N/C → 4.00×10<sup>3</sup> N/C、V = 360.0000 V → 360 V だったとします。中点では距離が等しいので、電位は和を測ります。V = k(q<sub>A</sub> + q<sub>B</sub>)/0.15 から、q<sub>A</sub> + q<sub>B</sub> = V × 0.15/k = +6.0000×10<sup>−9</sup> C → +6.00×10<sup>−9</sup> C です。電場は差を測ります。中点では B の電場が B に向かう向きに効くため、E = k(q<sub>A</sub> − q<sub>B</sub>)/0.15<sup>2</sup> と書け、q<sub>A</sub> − q<sub>B</sub> = E × 0.15<sup>2</sup>/k = +10.0000×10<sup>−9</sup> C → +1.00×10<sup>−8</sup> C です。連立すると q<sub>A</sub> = +8.0000×10<sup>−9</sup> C → +8.00×10<sup>−9</sup> C、q<sub>B</sub> = −2.0000×10<sup>−9</sup> C → −2.00×10<sup>−9</sup> C となり、元の電荷が復元できます。</p>
+<svg class="fig" data-scene="scene-pointChargeMap-inverseVary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算と変えたら。測定E=4000.0000、V=360.0000から和+6.0000、差+10.0000（単位は10の-9乗C）を経てqA=+8.0000、qB=-2.0000。感度はV+1%でΔqA=+0.0300・ΔqB=+0.0300、E+1%でΔqA=+0.0500・ΔqB=-0.0500（棒は700px=10の-9乗C）。変えたらAはE=2400・V=600、BはE=1000・V=180、CはE=8000・V=960。"></svg>
+<script type="application/json" id="scene-pointChargeMap-inverseVary">{"type":"pointChargeMap","phase":"inverseVary","k":9000000000,"qA":8e-9,"qB":-2e-9,"xB":0.3,"q0":2e-9,"qBVaryA":2e-9,"xBVaryB":0.6,"qAVaryC":1.8e-8,"sensF":1.01}</script>
+<p>逆算を監査します。復元した電荷から①と②を計算し直すと、E(M) = 4000.0000 N/C、V(M) = 360.0000 V に戻ります。感度も見ます。V の測定が1%大きい 363.6000 V → 364 V だと、和だけが増えて q<sub>A</sub> = 8.0300×10<sup>−9</sup> C → 8.03×10<sup>−9</sup> C、q<sub>B</sub> = −1.9700×10<sup>−9</sup> C → −1.97×10<sup>−9</sup> C となります。E の測定が1%大きい 4040.0000 N/C → 4.04×10<sup>3</sup> N/C だと、差だけが増えて q<sub>A</sub> = 8.0500×10<sup>−9</sup> C → 8.05×10<sup>−9</sup> C、q<sub>B</sub> = −2.0500×10<sup>−9</sup> C → −2.05×10<sup>−9</sup> C です。V の誤差は両電荷を同じ向きに、E の誤差は逆向きに動かします。「E は差、V は和を測っている」ことが、感度の向きにも表れます。</p>
+<div class="bridge"><strong>橋渡し量（⑥の答え）：</strong>E = 4000.0000 N/C、V = 360.0000 V → 和 +6.0000×10<sup>−9</sup> C、差 +10.0000×10<sup>−9</sup> C → q<sub>A</sub> = +8.0000×10<sup>−9</sup> C、q<sub>B</sub> = −2.0000×10<sup>−9</sup> C。感度は V+1% で両方 +0.0300×10<sup>−9</sup> C、E+1% で ±0.0500×10<sup>−9</sup> C。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 和 = V × 0.15/k = +6.0000×10<sup>−9</sup> C、差 = E × 0.15<sup>2</sup>/k = +10.0000×10<sup>−9</sup> C から q<sub>A</sub> = +8.0000×10<sup>−9</sup> C、q<sub>B</sub> = −2.0000×10<sup>−9</sup> C が復元でき、感度は V+1% で 8.0300・−1.9700、E+1% で 8.0500・−2.0500（単位は10<sup>−9</sup> C）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠と変えたら</h2>
+<p>罠A：「E = 0 の点では V も0」と思う——まちがいです。P では V(P) = 60.0000 V です。電位は無限遠からの積み重ね（高さ）であり、力のつり合い（傾きが0）とは別です。罠B：「V = 0 の点では E も0」と思う——まちがいです。Q1 で E = 6250.0000 N/C、Q2 で E = −1350.0000 N/C です。V = 0 は符号の打ち消しであり、傾きは残ります。第24問の中点（V = 0、E ≠ 0）は、この罠Bの特別な場合です。</p>
+<svg class="fig" data-scene="scene-pointChargeMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の対比。罠AはE=0でもV=60.0000V。罠BはV=0でもEは6250と-1350。罠CはBの向きを逆にした2400.0000に対して正は4000.0000。罠Dは大きさで足した600.0000Vに対して正は360.0000V。罠Eは候補x=0.20でE=3600.0000。補助はPからMの外力の仕事が+6.0000（10の-7乗J）。"></svg>
+<script type="application/json" id="scene-pointChargeMap-traps">{"type":"pointChargeMap","phase":"traps","k":9000000000,"qA":8e-9,"qB":-2e-9,"xB":0.3,"q0":2e-9,"qBVaryA":2e-9,"xBVaryB":0.6,"qAVaryC":1.8e-8,"sensF":1.01}</script>
+<p>罠C：負電荷 B の電場の向きを逆にして E(M) = 3200.0000 − 800.0000 = 2400.0000 N/C とする——まちがいです。B の電場は B に向かう向きで、正しくは 4000.0000 N/C です。罠D：電位を大きさで足して V(M) = 480.0000 + 120.0000 = 600.0000 V とする——まちがいです。符号込みで 360.0000 V です。罠E：大きさの等式だけで E = 0 の点を x = 0.20 m と答える——まちがいです。向きが同じで E = 3600.0000 N/C です。候補は向きでふるいます。補助のまちがいとして、P→M で外力の仕事を負に書くことも押さえます。電位の高い方へ運ぶので、外力の仕事は +6.0000×10<sup>−7</sup> J です。</p>
+<p>(A) q<sub>B</sub> = +2.0×10<sup>−9</sup> C に符号を反転する場合です。中点では E<sub>B</sub> = −800.0000 N/C（B から離れる向き）となり、E(M) = 2400.0000 N/C → 2.40×10<sup>3</sup> N/C、V(M) = 600.0000 V → 600 V です。E = 0 の点は電荷の間の x = 0.20 m に移り、そこでは E<sub>A</sub> = +1800.0000、E<sub>B</sub> = −1800.0000 N/C で打ち消し、V = 540.0000 V → 540 V です。③で罠だった候補が、本当のゼロ点になります。V = 0 の点は有限の位置にありません。両電荷とも正なので V &gt; 0 であり、電荷の間での最小値も 540.0000 V です。(B) 間隔を 0.60 m にする場合です。中点は x = 0.30 m で、E(M) = 1000.0000 N/C → 1.00×10<sup>3</sup> N/C、V(M) = 180.0000 V → 180 V です。距離が2倍になると、対応する点で電場は1/4、電位は1/2になります。E = 0 の点は x = 1.20 m で V = 30.0000 V → 30.0 V、V = 0 の点は x = 0.48 m で E = 1562.5000 N/C → 1.56×10<sup>3</sup> N/C、もう1つは x = 0.80 m で E = −337.5000 N/C → −338 N/C です。(C) q<sub>A</sub> = +18.0×10<sup>−9</sup> C にする場合です。E(M) = 8000.0000 N/C → 8.00×10<sup>3</sup> N/C、V(M) = 960.0000 V → 960 V です。E = 0 の点は x = 0.45 m で V = 240.0000 V → 240 V、V = 0 の点は x = 0.27 m で E = 22222.2222 N/C → 2.22×10<sup>4</sup> N/C、もう1つは x = 0.3375 m で E = −11377.7778 N/C → −1.14×10<sup>4</sup> N/C です。3つの変奏とも、手順（向きで足す E、符号で足す V、候補を向きでふるう、ΔV で仕事、和と差で逆算）は同じです。変奏の E(M)・V(M)・E = 0 の点は⑥の図の下段にも示しています。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠Aの V(P) = 60.0000 V、罠Bの E(Q1) = 6250.0000・E(Q2) = −1350.0000 N/C、罠Cの 2400.0000 に対して正は 4000.0000 N/C、罠Dの 600.0000 に対して正は 360.0000 V、罠Eの x = 0.20 m では 3600.0000 N/C で、変えたらA〜Cの値（2400.0000・1000.0000・8000.0000 N/C など）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第43問です。①中点の電場では、向きをそろえて E(M) = 4000.0000 N/C を求めました。②中点の電位では、符号のまま足して V(M) = 360.0000 V を求めました。③E = 0 の監査では、候補を向きでふるって P = 0.60 m を得て、V(P) = 60.0000 V であることを確かめました。④V = 0 の監査では、Q1 = 0.24 m と Q2 = 0.40 m を得て、電場が残ることを曲線でも確かめました。⑤仕事では、W<sub>外</sub> = q<sub>0</sub>ΔV が経路によらないことを見ました。⑥逆算測定では、V が和を、E が差を測ることから2つの電荷を復元しました。量の種類で切り、橋渡し量「E と V と ΔV」でつなぐことが、この問題の要点です。電場は向きで足し、電位は符号で足します。ゼロの点は、量ごとに別の点です。</p>
+<p>土台で確かめる：<a href="coulomb-field.html">第24問・クーロンの法則・電場</a>（電場と電位の土台。第24問の中点は V = 0 でも E ≠ 0 の特別な場合で、HN は大きさの違う電荷でゼロの点の分かれ方まで監査する）、<a href="charge-efield-bfield-drift-map.html">組み合わせ問題FY・切り分けマップ第2問 電場で加速→磁場で半円→スクリーン</a>（FY は一様電場の中の運動、HN は点電荷の重ね合わせで場そのものの切り分け）、<a href="areal-velocity-map.html">組み合わせ問題HM・切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定</a>（前問。HM は速さの測定から、HN は電場と電位の測定から逆算する）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPointChargeMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
