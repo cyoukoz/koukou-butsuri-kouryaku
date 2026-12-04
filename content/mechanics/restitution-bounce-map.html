@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題ID：切り分けマップ第59問 反発係数の監査——跳ね返りの切り分け：1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算測定</h1>
+<p>質量 m = 0.50 kg の球を、高さ h<sub>0</sub> = 1.25 m から静かに落とします。床との反発係数は e = 0.80、重力加速度は g = 10 m/s²、空気抵抗は無視します。球は床で跳ね返るたびに低くなり、やがて止まります。この問題では、1回目の衝突で速さと高さがどう変わるか、跳ね返りの列がどんな数列になるか、エネルギーがどう失われるか、無限回跳ねるのに総距離と総時間が有限になること、衝突の力積に接触中の重力がどう効くかまでを監査します。求めるものは、(1) 1回目の衝突直前の速さと跳ね返りの高さ、(2) 跳ね返りの列の一般項と、高さが 1.0 cm 未満になる回数、(3) エネルギーの損失率、(4) 総移動距離と総時間、(5) 1回目の衝突の力積と平均垂直抗力、(6) 罠4つ、(7) e を変えた場合と水平に投げた場合、(8) 測定値から e を逆算できるか、です。答えの一部は先に言っておくと、衝突直前の速さは 5.0000 m/s → 5.00 m/s、跳ね返りの速さは 4.0000 m/s → 4.00 m/s、最高点は 0.8000 m → 0.800 m です。総移動距離は 5.6944 m → 5.69 m、総時間は 4.5000 s → 4.50 s で、無限回跳ねるのに有限時間で止まります。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>高さの比も反発係数 e だと思う</strong>ことです。速さの比は e = 0.8000 → 0.800 ですが、高さは速さの2乗に比例するので、高さの比は e² = 0.6400 → 0.640 です。2つ目は、<strong>エネルギーの損失率を (1 − e) = 20% とする</strong>ことです。運動エネルギーは速さの2乗に比例するので、残る割合は e² = 0.6400 → 0.640、損失率は 1 − e² = 0.3600 → 0.360（36.0000% → 36.0%）です。3つ目は、<strong>無限回跳ねるから止まるまで無限時間かかると思う</strong>ことです。跳ね返りの飛行時間は毎回 e 倍に縮む等比数列で、和は収束して 4.5000 s → 4.50 s です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>1回目の衝突の監査→跳ね返りの列の監査→エネルギーの監査→無限回の監査→力積の監査→罠の監査→変化の監査→逆算</strong>で、切り分け軸は「衝突の前後で何が e 倍になるか（速さと飛行時間は e 倍、高さと運動エネルギーは e² 倍）」と「無限回の列の収束」です。橋渡し量は、反発係数 e、衝突直前の速さ、飛行時間です。</p>
+<p><strong>モデルの明記：</strong>球は質点として扱い、床は水平で動かないものとします。反発係数 e は、衝突直後の速さ÷衝突直前の速さで、衝突のたびに同じ値とします。空気抵抗と球の回転は無視します。接触時間は、ステップ⑤でのみ Δt = 0.010 s として扱い、それ以外は接触時間を無視する（衝突は瞬間的に起こる）前提です。高さは球の中心の床からの高さで測ります。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>衝突直前の速さ v<sub>0</sub></td><td>5.0000 m/s</td><td>√(2gh<sub>0</sub>)</td></tr>
+<tr><td>落下時間 t<sub>0</sub></td><td>0.5000 s</td><td>v<sub>0</sub>/g</td></tr>
+<tr><td>跳ね返りの速さ v<sub>1</sub>・最高点 h<sub>1</sub></td><td>4.0000 m/s・0.8000 m</td><td>e·v<sub>0</sub>、v<sub>1</sub>²/(2g)</td></tr>
+<tr><td>n 回目の最高点 h<sub>n</sub></td><td>h<sub>2</sub> = 0.5120 m、h<sub>3</sub> = 0.3277 m</td><td>e<sup>2n</sup>·h<sub>0</sub></td></tr>
+<tr><td>エネルギー損失率</td><td>0.3600（36.0000%）</td><td>1 − e²</td></tr>
+<tr><td>総移動距離 D・総時間 T</td><td>5.6944 m・4.5000 s</td><td>h<sub>0</sub>(1+e²)/(1−e²)、t<sub>0</sub>(1+e)/(1−e)</td></tr>
+<tr><td>1回目の力積 Δp・平均抗力</td><td>4.5000 N·s・455.0000 N</td><td>m(v<sub>1</sub>+v<sub>0</sub>)、(Δp+mgΔt)/Δt</td></tr>
+</table>
+<p>土台になっている問題：<a href="collision.html">第12問：運動量・衝突</a>（反発係数の単一モデルの土台。ID の新しい点は、衝突を無限回の列として切り分け、総和の収束まで監査することです）、<a href="freefall.html">動きを見る：自由落下・鉛直投げ上げ</a>（落下と投げ上げの動きの土台。ID はその往復を等比数列としてつなぎます）、<a href="proj-wall.html">組み合わせ問題AB：斜方投射＋壁との衝突</a>（壁への1回衝突の土台。AB は水平成分だけが変わる1回の衝突で、ID は床で繰り返す衝突の列とその総和が主題です）。前問：<a href="river-crossing-map.html">組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定</a>（IC は座標系、ID は e と e² の区別で切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で1回目の衝突を監査します。②で跳ね返りの列を監査します。③でエネルギーを監査します。④で無限回の総和を監査します。⑤で力積を監査します。⑥で罠を監査します。⑦で e の変化と水平変形を監査します。⑧で e を逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-restitutionBounceMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①1回目の衝突では5.0000。②跳ね返りの列では0.5120。③エネルギーでは36.0000。④無限回では4.5000。⑤力積では455.0000。⑥罠では5.0000。⑦変化では9.5000。⑧逆算では0.8000。下段は落下と跳ね返りの弧の小図で、高さは44px/m、弧の横幅は飛行時間に比例する。橋渡し量はe・v・t。"></svg>
+<script type="application/json" id="scene-restitutionBounceMap-map">{"type":"restitutionBounceMap","phase":"map","m":0.5,"h0":1.25,"e":0.8,"g":10,"dtC":0.01,"eLow":0.5,"eHigh":0.9,"vxH":3,"sensF":1.01,"hCm":0.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①1回目の衝突の監査</td><td>自由落下→衝突</td><td>v<sub>0</sub>、v<sub>1</sub>、h<sub>1</sub></td><td><strong>v<sub>0</sub> = 5.0000 m/s、h<sub>1</sub> = 0.8000 m</strong></td></tr>
+<tr><td>②跳ね返りの列の監査</td><td>毎回 e 倍・e² 倍</td><td>一般項と1cm未満の回数</td><td><strong>h<sub>2</sub> = 0.5120 m、11回目</strong></td></tr>
+<tr><td>③エネルギーの監査</td><td>KE は速さの2乗</td><td>損失率と累計損失</td><td><strong>損失率 0.3600</strong></td></tr>
+<tr><td>④無限回の監査</td><td>等比数列の和</td><td>総距離 D と総時間 T</td><td><strong>D = 5.6944 m、T = 4.5000 s</strong></td></tr>
+<tr><td>⑤力積の監査</td><td>接触 Δt = 0.010 s</td><td>Δp と平均垂直抗力</td><td><strong>455.0000 N</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>e と e² の混同</td><td>罠4つ</td><td><strong>罠の KE = 5.0000 J</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>e = 0.50・0.90、水平投射</td><td>D・T の変化と水平間隔</td><td><strong>e = 0.90 で T = 9.5000 s</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>h<sub>1</sub>・T・D → e</td><td>3経路の一致</td><td><strong>e = 0.8000</strong></td></tr>
+</table>
+<ul>
+<li>① 1回目の衝突——v<sub>0</sub> = 5.0000 m/s、v<sub>1</sub> = 4.0000 m/s、h<sub>1</sub> = 0.8000 m。速さ比は e、高さ比は e²</li>
+<li>② 跳ね返りの列——v<sub>n</sub> = e<sup>n</sup>v<sub>0</sub>、h<sub>n</sub> = e<sup>2n</sup>h<sub>0</sub>。1cm未満は11回目、11回目の衝突は 4.0705 s</li>
+<li>③ エネルギー——E<sub>0</sub> = 6.2500 J、1回目の損失 2.2500 J（36.0000%）、2回目の累計損失 3.6900 J</li>
+<li>④ 無限回——D = 5.6944 m、T = 4.5000 s。無限回跳ねるのに有限時間で止まる</li>
+<li>⑤ 力積——Δp = 4.5000 N·s、接触中の重力の力積は 0.0500 N·s、平均垂直抗力は 455.0000 N</li>
+<li>⑥ 罠：損失率 (1−e)、高さ比 e、総距離 h<sub>0</sub>/(1−e)、無限時間</li>
+<li>⑦ 変化——e = 0.50 で D = 2.0833 m・T = 1.5000 s、e = 0.90 で D = 11.9079 m・T = 9.5000 s。水平変形の合計は 13.5000 m</li>
+<li>⑧ 逆算——e は高さからも総時間からも総距離からも 0.8000</li>
+</ul>
+<p>図の縮尺：マップ小図は高さ 44 px/m・弧の横幅は飛行時間×60 px/s です。①の高さは 120 px/m、速度矢印は 16 px/(m/s)（v<sub>0</sub> と v<sub>1</sub> の長さ比は 5:4）、重力矢印は一定長 30 px です。②の高さの棒は 140 px/m、衝突時刻の軸は 75.5 px/s です。③のエネルギーの棒は 30 px/J、④の累計棒は距離 52 px/m・時間 66 px/s、⑤の運動量矢印は 30 px/(N·s)・力積の棒は 60 px/(N·s)、⑥の高さの棒は 100 px/m、⑦の D の棒は 20 px/m・T の棒は 22 px/s・水平の軸は 24 px/m、⑧の e 軸は 1 あたり 52000 px です。矢印と棒の長さはすべて値×縮尺で決まります。</p>
+
+<div class="step" id="step1">
+<h2>① 1回目の衝突の監査：速さは e 倍、高さは e² 倍</h2>
+<p>まず、落下から1回目の跳ね返りまでを監査します。高さ h<sub>0</sub> = 1.25 m からの自由落下では、衝突直前の速さは v<sub>0</sub> = √(2gh<sub>0</sub>) = 5.0000 m/s → 5.00 m/s、落下時間は t<sub>0</sub> = v<sub>0</sub>/g = 0.5000 s → 0.500 s です。反発係数 e = 0.80 → 0.800 の定義は、跳ね返りの速さ÷衝突直前の速さなので、跳ね返りの速さは v<sub>1</sub> = e·v<sub>0</sub> = 4.0000 m/s → 4.00 m/s です。最高点は h<sub>1</sub> = v<sub>1</sub>²/(2g) = 0.8000 m → 0.800 m です。ここで比を見ます。速さの比は v<sub>1</sub>/v<sub>0</sub> = 0.8000 → 0.800 = e ですが、高さの比は h<sub>1</sub>/h<sub>0</sub> = 0.6400 → 0.640 = e² です。高さは速さの2乗に比例する（h = v²/(2g)）ので、速さが e 倍になれば高さは e² 倍になります。図では、v<sub>0</sub> の矢印と v<sub>1</sub> の矢印の長さの比が 5:4 で、高さの括弧の比が 0.6400 → 0.640 になっています。</p>
+<svg class="fig" data-scene="scene-restitutionBounceMap-firstBounce" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="1回目の衝突の監査。h0=1.2500から落下し、衝突直前v0=5.0000、跳ね返りv1=4.0000、最高点h1=0.8000。速度矢印の長さ比は5:4、高さの比は0.6400。重力矢印は一定長。t0=0.5000s。"></svg>
+<script type="application/json" id="scene-restitutionBounceMap-firstBounce">{"type":"restitutionBounceMap","phase":"firstBounce","m":0.5,"h0":1.25,"e":0.8,"g":10,"dtC":0.01,"eLow":0.5,"eHigh":0.9,"vxH":3,"sensF":1.01,"hCm":0.01}</script>
+<p>1回目の衝突を監査します。反発係数が直接決めるのは速さの比だけで、高さの比はその2乗です。「e = 0.80 だから高さも 80% になる」という読みは、ここで検出できます（正しくは 64.0000% → 64.0%）。重力の矢印は落下中も跳ね返りの上昇中も一定長で、変わるのは速度の矢印だけです。この「速さは e 倍、高さは e² 倍」という区別が、この問題全体の切り分け軸になります。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v<sub>0</sub> = 5.0000 m/s、v<sub>1</sub> = 4.0000 m/s、h<sub>1</sub> = 0.8000 m、t<sub>0</sub> = 0.5000 s。次の②では、この比が繰り返される列を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① v<sub>0</sub> = √(2gh<sub>0</sub>) = 5.0000 m/s、t<sub>0</sub> = 0.5000 s、v<sub>1</sub> = e·v<sub>0</sub> = 4.0000 m/s、h<sub>1</sub> = 0.8000 m であること、速さの比が e = 0.8000・高さの比が e² = 0.6400 であること、速度矢印の長さ比が 5:4 であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 跳ね返りの列の監査：等比数列と1cmの境目</h2>
+<p>跳ね返りの列を監査します。衝突のたびに速さが e 倍になるので、n 回目の跳ね返りの速さは v<sub>n</sub> = e<sup>n</sup>·v<sub>0</sub>、最高点は h<sub>n</sub> = e<sup>2n</sup>·h<sub>0</sub> です。具体的には、h<sub>2</sub> = 0.5120 m → 0.512 m、h<sub>3</sub> = 0.3277 m → 0.328 m（正確には 0.32768 m）、v<sub>2</sub> = 3.2000 m/s → 3.20 m/s です。飛行時間（跳ね返ってから次に床に着くまで）は 2v<sub>n</sub>/g で、毎回 e 倍に縮みます。高さが 1.0 cm 未満になるのは11回目の跳ね返りで、h<sub>10</sub> = 0.0144 m → 0.0144 m はまだ 1.0 cm 以上、h<sub>11</sub> = 0.0092 m → 0.00920 m で初めて 1.0 cm を切ります。衝突時刻を見ると、1回目が 0.5000 s → 0.500 s、2回目が 1.3000 s → 1.30 s、11回目が 4.0705 s → 4.07 s です。全体の 4.5000 s → 4.50 s のうち、残り 0.4295 s → 0.430 s の中に無限回の跳ね返りが詰まっています。図の衝突時刻の軸では、目盛りが右へ行くほど密集していきます。</p>
+<svg class="fig" data-scene="scene-restitutionBounceMap-sequence" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="跳ね返りの列の監査。高さの棒はh0=1.2500、h1=0.8000、h2=0.5120、h3=0.3277、h4=0.2097、h5=0.1342で、毎回e²倍に縮む。1cm未満は11回目でh10=0.0144、h11=0.0092。下段は衝突時刻の軸で、1回目0.5000、11回目4.0705、残り0.4295に無限回が詰まる。"></svg>
+<script type="application/json" id="scene-restitutionBounceMap-sequence">{"type":"restitutionBounceMap","phase":"sequence","m":0.5,"h0":1.25,"e":0.8,"g":10,"dtC":0.01,"eLow":0.5,"eHigh":0.9,"vxH":3,"sensF":1.01,"hCm":0.01}</script>
+<p>列を監査します。速さと飛行時間は公比 e の等比数列、高さは公比 e² の等比数列です。公比が違うので、同じ回数でも縮み方が違います。高さの棒は毎回 0.6400 → 0.640 倍に縮み、衝突時刻の目盛りの間隔（飛行時間）は毎回 0.8000 → 0.800 倍に縮みます。「何回目で1cm未満か」は、高さの列で判定します。速さの列で判定すると回数がずれます。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>h<sub>2</sub> = 0.5120 m、h<sub>3</sub> = 0.3277 m、1cm未満は11回目、11回目の衝突は 4.0705 s。次の③では、列に沿ってエネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② v<sub>n</sub> = e<sup>n</sup>v<sub>0</sub>・h<sub>n</sub> = e<sup>2n</sup>h<sub>0</sub> で、h<sub>2</sub> = 0.5120 m、h<sub>3</sub> = 0.3277 m、飛行時間が毎回 e 倍に縮むこと、1cm未満が11回目（h<sub>10</sub> = 0.0144 m、h<sub>11</sub> = 0.0092 m）であること、11回目の衝突が 4.0705 s で残り 0.4295 s に無限回が詰まることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ エネルギーの監査：損失率は 1 − e²</h2>
+<p>エネルギーを監査します。最初の位置エネルギーは E<sub>0</sub> = mgh<sub>0</sub> = 6.2500 J → 6.25 J です。1回目の衝突の直後、運動エネルギーは (1/2)mv<sub>1</sub>² = 4.0000 J → 4.00 J になり、失われたエネルギーは 2.2500 J → 2.25 J です。損失率は 2.2500/6.2500 = 0.3600 → 0.360（36.0000% → 36.0%）で、式では 1 − e² です。運動エネルギーは速さの2乗に比例するので、衝突後に残る割合は e² = 0.6400 → 0.640（64.0000% → 64.0%）です。2回目の衝突の直後は運動エネルギーが 2.5600 J → 2.56 J、累計損失は 3.6900 J → 3.69 J（59.0400% → 59.0%）です。3回目の直後は 1.6384 J → 1.64 J、累計損失は 4.6116 J → 4.61 J（73.7856% → 73.8%）です。図の棒では、下の運動エネルギーと上の累計損失の合計が常に E<sub>0</sub> = 6.2500 J → 6.25 J に一致します。失われたエネルギーは、熱や音などに変わります。</p>
+<svg class="fig" data-scene="scene-restitutionBounceMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの監査。棒の合計は常にE0=6.2500。下が運動エネルギー、上が累計損失。1回目後はKE=4.0000・損失2.2500（36%）、2回目後はKE=2.5600・累計3.6900（59%）、3回目後はKE=1.6384・累計4.6116（74%）。損失率は1−e²=0.3600。"></svg>
+<script type="application/json" id="scene-restitutionBounceMap-energy">{"type":"restitutionBounceMap","phase":"energy","m":0.5,"h0":1.25,"e":0.8,"g":10,"dtC":0.01,"eLow":0.5,"eHigh":0.9,"vxH":3,"sensF":1.01,"hCm":0.01}</script>
+<p>エネルギーを監査します。損失率が (1 − e) ではなく (1 − e²) なのは、運動エネルギーが速さの2乗に比例するからです。速さが 80.0000% → 80.0% になっても、エネルギーは 64.0000% → 64.0% にしかなりません。累計損失の割合は 36.0000% → 36.0%、59.0400% → 59.0%、73.7856% → 73.8% と増えていき、最終的には 100% に近づきます。エネルギーの監査は、速さの列を2乗して読む監査です。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>E<sub>0</sub> = 6.2500 J、損失率 0.3600、KE<sub>1</sub> = 4.0000 J、累計損失（2回目）3.6900 J。次の④では、列全体の総和を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ E<sub>0</sub> = 6.2500 J、1回目の衝突後の KE = 4.0000 J、損失 2.2500 J・損失率 1 − e² = 0.3600 であること、2回目の直後は KE = 2.5600 J・累計損失 3.6900 J、3回目の直後は KE = 1.6384 J・累計損失 4.6116 J であること、棒の合計が常に E<sub>0</sub> に一致することを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 無限回の監査：総距離と総時間は有限</h2>
+<p>無限回の総和を監査します。総移動距離は、最初の落下 h<sub>0</sub> に、各跳ね返りの上りと下り（2h<sub>n</sub>）を足したものです。高さの列は公比 e² の等比数列なので、D = h<sub>0</sub> + 2h<sub>0</sub>e²/(1 − e²) = h<sub>0</sub>(1 + e²)/(1 − e²) = 5.6944 m → 5.69 m です。総時間は、最初の落下 t<sub>0</sub> に、各飛行時間を足したもので、飛行時間の列は公比 e の等比数列です。T = t<sub>0</sub> + 2t<sub>0</sub>e/(1 − e) = t<sub>0</sub>(1 + e)/(1 − e) = 4.5000 s → 4.50 s です。項を200個まで実際に足しても、D = 5.6944 m → 5.69 m、T = 4.5000 s → 4.50 s に一致します。無限回跳ねるのに、総距離も総時間も有限です。②で見たように、11回目の衝突（4.0705 s → 4.07 s）のあとの残り 0.4295 s → 0.430 s に無限回の跳ね返りが詰まっていて、球は 4.5000 s → 4.50 s で止まります（このモデルでは、接触時間を無視しているので、無限回の衝突が有限時間に収まります）。</p>
+<svg class="fig" data-scene="scene-restitutionBounceMap-infinite" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="無限回の監査。上段は総距離の累計棒で、項は1.2500、1.6000、1.0240、0.6554、0.4194、0.2684と残り0.4772、合計D=5.6944。下段は総時間の累計棒で、項は0.5000、0.8000、0.6400、0.5120、0.4096、0.3277と残り0.8107、合計T=4.5000。無限回でも有限で、等比数列が収束する。"></svg>
+<script type="application/json" id="scene-restitutionBounceMap-infinite">{"type":"restitutionBounceMap","phase":"infinite","m":0.5,"h0":1.25,"e":0.8,"g":10,"dtC":0.01,"eLow":0.5,"eHigh":0.9,"vxH":3,"sensF":1.01,"hCm":0.01}</script>
+<p>無限回を監査します。距離の列の公比は e² = 0.6400 → 0.640、時間の列の公比は e = 0.8000 → 0.800 で、どちらも 1 より小さいので和は収束します。図の累計棒では、項が急速に細くなり、残りの項を合わせても破線の限界に届きます。総距離の式の分母が (1 − e²) なのは、高さの列の公比が e² だからです。ここを (1 − e) と書くのが、⑥の罠Cです。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>総移動距離は D = 5.6944 m、総時間は T = 4.5000 s です。無限回跳ねるのに有限時間で止まります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ D = h<sub>0</sub>(1+e²)/(1−e²) = 5.6944 m、T = t<sub>0</sub>(1+e)/(1−e) = 4.5000 s であること、項を200個足した系列和が公式と一致すること、距離の列の公比が e²・時間の列の公比が e でどちらも収束することを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 力積の監査：接触中の重力も入れる</h2>
+<p>力積のスライスです。ここだけ接触時間 Δt = 0.010 s を入れます。1回目の衝突で、球の運動量は下向き 2.5000 N·s → 2.50 N·s から上向き 2.0000 N·s → 2.00 N·s に変わります。運動量の変化は Δp = m(v<sub>1</sub> + v<sub>0</sub>) = 4.5000 N·s → 4.50 N·s（上向き）です。接触のあいだ、重力も下向きに mgΔt = 0.0500 N·s → 0.0500 N·s の力積を与えます。これは Δp の 1.1111% → 1.11% です。床からの力積は、重力の分を差し引いた変化を作る必要があるので、4.5000 + 0.0500 = 4.5500 N·s → 4.55 N·s です。平均垂直抗力は 4.5500/0.010 = 455.0000 N → 455 N で、重さ mg = 5.0000 N → 5.00 N の 91.0000 倍 → 91.0 倍です。接触時間が短いほど、同じ力積でも平均の力は大きくなります。</p>
+<svg class="fig" data-scene="scene-restitutionBounceMap-impulse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="力積の監査。衝突前の運動量2.5000（下向き）、衝突後2.0000（上向き）、変化Δp=4.5000。平均抗力455.0000N。下段は床の力積の棒で、Δp=4.5000の部分と重力の0.0500の部分からなり、合計4.5500。重さの91.0000倍。"></svg>
+<script type="application/json" id="scene-restitutionBounceMap-impulse">{"type":"restitutionBounceMap","phase":"impulse","m":0.5,"h0":1.25,"e":0.8,"g":10,"dtC":0.01,"eLow":0.5,"eHigh":0.9,"vxH":3,"sensF":1.01,"hCm":0.01}</script>
+<p>力積を監査します。運動量の変化 Δp は、床からの力積だけでは決まりません。接触中は重力も働くので、床の力積 = Δp + mgΔt です。重力の分は 1.1111% → 1.11% と小さいですが、符号を間違えると 4.4500 N·s → 4.45 N·s になってしまいます。平均垂直抗力が重さの 91.0000 倍 → 91.0 倍になるのは、力積 4.5500 N·s → 4.55 N·s を 0.010 s という短い時間で与えるからです。他のステップで接触時間を無視したのは、この補正が小さいからですが、力積の監査では明示的に入れます。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>Δp = 4.5000 N·s、重力の力積は 0.0500 N·s（1.1111%）、床からの力積は 4.5500 N·s、平均垂直抗力は 455.0000 N（重さの 91.0000 倍）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Δp = m(v<sub>1</sub>+v<sub>0</sub>) = 4.5000 N·s、接触中の重力の力積 mgΔt = 0.0500 N·s（Δp の 1.1111%）、床からの力積が 4.5500 N·s、平均垂直抗力が 455.0000 N で重さ 5.0000 N の 91.0000 倍であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：e と e² の取り違えを検出する</h2>
+<p>罠を監査します。罠A：「損失率は (1 − e) = 20%」——まちがいです。残る運動エネルギーは 5.0000 J → 5.00 J になってしまいます。正しくは損失率 1 − e² = 0.3600 → 0.360（36.0000% → 36.0%）で、残るのは 4.0000 J → 4.00 J です。罠B：「高さの比は e」——まちがいです。h<sub>1</sub> = 1.0000 m → 1.00 m になってしまいます。正しくは高さの比は e² で、h<sub>1</sub> = 0.8000 m → 0.800 m です。図の棒では、罠の棒（1.0000 m → 1.00 m）が正しい棒（0.8000 m → 0.800 m）より高くなっています。罠C：「総距離は D = h<sub>0</sub>/(1 − e) = 6.2500 m → 6.25 m」——まちがいです。これは速さの比 e を高さの列の公比と混同した式で、正しくは公比 e² の和で 5.6944 m → 5.69 m です。</p>
+<svg class="fig" data-scene="scene-restitutionBounceMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。上段は高さの棒で、罠Bの1.0000と正しい0.8000を比べる。下段は罠の箱4つ：罠AはKE=5.0000は誤り、罠Bはh1=1.0000は誤り、罠CはD=6.2500で正しくは5.6944、罠Dは無限時間で正しくは4.5000s。罠はeとe²の混同。"></svg>
+<script type="application/json" id="scene-restitutionBounceMap-traps">{"type":"restitutionBounceMap","phase":"traps","m":0.5,"h0":1.25,"e":0.8,"g":10,"dtC":0.01,"eLow":0.5,"eHigh":0.9,"vxH":3,"sensF":1.01,"hCm":0.01}</script>
+<p>罠D：「無限回跳ねるから止まるまで無限時間」——まちがいです。飛行時間の列は公比 e の等比数列で収束し、総時間は 4.5000 s → 4.50 s です。11回目の衝突（4.0705 s → 4.07 s）の時点で、全体の 90.4601% → 90.5% の時間が過ぎていて、残りの無限回は 0.4295 s → 0.430 s に収まります。4つの罠はすべて、速さの比 e と、高さ・エネルギーの比 e² の混同で検出できます。列の公比が e か e² かを、量ごとに確認するのが監査の手順です。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠は、損失率 (1−e)（KE = 5.0000 J は誤り）、高さ比 e（h<sub>1</sub> = 1.0000 m は誤り）、総距離 h<sub>0</sub>/(1−e) = 6.2500 m、無限時間です。正しくは損失率 0.3600、h<sub>1</sub> = 0.8000 m、D = 5.6944 m、T = 4.5000 s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠Aの KE = 5.0000 J が誤りで正しくは損失率 0.3600・KE = 4.0000 J であること、罠Bの h<sub>1</sub> = 1.0000 m が誤りで正しくは 0.8000 m であること、罠Cの D = 6.2500 m が公比の混同で正しくは 5.6944 m であること、罠Dが等比数列の収束で検出できることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：e を変える、水平に投げる</h2>
+<p>変化を監査します。まず e = 0.50 の場合です。h<sub>1</sub> = 0.3125 m → 0.313 m、損失率は 75.0000% → 75.0%、総距離は D = 2.0833 m → 2.08 m、総時間は T = 1.5000 s → 1.50 s です。次に e = 0.90 の場合です。h<sub>1</sub> = 1.0125 m → 1.01 m、損失率は 19.0000% → 19.0%、D = 11.9079 m → 11.9 m、T = 9.5000 s → 9.50 s です。e が 1 に近づくと D も T も急に大きくなります。e = 0.99 では D = 124.3781 m → 124 m、T = 99.5000 s → 99.5 s で、e = 1 では分母が 0 になって発散し、球は止まりません（完全弾性ではエネルギーが失われないからです）。図の棒では、e = 0.90 の D と T が e = 0.80 の約2倍になっています。</p>
+<svg class="fig" data-scene="scene-restitutionBounceMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。上段は総距離Dの棒で、e=0.50で2.0833、e=0.80で5.6944、e=0.90で11.9079。中段は総時間Tの棒で、1.5000、4.5000、9.5000。e→1で発散する。下段は水平変形の衝突点の軸で、1.5000、3.9000から13.5000に収束し、間隔は2.4000。"></svg>
+<script type="application/json" id="scene-restitutionBounceMap-vary">{"type":"restitutionBounceMap","phase":"vary","m":0.5,"h0":1.25,"e":0.8,"g":10,"dtC":0.01,"eLow":0.5,"eHigh":0.9,"vxH":3,"sensF":1.01,"hCm":0.01}</script>
+<p>水平変形も監査します。同じ球を水平方向の初速度 v<sub>x</sub> = 3.0 m/s で投げ、床の摩擦を無視すると、水平成分は衝突でも変わりません。1回目の衝突点は x = 1.5000 m → 1.50 m、2回目は 3.9000 m → 3.90 m、3回目は 5.8200 m → 5.82 m です。衝突点の間隔は、1回目の跳ね返りのあとで 2.4000 m → 2.40 m、次が 1.9200 m → 1.92 m で、間隔の比は飛行時間の比と同じ e = 0.8000 → 0.800 です。止まるまでの水平距離は v<sub>x</sub>·T = 13.5000 m → 13.5 m で、衝突点はこの有限の点に収束します。鉛直方向の列（公比 e² の高さ、公比 e の時間）と水平方向（等速）を切り分けると、水平の合計が総時間 T だけで決まることが分かります。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>e = 0.50 で D = 2.0833 m・T = 1.5000 s、e = 0.90 で D = 11.9079 m・T = 9.5000 s、e → 1 で発散します。水平変形では間隔 2.4000 m・比 0.8000、合計 13.5000 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ e = 0.50 で h<sub>1</sub> = 0.3125 m・損失率 75.0000%・D = 2.0833 m・T = 1.5000 s、e = 0.90 で h<sub>1</sub> = 1.0125 m・D = 11.9079 m・T = 9.5000 s、e = 0.99 で D = 124.3781 m・T = 99.5000 s と発散すること、水平変形で間隔 2.4000 m・比 0.8000・合計 13.5000 m になることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：e を3経路で当てる</h2>
+<p>最後のスライスです。今度は向きを逆にします。h<sub>0</sub> = 1.25 m と t<sub>0</sub> = 0.5000 s → 0.500 s が分かっていて、e が未知だとします。経路1は高さからです。h<sub>1</sub> = 0.8000 m → 0.800 m が測れたとすると、e = √(h<sub>1</sub>/h<sub>0</sub>) = √0.6400 = 0.8000 → 0.800 です。感度は、h<sub>1</sub> の読みが +1% ずれると e = 0.8040 → 0.804（+0.4988% → +0.499%）です。経路2は総時間からです。T = 4.5000 s → 4.50 s が測れたとすると、T/t<sub>0</sub> = 9.0000 → 9.00 で、T/t<sub>0</sub> = (1+e)/(1−e) を解いて e = (9−1)/(9+1) = 0.8000 → 0.800 です。感度は、T の読みが +1% ずれると e = 0.8018 → 0.802（+0.2230% → +0.223%）です。経路3は総距離からです。D = 5.6944 m → 5.69 m が測れたとすると、D/h<sub>0</sub> = 4.5556 → 4.56 で、e² = (4.5556−1)/(4.5556+1) = 0.6400 → 0.640、e = 0.8000 → 0.800 です。感度は、D の読みが +1% ずれると e = 0.8018 → 0.802（+0.2285% → +0.229%）です。</p>
+<svg class="fig" data-scene="scene-restitutionBounceMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定h1=0.8000をh0=1.2500で割って比0.6400、平方根を取ってe=0.8000。e軸では基準0.8000、T+1%とD+1%が0.8018、h1+1%が0.8040。経路1は高さで+0.4988%、経路2はT/t0=9.0000で+0.2230%、経路3はD/h0=4.5556で+0.2285%、すべて一致する。"></svg>
+<script type="application/json" id="scene-restitutionBounceMap-inverse">{"type":"restitutionBounceMap","phase":"inverse","m":0.5,"h0":1.25,"e":0.8,"g":10,"dtC":0.01,"eLow":0.5,"eHigh":0.9,"vxH":3,"sensF":1.01,"hCm":0.01}</script>
+<p>逆算を監査します。3経路とも e = 0.8000 → 0.800 に一致します。感度は、高さの読みのずれが e にほぼ半分の割合で伝わり（+0.4988% → +0.499%）、総時間と総距離の読みのずれは約4分の1の割合で伝わります（+0.2230% → +0.223%、+0.2285% → +0.229%）。総時間と総距離からの逆算の方が、読みのずれに強い測定です。逆算が使えるのは、h<sub>0</sub>（と t<sub>0</sub>）が分かっていて、測った量がどの列の和かを取り違えていない場合です。総距離の式の公比を e と取り違えると、罠Cのように e がずれます。逆算の手順は、①と④の関係を逆向きにたどることです。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>e は高さから √(0.6400) = 0.8000、総時間から (9−1)/(9+1) = 0.8000、総距離から 0.8000 です。感度は読みの +1% で e = 0.8018〜0.8040 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ e が √(h<sub>1</sub>/h<sub>0</sub>) からも、T/t<sub>0</sub> = 9.0000 からも、D/h<sub>0</sub> = 4.5556 からも 0.8000 になること、感度が h<sub>1</sub> +1% で 0.8040（+0.4988%）、T +1% で 0.8018（+0.2230%）、D +1% で 0.8018（+0.2285%）であること、逆算には列の公比の取り違えが効くことを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第59問です。①1回目の衝突の監査では、速さの比は e・高さの比は e² であることを見ました。②跳ね返りの列の監査では、速さと飛行時間は公比 e・高さは公比 e² の等比数列で、1cm未満は11回目であることを見ました。③エネルギーの監査では、損失率が 1 − e² であることを見ました。④無限回の監査では、等比数列の収束により総距離と総時間が有限になることを見ました。⑤力積の監査では、接触中の重力の力積を入れて平均垂直抗力を求めました。⑥罠の監査では、e と e² の混同を検出しました。⑦変化の監査では、e → 1 で D と T が発散することと、水平変形の衝突点が有限点に収束することを見ました。⑧逆算測定では、e を3つの読みから判定しました。衝突の前後で何が e 倍になるかで切り分け、橋渡し量「e・衝突直前の速さ・飛行時間」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="collision.html">第12問：運動量・衝突</a>（反発係数の土台。ID は衝突を無限回の列として切り分ける）、<a href="freefall.html">動きを見る：自由落下・鉛直投げ上げ</a>（落下と投げ上げの土台。ID はその往復を等比数列としてつなぐ）、<a href="proj-wall.html">組み合わせ問題AB：斜方投射＋壁との衝突</a>（壁への1回衝突の土台。ID は床で繰り返す衝突の列と総和が主題）、<a href="river-crossing-map.html">組み合わせ問題IC：切り分けマップ第58問 河渡り：相対速度の切り分け：最短時間の監査→対岸到着の監査→針路の監査→座標系の監査→往復の監査→流れが速い場合の監査→罠の監査→逆算測定</a>（前問。IC は座標系、ID は e と e² の区別）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRestitutionBounceMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
