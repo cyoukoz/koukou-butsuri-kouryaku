@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定</h1>
+<p>水平でなめらかな床の上で、質量 m<sub>1</sub> = 1.0 kg の物体A（左）と m<sub>2</sub> = 3.0 kg の物体B（右）が、ばね定数 k = 48 N/m の軽いばねでつながれています。ばねの質量は無視します。場合1では、ばねを自然長から Δ = 0.20 m 伸ばし、両物体とも静止した状態から静かに離します。場合2では、ばねが自然長のとき、AにBへ向かう向きに 2.0 m/s の初速度を与え、Bは静止しています。求めるものは、(1) 重心の運動、(2) 相対運動の周期、(3) 各物体の振幅と最大の速さ、(4) エネルギーの配分（場合2の最大の縮みを含む）、(5) Bが壁になる極限との比較、(6) 周期と振幅比から質量とばね定数を逆算できるか、です。答えの一部は先に言っておくと、周期は 0.7854 s、Aの振幅は 0.1500 m、Bの振幅は 0.0500 m、全エネルギーは 0.9600 J、場合2の最大の縮みは 0.2500 m です。周期を決めるのはAの質量でも全質量でもなく、換算質量です。</p>
+<p>2物体のばね振動で取り違えやすいのは、「周期は軽い方の質量で決まる」と思うことと、「振幅は半分ずつに分かれる」と思うことです。どちらも重心が動いてしまうことと矛盾します。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>重心の運動（重心の等速→相対運動の単振動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算）</strong>で切り分けます。橋渡し量は重心速度 v<sub>cm</sub> と相対変位 x<sub>rel</sub> と角振動数 ω です。v<sub>cm</sub> が決まれば重心の運動エネルギーが決まり、x<sub>rel</sub> が決まればばねの力が決まり、ω が決まれば周期と最大の速さが決まります。</p>
+<p><strong>モデルの明記：</strong>床は水平でなめらかです。鉛直方向の力（重力と垂直抗力）はつり合っており、水平方向の外力はありません。ばねは軽く、ばねの力は自然長からの変位に比例します（フックの法則）。相対変位 x<sub>rel</sub> は「現在の長さ − 自然長」で、伸びを正とします。表示は有効数字3桁とし、厳密値（4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>量</th><th>物体A・B</th><th>ばね</th><th>共通</th></tr>
+<tr><td>与件</td><td>m<sub>1</sub> = 1.0 kg、m<sub>2</sub> = 3.0 kg</td><td>k = 48 N/m、Δ = 0.20 m</td><td>水平方向の外力は0、ばねの質量は無視</td></tr>
+<tr><td>式</td><td colspan="3">M = m<sub>1</sub>+m<sub>2</sub>、μ = m<sub>1</sub>m<sub>2</sub>/M、ω = √(k/μ)、周期 = 2π/ω、A<sub>1</sub> = (m<sub>2</sub>/M)Δ、A<sub>2</sub> = (m<sub>1</sub>/M)Δ、E = ½kΔ<sup>2</sup></td></tr>
+</table>
+<p>土台になっている問題：<a href="shm.html">第11問：単振動・振り子</a>（1物体の単振動の周期とエネルギーの土台。HR の新しい点は、周期の質量が換算質量 μ に置き換わることです）、<a href="two-body.html">第31問：二体問題・重心・相対運動</a>（重心と相対座標への切り分けの土台。HR の新しい点は、その切り分けをばねの周期・振幅・エネルギーの監査までつなぐことです）。関連として<a href="cm-collision-map.html">組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定</a>も押さえておきます。HL の非弾性衝突の瞬間（共通速度で動く瞬間）は、HR の場合2でばねが最も縮む瞬間と同じ形をしています。前問：<a href="conical-pendulum-map.html">組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定</a>（HQ は張力の成分を切り分け、HR は重心と相対運動を切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で重心の運動を切り分けます（外力がないので重心速度は一定です）。②で相対運動を換算質量の単振動として求めます。③で周期と振幅の配分を求め、重心が動かないことを監査します。④でエネルギーの配分を監査し、場合2の最大の縮みを求めます。⑤で壁の極限を監査します。⑥で周期と振幅比から質量と k へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-twoBodySpringMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①重心の運動ではvcm=0.5000。②相対運動ではμ=0.7500。③周期と振幅ではT=0.7854s。④エネルギーではE=0.9600J。⑤壁の極限では0.9069s。⑥逆算ではk=48.0000。下段は模式図で、m1=1.0000kg、k=48.0000N/m、m2=3.0000kg、Δ=0.2000m伸ばす。重心の位置は質量で重み付けして決める。橋渡し量はvcm・xrel・ω。"></svg>
+<script type="application/json" id="scene-twoBodySpringMap-map">{"type":"twoBodySpringMap","phase":"map","m1":1,"m2":3,"k":48,"delta":0.2,"v0":2,"tAudit":60,"sensF":1.01,"wallM2":[0.5,1,3,9,99],"mEq":1,"kB":12,"deltaC":0.1}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①重心の運動</td><td>水平方向の外力は0（重心速度は一定）</td><td>場合1・場合2の v<sub>cm</sub></td><td><strong>v<sub>cm</sub> = 0.0000 / 0.5000 m/s</strong></td></tr>
+<tr><td>②相対運動</td><td>相対運動は μ の単振動</td><td>μ、ω、周期</td><td><strong>μ = 0.7500 kg、ω = 8.0000 rad/s</strong></td></tr>
+<tr><td>③周期と振幅の配分</td><td>m<sub>1</sub>A<sub>1</sub> = m<sub>2</sub>A<sub>2</sub>（重心は動かない）</td><td>A<sub>1</sub>、A<sub>2</sub>、最大の速さ</td><td><strong>A<sub>1</sub> = 0.1500 m、A<sub>2</sub> = 0.0500 m</strong></td></tr>
+<tr><td>④エネルギーの監査</td><td>E = ½kΔ<sup>2</sup>、運動量は逆向きに等しい</td><td>配分、場合2の最大の縮み</td><td><strong>E = 0.9600 J</strong></td></tr>
+<tr><td>⑤壁の極限</td><td>μ &lt; m<sub>1</sub> が常に成り立つ</td><td>壁の周期との比較</td><td><strong>壁 0.9069 s</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>振幅比 = 質量比の逆、k = μ(2π/T)<sup>2</sup></td><td>質量と k の復元と感度</td><td><strong>k = 48.0000 N/m</strong></td></tr>
+</table>
+<ul>
+<li>① 重心の運動——場合1は v<sub>cm</sub> = 0.0000 m/s（重心は止まったまま）、場合2は v<sub>cm</sub> = 0.5000 m/s。重心の運動エネルギー 0.5000 J はばねに移らない</li>
+<li>② 相対運動——M = 4.0000 kg、μ = 0.7500 kg、ω = 8.0000 rad/s、周期 0.7854 s。ばねの力の最大値 9.6000 N は両物体に等しく逆向き</li>
+<li>③ 周期と振幅の配分——A<sub>1</sub> = 0.1500 m、A<sub>2</sub> = 0.0500 m（逆位相）。m<sub>1</sub>A<sub>1</sub> = m<sub>2</sub>A<sub>2</sub> = 0.1500 kg·m。最大の速さ 1.2000 / 0.4000 m/s、運動量はどちらも 1.2000 kg·m/s</li>
+<li>④ エネルギーの監査——E = 0.9600 J は自然長で A 0.7200 J・B 0.2400 J（比3:1）。t = T/8 = 0.0982 s で位置エネルギーと運動エネルギーが 0.4800 J ずつ。場合2は 2.0000 J = 0.5000 J + 1.5000 J で最大の縮み 0.2500 m</li>
+<li>⑤ 壁の極限——壁の周期 0.9069 s に対して本問は 13.3975% 短い。m<sub>2</sub> = 99 kg で 0.9024 s、m<sub>2</sub> = 0.5 kg で 0.5236 s</li>
+<li>⑥ 逆算——周期 0.7854 s と振幅比3:1、全質量 4.0 kg から m<sub>1</sub> = 1.0000 kg、m<sub>2</sub> = 3.0000 kg、k = 48.0000 N/m。周期±1%で k は 47.0542 / 48.9746 N/m</li>
+<li>⑦ 罠：周期に m<sub>1</sub> を使う（0.9069 s、壁の値）、周期に M を使う（1.8138 s）、振幅を等分する（重心が 0.0500 m 動く）、場合2で運動エネルギーが全部ばねに移るとする（縮み 0.2887 m）、エネルギーを等分する（運動量 0.7173 kg·m/s 残る）</li>
+<li>⑧ 変えたら：等質量（周期 0.6413 s）、k = 12 N/m（周期 1.5708 s、配分は不変）、Δ = 0.10 m（周期は不変、E は1/4）</li>
+</ul>
+<p>図の縮尺：①の重心速度の矢印は 80 px/(m/s)、②の力の矢印は 6 px/N、③の振幅は 400 px/m、④のエネルギーの棒は 260 px/J、④の場合2の速度の矢印は 30 px/(m/s)、⑤のグラフは横軸 30 px/kg・縦軸 240 px/s、⑥の感度の棒は 120 px/(N/m) です。切り分けマップの下段と⑦の箱は模式図で、縮尺はありません（重心の位置だけは質量で重み付けして決めています）。</p>
+
+<div class="step" id="step1">
+<h2>① 重心の運動：外力がないので重心速度は一定</h2>
+<p>まずスライスを決めます。見るのは2物体全体です。水平方向の力は、ばねの力だけです。ばねの力はAとBに等しく逆向きにはたらく内力なので、2物体全体の運動量は変わりません。したがって重心速度 v<sub>cm</sub> は永久に一定です。場合1では両物体とも静止から離すので全運動量は0、v<sub>cm</sub> = 0.0000 m/s → 0 m/s で、重心は止まったままです。場合2では初めの運動量が 1.0 × 2.0 = 2.0000 kg·m/s → 2.00 kg·m/s、全質量は M = 4.0000 kg → 4.00 kg なので、v<sub>cm</sub> = 2.0000/4.0000 = 0.5000 m/s → 0.500 m/s です。重心は1周期に 0.3927 m → 0.393 m、60 s で 30.0000 m → 30.0 m 進み続けます。</p>
+<svg class="fig" data-scene="scene-twoBodySpringMap-cmSystem" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="重心の運動。上段は場合1で、vcm=0.0000m/s、重心は止まる。ばねは伸びている。下段は場合2で、重心は等速で進む。重心速度の矢印は80px/(m/s)でvcm=0.5000。重心のKE0.5000Jはばねに移らない。重心の位置は質量で重み付けして決める。"></svg>
+<script type="application/json" id="scene-twoBodySpringMap-cmSystem">{"type":"twoBodySpringMap","phase":"cmSystem","m1":1,"m2":3,"k":48,"delta":0.2,"v0":2,"tAudit":60,"sensF":1.01,"wallM2":[0.5,1,3,9,99],"mEq":1,"kB":12,"deltaC":0.1}</script>
+<p>重心の運動を監査します。場合1では、離した瞬間の全運動量が0なので、その後も全運動量は0のままです。③で見るように、自然長の瞬間にはAとBの運動量がどちらも 1.2000 kg·m/s で逆向きになり、和は0に戻ります。場合2では、重心の運動エネルギー ½Mv<sub>cm</sub><sup>2</sup> = 0.5000 J → 0.500 J がばねのエネルギーに移ることは決してありません。ばねが最も縮む瞬間でも両物体は 0.5000 m/s で動き続けます（④で監査します）。「重心の運動」と「相対運動」を分けて切ることが、最初の切り分けです。重心の運動はばねに触れず、相対運動だけがばねとエネルギーをやり取りします。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v<sub>cm</sub> = 0.0000 m/s（場合1）、0.5000 m/s（場合2）。次の②では、重心から見た相対運動だけを取り出します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 水平方向の外力が0なので重心速度は一定で、場合1は v<sub>cm</sub> = 0.0000 m/s、場合2は v<sub>cm</sub> = 0.5000 m/s、重心は1周期に 0.3927 m・60 s で 30.0000 m 進むことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 相対運動：換算質量 μ = 0.7500 kg の単振動、周期 0.7854 s</h2>
+<p>相対運動のスライスです。Aの運動方程式は m<sub>1</sub>a<sub>1</sub> = kx<sub>rel</sub>、Bは m<sub>2</sub>a<sub>2</sub> = −kx<sub>rel</sub> です（伸びているとき、Aは右向き、Bは左向きに引かれます）。2式を引くと相対加速度は kx<sub>rel</sub>(1/m<sub>1</sub> + 1/m<sub>2</sub>) になり、相対運動は換算質量 μ = m<sub>1</sub>m<sub>2</sub>/M = 3.0000/4.0000 = 0.7500 kg → 0.750 kg の1物体の単振動と同等になります。ω = √(k/μ) = √(48/0.7500) = 8.0000 rad/s → 8.00 rad/s、周期は 2π/ω = 0.7854 s → 0.785 s（= π/4 s）です。周期を決めるのは m<sub>1</sub> でも M でもなく μ です。μ はどちらの質量よりも小さく（0.7500 &lt; 1.0000）、これが⑤の壁の極限の監査で効いてきます。</p>
+<svg class="fig" data-scene="scene-twoBodySpringMap-relativeMotion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="相対運動。μ=m1m2/M=0.7500kg、ω=√(k/μ)=8.0000、T=0.7854s。周期はμで決まる。F=kxrelで作用・反作用、大きさは等しい。力の矢印は6px/NでF=9.6000Nずつ逆向き。xrel=0.2000m（伸び）。aA=9.6000m/s²、aB=3.2000m/s²。ばねの端は物体の縁に一致する。"></svg>
+<script type="application/json" id="scene-twoBodySpringMap-relativeMotion">{"type":"twoBodySpringMap","phase":"relativeMotion","m1":1,"m2":3,"k":48,"delta":0.2,"v0":2,"tAudit":60,"sensF":1.01,"wallM2":[0.5,1,3,9,99],"mEq":1,"kB":12,"deltaC":0.1}</script>
+<p>相対運動を監査します。伸びが最大の瞬間、ばねの力は F = kΔ = 48 × 0.20 = 9.6000 N → 9.60 N で、AにもBにも等しく逆向きにはたらきます（作用・反作用）。加速度の最大値は、軽いAが 9.6000 m/s<sup>2</sup> → 9.60 m/s<sup>2</sup>、重いBが 3.2000 m/s<sup>2</sup> → 3.20 m/s<sup>2</sup> です。力は等しいのに加速度が質量比の逆になることが、③の振幅の配分の種になります。周期に m<sub>1</sub> だけを使うと 0.9069 s → 0.907 s になりますが、これはBが壁のときの値で、この系の値ではありません（⑦の罠1）。全質量 M を使うと 1.8138 s → 1.81 s になります（⑦の罠2）。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>μ = 0.7500 kg、ω = 8.0000 rad/s、周期 0.7854 s。次の③では、この ω と重心の静止から各物体の振幅を配分します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② μ = m<sub>1</sub>m<sub>2</sub>/M = 0.7500 kg、ω = √(k/μ) = 8.0000 rad/s、周期 = 0.7854 s で、ばねの力の最大値 9.6000 N が等しく逆向き、加速度の最大値が 9.6000 / 3.2000 m/s<sup>2</sup> であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 周期と振幅の配分：A<sub>1</sub> = 0.1500 m、A<sub>2</sub> = 0.0500 m（逆位相）</h2>
+<p>配分のスライスです。場合1では重心が止まっているので、Aが重心へ近づく分とBが近づく分は、質量で重み付けしてつり合います。相対振幅 Δ = 0.2000 m → 0.200 m の配分は、A<sub>1</sub> = (m<sub>2</sub>/M)Δ = 0.7500 × 0.20 = 0.1500 m → 0.150 m、A<sub>2</sub> = (m<sub>1</sub>/M)Δ = 0.2500 × 0.20 = 0.0500 m → 0.0500 m です。軽いAの方が大きく動きます。2物体は逆位相で振動し、Aが右端のときBは左端にあります。最大の速さは v<sub>1max</sub> = ωA<sub>1</sub> = 1.2000 m/s → 1.20 m/s、v<sub>2max</sub> = ωA<sub>2</sub> = 0.4000 m/s → 0.400 m/s で、比も質量比の逆（3:1）です。</p>
+<svg class="fig" data-scene="scene-twoBodySpringMap-amplitudeSplit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="周期と振幅の配分。T=0.7854s、ω=8.0000。振幅は400px/mで、A1=0.1500m、A2=0.0500m。重心は動かない。m1A1=0.1500、m2A2=0.1500。v1max=1.2000、v2max=0.4000、p=1.2000逆向き。重心からの距離の比は質量比の逆。"></svg>
+<script type="application/json" id="scene-twoBodySpringMap-amplitudeSplit">{"type":"twoBodySpringMap","phase":"amplitudeSplit","m1":1,"m2":3,"k":48,"delta":0.2,"v0":2,"tAudit":60,"sensF":1.01,"wallM2":[0.5,1,3,9,99],"mEq":1,"kB":12,"deltaC":0.1}</script>
+<p>配分を監査します。m<sub>1</sub>A<sub>1</sub> = 0.1500 kg·m → 0.150 kg·m と m<sub>2</sub>A<sub>2</sub> = 0.1500 kg·m が一致するので、重心は動きません。運動量も m<sub>1</sub>v<sub>1max</sub> = 1.2000 kg·m/s → 1.20 kg·m/s と m<sub>2</sub>v<sub>2max</sub> = 1.2000 kg·m/s が逆向きに等しく、全運動量0を保ちます。振幅を等分して A<sub>1</sub> = A<sub>2</sub> = 0.1000 m → 0.100 m とすると、m<sub>1</sub>A<sub>1</sub> = 0.1000、m<sub>2</sub>A<sub>2</sub> = 0.3000 で重心が振幅 0.0500 m → 0.0500 m で動いてしまいます。外力がないのに重心が動くことで検出できます（⑦の罠3）。1周期で進む距離はAが 0.6000 m → 0.600 m、Bが 0.2000 m → 0.200 m で、60 s では 76.3944 周期 → 76.4 周期、距離はAが 45.8366 m → 45.8 m、Bが 15.2789 m → 15.3 m です。ばねの仕事は1周期で0です（伸びが元に戻るからです）。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>A<sub>1</sub> = 0.1500 m、A<sub>2</sub> = 0.0500 m、最大の速さ 1.2000 / 0.4000 m/s。次の④では、この速さからエネルギーの配分を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ A<sub>1</sub> = 0.1500 m、A<sub>2</sub> = 0.0500 m で m<sub>1</sub>A<sub>1</sub> = m<sub>2</sub>A<sub>2</sub> = 0.1500 kg·m、最大の速さ 1.2000 / 0.4000 m/s、運動量がどちらも 1.2000 kg·m/s で逆向きであることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ エネルギーの監査：0.9600 J は 0.7200 J と 0.2400 J に分かれる</h2>
+<p>エネルギーの監査です。場合1の全エネルギーは E = ½kΔ<sup>2</sup> = 0.9600 J → 0.960 J です。ばねが自然長に戻る瞬間、この全部が運動エネルギーになります。配分は、Aが ½m<sub>1</sub>v<sub>1max</sub><sup>2</sup> = 0.7200 J → 0.720 J、Bが 0.2400 J → 0.240 J で、比は3:1、質量比の逆です。軽い方が多くもらいます。運動量が等しいのにエネルギーが違うのは、運動エネルギーが p<sup>2</sup>/(2m) で質量の小さい方が大きくなるからです。エネルギーを等分（各 0.4800 J → 0.480 J）とすると速さはAが 0.9798 m/s → 0.980 m/s、Bが 0.5657 m/s → 0.566 m/s になり、運動量はAが 0.9798、Bが 1.6971 kg·m/s で差 0.7173 kg·m/s → 0.717 kg·m/s が残ります。静止から離したのに全運動量が0でなくなることで検出できます（⑦の罠5）。</p>
+<svg class="fig" data-scene="scene-twoBodySpringMap-energyAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの監査。E=0.9600J。棒は260px/Jで、PE最大0.9600J、自然長KEはA0.7200とB0.2400、T/8はPE0.4800とKE0.4800、T/8のKEはA0.3600とB0.1200。比は3:1（質量比の逆）。t=0.0982sでvA=0.8485、vB=0.2828、F=6.7882N。積み上げ棒の和は全エネルギーと一致する。"></svg>
+<script type="application/json" id="scene-twoBodySpringMap-energyAudit">{"type":"twoBodySpringMap","phase":"energyAudit","m1":1,"m2":3,"k":48,"delta":0.2,"v0":2,"tAudit":60,"sensF":1.01,"wallM2":[0.5,1,3,9,99],"mEq":1,"kB":12,"deltaC":0.1}</script>
+<p>途中の瞬間も監査します。t = T/8 = 0.0982 s → 0.0982 s では相対変位が 0.1414 m → 0.141 m、ばねの位置エネルギーが 0.4800 J、運動エネルギーの合計も 0.4800 J（Aが 0.3600 J → 0.360 J、Bが 0.1200 J → 0.120 J）で、ちょうど半分ずつになります。速さはAが 0.8485 m/s → 0.849 m/s、Bが 0.2828 m/s → 0.283 m/s、ばねの力は 6.7882 N → 6.79 N です。各物体の変位はAが 0.1061 m → 0.106 m、Bが 0.0354 m → 0.0354 m で、和が相対変位 0.1414 m になります。</p>
+<p>場合2も監査します。初めの運動エネルギーは 2.0000 J → 2.00 J です。このうち重心の分 0.5000 J は①の通りばねに移らず、相対運動の分 1.5000 J → 1.50 J だけがばねとやり取りします。相対速さ 2.0000 m/s → 2.00 m/s から、最大の縮みは v<sub>rel</sub>/ω = 0.2500 m → 0.250 m（t = T/4 = 0.1963 s → 0.196 s）で、ばねの位置エネルギーの最大値は 1.5000 J です。最大の縮みの瞬間は両物体とも 0.5000 m/s で動き、運動エネルギーはAが 0.1250 J → 0.125 J、Bが 0.3750 J → 0.375 J、合計 0.5000 J が残ります。この瞬間は、HL の非弾性衝突の瞬間（共通速度）と同じ形です。重心から見た振幅はAが 0.1875 m → 0.188 m、Bが 0.0625 m → 0.0625 m で、床から見た速さの範囲はAが −1.0000〜2.0000 m/s、Bが 0.0000〜1.0000 m/s です。Bは一瞬止まることはあっても決して後戻りしません。運動エネルギーが全部ばねに移るとして縮みを √(2E/k) = 0.2887 m → 0.289 m とするのは罠です（⑦の罠4）。場合2のばねの力の最大値は 12.0000 N → 12.0 N です。</p>
+<svg class="fig" data-scene="scene-twoBodySpringMap-collisionCase" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="場合2の監査。初めはばねが自然長で、Aの速度の矢印は30px/(m/s)で2.0000m/s、Bは静止。Aの速さは-1.0000から2.0000、Bの速さは0.0000から1.0000（後戻りなし）。KE2.0000=0.5000+1.5000。t=0.1963sの最大の縮みの瞬間は共通0.5000m/sで、縮み0.2500m。"></svg>
+<script type="application/json" id="scene-twoBodySpringMap-collisionCase">{"type":"twoBodySpringMap","phase":"collisionCase","m1":1,"m2":3,"k":48,"delta":0.2,"v0":2,"tAudit":60,"sensF":1.01,"wallM2":[0.5,1,3,9,99],"mEq":1,"kB":12,"deltaC":0.1}</script>
+<div class="bridge"><strong>答え（④まで）：</strong>周期 0.7854 s、A<sub>1</sub> = 0.1500 m、A<sub>2</sub> = 0.0500 m。E = 0.9600 J は自然長で 0.7200 J と 0.2400 J に分かれ、場合2の最大の縮みは 0.2500 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ E = 0.9600 J が自然長で A 0.7200 J・B 0.2400 J（比3:1）に分かれ、t = T/8 = 0.0982 s で 0.4800 J ずつ、場合2は 2.0000 J = 0.5000 J + 1.5000 J で最大の縮み 0.2500 m、Bの速さが 0.0000〜1.0000 m/s で後戻りしないことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 壁の極限の監査：2物体の周期は常に壁より短い</h2>
+<p>極限の監査です。Bの質量 m<sub>2</sub> を大きくしていくと、換算質量 μ = m<sub>1</sub>m<sub>2</sub>/(m<sub>1</sub>+m<sub>2</sub>) は m<sub>1</sub> に近づきます。m<sub>2</sub> → ∞（Bが壁）では μ → 1.0000 kg → 1.00 kg、ω = 6.9282 rad/s → 6.93 rad/s、周期 0.9069 s → 0.907 s の1物体の単振動に戻ります。有限の m<sub>2</sub> では μ &lt; m<sub>1</sub> が常に成り立つので、2物体の周期は壁の場合より常に短くなります。本問の 0.7854 s は壁より 13.3975% → 13.4% 短いです。「相手が動く分、周期は長くなる」という直感は逆で、相手が逃げる分、相対運動は速くなります。</p>
+<svg class="fig" data-scene="scene-twoBodySpringMap-wallLimit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="壁の極限の監査。横軸m2は30px/kg、縦軸Tは240px/s。曲線はT=2π√(μ/k)で、壁0.9069sの漸近線に近づく。m2=0.5で0.5236、1で0.6413、本問0.7854、9kgで0.8604、99kgで0.9024s。本問は壁より13.3975%短い。"></svg>
+<script type="application/json" id="scene-twoBodySpringMap-wallLimit">{"type":"twoBodySpringMap","phase":"wallLimit","m1":1,"m2":3,"k":48,"delta":0.2,"v0":2,"tAudit":60,"sensF":1.01,"wallM2":[0.5,1,3,9,99],"mEq":1,"kB":12,"deltaC":0.1}</script>
+<p>極限を数値で監査します。m<sub>2</sub> = 99 kg では周期 0.9024 s → 0.902 s、A<sub>2</sub> = 0.0020 m → 0.00200 m で、Bはほとんど動きませんが、周期はまだ壁の 0.9069 s に届きません。m<sub>2</sub> = 9 kg では周期 0.8604 s → 0.860 s、A<sub>1</sub> = 0.1800 m → 0.180 m、A<sub>2</sub> = 0.0200 m → 0.0200 m です。逆に m<sub>2</sub> = 0.5 kg では周期 0.5236 s → 0.524 s、A<sub>1</sub> = 0.0667 m → 0.0667 m、A<sub>2</sub> = 0.1333 m → 0.133 m で、今度は軽いBの方が大きく動きます。壁の周期は到達できない上限（漸近線）であり、有限の質量では必ずその下にあります。罠1の 0.9069 s がこの漸近線の値であることが、罠の正体です。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>壁の周期 0.9069 s、本問は 13.3975% 短い。次の⑥では、周期と振幅比を逆向きに使って質量と k を復元します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ m<sub>2</sub> → ∞ で周期 0.9069 s の壁の単振動に戻り、本問 0.7854 s は 13.3975% 短く、m<sub>2</sub> = 99 kg で 0.9024 s、m<sub>2</sub> = 0.5 kg で 0.5236 s であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：周期と振幅比から k = 48.0000 N/m、誤差は約2倍になる</h2>
+<p>最後のスライスです。今度は向きを逆にします。周期 0.7854 s → 0.785 s と振幅比 A<sub>1</sub>:A<sub>2</sub> = 3:1、全質量 4.0 kg（はかりで測定）が分かっているとします。振幅比は質量比の逆なので m<sub>2</sub>/m<sub>1</sub> = 3.0000 → 3.00、全質量と合わせて m<sub>1</sub> = 1.0000 kg → 1.00 kg、m<sub>2</sub> = 3.0000 kg → 3.00 kg です。μ = 0.7500 kg から、k = μ(2π/T)<sup>2</sup> = 48.0000 N/m → 48.0 N/m が復元できます。最大の速さの比 v<sub>1max</sub>/v<sub>2max</sub> = 3.0000 → 3.00 も同じ質量比を与えます。周期1つでは μ と k の組み合わせしか決まらず、振幅比と全質量がもう1つの量として要ることが要点です。</p>
+<svg class="fig" data-scene="scene-twoBodySpringMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。周期0.7854sから、比3:1とMからm1=1.0000、μ(2π/T)²からk=48.0000。感度の棒は120px/(N/m)で、周期+1%で47.0542、周期-1%で48.9746。縮み+1%でk=47.0542、速さ+1%でk=48.9648。k=μv²/A²（場合2）。周期の2乗に効くので誤差は約2倍。"></svg>
+<script type="application/json" id="scene-twoBodySpringMap-inverse">{"type":"twoBodySpringMap","phase":"inverse","m1":1,"m2":3,"k":48,"delta":0.2,"v0":2,"tAudit":60,"sensF":1.01,"wallM2":[0.5,1,3,9,99],"mEq":1,"kB":12,"deltaC":0.1}</script>
+<p>逆算を監査します。復元した k = 48.0000 N/m から②を計算し直すと周期 0.7854 s に戻ります。感度も見ます。周期の測定が +1%（0.7933 s → 0.793 s）ずれると k = 47.0542 N/m → 47.1 N/m、−1%（0.7775 s → 0.778 s）では k = 48.9746 N/m → 49.0 N/m です。k は周期の2乗に反比例するので、周期の誤差は約2倍になって k に現れます。場合2の経路でも逆算できます。入射速さ 2.0 m/s と最大の縮み 0.2500 m から k = μv<sub>rel</sub><sup>2</sup>/A<sup>2</sup> = 48.0000 N/m で、縮みが +1% ずれると k = 47.0542 N/m、速さが +1% ずれると k = 48.9648 N/m → 49.0 N/m です（縮み −1% で 48.9746 N/m、速さ −1% で 47.0448 N/m → 47.0 N/m）。2つの経路が同じ k を与えることが、逆算の監査です。</p>
+<div class="bridge"><strong>橋渡し量（⑥の答え）：</strong>周期 0.7854 s と振幅比3:1、全質量 4.0000 kg → m<sub>1</sub> = 1.0000 kg、m<sub>2</sub> = 3.0000 kg、k = 48.0000 N/m（感度 47.0542 / 48.9746 N/m）。誤差は2乗で効きます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 振幅比3:1と全質量 4.0000 kg から m<sub>1</sub> = 1.0000 kg・m<sub>2</sub> = 3.0000 kg、周期から k = 48.0000 N/m、周期+1%で 47.0542・−1%で 48.9746 N/m、場合2の経路でも k = 48.0000 N/m であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠と変えたら</h2>
+<p>罠1：周期 = 2π√(m<sub>1</sub>/k) = 0.9069 s とする（Aだけの質量を使う）——まちがいです。これは⑤の壁の極限の値で、この系の値ではありません。正しくは μ を使って 0.7854 s です。罠2：周期 = 2π√(M/k) = 1.8138 s とする（全質量を使う）——まちがいです。全質量は重心の運動の量で、相対運動の量ではありません。罠3：振幅を等分して A<sub>1</sub> = A<sub>2</sub> = 0.1000 m とする——まちがいです。m<sub>1</sub>A<sub>1</sub> = 0.1000、m<sub>2</sub>A<sub>2</sub> = 0.3000 で重心が振幅 0.0500 m で動いてしまい、外力がないことと矛盾します。</p>
+<svg class="fig" data-scene="scene-twoBodySpringMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠と変えたら。罠1は誤0.9069s（壁）。罠2は誤1.8138s。罠3は重心0.0500m動く。罠4は誤0.2887に対して正0.2500。罠5は運動量0.7173残る。変えたらAはμ0.5000・T0.6413・A1=A2=0.1000、BはT1.5708・F2.4000・配分は不変、CはT0.7854不変・E0.2400（1/4）。"></svg>
+<script type="application/json" id="scene-twoBodySpringMap-traps">{"type":"twoBodySpringMap","phase":"traps","m1":1,"m2":3,"k":48,"delta":0.2,"v0":2,"tAudit":60,"sensF":1.01,"wallM2":[0.5,1,3,9,99],"mEq":1,"kB":12,"deltaC":0.1}</script>
+<p>罠4：場合2で運動エネルギー 2.0000 J が全部ばねに移るとして最大の縮みを √(2E/k) = 0.2887 m とする——まちがいです。最大の縮みの瞬間も両物体は重心速度 0.5000 m/s で動き、運動エネルギー 0.5000 J が残ることで検出できます。正しくは 0.2500 m です。罠5：自然長の瞬間にエネルギーを等分（各 0.4800 J）とする——まちがいです。速さはAが 0.9798 m/s、Bが 0.5657 m/s、運動量はAが 0.9798、Bが 1.6971 kg·m/s で差 0.7173 kg·m/s が残り、静止から離したのに全運動量が0でなくなることで検出できます。5つの罠はすべて、重心の静止・換算質量・運動量保存・エネルギーの切り分けのどれかの監査で検出できます。</p>
+<p>(A) m<sub>1</sub> = m<sub>2</sub> = 1.0 kg（等質量）にする場合です。μ = 0.5000 kg → 0.500 kg、ω = 9.7980 rad/s → 9.80 rad/s、周期 0.6413 s → 0.641 s です。A<sub>1</sub> = A<sub>2</sub> = 0.1000 m → 0.100 m、最大の速さはどちらも 0.9798 m/s → 0.980 m/s、力の最大値は 9.6000 N → 9.60 N、E = 0.9600 J → 0.960 J（各 0.4800 J → 0.480 J）です。重心は2物体のちょうど真ん中で止まったままです。(B) k = 12 N/m にする場合です（質量は元のまま）。μ = 0.7500 kg、ω = 4.0000 rad/s → 4.00 rad/s、周期 1.5708 s → 1.57 s です。振幅の配分は質量だけで決まるので A<sub>1</sub> = 0.1500 m、A<sub>2</sub> = 0.0500 m のまま、最大の速さはAが 0.6000 m/s → 0.600 m/s、Bが 0.2000 m/s → 0.200 m/s、力の最大値は 2.4000 N → 2.40 N、E = 0.2400 J → 0.240 J（Aが 0.1800 J → 0.180 J、Bが 0.0600 J → 0.0600 J）です。(C) Δ = 0.10 m（伸ばしを半分）にする場合です。周期は変わらず 0.7854 s → 0.785 s です（等時性の監査）。A<sub>1</sub> = 0.0750 m → 0.0750 m、A<sub>2</sub> = 0.0250 m → 0.0250 m、最大の速さはAが 0.6000 m/s、Bが 0.2000 m/s、力の最大値は 4.8000 N → 4.80 N、E = 0.2400 J → 0.240 J（Δ<sup>2</sup> に比例して1/4）です。3つの変奏とも、手順（重心と相対に切り分け、μ で周期を出し、配分とエネルギーを監査する）は同じです。</p>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠1の 0.9069 s は壁の値、罠2の 1.8138 s に対して正は 0.7854 s、罠3では重心が 0.0500 m 動き、罠4の 0.2887 m に対して正は 0.2500 m、罠5では運動量 0.7173 kg·m/s が残り、変えたらA〜Cの値（周期 0.6413 s、周期 1.5708 s、周期不変で E = 0.2400 J など）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第47問です。①重心の運動では、外力がないので重心速度が一定であることを見ました（場合1は0、場合2は 0.5000 m/s）。②相対運動では、換算質量 μ = 0.7500 kg の単振動として周期 0.7854 s を求めました。③周期と振幅の配分では、A<sub>1</sub> = 0.1500 m、A<sub>2</sub> = 0.0500 m と m<sub>1</sub>A<sub>1</sub> = m<sub>2</sub>A<sub>2</sub> の監査で重心が動かないことを見ました。④エネルギーの監査では、0.9600 J の配分が質量比の逆になることと、場合2で重心の分 0.5000 J が残り続けることを見ました。⑤壁の極限の監査では、2物体の周期が壁の 0.9069 s より常に短いことを見ました。⑥逆算測定では、周期と振幅比から質量と k = 48.0000 N/m を復元し、誤差が2乗で効くことを見ました。重心と相対運動に切り分け、橋渡し量「v<sub>cm</sub>・x<sub>rel</sub>・ω」でつなぐことが、この問題の要点です。周期は換算質量で決まり、振幅とエネルギーの配分は質量比の逆になります。</p>
+<p>土台で確かめる：<a href="shm.html">第11問：単振動・振り子</a>（1物体の単振動の土台。HR の新しい点は周期の質量が換算質量 μ になること）、<a href="two-body.html">第31問：二体問題・重心・相対運動</a>（重心と相対座標への切り分けの土台）、<a href="cm-collision-map.html">組み合わせ問題HL：切り分けマップ第41問 運動量保存→重心速度→相対運動エネルギーへの切り分け→反発係数の監査→逆算測定</a>（HL の非弾性衝突の瞬間は、HR の場合2でばねが最も縮む瞬間と同じ形）、<a href="conical-pendulum-map.html">組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定</a>（前問。HQ は張力の成分、HR は重心と相対運動）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTwoBodySpringMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

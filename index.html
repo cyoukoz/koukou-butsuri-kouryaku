@@ -1511,6 +1511,12 @@
   <p><a href="content/mechanics/conical-pendulum-map.html">切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-conical-pendulum-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第47問。重心と相対運動（重心の等速→相対運動の単振動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算）で切り、橋渡し量（v<sub>cm</sub>・x<sub>rel</sub>・ω）でつなぐ。設定は水平でなめらかな床の上で m<sub>1</sub> = 1.0 kg のAと m<sub>2</sub> = 3.0 kg のBが k = 48 N/m の軽いばねでつながれ、場合1は Δ = 0.20 m 伸ばして静止から離し、場合2は自然長でAに 2.0 m/s の初速度を与える（水平方向の外力は0、ばねの質量は無視）。第11問（単振動）とは違い、HR は周期の質量が換算質量 μ に置き換わる。第31問（二体問題）とは違い、HR は切り分けを周期・振幅・エネルギーの監査までつなぐ。HL（非弾性衝突の瞬間）とは違い、HR はばねが最も縮む瞬間が同じ形になることを監査する。①重心：場合1は v<sub>cm</sub> = 0.0000 m/s、場合2は 0.5000 m/s（1周期に 0.3927 m、60 s で 30.0000 m）。②相対運動：M = 4.0000 kg、μ = 0.7500 kg、ω = 8.0000 rad/s、周期 0.7854 s、力の最大値 9.6000 N。③配分：A<sub>1</sub> = 0.1500 m、A<sub>2</sub> = 0.0500 m、m<sub>1</sub>A<sub>1</sub> = m<sub>2</sub>A<sub>2</sub> = 0.1500 kg·m、最大の速さ 1.2000 / 0.4000 m/s。④エネルギー：E = 0.9600 J は自然長で 0.7200 / 0.2400 J（比3:1）、t = T/8 = 0.0982 s で 0.4800 J ずつ。場合2は 2.0000 J = 0.5000 J + 1.5000 J で最大の縮み 0.2500 m、Bは後戻りしない。⑤壁の極限：壁 0.9069 s に対して 13.3975% 短い。m<sub>2</sub> = 99 kg で 0.9024 s、0.5 kg で 0.5236 s。⑥逆算：周期と振幅比3:1、全質量から m<sub>1</sub> = 1.0000 kg・m<sub>2</sub> = 3.0000 kg・k = 48.0000 N/m（±1%で 47.0542 / 48.9746 N/m）。周期に m<sub>1</sub> を使う（0.9069 s）、M を使う（1.8138 s）、振幅を等分する、KE が全部ばねに移ると思う（0.2887 m）、KE を等分するもまちがい。等質量では周期 0.6413 s、k = 12 では周期 1.5708 s で配分は不変、Δ = 0.10 では周期不変で E は1/4。橋渡し量は「v<sub>cm</sub>・x<sub>rel</sub>・ω」。</p>
+  <p><a href="content/mechanics/two-body-spring-map.html">切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-two-body-spring-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2212,6 +2218,8 @@
       p.comboFluxChargeMapDone ? '進捗：組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HP：切り分けマップ第45問 磁束鎖交→誘導起電力→誘導電荷と熱の監査→符号・レンツの法則の監査→逆算測定は未完了';
     document.getElementById('progress-combo-conical-pendulum-map').textContent =
       p.comboConicalPendulumMapDone ? '進捗：組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HQ：切り分けマップ第46問 円錐振り子：張力の分解→向心力→周期と速さ→仕事とエネルギーの監査→回転のしきい値の監査→逆算測定は未完了';
+    document.getElementById('progress-combo-two-body-spring-map').textContent =
+      p.comboTwoBodySpringMapDone ? '進捗：組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HR：切り分けマップ第47問 2物体ばね振動：重心の運動→相対運動→周期と振幅の配分→エネルギーの監査→壁の極限の監査→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2496,6 +2504,7 @@
     document.getElementById('progress-combo-battery-internal-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-flux-charge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-conical-pendulum-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-two-body-spring-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
