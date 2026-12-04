@@ -1613,6 +1613,12 @@
   <p><a href="content/mechanics/buoyancy-archimedes-map.html">切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小のドリルを開く →</a></p>
   <p id="progress-combo-buoyancy-archimedes-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題II：切り分けマップ第64問 音の強さ・デシベルの監査——強さの定義→デシベルの定義→距離の監査→2音源の監査→罠の監査→音源数の監査→逆算測定→変化の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第64問。強さと振幅の切り分け（I は A の2乗に比例）と強さとレベルの切り分け（足せるのは I、L は足せない）（強さの定義→デシベルの定義→距離→2音源→罠→音源数→逆算→変化）で切り、橋渡し量（P・I・L・r・I/I<sub>0</sub>・N）でつなぐ。設定は点音源の自由音場（吸収・反射は無視）、r = 1.0 m で I = 1.0000×10⁻⁴ W/m²、I<sub>0</sub> = 1.0×10⁻¹² W/m²。第23問（進行波）とは違い、II はエネルギーの流れと対数尺度が主題。第14問（定常波）とは違い、II は共鳴ではなく強さとレベルの監査。GF（弦の音）とは違い、II は振動数ではなく強さで切り分ける。GM（音速）とは違い、II は速さではなくレベルで切り分ける。IH（浮力）とは違い、II は圧力の差ではなくエネルギーの流れと対数で切り分ける。①強さ：P = 1.2566×10⁻³ W、I/I<sub>0</sub> = 1.0000×10⁸、振幅比は 10000.0000 倍、振幅2倍で I は4倍。②デシベル：×2 は +3.0103 dB、×4 は +6.0206 dB、+1 dB は ×1.2589。③距離：2 m で 73.9794 dB、10 m で 60.0000 dB、2倍で −6.0206 dB、0 dB は 10000.0000 m（模型上の値）。④2音源：80+80 は 83.0103 dB、80+70 は 80.4139 dB、同位相は 86.0206 dB。⑤罠：L の和（160 は誤り）、振幅2倍（+3.0103 dB は誤り）、1/r（76.9897 dB は誤り）、0 dB は無音も誤り。⑥音源数：N=100 で 100.0000 dB、+1 dB には N = 1.2589、100個を10 m で 80.0000 dB。⑦逆算：5 m で 70.0000 dB から P = 3.1416×10⁻³ W、L の +1 dB で ×1.2589。⑧変化：P×10 で 90.0000 dB、10 m で 100.0000 dB には 12.5664 W、120 dB と80 dB の比は強さ10000.0000倍・振幅100.0000倍。橋渡し量は「P・I・L・r・I/I<sub>0</sub>・N」。</p>
+  <p><a href="content/mechanics/sound-decibel-map.html">切り分けマップ第64問 音の強さ・デシベルの監査——強さの定義→デシベルの定義→距離の監査→2音源の監査→罠の監査→音源数の監査→逆算測定→変化の監査のドリルを開く →</a></p>
+  <p id="progress-combo-sound-decibel-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2349,6 +2355,8 @@
       p.comboPolarizationMalusMapDone ? '進捗：組み合わせ問題IG：切り分けマップ第62問 偏光・マリュスの法則の監査——自然光と偏光板→マリュスの法則→吸収の監査→罠の監査→直交2枚→3枚偏光板の逆説→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IG：切り分けマップ第62問 偏光・マリュスの法則の監査——自然光と偏光板→マリュスの法則→吸収の監査→罠の監査→直交2枚→3枚偏光板の逆説→逆算測定→変化の監査は未完了';
     document.getElementById('progress-combo-buoyancy-archimedes-map').textContent =
       p.comboBuoyancyArchimedesMapDone ? '進捗：組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小を完了済み ✓' : '進捗：まだ組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小は未完了';
+    document.getElementById('progress-combo-sound-decibel-map').textContent =
+      p.comboSoundDecibelMapDone ? '進捗：組み合わせ問題II：切り分けマップ第64問 音の強さ・デシベルの監査——強さの定義→デシベルの定義→距離の監査→2音源の監査→罠の監査→音源数の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題II：切り分けマップ第64問 音の強さ・デシベルの監査——強さの定義→デシベルの定義→距離の監査→2音源の監査→罠の監査→音源数の監査→逆算測定→変化の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2650,6 +2658,7 @@
     document.getElementById('progress-combo-half-life-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-polarization-malus-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-buoyancy-archimedes-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-sound-decibel-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
