@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定</h1>
+<p>コンデンサーを2つつないだり、誘電体を差し込んだりすると、電荷 Q、電圧 V、電気容量 C、蓄えられたエネルギー U が連動して変わります。この問題では、まず C<sub>1</sub> = 3.0 µF と C<sub>2</sub> = 6.0 µF を V = 12 V の電池に直列と並列でつなぎ、合成容量とエネルギー配分を監査します。次に、C<sub>0</sub> = 4.0 µF のコンデンサーを 10 V に充電して同容量の無充電コンデンサーへつなぎ、電荷の再配分で何が保存し何が失われるかを監査します。最後に、同じ C<sub>0</sub> = 4.0 µF に比誘電率 κ = 3.0 の誘電体を差し込む操作を、電池をつないだままの場合と、充電後に電池を切った場合の2通りで監査し、エネルギーの出入りを仕事まで含めて閉じさせます。求めるものは、(1) 直列・並列の合成容量と各コンデンサーの Q・V・U、(2) 再配分後の共通電圧とエネルギーの損失、(3) 誘電体挿入で電池接続のままの場合の Q・U と電池の仕事、(4) 電池切断の場合の V・U、(5) エネルギー監査の符号の分け方、(6) 誘電体を引き抜く場合と極板間隔を2倍にする場合、(7) 罠3つ、(8) 測定値から κ を逆算できるか、です。答えの一部は先に言っておくと、直列では合成容量 2.0000 µF → 2.00 µF で Q = 24.0000 µC → 24.0 µC、並列では合成容量 9.0000 µF → 9.00 µF で合計の電荷は 108.0000 µC → 108 µC、再配分後の共通電圧は 5.0000 V → 5.00 V でエネルギーは半分の 100.0000 µJ → 100 µJ になります。誘電体挿入では、電池接続のままなら U は 600.0000 µJ → 600 µJ に増え、電池が 800.0000 µJ → 800 µJ の仕事をし、そのうち 400.0000 µJ → 400 µJ が電場の力学的仕事になります。電池を切ってから挿入すると U は 66.6667 µJ → 66.7 µJ に減り、電場が 133.3333 µJ → 133 µJ の仕事をします。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>エネルギーが増えたから外力が正の仕事をしたと思う</strong>ことです。電池接続のまま誘電体を差し込むと U は 200.0000 µJ → 200 µJ から 600.0000 µJ → 600 µJ へ増えますが、誘電体は電場に引き込まれるので、外力はむしろ押さえる側で、外力の仕事は −400.0000 µJ → −400 µJ です。増えたエネルギーの支払いは電池で、電池の仕事 800.0000 µJ → 800 µJ が ΔU の 400.0000 µJ → 400 µJ と電場の仕事 400.0000 µJ → 400 µJ に分かれます。2つ目は、<strong>電荷の再配分でエネルギーも保存すると思う</strong>ことです。保存するのは電荷だけで、エネルギーは半分が熱や火花として失われます。3つ目は、<strong>容量が半分になればエネルギーも半分になると思う</strong>ことです。電荷が一定なら、容量が半分になるとエネルギーは2倍になります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算</strong>で、切り分け軸は「電池がつながっているか（V一定）／切れているか（Q一定）」です。橋渡し量は Q・V・C・U と、電池がする仕事 W<sub>bat</sub> です。</p>
+<p><strong>モデルの明記：</strong>コンデンサーは理想的で、漏れ電流はなく、接続の瞬間を除いて電荷の出入りはありません。誘電体は極板のすき間全体を満たすまで差し込み、差し込みはゆっくり（準静的）行い、運動エネルギーは無視します。電池は電圧を保つ理想電源で、仕事は W<sub>bat</sub> = V・ΔQ（Q が増える向きを正）とします。仕事の符号は、電場の仕事 = W<sub>bat</sub> − ΔU（V一定時）／ = −ΔU（Q一定時）とし、外力の仕事は電場の仕事の逆符号です（準静的で運動エネルギーが変わらないため）。容量は µF、電荷は µC、エネルギーは µJ で表します。表示は有効数字3桁とし、厳密値（小数4桁）を併記します。丸めの判定はすべて正確な値から行い、丸めた表示値からは判定しません。</p>
+<table>
+<tr><th>場面</th><th>C (µF)</th><th>Q (µC)</th><th>V (V)</th><th>U (µJ)</th></tr>
+<tr><td>直列（C<sub>1</sub> = 3.0、C<sub>2</sub> = 6.0、12 V）</td><td>2.0000</td><td>24.0000（両方）</td><td>8.0000 / 4.0000</td><td>144.0000（96 + 48）</td></tr>
+<tr><td>並列（12 V）</td><td>9.0000</td><td>36.0000 / 72.0000</td><td>12.0000（両方）</td><td>648.0000（216 + 432）</td></tr>
+<tr><td>再配分（4.0 µF、10 V → 同容量へ）</td><td>4.0000 + 4.0000</td><td>40.0000 → 20.0000 ずつ</td><td>10.0000 → 5.0000</td><td>200.0000 → 100.0000</td></tr>
+<tr><td>誘電体・電池接続（κ = 3.0）</td><td>4.0000 → 12.0000</td><td>40.0000 → 120.0000</td><td>10.0000</td><td>200.0000 → 600.0000</td></tr>
+<tr><td>誘電体・電池切断（κ = 3.0）</td><td>4.0000 → 12.0000</td><td>40.0000</td><td>10.0000 → 3.3333</td><td>200.0000 → 66.6667</td></tr>
+<tr><td>式</td><td colspan="4">Q = CV、U = (1/2)CV<sup>2</sup> = Q<sup>2</sup>/(2C) = (1/2)QV、直列 1/C<sub>eq</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub>、並列 C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub>、W<sub>bat</sub> = V・ΔQ、電場の仕事 = W<sub>bat</sub> − ΔU（V一定）/ −ΔU（Q一定）</td></tr>
+</table>
+<p>土台になっている問題：<a href="capacitor.html">第9問：コンデンサ</a>（Q = CV と U = (1/2)CV<sup>2</sup> の土台。IB の新しい点は、つなぎ方と電池の有無で保存量が切り替わることです）、<a href="capacitor-dielectric-map.html">組み合わせ問題GT：切り分けマップ第23問 平行板コンデンサ＋誘電体——孤立と電池接続で仕事が変わる</a>（誘電体挿入で孤立と電池接続を分ける土台。IB の新しい点は、直列・並列と再配分まで含めてエネルギー監査を閉じることです）、<a href="cap-share-lc-map.html">組み合わせ問題GB：切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動</a>（電荷の分配の土台。IB の新しい点は、分配で失われるエネルギーを監査することです）。前問：<a href="orbit-transfer-map.html">組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定</a>（IA は時間の順に切り分け、IB は電池がつながっているかどうかで切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で直列・並列の合成を監査します。②で電荷の再配分を監査します。③で誘電体挿入・電池接続（V一定）を監査します。④で誘電体挿入・電池切断（Q一定）を監査します。⑤でエネルギーの監査の符号を分けます。⑥で変奏（引き抜く・極板間隔2倍）を監査します。⑦で罠を監査します。⑧で κ を逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-capacitorDielectricMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①直並列では2.0000。②再配分では5.0000。③V一定では600.0000。④Q一定では3.3333。⑤仕事では800.0000。⑥変奏では1800.0000。⑦罠では7.0711。⑧逆算では3.0000。下段はコンデンサーと誘電体の小図で、誘電体は電場に引き込まれる。橋渡し量はQ・V・C・U・Wbat。"></svg>
+<script type="application/json" id="scene-capacitorDielectricMap-map">{"type":"capacitorDielectricMap","phase":"map","C1":3,"C2":6,"V":12,"C0":4,"V0":10,"kappa":3,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①直列・並列の合成監査</td><td>直列は Q 共通、並列は V 共通</td><td>C<sub>eq</sub>・Q・V・U の配分</td><td><strong>直列 Q = 24.0000 µC、並列 U = 648.0000 µJ</strong></td></tr>
+<tr><td>②電荷再配分の監査</td><td>Q 保存、V 共通</td><td>V<sub>c</sub> と U の損失</td><td><strong>V<sub>c</sub> = 5.0000 V、損失 100.0000 µJ</strong></td></tr>
+<tr><td>③誘電体・V一定の監査</td><td>V 一定、C が κ 倍</td><td>Q・U・W<sub>bat</sub></td><td><strong>W<sub>bat</sub> = 800.0000 µJ</strong></td></tr>
+<tr><td>④誘電体・Q一定の監査</td><td>Q 一定、C が κ 倍</td><td>V・U・電場の仕事</td><td><strong>電場の仕事 = 133.3333 µJ</strong></td></tr>
+<tr><td>⑤エネルギー監査</td><td>電場の仕事 = W<sub>bat</sub> − ΔU / −ΔU</td><td>符号の分け方</td><td><strong>800.0000 = 400.0000 + 400.0000</strong></td></tr>
+<tr><td>⑥変奏の監査</td><td>引き抜く・間隔2倍</td><td>Q一定とV一定の両方</td><td><strong>引き抜く U = 1800.0000 µJ</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>保存量の取り違え</td><td>罠3つ</td><td><strong>罠の電圧 7.0711 V</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>Q・V・U → κ</td><td>κ の3経路一致</td><td><strong>κ = 3.0000</strong></td></tr>
+</table>
+<ul>
+<li>① 直列——Q が共通で C<sub>eq</sub> = 2.0000 µF、V<sub>1</sub> = 8.0000 V、V<sub>2</sub> = 4.0000 V。並列——V が共通で C<sub>eq</sub> = 9.0000 µF、Q<sub>1</sub> = 36.0000 µC、Q<sub>2</sub> = 72.0000 µC</li>
+<li>② 再配分——Q は保存して V<sub>c</sub> = 5.0000 V、U は半分の 100.0000 µJ になり、100.0000 µJ が失われる</li>
+<li>③ V一定——C = 12.0000 µF、Q = 120.0000 µC、U = 600.0000 µJ。電池の仕事 800.0000 µJ が ΔU と電場の仕事に分かれる</li>
+<li>④ Q一定——V = 3.3333 V、U = 66.6667 µJ。同じ挿入でも ΔU の符号が③と反転する</li>
+<li>⑤ 監査——電場の仕事は V一定で W<sub>bat</sub> − ΔU、Q一定で −ΔU。外力の仕事はその逆符号</li>
+<li>⑥ 変奏——引き抜くと V = 30.0000 V、U = 1800.0000 µJ。間隔2倍は Q一定で U が2倍、V一定で U が半分</li>
+<li>⑦ 罠：U が増えたから外力が正の仕事をした、再配分で U が保存する、C が半分なら U も半分</li>
+<li>⑧ 逆算——κ は Q・V・U の3つの読みからすべて 3.0000 に一致する</li>
+</ul>
+<p>図の縮尺：直列のエネルギーの棒は 0.35 px/µJ、並列の電荷の棒は 1.6 px/µC、再配分のエネルギーの棒は 0.55 px/µJ、誘電体の棒は V一定が 0.22 px/µJ・Q一定が 0.55 px/µJ、エネルギー監査の棒は V一定が 0.25 px/µJ・Q一定が 1.0 px/µJ、引き抜くの棒は 0.08 px/µJ、電場の引き込み矢印は 0.085 px/µJ、逆算の κ 軸は κ の1あたり 2600 px です。回路と極板の図は模式図で、縮尺はありません。矢印と棒の長さはすべて値×縮尺で決まります。</p>
+
+<div class="step" id="step1">
+<h2>① 直列・並列の合成監査：共通の量が切り替わる</h2>
+<p>まず直列を監査します。直列では、2つのコンデンサーのあいだの導線の節点の電荷の合計が0のままなので、2つのコンデンサーに蓄えられる電荷の大きさ Q は共通です。合成容量は 1/C<sub>eq</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> = 1/3.0 + 1/6.0 から C<sub>eq</sub> = 2.0000 µF → 2.00 µF です。電荷は Q = C<sub>eq</sub>V = 24.0000 µC → 24.0 µC で、電圧は V<sub>1</sub> = Q/C<sub>1</sub> = 8.0000 V → 8.00 V、V<sub>2</sub> = Q/C<sub>2</sub> = 4.0000 V → 4.00 V です。和は V<sub>1</sub> + V<sub>2</sub> = 12.0000 V → 12.0 V で電池の電圧と一致し、電圧の比 V<sub>1</sub>/V<sub>2</sub> = 2.0000 → 2.00 は容量の逆比 C<sub>2</sub>/C<sub>1</sub> = 2.0000 → 2.00 と一致します。容量が小さい方に大きな電圧がかかります。エネルギーは U<sub>1</sub> = (1/2)C<sub>1</sub>V<sub>1</sub><sup>2</sup> = 96.0000 µJ → 96.0 µJ、U<sub>2</sub> = 48.0000 µJ → 48.0 µJ で、合計は (1/2)C<sub>eq</sub>V<sup>2</sup> = 144.0000 µJ → 144 µJ と一致します。Q<sup>2</sup>/(2C) の形でも、96.0000 µJ → 96.0 µJ と 48.0000 µJ → 48.0 µJ が出ます。直列では、容量が小さい方にエネルギーが多く入ります。</p>
+<svg class="fig" data-scene="scene-capacitorDielectricMap-series" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="直列の監査。C1=3.0000、C2=6.0000、電池12.0000V。Q=24.0000が共通で、V1=8.0000、V2=4.0000、和は12.0000。エネルギーは96.0000と48.0000で合計144.0000。"></svg>
+<script type="application/json" id="scene-capacitorDielectricMap-series">{"type":"capacitorDielectricMap","phase":"series","C1":3,"C2":6,"V":12,"C0":4,"V0":10,"kappa":3,"sensF":1.01}</script>
+<p>次に並列を監査します。並列では、2つのコンデンサーの電圧 V が共通です。合成容量は C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub> = 9.0000 µF → 9.00 µF です。電荷は Q<sub>1</sub> = C<sub>1</sub>V = 36.0000 µC → 36.0 µC、Q<sub>2</sub> = C<sub>2</sub>V = 72.0000 µC → 72.0 µC で、合計は 108.0000 µC → 108 µC = C<sub>eq</sub>V と一致します。エネルギーは U<sub>1</sub> = 216.0000 µJ → 216 µJ、U<sub>2</sub> = 432.0000 µJ → 432 µJ で、合計は 648.0000 µJ → 648 µJ と一致します。電荷の比もエネルギーの比も容量の比 2.0000 → 2.00 と一致し、並列では容量が大きい方に電荷もエネルギーも多く入ります。直列と並列で配分の向きが逆になるのは、共通の量が Q と V で切り替わるからです。</p>
+<svg class="fig" data-scene="scene-capacitorDielectricMap-parallel" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="並列の監査。C1=3.0000、C2=6.0000、電池12.0000V。Vが共通で、Q1=36.0000、Q2=72.0000、Ceq=9.0000、U=648.0000。"></svg>
+<script type="application/json" id="scene-capacitorDielectricMap-parallel">{"type":"capacitorDielectricMap","phase":"parallel","C1":3,"C2":6,"V":12,"C0":4,"V0":10,"kappa":3,"sensF":1.01}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>直列は Q = 24.0000 µC が共通、並列は V = 12.0000 V が共通。次の②では、電池から切り離したコンデンサー同士の再配分を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 直列で C<sub>eq</sub> = 2.0000 µF、Q = 24.0000 µC が共通、V<sub>1</sub> = 8.0000 V・V<sub>2</sub> = 4.0000 V で和が 12.0000 V、U = 144.0000 µJ（96.0000 + 48.0000）であること、並列で C<sub>eq</sub> = 9.0000 µF、Q<sub>1</sub> = 36.0000 µC・Q<sub>2</sub> = 72.0000 µC、U = 648.0000 µJ（216.0000 + 432.0000）であること、配分の向きが共通の量で逆になることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 電荷再配分の監査：Q は保存し、U は半分になる</h2>
+<p>再配分のスライスです。C<sub>0</sub> = 4.0 µF のコンデンサー A を 10 V に充電すると、Q<sub>0</sub> = 40.0000 µC → 40.0 µC、U<sub>0</sub> = 200.0000 µJ → 200 µJ です。電池を外して、同容量の無充電コンデンサー B につなぎます。つないだ導線の系では電荷の合計が保存し、つながった後は2つの電圧が共通になります。共通電圧は V<sub>c</sub> = Q<sub>0</sub>/(2C<sub>0</sub>) = 5.0000 V → 5.00 V で、各コンデンサーには 20.0000 µC → 20.0 µC ずつ、合計 40.0000 µC → 40.0 µC で電荷が保存します。エネルギーは U = (1/2)(2C<sub>0</sub>)V<sub>c</sub><sup>2</sup> = 100.0000 µJ → 100 µJ で、はじめの半分です。失われた 100.0000 µJ → 100 µJ は、接続の瞬間の電流が導線の抵抗で熱になったり、火花のエネルギーになったりします。抵抗がどれほど小さくても、損失の量は 100.0000 µJ → 100 µJ で変わりません（抵抗が小さいほど短い時間に大きな電流が流れます）。</p>
+<svg class="fig" data-scene="scene-capacitorDielectricMap-share" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電荷再配分の監査。Aは4.0000、Bは4.0000でBは0。Q0=40.0000が保存してVc=5.0000。エネルギーは200.0000から100.0000へ半分になり、損失は100.0000。罠：U保存なら7.0711V。"></svg>
+<script type="application/json" id="scene-capacitorDielectricMap-share">{"type":"capacitorDielectricMap","phase":"share","C1":3,"C2":6,"V":12,"C0":4,"V0":10,"kappa":3,"sensF":1.01}</script>
+<p>再配分を監査します。保存するのは電荷だけで、エネルギーは保存しません。もしエネルギーが保存すると誤ると、共通電圧は 7.0711 V → 7.07 V になってしまいます。これは罠です。正しくは電荷保存から V<sub>c</sub> = 5.0000 V → 5.00 V です。一般に、容量が2倍になって電荷が同じなら、エネルギーは Q<sup>2</sup>/(2C) の形から半分になります。「つなぐと電荷が分かれる」場面では、まず電荷保存と電圧共通の2条件で解き、エネルギーは最後に計算するのが監査の順序です。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>V<sub>c</sub> = 5.0000 V、U は 200.0000 µJ から 100.0000 µJ へ半減、損失 100.0000 µJ。次の③では、電池をつないだまま誘電体を差し込む場合を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Q<sub>0</sub> = 40.0000 µC、U<sub>0</sub> = 200.0000 µJ から、電荷保存と電圧共通で V<sub>c</sub> = 5.0000 V、各 20.0000 µC になること、U が 100.0000 µJ に半減し損失が 100.0000 µJ であること、U 保存と誤ると 7.0711 V になることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 誘電体挿入・電池接続（V一定）の監査：電池が2倍払う</h2>
+<p>誘電体挿入のスライスです。C<sub>0</sub> = 4.0 µF を 10 V に充電したまま（Q<sub>0</sub> = 40.0000 µC → 40.0 µC、U<sub>0</sub> = 200.0000 µJ → 200 µJ）、電池をつないだままで κ = 3.0 の誘電体をゆっくり差し込みます。容量は C = κC<sub>0</sub> = 12.0000 µF → 12.0 µF になります。電池が電圧を 10.0000 V → 10.0 V に保つので、電荷は Q = CV = 120.0000 µC → 120 µC に増え、エネルギーは U = (1/2)CV<sup>2</sup> = 600.0000 µJ → 600 µJ になります。増えた分は ΔU = +400.0000 µJ → +400 µJ です。電荷が ΔQ = 80.0000 µC → 80.0 µC 増えるので、電池の仕事は W<sub>bat</sub> = V・ΔQ = 800.0000 µJ → 800 µJ です。</p>
+<svg class="fig" data-scene="scene-capacitorDielectricMap-dielV" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="誘電体・電池接続の監査。C=12.0000、Q=120.0000、V=10.0000、κ=3.0000。誘電体は電場に引き込まれ、外力は制動する。電池の仕事800.0000はΔU400.0000と電場の仕事400.0000に分かれる。"></svg>
+<script type="application/json" id="scene-capacitorDielectricMap-dielV">{"type":"capacitorDielectricMap","phase":"dielV","C1":3,"C2":6,"V":12,"C0":4,"V0":10,"kappa":3,"sensF":1.01}</script>
+<p>エネルギーの出入りを監査します。電池の仕事 800.0000 µJ → 800 µJ のうち、400.0000 µJ → 400 µJ がコンデンサーのエネルギーの増加 ΔU になり、残りの 400.0000 µJ → 400 µJ が電場の力学的仕事です。誘電体は電場に引き込まれるので、差し込みは電場が誘電体を引く向きに進み、外力は誘電体が勢いよく入らないように押さえる側です。外力の仕事は −400.0000 µJ → −400 µJ です。「エネルギーが増えたから外力が仕事をした」という読みは誤りで、支払いは電池です。電池は ΔU の2倍を払い、半分が蓄積、半分が力学的仕事になります。図の引き込み矢印は電場の仕事 400.0000 µJ → 400 µJ に比例し、向きは誘電体が入る向きです。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>C = 12.0000 µF、Q = 120.0000 µC、U = 600.0000 µJ、W<sub>bat</sub> = 800.0000 µJ = ΔU 400.0000 µJ + 電場の仕事 400.0000 µJ。次の④では、電池を切ってから同じ挿入をする場合を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ V一定で C = 12.0000 µF、Q = 120.0000 µC、U = 600.0000 µJ、ΔU = +400.0000 µJ であること、電池の仕事が 800.0000 µJ で ΔU と電場の仕事 400.0000 µJ ずつに分かれること、誘電体は電場に引き込まれ外力の仕事が −400.0000 µJ であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 誘電体挿入・電池切断（Q一定）の監査：ΔU の符号が反転する</h2>
+<p>同じ挿入を、電池を切ってから行います。充電後に電池を外すと、電荷 Q<sub>0</sub> = 40.0000 µC → 40.0 µC が孤立した極板に閉じ込められて一定です。誘電体を差し込むと容量は同じく C = 12.0000 µF → 12.0 µF になりますが、今度は電圧が下がります。V = Q<sub>0</sub>/C = 3.3333 V → 3.33 V で、エネルギーは U = Q<sub>0</sub><sup>2</sup>/(2C) = 66.6667 µJ → 66.7 µJ です。変化は ΔU = −133.3333 µJ → −133 µJ で、③の +400.0000 µJ → +400 µJ と符号が反転します。電圧もエネルギーも、はじめの κ 分の1（1/3）になります。</p>
+<svg class="fig" data-scene="scene-capacitorDielectricMap-dielQ" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="誘電体・電池切断の監査。C=12.0000、Q=40.0000、V=3.3333、κ=3.0000、ΔU=-133.3333。エネルギーは200.0000から66.6667へ減り、減った133.3333が電場の仕事になる。"></svg>
+<script type="application/json" id="scene-capacitorDielectricMap-dielQ">{"type":"capacitorDielectricMap","phase":"dielQ","C1":3,"C2":6,"V":12,"C0":4,"V0":10,"kappa":3,"sensF":1.01}</script>
+<p>エネルギーの出入りを監査します。電池がないので、誘電体を引き込む仕事の支払いはコンデンサーのエネルギーそのものです。電場の仕事は −ΔU = +133.3333 µJ → +133 µJ で、200.0000 µJ → 200 µJ = 66.6667 µJ → 66.7 µJ + 133.3333 µJ → 133 µJ と閉じます。誘電体は③と同じく電場に引き込まれ、外力は押さえる側で、外力の仕事は −133.3333 µJ → −133 µJ です。③と④の違いは、電場の仕事の支払いが電池か、蓄えられたエネルギーかです。同じ操作でも、電池の有無で ΔU の符号が反転するのが、この問題の切り分けの核心です。図の引き込み矢印は電場の仕事 133.3333 µJ → 133 µJ に比例し、③の矢印より短くなります。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>V = 3.3333 V、U = 66.6667 µJ、ΔU = −133.3333 µJ、電場の仕事 = +133.3333 µJ。次の⑤では、③と④の監査を1つの符号の規則にまとめます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Q一定で V = 3.3333 V、U = 66.6667 µJ、ΔU = −133.3333 µJ であること、電場の仕事が +133.3333 µJ で 200.0000 = 66.6667 + 133.3333 と閉じること、③と ΔU の符号が反転し、V と U が κ 分の1になることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ エネルギー監査：電場の仕事と外力の仕事を分ける</h2>
+<p>エネルギー監査のスライスです。③と④を並べます。V一定では、電池の仕事 W<sub>bat</sub> = 800.0000 µJ → 800 µJ が、ΔU = +400.0000 µJ → +400 µJ と電場の仕事 +400.0000 µJ → +400 µJ に分かれます。Q一定では、はじめの U<sub>0</sub> = 200.0000 µJ → 200 µJ が、残る U = 66.6667 µJ → 66.7 µJ と電場の仕事 +133.3333 µJ → +133 µJ に分かれます。どちらも「入った分 = 蓄えられた分の変化 + 電場の仕事」という形で閉じます。規則として書くと、電場の仕事 = W<sub>bat</sub> − ΔU（V一定時）、電場の仕事 = −ΔU（Q一定時）です。Q一定の式は、電池がない分 W<sub>bat</sub> = 0 とした同じ形です。</p>
+<svg class="fig" data-scene="scene-capacitorDielectricMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの監査。V一定ではWbat800.0000がΔU400.0000と仕事400.0000に分かれる。Q一定ではU0の200.0000がU66.6667と仕事133.3333に分かれる。電場の仕事はV一定でWbat-ΔU、Q一定で-ΔU。外力の仕事はその逆で、引き込みでは負。"></svg>
+<script type="application/json" id="scene-capacitorDielectricMap-energy">{"type":"capacitorDielectricMap","phase":"energy","C1":3,"C2":6,"V":12,"C0":4,"V0":10,"kappa":3,"sensF":1.01}</script>
+<p>符号を監査します。混同しやすいのは「電場の仕事」と「外力の仕事」です。準静的な操作では運動エネルギーが変わらないので、外力の仕事は電場の仕事の逆符号です。③では電場の仕事が +400.0000 µJ → +400 µJ、外力の仕事は −400.0000 µJ → −400 µJ です。④では電場の仕事が +133.3333 µJ → +133 µJ、外力の仕事は −133.3333 µJ → −133 µJ です。どちらの挿入でも誘電体は電場に引き込まれ、外力は押さえる側です。「外力が押し込んだ」という言い方は、仕事の向きを取り違えています。監査の手順は、まず電池の有無で V一定か Q一定かを切り分け、ΔU を出し、電場の仕事を規則で出し、最後に外力の仕事を逆符号で出すことです。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>電場の仕事 = W<sub>bat</sub> − ΔU（V一定）/ −ΔU（Q一定）、外力の仕事はその逆符号。次の⑥では、引き抜く操作と極板間隔を変える操作にこの規則を適用します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ V一定で 800.0000 = 400.0000 + 400.0000、Q一定で 200.0000 = 66.6667 + 133.3333 と閉じること、電場の仕事の規則が W<sub>bat</sub> − ΔU（V一定）/ −ΔU（Q一定）であること、外力の仕事がその逆符号で、どちらの挿入でも負になることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変奏の監査：引き抜くと電圧が跳ね上がる</h2>
+<p>変奏A：誘電体を引き抜きます。誘電体を入れたまま 10 V で充電すると Q = 120.0000 µC → 120 µC、U = 600.0000 µJ → 600 µJ です。電池を切ってから誘電体を引き抜くと、容量は C<sub>0</sub> = 4.0000 µF → 4.00 µF に戻り、電荷は 120.0000 µC → 120 µC のままなので、電圧は V = 30.0000 V → 30.0 V、エネルギーは U = 1800.0000 µJ → 1.80×10<sup>3</sup> µJ になります。増えた 1200.0000 µJ → 1.20×10<sup>3</sup> µJ は外力の仕事で、電場が誘電体を引き留める力に逆らって引き抜くためです。電場の仕事は −1200.0000 µJ → −1.20×10<sup>3</sup> µJ です。参考として、電池をつないだまま引き抜くと、U は 200.0000 µJ → 200 µJ に戻り、電池の仕事は −800.0000 µJ → −800 µJ（電池が充電されます）、外力の仕事は +400.0000 µJ → +400 µJ です。</p>
+<svg class="fig" data-scene="scene-capacitorDielectricMap-remove" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変奏の監査。A引き抜く（Q一定）ではUが600.0000から1800.0000へ増え、V=30.0000、外力は+1200.0000。B間隔2倍ではQ一定でU=400.0000・外力+200.0000、V一定でU=100.0000・Wbat=-200.0000。罠1はU増でも外力は負の仕事、罠2は7.0711は誤り、罠3はC半分でU倍増（Q一定）。"></svg>
+<script type="application/json" id="scene-capacitorDielectricMap-remove">{"type":"capacitorDielectricMap","phase":"remove","C1":3,"C2":6,"V":12,"C0":4,"V0":10,"kappa":3,"sensF":1.01}</script>
+<p>変奏B：極板間隔を2倍にします。容量は半分の C = 2.0000 µF → 2.00 µF です。Q一定（充電後に電池を切る）では、V = 20.0000 V → 20.0 V、U = 400.0000 µJ → 400 µJ で、エネルギーは2倍になります。増えた 200.0000 µJ → 200 µJ は外力の仕事で、引き合う極板を引き離すためです。V一定（電池をつないだまま）では、Q = 20.0000 µC → 20.0 µC、U = 100.0000 µJ → 100 µJ で、ΔU = −100.0000 µJ → −100 µJ です。電池の仕事は W<sub>bat</sub> = −200.0000 µJ → −200 µJ で、電荷が電池へ戻って電池が充電されます。電場の仕事は W<sub>bat</sub> − ΔU = −100.0000 µJ → −100 µJ、外力の仕事は +100.0000 µJ → +100 µJ です。同じ「間隔を2倍にする」操作でも、Q一定では U が2倍、V一定では U が半分になります。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>引き抜く（Q一定）では V = 30.0000 V、U = 1800.0000 µJ、外力の仕事 +1200.0000 µJ です。間隔2倍では、Q一定で U = 400.0000 µJ・外力の仕事 +200.0000 µJ、V一定で U = 100.0000 µJ・W<sub>bat</sub> = −200.0000 µJ・外力の仕事 +100.0000 µJ です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 引き抜く（Q一定）で V = 30.0000 V、U = 1800.0000 µJ、外力の仕事 +1200.0000 µJ であること、V一定で引き抜くと W<sub>bat</sub> = −800.0000 µJ・外力の仕事 +400.0000 µJ であること、間隔2倍で Q一定は U = 400.0000 µJ（2倍）・V一定は U = 100.0000 µJ（半分）で W<sub>bat</sub> = −200.0000 µJ であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：保存量の取り違えを検出する</h2>
+<p>罠を監査します。罠1：「誘電体を入れると U が増えたから、外力が正の仕事をした」——まちがいです。③では U が 200.0000 µJ → 200 µJ から 600.0000 µJ → 600 µJ へ増えますが、外力の仕事は −400.0000 µJ → −400 µJ です。誘電体は電場に引き込まれ、増えたエネルギーは電池の仕事 800.0000 µJ → 800 µJ でまかなわれます。罠2：「電荷の再配分ではエネルギーも保存する」——まちがいです。②で保存するのは電荷だけで、共通電圧は 5.0000 V → 5.00 V、エネルギーは半分の 100.0000 µJ → 100 µJ になります。U 保存と誤ると 7.0711 V → 7.07 V になってしまいます。罠3：「容量が半分になればエネルギーも半分になる」——まちがいです。⑥の間隔2倍・Q一定では、容量が半分でもエネルギーは 400.0000 µJ → 400 µJ と2倍になります。U が半分になるのは V一定の場合で、そのときは電池の仕事が −200.0000 µJ → −200 µJ になっています。</p>
+<p>3つの罠はすべて、保存量の切り分けで検出できます。電池がつながっていれば V が一定で、電池が仕事の出入りを担います。電池が切れていれば Q が一定で、仕事の出入りは U の変化と外力の仕事で閉じます。再配分では、つながった系の電荷が保存し、エネルギーは保存しません。罠の検出は、まず「何が一定か」を宣言することから始まります。⑥の図の下段に、3つの罠の要点をまとめています。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>罠は、U の増加を外力の正の仕事とすること、再配分で U が保存すること、C が半分なら U も半分とすることです。いずれも、電池の有無による保存量の切り分けで検出できます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠1の外力の仕事が −400.0000 µJ で正ではないこと、罠2の 7.0711 V が誤りで正しくは 5.0000 V・U は半減すること、罠3が Q一定では U = 400.0000 µJ と2倍になり、半分になるのは V一定の場合だけであることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：κ を3つの読みから当てる</h2>
+<p>最後のスライスです。今度は向きを逆にします。C<sub>0</sub> = 4.0 µF と V<sub>0</sub> = 10 V が分かっていて、誘電体の κ が未知だとします。読みは3つあります。経路1は電荷からです。電池接続のまま挿入して Q = 120.0000 µC → 120 µC が測れたとすると、κ = Q/(C<sub>0</sub>V<sub>0</sub>) = 3.0000 → 3.00 です。経路2は電圧からです。電池を切って挿入して V = 3.3333 V → 3.33 V が測れたとすると、κ = V<sub>0</sub>/V = 3.0000 → 3.00 です。経路3はエネルギーからです。電池を切って挿入して U = 66.6667 µJ → 66.7 µJ が測れたとすると、κ = U<sub>0</sub>/U = 3.0000 → 3.00 です。3経路が一致します。</p>
+<svg class="fig" data-scene="scene-capacitorDielectricMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定Q=120.0000からκ=3.0000。κ軸ではQ-1%で2.9700、基準3.0000、Q+1%で3.0300。経路Qは120.0000/(4.0000・10.0000)、経路Vは10.0000/3.3333、経路Uは200.0000/66.6667で、すべてκ=3.0000。"></svg>
+<script type="application/json" id="scene-capacitorDielectricMap-inverse">{"type":"capacitorDielectricMap","phase":"inverse","C1":3,"C2":6,"V":12,"C0":4,"V0":10,"kappa":3,"sensF":1.01}</script>
+<p>逆算を監査します。感度も見ます。Q の読みが +1% ずれると κ = 3.0300 → 3.03、−1% ずれると κ = 2.9700 → 2.97 です。V の読みが +1% ずれると κ = 2.9703 → 2.97、−1% ずれると κ = 3.0303 → 3.03 です。U の読みでも同じく、+1% で 2.9703 → 2.97、−1% で 3.0303 → 3.03 です。読みのずれは κ にほぼそのままの割合で伝わります。逆算が使えるのは、C<sub>0</sub> と V<sub>0</sub> が分かっていて、挿入の条件（電池接続か切断か）が分かっている場合です。経路1は V一定の読み、経路2と経路3は Q一定の読みで、条件を取り違えると κ は出ません。逆算の手順は、③と④の関係を逆向きにたどることです。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>κ は Q から 3.0000、V から 3.0000、U から 3.0000 と3経路で一致します。感度は読みの ±1% で κ = 2.9700〜3.0303 の範囲です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ κ が Q/(C<sub>0</sub>V<sub>0</sub>)、V<sub>0</sub>/V、U<sub>0</sub>/U の3経路ですべて 3.0000 になること、感度が Q の ±1% で 3.0300・2.9700、V と U の ±1% で 2.9703・3.0303 になること、逆算には挿入の条件（V一定か Q一定か）が要ることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第57問です。①直列・並列の合成監査では、共通の量が Q と V で切り替わり、配分の向きが逆になることを見ました。②電荷再配分の監査では、保存するのは電荷だけで、エネルギーは半分が失われることを見ました。③誘電体挿入・V一定の監査では、電池が ΔU の2倍を払い、誘電体は電場に引き込まれることを見ました。④誘電体挿入・Q一定の監査では、同じ挿入でも ΔU の符号が反転し、電場の仕事を U が払うことを見ました。⑤エネルギー監査では、電場の仕事と外力の仕事の符号の分け方を見ました。⑥変奏の監査では、引き抜くと電圧が跳ね上がり、間隔2倍では Q一定と V一定で U の向きが逆になることを見ました。⑦罠の監査では、保存量の取り違えを検出しました。⑧逆算測定では、κ を3つの読みから判定しました。電池がつながっているかどうかで切り分け、橋渡し量「Q・V・C・U・W<sub>bat</sub>」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="capacitor.html">第9問：コンデンサ</a>（Q = CV の土台。IB はつなぎ方と電池の有無で切り分ける）、<a href="capacitor-dielectric-map.html">組み合わせ問題GT：切り分けマップ第23問 平行板コンデンサ＋誘電体——孤立と電池接続で仕事が変わる</a>（誘電体の土台。IB は直列・並列と再配分まで含める）、<a href="cap-share-lc-map.html">組み合わせ問題GB：切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動</a>（分配の土台。IB は分配の損失を監査する）、<a href="orbit-transfer-map.html">組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定</a>（前問。IA は時間の順、IB は電池の有無）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCapacitorSeriesDielectricMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
