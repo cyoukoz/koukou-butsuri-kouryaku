@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題HH：切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題HH：切り分けマップ第37問 誘導起電力→RC充電→力とエネルギー監査→逆算測定の監査</h1>
+<p>間隔 L = 0.40 m の水平な2本のレールの上に導体棒を置き、紙面に垂直で奥向きの一様磁場 B = 0.50 T の中を、外力で等速 v = 5.0 m/s に保ちながら右へ引きます。レールの左端は抵抗 R = 10 Ω と、初期電荷のないコンデンサー C = 2.0 mF の直列回路でつながれています。求めるものは、(1) 棒に生じる誘導起電力とその極性、(2) コンデンサーにたまる電荷と回路の電流の時間変化、(3) 棒を引く力と、外力の仕事が蓄積と熱にどう分かれるか、(4) 充電後の測定から棒の速さを逆算できるか、です。答えの一部は先に言っておくと、起電力は ε = 1.00 V で、最終電荷は Q<sub>∞</sub> = 2.00 mC、外力の仕事 2.00 mJ のちょうど半分が熱になります。</p>
+<p>この問題は、誘導起電力を求めるだけでは解けません。起電力 ε が充電の最終電圧を決め、充電の進み方（時定数 τ）が電流を決め、電流が棒にはたらく磁気力と仕事を決めます。しかも力は時間とともに減っていくので、仕事は「力×距離」では求められません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>系（誘導起電力→RC充電→力とエネルギー→逆算測定）</strong>で切り分けます。橋渡し量は、ε → Q<sub>∞</sub> と τ → 仕事・蓄積・熱 → ε → v です。<strong>極性は最初に固定します。</strong>v は右向き、B は奥向きなので v×B は上向きとなり、棒の上端が正、コンデンサーの上極板が正に充電されます。図と本文でこの極性を一致させます。</p>
+<p><strong>モデルの明記：</strong>レールと棒の抵抗は無視し、回路の抵抗は R = 10 Ω だけとします。磁場はレールの間の一様磁場で、棒はレールに垂直なまま滑ります。主問では外力が棒の速さを v = 5.0 m/s に保ちます（速さが変わる自由棒の場合は⑤で監査します）。コンデンサーの初期電荷は 0 です。表示は有効数字3桁とし、厳密値（4桁）を併記します。</p>
+<p>土台になっている問題：<a href="induction.html">第32問・電磁誘導・ファラデーの法則・レンツの法則</a>（ε = BLv と、レンツの法則による電流・力の向きの土台）、<a href="capacitor.html">第9問・コンデンサ</a>（Q = CV と蓄積エネルギー U = ½CV<sup>2</sup> の土台）、<a href="rc-charge.html">組み合わせ問題AP・RC回路の充電とエネルギー</a>（電池で充電すると仕事のちょうど半分が熱になり、熱は R によらないことの土台。AP は起電力が電池で固定され、HH は起電力が棒の運動で作られる点が違います）、<a href="cap-share-lc-map.html">組み合わせ問題GB・切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動</a>（2個のコンデンサーの電荷分配では電圧が半分になります。HH の最終電圧が ε/2 でないこととの対比が⑤の罠2です）、<a href="slope-rail-induction-terminal-map.html">組み合わせ問題FZ・切り分けマップ第3問 斜面レールの棒→電磁誘導→終端速度</a>（レール上の棒と誘導電流の土台。FZ は重力と磁気力がつり合う終端速度が主題で、HH は外力が速さを保ち、充電の時定数が主題になる点が違います）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で誘導起電力 ε = BLv と極性を決めます。②で RC 充電の時定数 τ と最終電荷 Q<sub>∞</sub> を求めます。③で電流から力を求め、外力の仕事が蓄積と熱に分かれることを監査します。④で測定量から ε を経て速さ v へ逆算します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-inductionCapacitorChargeMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①誘導起電力ではε=1.00V。②RC充電ではQ∞=2.00mC。③力とエネルギーでは仕事2.00mJ。④逆算測定ではv=5.0m/s。橋渡し量はε→Q∞→仕事→v。"></svg>
+<script type="application/json" id="scene-inductionCapacitorChargeMap-map">{"type":"inductionCapacitorChargeMap","phase":"map","BT":0.5,"LM":0.4,"vMs":5,"ROhm":10,"CF":0.002,"RVaryAOhm":20,"vVaryBMs":10,"CVaryCF":0.004,"mFreeKg":0.05,"vFree0Ms":5}</script>
+<table>
+<tr><th>スライス</th><th>系・制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①誘導起電力</td><td>ε = BLv、v×B の向き</td><td>ε の大きさと極性</td><td><strong>ε = 1.00 V（上端が正）</strong></td></tr>
+<tr><td>②RC充電</td><td>ε = IR + Q/C、τ = RC</td><td>Q(t)、I(t)、Q<sub>∞</sub></td><td><strong>Q<sub>∞</sub> = 2.00 mC、τ = 0.020 s</strong></td></tr>
+<tr><td>③力とエネルギー</td><td>F = BIL、仕事 = ∫εI dt</td><td>F(t)、仕事・蓄積・熱</td><td><strong>仕事 2.00 = 蓄積 1.00 + 熱 1.00 mJ</strong></td></tr>
+<tr><td>④逆算測定</td><td>ε = Q<sub>∞</sub>/C、v = ε/(BL)</td><td>測定から ε・v・C へ</td><td><strong>v = 5.0 m/s に戻る</strong></td></tr>
+</table>
+<ul>
+<li>① 起電力——ε = 0.50 × 0.40 × 5.0 = 1.0000 V。v×B は上向きで棒の上端が正、コンデンサー上極板が正</li>
+<li>② 充電——τ = RC = 0.0200 s、Q<sub>∞</sub> = Cε = 2.0000 mC、I<sub>0</sub> = ε/R = 0.1000 A。t = τ で Q = 1.2642 mC（63.2%）</li>
+<li>③ 力とエネルギー——F<sub>0</sub> = BI<sub>0</sub>L = 0.02000 N。仕事 = εQ<sub>∞</sub> = 2.0000 mJ、蓄積 = 熱 = 1.0000 mJ。熱は R によらない</li>
+<li>④ 逆算——Q<sub>∞</sub>/C = 1.0000 V → v = 5.0000 m/s。熱からも ε = √(2·熱/C) = 1.0000 V。τ/R から C = 2.0000 mF</li>
+<li>⑤ 罠：F<sub>0</sub>×距離 = 10.0 mJ（5倍）、最終電圧は ε/2、熱は R に比例、仕事は全部蓄積、棒の下端が正、充電後も仕事が増え続ける。自由棒では終速 4.9920 m/s で等速近似の誤差は 0.160%</li>
+<li>⑥ 変えたら：R = 20 Ω（τ・I<sub>0</sub>・F<sub>0</sub> だけ変化）、v = 10 m/s（エネルギーは4倍）、C = 4.0 mF（エネルギーは2倍）</li>
+</ul>
+<p>図の縮尺：回路図は棒の描画長 94 px が L = 0.40 m に対応し、×印は B = 0.50 T の奥向き磁場を表します。充電曲線と力の図は横軸 t/τ の 0〜5 を 70〜370 px、縦軸の割合 0〜1 を 244〜64 px で描き、力の図では曲線の下の面積に v を掛けると仕事になります。エネルギーの棒は 17 px/mJ、自由棒の棒は 70 px/mJ です。変えたらの図は横軸 t の 0〜0.20 s を 70〜370 px で描きます。</p>
+
+<div class="step" id="step1">
+<h2>① 誘導起電力：ε = BLv = 1.00 V、棒の上端が正</h2>
+<p>まずスライスを決めます。見るのは棒だけです。磁場中を動く導体棒の両端には、棒の長さ L と速さ v と磁場 B から決まる誘導起電力 ε = BLv が生じます。まず設定を確認します。B = 0.50 T（奥向き）、L = 0.40 m、v = 5.0 m/s で、回路は棒＋R＋C の直列です。</p>
+<svg class="fig" data-scene="scene-inductionCapacitorChargeMap-setup" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="設定。間隔0.40mの水平レール上の導体棒が、奥向き磁場B=0.50Tの中を右へ等速5.0m/sで引かれる。左端はR=10ΩとC=2.0mFの直列回路。"></svg>
+<script type="application/json" id="scene-inductionCapacitorChargeMap-setup">{"type":"inductionCapacitorChargeMap","phase":"setup","BT":0.5,"LM":0.4,"vMs":5,"ROhm":10,"CF":0.002,"RVaryAOhm":20,"vVaryBMs":10,"CVaryCF":0.004,"mFreeKg":0.05,"vFree0Ms":5}</script>
+<p>ε = BLv = 0.50 × 0.40 × 5.0 = 1.0000 V → 1.00 V です。極性は v×B で決まります。v は右向き、B は紙面の奥向きなので、v×B は上向きとなり、棒の中の正電荷は上へ押されます。したがって<strong>棒の上端が正</strong>です（⑤の罠5）。この起電力が回路を駆動するので、充電電流は棒の上端から上レールを左へ流れ、コンデンサーの<strong>上極板が正</strong>に充電されます。棒の中では電流は上向きに流れます。電流が上向き、B が奥向きなので、棒にはたらく磁気力 F = BIL は左向きとなり、運動を妨げる向きです（レンツの法則）。外力はこの磁気力に逆らって棒を等速に保ちます。</p>
+<svg class="fig" data-scene="scene-inductionCapacitorChargeMap-emf" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="誘導起電力の極性。v×Bは上向きで棒の上端が正、ε=BLv=1.00V。電流は棒の中を上向き、上レールを左へ流れ、コンデンサー上極板が正に充電される。"></svg>
+<script type="application/json" id="scene-inductionCapacitorChargeMap-emf">{"type":"inductionCapacitorChargeMap","phase":"emf","BT":0.5,"LM":0.4,"vMs":5,"ROhm":10,"CF":0.002,"RVaryAOhm":20,"vVaryBMs":10,"CVaryCF":0.004,"mFreeKg":0.05,"vFree0Ms":5}</script>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>ε = 1.0000 V（棒の上端が正、コンデンサー上極板が正）。次の②では、この ε が充電の最終電圧になります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① ε = BLv = 0.50 × 0.40 × 5.0 = 1.0000 V、v×B は上向きで棒の上端が正・コンデンサー上極板が正に充電され、電流は棒の中を上向きに流れ、磁気力は運動を妨げる左向きであることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② RC充電：τ = 0.020 s、Q<sub>∞</sub> = 2.00 mC、t = τ で 63.2%</h2>
+<p>スライスが変わりました。今度は回路全体を見ます。起電力 ε が一定に保たれる（棒が等速だからです）ので、これは起電力 ε の電源による RC 充電と同じです。回路方程式は ε = IR + Q/C で、電荷は Q(t) = Q<sub>∞</sub>(1 − e<sup>−t/τ</sup>)、電流は I(t) = I<sub>0</sub>e<sup>−t/τ</sup> と指数関数で変化します。時定数は τ = RC = 10 × 2.0×10<sup>−3</sup> = 0.0200 s → 0.020 s です。最終電荷は Q<sub>∞</sub> = Cε = 2.0×10<sup>−3</sup> × 1.0000 = 2.0000 mC → 2.00 mC で、最終電圧は ε 全体の 1.00 V です（ε/2 ではありません。⑤の罠2）。初期電流は I<sub>0</sub> = ε/R = 0.1000 A → 0.100 A です。</p>
+<svg class="fig" data-scene="scene-inductionCapacitorChargeMap-chargeCurve" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="RC充電の曲線。Q(t)はQ∞=2.00mCへ近づき、t=τで63.2%、5τで99.3%。I(t)はI0から指数減衰する。t=τでQ=1.264mC、I=0.0368A。"></svg>
+<script type="application/json" id="scene-inductionCapacitorChargeMap-chargeCurve">{"type":"inductionCapacitorChargeMap","phase":"chargeCurve","BT":0.5,"LM":0.4,"vMs":5,"ROhm":10,"CF":0.002,"RVaryAOhm":20,"vVaryBMs":10,"CVaryCF":0.004,"mFreeKg":0.05,"vFree0Ms":5}</script>
+<table>
+<tr><th>t/τ</th><th>t [s]</th><th>Q [mC]</th><th>I [A]</th><th>Q/C [V]</th><th>F [N]</th><th>x = vt [m]</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0.1000</td><td>0</td><td>0.02000</td><td>0</td></tr>
+<tr><td>0.5</td><td>0.0100</td><td>0.7869</td><td>0.06065</td><td>0.3935</td><td>0.01213</td><td>0.0500</td></tr>
+<tr><td>1</td><td>0.0200</td><td>1.2642</td><td>0.03679</td><td>0.6321</td><td>0.007358</td><td>0.100</td></tr>
+<tr><td>2</td><td>0.0400</td><td>1.7293</td><td>0.01353</td><td>0.8647</td><td>0.002707</td><td>0.200</td></tr>
+<tr><td>3</td><td>0.0600</td><td>1.9004</td><td>0.004979</td><td>0.9502</td><td>0.000996</td><td>0.300</td></tr>
+<tr><td>5</td><td>0.1000</td><td>1.9865</td><td>0.000674</td><td>0.9933</td><td>0.000135</td><td>0.500</td></tr>
+</table>
+<p>t = τ = 0.0200 s では Q = 1.2642 mC → 1.26 mC（Q<sub>∞</sub> の 63.212% → 63.2%）、I = 0.03679 A → 0.0368 A、棒の移動距離は x = vt = 0.100 m です。電荷が半分になるのは t<sub>½</sub> = τ ln2 = 0.01386 s → 0.0139 s（x = 0.06931 m）です。5τ = 0.100 s では Q = 1.9865 mC（99.326%）まで充電され、移動距離は 0.500 m です。どの時刻でも ε = IR + Q/C が成り立ちます（たとえば t = τ では IR = 0.3679 V、Q/C = 0.6321 V で和は 1.0000 V）。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Q<sub>∞</sub> = 2.0000 mC、τ = 0.0200 s、I<sub>0</sub> = 0.1000 A。次の③では、この電流が棒にはたらく力と仕事を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② τ = RC = 0.0200 s、Q<sub>∞</sub> = Cε = 2.0000 mC（最終電圧は ε 全体）、I<sub>0</sub> = 0.1000 A、t = τ で Q = 1.2642 mC（63.2%）・I = 0.03679 A・x = 0.100 m、半分充電は t = 0.01386 s、5τ で Q = 1.9865 mC（99.3%）・x = 0.500 m で、ε = IR + Q/C が全時刻で成り立つことを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 力とエネルギー監査：仕事 2.00 mJ の半分が熱になる</h2>
+<p>スライスがまた変わりました。今度は棒にはたらく力と、外力の仕事の行き先を見ます。棒にはたらく磁気力は F = BIL で、電流とともに指数減衰します。F(t) = F<sub>0</sub>e<sup>−t/τ</sup>、F<sub>0</sub> = BI<sub>0</sub>L = 0.50 × 0.1000 × 0.40 = 0.02000 N → 0.0200 N です。外力はこの力とつり合って棒を等速に保つので、外力の仕事率は P = Fv = εI で、初期値は P<sub>0</sub> = εI<sub>0</sub> = F<sub>0</sub>v = 0.1000 W → 0.100 W です。力が減衰するため、仕事は「力×距離」では求められません。F–t グラフの面積に v を掛けたものが仕事になります。</p>
+<svg class="fig" data-scene="scene-inductionCapacitorChargeMap-forceWork" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="力の減衰と仕事。F(t)はF0=0.0200Nから指数減衰し、曲線の下の面積にvを掛けると仕事2.00mJになる。一定力F0×距離の長方形は10.0mJで5倍大きい。"></svg>
+<script type="application/json" id="scene-inductionCapacitorChargeMap-forceWork">{"type":"inductionCapacitorChargeMap","phase":"forceWork","BT":0.5,"LM":0.4,"vMs":5,"ROhm":10,"CF":0.002,"RVaryAOhm":20,"vVaryBMs":10,"CVaryCF":0.004,"mFreeKg":0.05,"vFree0Ms":5}</script>
+<p>仕事は W = ∫εI dt = εQ<sub>∞</sub> = 1.0000 × 2.0000×10<sup>−3</sup> = 2.0000 mJ → 2.00 mJ です。コンデンサーに蓄積されるエネルギーは U = ½Cε<sup>2</sup> = 1.0000 mJ → 1.00 mJ で、差の 1.0000 mJ が抵抗のジュール熱になります。熱を直接積分しても ∫I<sup>2</sup>R dt = ½Cε<sup>2</sup> = 1.0000 mJ で一致します。<strong>仕事のちょうど半分が蓄積され、半分が熱になります。</strong>これは AP の電池充電と同じ結果で、起電力が一定に保たれる充電ではいつも成り立ちます。熱は R によらないことも監査します。R を変えると I<sub>0</sub> と τ が変わりますが、∫I<sup>2</sup>R dt = ½Cε<sup>2</sup> の右辺に R はありません（⑥の変化Aで数値でも確かめます）。</p>
+<svg class="fig" data-scene="scene-inductionCapacitorChargeMap-energyAudit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギー監査。外力の仕事2.00mJは蓄積1.00mJと熱1.00mJの和に等しい。罠のF0×距離は10.0mJで5倍。熱はRによらない。"></svg>
+<script type="application/json" id="scene-inductionCapacitorChargeMap-energyAudit">{"type":"inductionCapacitorChargeMap","phase":"energyAudit","BT":0.5,"LM":0.4,"vMs":5,"ROhm":10,"CF":0.002,"RVaryAOhm":20,"vVaryBMs":10,"CVaryCF":0.004,"mFreeKg":0.05,"vFree0Ms":5}</script>
+<table>
+<tr><th>時刻</th><th>仕事 εQ [mJ]</th><th>蓄積 ½Q<sup>2</sup>/C [mJ]</th><th>熱 [mJ]</th></tr>
+<tr><td>t = τ</td><td>1.2642</td><td>0.3996</td><td>0.8647</td></tr>
+<tr><td>t = 2τ</td><td>1.7293</td><td>0.7476</td><td>0.9817</td></tr>
+<tr><td>t = 5τ</td><td>1.9865</td><td>0.9866</td><td>1.0000</td></tr>
+<tr><td>t → ∞</td><td>2.0000</td><td>1.0000</td><td>1.0000</td></tr>
+</table>
+<p>内訳の時間変化も監査します。t = τ では熱はすでに 0.8647 mJ（全体の 86.5%）出ています。電流が大きい初めのうちに熱の大部分が出てしまうためです。5τ までの仕事は 1.9865 mJ で、その後の追加は 0.0135 mJ だけです。充電が終われば電流は 0 になり、力も 0 になって、棒を引くのに仕事は要らなくなります。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>仕事 2.0000 mJ = 蓄積 1.0000 mJ + 熱 1.0000 mJ（熱は R によらない）。次の④では、測定できる Q<sub>∞</sub> と熱から ε を経て速さへ逆算します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ F<sub>0</sub> = BI<sub>0</sub>L = 0.02000 N、P<sub>0</sub> = εI<sub>0</sub> = F<sub>0</sub>v = 0.1000 W、仕事 = εQ<sub>∞</sub> = 2.0000 mJ、蓄積 = ½Cε<sup>2</sup> = 1.0000 mJ、熱 = ∫I<sup>2</sup>R dt = 1.0000 mJ で仕事＝蓄積＋熱、熱は R によらず、t = τ で熱はすでに 0.8647 mJ（86.5%）出ていることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 逆算測定：測定から ε を経て v = 5.0 m/s へ戻る</h2>
+<p>最後のスライスです。充電が終わった後の測定から、棒の速さを逆算できるかを監査します。電荷の測定からは、Q<sub>∞</sub> = 2.00 mC と C = 2.0 mF から ε = Q<sub>∞</sub>/C = 1.0000 V、v = ε/(BL) = 1.0000/0.20 = 5.0000 m/s → 5.0 m/s と入力に戻ります。熱の測定からも、熱 = ½Cε<sup>2</sup> を解いて ε = √(2·熱/C) = √(2 × 1.0000×10<sup>−3</sup>/2.0×10<sup>−3</sup>) = 1.0000 V となり、同じ v = 5.0 m/s が得られます。時定数の測定からは C = τ/R = 0.0200/10 = 2.0000 mF と、コンデンサーの容量そのものが読めます。</p>
+<svg class="fig" data-scene="scene-inductionCapacitorChargeMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Q∞=2.00mCからε=Q/C=1.00Vを経てv=5.0m/s。熱1.00mJからもε=√(2熱/C)=1.00V。τ=0.020sからはC=τ/R=2.0mF。"></svg>
+<script type="application/json" id="scene-inductionCapacitorChargeMap-inverse">{"type":"inductionCapacitorChargeMap","phase":"inverse","BT":0.5,"LM":0.4,"vMs":5,"ROhm":10,"CF":0.002,"RVaryAOhm":20,"vVaryBMs":10,"CVaryCF":0.004,"mFreeKg":0.05,"vFree0Ms":5}</script>
+<p>逆算の前提も監査します。電荷の逆算が成り立つのは、測った電荷が最終電荷 Q<sub>∞</sub> であるときだけです。たとえば t = τ で測った Q = 1.2642 mC を Q<sub>∞</sub> と取り違えると、ε = 0.6321 V、v = 3.1606 m/s → 3.16 m/s となり、真の速さ 5.0 m/s から大きくずれます。充電が十分進んだこと（たとえば 5τ 以上待ったこと）が、逆算の前提になります。熱の逆算も、充電が終わるまでの全熱を測ったことが前提です。</p>
+<div class="bridge"><strong>答え：</strong>ε = 1.00 V（棒の上端が正）。τ = 0.020 s、Q<sub>∞</sub> = 2.00 mC、I<sub>0</sub> = 0.100 A。F<sub>0</sub> = 0.0200 N、外力の仕事 2.00 mJ の半分 1.00 mJ が蓄積され、半分 1.00 mJ が熱になります（熱は R によらない）。逆算では Q<sub>∞</sub>/C からも熱からも ε = 1.00 V を経て v = 5.0 m/s に戻り、τ/R から C = 2.0 mF が読めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Q<sub>∞</sub>/C = 1.0000 V → v = 5.0000 m/s、熱から ε = √(2·熱/C) = 1.0000 V → v = 5.0 m/s、τ/R から C = 2.0000 mF に戻り、t = τ の電荷を Q<sub>∞</sub> と取り違えると v = 3.1606 m/s になることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠と監査</h2>
+<p>罠1：仕事は F<sub>0</sub>×距離 = 0.02000 × 0.500 = 10.0 mJ である——まちがいです。力は F<sub>0</sub>e<sup>−t/τ</sup> と減衰するので、仕事は面積（∫F dx = εQ<sub>∞</sub>）で求めます。真値は 2.0000 mJ で、F<sub>0</sub>×距離はちょうど5倍です。仕事を F<sub>0</sub>×x と書くと x = 0.100 m = vτ となり、力が実質はたらく距離は 5τ までの 0.500 m ではなく vτ 程度であることが分かります。</p>
+<p>罠2：最終電圧は ε/2 = 0.50 V で、Q<sub>∞</sub> = 1.00 mC である——まちがいです。GB の「半分」は、充電済みコンデンサーを未充電のコンデンサーにつないで電荷を分け合う場合の結果です。ここでは棒が ε = 1.00 V を保ち続けるので、コンデンサーは ε 全体まで充電され、Q<sub>∞</sub> = 2.0000 mC です。</p>
+<p>罠3：R が大きいほど熱も大きい——まちがいです。熱 = ½Cε<sup>2</sup> = 1.0000 mJ は R によらず、R は充電にかかる時間 τ と初期電流 I<sub>0</sub> を変えるだけです。R = 20 Ω でも熱は 1.0000 mJ のままです（⑥の変化A）。</p>
+<p>罠4：外力の仕事は全部コンデンサーに蓄積される——まちがいです。仕事 2.0000 mJ のうち蓄積は 1.0000 mJ で、残りの 1.0000 mJ は抵抗の熱になります。充電電流が流れる限り、抵抗で熱が出ます。</p>
+<p>罠5：棒の下端が正になる——まちがいです。v は右向き、B は奥向きで v×B は上向きとなり、上端が正です。極性を逆にすると電流の向きも力の向きも逆になり、レンツの法則（磁気力は運動を妨げる）にも反します。</p>
+<p>罠6：充電が終わった後も、棒を引く仕事が増え続ける——まちがいです。電流が 0 になれば磁気力も 0 になり、仕事は 2.0000 mJ で止まります。5τ の時点で仕事は 1.9865 mJ まで進んでいて、その後の追加は 0.0135 mJ だけです。</p>
+<p>自由棒の監査をします。外力をなくし、質量 m = 0.050 kg の棒を初速 5.0 m/s で放すと、棒は磁気力で減速します。最終状態では電流が 0 になり Q<sub>f</sub> = CBLv<sub>f</sub>、力積の関係 m(v<sub>0</sub> − v<sub>f</sub>) = BLQ<sub>f</sub> から v<sub>f</sub> = mv<sub>0</sub>/(m + CB<sup>2</sup>L<sup>2</sup>) = 4.99201 m/s → 4.9920 m/s です（CB<sup>2</sup>L<sup>2</sup> = 8.00×10<sup>−5</sup> kg）。Q<sub>f</sub> = 1.9968 mC → 1.997 mC、運動エネルギーの減少は 1.9952 mJ → 1.995 mJ で、蓄積 0.9968 mJ → 0.997 mJ と熱 0.9984 mJ → 0.998 mJ に分かれます。等速近似（v = 5.0 m/s 一定）の誤差は速さで 0.160% です。数値積分（運動方程式と回路方程式の連立）でも v<sub>f</sub> = 4.99201 m/s、熱 0.9984 mJ と一致します。</p>
+<svg class="fig" data-scene="scene-inductionCapacitorChargeMap-freeRod" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="自由棒の監査。等速駆動では仕事2.00mJが蓄積1.00と熱1.00に分かれる。自由棒では運動E減少1.995mJが蓄積0.997と熱0.998に分かれ、終速は4.9920m/sで誤差0.160%。"></svg>
+<script type="application/json" id="scene-inductionCapacitorChargeMap-freeRod">{"type":"inductionCapacitorChargeMap","phase":"freeRod","BT":0.5,"LM":0.4,"vMs":5,"ROhm":10,"CF":0.002,"RVaryAOhm":20,"vVaryBMs":10,"CVaryCF":0.004,"mFreeKg":0.05,"vFree0Ms":5}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 仕事は面積で 2.0000 mJ（罠1ではない）、最終電圧は ε 全体で Q<sub>∞</sub> = 2.0000 mC（罠2ではない）、熱は R によらない（罠3ではない）、仕事の半分は熱になる（罠4ではない）、棒の上端が正（罠5ではない）、充電後の仕事は増えない（罠6ではない）、自由棒では v<sub>f</sub> = 4.99201 m/s・運動E減少 1.9952 mJ = 蓄積 0.9968 + 熱 0.9984 mJ で等速近似の誤差は 0.160% であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 変えたら</h2>
+<p>(A) 抵抗を R = 20 Ω にする場合です。τ = 0.0400 s → 0.040 s と2倍になり、I<sub>0</sub> = 0.0500 A、F<sub>0</sub> = 0.01000 N → 0.0100 N と半分になります。5τ までの距離は 1.00 m です。しかし Q<sub>∞</sub> = 2.00 mC、仕事 2.00 mJ、蓄積 1.00 mJ、熱 1.00 mJ はすべて不変です。R は充電の速さだけを変え、エネルギーの内訳を変えません（⑤の罠3）。</p>
+<p>(B) 速さを v = 10 m/s にする場合です。ε = 2.000 V → 2.00 V、Q<sub>∞</sub> = 4.000 mC → 4.00 mC、I<sub>0</sub> = 0.200 A、F<sub>0</sub> = 0.0400 N です。仕事は 8.000 mJ → 8.00 mJ、蓄積と熱は各 4.000 mJ → 4.00 mJ で、エネルギーは4倍になります（ε が2倍で、仕事 = Cε<sup>2</sup> と ε の2乗に比例するためです）。τ は 0.020 s のままで、5τ までの距離は 1.00 m です。</p>
+<p>(C) 容量を C = 4.0 mF にする場合です。τ = 0.0400 s → 0.040 s、Q<sub>∞</sub> = 4.000 mC → 4.00 mC です。I<sub>0</sub> = ε/R と F<sub>0</sub> は不変です（充電の初めはコンデンサーの電圧が 0 で、電流は ε と R だけで決まるためです）。仕事は 4.000 mJ → 4.00 mJ、蓄積と熱は各 2.000 mJ → 2.00 mJ で、エネルギーは2倍になります。5τ までの距離は 1.00 m です。</p>
+<svg class="fig" data-scene="scene-inductionCapacitorChargeMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変えたら。R=20Ωの充電曲線はR=10Ωより遅いが、Q∞=2.00mCは共通で、τは0.040sと0.020s。Rを2倍にしても仕事・熱は不変。"></svg>
+<script type="application/json" id="scene-inductionCapacitorChargeMap-vary">{"type":"inductionCapacitorChargeMap","phase":"vary","BT":0.5,"LM":0.4,"vMs":5,"ROhm":10,"CF":0.002,"RVaryAOhm":20,"vVaryBMs":10,"CVaryCF":0.004,"mFreeKg":0.05,"vFree0Ms":5}</script>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ (A) R = 20 Ω では τ = 0.0400 s・I<sub>0</sub> = 0.0500 A・F<sub>0</sub> = 0.01000 N でエネルギーは不変、(B) v = 10 m/s では ε = 2.000 V・Q<sub>∞</sub> = 4.000 mC でエネルギーは4倍（仕事 8.000 mJ）、(C) C = 4.0 mF では τ = 0.0400 s・Q<sub>∞</sub> = 4.000 mC・I<sub>0</sub> と F<sub>0</sub> は不変でエネルギーは2倍（仕事 4.000 mJ）であることを確かめた</label>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第37問です。①誘導起電力では、ε = BLv = 1.0000 V と、v×B が上向きで棒の上端・コンデンサー上極板が正になることを求めました。②RC充電では、τ = 0.0200 s、Q<sub>∞</sub> = 2.0000 mC、I<sub>0</sub> = 0.1000 A と、t = τ で 63.2% まで充電されることを確かめました。③力とエネルギーでは、F<sub>0</sub> = 0.02000 N の力の減衰から仕事 = εQ<sub>∞</sub> = 2.0000 mJ を求め、蓄積 1.0000 mJ と熱 1.0000 mJ に半分ずつ分かれ、熱は R によらないことを監査しました。④逆算測定では、Q<sub>∞</sub>/C からも熱からも ε = 1.0000 V を経て v = 5.0000 m/s に戻り、τ/R から C = 2.0000 mF が読めることを確かめました。系で切り、橋渡し量「ε → Q<sub>∞</sub> と τ → 仕事・蓄積・熱 → ε → v」でつなぐことが、この問題の要点です。起電力が充電の最終電圧を決め、電流の減衰が仕事の求め方を決めます。</p>
+<p>土台で確かめる：<a href="induction.html">第32問・電磁誘導・ファラデーの法則・レンツの法則</a>（ε = BLv と向きの土台）、<a href="capacitor.html">第9問・コンデンサ</a>（Q = CV と U = ½CV<sup>2</sup> の土台）、<a href="rc-charge.html">組み合わせ問題AP・RC回路の充電とエネルギー</a>（電池充電でも仕事の半分が熱になり R によらない）、<a href="cap-share-lc-map.html">組み合わせ問題GB・切り分けマップ第5問 コンデンサ充電→電荷の分配→LC振動</a>（電荷分配では電圧が半分になる。HH は起電力が ε を保つので最終電圧は ε 全体）、<a href="slope-rail-induction-terminal-map.html">組み合わせ問題FZ・切り分けマップ第3問 斜面レールの棒→電磁誘導→終端速度</a>（FZ は重力と磁気力のつり合いによる終端速度、HH の自由棒は力積と電荷で終速が決まる）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboInductionCapacitorChargeMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
