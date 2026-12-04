@@ -1493,6 +1493,12 @@
   <p><a href="content/mechanics/point-charge-map.html">切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定のドリルを開く →</a></p>
   <p id="progress-combo-point-charge-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</h2>
+  <p>Phase 3「切り分けマップ」形式の第44問。電源そのもの（起電力→端子電圧→出力と効率の監査→最大出力条件→逆算）で切り、橋渡し量（I と V = E − Ir）でつなぐ。設定は起電力 E = 12.0 V・内部抵抗 r = 2.0 Ω の電池に外側の抵抗 R（本問 4.0 Ω）をつなぐ定常直流で、電池は理想電源＋内部抵抗として切り分ける。第19問（直流回路）とは違い、HO は電源そのものを切り分けて監査する。HI（ブリッジの比による零位測定）とは違い、HO は定常直流で電源内部の電圧の落ち方を見る。HH（RC充電の時間変化）とは違い、HO は時間変化のない定常状態だけを扱う。①本問：I = 2.0000 A、V = 8.0000 V、Ir = 4.0000 V。②監査：P<sub>out</sub> = 16.0000 W、P<sub>r</sub> = 8.0000 W、P<sub>total</sub> = 24.0000 W、η = 66.6667%。60 s で Q = 120.0000 C、仕事は 960.0000 + 480.0000 = 1440.0000 J。開放は V = 12.0000 V、短絡は I<sub>sc</sub> = 6.0000 A で熱 72.0000 W。③V–I 特性：切片 12.0000 V / 6.0000 A、R = 10 Ω で I = 1.0000 A・V = 10.0000 V、R = 18 Ω で η = 90.0000%。④最大出力：R = r = 2.0 Ω で P<sub>max</sub> = 18.0000 W（η = 50.0000%）、近傍は 17.9882・17.9893 W。⑤同じ出力：P<sub>out</sub> = 16.0000 W は R = 1.0 Ω（P<sub>r</sub> = 32.0000 W、η = 33.3333%）と R = 4.0 Ω の2点。⑥逆算：V<sub>1</sub> = 8.0000 V・V<sub>2</sub> = 10.0000 V から r = 2.0000 Ω、E = 12.0000 V。感度は V<sub>2</sub>+1% で r = 2.1212 Ω・E = 12.2424 V。端子電圧を起電力とみなす（I = 3.0000 A）、最大出力で効率も最大と思う、供給を I<sup>2</sup>R だけとみなす（16.0000 W）、短絡電流を無限大と思う、出力から R を一意に決めるもまちがい。r = 6.0 Ω では I = 1.2000 A・P<sub>max</sub> = 6.0000 W、E = 6.0 V では P<sub>out</sub> = 4.0000 W で η は不変、R = 18 Ω では V = 10.8000 V・P<sub>out</sub> = 6.4800 W。橋渡し量は「IとV」。</p>
+  <p><a href="content/mechanics/battery-internal-map.html">切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定のドリルを開く →</a></p>
+  <p id="progress-combo-battery-internal-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2188,6 +2194,8 @@
       p.comboArealVelocityMapDone ? '進捗：組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HM：切り分けマップ第42問 角運動量→面積速度一定→近点・遠点の速さ→エネルギー監査→周期→逆算測定は未完了';
     document.getElementById('progress-combo-point-charge-map').textContent =
       p.comboPointChargeMapDone ? '進捗：組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定は未完了';
+    document.getElementById('progress-combo-battery-internal-map').textContent =
+      p.comboBatteryInternalMapDone ? '進捗：組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定を完了済み ✓' : '進捗：まだ組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2469,6 +2477,7 @@
     document.getElementById('progress-combo-cm-collision-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-areal-velocity-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-point-charge-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-battery-internal-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
