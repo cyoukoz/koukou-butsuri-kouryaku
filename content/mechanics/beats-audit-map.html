@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題JJ：切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題JJ：切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h1>
+<p>うなりの実験を監査します。設定は、基準音叉 f<sub>0</sub> = 440.0000 Hz と、長さ L = 0.5000 m・線密度 μ = 0.001000 kg/m の弦（振動数 f = 443.0000 Hz）を同時に鳴らす実験です。2つの音の振幅は等しいものとします。求めるものは、(1) うなりの回数と周期、(2) 包絡線と強さの関係、(3) 聞こえる音高、(4) グラフの形、(5) 罠6つ、(6) うなりの回数からの逆算と符号の決定、(7) 条件を変えた場合、(8) 極限の振る舞い、です。答えの一部は先に言っておくと、うなりは1秒に <strong>3.0000 回</strong>、聞こえる音高は <strong>441.5000 Hz</strong>、蝋テストで決まる未知の振動数は <strong>443.0000 Hz</strong>、弦を440.0000 Hz に合わせる張力は <strong>193.6000 N</strong> です。核心は、<strong>聞こえるうなりの回数は和ではなく差 Δf で決まり、その Δf は絶対値なので符号（高いか低いか）を含まないため、符号は蝋で基準を下げたときの増減で決める</strong>ということです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>うなりを和 883.0000 Hz とすること</strong>です。和→積の分解で現れるのは差 Δf = 3.0000 Hz と平均 441.5000 Hz で、和はどこにも現れません。2つ目は、<strong>包絡線の振動数 1.5000 Hz をうなりの回数とすること</strong>です。強さは包絡線の2乗なので、最大の回数は2倍の3.0000回/sです。3つ目は、<strong>Δf = 3.0000 Hz から弦が443.0000 Hz だと決めること</strong>です。437.0000 Hz でも同じ3.0000回/sになるので、符号は別の操作で決めます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</strong>で、切り分け軸は「時間の切り分け（合成→包絡線→強さと進み、強さは2乗で最大の回数が2倍になる）」「符号の切り分け（Δf は絶対値でV字になり、符号は蝋テストの増減で決める）」「帳簿の切り分け（数える時間 τ が分解能 1/τ を決め、張力は2乗で振動数に効く）」です。橋渡し量は、差 Δf、平均 f<sub>avg</sub>、うなり周期 1/Δf、張力 T、符号です。</p>
+<p><strong>モデルの明記：</strong>2つの音は等振幅 A の余弦波とし、強さは相対値 I ∝ (合成振幅)² で測ります（A = 1 のとき最大は4.0000）。音高の比較には cents（1200 log<sub>2</sub>(f/f<sub>0</sub>)、半音 = 100.0000 cents）を使います。弦の振動数は f = (1/2L)√(T/μ) です。蝋は音叉を重くするので、振動数は f ∝ 1/√m<sub>eff</sub> で下がります。図の搬送波は20周期と23周期に間引いて描きますが、その差3周期と包絡線・最大の回数は厳密です。表示は小数4桁とし、符号・境界などの判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>うなり</td><td>Δf = 3.0000 Hz、周期0.3333 s、音高441.5000 Hz</td><td>y = 2A cos(πΔf t)cos(2πf<sub>avg</sub> t)</td></tr>
+<tr><td>包絡線と強さ</td><td>包絡線1.5000 Hz、最大3.0000回/s、I最大4.0000</td><td>I ∝ cos²(πΔf t)、半強度は0.0833 s</td></tr>
+<tr><td>符号</td><td>候補443.0000/437.0000 Hz、蝋で4.0000回/s→443.0000 Hz</td><td>基準を439.0000 Hz に下げて増減を見る</td></tr>
+<tr><td>調律</td><td>T = 196.2490 N→193.6000 N（−2.6490 N）</td><td>T = μ(2Lf)²、比 (440/443)² = 0.9865</td></tr>
+</table>
+<p>土台になっている問題：<a href="string-sound-beat-map.html">組み合わせ問題GF：切り分けマップ第9問 弦の振動→空気中の音→うなり</a>（GF は長さ0.50 m・線密度0.0040 kg/m・張力40 N の弦の振動数100 Hz と音叉102 Hz のうなり2 Hz まで進む問題でした。JJ はそのうなり自体を、包絡線・音高・符号まで監査します）、<a href="temp-sound-pipe-map.html">組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなり</a>（GM は温度で管の振動数が変わり、音叉とのずれをうなりで読む問題でした。JJ は逆向きに、うなりの回数から未知の振動数とその符号を決めます）。前問：<a href="air-column-resonance-audit-map.html">組み合わせ問題JI：切り分けマップ第90問 気柱共鳴の監査——共鳴長さは λ/4 の奇数倍、開口端補正がずらす：切り分けマップ→共鳴条件の監査→開口端補正の監査→倍音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JI は共鳴する長さから波長と音速を決める監査でした。JJ は振動数を「測る」道具としてのうなりの監査で、観測量は長さではなく回数です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でうなり条件を監査します。②で包絡線と強さを監査します。③で音高を監査します。④でグラフを監査します。⑤で罠を監査します。⑥で逆算します。⑦で変化を監査します。⑧で極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-beatsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①うなり3.0000。②包絡線1.5000。③音高441.5000。④グラフ0.3333。⑤罠883.0000。⑥逆算4.0000。⑦変化193.6000。⑧極限0.0167。下段は基準音叉と弦と包絡線の模式図で、うなり周期0.3333sの括弧が見える。"></svg>
+<script type="application/json" id="scene-beatsAuditMap-map">{"type":"beatsAuditMap","phase":"map","f0Hz":440,"fHz":443,"fLowHz":437,"fWaxHz":439,"fFork442Hz":442,"LstrM":0.5,"muKgM":0.001,"LshortM":0.495,"ampRatio":0.6,"countN":30,"countTS":10,"tauLongS":60,"dfSmallHz":0.1,"dfBigHz":30,"fBigHz":470}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①うなり条件の監査</td><td>和→積、Δf = |f−f<sub>0</sub>|</td><td>うなりの回数と周期</td><td><strong>Δf = 3.0000 Hz</strong></td></tr>
+<tr><td>②包絡線と強さの監査</td><td>I ∝ cos²(πΔf t)</td><td>最大の回数と零点</td><td><strong>1.5000 Hz</strong></td></tr>
+<tr><td>③音高の監査</td><td>f<sub>avg</sub> = (f+f<sub>0</sub>)/2、cents</td><td>聞こえる音高</td><td><strong>441.5000 Hz</strong></td></tr>
+<tr><td>④グラフの監査</td><td>Δf(f) = |f−440|、I(t)</td><td>V字と周期</td><td><strong>0.3333 s</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>差・2乗・蝋への立ち返り</td><td>罠6つ</td><td><strong>883.0000 Hz</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>候補 f<sub>0</sub>±Δf、蝋テスト</td><td>符号の決定と誤差</td><td><strong>4.0000回/s</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>T = μ(2Lf)²、f ∝ 1/L、振幅比</td><td>3つの変化</td><td><strong>T = 193.6000 N</strong></td></tr>
+<tr><td>⑧極限の監査</td><td>分解能 1/τ、Δf 大</td><td>測れる細かさと粗さ</td><td><strong>0.0167 Hz</strong></td></tr>
+</table>
+<ul>
+<li>① うなり——Δf = 3.0000 Hz、周期0.3333 s、音高は平均441.5000 Hz です。和883.0000 Hz は現れません</li>
+<li>② 包絡線——包絡線は1.5000 Hz で周期0.6667 s、最初の零点は0.1667 s です。強さの最大は1秒に3.0000回、半強度は0.0833 s です</li>
+<li>③ 音高——443.0000対440.0000 Hz は11.7638 cents、平均441.5000 Hz は5.8919 cents で、半音の約1/17です</li>
+<li>④ グラフ——Δf(f) は440.0000 Hz を尖点とするV字で、437.0000 Hz と443.0000 Hz が同じ高さ3.0000 Hz に並びます</li>
+<li>⑤ 罠：和・包絡線の振動数・符号・蝋の向き・振幅・音高、の6つです</li>
+<li>⑥ 逆算——候補は443.0000/437.0000 Hz で、蝋で4.0000回/sに増えれば443.0000 Hz です。30回/10.0000 s の誤差は±0.1000 Hz です</li>
+<li>⑦ 変化——張力196.2490→193.6000 N で同調、弦長0.4950 m で447.4747 Hz、振幅比0.6000で I<sub>min</sub>/I<sub>max</sub> = 0.0625 です</li>
+<li>⑧ 極限——分解能は τ = 10.0000 s で0.1000 Hz、60.0000 s で0.0167 Hz です。Δf = 30.0000 Hz は半音超で数えられません</li>
+</ul>
+<p>図の縮尺：マップ下段の包絡線は160 px/s・26 px/振幅1で、弦の弧は模式です。①うなり図の波は310 px/s、合成波の振幅は32 px です。②包絡線図の包絡線は28 px/振幅1、強さは15 px/単位です。③音高図の軸は310/7 px/Hz です。④グラフ図のV字は横15.5 px/Hz・縦9 px/Hz、強さは15 px/単位です。⑤罠図の棒は組ごとに0.14・55・0.28・24・500・55 px/単位です。⑥逆算図の誤差の棒は120 px/Hz です。⑦変化図の棒は行ごとにΔf 18・張力0.65・振動数0.28・強さ48 px/単位です。⑧極限図の双曲線は横150 px/Hz・縦6 px/s、周期の棒は240 px/s です。曲線・棒・括弧・目盛はすべて f<sub>0</sub>・f・L・μ から計算しています。</p>
+
+<div class="step" id="step1">
+<h2>① うなり条件の監査：差が聞こえる</h2>
+<p>うなり条件を監査します。2つの音を y = A cos(2πf<sub>0</sub> t) + A cos(2πf t) と書きます。和→積の公式 cos X + cos Y = 2cos((X−Y)/2)cos((X+Y)/2) を使うと、y = 2A cos(πΔf t)·cos(2πf<sub>avg</sub> t) になります。ここで Δf = |443.0000−440.0000| = 3.0000 Hz、f<sub>avg</sub> = (443.0000+440.0000)/2 = 441.5000 Hz です。うなりの周期は 1/Δf = 0.3333 s で、強さの最大は t = 0.0000・0.3333・0.6667・1.0000 s に現れます。搬送波 cos(2πf<sub>avg</sub> t) の周期は 1/441.5000 = 0.0023 s（厳密には0.002265 s）です。位相のずれで見ると、t = 0.1667 s で2つの音の位相差は0.5000周期（π）になり、ちょうど打ち消し合います。和 f<sub>0</sub>+f = 883.0000 Hz は、この分解のどこにも現れません。図では、2つの波（搬送波は20周期と23周期に間引いて描画し、差3周期は厳密）と、その合成波が包絡線の内側に収まる様子が見えます。次の②では、包絡線と強さを監査します。</p>
+<svg class="fig" data-scene="scene-beatsAuditMap-condition" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="うなり条件の監査。基準440.0000Hzと弦443.0000Hz（描画は20周期と23周期）。合成波は包絡線の内側にあり、最大は0.0000・0.3333・0.6667・1.0000s。うなり周期は0.3333s、Δf=3.0000Hz、f_avg=441.5000Hz。"></svg>
+<script type="application/json" id="scene-beatsAuditMap-condition">{"type":"beatsAuditMap","phase":"condition","f0Hz":440,"fHz":443,"fLowHz":437,"fWaxHz":439,"fFork442Hz":442,"LstrM":0.5,"muKgM":0.001,"LshortM":0.495,"ampRatio":0.6,"countN":30,"countTS":10,"tauLongS":60,"dfSmallHz":0.1,"dfBigHz":30,"fBigHz":470}</script>
+<p>うなり条件の監査をします。決め手は「和→積で差と平均に分かれる」ことです。うなりの回数は差 Δf が、音高は平均 f<sub>avg</sub> が決めます。監査の手順は「Δf = 3.0000 Hz か」「周期が0.3333 s か」「位相差0.5000周期で打ち消すか」です。次の②では、包絡線と強さを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>包絡線 cos(πΔf t) と周期 1/Δf = 0.3333 s です。次の②では、強さが2乗になることで最大の回数が2倍になることを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 和→積で y = 2A cos(πΔf t)cos(2πf<sub>avg</sub> t) となり、Δf = 3.0000 Hz・f<sub>avg</sub> = 441.5000 Hz・周期0.3333 s であること、強さの最大が t = 0.0000・0.3333・0.6667・1.0000 s に現れること、搬送波の周期が0.0023 s（厳密0.002265 s）であること、t = 0.1667 s で位相差0.5000周期となって打ち消すこと、和883.0000 Hz が現れないことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 包絡線と強さの監査：2乗で2倍</h2>
+<p>包絡線と強さを監査します。包絡線 cos(πΔf t) の振動数は Δf/2 = 1.5000 Hz で、周期は0.6667 s です。包絡線の最初の零点は、最大の時刻から 1/(2Δf) = 0.1667 s 後です。零点は t = 0.1667・0.5000・0.8333 s に現れ、零点どうしの間隔は 1/Δf = 0.3333 s です。0.1667 s は「最大から零点まで」の時間で、零点の間隔ではありません。強さは I ∝ cos²(πΔf t) で、相対値では最大4.0000・最小0です。2乗するので、包絡線が負の側でも強さは正の山になり、最大は1秒に3.0000回、つまり Δf 回現れます。半強度（I = 2.0000）に達する時刻は 1/(4Δf) = 0.0833 s で、その後0.2500・0.4167 s にも現れます。図では、上段に包絡線と零点、下段に強さ I(t) と半強度の線、周期0.3333 s の括弧が見えます。次の③では、音高を監査します。</p>
+<svg class="fig" data-scene="scene-beatsAuditMap-envelope" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="包絡線と強さの監査。包絡線は1.5000Hzで、最初の零点は0.1667s、零点は0.1667・0.5000・0.8333s。強さI(t)は最大4.0000で周期0.3333s、半強度2.0000の線が見える。最大は1秒に3.0000回。"></svg>
+<script type="application/json" id="scene-beatsAuditMap-envelope">{"type":"beatsAuditMap","phase":"envelope","f0Hz":440,"fHz":443,"fLowHz":437,"fWaxHz":439,"fFork442Hz":442,"LstrM":0.5,"muKgM":0.001,"LshortM":0.495,"ampRatio":0.6,"countN":30,"countTS":10,"tauLongS":60,"dfSmallHz":0.1,"dfBigHz":30,"fBigHz":470}</script>
+<p>包絡線と強さの監査をします。決め手は「強さは2乗」です。包絡線の振動数1.5000 Hz と、強さの最大の回数3.0000回/s は、2乗の分だけ2倍違います。監査の手順は「最初の零点が0.1667 s か」「零点間隔が0.3333 s か」「半強度が0.0833 s か」です。次の③では、音高を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>包絡線は1.5000 Hz・周期0.6667 s で、最初の零点は0.1667 s、零点は0.1667・0.5000・0.8333 s（間隔0.3333 s）です。強さは最大4.0000・最小0で、最大は1秒に3.0000回、半強度2.0000には0.0833 s で達します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 包絡線 cos(πΔf t) の振動数が Δf/2 = 1.5000 Hz・周期0.6667 s であること、最初の零点が最大から 1/(2Δf) = 0.1667 s 後で零点が0.1667・0.5000・0.8333 s に現れ間隔が 1/Δf = 0.3333 s であること、強さ I ∝ cos²(πΔf t) の最大が4.0000・最小が0で最大が1秒に3.0000回現れること、半強度2.0000に0.0833 s（その後0.2500・0.4167 s）で達することを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 音高の監査：平均が聞こえる</h2>
+<p>音高を監査します。聞こえる音高は搬送波の振動数、つまり平均 f<sub>avg</sub> = 441.5000 Hz で、440.0000 Hz でも443.0000 Hz でもありません。どちらか一方だと思えば、音高を1.5000 Hz 誤ります。音程で測ると、443.0000対440.0000 Hz は11.7638 cents、平均441.5000対440.0000 Hz は5.8919 cents です。半音は100.0000 cents なので、5.8919 cents はその約1/17（比は100/5.8919 = 16.9725）しかありません。候補が437.0000 Hz の側では平均は438.5000 Hz、音程は−11.8443 cents になります。平均の位置は符号で変わりますが、うなりの回数だけから符号を決めることはしません。符号は⑥の蝋テストで機械的に決めます。図では、438〜445 Hz の拡大軸に440.0000・441.5000・443.0000 Hz の茎と、5.8919 cents と11.7638 cents の括弧が見えます。次の④では、グラフを監査します。</p>
+<svg class="fig" data-scene="scene-beatsAuditMap-pitch" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音高の監査。440.0000・441.5000・443.0000Hzの茎で、平均441.5000Hzが音高。440から平均は5.8919 cents、440から443は11.7638 cents。半音100.0000 centsとの比は16.9725。"></svg>
+<script type="application/json" id="scene-beatsAuditMap-pitch">{"type":"beatsAuditMap","phase":"pitch","f0Hz":440,"fHz":443,"fLowHz":437,"fWaxHz":439,"fFork442Hz":442,"LstrM":0.5,"muKgM":0.001,"LshortM":0.495,"ampRatio":0.6,"countN":30,"countTS":10,"tauLongS":60,"dfSmallHz":0.1,"dfBigHz":30,"fBigHz":470}</script>
+<p>音高の監査をします。決め手は「音高は平均」です。うなりの速さは差が、音高は平均が決めるので、2つの量は独立に監査できます。監査の手順は「平均が441.5000 Hz か」「5.8919 cents が半音の約1/17か」「一方だと思うと1.5000 Hz 誤るか」です。次の④では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>音高は平均441.5000 Hz で、440.0000 Hz との差は5.8919 cents（半音100.0000 cents の約1/17、比16.9725）です。443.0000 Hz との差は11.7638 cents です。どちらか一方だと思うと1.5000 Hz 誤ります。437.0000 Hz の側では平均438.5000 Hz、−11.8443 cents です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 聞こえる音高が平均441.5000 Hz で440.0000 Hz でも443.0000 Hz でもなく、一方だと思うと1.5000 Hz 誤ること、443.0000対440.0000 Hz が11.7638 cents、平均対440.0000 Hz が5.8919 cents で半音100.0000 cents の約1/17（比16.9725）であること、437.0000 Hz の側では平均438.5000 Hz・−11.8443 cents になることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ グラフの監査：V字とI(t)</h2>
+<p>グラフを監査します。未知の振動数 f に対して Δf(f) = |f−440.0000| を描くと、440.0000 Hz を尖点とするV字になります。傾きは左腕が−1、右腕が+1です。437.0000 Hz と443.0000 Hz はどちらも Δf = 3.0000 Hz の同じ高さに並び、符号の曖昧さが図に見えます。弦を短くした447.4747 Hz（⑦の変化B）は Δf = 7.4747 Hz の点として右腕の上にあります。下段の強さ I(t) は cos² の曲線で、周期は0.3333 s、最大は1秒に3.0000回です。V字は「回数は測れるが符号は測れない」こと、I(t) は「最大の回数が Δf」であることを、それぞれ図で示します。図では、上段にV字と尖点・傾き・3つの点、下段に I(t) と周期の括弧が見えます。次の⑤では、罠6つを監査します。</p>
+<svg class="fig" data-scene="scene-beatsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。上段はΔf(f)のV字で尖点440.0000Hz、傾き-1と+1。437と443はどちらもΔf=3.0000Hz、447.4747は7.4747Hz。下段はI(t)で周期0.3333s、最大は0.0000・0.3333・0.6667・1.0000s。"></svg>
+<script type="application/json" id="scene-beatsAuditMap-graph">{"type":"beatsAuditMap","phase":"graph","f0Hz":440,"fHz":443,"fLowHz":437,"fWaxHz":439,"fFork442Hz":442,"LstrM":0.5,"muKgM":0.001,"LshortM":0.495,"ampRatio":0.6,"countN":30,"countTS":10,"tauLongS":60,"dfSmallHz":0.1,"dfBigHz":30,"fBigHz":470}</script>
+<p>グラフの監査をします。決め手は「V字の左右対称」です。同じ Δf を与える振動数は尖点の両側に1つずつあり、回数だけでは選べません。監査の手順は「尖点が440.0000 Hz か」「傾きが±1か」「I(t) の周期が0.3333 s か」です。次の⑤では、罠6つを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>Δf(f) は440.0000 Hz を尖点とするV字（傾き±1）で、437.0000 Hz と443.0000 Hz はどちらも3.0000 Hz、447.4747 Hz は7.4747 Hz です。I(t) は周期0.3333 s の cos² で、最大は1秒に3.0000回です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Δf(f) = |f−440.0000| が440.0000 Hz を尖点とするV字で傾きが左腕−1・右腕+1であること、437.0000 Hz と443.0000 Hz がどちらも Δf = 3.0000 Hz の同じ高さに並び符号の曖昧さが見えること、447.4747 Hz が Δf = 7.4747 Hz であること、I(t) が周期0.3333 s の cos² で最大が1秒に3.0000回であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：6つの取り違え</h2>
+<p>罠を監査します。罠①：「うなりは和883.0000 Hz」——誤りです。正しくは差3.0000 Hz です。罠②：「うなりの回数は包絡線の1.5000 Hz」——誤りです。強さは2乗なので最大は3.0000回/sです。罠③：「Δf = 3.0000 Hz だから443.0000 Hz」——誤りです。437.0000 Hz でも同じ回数になります。罠④：「蝋は振動数を上げる」——誤りです。蝋は重くして下げるので、基準は440.0000→439.0000 Hz と−1.0000 Hz 変化します。もし上がると考えて441.0000 Hz と置けば、443.0000 Hz で2.0000回/s・437.0000 Hz で4.0000回/s となり、結論が逆転します。罠⑤：「振幅が違っても無音になる」——誤りです。振幅比0.6000では最小の強さは0.1600で、0にはなりません。罠⑥：「音高は440.0000 Hz（または443.0000 Hz）」——誤りです。音高は平均441.5000 Hz で、一方だと思うと1.5000 Hz 誤ります。図では、6組の棒の対比が見えます。次の⑥では、逆算を監査します。</p>
+<svg class="fig" data-scene="scene-beatsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。和は883.0000対3.0000。包絡線は1.5000対3.0000。符号は443.0000対437.0000。蝋の向きは+1.0000対-1.0000。振幅の最小は0.0000対0.1600。音高の誤差は1.5000対0.0000。上の棒が誤り、下の棒が正しい値。"></svg>
+<script type="application/json" id="scene-beatsAuditMap-trap">{"type":"beatsAuditMap","phase":"trap","f0Hz":440,"fHz":443,"fLowHz":437,"fWaxHz":439,"fFork442Hz":442,"LstrM":0.5,"muKgM":0.001,"LshortM":0.495,"ampRatio":0.6,"countN":30,"countTS":10,"tauLongS":60,"dfSmallHz":0.1,"dfBigHz":30,"fBigHz":470}</script>
+<p>罠の検出には、差・2乗・蝋への立ち返りが必要です。「うなりは差 Δf、強さは2乗で最大2倍、符号は蝋の増減、音高は平均」に立ち返れば、6つの罠はすべて防げます。①の罠では和→積への立ち返りが、④の罠では蝋が重くして下げることへの立ち返りが検出の決め手です。次の⑥では、うなりの回数から逆算します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠①は883.0000対3.0000 Hz、罠②は1.5000対3.0000回/s、罠③は443.0000対437.0000 Hz、罠④は+1.0000対−1.0000 Hz、罠⑤は0.0000対0.1600、罠⑥は1.5000対0.0000 Hz、です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ うなりが和883.0000 Hz でなく差3.0000 Hz であること、うなりの回数が包絡線の1.5000 Hz でなく2乗で3.0000回/sであること、Δf = 3.0000 Hz だけでは443.0000 Hz と決まらず437.0000 Hz も候補であること、蝋が振動数を上げず−1.0000 Hz 下げ、上がると考えると2.0000/4.0000回/sと結論が逆転すること、振幅比0.6000では最小の強さが0.1600で無音にならないこと、音高が平均441.5000 Hz で一方だと思うと1.5000 Hz 誤ることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：蝋テストで符号を決める</h2>
+<p>逆算を監査します。未知の音が440.0000 Hz の基準音叉と3.0000回/sのうなりを作ったとします。候補は443.0000 Hz と437.0000 Hz の2つです。基準音叉に蝋を付けて439.0000 Hz に下げます（低下は0.2273%で、必要な質量増は f ∝ 1/√m<sub>eff</sub> から+0.4561%です）。未知が443.0000 Hz ならうなりは4.0000回/sに増え、437.0000 Hz なら2.0000回/sに減ります。増えたので、未知は443.0000 Hz です。数え方を監査します。10.0000 s で30回数えれば Δf = 3.0000 Hz で、±1回の数え違いは±0.1000 Hz（相対0.0226%）の誤差になります。1 s で数えると誤差は1.0000 Hz（相対0.2257%）に育ちます。数える時間を長くすることが、そのまま精度になります。図では、蝋テストの分岐と、数える時間による誤差の棒が見えます。次の⑦では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-beatsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。うなり3.0000回/sの候補は443.0000と437.0000Hz。蝋で基準を439.0000Hzに下げると、443は4.0000増、437は2.0000減となり、結論は443.0000Hz。30回/10.0000sで3.0000Hz、誤差は10.0000sで0.1000Hz、1.0000sで1.0000Hz。"></svg>
+<script type="application/json" id="scene-beatsAuditMap-inverse">{"type":"beatsAuditMap","phase":"inverse","f0Hz":440,"fHz":443,"fLowHz":437,"fWaxHz":439,"fFork442Hz":442,"LstrM":0.5,"muKgM":0.001,"LshortM":0.495,"ampRatio":0.6,"countN":30,"countTS":10,"tauLongS":60,"dfSmallHz":0.1,"dfBigHz":30,"fBigHz":470}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。回数から Δf を決め、候補を2つに絞り、蝋テストの増減で符号を選びます。逆算の閉じの点検は、当てた443.0000 Hz から蝋後の4.0000回/sを予測して測定に戻ることです。次の⑦では、条件を1つずつ変えた場合を監査します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>未知は443.0000 Hz です。蝋で基準を439.0000 Hz に下げると4.0000回/sに増え（437.0000 Hz なら2.0000回/sに減ります）。蝋の低下は0.2273%、質量増は+0.4561%です。30回/10.0000 s で Δf = 3.0000 Hz、誤差は±0.1000 Hz（0.0226%）、1 s では1.0000 Hz（0.2257%）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ うなり3.0000回/sの候補が443.0000/437.0000 Hz であること、蝋で基準を440.0000→439.0000 Hz に下げると443.0000 Hz では4.0000回/sに増え437.0000 Hz では2.0000回/sに減るので結論が443.0000 Hz であること、蝋の低下が0.2273%・質量増が+0.4561%であること、30回/10.0000 s で Δf = 3.0000 Hz となり±1回の誤差が±0.1000 Hz（0.0226%）、1 s では1.0000 Hz（0.2257%）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：張力・弦長・振幅比</h2>
+<p>変化の監査をします。A：張力で調律します。弦の波速は 2Lf = 443.0000 m/s、張力は T = μ(2Lf)² = 196.2490 N です。440.0000 Hz に合わせるには T = 193.6000 N が要り、ΔT = −2.6490 N（−1.3498%、比 (440/443)² = 0.9865）です。振動数の変化−0.6772%に対して張力は約2倍の割合で変わります（f ∝ √T のため）。同調後は Δf = 0.0000 Hz でうなりは消えます。B：弦長を L = 0.5000→0.4950 m に短くします。f ∝ 1/L なので f = 447.4747 Hz、Δf = 7.4747 Hz、周期は0.1338 s です。C：振幅比を A<sub>2</sub>/A<sub>1</sub> = 0.6000 にします。強さの最大は2.5600、最小は0.1600で、比は0.0625、可視度は0.8824です。最小が0でないので、うなりは消え切りません。参考に、音叉が442.0000 Hz なら Δf = 1.0000 Hz、周期1.0000 s です。図では、基準と3つの変化の棒が見えます。次の⑧では、極限で仕上げます。</p>
+<svg class="fig" data-scene="scene-beatsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。基準はΔf=3.0000、T=196.2490N。A張力はΔf=0.0000（同調）、T=193.6000N、ΔT=-2.6490N（-1.3498%）・比0.9865。B弦長はΔf=7.4747、f=447.4747Hz、周期0.1338s。C振幅比はImax=2.5600、Imin=0.1600、比0.0625・V=0.8824。参考442.0000HzはΔf=1.0000・周期1.0000s。"></svg>
+<script type="application/json" id="scene-beatsAuditMap-vary">{"type":"beatsAuditMap","phase":"vary","f0Hz":440,"fHz":443,"fLowHz":437,"fWaxHz":439,"fFork442Hz":442,"LstrM":0.5,"muKgM":0.001,"LshortM":0.495,"ampRatio":0.6,"countN":30,"countTS":10,"tauLongS":60,"dfSmallHz":0.1,"dfBigHz":30,"fBigHz":470}</script>
+<p>変化の監査をします。Aでは、張力が2乗で効くため振動数の2倍の割合で変わることが要点です。Bでは、振動数が弦長に反比例することが要点です。Cでは、振幅が違うと最小の強さが0にならないことが要点です。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>波速443.0000 m/s、張力196.2490 N です。同調には193.6000 N（ΔT = −2.6490 N、−1.3498%、比0.9865）で、振動数の変化は−0.6772%です。弦長0.4950 m で f = 447.4747 Hz、Δf = 7.4747 Hz、周期0.1338 s です。振幅比0.6000で最大2.5600・最小0.1600、比0.0625、可視度0.8824です。音叉442.0000 Hz なら Δf = 1.0000 Hz、周期1.0000 s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 波速2Lf = 443.0000 m/s・張力 T = 196.2490 N で、同調には193.6000 N（ΔT = −2.6490 N、−1.3498%、比0.9865）が要り振動数の変化−0.6772%の約2倍の割合で変わること、弦長0.4950 m で f = 447.4747 Hz・Δf = 7.4747 Hz・周期0.1338 s であること、振幅比0.6000で最大2.5600・最小0.1600・比0.0625・可視度0.8824となり無音にならないこと、音叉442.0000 Hz なら Δf = 1.0000 Hz・周期1.0000 s であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 極限の監査：分解能と粗さ</h2>
+<p>極限を監査します。A：Δf → 0 ではうなり周期 1/Δf → ∞ となり、数える方法は破れます。測定の分解能は数える時間 τ で決まり、1/τ です。τ = 10.0000 s で0.1000 Hz（440.0000 Hz に対して相対0.0227%）、τ = 60.0000 s で0.0167 Hz です。B：Δf = 0.1000 Hz なら周期は10.0000 s で、1回のうなりを数えるのに10.0000 s かかります。C：Δf = 30.0000 Hz（相手は470.0000 Hz）では周期は0.0333 s、音程は114.1887 cents で半音100.0000 cents を14.1887 cents 超えます。この領域ではうなりとして数えられず、2つの音や粗さとして聞こえます。数える方法が使えるのは、周期が数える時間より十分短く、音程が半音より十分小さい範囲です。図では、周期1/Δfの双曲線と分解能の線、周期の棒が見えます。これで監査は閉じます。聞こえるのは差 Δf で、符号は蝋で決めるという切り分けが、すべての数値を決めています。</p>
+<svg class="fig" data-scene="scene-beatsAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。周期1/Δfの双曲線で、0.1000Hzは10.0000s、0.5000は2.0000s。周期の棒はΔf=3.0000で0.3333s、Δf=30.0000で0.0333s。114.1887 centsは半音100.0000を超える。分解能はτ=10.0000sで0.1000Hz、60.0000sで0.0167Hz。"></svg>
+<script type="application/json" id="scene-beatsAuditMap-limit">{"type":"beatsAuditMap","phase":"limit","f0Hz":440,"fHz":443,"fLowHz":437,"fWaxHz":439,"fFork442Hz":442,"LstrM":0.5,"muKgM":0.001,"LshortM":0.495,"ampRatio":0.6,"countN":30,"countTS":10,"tauLongS":60,"dfSmallHz":0.1,"dfBigHz":30,"fBigHz":470}</script>
+<p>極限を監査します。Δf → 0 で周期が発散することは、分解能が数える時間で決まることの決め手です。Δf = 30.0000 Hz で半音を超えることは、数える方法が破れる境界の決め手です。極限の監査では、数値の表（⑦）と図の双曲線が一致するか、極限への近づき方が公式と合うかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>分解能は τ = 10.0000 s で0.1000 Hz（相対0.0227%）、τ = 60.0000 s で0.0167 Hz です。Δf = 0.1000 Hz では周期10.0000 s です。Δf = 30.0000 Hz では周期0.0333 s、114.1887 cents で半音を14.1887 cents 超え、うなりとして数えられません。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δf → 0 で周期1/Δf → ∞ となり分解能が数える時間 τ で決まって τ = 10.0000 s で0.1000 Hz（相対0.0227%）・τ = 60.0000 s で0.0167 Hz であること、Δf = 0.1000 Hz で周期10.0000 s であること、Δf = 30.0000 Hz（470.0000 Hz）で周期0.0333 s・114.1887 cents と半音100.0000 cents を14.1887 cents 超えてうなりとして数えられないことを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第91問です。切り分けでは、聞こえるうなりの回数が差 Δf で決まり、その符号は蝋テストで決めることを見ました。①うなり条件の監査では、和→積で差と平均に分かれることを見ました。②包絡線と強さの監査では、2乗で最大の回数が2倍になることと、最初の零点0.1667 s と零点間隔0.3333 s の区別を見ました。③音高の監査では、平均441.5000 Hz が聞こえることを見ました。④グラフの監査では、V字に符号の曖昧さが見えることを見ました。⑤罠の監査では、和から音高までの6つを見ました。⑥逆算測定では、蝋で符号を決め、数える時間が精度を決めることを見ました。⑦変化の監査では、張力・弦長・振幅比の3つを見ました。⑧極限の監査では、分解能と粗さの境界を見ました。時間・符号・帳簿で切り分け、橋渡し量「Δf・f<sub>avg</sub>・1/Δf・T・符号」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="string-sound-beat-map.html">組み合わせ問題GF：切り分けマップ第9問 弦の振動→空気中の音→うなり</a>（GF は弦100 Hz と音叉102 Hz のうなり2 Hz の問題。JJ はそのうなり自体を監査します）、<a href="temp-sound-pipe-map.html">組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなり</a>（GM は振動数のずれをうなりで読む問題。JJ はうなりから振動数と符号を決めます）、<a href="air-column-resonance-audit-map.html">組み合わせ問題JI：切り分けマップ第90問 気柱共鳴の監査——共鳴長さは λ/4 の奇数倍、開口端補正がずらす：切り分けマップ→共鳴条件の監査→開口端補正の監査→倍音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JI は長さから波長を測る監査。JJ は回数から振動数を測る監査です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBeatsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
