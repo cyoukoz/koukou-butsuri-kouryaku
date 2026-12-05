@@ -1643,6 +1643,12 @@
   <p><a href="content/mechanics/projectile-range-map.html">切り分けマップ第68問 斜方投射の監査——射程の切り分け：切り分けマップ→水平投射の監査→同高さの射程と45°の監査→相補角の監査→崖からの最適角の監査→罠の監査→逆算測定→変化の監査のドリルを開く →</a></p>
   <p id="progress-combo-projectile-range-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IN：切り分けマップ第69問 アトウッド連結体の監査——系の切り分け：切り分けマップ→個別の運動方程式の監査→全体の運動方程式の監査→運動の監査→エネルギーの監査→張力の監査→罠の監査→逆算測定→変化の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第69問。系の切り分け（全体では張力 T が内力として消え、個別では共通の加速度 a が橋渡し）とエネルギーの切り分け（位置エネルギーは正味で見て、張力の仕事は相殺）と検算の切り分け（m<sub>2</sub>g &lt; T &lt; m<sub>1</sub>g、両側の a の一致、エネルギーの正味）（切り分けマップ→個別の式→全体の式→運動→エネルギー→張力→罠→逆算→変化）で切り、橋渡し量（a・T・x）でつなぐ。設定は m<sub>1</sub> = 5.0000 kg、m<sub>2</sub> = 3.0000 kg、g = 10.0000 m/s²、滑車・糸は質量なし。第6問（滑車・連結体）とは違い、IN は全体と個別の切り分けによる監査が主題。組み合わせ問題A（斜面＋滑車＋摩擦）とは違い、IN は斜面変形を変化の監査として摩擦のしきい値まで見る。IM（斜方投射）とは違い、IN は成分ではなく系の切り方で分岐する。①個別：a = 2.5000 m/s²、T = 37.5000 N、合力 12.5000・7.5000 N。②全体：外力の差 20.0000 N÷全質量 8.0000 kg、T は決まらない。③運動：t = 2.0000 s で v = 5.0000 m/s、x = 5.0000 m、相対速さ 10.0000 m/s。④エネルギー：ΔU 正味 −100.0000 J、K 合計 100.0000 J、張力の仕事は相殺。⑤張力：r = 3.0000 で 45.0000 N、極限 60.0000 N、軸 2T = 75.0000 N。⑥罠：T の置き方・平均（+6.6667%）・分母（+60.0000%）・軸・位置エネルギー・自由落下もまちがい。⑦逆算：a から g = 10.0000 m/s² と質量比 1.6667、T と a から両質量、t の誤差は2倍。⑧変化：両方2倍で a は同じ・T = 75.0000 N、斜面で T = 35.5556 N、摩擦のしきい値 0.2500。橋渡し量は「a・T・x」。</p>
+  <p><a href="content/mechanics/atwood-map.html">切り分けマップ第69問 アトウッド連結体の監査——系の切り分け：切り分けマップ→個別の運動方程式の監査→全体の運動方程式の監査→運動の監査→エネルギーの監査→張力の監査→罠の監査→逆算測定→変化の監査のドリルを開く →</a></p>
+  <p id="progress-combo-atwood-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2390,6 +2396,8 @@
       p.comboResistorSeriesParallelMapDone ? '進捗：組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査は未完了';
     document.getElementById('progress-combo-projectile-range-map').textContent =
       p.comboProjectileRangeMapDone ? '進捗：組み合わせ問題IM：切り分けマップ第68問 斜方投射の監査——射程の切り分け：切り分けマップ→水平投射の監査→同高さの射程と45°の監査→相補角の監査→崖からの最適角の監査→罠の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IM：切り分けマップ第68問 斜方投射の監査——射程の切り分け：切り分けマップ→水平投射の監査→同高さの射程と45°の監査→相補角の監査→崖からの最適角の監査→罠の監査→逆算測定→変化の監査は未完了';
+    document.getElementById('progress-combo-atwood-map').textContent =
+      p.comboAtwoodMapDone ? '進捗：組み合わせ問題IN：切り分けマップ第69問 アトウッド連結体の監査——系の切り分け：切り分けマップ→個別の運動方程式の監査→全体の運動方程式の監査→運動の監査→エネルギーの監査→張力の監査→罠の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IN：切り分けマップ第69問 アトウッド連結体の監査——系の切り分け：切り分けマップ→個別の運動方程式の監査→全体の運動方程式の監査→運動の監査→エネルギーの監査→張力の監査→罠の監査→逆算測定→変化の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2696,6 +2704,7 @@
     document.getElementById('progress-combo-banked-curve-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-resistor-series-parallel-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-projectile-range-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-atwood-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
