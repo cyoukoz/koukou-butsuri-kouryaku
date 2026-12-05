@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IU：切り分けマップ第76問 摩擦の監査——静止か滑りかで式が変わる：切り分けマップ→静止摩擦の監査→動摩擦の監査→斜面の監査→重ねた物体の監査→罠の監査→逆算測定→変化の監査→極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IU：切り分けマップ第76問 摩擦の監査——静止か滑りかで式が変わる：切り分けマップ→静止摩擦の監査→動摩擦の監査→斜面の監査→重ねた物体の監査→罠の監査→逆算測定→変化の監査→極限の監査</h1>
+<p>摩擦を監査します。主設定は、質量 m = 2.0000 kg の物体が水平な床の上にあり、静止摩擦係数が μ<sub>s</sub> = 0.5000、動摩擦係数が μ<sub>k</sub> = 0.3000、重力加速度が g = 10.0000 m/s² です。垂直抗力は N = 20.0000 N、最大静止摩擦力は 10.0000 N、動摩擦力は 6.0000 N です。求めるものは、(1) 静止摩擦の決まり方、(2) 動摩擦と止まるまでの運動、(3) 斜面での摩擦、(4) 重ねた物体と台車での摩擦、(5) 罠8つ、(6) 測定値からの逆算、(7) 条件を変えた場合、(8) 極限、です。答えの一部は先に言っておくと、水平に 4.0000 N で押しても物体は動きません。静止摩擦力は最大値の 10.0000 N ではなく、押す力とつり合う <strong>4.0000 N</strong> です。12.0000 N で押すと滑り出し、摩擦力は 6.0000 N に落ちて加速度は 3.0000 m/s² になります。核心は、<strong>摩擦は「静止か滑りか」を先に切り分け、次に垂直抗力 N を決め、最後に摩擦力 f を決める順序で決まる。静止摩擦は上限の範囲で調整され、動摩擦は μ<sub>k</sub>N で一定になる</strong>ということです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>静止摩擦力をいつも μ<sub>s</sub>N とすること</strong>です。μ<sub>s</sub>N は上限で、実際の静止摩擦力は加えた力に合わせて 0 から上限まで変わります。2つ目は、<strong>斜面で摩擦力を μmg とすること</strong>です。斜面では垂直抗力が N = mg cosθ になるので、摩擦力は μN です。3つ目は、<strong>摩擦はいつも運動に逆らうと思うこと</strong>です。摩擦が逆らうのは相対的な滑りで、台車の上の物体では摩擦が物体を加速し、正の仕事をします。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→静止摩擦の監査→動摩擦の監査→斜面の監査→重ねた物体の監査→罠の監査→逆算測定→変化の監査→極限の監査</strong>で、切り分け軸は「状態の切り分け（静止か滑りかで式が変わる）」「力の切り分け（N を決めてから f を決める）」「向きの切り分け（摩擦は相対滑りと逆向きで、運動の向きとは限らない）」です。橋渡し量は、N、f、μ、a です。</p>
+<p><strong>モデルの明記：</strong>物体は質点として扱い、回転は考えません。摩擦力と垂直抗力は接触面に作用する力として図では接触点から描きます。静止摩擦力は 0 ≤ f ≤ μ<sub>s</sub>N の範囲で、静止している間は接線方向の力とつり合います。動摩擦力は f = μ<sub>k</sub>N で、相対的な滑りの向きと逆向きです。斜面では力を斜面方向と斜面に垂直な方向に分解し、N = mg cosθ を使います。空気抵抗はありません。表示は小数4桁とし、丸めの判定はすべて正確な値から行います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>垂直抗力と摩擦の上限</td><td>N = 20.0000 N、f<sub>max</sub> = 10.0000 N、f<sub>k</sub> = 6.0000 N</td><td>N = mg、f<sub>max</sub> = μ<sub>s</sub>N、f<sub>k</sub> = μ<sub>k</sub>N</td></tr>
+<tr><td>静止</td><td>F = 4.0000 N で f = 4.0000 N、a = 0.0000 m/s²</td><td>f = F（調整、f ≤ f<sub>max</sub>）</td></tr>
+<tr><td>滑り</td><td>F = 12.0000 N で f = 6.0000 N、a = 3.0000 m/s²</td><td>a = (F − f<sub>k</sub>) / m</td></tr>
+<tr><td>斜面 30°</td><td>N = 17.3205 N、f<sub>k</sub> = 5.1962 N、a = 2.4019 m/s²</td><td>N = mg cosθ、a = g(sinθ − μ<sub>k</sub> cosθ)</td></tr>
+<tr><td>重ねた物体</td><td>a<sub>max</sub> = 5.0000 m/s²、F<sub>max</sub> = 15.0000 N</td><td>a<sub>max</sub> = μ<sub>s</sub>g</td></tr>
+</table>
+<p>土台になっている問題：<a href="slope.html">第1問：斜面上の物体の力の図示 — 高校物理攻略</a>（第1問は斜面で重力を分解し、垂直抗力と摩擦力を図に描く土台です。IU はその N と f の決まり方そのものを監査します）、<a href="banked-curve-map.html">組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査</a>（IK は静止摩擦が向心力を供給する監査です。IU は静止摩擦が上限の範囲で調整されることの監査です）、<a href="work-energy-audit-map.html">組み合わせ問題IR：切り分けマップ第73問 仕事とエネルギーの監査——仕事は力×距離ではない、向きと経路で決まる：切り分けマップ→仕事の監査→運動エネルギー定理と重力の監査→ばねと摩擦の監査→仕事率の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IR は摩擦の仕事が経路で決まることの監査です。IU は摩擦力そのものが状態と N で決まることの監査です）、<a href="vt-graph-audit-map.html">組み合わせ問題IT：切り分けマップ第75問 v-tグラフと等加速度の監査——傾きと面積で運動を切る：切り分けマップ→傾きの監査→面積の監査→公式の監査→出会いの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IT は止まる運動を v-t グラフで読む監査です。IU の止まる距離は、その面積の読み方でも確かめられます）。前問：<a href="vt-graph-audit-map.html">組み合わせ問題IT：切り分けマップ第75問 v-tグラフと等加速度の監査——傾きと面積で運動を切る：切り分けマップ→傾きの監査→面積の監査→公式の監査→出会いの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IT は傾きと面積と符号で切り分け、IU は静止か滑りかと N で切り分けます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で静止摩擦を監査します。②で動摩擦を監査します。③で斜面を監査します。④で重ねた物体を監査します。⑤で罠を監査します。⑥で逆算します。⑦で変化を監査します。⑧で極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-frictionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①静止4.0000。②動摩擦6.0000。③斜面2.4019。④重ね3.0000。⑤罠15.4701。⑥逆算0.3000。⑦変化18.0000。⑧極限180.0000。下段は床の上の物体（接触点からのfとN）とf-Fグラフ（F9px/N・f6px/N、折れ点(10,10)から6.0000へ落下）。橋渡し量はN・f・μ・a。"></svg>
+<script type="application/json" id="scene-frictionAuditMap-map">{"type":"frictionAuditMap","phase":"map","m":2,"mus":0.5,"muk":0.3,"g":10,"Fsmall":4,"Fbig":12,"Fang":10,"angDeg":30,"v0":6,"mHeavy":5,"pushT":2,"thetaDeg":30,"musHigh":0.6,"vUp":7,"mt":1,"mb":2,"Fstack":9,"FstackBig":24,"cartA":2,"cartT":2,"trapMus":0.55,"dErr":0.1,"angErr":0.5,"tIncline":2,"mukSmall":0.01,"Fhuge":106,"mukVary":0.1,"mukVary2":0.5}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①静止摩擦の監査</td><td>f = F（f ≤ μ<sub>s</sub>N）</td><td>調整と限界と滑り出し</td><td><strong>f = 4.0000 N</strong></td></tr>
+<tr><td>②動摩擦の監査</td><td>a = μ<sub>k</sub>g</td><td>止まる時間と距離と仕事</td><td><strong>d = 6.0000 m</strong></td></tr>
+<tr><td>③斜面の監査</td><td>tanθ と μ<sub>s</sub> の比較</td><td>滑る条件と折返し</td><td><strong>a = 2.4019 m/s²</strong></td></tr>
+<tr><td>④重ねた物体の監査</td><td>a ≤ μ<sub>s</sub>g</td><td>上の物体を加速する摩擦</td><td><strong>f = 3.0000 N</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>静止か滑りか・N への立ち返り</td><td>罠8つ</td><td><strong>誤差 +15.4701%</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>μ<sub>k</sub> = v<sub>0</sub>² / (2gd)</td><td>距離と角度から μ</td><td><strong>μ<sub>k</sub> = 0.3000</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>d ∝ 1/μ<sub>k</sub></td><td>μ<sub>k</sub>・θ・質量・角度</td><td><strong>18.0000 m</strong></td></tr>
+<tr><td>⑧極限の監査</td><td>μ<sub>k</sub> → 0 で d が発散</td><td>等速で滑る角度と大きな F</td><td><strong>d = 180.0000 m</strong></td></tr>
+</table>
+<ul>
+<li>① 静止——F = 4.0000 N では f = 4.0000 N（調整）です。F = 10.0000 N で限界に達し、F = 12.0000 N では滑って f = 6.0000 N、a = 3.0000 m/s² です</li>
+<li>② 動摩擦——初速度 6.0000 m/s で滑ると a = 3.0000 m/s²、止まるまで 2.0000 s、距離は 6.0000 m です。運動エネルギー 36.0000 J は摩擦の仕事 −36.0000 J で消えます</li>
+<li>③ 斜面——θ = 30° では tanθ = 0.5774 &gt; μ<sub>s</sub> = 0.5000 なので滑り、a = 2.4019 m/s² です。臨界角は 26.5651° です</li>
+<li>④ 重ね——上の物体の加速度の上限は 5.0000 m/s² です。F = 9.0000 N では摩擦 3.0000 N が上の物体を前向きに加速します</li>
+<li>⑤ 罠：斜面の μmg（+15.4701%）・静止摩擦は μ<sub>s</sub>N・摩擦は運動に逆らう・重いほど短く止まる・μ<sub>s</sub> = μ<sub>k</sub>・N = mg・sinθ で比べる・摩擦の仕事は負の8つです</li>
+<li>⑥ 逆算——止まる距離 6.0000 m から μ<sub>k</sub> = 0.3000、臨界角 26.5651° から μ<sub>s</sub> = 0.5000 が復元できます</li>
+<li>⑦ 変化——μ<sub>k</sub> = 0.1000、0.3000、0.5000 で止まる距離は 18.0000、6.0000、3.6000 m です。引く角度では判定が境目→滑る→静止と単調ではありません</li>
+<li>⑧ 極限——μ<sub>k</sub> = 0.0100 では止まる距離が 180.0000 m になります。θ<sub>k</sub> = 16.6992° では等速で滑ります</li>
+</ul>
+<p>図の縮尺：マップ下段の f-F グラフは F が 9 px/N、f が 6 px/N です。①静止図は右の f-F グラフが F 10 px/N・f 9 px/N、力の矢印は F が 6 px/N、f が 8 px/N、N が 2.8 px/N、斜め引きが 4 px/N です。②動摩擦図は v が 8 px/(m/s)、f が 8 px/N、N が 2.8 px/N、距離の目盛りが 30 px/m、仕事の棒が 4 px/J です。③斜面図は N が 3 px/N、f<sub>k</sub> が 12 px/N、mg が 2.2 px/N、mg sinθ が 3.5 px/N、mg cosθ が 2.2 px/N です。④重ね図は F が 5 px/N、界面の摩擦が 14 px/N、N が 4.5 px/N、a が 10 px/(m/s²) です。⑤罠の棒は 18 px/N と 13 px/N、⑥逆算の棒は 20 px/m、⑦変化の棒は 7.5 px/m と 30 px/(m/s²)、F(θ) 曲線は θ が 2 px/°、F が 20 px/N、⑧極限の棒は 0.8 px/m と 2.2 px/(m/s²) です。矢印と棒はすべて値×縮尺で決まります。摩擦と垂直抗力の矢印は接触点から描きます。</p>
+
+<div class="step" id="step1">
+<h2>① 静止摩擦の監査：f は上限の範囲で調整される</h2>
+<p>静止摩擦を監査します。水平に押す力を F とします。F = 4.0000 N のとき、物体は静止したままです。静止摩擦力は押す力とつり合って f = 4.0000 N で、加速度は 0.0000 m/s² です。ここで f = μ<sub>s</sub>N = 10.0000 N とすると、つり合いが崩れてしまいます。μ<sub>s</sub>N は静止摩擦力の上限であって、実際の値ではありません。F = 10.0000 N で摩擦力は上限に達します。F = 12.0000 N では上限を超えるので滑り出し、摩擦力は動摩擦力 f<sub>k</sub> = 6.0000 N に落ちます。加速度は a = (12.0000 − 6.0000) / 2.0000 = 3.0000 m/s² です。f-F グラフでは、f = F の直線が (10.0000, 10.0000) まで上がり、そこで 6.0000 N へ落ちて水平になります。この折れ点と落下が、静止と滑りの切り分けを表しています。斜めの力も監査します。F = 10.0000 N を水平から 30° 上向きに引くと、水平成分は 8.6603 N、鉛直成分は 5.0000 N です。垂直抗力は N = 20.0000 − 5.0000 = 15.0000 N に減り、上限は 7.5000 N になります。水平成分 8.6603 N が上限を超えるので滑り、f<sub>k</sub> = 4.5000 N、a = 2.0801 m/s² です。同じ 10.0000 N を 30° 下向きに押すと、N = 25.0000 N に増え、上限は 12.5000 N になります。水平成分 8.6603 N は上限以下なので静止し、f = 8.6603 N です。力の大きさが同じでも判定が逆になるのは、N が橋渡し量として変わるためです。図では、接触点から描いた摩擦と垂直抗力の矢印、斜め引きの成分と角度の弧、f-F グラフの折れ点が見えます。次の②では、滑っている間の動摩擦を監査します。</p>
+<svg class="fig" data-scene="scene-frictionAuditMap-static" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="静止摩擦の監査。左上はF=4.0000で静止し接触点からのf=4.0000・N=20.0000。左下は30°斜め引きで成分8.6603と5.0000、N=15.0000で滑りfk=4.5000。右はf-Fグラフ（F10px/N・f9px/N）でf=Fが(10,10)まで上がり6.0000へ落下。"></svg>
+<script type="application/json" id="scene-frictionAuditMap-static">{"type":"frictionAuditMap","phase":"static","m":2,"mus":0.5,"muk":0.3,"g":10,"Fsmall":4,"Fbig":12,"Fang":10,"angDeg":30,"v0":6,"mHeavy":5,"pushT":2,"thetaDeg":30,"musHigh":0.6,"vUp":7,"mt":1,"mb":2,"Fstack":9,"FstackBig":24,"cartA":2,"cartT":2,"trapMus":0.55,"dErr":0.1,"angErr":0.5,"tIncline":2,"mukSmall":0.01,"Fhuge":106,"mukVary":0.1,"mukVary2":0.5}</script>
+<p>静止摩擦の監査をします。手順は「まず N を決め、上限 μ<sub>s</sub>N と接線方向の力を比べ、静止なら f はその力とつり合い、滑るなら f = μ<sub>k</sub>N」です。監査の手順は「F = 4.0000 N で f = 4.0000 N か」「折れ点が (10.0000, 10.0000) で 6.0000 N へ落ちるか」「斜め引きと押しで N が 15.0000 N と 25.0000 N になり判定が逆か」です。次の②では、動摩擦を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>N = 20.0000 N、上限は 10.0000 N、動摩擦力は 6.0000 N です。滑り出した後は、この 6.0000 N が運動を決めます。次の②では、滑る物体の止まり方を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① F = 4.0000 N で f = 4.0000 N・a = 0.0000 m/s²（μ<sub>s</sub>N = 10.0000 N は上限）、F = 10.0000 N で限界、F = 12.0000 N で滑って f = 6.0000 N・a = 3.0000 m/s² であること、30° 引きでは水平成分 8.6603 N・N = 15.0000 N・上限 7.5000 N で滑り f<sub>k</sub> = 4.5000 N・a = 2.0801 m/s²、30° 押しでは N = 25.0000 N・上限 12.5000 N で静止し f = 8.6603 N であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 動摩擦の監査：a = μ<sub>k</sub>g で質量によらない</h2>
+<p>動摩擦を監査します。初速度 v<sub>0</sub> = 6.0000 m/s で滑る物体は、動摩擦力 6.0000 N を受けて減速します。加速度の大きさは a = f<sub>k</sub> / m = 3.0000 m/s² で、これは μ<sub>k</sub>g と同じです。止まるまでの時間は t = 6.0000 / 3.0000 = 2.0000 s、距離は d = 6.0000 m です。エネルギーの経路でも監査します。初めの運動エネルギーは 36.0000 J、摩擦の仕事は −6.0000 × 6.0000 = −36.0000 J で、ちょうど消えます。質量を 5.0000 kg に変えると、動摩擦力は 15.0000 N に増えますが、加速度は 3.0000 m/s² のまま、止まる距離も 6.0000 m のままです。運動エネルギーは 90.0000 J、摩擦の仕事は −90.0000 J です。重い物体は摩擦力も運動エネルギーも比例して大きくなるので、止まる距離は変わりません。押して滑らせる場合も監査します。静止から F = 12.0000 N で 2.0000 s 押すと、a = 3.0000 m/s²、速度は 6.0000 m/s、変位は 6.0000 m です。押す力の仕事は 72.0000 J、摩擦の仕事は −36.0000 J、運動エネルギーの増加は 36.0000 J で、72.0000 − 36.0000 = 36.0000 と収支が閉じます。図では、接触点からの摩擦の矢印と、止まる距離の目盛り、運動エネルギーと摩擦の仕事の棒が見えます。次の③では、斜面の摩擦を監査します。</p>
+<svg class="fig" data-scene="scene-frictionAuditMap-kinetic" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="動摩擦の監査。物体はv=6.0000で滑り、接触点からのfk=6.0000で減速。止まる距離は30px/mでd=6.0000。仕事の棒は4px/JでKE36.0000とWf-36.0000が同じ長さ。"></svg>
+<script type="application/json" id="scene-frictionAuditMap-kinetic">{"type":"frictionAuditMap","phase":"kinetic","m":2,"mus":0.5,"muk":0.3,"g":10,"Fsmall":4,"Fbig":12,"Fang":10,"angDeg":30,"v0":6,"mHeavy":5,"pushT":2,"thetaDeg":30,"musHigh":0.6,"vUp":7,"mt":1,"mb":2,"Fstack":9,"FstackBig":24,"cartA":2,"cartT":2,"trapMus":0.55,"dErr":0.1,"angErr":0.5,"tIncline":2,"mukSmall":0.01,"Fhuge":106,"mukVary":0.1,"mukVary2":0.5}</script>
+<p>動摩擦の監査をします。決め手は「a = μ<sub>k</sub>g で質量が消える」ことです。運動方程式でもエネルギーの収支でも、同じ d = 6.0000 m が得られます。監査の手順は「a = 3.0000 m/s² か」「t = 2.0000 s・d = 6.0000 m か」「KE + W<sub>f</sub> = 0 か」「質量を変えても a と d が同じか」です。次の③では、斜面を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>a = 3.0000 m/s²、止まるまで 2.0000 s、距離は 6.0000 m です。運動エネルギー 36.0000 J は摩擦の仕事 −36.0000 J で消えます。m = 5.0000 kg でも a と d は同じで、90.0000 J と −90.0000 J です。押す場合は仕事 72.0000 J − 36.0000 J = 36.0000 J です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② a = 3.0000 m/s²（= μ<sub>k</sub>g）、t = 2.0000 s、d = 6.0000 m であること、運動エネルギー 36.0000 J と摩擦の仕事 −36.0000 J が消し合うこと、m = 5.0000 kg では f<sub>k</sub> = 15.0000 N・90.0000 J・−90.0000 J でも a と d が同じであること、F = 12.0000 N で 2.0000 s 押すと v = 6.0000 m/s・x = 6.0000 m・仕事 72.0000 J・摩擦 −36.0000 J・ΔKE 36.0000 J であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 斜面の監査：比べるのは tanθ、摩擦は μN</h2>
+<p>斜面を監査します。傾き θ = 30° の斜面では、重力を斜面方向と斜面に垂直な方向に分解します。垂直抗力は N = mg cosθ = 17.3205 N、斜面方向の成分は mg sinθ = 10.0000 N です。滑るかどうかは、斜面方向の成分と上限 μ<sub>s</sub>N の比較で決まります。mg sinθ / (mg cosθ) = tanθ = 0.5774 が μ<sub>s</sub> = 0.5000 より大きいので滑ります。比べるのは sinθ ではなく tanθ です。滑る間の動摩擦力は f<sub>k</sub> = μ<sub>k</sub>N = 5.1962 N で、μ<sub>k</sub>mg = 6.0000 N ではありません。加速度は a = g(sinθ − μ<sub>k</sub> cosθ) = 2.4019 m/s² です。μ<sub>s</sub> = 0.6000 なら tanθ より大きいので静止し、静止摩擦力は mg sinθ = 10.0000 N です。μ<sub>s</sub>N = 10.3923 N は上限であって実際の値ではありません。滑り出す臨界角は θ<sub>c</sub> = arctan μ<sub>s</sub> = 26.5651° です。上向きに打ち上げる場合も監査します。初速度 7.0000 m/s で斜面を上向きに滑らせると、重力の斜面成分と摩擦の両方が減速させるので、減速度は 7.5981 m/s² です。止まるまでの距離は 3.2245 m、時間は 0.9213 s です。エネルギーの内訳は、初めの運動エネルギー 49.0000 J が、位置エネルギーの増加 32.2450 J と摩擦の損失 16.7550 J に分かれます。止まった後は μ<sub>s</sub> &lt; tanθ なので再び滑り下り、摩擦の向きは折返しで反転します。下りは a = 2.4019 m/s² で、出発点に戻る速度は 3.9357 m/s です。運動エネルギーは 15.4900 J で、往復の摩擦の損失は 33.5100 J です。図では、接触点からの N と f<sub>k</sub>、重心からの mg とその成分、角度の弧が見えます。次の④では、重ねた物体を監査します。</p>
+<svg class="fig" data-scene="scene-frictionAuditMap-incline" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="斜面の監査。30°斜面上の物体で接触点からN=17.3205（斜面に垂直）とfk=5.1962（斜面上向き）、重心からmgと成分mg sinθ=10.0000・mg cosθ。tanθ=0.5774で滑りa=2.4019。μs=0.6000では静止しf=10.0000、θc=26.5651。上向きv0=7.0000はd=3.2245で折返し。"></svg>
+<script type="application/json" id="scene-frictionAuditMap-incline">{"type":"frictionAuditMap","phase":"incline","m":2,"mus":0.5,"muk":0.3,"g":10,"Fsmall":4,"Fbig":12,"Fang":10,"angDeg":30,"v0":6,"mHeavy":5,"pushT":2,"thetaDeg":30,"musHigh":0.6,"vUp":7,"mt":1,"mb":2,"Fstack":9,"FstackBig":24,"cartA":2,"cartT":2,"trapMus":0.55,"dErr":0.1,"angErr":0.5,"tIncline":2,"mukSmall":0.01,"Fhuge":106,"mukVary":0.1,"mukVary2":0.5}</script>
+<p>斜面の監査をします。決め手は「N = mg cosθ を先に決め、判定は tanθ と μ<sub>s</sub> の比較、滑れば f = μ<sub>k</sub>N」です。折返しでは摩擦の向きが反転するので、時間で切って監査します。監査の手順は「N = 17.3205 N か」「f<sub>k</sub> = 5.1962 N（μ<sub>k</sub>mg でない）か」「a = 2.4019 m/s² か」「上向きのエネルギーが 49.0000 = 32.2450 + 16.7550 と閉じるか」です。次の④では、重ねた物体を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>N = 17.3205 N、mg sinθ = 10.0000 N、tanθ = 0.5774 で滑り、f<sub>k</sub> = 5.1962 N、a = 2.4019 m/s² です。μ<sub>s</sub> = 0.6000 では静止し f = 10.0000 N、臨界角は 26.5651° です。上向きは減速度 7.5981 m/s² で 3.2245 m 進んで止まり（0.9213 s）、戻り速度は 3.9357 m/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ N = 17.3205 N・mg sinθ = 10.0000 N・tanθ = 0.5774 &gt; μ<sub>s</sub> で滑ること、f<sub>k</sub> = 5.1962 N（= μ<sub>k</sub>N）・a = 2.4019 m/s² であること、μ<sub>s</sub> = 0.6000 では静止し f = 10.0000 N（μ<sub>s</sub>N = 10.3923 N は上限）、θ<sub>c</sub> = 26.5651° であること、上向き 7.0000 m/s では減速度 7.5981 m/s²・d = 3.2245 m・t = 0.9213 s・49.0000 J = 32.2450 J + 16.7550 J、戻り速度 3.9357 m/s・運動エネルギー 15.4900 J・往復の損失 33.5100 J であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 重ねた物体の監査：摩擦が上の物体を加速する</h2>
+<p>重ねた物体を監査します。質量 1.0000 kg の上の物体が、質量 2.0000 kg の下の物体の上に乗っています。床との摩擦はなく、物体の間の摩擦係数は μ<sub>s</sub> = 0.5000、μ<sub>k</sub> = 0.3000 です。下の物体に水平な力を加えると、上の物体を加速できるのは界面の摩擦だけです。上の物体の加速度の上限は、最大静止摩擦力を質量で割った μ<sub>s</sub>g = 5.0000 m/s² です。全体が一体で動ける力の上限は F<sub>max</sub> = 15.0000 N です。F = 9.0000 N では、系の加速度は 3.0000 m/s² です。上の物体には前向きに 3.0000 N の摩擦がはたらき、これが上の物体を加速します。下の物体には反作用で後ろ向きに 3.0000 N がはたらきます。摩擦の向きは、上の物体の運動の向きと同じです。F = 24.0000 N では上限を超えて界面が滑ります。上の物体は動摩擦で a = 3.0000 m/s²、下の物体は a = 10.5000 m/s² で加速し、動摩擦力は 3.0000 N です。台車の場合も監査します。加速度 2.0000 m/s² で加速する台車の上の物体（m = 2.0000 kg）には、前向きに 4.0000 N の摩擦がはたらきます。これは上限 10.0000 N 以下です。2.0000 s で変位は 4.0000 m、速度は 4.0000 m/s になり、摩擦の仕事は +16.0000 J で、運動エネルギーの増加 16.0000 J と一致します。摩擦が正の仕事をしています。台車の加速度が 5.0000 m/s² を超えると物体は滑り出します。図では、界面の接触点から描いた作用反作用の摩擦矢印が見えます。次の⑤では、罠を監査します。</p>
+<svg class="fig" data-scene="scene-frictionAuditMap-stacked" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="重ねた物体の監査。下の物体にF=9.0000、界面の接触点から上の物体へ前向きf=3.0000・下の物体へ後ろ向きf=3.0000、a=3.0000。F=15.0000が限界、F=24.0000では上3.0000・下10.5000。台車では摩擦が正の仕事+16.0000。"></svg>
+<script type="application/json" id="scene-frictionAuditMap-stacked">{"type":"frictionAuditMap","phase":"stacked","m":2,"mus":0.5,"muk":0.3,"g":10,"Fsmall":4,"Fbig":12,"Fang":10,"angDeg":30,"v0":6,"mHeavy":5,"pushT":2,"thetaDeg":30,"musHigh":0.6,"vUp":7,"mt":1,"mb":2,"Fstack":9,"FstackBig":24,"cartA":2,"cartT":2,"trapMus":0.55,"dErr":0.1,"angErr":0.5,"tIncline":2,"mukSmall":0.01,"Fhuge":106,"mukVary":0.1,"mukVary2":0.5}</script>
+<p>重ねた物体の監査をします。決め手は「上の物体の運動方程式では摩擦が唯一の水平な力」であることです。界面の摩擦は作用反作用で、上の物体には前向き、下の物体には後ろ向きです。監査の手順は「a<sub>max</sub> = 5.0000 m/s² か」「F = 9.0000 N で上の摩擦が前向き 3.0000 N か」「F = 24.0000 N で上 3.0000・下 10.5000 m/s² か」「台車の摩擦の仕事が +16.0000 J か」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>a<sub>max</sub> = 5.0000 m/s²、F<sub>max</sub> = 15.0000 N です。F = 9.0000 N では a = 3.0000 m/s² で、上の摩擦は前向き 3.0000 N です。F = 24.0000 N では上が 3.0000 m/s²、下が 10.5000 m/s² です。台車では摩擦 4.0000 N が +16.0000 J の仕事をし、滑り出すのは台車の加速度 5.0000 m/s² です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ a<sub>max</sub> = 5.0000 m/s²・F<sub>max</sub> = 15.0000 N であること、F = 9.0000 N で a = 3.0000 m/s²・上の摩擦が前向き 3.0000 N（下には後ろ向き 3.0000 N）であること、F = 24.0000 N で上が 3.0000 m/s²・下が 10.5000 m/s²・動摩擦 3.0000 N であること、台車（a = 2.0000 m/s²）では摩擦 4.0000 N・x = 4.0000 m・v = 4.0000 m/s・仕事 +16.0000 J = ΔKE 16.0000 J、滑り出す閾値が 5.0000 m/s² であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：状態と N の取り違え</h2>
+<p>罠を監査します。罠①：「斜面の摩擦は μmg」——誤りです。斜面では N = mg cosθ なので f<sub>k</sub> = 5.1962 N で、μ<sub>k</sub>mg = 6.0000 N は +15.4701% の誤りです。加速度も 2.0000 m/s² と誤り、正しくは 2.4019 m/s² です。罠②：「静止摩擦は μ<sub>s</sub>N」——誤りです。F = 4.0000 N のとき実際の f は 4.0000 N で、μ<sub>s</sub>N = 10.0000 N は 2.5000 倍です。罠③：「摩擦は運動に逆らう」——誤りです。台車の上では摩擦 4.0000 N が運動の向きにはたらき、+16.0000 J の仕事をします。摩擦が逆らうのは相対的な滑りです。罠④：「重いほど短く止まる」——誤りです。m = 2.0000 kg でも 5.0000 kg でも止まる距離は 6.0000 m です。a = μ<sub>k</sub>g で質量が消えます。罠⑤：「μ<sub>s</sub> = μ<sub>k</sub>」——誤りです。離れる力は 10.0000 N、滑りを保つ力は 6.0000 N で、滑り出すと摩擦が落ちます。罠⑥：「N はいつも mg」——誤りです。30° 引きでは N = 15.0000 N で、mg = 20.0000 N ではありません。罠⑦：「μ<sub>s</sub> と sinθ を比べる」——誤りです。μ<sub>s</sub> = 0.5500 のとき sin30° = 0.5000 &lt; 0.5500 なので静止と誤りますが、比べるのは tan30° = 0.5774 &gt; 0.5500 で、実際は滑ります。罠⑧：「摩擦の仕事は負」——誤りです。台車では +16.0000 J です。仕事の符号は、摩擦の向きと変位の向きの関係で決まります。図では、罠①②の棒の対比と、罠③〜⑧の数値が見えます。次の⑥では、逆算を監査します。</p>
+<svg class="fig" data-scene="scene-frictionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①棒は18px/Nでμmg6.0000とμkN5.1962（+15.4701%）。②棒は13px/NでμsN10.0000と実際4.0000（2.5000倍）。③摩擦が加速4.0000・仕事+16.0000。④距離は同じ6.0000。⑤離れる10.0000・滑る6.0000。⑥Nは15.0000対20.0000。⑦tanθで比べる。⑧仕事は正にもなる。"></svg>
+<script type="application/json" id="scene-frictionAuditMap-trap">{"type":"frictionAuditMap","phase":"trap","m":2,"mus":0.5,"muk":0.3,"g":10,"Fsmall":4,"Fbig":12,"Fang":10,"angDeg":30,"v0":6,"mHeavy":5,"pushT":2,"thetaDeg":30,"musHigh":0.6,"vUp":7,"mt":1,"mb":2,"Fstack":9,"FstackBig":24,"cartA":2,"cartT":2,"trapMus":0.55,"dErr":0.1,"angErr":0.5,"tIncline":2,"mukSmall":0.01,"Fhuge":106,"mukVary":0.1,"mukVary2":0.5}</script>
+<p>罠の検出には、橋渡し量への立ち返りが必要です。「静止か滑りかを先に決める」「N を決めてから f を決める」「摩擦は相対滑りと逆向き」という切り分けに立ち返れば、8つの罠はすべて防げます。斜面の罠では、N = mg cosθ かどうかが検出の決め手です。次の⑥では、測定値から逆算します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠①は 6.0000 N 対 5.1962 N（+15.4701%、a は 2.0000 対 2.4019 m/s²）、罠②は 10.0000 N 対 4.0000 N（2.5000 倍）、罠③は摩擦 4.0000 N・仕事 +16.0000 J、罠④は距離がどちらも 6.0000 m、罠⑤は 10.0000 N 対 6.0000 N、罠⑥は 15.0000 N 対 20.0000 N、罠⑦は sinθ = 0.5000 &lt; 0.5500 &lt; tanθ = 0.5774 で滑ること、罠⑧は仕事 +16.0000 J です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ μ<sub>k</sub>mg = 6.0000 N が 5.1962 N に対して +15.4701%（a は 2.0000 対 2.4019 m/s²）の誤りであること、μ<sub>s</sub>N = 10.0000 N が実際の 4.0000 N の 2.5000 倍であること、台車の摩擦 4.0000 N が運動を加速し仕事が +16.0000 J であること、止まる距離が質量によらず 6.0000 m であること、離れる力 10.0000 N と滑る力 6.0000 N が違うこと、N = 15.0000 N が mg = 20.0000 N でないこと、sinθ = 0.5000 &lt; μ<sub>s</sub> = 0.5500 &lt; tanθ = 0.5774 で実際は滑ること、摩擦の仕事が +16.0000 J になりうることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：距離と角度から μ を当てる</h2>
+<p>逆算を監査します。止まる距離からの逆算です。初速度 6.0000 m/s で滑らせて止まる距離が 6.0000 m と測れれば、μ<sub>k</sub> = v<sub>0</sub>² / (2gd) = 36.0000 / 120.0000 = 0.3000 と復元できます。距離の読み誤差も監査します。d = 6.1000 m と読めば μ<sub>k</sub> = 0.2951、d = 5.9000 m と読めば μ<sub>k</sub> = 0.3051 です。±0.1000 m の誤差は、μ<sub>k</sub> の ±0.0050 程度の誤差になります。臨界角からの逆算も監査します。斜面を少しずつ傾けて滑り出す角度が 26.5651° と測れれば、μ<sub>s</sub> = tan26.5651° = 0.5000 です。角度の誤差が ±0.5000° あれば、μ<sub>s</sub> は 0.4891 から 0.5110 の範囲になります。離れる力からの逆算も監査します。水平に引いて離れる力が 10.0000 N、N = 20.0000 N なら、μ<sub>s</sub> = 10.0000 / 20.0000 = 0.5000 です。斜面の時刻からの逆算も監査します。30° 斜面を静止から滑らせて 2.0000 s で 4.8038 m 進めば、a = 2.4019 m/s² から μ<sub>k</sub> = 0.3000 が復元できます。3つの経路が同じ μ に閉じることが、逆算の監査の要点です。図では、逆算の連鎖と、距離の読み誤差に対する μ<sub>k</sub> の棒が見えます。次の⑦では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-frictionAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。d=6.0000からμk=0.3000、θc=26.5651からμs=0.5000。距離の棒は20px/mでd=5.9000が0.3051、6.0000が0.3000、6.1000が0.2951。斜面x=4.8038からもμk=0.3000。"></svg>
+<script type="application/json" id="scene-frictionAuditMap-inverse">{"type":"frictionAuditMap","phase":"inverse","m":2,"mus":0.5,"muk":0.3,"g":10,"Fsmall":4,"Fbig":12,"Fang":10,"angDeg":30,"v0":6,"mHeavy":5,"pushT":2,"thetaDeg":30,"musHigh":0.6,"vUp":7,"mt":1,"mb":2,"Fstack":9,"FstackBig":24,"cartA":2,"cartT":2,"trapMus":0.55,"dErr":0.1,"angErr":0.5,"tIncline":2,"mukSmall":0.01,"Fhuge":106,"mukVary":0.1,"mukVary2":0.5}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。距離からは μ<sub>k</sub> が、臨界角と離れる力からは μ<sub>s</sub> が得られます。誤差の伝わり方は式の形で決まります。d は分母にあるので、d が大きいほど μ<sub>k</sub> は小さく読めます。逆算の閉じの点検は、当てた μ から距離や角度を計算し直して測定値に戻ることです。次の⑦では、条件を1つずつ変えた場合を監査します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>d = 6.0000 m から μ<sub>k</sub> = 0.3000（d = 6.1000 m で 0.2951、5.9000 m で 0.3051）です。θ<sub>c</sub> = 26.5651° から μ<sub>s</sub> = 0.5000（±0.5000° で 0.4891／0.5110）、離れる力 10.0000 N からも μ<sub>s</sub> = 0.5000 です。斜面の x = 4.8038 m（2.0000 s）から μ<sub>k</sub> = 0.3000 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ d = 6.0000 m から μ<sub>k</sub> = 0.3000、d = 6.1000 m で 0.2951・5.9000 m で 0.3051 であること、θ<sub>c</sub> = 26.5651° から μ<sub>s</sub> = 0.5000（±0.5000° で 0.4891／0.5110）、離れる力 10.0000 N／N = 20.0000 N から μ<sub>s</sub> = 0.5000 であること、斜面で 2.0000 s に 4.8038 m 進むことから μ<sub>k</sub> = 0.3000 が復元できることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：比例と境目の移動</h2>
+<p>変化の監査をします。A：μ<sub>k</sub> を変えます。μ<sub>k</sub> = 0.1000、0.3000、0.5000 では、a = 1.0000、3.0000、5.0000 m/s²、止まる距離は 18.0000、6.0000、3.6000 m、時間は 6.0000、2.0000、1.2000 s です。距離は 1/μ<sub>k</sub> に比例します。B：斜面の角度を変えます。θ = 20° では tanθ = 0.3640 &lt; μ<sub>s</sub> なので静止します。θ = 30° では滑って a = 2.4019 m/s²、θ = 40° では tanθ = 0.8391 で a = 4.1297 m/s² です。境目は θ<sub>c</sub> = 26.5651° です。C：質量を変えます。m = 1.0000、2.0000、4.0000 kg では f<sub>k</sub> = 3.0000、6.0000、12.0000 N と変わりますが、a = 3.0000 m/s² と d = 6.0000 m は変わりません。D：引く角度を変えます。F = 10.0000 N を 0°、30°、60° で引くと、水平成分は 10.0000、8.6603、5.0000 N、N は 20.0000、15.0000、11.3397 N、上限は 10.0000、7.5000、5.6699 N です。判定は境目、滑る、静止と、単調ではありません。角度を上げると水平成分も上限も減りますが、減り方が違うためです。E：等速で引く力を変えます。一定速度で引き続けるのに必要な力は F(θ) = μ<sub>k</sub>mg / (cosθ + μ<sub>k</sub> sinθ) です。水平では 6.0000 N、θ = 16.6992°（= arctan μ<sub>k</sub>）で最小の 5.7470 N、60° では 7.8967 N です。斜め上に引くと N が減って摩擦が減るため、少し斜めの方が小さい力で引けます。図の棒では、距離の 1/μ<sub>k</sub> 比例と斜面の境目、F(θ) 曲線の最小が見えます。次の⑧では、極限で仕上げます。</p>
+<svg class="fig" data-scene="scene-frictionAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。止まる距離の棒は7.5px/mでμk=0.1000が18.0000、0.3000が6.0000、0.5000が3.6000。斜面のaの棒は30pxでθ=20°静止、30°が2.4019、40°が4.1297。F(θ)曲線はθ2px/°・F20px/Nで最小5.7470（16.6992°）。引く角度は0°境目・30°滑る・60°静止。"></svg>
+<script type="application/json" id="scene-frictionAuditMap-vary">{"type":"frictionAuditMap","phase":"vary","m":2,"mus":0.5,"muk":0.3,"g":10,"Fsmall":4,"Fbig":12,"Fang":10,"angDeg":30,"v0":6,"mHeavy":5,"pushT":2,"thetaDeg":30,"musHigh":0.6,"vUp":7,"mt":1,"mb":2,"Fstack":9,"FstackBig":24,"cartA":2,"cartT":2,"trapMus":0.55,"dErr":0.1,"angErr":0.5,"tIncline":2,"mukSmall":0.01,"Fhuge":106,"mukVary":0.1,"mukVary2":0.5}</script>
+<p>変化の監査をします。Aでは、d が 1/μ<sub>k</sub> に比例することが要点です。Bでは、境目が tanθ と μ<sub>s</sub> の比較で決まることが要点です。Dでは、水平成分と上限の両方が角度で変わるため判定が単調でないことが要点です。Eでは、F(θ) の最小が arctan μ<sub>k</sub> で現れることが要点です。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>μ<sub>k</sub> = 0.1000／0.3000／0.5000 で a = 1.0000／3.0000／5.0000 m/s²、d = 18.0000／6.0000／3.6000 m、t = 6.0000／2.0000／1.2000 s です。斜面は 20° で静止（tanθ = 0.3640）、30° で 2.4019 m/s²、40° で 4.1297 m/s² です。質量では f<sub>k</sub> = 3.0000／6.0000／12.0000 N でも a と d は不変です。引く角度は 0° 境目・30° 滑る・60° 静止で、等速引きの最小は 5.7470 N（16.6992°）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ μ<sub>k</sub> = 0.1000／0.3000／0.5000 で a = 1.0000／3.0000／5.0000 m/s²・d = 18.0000／6.0000／3.6000 m・t = 6.0000／2.0000／1.2000 s であること、斜面が 20°（tanθ = 0.3640）で静止・30° で 2.4019 m/s²・40°（tanθ = 0.8391）で 4.1297 m/s² であること、質量 1.0000／2.0000／4.0000 kg で f<sub>k</sub> = 3.0000／6.0000／12.0000 N でも a と d が不変であること、引く角度 0°／30°／60° で水平成分 10.0000／8.6603／5.0000 N・N 20.0000／15.0000／11.3397 N・上限 10.0000／7.5000／5.6699 N と判定が境目・滑る・静止になること、等速引きの最小が 5.7470 N（16.6992°、水平では 6.0000 N、60° では 7.8967 N）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 極限の監査：発散する距離と消える割合</h2>
+<p>極限を監査します。小さい μ<sub>k</sub> の極限です。μ<sub>k</sub> = 0.0100 では止まる距離は 180.0000 m、時間は 60.0000 s です。d は 1/μ<sub>k</sub> に比例するので、μ<sub>k</sub> → 0 で距離は発散し、摩擦がなければ物体は止まりません。等速で滑る角度の極限も監査します。θ<sub>k</sub> = arctan μ<sub>k</sub> = 16.6992° では、重力の斜面成分と動摩擦がつり合って a = 0.0000 m/s² になり、物体は等速で滑り続けます。大きな力の極限も監査します。F = 106.0000 N で押すと a = 50.0000 m/s² です。摩擦がなければ 53.0000 m/s² で、摩擦による減少の割合は 5.6604% です。F が大きくなるほどこの割合は 0 に近づきます。ただし摩擦力そのものは 6.0000 N のままです。μ<sub>s</sub> = μ<sub>k</sub> の極限も監査します。μ<sub>s</sub> = μ<sub>k</sub> = 0.3000 なら、離れる力は 6.0000 N で、滑り出しても摩擦の落下はありません。f-F グラフの落下は μ<sub>s</sub> &gt; μ<sub>k</sub> の差が生むものです。大きな μ<sub>s</sub> の極限も監査します。μ<sub>s</sub> → ∞ では臨界角 θ<sub>c</sub> = arctan μ<sub>s</sub> は 90° に近づきます。どんな斜面でも滑らない極限です。図では、発散する距離の棒と、大きな F での加速度の棒が見えます。これで監査は閉じます。静止か滑りかを先に決め、N を決めてから f を決める、という切り分けがすべての数値を決めています。</p>
+<svg class="fig" data-scene="scene-frictionAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。止まる距離の棒は0.8px/mでμk=0.0100が180.0000、0.3000が6.0000。加速度の棒は2.2pxでF=106.0000の摩擦あり50.0000と摩擦なし53.0000（割合5.6604%）。θk=16.6992ではa=0.0000、μs→∞でθc→90°。"></svg>
+<script type="application/json" id="scene-frictionAuditMap-limit">{"type":"frictionAuditMap","phase":"limit","m":2,"mus":0.5,"muk":0.3,"g":10,"Fsmall":4,"Fbig":12,"Fang":10,"angDeg":30,"v0":6,"mHeavy":5,"pushT":2,"thetaDeg":30,"musHigh":0.6,"vUp":7,"mt":1,"mb":2,"Fstack":9,"FstackBig":24,"cartA":2,"cartT":2,"trapMus":0.55,"dErr":0.1,"angErr":0.5,"tIncline":2,"mukSmall":0.01,"Fhuge":106,"mukVary":0.1,"mukVary2":0.5}</script>
+<p>極限を監査します。μ<sub>k</sub> → 0 では距離が発散し、θ<sub>k</sub> では加速度がちょうど 0 になります。大きな F では摩擦の割合が消えますが、摩擦力は消えません。極限の監査では、数値の表（⑦）と図の棒の長さが一致するか、極限への近づき方が比例関係と合うかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>μ<sub>k</sub> = 0.0100 では d = 180.0000 m、t = 60.0000 s です。θ<sub>k</sub> = 16.6992° では a = 0.0000 m/s² で等速です。F = 106.0000 N では a = 50.0000 m/s²（摩擦なし 53.0000 m/s²、割合 5.6604%）です。μ<sub>s</sub> = μ<sub>k</sub> では離れる力 6.0000 N で落下はなく、μ<sub>s</sub> → ∞ で θ<sub>c</sub> → 90° です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ μ<sub>k</sub> = 0.0100 で d = 180.0000 m・t = 60.0000 s（d ∝ 1/μ<sub>k</sub> で発散）であること、θ<sub>k</sub> = 16.6992° で a = 0.0000 m/s²（等速で滑る）であること、F = 106.0000 N で a = 50.0000 m/s²（摩擦なし 53.0000 m/s²、割合 5.6604%）であること、μ<sub>s</sub> = μ<sub>k</sub> = 0.3000 では離れる力 6.0000 N で落下がないこと、μ<sub>s</sub> → ∞ で θ<sub>c</sub> → 90° であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第76問です。切り分けでは、摩擦は「静止か滑りか」を先に決め、次に垂直抗力 N を決め、最後に摩擦力 f を決める順序で決まり、静止摩擦は上限の範囲で調整され、動摩擦は μ<sub>k</sub>N で一定になることを見ました。①静止摩擦の監査では、f = 4.0000 N の調整と (10.0000, 10.0000) からの落下を見ました。②動摩擦の監査では、a = μ<sub>k</sub>g で止まる距離が質量によらないことを見ました。③斜面の監査では、判定が tanθ と μ<sub>s</sub> の比較で、摩擦が μN であることを見ました。④重ねた物体の監査では、摩擦が上の物体を加速し、正の仕事をすることを見ました。⑤罠の監査では、状態と N の8つの取り違えを見ました。⑥逆算測定では、距離と角度から μ を当てました。⑦変化の監査では、距離が 1/μ<sub>k</sub> に比例し、引く角度の判定が単調でないことを見ました。⑧極限の監査では、距離の発散と等速で滑る角度を見ました。静止か滑りか・N・向きで切り分け、橋渡し量「N・f・μ・a」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="slope.html">第1問：斜面上の物体の力の図示 — 高校物理攻略</a>（第1問は力の分解と図示の土台。IU は N と f の決まり方の監査）、<a href="banked-curve-map.html">組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査</a>（IK は静止摩擦が向心力を供給する監査。IU は静止摩擦の調整の監査）、<a href="work-energy-audit-map.html">組み合わせ問題IR：切り分けマップ第73問 仕事とエネルギーの監査——仕事は力×距離ではない、向きと経路で決まる：切り分けマップ→仕事の監査→運動エネルギー定理と重力の監査→ばねと摩擦の監査→仕事率の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IR は摩擦の仕事の監査。IU は摩擦力そのものの監査）、<a href="vt-graph-audit-map.html">組み合わせ問題IT：切り分けマップ第75問 v-tグラフと等加速度の監査——傾きと面積で運動を切る：切り分けマップ→傾きの監査→面積の監査→公式の監査→出会いの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（前問。IT は傾きと面積の監査。IU は止まる運動の力の側の監査）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboFrictionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
