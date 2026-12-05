@@ -1727,6 +1727,13 @@
   <p><a href="content/mechanics/lens-audit-map.html">切り分けマップ第82問 レンズの監査——像は光線の交点、倍率は符号で読む：切り分けマップ→結像の監査→共役点と倍率の監査→虚像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-lens-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JB：切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第83問。節点の切り分け（符号付き電流の保存 I1 + I2 = I3）と輪の切り分け（各枝の式 V = E1 − I1R1 = E2 − I2R2 = I3R3 が同じ V を与え、どの輪でも電圧が閉じる）と電力の切り分け（起電力の電力 E・I の符号が供給と吸収を分け、供給の正味が熱に一致する）（切り分けマップ→節点→輪→電力→グラフ→罠→逆算→変化→極限）で切り、橋渡し量（V・I1・I2・I3・I・R・E・I）でつなぐ。設定は上節点 A と下レールの間の3枝で、E1 = 12.0000 V・R1 = 2.0000 Ω、E2 = 6.0000 V・R2 = 3.0000 Ω、負荷 R3 = 6.0000 Ω、I1・I2 は上向き、I3 は下向きに定義。第19問（直流回路）とは違い、JB は内部抵抗と合成抵抗の基本ではなく、2つの起電力と負荷の節点・輪・電力を符号付きで数値監査する。HO（端子電圧 V = E − Ir）とは違い、JB は1つの電池の端子ではなく、2枝の電位が1つの節点で一致することの監査。IL（直列・並列と電力配分）とは違い、JB は抵抗の接続の監査ではなく、起電力の吸収まで含めた電力配分の監査。HI（ホイートストンブリッジ）とは違い、JB は比の零位ではなく、枝電流の零点で起電力を当てる監査。①節点：V = 8.0000 V、I1 = 2.0000 A、I2 = −0.6667 A、I3 = 1.3333 A。②輪：降下 4.0000・−2.0000・8.0000 V、3つの輪が閉じる。③電力：E1 供給 24.0000 W、E2 吸収 4.0000 W、熱 20.0000 W、負荷の配分 44.4444%。④グラフ：I2 = 0 は E2 = 9.0000 V、I1 = 0 は E2 = 18.0000 V。⑤罠：右枝無視 +12.5000%・絶対値の和 +100.0000%・符号のずれ 8.0000 W・V = E2・無負荷の循環。⑥逆算：E2 = 6.0000 V の復元、零点法 ±0.0450 V。⑦変化：E2 = 12.0000 V で負荷の配分 83.3333%。⑧極限：循環 1.2000 A・短絡 8.0000 A で発熱 0・枝電流の発散。橋渡し量は「V・I1・I2・I3・I・R・E・I」。</p>
+  <p><a href="content/mechanics/kirchhoff-audit-map.html">切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-kirchhoff-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2502,6 +2509,8 @@
       p.comboGasStateAuditMapDone ? '進捗：組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-lens-audit-map').textContent =
       p.comboLensAuditMapDone ? '進捗：組み合わせ問題JA：切り分けマップ第82問 レンズの監査——像は光線の交点、倍率は符号で読む：切り分けマップ→結像の監査→共役点と倍率の監査→虚像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JA：切り分けマップ第82問 レンズの監査——像は光線の交点、倍率は符号で読む：切り分けマップ→結像の監査→共役点と倍率の監査→虚像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-kirchhoff-audit-map').textContent =
+      p.comboKirchhoffAuditMapDone ? '進捗：組み合わせ問題JB：切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JB：切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2822,6 +2831,7 @@
     document.getElementById('progress-combo-photoelectric-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-gas-state-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-lens-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-kirchhoff-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
