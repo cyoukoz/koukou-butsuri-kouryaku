@@ -17490,10 +17490,10 @@ function newtonsRingsAuditMapDerived(data) {
     ],
     resLine: seg(120 + resUm / 1000 * 200, 52, 120 + resUm / 1000 * 200, 140),
     mmaxBars: [
-      barH(120, 172, limit.mMaxExact, 0.000045, 11),
-      barH(120, 192, limit.mMaxApprox, 0.000045, 11),
+      barH(120, 172, limit.mMaxExact, 0.000042, 11),
+      barH(120, 192, limit.mMaxApprox, 0.000042, 11),
     ],
-    fieldRect: { x: 270, y: 165, w: 115, h: 63 },
+    fieldRect: { x: 322, y: 165, w: 63, h: 63 },
     captionYs: [306],
   };
   return {
@@ -47890,6 +47890,7 @@ if (scene.type === 'newtonsRingsAuditMap') {
     if (!checkBarsH(d.limitG.bars) || !checkBarsH(d.limitG.mmaxBars)) return ['極限図の棒が一致しません'];
     if (!near(d.limitG.resLine.x1, 120 + d.resUm / 1000 * 200, 1e-12)) return ['極限図の分解能の線が一致しません'];
     if (!rel(d.limitG.mmaxBars[0].val, d.limit.mMaxExact) || !rel(d.limitG.mmaxBars[1].val, d.limit.mMaxApprox)) return ['極限図のm_maxの値が一致しません'];
+    if (!(d.limitG.mmaxBars[0].endX + 56 < d.limitG.fieldRect.x && d.limitG.mmaxBars[1].endX + 56 < d.limitG.fieldRect.x)) return ['極限図のm_maxの棒が一様暗パネルに隠れます'];
     if (d.mapBoxes.length !== 8) return ['マップの数が一致しません'];
     for (const gg of [d.mp, d.darkG, d.spacingG, d.intensityG, d.graphG, d.trapG, d.inverseG, d.varyG, d.limitG]) {
       for (const yy of gg.captionYs) if (!(yy <= 306)) return ['キャプションの最終行が y≤306 を満たしません'];
@@ -82176,7 +82177,7 @@ function drawBase(svg, scene) {
         txtS(b.endX + 6, b.y + 9, String(Math.round(b.val)), 10, '#b00');
       });
       rect(g.fieldRect.x, g.fieldRect.y, g.fieldRect.w, g.fieldRect.h, '#333');
-      txtS(270, 246, 'R→∞：一様に暗', 11);
+      txtEndS(385, 246, 'R→∞：一様に暗', 11);
       txtS(24, 246, 'n=' + f4(d.nGlass) + 'で反射' + f4(d.limit.reflMatched), 11);
       txtS(24, 268, 'λ→0：環は中心へ', 11);
       txt(24, 306, '間隔' + f4(d.resUm) + 'μmで環は合体', '#b00');
