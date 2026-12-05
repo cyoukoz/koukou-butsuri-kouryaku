@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h1>
+<p>進行波を監査します。主設定は、弦を +x 方向へ進む横波 y = A sin(kx − ωt) で、振幅が A = 0.0500 m、波長が λ = 0.8000 m、振動数が f = 5.0000 Hz です。弦の線密度は μ = 0.02500 kg/m、張力は T = 0.4000 N です。波速は v = √(T/μ) = 4.0000 m/s、周期は 0.2000 s、波数は k = 7.8540 rad/m、角振動数は ω = 31.4159 rad/s です。求めるものは、(1) 波速の決まり方、(2) 位相の伝わり方、(3) y-x グラフの読み方、(4) y-t グラフの読み方と粒子の速さ、(5) 罠4つ、(6) 測定値からの逆算、(7) 条件を変えた場合、(8) 極限の振る舞い、です。答えの一部は先に言っておくと、「進む」のは位相（波形）だけで、媒質の粒子はその場で振動するだけです。粒子の最大の速さは Aω = <strong>1.5708 m/s</strong> で、波速 4.0000 m/s とは別物です。核心は、<strong>波速 v = fλ = √(T/μ) は媒質（張力と線密度）が決めて振幅によらず、位相 φ = kx − ωt が一定の点が速さ v で進み、粒子の速度は u = −v(∂y/∂x) で波形の傾きと結ばれる</strong>ということです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>粒子の速さを波速だと思うこと</strong>です。粒子の最大速さ 1.5708 m/s と波速 4.0000 m/s の比は Ak = 0.3927 で、取り違えると 2.5465 倍の過大評価になります。2つ目は、<strong>振幅を大きくすれば波速も大きくなると思うこと</strong>です。A を2倍にしても v は 4.0000 m/s のままで、変わるのは粒子の速さと電力だけです。3つ目は、<strong>y-x グラフを粒子の軌跡と読むこと</strong>です。y-x グラフはある瞬間の全員の写真で、粒子は ±0.0500 m の範囲を上下するだけです。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</strong>で、切り分け軸は「速さの切り分け（v は T と μ が決め、A によらない）」「グラフの切り分け（y-x は写真、y-t は履歴で、符号と読み方が違う）」「粒子の切り分け（粒子の速さ Aω と波速 v は別物で、u = −v(∂y/∂x) で結ばれる）」です。橋渡し量は、v、f、λ、φ（位相）、Aω（粒子の最大速さ）です。</p>
+<p><strong>モデルの明記：</strong>弦は一様で、変位は小さく、波は境界のない弦を +x 方向へ進む横波とします。波速は v = √(T/μ) で与えられ、小振幅の線形モデルでは振幅や振動数にはよりません。各粒子は平衡位置のまわりで単振動し、平均電力は P = (1/2)μvω²A² で与えられます。本問は境界のない進行波そのものの位相伝播の監査で、反射・固有振動・節と腹は扱いません。表示は小数4桁とし、小さい電力 0.001234 W だけ小数6桁で示します。丸めの判定はすべて正確な値から行います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>波速</td><td>v = 4.0000 m/s、周期 0.2000 s</td><td>v = √(T/μ) = fλ = ω/k</td></tr>
+<tr><td>位相</td><td>k = 7.8540 rad/m、ω = 31.4159 rad/s</td><td>φ = kx − ωt、Δφ = kΔx</td></tr>
+<tr><td>y-x（写真）</td><td>山 x = 0.2000 m、谷 x = 0.6000 m、最大傾き 0.3927</td><td>y = A sin(kx)（t = 0）</td></tr>
+<tr><td>y-t（履歴）</td><td>t = T/4 で −0.0500 m、粒子の最大速さ 1.5708 m/s</td><td>y = −A sin(ωt)（x = 0）</td></tr>
+<tr><td>電力</td><td>P = 0.1234 W</td><td>P = (1/2)μvω²A²、u = −v(∂y/∂x)</td></tr>
+</table>
+<p>土台になっている問題：<a href="travelling-wave.html">第23問：進行波・位相 — 高校物理攻略</a>（第23問は進行波の式 y = A sin 2π(t/T − x/λ) で、t を固定すれば波形・x を固定すれば振動になること、右の点は位相が 2πx/λ だけ遅れること、媒質の点はその場で振動することの土台です。IX はその位相の伝わり方と粒子の速さを数値で監査します）、<a href="standing-wave-audit-map.html">組み合わせ問題IW：切り分けマップ第78問 定常波の監査——節と腹は境界条件で決まる：切り分けマップ→波速の監査→基本振動の監査→倍振動の監査→重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IW は両端固定の境界条件が λ = 2L/n を決める監査です。IX は境界のない進行波そのものの監査で、固有振動・節腹は扱いません）、<a href="standing-wave.html">第14問：定常波・共鳴 — 高校物理攻略</a>（第14問は行きの波と帰りの波が重なって節と腹ができる土台です。IX の進行波は、その重ね合わせの材料になる1つの波です）、<a href="doppler-audit-map.html">組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IP は波長が変わるのは音源が媒質に対して動くときだけという、波速と観測の切り分けの監査です。IX は媒質に対する波速と、媒質の粒子の速さの切り分けです）。前問：<a href="standing-wave-audit-map.html">組み合わせ問題IW：切り分けマップ第78問 定常波の監査——節と腹は境界条件で決まる：切り分けマップ→波速の監査→基本振動の監査→倍振動の監査→重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IW は境界が波長を決める監査です。IX では境界を外し、波形が進むこと自体を監査します）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で波速を監査します。②で位相を監査します。③で y-x グラフを監査します。④で y-t グラフを監査します。⑤で罠を監査します。⑥で逆算します。⑦で変化を監査します。⑧で極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-travellingWaveAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①波速4.0000。②位相1.5708。③写真0.0500。④履歴1.5708。⑤罠2.5465。⑥逆算0.8000。⑦変化0.4000。⑧極限40.0000。下段は進行波の写真で、山の進行矢印と粒子の速度矢印の対比。橋渡し量はv・λ・φ。"></svg>
+<script type="application/json" id="scene-travellingWaveAuditMap-map">{"type":"travellingWaveAuditMap","phase":"map","A":0.05,"lam":0.8,"f":5,"mu":0.025,"T":0.4,"obsDist":0.4,"obsTime":0.1,"sens":0.01,"fVary":10,"AVary":0.1,"TVary":1.6,"ASmall":0.005,"fLow":0.5,"tLong":10,"xMark":0.1,"dtCrest":0.5}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①波速の監査</td><td>v = √(T/μ) = fλ</td><td>v は媒質だけ、3経路一致</td><td><strong>v = 4.0000 m/s</strong></td></tr>
+<tr><td>②位相の監査</td><td>Δφ = kΔx</td><td>π/2・逆位相・同位相</td><td><strong>Δφ = 1.5708 rad</strong></td></tr>
+<tr><td>③y-xグラフの監査</td><td>y = A sin(kx)</td><td>山・谷・ゼロと傾き</td><td><strong>山 0.0500 m</strong></td></tr>
+<tr><td>④y-tグラフの監査</td><td>y = −A sin(ωt)</td><td>符号反転と u = −v(∂y/∂x)</td><td><strong>Aω = 1.5708 m/s</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>写真と履歴への立ち返り</td><td>罠4つ</td><td><strong>2.5465 倍</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>λ = v/f、T = μv²</td><td>山の移動から復元</td><td><strong>λ = 0.8000 m</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>v は媒質、λ = v/f</td><td>f・A・T の変化</td><td><strong>λ = 0.4000 m</strong></td></tr>
+<tr><td>⑧極限の監査</td><td>A → 0 でも v は不変</td><td>電力と位相差の極限</td><td><strong>40.0000 m</strong></td></tr>
+</table>
+<ul>
+<li>① 波速——v = 4.0000 m/s が √(T/μ)・fλ・ω/k の3経路で一致します。山は 0.5000 s で 2.0000 m、1周期で 0.8000 m 進みます</li>
+<li>② 位相——k = 7.8540 rad/m、ω = 31.4159 rad/s です。Δx = 0.2000 m で 1.5708 rad、0.4000 m で逆位相、0.8000 m で同位相です</li>
+<li>③ y-x——山は x = 0.2000 m、谷は x = 0.6000 m、x = 0.1000 m で y = 0.0354 m、最大傾きは 0.3927 です</li>
+<li>④ y-t——x = 0 では t = 0.0500 s で −0.0500 m、粒子の最大速さは 1.5708 m/s、平均電力は 0.1234 W です</li>
+<li>⑤ 罠：粒子の速さ＝波速（2.5465 倍）・A2倍で v も2倍・y-x は軌跡ではない・周期間隔の写真は凍って見える、の4つです</li>
+<li>⑥ 逆算——山の移動 0.4000 m／0.1000 s から v = 4.0000 m/s、λ = 0.8000 m、A = 0.0500 m、T = 0.4000 N が復元できます</li>
+<li>⑦ 変化——f = 10.0000 Hz で λ = 0.4000 m、T = 1.6000 N で v = 8.0000 m/s・λ = 1.6000 m です</li>
+<li>⑧ 極限——A = 0.005000 m で電力は 0.001234 W、10.0000 s 後も粒子は ±0.0500 m の範囲内です</li>
+</ul>
+<p>図の縮尺：マップ下段は横が 200 px/m、振幅が 480 px/m、v の矢印が 11 px/(m/s)、粒子の速度矢印が 10 px/(m/s) です。①波速図は横が 125 px/m、振幅が 640 px/m、山の移動矢印が 125 px/m、v の棒が 40 px/(m/s) です。②位相図は横が 375 px/m、振幅が 880 px/m、ブラケットが 375 px/m です。③y-x 図は横が 375 px/m、振幅が 880 px/m で、接線は傾き 0.3927 に縦横縮尺の比 880/375 を掛けた図の傾きで描きます。④y-t 図は横が 1400 px/s、振幅が 800 px/m、粒子の速度矢印が 25 px/(m/s) です。⑤罠の図は横が 375 px/m、振幅が 800 px/m、粒子の速度矢印が 26 px/(m/s)、v の矢印が 18 px/(m/s)、棒が 40 px/(m/s) です。⑥逆算の棒は λ が 200 px/m、T が 300 px/N です。⑦変化図は横が 375 px/m、振幅が 560 px/m、v の矢印が 18 px/(m/s)、電力の棒が 300 px/W です。⑧極限図は横が 375 px/m、振幅が 720 px/m、v の矢印が 18 px/(m/s)、粒子の最大速さの棒が 90 px/(m/s) です。波形の曲線は y = A sin(kx − ωt) の計算で描き、粒子の速度矢印は粒子の点から出て長さは |u|×縮尺、棒と矢印はすべて値×縮尺で決まります。</p>
+
+<div class="step" id="step1">
+<h2>① 波速の監査：v は媒質で決まる</h2>
+<p>波速を監査します。弦を伝わる波の速さは v = √(T/μ) = √(0.4000 / 0.02500) = 4.0000 m/s です。決めるのは張力と線密度という媒質の量だけで、振幅 A にはよりません。2つの経路で閉じます。fλ = 5.0000 × 0.8000 = 4.0000 m/s、ω/k = 31.4159 / 7.8540 = 4.0000 m/s で、3経路が一致します。周期は 1/f = 0.2000 s です。山の進み方も監査します。山は 0.5000 s で 2.0000 m 進み、1周期の 0.2000 s ではちょうど λ = 0.8000 m 進みます。振幅を2倍にしても v は 4.0000 m/s のままです。振幅が変えるのは粒子の速さと電力で、④と⑤で監査します。図では、t = 0 と t = 0.5000 s の写真で山が 2.0000 m ずれることと、3経路の棒が同じ長さになることが見えます。次の②では、この v で進む位相を監査します。</p>
+<svg class="fig" data-scene="scene-travellingWaveAuditMap-wavespeed" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="波速の監査。実線がt=0、破線がt=0.5000の波形で、山は2.0000m進む。vの棒は40pxで√(T/μ)・fλ・ω/kの3経路とも4.0000。vは媒質が決め、1周期で山は0.8000m進む。"></svg>
+<script type="application/json" id="scene-travellingWaveAuditMap-wavespeed">{"type":"travellingWaveAuditMap","phase":"wavespeed","A":0.05,"lam":0.8,"f":5,"mu":0.025,"T":0.4,"obsDist":0.4,"obsTime":0.1,"sens":0.01,"fVary":10,"AVary":0.1,"TVary":1.6,"ASmall":0.005,"fLow":0.5,"tLong":10,"xMark":0.1,"dtCrest":0.5}</script>
+<p>波速の監査をします。手順は「v の式に現れる量だけが v を変える」と切り分けることです。√(T/μ) に現れるのは T と μ だけで、A は現れません。監査の手順は「v = 4.0000 m/s が3経路で一致するか」「周期が 0.2000 s か」「山が 0.5000 s で 2.0000 m、1周期で 0.8000 m 進むか」「A を変えても v が同じか」です。次の②では、位相を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v = 4.0000 m/s です。次の②では、位相 φ = kx − ωt が一定の点がこの v で進むことを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① v = √(T/μ) = 4.0000 m/s が fλ = 4.0000 m/s・ω/k = 4.0000 m/s と一致すること、周期が 0.2000 s であること、山が 0.5000 s で 2.0000 m・1周期で 0.8000 m 進むこと、A を2倍にしても v = 4.0000 m/s のままであることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 位相の監査：φ が一定の点が進む</h2>
+<p>位相を監査します。波の位相は φ = kx − ωt で、k = 2π/λ = 7.8540 rad/m、ω = 2πf = 31.4159 rad/s です。φ が一定の点は kx − ωt = 一定を満たすので、x は時間とともに ω/k = 4.0000 m/s で増えます。つまり「進む」のは位相の一定の点（山や谷の形）です。2点の位相差は Δφ = kΔx で決まります。Δx = 0.2000 m（λ/4）では 1.5708 rad（π/2）、Δx = 0.4000 m では 3.1416 rad で逆位相、Δx = 0.8000 m では 6.2832 rad で同位相です。Δx = 0.1000 m では 0.7854 rad です。右の点ほど位相が進んでいて、同じ形が右へ移ることで波形が進みます。図では、Δx = 0.2000 m のブラケットと、その位相差 1.5708 rad が見えます。次の③では、t を固定した写真を監査します。</p>
+<svg class="fig" data-scene="scene-travellingWaveAuditMap-phase" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="位相の監査。t=0の波形にx=0・0.2000・0.4000・0.8000の印。Δx=0.2000のブラケットでΔφ=1.5708。Δx=0.4000で3.1416の逆位相、0.8000で6.2832の同位相、0.1000で0.7854。"></svg>
+<script type="application/json" id="scene-travellingWaveAuditMap-phase">{"type":"travellingWaveAuditMap","phase":"phase","A":0.05,"lam":0.8,"f":5,"mu":0.025,"T":0.4,"obsDist":0.4,"obsTime":0.1,"sens":0.01,"fVary":10,"AVary":0.1,"TVary":1.6,"ASmall":0.005,"fLow":0.5,"tLong":10,"xMark":0.1,"dtCrest":0.5}</script>
+<p>位相の監査をします。決め手は「位相差は距離に k を掛けたもの」であることです。1波長進むと位相は 2π 進み、形は元に戻ります。監査の手順は「k = 7.8540 rad/m・ω = 31.4159 rad/s か」「Δφ = kΔx で 0.7854・1.5708・3.1416・6.2832 rad になるか」「ω/k が v = 4.0000 m/s と一致するか」です。次の③では、y-x グラフを監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>k = 7.8540 rad/m、ω = 31.4159 rad/s です。Δx = 0.1000・0.2000・0.4000・0.8000 m の位相差は 0.7854・1.5708・3.1416・6.2832 rad です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② φ = kx − ωt で k = 7.8540 rad/m・ω = 31.4159 rad/s であること、Δφ = kΔx で Δx = 0.2000 m が 1.5708 rad（π/2）、0.4000 m が 3.1416 rad（逆位相）、0.8000 m が 6.2832 rad（同位相）、0.1000 m が 0.7854 rad であること、φ 一定の点が ω/k = 4.0000 m/s で進むことを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ y-x グラフの監査：t = 0 の写真</h2>
+<p>y-x グラフを監査します。t = 0 を固定すると y = A sin(kx) で、これは「ある瞬間の全員の写真」です。横軸は位置 x、縦軸はその位置の粒子の変位です。山は x = 0.2000 m で y = 0.0500 m、谷は x = 0.6000 m で y = −0.0500 m、ゼロは x = 0、0.4000、0.8000 m です。x = 0.1000 m では y = 0.0354 m です。波形の傾きも監査します。傾き ∂y/∂x = Ak cos(kx) の最大は Ak = 0.3927 で、x = 0 では傾きが +0.3927 になります。この傾きは次の④で粒子の速度と結ばれます。図では、山・谷・ゼロの印と、x = 0 の接線が見えます。写真の曲線は粒子の軌跡ではありません。その点は⑤で監査します。次の④では、x を固定した履歴を監査します。</p>
+<svg class="fig" data-scene="scene-travellingWaveAuditMap-yxgraph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="y-xグラフの監査。t=0の写真で山はx=0.2000で0.0500、谷はx=0.6000で−0.0500、ゼロは0・0.4000・0.8000。x=0の接線の傾きは0.3927。x=0.1000でy=0.0354。"></svg>
+<script type="application/json" id="scene-travellingWaveAuditMap-yxgraph">{"type":"travellingWaveAuditMap","phase":"yxgraph","A":0.05,"lam":0.8,"f":5,"mu":0.025,"T":0.4,"obsDist":0.4,"obsTime":0.1,"sens":0.01,"fVary":10,"AVary":0.1,"TVary":1.6,"ASmall":0.005,"fLow":0.5,"tLong":10,"xMark":0.1,"dtCrest":0.5}</script>
+<p>y-x グラフの監査をします。決め手は「横軸は位置で、曲線は全員の変位を並べたもの」であることです。山の位置は kx = π/2 から、谷は kx = 3π/2 から決まります。監査の手順は「山が x = 0.2000 m・谷が x = 0.6000 m か」「ゼロが 0・0.4000・0.8000 m か」「x = 0.1000 m で y = 0.0354 m か」「最大傾きが Ak = 0.3927 か」です。次の④では、y-t グラフを監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>山は x = 0.2000 m（y = 0.0500 m）、谷は x = 0.6000 m（y = −0.0500 m）、ゼロは x = 0、0.4000、0.8000 m です。x = 0.1000 m で y = 0.0354 m、最大傾きは 0.3927 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ t = 0 で y = A sin(kx) となり、山が x = 0.2000 m・y = 0.0500 m、谷が x = 0.6000 m・y = −0.0500 m、ゼロが x = 0・0.4000・0.8000 m であること、x = 0.1000 m で y = 0.0354 m であること、最大傾きが Ak = 0.3927 で x = 0 の傾きが +0.3927 であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ y-t グラフの監査：x = 0 の履歴</h2>
+<p>y-t グラフを監査します。x = 0 を固定すると y = −A sin(ωt) で、これは「1人の履歴」です。y-x の写真と比べて符号が反転します。t = 0.0500 s（周期の1/4）では y = −0.0500 m、t = 0.1500 s では y = +0.0500 m です。粒子の速さも監査します。粒子の速度は u = ∂y/∂t = −Aω cos(kx − ωt) で、最大は Aω = 1.5708 m/s（y = 0 を通るとき）です。最大加速度は Aω² = 49.3480 m/s² です。監査恒等式 u = −v(∂y/∂x) を点検します。(x = 0, t = 0) では傾きが +0.3927 なので −v×傾き = −1.5708 m/s で、直接の −Aω = −1.5708 m/s と2経路で一致します。波形が右へ進む分、粒子は傾きと逆向きに動きます。平均電力は P = (1/2)μvω²A² = 0.1234 W です。図では、t = T/4 で −A になる符号反転と、原点の粒子の速度矢印が見えます。次の⑤では、罠を監査します。</p>
+<svg class="fig" data-scene="scene-travellingWaveAuditMap-ytgraph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="y-tグラフの監査。x=0の履歴でt=0.0500で−0.0500、t=0.1500で+0.0500と符号が反転する。原点の粒子の速度は−1.5708。y=−A sin(ωt)、Aω=1.5708、P=0.1234W。"></svg>
+<script type="application/json" id="scene-travellingWaveAuditMap-ytgraph">{"type":"travellingWaveAuditMap","phase":"ytgraph","A":0.05,"lam":0.8,"f":5,"mu":0.025,"T":0.4,"obsDist":0.4,"obsTime":0.1,"sens":0.01,"fVary":10,"AVary":0.1,"TVary":1.6,"ASmall":0.005,"fLow":0.5,"tLong":10,"xMark":0.1,"dtCrest":0.5}</script>
+<p>y-t グラフの監査をします。決め手は「横軸は時間で、曲線は1人の変位の履歴」であることです。同じ sin の形でも、y-x とは符号と読み方が違います。監査の手順は「t = T/4 で −A になるか」「粒子の最大速さが Aω = 1.5708 m/s か」「u = −v(∂y/∂x) が (0, 0) で2経路一致するか」「平均電力が 0.1234 W か」です。次の⑤では、罠4つを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>x = 0 では t = 0.0500 s で y = −0.0500 m、t = 0.1500 s で y = +0.0500 m です。粒子の最大速さは 1.5708 m/s、最大加速度は 49.3480 m/s²、平均電力は 0.1234 W です。(0, 0) の粒子速度は −1.5708 m/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ x = 0 で y = −A sin(ωt) と符号が反転し、t = 0.0500 s で −0.0500 m・t = 0.1500 s で +0.0500 m であること、粒子の最大速さが Aω = 1.5708 m/s・最大加速度が Aω² = 49.3480 m/s² であること、(0, 0) で傾き +0.3927 から u = −v(∂y/∂x) = −1.5708 m/s が −Aω と一致すること、平均電力が P = 0.1234 W であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：写真と履歴への立ち返り</h2>
+<p>罠を監査します。罠①：「粒子の速さ＝波速」——誤りです。粒子の最大速さは 1.5708 m/s、波速は 4.0000 m/s で、比は Ak = 0.3927 です。粒子の速さを波速だと思うと 2.5465 倍の過大評価になります。山の粒子は速度が0で、速さが最大になるのは y = 0 の粒子だけです。罠②：「A を2倍にすると v も2倍」——誤りです。v は 4.0000 m/s のままで、粒子の最大速さだけが 3.1416 m/s、電力は4倍の 0.4935 W になります。罠③：「y-x グラフは粒子の軌跡」——誤りです。粒子は ±0.0500 m の範囲を上下するだけで、1周期後の変位は0です。その間に山は 0.8000 m 進みます。罠④：「周期ごとに写真を撮れば波の動きが分かる」——誤りです。0.2000 s ごとに写真を撮ると、山は写真の間に 0.8000 m 進んでいるのに同位相で重なり、波が止まって見えます。図では、水平の v の矢印と鉛直の粒子の速度矢印の対比、山の粒子の u = 0 が見えます。次の⑥では、逆算を監査します。</p>
+<svg class="fig" data-scene="scene-travellingWaveAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。波速の矢印v=4.0000は水平、粒子の速度矢印は鉛直で長さは速さに比例し、山の粒子はu=0。x=0の粒子は−1.5708。棒は粒子の最大速さ1.5708と波速4.0000の対比。粒子は±0.0500の範囲だけ、写真間隔0.2000で山は0.8000進む。"></svg>
+<script type="application/json" id="scene-travellingWaveAuditMap-trap">{"type":"travellingWaveAuditMap","phase":"trap","A":0.05,"lam":0.8,"f":5,"mu":0.025,"T":0.4,"obsDist":0.4,"obsTime":0.1,"sens":0.01,"fVary":10,"AVary":0.1,"TVary":1.6,"ASmall":0.005,"fLow":0.5,"tLong":10,"xMark":0.1,"dtCrest":0.5}</script>
+<p>罠の検出には、写真と履歴への立ち返りが必要です。「進むのは位相」「粒子はその場で振動する」「v は媒質が決める」に立ち返れば、4つの罠はすべて防げます。写真の罠では、撮影間隔が周期の整数倍かどうかが検出の決め手です。次の⑥では、測定値から逆算します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠①は 1.5708 対 4.0000 m/s（2.5465 倍、比 Ak = 0.3927）、罠②は v = 4.0000 m/s のままで粒子の最大速さ 3.1416 m/s・電力 0.4935 W、罠③は粒子の変位0に対して山は 0.8000 m、罠④は 0.2000 s 間隔の写真で山が 0.8000 m 進んでも止まって見えます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 粒子の最大速さ 1.5708 m/s と波速 4.0000 m/s の比が Ak = 0.3927 で取り違えが 2.5465 倍の過大評価であること、A2倍でも v = 4.0000 m/s のままで粒子の最大速さが 3.1416 m/s・電力が 0.4935 W であること、粒子が ±0.0500 m の範囲だけで1周期後の変位が0・山は 0.8000 m 進むこと、0.2000 s 間隔の写真では山が 0.8000 m 進んでも同位相で止まって見えることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：山の移動から当てる</h2>
+<p>逆算を監査します。山の移動からの逆算です。山が 0.1000 s で 0.4000 m 進んだと観測されれば、v = 0.4000 / 0.1000 = 4.0000 m/s です。f = 5.0000 Hz と合わせて λ = v/f = 0.8000 m が復元できます。粒子の速さからの逆算も監査します。粒子の最大速さ 1.5708 m/s が測れれば、A = 1.5708 / (2πf) = 0.0500 m が復元できます。張力の逆算は T = μv² = 0.4000 N です。測定誤差の伝わり方も監査します。v が +1% ずれると、λ は 0.8080 m（+1.0000%）と比例してずれ、T は +2.0100% と二乗で増幅されます。図では、山の移動から T への連鎖と、λ・T の感度の棒が見えます。次の⑦では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-travellingWaveAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。山の移動0.4000からv=4.0000、λ=v/fで0.8000、T=μv²で0.4000。λの棒は200px/mで0.8000と0.8080、Tの棒は300px/Nで0.4000と0.4080。vmaxからA=0.0500、λは+1.0000%・Tは+2.0100%。"></svg>
+<script type="application/json" id="scene-travellingWaveAuditMap-inverse">{"type":"travellingWaveAuditMap","phase":"inverse","A":0.05,"lam":0.8,"f":5,"mu":0.025,"T":0.4,"obsDist":0.4,"obsTime":0.1,"sens":0.01,"fVary":10,"AVary":0.1,"TVary":1.6,"ASmall":0.005,"fLow":0.5,"tLong":10,"xMark":0.1,"dtCrest":0.5}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。山の移動からは v が、v と f からは λ が、粒子の最大速さと f からは A が得られます。誤差の伝わり方は式の形で決まります。λ は v に比例するので誤差はそのまま、T は v の二乗に比例するので誤差は約2倍に拡大されます。逆算の閉じの点検は、当てた T から v を計算し直して測定値に戻ることです。次の⑦では、条件を1つずつ変えた場合を監査します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>山の移動 0.4000 m／0.1000 s から v = 4.0000 m/s、λ = 0.8000 m です。粒子の最大速さ 1.5708 m/s から A = 0.0500 m、v から T = 0.4000 N です。v が +1% で λ は 0.8080 m（+1.0000%）、T は +2.0100% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 山の移動 0.4000 m／0.1000 s から v = 4.0000 m/s、f = 5.0000 Hz と合わせて λ = 0.8000 m が復元できること、粒子の最大速さ 1.5708 m/s から A = 0.0500 m、v から T = μv² = 0.4000 N が復元できること、v が +1% で λ = 0.8080 m（+1.0000%）・T は +2.0100% と二乗で増幅されることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：何が変わり何が変わらないか</h2>
+<p>変化の監査をします。A：振動数を f = 10.0000 Hz にします。同じ弦なので v は 4.0000 m/s のままで、λ = v/f = 0.4000 m と半分になります。粒子の最大速さは 3.1416 m/s、電力は 0.4935 W と4倍です。B：振幅を A = 0.1000 m にします。v は不変で、粒子の最大速さは 3.1416 m/s、電力は 0.4935 W です。A と B は、粒子の最大速さと電力が同じ値になる対比です。C：張力を T = 1.6000 N（4倍）にします。v = 8.0000 m/s と2倍になり、f = 5.0000 Hz のまま λ = 1.6000 m、電力は 0.2467 W と2倍です。図では、f を2倍にした写真で波長が半分になり、v の矢印が同じ長さになることと、電力の棒が4倍になることが見えます。次の⑧では、極限で仕上げます。</p>
+<svg class="fig" data-scene="scene-travellingWaveAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。上はf=5でλ=0.8000、下はf=10でλ=0.4000、vの矢印はどちらも4.0000で同じ長さ。電力の棒は300px/Wで基準0.1234、f×2で0.4935。A=0.1000でもP=0.4935、T=1.6000でv=8.0000・λ=1.6000。"></svg>
+<script type="application/json" id="scene-travellingWaveAuditMap-vary">{"type":"travellingWaveAuditMap","phase":"vary","A":0.05,"lam":0.8,"f":5,"mu":0.025,"T":0.4,"obsDist":0.4,"obsTime":0.1,"sens":0.01,"fVary":10,"AVary":0.1,"TVary":1.6,"ASmall":0.005,"fLow":0.5,"tLong":10,"xMark":0.1,"dtCrest":0.5}</script>
+<p>変化の監査をします。Aでは、f が変わっても v が変わらないことが要点です。変わるのは λ の側です。Bでは、A が v の式に現れないことが要点です。Cでは、v が √T に比例することが要点です。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。媒質のスライスが効くのか、位相のスライスが効くのかで、変化の向きが決まります。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>f = 10.0000 Hz で v = 4.0000 m/s のまま λ = 0.4000 m、粒子の最大速さ 3.1416 m/s、電力 0.4935 W です。A = 0.1000 m でも粒子の最大速さ 3.1416 m/s、電力 0.4935 W です。T = 1.6000 N で v = 8.0000 m/s、λ = 1.6000 m、電力 0.2467 W です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ f = 10.0000 Hz で v = 4.0000 m/s のまま λ = 0.4000 m・粒子の最大速さ 3.1416 m/s・電力 0.4935 W であること、A = 0.1000 m でも v が不変で粒子の最大速さ 3.1416 m/s・電力 0.4935 W であること、T = 1.6000 N で v = 8.0000 m/s・λ = 1.6000 m・電力 0.2467 W であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 極限の監査：A → 0 と f → 0</h2>
+<p>極限を監査します。振幅の小さい極限です。A = 0.005000 m（1/10）では、粒子の最大速さは 0.1571 m/s、電力は 1/100 の 0.001234 W です。v は 4.0000 m/s のままで、振幅が消えても波の進む速さは消えません。長時間の極限も監査します。10.0000 s 後、山は 40.0000 m 先にありますが、粒子は ±0.0500 m の範囲内にいます。波形の移動と粒子の移動の差は、時間がたつほど開きます。振動数の小さい極限も監査します。f = 0.5000 Hz では λ = 8.0000 m で、0.8000 m 離れた2点の位相差は 0.6283 rad しかありません。f → 0 で位相差 → 0 になり、波は「ほぼ一斉に上下する」極限になります。図では、振幅の大きい写真と小さい写真の対比と、粒子の最大速さの棒が 1/10 になることが見えます。これで監査は閉じます。v は媒質が決め、位相が進み、粒子はその場で振動する、という切り分けがすべての数値を決めています。</p>
+<svg class="fig" data-scene="scene-travellingWaveAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。上は振幅の大きい波形でv=4.0000、下は振幅1/10の波形。粒子の最大速さの棒は90pxで通常1.5708、1/10で0.1571。P=0.001234W（1/100）、10.0000sで山は40.0000m先、f=0.5000でΔφ=0.6283。"></svg>
+<script type="application/json" id="scene-travellingWaveAuditMap-limit">{"type":"travellingWaveAuditMap","phase":"limit","A":0.05,"lam":0.8,"f":5,"mu":0.025,"T":0.4,"obsDist":0.4,"obsTime":0.1,"sens":0.01,"fVary":10,"AVary":0.1,"TVary":1.6,"ASmall":0.005,"fLow":0.5,"tLong":10,"xMark":0.1,"dtCrest":0.5}</script>
+<p>極限を監査します。A → 0 では粒子の速さと電力が消えますが、v は消えません。f → 0 では位相差が消えます。極限の監査では、数値の表（⑦）と図の棒の長さが一致するか、極限への近づき方が比例関係と合うかを確認することが手順です。長時間では、山の移動が時間に比例して伸びるのに対して、粒子の範囲が ±A に閉じることが決め手です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>A = 0.005000 m で粒子の最大速さは 0.1571 m/s、電力は 0.001234 W（1/100）、v は 4.0000 m/s のままです。10.0000 s 後、山は 40.0000 m 先にありますが粒子は ±0.0500 m の範囲内です。f = 0.5000 Hz で λ = 8.0000 m、0.8000 m 離れた2点の位相差は 0.6283 rad です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ A = 0.005000 m で粒子の最大速さが 0.1571 m/s・電力が 0.001234 W（1/100）・v = 4.0000 m/s のままであること、10.0000 s 後に山が 40.0000 m 先にあるのに対して粒子が ±0.0500 m の範囲内であること、f = 0.5000 Hz で λ = 8.0000 m・0.8000 m 離れた2点の位相差が 0.6283 rad（f → 0 で位相差 → 0）であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第79問です。切り分けでは、波速 v = fλ = √(T/μ) は媒質が決めて振幅によらず、進むのは位相 φ = kx − ωt の一定の点で、粒子の速度は u = −v(∂y/∂x) で波形の傾きと結ばれることを見ました。①波速の監査では、v = 4.0000 m/s が3経路で一致することを見ました。②位相の監査では、位相差が kΔx で決まることを見ました。③y-x グラフの監査では、写真の山・谷・ゼロと傾きを見ました。④y-t グラフの監査では、履歴の符号反転と粒子の最大速さ 1.5708 m/s を見ました。⑤罠の監査では、粒子の速さと波速の取り違えから写真の凍結までの4つを見ました。⑥逆算測定では、山の移動から λ と T を当て、誤差が二乗で増幅されることを見ました。⑦変化の監査では、f・A・T の変化で何が変わるかを見ました。⑧極限の監査では、A → 0 でも v が残ることと、f → 0 で位相差が消えることを見ました。速さ・グラフ・粒子で切り分け、橋渡し量「v・f・λ・φ・Aω」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="travelling-wave.html">第23問：進行波・位相 — 高校物理攻略</a>（第23問は波形と振動の区別と位相の遅れの土台。IX は位相伝播の数値の監査）、<a href="standing-wave-audit-map.html">組み合わせ問題IW：切り分けマップ第78問 定常波の監査——節と腹は境界条件で決まる：切り分けマップ→波速の監査→基本振動の監査→倍振動の監査→重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IW は境界条件の監査。IX は境界のない進行波の監査）、<a href="standing-wave.html">第14問：定常波・共鳴 — 高校物理攻略</a>（第14問は進行波の重ね合わせで節と腹ができる土台。IX は材料になる1つの進行波の監査）、<a href="doppler-audit-map.html">組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IP は波速と観測の切り分けの監査。IX は波速と粒子の速さの切り分けの監査）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTravellingWaveAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
