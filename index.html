@@ -1781,6 +1781,12 @@
   <p><a href="content/mechanics/beats-audit-map.html">切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-beats-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JK：切り分けマップ第92問 弦の固有振動の監査——倍音は弾く位置で欠け、5度は調律でずれる：切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第92問。境界の切り分け（両端が節→λ<sub>n</sub> = 2L/n で全倍音が存在し、JI 閉管の奇数倍のみとは違う。880.0000 Hz は欠けない）と励起の切り分け（弾く位置の sin(nπx/L) が欠ける倍音を決め、L/3 では1320.0000 Hz が0.0000、節に触れると逆に選ばれる）と帳簿の切り分け（v = √(T/μ)・f ∝ √T/L で、誤差は2倍に伝わり、調律の比のずれは cents で測る）（切り分けマップ→固有振動条件→倍音→弾く位置→グラフ→罠→逆算→変化→極限）で切り、橋渡し量（v・λ<sub>n</sub>・f<sub>n</sub>・sin(nπx/L)・T）でつなぐ。設定は JJ で調律した弦（L = 0.5000 m・μ = 0.001000 kg/m・T = 193.6000 N）、音速340.0000 m/s。JJ（うなり）とは違い、JJ は張力196.2490→193.6000 N で440.0000 Hz に合わせる調律の監査で、JK はその調律済みの弦そのものの監査。JI（気柱共鳴）とは違い、JI の閉管は340.0000・1020.0000・1700.0000 Hz の奇数倍のみで680.0000 Hz が欠けるが、JK の弦は全倍音が存在し、欠けるのは弾き方による励起の欠けであることの監査。①固有条件：v = 440.0000 m/s、λ<sub>1</sub> = 2L = 1.0000 m、f<sub>1</sub> = 440.0000 Hz、空気中は0.7727 m（比1.2941）。②倍音：440.0000・880.0000・1320.0000・1760.0000・2200.0000・2640.0000 Hz、n = 3 の節0.0000・0.1667・0.3333・0.5000 m。③弾く位置：L/3 で1.0000・0.2500・0.0000・0.0625・0.0400・0.0000、中央で偶数倍音欠落、触れると1320.0000/880.0000 Hz。④グラフ：f(T) は √ 曲線（387.2000 N で622.2540 Hz）、感度1.1364 Hz/N と−880.0000 Hz/m、1.0000 mm 短縮で440.8818 Hz。⑤罠：λ<sub>1</sub> = L・張力2倍・μと全質量・波長2種・倍音の存在・弾く節。⑥逆算：v = 440.0000 m/s、T = 193.6000 N、μ = 0.001000 kg/m、誤差±0.0880 N（0.0455%）。⑦変化：張力+1.0000%で442.1945 Hz、押弦の5度660.0000 Hz（平均律659.2551 Hz と0.7449 Hz 差、701.9550対700 cents）、μ×4で220.0000 Hz、L = 0.4950 m で444.4444 Hz。⑧極限：4400.0000 Hz には張力19360.0000 N か L = 0.0500 m、n = 100 の λ = 0.0100 m は弦径約0.404 mm の約25倍。橋渡し量は「v・λ<sub>n</sub>・f<sub>n</sub>・sin(nπx/L)・T」。</p>
+  <p><a href="content/mechanics/string-harmonics-audit-map.html">切り分けマップ第92問 弦の固有振動の監査——倍音は弾く位置で欠け、5度は調律でずれる：切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-string-harmonics-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2575,6 +2581,8 @@
       p.comboAirColumnResonanceAuditMapDone ? '進捗：組み合わせ問題JI：切り分けマップ第90問 気柱共鳴の監査——共鳴長さは λ/4 の奇数倍、開口端補正がずらす：切り分けマップ→共鳴条件の監査→開口端補正の監査→倍音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JI：切り分けマップ第90問 気柱共鳴の監査——共鳴長さは λ/4 の奇数倍、開口端補正がずらす：切り分けマップ→共鳴条件の監査→開口端補正の監査→倍音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-beats-audit-map').textContent =
       p.comboBeatsAuditMapDone ? '進捗：組み合わせ問題JJ：切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JJ：切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-string-harmonics-audit-map').textContent =
+      p.comboStringHarmonicsAuditMapDone ? '進捗：組み合わせ問題JK：切り分けマップ第92問 弦の固有振動の監査——倍音は弾く位置で欠け、5度は調律でずれる：切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JK：切り分けマップ第92問 弦の固有振動の監査——倍音は弾く位置で欠け、5度は調律でずれる：切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2904,6 +2912,7 @@
     document.getElementById('progress-combo-fabry-perot-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-air-column-resonance-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-beats-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-string-harmonics-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
