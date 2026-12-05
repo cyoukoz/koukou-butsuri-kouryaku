@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</h1>
+<p>光電効果を監査します。主設定は、仕事関数が W = 2.00 eV の金属です。定数は h = 6.63×10⁻³⁴ J·s、e = 1.60×10⁻¹⁹ C、c = 3.00×10⁸ m/s、m<sub>e</sub> = 9.11×10⁻³¹ kg で、h/e = 4.1438×10⁻¹⁵ eV·s です。光は f = 4.00×10¹⁴、6.00×10¹⁴、8.00×10¹⁴、1.00×10¹⁵ Hz の4種を主に使います。求めるものは、(1) 光子1個のエネルギー、(2) 電子が飛び出す限界、(3) 最大運動エネルギーと阻止電圧、(4) 光の強さと光電流の関係、(5) 罠4つ、(6) 測定値からの逆算、(7) 条件を変えた場合、(8) 極限の振る舞い、です。答えの一部は先に言っておくと、限界振動数は f<sub>0</sub> = <strong>4.8265×10¹⁴ Hz</strong> で、f = 8.00×10¹⁴ Hz では最大運動エネルギーが K<sub>max</sub> = <strong>1.3150 eV</strong>、阻止電圧が V<sub>0</sub> = <strong>1.3150 V</strong> です。核心は、<strong>光子のエネルギー E = hf は振動数だけで決まり、電子が出るかどうかは hf と W の大小だけで決まり、光の強さが決めるのは光電子の数（光電流）だけである</strong>ということです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>光を強くすれば電子のエネルギーが大きくなると思うこと</strong>です。強さは光子の数で、1個のエネルギーは hf のままです。2つ目は、<strong>限界未満でも強く長く当てれば出ると思うこと</strong>です。f = 4.00×10¹⁴ Hz では1光子あたり 0.3425 eV 不足し、数を増やしても1個あたりの不足は埋まりません。3つ目は、<strong>波長が長いほどエネルギーが大きいと思うこと</strong>です。E = hc/λ なので、λ = 750.0000 nm の光子は 1.6575 eV で最小です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</strong>で、切り分け軸は「エネルギーの切り分け（hf は f だけで決まり、強さは光子の数だけを決める）」「境目の切り分け（f<sub>0</sub> = W/h 未満では電子は出ず、境目は強さによらない）」「測り方の切り分け（V<sub>0</sub>−f 直線の傾きが h/e、切片が f<sub>0</sub> を与える）」です。橋渡し量は、hf（光子エネルギー）、W、K<sub>max</sub>、V<sub>0</sub>、光子束（強さ÷hf）です。</p>
+<p><strong>モデルの明記：</strong>光はエネルギーの粒（光子）として働き、光子1個と電子1個の間でエネルギー保存が成り立ちます。電子が金属から出るには仕事関数 W のエネルギーが必要で、残りが運動エネルギーになります。強さの監査では量子効率1（吸収した光子1個につき電子1個）とします。電子の速さは非相対論の (1/2)m<sub>e</sub>v² = K<sub>max</sub> で求め、最大でも v/c = 0.004954 と小さいことを⑧で確かめます。本問はアインシュタインの式 K<sub>max</sub> = hf − W そのものの監査で、コンデンサの充電や磁場中の円運動は扱いません。表示は小数4桁とし、丸めの判定はすべて正確な値から行います。hc = 1240 eV·nm 経路との差は、丸めによるものとして明記します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>光子エネルギー</td><td>f = 8.00×10¹⁴ Hz で 3.3150 eV</td><td>E = hf</td></tr>
+<tr><td>限界</td><td>f<sub>0</sub> = 4.8265×10¹⁴ Hz、λ<sub>0</sub> = 621.5625 nm</td><td>f<sub>0</sub> = W/(h/e)</td></tr>
+<tr><td>阻止電圧</td><td>f = 8.00×10¹⁴ Hz で K<sub>max</sub> = 1.3150 eV、V<sub>0</sub> = 1.3150 V</td><td>K<sub>max</sub> = hf − W、V<sub>0</sub> = K<sub>max</sub>/e</td></tr>
+<tr><td>強さと電流</td><td>最大光電流 30.1659 nA（2倍で 60.3318 nA）</td><td>電流 = (強さ÷hf)×面積×e</td></tr>
+<tr><td>逆算</td><td>傾き 4.1438×10⁻¹⁵ V·s から h = 6.6300×10⁻³⁴ J·s</td><td>V<sub>0</sub> = (h/e)(f − f<sub>0</sub>)</td></tr>
+</table>
+<p>土台になっている問題：<a href="photoelectric.html">第15問：光電効果 — 高校物理攻略</a>（第15問は仕事関数 φ = 2.0 eV の金属で、E = hf と K<sub>max</sub> = hf − φ、明るくしても電子の速さは変わらないこと、限界振動数の土台です。第15問は h ≈ 4.14×10⁻¹⁵ eV·s の3桁表示で、IY は h/e = 4.1438×10⁻¹⁵ eV·s で4桁まで監査するので、λ = 400 nm の K<sub>max</sub> は第15問の 1.10 eV に対して IY では 1.1078 eV と、丸めの分だけ表示が違います）、<a href="photo-cap.html">組み合わせ問題X：光電効果＋コンデンサ — 高校物理攻略</a>（X は K<sub>max</sub> がコンデンサの充電の上限電圧を決める先の監査です。X は hc = 1240 eV·nm 経路で K<sub>max</sub> = 1.10 eV とし、IY は hf 経路で 1.1078 eV とします。IY は充電の先ではなく、K<sub>max</sub> と V<sub>0</sub> そのものの監査です）、<a href="bohr.html">第21問：ボーア模型・ド・ブロイ波長 — 高校物理攻略</a>（第21問は水素原子の準位差が光のエネルギー E = hν = hc/λ になる土台です。IY の光子エネルギーは、金属から電子を引きはがす側の監査です）、<a href="compton-recoil-circle-map.html">組み合わせ問題HC：切り分けマップ第32問 コンプトン散乱→反跳電子→円運動→スクリーン変位の監査</a>（HC は光子が運動量 p = h/λ も持つ先の監査です。IY では光子は消えて電子にエネルギーを渡し、運動量の受け渡しは扱いません）。前問：<a href="travelling-wave-audit-map.html">組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IX は波の位相と粒子の速さの切り分けの監査です。IY は光子のエネルギーと光の強さの切り分けの監査です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で光子のエネルギーを監査します。②で限界振動数を監査します。③で最大運動エネルギーと阻止電圧を監査します。④で強さと光電流を監査します。⑤で罠を監査します。⑥で逆算します。⑦で変化を監査します。⑧で極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-photoelectricAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①光子2.4863。②限界4.8265。③阻止1.3150。④強さ30.1659。⑤罠3.3150。⑥逆算6.6300。⑦変化0.0050。⑧極限6.2875。下段は4種の光子のエネルギー棒とWの線で、f=4の棒はWに届かない。橋渡し量はhf・W・Kmax。"></svg>
+<script type="application/json" id="scene-photoelectricAuditMap-map">{"type":"photoelectricAuditMap","phase":"map","W":2,"h":6.63e-34,"e":1.6e-19,"c":3e8,"me":9.11e-31,"hc":1240,"fA":4e14,"fB":6e14,"fC":8e14,"fD":1e15,"I0":0.001,"S":0.0001,"sensV":0.01,"Wvary":3,"lamB":400,"lamC":620,"fLimLo":5e14,"fLimHi":2e15}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①光子の監査</td><td>E = hf</td><td>f だけで決まる・hc 経路との差</td><td><strong>E = 3.3150 eV</strong></td></tr>
+<tr><td>②限界振動数の監査</td><td>f<sub>0</sub> = W/(h/e)</td><td>出る・出ないの境目</td><td><strong>f<sub>0</sub> = 4.8265×10¹⁴ Hz</strong></td></tr>
+<tr><td>③阻止電圧の監査</td><td>K<sub>max</sub> = hf − W</td><td>直線・傾き・切片</td><td><strong>V<sub>0</sub> = 1.3150 V</strong></td></tr>
+<tr><td>④強さの監査</td><td>電流 = (強さ÷hf)×S×e</td><td>数は変わる・K は不変</td><td><strong>30.1659 nA</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>1光子と1電子への立ち返り</td><td>罠4つ</td><td><strong>3.3150 V（誤り）</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>傾き = h/e、切片 = f<sub>0</sub></td><td>h と W の復元</td><td><strong>h = 6.6300×10⁻³⁴ J·s</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>W・λ の変化</td><td>境界ケースの判定</td><td><strong>K<sub>max</sub> = +0.0050 eV</strong></td></tr>
+<tr><td>⑧極限の監査</td><td>f → f<sub>0</sub> で K → 0</td><td>非相対論の範囲</td><td><strong>K<sub>max</sub> = 6.2875 eV</strong></td></tr>
+</table>
+<ul>
+<li>① 光子——E = hf で 1.6575・2.4863・3.3150・4.1438 eV です。hc 経路との差 +0.2520% は hc の丸めです</li>
+<li>② 限界——f<sub>0</sub> = 4.8265×10¹⁴ Hz、λ<sub>0</sub> = 621.5625 nm です。f = 4.00×10¹⁴ Hz は 0.3425 eV 不足します</li>
+<li>③ 阻止——K<sub>max</sub> は 0.4863・1.3150・2.1438 eV、V<sub>0</sub> は同じ数値（V）です。速さは最大 8.6777×10⁵ m/s です</li>
+<li>④ 強さ——最大光電流は 30.1659 nA、2倍で 60.3318 nA、10倍で 301.6591 nA です。K<sub>max</sub> は不変です</li>
+<li>⑤ 罠：W 忘れ（3.3150 V）・強さ2倍で K も2倍（2.6300 eV）・限界未満の長時間・波長の逆転、の4つです</li>
+<li>⑥ 逆算——2点から傾き 4.1438×10⁻¹⁵ V·s、h = 6.6300×10⁻³⁴ J·s、W = 2.0000 eV が復元できます</li>
+<li>⑦ 変化——W = 3.00 eV で f<sub>0</sub> = 7.2398×10¹⁴ Hz、λ = 620.0000 nm は K<sub>max</sub> = +0.0050 eV の境界ケースです</li>
+<li>⑧ 極限——f = 5.00×10¹⁴ Hz で K<sub>max</sub> = 0.0719 eV、f = 2.00×10¹⁵ Hz で 6.2875 eV（v/c = 0.004954）です</li>
+</ul>
+<p>図の縮尺：マップ下段の棒は 15 px/eV です。①光子図の棒は 45 px/eV です。②限界図は横が 33.125 px/(10¹⁴Hz)、縦が 35.5556 px/eV です。③阻止図は横が 33.125 px/(10¹⁴Hz)、縦が 64 px/V です。④強さ図は光子の矢印が 21 px/eV、電子の矢印が 8×10⁻⁵ px/(m/s)、E の棒が 28 px/eV、電流の棒が 1.6 px/nA です。⑤罠の図の棒は 50 px/単位です。⑥逆算図は③と同じグラフに W の棒 90 px/eV を加えたものです。⑦変化図の棒は 55 px/eV、境界の拡大軸は 14000 px/eV です。⑧極限図は K<sub>max</sub> の棒が 28 px/eV、速さの棒が 12 px/(10⁵m/s) です。棒と矢印はすべて値×縮尺で決まり、グラフの点は式の位置にあります。</p>
+
+<div class="step" id="step1">
+<h2>① 光子の監査：E = hf は振動数だけで決まる</h2>
+<p>光子のエネルギーを監査します。光子1個のエネルギーは E = hf で、決めるのは振動数 f だけです。h/e = 4.1438×10⁻¹⁵ eV·s を使うと、f = 6.00×10¹⁴ Hz（λ = 500.0000 nm）で E = 2.4863 eV、8.00×10¹⁴ Hz（375.0000 nm）で 3.3150 eV、1.00×10¹⁵ Hz（300.0000 nm）で 4.1438 eV です。f = 4.00×10¹⁴ Hz（750.0000 nm）では 1.6575 eV です。もう1つの経路も監査します。hc = 1240 eV·nm 経路では 2.4800・3.3067・4.1333 eV で、hf 経路より +0.2520% 小さくなります。この差は、h・c・e から作り直した hc = 1243.125 eV·nm を 1240 と丸めたことによるもので、2経路はその丸めの範囲で一致します。4桁表示は一致しないので、3桁一致とは言いません。図では、4種の光子の棒と W = 2.0000 eV の線が見えます。次の②では、この W との境目を監査します。</p>
+<svg class="fig" data-scene="scene-photoelectricAuditMap-photon" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光子の監査。Eの棒は45px/eVで1.6575・2.4863・3.3150・4.1438。W=2.0000の線にf=4.00の棒は届かない。hc経路は2.4800・3.3067・4.1333で差+0.2520%は丸め。"></svg>
+<script type="application/json" id="scene-photoelectricAuditMap-photon">{"type":"photoelectricAuditMap","phase":"photon","W":2,"h":6.63e-34,"e":1.6e-19,"c":3e8,"me":9.11e-31,"hc":1240,"fA":4e14,"fB":6e14,"fC":8e14,"fD":1e15,"I0":0.001,"S":0.0001,"sensV":0.01,"Wvary":3,"lamB":400,"lamC":620,"fLimLo":5e14,"fLimHi":2e15}</script>
+<p>光子の監査をします。手順は「E の式に現れる量だけが E を変える」と切り分けることです。hf に現れるのは f だけで、光の強さは現れません。監査の手順は「E = 1.6575・2.4863・3.3150・4.1438 eV か」「λ = c/f で 750.0000・500.0000・375.0000・300.0000 nm か」「hc 経路との差が +0.2520% で、hc = 1243.125 の丸めで説明できるか」です。次の②では、限界振動数を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>hf です。次の②では、hf と W = 2.0000 eV の大小で境目を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① E = hf で f = 4.00・6.00・8.00・10.00×10¹⁴ Hz の E が 1.6575・2.4863・3.3150・4.1438 eV、λ が 750.0000・500.0000・375.0000・300.0000 nm であること、hc = 1240 経路の 2.4800・3.3067・4.1333 eV との差 +0.2520% が hc = 1243.125 の丸めによるもので2経路はその範囲で一致することを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 限界振動数の監査：境目は hf = W</h2>
+<p>限界振動数を監査します。電子がちょうど飛び出せる境目は hf = W のときで、限界振動数は f<sub>0</sub> = W/(h/e) = 4.8265×10¹⁴ Hz、限界波長は λ<sub>0</sub> = 621.5625 nm です。hc 経路では λ<sub>0</sub> = 620.0000 nm で、差は①と同じ丸めです。f = 4.00×10¹⁴ Hz では E = 1.6575 eV で、W に 0.3425 eV 足りません。電子は飛び出しません。f = 6.00×10¹⁴ Hz では E = 2.4863 eV で W を超え、電子が出ます。境目は f<sub>0</sub> の1点だけで、光の強さや当てる時間では動きません。その点は④と⑤で監査します。図では、E = hf の直線と W の横線の交点が f<sub>0</sub> で、f = 4.00 の点が W の線より下にあることが見えます。次の③では、W を超えた分を監査します。</p>
+<svg class="fig" data-scene="scene-photoelectricAuditMap-threshold" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="限界振動数の監査。E=hfの直線とW=2.0000の横線の交点がf0=4.8265。f=4.00の点は1.6575でWより下。λ0=621.5625nm、hc経路では620.0000。"></svg>
+<script type="application/json" id="scene-photoelectricAuditMap-threshold">{"type":"photoelectricAuditMap","phase":"threshold","W":2,"h":6.63e-34,"e":1.6e-19,"c":3e8,"me":9.11e-31,"hc":1240,"fA":4e14,"fB":6e14,"fC":8e14,"fD":1e15,"I0":0.001,"S":0.0001,"sensV":0.01,"Wvary":3,"lamB":400,"lamC":620,"fLimLo":5e14,"fLimHi":2e15}</script>
+<p>限界振動数の監査をします。決め手は「境目は hf と W の大小だけで決まる」ことです。f<sub>0</sub> は W と h/e だけで決まり、強さは式に現れません。監査の手順は「f<sub>0</sub> = 4.8265×10¹⁴ Hz・λ<sub>0</sub> = 621.5625 nm か」「f = 4.00×10¹⁴ Hz の不足が 0.3425 eV か」「f<sub>0</sub> が 4.00 と 6.00×10¹⁴ Hz の間にあるか」です。次の③では、最大運動エネルギーと阻止電圧を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>f<sub>0</sub> = 4.8265×10¹⁴ Hz、λ<sub>0</sub> = 621.5625 nm です。f = 4.00×10¹⁴ Hz では 0.3425 eV 不足して電子は出ません。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② f<sub>0</sub> = W/(h/e) = 4.8265×10¹⁴ Hz、λ<sub>0</sub> = 621.5625 nm（hc 経路では 620.0000 nm）であること、f = 4.00×10¹⁴ Hz では E = 1.6575 eV で 0.3425 eV 不足して電子が出ず、f<sub>0</sub> が 4.00 と 6.00×10¹⁴ Hz の間にあることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 阻止電圧の監査：K<sub>max</sub> = hf − W の直線</h2>
+<p>最大運動エネルギーと阻止電圧を監査します。W を超えた分が電子の最大運動エネルギーになります。K<sub>max</sub> = hf − W で、f = 6.00×10¹⁴ Hz では 0.4863 eV、8.00×10¹⁴ Hz では 1.3150 eV、1.00×10¹⁵ Hz では 2.1438 eV です。阻止電圧は V<sub>0</sub> = K<sub>max</sub>/e で、数値は 0.4863・1.3150・2.1438 V と K<sub>max</sub> と同じです。電子の最大の速さは (1/2)m<sub>e</sub>v² = K<sub>max</sub> から 4.1328・6.7964・8.6777×10⁵ m/s です。V<sub>0</sub> は f に対して直線で、傾きは h/e、横軸との切片が f<sub>0</sub> を与えます。図では、3つの測定点を通る直線と、切片 f<sub>0</sub> が見えます。次の④では、強さがこの直線を動かすかどうかを監査します。</p>
+<svg class="fig" data-scene="scene-photoelectricAuditMap-stopping" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="阻止電圧の監査。V0−f直線の傾きはh/e、切片はf0=4.8265。測定点は0.4863V・1.3150V・2.1438V。速さは4.1328・6.7964・8.6777（×10^5m/s）。"></svg>
+<script type="application/json" id="scene-photoelectricAuditMap-stopping">{"type":"photoelectricAuditMap","phase":"stopping","W":2,"h":6.63e-34,"e":1.6e-19,"c":3e8,"me":9.11e-31,"hc":1240,"fA":4e14,"fB":6e14,"fC":8e14,"fD":1e15,"I0":0.001,"S":0.0001,"sensV":0.01,"Wvary":3,"lamB":400,"lamC":620,"fLimLo":5e14,"fLimHi":2e15}</script>
+<p>阻止電圧の監査をします。決め手は「K<sub>max</sub> は hf から W を引いた残り」であることです。W を引く分、直線は原点を通らず f<sub>0</sub> で横軸を切ります。監査の手順は「K<sub>max</sub> = 0.4863・1.3150・2.1438 eV か」「V<sub>0</sub> の数値が K<sub>max</sub> と同じか」「速さが 4.1328・6.7964・8.6777×10⁵ m/s か」「2点の傾きが h/e と一致するか」です。次の④では、強さを監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>K<sub>max</sub> は 0.4863・1.3150・2.1438 eV、V<sub>0</sub> は 0.4863・1.3150・2.1438 V、最大の速さは 4.1328・6.7964・8.6777×10⁵ m/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ K<sub>max</sub> = hf − W で 0.4863・1.3150・2.1438 eV、V<sub>0</sub> = K<sub>max</sub>/e で同じ数値（V）、最大の速さが 4.1328・6.7964・8.6777×10⁵ m/s であること、V<sub>0</sub>−f 直線の傾きが h/e で切片が f<sub>0</sub> = 4.8265×10¹⁴ Hz であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 強さの監査：電流は増える・K<sub>max</sub> は不変</h2>
+<p>強さを監査します。f = 8.00×10¹⁴ Hz では光子1個が 5.3040×10⁻¹⁹ J です。強度 I = 1.00×10⁻³ W/m² では、光子束は強さ÷hf = 1.8854×10¹⁵ 個/(m²·s) です。陰極面積 S = 1.00×10⁻⁴ m² では毎秒 1.8854×10¹¹ 個の光子が当たり、量子効率1では最大光電流は 30.1659 nA です。強さを2倍にすると光子の数が2倍になり、光電流は 60.3318 nA になります。10倍では 301.6591 nA です。ただし K<sub>max</sub> は 1.3150 eV のままで、V<sub>0</sub> も 1.3150 V のままです。強さが変えるのは電子の数だけで、1個のエネルギーは変えません。図では、光子の矢印が3本から6本に増えても、E の棒と K<sub>max</sub> が同じで、電流の棒だけが2倍になることが見えます。次の⑤では、罠を監査します。</p>
+<svg class="fig" data-scene="scene-photoelectricAuditMap-intensity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="強さの監査。左は1倍で光子3個・電流30.1659nA、右は2倍で光子6個・電流60.3318nA。E=3.3150とKmax=1.3150は両方で同じ。10倍では301.6591nA。"></svg>
+<script type="application/json" id="scene-photoelectricAuditMap-intensity">{"type":"photoelectricAuditMap","phase":"intensity","W":2,"h":6.63e-34,"e":1.6e-19,"c":3e8,"me":9.11e-31,"hc":1240,"fA":4e14,"fB":6e14,"fC":8e14,"fD":1e15,"I0":0.001,"S":0.0001,"sensV":0.01,"Wvary":3,"lamB":400,"lamC":620,"fLimLo":5e14,"fLimHi":2e15}</script>
+<p>強さの監査をします。決め手は「強さは光子の数で、電流は数に比例する」ことです。光子束は強さを hf で割ったもので、hf が同じなら強さに比例します。監査の手順は「光子束が 1.8854×10¹⁵ 個/(m²·s) か」「最大光電流が 30.1659 nA で2倍・10倍が 60.3318・301.6591 nA か」「K<sub>max</sub> = 1.3150 eV が強さによらないか」です。次の⑤では、罠4つを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>最大光電流は 30.1659 nA、2倍で 60.3318 nA、10倍で 301.6591 nA です。K<sub>max</sub> = 1.3150 eV と V<sub>0</sub> = 1.3150 V は強さによらず不変です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 光子1個が 5.3040×10⁻¹⁹ J、光子束が 1.8854×10¹⁵ 個/(m²·s)、毎秒 1.8854×10¹¹ 個で最大光電流が 30.1659 nA であること、強さ2倍で 60.3318 nA・10倍で 301.6591 nA と電流だけが比例し、K<sub>max</sub> = 1.3150 eV が不変であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：1光子と1電子への立ち返り</h2>
+<p>罠を監査します。罠①：「W を忘れて K<sub>max</sub> = hf」——誤りです。f = 8.00×10¹⁴ Hz では V<sub>0</sub> の予測が 3.3150 V になり、正しい 1.3150 V より 2.0000 V 過大です。過大分はちょうど W です。罠②：「強さを2倍にすると K<sub>max</sub> も2倍」——誤りです。予測は 2.6300 eV ですが、正しくは 1.3150 eV のままです。2倍になるのは電流だけです。罠③：「限界未満でも強く長く当てれば出る」——誤りです。f = 4.00×10¹⁴ Hz では1光子あたり 0.3425 eV 不足します。エネルギー保存は光子1個と電子1個の間で成り立つので、光子の数を増やしても1個あたりの不足は埋まりません。罠④：「波長が長いほどエネルギーが大きい」——逆転です。λ = 750.0000 nm は E = 1.6575 eV で最小です。図では、①と②の予測と正の棒の対比、③の不足のブラケットが見えます。次の⑥では、逆算を監査します。</p>
+<svg class="fig" data-scene="scene-photoelectricAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①W忘れは予測3.3150V対正1.3150V。②強さ2倍は予測2.6300対正1.3150。③限界未満はE=1.6575対W=2.0000で不足0.3425。④λ750は最小1.6575eV。"></svg>
+<script type="application/json" id="scene-photoelectricAuditMap-trap">{"type":"photoelectricAuditMap","phase":"trap","W":2,"h":6.63e-34,"e":1.6e-19,"c":3e8,"me":9.11e-31,"hc":1240,"fA":4e14,"fB":6e14,"fC":8e14,"fD":1e15,"I0":0.001,"S":0.0001,"sensV":0.01,"Wvary":3,"lamB":400,"lamC":620,"fLimLo":5e14,"fLimHi":2e15}</script>
+<p>罠の検出には、1光子と1電子への立ち返りが必要です。「E = hf は f だけ」「K<sub>max</sub> = hf − W」「強さは数だけ」に立ち返れば、4つの罠はすべて防げます。③の罠では、不足が1光子あたりの量かどうかが検出の決め手です。次の⑥では、測定値から逆算します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠①は 3.3150 V 対 1.3150 V（2.0000 V 過大）、罠②は 2.6300 eV 対 1.3150 eV、罠③は 0.3425 eV の不足が数では埋まらず、罠④は λ = 750.0000 nm が最小の 1.6575 eV です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ W を忘れると V<sub>0</sub> が 3.3150 V と 2.0000 V 過大になること、強さ2倍でも K<sub>max</sub> は 1.3150 eV のままで 2.6300 eV にはならないこと、f = 4.00×10¹⁴ Hz の 0.3425 eV 不足は光子の数では埋まらないこと、λ = 750.0000 nm の E = 1.6575 eV が最小であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：V<sub>0</sub>−f 直線から h と W を当てる</h2>
+<p>逆算を監査します。V<sub>0</sub>−f グラフの2点 (6.00×10¹⁴ Hz, 0.4863 V) と (1.00×10¹⁵ Hz, 2.1438 V) から、傾きは (2.1438 − 0.4863)/(4.00×10¹⁴) = 4.1438×10⁻¹⁵ V·s です。傾きは h/e なので、h = 6.6300×10⁻³⁴ J·s が復元できます。切片は f<sub>0</sub> = 4.8265×10¹⁴ Hz で、W = 傾き×f<sub>0</sub> = 2.0000 eV が復元できます。測定誤差の伝わり方も監査します。f = 8.00×10¹⁴ Hz の V<sub>0</sub> が +0.0100 V ずれて測れると、W の推定は 1.9900 eV（−0.5000%）になります。V<sub>0</sub> のずれがそのまま W のずれになります。上の点の V<sub>0</sub> が +0.0100 V ずれると、傾きは +0.6033% ずれて h = 6.6700×10⁻³⁴ J·s になります。図では、2測定点と直線、W の推定の棒が見えます。次の⑦では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-photoelectricAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。2点0.4863Vと2.1438Vから傾き4.1438、h=6.6300復元、f0=4.8265、W=2.0000。Wの棒は2.0000対1.9900で感度−0.5000%。"></svg>
+<script type="application/json" id="scene-photoelectricAuditMap-inverse">{"type":"photoelectricAuditMap","phase":"inverse","W":2,"h":6.63e-34,"e":1.6e-19,"c":3e8,"me":9.11e-31,"hc":1240,"fA":4e14,"fB":6e14,"fC":8e14,"fD":1e15,"I0":0.001,"S":0.0001,"sensV":0.01,"Wvary":3,"lamB":400,"lamC":620,"fLimLo":5e14,"fLimHi":2e15}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。2点からは傾きが、傾きと切片からは W が得られます。誤差の伝わり方は式の形で決まります。W は E − V<sub>0</sub> の形なので V<sub>0</sub> のずれがそのまま伝わり、傾きは2点の差を取るので上の点のずれが増幅されます。逆算の閉じの点検は、当てた h と W から V<sub>0</sub> を計算し直して測定値に戻ることです。次の⑦では、条件を1つずつ変えた場合を監査します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>傾き 4.1438×10⁻¹⁵ V·s から h = 6.6300×10⁻³⁴ J·s、切片 f<sub>0</sub> = 4.8265×10¹⁴ Hz から W = 2.0000 eV です。V<sub>0</sub> が +0.0100 V で W は 1.9900 eV（−0.5000%）、上の点のずれで傾きは +0.6033% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 2点 (6.00×10¹⁴ Hz, 0.4863 V) と (1.00×10¹⁵ Hz, 2.1438 V) から傾き 4.1438×10⁻¹⁵ V·s、h = 6.6300×10⁻³⁴ J·s、切片 f<sub>0</sub> = 4.8265×10¹⁴ Hz から W = 2.0000 eV が復元できること、V<sub>0</sub> の +0.0100 V のずれで W が 1.9900 eV（−0.5000%）、上の点のずれで傾きが +0.6033%・h = 6.6700×10⁻³⁴ J·s になることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：金属・波長・境界ケース</h2>
+<p>変化の監査をします。A：仕事関数が W = 3.00 eV の金属にします。f<sub>0</sub> = 7.2398×10¹⁴ Hz、λ<sub>0</sub> = 414.3750 nm になります。f = 8.00×10¹⁴ Hz では K<sub>max</sub> = 0.3150 eV で出ますが、6.00×10¹⁴ Hz では E = 2.4863 eV が 3.00 eV に届かず出ません。B：波長を λ = 400.0000 nm にします。f = 7.5000×10¹⁴ Hz、E = 3.1078 eV、K<sub>max</sub> = 1.1078 eV、V<sub>0</sub> = 1.1078 V です。第15問と X の 1.10 eV との違いは、定数の丸めの分です。C：波長を λ = 620.0000 nm にします。これは境界ケースです。hf 経路では E = 2.0050 eV で K<sub>max</sub> = +0.0050 eV とかろうじて出ますが、hc = 1240 経路では E = 2.0000 eV でちょうど境界になります。判定は hf 経路の正確な値で行い、丸めた値では判定しません。境界から 0.0050 eV しか離れていないので、正確な値を4桁で示します。図では、A の棒と W = 3.0000 eV の線、B の棒、C の拡大軸が見えます。次の⑧では、極限で仕上げます。</p>
+<svg class="fig" data-scene="scene-photoelectricAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。W=3.0000では6.00の棒2.4863が届かず出ない、8.00はK=0.3150。λ400はE=3.1078・K=1.1078。λ620の拡大軸ではhf=2.0050がW・hc=2.0000の右でK=+0.0050。判定はhf経路の正確な値で。"></svg>
+<script type="application/json" id="scene-photoelectricAuditMap-vary">{"type":"photoelectricAuditMap","phase":"vary","W":2,"h":6.63e-34,"e":1.6e-19,"c":3e8,"me":9.11e-31,"hc":1240,"fA":4e14,"fB":6e14,"fC":8e14,"fD":1e15,"I0":0.001,"S":0.0001,"sensV":0.01,"Wvary":3,"lamB":400,"lamC":620,"fLimLo":5e14,"fLimHi":2e15}</script>
+<p>変化の監査をします。Aでは、W が変わると f<sub>0</sub> が比例して動くことが要点です。Bでは、λ から f へ直してから hf を使うことが要点です。Cでは、丸めた値で判定しないことが要点です。hc 経路の 2.0000 eV は丸めた定数の値で、正確な hf 経路の 2.0050 eV とは 0.0050 eV 違います。境界に近いときは、正確な値を4桁で示してから判定します。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>W = 3.00 eV で f<sub>0</sub> = 7.2398×10¹⁴ Hz、λ<sub>0</sub> = 414.3750 nm、f = 8.00×10¹⁴ Hz で K<sub>max</sub> = 0.3150 eV、6.00×10¹⁴ Hz では出ません。λ = 400.0000 nm で E = 3.1078 eV、K<sub>max</sub> = 1.1078 eV です。λ = 620.0000 nm は hf 経路で K<sub>max</sub> = +0.0050 eV とかろうじて出ます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ W = 3.00 eV で f<sub>0</sub> = 7.2398×10¹⁴ Hz・λ<sub>0</sub> = 414.3750 nm、f = 8.00×10¹⁴ Hz で K<sub>max</sub> = 0.3150 eV・6.00×10¹⁴ Hz では E = 2.4863 eV が届かず出ないこと、λ = 400.0000 nm で f = 7.5000×10¹⁴ Hz・E = 3.1078 eV・K<sub>max</sub> = 1.1078 eV であること、λ = 620.0000 nm が hf 経路の正確な値 E = 2.0050 eV・K<sub>max</sub> = +0.0050 eV でかろうじて出て、hc 経路の 2.0000 eV は丸めた値の境界であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 極限の監査：f → f<sub>0</sub> と大きい f</h2>
+<p>極限を監査します。f<sub>0</sub> のすぐ上の極限です。f = 5.00×10¹⁴ Hz では K<sub>max</sub> = 0.0719 eV、速さは 1.5889×10⁵ m/s で、f が f<sub>0</sub> に近づくほど K<sub>max</sub> は 0 に近づきます。大きい f の極限も監査します。f = 2.00×10¹⁵ Hz では E = 8.2875 eV、K<sub>max</sub> = 6.2875 eV、速さは 1.4861×10⁶ m/s です。v/c = 0.004954 と光速よりずっと小さいので、非相対論の式で十分です。強さの極限も監査します。強さをいくら上げても、f が f<sub>0</sub> 未満では光電流は 0 のままです。境目は強さでは動きません。図では、K<sub>max</sub> と速さの棒が f とともに伸びることと、f = 5.00 の棒が小さいことが見えます。これで監査は閉じます。hf は f だけ、境目は W だけ、強さは数だけ、という切り分けがすべての数値を決めています。</p>
+<svg class="fig" data-scene="scene-photoelectricAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。Kmaxの棒は28px/eVで0.0719・1.3150・6.2875。速さの棒は12pxで1.5889・6.7964・14.8612。f→f0でKmax→0、v/c=0.004954で非相対論の範囲。"></svg>
+<script type="application/json" id="scene-photoelectricAuditMap-limit">{"type":"photoelectricAuditMap","phase":"limit","W":2,"h":6.63e-34,"e":1.6e-19,"c":3e8,"me":9.11e-31,"hc":1240,"fA":4e14,"fB":6e14,"fC":8e14,"fD":1e15,"I0":0.001,"S":0.0001,"sensV":0.01,"Wvary":3,"lamB":400,"lamC":620,"fLimLo":5e14,"fLimHi":2e15}</script>
+<p>極限を監査します。f → f<sub>0</sub> では K<sub>max</sub> と速さが消えますが、f<sub>0</sub> 自体は残ります。大きい f では K<sub>max</sub> が直線で伸び続けますが、速さは平方根でしか伸びません。極限の監査では、数値の表（⑦）と図の棒の長さが一致するか、極限への近づき方が比例関係と合うかを確認することが手順です。f &lt; f<sub>0</sub> で電流が 0 のままであることが、強さとエネルギーの切り分けの決め手です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>f = 5.00×10¹⁴ Hz で K<sub>max</sub> = 0.0719 eV、速さ 1.5889×10⁵ m/s です。f = 2.00×10¹⁵ Hz で E = 8.2875 eV、K<sub>max</sub> = 6.2875 eV、速さ 1.4861×10⁶ m/s（v/c = 0.004954）です。f &lt; f<sub>0</sub> では強さを上げても光電流は 0 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ f = 5.00×10¹⁴ Hz で K<sub>max</sub> = 0.0719 eV・速さ 1.5889×10⁵ m/s で f → f<sub>0</sub> で K<sub>max</sub> → 0 であること、f = 2.00×10¹⁵ Hz で E = 8.2875 eV・K<sub>max</sub> = 6.2875 eV・速さ 1.4861×10⁶ m/s（v/c = 0.004954 で非相対論の範囲）であること、f &lt; f<sub>0</sub> では強さを上げても光電流が 0 のままであることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第80問です。切り分けでは、光子のエネルギー E = hf は振動数だけで決まり、電子が出るかどうかは hf と仕事関数 W の大小だけで決まり、光の強さが決めるのは光電子の数（光電流）だけであることを見ました。①光子の監査では、E = hf と hc 経路との差 +0.2520% が丸めであることを見ました。②限界振動数の監査では、f<sub>0</sub> = 4.8265×10¹⁴ Hz の境目を見ました。③阻止電圧の監査では、K<sub>max</sub> = hf − W の直線と傾き h/e を見ました。④強さの監査では、電流が強さに比例して K<sub>max</sub> が不変であることを見ました。⑤罠の監査では、W 忘れから波長の逆転までの4つを見ました。⑥逆算測定では、V<sub>0</sub>−f 直線から h と W を当て、誤差の伝わり方を見ました。⑦変化の監査では、金属と波長の変化と、λ = 620.0000 nm の境界ケースを正確な値で判定することを見ました。⑧極限の監査では、f → f<sub>0</sub> で K<sub>max</sub> → 0 になることと、非相対論の範囲を見ました。エネルギー・境目・測り方で切り分け、橋渡し量「hf・W・K<sub>max</sub>・V<sub>0</sub>・光子束」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="photoelectric.html">第15問：光電効果 — 高校物理攻略</a>（第15問は φ = 2.0 eV の基本で、IY は4桁の数値の監査）、<a href="photo-cap.html">組み合わせ問題X：光電効果＋コンデンサ — 高校物理攻略</a>（X は K<sub>max</sub> が充電の上限を決める先の監査。IY は K<sub>max</sub> そのものの監査）、<a href="bohr.html">第21問：ボーア模型・ド・ブロイ波長 — 高校物理攻略</a>（第21問は準位差が光のエネルギーになる土台。IY は光子が電子にエネルギーを渡す側の監査）、<a href="compton-recoil-circle-map.html">組み合わせ問題HC：切り分けマップ第32問 コンプトン散乱→反跳電子→円運動→スクリーン変位の監査</a>（HC は光子が運動量も持つ先の監査。IY はエネルギーの受け渡しの監査）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPhotoelectricAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
