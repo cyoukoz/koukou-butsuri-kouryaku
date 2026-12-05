@@ -1793,6 +1793,12 @@
   <p><a href="content/mechanics/sound-speed-audit-map.html">切り分けマップ第93問 音速の監査——340 m/s は温度の顔、圧力では決まらない：切り分けマップ→音速条件の監査→温度依存の監査→圧力と媒質の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-sound-speed-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JM：切り分けマップ第94問 音の干渉の監査——強め合いは4倍、弱め合いの間隔が波長を測る：切り分けマップ→干渉条件の監査→強度の監査→経路差と位相の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第94問。経路差の切り分け（クインケ管では Δ = 2x で、極小間隔は λ/2 = 0.2500 m。x を λ だと思うと2倍ずれる）と強度の切り分け（振幅を足して2乗し、最大4.0000倍・平均2.0000倍。「2台で2倍」は平均の話）と近距離の切り分け（遠方近似 sinθ は近距離で少し内側にずれ、前方4.0000 m の極小は1.0328→1.0403 m）（切り分けマップ→干渉条件→強度→経路差と位相→グラフ→罠→逆算→変化→極限）で切り、橋渡し量（Δ・δ・λ・I/I0・可視度）でつなぐ。設定は680.0000 Hz・音速340.0000 m/s（λ = 0.5000 m）、2スピーカー間隔1.0000 m・前方4.0000 m。JL（音速）とは違い、JL は340.0000 m/s が14.5688℃の顔であることの監査で、JM はその音速で波長を決め干渉から温度へ戻ること。JC（ヤング干渉）とは違い、JC は光の経路差の監査で、JM は音で経路差をクインケ管のつまみにすること。JJ（うなり）とは違い、JJ は位相差が時間で動く監査で、JM は止まった干渉模様の監査（振動数が違うと JJ のうなりになる）。①干渉条件：強め合い x = 0.0000・0.2500・0.5000・0.7500 m、弱め合い0.1250・0.3750・0.6250 m、δ は Δ = 0.1250 m で π/2。②強度：4.0000・3.4142・2.0000・0.5858・0、平均2.0000、最大+6.0206 dB。③経路差と位相：遠方極大0.0000°・±30.0000°、正確な極小1.0403 m（14.5787°）、側極大2.3229 m、点の強度2.0476・0.0131・3.5408。④グラフ：I–Δ 周期0.5000 m、I–x 周期0.2500 m、sinθ 等間隔。⑤罠：2倍・x = 経路差・逆位相・壁の節・振動数差・遠方近似。⑥逆算：間隔0.2500 m から14.5688℃、0.2523 m で343.1280 m/s、1.0000 mm で1.3600 m/s の誤差。⑦変化：20℃で間隔0.2523 m、1360.0000 Hz で0.1250 m、d = 2.0000 m で縞増加、振幅不等で可視度0.8824、位相誤差10.0000°の残差0.0304。⑧極限：d = 0.2000 m で正面だけ、コヒーレンス長34.0000 m。橋渡し量は「Δ・δ・λ・I/I0・可視度」。</p>
+  <p><a href="content/mechanics/sound-interference-audit-map.html">切り分けマップ第94問 音の干渉の監査——強め合いは4倍、弱め合いの間隔が波長を測る：切り分けマップ→干渉条件の監査→強度の監査→経路差と位相の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-sound-interference-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2591,6 +2597,8 @@
       p.comboStringHarmonicsAuditMapDone ? '進捗：組み合わせ問題JK：切り分けマップ第92問 弦の固有振動の監査——倍音は弾く位置で欠け、5度は調律でずれる：切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JK：切り分けマップ第92問 弦の固有振動の監査——倍音は弾く位置で欠け、5度は調律でずれる：切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-sound-speed-audit-map').textContent =
       p.comboSoundSpeedAuditMapDone ? '進捗：組み合わせ問題JL：切り分けマップ第93問 音速の監査——340 m/s は温度の顔、圧力では決まらない：切り分けマップ→音速条件の監査→温度依存の監査→圧力と媒質の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JL：切り分けマップ第93問 音速の監査——340 m/s は温度の顔、圧力では決まらない：切り分けマップ→音速条件の監査→温度依存の監査→圧力と媒質の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-sound-interference-audit-map').textContent =
+      p.comboSoundInterferenceAuditMapDone ? '進捗：組み合わせ問題JM：切り分けマップ第94問 音の干渉の監査——強め合いは4倍、弱め合いの間隔が波長を測る：切り分けマップ→干渉条件の監査→強度の監査→経路差と位相の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JM：切り分けマップ第94問 音の干渉の監査——強め合いは4倍、弱め合いの間隔が波長を測る：切り分けマップ→干渉条件の監査→強度の監査→経路差と位相の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2922,6 +2930,7 @@
     document.getElementById('progress-combo-beats-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-string-harmonics-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-sound-speed-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-sound-interference-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
