@@ -1655,6 +1655,12 @@
   <p><a href="content/mechanics/pendulum-period-map.html">切り分けマップ第70問 単振り子の周期監査——振幅の切り分け：切り分けマップ→小振幅近似の監査→エネルギーの監査→正確な周期の監査→近似誤差の監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-pendulum-period-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第71問。波長の切り分け（λ′ が変わるのは音源が媒質に対して動くときだけ）と出会いの切り分け（観測者の運動は山と出会う速さだけを変える）と媒質の切り分け（風は伝播速度と λ′ の両方を変えるが、静止した両者では f′ は不変）（切り分けマップ→音源→観測者→両方→風→罠→逆算→変化→極限）で切り、橋渡し量（λ′・f′・相対速さ）でつなぐ。設定は V = 340.0000 m/s、f<sub>0</sub> = 680.0000 Hz、λ<sub>0</sub> = 0.5000 m、基準の速さ 34.0000 m/s、運動は一直線上。第18問（ドップラー効果）とは違い、IP は「誰が媒質に対して動くか」で切り分けて公式の非対称を監査することが主題。HS（反射ドップラー）とは違い、IP は壁の音源化を使わず直接音のみで運動の切り分けに集中する。GM（温度→音速）とは違い、IP は V 固定で運動の切り分けが入口（温度は変化の監査でのみ使う）。IO（単振り子の周期監査）とは違い、IP は近似の範囲ではなく誰が動くかで分岐する。①音源：接近 λ′ = 0.4500 m・f′ = 755.5556 Hz、遠ざかる λ′ = 0.5500 m・618.1818 Hz、うなり 75.5556・61.8182 Hz。②観測者：λ′ = 0.5000 m のまま出会い 374.0000・306.0000 m/s で 748.0000・612.0000 Hz、音源接近との差 7.5556 Hz。③両方：互いに接近 831.1111 Hz、編隊では 680.0000 Hz に相殺。④風：f′ = 680.0000 Hz のまま伝播時間 0.9091・1.1111 s、音源接近＋追い風 748.0000 Hz。⑤罠：相対速さ・対称な%（+11.1111%対−9.0909%）・波長・風・平均（調和平均）・符号。⑥逆算：通過観測から v<sub>s</sub> = 34.0000 m/s と f<sub>0</sub> = 680.0000 Hz を同時復元、感度 +4.9229%・−4.9278%。⑦変化：f<sub>0</sub> = 340.0000 Hz で 377.7778 Hz（倍率は不変）、V = 355.0000 m/s で 752.0249 Hz。⑧極限：v<sub>s</sub> = 306.0000 m/s で 6800.0000 Hz と発散、観測者接近は V でも 1360.0000 Hz で有限。橋渡し量は「λ′・f′・相対速さ」。</p>
+  <p><a href="content/mechanics/doppler-audit-map.html">切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-doppler-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2406,6 +2412,8 @@
       p.comboAtwoodMapDone ? '進捗：組み合わせ問題IN：切り分けマップ第69問 アトウッド連結体の監査——系の切り分け：切り分けマップ→個別の運動方程式の監査→全体の運動方程式の監査→運動の監査→エネルギーの監査→張力の監査→罠の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IN：切り分けマップ第69問 アトウッド連結体の監査——系の切り分け：切り分けマップ→個別の運動方程式の監査→全体の運動方程式の監査→運動の監査→エネルギーの監査→張力の監査→罠の監査→逆算測定→変化の監査は未完了';
     document.getElementById('progress-combo-pendulum-period-map').textContent =
       p.comboPendulumPeriodMapDone ? '進捗：組み合わせ問題IO：切り分けマップ第70問 単振り子の周期監査——振幅の切り分け：切り分けマップ→小振幅近似の監査→エネルギーの監査→正確な周期の監査→近似誤差の監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IO：切り分けマップ第70問 単振り子の周期監査——振幅の切り分け：切り分けマップ→小振幅近似の監査→エネルギーの監査→正確な周期の監査→近似誤差の監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-doppler-audit-map').textContent =
+      p.comboDopplerAuditMapDone ? '進捗：組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2714,6 +2722,7 @@
     document.getElementById('progress-combo-projectile-range-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-atwood-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-pendulum-period-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-doppler-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
