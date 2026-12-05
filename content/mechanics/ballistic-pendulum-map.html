@@ -45,7 +45,7 @@ th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size
 <li>① 衝突——p = 2.0 kg·m/s、v′ = 4.0 m/s、KE は 40 J → 4.0 J（損失 36 J、90%）</li>
 <li>② 最下点——T = 5.0 + 8.0 = 13 N（重さ 5.0 N の 2.6 倍）</li>
 <li>③ 振れ上がり——h = 0.80 m、θ<sub>max</sub> = 78.5°、60° 点で v = 2.45 m/s・T = 5.5 N、最高点で T = 1.0 N</li>
-<li>④ 周期——小角 T₀ = 1.9869 s、厳密値 2.2484 s（小角近似は約13%小さい）</li>
+<li>④ 周期——小角 T₀ = 1.9869 s、厳密値 2.2484 s（厳密値は約13%長い）</li>
 <li>⑤ 罠：KE 保存、M だけで張力、h = L sinθ、最高点で T = 0</li>
 <li>⑥ 変えたら：弾丸の速さ半分・2倍（1回転）、糸の長さ2倍、木片を重く</li>
 </ul>
@@ -86,13 +86,13 @@ th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size
 </div>
 
 <div class="step" id="step4">
-<h2>④ 周期：小角近似は約13%小さい</h2>
-<p>最後のスライスです。見るのは、振り子の周期です。小角近似では T₀ = 2π√(L/g) = 2π√(1.0/10) ≈ 1.9869 s です。ところが振幅が 78.5° もあると、小角近似は成り立ちません。厳密周期は楕円積分で決まり、AGM で計算すると 2.2484 s です。比は 2.2484/1.9869 ≈ 1.1316 で、小角近似は約13%小さい値を与えます。振幅が大きいほど、周期は長くなります。</p>
+<h2>④ 周期：厳密値は約13%長い</h2>
+<p>最後のスライスです。見るのは、振り子の周期です。小角近似では T₀ = 2π√(L/g) = 2π√(1.0/10) ≈ 1.9869 s です。ところが振幅が 78.5° もあると、小角近似は成り立ちません。厳密周期は楕円積分で決まり、AGM で計算すると 2.2484 s です。比は 2.2484/1.9869 ≈ 1.1316 で、厳密値は小角近似より約13%長くなります。振幅が大きいほど、周期は長くなります。</p>
 <p>図の曲線は、振幅 θ<sub>max</sub> に対する厳密周期です。点 A（36.9°、2.0396 s）は⑥の A の場合で、小角近似との差は約2.7%しかありません。点 B（78.5°、2.2484 s）が本問です。<a href="pendulum.html">単振り子シミュレータ</a>の 78.5° プリセットでも確かめられます。シミュレータはちょうど 78.5° で周期 2.2487 s を表示し、本問の θ<sub>max</sub> = 78.4630° の 2.2484 s との差は、角度の丸めによる 0.0003 s だけです。図で、曲線が T₀ の水平線より上にあることと、振幅が増えると曲線が上がることを確かめてください。</p>
-<svg class="fig" data-scene="scene-ballisticPendulumMap-period" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="周期と振幅の曲線。小角周期 1.9869 s の水平線より、厳密周期の曲線は上にある。点Aは振幅 36.9 度で 2.0396 s、点Bは振幅 78.5 度で 2.2484 s。小角近似は約13%小さい。"></svg>
+<svg class="fig" data-scene="scene-ballisticPendulumMap-period" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="周期と振幅の曲線。小角周期 1.9869 s の水平線より、厳密周期の曲線は上にある。点Aは振幅 36.9 度で 2.0396 s、点Bは振幅 78.5 度で 2.2484 s。厳密値は約13%長い。"></svg>
 <script type="application/json" id="scene-ballisticPendulumMap-period">{"type":"ballisticPendulumMap","phase":"period","mKg":0.05,"blockKg":0.45,"vMs":40,"lM":1.0,"g":10,"thetaMidDeg":60,"vHalfMs":20,"vDoubleMs":80,"lVaryM":2.0,"blockVaryKg":0.95}</script>
 <div class="bridge"><strong>答え：</strong>v′ = 4.0 m/s（KE は 40 J → 4.0 J、損失 36 J）。最下点の張力は 13 N。高さは 0.80 m、θ<sub>max</sub> = 78.5°、60° 点で v = 2.45 m/s・T = 5.5 N、最高点で T = 1.0 N。周期は厳密値 2.2484 s で、小角近似 1.9869 s より約13%長いです。</div>
-<label class="step-check"><input type="checkbox" class="step-done"> ④ T₀ = 1.9869 s、厳密周期 2.2484 s（比 1.1316）で、小角近似が約13%小さいことを確かめた</label>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ T₀ = 1.9869 s、厳密周期 2.2484 s（比 1.1316）で、厳密値が小角近似より約13%長いことを確かめた</label>
 <p class="next"><a href="#step5">次へ ↓</a></p>
 </div>
 
