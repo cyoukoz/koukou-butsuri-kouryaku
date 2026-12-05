@@ -1637,6 +1637,12 @@
   <p><a href="content/mechanics/resistor-series-parallel-map.html">切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査のドリルを開く →</a></p>
   <p id="progress-combo-resistor-series-parallel-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IM：切り分けマップ第68問 斜方投射の監査——射程の切り分け：切り分けマップ→水平投射の監査→同高さの射程と45°の監査→相補角の監査→崖からの最適角の監査→罠の監査→逆算測定→変化の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第68問。成分の切り分け（水平成分 vx は一定、鉛直成分 vy は等加速度）と時間の切り分け（滞空時間 t は鉛直側だけで決まる）と検算の切り分け（同高さでは R ≤ v<sub>0</sub>²/g、崖では着地速さが角度不変）（切り分けマップ→水平投射→同高さ→相補角→崖の最適角→罠→逆算→変化）で切り、橋渡し量（vx・vy・t・R・H）でつなぐ。設定は初速 v<sub>0</sub> = 20.0000 m/s、g = 10.0000 m/s²、空気抵抗なし、水平投射の高さ 5.0000 m、崖 15.0000 m。投射シミュレータとは違い、IM は切り分けによる射程の監査が主題。組み合わせ問題G（斜方投射＋エネルギー）とは違い、IM は成分経路とエネルギー経路の2経路一致を監査する。IL（抵抗の直列・並列）とは違い、IM は共通量ではなく成分と時間の分岐で切り分ける。①水平投射：t = 1.0000 s（高さだけ）、R = 20.0000 m、着地速さ 22.3607 m/s。②同高さ：R は 34.6410・40.0000・34.6410 m で45°が最大、H は 5.0000・10.0000・15.0000 m。③相補角：30°と60°は R が等しいが H と T が違い、R だけでは角度は決まらない。④崖：R(30°) = 51.9615 m が R(45°) = 51.6228 m より遠い。⑤最適角：θ* = 37.0867°、R<sub>max</sub> = 52.9150 m、45°は −2.4421%、着地速さ 26.4575 m/s は角度不変。⑥罠：45°が常に最大、R は v<sub>0</sub> に比例（正しくは4倍で 160.0000 m）、崖で同高さの t（−22.5148%）、重い球は短い、もまちがい。⑦逆算：R = 34.6410 m から v<sub>0</sub> = 20.0000 m/s、感度は平方根で半分、tanθ = 4H/R で角度も当たる。⑧変化：v<sub>0</sub> 半分で 1/4、崖 45.0000 m で θ* = 29.0171°、的 (30,5) の最小初速 18.8186 m/s、的 (30,10) は届かない。橋渡し量は「vx・vy・t・R・H」。</p>
+  <p><a href="content/mechanics/projectile-range-map.html">切り分けマップ第68問 斜方投射の監査——射程の切り分け：切り分けマップ→水平投射の監査→同高さの射程と45°の監査→相補角の監査→崖からの最適角の監査→罠の監査→逆算測定→変化の監査のドリルを開く →</a></p>
+  <p id="progress-combo-projectile-range-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2382,6 +2388,8 @@
       p.comboBankedCurveMapDone ? '進捗：組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IK：切り分けマップ第66問 傾斜カーブ・静止摩擦の監査——平坦なカーブ→摩擦なしの設計速度→高速側の摩擦→低速側の摩擦→罠の監査→必要な摩擦係数の監査→逆算測定→変化の監査は未完了';
     document.getElementById('progress-combo-resistor-series-parallel-map').textContent =
       p.comboResistorSeriesParallelMapDone ? '進捗：組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査は未完了';
+    document.getElementById('progress-combo-projectile-range-map').textContent =
+      p.comboProjectileRangeMapDone ? '進捗：組み合わせ問題IM：切り分けマップ第68問 斜方投射の監査——射程の切り分け：切り分けマップ→水平投射の監査→同高さの射程と45°の監査→相補角の監査→崖からの最適角の監査→罠の監査→逆算測定→変化の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IM：切り分けマップ第68問 斜方投射の監査——射程の切り分け：切り分けマップ→水平投射の監査→同高さの射程と45°の監査→相補角の監査→崖からの最適角の監査→罠の監査→逆算測定→変化の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2687,6 +2695,7 @@
     document.getElementById('progress-combo-calorimetry-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-banked-curve-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-resistor-series-parallel-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-projectile-range-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
