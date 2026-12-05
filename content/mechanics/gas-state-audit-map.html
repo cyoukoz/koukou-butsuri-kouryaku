@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</h1>
+<p>気体の状態変化を監査します。主設定は、単原子分子の理想気体です。nR = 20/3 J/K（物質量は約 0.80 mol）とし、計算は nR で行います。γ = 5/3、内部エネルギーは U = (3/2)pV（0 K で 0）とします。状態は、A（p = 1.0000×10⁵ Pa、V = 0.0200 m³）、X（1.0000×10⁵ Pa、0.0300 m³）、Y（2.0000×10⁵ Pa、0.0200 m³）、B′（2.0000×10⁵ Pa、0.0300 m³）、Z（5.0000×10⁴ Pa、0.0400 m³）です。符号の約束は、Q = ΔU + W、W は気体がした仕事（膨張で正）、Q は気体が吸収した熱（吸収で正）とします。求めるものは、(1) 状態量（p、V、T、U）の関係、(2) 仕事と p-V グラフの面積の関係、(3) 同じ2状態を結ぶ2経路の熱の違い、(4) サイクルの仕事と熱効率、(5) 罠5つ、(6) 測定値からの逆算、(7) 条件を変えた場合、(8) 極限の振る舞い、です。答えの一部は先に言っておくと、A→B′ の2経路では ΔU = <strong>6000.0000 J</strong> で同じですが、Q は経路Iで <strong>7000.0000 J</strong>、経路IIで <strong>8000.0000 J</strong> と違い、差の 1000.0000 J は囲まれた長方形の面積 ΔpΔV に一致します。核心は、<strong>状態量は状態だけで決まり、仕事は p-V グラフの面積で経路で変わり、熱も経路で変わるが、ΔU だけが経路によらない</strong>ということです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>熱 Q も状態量だと思うこと</strong>です。Q は経路で変わり、本問では 7000.0000 J と 8000.0000 J の差（14.2857%）が出ます。2つ目は、<strong>等温では ΔU = 0 だから Q = 0 と思うこと</strong>です。等温膨張では気体が仕事をするので、その分だけ熱を吸収します（Q = 1386.2944 J）。3つ目は、<strong>サイクルの仕事を「曲線の下の面積」で数えること</strong>です。正しくは囲まれた面積で、本問では 1000.0000 J です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</strong>で、切り分け軸は「状態量の切り分け（pV = nRT と U = (3/2)pV で、同じ pV なら p と V の内訳によらず T と U は同じ）」「面積の切り分け（仕事は p-V グラフの面積、サイクルでは囲まれた面積）」「経路の切り分け（ΔU は経路によらず、Q と W は経路で変わり、差は囲まれた面積に一致する）」です。橋渡し量は、pV（= nRT）、囲まれた面積 ΔpΔV、ΔU = (3/2)Δ(pV)、W、Q です。</p>
+<p><strong>モデルの明記：</strong>気体は理想気体とし、状態方程式 pV = nRT が成り立ちます。単原子分子では定積モル比熱が Cv = (3/2)R、γ = 5/3 で、内部エネルギーは U = (3/2)pV です。変化の監査では二原子分子（Cv = (5/2)R、γ = 7/5、U = (5/2)pV）と比較します。過程はすべて準静的とし、仕事は p-V グラフの面積で読みます。自由膨張の逆向きがひとりでに起きないことは定性的に述べ、エントロピーの定量計算はしません。表示は小数4桁とし、丸めの判定はすべて正確な値から行います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>状態量</td><td>A は T = 300.0000 K、U = 3000.0000 J、B′ は T = 900.0000 K、U = 9000.0000 J</td><td>T = pV/(nR)、U = (3/2)pV</td></tr>
+<tr><td>等温の仕事</td><td>A→Z（V 2倍）で W = 1386.2944 J</td><td>W = nRT ln2</td></tr>
+<tr><td>2経路の熱</td><td>経路I Q = 7000.0000 J、経路II Q = 8000.0000 J</td><td>Q = ΔU + W、差 = ΔpΔV</td></tr>
+<tr><td>サイクル</td><td>W正味 = 1000.0000 J、η = 12.5000%</td><td>W正味 = 囲まれた面積、η = W/Q入</td></tr>
+<tr><td>断熱</td><td>A から V 8倍で T = 75.0000 K</td><td>T比 = (V比)<sup>−(γ−1)</sup></td></tr>
+</table>
+<p>土台になっている問題：<a href="gas-piston.html">第7問：気体＋ピストン — 高校物理攻略</a>（第7問は状態方程式 pV = nRT と Q = ΔU + W の土台です。IZ は同じ約束で、状態量と経路量の切り分けを数値で監査します）、<a href="gas-process-map.html">組み合わせ問題GE：切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱</a>（GE は同じ状態A（p = 1.0×10⁵ Pa、V = 0.020 m³、T = 300 K）と符号の約束を使う3過程チェーンの計算です。IZ は過程チェーンではなく、同じ2状態を結ぶ2経路とサイクルの面積監査です）、<a href="carnot-cycle-map.html">組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</a>（HY はカルノー効率 η = 1 − T<sub>c</sub>/T<sub>h</sub> そのものの監査です。IZ の長方形サイクルは、その上限の下にあることの監査です）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（IE は U = (3/2)nRT など、内部エネルギーが温度で決まる理由の監査です。IZ はその結果として U = (3/2)pV を使います）、<a href="work-energy-audit-map.html">組み合わせ問題IR：切り分けマップ第73問 仕事とエネルギーの監査——仕事は力×距離ではない、向きと経路で決まる：切り分けマップ→仕事の監査→運動エネルギー定理と重力の監査→ばねと摩擦の監査→仕事率の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IR は F-x グラフの面積＝仕事の先行監査です。IZ はその p-V 版で、面積の監査の第4弾です）。前問：<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は光子のエネルギーと光の強さの切り分けの監査です。IZ は状態量と経路量の切り分けの監査です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で状態量を監査します。②で仕事＝面積を監査します。③で経路を監査します。④でサイクルを監査します。⑤で罠を監査します。⑥で逆算します。⑦で変化を監査します。⑧で極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-gasStateAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①状態450.0000。②面積1386.2944。③経路1000.0000。④サイクル12.5000。⑤罠14.2857。⑥逆算1.6667。⑦変化8.3333。⑧極限3.0000。下段は4状態のpVの棒で2000.0000・3000.0000・4000.0000・6000.0000。橋渡し量はpV・ΔpΔV。"></svg>
+<script type="application/json" id="scene-gasStateAuditMap-map">{"type":"gasStateAuditMap","phase":"map","nRnum":20,"nRden":3,"pA":100000,"vA":0.02,"vX":0.03,"pB":200000,"vB":0.03,"pZ":50000,"vZ":0.04,"pS1":300000,"vS1":0.01,"pS2":50000,"vS2":0.06,"gammaNum":5,"gammaDen":3,"cvDiNum":5,"cvDiDen":2,"gammaDiNum":7,"gammaDiDen":5,"adRatio":8,"isoRatio":2,"limRatio":1000,"sensT":76.5,"sensW":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①状態量の監査</td><td>T = pV/(nR)、U = (3/2)pV</td><td>pV が T と U を決める</td><td><strong>T = 450.0000 K</strong></td></tr>
+<tr><td>②仕事＝面積の監査</td><td>W = 面積（等温は nRT ln2）</td><td>長方形と双曲線の対比</td><td><strong>W = 1386.2944 J</strong></td></tr>
+<tr><td>③経路の監査</td><td>Q = ΔU + W</td><td>2経路の Q の差</td><td><strong>ΔpΔV = 1000.0000 J</strong></td></tr>
+<tr><td>④サイクルの監査</td><td>η = W/Q入</td><td>囲まれた面積と効率</td><td><strong>η = 12.5000%</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>状態量と経路量への立ち返り</td><td>罠5つ</td><td><strong>14.2857%</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>面積・ln・温度比の逆向き</td><td>Δp・T・γ の復元</td><td><strong>γ = 1.6667</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>Cv・γ の変化</td><td>二原子・断熱8倍</td><td><strong>η = 8.3333%</strong></td></tr>
+<tr><td>⑧極限の監査</td><td>自由膨張・1000倍</td><td>経路依存の極端な例</td><td><strong>T = 3.0000 K</strong></td></tr>
+</table>
+<ul>
+<li>① 状態——pV は A = 2000.0000、X = 3000.0000、Y = 4000.0000、B′ = 6000.0000 J、T は 300.0000・450.0000・600.0000・900.0000 K、U は 3000.0000・4500.0000・6000.0000・9000.0000 J です</li>
+<li>② 面積——等圧 A→X は W = 1000.0000 J、等温 A→Z は W = 1386.2944 J、同じ V 2倍の等圧は 2000.0000 J で比は ln2 = 0.6931 です</li>
+<li>③ 経路——経路Iは W = 1000.0000 J・Q = 7000.0000 J、経路IIは W = 2000.0000 J・Q = 8000.0000 J、ΔU = 6000.0000 J は同じです</li>
+<li>④ サイクル——W正味 = 1000.0000 J、Q入 = 8000.0000 J、Q出 = 7000.0000 J、η = 12.5000%（カルノー上限 66.6667%）です</li>
+<li>⑤ 罠：Q も状態量（14.2857% の差）・等温で Q = 0・断熱＝温度一定（75.0000 K）・効率 = W/Q正味（100%）・曲線の下の面積、の5つです</li>
+<li>⑥ 逆算——Δp = 1.0000×10⁵ Pa、T = 300.0000 K、γ = 1.6667 が復元できます。感度は +1.0000% と −0.5714% です</li>
+<li>⑦ 変化——二原子では ΔU = 10000.0000 J、η = 8.3333% です。断熱8倍は単原子 75.0000 K、二原子 130.5826 K です</li>
+<li>⑧ 極限——自由膨張は W = Q = 0、等温1000倍は W = 13815.5106 J、断熱1000倍は T = 3.0000 K です</li>
+</ul>
+<p>図の縮尺：マップ下段の棒は 0.011 px/J です。①状態図は横が 4615.3846 px/(m³)、縦が 57.5758 px/(10⁵Pa) です。②面積図は横が 6666.6667 px/(m³)、縦が 158.3333 px/(10⁵Pa) です。③経路図は横が 15000 px/(m³)、縦が 135.7143 px/(10⁵Pa) です。④サイクル図は横が 9000 px/(m³)、縦が 135.7143 px/(10⁵Pa)、熱の棒が 0.006 px/J、効率の棒が 0.9 px/% です。⑤罠の図の棒は 0.018 px/J と 2.2 px/% です。⑥逆算図は横が 9500 px/(m³)、縦が 92.8571 px/(10⁵Pa)、Δp の棒が 0.0012 px/Pa、T の拡大軸が 16.25 px/K、γ の拡大軸が 1625 px です。⑦変化図の棒は 0.013 px/J と 1.1 px/K です。⑧極限図の棒は 0.16 px/J・0.016 px/J・0.7 px/K です。棒はすべて値×縮尺で決まり、グラフの点は式の位置にあります。長方形のピクセル面積は、仕事に横縮尺×縦縮尺を掛けたものと一致します。</p>
+
+<div class="step" id="step1">
+<h2>① 状態量の監査：pV が T と U を決める</h2>
+<p>状態量を監査します。状態方程式 pV = nRT から T = pV/(nR) で、単原子理想気体の内部エネルギーは U = (3/2)pV です。pV は、A = 2000.0000 J、X = 3000.0000 J、Y = 4000.0000 J、B′ = 6000.0000 J です。T は 300.0000・450.0000・600.0000・900.0000 K、U は 3000.0000・4500.0000・6000.0000・9000.0000 J です。決め手は、T も U も pV だけで決まることです。同じ pV = 3000.0000 J の S1（3.0000×10⁵ Pa、0.0100 m³）と S2（5.0000×10⁴ Pa、0.0600 m³）は、p と V の内訳がまったく違っても、どちらも T = 450.0000 K、U = 4500.0000 J です。X も同じ等温線上にあります。図では、等温線 pV = 2000・3000・6000 の3本と6つの状態が見えます。次の②では、仕事を面積で監査します。</p>
+<svg class="fig" data-scene="scene-gasStateAuditMap-state" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="状態量の監査。等温線は上から6000・3000・2000。S1・S2・XはpV=3000の同じ等温線上でT=450.0000K・U=4500.0000J。Aは300.0000K、B′は900.0000K。"></svg>
+<script type="application/json" id="scene-gasStateAuditMap-state">{"type":"gasStateAuditMap","phase":"state","nRnum":20,"nRden":3,"pA":100000,"vA":0.02,"vX":0.03,"pB":200000,"vB":0.03,"pZ":50000,"vZ":0.04,"pS1":300000,"vS1":0.01,"pS2":50000,"vS2":0.06,"gammaNum":5,"gammaDen":3,"cvDiNum":5,"cvDiDen":2,"gammaDiNum":7,"gammaDiDen":5,"adRatio":8,"isoRatio":2,"limRatio":1000,"sensT":76.5,"sensW":1.01}</script>
+<p>状態量の監査をします。手順は「T と U の式に現れる量だけが T と U を変える」と切り分けることです。pV/(nR) と (3/2)pV に現れるのは pV だけで、p と V の内訳は現れません。監査の手順は「pV が 2000.0000・3000.0000・4000.0000・6000.0000 J か」「T が 300.0000・450.0000・600.0000・900.0000 K か」「S1 と S2 で T と U が同じか」です。次の②では、仕事＝面積を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>pV（= nRT）です。次の②では、p-V グラフの面積が仕事になることを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① pV が A = 2000.0000、X = 3000.0000、Y = 4000.0000、B′ = 6000.0000 J、T = pV/(nR) が 300.0000・450.0000・600.0000・900.0000 K、U = (3/2)pV が 3000.0000・4500.0000・6000.0000・9000.0000 J であること、同じ pV = 3000.0000 J の S1 と S2 が p と V の内訳によらず T = 450.0000 K・U = 4500.0000 J であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 仕事＝面積の監査：長方形と双曲線</h2>
+<p>仕事＝面積を監査します。仕事は p-V グラフで曲線の下の面積です。等圧 A→X は W = pΔV = 1000.0000 J で、長方形の面積です。定積では ΔV = 0 なので W = 0 です。等温 A→Z（V 2倍、T = 300.0000 K）は W = nRT ln2 = 1386.2944 J です。ΔU = 0 なので Q = 1386.2944 J です。同じ V 2倍でも、等圧で V = 0.0400 m³ まで膨張すると W = 2000.0000 J（終点の温度は 600.0000 K）で、面積が違います。比は 1386.2944/2000.0000 = ln2 = 0.6931 です。図では、等圧の長方形（2000.0000 J）と、その中にある等温の双曲線の下の面積（1386.2944 J）が見えます。次の③では、経路を監査します。</p>
+<svg class="fig" data-scene="scene-gasStateAuditMap-area" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="仕事＝面積の監査。等圧の長方形は2000.0000J、等温の双曲線の下の面積は1386.2944Jで長方形の中にある。比はln2=0.6931。等温ではΔU=0・Q=W=1386.2944J。"></svg>
+<script type="application/json" id="scene-gasStateAuditMap-area">{"type":"gasStateAuditMap","phase":"area","nRnum":20,"nRden":3,"pA":100000,"vA":0.02,"vX":0.03,"pB":200000,"vB":0.03,"pZ":50000,"vZ":0.04,"pS1":300000,"vS1":0.01,"pS2":50000,"vS2":0.06,"gammaNum":5,"gammaDen":3,"cvDiNum":5,"cvDiDen":2,"gammaDiNum":7,"gammaDiDen":5,"adRatio":8,"isoRatio":2,"limRatio":1000,"sensT":76.5,"sensW":1.01}</script>
+<p>仕事＝面積の監査をします。決め手は「仕事は面積で、面積は曲線の形で決まる」ことです。等圧は長方形、等温は双曲線 p = nRT/V の下の面積で、積分すると nRT ln(V<sub>2</sub>/V<sub>1</sub>) になります。監査の手順は「等圧 A→X が 1000.0000 J か」「等温が 1386.2944 J で、比が ln2 = 0.6931 か」「等温で ΔU = 0・Q = W か」です。次の③では、経路を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>等圧 A→X は W = 1000.0000 J、等温 A→Z は W = Q = 1386.2944 J、同じ V 2倍の等圧は 2000.0000 J で、比は ln2 = 0.6931 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 等圧 A→X の仕事が長方形の面積 pΔV = 1000.0000 J、定積では 0 であること、等温 A→Z の仕事が nRT ln2 = 1386.2944 J で ΔU = 0・Q = 1386.2944 J であること、同じ V 2倍の等圧 2000.0000 J との比が ln2 = 0.6931 であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 経路の監査：ΔU は同じ、Q は囲まれた面積だけ違う</h2>
+<p>経路を監査します。A→B′ を2つの経路で結びます。経路I（A→X 等圧→X→B′ 定積）では、W = 1000.0000 J、ΔU = 6000.0000 J、Q = 7000.0000 J です。内訳は、A→X で ΔU = 1500.0000 J・Q = 2500.0000 J、X→B′ で ΔU = 4500.0000 J・Q = 4500.0000 J です。経路II（A→Y 定積→Y→B′ 等圧）では、W = 2000.0000 J、ΔU = 6000.0000 J（経路Iと同じ）、Q = 8000.0000 J です。内訳は、A→Y で ΔU = 3000.0000 J・Q = 3000.0000 J、Y→B′ で ΔU = 3000.0000 J・Q = 5000.0000 J です。Q の差 1000.0000 J は、囲まれた長方形の面積 ΔpΔV = 1.0000×10⁵ × 0.0100 = 1000.0000 J に一致します。ΔU だけが経路によらず、W と Q は経路で変わります。図では、2経路の矢印と、囲まれた長方形が見えます。次の④では、サイクルを監査します。</p>
+<svg class="fig" data-scene="scene-gasStateAuditMap-path" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="経路の監査。経路IはW=1000.0000J・Q=7000.0000J、経路IIはW=2000.0000J・Q=8000.0000J。ΔU=6000.0000Jは両経路で同じ。差は囲まれた面積1000.0000J。"></svg>
+<script type="application/json" id="scene-gasStateAuditMap-path">{"type":"gasStateAuditMap","phase":"path","nRnum":20,"nRden":3,"pA":100000,"vA":0.02,"vX":0.03,"pB":200000,"vB":0.03,"pZ":50000,"vZ":0.04,"pS1":300000,"vS1":0.01,"pS2":50000,"vS2":0.06,"gammaNum":5,"gammaDen":3,"cvDiNum":5,"cvDiDen":2,"gammaDiNum":7,"gammaDiDen":5,"adRatio":8,"isoRatio":2,"limRatio":1000,"sensT":76.5,"sensW":1.01}</script>
+<p>経路の監査をします。決め手は「ΔU は始状態と終状態だけで決まり、W は面積で決まる」ことです。Q = ΔU + W なので、Q の差は W の差に等しく、W の差は2経路に囲まれた面積です。監査の手順は「ΔU = 6000.0000 J が両経路で同じか」「Q の差が ΔpΔV = 1000.0000 J か」「内訳の ΔU と Q が 1500.0000・2500.0000・4500.0000・4500.0000 J と 3000.0000・3000.0000・3000.0000・5000.0000 J か」です。次の④では、サイクルを監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>経路Iは W = 1000.0000 J・Q = 7000.0000 J、経路IIは W = 2000.0000 J・Q = 8000.0000 J、ΔU = 6000.0000 J は両経路で同じです。Q の差は囲まれた面積 ΔpΔV = 1000.0000 J です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 経路Iで W = 1000.0000 J・ΔU = 6000.0000 J・Q = 7000.0000 J（内訳 ΔU = 1500.0000・Q = 2500.0000 J と ΔU = 4500.0000・Q = 4500.0000 J）、経路IIで W = 2000.0000 J・ΔU = 6000.0000 J・Q = 8000.0000 J（内訳 ΔU = 3000.0000・Q = 3000.0000 J と ΔU = 3000.0000・Q = 5000.0000 J）であること、Q の差 1000.0000 J が囲まれた面積 ΔpΔV に一致することを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ サイクルの監査：W正味は囲まれた面積</h2>
+<p>サイクルを監査します。時計回り A→Y→B′→X→A を1周します。W正味は囲まれた面積で 1000.0000 J です。吸収する熱は A→Y→B′ の Q入 = 8000.0000 J、放出する熱は B′→X→A の Q出 = 7000.0000 J（内訳は B′→X で −4500.0000 J、X→A で W = −1000.0000 J・Q = −2500.0000 J）です。ΔU正味は 0 で、Q入 − Q出 = W正味 が成り立ちます。熱効率は η = W/Q入 = 12.5000% です。300–900 K のカルノー効率 66.6667% が上限で、長方形サイクルはその下にあります。逆回り（反時計回り）では W正味 = −1000.0000 J で、仕事を入れて熱を低温側から高温側へ運ぶ冷凍サイクルになります。図では、時計回りの矢印と、Q入・Q出・W の棒、効率とカルノー上限の棒が見えます。次の⑤では、罠を監査します。</p>
+<svg class="fig" data-scene="scene-gasStateAuditMap-cycle" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="サイクルの監査。時計回りでW=囲まれた面積1000.0000J、Q入=8000.0000J、Q出=7000.0000J。η=W/Q入=12.5000%でカルノー上限66.6667%の下。逆回りは冷凍サイクル。"></svg>
+<script type="application/json" id="scene-gasStateAuditMap-cycle">{"type":"gasStateAuditMap","phase":"cycle","nRnum":20,"nRden":3,"pA":100000,"vA":0.02,"vX":0.03,"pB":200000,"vB":0.03,"pZ":50000,"vZ":0.04,"pS1":300000,"vS1":0.01,"pS2":50000,"vS2":0.06,"gammaNum":5,"gammaDen":3,"cvDiNum":5,"cvDiDen":2,"gammaDiNum":7,"gammaDiDen":5,"adRatio":8,"isoRatio":2,"limRatio":1000,"sensT":76.5,"sensW":1.01}</script>
+<p>サイクルの監査をします。決め手は「1周では ΔU正味 = 0 で、W正味は囲まれた面積」であることです。時計回りでは膨張の仕事が圧縮の仕事より大きく、その差が囲まれた面積です。監査の手順は「W正味 = 1000.0000 J か」「Q入 − Q出 = W正味 か」「η = 12.5000% がカルノー上限 66.6667% の下か」「逆回りで W正味が負か」です。次の⑤では、罠5つを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>W正味 = 1000.0000 J、Q入 = 8000.0000 J、Q出 = 7000.0000 J、ΔU正味 = 0、η = 12.5000% です。カルノー上限は 66.6667% です。逆回りは W正味 = −1000.0000 J の冷凍サイクルです。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 時計回りで W正味が囲まれた面積 1000.0000 J、Q入 = 8000.0000 J・Q出 = 7000.0000 J（放出側の内訳 −4500.0000 J と W = −1000.0000 J・Q = −2500.0000 J）で ΔU正味 = 0 であること、η = W/Q入 = 12.5000% がカルノー上限 66.6667% の下にあること、逆回りでは W正味 = −1000.0000 J で冷凍サイクルになることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：状態量と経路量への立ち返り</h2>
+<p>罠を監査します。罠①：「Q も状態量」——誤りです。Q は経路Iで 7000.0000 J、経路IIで 8000.0000 J で、差は 1000.0000 J（7000.0000 J に対して 14.2857%）です。状態量なのは ΔU の方です。罠②：「等温では ΔU = 0 だから Q = 0」——誤りです。等温膨張では W = 1386.2944 J の仕事をするので、Q = ΔU + W = 1386.2944 J の熱を吸収します。罠③：「断熱＝温度一定」——誤りです。断熱は Q = 0 のことで、A から断熱で V を8倍にすると、仕事の分だけ内部エネルギーが減り、T = 75.0000 K（300.0000 K ではない）まで下がります。罠④：「効率を W/Q正味 で計算する」——誤りです。Q正味 = Q入 − Q出 = W なので 100% になってしまいます。正しくは η = W/Q入 = 12.5000% です。罠⑤：「サイクルの仕事を曲線の下の面積で数える」——誤りです。上の辺の下の面積は p<sub>B</sub>ΔV = 2000.0000 J ですが、圧縮の仕事を引いた囲まれた面積 1000.0000 J が正味の仕事です。図では、①の Q の棒と差のブラケット、④の効率の誤りと正の棒が見えます。次の⑥では、逆算を監査します。</p>
+<svg class="fig" data-scene="scene-gasStateAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①Qは経路I7000.0000対経路II8000.0000で差1000.0000（14.2857%）。④効率は誤り100.0000%対正12.5000%。②等温のQ=1386.2944J、③断熱8倍でT=75.0000K、⑤囲まれた面積が正。"></svg>
+<script type="application/json" id="scene-gasStateAuditMap-trap">{"type":"gasStateAuditMap","phase":"trap","nRnum":20,"nRden":3,"pA":100000,"vA":0.02,"vX":0.03,"pB":200000,"vB":0.03,"pZ":50000,"vZ":0.04,"pS1":300000,"vS1":0.01,"pS2":50000,"vS2":0.06,"gammaNum":5,"gammaDen":3,"cvDiNum":5,"cvDiDen":2,"gammaDiNum":7,"gammaDiDen":5,"adRatio":8,"isoRatio":2,"limRatio":1000,"sensT":76.5,"sensW":1.01}</script>
+<p>罠の検出には、状態量と経路量への立ち返りが必要です。「ΔU は状態量、W は面積、Q は ΔU + W」に立ち返れば、5つの罠はすべて防げます。④の罠では、分母が Q入 か Q正味 かが検出の決め手です。⑤の罠では、圧縮側の仕事を引いているかどうかが決め手です。次の⑥では、測定値から逆算します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠①は 7000.0000 J 対 8000.0000 J（差 1000.0000 J、14.2857%）、罠②は Q = 1386.2944 J、罠③は T = 75.0000 K、罠④は 100.0000% 対 12.5000%、罠⑤は 2000.0000 J 対 1000.0000 J です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Q が経路で 7000.0000 J と 8000.0000 J に分かれ差が 1000.0000 J（14.2857%）であること、等温では ΔU = 0 でも Q = 1386.2944 J であること、断熱 V 8倍で T = 75.0000 K まで下がること、効率は W/Q正味 の 100.0000% ではなく W/Q入 の 12.5000% であること、サイクルの仕事は上の辺の下の 2000.0000 J ではなく囲まれた面積 1000.0000 J であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：面積・ln・温度比から当てる</h2>
+<p>逆算を監査します。サイクルの W正味 = 1000.0000 J と ΔV = 0.0100 m³ から、Δp = W/ΔV = 1.0000×10⁵ Pa が復元できます。等温仕事 1386.2944 J と体積比2から、nRT = 1386.2944/ln2 = 2000.0000 J、T = 300.0000 K が復元できます。断熱の温度比 75.0000/300.0000 と体積比8から、γ − 1 = ln4/ln8 = 2/3、γ = 1.6667 が復元できます。測定誤差の伝わり方も監査します。等温仕事が +1% ずれて測れると、T の推定は 303.0000 K（+1.0000%）になります。T は仕事に比例するので、誤差はそのまま伝わります。断熱の終温度が 76.5000 K（+2%）と測れると、γ = 1.6571（−0.5714%）になります。γ は対数の比で決まるので、誤差は小さくなって伝わります。図では、Δp・ΔV のブラケットと Δp の棒、T と γ の拡大軸が見えます。次の⑦では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-gasStateAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Δp=1.0000×10⁵Paを復元。Tの拡大軸では300から303で+1.0000%。γの拡大軸では1.6667復元、76.5000Kで1.6571（−0.5714%）。3つの量を測定値から復元。"></svg>
+<script type="application/json" id="scene-gasStateAuditMap-inverse">{"type":"gasStateAuditMap","phase":"inverse","nRnum":20,"nRden":3,"pA":100000,"vA":0.02,"vX":0.03,"pB":200000,"vB":0.03,"pZ":50000,"vZ":0.04,"pS1":300000,"vS1":0.01,"pS2":50000,"vS2":0.06,"gammaNum":5,"gammaDen":3,"cvDiNum":5,"cvDiDen":2,"gammaDiNum":7,"gammaDiDen":5,"adRatio":8,"isoRatio":2,"limRatio":1000,"sensT":76.5,"sensW":1.01}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。面積からは Δp が、ln を含む仕事からは nRT が、温度比からは γ が得られます。誤差の伝わり方は式の形で決まります。T は仕事に比例するので誤差はそのまま伝わり、γ は対数の比なので誤差は小さくなります。逆算の閉じの点検は、当てた Δp・T・γ から仕事と温度を計算し直して測定値に戻ることです。次の⑦では、条件を1つずつ変えた場合を監査します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>Δp = 1.0000×10⁵ Pa、nRT = 2000.0000 J から T = 300.0000 K、γ = 1.6667 です。等温仕事 +1% で T は 303.0000 K（+1.0000%）、終温度 76.5000 K で γ = 1.6571（−0.5714%）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ W正味 = 1000.0000 J と ΔV = 0.0100 m³ から Δp = 1.0000×10⁵ Pa、等温仕事 1386.2944 J と体積比2から nRT = 2000.0000 J・T = 300.0000 K、温度比と体積比8から γ = 1.6667 が復元できること、等温仕事 +1% で T の推定が 303.0000 K（+1.0000%）、終温度 76.5000 K で γ = 1.6571（−0.5714%）になることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：二原子分子・断熱8倍</h2>
+<p>変化の監査をします。A：二原子分子（Cv = (5/2)R、U = (5/2)pV）にします。A→B′ の ΔU = (5/2)Δ(pV) = 10000.0000 J になります。W は面積なので不変（1000.0000・2000.0000 J）で、Q は経路Iで 11000.0000 J、経路IIで 12000.0000 J になります。Q の差は囲まれた面積 1000.0000 J のままです。サイクル効率は η = 8.3333% に下がります。吸収する熱が増えた分、効率が下がります。B：断熱膨張で V を8倍にします。単原子では温度比が 8<sup>−2/3</sup> = 0.2500 で、T = 75.0000 K、p = 3125.0000 Pa、U = 750.0000 J、W = 2250.0000 J、Q = 0 です。二原子では温度比が 8<sup>−0.4</sup> = 0.4353 で、T = 130.5826 K、p = 5440.9410 Pa です。γ が小さいほど、同じ膨張でも冷えにくくなります。図では、単原子と二原子の ΔU・Q の棒と、断熱の終温度の棒が見えます。次の⑧では、極限で仕上げます。</p>
+<svg class="fig" data-scene="scene-gasStateAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。二原子ではΔU=10000.0000J・Q_I=11000.0000J・Q_II=12000.0000J、Wは不変、ηは12.5000%から8.3333%。断熱8倍の終温度は単原子75.0000K・二原子130.5826K、pは3125.0000Paから5440.9410Pa。"></svg>
+<script type="application/json" id="scene-gasStateAuditMap-vary">{"type":"gasStateAuditMap","phase":"vary","nRnum":20,"nRden":3,"pA":100000,"vA":0.02,"vX":0.03,"pB":200000,"vB":0.03,"pZ":50000,"vZ":0.04,"pS1":300000,"vS1":0.01,"pS2":50000,"vS2":0.06,"gammaNum":5,"gammaDen":3,"cvDiNum":5,"cvDiDen":2,"gammaDiNum":7,"gammaDiDen":5,"adRatio":8,"isoRatio":2,"limRatio":1000,"sensT":76.5,"sensW":1.01}</script>
+<p>変化の監査をします。Aでは、Cv が変わると ΔU と Q だけが変わり、W（面積）は変わらないことが要点です。効率は分母の Q入 が増える分だけ下がります。Bでは、温度比が (V比)<sup>−(γ−1)</sup> で決まることが要点です。γ − 1 が小さい二原子の方が、同じ体積比でも温度の下がり方が小さくなります。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>二原子では ΔU = 10000.0000 J、Q は 11000.0000・12000.0000 J、W は不変、η = 8.3333% です。断熱8倍は、単原子で T = 75.0000 K・p = 3125.0000 Pa・U = 750.0000 J・W = 2250.0000 J、二原子で T = 130.5826 K・p = 5440.9410 Pa です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 二原子分子では ΔU = 10000.0000 J、Q が 11000.0000・12000.0000 J で W（面積）は不変、η = 8.3333% に下がること、断熱 V 8倍では単原子で温度比 0.2500・T = 75.0000 K・p = 3125.0000 Pa・U = 750.0000 J・W = 2250.0000 J、二原子で温度比 0.4353・T = 130.5826 K・p = 5440.9410 Pa であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 極限の監査：自由膨張と1000倍</h2>
+<p>極限を監査します。自由膨張 A→Z（真空へ V 2倍）では、W = 0、Q = 0、ΔU = 0、T = 300.0000 K、p = 5.0000×10⁴ Pa です。終状態は等温膨張と同じ Z なのに、Q と W は 1386.2944 J 対 0 です。経路依存の極端な例です。逆向き（気体がひとりでに集まること）はひとりでに起きません。等温で V 1000倍にすると、W = 13815.5106 J、p = 100.0000 Pa です。体積比が500倍になっても、仕事は ln の分しか増えません。断熱で V 1000倍にすると、T = 3.0000 K、p = 1.0000 Pa です。T は 0 に近づきますが、有限の膨張では 0 にはなりません。図では、等温と自由膨張の W の棒、等温1000倍の W の棒、断熱1000倍の T の棒が見えます。これで監査は閉じます。状態量は pV だけ、仕事は面積、熱は経路、という切り分けがすべての数値を決めています。</p>
+<svg class="fig" data-scene="scene-gasStateAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。等温のW=1386.2944J対自由膨張0.0000J。等温1000倍のW=13815.5106J・p=100.0000Pa。断熱1000倍のT=3.0000K・p=1.0000PaでTは0にならない。自由膨張は逆向きにひとりでに起きない。"></svg>
+<script type="application/json" id="scene-gasStateAuditMap-limit">{"type":"gasStateAuditMap","phase":"limit","nRnum":20,"nRden":3,"pA":100000,"vA":0.02,"vX":0.03,"pB":200000,"vB":0.03,"pZ":50000,"vZ":0.04,"pS1":300000,"vS1":0.01,"pS2":50000,"vS2":0.06,"gammaNum":5,"gammaDen":3,"cvDiNum":5,"cvDiDen":2,"gammaDiNum":7,"gammaDiDen":5,"adRatio":8,"isoRatio":2,"limRatio":1000,"sensT":76.5,"sensW":1.01}</script>
+<p>極限を監査します。自由膨張では、終状態が同じでも Q と W が消えます。状態量だけでは過程は決まらないことの決め手です。等温の仕事は ln でしか増えず、断熱の温度はべきで下がりますが 0 には届きません。極限の監査では、数値の表（⑦）と図の棒の長さが一致するか、極限への近づき方が比例関係と合うかを確認することが手順です。自由膨張の逆向きが起きないことが、経路依存の向きの決め手です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>自由膨張は W = Q = ΔU = 0、T = 300.0000 K、p = 5.0000×10⁴ Pa です。等温1000倍は W = 13815.5106 J、p = 100.0000 Pa です。断熱1000倍は T = 3.0000 K、p = 1.0000 Pa です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 自由膨張では W = Q = ΔU = 0・T = 300.0000 K・p = 5.0000×10⁴ Pa で、等温膨張と同じ終状態 Z でも Q・W が 1386.2944 J 対 0 であること、等温1000倍で W = 13815.5106 J・p = 100.0000 Pa と ln の緩やかな増え方であること、断熱1000倍で T = 3.0000 K・p = 1.0000 Pa と T が 0 にならないことを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第81問です。切り分けでは、状態量（p、V、T、U）は状態だけで決まり、仕事は p-V グラフの面積で経路で変わり、熱も経路で変わるが、ΔU だけが経路によらないことを見ました。①状態量の監査では、pV が T と U を決めることを見ました。②仕事＝面積の監査では、長方形と双曲線の面積の対比を見ました。③経路の監査では、Q の差が囲まれた面積 ΔpΔV に一致することを見ました。④サイクルの監査では、W正味が囲まれた面積で、効率がカルノー上限の下にあることを見ました。⑤罠の監査では、Q も状態量という誤りから曲線の下の面積の誤りまでの5つを見ました。⑥逆算測定では、Δp・T・γ を当て、誤差の伝わり方を見ました。⑦変化の監査では、二原子分子と断熱8倍で、面積が不変で ΔU と冷え方が変わることを見ました。⑧極限の監査では、自由膨張と1000倍で、経路依存の極端な例を見ました。状態量・面積・経路で切り分け、橋渡し量「pV・ΔpΔV・ΔU・W・Q」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="gas-piston.html">第7問：気体＋ピストン — 高校物理攻略</a>（第7問は状態方程式と Q = ΔU + W の土台。IZ は状態量と経路量の切り分けの監査）、<a href="gas-process-map.html">組み合わせ問題GE：切り分けマップ第8問 気体ピストン：等圧膨張→断熱膨張→定積加熱</a>（GE は同じ状態Aと符号の約束の3過程チェーン。IZ は2経路とサイクルの面積監査）、<a href="carnot-cycle-map.html">組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</a>（HY はカルノー効率そのものの監査。IZ の長方形サイクルはその上限の下の監査）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（IE は U が温度で決まる理由の監査。IZ は U = (3/2)pV の結果の監査）、<a href="work-energy-audit-map.html">組み合わせ問題IR：切り分けマップ第73問 仕事とエネルギーの監査——仕事は力×距離ではない、向きと経路で決まる：切り分けマップ→仕事の監査→運動エネルギー定理と重力の監査→ばねと摩擦の監査→仕事率の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IR は F-x 面積＝仕事の先行監査。IZ は p-V 面積の監査）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGasStateAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
