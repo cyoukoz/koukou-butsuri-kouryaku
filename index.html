@@ -1661,6 +1661,12 @@
   <p><a href="content/mechanics/doppler-audit-map.html">切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-doppler-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IQ：切り分けマップ第72問 単振動の監査——位相・エネルギー・周期は振幅でどう変わるか：切り分けマップ→位相の監査→エネルギーの配分監査→周期の監査→鉛直ばねの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第72問。位相の切り分け（x・v・a は 90°ずつずれる）とエネルギーの切り分け（配分は x² で決まる）と周期の切り分け（T は m と k だけで決まり、振幅によらない）（切り分けマップ→位相→配分→周期→鉛直→罠→逆算→変化→極限）で切り、橋渡し量（ωt・x・E）でつなぐ。設定は m = 0.5000 kg、k = 50.0000 N/m、A = 0.2000 m、g = 10.0000 m/s²、x = +A から静かに放す。第11問（単振動・振り子）とは違い、IQ は位相・配分・周期を振幅で切り分けて監査することが主題。IO（単振り子の周期監査）とは違い、IQ は復元力が変位に厳密に比例し周期が振幅によらないことの監査。HR（2物体ばね振動）とは違い、IQ は1物体の位相・エネルギー配分。HV（ばねの直列・並列）とは違い、IQ は k 固定で位相と振幅の切り分けに集中する。GS（鉛直ばね振り子）とは違い、IQ は離れるしきい値 A と δ の定量監査。①位相：90°で v = −2.0000 m/s、x = A/2 は T/6 = 0.1047 s。②配分：等分は x = 0.1414 m、平均の速さ 1.2732 m/s。③周期：振幅によらず T = 0.6283 s（倍率 1.0000）、振り子 60° は 1.0732 倍。④鉛直：δ = 0.1000 m が中心、最下点で 1.0000 J 一致。⑤罠：端と中心・周期・等分点・平均（−21.4602%）・時間・中心・符号。⑥逆算：10周期から k = 50.0000 N/m、感度 −1.9704%・+2.0304%。⑦変化：m×4 で T = 1.2566 s、k×4 で 0.3142 s、両方×4 で不変。⑧極限：しきい値 A = δ、最高点 0.2500 m、空中時間 0.3464 s。橋渡し量は「ωt・x・E」。</p>
+  <p><a href="content/mechanics/shm-audit-map.html">切り分けマップ第72問 単振動の監査——位相・エネルギー・周期は振幅でどう変わるか：切り分けマップ→位相の監査→エネルギーの配分監査→周期の監査→鉛直ばねの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-shm-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2414,6 +2420,8 @@
       p.comboPendulumPeriodMapDone ? '進捗：組み合わせ問題IO：切り分けマップ第70問 単振り子の周期監査——振幅の切り分け：切り分けマップ→小振幅近似の監査→エネルギーの監査→正確な周期の監査→近似誤差の監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IO：切り分けマップ第70問 単振り子の周期監査——振幅の切り分け：切り分けマップ→小振幅近似の監査→エネルギーの監査→正確な周期の監査→近似誤差の監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-doppler-audit-map').textContent =
       p.comboDopplerAuditMapDone ? '進捗：組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-shm-audit-map').textContent =
+      p.comboShmAuditMapDone ? '進捗：組み合わせ問題IQ：切り分けマップ第72問 単振動の監査——位相・エネルギー・周期は振幅でどう変わるか：切り分けマップ→位相の監査→エネルギーの配分監査→周期の監査→鉛直ばねの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IQ：切り分けマップ第72問 単振動の監査——位相・エネルギー・周期は振幅でどう変わるか：切り分けマップ→位相の監査→エネルギーの配分監査→周期の監査→鉛直ばねの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2723,6 +2731,7 @@
     document.getElementById('progress-combo-atwood-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-pendulum-period-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-doppler-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-shm-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
