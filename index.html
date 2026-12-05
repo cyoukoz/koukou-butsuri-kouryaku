@@ -1823,6 +1823,12 @@
   <p><a href="content/mechanics/sound-insulation-audit-map.html">切り分けマップ第98問 音の遮音と透過の監査——重い壁ほど通さない、隙間が台無しにする：切り分けマップ→透過条件の監査→質量則とコインシデンスの監査→隙間と複合の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-sound-insulation-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第99問。エコー条件の切り分け（深さは往復時間の半分 d = c0・t/2 で、100.0000 μsが77.0000 mm。1540.0000 m/s は仮定の顔で脂肪では+6.2069%ずれる）と反射と透過の切り分け（明るさは Z = ρc の差で決まり、脂肪→筋肉1.0414%・血液→筋肉0.0062%。音圧1.6548でも強さ透過は57.1212%）と分解能と減衰の切り分け（軸分解能 Nλ/2 と到達深さ 60/f はどちらも 1/f で、比0.003850が一定）（切り分けマップ→エコー条件→反射と透過→分解能と減衰→グラフ→罠→逆算→変化→極限）で切り、橋渡し量（往復時間 t・λ・R・Δf・αfd）でつなぐ。設定は仮定音速1540.0000 m/s、5.0000 MHz・3サイクル、減衰0.5000 dB/(cm·MHz)、血流1.0000 m/s・60.0000°。JO（音の反射と残響）とは違い、JO はこだまの往復と残響の監査で、JR は往復時間から深さを読む監査。JQ（音の遮音と透過）とは違い、JQ は壁を通る／通らない音の監査で、JR は組織の境界面の明るさの監査。JL（音速）とは違い、JL は340.0000 m/s の温度の監査で、JR は1540.0000 m/s の仮定が表示深さをずらす監査。IP（ドップラー効果）とは違い、IP は音源と観測者の切り分けの監査で、JR は反射体が両方を兼ねて2回効く監査（HS の反射ドップラーと接続）。①エコー条件：130.0000 μsで100.1000 mm、PRF は154.0000 mmで5000.0000 Hz・39.0625 fps。②反射と透過：骨42.8788%、空気99.8991%（−29.9621 dB）、ゼリー99.8138%、空気層−59.9242 dB。③分解能と減衰：5.0000 MHzで0.4620 mm・12.0000 cm、10.0000 MHzで0.2310 mm・6.0000 cm、10.0000 cm往復100.0000 dB。④グラフ：傾き0.7700 mm/μs、Δf は60.0000°で3246.7532 Hz・90.0000°で0.0000 Hz、PRF 双曲線。⑤罠：往復忘れ・密度で読む・ゼリー・周波数・片道ドップラー・1540仮定。⑥逆算：130.0000 μsから100.1000 mm、Δf 2000.0000 Hzから0.6160 m/s、減衰差からα0 = 0.5000。⑦変化：f 2倍で分解能も到達も半分、角度80.0000°で感度9.8983%/°。⑧極限：比0.003850で一定、Z 一致で境界面は消える。橋渡し量は「往復時間 t・λ・R・Δf・αfd」。</p>
+  <p><a href="content/mechanics/ultrasound-echo-audit-map.html">切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-ultrasound-echo-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2632,6 +2638,8 @@
       p.comboSoundRefractionAuditMapDone ? '進捗：組み合わせ問題JP：切り分けマップ第97問 音の屈折の監査——夜は遠くまで聞こえる、昼は影ができる：切り分けマップ→屈折条件の監査→温度勾配の監査→影とスキップの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JP：切り分けマップ第97問 音の屈折の監査——夜は遠くまで聞こえる、昼は影ができる：切り分けマップ→屈折条件の監査→温度勾配の監査→影とスキップの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-sound-insulation-audit-map').textContent =
       p.comboSoundInsulationAuditMapDone ? '進捗：組み合わせ問題JQ：切り分けマップ第98問 音の遮音と透過の監査——重い壁ほど通さない、隙間が台無しにする：切り分けマップ→透過条件の監査→質量則とコインシデンスの監査→隙間と複合の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JQ：切り分けマップ第98問 音の遮音と透過の監査——重い壁ほど通さない、隙間が台無しにする：切り分けマップ→透過条件の監査→質量則とコインシデンスの監査→隙間と複合の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-ultrasound-echo-audit-map').textContent =
+      p.comboUltrasoundEchoAuditMapDone ? '進捗：組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2968,6 +2976,7 @@
     document.getElementById('progress-combo-sound-reflection-reverb-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-sound-refraction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-sound-insulation-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-ultrasound-echo-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
