@@ -1799,6 +1799,12 @@
   <p><a href="content/mechanics/sound-interference-audit-map.html">切り分けマップ第94問 音の干渉の監査——強め合いは4倍、弱め合いの間隔が波長を測る：切り分けマップ→干渉条件の監査→強度の監査→経路差と位相の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-sound-interference-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JN：切り分けマップ第95問 音の回折の監査——影は波長で決まる、低音は回り込み高音は影を作る：切り分けマップ→回折条件の監査→影と強さの監査→開口と障害物の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第95問。回折条件の切り分け（極小の有無は λ/a で決まり、境目は fc = 377.7778 Hz。これより低音は影を作らない）と影と強さの切り分け（sinc² が影の濃さを決め、中央ローブは全体の90.2823%を運ぶ）と開口と障害物の切り分け（頭の影は1888.8889 Hz より上、位相は360°で回る）（切り分けマップ→回折条件→影と強さ→開口と障害物→グラフ→罠→逆算→変化→極限）で切り、橋渡し量（λ・λ/a・θ1・I/I0・NF）でつなぐ。設定はドア幅0.9000 m・音速340.0000 m/s・聞き手まで4.0000 m、振動数85.0000〜6800.0000 Hz。JM（音の干渉）とは違い、JM は2音源の経路差で d sinθ = mλ が極大になる監査で、JN は1開口の回折で a sinθ = mλ が極小になる監査（式の形が同じでも意味は逆）。JD（単スリット回折）とは違い、JD は光の暗線の監査で、JN は同じ sinc² を音に移し λ &gt; a の世界を見る監査。JL（音速）とは違い、JL は340.0000 m/s の温度の監査で、JN はその音速で波長を決め回折から温度へ戻ること。①回折条件：85・340 Hz は極小なし、680 Hz で θ1 = 33.7490°、x1 = 2.6726 m。②影と強さ：β = π/2 で0.4053、副極大0.0472、45°で85 Hz は0.9195・3400 Hz は0.0021。③開口と障害物：頭の影1888.8889 Hz、位相の回転33.7490°、ウーファーのヌル17.7582°。④グラフ：θ1–f 双曲線、NF = 2.0250、zF = 8.1000 m。⑤罠：光の影・反射だけ・大きいSP・位相で方向・JMと同じ式・遠方公式。⑥逆算：θ1 から14.5688℃、0.5000°で7.5648℃の誤差、超音波0.4529 mm。⑦変化：ドア2枚分で fc = 188.8889 Hz、20℃で34.1094°、子どもの頭2428.5714 Hz。⑧極限：20000 Hz でも1.0823°、小角近似の差0.0016°。橋渡し量は「λ・λ/a・θ1・I/I0・NF」。</p>
+  <p><a href="content/mechanics/sound-diffraction-audit-map.html">切り分けマップ第95問 音の回折の監査——影は波長で決まる、低音は回り込み高音は影を作る：切り分けマップ→回折条件の監査→影と強さの監査→開口と障害物の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-sound-diffraction-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2599,6 +2605,8 @@
       p.comboSoundSpeedAuditMapDone ? '進捗：組み合わせ問題JL：切り分けマップ第93問 音速の監査——340 m/s は温度の顔、圧力では決まらない：切り分けマップ→音速条件の監査→温度依存の監査→圧力と媒質の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JL：切り分けマップ第93問 音速の監査——340 m/s は温度の顔、圧力では決まらない：切り分けマップ→音速条件の監査→温度依存の監査→圧力と媒質の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-sound-interference-audit-map').textContent =
       p.comboSoundInterferenceAuditMapDone ? '進捗：組み合わせ問題JM：切り分けマップ第94問 音の干渉の監査——強め合いは4倍、弱め合いの間隔が波長を測る：切り分けマップ→干渉条件の監査→強度の監査→経路差と位相の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JM：切り分けマップ第94問 音の干渉の監査——強め合いは4倍、弱め合いの間隔が波長を測る：切り分けマップ→干渉条件の監査→強度の監査→経路差と位相の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-sound-diffraction-audit-map').textContent =
+      p.comboSoundDiffractionAuditMapDone ? '進捗：組み合わせ問題JN：切り分けマップ第95問 音の回折の監査——影は波長で決まる、低音は回り込み高音は影を作る：切り分けマップ→回折条件の監査→影と強さの監査→開口と障害物の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JN：切り分けマップ第95問 音の回折の監査——影は波長で決まる、低音は回り込み高音は影を作る：切り分けマップ→回折条件の監査→影と強さの監査→開口と障害物の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2931,6 +2939,7 @@
     document.getElementById('progress-combo-string-harmonics-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-sound-speed-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-sound-interference-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-sound-diffraction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
