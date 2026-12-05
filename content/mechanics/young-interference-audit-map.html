@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題JC：切り分けマップ第84問 ヤングの干渉の監査——明暗は経路差、間隔は λL/d：切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題JC：切り分けマップ第84問 ヤングの干渉の監査——明暗は経路差、間隔は λL/d：切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査</h1>
+<p>ヤングの干渉を監査します。設定は、間隔 d = 0.5000 mm の2つの細いスリット S1・S2 と、距離 L = 1.0000 m のスクリーンです。光は波長 λ = 600.0000 nm の単色光（橙色）で、2つのスリットでは同位相です（透過では位相の反転はありません。薄膜の反射で反転する HB とは対照的です）。スクリーン上の位置 x は中央の明縞 O から測り、角度 θ は中心軸から測ります。正確な式は sinθ = x/√(L² + x²)、経路差 δ = d sinθ、位相差 φ = 2πδ/λ です。明縞は δ = mλ（m = 0, ±1, ±2, …）、暗縞は δ = (m + 1/2)λ です。小角近似 sinθ ≈ tanθ ≈ x/L では x<sub>m</sub> ≈ mλL/d、縞間隔 Δx = λL/d となります。強さは I = 4I<sub>0</sub> cos²(πδ/λ) で、I<sub>0</sub> は片方のスリットだけのときの強さです。求めるものは、(1) 経路差と明暗、(2) 縞間隔と正確な位置・本数、(3) 強さの分布、(4) 2波長と白色光、(5) 罠5つ、(6) 測定からの逆算、(7) 条件を変えた場合、(8) 極限の振る舞い、です。答えの一部は先に言っておくと、縞間隔は Δx = <strong>1.2000 mm</strong>、x = 3.6000 mm は δ/λ = <strong>3.0000</strong> の明縞（m = 3）、x = 3.0000 mm は δ/λ = <strong>2.5000</strong> の暗縞、中央の強さは <strong>4.0000 I<sub>0</sub></strong> です。核心は、<strong>明暗は経路差 δ が決め、間隔 Δx = λL/d は小角近似の言葉で、正確な条件は sinθ の上にある</strong>ということです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>Δx = λL/d を正確な式だと思うこと</strong>です。|x| ≤ 30.0000 mm の明縞は近似では51本ですが、正確には m = 25 が 30.0135 mm にあって外に出るため49本です。2つ目は、<strong>薄膜の位相反転を持ち込んで明暗を入れ替えること</strong>です。ここでは2つのスリットが同位相なので δ = 0 が明縞で、中央の強さは 4.0000 I<sub>0</sub> です。3つ目は、<strong>光を強くすれば縞も動くと思うこと</strong>です。強さを2倍にしても I<sub>0</sub> が2倍になるだけで、縞の位置は λ・d・L だけで決まります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査</strong>で、切り分け軸は「経路差の切り分け（明暗は δ/λ が整数か半整数かで決まる）」「近似の切り分け（Δx は小角近似、正確な条件は sinθ）」「強さの切り分け（I = 4I<sub>0</sub> cos²(πδ/λ)、平均は 2.0000 I<sub>0</sub>）」です。橋渡し量は、経路差 δ、位相 φ = 2πδ/λ、次数 m、縞間隔 Δx = λL/d、強さの因子 cos²(πδ/λ) です。</p>
+<p><strong>モデルの明記：</strong>スリットは干渉の因子については点状と理想化し、有限のスリット幅は⑦の変化の監査で包絡線としてだけ入れます。2つのスリットでの光は同位相で、透過による位相の反転はありません。表示は小数4桁とし、明暗・本数・重なりなどの判定はすべて正確な値（sinθ の形）から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>経路差</td><td>x = 3.6000 mm で δ/λ = 3.0000（明）、x = 3.0000 mm で 2.5000（暗）</td><td>δ = d sinθ、sinθ = x/√(L² + x²)</td></tr>
+<tr><td>縞間隔</td><td>Δx = 1.2000 mm、|x| ≤ 30.0000 mm の明縞は正確49本</td><td>Δx = λL/d（小角近似）</td></tr>
+<tr><td>強さ</td><td>ピーク 4.0000 I<sub>0</sub>、平均 2.0000 I<sub>0</sub></td><td>I = 4I<sub>0</sub> cos²(πδ/λ)</td></tr>
+<tr><td>2波長</td><td>一致は x = 3.6000 mm（3, 4）、純青は x = 1.8000 mm</td><td>m<sub>1</sub>λ<sub>1</sub> = m<sub>2</sub>λ<sub>2</sub></td></tr>
+<tr><td>逆算</td><td>20本の幅 24.0000 mm から λ = 600.0000 nm</td><td>λ = Δx·d/L</td></tr>
+</table>
+<p>土台になっている問題：<a href="young.html">第8問：ヤングの干渉 — 高校物理攻略</a>（第8問は Δx = λL/d と明暗条件の土台です。JC は正確な sinθ の条件と近似のずれまで数値で監査します）、<a href="travelling-wave-audit-map.html">組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IX は位相と波速の監査です。JC の位相差 φ = 2πδ/λ は、経路差を位相に直す同じ監査です）、<a href="standing-wave-audit-map.html">組み合わせ問題IW：切り分けマップ第78問 定常波の監査——節と腹は境界条件で決まる：切り分けマップ→波速の監査→基本振動の監査→倍振動の監査→重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IW は重ね合わせと境界条件の監査です。JC は2波の重ね合わせで強さが 4I<sub>0</sub> cos² になることの監査です）、<a href="thin-film-interference-map.html">組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査</a>（HB は反射での位相の反転の監査です。JC の透過では反転がなく、δ = 0 が明縞になることが対比の決め手です）、<a href="grating-missing-order-map.html">組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査</a>（HF は単スリットの包絡線と欠けた次数の監査です。JC の⑦でも同じ包絡線で m = ±5 が欠けます）、<a href="electron-broglie-slit-map.html">組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉</a>（GZ は物質波の二重スリットです。幾何は JC と同じで、λ の意味だけが違います）。前問：<a href="kirchhoff-audit-map.html">組み合わせ問題JB：切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JB は符号の切り分けの監査です。JC は経路差と近似の切り分けの監査です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で経路差を監査します。②で縞間隔を監査します。③で強さを監査します。④で2波長と白色光を監査します。⑤で罠を監査します。⑥で逆算します。⑦で変化を監査します。⑧で極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-youngInterferenceAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①経路差3.0000。②間隔1.2000。③強さ4.0000。④2波長3.6000。⑤罠40.0462。⑥逆算600.0000。⑦変化0.9023。⑧極限833。下段は2つのスリットと平行光線で、経路差δ=d sinθの直角三角形。橋渡し量はδ・φ・m・Δx・cos²。"></svg>
+<script type="application/json" id="scene-youngInterferenceAuditMap-map">{"type":"youngInterferenceAuditMap","phase":"map","lamNm":600,"lam2Nm":450,"dMm":0.5,"LM":1,"xBmm":3.6,"xDmm":3,"xQmm":0.3,"xD2mm":1.8,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"nFringes":20,"countHalfMm":30,"screenHalfMm":50,"dHalfMm":0.25,"L2M":2,"nWater":1.33,"slitAMm":0.1,"dLim1Nm":1200,"dLim2Nm":600,"dLim3Nm":500,"whiteLoNm":400,"whiteMidNm":550,"whiteHiNm":700,"sensF":1.01}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①経路差の監査</td><td>δ = d sinθ、φ = 2πδ/λ</td><td>明暗と位相差</td><td><strong>δ/λ = 3.0000</strong></td></tr>
+<tr><td>②縞間隔の監査</td><td>正確な条件は sinθ、小角で Δx = λL/d</td><td>位置の差と本数49対51</td><td><strong>Δx = 1.2000 mm</strong></td></tr>
+<tr><td>③強さの監査</td><td>I = 4I<sub>0</sub> cos²(πδ/λ)</td><td>ピーク・零・平均</td><td><strong>平均 2.0000 I<sub>0</sub></strong></td></tr>
+<tr><td>④2波長と白色光の監査</td><td>m<sub>1</sub>λ<sub>1</sub> = m<sub>2</sub>λ<sub>2</sub>、次数の重なり</td><td>一致・純青・白色光の限界</td><td><strong>δ = 1800.0000 nm</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>正確な式への立ち返り</td><td>罠5つ</td><td><strong>40.0462</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>λ = Δx·d/L</td><td>縞の幅から波長を当てる</td><td><strong>λ = 600.0000 nm</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>Δx = λL/d と包絡線</td><td>d・L・λ・水中・スリット幅</td><td><strong>Δx′ = 0.9023 mm</strong></td></tr>
+<tr><td>⑧極限の監査</td><td>sinθ ≤ 1</td><td>次数の上限と画面の限界</td><td><strong>m<sub>max</sub> = 833</strong></td></tr>
+</table>
+<ul>
+<li>① 経路差——Δx = 1.2000 mm です。x = 3.6000 mm で δ/λ = 3.0000 の明縞（m = 3）、x = 3.0000 mm で 2.5000 の暗縞、x = 0.3000 mm で 0.2500（φ = π/2）です。暗縞は 0.6000・1.8000・3.0000 mm です</li>
+<li>② 間隔——正確な位置は m = 40 で 48.0554 mm、近似は 48.0000 mm で、差は 0.0554 mm（+0.1154%）です。|x| ≤ 30.0000 mm の明縞は、近似の51本ではなく正確49本です</li>
+<li>③ 強さ——I/I<sub>0</sub> は x = 0・0.3000・0.6000・0.9000・1.2000 mm で 4.0000・2.0000・0.0000・2.0000・4.0000、平均は 2.0000 です。片方を覆うと一様 I<sub>0</sub> で縞は消えます</li>
+<li>④ 2波長——450.0000 nm の Δx<sub>2</sub> = 0.9000 mm で、明縞の一致は x = 3.6000 mm（3, 4）と 7.2002 mm（6, 8）、x = 1.8000 mm は純青です。白色光は m &gt; 1.3333 で次数が重なり、Lc = 1008.3333 nm です</li>
+<li>⑤ 罠：tan近似の 40.0462・薄膜のπ反転の持ち込み・間隔の増え方の誤解・強さ2倍でも位置不変・水中でλ不変（+33.0000%）、の5つです</li>
+<li>⑥ 逆算——20本の幅 24.0000 mm から λ = 600.0000 nm が復元できます。幅の ±0.1000 mm で λ は ∓0.4167% ずれます。d の復元は正確 0.5000 mm、近似では 0.4998 mm です</li>
+<li>⑦ 変化——d 半分と L 2倍で Δx = 2.4000 mm、水中で Δx′ = 0.9023 mm です。スリット幅 a = 0.1000 mm では包絡線の零が m = 5.0000 に一致し、m = ±5 が欠けます</li>
+<li>⑧ 極限——m<sub>max</sub> = 833 で理論上1667本ありますが、±50.0000 mm の画面では83本です。d = 500.0000 nm &lt; λ では中央の明縞だけが残ります</li>
+</ul>
+<p>図の縮尺：マップ下段はスリット間隔と角度 θ を誇張した平行光線の模式図で、δ の線分は光線に垂直に引いています。①経路差図のスクリーン上の位置は 12 px/mm、位相の棒は φ/π の1あたり 30 px です。②間隔図の差の曲線は縦が 3 px/μm、本数の棒は 3 px/本です。③強さ図の棒と曲線は縦が 38 px/I<sub>0</sub>、横が 160 px/mm です。④2波長図の櫛と白色光の帯は 40 px/mm です。⑤罠図の棒は δ/λ が 5 px、強さが 45 px と 20 px、Δx が 110 px/mm です。⑥逆算図の目盛は縞1本あたり 14 px です。⑦変化図の Δx の棒は 85 px/mm、包絡線は横が 22 px/mm、縦が 13 px/I<sub>0</sub> です。⑧極限図の本数の棒は 0.16 px/本、光線の角度は正確な θ<sub>1</sub> です。光線・棒・曲線・目盛はすべて λ・d・L から計算しています。</p>
+
+<div class="step" id="step1">
+<h2>① 経路差の監査：明暗は δ/λ が決める</h2>
+<p>経路差を監査します。縞間隔は Δx = λL/d = 1.2000 mm です。x = 3.6000 mm では、正確な sinθ の形で δ/λ = 3.0000（正確な値は 3 の直下で、表示は 3.0000）となり、明縞（m = 3）です。x = 3.0000 mm では δ/λ = 2.5000 で暗縞、x = 0.3000 mm では δ/λ = 0.2500 で位相差 φ = π/2、x = 1.8000 mm では δ/λ = 1.5000 で暗縞です。位相の表は、δ = 150・300・450・900 nm に対して φ/π = 0.5000・1.0000・1.5000・3.0000 です。δ = 900 nm の φ = 3π は 2π で割った余りが π なので暗縞です。暗縞の位置は正確な式でも 0.6000・1.8000・3.0000 mm で、この範囲では近似との差は表示の4桁目に現れません。図では、明点と暗点への光線と、δ に対する位相の棒が見えます。次の②では、縞間隔を監査します。</p>
+<svg class="fig" data-scene="scene-youngInterferenceAuditMap-path" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="経路差の監査。x=3.6000mmはδ/λ=3.0000の明縞m=3、x=3.0000mmは2.5000の暗縞。位相の棒はδ=150・300・450・900nmでφ/π=0.5000・1.0000・1.5000・3.0000。暗縞は0.6000・1.8000・3.0000mm。"></svg>
+<script type="application/json" id="scene-youngInterferenceAuditMap-path">{"type":"youngInterferenceAuditMap","phase":"path","lamNm":600,"lam2Nm":450,"dMm":0.5,"LM":1,"xBmm":3.6,"xDmm":3,"xQmm":0.3,"xD2mm":1.8,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"nFringes":20,"countHalfMm":30,"screenHalfMm":50,"dHalfMm":0.25,"L2M":2,"nWater":1.33,"slitAMm":0.1,"dLim1Nm":1200,"dLim2Nm":600,"dLim3Nm":500,"whiteLoNm":400,"whiteMidNm":550,"whiteHiNm":700,"sensF":1.01}</script>
+<p>経路差の監査をします。手順は「x から sinθ を正確に作り、δ/λ が整数か半整数かを見る」ことです。δ/λ が整数なら明縞、半整数なら暗縞、その中間では位相差が強さを決めます。監査の手順は「δ/λ = 3.0000・2.5000・0.2500・1.5000 か」「φ/π の表が 0.5000・1.0000・1.5000・3.0000 か」「暗縞が 0.6000・1.8000・3.0000 mm か」です。次の②では、縞間隔と正確な位置を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>δ と φ = 2πδ/λ です。次の②では、明縞の正確な位置 x<sub>m</sub> と近似 mΔx の差を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Δx = 1.2000 mm であること、x = 3.6000 mm で δ/λ = 3.0000 の明縞（m = 3）、x = 3.0000 mm で 2.5000 の暗縞、x = 0.3000 mm で 0.2500（φ = π/2）、x = 1.8000 mm で 1.5000 の暗縞であること、δ = 150・300・450・900 nm で φ/π = 0.5000・1.0000・1.5000・3.0000 で 3π は暗縞であること、暗縞が 0.6000・1.8000・3.0000 mm であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 縞間隔の監査：Δx は近似の言葉</h2>
+<p>縞間隔を監査します。明縞の正確な位置は x<sub>m</sub> = L·(mλ/d)/√(1 − (mλ/d)²) です。近似 mΔx と比べると、m = 1 では 1.2000 mm 対 1.2000 mm、m = 3 では 3.6000 mm 対 3.6000 mm、m = 10 では 12.0009 mm 対 12.0000 mm（差 0.0009 mm、+0.0072%）、m = 25 では 30.0135 mm 対 30.0000 mm（差 0.0135 mm、+0.0450%）、m = 40 では 48.0554 mm 対 48.0000 mm（差 0.0554 mm、+0.1154%）です。正確な位置はつねに近似より外側にあります。本数を監査します。|x| ≤ 30.0000 mm では、近似は m = −25…25 の51本を予測しますが、正確には m = 25 が 30.0135 mm で範囲の外にあり、m = 24 が 28.8120 mm で内側なので、正確な本数は m = −24…24 の49本です。本数の判定は、丸めた位置ではなく正確な位置から行います。Δx = λL/d は小角近似の間隔で、正確な条件は sinθ の上にあります。図では、差の曲線と本数の棒が見えます。次の③では、強さを監査します。</p>
+<svg class="fig" data-scene="scene-youngInterferenceAuditMap-spacing" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="縞間隔の監査。正確な位置と近似の差はm=10で0.0009mm、m=25で0.0135mm、m=40で0.0554mm。|x|≤30.0000mmの明縞は正確49本対近似51本。x25=30.0135mmは外、x24=28.8120mmは内。"></svg>
+<script type="application/json" id="scene-youngInterferenceAuditMap-spacing">{"type":"youngInterferenceAuditMap","phase":"spacing","lamNm":600,"lam2Nm":450,"dMm":0.5,"LM":1,"xBmm":3.6,"xDmm":3,"xQmm":0.3,"xD2mm":1.8,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"nFringes":20,"countHalfMm":30,"screenHalfMm":50,"dHalfMm":0.25,"L2M":2,"nWater":1.33,"slitAMm":0.1,"dLim1Nm":1200,"dLim2Nm":600,"dLim3Nm":500,"whiteLoNm":400,"whiteMidNm":550,"whiteHiNm":700,"sensF":1.01}</script>
+<p>縞間隔の監査をします。決め手は「正確な条件は δ = mλ、すなわち sinθ = mλ/d で、x の等間隔は近似」です。差は m とともに育ちますが、m = 40 でも +0.1154% です。監査の手順は「差が 0.0009・0.0135・0.0554 mm か」「x<sub>25</sub> = 30.0135 mm が 30.0000 mm の外で本数が49本か」です。次の③では、強さを監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>正確な位置は m = 10・25・40 で 12.0009・30.0135・48.0554 mm、近似との差は 0.0009・0.0135・0.0554 mm です。|x| ≤ 30.0000 mm の明縞は正確49本（近似51本）で、x<sub>24</sub> = 28.8120 mm は内、x<sub>25</sub> = 30.0135 mm は外です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 正確な位置が m = 1・3・10・25・40 で 1.2000・3.6000・12.0009・30.0135・48.0554 mm、近似との差が 0.0009・0.0135・0.0554 mm（m = 40 で +0.1154%）であること、|x| ≤ 30.0000 mm では x<sub>25</sub> = 30.0135 mm が外、x<sub>24</sub> = 28.8120 mm が内で、正確な本数が49本（近似51本）であること、Δx は小角近似の間隔で正確な条件は sinθ にあることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 強さの監査：平均は 2.0000 I<sub>0</sub></h2>
+<p>強さを監査します。I = 4I<sub>0</sub> cos²(πδ/λ) です。I/I<sub>0</sub> は x = 0・0.3000・0.6000・0.9000・1.2000 mm で 4.0000・2.0000・0.0000・2.0000・4.0000 です。ピークの 4I<sub>0</sub> は、振幅が 2倍になって強さが 4倍になるためです。1周期の平均は 2.0000 I<sub>0</sub> = I<sub>0</sub> + I<sub>0</sub> で、干渉はエネルギーを配り直すだけで生みません。高さが半分になるのは δ/λ = 0.2500・0.7500（x = 0.3000・0.9000 mm）です。片方のスリットを覆うと、強さはどこでも一様 I<sub>0</sub> になり、4.0000 のピークも 0.0000 の零も消えます。図では、cos² の曲線と5点の棒、平均と I<sub>0</sub> の線が見えます。次の④では、2波長と白色光を監査します。</p>
+<svg class="fig" data-scene="scene-youngInterferenceAuditMap-intensity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="強さの監査。I/I0はx=0・0.3000・0.6000・0.9000・1.2000mmで4.0000・2.0000・0.0000・2.0000・4.0000。平均は2.0000。片方を覆うと一様I0で縞は消える。"></svg>
+<script type="application/json" id="scene-youngInterferenceAuditMap-intensity">{"type":"youngInterferenceAuditMap","phase":"intensity","lamNm":600,"lam2Nm":450,"dMm":0.5,"LM":1,"xBmm":3.6,"xDmm":3,"xQmm":0.3,"xD2mm":1.8,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"nFringes":20,"countHalfMm":30,"screenHalfMm":50,"dHalfMm":0.25,"L2M":2,"nWater":1.33,"slitAMm":0.1,"dLim1Nm":1200,"dLim2Nm":600,"dLim3Nm":500,"whiteLoNm":400,"whiteMidNm":550,"whiteHiNm":700,"sensF":1.01}</script>
+<p>強さの監査をします。決め手は「振幅が足され、強さはその2乗」です。同位相では振幅 2A で強さ 4I<sub>0</sub>、逆位相では振幅 0 で強さ 0 です。平均が 2.0000 I<sub>0</sub> であることは、エネルギーの保存の監査です。監査の手順は「5点の値が 4.0000・2.0000・0.0000・2.0000・4.0000 か」「平均が 2.0000 か」「片方を覆うと一様 I<sub>0</sub> か」です。次の④では、2波長と白色光を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>I/I<sub>0</sub> は 4.0000・2.0000・0.0000・2.0000・4.0000、平均は 2.0000 です。半分の高さは δ/λ = 0.2500・0.7500、片方を覆うと一様 I<sub>0</sub> です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ I/I<sub>0</sub> が x = 0・0.3000・0.6000・0.9000・1.2000 mm で 4.0000・2.0000・0.0000・2.0000・4.0000 であること、ピーク 4I<sub>0</sub> は振幅 2倍の2乗であること、1周期の平均が 2.0000 I<sub>0</sub> = I<sub>0</sub> + I<sub>0</sub> で干渉はエネルギーを配り直すだけであること、半分の高さが δ/λ = 0.2500・0.7500 であること、片方を覆うと一様 I<sub>0</sub> でピークも零も消えることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 2波長と白色光の監査：一致と重なり</h2>
+<p>2波長と白色光を監査します。2つ目の波長 λ<sub>2</sub> = 450.0000 nm（青）の縞間隔は Δx<sub>2</sub> = 0.9000 mm です。明縞の一致は m<sub>1</sub> × 600 = m<sub>2</sub> × 450 から、最初に δ = 1800.0000 nm、x = 3.6000 mm（m<sub>1</sub> = 3、m<sub>2</sub> = 4）、次に x = 7.2002 mm（6, 8。近似では 7.2000 mm）です。強さ (I<sub>600</sub>, I<sub>450</sub>)/I<sub>0</sub> は、x = 0.9000 mm で (2.0000, 4.0000)、1.8000 mm で (0.0000, 4.0000) の純青、2.7000 mm で (2.0001, 4.0000)（正確な sinθ の形では 600 nm 側が 2.0001）、3.6000 mm で (4.0000, 4.0000) の和 8.0000、5.4000 mm で (0.0000, 4.0000) です。白色光（400–700 nm）では、次数 m の範囲は δ ∈ [400m, 700m] nm、x は 0.8000m から 1.4000m mm です。1次は 0.8000–1.4000 mm、2次は 1.6000–2.8000 mm、3次は 2.4000–4.2000 mm です。次数が重なるのは 400(m + 1) &lt; 700m、すなわち m &gt; 1.3333 のときで、2次の赤の端 2.8000 mm はすでに3次の紫の始まり 2.4000 mm と重なります。白いのは中央の縞だけで、きれいなスペクトルは1次だけです。可干渉長は L<sub>c</sub> ≈ λ²/Δλ = 550²/300 = 1008.3333 nm ≈ 1.8333 次分で、白色光の縞は m ≈ 2 を超えると洗い流されます。図では、2つの櫛と白色光の帯が見えます。次の⑤では、罠を監査します。</p>
+<svg class="fig" data-scene="scene-youngInterferenceAuditMap-two" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="2波長と白色光の監査。600nmと450nmの明縞の一致はx=3.6000mm（3,4）と7.2002mm。x=1.8000mmは純青。白色光は1次0.8000–1.4000、2次1.6000–2.8000、3次2.4000–4.2000mmで、重なりはm>1.3333。Lc=1008.3333nm。"></svg>
+<script type="application/json" id="scene-youngInterferenceAuditMap-two">{"type":"youngInterferenceAuditMap","phase":"two","lamNm":600,"lam2Nm":450,"dMm":0.5,"LM":1,"xBmm":3.6,"xDmm":3,"xQmm":0.3,"xD2mm":1.8,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"nFringes":20,"countHalfMm":30,"screenHalfMm":50,"dHalfMm":0.25,"L2M":2,"nWater":1.33,"slitAMm":0.1,"dLim1Nm":1200,"dLim2Nm":600,"dLim3Nm":500,"whiteLoNm":400,"whiteMidNm":550,"whiteHiNm":700,"sensF":1.01}</script>
+<p>2波長と白色光の監査をします。決め手は「一致は δ の共通倍数、重なりは次数の範囲の比較」です。2つの波長は互いに干渉せず、強さは波長ごとに足されます。監査の手順は「一致が 3.6000 mm（3, 4）と 7.2002 mm か」「1.8000 mm が純青か」「重なりの境目が m &gt; 1.3333 か」「L<sub>c</sub> = 1008.3333 nm か」です。次の⑤では、罠5つを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>Δx<sub>2</sub> = 0.9000 mm、一致は δ = 1800.0000 nm で x = 3.6000 mm（3, 4）、次は 7.2002 mm（6, 8）です。x = 1.8000 mm は (0.0000, 4.0000) の純青、x = 3.6000 mm は和 8.0000 です。白色光は m &gt; 1.3333 で重なり、L<sub>c</sub> = 1008.3333 nm（約1.8333次）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Δx<sub>2</sub> = 0.9000 mm であること、明縞の一致が δ = 1800.0000 nm で x = 3.6000 mm（3, 4）、次が 7.2002 mm（6, 8）であること、強さが x = 0.9000・1.8000・2.7000・3.6000・5.4000 mm で (2.0000, 4.0000)・(0.0000, 4.0000)・(2.0001, 4.0000)・(4.0000, 4.0000)・(0.0000, 4.0000) で 1.8000 mm が純青、3.6000 mm の和が 8.0000 であること、白色光の範囲が 1次 0.8000–1.4000・2次 1.6000–2.8000・3次 2.4000–4.2000 mm で重なりの境目が m &gt; 1.3333 であること、L<sub>c</sub> = 1008.3333 nm（約1.8333次）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：近似・反転・不変</h2>
+<p>罠を監査します。罠①：「δ = dx/L で計算すればよい」——小角では正しくても、正確な m = 40 の位置では tan 近似の δ/λ は 40.0462 となり、40 ではありません。この 0.0462 のずれが、②の本数ずれ（51本対49本）の正体です。罠②：「薄膜のように明暗を入れ替える」——誤りです。HB の反転は反射での位相の反転で、ここでは2つのスリットが同位相なので δ = 0 が明縞です。反転した規則では中央が暗縞になりますが、測った中央の強さ 4.0000 I<sub>0</sub> と矛盾します。罠③：「縞間隔は次数とともに大きくなる」——正確な局所間隔は m = 40 付近で x<sub>41</sub> − x<sub>40</sub> = 1.2043 mm とわずかに大きくなりますが、これは sinθ と tanθ の差そのもので、位置のずれは m = 40 で +0.1154% です。Δx = λL/d は近似の間隔として読むのが正しく、間隔の法則が変わるのではありません。罠④：「光を強くすれば縞が動く」——誤りです。両方のスリットの光を2倍にすると I<sub>0</sub> が2倍になり、ピークは 8.0000 I<sub>0</sub> になりますが、位置は λ・d・L だけで決まるので動きません。罠⑤：「水中でも λ は同じ」——誤りです。振動数は光源で決まり、水中では λ′ = λ/n となって縞は縮みます。λ を変えずに計算すると Δx を 33.0000% 過大評価します。図では、4組の棒の対比が見えます。次の⑥では、逆算を監査します。</p>
+<svg class="fig" data-scene="scene-youngInterferenceAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。tan近似のδ/λは40.0462対真40.0000。中央の強さは本物4.0000対反転規則0.0000。光2倍でピーク8.0000でも位置は不変。Δxは空気1.2000対水中0.9023。"></svg>
+<script type="application/json" id="scene-youngInterferenceAuditMap-trap">{"type":"youngInterferenceAuditMap","phase":"trap","lamNm":600,"lam2Nm":450,"dMm":0.5,"LM":1,"xBmm":3.6,"xDmm":3,"xQmm":0.3,"xD2mm":1.8,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"nFringes":20,"countHalfMm":30,"screenHalfMm":50,"dHalfMm":0.25,"L2M":2,"nWater":1.33,"slitAMm":0.1,"dLim1Nm":1200,"dLim2Nm":600,"dLim3Nm":500,"whiteLoNm":400,"whiteMidNm":550,"whiteHiNm":700,"sensF":1.01}</script>
+<p>罠の検出には、正確な式への立ち返りが必要です。「δ = d sinθ、明縞は δ = mλ、I = 4I<sub>0</sub> cos²(πδ/λ)、Δx = λL/d は小角近似、水中では λ′ = λ/n」に立ち返れば、5つの罠はすべて防げます。①の罠では本数のずれが、②の罠では中央の 4.0000 I<sub>0</sub> が、④の罠では位置が λ・d・L だけで決まることが検出の決め手です。次の⑥では、測定値から逆算します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠①は tan近似で 40.0462（真は 40.0000）、罠②は中央が明で 4.0000 I<sub>0</sub>（反転規則では 0.0000）、罠③は局所間隔 1.2043 mm で位置のずれ +0.1154%、罠④はピーク 8.0000 I<sub>0</sub> でも位置不変、罠⑤は水中でλ不変が +33.0000% の過大評価です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ tan近似の δ/λ が正確な m = 40 の位置で 40.0462 になり、②の本数ずれの正体であること、薄膜の反転を持ち込むと中央が暗縞になるが本物は 4.0000 I<sub>0</sub> の明縞であること、正確な局所間隔が m = 40 付近で 1.2043 mm、位置のずれが +0.1154% で、これは sinθ と tanθ の差であること、光を2倍にしてもピークが 8.0000 I<sub>0</sub> になるだけで位置は動かないこと、水中で λ を変えないと Δx を 33.0000% 過大評価することを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：縞の幅から波長を当てる</h2>
+<p>逆算を監査します。20本の縞の幅を 24.0000 mm と測ったとします。Δx = 24.0000/20 = 1.2000 mm、λ = Δx·d/L = 600.0000 nm と復元できます。感度を見ます。幅が 23.9000 mm なら λ = 597.5000 nm（−0.4167%）、24.1000 mm なら λ = 602.5000 nm（+0.4167%）です。多くの縞をまとめて測ると、読み取りの誤差が本数で割られます。d の誤差が +1% なら λ = 606.0000 nm（+1.0000%）、L の誤差が +1% なら λ = 594.0594 nm（−0.9901%）です。d の復元も監査します。正確な m = 25 の位置 x<sub>25</sub> = 30.0135 mm から d = 25λ√(L² + x²)/x = 0.5000 mm と正確に復元できますが、近似の式 d = 25λL/x では 0.4998 mm（−0.0450%）となり、②と同じ近似の誤差が現れます。図では、20本の目盛と幅、復元の流れと感度が見えます。次の⑦では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-youngInterferenceAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。20本の幅24.0000mmからΔx=1.2000mm、λ=600.0000nmを復元。幅23.9000で597.5000nm、24.1000で602.5000nm。dの復元は正確0.5000mm対近似0.4998mm。"></svg>
+<script type="application/json" id="scene-youngInterferenceAuditMap-inverse">{"type":"youngInterferenceAuditMap","phase":"inverse","lamNm":600,"lam2Nm":450,"dMm":0.5,"LM":1,"xBmm":3.6,"xDmm":3,"xQmm":0.3,"xD2mm":1.8,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"nFringes":20,"countHalfMm":30,"screenHalfMm":50,"dHalfMm":0.25,"L2M":2,"nWater":1.33,"slitAMm":0.1,"dLim1Nm":1200,"dLim2Nm":600,"dLim3Nm":500,"whiteLoNm":400,"whiteMidNm":550,"whiteHiNm":700,"sensF":1.01}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。Δx = λL/d を λ について解きます。逆算の閉じの点検は、当てた λ = 600.0000 nm から Δx = 1.2000 mm を計算し直して測定の幅に戻ることと、d の復元で正確な式と近似の式の差が ②の +0.0450% と一致することです。次の⑦では、条件を1つずつ変えた場合を監査します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>Δx = 1.2000 mm、λ = 600.0000 nm です。幅 23.9000・24.1000 mm で λ = 597.5000・602.5000 nm（∓0.4167%）、d の +1% で 606.0000 nm、L の +1% で 594.0594 nm（−0.9901%）です。d の復元は正確 0.5000 mm、近似 0.4998 mm（−0.0450%）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 20本の幅 24.0000 mm から Δx = 1.2000 mm、λ = Δx·d/L = 600.0000 nm が復元できること、幅 23.9000・24.1000 mm で λ = 597.5000・602.5000 nm（∓0.4167%）になり、多くの縞を測ると読み取り誤差が割られること、d の +1% で λ = 606.0000 nm、L の +1% で λ = 594.0594 nm（−0.9901%）になること、x<sub>25</sub> = 30.0135 mm から d が正確 0.5000 mm、近似では 0.4998 mm（−0.0450%）と復元されることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：d・L・λ・水中・スリット幅</h2>
+<p>変化の監査をします。A：d = 0.2500 mm にします。Δx = 2.4000 mm と縞は広がり、m<sub>max</sub> は 416 に下がります。B：L = 2.0000 m にします。Δx = 2.4000 mm ですが、角度の間隔 Δθ = λ/d = 0.0012 rad は変わりません。L は模様を拡大するだけで、角度は d と λ が決めます。C：λ = 450.0000 nm にします。Δx = 0.9000 mm です。D：水（n = 1.3300）に浸します。振動数は変わらず、λ′ = 451.1278 nm、Δx′ = 0.9023 mm です。E：スリット幅 a = 0.1000 mm を入れます（単スリットの包絡線。回折格子版は HF）。包絡線の最初の零は x = λL/a = 6.0000 mm で、次数では m = 5.0000 に一致するので、m = ±5 の明縞が欠けます。包絡線の因子は m = 1・2・3・4 で 0.8751・0.5728・0.2546・0.0547、ピークの強さは丸め前の値から 3.5006・2.2911・1.0183・0.2188 I<sub>0</sub> です。包絡線の副極大は x = 9.0000 mm 付近で中央の約 0.0450 倍です。図では、Δx の棒と包絡線が見えます。次の⑧では、極限で仕上げます。</p>
+<svg class="fig" data-scene="scene-youngInterferenceAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。Δxは基準1.2000、d半分2.4000、L2倍2.4000、λ450で0.9000、水中0.9023mm。包絡線の零はx=6.0000mm（m=5.0000）でm=±5は欠落。"></svg>
+<script type="application/json" id="scene-youngInterferenceAuditMap-vary">{"type":"youngInterferenceAuditMap","phase":"vary","lamNm":600,"lam2Nm":450,"dMm":0.5,"LM":1,"xBmm":3.6,"xDmm":3,"xQmm":0.3,"xD2mm":1.8,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"nFringes":20,"countHalfMm":30,"screenHalfMm":50,"dHalfMm":0.25,"L2M":2,"nWater":1.33,"slitAMm":0.1,"dLim1Nm":1200,"dLim2Nm":600,"dLim3Nm":500,"whiteLoNm":400,"whiteMidNm":550,"whiteHiNm":700,"sensF":1.01}</script>
+<p>変化の監査をします。AとBでは、Δx が同じ 2.4000 mm でも、角度の間隔が変わるかどうかが要点です。Dでは、振動数が不変で λ だけが縮むことが要点です。Eでは、包絡線の零と干渉の明縞が一致すると欠けた次数になることが要点です。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>d = 0.2500 mm で Δx = 2.4000 mm、m<sub>max</sub> = 416 です。L = 2.0000 m で Δx = 2.4000 mm、Δθ = 0.0012 rad は不変です。λ = 450.0000 nm で Δx = 0.9000 mm、水中で λ′ = 451.1278 nm、Δx′ = 0.9023 mm です。a = 0.1000 mm で包絡線の零は 6.0000 mm（m = 5.0000）、m = ±5 は欠落、ピークは 3.5006・2.2911・1.0183・0.2188 I<sub>0</sub> です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ d = 0.2500 mm で Δx = 2.4000 mm、m<sub>max</sub> = 416 であること、L = 2.0000 m で Δx = 2.4000 mm でも Δθ = λ/d = 0.0012 rad が変わらないこと、λ = 450.0000 nm で Δx = 0.9000 mm であること、水中で振動数は不変のまま λ′ = 451.1278 nm、Δx′ = 0.9023 mm になること、a = 0.1000 mm で包絡線の零が x = 6.0000 mm（m = 5.0000）で m = ±5 が欠け、因子が 0.8751・0.5728・0.2546・0.0547、ピークが 3.5006・2.2911・1.0183・0.2188 I<sub>0</sub>、副極大が約 0.0450 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 極限の監査：次数の上限と画面の限界</h2>
+<p>極限を監査します。A：sinθ ≤ 1 が次数を制限します。m<sub>max</sub> = floor(d/λ) = 833 で、理論上は 1667 本の明縞があります。しかし ±50.0000 mm の画面では、x<sub>41</sub> = 49.2597 mm は内、x<sub>42</sub> = 50.4641 mm は外なので、見えるのは m ≤ 41 の83本です。限界は物理ではなく画面です。B：d を小さくします。d = 1200.0000 nm では m<sub>max</sub> = 2、θ<sub>1</sub> = 30.0000° です。d = 600.0000 nm では m<sub>max</sub> = 1 で θ<sub>1</sub> = 90.0000° の掠射となり、平らな画面では届きません。d = 500.0000 nm &lt; λ では m<sub>max</sub> = 0 で、中央の明縞だけが残ります。λ より近い2つのスリットでは縞は作れません。C：L → ∞ では Δx → ∞ ですが、Δθ = λ/d は固定です。模様は角度の模様で、画面は拡大鏡です。D：d → ∞ では Δx → 0 となり、縞はどんな検出器よりも細かくなります。2つの光束がコヒーレントに重ならなくなる実用上の限界です。図では、本数の棒と d の3ケースの光線が見えます。これで監査は閉じます。明暗は経路差が決め、間隔は λL/d という切り分けがすべての数値を決めています。</p>
+<svg class="fig" data-scene="scene-youngInterferenceAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。理論1667本対画面83本。d=1200.0000nmでm=2・θ1=30.0000°、d=600.0000nmでm=1（90°）、d=500.0000nmでm=0のみ。画面±50.0000mmはm≤41のみ。"></svg>
+<script type="application/json" id="scene-youngInterferenceAuditMap-limit">{"type":"youngInterferenceAuditMap","phase":"limit","lamNm":600,"lam2Nm":450,"dMm":0.5,"LM":1,"xBmm":3.6,"xDmm":3,"xQmm":0.3,"xD2mm":1.8,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"nFringes":20,"countHalfMm":30,"screenHalfMm":50,"dHalfMm":0.25,"L2M":2,"nWater":1.33,"slitAMm":0.1,"dLim1Nm":1200,"dLim2Nm":600,"dLim3Nm":500,"whiteLoNm":400,"whiteMidNm":550,"whiteHiNm":700,"sensF":1.01}</script>
+<p>極限を監査します。画面の83本と理論の1667本の差は、限界が画面であることの決め手です。d &lt; λ で縞が消えることは、次数の上限が sinθ ≤ 1 から来ることの決め手です。L → ∞ でも Δθ が不変であることは、模様が角度の模様であることの決め手です。極限の監査では、数値の表（⑦）と図の光線が一致するか、極限への近づき方が公式と合うかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>m<sub>max</sub> = 833、理論1667本、画面 ±50.0000 mm では83本（x<sub>41</sub> = 49.2597 mm、x<sub>42</sub> = 50.4641 mm）です。d = 1200.0000 nm で m<sub>max</sub> = 2、θ<sub>1</sub> = 30.0000°、d = 600.0000 nm で m<sub>max</sub> = 1（90.0000°）、d = 500.0000 nm で m<sub>max</sub> = 0 です。L → ∞ でも Δθ = λ/d は不変、d → ∞ では Δx → 0 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ m<sub>max</sub> = floor(d/λ) = 833 で理論1667本、画面 ±50.0000 mm では x<sub>41</sub> = 49.2597 mm が内、x<sub>42</sub> = 50.4641 mm が外で83本であること、d = 1200.0000 nm で m<sub>max</sub> = 2、θ<sub>1</sub> = 30.0000°、d = 600.0000 nm で m<sub>max</sub> = 1（θ<sub>1</sub> = 90.0000° の掠射）、d = 500.0000 nm &lt; λ で m<sub>max</sub> = 0 の中央のみであること、L → ∞ でも Δθ = λ/d が不変で画面は拡大鏡であること、d → ∞ で Δx → 0 になることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第84問です。切り分けでは、明暗は経路差 δ が決め、間隔 Δx = λL/d は小角近似の言葉で、正確な条件は sinθ の上にあることを見ました。①経路差の監査では、δ/λ と位相差の表を見ました。②縞間隔の監査では、正確な位置のずれと本数49対51を見ました。③強さの監査では、4I<sub>0</sub> cos² と平均 2.0000 I<sub>0</sub> を見ました。④2波長と白色光の監査では、一致・純青・次数の重なりと可干渉長を見ました。⑤罠の監査では、tan近似から水中までの5つを見ました。⑥逆算測定では、縞の幅からの復元と感度を見ました。⑦変化の監査では、d・L・λ・水中と包絡線の欠けた次数を見ました。⑧極限の監査では、次数の上限・画面の限界・d &lt; λ の端を見ました。経路差・近似・強さで切り分け、橋渡し量「δ・φ・m・Δx・cos²」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="young.html">第8問：ヤングの干渉 — 高校物理攻略</a>（第8問は Δx = λL/d の土台。JC は正確な条件と近似のずれの監査）、<a href="travelling-wave-audit-map.html">組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IX は位相の監査。JC は経路差を位相に直す監査）、<a href="standing-wave-audit-map.html">組み合わせ問題IW：切り分けマップ第78問 定常波の監査——節と腹は境界条件で決まる：切り分けマップ→波速の監査→基本振動の監査→倍振動の監査→重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IW は重ね合わせの監査。JC は2波の重ね合わせの強さの監査）、<a href="thin-film-interference-map.html">組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査</a>（HB は反射の反転の監査。JC は透過で反転がないことの監査）、<a href="grating-missing-order-map.html">組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査</a>（HF は包絡線と欠けた次数の監査。JC は二重スリットでの同じ監査）、<a href="electron-broglie-slit-map.html">組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉</a>（GZ は物質波の二重スリット。幾何は JC と同じ）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboYoungInterferenceAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
