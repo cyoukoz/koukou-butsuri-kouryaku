@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</h1>
+<p>単スリットの回折を監査します。設定は、幅 a = 0.1000 mm の1つのスリットと、距離 L = 1.0000 m のスクリーンです。光は波長 λ = 600.0000 nm の単色光で、JC と同じ λ と L にそろえてあります。スクリーン上の位置 x は中央の明るさ O から測り、角度 θ は中心軸から測ります。スリットは連続なホイヘンス源の集まりとみます。正確な式は sinθ = x/√(L² + x²)、スリットの両端の経路差は Δ = a sinθ、β = πΔ/λ = πa sinθ/λ です。強さは I = I<sub>0</sub> (sinβ/β)² で、I<sub>0</sub> は中央（θ = 0）の強さです。暗線は a sinθ = mλ（m = ±1, ±2, …）で、m = 0 は暗線ではなく中央の極大です。小角近似 sinθ ≈ tanθ ≈ x/L では x<sub>m</sub> ≈ mλL/a となります。求めるものは、(1) 暗線の位置と本数、(2) 中央の明るさの幅と半値幅、(3) 強さの分布とエネルギーの配分、(4) JC のヤング干渉との重ね合わせ、(5) 罠5つ、(6) 測定からの逆算、(7) 条件を変えた場合、(8) 極限の振る舞い、です。答えの一部は先に言っておくと、半幅は λL/a = <strong>6.0000 mm</strong>、中央の全幅は <strong>12.0000 mm</strong>（正確には 12.0002 mm）、最初の副極大は x = <strong>8.5821 mm</strong> で強さは中央の <strong>0.0472</strong> 倍です。核心は、<strong>暗線は両端の経路差 Δ = a sinθ が決め、幅 λL/a は小角近似の言葉で、正確な条件は sinθ の上にある</strong>ということです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>ヤングの明線の規則 a sinθ = mλ を「明るい」と読むこと</strong>です。単スリットでは m = ±1 が暗線で、明るいのは m = 0 の中央だけです。経路差を取る相手が「2つのスリットの間」から「1つのスリットの両端」に変わるため、明暗の規則が入れ替わります。2つ目は、<strong>スリットを広げれば模様も広がると思うこと</strong>です。幅は λL/a で、a を2倍にすると模様の幅は半分になります。3つ目は、<strong>副極大が暗線の中点にあると思うこと</strong>です。最初の副極大は中点の 9.0000 mm ではなく 8.5821 mm です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</strong>で、切り分け軸は「経路差の切り分け（暗線は Δ/λ が整数のところで、m = 0 は極大）」「近似の切り分け（λL/a は小角近似、正確な条件は sinθ）」「強さの切り分け（I = I<sub>0</sub> (sinβ/β)²、エネルギーは配り直されるだけ）」です。橋渡し量は、両端の経路差 Δ = a sinθ、β = πΔ/λ、次数 m、半幅 λL/a、強さの因子 (sinβ/β)² です。</p>
+<p><strong>モデルの明記：</strong>スリットは連続なホイヘンス源として扱い、強さは sinc² の形（(sinβ/β)²）で与えます。JC の包絡線はこの同じ形です。表示は小数4桁とし、暗線の本数・欠けた次数・重なりなどの判定はすべて正確な値（sinθ の形）から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>暗線</td><td>x<sub>1</sub> = 6.0001 mm（近似 6.0000 mm）、|x| ≤ 30.0000 mm では片側4本</td><td>a sinθ = mλ、sinθ = x/√(L² + x²)</td></tr>
+<tr><td>中央の幅</td><td>全幅 12.0000 mm（正確 12.0002 mm）、半値幅 5.3154 mm</td><td>2λL/a（小角近似）</td></tr>
+<tr><td>強さ</td><td>副極大 0.0472・0.0165・0.0083・0.0050、中央のエネルギー 90.2823%</td><td>I = I<sub>0</sub> (sinβ/β)²</td></tr>
+<tr><td>ヤング重ね</td><td>包絡線の零は JC の m = 5.0000、共通暗線は 18.0000 mm（正確 18.0029 mm）</td><td>cos² × sinc²</td></tr>
+<tr><td>逆算</td><td>m = ±2 の暗線の間隔 24.0000 mm から a = 0.1000 mm</td><td>a = 4λL/span</td></tr>
+</table>
+<p>土台になっている問題：<a href="young-interference-audit-map.html">組み合わせ問題JC：切り分けマップ第84問 ヤングの干渉の監査——明暗は経路差、間隔は λL/d：切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JC は2スリットの cos² の監査で、⑦で包絡線の零による m = ±5 の欠落を予告しました。JD はその包絡線そのものを監査し、欠落の理由を導きます）、<a href="grating-missing-order-map.html">組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査</a>（HF は回折格子での単スリット包絡と欠けた次数の監査です。JD は格子なしの単スリットだけで、包絡線の形とエネルギーの配分まで監査します）、<a href="electron-broglie-slit-map.html">組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉</a>（GZ は物質波のスリットです。幾何と経路差の切り分けは JD と同じで、λ の意味だけが違います）、<a href="travelling-wave-audit-map.html">組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IX は位相と重ね合わせの監査です。JD の β = πΔ/λ は、連続な源の位相の広がりを1つの量にまとめる同じ監査です）、<a href="thin-film-interference-map.html">組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査</a>（HB は反射での位相の反転で明暗が入れ替わる監査です。JD の入れ替えは反転ではなく、経路差を取る相手が両端に変わるためであることが対比の決め手です）。前問：<a href="young-interference-audit-map.html">組み合わせ問題JC：切り分けマップ第84問 ヤングの干渉の監査——明暗は経路差、間隔は λL/d：切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JC は2スリットの干渉の監査です。JD は1スリットの回折の監査で、2つを掛けると実際の模様になります）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で暗線を監査します。②で中央の幅を監査します。③で強さとエネルギーを監査します。④でヤングとの重ね合わせを監査します。⑤で罠を監査します。⑥で逆算します。⑦で変化を監査します。⑧で極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-singleSlitDiffractionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①暗線6.0000。②幅12.0000。③強さ0.0472。④ヤング5.0000。⑤罠8.5821。⑥逆算0.1000。⑦変化4.5113。⑧極限150.9858。下段はスリットの両端E1・E2と平行光線で、経路差Δ=a sinθの直角三角形。橋渡し量はΔ・β・m・λL/a。"></svg>
+<script type="application/json" id="scene-singleSlitDiffractionAuditMap-map">{"type":"singleSlitDiffractionAuditMap","phase":"map","lamNm":600,"lam2Nm":450,"aMm":0.1,"LM":1,"dMm":0.5,"countHalfMm":30,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"sensF":1.01,"aHalfMm":0.05,"aDoubleMm":0.2,"L2M":2,"nWater":1.33,"whiteLoNm":400,"whiteHiNm":700,"aLim1Nm":1200,"aLim2Nm":600,"aLim3Nm":500,"aLim4Nm":10000,"dRayMm":1}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①暗線の監査</td><td>a sinθ = mλ（m ≠ 0）</td><td>正確な位置と本数</td><td><strong>λL/a = 6.0000 mm</strong></td></tr>
+<tr><td>②中央の幅の監査</td><td>m = 0 は極大、(sinβ/β)² = 1/2</td><td>全幅と半値幅</td><td><strong>12.0000 mm</strong></td></tr>
+<tr><td>③強さとエネルギーの監査</td><td>I = I<sub>0</sub> (sinβ/β)²、tanβ = β</td><td>副極大とエネルギー配分</td><td><strong>0.0472</strong></td></tr>
+<tr><td>④ヤングとの重ね合わせの監査</td><td>cos² × sinc²、m<sub>1</sub>λ<sub>1</sub> = m<sub>2</sub>λ<sub>2</sub></td><td>欠けた次数と共通暗線</td><td><strong>m = 5.0000</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>正確な式への立ち返り</td><td>罠5つ</td><td><strong>8.5821 mm</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>a = 4λL/span</td><td>暗線の間隔から幅を当てる</td><td><strong>a = 0.1000 mm</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>半幅 λL/a と角度 λ/a</td><td>a・λ・L・水中・白色光</td><td><strong>4.5113 mm</strong></td></tr>
+<tr><td>⑧極限の監査</td><td>sinθ ≤ 1、1.22λ/D</td><td>暗線の上限と分解能</td><td><strong>150.9858 秒角</strong></td></tr>
+</table>
+<ul>
+<li>① 暗線——半幅は λL/a = 6.0000 mm です。正確な位置は m = 5 で 30.0135 mm、近似は 30.0000 mm で、|x| ≤ 30.0000 mm の暗線は片側4本です</li>
+<li>② 幅——中央の全幅は 12.0000 mm（正確 12.0002 mm）で脇の間隔の2倍、半値幅は 5.3154 mm です。角度の半幅は λ/a = 0.0060 rad = 0.3438° です</li>
+<li>③ 強さ——I/I<sub>0</sub> は x = 0・1.5000・3.0000・4.5000・6.0000 mm で 1.0000・0.8106・0.4053・0.0901・0.0000 です。中央の明るさは全エネルギーの 90.2823% を運びます</li>
+<li>④ ヤング重ね——包絡線の零は JC の m = 5.0000 に一致して m = ±5 が欠けます。2波長の共通暗線は 18.0000 mm（正確 18.0029 mm）です</li>
+<li>⑤ 罠：mλ 規則の入れ替え・幅の逆転・副極大の中点・中央幅の2倍・明るさの帳簿、の5つです</li>
+<li>⑥ 逆算——m = ±2 の暗線の間隔 24.0000 mm から a = 0.1000 mm が復元できます。間隔の ±0.1000 mm で a は +0.4184%・−0.4149% ずれます</li>
+<li>⑦ 変化——a 半分で半幅 12.0000 mm、a 2倍で 3.0000 mm、水中で 4.5113 mm です。L 2倍でも角度の幅は変わりません</li>
+<li>⑧ 極限——a = 1200.0000 nm で θ<sub>1</sub> = 30.0000°、a = 500.0000 nm &lt; λ では暗線がありません。レイリーの分解能は 150.9858 秒角です</li>
+</ul>
+<p>図の縮尺：マップ下段はスリット幅と角度 θ を誇張した平行光線の模式図で、Δ の線分は光線に垂直に引いています。①暗線図の差の曲線は縦が 1.4 px/μm、本数の棒は 30 px/本です。②幅図の曲線は縦が 150 px/I<sub>0</sub>、横が 11 px/mm です。③強さ図の曲線は縦が 130 px/I<sub>0</sub>、横が 9 px/mm、エネルギーの棒は 2.2 px/% です。④重ね図の包絡線は横が 22 px/mm、縦が 140 px/I<sub>0</sub>、暗線の櫛は 14 px/mm です。⑤罠図の棒は強さが 180 px、中央幅が 7 px/mm、位置が 20 px/mm、幅が 14 px/mm です。⑥逆算図の目盛は次数1つあたり 70 px です。⑦変化図の半幅の棒は 20 px/mm、白色光の帯は 20 px/mm です。⑧極限図の次数の棒は 14 px/次数、光線の角度は正確な θ<sub>1</sub> です。光線・棒・曲線・目盛はすべて λ・a・L から計算しています。</p>
+
+<div class="step" id="step1">
+<h2>① 暗線の監査：a sinθ = mλ</h2>
+<p>暗線を監査します。半幅は λL/a = 6.0000 mm です。暗線の正確な位置は x<sub>m</sub> = L·(mλ/a)/√(1 − (mλ/a)²) です。近似 mλL/a と比べると、m = 1 では 6.0001 mm 対 6.0000 mm（θ = 0.3438°）、m = 2 では 12.0009 mm 対 12.0000 mm、m = 3 では 18.0029 mm 対 18.0000 mm、m = 5 では 30.0135 mm 対 30.0000 mm（差 0.0135 mm）、m = 10 では 60.1083 mm 対 60.0000 mm、m = 100 では 750.0000 mm 対 600.0000 mm（θ = 36.8699°）です。正確な位置はつねに近似より外側にあります。本数を監査します。|x| ≤ 30.0000 mm では、近似は m = ±5 をちょうど境界に置いて片側5本を予測しますが、正確には x<sub>5</sub> = 30.0135 mm が範囲の外にあり、x<sub>4</sub> = 24.0069 mm が内側なので、正確な本数は片側4本です。本数の判定は、丸めた位置ではなく正確な位置から行います。JC と同じく、正確な条件は sinθ の上にあります。図では、差の曲線と本数の棒が見えます。次の②では、中央の幅を監査します。</p>
+<svg class="fig" data-scene="scene-singleSlitDiffractionAuditMap-minima" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="暗線の監査。正確な位置と近似の差はm=5で0.0135mm、m=10で0.1083mm。|x|≤30.0000mmの暗線は正確4本/片側対近似5本。x5=30.0135mmは外、x4=24.0069mmは内。"></svg>
+<script type="application/json" id="scene-singleSlitDiffractionAuditMap-minima">{"type":"singleSlitDiffractionAuditMap","phase":"minima","lamNm":600,"lam2Nm":450,"aMm":0.1,"LM":1,"dMm":0.5,"countHalfMm":30,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"sensF":1.01,"aHalfMm":0.05,"aDoubleMm":0.2,"L2M":2,"nWater":1.33,"whiteLoNm":400,"whiteHiNm":700,"aLim1Nm":1200,"aLim2Nm":600,"aLim3Nm":500,"aLim4Nm":10000,"dRayMm":1}</script>
+<p>暗線の監査をします。決め手は「正確な条件は a sinθ = mλ で、x の等間隔は近似」です。差は m とともに育ち、m = 100 では 150.0000 mm にもなります。監査の手順は「差が 0.0135・0.1083 mm か」「x<sub>5</sub> = 30.0135 mm が 30.0000 mm の外で本数が片側4本か」です。次の②では、中央の幅を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>半幅 λL/a = 6.0000 mm と次数 m です。次の②では、m = ±1 の暗線に挟まれた中央の明るさの幅を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 半幅 λL/a = 6.0000 mm であること、正確な位置が m = 1・2・3・5・10・100 で 6.0001・12.0009・18.0029・30.0135・60.1083・750.0000 mm、近似との差が m = 5 で 0.0135 mm であること、|x| ≤ 30.0000 mm では x<sub>5</sub> = 30.0135 mm が外、x<sub>4</sub> = 24.0069 mm が内で、正確な本数が片側4本（近似5本）であること、正確な条件は sinθ にあることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 中央の明るさの幅の監査：脇の2倍</h2>
+<p>中央の幅を監査します。m = ±1 の暗線に挟まれた中央の明るさの全幅は、近似では 2λL/a = 12.0000 mm、正確には 2x<sub>1</sub> = 12.0002 mm です。脇の暗線の間隔は近似 6.0000 mm（正確には x<sub>2</sub> − x<sub>1</sub> = 6.0008 mm）で、中央の帯はその2倍の幅があります。理由は、m = 0 が暗線ではなく極大だからです。暗線の列に「0番目」の暗線がないため、中央だけが倍の広さになります。半分の高さになる位置も監査します。(sinβ/β)² = 1/2 の解は β = 1.3916（β/π = 0.4429）で、x = ±2.6577 mm、半値幅（FWHM）は 5.3154 mm です。半値幅は最初の暗線の位置 6.0000 mm でも半幅でもなく、別の量です。角度では、半幅は Δθ = λ/a = 0.0060 rad = 0.3438° です。図では、sinc² の曲線と中央幅・脇間隔のブラケット、半値線が見えます。次の③では、強さとエネルギーを監査します。</p>
+<svg class="fig" data-scene="scene-singleSlitDiffractionAuditMap-width" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="中央の幅の監査。中央の全幅は12.0000mm（正確12.0002mm）で脇の間隔6.0000mmの2倍。半値幅は5.3154mmで、半分の高さはx=±2.6577mm。角度の半幅は0.0060rad。"></svg>
+<script type="application/json" id="scene-singleSlitDiffractionAuditMap-width">{"type":"singleSlitDiffractionAuditMap","phase":"width","lamNm":600,"lam2Nm":450,"aMm":0.1,"LM":1,"dMm":0.5,"countHalfMm":30,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"sensF":1.01,"aHalfMm":0.05,"aDoubleMm":0.2,"L2M":2,"nWater":1.33,"whiteLoNm":400,"whiteHiNm":700,"aLim1Nm":1200,"aLim2Nm":600,"aLim3Nm":500,"aLim4Nm":10000,"dRayMm":1}</script>
+<p>中央の幅の監査をします。決め手は「m = 0 は極大」です。暗線の間隔をそのまま中央に当てはめると半分に間違えます。半値幅の決め手は (sinβ/β)² = 1/2 の解 β = 1.3916 で、β = π/2 ではありません。監査の手順は「全幅が 12.0000 mm（正確 12.0002 mm）で脇の2倍か」「半値幅が 5.3154 mm か」「Δθ = 0.0060 rad か」です。次の③では、強さとエネルギーを監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>中央の全幅は近似 12.0000 mm（正確 12.0002 mm）、脇の間隔は 6.0000 mm（正確 6.0008 mm）で、中央は2倍です。半値幅は 5.3154 mm（半分の高さは ±2.6577 mm）、角度の半幅は 0.0060 rad = 0.3438° です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 中央の全幅が近似 12.0000 mm（正確 12.0002 mm）、脇の間隔が 6.0000 mm（正確 6.0008 mm）で、m = 0 が極大であるために中央が2倍の幅であること、(sinβ/β)² = 1/2 の解が β = 1.3916（β/π = 0.4429）で半分の高さが x = ±2.6577 mm、半値幅が 5.3154 mm であること、角度の半幅が λ/a = 0.0060 rad = 0.3438° であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 強さとエネルギーの監査：副極大は中点ではない</h2>
+<p>強さとエネルギーを監査します。I/I<sub>0</sub> は x = 0・1.5000・3.0000・4.5000・6.0000 mm で 1.0000・0.8106・0.4053・0.0901・0.0000 です。副極大は暗線の中点にはありません。極大の条件は tanβ = β（βcosβ − sinβ = 0）で、解は β/π = 1.4303・2.4590・3.4709・4.4774、位置は x = 8.5821・14.7558・20.8299・26.8742 mm、強さは 0.0472・0.0165・0.0083・0.0050 です。中点は 9.0000・15.0000・21.0000・27.0000 mm で、副極大はつねに中点より中央寄りにあります。最初の副極大でも中央の 5% 未満です。エネルギーを監査します。sinc² を積分すると、中央の明るさは全電力の 90.2823% を運び、m = ±2 の暗線の内側では 94.9939%、最初の脇の帯は片側 2.3558% です。回折はエネルギーを配り直すだけで生みません（JC の③と同じ監査です）。図では、曲線と標本点、副極大と中点、エネルギーの棒が見えます。次の④では、ヤングとの重ね合わせを監査します。</p>
+<svg class="fig" data-scene="scene-singleSlitDiffractionAuditMap-intensity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="強さとエネルギーの監査。I/I0はx=0・1.5000・3.0000・4.5000・6.0000mmで1.0000・0.8106・0.4053・0.0901・0.0000。副極大は8.5821mmで0.0472、中点9.0000mmではない。中央のエネルギーは90.2823%、±2までは94.9939%。"></svg>
+<script type="application/json" id="scene-singleSlitDiffractionAuditMap-intensity">{"type":"singleSlitDiffractionAuditMap","phase":"intensity","lamNm":600,"lam2Nm":450,"aMm":0.1,"LM":1,"dMm":0.5,"countHalfMm":30,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"sensF":1.01,"aHalfMm":0.05,"aDoubleMm":0.2,"L2M":2,"nWater":1.33,"whiteLoNm":400,"whiteHiNm":700,"aLim1Nm":1200,"aLim2Nm":600,"aLim3Nm":500,"aLim4Nm":10000,"dRayMm":1}</script>
+<p>強さとエネルギーの監査をします。決め手は「極大の条件は tanβ = β」です。β = (m + 1/2)π は sinβ の極大ですが、β で割るためにピークは中央寄りにずれます。エネルギーの決め手は積分の配分で、中央の 90.2823% が回折の集中を表します。監査の手順は「5点の値が 1.0000・0.8106・0.4053・0.0901・0.0000 か」「副極大が 8.5821 mm で 0.0472 か」「配分が 90.2823・94.9939・2.3558% か」です。次の④では、ヤングとの重ね合わせを監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>I/I<sub>0</sub> は 1.0000・0.8106・0.4053・0.0901・0.0000 です。副極大は 8.5821・14.7558・20.8299・26.8742 mm で 0.0472・0.0165・0.0083・0.0050、エネルギーは中央 90.2823%、±2 まで 94.9939%、脇の帯は片側 2.3558% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ I/I<sub>0</sub> が x = 0・1.5000・3.0000・4.5000・6.0000 mm で 1.0000・0.8106・0.4053・0.0901・0.0000 であること、副極大の条件が tanβ = β で β/π = 1.4303・2.4590・3.4709・4.4774、位置が 8.5821・14.7558・20.8299・26.8742 mm、強さが 0.0472・0.0165・0.0083・0.0050 で中点より中央寄りであること、エネルギーの配分が中央 90.2823%、±2 まで 94.9939%、脇の帯が片側 2.3558% で、回折はエネルギーを配り直すだけであることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ ヤングとの重ね合わせの監査：cos² × sinc²</h2>
+<p>ヤングとの重ね合わせを監査します。JC の2つ目のスリット（d = 0.5000 mm、Δx = 1.2000 mm）を戻すと、観測される模様は JC の cos² の縞に、このページの sinc² 包絡線が掛かったものになります。包絡線の零は近似では x = 6.0000 mm（正確には 6.0001 mm）で、次数では d/a = 5.0000 に一致します。sinθ の条件で見ると、JC の m = 5 の明線は sinθ = 5λ/d、包絡線の零は sinθ = λ/a で、d/a = 5 のため同じ sinθ になります。だから JC の m = ±5 の明線が欠けます（JC の⑦で予告した欠落の導出です）。包絡線の因子は JC の次数 m = 1・2・3・4（x = 1.2000・2.4000・3.6000・4.8000 mm）で 0.8751・0.5728・0.2546・0.0547 で、JC の値と一致します。2波長も監査します。λ<sub>2</sub> = 450.0000 nm の暗線は 4.5000 mm ごとにあります。共通の暗線は m<sub>1</sub> × 600 = m<sub>2</sub> × 450 から a sinθ = 1800.0000 nm、近似では x = 18.0000 mm（正確には 18.0029 mm、m<sub>1</sub> = 3、m<sub>2</sub> = 4）です。x = 4.5000 mm（450 nm の暗線）では 600 nm の強さ 0.0901 が残り、x = 6.0000 mm（600 nm の暗線）では 450 nm の強さ 0.0427 が残ります。一方の色の暗線は、他方の色では暗くありません。図では、包絡線と JC のピーク、2波長の暗線の櫛が見えます。次の⑤では、罠を監査します。</p>
+<svg class="fig" data-scene="scene-singleSlitDiffractionAuditMap-young" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ヤングとの重ね合わせの監査。包絡線の因子はm=1・2・3・4で0.8751・0.5728・0.2546・0.0547、零はm=5.0000でm=±5は欠落。共通暗線は18.0000mm。x=4.5000mmで600nmは0.0901、x=6.0000mmで450nmは0.0427残る。"></svg>
+<script type="application/json" id="scene-singleSlitDiffractionAuditMap-young">{"type":"singleSlitDiffractionAuditMap","phase":"young","lamNm":600,"lam2Nm":450,"aMm":0.1,"LM":1,"dMm":0.5,"countHalfMm":30,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"sensF":1.01,"aHalfMm":0.05,"aDoubleMm":0.2,"L2M":2,"nWater":1.33,"whiteLoNm":400,"whiteHiNm":700,"aLim1Nm":1200,"aLim2Nm":600,"aLim3Nm":500,"aLim4Nm":10000,"dRayMm":1}</script>
+<p>ヤングとの重ね合わせの監査をします。決め手は「模様は積」です。干渉の cos² が細かい縞を作り、回折の sinc² が全体の包絡を決めます。欠けた次数の決め手は、2つの sinθ の条件が一致することです。監査の手順は「因子が 0.8751・0.5728・0.2546・0.0547 か」「零が m = 5.0000 か」「共通暗線が 18.0000 mm（正確 18.0029 mm）か」「残りの強さが 0.0901・0.0427 か」です。次の⑤では、罠5つを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>包絡線の零は近似 6.0000 mm（正確 6.0001 mm）で JC の m = 5.0000、m = ±5 は欠落します。因子は 0.8751・0.5728・0.2546・0.0547 です。共通暗線は 18.0000 mm（正確 18.0029 mm、3, 4）で、x = 4.5000 mm では 0.0901、x = 6.0000 mm では 0.0427 が残ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 観測される模様が JC の cos² に sinc² 包絡線が掛かった積であること、包絡線の零が近似 6.0000 mm（正確 6.0001 mm）で次数 d/a = 5.0000 に一致し、sinθ の条件が重なるために JC の m = ±5 が欠けること、因子が m = 1・2・3・4 で 0.8751・0.5728・0.2546・0.0547 であること、450.0000 nm の暗線が 4.5000 mm ごとで共通暗線が a sinθ = 1800.0000 nm、近似 18.0000 mm（正確 18.0029 mm、3, 4）であること、x = 4.5000 mm で 600 nm の 0.0901、x = 6.0000 mm で 450 nm の 0.0427 が残ることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：入れ替え・逆転・中点</h2>
+<p>罠を監査します。罠①：「a sinθ = mλ は明るい」——ヤングの規則の持ち込みで、誤りです。単スリットでは m = ±1 が暗線（I = 0.0000）で、明るいのは m = 0 の中央だけです。経路差を取る相手が、スリットとスリットの間から、1つのスリットの両端に変わるため、明暗の規則が入れ替わります（HB の位相反転とは別の仕組みです）。罠②：「スリットを広げれば模様も広がる」——逆です。a = 0.2000 mm では中央幅は 6.0000 mm と半分になり、a = 0.0500 mm では 24.0000 mm と2倍になります。罠③：「副極大は暗線の中点」——誤りです。中点は 9.0000 mm、正確な副極大は 8.5821 mm で、誤差は −4.6434% です。中点での強さは 0.0450 で、ピークの 0.0472 ではありません。罠④：「中央幅は暗線の間隔と同じ」——誤りです。中央幅 12.0000 mm は間隔 6.0000 mm の2倍で、m = 0 が極大であることが理由です。罠⑤：「a を2倍にすると明るさの帳簿が合わない」——合います。入射の強さが同じなら、振幅は a に比例するので I<sub>0</sub> は 4.0000 倍、幅は 0.5000 倍、透過する全電力は 2.0000 倍で、2倍になったスリットの面積と一致します。図では、4組の棒の対比が見えます。次の⑥では、逆算を監査します。</p>
+<svg class="fig" data-scene="scene-singleSlitDiffractionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。m=1の強さは単スリット0.0000対ヤング式1.0000。中央幅はa=0.2000mmで6.0000mm、a=0.0500mmで24.0000mm。副極大は正確8.5821mm対中点9.0000mm。中央幅12.0000mm対脇6.0000mm。"></svg>
+<script type="application/json" id="scene-singleSlitDiffractionAuditMap-trap">{"type":"singleSlitDiffractionAuditMap","phase":"trap","lamNm":600,"lam2Nm":450,"aMm":0.1,"LM":1,"dMm":0.5,"countHalfMm":30,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"sensF":1.01,"aHalfMm":0.05,"aDoubleMm":0.2,"L2M":2,"nWater":1.33,"whiteLoNm":400,"whiteHiNm":700,"aLim1Nm":1200,"aLim2Nm":600,"aLim3Nm":500,"aLim4Nm":10000,"dRayMm":1}</script>
+<p>罠の検出には、正確な式への立ち返りが必要です。「Δ = a sinθ、暗線は Δ = mλ（m ≠ 0）、I = I<sub>0</sub> (sinβ/β)²、副極大は tanβ = β、幅は λL/a」に立ち返れば、5つの罠はすべて防げます。①の罠では経路差の相手が、③の罠では β で割ることが、⑤の罠では振幅が a に比例することが検出の決め手です。次の⑥では、測定値から逆算します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠①は m = ±1 が暗線で 0.0000（ヤング式では明）、罠②は a = 0.2000 mm で中央幅 6.0000 mm、a = 0.0500 mm で 24.0000 mm、罠③は副極大 8.5821 mm 対中点 9.0000 mm（−4.6434%、中点の強さ 0.0450）、罠④は中央幅 12.0000 mm 対間隔 6.0000 mm、罠⑤は I<sub>0</sub> が 4.0000 倍・幅 0.5000 倍・電力 2.0000 倍です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ a sinθ = mλ を明線と読むと誤りで、単スリットでは m = ±1 が暗線（0.0000）、明るいのは m = 0 だけであること、a = 0.2000 mm で中央幅が 6.0000 mm、a = 0.0500 mm で 24.0000 mm と逆に動くこと、副極大が中点 9.0000 mm ではなく 8.5821 mm（−4.6434%）で中点の強さが 0.0450 であること、中央幅 12.0000 mm が間隔 6.0000 mm の2倍であること、a 2倍で I<sub>0</sub> が 4.0000 倍、幅が 0.5000 倍、全電力が 2.0000 倍で面積と一致することを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：暗線の間隔からスリット幅を当てる</h2>
+<p>逆算を監査します。m = −2 と m = +2 の暗線の間隔を 24.0000 mm と測ったとします。間隔は 4λL/a なので、a = 4λL/24.0000 mm = 0.1000 mm と復元できます。正確な sinθ の形で復元しても a = 0.1000 mm です。感度を見ます。間隔が 23.9000 mm なら a = 0.1004 mm（+0.4184%）、24.1000 mm なら a = 0.0996 mm（−0.4149%）です。プラスマイナスが対称でないのは、a が間隔の逆数に比例するためです。L の誤差が +1% なら a = 0.1010 mm（+1.0000%）、λ の誤差が +1% でも a = 0.1010 mm（+1.0000%）です。4つの区間をまとめて測ると、読み取りの誤差が4で割られます（JC の20本の縞と同じ監査です）。図では、暗線の目盛と間隔、復元の流れと感度が見えます。次の⑦では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-singleSlitDiffractionAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。m=±2の暗線の間隔24.0000mmからa=0.1000mmを復元。間隔23.9000で0.1004mm（+0.4184%）、24.1000で0.0996mm（-0.4149%）。Lとλの+1%で0.1010mm。"></svg>
+<script type="application/json" id="scene-singleSlitDiffractionAuditMap-inverse">{"type":"singleSlitDiffractionAuditMap","phase":"inverse","lamNm":600,"lam2Nm":450,"aMm":0.1,"LM":1,"dMm":0.5,"countHalfMm":30,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"sensF":1.01,"aHalfMm":0.05,"aDoubleMm":0.2,"L2M":2,"nWater":1.33,"whiteLoNm":400,"whiteHiNm":700,"aLim1Nm":1200,"aLim2Nm":600,"aLim3Nm":500,"aLim4Nm":10000,"dRayMm":1}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。間隔 = 4λL/a を a について解きます。逆算の閉じの点検は、当てた a = 0.1000 mm から半幅 6.0000 mm を計算し直して測定の間隔 24.0000 mm に戻ることと、感度の非対称（+0.4184%・−0.4149%）が逆数の形から来ることです。次の⑦では、条件を1つずつ変えた場合を監査します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>a = 0.1000 mm です。間隔 23.9000・24.1000 mm で a = 0.1004・0.0996 mm（+0.4184%・−0.4149%）、L と λ の +1% で a = 0.1010 mm（+1.0000%）です。正確な復元も 0.1000 mm です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ m = ±2 の暗線の間隔 24.0000 mm から a = 4λL/span = 0.1000 mm が復元できること、正確な sinθ の形でも 0.1000 mm であること、間隔 23.9000・24.1000 mm で a = 0.1004・0.0996 mm（+0.4184%・−0.4149%）と逆数のために非対称になること、L と λ の +1% で a = 0.1010 mm（+1.0000%）になること、4区間を測ると読み取り誤差が4で割られることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：a・λ・L・水中・白色光</h2>
+<p>変化の監査をします。A：a = 0.0500 mm にします。半幅は 12.0000 mm、中央幅は 24.0000 mm と広がります。B：a = 0.2000 mm にします。半幅は 3.0000 mm、中央幅は 6.0000 mm です。C：λ = 450.0000 nm にします。半幅は 4.5000 mm、中央幅は 9.0000 mm です。D：L = 2.0000 m にします。半幅は 12.0000 mm、中央幅は 24.0000 mm ですが、角度の半幅 Δθ = λ/a = 0.0060 rad は変わりません。L は模様を拡大するだけで、角度は a と λ が決めます（JC の⑦と同じ監査です）。E：水（n = 1.3300）に浸します。振動数は変わらず、λ′ = 451.1278 nm、半幅は 4.5113 mm です。F：白色光にします。中央の明るさは白い芯を持ち、最初の暗線は 400.0000 nm で 4.0000 mm、700.0000 nm で 7.0000 mm と広がり、中央の帯の縁に色の縁取りが現れます。図では、半幅の棒と白色光の帯が見えます。次の⑧では、極限で仕上げます。</p>
+<svg class="fig" data-scene="scene-singleSlitDiffractionAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。半幅は基準6.0000、a半分12.0000、L2倍12.0000、λ450で4.5000、水中4.5113mm。白色光の最初の暗線は4.0000–7.0000mm。"></svg>
+<script type="application/json" id="scene-singleSlitDiffractionAuditMap-vary">{"type":"singleSlitDiffractionAuditMap","phase":"vary","lamNm":600,"lam2Nm":450,"aMm":0.1,"LM":1,"dMm":0.5,"countHalfMm":30,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"sensF":1.01,"aHalfMm":0.05,"aDoubleMm":0.2,"L2M":2,"nWater":1.33,"whiteLoNm":400,"whiteHiNm":700,"aLim1Nm":1200,"aLim2Nm":600,"aLim3Nm":500,"aLim4Nm":10000,"dRayMm":1}</script>
+<p>変化の監査をします。AとDでは、半幅が同じ 12.0000 mm でも、角度の幅が変わるかどうかが要点です。Eでは、振動数が不変で λ だけが縮むことが要点です。Fでは、暗線の位置が色ごとに違うことが要点です。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>a = 0.0500 mm で半幅 12.0000 mm・中央幅 24.0000 mm、a = 0.2000 mm で 3.0000・6.0000 mm、λ = 450.0000 nm で 4.5000・9.0000 mm、L = 2.0000 m で 12.0000・24.0000 mm（Δθ = 0.0060 rad は不変）、水中で λ′ = 451.1278 nm・半幅 4.5113 mm、白色光の最初の暗線は 4.0000–7.0000 mm です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ a = 0.0500 mm で半幅 12.0000 mm・中央幅 24.0000 mm、a = 0.2000 mm で 3.0000・6.0000 mm であること、λ = 450.0000 nm で半幅 4.5000 mm・中央幅 9.0000 mm であること、L = 2.0000 m で半幅 12.0000 mm でも Δθ = λ/a = 0.0060 rad が変わらないこと、水中で振動数は不変のまま λ′ = 451.1278 nm・半幅 4.5113 mm になること、白色光の最初の暗線が 400.0000 nm で 4.0000 mm、700.0000 nm で 7.0000 mm と広がることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 極限の監査：暗線の上限と分解能</h2>
+<p>極限を監査します。A：a = 1200.0000 nm にします。最初の暗線は θ<sub>1</sub> = 30.0000° で、見える暗線の最大次数は m = 1 です（m = 2 は 90.0000° の掠射で、平らな画面では届きません）。B：a = 600.0000 nm = λ にします。最初の暗線は θ = 90.0000° の掠射となり、模様は1つの広い極大になります。C：a = 500.0000 nm &lt; λ にします。λ/a = 1.2000 &gt; 1 で、どの角度にも暗線がありません。波長より狭いスリットは点光源のように放射します。D：a = 10.0000 μm では θ<sub>1</sub> = 3.4398°、見える暗線は m = 16 までです。a → ∞ では幅は 0 に近づき、幾何学的な影（光線光学）が回復します。E：分解能を監査します。円形開口 D = 1.0000 mm のレイリーの限界は θ = 1.22λ/D = 0.000732 rad = 150.9858 秒角です。レンズの出来ではなく回折が、分解能の下限を決めます。図では、次数の棒と a の3ケースの光線が見えます。これで監査は閉じます。暗線は両端の経路差が決め、幅は λL/a という切り分けがすべての数値を決めています。</p>
+<svg class="fig" data-scene="scene-singleSlitDiffractionAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。見える暗線の最大次数はa=1200で1、a=600で0（掠射）、a=500で0、a=10μmで16。a=1200.0000nmでθ1=30.0000°。レイリーの分解能は150.9858秒角。"></svg>
+<script type="application/json" id="scene-singleSlitDiffractionAuditMap-limit">{"type":"singleSlitDiffractionAuditMap","phase":"limit","lamNm":600,"lam2Nm":450,"aMm":0.1,"LM":1,"dMm":0.5,"countHalfMm":30,"spanMm":24,"spanLoMm":23.9,"spanHiMm":24.1,"sensF":1.01,"aHalfMm":0.05,"aDoubleMm":0.2,"L2M":2,"nWater":1.33,"whiteLoNm":400,"whiteHiNm":700,"aLim1Nm":1200,"aLim2Nm":600,"aLim3Nm":500,"aLim4Nm":10000,"dRayMm":1}</script>
+<p>極限を監査します。a = 1200.0000 nm で m = 2 が掠射になることは、見える次数の上限が sinθ &lt; 1 から来ることの決め手です。a &lt; λ で暗線が消えることは、λ/a &gt; 1 では条件を満たす角度がないことの決め手です。レイリーの 150.9858 秒角は、回折が分解能の下限を決めることの決め手です。極限の監査では、数値の表（⑦）と図の光線が一致するか、極限への近づき方が公式と合うかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>a = 1200.0000 nm で θ<sub>1</sub> = 30.0000°・見える暗線は m = 1 まで、a = 600.0000 nm で掠射（m = 0）、a = 500.0000 nm で λ/a = 1.2000 の暗線なし、a = 10.0000 μm で θ<sub>1</sub> = 3.4398°・m = 16 までです。レイリーの分解能は 0.000732 rad = 150.9858 秒角です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ a = 1200.0000 nm で θ<sub>1</sub> = 30.0000°、見える暗線が m = 1 まで（m = 2 は掠射）であること、a = 600.0000 nm = λ で最初の暗線が 90.0000° の掠射になること、a = 500.0000 nm &lt; λ で λ/a = 1.2000 &gt; 1 のため暗線がないこと、a = 10.0000 μm で θ<sub>1</sub> = 3.4398°・m = 16 まで、a → ∞ で幾何学的な影が回復すること、円形開口 D = 1.0000 mm のレイリーの限界が 0.000732 rad = 150.9858 秒角であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第85問です。切り分けでは、暗線は両端の経路差 Δ = a sinθ が決め、幅 λL/a は小角近似の言葉で、正確な条件は sinθ の上にあることを見ました。①暗線の監査では、正確な位置のずれと本数4対5を見ました。②中央の幅の監査では、脇の2倍と半値幅 5.3154 mm を見ました。③強さとエネルギーの監査では、副極大の位置と中央の 90.2823% を見ました。④ヤングとの重ね合わせの監査では、cos² × sinc² と欠けた次数、共通暗線を見ました。⑤罠の監査では、入れ替えから明るさの帳簿までの5つを見ました。⑥逆算測定では、暗線の間隔からの復元と感度を見ました。⑦変化の監査では、a・λ・L・水中・白色光を見ました。⑧極限の監査では、暗線の上限・a &lt; λ の端・レイリーの分解能を見ました。経路差・近似・強さで切り分け、橋渡し量「Δ・β・m・λL/a・(sinβ/β)²」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="young-interference-audit-map.html">組み合わせ問題JC：切り分けマップ第84問 ヤングの干渉の監査——明暗は経路差、間隔は λL/d：切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JC は cos² の監査。JD はその包絡線の監査）、<a href="grating-missing-order-map.html">組み合わせ問題HF：切り分けマップ第35問 回折格子の主極大→単スリット包絡→欠けた次数の一致監査→スクリーン位置と逆算測定の監査</a>（HF は格子での包絡線の監査。JD は単スリットだけの監査）、<a href="electron-broglie-slit-map.html">組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉</a>（GZ は物質波のスリット。幾何は JD と同じ）、<a href="travelling-wave-audit-map.html">組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IX は位相の監査。JD は位相の広がりの監査）、<a href="thin-film-interference-map.html">組み合わせ問題HB：切り分けマップ第31問 薄膜の反射→位相の反転→干渉の色の監査</a>（HB は反転による入れ替えの監査。JD は経路差の相手による入れ替えの監査）</p>
+</div>
+
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSingleSlitDiffractionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
