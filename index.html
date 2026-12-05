@@ -1721,6 +1721,12 @@
   <p><a href="content/mechanics/gas-state-audit-map.html">切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-gas-state-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JA：切り分けマップ第82問 レンズの監査——像は光線の交点、倍率は符号で読む：切り分けマップ→結像の監査→共役点と倍率の監査→虚像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第82問。結像の切り分け（像は3本の主光線の交点、位置はレンズの公式 1/a + 1/b = 1/f が決める）と符号の切り分け（b の符号が実像・虚像、m = −b/a の符号が倒立・正立を決める）と開口の切り分け（絞りと覆いは明るさとぼけだけを変え、b と m は変えない）（切り分けマップ→結像→共役→虚像→グラフ→罠→逆算→変化→極限）で切り、橋渡し量（a・b・f・m・P = 1/f）でつなぐ。設定は凸レンズ f = 0.1000 m（P = 10.0000 D）、物体の高さ y = 0.0200 m、有効直径 D = 0.0400 m、近点 0.2500 m、符号は実像が正。第20問（屈折・レンズ）とは違い、JA は公式の基本ではなく、結像・倍率・虚像を4桁まで数値で監査する。GI（平板→レンズ→スクリーン）とは違い、JA はチェーンの計算ではなく、像面が公式で固定されスクリーンは写し取るだけであることの監査。HK（レンズと鏡の往復）とは違い、JA は全体倍率の積ではなく、1枚のレンズの倍率 m = −b/a とその符号の監査。HG（プリズムの屈折）とは違い、JA は境界面の角度ではなく、屈折の結果として像ができるところの監査。①結像：a = 0.3000 m で b = 0.1500 m、m = −0.5000、xx′ = f² = 0.0100 m²。②共役：a = 0.1500 m で m = −2.0000、2f で m = −1.0000、db/da = −m² は −25.0000。③虚像：近点の虚像は a = 0.0714 m、m = +3.5000、角倍率 3.5000 と 2.5000。④グラフ：1/b−1/a は傾き −1.0000、切片 10.0000 m⁻¹、虚像の点も同じ直線上。⑤罠：f 近傍で b = 10.1000 m・ぼけ 0.0133 m・半分隠しの明るさ 0.5000・凹レンズ・m の符号。⑥逆算：Bessel の d = 0.3464 m から f = 0.1000 m、d の +1% で f は −1.0050%。⑦変化：f = 0.2000 m で m = −2.0000、密着は P = 15.0000 D、絞り半分でぼけ 0.0067 m。⑧極限：焦点面の像 fθ = 0.0010 m、a = f で平行化、a→0 で m→+1.0000。橋渡し量は「a・b・f・m・P」。</p>
+  <p><a href="content/mechanics/lens-audit-map.html">切り分けマップ第82問 レンズの監査——像は光線の交点、倍率は符号で読む：切り分けマップ→結像の監査→共役点と倍率の監査→虚像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-lens-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2494,6 +2500,8 @@
       p.comboPhotoelectricAuditMapDone ? '進捗：組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-gas-state-audit-map').textContent =
       p.comboGasStateAuditMapDone ? '進捗：組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-lens-audit-map').textContent =
+      p.comboLensAuditMapDone ? '進捗：組み合わせ問題JA：切り分けマップ第82問 レンズの監査——像は光線の交点、倍率は符号で読む：切り分けマップ→結像の監査→共役点と倍率の監査→虚像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JA：切り分けマップ第82問 レンズの監査——像は光線の交点、倍率は符号で読む：切り分けマップ→結像の監査→共役点と倍率の監査→虚像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2813,6 +2821,7 @@
     document.getElementById('progress-combo-travelling-wave-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-photoelectric-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-gas-state-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-lens-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
