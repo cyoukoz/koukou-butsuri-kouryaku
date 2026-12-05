@@ -1703,6 +1703,12 @@
   <p><a href="content/mechanics/standing-wave-audit-map.html">切り分けマップ第78問 定常波の監査——節と腹は境界条件で決まる：切り分けマップ→波速の監査→基本振動の監査→倍振動の監査→重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-standing-wave-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第79問。速さの切り分け（波速 v = fλ = √(T/μ) は媒質が決め、振幅によらない。進むのは位相 φ = kx − ωt の一定の点）とグラフの切り分け（y-x グラフはある瞬間の全員の写真、y-t グラフは1人の履歴で、同じ波でも符号と読み方が違う）と粒子の切り分け（粒子の最大速さ Aω と波速 v は別物で、u = −v(∂y/∂x) で結ばれる）（切り分けマップ→波速→位相→y-x→y-t→罠→逆算→変化→極限）で切り、橋渡し量（v・f・λ・φ・Aω）でつなぐ。設定は A = 0.0500 m、λ = 0.8000 m、f = 5.0000 Hz、μ = 0.02500 kg/m、T = 0.4000 N。第23問（進行波・位相）とは違い、IX は波形と振動の区別ではなく、位相伝播と粒子の速さを数値で監査する。IW（定常波の監査）とは違い、IX は境界条件が λ = 2L/n を決める監査ではなく、境界のない進行波そのものの監査で、固有振動・節腹は扱わない。第14問（定常波・共鳴）とは違い、IX は進行波の重ね合わせの先ではなく、材料になる1つの進行波の監査。IP（ドップラー効果の監査）とは違い、IX は波速と観測の切り分けではなく、波速と媒質の粒子の速さの切り分けの監査。①波速：v = 4.0000 m/s が3経路で一致、山は 0.5000 s で 2.0000 m。②位相：Δx = 0.2000 m で 1.5708 rad、0.4000 m で逆位相。③y-x：山 x = 0.2000 m、最大傾き 0.3927。④y-t：t = T/4 で −0.0500 m、粒子の最大速さ 1.5708 m/s、P = 0.1234 W。⑤罠：粒子の速さ＝波速（2.5465 倍）・A2倍で v も2倍・y-x は軌跡ではない・周期間隔の写真の凍結。⑥逆算：山の移動から λ = 0.8000 m、T = 0.4000 N、T の誤差は +2.0100%。⑦変化：f = 10.0000 Hz で λ = 0.4000 m、T = 1.6000 N で v = 8.0000 m/s。⑧極限：A = 0.005000 m で P = 0.001234 W、10.0000 s 後も粒子は ±0.0500 m の範囲内。橋渡し量は「v・f・λ・φ・Aω」。</p>
+  <p><a href="content/mechanics/travelling-wave-audit-map.html">切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-travelling-wave-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2470,6 +2476,8 @@
       p.comboCircularMotionAuditMapDone ? '進捗：組み合わせ問題IV：切り分けマップ第77問 円運動の監査——向心力は力の名前ではなく合力の役割名：切り分けマップ→向心加速度の監査→周期の監査→円錐振り子の監査→鉛直円運動の監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IV：切り分けマップ第77問 円運動の監査——向心力は力の名前ではなく合力の役割名：切り分けマップ→向心加速度の監査→周期の監査→円錐振り子の監査→鉛直円運動の監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-standing-wave-audit-map').textContent =
       p.comboStandingWaveAuditMapDone ? '進捗：組み合わせ問題IW：切り分けマップ第78問 定常波の監査——節と腹は境界条件で決まる：切り分けマップ→波速の監査→基本振動の監査→倍振動の監査→重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IW：切り分けマップ第78問 定常波の監査——節と腹は境界条件で決まる：切り分けマップ→波速の監査→基本振動の監査→倍振動の監査→重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-travelling-wave-audit-map').textContent =
+      p.comboTravellingWaveAuditMapDone ? '進捗：組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2786,6 +2794,7 @@
     document.getElementById('progress-combo-friction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-circular-motion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-standing-wave-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-travelling-wave-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
