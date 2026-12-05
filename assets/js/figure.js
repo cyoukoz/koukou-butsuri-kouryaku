@@ -60843,7 +60843,7 @@ function drawBase(svg, scene) {
       txt(24, 248, 'θmax=' + d.thMaxDeg.toFixed(1) + '°、h=' + d.h.toFixed(2) + 'm', '#555');
       txt(24, 272, d.thMidDeg.toFixed(0) + '°点：v=' + d.vMid.toFixed(2) + 'm/s、T=' + d.tMid.toFixed(1) + 'N', '#555');
     } else if (scene.phase === 'period') {
-      txt(24, 28, '④周期：小角近似は' + Math.round((d.tRatio - 1) * 100) + '%小さい', '#555');
+      txt(24, 28, '④周期：厳密値は小角より' + Math.round((d.tRatio - 1) * 100) + '%長い', '#555');
       line(d.perOx, d.perOy, 356, d.perOy);
       line(d.perOx, d.perOy, d.perOx, 72);
       [2.0, 2.1, 2.2, 2.3].forEach((tv) => {
