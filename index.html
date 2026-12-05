@@ -1811,6 +1811,12 @@
   <p><a href="content/mechanics/sound-reflection-reverb-audit-map.html">切り分けマップ第96問 音の反射と残響の監査——こだまは距離、残響は部屋の指紋：切り分けマップ→反射条件の監査→残響条件の監査→直接音と残響音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-sound-reflection-reverb-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JP：切り分けマップ第97問 音の屈折の監査——夜は遠くまで聞こえる、昼は影ができる：切り分けマップ→屈折条件の監査→温度勾配の監査→影とスキップの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第97問。屈折条件の切り分け（sinθ/v が不変量でθは法線から。音線は遅い側へ曲がり、臨界角82.1770°は遅→速でのみ現れる）と温度勾配の切り分け（連続勾配では音線は円弧で R(α) = v/(g cosα)、R = 6800.0000 m。夜は転回して1189.8458 mごとに地面へ戻る）と影とスキップの切り分け（昼の影は307.7528 m、回折が35.0858 mぼかす）（切り分けマップ→屈折条件→温度勾配→影とスキップ→グラフ→罠→逆算→変化→極限）で切り、橋渡し量（sinθ/v・g・R・x・θc）でつなぐ。設定は音速340.0000 m/s・上空343.1940 m/s、勾配±0.0500 (m/s)/m、音源2.0000 m・聞き手1.5000 m。JO（音の反射と残響）とは違い、JO は跳ね返って残る音の監査で、JP は曲がって届く／届かない音の監査。JN（音の回折）とは違い、JN は波が回り込む監査で、JP は屈折の影が回折でぼける監査。JL（音速）とは違い、JL は340.0000 m/s の温度の監査で、JP は臨界角が温度計になる監査。①屈折条件：夜60.0000°→60.9458°、臨界角82.1770°、水の円錐13.2516°で透過−29.5873 dB。②温度勾配：R(5°) = 6825.9749 m、転回25.9749 m、風はシアだけが曲げる。③影とスキップ：影307.7528 m（厳密307.7328 m）、ぼけ35.0858 m。④グラフ：直接音−37.7228 dB、g4倍でも影は半分。⑤罠：直進・速い側へ・影は無音・θの測り方・風・全反射の向き。⑥逆算：影からR = 6800.0000 m、臨界角から温度比1.018876。⑦変化：全層+10℃でもθc不変、勾配2倍で217.6141 m。⑧極限：g = −0.001000で2176.1409 m、チャネルの転回1485.6534 m/s。橋渡し量は「sinθ/v・g・R・x・θc」。</p>
+  <p><a href="content/mechanics/sound-refraction-audit-map.html">切り分けマップ第97問 音の屈折の監査——夜は遠くまで聞こえる、昼は影ができる：切り分けマップ→屈折条件の監査→温度勾配の監査→影とスキップの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-sound-refraction-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2616,6 +2622,8 @@
       p.comboSoundDiffractionAuditMapDone ? '進捗：組み合わせ問題JN：切り分けマップ第95問 音の回折の監査——影は波長で決まる、低音は回り込み高音は影を作る：切り分けマップ→回折条件の監査→影と強さの監査→開口と障害物の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JN：切り分けマップ第95問 音の回折の監査——影は波長で決まる、低音は回り込み高音は影を作る：切り分けマップ→回折条件の監査→影と強さの監査→開口と障害物の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-sound-reflection-reverb-audit-map').textContent =
       p.comboSoundReflectionReverbAuditMapDone ? '進捗：組み合わせ問題JO：切り分けマップ第96問 音の反射と残響の監査——こだまは距離、残響は部屋の指紋：切り分けマップ→反射条件の監査→残響条件の監査→直接音と残響音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JO：切り分けマップ第96問 音の反射と残響の監査——こだまは距離、残響は部屋の指紋：切り分けマップ→反射条件の監査→残響条件の監査→直接音と残響音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-sound-refraction-audit-map').textContent =
+      p.comboSoundRefractionAuditMapDone ? '進捗：組み合わせ問題JP：切り分けマップ第97問 音の屈折の監査——夜は遠くまで聞こえる、昼は影ができる：切り分けマップ→屈折条件の監査→温度勾配の監査→影とスキップの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JP：切り分けマップ第97問 音の屈折の監査——夜は遠くまで聞こえる、昼は影ができる：切り分けマップ→屈折条件の監査→温度勾配の監査→影とスキップの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2950,6 +2958,7 @@
     document.getElementById('progress-combo-sound-interference-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-sound-diffraction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-sound-reflection-reverb-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-sound-refraction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
