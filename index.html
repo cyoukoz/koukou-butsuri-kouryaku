@@ -1739,6 +1739,12 @@
   <p><a href="content/mechanics/young-interference-audit-map.html">切り分けマップ第84問 ヤングの干渉の監査——明暗は経路差、間隔は λL/d：切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-young-interference-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第85問。経路差の切り分け（暗線は両端の経路差 Δ = a sinθ が mλ のところで、m = 0 は極大）と近似の切り分け（半幅 λL/a は小角近似の言葉で、正確な条件は sinθ = mλ/a）と強さの切り分け（I = I0 (sinβ/β)²、中央は全エネルギーの 90.2823% で回折は配り直すだけ）（切り分けマップ→暗線→幅→強さ→ヤング重ね→罠→逆算→変化→極限）で切り、橋渡し量（Δ・β・m・λL/a・(sinβ/β)²）でつなぐ。設定は a = 0.1000 mm、L = 1.0000 m、λ = 600.0000 nm の単スリットで、JC と同じ λ と L。JC（ヤングの干渉）とは違い、JD は2スリットの cos² ではなく1スリットの sinc² 包絡線そのものの監査で、JC の m = ±5 の欠落を導く。HF（回折格子の包絡線）とは違い、JD は格子なしの単スリットだけで副極大とエネルギー配分まで監査する。GZ（電子のスリット）とは違い、JD は光の回折で λ の意味が物質波ではなく光の波長であることの監査。HB（薄膜の反射の反転）とは違い、JD の明暗の入れ替えは反転ではなく経路差の相手が両端に変わることの監査。①暗線：λL/a = 6.0000 mm、m = 5 で正確 30.0135 mm 対近似 30.0000 mm、|x| ≤ 30.0000 mm の暗線は正確4本/片側対近似5本。②幅：中央幅 12.0000 mm（正確 12.0002 mm）は脇の2倍、半値幅 5.3154 mm。③強さ：1.0000・0.8106・0.4053・0.0901・0.0000、副極大 8.5821 mm で 0.0472、中央のエネルギー 90.2823%。④ヤング重ね：包絡線の零は m = 5.0000 で欠落、因子 0.8751・0.5728・0.2546・0.0547、共通暗線 18.0000 mm（正確 18.0029 mm）。⑤罠：mλ 規則の入れ替え・幅の逆転・副極大の中点 −4.6434%・中央幅の2倍・明るさの帳簿。⑥逆算：m = ±2 の間隔 24.0000 mm から a = 0.1000 mm、感度 +0.4184%・−0.4149%。⑦変化：a半分で半幅 12.0000 mm、水中で 4.5113 mm、白色光の最初の暗線 4.0000–7.0000 mm。⑧極限：a = 1200.0000 nm で θ1 = 30.0000°、a &lt; λ では暗線なし、レイリー 150.9858 秒角。橋渡し量は「Δ・β・m・λL/a・(sinβ/β)²」。</p>
+  <p><a href="content/mechanics/single-slit-diffraction-audit-map.html">切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-single-slit-diffraction-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2519,6 +2525,8 @@
       p.comboKirchhoffAuditMapDone ? '進捗：組み合わせ問題JB：切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JB：切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-young-interference-audit-map').textContent =
       p.comboYoungInterferenceAuditMapDone ? '進捗：組み合わせ問題JC：切り分けマップ第84問 ヤングの干渉の監査——明暗は経路差、間隔は λL/d：切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JC：切り分けマップ第84問 ヤングの干渉の監査——明暗は経路差、間隔は λL/d：切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-single-slit-diffraction-audit-map').textContent =
+      p.comboSingleSlitDiffractionAuditMapDone ? '進捗：組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2841,6 +2849,7 @@
     document.getElementById('progress-combo-lens-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-kirchhoff-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-young-interference-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-single-slit-diffraction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
