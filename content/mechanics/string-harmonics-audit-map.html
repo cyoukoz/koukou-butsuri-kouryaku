@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題JK：切り分けマップ第92問 弦の固有振動の監査——倍音は弾く位置で欠け、5度は調律でずれる：切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題JK：切り分けマップ第92問 弦の固有振動の監査——倍音は弾く位置で欠け、5度は調律でずれる：切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h1>
+<p>弦の固有振動を監査します。設定は、前問JJで440.0000 Hz に調律した弦そのものです。長さ L = 0.5000 m、線密度 μ = 0.001000 kg/m、張力 T = 193.6000 N（JJ の調律後の値）で、空気中の音速は340.0000 m/s とします。求めるものは、(1) 固有振動の条件、(2) 倍音の並び、(3) 弾く位置・触れる位置で何が欠け何が選ばれるか、(4) グラフの形、(5) 罠6つ、(6) 振動数からの逆算、(7) 条件を変えた場合、(8) 極限の振る舞い、です。答えの一部は先に言っておくと、波速は <strong>440.0000 m/s</strong>、基本振動数は <strong>440.0000 Hz</strong>、L/3 を弾くと第3倍音 <strong>1320.0000 Hz</strong> が欠け、押弦の純正5度 <strong>660.0000 Hz</strong> は平均律の <strong>659.2551 Hz</strong> と <strong>0.7449 Hz</strong> ずれます。核心は、<strong>境界（両端が節）が倍音の存在を決め、弾く位置の sin(nπx/L) が励起を決めるので、「存在する」と「鳴る」は別の監査になる</strong>ということです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>λ<sub>1</sub> = L = 0.5000 m とすること</strong>です。両端が節なので収まるのは半波長で、λ<sub>1</sub> = 2L = 1.0000 m です。2つ目は、<strong>弦の波長と空気中の波長を同じとすること</strong>です。速さが440.0000 m/s と340.0000 m/s で違うため、波長は1.0000 m と0.7727 m と別で、等しいのは振動数だけです。3つ目は、<strong>弾く位置によらず全部の倍音が鳴ると思うこと</strong>です。弾く点が節になる倍音は励起されず、L/3 では1320.0000 Hz が欠けます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</strong>で、切り分け軸は「境界の切り分け（両端が節→λ<sub>n</sub> = 2L/n で全倍音が存在し、閉管の奇数倍のみとは違う）」「励起の切り分け（sin(nπx/L) が欠ける倍音を決め、節に触れると逆にその倍音が選ばれる）」「帳簿の切り分け（v = √(T/μ)・f ∝ √T/L で、調律の比のずれは cents で測る）」です。橋渡し量は、波速 v、波長 λ<sub>n</sub>、振動数 f<sub>n</sub>、sin(nπx/L)、張力 T です。</p>
+<p><strong>モデルの明記：</strong>弦は理想弦とし、線密度 μ は一様、弦は完全にしなやかで、両端は節に固定します。波速は v = √(T/μ) です。弾弦は、弾く点 x で三角形に引いて離す模型とし、各倍音の振幅は A<sub>n</sub> ∝ sin(nπx/L)/n²（符号は位相の向き）とします。エネルギーは E<sub>n</sub> ∝ n²A<sub>n</sub>² ∝ sin²(nπx/L)/n² です。節に軽く触れるハーモニクスは、その点に節を持たない倍音を抑えるものとして扱います。音程の比較には cents（1200 log<sub>2</sub>(f/f<sub>0</sub>)、半音 = 100.0000 cents）を使います。弦径の見積もりには鋼の密度7800 kg/m³ を使い、剛性による高次倍音のずれは定性として扱います。表示は小数4桁とし（弦径のみ約0.404 mm の3桁）、符号・境界などの判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>固有振動</td><td>v = 440.0000 m/s、λ<sub>1</sub> = 1.0000 m、f<sub>1</sub> = 440.0000 Hz</td><td>v = √(T/μ)、f<sub>1</sub> = v/(2L)</td></tr>
+<tr><td>倍音</td><td>440.0000・880.0000・1320.0000・1760.0000・2200.0000・2640.0000 Hz</td><td>f<sub>n</sub> = n·f<sub>1</sub>、λ<sub>n</sub> = 2L/n</td></tr>
+<tr><td>弾く位置</td><td>L/3 で1320.0000 Hz 欠落、中央で偶数倍音欠落</td><td>A<sub>n</sub> ∝ sin(nπx/L)/n²</td></tr>
+<tr><td>調律のずれ</td><td>純正5度660.0000 Hz 対 平均律659.2551 Hz、差0.7449 Hz</td><td>2<sup>7/12</sup>、701.9550 cents 対 700 cents</td></tr>
+</table>
+<p>土台になっている問題：<a href="beats-audit-map.html">組み合わせ問題JJ：切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JJ は張力を196.2490→193.6000 N に変えて弦を440.0000 Hz に調律し、分解能±0.1000 Hz で振動数を測る問題でした。JK はその調律済みの弦そのものを監査し、JJ の±0.1000 Hz を張力の誤差へ戻します）。対比する問題：<a href="air-column-resonance-audit-map.html">組み合わせ問題JI：切り分けマップ第90問 気柱共鳴の監査——共鳴長さは λ/4 の奇数倍、開口端補正がずらす：切り分けマップ→共鳴条件の監査→開口端補正の監査→倍音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JI の閉管は基本340.0000 Hz に対して340.0000・1020.0000・1700.0000 Hz の奇数倍のみで、680.0000 Hz が欠けました。JK の弦は両端が節なので全倍音が存在し、第2倍音880.0000 Hz は欠けません。欠けるのは弾き方による励起の欠けです）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で固有振動条件を監査します。②で倍音を監査します。③で弾く位置を監査します。④でグラフを監査します。⑤で罠を監査します。⑥で逆算します。⑦で変化を監査します。⑧で極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-stringHarmonicsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①固有条件440.0000。②倍音880.0000。③弾く位置0.0000。④グラフ1.1364。⑤罠622.2540。⑥逆算0.0880。⑦変化0.7449。⑧極限4400.0000。下段は弦の基本振動と空気中の波で、λ1=1.0000mとλ_air=0.7727mの違いが見える。"></svg>
+<script type="application/json" id="scene-stringHarmonicsAuditMap-map">{"type":"stringHarmonicsAuditMap","phase":"map","LM":0.5,"muKgM":0.001,"TN":193.6,"vAirMs":340,"dfResHz":0.1,"rhoKgM3":7800,"LvaryM":0.495,"L1mmM":0.499}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①固有振動条件の監査</td><td>両端が節、v = √(T/μ)</td><td>λ<sub>1</sub> と f<sub>1</sub></td><td><strong>f<sub>1</sub> = 440.0000 Hz</strong></td></tr>
+<tr><td>②倍音の監査</td><td>λ<sub>n</sub> = 2L/n</td><td>倍音の並びと節・腹</td><td><strong>880.0000 Hz</strong></td></tr>
+<tr><td>③弾く位置の監査</td><td>A<sub>n</sub> ∝ sin(nπx/L)/n²</td><td>欠ける倍音とハーモニクス</td><td><strong>0.0000</strong></td></tr>
+<tr><td>④グラフの監査</td><td>f ∝ √T、f ∝ 1/L</td><td>曲線の形と感度</td><td><strong>1.1364 Hz/N</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>境界・√・単位への立ち返り</td><td>罠6つ</td><td><strong>622.2540 Hz</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>v = 2Lf<sub>1</sub>、T = μv²</td><td>張力と線密度と誤差</td><td><strong>0.0880 N</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>押弦の比、2<sup>7/12</sup></td><td>4つの変化</td><td><strong>0.7449 Hz</strong></td></tr>
+<tr><td>⑧極限の監査</td><td>f ∝ √T、λ<sub>n</sub> = 2L/n</td><td>100倍の壁と弦径</td><td><strong>4400.0000 Hz</strong></td></tr>
+</table>
+<ul>
+<li>① 固有条件——v = 440.0000 m/s、λ<sub>1</sub> = 2L = 1.0000 m、f<sub>1</sub> = 440.0000 Hz です。空気中の波長は0.7727 m で別です</li>
+<li>② 倍音——440.0000・880.0000・1320.0000・1760.0000・2200.0000・2640.0000 Hz の全てが存在します。n = 3 の節は0.0000・0.1667・0.3333・0.5000 m です</li>
+<li>③ 弾く位置——x = L/3 で振幅比は1.0000・0.2500・0.0000・0.0625・0.0400・0.0000、中央では偶数倍音が0.0000です。節に触れると1320.0000 Hz が選ばれます</li>
+<li>④ グラフ——f(T) は √ 曲線で (387.2000 N, 622.2540 Hz)、f(L) は反比例です。感度は df/dT = 1.1364 Hz/N、df/dL = −880.0000 Hz/m です</li>
+<li>⑤ 罠：λ<sub>1</sub> = L・張力2倍・μと全質量・波長2種・倍音の存在・弾く節、の6つです</li>
+<li>⑥ 逆算——f<sub>1</sub> = 440.0000 Hz から v = 440.0000 m/s、T = 193.6000 N、μ = 0.001000 kg/m に戻れます。誤差は±0.0880 N です</li>
+<li>⑦ 変化——張力+1.0000%で442.1945 Hz、押弦の5度は660.0000 Hz（平均律と0.7449 Hz 差）、μ×4で220.0000 Hz、L = 0.4950 m で444.4444 Hz です</li>
+<li>⑧ 極限——f を10倍するには張力100倍19360.0000 N か L = 0.0500 m です。n = 100 の λ = 0.0100 m は弦径約0.404 mm の約25倍です</li>
+</ul>
+<p>図の縮尺：マップ下段の弦は200 px/m（100 px = L）で、空気の波長は154.5455 px です。①固有条件図の弦は620 px/m、空気の波長は239.5455 px です。②倍音図の弦は380 px/m です。③弾く位置図の棒は140 px/比1です。④グラフ図の f(T) は横0.15625 px/N・縦0.1333 px/Hz、f(L) は横182.3529 px/m です。⑤罠図の棒は組ごとに120・0.14・0.14・120・0.14・0.09 px/単位です。⑥逆算図の誤差の棒は600 px/Hz です。⑦変化図の棒は行ごとに f 0.18・張力0.4・うなり30・ET差90・μの倍率20・うなり15 px/単位です。⑧極限図の張力の棒は35 px/log<sub>10</sub>(T) の1桁、波長と弦径の棒は12 px/mm です。曲線・棒・括弧・目盛はすべて L・μ・T から計算しています。</p>
+
+<div class="step" id="step1">
+<h2>① 固有振動条件の監査：半波長が収まる</h2>
+<p>固有振動条件を監査します。波速は v = √(T/μ) = √(193.6000/0.001000) = 440.0000 m/s です。両端が節なので、弦に収まるのは波長の半分です。半波長が L = 0.5000 m に等しいため、λ<sub>1</sub> = 2L = 1.0000 m、f<sub>1</sub> = v/(2L) = 440.0000 Hz です。弦が空気へ渡すのは振動数だけで、波長は渡しません。空気中の波長は λ<sub>air</sub> = 340.0000/440.0000 = 0.7727 m で、弦の λ<sub>1</sub> = 1.0000 m とは別です。速さの比は440.0000/340.0000 = 1.2941で、波長の比も同じ1.2941です。図では、上段に両端が節の基本振動と L の括弧、下段に空気中の波と λ<sub>air</sub> の括弧が見えます。次の②では、倍音を監査します。</p>
+<svg class="fig" data-scene="scene-stringHarmonicsAuditMap-condition" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="固有振動条件の監査。弦は両端が節で、L=0.5000mに半波長が収まり、λ1=2L=1.0000m、v=440.0000m/s。空気中の波長はλ_air=0.7727mで、速さ340.0000m/s。速さの比は1.2941。"></svg>
+<script type="application/json" id="scene-stringHarmonicsAuditMap-condition">{"type":"stringHarmonicsAuditMap","phase":"condition","LM":0.5,"muKgM":0.001,"TN":193.6,"vAirMs":340,"dfResHz":0.1,"rhoKgM3":7800,"LvaryM":0.495,"L1mmM":0.499}</script>
+<p>固有振動条件の監査をします。決め手は「両端が節→半波長」です。λ<sub>1</sub> が L ではなく2L になることと、空気へ渡るのが振動数だけであることが、2つの監査点です。監査の手順は「v = 440.0000 m/s か」「λ<sub>1</sub> = 1.0000 m か」「λ<sub>air</sub> = 0.7727 m が別か」です。次の②では、倍音を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>波速 v = 440.0000 m/s と λ<sub>1</sub> = 2L です。次の②では、半波長を n 個収める倍音を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① v = √(193.6000/0.001000) = 440.0000 m/s であること、両端が節で半波長が L = 0.5000 m に収まり λ<sub>1</sub> = 2L = 1.0000 m・f<sub>1</sub> = 440.0000 Hz であること、空気中の波長 λ<sub>air</sub> = 0.7727 m が弦の波長と別で速さの比が1.2941であり、等しいのは振動数だけであることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 倍音の監査：全部ある</h2>
+<p>倍音を監査します。半波長を n 個収めると λ<sub>n</sub> = 2L/n、f<sub>n</sub> = n·440.0000 Hz です。n = 1〜6 で f<sub>n</sub> は440.0000・880.0000・1320.0000・1760.0000・2200.0000・2640.0000 Hz、λ<sub>n</sub> は1.0000・0.5000・0.3333・0.2500・0.2000・0.1667 m、節間隔 L/n は0.5000・0.2500・0.1667・0.1250・0.1000・0.0833 m です。n = 3 の節は0.0000・0.1667・0.3333・0.5000 m、腹は0.0833・0.2500・0.4167 m です。弦は両端が節なので全倍音が存在します。JI の閉管（基本340.0000 Hz）では680.0000 Hz が欠けましたが、弦の第2倍音880.0000 Hz は存在します。ここで監査しているのは「境界が許すか」という存在で、実際に鳴るかは③の励起の監査です。図では、n = 1〜4 のモード形と節・腹、f<sub>n</sub> の値が見えます。次の③では、弾く位置を監査します。</p>
+<svg class="fig" data-scene="scene-stringHarmonicsAuditMap-harmonics" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="倍音の監査。n=1から4のモード形で、f_nは440.0000・880.0000・1320.0000・1760.0000Hz。n=3の節は0.0000・0.1667・0.3333・0.5000m、腹は0.0833・0.2500・0.4167m。弦は全倍音で880.0000Hzも欠けない。"></svg>
+<script type="application/json" id="scene-stringHarmonicsAuditMap-harmonics">{"type":"stringHarmonicsAuditMap","phase":"harmonics","LM":0.5,"muKgM":0.001,"TN":193.6,"vAirMs":340,"dfResHz":0.1,"rhoKgM3":7800,"LvaryM":0.495,"L1mmM":0.499}</script>
+<p>倍音の監査をします。決め手は「境界が許す倍数」です。両端が節の弦は全ての n を許し、片端が腹の閉管は奇数倍だけを許します。監査の手順は「f<sub>n</sub>·λ<sub>n</sub> = 440.0000 m/s か」「n = 3 の節間隔が0.1667 m か」「880.0000 Hz が存在するか」です。次の③では、弾く位置を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>f<sub>n</sub> は440.0000・880.0000・1320.0000・1760.0000・2200.0000・2640.0000 Hz、λ<sub>n</sub> は1.0000・0.5000・0.3333・0.2500・0.2000・0.1667 m です。n = 3 の節は0.0000・0.1667・0.3333・0.5000 m、腹は0.0833・0.2500・0.4167 m です。弦は全倍音が存在します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② f<sub>n</sub> = n·440.0000 Hz が440.0000・880.0000・1320.0000・1760.0000・2200.0000・2640.0000 Hz、λ<sub>n</sub> = 2L/n が1.0000・0.5000・0.3333・0.2500・0.2000・0.1667 m、節間隔 L/n が0.5000・0.2500・0.1667・0.1250・0.1000・0.0833 m であること、n = 3 の節が0.0000・0.1667・0.3333・0.5000 m・腹が0.0833・0.2500・0.4167 m であること、弦は全倍音が存在して880.0000 Hz が欠けず、JI 閉管の680.0000 Hz 欠落とは境界の違いであることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 弾く位置の監査：節の倍音が欠ける</h2>
+<p>弾く位置を監査します。弾弦の振幅は A<sub>n</sub> ∝ sin(nπx/L)/n² です。x = L/3 では sin(nπ/3) が n = 3, 6 で0になるため、振幅比 |A<sub>n</sub>|/|A<sub>1</sub>| は1.0000・0.2500・0.0000・0.0625・0.0400・0.0000となり、第3倍音1320.0000 Hz が欠けます。比例定数を1とした A<sub>n</sub> 自体は0.8660・0.2165・0.0000・−0.0541・−0.0346・0.0000で、負号は位相が逆向きという意味です。中央 x = L/2 では振幅比は1.0000・0.0000・0.1111・0.0000・0.0400・0.0000となり、偶数倍音が欠けます。エネルギー比 E<sub>n</sub>/E<sub>1</sub> = [sin²(nπx/L)/n²]÷[sin²(πx/L)] も、x = L/3（分母は sin²(π/3) = 0.7500）では1.0000・0.2500・0.0000・0.0625・0.0400・0.0000で、振幅比と同じ数値です。これは、欠けない倍音では |sin(nπ/3)| = √3/2 のため、振幅比もエネルギー比も1/n² になるからです。逆に、L/3 の節に軽く触れると、その点に節を持たない倍音が抑えられ、第3倍音1320.0000 Hz が選ばれます。L/2 に触れると880.0000 Hz が選ばれます。弾くと欠け、触れると選ばれるのが同じ節の裏表です。図では、n ごとの2本の棒と、欠ける倍音の0.0000が見えます。次の④では、グラフを監査します。</p>
+<svg class="fig" data-scene="scene-stringHarmonicsAuditMap-pluck" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="弾く位置の監査。x=L/3の振幅比は1.0000・0.2500・0.0000・0.0625・0.0400・0.0000で第3倍音1320.0000Hzが欠ける。x=L/2は1.0000・0.0000・0.1111・0.0000・0.0400・0.0000で偶数倍音が欠ける。触れるとL/3で1320.0000Hz、L/2で880.0000Hzが選ばれる。"></svg>
+<script type="application/json" id="scene-stringHarmonicsAuditMap-pluck">{"type":"stringHarmonicsAuditMap","phase":"pluck","LM":0.5,"muKgM":0.001,"TN":193.6,"vAirMs":340,"dfResHz":0.1,"rhoKgM3":7800,"LvaryM":0.495,"L1mmM":0.499}</script>
+<p>弾く位置の監査をします。決め手は「sin(nπx/L) = 0 か」です。存在する倍音でも、弾く点がその節なら励起されません。監査の手順は「L/3 で第3倍音が0.0000か」「中央で偶数が0.0000か」「触れると逆に選ばれるか」です。次の④では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>x = L/3 の振幅比は1.0000・0.2500・0.0000・0.0625・0.0400・0.0000で、1320.0000 Hz が欠けます。中央では1.0000・0.0000・0.1111・0.0000・0.0400・0.0000で偶数倍音が欠けます。エネルギー比（L/3）も同じ数値です。L/3 に触れると1320.0000 Hz、L/2 に触れると880.0000 Hz が選ばれます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ A<sub>n</sub> ∝ sin(nπx/L)/n² で、x = L/3 の振幅比が1.0000・0.2500・0.0000・0.0625・0.0400・0.0000となり第3倍音1320.0000 Hz が欠けること、A<sub>n</sub> 自体が0.8660・0.2165・0.0000・−0.0541・−0.0346・0.0000であること、中央では1.0000・0.0000・0.1111・0.0000・0.0400・0.0000で偶数倍音が欠けること、エネルギー比（L/3）も同じ数値になること、節に触れるとL/3で1320.0000 Hz・L/2で880.0000 Hz が選ばれることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ グラフの監査：√と反比例</h2>
+<p>グラフを監査します。f(T) は √ 曲線で、(48.4000 N, 220.0000 Hz)・(193.6000 N, 440.0000 Hz)・(387.2000 N, 622.2540 Hz)・(774.4000 N, 880.0000 Hz) を通ります。張力を4倍にして初めて振動数が2倍になります。f(L) は反比例で、(1.0000 m, 220.0000 Hz)・(0.5000 m, 440.0000 Hz)・(0.2500 m, 880.0000 Hz) を通ります。感度は df/dT = f/(2T) = 1.1364 Hz/N、df/dL = −f/L = −880.0000 Hz/m です。1.0000 mm 短くすると、線形近似では約+0.8800 Hz、正確には L = 0.4990 m で440.8818 Hz（+0.8818 Hz）です。近似と正確な値の差0.0018 Hz は、反比例の曲がりの分です。図では、左に √ 曲線と4つの点、右に反比例と3つの点が見えます。次の⑤では、罠6つを監査します。</p>
+<svg class="fig" data-scene="scene-stringHarmonicsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。f(T)は√曲線で220.0000・440.0000・622.2540・880.0000Hzの点。f(L)は反比例で220.0000・440.0000・880.0000Hzの点。感度はdf/dT=1.1364Hz/N、df/dL=-880.0000Hz/m。1.0000mm短くすると440.8818Hz。"></svg>
+<script type="application/json" id="scene-stringHarmonicsAuditMap-graph">{"type":"stringHarmonicsAuditMap","phase":"graph","LM":0.5,"muKgM":0.001,"TN":193.6,"vAirMs":340,"dfResHz":0.1,"rhoKgM3":7800,"LvaryM":0.495,"L1mmM":0.499}</script>
+<p>グラフの監査をします。決め手は「張力は √、長さは反比例」です。√ 曲線は右へ行くほど寝て、反比例は短い側で急になります。監査の手順は「(387.2000 N, 622.2540 Hz) を通るか」「感度が1.1364 Hz/N と−880.0000 Hz/m か」「1.0000 mm の正確な値が440.8818 Hz か」です。次の⑤では、罠6つを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>f(T) は (48.4000, 220.0000)・(193.6000, 440.0000)・(387.2000, 622.2540)・(774.4000, 880.0000) を通る √ 曲線、f(L) は (1.0000, 220.0000)・(0.5000, 440.0000)・(0.2500, 880.0000) を通る反比例です。感度は1.1364 Hz/N と−880.0000 Hz/m で、1.0000 mm 短縮は正確には440.8818 Hz です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ f(T) が √ 曲線で (48.4000 N, 220.0000 Hz)・(193.6000 N, 440.0000 Hz)・(387.2000 N, 622.2540 Hz)・(774.4000 N, 880.0000 Hz) を通ること、f(L) が反比例で (1.0000 m, 220.0000 Hz)・(0.5000 m, 440.0000 Hz)・(0.2500 m, 880.0000 Hz) を通ること、感度が df/dT = 1.1364 Hz/N・df/dL = −880.0000 Hz/m であること、1.0000 mm 短縮が線形近似で約+0.8800 Hz・正確には440.8818 Hz（+0.8818 Hz）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：6つの取り違え</h2>
+<p>罠を監査します。罠①：「λ<sub>1</sub> = L = 0.5000 m」——誤りです。正しくは λ<sub>1</sub> = 2L = 1.0000 m です。罠②：「張力2倍で振動数も2倍の880.0000 Hz」——誤りです。√2 倍で622.2540 Hz（600.0000 cents、半オクターブ）で、オクターブには張力4倍774.4000 N が要ります。罠③：「μ は弦の全質量」——誤りです。全質量は m = μL = 0.0005 kg で、m を使うと v = 622.2540 m/s、f = 622.2540 Hz と誤ります。罠④：「空気中の波長も1.0000 m」——誤りです。空気中は0.7727 m で、等しいのは振動数です。罠⑤：「弦も閉管のように880.0000 Hz が欠ける」——誤りです。弦は全倍音が存在し、880.0000 Hz は欠けません。罠⑥：「L/3 を弾いても1320.0000 Hz が鳴る」——誤りです。弾く点が節なので0.0000、欠けます。図では、6組の棒の対比が見えます。次の⑥では、逆算を監査します。</p>
+<svg class="fig" data-scene="scene-stringHarmonicsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。λ1は0.5000対1.0000。張力2倍は880.0000対622.2540。μとmは622.2540対440.0000。波長2種は1.0000対0.7727。倍音は0.0000対880.0000。弾く節は1320.0000対0.0000。上の棒が誤り、下の棒が正しい値。"></svg>
+<script type="application/json" id="scene-stringHarmonicsAuditMap-trap">{"type":"stringHarmonicsAuditMap","phase":"trap","LM":0.5,"muKgM":0.001,"TN":193.6,"vAirMs":340,"dfResHz":0.1,"rhoKgM3":7800,"LvaryM":0.495,"L1mmM":0.499}</script>
+<p>罠の検出には、境界・√・単位への立ち返りが必要です。「両端が節で λ<sub>1</sub> = 2L、張力は √、μ は1 m あたり、波長は速さごと、存在と励起は別」に立ち返れば、6つの罠はすべて防げます。①と⑤の罠では境界への立ち返りが、③の罠では単位（kg/m か kg か）への立ち返りが検出の決め手です。次の⑥では、振動数から逆算します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠①は0.5000対1.0000 m、罠②は880.0000対622.2540 Hz（600.0000 cents、オクターブは774.4000 N）、罠③は622.2540対440.0000 Hz（m = 0.0005 kg）、罠④は1.0000対0.7727 m、罠⑤は0.0000対880.0000 Hz、罠⑥は1320.0000対0.0000 Hz、です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ λ<sub>1</sub> が L = 0.5000 m でなく2L = 1.0000 m であること、張力2倍で振動数が880.0000 Hz でなく √2 倍の622.2540 Hz（600.0000 cents）となりオクターブには774.4000 N が要ること、μ が全質量 m = 0.0005 kg でなく m を使うと622.2540 Hz と誤ること、空気中の波長が1.0000 m でなく0.7727 m であること、弦の880.0000 Hz が欠けず存在すること、L/3 を弾くと1320.0000 Hz が0.0000で欠けることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：fから張力へ戻る</h2>
+<p>逆算を監査します。測った f<sub>1</sub> = 440.0000 Hz と L = 0.5000 m から、v = 2Lf<sub>1</sub> = 440.0000 m/s に戻れます。μ が分かれば T = μv² = 193.6000 N、T が分かれば μ = T/v² = 0.001000 kg/m です。JJ のうなり測定の分解能±0.1000 Hz で f<sub>1</sub> を測ると、T の誤差は dT/T = 2df/f から±0.0880 N（相対0.0455%）です。厳密に計算しても、440.1000 Hz では+0.0880 N、439.9000 Hz では−0.0880 N と、表示4桁では対称です。振動数の相対誤差が2倍になって張力に伝わるのが、√ の裏返しです。図では、f→v→T/μ の流れと、誤差の棒が見えます。次の⑦では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-stringHarmonicsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。f1=440.0000HzとL=0.5000mからv=440.0000m/s。μ既知でT=193.6000N、T既知でμ=0.001000kg/m。JJの±0.1000Hzは±0.0880N（0.0455%）になる。"></svg>
+<script type="application/json" id="scene-stringHarmonicsAuditMap-inverse">{"type":"stringHarmonicsAuditMap","phase":"inverse","LM":0.5,"muKgM":0.001,"TN":193.6,"vAirMs":340,"dfResHz":0.1,"rhoKgM3":7800,"LvaryM":0.495,"L1mmM":0.499}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。f<sub>1</sub> から v を決め、v から T と μ のどちらか一方を決めます。逆算の閉じの点検は、当てた T = 193.6000 N から f<sub>1</sub> = 440.0000 Hz を予測して測定に戻ることです。次の⑦では、条件を1つずつ変えた場合を監査します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>v = 440.0000 m/s、T = 193.6000 N、μ = 0.001000 kg/m です。±0.1000 Hz の誤差は±0.0880 N（0.0455%）になり、厳密値でも+0.0880 N と−0.0880 N です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ f<sub>1</sub> = 440.0000 Hz と L = 0.5000 m から v = 2Lf<sub>1</sub> = 440.0000 m/s に戻れること、μ 既知で T = μv² = 193.6000 N・T 既知で μ = T/v² = 0.001000 kg/m であること、JJ の±0.1000 Hz が dT/T = 2df/f で±0.0880 N（相対0.0455%）となり厳密値でも+0.0880 N と−0.0880 N であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：押弦と平均律</h2>
+<p>変化の監査をします。A：張力を+1.0000%にします。f = 442.1945 Hz で、440.0000 Hz とのうなりは2.1945回/sです。B：押弦で残りを2L/3 = 0.3333 m にします。f = 660.0000 Hz で、440.0000 Hz との比は1.5000の純正5度です。平均律の5度は440.0000×2<sup>7/12</sup> = 659.2551 Hz で、差は0.7449 Hz（701.9550 cents 対 700 cents、差1.9550 cents）です。同時に鳴らすと0.7449回/sのうなりが聞こえます（JJ への接続です）。押弦の比は、オクターブ L/2 = 0.2500 m で880.0000 Hz、4度3L/4 = 0.3750 m で586.6667 Hz、長3度4L/5 = 0.4000 m で550.0000 Hz です。平均律の半音比は2<sup>1/12</sup> = 1.0595で、1フレット目はナットから0.0281 m（残り0.4719 m、半音上の音は466.1638 Hz）、12フレット目はちょうど L/2 = 0.2500 m です。オクターブだけは純正と平均律で一致します。C：μ を4倍（0.0040 kg/m）にします。f = 220.0000 Hz です。D：L = 0.4950 m にします。f = 444.4444 Hz で、うなりは4.4444回/sです。JJ の変化Bは443.0000 Hz の弦を0.4950 m にして447.4747 Hz でしたが、JK は440.0000 Hz の弦なので444.4444 Hz です。図では、基準と4つの変化の棒が見えます。次の⑧では、極限で仕上げます。</p>
+<svg class="fig" data-scene="scene-stringHarmonicsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。基準はf=440.0000Hz、T=193.6000N。A張力+1.0000%はf=442.1945Hz、うなり2.1945回/s。B押弦はf=660.0000Hz、平均律との差0.7449Hz。C μ×4はf=220.0000Hz。D弦長0.4950mはf=444.4444Hz、うなり4.4444回/s。押弦の比と平均律のフレットも見える。"></svg>
+<script type="application/json" id="scene-stringHarmonicsAuditMap-vary">{"type":"stringHarmonicsAuditMap","phase":"vary","LM":0.5,"muKgM":0.001,"TN":193.6,"vAirMs":340,"dfResHz":0.1,"rhoKgM3":7800,"LvaryM":0.495,"L1mmM":0.499}</script>
+<p>変化の監査をします。Aでは、張力が √ で効くため1.0000%の張力変化が0.4988%の振動数変化になることが要点です。Bでは、押弦の比1.5000が純正5度で、平均律の2<sup>7/12</sup> と1.9550 cents ずれることが要点です。Cでは、μ が √ の分母で効くことが要点です。Dでは、振動数が弦長に反比例することが要点です。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>A は442.1945 Hz（うなり2.1945回/s）、B は660.0000 Hz（平均律659.2551 Hz と0.7449 Hz 差、701.9550対700 cents）、押弦は880.0000・586.6667・550.0000 Hz、半音比1.0595・1フレット0.0281 m・半音上466.1638 Hz、C は220.0000 Hz、D は444.4444 Hz（うなり4.4444回/s）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 張力+1.0000%で f = 442.1945 Hz・うなり2.1945回/sであること、押弦2L/3 = 0.3333 m で660.0000 Hz（比1.5000の純正5度）となり平均律659.2551 Hz と0.7449 Hz（701.9550対700 cents、差1.9550 cents）ずれてうなり0.7449回/sになること、押弦が L/2 = 0.2500 m で880.0000 Hz・3L/4 = 0.3750 m で586.6667 Hz・4L/5 = 0.4000 m で550.0000 Hz であること、半音比1.0595・1フレット0.0281 m（残り0.4719 m）・12フレット0.2500 m・半音上466.1638 Hz であること、μ×4で220.0000 Hz、L = 0.4950 m で444.4444 Hz（うなり4.4444回/s）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 極限の監査：100倍の壁</h2>
+<p>極限を監査します。A：基本振動数を10倍の4400.0000 Hz にするには、張力100倍の19360.0000 N か、L = 0.0500 m が要ります。4400.0000 Hz 自体は第10倍音（λ = 0.1000 m）としてこの弦に存在しますが、基本振動として出すには別の弦が要ります。B：n = 100 では λ = 0.0100 m（10.0000 mm）です。弦径は鋼（ρ = 7800 kg/m³）で約0.404 mm なので、λ はその約25倍です。理想弦の近似はまだ効きますが、実際の弦の剛性により高次倍音はわずかに高くずれます（定性）。C：T → 0 では f → 0 で、弦は波を運べなくなります。√ の壁（張力は2乗で効く）と、波長が弦径に近づく壁が、理想弦モデルの両端です。図では、log<sub>10</sub>(T) の棒と、λ と弦径の棒が見えます。これで監査は閉じます。境界が存在を決め、sin(nπx/L) が励起を決めるという切り分けが、すべての数値を決めています。</p>
+<svg class="fig" data-scene="scene-stringHarmonicsAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。張力は193.6000Nから19360.0000Nで440.0000Hzから4400.0000Hz（棒はlog10(T)比例）。n=100のλは10.0000mm、弦径は約0.404mmで約25倍。L=0.0500mでも4400.0000Hz。T→0でf→0。"></svg>
+<script type="application/json" id="scene-stringHarmonicsAuditMap-limit">{"type":"stringHarmonicsAuditMap","phase":"limit","LM":0.5,"muKgM":0.001,"TN":193.6,"vAirMs":340,"dfResHz":0.1,"rhoKgM3":7800,"LvaryM":0.495,"L1mmM":0.499}</script>
+<p>極限を監査します。張力100倍で10倍になることは、f ∝ √T の決め手です。λ が弦径の約25倍であることは、理想弦近似がまだ効くことの決め手です。極限の監査では、数値の表（⑦）と図の棒が一致するか、極限への近づき方が公式と合うかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>4400.0000 Hz には張力19360.0000 N か L = 0.0500 m が要ります（4400.0000 Hz は第10倍音、λ = 0.1000 m として存在します）。n = 100 の λ = 0.0100 m（10.0000 mm）は弦径約0.404 mm の約25倍です。T → 0 で f → 0 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 基本振動数を10倍の4400.0000 Hz にするには張力100倍19360.0000 N か L = 0.0500 m が要ること、4400.0000 Hz が第10倍音（λ = 0.1000 m）として存在すること、n = 100 の λ = 0.0100 m（10.0000 mm）が弦径約0.404 mm の約25倍で理想弦近似がまだ効くが剛性で高次倍音がわずかに高くずれること、T → 0 で f → 0 であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第92問です。切り分けでは、境界が倍音の存在を決め、弾く位置の sin(nπx/L) が励起を決めることを見ました。①固有振動条件の監査では、半波長が収まって λ<sub>1</sub> = 2L になることと、空気へ渡るのが振動数だけであることを見ました。②倍音の監査では、弦は全倍音が存在することを見ました。③弾く位置の監査では、節の倍音が欠け、触れると選ばれることを見ました。④グラフの監査では、√ と反比例と感度を見ました。⑤罠の監査では、λ<sub>1</sub> = L から弾く節までの6つを見ました。⑥逆算測定では、f から T と μ へ戻り、誤差が2倍に伝わることを見ました。⑦変化の監査では、押弦の純正5度と平均律の0.7449 Hz のずれを見ました。⑧極限の監査では、100倍の壁と弦径の壁を見ました。境界・励起・帳簿で切り分け、橋渡し量「v・λ<sub>n</sub>・f<sub>n</sub>・sin(nπx/L)・T」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="beats-audit-map.html">組み合わせ問題JJ：切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JJ は張力196.2490→193.6000 N の調律と±0.1000 Hz の測定。JK はその弦の監査で、誤差を±0.0880 N へ戻します）、<a href="air-column-resonance-audit-map.html">組み合わせ問題JI：切り分けマップ第90問 気柱共鳴の監査——共鳴長さは λ/4 の奇数倍、開口端補正がずらす：切り分けマップ→共鳴条件の監査→開口端補正の監査→倍音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JI の閉管は奇数倍のみで680.0000 Hz が欠けました。JK の弦は全倍音が存在し、欠けるのは励起です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboStringHarmonicsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
