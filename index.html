@@ -1751,6 +1751,12 @@
   <p><a href="content/mechanics/grating-audit-map.html">切り分けマップ第86問 回折格子の監査——主極大は d sinθ = mλ、鋭さは N が決める：切り分けマップ→主極大の監査→鋭さと分解能の監査→包絡線と欠落次数の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-grating-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JF：切り分けマップ第87問 ニュートンリングの監査——半径は √(mλR)、中心は暗い：切り分けマップ→暗環条件の監査→半径と間隔の監査→強さと透過光の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第87問。反転の切り分け（反転は平板面の1回だけなので暗環は 2t = mλ で、中心 m = 0 も暗）と幾何の切り分け（t = R − √(R² − r²) が厳密で、t ≈ r²/(2R) は監査の対象）と帳簿の切り分け（半径は √m、D² の傾きは R を、切片は塵を測る）（切り分けマップ→暗環条件→半径と間隔→強さと透過光→グラフ→罠→逆算→変化→極限）で切り、橋渡し量（t・2t・m・r²・D² の傾き）でつなぐ。設定は平凸レンズ R = 1.0000 m（ガラス n = 1.5000、空気 n = 1.0000）、λ = 600.0000 nm で、JC・JD・JE と同じ λ。JC（ヤングの干渉）とは違い、JF は等間隔 Δx = 1.2000 mm でも経路差 0 が明でもなく、間隔が 0.0501 倍まで縮み中心が暗いことの監査。HB（薄膜の反射の反転）とは違い、JF は平らな膜ではなく t が r² で変わる曲がった膜で、同じ 2t の条件から環の半径と間隔まで監査する。JE（回折格子）とは違い、JF は透過の経路差ではなく反射の反転が明暗を決め、次数の数え違いと近似の監査が逆算の決め手になる。①暗環：中心は暗、r<sub>1</sub> = 0.7746 mm、r<sub>10</sub> = 2.4495 mm、m = 100 は厳密 7.7459 対近似 7.7460 mm、明環の最初は 0.5477 mm。②間隔：0.7746 → 0.1257 → 0.0388 mm、r ≤ 5.0000 mm で41本、r ≤ 10.0000 mm で166本、D² の傾き 2.4000 mm²。③強さ：I は 1.0000・0.0000・0.7500、反射率 0.0400、透過の最小/最大 0.8521 で中心は明。④グラフ：r<sub>m</sub> は √ 曲線、D² は直線（厳密な m = 100 は 239.9964 mm²）、I は r² で周期 0.6000 mm²。⑤罠：中心が明・等間隔・明環の +1/2・D² の4倍・数え違い ×0.9091・近似の厳密視。⑥逆算：D<sub>10</sub> = 4.8990 mm から R = 1.0000 m、感度 +2.0100%・−1.9900%、塵 150.0000 nm で切片 −1.2000 mm²。⑦変化：λ = 450.0000 nm と水 n = 1.3333 は同じ ×0.8660（r<sub>10</sub> = 2.1213 mm・55本）、R = 0.5000 m は ×0.7071 で83本、白色光は m ≤ 1.6806。⑧極限：間隔 10.0000 μm は厳密で m = 1498.4883、半球端では近似が2倍外れる。橋渡し量は「t・2t・m・r²・D² の傾き」。</p>
+  <p><a href="content/mechanics/newtons-rings-audit-map.html">切り分けマップ第87問 ニュートンリングの監査——半径は √(mλR)、中心は暗い：切り分けマップ→暗環条件の監査→半径と間隔の監査→強さと透過光の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-newtons-rings-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2535,6 +2541,8 @@
       p.comboSingleSlitDiffractionAuditMapDone ? '進捗：組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-grating-audit-map').textContent =
       p.comboGratingAuditMapDone ? '進捗：組み合わせ問題JE：切り分けマップ第86問 回折格子の監査——主極大は d sinθ = mλ、鋭さは N が決める：切り分けマップ→主極大の監査→鋭さと分解能の監査→包絡線と欠落次数の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JE：切り分けマップ第86問 回折格子の監査——主極大は d sinθ = mλ、鋭さは N が決める：切り分けマップ→主極大の監査→鋭さと分解能の監査→包絡線と欠落次数の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-newtons-rings-audit-map').textContent =
+      p.comboNewtonsRingsAuditMapDone ? '進捗：組み合わせ問題JF：切り分けマップ第87問 ニュートンリングの監査——半径は √(mλR)、中心は暗い：切り分けマップ→暗環条件の監査→半径と間隔の監査→強さと透過光の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JF：切り分けマップ第87問 ニュートンリングの監査——半径は √(mλR)、中心は暗い：切り分けマップ→暗環条件の監査→半径と間隔の監査→強さと透過光の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2859,6 +2867,7 @@
     document.getElementById('progress-combo-young-interference-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-single-slit-diffraction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-grating-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-newtons-rings-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
