@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題JL：切り分けマップ第93問 音速の監査——340 m/s は温度の顔、圧力では決まらない：切り分けマップ→音速条件の監査→温度依存の監査→圧力と媒質の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題JL：切り分けマップ第93問 音速の監査——340 m/s は温度の顔、圧力では決まらない：切り分けマップ→音速条件の監査→温度依存の監査→圧力と媒質の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h1>
+<p>音速を監査します。設定は、前問JI・JKが与件にした340.0000 m/s そのものです。空気は比熱比 γ = 1.4000、気体定数 R = 8.314 J/(mol·K)、平均モル質量 M = 0.02897 kg/mol とし、音速は v = √(γRT<sub>K</sub>/M)（T<sub>K</sub> = t + 273.15）です。基準の音は440.0000 Hz（JJ・JKのA音）で、JIの共鳴管は閉管・共鳴間隔0.5000 m・開口端補正 e = 0.0100 m・音叉340.0000 Hz です。求めるものは、(1) 音速の条件、(2) 温度依存と線形近似、(3) 圧力と媒質の効き方、(4) グラフの形、(5) 罠6つ、(6) 共鳴管からの逆算、(7) 湿度・気体種などの変化、(8) 極限の振る舞い、です。答えの一部は先に言っておくと、v(0℃) = <strong>331.2801 m/s</strong>、v(20℃) = <strong>343.1940 m/s</strong> で、340.0000 m/s になるのは <strong>14.5688℃</strong> です。高度255 K でも音速は <strong>320.0847 m/s</strong> で、水は <strong>1483.2397 m/s</strong>、鉄の棒は <strong>5047.5447 m/s</strong> です。核心は、<strong>音速は絶対温度の√で決まる温度の顔であり、圧力そのものでは決まらず、媒質では弾性率と密度の比が決める</strong>ということです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>340 m/s を定数と思うこと</strong>です。340.0000 m/s は14.5688℃の値で、30℃では348.9985 m/s です。2つ目は、<strong>圧力が下がると音速も下がると思うこと</strong>です。v = √(γP/ρ) と書けても、理想気体では P と ρ が同率で変わるため、圧力だけでは決まりません。3つ目は、<strong>密度が大きいほど遅いと思うこと</strong>です。水と鉄は空気より速く、決めるのは弾性率/密度の比です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→音速条件の監査→温度依存の監査→圧力と媒質の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</strong>で、切り分け軸は「温度の切り分け（v = √(γRT<sub>K</sub>/M) は √T<sub>K</sub> で決まり、340 は14.5688℃の顔である）」「圧力の切り分け（P と ρ が同率で変わるため圧力だけでは決まらない）」「媒質の切り分け（決めるのは弾性率/密度の比で、硬ければ密度が大きくても速い）」です。橋渡し量は、絶対温度 T<sub>K</sub>、音速 v、波長 λ = v/f、温度感度 dv/dt、マッハ数 M です。</p>
+<p><strong>モデルの明記：</strong>気体は理想気体とし、音速は v = √(γRT<sub>K</sub>/M) です。摂氏 t との換算は T<sub>K</sub> = t + 273.15 です。水は体積弾性率 K = 2.20×10<sup>9</sup> Pa・密度1000 kg/m³ で v = √(K/ρ)、鉄の棒はヤング率 E = 2.00×10<sup>11</sup> Pa・密度7850 kg/m³ で v = √(E/ρ) とします。ヘリウムは γ = 5/3・M = 0.00400 kg/mol、二酸化炭素は γ = 1.3000・M = 0.04401 kg/mol です。湿度の計算は、20℃の飽和水蒸気圧2337 Pa・大気圧101325 Pa・水のモル質量18.02 g/mol を使い、γ は1.4000に固定して平均モル質量の変化だけを見るモデルです。線形近似 v = 331.5 + 0.6t は近似として扱い、正確な値と比較します。T<sub>K</sub> → 0 の極限は古典理想気体モデルの話で、実在気体は液化するため、モデルが届く範囲の話として明記します。表示は小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>音速</td><td>0℃で331.2801 m/s、20℃で343.1940 m/s、340.0000 m/s は14.5688℃</td><td>v = √(γRT<sub>K</sub>/M)</td></tr>
+<tr><td>波長</td><td>440.0000 Hz で0℃ 0.7529 m、20℃ 0.7800 m</td><td>λ = v/f</td></tr>
+<tr><td>媒質</td><td>水1483.2397 m/s、鉄の棒5047.5447 m/s</td><td>√(K/ρ)、√(E/ρ)</td></tr>
+<tr><td>感度</td><td>dv/dt は20℃で0.5854 m/s/℃</td><td>dv/dt = v/(2T<sub>K</sub>)</td></tr>
+</table>
+<p>土台になっている問題：<a href="air-column-resonance-audit-map.html">組み合わせ問題JI：切り分けマップ第90問 気柱共鳴の監査——共鳴長さは λ/4 の奇数倍、開口端補正がずらす：切り分けマップ→共鳴条件の監査→開口端補正の監査→倍音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JI は音速340.0000 m/s を与件にして共鳴長さを決める問題でした。JL はその340.0000 m/s 自体を監査し、JI の共鳴管を温度計として逆向きに使います）、<a href="string-harmonics-audit-map.html">組み合わせ問題JK：切り分けマップ第92問 弦の固有振動の監査——倍音は弾く位置で欠け、5度は調律でずれる：切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JK は空気中の波長0.7727 m を340.0000 m/s で出しました。JL はその0.7727 m が14.5688℃の波長であることを示します）。接続する問題：<a href="beats-audit-map.html">組み合わせ問題JJ：切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JJ・JKの440.0000 Hz が JL の基準の音です）、<a href="temp-sound-pipe-map.html">組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなり</a>（GM は温度→音速→開管共鳴の連鎖で、JL は音速の式そのものを監査する別角度です）、<a href="doppler-audit-map.html">組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（ドップラー効果では媒質に対する音速が基準になります）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で音速条件を監査します。②で温度依存を監査します。③で圧力と媒質を監査します。④でグラフを監査します。⑤で罠を監査します。⑥で逆算します。⑦で変化を監査します。⑧で極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<svg class="fig" data-scene="scene-soundSpeedAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。①音速条件14.5688。②温度依存0.5854。③圧力と媒質320.0847。④グラフ41.8103。⑤罠250.5407。⑥逆算1.1509。⑦変化2.9363。⑧極限1.4639。下段は0℃331.2801・14.5688℃340.0000・20℃343.1940m/sの棒で、温度で音速が変わることが見える。"></svg>
+<script type="application/json" id="scene-soundSpeedAuditMap-map">{"type":"soundSpeedAuditMap","phase":"map","gammaAir":1.4,"Rgas":8.314,"MairKgMol":0.02897,"fRefHz":440,"fForkHz":340,"spacingM":0.5,"spacingVaryM":0.505,"eM":0.01,"KwPa":2200000000,"rhoWaterKgM3":1000,"EsteelPa":200000000000,"rhoSteelKgM3":7850,"gammaHe":1.6666666666666667,"MHeKgMol":0.004,"gammaCO2":1.3,"MCO2KgMol":0.04401,"pSatPa":2337,"pAtmPa":101325,"MwaterGMol":18.02,"altPKPa":54,"altTK":255,"tEchoS":2,"tThunderS":3}</script>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①音速条件の監査</td><td>v = √(γRT<sub>K</sub>/M)</td><td>340の温度とλ</td><td><strong>14.5688℃</strong></td></tr>
+<tr><td>②温度依存の監査</td><td>v ∝ √T<sub>K</sub></td><td>線形近似と感度</td><td><strong>0.5854 m/s/℃</strong></td></tr>
+<tr><td>③圧力と媒質の監査</td><td>v = √(γP/ρ)、√(弾性率/密度)</td><td>高度と水・鉄</td><td><strong>320.0847 m/s</strong></td></tr>
+<tr><td>④グラフの監査</td><td>√曲線、sinμ = 1/M</td><td>曲線とマッハ円錐</td><td><strong>41.8103°</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>温度・圧力・媒質への立ち返り</td><td>罠6つ</td><td><strong>250.5407 m/s</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>λ = 2×間隔、v = fλ</td><td>共鳴管温度計とエコー</td><td><strong>1.1509℃</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>M と γ の変化</td><td>湿度・気体種・管の移動</td><td><strong>2.9363倍</strong></td></tr>
+<tr><td>⑧極限の監査</td><td>√(3/γ)、M → ∞</td><td>分子速度と波長の範囲</td><td><strong>1.4639</strong></td></tr>
+</table>
+<ul>
+<li>① 音速条件——v(0℃) = 331.2801 m/s、v(20℃) = 343.1940 m/s、340.0000 m/s は14.5688℃です。λ(440 Hz) は340 m/s で0.7727 m です</li>
+<li>② 温度依存——v は √T<sub>K</sub> に比例します。線形近似は20℃で+0.3060 m/s、100℃で+4.2990 m/s 過大です。感度は0.6299→0.5664 m/s/℃と下がります</li>
+<li>③ 圧力と媒質——255 K では320.0847 m/s で、圧力比の誤計算250.5407 m/s とは約70 m/s 違います。水は1483.2397 m/s、鉄は5047.5447 m/s です</li>
+<li>④ グラフ——v–t は上に凸の√曲線です。マッハ円錐は M = 1.5 で41.8103°、M = 5 で11.5370°です</li>
+<li>⑤ 罠：圧力・線形近似・高い音・密度・ヘリウムの声・340定数、の6つです</li>
+<li>⑥ 逆算——間隔0.5000 m から14.5688℃に戻れます。間隔1.0000 mm の読み違いは1.1509℃分です。エコーは340で計算すると3.1940 m 短く出ます</li>
+<li>⑦ 変化——湿度で344.6998 m/s（+1.5058 m/s）、ヘリウムで1007.7304 m/s、二酸化炭素で268.3156 m/s です。JIの管の l<sub>1</sub> は温度で移動します</li>
+<li>⑧ 極限——分子の二乗平均速度502.3846 m/s に対して音速はその1.4639分の1です。T<sub>K</sub> = 1000 K で633.8621 m/s です</li>
+</ul>
+<p>図の縮尺：マップ下段の棒は0.55 px/(m/s)です。①音速条件図の棒は0.5 px/(m/s)です。②温度依存図は横2.5 px/℃・縦2.3529 px/(m/s)です。③圧力と媒質図の棒は0.045 px/(m/s)です。④グラフ図は横2.4167 px/℃・縦3.3333 px/(m/s)で、マッハ円錐の扇は120 pxです。⑤罠図の棒は組ごとに0.5・0.4・150・0.1・0.15・0.45 px/単位です。⑥逆算図の感度の棒は60 px/℃です。⑦変化図の棒は0.18 px/(m/s)、管の目盛は7500 px/mです。⑧極限図の棒は0.35 px/(m/s)で、マッハ円錐の扇は110 pxです。曲線・棒・目盛はすべて γ・R・M から計算しています。</p>
+
+<div class="step" id="step1">
+<h2>① 音速条件の監査：340の温度</h2>
+<p>音速条件を監査します。v = √(γRT<sub>K</sub>/M) に γ = 1.4000、R = 8.314、M = 0.02897 を入れると、v(0℃) = 331.2801 m/s、v(15℃) = 340.2547 m/s、v(20℃) = 343.1940 m/s です。340.0000 m/s になる温度は、T<sub>K</sub> = 340<sup>2</sup>M/(γR) = 287.7188 K、すなわち t = 14.5688℃です。JI・JKの340は約14.6℃の顔です。440.0000 Hz の波長 λ = v/f は、0℃で0.7529 m、340 m/s（14.5688℃）で0.7727 m、20℃で0.7800 m、30℃で0.7932 m です。0.7727 m はJKの空気中の波長と一致します。橋渡しは振動数で、波長は温度で伸びます。図では、3つの温度の棒と λ の値が見えます。次の②では、温度依存を監査します。</p>
+<svg class="fig" data-scene="scene-soundSpeedAuditMap-condition" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="音速条件の監査。v=√(γRT_K/M)で、0℃331.2801・14.5688℃340.0000・20℃343.1940m/s。λ(440Hz)は0.7529・0.7727・0.7800m。15℃では340.2547m/s。"></svg>
+<script type="application/json" id="scene-soundSpeedAuditMap-condition">{"type":"soundSpeedAuditMap","phase":"condition","gammaAir":1.4,"Rgas":8.314,"MairKgMol":0.02897,"fRefHz":440,"fForkHz":340,"spacingM":0.5,"spacingVaryM":0.505,"eM":0.01,"KwPa":2200000000,"rhoWaterKgM3":1000,"EsteelPa":200000000000,"rhoSteelKgM3":7850,"gammaHe":1.6666666666666667,"MHeKgMol":0.004,"gammaCO2":1.3,"MCO2KgMol":0.04401,"pSatPa":2337,"pAtmPa":101325,"MwaterGMol":18.02,"altPKPa":54,"altTK":255,"tEchoS":2,"tThunderS":3}</script>
+<p>音速条件の監査をします。決め手は「v は √T<sub>K</sub> で決まる」ことです。340.0000 m/s が14.5688℃の値であることと、λ が温度で伸びることが、2つの監査点です。監査の手順は「v(0℃) = 331.2801 m/s か」「340の温度が14.5688℃か」「λ(340) = 0.7727 m がJKと一致するか」です。次の②では、温度依存を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>絶対温度 T<sub>K</sub> と v = √(γRT<sub>K</sub>/M) です。次の②では、√T<sub>K</sub> の形と線形近似を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① v(0℃) = 331.2801 m/s・v(15℃) = 340.2547 m/s・v(20℃) = 343.1940 m/s であること、340.0000 m/s になる温度が T<sub>K</sub> = 287.7188 K（14.5688℃）であること、λ(440 Hz) が0℃で0.7529 m・340 m/s で0.7727 m・20℃で0.7800 m・30℃で0.7932 m であり、0.7727 m がJKの値と一致することを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 温度依存の監査：√曲線と近似</h2>
+<p>温度依存を監査します。v(t) は、−20℃で318.9215、−10℃で325.1595、0℃で331.2801、10℃で337.2897、20℃で343.1940、30℃で348.9985、40℃で354.7080、100℃で387.2010 m/s です。線形近似 v = 331.5 + 0.6t との差（近似−正確）は、0℃で+0.2199 m/s（+0.0664%）、10℃で+0.2103 m/s（+0.0624%）、20℃で+0.3060 m/s（+0.0892%）、30℃で+0.5015 m/s（+0.1437%）、40℃で+0.7920 m/s（+0.2233%）、100℃で+4.2990 m/s（+1.1103%）です。近似は常に過大で、誤差は高温ほど育ちます。温度感度 dv/dt = v/(2T<sub>K</sub>) は、−20℃で0.6299、0℃で0.6064、20℃で0.5854、40℃で0.5664 m/s/℃です。0.6は0℃付近の値で、感度自体が温度で下がります。図では、√曲線と近似の直線、感度の変化が見えます。次の③では、圧力と媒質を監査します。</p>
+<svg class="fig" data-scene="scene-soundSpeedAuditMap-temperature" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="温度依存の監査。v–tは√曲線で318.9215・331.2801・343.1940・354.7080・387.2010m/sの点。線形近似331.5+0.6tは上に離れ、感度dv/dtは0.6299から0.5664へ下がる。"></svg>
+<script type="application/json" id="scene-soundSpeedAuditMap-temperature">{"type":"soundSpeedAuditMap","phase":"temperature","gammaAir":1.4,"Rgas":8.314,"MairKgMol":0.02897,"fRefHz":440,"fForkHz":340,"spacingM":0.5,"spacingVaryM":0.505,"eM":0.01,"KwPa":2200000000,"rhoWaterKgM3":1000,"EsteelPa":200000000000,"rhoSteelKgM3":7850,"gammaHe":1.6666666666666667,"MHeKgMol":0.004,"gammaCO2":1.3,"MCO2KgMol":0.04401,"pSatPa":2337,"pAtmPa":101325,"MwaterGMol":18.02,"altPKPa":54,"altTK":255,"tEchoS":2,"tThunderS":3}</script>
+<p>温度依存の監査をします。決め手は「v ∝ √T<sub>K</sub>」です。直線近似が常に上にあることと、傾き dv/dt が下がることが、2つの監査点です。監査の手順は「100℃で差が+4.2990 m/s か」「感度が0.6299→0.5664と下がるか」です。次の③では、圧力と媒質を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>v は−20℃ 318.9215から100℃ 387.2010 m/s まで √T<sub>K</sub> で増えます。線形近似の差は0℃ +0.2199、20℃ +0.3060、100℃ +4.2990 m/s で常に過大です。感度 dv/dt は−20℃ 0.6299、0℃ 0.6064、20℃ 0.5854、40℃ 0.5664 m/s/℃です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② v(t) が−20℃ 318.9215・−10℃ 325.1595・0℃ 331.2801・10℃ 337.2897・20℃ 343.1940・30℃ 348.9985・40℃ 354.7080・100℃ 387.2010 m/s であること、線形近似との差が0℃ +0.2199（+0.0664%）・10℃ +0.2103（+0.0624%）・20℃ +0.3060（+0.0892%）・30℃ +0.5015（+0.1437%）・40℃ +0.7920（+0.2233%）・100℃ +4.2990 m/s（+1.1103%）で常に過大であること、感度 dv/dt が−20℃ 0.6299・0℃ 0.6064・20℃ 0.5854・40℃ 0.5664 m/s/℃と下がることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 圧力と媒質の監査：硬さが勝つ</h2>
+<p>圧力と媒質を監査します。音速は v = √(γP/ρ) とも書けますが、理想気体では P と ρ が同率で変わるため、圧力だけでは決まりません。高度5000 m想定（P = 54 kPa、T<sub>K</sub> = 255 K）では、正しくは v = 320.0847 m/s です。圧力比で縮める誤計算 343.1940×√(54/101.325) = 250.5407 m/s とは約70 m/s 違います。同じ255 K なら海面でも320.0847 m/s です。媒質では、水は v = √(2.20×10<sup>9</sup>/1000) = 1483.2397 m/s（空気20℃の4.3219倍）、鉄の棒は v = √(2.00×10<sup>11</sup>/7850) = 5047.5447 m/s（14.7076倍）です。密度が大きくても、硬さ（弾性率）が勝てば速くなります。図では、空気・水・鉄の棒の対比が見えます。次の④では、グラフを監査します。</p>
+<svg class="fig" data-scene="scene-soundSpeedAuditMap-media" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="圧力と媒質の監査。空気20℃343.1940・水1483.2397・鉄の棒5047.5447m/s。水は空気の4.3219倍、鉄は14.7076倍。高度255Kでは320.0847m/s。決めるのは弾性率÷密度の比。"></svg>
+<script type="application/json" id="scene-soundSpeedAuditMap-media">{"type":"soundSpeedAuditMap","phase":"media","gammaAir":1.4,"Rgas":8.314,"MairKgMol":0.02897,"fRefHz":440,"fForkHz":340,"spacingM":0.5,"spacingVaryM":0.505,"eM":0.01,"KwPa":2200000000,"rhoWaterKgM3":1000,"EsteelPa":200000000000,"rhoSteelKgM3":7850,"gammaHe":1.6666666666666667,"MHeKgMol":0.004,"gammaCO2":1.3,"MCO2KgMol":0.04401,"pSatPa":2337,"pAtmPa":101325,"MwaterGMol":18.02,"altPKPa":54,"altTK":255,"tEchoS":2,"tThunderS":3}</script>
+<p>圧力と媒質の監査をします。決め手は「圧力は温度と密度に分解する」ことです。高度で遅いのは温度が下がるためであり、媒質では弾性率/密度の比が決めることが、2つの監査点です。監査の手順は「255 K で320.0847 m/s か」「水が4.3219倍・鉄が14.7076倍か」です。次の④では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>255 K では320.0847 m/s で、圧力比の誤計算は250.5407 m/s です。水は1483.2397 m/s（4.3219倍）、鉄の棒は5047.5447 m/s（14.7076倍）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ v = √(γP/ρ) でも P と ρ が同率で変わるため圧力だけでは決まらず、255 K で320.0847 m/s・圧力比の誤計算が250.5407 m/s で約70 m/s ずれること、水が1483.2397 m/s（空気の4.3219倍）・鉄の棒が5047.5447 m/s（14.7076倍）であり、決めるのは弾性率/密度の比であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ グラフの監査：曲線と円錐</h2>
+<p>グラフを監査します。v–t 曲線は √ 曲線で上に凸であり、傾きは dv/dt として0.6299→0.5664 m/s/℃と下がります。線形近似は直線で、100℃で4.2990 m/s 上に離れます。λ(440 Hz)–t も √T<sub>K</sub> で伸び、0℃で0.7529 m、20℃で0.7800 m、30℃で0.7932 m です。音速を超える運動ではマッハ円錐ができ、半頂角 μ は sinμ = 1/M で、M = 1.5 で41.8103°、M = 2 で30.0000°、M = 3 で19.4712°、M = 5 で11.5370°です。図では、左に v–t 曲線と接線の傾き、右にマッハ円錐の扇が見えます。次の⑤では、罠6つを監査します。</p>
+<svg class="fig" data-scene="scene-soundSpeedAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。v–t曲線は318.9215・331.2801・343.1940・354.7080m/sの点で、傾きは0.6299から0.5664へ下がる。マッハ円錐はM=1.5で41.8103°・M=2で30.0000°・M=3で19.4712°・M=5で11.5370°。λ(440Hz)は0℃0.7529・20℃0.7800・30℃0.7932m。"></svg>
+<script type="application/json" id="scene-soundSpeedAuditMap-graph">{"type":"soundSpeedAuditMap","phase":"graph","gammaAir":1.4,"Rgas":8.314,"MairKgMol":0.02897,"fRefHz":440,"fForkHz":340,"spacingM":0.5,"spacingVaryM":0.505,"eM":0.01,"KwPa":2200000000,"rhoWaterKgM3":1000,"EsteelPa":200000000000,"rhoSteelKgM3":7850,"gammaHe":1.6666666666666667,"MHeKgMol":0.004,"gammaCO2":1.3,"MCO2KgMol":0.04401,"pSatPa":2337,"pAtmPa":101325,"MwaterGMol":18.02,"altPKPa":54,"altTK":255,"tEchoS":2,"tThunderS":3}</script>
+<p>グラフの監査をします。決め手は「曲線の傾きが感度」です。√ 曲線は右へ行くほど寝て、マッハ円錐は M が大きいほど細ることが、2つの監査点です。監査の手順は「接線の傾きが0.6299と0.5664か」「sinμ = 1/M で41.8103°になるか」です。次の⑤では、罠6つを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>v–t は上に凸の√曲線で、傾きは0.6299→0.5664 m/s/℃と下がります。λ(440 Hz) は0℃ 0.7529・20℃ 0.7800・30℃ 0.7932 m です。マッハ円錐は M = 1.5 で41.8103°、M = 2 で30.0000°、M = 3 で19.4712°、M = 5 で11.5370°です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ v–t 曲線が上に凸の√曲線で傾き dv/dt が0.6299から0.5664 m/s/℃へ下がること、線形近似が100℃で4.2990 m/s 上に離れること、λ(440 Hz) が0℃ 0.7529・20℃ 0.7800・30℃ 0.7932 m と √T<sub>K</sub> で伸びること、マッハ円錐 sinμ = 1/M が M = 1.5 で41.8103°・M = 2 で30.0000°・M = 3 で19.4712°・M = 5 で11.5370°であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：6つの取り違え</h2>
+<p>罠を監査します。罠①：「圧力が下がると音速も下がる」——誤りです。高度では温度が下がるから遅いのであって、255 K では320.0847 m/s で、圧力比の誤計算250.5407 m/s とは約70 m/s 違います。罠②：「331.5 + 0.6t は正確」——誤りです。近似で、20℃で+0.3060 m/s、100℃で+4.2990 m/s 過大です。罠③：「高い音ほど速い」——誤りです。理想気体モデルでは v は振動数によらず、20℃で440 Hz の λ = 0.7800 m、4400 Hz の λ = 0.0780 m で、速さは同じ343.1940 m/s です（JKの弦の波速440.0000 m/s とは別物です）。罠④：「密度が大きいほど遅い」——誤りです。水1483.2397 m/s・鉄5047.5447 m/s で、決めるのは弾性率/密度の比です。罠⑤：「ヘリウムで声の基本振動数が上がる」——誤りです。声帯の振動数自体は変わらず、変わるのは共鳴（フォルマント）です。管の共鳴振動数は v に比例し、ヘリウムでは2.9363倍（340.0000 Hz の管が998.3516 Hz 相当）です。罠⑥：「340 m/s は定数」——誤りです。14.5688℃の値で、30℃で使うと2.6466% 過小です。雷の「3秒で1 km」も近似で、20℃では3.0000秒で1029.5821 m（2.9582% のずれ）です。図では、6組の棒の対比が見えます。次の⑥では、逆算を監査します。</p>
+<svg class="fig" data-scene="scene-soundSpeedAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。圧力は250.5407対320.0847。近似は391.5000対387.2010。高い音はλ0.7800対0.0780mで速さは同じ343.1940m/s。密度は空気343.1940対水1483.2397。He声は管340.0000対998.3516Hz。340定数は340.0000対348.9985。上は誤り、下は正しい値。"></svg>
+<script type="application/json" id="scene-soundSpeedAuditMap-trap">{"type":"soundSpeedAuditMap","phase":"trap","gammaAir":1.4,"Rgas":8.314,"MairKgMol":0.02897,"fRefHz":440,"fForkHz":340,"spacingM":0.5,"spacingVaryM":0.505,"eM":0.01,"KwPa":2200000000,"rhoWaterKgM3":1000,"EsteelPa":200000000000,"rhoSteelKgM3":7850,"gammaHe":1.6666666666666667,"MHeKgMol":0.004,"gammaCO2":1.3,"MCO2KgMol":0.04401,"pSatPa":2337,"pAtmPa":101325,"MwaterGMol":18.02,"altPKPa":54,"altTK":255,"tEchoS":2,"tThunderS":3}</script>
+<p>罠の検出には、温度・圧力・媒質への立ち返りが必要です。「v は √T<sub>K</sub>、圧力は温度と密度に分解、速さは振動数によらない、決めるのは弾性率/密度、声帯と共鳴は別、340は14.5688℃」に立ち返れば、6つの罠はすべて防げます。①の罠では圧力と温度の分解が、⑤の罠では音源と共鳴の切り分けが検出の決め手です。次の⑥では、共鳴管から逆算します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>罠①は250.5407対320.0847 m/s、罠②は391.5000対387.2010 m/s（20℃で+0.3060、100℃で+4.2990 m/s 過大）、罠③は λ 0.7800対0.0780 m で速さは同じ343.1940 m/s、罠④は空気343.1940対水1483.2397 m/s（鉄5047.5447 m/s）、罠⑤は管340.0000対998.3516 Hz（2.9363倍）、罠⑥は340.0000対348.9985 m/s（2.6466% 過小、雷は1029.5821 m で2.9582% のずれ）、です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 圧力が下がっても音速は温度で決まり255 K で320.0847 m/s（誤計算250.5407 m/s）であること、331.5 + 0.6t が近似で20℃ +0.3060・100℃ +4.2990 m/s 過大であること、速さが振動数によらず440 Hz で λ = 0.7800 m・4400 Hz で0.0780 m と速さ343.1940 m/s が同じであること、密度でなく弾性率/密度の比が決めて水1483.2397・鉄5047.5447 m/s であること、ヘリウムで声帯の振動数は変わらず管の共鳴が2.9363倍の998.3516 Hz 相当になること、340 m/s が14.5688℃の値で30℃では2.6466% 過小・雷の3.0000秒が1029.5821 m（2.9582% のずれ）であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：共鳴管が温度計</h2>
+<p>逆算を監査します。JIの共鳴管を温度計にします。共鳴間隔0.5000 m から λ = 1.0000 m、音叉340.0000 Hz から v = 340.0000 m/s、温度は14.5688℃です。間隔が0.5050 m なら λ = 1.0100 m、v = 343.4000 m/s、t = 20.3520℃です。間隔1.0000 mm の読み違いは温度1.1509℃分に相当します。エコー測距では、20℃で往復2.0000秒なら距離は343.1940 m です。340で計算すると3.1940 m（0.9307%）短く出ます。図では、間隔→λ→v→t の流れと感度の棒が見えます。次の⑦では、変化で仕上げます。</p>
+<svg class="fig" data-scene="scene-soundSpeedAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。間隔0.5000mと音叉340.0000Hzからλ=1.0000m、v=340.0000m/s、t=14.5688℃。間隔0.5050mなら20.3520℃。1mmの読み違いは1.1509℃分。エコー往復2.0000sは距離343.1940mで、340で測ると3.1940m短い。"></svg>
+<script type="application/json" id="scene-soundSpeedAuditMap-inverse">{"type":"soundSpeedAuditMap","phase":"inverse","gammaAir":1.4,"Rgas":8.314,"MairKgMol":0.02897,"fRefHz":440,"fForkHz":340,"spacingM":0.5,"spacingVaryM":0.505,"eM":0.01,"KwPa":2200000000,"rhoWaterKgM3":1000,"EsteelPa":200000000000,"rhoSteelKgM3":7850,"gammaHe":1.6666666666666667,"MHeKgMol":0.004,"gammaCO2":1.3,"MCO2KgMol":0.04401,"pSatPa":2337,"pAtmPa":101325,"MwaterGMol":18.02,"altPKPa":54,"altTK":255,"tEchoS":2,"tThunderS":3}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。間隔から λ を決め、λ から v を決め、v から温度を決めます。逆算の閉じの点検は、当てた14.5688℃から v = 340.0000 m/s を予測して測定に戻ることです。次の⑦では、条件を1つずつ変えた場合を監査します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>間隔0.5000 m で λ = 1.0000 m、v = 340.0000 m/s、t = 14.5688℃です。間隔0.5050 m で20.3520℃、1.0000 mm の読み違いは1.1509℃分です。エコーは343.1940 m で、340で計算すると3.1940 m（0.9307%）短く出ます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 共鳴間隔0.5000 m から λ = 1.0000 m・v = 340.0000 m/s・t = 14.5688℃に戻れること、間隔0.5050 m で λ = 1.0100 m・v = 343.4000 m/s・t = 20.3520℃になること、間隔1.0000 mm の読み違いが1.1509℃分に相当すること、エコー往復2.0000秒の距離が343.1940 m で340で計算すると3.1940 m（0.9307%）短く出ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：気体と湿度</h2>
+<p>変化の監査をします。A：湿度を上げます（20℃飽和、γ 固定モデル）。水蒸気モル分率は0.0231、平均モル質量は28.7174 g/mol、v = 344.6998 m/s（+1.5058 m/s、+0.4388%）です。湿った空気の方が軽く、速くなります。B：気体種を変えます（20℃）。ヘリウムは v = 1007.7304 m/s（空気の2.9363倍）、二酸化炭素は v = 268.3156 m/s（0.7818倍）です。C：JIの管の共鳴位置の温度移動を見ます（f = 340.0000 Hz、e = 0.0100 m）。0℃で λ = 0.9744 m・l<sub>1</sub> = 0.2336 m、20℃で λ = 1.0094 m・l<sub>1</sub> = 0.2423 m、30℃で λ = 1.0265 m・l<sub>1</sub> = 0.2466 m です。JIの0.2400 m は14.5688℃の位置です。D：20℃から+10℃上げます。v は1.0169倍（+1.6913%）で、温度の比の√で効きます。図では、気体4種の棒と管の目盛が見えます。次の⑧では、極限で仕上げます。</p>
+<svg class="fig" data-scene="scene-soundSpeedAuditMap-variation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。ヘリウム1007.7304・空気（乾）343.1940・空気（湿）344.6998（+1.5058、+0.4388%）・二酸化炭素268.3156m/s。JIの管l1は0℃0.2336・20℃0.2423・30℃0.2466m。+10℃で1.0169倍（+1.6913%）。"></svg>
+<script type="application/json" id="scene-soundSpeedAuditMap-variation">{"type":"soundSpeedAuditMap","phase":"variation","gammaAir":1.4,"Rgas":8.314,"MairKgMol":0.02897,"fRefHz":440,"fForkHz":340,"spacingM":0.5,"spacingVaryM":0.505,"eM":0.01,"KwPa":2200000000,"rhoWaterKgM3":1000,"EsteelPa":200000000000,"rhoSteelKgM3":7850,"gammaHe":1.6666666666666667,"MHeKgMol":0.004,"gammaCO2":1.3,"MCO2KgMol":0.04401,"pSatPa":2337,"pAtmPa":101325,"MwaterGMol":18.02,"altPKPa":54,"altTK":255,"tEchoS":2,"tThunderS":3}</script>
+<p>変化の監査をします。Aでは、γ を固定したモデルで平均モル質量が下がるため速くなることが要点です。Bでは、M が小さいヘリウムが速く、γ と M の両方が効くことが要点です。Cでは、共鳴位置が λ とともに温度で移動することが要点です。Dでは、温度の比の√で効くことが要点です。変化の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>A は344.6998 m/s（+1.5058 m/s、+0.4388%、モル分率0.0231・平均モル質量28.7174 g/mol）、B はヘリウム1007.7304 m/s（2.9363倍）・二酸化炭素268.3156 m/s（0.7818倍）、C は l<sub>1</sub> が0℃ 0.2336・20℃ 0.2423・30℃ 0.2466 m、D は1.0169倍（+1.6913%）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 湿度（γ 固定モデル）で水蒸気モル分率0.0231・平均モル質量28.7174 g/mol・v = 344.6998 m/s（+1.5058 m/s、+0.4388%）となること、ヘリウムが1007.7304 m/s（2.9363倍）・二酸化炭素が268.3156 m/s（0.7818倍）であること、JIの管が0℃で λ = 0.9744 m・l<sub>1</sub> = 0.2336 m、20℃で λ = 1.0094 m・l<sub>1</sub> = 0.2423 m、30℃で λ = 1.0265 m・l<sub>1</sub> = 0.2466 m と移動し0.2400 m が14.5688℃の位置であること、20℃から+10℃で v が1.0169倍（+1.6913%）になることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 極限の監査：分子より遅い</h2>
+<p>極限を監査します。A：分子速度と比較します。空気分子の二乗平均速度（20℃）は502.3846 m/s で、音速との比は √(3/γ) = 1.4639です。音は分子の平均速度より遅く、集団の波だからです。B：T<sub>K</sub> → 0 では v → 0 です。これは古典理想気体モデルの極限で、実在気体は液化するため、モデルが届く範囲の話です。T<sub>K</sub> = 1000 K では633.8621 m/s です。C：可聴域の波長（20℃）は、20 Hz で17.1597 m、20000 Hz で0.0172 m（17.1597 mm）です。超音波40000 Hz では8.5799 mm です。D：マッハ円錐は M → ∞ で μ → 0 ですが、M = 5 でも11.5370°残ります。図では、分子速度と音速の棒とマッハ円錐の扇が見えます。これで監査は閉じます。温度が音速を決め、圧力は温度と密度に分解できるという切り分けが、すべての数値を決めています。</p>
+<svg class="fig" data-scene="scene-soundSpeedAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。分子の速さ502.3846m/sに対して音速343.1940m/sで、比は1.4639。マッハ円錐はM=5でも11.5370°残る。1000Kで633.8621m/s。20Hzのλは17.1597m、20000Hzは17.1597mm。T_K→0でv→0（モデル内）。"></svg>
+<script type="application/json" id="scene-soundSpeedAuditMap-limit">{"type":"soundSpeedAuditMap","phase":"limit","gammaAir":1.4,"Rgas":8.314,"MairKgMol":0.02897,"fRefHz":440,"fForkHz":340,"spacingM":0.5,"spacingVaryM":0.505,"eM":0.01,"KwPa":2200000000,"rhoWaterKgM3":1000,"EsteelPa":200000000000,"rhoSteelKgM3":7850,"gammaHe":1.6666666666666667,"MHeKgMol":0.004,"gammaCO2":1.3,"MCO2KgMol":0.04401,"pSatPa":2337,"pAtmPa":101325,"MwaterGMol":18.02,"altPKPa":54,"altTK":255,"tEchoS":2,"tThunderS":3}</script>
+<p>極限を監査します。分子速度との比1.4639が √(3/γ) であることは、音が集団の波であることの決め手です。T<sub>K</sub> → 0 の極限がモデルの範囲の話であることは、理想気体モデルの届く範囲の決め手です。極限の監査では、数値の表（⑦）と図の棒が一致するか、極限への近づき方が公式と合うかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>分子の二乗平均速度502.3846 m/s に対して音速はその1.4639分の1です。T<sub>K</sub> = 1000 K で633.8621 m/s、T<sub>K</sub> → 0 で v → 0（モデル内）です。可聴域の λ は20 Hz で17.1597 m、20000 Hz で17.1597 mm、40000 Hz で8.5799 mm です。マッハ円錐は M = 5 でも11.5370°残ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 分子の二乗平均速度が502.3846 m/s で音速との比が √(3/γ) = 1.4639であり音が分子の平均速度より遅いこと、T<sub>K</sub> → 0 で v → 0 が古典モデルの極限で実在気体は液化すること、T<sub>K</sub> = 1000 K で633.8621 m/s であること、可聴域の λ が20 Hz で17.1597 m・20000 Hz で0.0172 m（17.1597 mm）・40000 Hz で8.5799 mm であること、マッハ円錐が M → ∞ で μ → 0 だが M = 5 でも11.5370°残ることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第93問です。切り分けでは、音速は絶対温度の√で決まる温度の顔であり、圧力そのものでは決まらないことを見ました。①音速条件の監査では、340.0000 m/s が14.5688℃の値であることを見ました。②温度依存の監査では、線形近似が常に過大で感度自体が下がることを見ました。③圧力と媒質の監査では、高度で遅いのは温度のためであり、媒質では弾性率/密度の比が決めることを見ました。④グラフの監査では、√曲線の傾きとマッハ円錐を見ました。⑤罠の監査では、圧力から340定数までの6つを見ました。⑥逆算測定では、共鳴管が温度計になることを見ました。⑦変化の監査では、湿度・気体種・管の共鳴位置の移動を見ました。⑧極限の監査では、分子速度との比とモデルの届く範囲を見ました。温度・圧力・媒質で切り分け、橋渡し量「T<sub>K</sub>・v・λ・dv/dt・M」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="air-column-resonance-audit-map.html">組み合わせ問題JI：切り分けマップ第90問 気柱共鳴の監査——共鳴長さは λ/4 の奇数倍、開口端補正がずらす：切り分けマップ→共鳴条件の監査→開口端補正の監査→倍音の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JI は340.0000 m/s を与件にした共鳴の監査。JL はその340を監査し、共鳴管を温度計にします）、<a href="string-harmonics-audit-map.html">組み合わせ問題JK：切り分けマップ第92問 弦の固有振動の監査——倍音は弾く位置で欠け、5度は調律でずれる：切り分けマップ→固有振動条件の監査→倍音の監査→弾く位置の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JK の空気中の波長0.7727 m は14.5688℃の波長です）、<a href="beats-audit-map.html">組み合わせ問題JJ：切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JJ・JKの440.0000 Hz が基準の音です）、<a href="temp-sound-pipe-map.html">組み合わせ問題GM：切り分けマップ第16問 温度→音速→開管共鳴→うなり</a>（GM は温度→音速→開管共鳴の連鎖で、JL は音速の式そのものの監査です）、<a href="doppler-audit-map.html">組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（ドップラー効果の基準は媒質に対する音速です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSoundSpeedAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
