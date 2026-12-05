@@ -17791,8 +17791,8 @@ function fabryPerotAuditMapDerived(data) {
   // ファブリ・ペロー干渉計の監査：平行な2枚の鏡のあいだを光が多重反射し、
   // 往復位相 δ = (4π/λ)·d·cosθ がエアリー関数を通る。透過
   // It/I0 = 1/(1+F sin²(δ/2))、反射 Ir/I0 = F sin²(δ/2)/(1+F sin²(δ/2))、
-  // F = 4R/(1−R)²（フィネス係数）、フィネス ℱ = π√R/(1−R) = π√F/2。
-  // 無損失（T = 1−R）で It+Ir = 1。共鳴は 2d = mλ。鋭さは R（ℱ）が、
+  // F = 4R/(1−R)²（フィネス係数）、フィネス = π√R/(1−R) = π√F/2。
+  // 無損失（T = 1−R）で It+Ir = 1。共鳴は 2d = mλ。鋭さは R（フィネス）が、
   // 山の間隔（自由スペクトル範囲 FSR）は d が決める——独立な2つのつまみ。
   // λ = 600.0000 nm（JC/JD/JE/JF/JG と同じ）。結論はすべて厳密な値から
   // 判定し、丸めた表示からは判定しない。
@@ -17814,7 +17814,7 @@ function fabryPerotAuditMapDerived(data) {
   };
   const JGcos2 = (ddNm) => Math.cos(2 * Math.PI * ddNm / lamNm) ** 2;
   // 半値幅：F sin²(δ/2) = 1 → δ_half = 2·asin(1/√F)。λ の半値幅は
-  // λ(δ) = 4πd/δ の両側の差で厳密に取る（FSR/ℱ は線形近似）。
+  // λ(δ) = 4πd/δ の両側の差で厳密に取る（FSR/フィネス は線形近似）。
   const dHalfOf = (Rv) => 2 * Math.asin(1 / Math.sqrt(Fof(Rv)));
   const fwhmLamOf = (dNmV, Rv) => {
     const mv = 2 * dNmV / lamNm, dh = dHalfOf(Rv);
@@ -17832,7 +17832,7 @@ function fabryPerotAuditMapDerived(data) {
     fwhmD, halfD, duty: fwhmD / (lamNm / 2), tolRatio: lamNm / halfD,
     jgFwhmD: lamNm / 4,
   };
-  // ②鋭さとフィネスの監査：F と ℱ、分解能 Rp = mℱ、JE との比較、時間・周波数。
+  // ②鋭さとフィネスの監査：F と フィネス、分解能 Rp = m×フィネス、JE との比較、時間・周波数。
   const Rp = m * fin;
   const fine = {
     F, sqF, fin, finAlt, dHalf, fwhmDelta, jgFwhmDelta: Math.PI,
@@ -17860,7 +17860,7 @@ function fabryPerotAuditMapDerived(data) {
     fsrHalf: lamNm * lamNm / (2 * dHalfNm),
     iMin: 1 / (1 + F),
   };
-  // ⑤罠の監査：FSR の厳密視・最小0・F と ℱ・次数だけ・重なり・周期同じ。
+  // ⑤罠の監査：FSR の厳密視・最小0・F と フィネス・次数だけ・重なり・周期同じ。
   const trap = {
     misplace: Math.abs(lamM1 - (lamNm - fsrApprox)),
     iMin: 1 / (1 + F), irMax: F / (1 + F),
@@ -17869,7 +17869,7 @@ function fabryPerotAuditMapDerived(data) {
   };
   trap.misplacePct = trap.misplace / fwhmLam * 100;
   trap.sum = trap.iMin + trap.irMax;
-  // ⑥逆算測定：隣り合う山から d、感度、ℱ から R、d を半分にして二重線。
+  // ⑥逆算測定：隣り合う山から d、感度、フィネスから R、d を半分にして二重線。
   const fsrMeas = fsrApprox * 1.01;
   const sFromFin = (-Math.PI + Math.sqrt(Math.PI ** 2 + 4 * fin ** 2)) / (2 * fin);
   const inverse = {
@@ -17964,7 +17964,7 @@ function fabryPerotAuditMapDerived(data) {
     fwhmTicks: [seg(rx(300 - halfD), 238, rx(300 - halfD), 250), seg(rx(300 + halfD), 238, rx(300 + halfD), 250)],
     captionYs: [306],
   };
-  // ②フィネス：半値幅・F と ℱ・分解能の棒。
+  // ②フィネス：半値幅・F と フィネス・分解能の棒。
   const fineG = {
     bars: [
       { ...barH(160, 44, fwhmDelta, 40, 10), key: 'fwhmE' },
@@ -48652,7 +48652,7 @@ if (scene.type === 'fabryPerotAuditMap') {
     if (!near(d.dMm, 0.3, 1e-15) || !near(d.R, 0.9, 1e-15) || !near(d.Rlo, 0.5, 1e-15) || !near(d.Rhi, 0.99, 1e-15)) return ['与件（d・R）が一致しません'];
     if (!near(d.dHalfMm, 0.15, 1e-15) || !near(d.lam450Nm, 450, 1e-12) || !near(d.tiltDeg, 1, 1e-15)) return ['与件（変化）が一致しません'];
     if (!near(d.cMs, 3e8, 1e-3) || !near(d.jeRm1, 2000, 1e-9) || !near(d.jeRm4, 8000, 1e-9)) return ['与件（c・JE）が一致しません'];
-    // 厳密式の再計算：F = 4R/(1−R)²、ℱ = π√R/(1−R) = π√F/2、
+    // 厳密式の再計算：F = 4R/(1−R)²、フィネス = π√R/(1−R) = π√F/2、
     // It = 1/(1+F sin²(δ/2))、δ = 4πd/λ、共鳴 2d = mλ。
     const Fof = (Rv) => 4 * Rv / (1 - Rv) ** 2;
     const finOf = (Rv) => Math.PI * Math.sqrt(Rv) / (1 - Rv);
@@ -48666,11 +48666,11 @@ if (scene.type === 'fabryPerotAuditMap') {
       return 4 * Math.PI * dNmV / (2 * Math.PI * mv - dh) - 4 * Math.PI * dNmV / (2 * Math.PI * mv + dh);
     };
     const deg = (r) => r * 180 / Math.PI;
-    // ②の土台：F=360.0000、√F=18.9737、ℱ=29.8038（2つの式が一致）。
+    // ②の土台：F=360.0000、√F=18.9737、フィネス=29.8038（2つの式が一致）。
     if (!near4(d.fine.F, 360.0000) || !rel(d.fine.F, Fof(d.R))) return ['F=360.0000が一致しません'];
     if (!near4(d.fine.sqF, 18.9737) || !rel(d.fine.sqF, Math.sqrt(Fof(d.R)))) return ['√F=18.9737が一致しません'];
-    if (!near4(d.fine.fin, 29.8038) || !rel(d.fine.fin, finOf(d.R))) return ['ℱ=29.8038が一致しません'];
-    if (!near4(d.fine.finAlt, 29.8038) || !rel(d.fine.finAlt, d.fine.fin)) return ['π√F/2=ℱが一致しません'];
+    if (!near4(d.fine.fin, 29.8038) || !rel(d.fine.fin, finOf(d.R))) return ['フィネス=29.8038が一致しません'];
+    if (!near4(d.fine.finAlt, 29.8038) || !rel(d.fine.finAlt, d.fine.fin)) return ['π√F/2=フィネスが一致しません'];
     // ①共鳴：m=1000.0000、It の標本値と JG cos²、半値幅10.0705nm。
     if (!near4(d.reso.m, 1000.0000) || !rel(d.reso.m, 2 * dNm / d.lamNm)) return ['m=1000.0000が一致しません'];
     if (!near4(d.reso.periodNm, 300.0000) || !rel(d.reso.periodNm, d.lamNm / 2)) return ['周期λ/2=300.0000nmが一致しません'];
@@ -48694,8 +48694,8 @@ if (scene.type === 'fabryPerotAuditMap') {
     if (!near4(d.fine.sharpening, 14.8950) || !rel(d.fine.sharpening, Math.PI / d.fine.fwhmDelta)) return ['鋭化14.8950が一致しません'];
     if (!near4(d.fine.fwhmLam, 0.0201) || !near(d.fine.fwhmLam, 0.020141, 1e-6)) return ['FWHM_λ厳密0.020141が一致しません'];
     if (!near(d.fine.fwhmLam, fwhmLamOf(dNm, d.R), 1e-12)) return ['FWHM_λの再計算が一致しません'];
-    if (!near(d.fine.fsrOverFin, 0.020132, 1e-6) || !near4(d.fine.fsrOverFin, 0.0201)) return ['FSR/ℱ=0.020132が一致しません'];
-    if (!near(d.fine.fwhmDiff, 0.000009, 1e-6) || !(d.fine.fwhmLam > d.fine.fsrOverFin)) return ['厳密とFSR/ℱの差0.000009が一致しません'];
+    if (!near(d.fine.fsrOverFin, 0.020132, 1e-6) || !near4(d.fine.fsrOverFin, 0.0201)) return ['FSR/フィネス=0.020132が一致しません'];
+    if (!near(d.fine.fwhmDiff, 0.000009, 1e-6) || !(d.fine.fwhmLam > d.fine.fsrOverFin)) return ['厳密とFSR/フィネスの差0.000009が一致しません'];
     if (!near4(d.fine.Rp, 29803.7648) || !rel(d.fine.Rp, d.reso.m * d.fine.fin)) return ['Rp=29803.7648が一致しません'];
     if (!near4(d.fine.dlamMin, 0.0201) || !rel(d.fine.dlamMin, d.lamNm / d.fine.Rp)) return ['Δλ_min=0.0201が一致しません'];
     if (!near4(d.fine.jeRatio1, 14.9019) || !rel(d.fine.jeRatio1, d.fine.Rp / d.jeRm1)) return ['JE比14.9019が一致しません'];
@@ -48714,41 +48714,41 @@ if (scene.type === 'fabryPerotAuditMap') {
     // ④グラフ：FWHM対Rの標本、FSR双曲線の点、谷の深さ。
     if (!near4(d.graph.fwhmLo, 0.1380) || !near4(d.graph.fwhmHi, 0.0019)) return ['FWHM対Rの0.1380/0.0019が一致しません'];
     if (!near4(d.graph.fsrHalf, 1.2000) || !near4(d.graph.iMin, 0.0028)) return ['FSR(0.1500mm)=1.2000・谷0.0028が一致しません'];
-    // ⑤罠：ずれ0.0006（2.9760%）、Imin/Irmax、F/ℱ=12.0790、次数だけ、重なり。
+    // ⑤罠：ずれ0.0006（2.9760%）、Imin/Irmax、F/フィネス=12.0790、次数だけ、重なり。
     if (!near4(d.trap.misplace, 0.0006) || !rel(d.trap.misplace, Math.abs(d.fsr.lamM1 - (d.lamNm - d.fsr.fsrApprox)))) return ['罠①ずれ0.0006が一致しません'];
     if (!near4(d.trap.misplacePct, 2.9760)) return ['罠①ずれ2.9760%が一致しません'];
     if (!near4(d.trap.iMin, 0.0028) || !near4(d.trap.irMax, 0.9972) || !near4(d.trap.sum, 1.0000)) return ['罠②Imin0.0028・Irmax0.9972・和1.0000が一致しません'];
     if (!rel(d.trap.iMin, 1 / (1 + d.fine.F)) || !rel(d.trap.irMax, d.fine.F / (1 + d.fine.F))) return ['罠②の再計算が一致しません'];
-    if (!near4(d.trap.fOverFin, 12.0790) || !rel(d.trap.fOverFin, d.fine.F / d.fine.fin)) return ['罠③F/ℱ=12.0790が一致しません'];
+    if (!near4(d.trap.fOverFin, 12.0790) || !rel(d.trap.fOverFin, d.fine.F / d.fine.fin)) return ['罠③F/フィネス=12.0790が一致しません'];
     if (!near4(d.trap.mAlone, 0.6000) || !rel(d.trap.mAlone, d.lamNm / d.reso.m)) return ['罠④次数だけ0.6000が一致しません'];
     if (!near4(d.trap.itLam2, 0.9965) || !near4(d.trap.duty, 0.0336) || !near4(d.trap.jgFwhmD, 150.0000)) return ['罠⑤⑥重なり0.9965・duty0.0336が一致しません'];
-    // ⑥逆算：d=0.3000mm、感度−0.9901%、ℱ→R=0.9000、二重線0.5000FSR。
+    // ⑥逆算：d=0.3000mm、感度−0.9901%、フィネス→R=0.9000、二重線0.5000FSR。
     if (!near4(d.inverse.dInvMm, 0.3000) || !rel(d.inverse.dInvMm, d.lamNm * d.fsr.lamM1 / (2 * (d.lamNm - d.fsr.lamM1)) / 1e6)) return ['逆算d=0.3000mmが一致しません'];
     if (!near4(d.inverse.fsrMeas, 0.6060) || !near4(d.inverse.dSensMm, 0.2970) || !near4(d.inverse.sensPct, -0.9901)) return ['感度0.6060・0.2970mm・−0.9901%が一致しません'];
-    if (!near4(d.inverse.rBack, 0.9000) || !rel(finOf(d.inverse.rBack), d.fine.fin)) return ['ℱ→R=0.9000が一致しません'];
+    if (!near4(d.inverse.rBack, 0.9000) || !rel(finOf(d.inverse.rBack), d.fine.fin)) return ['フィネス→R=0.9000が一致しません'];
     if (!near4(d.inverse.fsrHalf, 1.2000) || !near4(d.inverse.sepFrac, 0.5000)) return ['二重線0.5000FSRが一致しません'];
     if (!near4(d.inverse.lamFix, 0.0101) || !rel(d.inverse.lamFix, d.fine.fwhmLam / 2)) return ['λの固定0.0101が一致しません'];
     // ⑦変化：d半分・R=0.9900・R=0.5000・λ=450・傾き。
     if (!near4(d.vary.dHalf.m, 500.0000) || !near4(d.vary.dHalf.fsr, 1.2000)) return ['d半分のm=500.0000・FSR1.2000が一致しません'];
     if (!near4(d.vary.dHalf.fwhmLam, 0.0403) || !near(d.vary.dHalf.fwhmLam, 0.040282, 1e-6)) return ['d半分のFWHM0.040282が一致しません'];
     if (!near4(d.vary.dHalf.Rp, 14901.8824) || !near4(d.vary.dHalf.dlamMin, 0.0403)) return ['d半分のRp14901.8824が一致しません'];
-    if (!near4(d.vary.rHi.F, 39600.0000) || !near4(d.vary.rHi.fin, 312.5845)) return ['R=0.9900のF・ℱが一致しません'];
+    if (!near4(d.vary.rHi.F, 39600.0000) || !near4(d.vary.rHi.fin, 312.5845)) return ['R=0.9900のF・フィネスが一致しません'];
     if (!near4(d.vary.rHi.fwhmLam, 0.0019) || !near(d.vary.rHi.fwhmLam, 0.001919, 1e-6)) return ['R=0.9900のFWHM0.001919が一致しません'];
     if (!near(d.vary.rHi.iMin, 0.000025, 5.1e-7) || !near4(d.vary.rHi.Rp, 312584.5223)) return ['R=0.9900のImin0.000025・Rpが一致しません'];
-    if (!near4(d.vary.rLo.F, 8.0000) || !near4(d.vary.rLo.fin, 4.4429)) return ['R=0.5000のF・ℱが一致しません'];
+    if (!near4(d.vary.rLo.F, 8.0000) || !near4(d.vary.rLo.fin, 4.4429)) return ['R=0.5000のF・フィネスが一致しません'];
     if (!near4(d.vary.rLo.fwhmLam, 0.1380) || !near4(d.vary.rLo.iMin, 0.1111) || !near4(d.vary.rLo.fsrOverFin, 0.1350)) return ['R=0.5000のFWHM0.1380・Imin0.1111が一致しません'];
-    if (!(d.vary.rLo.fwhmLam > d.vary.rLo.fsrOverFin)) return ['R=0.5000で厳密FWHM>FSR/ℱが一致しません'];
+    if (!(d.vary.rLo.fwhmLam > d.vary.rLo.fsrOverFin)) return ['R=0.5000で厳密FWHM>FSR/フィネスが一致しません'];
     if (!near4(d.vary.lam450.m, 1333.3333) || !near4(d.vary.lam450.peak, 450.1125) || !near4(d.vary.lam450.fsr, 0.3375)) return ['λ=450の1333.3333・450.1125・0.3375が一致しません'];
     if (!rel(d.vary.lam450.peak, 2 * dNm / 1333)) return ['λ=450の山の再計算が一致しません'];
     if (!near4(d.vary.tilt.lamPeak, 599.9086) || !near4(d.vary.tilt.shift, -0.0914) || !near4(d.vary.tilt.shiftFwhm, 4.5372)) return ['傾き599.9086・−0.0914・4.5372が一致しません'];
     if (!rel(d.vary.tilt.lamPeak, d.lamNm * Math.cos(d.tiltDeg * Math.PI / 180))) return ['傾きの再計算が一致しません'];
     if (!near4(d.vary.tilt.ring1, 2.5626) || !near4(d.vary.tilt.ring10, 8.1096)) return ['環2.5626°/8.1096°が一致しません'];
     if (!rel(d.vary.tilt.ring1, deg(Math.acos(1 - 1 / d.reso.m)))) return ['環の再計算が一致しません'];
-    // ⑧極限：変調の深さ、許容差0.4799nm、縮小10.4929倍、1次数にℱ個。
+    // ⑧極限：変調の深さ、許容差0.4799nm、縮小10.4929倍、1次数にフィネス個。
     if (!near4(d.limit.modDepthLo, 0.8889) || !rel(d.limit.modDepthLo, Fof(d.Rlo) / (1 + Fof(d.Rlo)))) return ['変調の深さ0.8889が一致しません'];
     if (!near4(d.limit.halfDHi, 0.4799) || !near4(d.limit.fwhmDHi, 0.9597)) return ['R=0.9900の許容差0.4799が一致しません'];
     if (!near4(d.limit.shrink, 10.4929) || !rel(d.limit.shrink, d.fine.fwhmLam / d.vary.rHi.fwhmLam)) return ['縮小10.4929倍が一致しません'];
-    if (!near4(d.limit.elemPerOrder, 29.8038) || !near4(d.limit.iMin, 0.0028) || !near4(d.limit.irMax, 0.9972)) return ['1次数にℱ個・δ=πの鏡が一致しません'];
+    if (!near4(d.limit.elemPerOrder, 29.8038) || !near4(d.limit.iMin, 0.0028) || !near4(d.limit.irMax, 0.9972)) return ['1次数にフィネス個・δ=πの鏡が一致しません'];
     // 図の幾何：棒の端・曲線の点・括弧・ジグザグ・キャプション位置。
     const barOk = (b) => near(b.w, b.val * b.scale, 1e-9) && near(b.endX, b.x + b.w, 1e-9);
     for (const p of d.resoG.curve) {
@@ -83422,18 +83422,18 @@ function drawBase(svg, scene) {
       txtS(60, 276, 'JG: ' + f4(d.reso.rows[1].jg) + '・' + f4(d.reso.rows[2].jg) + '・' + f4(d.reso.rows[3].jg), 11, '#555');
       txt(24, 306, '山の周期はJGと同じ・幅は' + f4(d.fine.sharpening) + '倍細い', '#b00');
     } else if (scene.phase === 'finesse') {
-      txt(24, 24, '②鋭さとフィネスの監査：ℱが幅を決める', '#555');
+      txt(24, 24, '②鋭さとフィネスの監査：フィネスが幅を決める', '#555');
       const g = d.fineG;
-      const blabs = ['エタロン δ', '2光線 δ', 'F', 'ℱ', 'エタロン Rp', 'JE m=1', 'JE m=4'];
+      const blabs = ['エタロン δ', '2光線 δ', 'F', 'フィネス', 'エタロン Rp', 'JE m=1', 'JE m=4'];
       g.bars.forEach((b, i) => {
         txtEndS(152, b.y + 9, blabs[i], 10);
         drawBarH(b, '#cfe3ff');
         txtS(b.endX + 6, b.y + 9, f4(b.val), 10, '#b00');
       });
       txtS(24, 228, '鋭化' + f4(d.fine.sharpening) + '倍（' + f4(d.reso.jgFwhmD) + 'nm→' + f4(d.reso.fwhmD) + 'nm）', 11);
-      txtS(24, 250, 'FWHMλ 厳密' + f4(d.fine.fwhmLam) + '・FSR/ℱ ' + f4(d.fine.fsrOverFin) + '（差' + f6(d.fine.fwhmDiff) + '）', 11);
+      txtS(24, 250, 'FWHMλ 厳密' + f4(d.fine.fwhmLam) + '・FSR/フィネス ' + f4(d.fine.fsrOverFin) + '（差' + f6(d.fine.fwhmDiff) + '）', 11);
       txtS(24, 272, '往復' + f4(d.fine.roundTrips) + '回・' + f4(d.fine.pathMm) + 'mm・' + f4(d.fine.tauPs) + 'ps・Δν' + f4(d.fine.dnuGHz) + 'GHz', 11);
-      txt(24, 306, '鋭さはℱが決める・Rp=mℱ', '#b00');
+      txt(24, 306, '鋭さはフィネスが決める・Rp=m×フィネス', '#b00');
     } else if (scene.phase === 'fsr') {
       txt(24, 24, '③自由スペクトル範囲と次数重なりの監査', '#555');
       const g = d.fsrG;
@@ -83496,9 +83496,9 @@ function drawBase(svg, scene) {
       txtS(374, 274, 'd', 10);
       txt(24, 306, '櫛の間隔はd・幅はR', '#b00');
     } else if (scene.phase === 'trap') {
-      txt(24, 24, '⑤罠の監査：厳密視・Fとℱ・重なり', '#555');
+      txt(24, 24, '⑤罠の監査：厳密視・Fとフィネス・重なり', '#555');
       const g = d.trapG;
-      const glabs = ['FSR厳密視', '最小は0?', 'Fとℱ', '次数だけ', '次数重なり', '周期同じ?'];
+      const glabs = ['FSR厳密視', '最小は0?', 'Fとフィネス', '次数だけ', '次数重なり', '周期同じ?'];
       const notes = [f4(d.trap.misplacePct) + '%', '和' + f4(d.trap.sum), f4(d.trap.fOverFin) + '倍', '', '', f4(d.trap.duty)];
       g.groups.forEach((grp, gi) => {
         txtEndS(152, grp[0].y + 22, glabs[gi], 10);
@@ -83527,7 +83527,7 @@ function drawBase(svg, scene) {
         drawBarH(b, '#cfe3ff');
         txtS(b.endX + 6, b.y + 9, bvals[i], 10, '#b00');
       });
-      txtS(60, 216, 'ℱ=' + f4(d.fine.fin) + '→R=' + f4(d.inverse.rBack), 11);
+      txtS(60, 216, 'フィネス=' + f4(d.fine.fin) + '→R=' + f4(d.inverse.rBack), 11);
       txtS(60, 240, 'd=' + f4(d.dHalfMm) + 'mm: 分離' + f4(d.dlamNm) + '=' + f4(d.inverse.sepFrac) + 'FSR', 11);
       txtS(60, 264, '山の位置±' + f4(d.reso.halfD) + 'nm→λ±' + f4(d.inverse.lamFix) + 'nm', 11);
       txt(24, 306, '間隔がdを、幅がRを測る', '#b00');
@@ -83538,7 +83538,7 @@ function drawBase(svg, scene) {
       const rsub = [
         'm=' + f4(d.vary.dHalf.m) + '・FWHM' + f4(d.vary.dHalf.fwhmLam) + '・Rp' + f4(d.vary.dHalf.Rp),
         'FWHM' + f4(d.vary.rHi.fwhmLam) + '・Imin' + f6(d.vary.rHi.iMin) + '・' + f4(d.limit.shrink) + '倍細い',
-        'F=' + f4(d.vary.rLo.F) + '・ℱ' + f4(d.vary.rLo.fin) + '・幅' + f4(d.vary.rLo.fwhmLam) + '/' + f4(d.vary.rLo.fsrOverFin),
+        'F=' + f4(d.vary.rLo.F) + '・フィネス' + f4(d.vary.rLo.fin) + '・幅' + f4(d.vary.rLo.fwhmLam) + '/' + f4(d.vary.rLo.fsrOverFin),
         'm=' + f4(d.vary.lam450.m) + '・山' + f4(d.vary.lam450.peak),
         f4(d.vary.tilt.shift) + 'nm・環' + f4(d.vary.tilt.ring1) + '°/' + f4(d.vary.tilt.ring10) + '°',
       ];
@@ -83571,7 +83571,7 @@ function drawBase(svg, scene) {
       txtS(24, 176, 'R→0: 縞は消えIt=' + f4(1) + '一様（深さF/(1+F)）', 11);
       txtS(24, 200, 'R→1: 櫛になるが許容差' + f4(d.limit.halfDHi) + 'nmが限界', 11);
       txtS(24, 224, 'd→0: FSR→∞・山は1つだけ', 11);
-      txtS(24, 248, 'd大: 1次数にℱ=' + f4(d.limit.elemPerOrder) + '個分ける', 11);
+      txtS(24, 248, 'd大: 1次数にフィネス=' + f4(d.limit.elemPerOrder) + '個分ける', 11);
       txtS(24, 272, 'δ=π: It' + f4(d.limit.iMin) + '・Ir' + f4(d.limit.irMax) + '（鏡になる）', 11);
       txt(24, 306, '鋭さの代償は間隔の許容差', '#b00');
     }
