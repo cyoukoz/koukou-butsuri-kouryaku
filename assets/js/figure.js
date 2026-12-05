@@ -68126,8 +68126,8 @@ function drawBase(svg, scene) {
       txt(d.tr.bars3[1].endX + 8, 218, f4(par.I1) + 'A');
       rect(d.tr.box4.x, d.tr.box4.y, d.tr.box4.w, d.tr.box4.h, '#fff4e0');
       txtMid(200, 258, '④大きいRほど食う：直列○・並列×', '#b00');
-      txt(24, 296, '目安：並列' + f4(par.Req) + '<' + f4(d.R2) + ' 直列' + f4(ser.Req) + '>' + f4(d.R1));
-      txt(24, 314, '電力はVIと和の2経路で一致');
+      txt(24, 290, '目安：並列' + f4(par.Req) + '<' + f4(d.R2) + ' 直列' + f4(ser.Req) + '>' + f4(d.R1));
+      txt(24, 306, '電力はVIと和の2経路で一致');
     } else if (scene.phase === 'heat') {
       txt(24, 24, '⑥熱の監査：' + f4(d.tHeat) + 'sの発熱', '#555');
       txtEnd(102, 78, '直列');
@@ -68208,8 +68208,8 @@ function drawBase(svg, scene) {
       txt(d.va.barsD[0].endX + 8, 229, f4(d.vD.ItotPar) + 'A');
       txt(d.va.barsD[1].endX + 8, 249, f4(d.vD.ItotSer) + 'A', '#b00');
       txtMid(297, 268, '直列は全電流0', '#b00');
-      txt(24, 296, 'Req・I・Pのどれが効くかを切り分ける');
-      txt(24, 314, '短絡と断線は直列・並列で逆');
+      txt(24, 290, 'Req・I・Pのどれが効くかを切り分ける');
+      txt(24, 306, '短絡と断線は直列・並列で逆');
     }
   } else if (scene.type === 'twoBodySpringMap') {
     const d = scene.derived, a = d.main;
