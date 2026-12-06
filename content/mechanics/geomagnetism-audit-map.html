@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KU：切り分けマップ第128問 地磁気と磁気探査の監査——双極子の場が方位を決め、異常の幅が地下を決める：切り分けマップ→双極子場と方位の監査→異常と地下モデルの監査→時間変化と補正の監査→キュリー深度と古地磁気の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KU：切り分けマップ第128問 地磁気と磁気探査の監査——双極子の場が方位を決め、異常の幅が地下を決める：切り分けマップ→双極子場と方位の監査→異常と地下モデルの監査→時間変化と補正の監査→キュリー深度と古地磁気の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>地磁気と磁気探査を監査します。設定は、μ0 = 4π×10⁻⁷、地球の双極子モーメント M = 7.9400×10²² A·m²、平均地球半径 Re = 6371000.0000 m、磁気緯度 λ = 35.0000°、偏角 D = −7.0000°（西偏のモデル値）です。地下の球は R = 500.0000 m、帯磁率コントラスト Δκ = 0.0500（SI）、中心深さ z = 2000.0000 m です。陽子歳差は γp/2π = 42.57747892 MHz/T、キュリー温度は 580.0000 °C（磁鉄鉱のモデル値）、地温勾配モデルは 25.0000 °C/km です。単位は 1 nT = 10⁻⁹ T、1 µT = 1000.0000 nT です。求めるものは、(1) 双極子場の成分と方位（伏角・偏角）の出し方、(2) 球・円柱の磁気異常と地下モデル、(3) 日変化・永年変化の補正、(4) キュリー深度と古地磁気・残留磁化、(5) グラフの形、(6) 罠8つ、(7) 測定値からの逆算、(8) 深さ・高度・半径の変化と極限、です。答えの一部は先に言っておくと、λ = 35.0000° の全磁力は <strong>B = 43280.6046 nT</strong>、伏角は <strong>I = 54.4704°</strong>、地下の球の最大異常は <strong>ΔZmax = 22.1724 nT</strong> で半値幅は <strong>x½ = 1001.3658 m</strong>、キュリー深度は <strong>zb = 25.0000 km</strong> です。核心は、<strong>双極子の場が方位を決め、異常の最大値ではなく幅が地下を決め、磁性が消える深さより下は磁気では見えない</strong>という切り分けです。KT（重力探査と測地）は 1/r² の重力場で地下を見る問題で、球の半値幅係数 0.7664・球異常 0.4368 mGal・半値幅 1532.8419 m がその顔でした。本問は双極子 1/r³ の磁場で地下を見ます。KS（地震波と地下探査）は波の走時で地下を見る問題で、臨界角 30.0000°・交点距離 1732.0508 m・S−P時間 12.2008 s がその顔でした。本問は静的な磁場で地下を見ます。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「伏角が緯度に等しい」と思うこと</strong>です。λ = 35.0000° でも I = 54.4704° で、差は 19.4704° あります。2つ目は、<strong>「異常の最大値が深さを決める」と思うこと</strong>です。同じ 22.1724 nT は z = 1000.0000 m でも z = 4000.0000 m でも作れます。深さを決めるのは半値幅と零交差です。3つ目は、<strong>「日変化は小さいから無視できる」と思うこと</strong>です。日変化モデル 30.0000 nT は球異常 22.1724 nT の 135.3031% で、補正しないと異常そのものに化けます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→双極子場と方位の監査→異常と地下モデルの監査→時間変化と補正の監査→キュリー深度と古地磁気の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「双極子場と方位の切り分け（場は 1/r³ の双極子で、伏角は tanI = 2tanλ、偏角は横ずれに変わる。KT の 1/r² の重力とは減衰の冪が違う）」「異常と地下モデルの切り分け（球・円柱は最大値・半値幅・零交差・負ローブの組で分かれ、最大値だけでは深さは決まらない）」「時間変化と補正の切り分け（日変化と永年変化を基準点で分けて初めて異常になる）」「キュリー深度と古地磁気の切り分け（磁性層の底 zb = 2z0−zt がキュリー深度で、残留磁化は誘導だけのモデルを崩す）」です。橋渡し量は、Beq（赤道場）・B（全磁力）・I（伏角）・D（偏角）・m（双極子モーメント）・ΔZmax（異常最大値）・x½（半値幅）・z（深さ）・zb（キュリー深度）・Q（ケーニヒスベルガー比）です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、Beq = (μ0/4π)M/Re³、Br = 2Beq·sinλ、Bt = Beq·cosλ、B = Beq√(1+3sin²λ)、tanI = 2tanλ、球のモーメント m = (4πR³/3)·[3Δκ/(3+Δκ)]·H0（H0 = B/μ0）、球の異常 ΔZ = (μ0/4π)m(2z²−x²)/(x²+z²)^(5/2)、円柱の異常 ΔZ = (μ0/2π)m′(z²−x²)/(x²+z²)²、キュリー深度 zb = 2z0−zt、古地磁気 cotp = tanI/2、上方接続 exp(−2πh/λ) です。異常計算は<strong>鉛直誘導場モデル（伏角90°の単純化）</strong>で、実測の全磁力異常は伏角で形が変わる限界を監査します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません（磁気の半値幅に重力の係数を使う罠では、厳密な係数 0.7664209 で割ると z = 1306.5481 m、表示 0.7664 で割ると 1306.5837 m になり、厳密値から判定します）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>赤道場 Beq</td><td>30704.1930 nT</td><td>(μ0/4π)M/Re³</td></tr>
+<tr><td>全磁力 B（λ=35°）</td><td>43280.6046 nT（43.2806 µT）</td><td>Beq√(1+3sin²λ)</td></tr>
+<tr><td>伏角 I</td><td>54.4704°</td><td>tanI = 2tanλ</td></tr>
+<tr><td>球の ΔZmax</td><td>22.1724 nT</td><td>(μ0/4π)·2m/z³</td></tr>
+<tr><td>球の半値幅 x½</td><td>1001.3658 m</td><td>係数 0.5007 × z</td></tr>
+<tr><td>キュリー深度 zb</td><td>25.0000 km</td><td>2z0−zt</td></tr>
+</table>
+<p>土台になっている問題：<a href="gravity-geodesy-audit-map.html">組み合わせ問題KT：切り分けマップ第127問 重力探査と測地の監査——重力の異常が地下を映し、楕円体とジオイドが高度を分ける：切り分けマップ→測定と補正の監査→異常と地下モデルの監査→測地と高度の監査→時間変化と衛星重力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KT は 1/r² の重力で地下を見る問題で、半値幅係数 0.7664 がその顔です。本問は双極子 1/r³ で、係数が 0.5007 に変わります）、<a href="seismic-exploration-audit-map.html">組み合わせ問題KS：切り分けマップ第126問 地震波と地下探査の監査——P波とS波の時間差が距離、屈折波が地層を映す：切り分けマップ→走時条件の監査→屈折波と臨界角の監査→P波・S波と震源距離の監査→減衰とマグニチュードの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KS は波の走時で地下を見る問題で、臨界角 30.0000°・交点距離 1732.0508 m がその顔です。本問は静的な磁場で地下を見ます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で双極子場と方位を監査します。②で異常と地下モデルを監査します。③で時間変化と補正を監査します。④でキュリー深度と古地磁気を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①双極子場と方位の監査</td><td>Beq=(μ0/4π)M/Re³、tanI=2tanλ</td><td>成分・伏角・偏角・歳差</td><td><strong>43280.6046 nT</strong></td></tr>
+<tr><td>②異常と地下モデルの監査</td><td>球 (μ0/4π)2m/z³、円柱 (μ0/2π)m′/z²</td><td>最大値と幅・零交差・負ローブ</td><td><strong>22.1724 nT</strong></td></tr>
+<tr><td>③時間変化と補正の監査</td><td>日変化30 nT・永年変化50 nT/年</td><td>基準点補正の必要性</td><td><strong>135.3031%</strong></td></tr>
+<tr><td>④キュリー深度と古地磁気の監査</td><td>zb=2z0−zt、cotp=tanI/2</td><td>磁性層の底と残留磁化</td><td><strong>25.0000 km</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>規格化プロファイル・B(λ)・I(λ)</td><td>半値幅と零交差の読み取り</td><td><strong>0.5007</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>2437.3869 m</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から素子へ戻る</td><td>逆算と表示値のずれ</td><td><strong>2000.0000 m</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>z・高度・R の変化</td><td>比例と極限</td><td><strong>177.3795 nT</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-geomagnetismAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。B43280.6046nT、球異常22.1724nT、日変化135.3031%、zb25.0000km、半値幅係数0.5007とBeq・Bの棒。"></svg>
+<script type="application/json" id="scene-geomagnetismAuditMap-map">{"type":"geomagnetismAuditMap","phase":"map","dipoleM":7.94e22,"reM":6371000,"lambdaDeg":35,"declDeg":-7,"sphereRM":500,"dkappa":0.05,"sphereZM":2000,"gammaPHzT":42577478.92,"curieC":580,"gradCKm":25,"ztKm":5,"z0Km":15,"diurnalNT":30,"secularNTYr":50,"travelM":10000,"qVal":2,"airHM":1000,"dispXHm":1001.3658,"dispFHz":1842.779,"dispDZNT":22.1724}</script>
+<p>切り分けマップの監査をします。決め手は「双極子の方位」「幅と零交差」「時間変化の分離」「キュリー深度」で切ることです。KS の地震波は波が走る時間で地下を見ますが、磁気は静的な場なので、観測値はまず双極子の基準場と時間変化に分けて初めて異常になります。KT の重力も静的な場ですが、減衰が 1/r² と 1/r³ で違うため、半値幅の係数から違います。図では、8つのスライスと橋渡し量、赤道場 30704.1930 nT と λ = 35.0000° の B = 43280.6046 nT の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>Beq = 30704.1930 nT と B = 43280.6046 nT です。次の①では、双極子場の成分と方位を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①全磁力 43280.6046 nT、②球異常 22.1724 nT、③日変化 135.3031%、④キュリー深度 25.0000 km、⑤半値幅係数 0.5007、⑥罠 2437.3869 m、⑦逆算 2000.0000 m、⑧変化 177.3795 nT と橋渡し量「Beq・B・I・D・m・ΔZmax・x½・z・zb・Q」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 双極子場と方位の監査：伏角は緯度と一致しない</h2>
+<p>双極子場と方位を監査します。赤道場は Beq = (μ0/4π)M/Re³ = <strong>30704.1930 nT</strong>、極では <strong>61408.3860 nT</strong>（ちょうど <strong>2.0000 倍</strong>）です。λ = 35.0000° では鉛直成分 Br = <strong>35222.4032 nT</strong>、水平成分 Bt = <strong>25151.4025 nT</strong>、全磁力 B = <strong>43280.6046 nT</strong>（= <strong>43.2806 µT</strong>）です。伏角は tanI = 2tanλ = <strong>1.4004</strong>（tanλ = 0.7002）より I = <strong>54.4704°</strong> で、I−λ = <strong>19.4704°</strong>——伏角と緯度は一致しません。成分比は Br/B = sinI = <strong>0.8138</strong>、Bt/B = cosI = <strong>0.5811</strong> です。高度勾配は赤道で <strong>−0.0145 nT/m</strong>（1000.0000 m で −14.4581 nT）、λ = 35.0000° で <strong>−0.0204 nT/m</strong>（1000.0000 m で −20.3801 nT）です。KT のフリーエア勾配 0.3076 mGal/m は重力の補正勾配で、磁気の −0.0204 nT/m とは単位も意味も違うことを監査します——どちらも「高度で場が減る」勾配ですが、重力は 1/r²、磁気は双極子 1/r³ の勾配です。陽子歳差磁力計では B = 43280.6046 nT で f = <strong>1842.7790 Hz</strong>、1.0000 nT は <strong>0.0426 Hz</strong>、1.0000 µT は 42.5775 Hz です。偏角 D = −7.0000°（西偏）では、真北へ 10.0000 km 進むつもりでも磁北基準では横ずれ <strong>1218.6934 m</strong>（進行方向成分 9925.4615 m）になり、符号を逆にすると誤差は <strong>2437.3869 m</strong> になります。図では、Beq・B・極の棒、成分の棒、伏角の矢印と偏角の矢印が見えます。次の②では、異常と地下モデルを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Beq（赤道）</td><td>30704.1930 nT</td><td>(μ0/4π)M/Re³</td></tr>
+<tr><td>極の場</td><td>61408.3860 nT（2.0000 倍）</td><td>2Beq</td></tr>
+<tr><td>Br / Bt（λ=35°）</td><td>35222.4032 / 25151.4025 nT</td><td>2Beq·sinλ / Beq·cosλ</td></tr>
+<tr><td>B（λ=35°）</td><td>43280.6046 nT（43.2806 µT）</td><td>√(Br²+Bt²)</td></tr>
+<tr><td>伏角 I</td><td>54.4704°（I−λ = 19.4704°）</td><td>tanI = 2tanλ = 1.4004</td></tr>
+<tr><td>高度勾配</td><td>赤道 −0.0145、35° −0.0204 nT/m</td><td>−3B/Re</td></tr>
+<tr><td>陽子歳差 f</td><td>1842.7790 Hz（1 nT で 0.0426 Hz）</td><td>(γp/2π)B</td></tr>
+<tr><td>偏角の横ずれ</td><td>1218.6934 m（符号反転で 2437.3869 m）</td><td>10000·sin7.0000°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-geomagnetismAuditMap-dipole" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="双極子場と方位の監査。Beq30704.1930nT、B43280.6046nT、極61408.3860nT、伏角54.4704°の矢印、偏角−7.0000°と横ずれ1218.6934m。"></svg>
+<script type="application/json" id="scene-geomagnetismAuditMap-dipole">{"type":"geomagnetismAuditMap","phase":"dipole","dipoleM":7.94e22,"reM":6371000,"lambdaDeg":35,"declDeg":-7,"sphereRM":500,"dkappa":0.05,"sphereZM":2000,"gammaPHzT":42577478.92,"curieC":580,"gradCKm":25,"ztKm":5,"z0Km":15,"diurnalNT":30,"secularNTYr":50,"travelM":10000,"qVal":2,"airHM":1000,"dispXHm":1001.3658,"dispFHz":1842.779,"dispDZNT":22.1724}</script>
+<p>双極子場と方位の監査をします。決め手は「成分に分けてから方位を読む」です。伏角が緯度より大きいこと（tanI = 2tanλ の 2 が双極子の顔です）、偏角の符号が横ずれの向きを決めること、歳差周波数が全磁力を直接測ることが監査点です。監査の手順は「B² = Br²+Bt² を確かめたか」「I と λ を区別したか」「nT と µT を区別したか」です。次の②では、異常と地下モデルを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>B = 43280.6046 nT と I = 54.4704°、D = −7.0000° です。次の②では、この場が地下の球を磁化して作る異常を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Beq = 30704.1930 nT・極 61408.3860 nT（2.0000 倍）、Br = 35222.4032・Bt = 25151.4025・B = 43280.6046 nT（43.2806 µT）、I = 54.4704°（tanI = 1.4004・I−λ = 19.4704°・sinI = 0.8138・cosI = 0.5811）、高度勾配が赤道 −0.0145（−14.4581/1000 m）・35° −0.0204 nT/m（−20.3801/1000 m）、歳差 f = 1842.7790 Hz（1 nT で 0.0426 Hz）、偏角の横ずれ 1218.6934 m（符号反転で 2437.3869 m）であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 異常と地下モデルの監査：異常の幅が地下を決める</h2>
+<p>異常と地下モデルを監査します。誘導場は H0 = B/μ0 = <strong>34.4416 A/m</strong> です。球（体積 <strong>523598775.5983 m³</strong>、帯磁係数 3Δκ/(3+Δκ) = 0.0492）の双極子モーメントは m = <strong>8.8690×10⁸ A·m²</strong>（886897634.7633）で、鉛直異常 ΔZ(x) = (μ0/4π)m(2z²−x²)/(x²+z²)^(5/2) の最大値は ΔZmax = <strong>22.1724 nT</strong>（x = 0）です。プロファイルは x = 500/1000/1500/2000/4000 m で <strong>18.4588/11.1057/5.2221/1.9598/−0.3966 nT</strong>（規格化 0.8325/0.5009/0.2355/0.0884/−0.0179）です。半値幅は x½ = <strong>1001.3658 m</strong>（係数 <strong>0.5007</strong>、厳密 0.5006829）で、KT の重力の係数 0.7664 とは違います——磁気の球異常は重力より速く落ちるため、同じ深さでも幅が狭くなります。零交差は x = <strong>2828.4271 m</strong>（= √2 z）、最小値は x = <strong>4000.0000 m</strong>（= 2z）で <strong>−0.3966 nT</strong>（最大値の −0.0179 倍）です。KT の重力の球異常には負のローブがありませんが、磁気の双極子異常には負のローブがあることを対比します。水平円柱（2次元双極子、断面積 785398.1634 m²、帯磁係数 0.0488）は m′ = <strong>1.3195×10⁶ A·m</strong>（1319530.6273）、ΔZmax = <strong>65.9765 nT</strong>（球の <strong>2.9756 倍</strong>）で、プロファイルは x = 500/1000/2000/4000 m で <strong>54.7902/31.6687/0.0000/−7.9172 nT</strong>（規格化 0.8304/0.4800/0.0000/−0.1200）です。半値幅は <strong>971.7365 m</strong>（係数 0.4859）、零交差は <strong>2000.0000 m</strong>（= z）、最小値は <strong>−8.2471 nT</strong>（x = 3464.1016 m、最大値の −0.1250 倍）です。非一意性として、同じ ΔZmax = 22.1724 nT は z = 1000.0000 m では m = <strong>1.1086×10⁸ A·m²</strong>（R = 500.0000 m のままなら Δκ = 0.0062、x½ = 500.6829 m）、z = 4000.0000 m では m = <strong>7.0952×10⁹ A·m²</strong>（Δκ = 0.4528、x½ = 2002.7316 m）でも作れます。最大値だけでは深さは決まらず、半値幅と零交差が深さを決めます。球と円柱は減衰の冪（1/z³ と 1/z²）が違います。<strong>モデルの限界：</strong>この計算は鉛直誘導場モデル（伏角90°の単純化）です。実測の全磁力異常は、異常ベクトルを主磁場方向（sinI = 0.8138・cosI = 0.5811 の射影）へ射影したもので、伏角によってピークの位置と形が変わります——鉛直モデルの形をそのまま実測に当てはめないことが監査点です。図では、最大値・半値幅・零交差・負ローブの棒と地下の球の模式図（縮尺 0.0220 px/m）が見えます。次の③では、時間変化と補正を監査します。</p>
+<table>
+<tr><th>x</th><th>0 m</th><th>500 m</th><th>1000 m</th><th>1500 m</th><th>2000 m</th><th>4000 m</th></tr>
+<tr><th>球 ΔZ</th><td>22.1724 nT</td><td>18.4588 nT</td><td>11.1057 nT</td><td>5.2221 nT</td><td>1.9598 nT</td><td>−0.3966 nT</td></tr>
+<tr><th>円柱 ΔZ</th><td>65.9765 nT</td><td>54.7902 nT</td><td>31.6687 nT</td><td>—</td><td>0.0000 nT</td><td>−7.9172 nT</td></tr>
+</table>
+<table>
+<tr><th>モデル</th><th>ΔZmax</th><th>x½</th><th>零交差</th><th>負ローブ最小値</th></tr>
+<tr><td>球（R=500、z=2000）</td><td>22.1724 nT</td><td>1001.3658 m（0.5007）</td><td>2828.4271 m</td><td>−0.3966 nT（−0.0179 倍）</td></tr>
+<tr><td>円柱（同じ R・z）</td><td>65.9765 nT（2.9756 倍）</td><td>971.7365 m（0.4859）</td><td>2000.0000 m</td><td>−8.2471 nT（−0.1250 倍）</td></tr>
+<tr><td>重力の球（KT・対比）</td><td>0.4368 mGal</td><td>1532.8419 m（0.7664）</td><td>なし</td><td>なし（負ローブなし）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-geomagnetismAuditMap-anomaly" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="異常と地下モデルの監査。球22.1724nT・円柱65.9765nT、半値幅1001.3658と971.7365m、零交差2828.4271と2000.0000m、地下の球の模式図。"></svg>
+<script type="application/json" id="scene-geomagnetismAuditMap-anomaly">{"type":"geomagnetismAuditMap","phase":"anomaly","dipoleM":7.94e22,"reM":6371000,"lambdaDeg":35,"declDeg":-7,"sphereRM":500,"dkappa":0.05,"sphereZM":2000,"gammaPHzT":42577478.92,"curieC":580,"gradCKm":25,"ztKm":5,"z0Km":15,"diurnalNT":30,"secularNTYr":50,"travelM":10000,"qVal":2,"airHM":1000,"dispXHm":1001.3658,"dispFHz":1842.779,"dispDZNT":22.1724}</script>
+<p>異常と地下モデルの監査をします。決め手は「最大値・半値幅・零交差・負ローブの組でモデルを読む」です。球と円柱で半値幅の係数が違うこと（0.5007 対 0.4859）、零交差が √2 z 対 z で分かれること、重力と違って負のローブがあること、最大値だけでは深さが決まらないことが監査点です。監査の手順は「x½ から z を出したか」「幾何（球・円柱）を区別したか」「鉛直モデルの限界を明記したか」です。次の③では、時間変化と補正を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>ΔZmax = 22.1724 nT と x½ = 1001.3658 m、z = 2000.0000 m です。次の③では、この異常より大きい時間変化を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② H0 = 34.4416 A/m・球で m = 8.8690×10⁸ A·m²・ΔZmax = 22.1724 nT・x½ = 1001.3658 m（係数 0.5007）、プロファイルが 18.4588/11.1057/5.2221/1.9598/−0.3966 nT、零交差 2828.4271 m・最小値 −0.3966 nT（−0.0179 倍）であること、円柱で m′ = 1.3195×10⁶ A·m・ΔZmax = 65.9765 nT（2.9756 倍）・x½ = 971.7365 m（0.4859）、プロファイルが 54.7902/31.6687/0.0000/−7.9172 nT、零交差 2000.0000 m・最小値 −8.2471 nT（−0.1250 倍）であること、非一意性で z = 1000 の Δκ = 0.0062・z = 4000 の Δκ = 0.4528 であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 時間変化と補正の監査：補正しないと異常に化ける</h2>
+<p>時間変化と補正を監査します。日変化モデル <strong>30.0000 nT</strong> は球異常 22.1724 nT の <strong>135.3031%</strong>——補正しないと、日変化そのものが異常より大きな「異常」に化けます。KT の月潮汐は球異常の 25.1843% で補正対象でしたが、本問の日変化は異常を超えるため、基準点（ベースステーション）で同時記録して差し引く補正が必須です。永年変化モデル <strong>50.0000 nT/年</strong> は 10.0000 年で <strong>500.0000 nT</strong>（球異常の 2255.0517%）に達します——古い基準値との比較では、永年変化の補正なしに異常を論じられません。磁気嵐では数百 nT 級の乱れが起こり得るため（モデル値として明記します）、嵐の日の測量は異常と分離できず、静穏日を選び直すことが補正の一部です。図では、日変化と異常の棒、KT の潮汐との割合の棒、永年変化の棒、日変化の1日の曲線と異常水準線が見えます。次の④では、キュリー深度と古地磁気を監査します。</p>
+<table>
+<tr><th>時間変化</th><th>大きさ</th><th>球異常 22.1724 nT との比</th><th>補正</th></tr>
+<tr><td>日変化（モデル）</td><td>30.0000 nT</td><td>135.3031%</td><td>基準点で同時記録して差し引く</td></tr>
+<tr><td>KT の月潮汐（対比）</td><td>110.0132 µGal</td><td>25.1843%（KT の球異常比）</td><td>潮汐モデルで差し引く</td></tr>
+<tr><td>永年変化（モデル）</td><td>50.0000 nT/年・10年で 500.0000 nT</td><td>2255.0517%（10年）</td><td>基準値を年代で補正する</td></tr>
+<tr><td>磁気嵐（モデル）</td><td>数百 nT 級</td><td>異常を圧倒する</td><td>嵐の日は測らない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-geomagnetismAuditMap-timevar" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="時間変化と補正の監査。日変化30.0000nTと球異常22.1724nT、割合135.3031%とKT潮汐25.1843%、永年変化500.0000nT、日変化の曲線。"></svg>
+<script type="application/json" id="scene-geomagnetismAuditMap-timevar">{"type":"geomagnetismAuditMap","phase":"timevar","dipoleM":7.94e22,"reM":6371000,"lambdaDeg":35,"declDeg":-7,"sphereRM":500,"dkappa":0.05,"sphereZM":2000,"gammaPHzT":42577478.92,"curieC":580,"gradCKm":25,"ztKm":5,"z0Km":15,"diurnalNT":30,"secularNTYr":50,"travelM":10000,"qVal":2,"airHM":1000,"dispXHm":1001.3658,"dispFHz":1842.779,"dispDZNT":22.1724}</script>
+<p>時間変化と補正の監査をします。決め手は「異常と比べる」です。日変化が異常を超えること、永年変化が年代で効くこと、嵐の日は分離できないことが監査点です。監査の手順は「時間変化を異常の割合で比べたか」「基準点補正を入れたか」「嵐の日を除外したか」です。次の④では、キュリー深度と古地磁気を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>日変化 30.0000 nT（135.3031%）と永年変化 500.0000 nT（10年）です。次の④では、磁性が消える深さを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 日変化 30.0000 nT が球異常 22.1724 nT の 135.3031% で KT の潮汐 25.1843% より大きいこと、永年変化 50.0000 nT/年が 10.0000 年で 500.0000 nT（2255.0517%）になること、磁気嵐では数百 nT 級の乱れで異常と分離できないことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ キュリー深度と古地磁気の監査：底が磁性を決める</h2>
+<p>キュリー深度と古地磁気を監査します。スペクトル法モデルでは、磁性層の上面 zt = <strong>5.0000 km</strong>、重心深度 z0 = <strong>15.0000 km</strong> から底面（キュリー深度）zb = 2z0−zt = <strong>25.0000 km</strong>（磁性層の厚さ 20.0000 km）です。地温勾配 25.0000 °C/km では温度は zt で <strong>125.0000 °C</strong>、z0 で <strong>375.0000 °C</strong>、zb で <strong>625.0000 °C</strong> になり、キュリー温度 580.0000 °C を超えます。逆に 580.0000 °C が 25.0000 km なら勾配は <strong>23.2000 °C/km</strong> で、勾配 25.0000 °C/km では 580.0000 °C の深度は <strong>23.2000 km</strong> です——スペクトル法の zb と地温の 580.0000 °C 深度は、勾配モデルの置き方でずれることを監査します。古地磁気では cotp = tanI/2 より p = <strong>55.0000°</strong>（= 90.0000°−λ）で、岩石に残った伏角から古緯度が戻ります。残留磁化は誘導だけのモデルを崩します：Q = <strong>2.0000</strong>（残留が誘導の2倍）が同方向なら最大値は <strong>66.5173 nT</strong>（<strong>3.0000 倍</strong>）、逆方向なら <strong>−22.1724 nT</strong>（符号が反転する）です。図では、深さと温度の棒、地温直線とキュリー温度の交点、残留磁化の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>意味</th></tr>
+<tr><td>zt / z0 / zb</td><td>5.0000 / 15.0000 / 25.0000 km</td><td>zb = 2z0−zt、層厚 20.0000 km</td></tr>
+<tr><td>温度（zt/z0/zb）</td><td>125.0000 / 375.0000 / 625.0000 °C</td><td>勾配 25.0000 °C/km</td></tr>
+<tr><td>580.0000 °C の深度</td><td>23.2000 km（勾配 23.2000 °C/km なら 25.0000 km）</td><td>地温モデルとのずれ</td></tr>
+<tr><td>古地磁気 p</td><td>55.0000°（90.0000°−λ）</td><td>cotp = tanI/2</td></tr>
+<tr><td>Q = 2.0000 同方向 / 逆方向</td><td>66.5173 nT（3.0000 倍）/ −22.1724 nT</td><td>誘導だけのモデルは崩れる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-geomagnetismAuditMap-curie" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="キュリー深度と古地磁気の監査。zt5.0000・z015.0000・zb25.0000km、温度625.0000°Cとキュリー温度580.0000°Cの交点23.2000km、残留磁化66.5173と−22.1724nT。"></svg>
+<script type="application/json" id="scene-geomagnetismAuditMap-curie">{"type":"geomagnetismAuditMap","phase":"curie","dipoleM":7.94e22,"reM":6371000,"lambdaDeg":35,"declDeg":-7,"sphereRM":500,"dkappa":0.05,"sphereZM":2000,"gammaPHzT":42577478.92,"curieC":580,"gradCKm":25,"ztKm":5,"z0Km":15,"diurnalNT":30,"secularNTYr":50,"travelM":10000,"qVal":2,"airHM":1000,"dispXHm":1001.3658,"dispFHz":1842.779,"dispDZNT":22.1724}</script>
+<p>キュリー深度と古地磁気の監査をします。決め手は「底と残留」で分けることです。zb が磁性層の底であること、地温モデルで 580.0000 °C 深度とずれること、伏角から古緯度が戻ること、残留磁化で符号まで反転することが監査点です。監査の手順は「zb = 2z0−zt を確かめたか」「地温の往復をしたか」「Q の向きを区別したか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>zb = 25.0000 km と Q = 2.0000、p = 55.0000° です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ zt = 5.0000・z0 = 15.0000・zb = 25.0000 km（層厚 20.0000 km）、温度が 125.0000/375.0000/625.0000 °C で 580.0000 °C の深度が 23.2000 km（勾配 23.2000 °C/km なら 25.0000 km）であること、p = 55.0000° で伏角から古緯度が戻ること、Q = 2.0000 で同方向 66.5173 nT（3.0000 倍）・逆方向 −22.1724 nT であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：半値幅と零交差を読む</h2>
+<p>グラフを監査します。規格化プロファイルは球 (2−u²)/(1+u²)^(5/2)/2 と円柱 (1−u²)/(1+u²)²（u = x/z）で、半値幅係数は <strong>0.5007</strong> と <strong>0.4859</strong>、零交差は <strong>√2 = 1.4142</strong> と <strong>1.0000</strong>、負ローブは <strong>−0.0179</strong> と <strong>−0.1250</strong> の違いを注記します。球と円柱の半値点は近く（係数の差 0.0148）、半値幅だけでは幾何を分けにくい一方、零交差と負ローブの深さが幾何を分けます。B(λ) 曲線は <strong>30704.1930 → 61408.3860 nT</strong> へ単調に増え、λ = 35.0000° の点が 43280.6046 nT です。I(λ) 曲線は tanI = 2tanλ で対角線 I = λ より上にあり、λ = 35.0000° で I = 54.4704°（差 19.4704°）です。図では、規格化プロファイルと半値点・零交差点・最小値点、B(λ) 曲線と 35° の点、I(λ) 曲線と対角線が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>読める量</th><th>値</th></tr>
+<tr><td>球の規格化曲線</td><td>半値幅・零交差・負ローブ</td><td>0.5007・1.4142・−0.0179</td></tr>
+<tr><td>円柱の規格化曲線</td><td>半値幅・零交差・負ローブ</td><td>0.4859・1.0000・−0.1250</td></tr>
+<tr><td>B(λ) 曲線</td><td>35° の値</td><td>43280.6046 nT</td></tr>
+<tr><td>I(λ) 曲線</td><td>35° の値と対角線との差</td><td>54.4704°・差 19.4704°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-geomagnetismAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。球の半値幅0.5007と円柱0.4859、零交差1.4142と1.0000、負ローブ−0.0179と−0.1250、B曲線とI曲線の35°点。"></svg>
+<script type="application/json" id="scene-geomagnetismAuditMap-graph">{"type":"geomagnetismAuditMap","phase":"graph","dipoleM":7.94e22,"reM":6371000,"lambdaDeg":35,"declDeg":-7,"sphereRM":500,"dkappa":0.05,"sphereZM":2000,"gammaPHzT":42577478.92,"curieC":580,"gradCKm":25,"ztKm":5,"z0Km":15,"diurnalNT":30,"secularNTYr":50,"travelM":10000,"qVal":2,"airHM":1000,"dispXHm":1001.3658,"dispFHz":1842.779,"dispDZNT":22.1724}</script>
+<p>グラフの監査をします。決め手は「半値点・零交差点・最小値点」です。半値点が近くても零交差と負ローブで幾何が分かれること、B(λ) が単調であること、I(λ) が対角線より上にあることが監査点です。監査の手順は「半値線との交点を自点で読んだか」「零交差を幾何で比べたか」「35° の点を曲線上で確かめたか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>半値幅係数 0.5007 と零交差 1.4142 です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 規格化プロファイルで球の半値幅が 0.5007・円柱が 0.4859、零交差が 1.4142 と 1.0000、負ローブが −0.0179 と −0.1250 で幾何が分かれること、B(λ) 曲線が 30704.1930 から 61408.3860 nT へ増えて 35° で 43280.6046 nT であること、I(λ) 曲線が対角線より上で 35° で 54.4704°（差 19.4704°）であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①伏角 I を緯度 λ と思う：λ = 35.0000° で誤差 <strong>19.4704°</strong>（I = 54.4704° が正しい値です）。罠②磁気の半値幅に重力の係数 0.7664 を使う：z = <strong>1306.5481 m</strong>（厳密な係数 0.7664209 で割った値、<strong>−34.6726%</strong> の過小評価）になります。表示 0.7664 で割ると 1306.5837 m で、厳密値から判定します。罠③双極子の減衰を 1/r² と思う：2Re で比は <strong>0.2500</strong> と読みますが、正しくは <strong>0.1250</strong> で、赤道場は <strong>3838.0241 nT</strong>（λ = 35.0000° では 5410.0756 nT）です。罠④nT と µT の取り違え：43280.6046 nT を µT と読むと <strong>1000.0000 倍</strong>です（正しくは 43.2806 µT）。罠⑤偏角の符号：D = −7.0000° の符号反転で、10.0000 km 先の位置は −1218.6934 m と +1218.6934 m に分かれ、誤差は <strong>2437.3869 m</strong> です。罠⑥日変化を補正しない：<strong>30.0000 nT</strong> が異常 22.1724 nT より大きく、異常に化けます。罠⑦球の式を円柱に使う（または逆）：最大値が <strong>2.9756 倍</strong>ずれます（22.1724 nT と 65.9765 nT）。罠⑧残留磁化を無視する：Q = 2.0000 逆方向で符号が反転し、誘導だけの +22.1724 nT に対して <strong>−22.1724 nT</strong> になります。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①I=λ誤認</td><td>I = 54.4704° を緯度と読む（誤差 19.4704°）</td><td>λ = 35.0000°</td></tr>
+<tr><td>②重力係数</td><td>z = 1306.5481 m（−34.6726%）</td><td>z = 2000.0000 m</td></tr>
+<tr><td>③1/r²誤認</td><td>比 0.2500</td><td>比 0.1250・3838.0241 nT</td></tr>
+<tr><td>④nT/µT誤読</td><td>43280.6046 µT（1000.0000 倍）</td><td>43.2806 µT</td></tr>
+<tr><td>⑤偏角符号</td><td>−1218.6934 m（誤差 2437.3869 m）</td><td>+1218.6934 m</td></tr>
+<tr><td>⑥日変化未補正</td><td>30.0000 nT が異常に化ける</td><td>球異常 22.1724 nT</td></tr>
+<tr><td>⑦球円柱取違</td><td>22.1724 nT（球の式）</td><td>65.9765 nT（2.9756 倍）</td></tr>
+<tr><td>⑧残留無視</td><td>+22.1724 nT（誘導のみ）</td><td>−22.1724 nT（符号反転）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-geomagnetismAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。I誤認54.4704°、重力係数で1306.5481m、比0.2500と0.1250、偏角−1218.6934m、日変化30.0000nT、残留で符号反転。"></svg>
+<script type="application/json" id="scene-geomagnetismAuditMap-trap">{"type":"geomagnetismAuditMap","phase":"trap","dipoleM":7.94e22,"reM":6371000,"lambdaDeg":35,"declDeg":-7,"sphereRM":500,"dkappa":0.05,"sphereZM":2000,"gammaPHzT":42577478.92,"curieC":580,"gradCKm":25,"ztKm":5,"z0Km":15,"diurnalNT":30,"secularNTYr":50,"travelM":10000,"qVal":2,"airHM":1000,"dispXHm":1001.3658,"dispFHz":1842.779,"dispDZNT":22.1724}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。方位の取り違え、係数の取り違え、冪の取り違え、単位の取り違え、符号の取り違え、幾何の取り違えが監査点です。監査の手順は「I と λ のどちらを使ったか」「磁気の係数 0.5007 を使ったか」「残留磁化を入れたか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい z = 2000.0000 m と λ = 35.0000° です。次の⑦では、測定値から素子へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で誤差 19.4704°、罠②で z = 1306.5481 m（−34.6726%、表示係数では 1306.5837 m）、罠③で比 0.2500 対 0.1250・3838.0241 nT、罠④で 1000.0000 倍、罠⑤で誤差 2437.3869 m、罠⑥で 30.0000 nT が異常より大きいこと、罠⑦で 2.9756 倍、罠⑧で符号反転 −22.1724 nT であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：測定値から地下と方位へ戻る</h2>
+<p>逆算測定をします。球は x½ = 1001.3658 m から <strong>z = 2000.0000 m</strong>、ΔZmax = 22.1724 nT から <strong>m = 8.8690×10⁸ A·m²</strong> が戻り、R = 500.0000 m を仮定すれば <strong>Δκ = 0.0500</strong> です。伏角 I = 54.4704° からは tanλ = tanI/2 で <strong>λ = 35.0000°</strong>、陽子歳差 f = 1842.7790 Hz からは <strong>B = 43280.6046 nT</strong>、zb = 25.0000 km と zt = 5.0000 km からは <strong>z0 = 15.0000 km</strong> が戻ります。表示値からの逆算のずれも監査します：表示 f = 1842.7790 Hz からは B = <strong>43280.6039 nT</strong>（厳密値 43280.6046 nT と 0.0007 nT の差）、表示 ΔZmax = 22.1724 nT からは m = <strong>886896000.0000 A·m²</strong>（厳密値 886897634.7633 との差）になり、表示 x½ = 1001.3658 m からは z = 2000.0000 m で 4桁では差が見えません——丸めた表示からの逆算はずれることも、ずれる量で監査します。図では、測定値から素子への逆算の箱が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>逆算</th><th>表示値からの逆算</th></tr>
+<tr><td>x½ = 1001.3658 m</td><td>z = 2000.0000 m</td><td>2000.0000 m（4桁では差なし）</td></tr>
+<tr><td>ΔZmax = 22.1724 nT</td><td>m = 8.8690×10⁸ A·m²、Δκ = 0.0500</td><td>m = 886896000.0000 A·m²</td></tr>
+<tr><td>I = 54.4704°</td><td>λ = 35.0000°</td><td>—</td></tr>
+<tr><td>f = 1842.7790 Hz</td><td>B = 43280.6046 nT</td><td>43280.6039 nT</td></tr>
+<tr><td>zb = 25.0000 km、zt = 5.0000 km</td><td>z0 = 15.0000 km</td><td>—</td></tr>
+</table>
+<svg class="fig" data-scene="scene-geomagnetismAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。x½からz=2000.0000m、ΔZmaxからm、Iからλ=35.0000°、fからB=43280.6046nT、zbからz0=15.0000km。"></svg>
+<script type="application/json" id="scene-geomagnetismAuditMap-inverse">{"type":"geomagnetismAuditMap","phase":"inverse","dipoleM":7.94e22,"reM":6371000,"lambdaDeg":35,"declDeg":-7,"sphereRM":500,"dkappa":0.05,"sphereZM":2000,"gammaPHzT":42577478.92,"curieC":580,"gradCKm":25,"ztKm":5,"z0Km":15,"diurnalNT":30,"secularNTYr":50,"travelM":10000,"qVal":2,"airHM":1000,"dispXHm":1001.3658,"dispFHz":1842.779,"dispDZNT":22.1724}</script>
+<p>逆算測定の監査をします。決め手は「測定値を厳密値のまま戻し、往復で確かめる」です。x½ と ΔZmax の組で z と m が戻ること、表示値からの逆算がずれること（B と m）、仮定（R）を明記して Δκ を出すことが監査点です。監査の手順は「逆算を往復したか」「表示値で逆算していないか」「仮定を明記したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>z = 2000.0000 m と m = 8.8690×10⁸ A·m² です。次の⑧では、深さと高度の変化を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ x½ = 1001.3658 m から z = 2000.0000 m、ΔZmax = 22.1724 nT から m = 8.8690×10⁸ A·m²・Δκ = 0.0500、I = 54.4704° から λ = 35.0000°、f = 1842.7790 Hz から B = 43280.6046 nT（表示値からは 43280.6039 nT・m = 886896000.0000）、zb と zt から z0 = 15.0000 km であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：深さと高度で異常は消える</h2>
+<p>変化と極限を監査します。z = 1000/2000/4000 m では球の ΔZmax = <strong>177.3795/22.1724/2.7716 nT</strong>（1/z³）、x½ = <strong>500.6829/1001.3658/2002.7316 m</strong> で、円柱の ΔZmax = <strong>263.9061/65.9765/16.4941 nT</strong>（1/z²）、x½ = 485.8683/971.7365/1943.4731 m です。航空機観測（地上 1000.0000 m、実効 z = 3000.0000 m）は球で係数 <strong>0.2963</strong>、ΔZmax = <strong>6.5696 nT</strong>、x½ = <strong>1502.0487 m</strong>（円柱では 29.3229 nT）です。上方接続 e^(−2πh/λ)（h = 1000.0000 m）は λ = 1000.0000 m で <strong>0.0019</strong>（厳密 0.0018674）、λ = 5000.0000 m で <strong>0.2846</strong>、λ = 20000.0000 m で <strong>0.7304</strong> で、KT の重力と同じ減衰が磁気でも成り立ちます——短い波長は高度で消えます。R を 2 倍（1000.0000 m、球の上面は深さ 1000.0000 m）にすると ΔZmax = <strong>177.3795 nT</strong>（<strong>8.0000 倍</strong>）です。一様に磁化した球の外部場は中心の双極子と等しいこと——KT の殻定理の磁気版——を監査します。極限では、Δκ→0 で異常→0、m 一定で z→∞ では ΔZmax→0・幅→∞ となり、深さより細かい構造は地表では解けません。さらにキュリー温度を超えると磁性が消えるため、キュリー深度より深い構造は磁気では見えません。図では、z 変化・航空機・上方接続・R2倍の棒が見えます。これで監査は閉じます。Beq・B・I・D・m・ΔZmax・x½・z・zb・Q という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>ケース</th><th>球 ΔZmax</th><th>球 x½</th><th>円柱 ΔZmax</th></tr>
+<tr><td>z = 1000.0000 m</td><td>177.3795 nT</td><td>500.6829 m</td><td>263.9061 nT</td></tr>
+<tr><td>基準 z = 2000.0000 m</td><td>22.1724 nT</td><td>1001.3658 m</td><td>65.9765 nT</td></tr>
+<tr><td>z = 4000.0000 m</td><td>2.7716 nT</td><td>2002.7316 m</td><td>16.4941 nT</td></tr>
+<tr><td>航空機（実効 z = 3000 m）</td><td>6.5696 nT（係数 0.2963）</td><td>1502.0487 m</td><td>29.3229 nT</td></tr>
+<tr><td>R 2倍（1000.0000 m）</td><td>177.3795 nT（8.0000 倍）</td><td>上面深さ 1000.0000 m</td><td>—</td></tr>
+</table>
+<table>
+<tr><th>極限</th><th>変化前</th><th>変化後</th></tr>
+<tr><td>Δκ→0</td><td>ΔZmax = 22.1724 nT</td><td>異常→0</td></tr>
+<tr><td>z→∞（m 一定）</td><td>ΔZmax = 22.1724 nT、x½ = 1001.3658 m</td><td>ΔZmax→0、幅→∞（解けない）</td></tr>
+<tr><td>λ = 1000.0000 m（上方接続）</td><td>地表の異常</td><td>×0.0019（ほぼ消える）</td></tr>
+<tr><td>キュリー温度超え</td><td>磁性層 zb = 25.0000 km</td><td>磁性が消え、深部は見えない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-geomagnetismAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。z=1000で177.3795nT、z=4000で2.7716nT、航空機6.5696nT、上方接続0.7304と0.0019、R2倍177.3795nT。"></svg>
+<script type="application/json" id="scene-geomagnetismAuditMap-limit">{"type":"geomagnetismAuditMap","phase":"limit","dipoleM":7.94e22,"reM":6371000,"lambdaDeg":35,"declDeg":-7,"sphereRM":500,"dkappa":0.05,"sphereZM":2000,"gammaPHzT":42577478.92,"curieC":580,"gradCKm":25,"ztKm":5,"z0Km":15,"diurnalNT":30,"secularNTYr":50,"travelM":10000,"qVal":2,"airHM":1000,"dispXHm":1001.3658,"dispFHz":1842.779,"dispDZNT":22.1724}</script>
+<p>変化と極限の監査をします。z の変化では、浅いほど異常が強く狭く、球と円柱で冪が違うことが要点です。高度の変化では、短い波長から消えることが要点です。極限では、深さより細かい構造とキュリー深度より深い構造は地表では解けないことが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>z = 1000.0000 m で球 ΔZmax = 177.3795 nT、航空機で 6.5696 nT、R 2倍で 177.3795 nT、極限 z→∞ で ΔZmax→0・幅→∞ です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ z = 1000/2000/4000 m で球 ΔZmax = 177.3795/22.1724/2.7716 nT（1/z³）・x½ = 500.6829/1001.3658/2002.7316 m、円柱 ΔZmax = 263.9061/65.9765/16.4941 nT（1/z²）であること、航空機で係数 0.2963・ΔZmax = 6.5696 nT・x½ = 1502.0487 m、上方接続が λ = 1000/5000/20000 m で 0.0019/0.2846/0.7304、R 2倍で ΔZmax = 177.3795 nT（8.0000 倍・上面深さ 1000.0000 m）、極限 Δκ→0 で異常→0・z→∞ で ΔZmax→0・幅→∞ であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第128問です。切り分けでは、双極子の場が方位を決め、異常の最大値ではなく幅が地下を決め、磁性が消える深さより下は磁気では見えないことを見ました。①双極子場と方位の監査では、成分と伏角・偏角・歳差を見ました。②異常と地下モデルの監査では、球・円柱の最大値と半値幅・零交差・負ローブ、非一意性を見ました。③時間変化と補正の監査では、日変化が異常を超えることと基準点補正を見ました。④キュリー深度と古地磁気の監査では、zb = 2z0−zt と残留磁化の符号反転を見ました。⑤グラフの監査では、半値幅 0.5007 と 0.4859・零交差 1.4142 と 1.0000 の違いを見ました。⑥罠の監査では、方位・係数・冪・単位・符号・幾何の取り違え8つを見ました。⑦逆算測定では、x½ と ΔZmax からの逆算と表示値のずれを見ました。⑧変化と極限の監査では、1/z³ と 1/z²・上方接続・キュリー温度の壁を見ました。主シナリオの B は 43280.6046 nT、I は 54.4704°、球の ΔZmax は 22.1724 nT、x½ は 1001.3658 m、zb は 25.0000 km です。双極子場と方位・異常と地下モデル・時間変化と補正・キュリー深度と古地磁気で切り分け、橋渡し量「Beq・B・I・D・m・ΔZmax・x½・z・zb・Q」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="gravity-geodesy-audit-map.html">組み合わせ問題KT：切り分けマップ第127問 重力探査と測地の監査——重力の異常が地下を映し、楕円体とジオイドが高度を分ける：切り分けマップ→測定と補正の監査→異常と地下モデルの監査→測地と高度の監査→時間変化と衛星重力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KT は 1/r² の重力で地下を見る問題で、本問は双極子 1/r³ で地下を見ます）、<a href="seismic-exploration-audit-map.html">組み合わせ問題KS：切り分けマップ第126問 地震波と地下探査の監査——P波とS波の時間差が距離、屈折波が地層を映す：切り分けマップ→走時条件の監査→屈折波と臨界角の監査→P波・S波と震源距離の監査→減衰とマグニチュードの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KS は波の走時で地下を見る問題で、本問は静的な磁場で地下を見ます）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGeomagnetismAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
