@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>対生成と消滅を監査します。設定は、光子が核のそばで電子・陽電子対に変わるモデルで、代表例は E<sub>γ</sub> = 2000000.0000 eV の光子が Pb 核のそばで対生成する場合です。求めるものは、(1) 対生成の境目、(2) 真空で禁止される理由と核の役割、(3) 余剰エネルギーの分配と角度、(4) 消滅の2光子と PET、(5) グラフの形、(6) 罠7つ、(7) 消滅光子からの逆算、(8) 高エネルギーへの変化と極限、です。答えの一部は先に言っておくと、境目は E<sub>th</sub> = <strong>1022000.0000 eV</strong>（2個分 2m<sub>e</sub>c²）で、波長では λ<sub>th</sub> = <strong>1.213307 pm</strong>（λ<sub>C</sub>/2）です。2000000.0000 eV では余剰 978000.0000 eV が対の運動エネルギーになり、共線の等分配では核の反跳まで入れて各 <strong>488999.8990 eV</strong>、核への運動量移行は q·c = 280838.8116 eV/c（自己無撞着値）です。消滅では、静止した対が <strong>511000.0000 eV の光子2個</strong>を反対向きに出し、飛行中の消滅では前方光子が最大 728481.3422 eV まで増えます。核心は、<strong>エネルギーの境目は2個分、運動量の受け皿は核、余剰の分け方は運動量移行 q が隠れ変数</strong>という切り分けです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>境目が 511000.0000 eV（1個分）だと思うこと</strong>です。対は電子と陽電子の2個で、静止エネルギーは2個分です。2つ目は、<strong>エネルギーさえ足りれば真空でも対生成できると思うこと</strong>です。光子は運動量も運ぶため、対の運動量とエネルギーを同時には満たせず、核が運動量を受け取る必要があります。3つ目は、<strong>消滅で 1022000.0000 eV の光子が1個出ると思うこと</strong>です。静止消滅では運動量の釣り合いから、511000.0000 eV の光子が2個・反対向きに出ます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「エネルギーの切り分け（境目は2個分 2m<sub>e</sub>c²）」「運動量の切り分け（核はエネルギーの受け皿ではなく運動量の受け皿）」「分配の切り分け（余剰の分け方と角度はエネルギーだけでは決まらず、核への運動量移行 q が隠れ変数）」「消滅の切り分け（静止消滅は 511000.0000 eV×2、飛行中は角度でエネルギーが変わる）」です。橋渡し量は、超過エネルギー E<sub>γ</sub>−2m<sub>e</sub>c²・運動量移行 q・511000.0000 eV 線・λ<sub>C</sub>/2・開き角 2φ です。</p>
+<p><strong>モデルの明記：</strong>モデル定数は hc = 1240.0000 eV·nm と m<sub>e</sub>c² = 511000.0000 eV です（KB と同じ）。コンプトン波長は λ<sub>C</sub> = hc/(m<sub>e</sub>c²) = 2.426614 pm です。陽子と電子の質量比は m<sub>p</sub>/m<sub>e</sub> = 1836 とし、Pb 核は M/m<sub>e</sub> = 208×1836 = 381888、C 核は M/m<sub>e</sub> = 12×1836 = 22032 とするモデルで、核の結合エネルギーは無視します。PET の減衰は μ = 0.1000 cm⁻¹（軟部組織のモデル値）、体厚は 20.0000 cm、TOF の光速は c = 3.00×10⁸ m/s とします。ミューオンは m<sub>μ</sub>c² = 105660000.0000 eV とするモデルです。光子は E = hc/λ と p·c = E で扱い、電子・陽電子は相対論的に扱います。表示は原則として小数4桁（β は小数6桁、ただし Pb 境目の β<sub>cm</sub> は小さいため小数8桁）とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>E<sub>th</sub></td><td>1022000.0000 eV</td><td>2m<sub>e</sub>c²</td></tr>
+<tr><td>λ<sub>th</sub></td><td>1.213307 pm</td><td>hc/E<sub>th</sub> = λ<sub>C</sub>/2</td></tr>
+<tr><td>E<sub>th</sub>（Pb 核）</td><td>1022002.6762 eV</td><td>2m<sub>e</sub>c²(1+m<sub>e</sub>/M)</td></tr>
+<tr><td>超過（E<sub>γ</sub> = 2000000.0000 eV）</td><td>978000.0000 eV</td><td>E<sub>γ</sub>−2m<sub>e</sub>c²</td></tr>
+<tr><td>KE 各（共線・自己無撞着）</td><td>488999.8990 eV</td><td>（超過−反跳）/2</td></tr>
+<tr><td>q<sub>min</sub>·c（解析式）</td><td>280838.5765 eV/c</td><td>E<sub>γ</sub>−√(E<sub>γ</sub>²−4(m<sub>e</sub>c²)²)</td></tr>
+<tr><td>静止消滅</td><td>511000.0000 eV×2</td><td>m<sub>e</sub>c²×2・反対向き</td></tr>
+<tr><td>E<sub>1</sub>（θ<sub>1</sub> = 60°）</td><td>600660.8622 eV</td><td>飛行中消滅の式</td></tr>
+</table>
+<p>土台になっている問題：<a href="compton-scattering-audit-map.html">組み合わせ問題KB：切り分けマップ第109問 コンプトン散乱の監査——光はエネルギーと運動量の両方を運ぶ：切り分けマップ→光子運動量の監査→保存則とΔλの監査→反跳電子の監査→束縛電子と未シフト線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KB は光子運動量 p = h/λ と Δλ の監査で、対生成の境目 α = 2 を上限として示しただけでした。KC はその境目の向こう側、対生成そのものを監査します）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KA は準位差と 13.6000 eV の監査でした。KC はポジトロニウムの結合 6.8000 eV（13.6000/2）で KA の準位に接続します）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IS は保存が系の選び方で決まる監査でした。KC は光子＋核を系に入れて初めて保存が閉じます）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は光子1個のエネルギー E = hf の監査でした。KC は光子が物質に変わる境目の監査です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で境目を監査します。②で運動量を監査します。③で余剰分配を監査します。④で消滅を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①境目の監査</td><td>E<sub>th</sub> = 2m<sub>e</sub>c²</td><td>λ<sub>th</sub> と KB・可視光との比</td><td><strong>1022000.0000 eV</strong></td></tr>
+<tr><td>②運動量の監査</td><td>真空では E<sub>min</sub> &gt; E<sub>γ</sub></td><td>不足と核標的の境目</td><td><strong>423326.2607 eV</strong></td></tr>
+<tr><td>③余剰分配の監査</td><td>2KE＋反跳 = 超過</td><td>φ と不等分配、q の閉合</td><td><strong>280838.5765 eV/c</strong></td></tr>
+<tr><td>④消滅の監査</td><td>E<sub>1</sub>＋E<sub>2</sub> = E<sub>tot</sub></td><td>E<sub>1</sub>(θ<sub>1</sub>) と PET</td><td><strong>511000.0000 eV</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>q<sub>min</sub> ≈ 2(m<sub>e</sub>c²)²/E<sub>γ</sub></td><td>E<sub>1</sub> 曲線と q<sub>min</sub> 曲線</td><td><strong>728481.3422 eV</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>境目・運動量・分配への立ち返り</td><td>罠7つ</td><td><strong>2044000.0000 eV</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>E<sub>1</sub> → KE</td><td>陽電子 KE と感度</td><td><strong>22992.7431 eV</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>q<sub>min</sub> → 0（0にはならない）</td><td>束化とミューオン対</td><td><strong>211.3200 MeV</strong></td></tr>
+</table>
+<ul>
+<li>① 境目——E<sub>th</sub> = 1022000.0000 eV、λ<sub>th</sub> = 1.213307 pm = λ<sub>C</sub>/2 です</li>
+<li>② 運動量——真空では 423326.2607 eV 不足し、Pb 境目は 1022002.6762 eV（反跳 2.6762 eV）です</li>
+<li>③ 分配——q·c は φ = 0° で 280838.8116、90° で 2000000.0000 eV/c へ増えます</li>
+<li>④ 消滅——静止は 511000.0000 eV×2、飛行中は θ<sub>1</sub> = 60° で E<sub>1</sub> = 600660.8622 eV です</li>
+<li>⑤ グラフ——E<sub>1</sub> は 90° で 511000.0000 eV を横切り、q<sub>min</sub> は漸近へ近づきます</li>
+<li>⑥ 罠：1個分・真空・1光子・λ<sub>C</sub>・511000 eV・等分配・電子標的、の7つです</li>
+<li>⑦ 逆算——E<sub>1</sub> = 600000.0000 eV から KE = 22992.7431 eV、感度は非対称です</li>
+<li>⑧ 極限——特性角は 14.6391° から 0.2928° へ、ミューオン対の境目は 211.3200 MeV です</li>
+</ul>
+<p>図の縮尺：マップの棒は 0.00009 px/eV です。①の E<sub>γ</sub> 軸は 0.0001409 px/eV、λ 軸は対数軸で 134.7 px/桁です。②の上段は横 0.0001409 px/eV・縦 0.000045 px/eV、下段の棒は 0.00009 px/eV です。③の矢印は 0.00008 px/eV（入射光子の矢印だけ模式長）、q の棒は 0.00007 px/eV で、角度は実角度です。④の矢印は 0.00009 px/eV で角度は実角度、PET の棒は 3 px/% です。⑤は上段 1.7222 px/°・0.00018 px/eV、下段 155 px/桁・0.00016 px/eV です。⑥は 0.00011 px/eV（罠6は 0.00016、罠7は 0.00007）、λ の棒は 60 px/pm です。⑦は E<sub>1</sub> 軸 0.12 px/eV、感度の棒 0.25 px/eV です。⑧の束化の矢印は実角度で長さは模式（84 px）、特性角の棒は 10 px/°、ミューオン対の棒は 1 px/MeV です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-pairProductionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、エネルギーの比較（1個分511000.0000eV、境目1022000.0000eV、例2000000.0000eV）。"></svg>
+<script type="application/json" id="scene-pairProductionAuditMap-map">{"type":"pairProductionAuditMap","phase":"map","hcEvNm":1240,"mec2Ev":511000,"mpMe":1836,"pbA":208,"cA":12,"egMainEv":2000000,"kePosEv":100000,"kePlusUneqEv":700000,"muPerCm":0.1,"bodyCm":20,"petXcm":5,"cMs":300000000,"muonMc2Ev":105660000,"e1ObsEv":600000,"kbLamPm":70,"visLamNm":550,"kaBindEv":13.6}</script>
+
+<div class="step" id="step1">
+<h2>① 境目の監査：2個分で初めて対になる</h2>
+<p>境目を監査します。対生成では電子と陽電子の2個が作られるため、静止エネルギーは2個分です。境目は E<sub>th</sub> = 2m<sub>e</sub>c² = 1022000.0000 eV です。波長では λ<sub>th</sub> = hc/E<sub>th</sub> = 1.213307 pm で、これは λ<sub>C</sub> = 2.426614 pm のちょうど半分、λ<sub>C</sub>/2 です。KB の X線 λ<sub>0</sub> = 70.0000 pm は λ<sub>th</sub> の 57.6935 倍長く、エネルギーが 57.6935 倍足りないため対生成できません。可視光 550.0000 nm（E = 2.2545 eV）との比は 453306.4516 倍です。図では、E<sub>γ</sub> 軸上の 511000.0000 eV（1個分、誤りの境目）と 1022000.0000 eV（正しい境目）、λ 対数軸上の λ<sub>th</sub>・λ<sub>C</sub>・KB の 70.0000 pm が見えます。境目より左の領域では、エネルギーが足りず対は作れません。次の②では、エネルギーが足りても真空では作れない理由を監査します。</p>
+<svg class="fig" data-scene="scene-pairProductionAuditMap-threshold" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="境目。Eγ軸上に511000.0000eVと1022000.0000eV、λ軸上にλ_th=1.213307pm、λ_C=2.426614pm、KBの70.0000pm。"></svg>
+<script type="application/json" id="scene-pairProductionAuditMap-threshold">{"type":"pairProductionAuditMap","phase":"threshold","hcEvNm":1240,"mec2Ev":511000,"mpMe":1836,"pbA":208,"cA":12,"egMainEv":2000000,"kePosEv":100000,"kePlusUneqEv":700000,"muPerCm":0.1,"bodyCm":20,"petXcm":5,"cMs":300000000,"muonMc2Ev":105660000,"e1ObsEv":600000,"kbLamPm":70,"visLamNm":550,"kaBindEv":13.6}</script>
+<p>境目の監査をします。決め手は「境目は2個分、λ<sub>th</sub> は λ<sub>C</sub>/2」です。λ<sub>th</sub>×E<sub>th</sub> = hc であることと、λ<sub>C</sub>/λ<sub>th</sub> = 2 ちょうどであることが、2つの監査点です。監査の手順は「静止エネルギーを2個分数えたか」「波長へ hc/λ で換算したか」「KB の 70.0000 pm と比べたか」です。次の②では、運動量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>E<sub>th</sub> = 1022000.0000 eV と λ<sub>C</sub>/2 です。次の②では、この境目でも真空では対が作れないことを運動量で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① E<sub>th</sub> = 1022000.0000 eV が 2m<sub>e</sub>c² であること、λ<sub>th</sub> = 1.213307 pm が λ<sub>C</sub> = 2.426614 pm の半分であること、KB の 70.0000 pm が 57.6935 倍・可視光 550.0000 nm が 453306.4516 倍足りないことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 運動量の監査：核は運動量の受け皿</h2>
+<p>運動量を監査します。真空では対生成は禁止されます。数値で示すと、対の全運動量 P に対して対の最小エネルギーは √((Pc)²＋(2m<sub>e</sub>c²)²) です（e⁺e⁻ が一緒に動くときに最小）。光子は E = Pc なので、この最小値に常に達しません。E<sub>γ</sub> = 1022000.0000 eV では最小対エネルギーは 1445326.2607 eV で 423326.2607 eV 不足し、E<sub>γ</sub> = 2000000.0000 eV でも 2245992.8762 eV で 245992.8762 eV 不足します。重心系の言い方では、光子はどの慣性系でも運動量0になれないため、運動量0の対とは釣り合えません。核が近くにあると、核が運動量を受け取ることで保存が閉じます（IS の系の切り分け：光子＋核を系に入れる）。核標的の境目は E<sub>th</sub> = 2m<sub>e</sub>c²(1＋m<sub>e</sub>/M) です。Pb 核では 1022002.6762 eV（＋2.6762 eV）で、境目では核の反跳 KE が 2.6762 eV、e⁺e⁻ は各 7.0077×10⁻⁶ eV（β<sub>cm</sub> = 0.00000524）でほぼ静止します。p²/2M の見積もり 2.6762 eV と一致します。C 核では 1022046.3871 eV（＋46.3871 eV）です。電子が標的の三重生成では境目は 4m<sub>e</sub>c² = 2044000.0000 eV で、境目では3粒子が一緒に β<sub>cm</sub> = 0.800000（γ = 1.666667）で動き、KE は各 340666.6667 eV、合計 1022000.0000 eV です。この β = 0.800000 は KB の γ線 α = 1 の反跳 β と同じ 3-4-5 三角形（γ = 5/3）です。図では、光子の直線 E = Pc と対の最小エネルギー曲線の開き（不足）、Pb・C・電子標的の境目の棒が見えます。核はエネルギーをほとんど受け取らず（Pb で 2.6762 eV）、運動量だけを受け取ります。次の③では、余剰エネルギーの分配を監査します。</p>
+<svg class="fig" data-scene="scene-pairProductionAuditMap-momentum" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="運動量。真空禁止の不足（1022000eVで423326.2607eV、2000000eVで245992.8762eV）と、核標的の境目（Pb1022002.6762eV、C1022046.3871eV、三重生成2044000.0000eV）。"></svg>
+<script type="application/json" id="scene-pairProductionAuditMap-momentum">{"type":"pairProductionAuditMap","phase":"momentum","hcEvNm":1240,"mec2Ev":511000,"mpMe":1836,"pbA":208,"cA":12,"egMainEv":2000000,"kePosEv":100000,"kePlusUneqEv":700000,"muPerCm":0.1,"bodyCm":20,"petXcm":5,"cMs":300000000,"muonMc2Ev":105660000,"e1ObsEv":600000,"kbLamPm":70,"visLamNm":550,"kaBindEv":13.6}</script>
+<p>運動量の監査をします。決め手は「対の最小エネルギーは光子より大きく、核は運動量の受け皿」です。不足 423326.2607 eV が正であることと、Pb 境目の超過 2.6762 eV が核反跳 KE と一致することが、2つの監査点です。監査の手順は「系に核を入れたか」「最小エネルギーを √( (Pc)²＋(2m<sub>e</sub>c²)² ) で求めたか」「境目で全粒子が一緒に動く条件を使ったか」です。次の③では、余剰分配を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>真空では 423326.2607 eV（1022000.0000 eV 光子）・245992.8762 eV（2000000.0000 eV 光子）不足します。Pb 境目は 1022002.6762 eV、C 境目は 1022046.3871 eV、三重生成は 2044000.0000 eV・β = 0.800000 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 真空では対の最小エネルギーが 1445326.2607 eV・2245992.8762 eV で 423326.2607 eV・245992.8762 eV 不足すること、Pb 境目が 1022002.6762 eV（反跳 2.6762 eV、β<sub>cm</sub> = 0.00000524）・C 境目が 1022046.3871 eV であること、三重生成が 2044000.0000 eV・β = 0.800000・KE 各 340666.6667 eV であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 余剰分配の監査：qが隠れ変数</h2>
+<p>余剰分配を監査します。E<sub>γ</sub> = 2000000.0000 eV、Pb 標的では超過は 978000.0000 eV です。反跳を落とした等分配では KE は各 489000.0000 eV、p<sub>e</sub>·c = 859580.7117 eV、β = 0.859581、γ = 1.956947 です。反跳まで入れた自己無撞着解では、開き角の半分 φ ごとに下表のようになります。共線（φ = 0°）では q·c = 280838.8116 eV/c、反跳 KE = 0.2021 eV、KE は各 488999.8990 eV です。反跳エネルギーを落とした解析式 q<sub>min</sub>·c = E<sub>γ</sub>−√(E<sub>γ</sub>²−4(m<sub>e</sub>c²)²) = 280838.5765 eV/c とは 0.2351 eV/c だけ違い、この差が反跳エネルギーの有無です。ページでは自己無撞着値を正とし、489000.0000 eV は近似として区別します。φ = 90° では縦運動量は全部核へ行き、q·c = 2000000.0000 eV/c、反跳は 10.2488 eV でも KE は各 488994.8756 eV とほとんど変わりません。核は運動量を大きく受け取っても、エネルギーはほとんど受け取りません。不等分配も可能です。KE⁺ = 700000.0000 eV（β = 0.906612、p·c = 1097907.0999 eV）と置くと、共線では KE⁻ = 277999.7680 eV（β = 0.761933、p·c = 601165.2301 eV）、q·c = 300927.6700 eV/c、反跳 0.2320 eV です。余剰の分け方は連続分布で、角度もエネルギーだけでは決まりません。核への運動量移行 q が隠れ変数です。図では、φ = 30° の実角度の矢印（運動量の閉合が見えます）と、φ ごとの q·c の棒が見えます。次の④では、消滅を監査します。</p>
+<table>
+<tr><th>φ (°)</th><th>KE 各 (eV)</th><th>q·c (eV/c)</th><th>Pb 反跳 KE (eV)</th></tr>
+<tr><td>0</td><td>488999.8990</td><td>280838.8116</td><td>0.2021</td></tr>
+<tr><td>30</td><td>488999.6653</td><td>511163.2085</td><td>0.6695</td></tr>
+<tr><td>60</td><td>488998.3339</td><td>1140421.2266</td><td>3.3323</td></tr>
+<tr><td>90</td><td>488994.8756</td><td>2000000.0000</td><td>10.2488</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pairProductionAuditMap-sharing" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="余剰分配。φ=30°でKE各488999.6653eV、q·c=511163.2085eV/c。q·cはφ=0°で280838.8116、60°で1140421.2266、90°で2000000.0000eV/c。不等分配700000.0000/277999.7680eV。"></svg>
+<script type="application/json" id="scene-pairProductionAuditMap-sharing">{"type":"pairProductionAuditMap","phase":"sharing","hcEvNm":1240,"mec2Ev":511000,"mpMe":1836,"pbA":208,"cA":12,"egMainEv":2000000,"kePosEv":100000,"kePlusUneqEv":700000,"muPerCm":0.1,"bodyCm":20,"petXcm":5,"cMs":300000000,"muonMc2Ev":105660000,"e1ObsEv":600000,"kbLamPm":70,"visLamNm":550,"kaBindEv":13.6}</script>
+<p>余剰分配の監査をします。決め手は「2KE＋反跳 = 超過、運動量は q まで入れて閉じる」です。φ = 30° で 2·p<sub>e</sub>·c·cosφ＋q·c = 2000000.0000 eV/c であることと、解析 q<sub>min</sub> と自己無撞着 q の差 0.2351 eV/c が反跳エネルギーに帰属することが、2つの監査点です。監査の手順は「エネルギーと運動量の両方を閉じたか」「489000.0000 eV を近似として区別したか」「不等分配でも閉合が成り立つか」です。次の④では、消滅を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>超過は 978000.0000 eV です。KE 各は φ = 0° で 488999.8990 eV、90° で 488994.8756 eV、q·c は 280838.8116 eV/c から 2000000.0000 eV/c へ増えます。不等分配は 700000.0000/277999.7680 eV です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 超過が 978000.0000 eV であること、等分配（反跳なし）が KE 各 489000.0000 eV・p<sub>e</sub>·c = 859580.7117 eV・β = 0.859581 であること、自己無撞着解が φ = 0° で KE 488999.8990 eV・q·c = 280838.8116 eV/c、30° で 488999.6653 eV・511163.2085 eV/c、60° で 488998.3339 eV・1140421.2266 eV/c、90° で 488994.8756 eV・2000000.0000 eV/c であること、解析 q<sub>min</sub> = 280838.5765 eV/c との差 0.2351 eV/c が反跳エネルギーであること、不等分配 700000.0000/277999.7680 eV（β = 0.906612/0.761933、q·c = 300927.6700 eV/c）でも閉合が成り立つことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 消滅の監査：二つの光子になる</h2>
+<p>消滅を監査します。静止した対の消滅では、511000.0000 eV の光子が2個、反対向きに出ます。各光子の波長は 2.426614 pm = λ<sub>C</sub> です。1個の 1022000.0000 eV 光子は運動量 1022000.0000/c ≠ 0 を持つため、静止対（運動量0）とは釣り合わず禁止されます。飛行中消滅では角度でエネルギーが変わります。陽電子 KE = 100000.0000 eV（β⁺ = 0.548220）、電子は静止とすると、E<sub>tot</sub> = 1122000.0000 eV、p<sub>tot</sub>·c = 334962.6845 eV です。第1光子のエネルギーは E<sub>1</sub>(θ<sub>1</sub>) = (E<sub>tot</sub>²−p<sub>tot</sub>²c²)/(2(E<sub>tot</sub>−p<sub>tot</sub>·c·cosθ<sub>1</sub>)) で、分子は 1146684000000 = 2m<sub>e</sub>c²·E<sub>tot</sub> です。下表のとおり、θ<sub>1</sub> = 90° で E<sub>1</sub> = 511000.0000 eV ちょうど、E<sub>2</sub> = 611000.0000 eV（陽電子の全エネルギーと一致）です。θ<sub>1</sub> = 60° では θ<sub>2</sub> = −86.1911°、2光子のなす角は 146.1911° で、反対向きではありません。ポジトロニウムでは結合 6.8000 eV（KA の 13.6000 eV の半分、換算質量 m<sub>e</sub>/2）の分だけ光子が減り、各 510996.6000 eV（λ = 2.426631 pm）です。PET では、μ = 0.1000 cm⁻¹ のモデルで半価層は 6.9315 cm、体厚 20.0000 cm で両光子同時通過率は e<sup>−μL</sup> = 13.5335% です。源の位置によらず、x = 5 cm 側 60.6531% × 15 cm 側 22.3130% = 13.5335% で、中心でも各 36.7879% の積が同じ 13.5335% です。TOF では Δt = 200 ps で Δx = cΔt/2 = 30.0000 mm（100 ps で 15.0000 mm、400 ps で 60.0000 mm）です。陽電子は熱化してから消滅するため消滅点は生成点とずれ、これが分解能の限界になります。図では、静止消滅の反対向き2光子、飛行中 θ<sub>1</sub> = 60° の2光子（なす角 146.1911°）、PET の通過率の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>θ<sub>1</sub> (°)</th><th>E<sub>1</sub> (eV)</th><th>E<sub>2</sub> (eV)</th></tr>
+<tr><td>0</td><td>728481.3422</td><td>393518.6578</td></tr>
+<tr><td>30</td><td>689184.3793</td><td>432815.6207</td></tr>
+<tr><td>60</td><td>600660.8622</td><td>521339.1378</td></tr>
+<tr><td>90</td><td>511000.0000</td><td>611000.0000</td></tr>
+<tr><td>120</td><td>444629.9308</td><td>677370.0692</td></tr>
+<tr><td>150</td><td>406024.7897</td><td>715975.2103</td></tr>
+<tr><td>180</td><td>393518.6578</td><td>728481.3422</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pairProductionAuditMap-annihilation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="消滅。静止は511000.0000eV×2・反対向き。飛行中θ1=60°でE1=600660.8622eV、E2=521339.1378eV、θ2=−86.1911°。PET同時通過率13.5335%。"></svg>
+<script type="application/json" id="scene-pairProductionAuditMap-annihilation">{"type":"pairProductionAuditMap","phase":"annihilation","hcEvNm":1240,"mec2Ev":511000,"mpMe":1836,"pbA":208,"cA":12,"egMainEv":2000000,"kePosEv":100000,"kePlusUneqEv":700000,"muPerCm":0.1,"bodyCm":20,"petXcm":5,"cMs":300000000,"muonMc2Ev":105660000,"e1ObsEv":600000,"kbLamPm":70,"visLamNm":550,"kaBindEv":13.6}</script>
+<p>消滅の監査をします。決め手は「静止は 511000.0000 eV×2・反対向き、飛行中は角度で変わる」です。E<sub>1</sub>＋E<sub>2</sub> = 1122000.0000 eV であることと、θ<sub>1</sub> = 60° で2光子の運動量の和が p<sub>tot</sub> に一致すること（なす角 146.1911°）が、2つの監査点です。監査の手順は「1光子を運動量で棄却したか」「E<sub>1</sub>(θ<sub>1</sub>) を保存則から求めたか」「PET の同時通過率が源の位置によらないか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>静止消滅は 511000.0000 eV×2 です。飛行中は E<sub>1</sub> が 728481.3422 eV（0°）から 393518.6578 eV（180°）へ、90° で 511000.0000 eV です。PET は 13.5335%、TOF は 200 ps で 30.0000 mm です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 静止消滅が 511000.0000 eV×2・反対向きで各 λ = 2.426614 pm であること、飛行中消滅で E<sub>tot</sub> = 1122000.0000 eV・p<sub>tot</sub>·c = 334962.6845 eV・β⁺ = 0.548220 であること、E<sub>1</sub> が 0° で 728481.3422 eV・60° で 600660.8622 eV・90° で 511000.0000 eV・180° で 393518.6578 eV であること、θ<sub>1</sub> = 60° で θ<sub>2</sub> = −86.1911°・なす角 146.1911° であること、ポジトロニウムが各 510996.6000 eV であること、PET が半価層 6.9315 cm・同時通過率 13.5335%（60.6531%×22.3130%）・TOF 30.0000 mm であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：角度とEγで形が変わる</h2>
+<p>グラフを監査します。E<sub>1</sub>(θ<sub>1</sub>) 曲線は 728481.3422 eV（0°）から 393518.6578 eV（180°）へ単調に減り、90° で静止消滅の 511000.0000 eV 線を横切ります。前方ほど陽電子の運動量を受け取ってエネルギーが増え、後方では減ります。q<sub>min</sub>·c = E<sub>γ</sub>−√(E<sub>γ</sub>²−4(m<sub>e</sub>c²)²) 曲線は E<sub>γ</sub> とともに減り、漸近 2(m<sub>e</sub>c²)²/E<sub>γ</sub> へ近づきます。下表のとおり、2 MeV では漸近 261121.0000 eV/c は真値 280838.5765 eV/c より 7.0210% 低く、100 MeV では漸近 5222.4200 eV/c と真値 5222.5564 eV/c の差は 0.0026% まで縮みます。漸近は常に真値の下にあります。2つのグラフは、E<sub>1</sub> の角度依存と q<sub>min</sub> の E<sub>γ</sub> 依存という形から橋渡し量が読めます。図では、E<sub>1</sub> 曲線と 511000.0000 eV 基準線、q<sub>min</sub> 曲線と漸近の破線が見えます。次の⑥では、罠7つを監査します。</p>
+<table>
+<tr><th>E<sub>γ</sub> (eV)</th><th>q<sub>min</sub>·c (eV/c)</th><th>漸近 (eV/c)</th></tr>
+<tr><td>1100000</td><td>693163.4235</td><td>474765.4545</td></tr>
+<tr><td>1500000</td><td>402040.0736</td><td>348161.3333</td></tr>
+<tr><td>2000000</td><td>280838.5765</td><td>261121.0000</td></tr>
+<tr><td>3000000</td><td>179447.5718</td><td>174080.6667</td></tr>
+<tr><td>5000000</td><td>105562.7494</td><td>104448.4000</td></tr>
+<tr><td>10000000</td><td>52361.2852</td><td>52224.2000</td></tr>
+<tr><td>100000000</td><td>5222.5564</td><td>5222.4200</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pairProductionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフ。E1(θ1)は0°で728481.3422eV、90°で511000.0000eV、180°で393518.6578eV。q_min·cは2MeVで280838.5765、10MeVで52361.2852、100MeVで5222.5564eV/c。"></svg>
+<script type="application/json" id="scene-pairProductionAuditMap-graph">{"type":"pairProductionAuditMap","phase":"graph","hcEvNm":1240,"mec2Ev":511000,"mpMe":1836,"pbA":208,"cA":12,"egMainEv":2000000,"kePosEv":100000,"kePlusUneqEv":700000,"muPerCm":0.1,"bodyCm":20,"petXcm":5,"cMs":300000000,"muonMc2Ev":105660000,"e1ObsEv":600000,"kbLamPm":70,"visLamNm":550,"kaBindEv":13.6}</script>
+<p>グラフの監査をします。決め手は「E<sub>1</sub> は 90° で 511000.0000 eV を横切り、q<sub>min</sub> は漸近の上から近づく」です。曲線上の点が④③の数値と一致することと、漸近のずれが 7.0210% から 0.0026% へ縮むことが、2つの監査点です。監査の手順は「端点（0°・180°、1.1 MeV・100 MeV）が表と一致するか」「漸近が真値の下にあるか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>E<sub>1</sub> は 728481.3422 eV から 393518.6578 eV へ減り、90° で 511000.0000 eV です。q<sub>min</sub>·c は 693163.4235 eV/c（1.1 MeV）から 5222.5564 eV/c（100 MeV）へ減ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ E<sub>1</sub>(θ<sub>1</sub>) が単調減少で 90° で 511000.0000 eV を横切ること、q<sub>min</sub>·c が 1100000 eV で 693163.4235 eV/c・2000000 eV で 280838.5765 eV/c・100000000 eV で 5222.5564 eV/c であること、漸近が 2 MeV で 261121.0000 eV/c（7.0210% 低い）・100 MeV で 5222.4200 eV/c（0.0026% 低い）と常に真値の下にあることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「境目は 511000.0000 eV（1個分）」——個数の取り違えです。対は2個で境目は 1022000.0000 eV です。罠②：「真空でも対生成できる」——運動量保存の誤りです。1022000.0000 eV 光子では 423326.2607 eV 不足します。罠③：「消滅は1個の 1022000.0000 eV 光子」——運動量の誤りです。静止消滅は 511000.0000 eV×2・反対向きです。罠④：「λ<sub>th</sub> = λ<sub>C</sub>」——半分の誤りです。λ<sub>th</sub> = λ<sub>C</sub>/2 = 1.213307 pm です。罠⑤：「消滅光子 511000.0000 eV で対生成できる」——境目の誤りです。511000.0000 eV 不足で不可です。罠⑥：「余剰は常に等分配で角度も決まる」——分配の誤りです。700000.0000/277999.7680 eV の不等分配が可能で、角度は q が隠れ変数です。罠⑦：「電子標的でも境目は 1022000.0000 eV」——標的の誤りです。三重生成は 2044000.0000 eV です。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①境目</td><td>511000.0000 eV（1個分）</td><td>2個分 1022000.0000 eV</td></tr>
+<tr><td>②真空</td><td>真空でも対生成できる</td><td>運動量保存で禁止（423326.2607 eV 不足）</td></tr>
+<tr><td>③消滅</td><td>1個の 1022000.0000 eV 光子</td><td>511000.0000 eV×2・反対向き</td></tr>
+<tr><td>④λ<sub>th</sub></td><td>λ<sub>th</sub> = λ<sub>C</sub></td><td>λ<sub>C</sub>/2 = 1.213307 pm</td></tr>
+<tr><td>⑤511keV</td><td>消滅光子で対生成できる</td><td>511000.0000 eV 不足で不可</td></tr>
+<tr><td>⑥分配</td><td>常に等分配で角度も決まる</td><td>連続分布（700000.0000/277999.7680 eV）</td></tr>
+<tr><td>⑦電子標的</td><td>境目は 1022000.0000 eV</td><td>三重生成は 2044000.0000 eV</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pairProductionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（境目511000.0000対1022000.0000eV、λ_th2.426614対1.213307pm、三重生成2044000.0000eV）。"></svg>
+<script type="application/json" id="scene-pairProductionAuditMap-trap">{"type":"pairProductionAuditMap","phase":"trap","hcEvNm":1240,"mec2Ev":511000,"mpMe":1836,"pbA":208,"cA":12,"egMainEv":2000000,"kePosEv":100000,"kePlusUneqEv":700000,"muPerCm":0.1,"bodyCm":20,"petXcm":5,"cMs":300000000,"muonMc2Ev":105660000,"e1ObsEv":600000,"kbLamPm":70,"visLamNm":550,"kaBindEv":13.6}</script>
+<p>罠の検出には、境目・運動量・分配への立ち返りが必要です。「静止エネルギーは何個分か、運動量は核まで入れて閉じるか、余剰の分け方は q で変わるか」に立ち返れば、7つの罠はすべて防げます。②の罠では不足 423326.2607 eV の有無が、⑥の罠では不等分配の閉合が検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 1022000.0000 eV、罠②は 423326.2607 eV 不足、罠③は 511000.0000 eV×2、罠④は 1.213307 pm、罠⑥は 700000.0000/277999.7680 eV、罠⑦は 2044000.0000 eV です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 境目が 2個分 1022000.0000 eV であること、真空では 423326.2607 eV 不足で禁止であること、静止消滅が 511000.0000 eV×2・反対向きであること、λ<sub>th</sub> = 1.213307 pm = λ<sub>C</sub>/2 であること、511000.0000 eV 光子では 511000.0000 eV 不足であること、余剰が連続分布で角度は q が隠れ変数であること、三重生成が 2044000.0000 eV であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：光子から陽電子へ</h2>
+<p>逆算を監査します。前方（θ<sub>1</sub> = 0°）の消滅光子 E<sub>1</sub> = 600000.0000 eV を測ると、陽電子の KE へ戻れます。前方では E<sub>1</sub> = (E<sub>tot</sub>＋p<sub>tot</sub>·c)/2 で、これを逆向きに解くと KE = 22992.7431 eV です。感度も監査します。E<sub>1</sub> の測定誤差 ±1000.0000 eV に対して KE は −448.3472 eV / ＋451.5405 eV と非対称に変わります（599000.0000 eV では 22544.3959 eV、601000.0000 eV では 23444.2836 eV）。微分では dE<sub>1</sub>/dKE = 1.412042（KE = 100000.0000 eV、θ<sub>1</sub> = 0°）で、前方光子エネルギーは KE より速く増えます。対の逆算も監査します。KE⁺ = KE⁻ = 489000.0000 eV（共線）を測ると、E<sub>γ</sub> = 2000000.2021 eV です。反跳 0.2021 eV を落とすと 2000000.0000 eV で 0.2021 eV 低くなります。図では、E<sub>1</sub> → KE → E<sub>γ</sub> の鎖、E<sub>1</sub> 軸の誤差、感度の非対称な棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<svg class="fig" data-scene="scene-pairProductionAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。E1=600000.0000eVからKE=22992.7431eV、感度−448.3472/+451.5405eV、対からEγ=2000000.2021eV。"></svg>
+<script type="application/json" id="scene-pairProductionAuditMap-inverse">{"type":"pairProductionAuditMap","phase":"inverse","hcEvNm":1240,"mec2Ev":511000,"mpMe":1836,"pbA":208,"cA":12,"egMainEv":2000000,"kePosEv":100000,"kePlusUneqEv":700000,"muPerCm":0.1,"bodyCm":20,"petXcm":5,"cMs":300000000,"muonMc2Ev":105660000,"e1ObsEv":600000,"kbLamPm":70,"visLamNm":550,"kaBindEv":13.6}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。E<sub>1</sub> から KE を割り出し、対の KE から E<sub>γ</sub> を割り出します。感度の非対称（−448.3472 eV と ＋451.5405 eV）と、反跳 0.2021 eV の帰属が監査点です。逆算の閉じの点検は、KE = 22992.7431 eV から前方光子 600000.0000 eV へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>E<sub>1</sub> = 600000.0000 eV から KE = 22992.7431 eV です。感度は −448.3472 eV / ＋451.5405 eV、dE<sub>1</sub>/dKE = 1.412042、対の逆算は E<sub>γ</sub> = 2000000.2021 eV です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 前方光子 E<sub>1</sub> = 600000.0000 eV から陽電子 KE = 22992.7431 eV へ戻れること、感度が ±1000.0000 eV で −448.3472 eV / ＋451.5405 eV と非対称であること、dE<sub>1</sub>/dKE = 1.412042 であること、対の逆算で E<sub>γ</sub> = 2000000.2021 eV（反跳 0.2021 eV 込み）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：対は束になる</h2>
+<p>変化と極限を監査します。変化A（E<sub>γ</sub> = 3000000.0000 eV）：超過は 1978000.0000 eV、等分配 KE は各 989000.0000 eV、p<sub>e</sub>·c = 1410276.2141 eV、β = 0.940184、γ = 2.935421、q<sub>min</sub>·c = 179447.5718 eV/c、Pb 反跳は 0.0825 eV です。変化B（E<sub>γ</sub> = 10000000.0000 eV）：KE は各 4489000.0000 eV、p<sub>e</sub>·c = 4973819.3574 eV、β = 0.994764、γ = 9.784736、q<sub>min</sub>·c = 52361.2852 eV/c、反跳は 0.0070 eV です。変化C（E<sub>γ</sub> = 100000000.0000 eV）：KE は各 49489000.0000 eV、p<sub>e</sub>·c = 49997388.7218 eV、β = 0.999948、q<sub>min</sub>·c = 5222.5564 eV/c（漸近 5222.4200 eV/c）、反跳は 0.0001 eV です。特性開き角の尺度 m<sub>e</sub>c²/E<sub>γ</sub> は、2 MeV で 0.255500 rad = 14.6391°、10 MeV で 0.051100 rad = 2.9278°、100 MeV で 0.2928° と狭くなります。ミューオン対では境目は 211320000.0000 eV = 211.3200 MeV で、電子対の 206.7710 倍です。極限では E<sub>γ</sub>→∞ で q<sub>min</sub>·c ≈ 2(m<sub>e</sub>c²)²/E<sub>γ</sub> → 0 となり対は光子の方向に束になります。ただし q = 0 にはならず、運動量の受け皿は常時必要です。図では、2 MeV と 10 MeV の束化（実角度）、特性角の棒、ミューオン対の棒が見えます。これで監査は閉じます。超過エネルギー・q・511000.0000 eV 線・λ<sub>C</sub>/2・開き角 2φ という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>E<sub>γ</sub> (eV)</th><th>KE 各 (eV)</th><th>β</th><th>q<sub>min</sub>·c (eV/c)</th><th>特性角 (°)</th></tr>
+<tr><td>2000000</td><td>489000.0000</td><td>0.859581</td><td>280838.5765</td><td>14.6391</td></tr>
+<tr><td>3000000</td><td>989000.0000</td><td>0.940184</td><td>179447.5718</td><td>9.7594</td></tr>
+<tr><td>10000000</td><td>4489000.0000</td><td>0.994764</td><td>52361.2852</td><td>2.9278</td></tr>
+<tr><td>100000000</td><td>49489000.0000</td><td>0.999948</td><td>5222.5564</td><td>0.2928</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pairProductionAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。特性角は2MeVで14.6391°、10MeVで2.9278°、100MeVで0.2928°。ミューオン対の境目は211.3200MeVで206.7710倍。"></svg>
+<script type="application/json" id="scene-pairProductionAuditMap-limit">{"type":"pairProductionAuditMap","phase":"limit","hcEvNm":1240,"mec2Ev":511000,"mpMe":1836,"pbA":208,"cA":12,"egMainEv":2000000,"kePosEv":100000,"kePlusUneqEv":700000,"muPerCm":0.1,"bodyCm":20,"petXcm":5,"cMs":300000000,"muonMc2Ev":105660000,"e1ObsEv":600000,"kbLamPm":70,"visLamNm":550,"kaBindEv":13.6}</script>
+<p>変化と極限の監査をします。Aでは、q<sub>min</sub> と反跳が E<sub>γ</sub> とともに減ることが要点です。BとCでは、β が 1 へ近づき特性角が狭くなることが要点です。極限では、q<sub>min</sub> → 0 でも q = 0 にはならず核が必要であり続けることを切り分けることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>3 MeV では KE 各 989000.0000 eV・β = 0.940184、10 MeV では 4489000.0000 eV・β = 0.994764、100 MeV では 49489000.0000 eV・β = 0.999948 です。特性角は 14.6391° → 0.2928°、ミューオン対は 211.3200 MeV（206.7710 倍）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 3000000.0000 eV で超過 1978000.0000 eV・KE 各 989000.0000 eV・p<sub>e</sub>·c = 1410276.2141 eV・β = 0.940184・q<sub>min</sub>·c = 179447.5718 eV/c・反跳 0.0825 eV であること、10000000.0000 eV で KE 各 4489000.0000 eV・β = 0.994764・γ = 9.784736・q<sub>min</sub>·c = 52361.2852 eV/c・反跳 0.0070 eV であること、100000000.0000 eV で KE 各 49489000.0000 eV・β = 0.999948・q<sub>min</sub>·c = 5222.5564 eV/c であること、特性角が 14.6391°・2.9278°・0.2928° であること、ミューオン対が 211320000.0000 eV = 211.3200 MeV で 206.7710 倍であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第110問です。切り分けでは、エネルギーの境目は2個分、運動量の受け皿は核、余剰の分け方は運動量移行 q が隠れ変数であることを見ました。①境目の監査では、E<sub>th</sub> = 1022000.0000 eV と λ<sub>C</sub>/2 を見ました。②運動量の監査では、真空禁止の不足と核標的の境目を見ました。③余剰分配の監査では、q まで入れた閉合と不等分配を見ました。④消滅の監査では、511000.0000 eV×2 と飛行中の角度依存、PET を見ました。⑤グラフの監査では、E<sub>1</sub> の横切りと q<sub>min</sub> の漸近を見ました。⑥罠の監査では、個数・運動量・分配など7つの取り違えを見ました。⑦逆算測定では、消滅光子から陽電子へ戻る手順と感度の非対称を見ました。⑧変化と極限の監査では、束化とミューオン対、q = 0 にならない極限を見ました。エネルギー・運動量・分配・消滅で切り分け、橋渡し量「超過エネルギー・q・511000.0000 eV 線・λ<sub>C</sub>/2・開き角 2φ」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="compton-scattering-audit-map.html">組み合わせ問題KB：切り分けマップ第109問 コンプトン散乱の監査——光はエネルギーと運動量の両方を運ぶ：切り分けマップ→光子運動量の監査→保存則とΔλの監査→反跳電子の監査→束縛電子と未シフト線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KB は p·c = E の監査です。KC の境目 α = 2 は KB の上限の向こう側です）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KA は 13.6000 eV の監査です。KC のポジトロニウム 6.8000 eV はその半分です）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IS は系の切り分けの監査です。KC の光子＋核はその応用です）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は E = hf の監査です。KC は光子が物質に変わる境目です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPairProductionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
