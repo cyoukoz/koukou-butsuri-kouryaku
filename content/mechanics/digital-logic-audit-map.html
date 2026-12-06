@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KJ：切り分けマップ第117問 論理回路とデジタルの監査——0と1は電圧の約束、余裕が誤りを防ぐ：切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KJ：切り分けマップ第117問 論理回路とデジタルの監査——0と1は電圧の約束、余裕が誤りを防ぐ：切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>論理回路とデジタルを監査します。設定は、電源 VDD = 5.0000 V の CMOS（対称インバータ、しきい値 VM = 2.5000 V、設計規格 VIH = 3.5000 V・VIL = 1.5000 V、出力 VOH = 5.0000 V・VOL = 0.0000 V、入力容量 Cin = 5.0000 pF・配線容量 Cwire = 10.0000 pF、遅延モデル tpd = t0 + k·CL（t0 = 1.0000 ns、k = 0.2000 ns/pF）、活動率 α = 0.2500）を中心に、比較用の TTL、スイッチとしてのバイポーラトランジスタ、極限で使う DRAM セルを置いた監査です。求めるものは、(1) スイッチの飽和と静止電力、(2) 論理レベルとノイズマージンと接続の可否、(3) ファンアウトと伝搬遅延と動作周波数の上限、(4) CMOS の動的電力と電圧スケーリング、(5) VTC・遅延・電力のグラフの読み方、(6) 罠7つ、(7) 測定値からの逆算、(8) 電圧を下げた極限と DRAM、です。答えの一部は先に言っておくと、CMOS のノイズマージンは NMH = NML = <strong>1.5000 V</strong>（TTL の 0.4000 V の 3.7500 倍）、12 ゲートのクリティカルパスが決める上限は fmax = <strong>11.2360 MHz</strong>、10000 ゲートの動的電力は 10.0000 MHz で <strong>18.7500 W</strong>、待機の静止電力はスイッチ ON 時の <strong>1/489600.0000</strong> です。核心は、<strong>0と1は電圧の約束であり、その約束の余裕（ノイズマージン）が誤りを防ぐ</strong>という切り分けです。KH（トランジスタと増幅）の飽和と強制 β が①の土台で、KI（オペアンプと負帰還）のシュミット閾値 ±0.1300 V が②のシュミット入力の土台、KE（半導体と p-n 接合）の Vt = 25.8750 mV が⑧のサブスレッショルド・スイングの土台です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「しきい値 VM = 2.5000 V がノイズマージンだ」と思うこと</strong>です。VM は切り替わる点であって、マージンは設計規格の VIH・VIL で決まり 1.5000 V です。2つ目は、<strong>「CMOS のファンアウトは無限だから何個でもつなげる」と思うこと</strong>です。直流では 1000000.0000 でも、負荷が増えれば CL が増えて遅延が制限します。3つ目は、<strong>「電圧を半分にすれば電力も半分」と思うこと</strong>です。電力は V² で効いて 0.2500 倍になりますが、遅延は逆に 2.5313 倍に増えます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「スイッチの切り分け（飽和は ICsat で決まり、CMOS は静止でほぼ食わない）」「レベルの切り分け（0と1は電圧の約束で、マージンは VIH/VIL で決まる）」「遅延の切り分け（直流ファンアウトではなく CL が tpd を決め、周期は最長パスの max で決まる）」「電力の切り分け（Pdyn = α·CL·VDD²·f で、電圧は2乗で効く）」です。橋渡し量は、VM・NM・tpd・CL・Pdyn・Ion/Ioff です。なお MOS の利得係数 βn・βp は、KH の電流増幅率 β とも KI の帰還率 βf とも別物です（記号の衝突そのものが監査点です）。</p>
+<p><strong>モデルの明記：</strong>CMOS は VDD = 5.0000 V、対称インバータ（βn = βp）で VM = VDD/2 = 2.5000 V、VIH = 0.7·VDD = 3.5000 V、VIL = 0.3·VDD = 1.5000 V、VOH = 5.0000 V、VOL = 0.0000 V（直流負荷なし）とします。VIH・VIL は設計規格（モデル値）であり、VM とは別の量であることを区別します。しきい値電圧 Vth = 0.5000 V（n・p 共通のモデル値）、漏れ電流 Ileak = 10.0000 nA/ゲート、出力電流上限 Iout,max = 10.0000 mA（モデル値）、Cin = 5.0000 pF、Cwire = 10.0000 pF、遅延モデル tpd = t0 + k·CL（t0 = 1.0000 ns、k = 0.2000 ns/pF）、α = 0.2500、VTC の VM での利得 Av = −100.0000（モデル値）、シュミット入力 VT+ = 2.9000 V・VT− = 2.1000 V です。TTL は比較用モデル値で、VOH = 2.4000 V、VOL = 0.4000 V、VIH = 2.0000 V、VIL = 0.8000 V、IOH = 0.4000 mA、IOL = 16.0000 mA、IIH = 40.0000 µA、IIL = 1.6000 mA とします。トランジスタスイッチは VCC = 5.0000 V、RC = 1.0000 kΩ、VCEsat = 0.2000 V、β = 100.0000、VBE = 0.7000 V です。DRAM セルは Ccell = 25.0000 fF、Vcell = 1.0000 V、ビット線 Cb = 200.0000 fF、漏れ 1.0000 pA、センスに必要な ΔV ≥ 50.0000 mV（モデル値）です。遅延の電圧依存 tpd ∝ VDD/(VDD−Vth)²、半加算器・全加算器の NAND 数、貫通電流 2.0000 mA はすべてモデル値として扱います。定数はサイト共通の k = 1.38×10⁻²³ J/K、q = 1.60×10⁻¹⁹ C、300.0000 K（Vt = 25.8750 mV、KE・KH と同じ値）です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>ICsat・IBsat・RB</td><td>4.8000 mA・48.0000 µA・44791.6667 Ω</td><td>(VCC−VCEsat)/RC、ICsat/β、(VCC−VBE)/IB</td></tr>
+<tr><td>NMH・NML（CMOS / TTL）</td><td>1.5000 V / 0.4000 V</td><td>VOH−VIH、VIL−VOL</td></tr>
+<tr><td>tpd（N = 4）・fmax</td><td>7.0000 ns・11.2360 MHz</td><td>t0+k·CL、1/(12·tpd+5 ns)</td></tr>
+<tr><td>Pdyn（10000ゲート）</td><td>18.7500 W</td><td>α·CL·VDD²·f×10000</td></tr>
+<tr><td>Pstatic・fcross</td><td>50.0000 nW・266.6667 Hz</td><td>VDD·Ileak、Pstatic/(α·CL·VDD²)</td></tr>
+<tr><td>EDP最小・S</td><td>1.5000 V・59.5794 mV/decade</td><td>3·Vth、Vt·ln10</td></tr>
+<tr><td>DRAM ΔV・保持</td><td>111.1111 mV・25.0000 ms</td><td>Vcell·Ccell/(Ccell+Cb)、Q/Ileak</td></tr>
+</table>
+<p>土台になっている問題：<a href="transistor-audit-map.html">組み合わせ問題KH：切り分けマップ第115問 トランジスタと増幅の監査——小さなベース電流が大きなコレクタ電流を操り、利得は gm が決める：切り分けマップ→電流増幅の監査→相互コンダクタンスの監査→電圧利得の監査→動作点と振幅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KH の飽和と強制 β が①のスイッチ設計の土台です。KH の β は電流増幅率で、KJ の MOS の βn・βp とは別物です）、<a href="opamp-feedback-audit-map.html">組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KI のコンパレータとシュミット閾値 ±0.1300 V が②のシュミット入力の土台です。KI の βf は帰還率で、KJ の βn・βp とは別物です）、<a href="semiconductor-pn-audit-map.html">組み合わせ問題KE：切り分けマップ第112問 半導体とp-n接合の監査——ドーピングは少数派を決め、接合は指数で開く：切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KE の Vt = 25.8750 mV とダイオード指数が⑧のサブスレッショルド・スイングの下限の土台です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でスイッチとしてのトランジスタを監査します。②で論理レベルとノイズマージンを監査します。③でファンアウトと伝搬遅延を監査します。④で CMOS 電力を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①スイッチとしてのトランジスタの監査</td><td>ICsat = (VCC−VCEsat)/RC</td><td>飽和設計と電力配分と静止</td><td><strong>24.4800 mW</strong></td></tr>
+<tr><td>②論理レベルとノイズマージンの監査</td><td>NMH = VOH−VIH、NML = VIL−VOL</td><td>マージンと接続とシュミット</td><td><strong>1.5000 V</strong></td></tr>
+<tr><td>③ファンアウトと伝搬遅延の監査</td><td>tpd = t0+k·CL、周期は max</td><td>遅延と fmax と加算器</td><td><strong>11.2360 MHz</strong></td></tr>
+<tr><td>④CMOS電力の監査</td><td>Pdyn = α·CL·VDD²·f</td><td>動的電力と電圧スケーリング</td><td><strong>18.7500 W</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>VTC・tpd対N・P対fの傾きと切片</td><td>曲線の読み方</td><td><strong>0.0500 V</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠7つ</td><td><strong>−1.1000 V</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>傾きと切片から素子へ戻る</td><td>逆算と往復の閉じ</td><td><strong>25.0000 fF</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>EDP ∝ VDD³/(VDD−Vth)²</td><td>極限と DRAM</td><td><strong>1.5000 V</strong></td></tr>
+</table>
+<ul>
+<li>① スイッチ——ICsat = 4.8000 mA、過駆動2倍で RB = 44791.6667 Ω、電力配分は 24.4800 mW で閉じます</li>
+<li>② レベル——CMOS のマージンは 1.5000 V（TTL の 3.7500 倍）、TTL→CMOS は高側 −1.1000 V で不合格です</li>
+<li>③ 遅延——tpd は N = 4 で 7.0000 ns、12 ゲート＋セットアップで fmax = 11.2360 MHz です</li>
+<li>④ 電力——Pdyn は 1.8750 mW/ゲート、10000 ゲートで 18.7500 W、境目は 266.6667 Hz です</li>
+<li>⑤ グラフ——VTC 遷移幅は 0.0500 V、tpd は傾き 1.0000 ns/負荷、P は傾き 187.5000 pJ/サイクルです</li>
+<li>⑥ 罠：ファンアウト無限、TTL の 2.4000 V、電圧半分で半分、並列は合計、浮遊入力、VM がマージン、電子1個、の7つです</li>
+<li>⑦ 逆算——P の2点から Pstatic = 50.0000 nW、tpd の2点から Cin = 5.0000 pF が読めます</li>
+<li>⑧ 極限——EDP 最小は 1.5000 V、S = 59.5794 mV/decade、DRAM 保持は 25.0000 ms です</li>
+</ul>
+<p>図の縮尺：マップの棒は 110 px/V です。①は上段 6 px/mW・下段 30 px/mA です。②は横軸 56 px/V です。③は上段 7 px/ns・下段 1.3 px/ns です。④は上段 8 px/W・下段 13 px/mW です。⑤は VTC が横 60 px/V・縦 20 px/V、tpd 対 N が横 7 px/負荷・縦 3.28 px/ns、P 対 f が両対数で横 18.5714 px/桁・縦 16.4 px/桁です。⑥は罠ごとに縮尺が違い、棒の数値が真値です。⑦は箱の鎖です。⑧は EDP 曲線が横 66.6667 px/V・縦 4.2 px/単位、遅延倍率の棒が 0.6 px/倍です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-digitalLogicAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、マージンの棒（CMOS NMH1.5000、TTL NMH0.4000、ヒステリシス0.8000、VTC遷移幅0.0500V）。"></svg>
+<script type="application/json" id="scene-digitalLogicAuditMap-map">{"type":"digitalLogicAuditMap","phase":"map","vddV":5,"vthV":0.5,"vihFrac":0.7,"vilFrac":0.3,"avVtc":-100,"ileakNa":10,"ioutMaxMa":10,"cinPf":5,"cwirePf":10,"t0Ns":1,"kNsPf":0.2,"alpha":0.25,"ishootMa":2,"vtPlusV":2.9,"vtMinusV":2.1,"noiseAmpV":0.3,"ttlVohV":2.4,"ttlVolV":0.4,"ttlVihV":2,"ttlVilV":0.8,"ttlIohMa":0.4,"ttlIolMa":16,"ttlIihUa":40,"ttlIilMa":1.6,"vccV":5,"rcOhm":1000,"vcesatV":0.2,"betaSw":100,"vbeV":0.7,"overdrive":2,"fRefHz":10000000,"nGates":10000,"pathGates":12,"setupNs":5,"adderBits":8,"claGates":5,"ccellFf":25,"vcellV":1,"cbFf":200,"dramLeakPa":1,"dvNeedMv":50,"kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"betaRatio":4}</script>
+
+<div class="step" id="step1">
+<h2>① スイッチとしてのトランジスタの監査：飽和で決まり、静止でほぼ食わない</h2>
+<p>スイッチとしてのトランジスタを監査します。まずバイポーラスイッチです。飽和コレクタ電流は ICsat = (VCC−VCEsat)/RC = 4.8000 mA で、これに必要なベース電流の境目は IBsat = ICsat/β = 48.0000 µA です。設計では過駆動 2.0000 倍の IB = 96.0000 µA を流し、強制 β = 50.0000（KH の強制 β の再来です）にします。ベース抵抗は RB = (VCC−VBE)/IB = 44791.6667 Ω（44.7917 kΩ）です。出力レベルは VOL = VCEsat = 0.2000 V、VOH = 5.0000 V です。ON 時の電力配分も監査します。電源は 24.4800 mW で、RC が 23.0400 mW、トランジスタが 1.0272 mW（VCEsat·IC = 0.9600 mW と VBE·IB = 0.0672 mW）、RB が 0.4128 mW と、合計 24.4800 mW で閉じます。つまりバイポーラスイッチは ON の間ずっと電力を食い続けます。CMOS は対照的です。インバータは p 形と n 形の2トランジスタで、静止時はどちらか一方が OFF なので直流電流は漏れだけです。静止電力は Pstatic = VDD·Ileak = 50.0000 nW/ゲートで、バイポーラスイッチ ON 時の 24.4800 mW との比は 489600.0000 倍です。「待機でほぼ食わない」ことが CMOS の核心であり、④で見るように電力は切り替わる瞬間にだけ現れます。図では、電力配分の棒と電流の棒が見えます。次の②では、0と1の約束とその余裕を監査します。</p>
+<table>
+<tr><th>量</th><th>ICsat</th><th>IBsat</th><th>IB（設計）</th><th>RB</th></tr>
+<tr><td>値</td><td>4.8000 mA</td><td>48.0000 µA</td><td>96.0000 µA</td><td>44791.6667 Ω</td></tr>
+</table>
+<table>
+<tr><th>電力配分（ON時）</th><th>電源</th><th>RC</th><th>トランジスタ</th><th>RB</th></tr>
+<tr><td>mW</td><td>24.4800</td><td>23.0400</td><td>1.0272</td><td>0.4128</td></tr>
+</table>
+<svg class="fig" data-scene="scene-digitalLogicAuditMap-switch" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="スイッチの監査。上はON時の電力配分（電源24.4800、RC23.0400、トランジスタ1.0272、RB0.4128mW）。下は電流（ICsat4.8000、IB0.0960、IBsat0.0480mA）。"></svg>
+<script type="application/json" id="scene-digitalLogicAuditMap-switch">{"type":"digitalLogicAuditMap","phase":"switch","vddV":5,"vthV":0.5,"vihFrac":0.7,"vilFrac":0.3,"avVtc":-100,"ileakNa":10,"ioutMaxMa":10,"cinPf":5,"cwirePf":10,"t0Ns":1,"kNsPf":0.2,"alpha":0.25,"ishootMa":2,"vtPlusV":2.9,"vtMinusV":2.1,"noiseAmpV":0.3,"ttlVohV":2.4,"ttlVolV":0.4,"ttlVihV":2,"ttlVilV":0.8,"ttlIohMa":0.4,"ttlIolMa":16,"ttlIihUa":40,"ttlIilMa":1.6,"vccV":5,"rcOhm":1000,"vcesatV":0.2,"betaSw":100,"vbeV":0.7,"overdrive":2,"fRefHz":10000000,"nGates":10000,"pathGates":12,"setupNs":5,"adderBits":8,"claGates":5,"ccellFf":25,"vcellV":1,"cbFf":200,"dramLeakPa":1,"dvNeedMv":50,"kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"betaRatio":4}</script>
+<p>スイッチの監査をします。決め手は「飽和は ICsat で決まり、過駆動が余裕を作る」です。電力配分が電源に閉じることと、CMOS の静止電力との比 489600.0000 倍が監査点です。監査の手順は「IB を IBsat ちょうどにしていないか（β のばらつきで飽和が崩れます）」「VOL を 0 V と置いていないか（VCEsat = 0.2000 V です）」です。次の②では、論理レベルとノイズマージンを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>出力レベル VOL = 0.2000 V・VOH = 5.0000 V（CMOS は 0.0000/5.0000 V）です。次の②では、このレベルが次のゲートに「約束」として受け取れるかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① ICsat = 4.8000 mA・IBsat = 48.0000 µA・IB = 96.0000 µA（強制 β = 50.0000）・RB = 44791.6667 Ω であること、電力配分が 24.4800 = 23.0400 + 1.0272（0.9600 + 0.0672）+ 0.4128 mW で閉じること、CMOS 静止電力 50.0000 nW との比が 489600.0000 倍であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 論理レベルとノイズマージンの監査：余裕が誤りを防ぐ</h2>
+<p>論理レベルとノイズマージンを監査します。デジタルでは 0 と 1 は電圧の約束です。送る側は VOH 以上・VOL 以下を保証し、受ける側は VIH 以上を 1、VIL 以下を 0 と判定します。その差がノイズマージンです。CMOS では NMH = VOH−VIH = 1.5000 V、NML = VIL−VOL = 1.5000 V です。TTL では NMH = NML = 0.4000 V で、比は 3.7500 倍です。振幅に対する割合でも CMOS は 0.3000、TTL は 0.2000 と CMOS が大きくなります。ここで VM = 2.5000 V は「切り替わる点」であってマージンではないことを明記します。マージンは設計規格の VIH・VIL で決まります。VTC の遷移幅は VDD/|Av| = 0.0500 V で、遷移が急なほど約束の禁止帯（VIL〜VIH）が広く使えます。接続の監査もします。TTL→CMOS は高側マージンが 2.4000−3.5000 = −1.1000 V で不合格（TTL の HIGH は CMOS の VIH に届きません）、低側は 1.5000−0.4000 = 1.1000 V で合格です。CMOS→TTL は高側 3.0000 V・低側 0.8000 V で電圧は合格ですが、電流では IOL 10.0000 mA ÷ IIL 1.6000 mA = 6.2500 で TTL 負荷は 6 個までです。電圧と電流の両方で監査することが接続の監査点です。シュミット入力も監査します。VT+ = 2.9000 V・VT− = 2.1000 V でヒステリシスは 0.8000 V です。2.5000±0.3000 V のノイズ（2.2000〜2.8000 V、pp 0.6000 V）は通常インバータでは VM を横切ってチャタリングしますが、シュミットでは VT+・VT− のどちらも横切らず無反応で、余りは両側とも 0.1000 V です。KI のシュミット閾値 ±0.1300 V のデジタル版です。図では、CMOS 帯と TTL 帯とシュミット帯が見えます。次の③では、ファンアウトと遅延を監査します。</p>
+<table>
+<tr><th>量</th><th>CMOS</th><th>TTL</th></tr>
+<tr><td>VOH・VOL（V）</td><td>5.0000・0.0000</td><td>2.4000・0.4000</td></tr>
+<tr><td>VIH・VIL（V）</td><td>3.5000・1.5000</td><td>2.0000・0.8000</td></tr>
+<tr><td>NMH・NML（V）</td><td>1.5000・1.5000</td><td>0.4000・0.4000</td></tr>
+</table>
+<table>
+<tr><th>接続</th><th>高側マージン</th><th>低側マージン</th><th>判定</th></tr>
+<tr><td>TTL→CMOS</td><td>−1.1000 V</td><td>1.1000 V</td><td>高側不合格</td></tr>
+<tr><td>CMOS→TTL</td><td>3.0000 V</td><td>0.8000 V</td><td>電圧合格・負荷6個まで</td></tr>
+</table>
+<svg class="fig" data-scene="scene-digitalLogicAuditMap-levels" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="レベルとマージンの監査。CMOS帯はNML・禁止帯・NMHが各1.5000V幅、TTL帯は各0.4000V。TTLのVOH2.4000VはCMOS VIH3.5000Vの線より左。シュミット帯2.1000〜2.9000Vの中にノイズ2.2000〜2.8000V。"></svg>
+<script type="application/json" id="scene-digitalLogicAuditMap-levels">{"type":"digitalLogicAuditMap","phase":"levels","vddV":5,"vthV":0.5,"vihFrac":0.7,"vilFrac":0.3,"avVtc":-100,"ileakNa":10,"ioutMaxMa":10,"cinPf":5,"cwirePf":10,"t0Ns":1,"kNsPf":0.2,"alpha":0.25,"ishootMa":2,"vtPlusV":2.9,"vtMinusV":2.1,"noiseAmpV":0.3,"ttlVohV":2.4,"ttlVolV":0.4,"ttlVihV":2,"ttlVilV":0.8,"ttlIohMa":0.4,"ttlIolMa":16,"ttlIihUa":40,"ttlIilMa":1.6,"vccV":5,"rcOhm":1000,"vcesatV":0.2,"betaSw":100,"vbeV":0.7,"overdrive":2,"fRefHz":10000000,"nGates":10000,"pathGates":12,"setupNs":5,"adderBits":8,"claGates":5,"ccellFf":25,"vcellV":1,"cbFf":200,"dramLeakPa":1,"dvNeedMv":50,"kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"betaRatio":4}</script>
+<p>レベルとマージンの監査をします。決め手は「マージンは送る側の保証と受ける側の判定の差で決まる」です。VM をマージンと取り違えていないことと、接続を電圧と電流の両方で監査することが監査点です。監査の手順は「VIH・VIL を設計規格として VM と分けたか」「負のマージンを不合格として数えたか」です。次の③では、ファンアウトと伝搬遅延を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>CMOS のマージンは 1.5000 V（TTL の 3.7500 倍）です。TTL→CMOS は高側 −1.1000 V で不合格、CMOS→TTL は電圧合格でも負荷 6 個までです。シュミットのヒステリシスは 0.8000 V です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② CMOS の NMH = NML = 1.5000 V・TTL は 0.4000 V（比 3.7500 倍、割合 0.3000 と 0.2000）であること、VM = 2.5000 V はマージンではなく遷移幅が 0.0500 V であること、TTL→CMOS が −1.1000/1.1000 V・CMOS→TTL が 3.0000/0.8000 V で負荷 6.2500→6 個であること、シュミットがヒステリシス 0.8000 V でノイズ 2.2000〜2.8000 V に無反応（余り 0.1000 V）であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ ファンアウトと伝搬遅延の監査：直流ではなくCLが制限する</h2>
+<p>ファンアウトと伝搬遅延を監査します。TTL のファンアウトは高側 0.4000 mA/40.0000 µA = 10.0000、低側 16.0000/1.6000 = 10.0000 です。CMOS の直流ファンアウトは 10.0000 mA/10.0000 nA = 1000000.0000 で事実上無限ですが、制限するのは遅延です。負荷容量は CL = Cwire + N·Cin で、N = 1 で 15.0000 pF・tpd = 4.0000 ns、N = 4 で 30.0000 pF・7.0000 ns、N = 10 で 60.0000 pF・13.0000 ns、N = 20 で 110.0000 pF・23.0000 ns です。tpd は N に対して直線で、傾きは k·Cin = 1.0000 ns/負荷、切片は t0 + k·Cwire = 3.0000 ns です。クリティカルパス 12 ゲート × 7.0000 ns = 84.0000 ns にセットアップ 5.0000 ns を加えると周期最小は 89.0000 ns、fmax = 11.2360 MHz です。並列パス（84.0000 ns と 35.0000 ns）は合計 119.0000 ns ではなく max の 84.0000 ns が周期を決めます。8 ビットリップル加算器では桁上げが 8×2×7.0000 = 112.0000 ns、最終和を加えて 119.0000 ns です。並列の合計 119.0000 ns とリップルの合計 119.0000 ns は同じ数でも意味が違うことが監査点です。桁上げ先読み（5 ゲート遅延）では 35.0000 ns で、比は 3.4000 倍です。ゲート構成も監査します。NAND は 4 トランジスタ（p 並列・n 直列）、半加算器は 5 NAND = 20 トランジスタ、全加算器は 9 NAND = 36 トランジスタ、8 ビットリップルは 72 NAND = 288 トランジスタです（モデル構成と明記します）。図では、tpd の棒とパスの棒が見えます。次の④では、CMOS 電力を監査します。</p>
+<table>
+<tr><th>N</th><th>1</th><th>4</th><th>10</th><th>20</th></tr>
+<tr><th>CL（pF）</th><td>15.0000</td><td>30.0000</td><td>60.0000</td><td>110.0000</td></tr>
+<tr><th>tpd（ns）</th><td>4.0000</td><td>7.0000</td><td>13.0000</td><td>23.0000</td></tr>
+</table>
+<table>
+<tr><th>パス</th><th>クリティカル</th><th>周期</th><th>リップル</th><th>先読み</th></tr>
+<tr><td>ns</td><td>84.0000</td><td>89.0000</td><td>119.0000</td><td>35.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-digitalLogicAuditMap-delay" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="遅延の監査。上はtpd（N=1で4.0000、N=4で7.0000、N=10で13.0000、N=20で23.0000ns）。下はパス遅延（84.0000、周期89.0000、リップル119.0000、先読み35.0000ns）。"></svg>
+<script type="application/json" id="scene-digitalLogicAuditMap-delay">{"type":"digitalLogicAuditMap","phase":"delay","vddV":5,"vthV":0.5,"vihFrac":0.7,"vilFrac":0.3,"avVtc":-100,"ileakNa":10,"ioutMaxMa":10,"cinPf":5,"cwirePf":10,"t0Ns":1,"kNsPf":0.2,"alpha":0.25,"ishootMa":2,"vtPlusV":2.9,"vtMinusV":2.1,"noiseAmpV":0.3,"ttlVohV":2.4,"ttlVolV":0.4,"ttlVihV":2,"ttlVilV":0.8,"ttlIohMa":0.4,"ttlIolMa":16,"ttlIihUa":40,"ttlIilMa":1.6,"vccV":5,"rcOhm":1000,"vcesatV":0.2,"betaSw":100,"vbeV":0.7,"overdrive":2,"fRefHz":10000000,"nGates":10000,"pathGates":12,"setupNs":5,"adderBits":8,"claGates":5,"ccellFf":25,"vcellV":1,"cbFf":200,"dramLeakPa":1,"dvNeedMv":50,"kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"betaRatio":4}</script>
+<p>遅延の監査をします。決め手は「直流ファンアウトではなく CL が tpd を決め、周期は最長パスの max で決まる」です。tpd を切片＋傾き×N の2経路で確かめることと、2つの 119.0000 ns の意味を分けることが監査点です。監査の手順は「セットアップ時間を周期に入れたか」「並列パスを合計していないか」です。次の④では、CMOS 電力を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>tpd は 4.0000・7.0000・13.0000・23.0000 ns、fmax = 11.2360 MHz です。リップルは 119.0000 ns、先読みは 35.0000 ns（比 3.4000 倍）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ TTL ファンアウトが 10.0000・10.0000、CMOS 直流が 1000000.0000 であること、CL と tpd が 15.0000/4.0000・30.0000/7.0000・60.0000/13.0000・110.0000/23.0000（傾き 1.0000・切片 3.0000）であること、パス 84.0000 ns・周期 89.0000 ns・fmax = 11.2360 MHz で並列は max であること、リップル 119.0000 ns・先読み 35.0000 ns・NAND 数（20・36・288 トランジスタ）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ CMOS電力の監査：切り替わる瞬間にだけ食う</h2>
+<p>CMOS 電力を監査します。動的電力は Pdyn = α·CL·VDD²·f です。CL = 30.0000 pF（N = 4）、f = 10.0000 MHz では 1.8750 mW/ゲート、10000 ゲートで 18.7500 W です。1 遷移のエネルギーは E = CL·VDD² = 750.0000 pJ、電荷は Q = CL·VDD = 150.0000 pC、電子数は 9.3750×10⁸ 個です。電圧スケーリング（同 f・同 CL・同 α）も監査します。3.3000 V では ×0.4356 で 8.1675 W、2.5000 V では ×0.2500 で 4.6875 W、1.8000 V では ×0.1296 で 2.4300 W、1.0000 V では ×0.0400 で 0.7500 W と、V² 則で効きます。静止と動的の境目は fcross = Pstatic/(α·CL·VDD²) = 266.6667 Hz で、これより低ければ静止が支配します。入力浮遊（VM 付近）では p 形と n 形が同時に開いて貫通電流 Ishoot = 2.0000 mA（モデル値）が流れ、10.0000 mW と静止の 200000.0000 倍を食います。fmax = 11.2360 MHz で動かせば 2.1067 mW/ゲート、10000 ゲートで 21.0674 W です。速くするほど電力が増える取引が電力の監査点です。図では、電圧スケーリングの棒と1ゲートの棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>VDD（V）</th><th>5.0000</th><th>3.3000</th><th>2.5000</th><th>1.8000</th><th>1.0000</th></tr>
+<tr><th>電力比</th><td>1.0000</td><td>0.4356</td><td>0.2500</td><td>0.1296</td><td>0.0400</td></tr>
+<tr><th>10000ゲート（W）</th><td>18.7500</td><td>8.1675</td><td>4.6875</td><td>2.4300</td><td>0.7500</td></tr>
+</table>
+<svg class="fig" data-scene="scene-digitalLogicAuditMap-power" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電力の監査。上は10000ゲートのPdyn対VDD（18.7500、8.1675、2.4300、0.7500W）。下は1ゲート（動的1.8750mW、貫通10.0000mW、静止50.0000nW）。"></svg>
+<script type="application/json" id="scene-digitalLogicAuditMap-power">{"type":"digitalLogicAuditMap","phase":"power","vddV":5,"vthV":0.5,"vihFrac":0.7,"vilFrac":0.3,"avVtc":-100,"ileakNa":10,"ioutMaxMa":10,"cinPf":5,"cwirePf":10,"t0Ns":1,"kNsPf":0.2,"alpha":0.25,"ishootMa":2,"vtPlusV":2.9,"vtMinusV":2.1,"noiseAmpV":0.3,"ttlVohV":2.4,"ttlVolV":0.4,"ttlVihV":2,"ttlVilV":0.8,"ttlIohMa":0.4,"ttlIolMa":16,"ttlIihUa":40,"ttlIilMa":1.6,"vccV":5,"rcOhm":1000,"vcesatV":0.2,"betaSw":100,"vbeV":0.7,"overdrive":2,"fRefHz":10000000,"nGates":10000,"pathGates":12,"setupNs":5,"adderBits":8,"claGates":5,"ccellFf":25,"vcellV":1,"cbFf":200,"dramLeakPa":1,"dvNeedMv":50,"kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"betaRatio":4}</script>
+<p>電力の監査をします。決め手は「電力は切り替わる瞬間にだけ現れ、電圧は2乗で効く」です。Pdyn を E×f の経路でも確かめることと、境目 fcross で静止と動的が入れ替わることが監査点です。監査の手順は「α を入れ忘れていないか」「入力浮遊の貫通を静止と同じにしていないか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>Pdyn は 1.8750 mW/ゲート（10000 ゲートで 18.7500 W）、E = 750.0000 pJ、境目は 266.6667 Hz です。貫通は 10.0000 mW（静止の 200000.0000 倍）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Pdyn が 1.8750 mW/ゲート・18.7500 W で E = 750.0000 pJ・Q = 150.0000 pC・電子 9.3750×10⁸ 個であること、スケーリングが ×0.4356/8.1675 W・×0.2500/4.6875 W・×0.1296/2.4300 W・×0.0400/0.7500 W であること、fcross = 266.6667 Hz・貫通 10.0000 mW（200000.0000 倍）・fmax 時 21.0674 W であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：傾きと切片と境目を読む</h2>
+<p>グラフを監査します。VTC（伝達特性）では傾きが Av = −100.0000 で、遷移幅は 0.0500 V です。vin = 2.4750 V で vout = 5.0000 V、VM = 2.5000 V で vout = 2.5000 V、2.5250 V で 0.0000 V と、禁止帯（VIL = 1.5000 V〜VIH = 3.5000 V）の中のごく狭い範囲で切り替わります。VOH・VOL の平らな部分が約束の保証であり、急な遷移が余裕を生むことがグラフの監査点です。tpd 対 N は直線で、傾き 1.0000 ns/負荷・切片 3.0000 ns です。N = 0 でも配線容量だけで 3.0000 ns かかることが切片の意味です。P 対 f は P = Pstatic + 187.5000 pJ×f の直線で、傾きは 187.5000 pJ/サイクル、切片は Pstatic = 50.0000 nW です。両対数で描くと、境目 fcross = 266.6667 Hz（P = 100.0000 nW = 2×Pstatic）より左は平らに、右は傾き1の直線に見えます。折れる見え方が静止と動的の切り替わりであることが監査点です。1.0000 MHz で 187.5500 µW、10.0000 MHz で 1875.0500 µW の点が⑦の逆算につながります。図では、VTC と tpd 対 N と P 対 f が見えます。次の⑥では、罠7つを監査します。</p>
+<table>
+<tr><th>vin（V）</th><th>0.0000</th><th>2.4750</th><th>2.5000</th><th>2.5250</th><th>5.0000</th></tr>
+<tr><th>vout（V）</th><td>5.0000</td><td>5.0000</td><td>2.5000</td><td>0.0000</td><td>0.0000</td></tr>
+</table>
+<table>
+<tr><th>グラフ</th><th>傾き</th><th>切片・境目</th></tr>
+<tr><td>tpd対N</td><td>1.0000 ns/負荷</td><td>3.0000 ns（N = 0）</td></tr>
+<tr><td>P対f</td><td>187.5000 pJ/サイクル</td><td>50.0000 nW・境目 266.6667 Hz</td></tr>
+</table>
+<svg class="fig" data-scene="scene-digitalLogicAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。上はVTC（傾き−100.0000、VM=2.5000Vの点、VIL・VIHの位置）。下左はtpd対Nの直線と23.0000nsの点。下右はP対fの両対数曲線（境目266.6667Hz、187.5500µWと1875.0500µWの点）。"></svg>
+<script type="application/json" id="scene-digitalLogicAuditMap-graph">{"type":"digitalLogicAuditMap","phase":"graph","vddV":5,"vthV":0.5,"vihFrac":0.7,"vilFrac":0.3,"avVtc":-100,"ileakNa":10,"ioutMaxMa":10,"cinPf":5,"cwirePf":10,"t0Ns":1,"kNsPf":0.2,"alpha":0.25,"ishootMa":2,"vtPlusV":2.9,"vtMinusV":2.1,"noiseAmpV":0.3,"ttlVohV":2.4,"ttlVolV":0.4,"ttlVihV":2,"ttlVilV":0.8,"ttlIohMa":0.4,"ttlIolMa":16,"ttlIihUa":40,"ttlIilMa":1.6,"vccV":5,"rcOhm":1000,"vcesatV":0.2,"betaSw":100,"vbeV":0.7,"overdrive":2,"fRefHz":10000000,"nGates":10000,"pathGates":12,"setupNs":5,"adderBits":8,"claGates":5,"ccellFf":25,"vcellV":1,"cbFf":200,"dramLeakPa":1,"dvNeedMv":50,"kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"betaRatio":4}</script>
+<p>グラフの監査をします。決め手は「傾きは1単位あたりの変化、切片は0での値、境目は2つの支配が入れ替わる点」です。グラフの端点を縮尺で割って物理量に戻ることと、両対数の折れ目が fcross であることが監査点です。監査の手順は「VTC の平らな部分を約束の保証として読んだか」「切片 3.0000 ns を配線容量の分として読んだか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>VTC は傾き −100.0000・遷移幅 0.0500 V、tpd は傾き 1.0000 ns/負荷・切片 3.0000 ns、P は傾き 187.5000 pJ/サイクル・境目 266.6667 Hz です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ VTC が vin = 2.4750/2.5000/2.5250 V で vout = 5.0000/2.5000/0.0000 V（遷移幅 0.0500 V）であること、tpd 対 N が傾き 1.0000 ns/負荷・切片 3.0000 ns であること、P 対 f が傾き 187.5000 pJ/サイクル・切片 50.0000 nW・境目 266.6667 Hz（P = 100.0000 nW）で 187.5500/1875.0500 µW の点を持つことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「CMOS のファンアウトは無限だから何個でもつなげる」——直流と遅延の取り違えです。直流は 1000000.0000 でも N = 20 では tpd が 23.0000 ns になります（7.0000 ns のままではありません）。罠②：「TTL の 2.4000 V は CMOS の HIGH として使える」——約束の取り違えです。VIH = 3.5000 V 未満でマージンは −1.1000 V です。罠③：「電圧を半分にすれば電力も半分」——2乗の取り違えです。電力は ×0.2500 ですが、遅延は 2.5000 V で ×2.5313 になります。罠④：「並列パスの遅延は合計で周期を決める」——max の取り違えです。正しくは max の 84.0000 ns で、合計 119.0000 ns は誤りです。罠⑤：「入力を浮かせても消費は静止時と同じ」——貫通電流の取り違えです。10.0000 mW と静止の 200000.0000 倍になります。罠⑥：「ノイズマージンは VM の 2.5000 V」——切り替わる点の取り違えです。マージンは VIH/VIL で決まり 1.5000 V です。罠⑦：「DRAM の1ビットは電子1個で保持される」——電荷の取り違えです。正しくは 156250.0000 個で、保持は 25.0000 ms しかないためリフレッシュが要ります。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①ファンアウト無限</td><td>7.0000 nsのまま</td><td>23.0000 ns（N = 20）</td></tr>
+<tr><td>②TTLの2.4000 V</td><td>2.4000 Vで合格</td><td>VIH 3.5000 V・マージン −1.1000 V</td></tr>
+<tr><td>③電圧半分で半分</td><td>×0.5000</td><td>×0.2500（遅延は ×2.5313）</td></tr>
+<tr><td>④並列は合計</td><td>119.0000 ns</td><td>84.0000 ns（max）</td></tr>
+<tr><td>⑤浮遊入力</td><td>50.0000 nW</td><td>10.0000 mW（200000.0000 倍）</td></tr>
+<tr><td>⑥VMがマージン</td><td>2.5000 V</td><td>1.5000 V</td></tr>
+<tr><td>⑦電子1個</td><td>1.0000 個</td><td>156250.0000 個</td></tr>
+</table>
+<svg class="fig" data-scene="scene-digitalLogicAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（7.0000対23.0000ns、2.4000対3.5000V、×0.5000対×0.2500、119.0000対84.0000ns、50.0000nW対10.0000mW、2.5000対1.5000V、1.0000対156250.0000個）。"></svg>
+<script type="application/json" id="scene-digitalLogicAuditMap-trap">{"type":"digitalLogicAuditMap","phase":"trap","vddV":5,"vthV":0.5,"vihFrac":0.7,"vilFrac":0.3,"avVtc":-100,"ileakNa":10,"ioutMaxMa":10,"cinPf":5,"cwirePf":10,"t0Ns":1,"kNsPf":0.2,"alpha":0.25,"ishootMa":2,"vtPlusV":2.9,"vtMinusV":2.1,"noiseAmpV":0.3,"ttlVohV":2.4,"ttlVolV":0.4,"ttlVihV":2,"ttlVilV":0.8,"ttlIohMa":0.4,"ttlIolMa":16,"ttlIihUa":40,"ttlIilMa":1.6,"vccV":5,"rcOhm":1000,"vcesatV":0.2,"betaSw":100,"vbeV":0.7,"overdrive":2,"fRefHz":10000000,"nGates":10000,"pathGates":12,"setupNs":5,"adderBits":8,"claGates":5,"ccellFf":25,"vcellV":1,"cbFf":200,"dramLeakPa":1,"dvNeedMv":50,"kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"betaRatio":4}</script>
+<p>罠の検出には、約束・CL・2乗・max への立ち返りが必要です。「マージンは VIH/VIL で決まるか、遅延は CL で決まるか、電力は V² か、周期は max か」に立ち返れば、7つの罠はすべて防げます。①と④の罠では遅延の切り分けが、②と⑥の罠ではレベルの切り分けが検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 23.0000 ns、罠②は −1.1000 V、罠③は ×0.2500、罠④は 84.0000 ns、罠⑤は 10.0000 mW、罠⑥は 1.5000 V、罠⑦は 156250.0000 個です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ N = 20 で tpd が 23.0000 ns であること、TTL→CMOS が −1.1000 V で不合格であること、電圧半分で電力 ×0.2500・遅延 ×2.5313 であること、並列が max の 84.0000 ns であること、浮遊入力が 10.0000 mW（200000.0000 倍）であること、マージンが 1.5000 V であること、DRAM が 156250.0000 個であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：傾きと切片から素子へ戻る</h2>
+<p>逆算を監査します。P の2点 P(1 MHz) = 187.5500 µW、P(10 MHz) = 1875.0500 µW（1 ゲート）からは傾き 187.5000 pJ/サイクルが読め、切片から Pstatic = 50.0000 nW が戻ります。傾きからは CL = 187.5000 pJ/(α·VDD²) = 30.0000 pF も読めます。tpd の2点 tpd(N = 1) = 4.0000 ns、tpd(N = 10) = 13.0000 ns からは傾き 1.0000 ns/負荷が読め、Cin = 傾き/k = 5.0000 pF、切片 3.0000 ns から Cwire = (3.0000−1.0000)/0.2000 = 10.0000 pF が戻ります。NMH = 1.5000 V と VOH = 5.0000 V からは VIH = 3.5000 V が読めます。fmax = 11.2360 MHz からは周期 89.0000 ns、セットアップを引いてパス 84.0000 ns、7.0000 ns で割って 12 ゲートが戻ります。DRAM では ΔV = 111.1111 mV（厳密には 1/9 V）と Cb = 200.0000 fF から Ccell = Cb·ΔV/(Vcell−ΔV) = 25.0000 fF が戻ります。丸めた表示 111.1111 mV ではなく厳密な 1/9 V で戻すことが逆算の監査点です。図では、逆算の鎖が見えます。次の⑧では、変化と極限を監査します。</p>
+<svg class="fig" data-scene="scene-digitalLogicAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Pの2点187.5500・1875.0500µWから傾き187.5000pJとPstatic50.0000nW、tpdの2点からCin5.0000pFとCwire10.0000pF、NMHからVIH3.5000V、fmax11.2360MHzから12ゲート。"></svg>
+<script type="application/json" id="scene-digitalLogicAuditMap-inverse">{"type":"digitalLogicAuditMap","phase":"inverse","vddV":5,"vthV":0.5,"vihFrac":0.7,"vilFrac":0.3,"avVtc":-100,"ileakNa":10,"ioutMaxMa":10,"cinPf":5,"cwirePf":10,"t0Ns":1,"kNsPf":0.2,"alpha":0.25,"ishootMa":2,"vtPlusV":2.9,"vtMinusV":2.1,"noiseAmpV":0.3,"ttlVohV":2.4,"ttlVolV":0.4,"ttlVihV":2,"ttlVilV":0.8,"ttlIohMa":0.4,"ttlIolMa":16,"ttlIihUa":40,"ttlIilMa":1.6,"vccV":5,"rcOhm":1000,"vcesatV":0.2,"betaSw":100,"vbeV":0.7,"overdrive":2,"fRefHz":10000000,"nGates":10000,"pathGates":12,"setupNs":5,"adderBits":8,"claGates":5,"ccellFf":25,"vcellV":1,"cbFf":200,"dramLeakPa":1,"dvNeedMv":50,"kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"betaRatio":4}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。P の傾きと切片から CL と Pstatic を、tpd の傾きと切片から Cin と Cwire を割り出します。逆算の閉じの点検は、読み取った素子から測定値へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>Pstatic = 50.0000 nW、CL = 30.0000 pF、Cin = 5.0000 pF、Cwire = 10.0000 pF、VIH = 3.5000 V、12 ゲート、Ccell = 25.0000 fF です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ P の2点から傾き 187.5000 pJ/サイクル・Pstatic = 50.0000 nW・CL = 30.0000 pF が読めること、tpd の2点から Cin = 5.0000 pF・Cwire = 10.0000 pF が読めること、VIH = 3.5000 V・12 ゲート・Ccell = 25.0000 fF（厳密な 1/9 V で戻す）が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：電圧を下げると何が起きるか</h2>
+<p>変化と極限を監査します。遅延の電圧依存モデル tpd ∝ VDD/(VDD−Vth)²（モデルと明記します）では、5.0000 V 基準で 3.3000 V が ×1.7047、2.5000 V が ×2.5313、1.8000 V が ×4.3136、1.5000 V が ×6.0750、1.0000 V が ×16.2000、0.6000 V が ×243.0000 です。0.6000 V では N = 4 の tpd が 1701.0000 ns になり、VDD→Vth で発散します。エネルギー遅延積 EDP ∝ VDD³/(VDD−Vth)² は 5.0000 V で 6.1728、3.3000 V で 4.5838（比 0.7426）、2.5000 V で 3.9063（0.6328）、1.8000 V で 3.4509（0.5590）、1.5000 V で 3.3750（0.5467）、1.0000 V で 4.0000（0.6480）、0.6000 V で 21.6000（3.4992）です。最小は VDD = 3·Vth = 1.5000 V で、微分条件 3/V = 2/(V−Vth) から出ます。下げすぎるとエネルギーの得より遅延の損が勝つことが極限の監査点です。サブスレッショルドも監査します。スイングは S = Vt·ln10 = 59.5794 mV/decade で、KE の Vt = 25.8750 mV が決める下限です。Vth = 0.5000 V では 8.3922 decade で Ion/Ioff = 2.4670×10⁸ です。Vth を 0.3000 V に下げると 5.0353 decade・1.0847×10⁵ になり、漏れは ×2274.3933 に増えます。β 比のずれも監査します。βn/βp = 4.0000 では VM = (VDD−|Vtp|+Vtn·√(βn/βp))/(1+√(βn/βp)) = 1.8333 V（−0.6667 V のずれ）で、VIL との間隔は 0.3333 V まで狭まります。逆比では VM = 3.1667 V です。DRAM では Q = 25.0000 fC、電子 156250.0000 個、ΔV = 111.1111 mV（必要 50.0000 mV の 2.2222 倍）、保持 25.0000 ms、半電荷で 12.5000 ms です。図では、EDP 曲線と遅延倍率の棒が見えます。これで監査は閉じます。VM・NM・tpd・CL・Pdyn・Ion/Ioff という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>VDD（V）</th><th>5.0000</th><th>3.3000</th><th>2.5000</th><th>1.8000</th><th>1.5000</th><th>1.0000</th><th>0.6000</th></tr>
+<tr><th>遅延倍率</th><td>1.0000</td><td>1.7047</td><td>2.5313</td><td>4.3136</td><td>6.0750</td><td>16.2000</td><td>243.0000</td></tr>
+<tr><th>EDP比例量</th><td>6.1728</td><td>4.5838</td><td>3.9063</td><td>3.4509</td><td>3.3750</td><td>4.0000</td><td>21.6000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-digitalLogicAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。上段EDP曲線は1.5000Vで最小3.3750（5.0000Vで6.1728、0.6000Vで21.6000）。下段は遅延の倍率の棒（1.7047、4.3136、16.2000、243.0000倍）。"></svg>
+<script type="application/json" id="scene-digitalLogicAuditMap-limit">{"type":"digitalLogicAuditMap","phase":"limit","vddV":5,"vthV":0.5,"vihFrac":0.7,"vilFrac":0.3,"avVtc":-100,"ileakNa":10,"ioutMaxMa":10,"cinPf":5,"cwirePf":10,"t0Ns":1,"kNsPf":0.2,"alpha":0.25,"ishootMa":2,"vtPlusV":2.9,"vtMinusV":2.1,"noiseAmpV":0.3,"ttlVohV":2.4,"ttlVolV":0.4,"ttlVihV":2,"ttlVilV":0.8,"ttlIohMa":0.4,"ttlIolMa":16,"ttlIihUa":40,"ttlIilMa":1.6,"vccV":5,"rcOhm":1000,"vcesatV":0.2,"betaSw":100,"vbeV":0.7,"overdrive":2,"fRefHz":10000000,"nGates":10000,"pathGates":12,"setupNs":5,"adderBits":8,"claGates":5,"ccellFf":25,"vcellV":1,"cbFf":200,"dramLeakPa":1,"dvNeedMv":50,"kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"betaRatio":4}</script>
+<p>変化と極限の監査をします。電圧を下げる極限では、EDP 最小 1.5000 V と VDD→Vth の発散が要点です。サブスレッショルドでは、S = 59.5794 mV/decade という熱的な下限が要点です。DRAM では、保持 25.0000 ms とリフレッシュの必要が要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>EDP 最小は 1.5000 V（3.3750）です。S = 59.5794 mV/decade、Ion/Ioff = 2.4670×10⁸ です。VM は β 比4で 1.8333 V、DRAM 保持は 25.0000 ms です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 遅延倍率が 1.7047・2.5313・4.3136・6.0750・16.2000・243.0000 で 0.6000 V の tpd が 1701.0000 ns であること、EDP が 6.1728・4.5838・3.9063・3.4509・3.3750・4.0000・21.6000 で最小が 3·Vth = 1.5000 V であること、S = 59.5794 mV/decade・8.3922 decade・2.4670×10⁸（Vth = 0.3000 V で漏れ ×2274.3933）であること、VM = 1.8333/3.1667 V・DRAM（25.0000 fC・156250.0000 個・111.1111 mV・25.0000 ms）であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第117問です。切り分けでは、0と1は電圧の約束であり、その余裕が誤りを防ぐことを見ました。①スイッチとしてのトランジスタの監査では、飽和と過駆動と電力配分の閉じと、CMOS が静止でほぼ食わないことを見ました。②論理レベルとノイズマージンの監査では、マージンが VIH/VIL で決まることと、接続を電圧と電流の両方で監査することと、シュミットの無反応を見ました。③ファンアウトと伝搬遅延の監査では、CL が tpd を決め周期は max で決まることと、加算器の構成を見ました。④CMOS電力の監査では、Pdyn = α·CL·VDD²·f と V² 則と境目と貫通を見ました。⑤グラフの監査では、VTC・tpd 対 N・P 対 f の傾きと切片と境目の読み方を見ました。⑥罠の監査では、ファンアウト無限など7つの取り違えを見ました。⑦逆算測定では、傾きと切片から素子へ戻る手順と厳密値での往復の閉じを見ました。⑧変化と極限の監査では、EDP 最小とサブスレッショルドの下限と VM のずれと DRAM を見ました。スイッチ・レベル・遅延・電力で切り分け、橋渡し量「VM・NM・tpd・CL・Pdyn・Ion/Ioff」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="transistor-audit-map.html">組み合わせ問題KH：切り分けマップ第115問 トランジスタと増幅の監査——小さなベース電流が大きなコレクタ電流を操り、利得は gm が決める：切り分けマップ→電流増幅の監査→相互コンダクタンスの監査→電圧利得の監査→動作点と振幅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KH の飽和と強制 β が①のスイッチ設計の土台です。KH の β は電流増幅率で KJ の βn・βp とは別物です）、<a href="opamp-feedback-audit-map.html">組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KI のシュミット閾値 ±0.1300 V が②のシュミット入力の土台です。KI の βf は帰還率で KJ の βn・βp とは別物です）、<a href="semiconductor-pn-audit-map.html">組み合わせ問題KE：切り分けマップ第112問 半導体とp-n接合の監査——ドーピングは少数派を決め、接合は指数で開く：切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KE の Vt = 25.8750 mV が⑧のスイングの下限の土台です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboDigitalLogicAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
