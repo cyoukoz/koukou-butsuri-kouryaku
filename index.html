@@ -1835,6 +1835,13 @@
   <p><a href="content/mechanics/optical-fiber-audit-map.html">切り分けマップ第100問 光ファイバーの監査——全反射は閉じ込め、広がりは速さの代償：切り分けマップ→屈折条件の監査→全反射と臨界角の監査→導光と受光の監査→端面反射と時間の広がりの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-optical-fiber-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JT：切り分けマップ第101問 プリズム分散の監査——最小偏角は対称、色の分かれは dn/dλ の顔：切り分けマップ→偏角条件の監査→最小偏角の監査→分散の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第101問。偏角条件の切り分け（r1 + r2 = A、δ = i1 + i2 − A。i1 = 30.0000°で δ = 33.5913°、出射の下限21.4707°）と最小偏角の切り分け（対称 i1 = i2 = 45.0000°で δmin = 30.0000°ちょうど、±1°で +0.0115°/+0.0118°の詰まり）と分散の切り分け（赤28.8540°・紫31.2864°の開き2.4324°、スクリーン間隔0.1135 m、R = b·|dn/dλ| = 7500.0000）と出射の切り分け（臨界角45.0000°、r2 との大小だけが決める）（切り分けマップ→偏角条件→最小偏角→分散→グラフ→罠→逆算→変化→極限）で切り、橋渡し量（r1 + r2 = A・δ・n sin r・dn/dλ・R）でつなぐ。設定は A = 60.0000°、n0 = √2 = 1.4142（550 nm）・赤1.4000・紫1.4300、dn/dλ = −1.5000×10⁻⁴ /nm。HG（プリズムの屈折）とは違い、HG は n = 1.50 の単色で δmin = 37.1808°（48.5904°）の監査で、JT は n0 = √2 で δmin = 30.0000°ちょうどの設定に色の分かれを重ねる監査。JS（光ファイバー）とは違い、JS は臨界角73.7398°の閉じ込めの監査で、JT は第2面の全反射と n → 1 で消えるプリズムの監査。JE（回折格子）とは違い、JE は R = mN（m = 1 で2000）の監査で、JT は R = b·|dn/dλ| と底辺で決まる分解能の監査。①偏角条件：i1 = 60.0000°で δ = 32.3597°、可逆の対63.5913°、i1 = 20.0000°は全反射。②最小偏角：U字の両端51.4707°、δ(40.0000°) = 30.3118°。③分散：固定45.0000°で開き2.4338°、線形近似0.0850 mは誤り、dδ/dλ = −0.0122°/nm。④グラフ：近似誤差は A = 10.0000°で −0.4343%・60.0000°で −17.1573%、R は b に比例。⑤罠：薄近似・対称の読み・底辺向き・小さい側の全反射・可逆の2解・R の b・tan・水中。⑥逆算：δmin から n = 1.4142、感度0.0123/°、最小でない δ では1.4578。⑦変化：A = 45.0000°で開き1.5649°、水中は偏角4.2353°・開き1.5263°（62.7479%残る）。⑧極限：Amax = 90.0000°、n = 1.0100で δmin = 0.6627°、dn/dλ = 0 では色は分かれない。橋渡し量は「r1 + r2 = A・δ・n sin r・dn/dλ・R」。</p>
+  <p><a href="content/mechanics/prism-dispersion-audit-map.html">切り分けマップ第101問 プリズム分散の監査——最小偏角は対称、色の分かれは dn/dλ の顔：切り分けマップ→偏角条件の監査→最小偏角の監査→分散の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-prism-dispersion-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2648,6 +2655,8 @@
       p.comboUltrasoundEchoAuditMapDone ? '進捗：組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-optical-fiber-audit-map').textContent =
       p.comboOpticalFiberAuditMapDone ? '進捗：組み合わせ問題JS：切り分けマップ第100問 光ファイバーの監査——全反射は閉じ込め、広がりは速さの代償：切り分けマップ→屈折条件の監査→全反射と臨界角の監査→導光と受光の監査→端面反射と時間の広がりの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JS：切り分けマップ第100問 光ファイバーの監査——全反射は閉じ込め、広がりは速さの代償：切り分けマップ→屈折条件の監査→全反射と臨界角の監査→導光と受光の監査→端面反射と時間の広がりの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-prism-dispersion-audit-map').textContent =
+      p.comboPrismDispersionAuditMapDone ? '進捗：組み合わせ問題JT：切り分けマップ第101問 プリズム分散の監査——最小偏角は対称、色の分かれは dn/dλ の顔：切り分けマップ→偏角条件の監査→最小偏角の監査→分散の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JT：切り分けマップ第101問 プリズム分散の監査——最小偏角は対称、色の分かれは dn/dλ の顔：切り分けマップ→偏角条件の監査→最小偏角の監査→分散の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -2986,6 +2995,7 @@
     document.getElementById('progress-combo-sound-insulation-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-ultrasound-echo-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-optical-fiber-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-prism-dispersion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
