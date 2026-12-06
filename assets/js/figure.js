@@ -29459,8 +29459,8 @@ function gravityGeodesyAuditMapDerived(data) {
       Object.assign(barH(120, 144, zRows[2].xhalf, 0.04, 9), { label: 'z=4000' }),
     ],
     airBars: [
-      Object.assign(barH(120, 176, dgmax, 280, 9), { label: '地上' }),
-      Object.assign(barH(120, 192, vals.airDgmax, 280, 9), { label: '航空機' }),
+      Object.assign(barH(120, 176, dgmax, 35, 9), { label: '地上' }),
+      Object.assign(barH(120, 192, vals.airDgmax, 35, 9), { label: '航空機' }),
     ],
     upBars: [
       Object.assign(barH(120, 256, upRows[2].factor, 160, 9), { label: 'λ=20000' }),
@@ -112952,7 +112952,7 @@ function drawBase(svg, scene) {
         txtEndS(114, b.y + 8, b.label, 8.5);
         txtS(b.endX + 6, b.y + 8, f4(b.val) + 'm', 8.5, '#b00');
       });
-      txtS(18, 168, '地上・航空機・R2倍（mGal）', 9);
+      txtS(18, 168, '地上・航空機・R2倍（mGal・同じ縮尺）', 9);
       g.airBars.forEach((b) => {
         drawBarH(b, '#d9f2d9');
         txtEndS(114, b.y + 8, b.label, 8.5);
