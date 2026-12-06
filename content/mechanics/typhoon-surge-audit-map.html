@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LE：切り分けマップ第138問 台風（熱帯低気圧）と高潮の監査——気圧の落差が風を決め、潜熱が渦を養い、海が陸へ押し寄せる：切り分けマップ→回転と気圧場の監査→勾配風と最大風速の監査→潜熱とエネルギー収支の監査→高潮の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LE：切り分けマップ第138問 台風（熱帯低気圧）と高潮の監査——気圧の落差が風を決め、潜熱が渦を養い、海が陸へ押し寄せる：切り分けマップ→回転と気圧場の監査→勾配風と最大風速の監査→潜熱とエネルギー収支の監査→高潮の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>台風（熱帯低気圧）と高潮を監査します。設定は、重力加速度 g = 9.8000 m/s²、空気の密度 ρa = 1.1500 kg/m³、海水の密度 ρw = 1025.0000 kg/m³（雨水は 1000.0000 kg/m³）、地球の自転周期 Trot = 86164.0000 s、緯度 φ = 25.0000°、最大風速 Vmax = 50.0000 m/s、最大風速半径 R = 50.0000 km、外縁 Rout = 500.0000 km、周囲気圧 p∞ = 1010.0000 hPa です。風速分布はランキン渦モデル（r &lt; R で V = Vmax·r/R、r &gt; R で V = Vmax·R/r）とし、気圧は勾配風のつり合い dp/dr = ρa(V²/r + fV) を積分して決めます（中心気圧は与件ではなく導出値です）。抵抗係数 Cd = 0.0015（モデル値）、平均雨量 20.0000 mm/day（半径 300.0000 km の円盤、モデル値）、潜熱 Lv = 2.5000×10⁶ J/kg、境界層厚 1000.0000 m（モデル値）、混合層厚 50.0000 m・比熱 cp = 4000.0000 J/(kg·K)（モデル値）です。高潮は沿岸風速 Vc = 40.0000 m/s（= 0.8000·Vmax、モデル値）、陸棚長 100.0000 km・水深 20.0000 m、波浪セットアップ係数 0.1500・有義波高 Hs = 6.0000 m（モデル値）、陸側斜面 1/500 です。求めるものは、(1) 回転と気圧場、(2) 勾配風と最大風速、(3) 潜熱とエネルギー収支、(4) 高潮、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、中心気圧は <strong>pc = 976.2837 hPa</strong>、最大風速は <strong>Vmax = 50.0000 m/s</strong>（180.0000 km/h）、潜熱出力は <strong>Plat = 1.6362×10¹⁴ W</strong>、機械効率は <strong>2.2770 %</strong>、高潮は <strong>h = 2.6095 m</strong> です。核心は、<strong>気圧の落差 Δp が勾配風のつり合いで風速を決め、雨の潜熱がその渦を養い、風応力が海面を持ち上げて陸へ押し寄せる</strong>という切り分けです。LA（大気循環とコリオリ力）は f = 2Ωsinφ と地衡風・勾配風・ロスビー数 Ro の監査でした。本問のコアは Ro = 16.2244 で、LA の地衡風から大きく外れる領域を監査します。LD（津波の伝播と浅水増幅）は周期 1010.1525 s の重力波が遡上 R = 4.4721 m を作る監査でした。本問の高潮は波の伝播ではなく、気圧と風応力が数時間かけて海面を持ち上げる現象です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「中心の風が一番強い」と思うこと</strong>です。目の中心では V = 0.0000 m/s で、最大は最大風速半径 R = 50.0000 km の 50.0000 m/s です。2つ目は、<strong>「風速は気圧の落差に比例する」と思うこと</strong>です。Δp を2倍にしても風速は 72.3780 m/s（1.4476 倍）で、ほぼ √Δp で増えます。3つ目は、<strong>「高潮は気圧が低いから海が盛り上がるだけだ」と思うこと</strong>です。逆気圧効果は 0.3357 m で、高潮 2.6095 m の主役は風セットアップ 1.3738 m です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→回転と気圧場の監査→勾配風と最大風速の監査→潜熱とエネルギー収支の監査→高潮の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「回転と気圧場の切り分け（f = 2Ωsinφ、ランキン渦の風速分布、勾配風積分による気圧場と中心気圧）」「勾配風と最大風速の切り分け（V²/R + fV = PGF。遠心項とコリオリ項の比が Ro、地衡風と旋衡風との対照）」「潜熱とエネルギー収支の切り分け（雨の潜熱出力 Plat、摩擦散逸 Pdiss、風の運動エネルギーのターンオーバー、海面冷却）」「高潮の切り分け（逆気圧効果・風セットアップ・波浪セットアップの3成分と浸水距離）」です。橋渡し量は、f・Δp・Vmax・Ro・Plat・Pdiss・τ・h です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、Ω = 2π/Trot、f = 2Ωsinφ、ランキン渦 V = Vmax·r/R（r &lt; R）・V = Vmax·R/r（r &gt; R）、Δp = ρa·Vmax² + ρa·f·R·(1/2 + ln(Rout/R))·Vmax（V²/r 項は無限遠まで、fV 項は Rout まで積分したモデル値）、p(r) は勾配風積分（r = Rout で周囲気圧との差は尾 0.1437 hPa）、勾配風 V²/R + fV = PGF、地衡風 Vg = PGF/f、旋衡風 √(PGF·R)、Ro = V/(f·r)、Plat = 雨量×Lv、Pdiss = 2πρaCd∫V³r dr、KE = 2π·½ρa·Hbl·∫V²r dr、逆気圧 h = Δp/(ρwg)、風セットアップ h = τL/(ρwgH)（τ = ρaCdVc²）、波浪セットアップ 0.1500·Hs、浸水距離 h×500、上陸減衰 V = V0·exp(−t/12h)、海面水温 +1 K で潜熱 +7 %・V ∝ Plat^(1/3)（モデル値）です。表示は原則として小数4桁とし、小さい量は仮数4桁の ×10ⁿ 形で表示します。判定はすべて厳密な値から行い、丸めた表示からは判定しません。図の斜面は模式・誇張と明記し、棒の長さは物理量×縮尺で決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>Δp・pc</td><td>3371.6254 Pa・976.2837 hPa</td><td>aV² + bV（a = 1.1500、b = 9.9325）</td></tr>
+<tr><td>Vmax</td><td>50.0000 m/s</td><td>V²/R + fV = PGF の解</td></tr>
+<tr><td>Plat・Pdiss</td><td>1.6362×10¹⁴ W・3.7257×10¹² W</td><td>雨量×Lv・2πρaCd∫V³r dr</td></tr>
+<tr><td>効率</td><td>2.2770 %</td><td>Pdiss/Plat</td></tr>
+<tr><td>h</td><td>2.6095 m</td><td>逆気圧 + 風 + 波浪</td></tr>
+<tr><td>浸水距離</td><td>1304.7350 m</td><td>h×500（斜面 1/500）</td></tr>
+</table>
+<p>土台になっている問題：<a href="coriolis-circulation-audit-map.html">組み合わせ問題LA：切り分けマップ第134問 大気循環とコリオリ力の監査——気圧傾度が風を加速し、地球の回転が風を曲げる：切り分けマップ→回転とコリオリパラメータの監査→地衡風の監査→勾配風とロスビー数の監査→角運動量と熱的風の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LA は f = 2Ωsinφ と勾配風 V²/R + fV = PGF・Ro = U/(fL) の監査で、本問は Ro = 16.2244 のコアで勾配風が地衡風から大きく外れる監査です。勾配風の式と Ro の判定は LA から引き継ぎます）、<a href="tsunami-shoaling-audit-map.html">組み合わせ問題LD：切り分けマップ第137問 津波の伝播と浅水増幅の監査——深海では速く低く、浅瀬で遅く高くなる：切り分けマップ→生成の監査→伝播と分散の監査→浅水増幅の監査→到達と遡上の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LD は周期 1010.1525 s の重力波が c = √(gh) で伝わり遡上 R = 4.4721 m・浸水 447.2136 m を作る監査で、本問の高潮は気圧と風応力が数時間かけて海面を持ち上げる監査です。浸水距離の読み（斜面×高さ）は LD と同じ形です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で回転と気圧場を監査します。②で勾配風と最大風速を監査します。③で潜熱とエネルギー収支を監査します。④で高潮を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①回転と気圧場の監査</td><td>f = 2Ωsinφ、dp/dr = ρa(V²/r + fV)</td><td>中心気圧の導出</td><td><strong>976.2837 hPa</strong></td></tr>
+<tr><td>②勾配風と最大風速の監査</td><td>V²/R + fV = PGF、Ro = V/(fr)</td><td>3経路の対照</td><td><strong>50.0000 m/s</strong></td></tr>
+<tr><td>③潜熱とエネルギー収支の監査</td><td>Plat・Pdiss・KE の積分</td><td>効率とターンオーバー</td><td><strong>2.2770 %</strong></td></tr>
+<tr><td>④高潮の監査</td><td>h = Δp/(ρwg) + τL/(ρwgH) + 0.1500Hs</td><td>3成分と浸水</td><td><strong>2.6095 m</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>V(r)・p(r)・Ro(r) の曲線</td><td>曲線の束を読む</td><td><strong>16.2244</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>861.2183 m/s</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から渦へ戻る</td><td>Vmax・Vc の逆算</td><td><strong>50.0000 m/s</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>f→0・R→∞・上陸減衰</td><td>旋衡極限と地衡極限</td><td><strong>2875.0000 Pa</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-typhoonSurgeAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。pc976.2837hPa、Vmax50.0000m/s、効率2.2770%、高潮2.6095m、Ro16.2244、地衡風861.2183m/s、逆算50.0000m/s、f→0で2875.0000Paと風速の棒。"></svg>
+<script type="application/json" id="scene-typhoonSurgeAuditMap-map">{"type":"typhoonSurgeAuditMap","phase":"map","g":9.8,"rhoA":1.15,"rhoW":1025,"rhoRain":1000,"TrotS":86164,"phiDeg":25,"Vmax":50,"RKm":50,"RoutKm":500,"pInfHpa":1010,"Cd":0.0015,"rainMmDay":20,"RrainKm":300,"Lv":2500000,"HblM":1000,"HmixM":50,"cp":4000,"VcMs":40,"LshelfKm":100,"HshelfM":20,"waveCoef":0.15,"HsM":6,"slopeDen":500,"landTauH":12,"sstPct":7}</script>
+<p>切り分けマップの監査をします。決め手は「回転 f が決める気圧場」「Ro が決める力のつり合い」「潜熱と散逸の収支」「高潮の3成分」で切ることです。LA の勾配風と Ro、LD の浸水距離の読みは、どちらも台風の監査へつながる橋渡し量です。図では、8つのスライスと橋渡し量、r = 10.0000 km・RMW・500.0000 km の風速 10.0000 m/s・50.0000 m/s・5.0000 m/s の棒（同じ縮尺）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>pc = 976.2837 hPa と Δp = 3371.6254 Pa です。次の①では、回転と気圧場を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①pc 976.2837 hPa、②Vmax 50.0000 m/s、③効率 2.2770 %、④高潮 2.6095 m、⑤Ro 16.2244、⑥地衡風 861.2183 m/s、⑦逆算 50.0000 m/s、⑧f→0 で 2875.0000 Pa と橋渡し量「f・Δp・Vmax・Ro・Plat・Pdiss・τ・h」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 回転と気圧場の監査：勾配風積分が中心気圧を決める</h2>
+<p>回転と気圧場を監査します。地球の自転角速度は Ω = 2π/Trot = <strong>7.2921×10⁻⁵ rad/s</strong>（15.0411°/h）で、緯度 25.0000° のコリオリパラメータは f = 2Ωsinφ = <strong>6.1636×10⁻⁵ s⁻¹</strong>、慣性周期は Ti = 2π/f = <strong>28.3169 h</strong> です。風速分布はランキン渦で、V(10.0000 km) = <strong>10.0000 m/s</strong>、V(25.0000 km) = 25.0000 m/s、最大風速半径 R = 50.0000 km で <strong>50.0000 m/s</strong>、V(100.0000 km) = 25.0000 m/s、V(300.0000 km) = 8.3333 m/s、V(500.0000 km) = 5.0000 m/s です。目の中心では V = 0.0000 m/s で静かです。気圧は勾配風 dp/dr = ρa(V²/r + fV) を積分して決まります。気圧の落差は Δp = ρa·Vmax² + ρa·f·R·(1/2 + ln(Rout/R))·Vmax = aV² + bV（a = <strong>1.1500</strong>、b = <strong>9.9325</strong>）= <strong>3371.6254 Pa</strong>（33.7163 hPa）で、中心気圧は pc = <strong>976.2837 hPa</strong> です。RMW での気圧傾度は dp/dr = <strong>61.0441 Pa/km</strong>、気圧傾度力は PGF = (1/ρa)dp/dr = <strong>0.0531 m/s²</strong>（厳密値 0.05308178 m/s²）です。気圧分布は p(10.0000 km) = 976.8942 hPa、p(RMW) = <strong>991.5448 hPa</strong>、p(100.0000 km) = 1003.5543 hPa、p(500.0000 km) = 1009.8563 hPa で、周囲気圧 1010.0000 hPa との差 0.1437 hPa は Rout の外の V²/r の尾です。絶対角運動量は M = rV + fr²/2 で、RMW で <strong>2.5770×10⁶ m²/s</strong>、外縁で 1.0204×10⁷ m²/s です。rV の部分は外側で保存されますが、fr²/2 の部分が外側で効きます。図では、V(r) のランキン分布と p(r) の勾配風積分、風速の棒が見えます。次の②では、勾配風と最大風速を監査します。</p>
+<table>
+<tr><th>r（km）</th><th>0.0000</th><th>10.0000</th><th>25.0000</th><th>50.0000</th><th>100.0000</th><th>200.0000</th><th>300.0000</th><th>500.0000</th></tr>
+<tr><th>V（m/s）</th><td>0.0000</td><td>10.0000</td><td>25.0000</td><td>50.0000</td><td>25.0000</td><td>12.5000</td><td>8.3333</td><td>5.0000</td></tr>
+<tr><th>p（hPa）</th><td>976.2837</td><td>976.8942</td><td>980.0990</td><td>991.5448</td><td>1003.5543</td><td>1007.4779</td><td>1008.6955</td><td>1009.8563</td></tr>
+<tr><th>Ro</th><td>16.2244</td><td>16.2244</td><td>16.2244</td><td>16.2244</td><td>4.0561</td><td>1.0140</td><td>0.4507</td><td>0.1622</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Ω・f・Ti</td><td>7.2921×10⁻⁵ rad/s・6.1636×10⁻⁵ s⁻¹・28.3169 h</td><td>2π/Trot・2Ωsinφ・2π/f</td></tr>
+<tr><td>Δp・pc</td><td>3371.6254 Pa・976.2837 hPa</td><td>aV² + bV（a = 1.1500、b = 9.9325）</td></tr>
+<tr><td>PGF・dp/dr</td><td>0.0531 m/s²・61.0441 Pa/km</td><td>V²/R + fV（RMW）</td></tr>
+<tr><td>M（RMW・外縁）</td><td>2.5770×10⁶・1.0204×10⁷ m²/s</td><td>rV + fr²/2</td></tr>
+</table>
+<svg class="fig" data-scene="scene-typhoonSurgeAuditMap-pressure" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回転と気圧場の監査。ランキン渦のV(r)で目0.0000・RMW50.0000m/s、p(r)でpc976.2837・RMW991.5448・外縁1009.8563hPa、風速の棒。"></svg>
+<script type="application/json" id="scene-typhoonSurgeAuditMap-pressure">{"type":"typhoonSurgeAuditMap","phase":"pressure","g":9.8,"rhoA":1.15,"rhoW":1025,"rhoRain":1000,"TrotS":86164,"phiDeg":25,"Vmax":50,"RKm":50,"RoutKm":500,"pInfHpa":1010,"Cd":0.0015,"rainMmDay":20,"RrainKm":300,"Lv":2500000,"HblM":1000,"HmixM":50,"cp":4000,"VcMs":40,"LshelfKm":100,"HshelfM":20,"waveCoef":0.15,"HsM":6,"slopeDen":500,"landTauH":12,"sstPct":7}</script>
+<p>回転と気圧場の監査をします。決め手は「中心気圧を与件ではなく勾配風積分の導出値として読む」です。Δp が aV² + bV の形になること、目の中心で V = 0.0000 m/s になること、p(r) が数値積分の経路でも同じ値になることが監査点です。監査の手順は「f を緯度から出したか」「Δp の2項（旋衡項とコリオリ項）を分けたか」「目と RMW を区別したか」です。次の②では、勾配風と最大風速を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>PGF = 0.0531 m/s² と f = 6.1636×10⁻⁵ s⁻¹ です。次の②では、この気圧傾度がどの風速とつり合うかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Ω = 7.2921×10⁻⁵ rad/s、f = 6.1636×10⁻⁵ s⁻¹、Ti = 28.3169 h、Δp = 3371.6254 Pa（a = 1.1500、b = 9.9325）、pc = 976.2837 hPa、PGF = 0.0531 m/s²、dp/dr = 61.0441 Pa/km、p(RMW) = 991.5448 hPa、V の表（10.0000・50.0000・25.0000・5.0000 m/s）、M = 2.5770×10⁶ m²/s であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 勾配風と最大風速の監査：コアでは遠心項がコリオリ項の16倍</h2>
+<p>勾配風と最大風速を監査します。RMW では勾配風のつり合い V²/R + fV = PGF を解くと V = <strong>50.0000 m/s</strong> で、①の導出と一致します。内訳は遠心項 V²/R = <strong>0.0500 m/s²</strong>、コリオリ項 fV = <strong>0.0031 m/s²</strong>（厳密値 0.00308178 m/s²）で、比は <strong>16.2244</strong> です。地衡風 Vg = PGF/f = <strong>861.2183 m/s</strong> はコアでは桁違いに過大です。旋衡風 Vcyc = √(PGF·R) = <strong>51.5179 m/s</strong> は勾配風との差が約3 %で、コアは旋衡的です。ロスビー数は Ro = V/(fr) で、コアでは <strong>16.2244</strong>、外縁 500.0000 km では <strong>0.1622</strong> です。外縁では遠心項が 5.0000×10⁻⁵ m/s²、コリオリ項が 3.0818×10⁻⁴ m/s² で、地衡風 Vg = 5.8112 m/s は実際の 5.0000 m/s に近くなります。外側では地衡的、コアでは旋衡的という切り分けが Ro で読めます。RMW の回転周期は 2πR/Vmax = <strong>6283.1853 s</strong>（1.7453 h）で、慣性周期 28.3169 h よりずっと短いです。r = 100.0000 km では dp/dr = 8.9595 Pa/km まで落ちます。LA とは違い、LA は地衡風が基準になる大規模な流れの監査で、本問は Ro ≫ 1 のコアで勾配風が地衡風から大きく外れる監査です。図では、力のつり合いの棒、風速の3経路の棒、Ro の棒、周期の棒が見えます。次の③では、潜熱とエネルギー収支を監査します。</p>
+<table>
+<tr><th>経路</th><th>値</th><th>式・意味</th></tr>
+<tr><td>地衡風 Vg</td><td>861.2183 m/s</td><td>PGF/f（コアでは過大）</td></tr>
+<tr><td>旋衡風 Vcyc</td><td>51.5179 m/s</td><td>√(PGF·R)（差は約3 %）</td></tr>
+<tr><td>勾配風 V</td><td>50.0000 m/s</td><td>V²/R + fV = PGF の解</td></tr>
+<tr><td>遠心項・コリオリ項</td><td>0.0500・0.0031 m/s²（比 16.2244）</td><td>V²/R・fV（RMW）</td></tr>
+<tr><td>Ro（コア・外縁）</td><td>16.2244・0.1622</td><td>V/(fr)</td></tr>
+<tr><td>回転周期・慣性周期</td><td>6283.1853 s（1.7453 h）・28.3169 h</td><td>2πR/Vmax・2π/f</td></tr>
+</table>
+<svg class="fig" data-scene="scene-typhoonSurgeAuditMap-gradient" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="勾配風と最大風速の監査。PGF0.0531が遠心0.0500とコリオリ0.0031の和、地衡風861.2183・旋衡風51.5179・勾配風50.0000m/s、Ro16.2244から0.1622、周期の棒。"></svg>
+<script type="application/json" id="scene-typhoonSurgeAuditMap-gradient">{"type":"typhoonSurgeAuditMap","phase":"gradient","g":9.8,"rhoA":1.15,"rhoW":1025,"rhoRain":1000,"TrotS":86164,"phiDeg":25,"Vmax":50,"RKm":50,"RoutKm":500,"pInfHpa":1010,"Cd":0.0015,"rainMmDay":20,"RrainKm":300,"Lv":2500000,"HblM":1000,"HmixM":50,"cp":4000,"VcMs":40,"LshelfKm":100,"HshelfM":20,"waveCoef":0.15,"HsM":6,"slopeDen":500,"landTauH":12,"sstPct":7}</script>
+<p>勾配風と最大風速の監査をします。決め手は「Ro で力のつり合いの主役を分けてから式を選ぶ」です。遠心項とコリオリ項の比が Ro と一致すること、勾配風の解が①の Vmax に戻ること、外縁で地衡風が近くなることが監査点です。監査の手順は「Ro を先に出したか」「3経路（地衡・旋衡・勾配）を比べたか」「コアと外側で式を変えたか」です。次の③では、潜熱とエネルギー収支を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Vmax = 50.0000 m/s と Ro = 16.2244 です。次の③では、この渦を養うエネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 勾配風 V = 50.0000 m/s、地衡風 861.2183 m/s、旋衡風 51.5179 m/s、遠心項 0.0500 m/s²・コリオリ項 0.0031 m/s²・比 16.2244、Ro コア 16.2244・外縁 0.1622、回転周期 6283.1853 s（1.7453 h）、外縁の地衡風 5.8112 m/s であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 潜熱とエネルギー収支の監査：効率2.2770 %で渦が回る</h2>
+<p>潜熱とエネルギー収支を監査します。半径 300.0000 km の円盤に平均雨量 20.0000 mm/day（0.8333 mm/h）が降ると、雨の質量は <strong>5.6549×10¹² kg/day</strong>（6.5450×10⁷ kg/s）、潜熱出力は Plat = <strong>1.6362×10¹⁴ W</strong> です。摩擦散逸は Pdiss = 2πρaCd∫V³r dr で、ランキン分布の積分（内側 6.2500×10¹³・外側 2.8125×10¹⁴）から <strong>3.7257×10¹² W</strong> です。機械効率は Pdiss/Plat = <strong>2.2770 %</strong> で、潜熱の大部分は熱として逃げ、風の運動エネルギーになるのは数 %です。境界層 1000.0000 m の風の運動エネルギーは KE = <strong>5.7638×10¹⁶ J</strong>（RMW の面積当たり 1437500.0000 J/m²）で、ターンオーバー時間は KE/Pdiss = <strong>15470.2127 s</strong>（4.2973 h）です。潜熱の供給が止まれば、渦は数時間で衰えます。潜熱は1日で 1.4137×10¹⁹ J になり、KE の <strong>245.2756 倍</strong>です。海面の冷却は、混合層 50.0000 m で <strong>0.2439 K/day</strong>、7日で 1.7073 K です。台風は海を冷やしながら自分の燃料を減らします。散逸1日分は 3.2190×10¹⁷ J で、KE の約5.5857倍です（ターンオーバー 0.1791 day の逆数）。図では、潜熱と散逸の棒、効率の棒、ターンオーバーの棒、海面冷却の棒、KE の棒が見えます。次の④では、高潮を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>雨の質量・Plat</td><td>5.6549×10¹² kg/day・1.6362×10¹⁴ W</td><td>ρ·πR²·雨量・質量×Lv/86400</td></tr>
+<tr><td>Pdiss・効率</td><td>3.7257×10¹² W・2.2770 %</td><td>2πρaCd∫V³r dr・Pdiss/Plat</td></tr>
+<tr><td>KE・ターンオーバー</td><td>5.7638×10¹⁶ J・15470.2127 s（4.2973 h）</td><td>2π·½ρa·Hbl·∫V²r dr・KE/Pdiss</td></tr>
+<tr><td>潜熱1日分</td><td>1.4137×10¹⁹ J（KE の 245.2756 倍）</td><td>Plat×86400</td></tr>
+<tr><td>海面冷却</td><td>0.2439 K/day（7日で 1.7073 K）</td><td>Plat/(ρw·cp·Hmix·A)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-typhoonSurgeAuditMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="潜熱とエネルギー収支の監査。潜熱1.6362×10¹⁴Wと散逸3.7257×10¹²W、効率2.2770%、ターンオーバー4.2973h、海面冷却0.2439K/day、KE5.7638×10¹⁶Jの棒。"></svg>
+<script type="application/json" id="scene-typhoonSurgeAuditMap-energy">{"type":"typhoonSurgeAuditMap","phase":"energy","g":9.8,"rhoA":1.15,"rhoW":1025,"rhoRain":1000,"TrotS":86164,"phiDeg":25,"Vmax":50,"RKm":50,"RoutKm":500,"pInfHpa":1010,"Cd":0.0015,"rainMmDay":20,"RrainKm":300,"Lv":2500000,"HblM":1000,"HmixM":50,"cp":4000,"VcMs":40,"LshelfKm":100,"HshelfM":20,"waveCoef":0.15,"HsM":6,"slopeDen":500,"landTauH":12,"sstPct":7}</script>
+<p>潜熱とエネルギー収支の監査をします。決め手は「出力 Plat と散逸 Pdiss と蓄積 KE の3量を分けて読む」です。効率が数 %であること、ターンオーバーが数時間であること、冷却で燃料が減ることが監査点です。監査の手順は「積分を内側と外側で分けたか」「効率とターンオーバーを往復したか」「KE と1日分の潜熱を比べたか」です。次の④では、高潮を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Plat = 1.6362×10¹⁴ W と Pdiss = 3.7257×10¹² W です。次の④では、この風が海面をどう持ち上げるかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 雨の質量 5.6549×10¹² kg/day、Plat = 1.6362×10¹⁴ W、Pdiss = 3.7257×10¹² W、効率 2.2770 %、KE = 5.7638×10¹⁶ J、ターンオーバー 15470.2127 s（4.2973 h）、潜熱1日分 1.4137×10¹⁹ J（245.2756 倍）、海面冷却 0.2439 K/day であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 高潮の監査：3成分の和で、風が主役</h2>
+<p>高潮を監査します。高潮は3成分の和です。逆気圧効果は h_ib = Δp/(ρwg) = <strong>0.3357 m</strong>（12.8628 %）です。風応力は τ = ρaCdVc² = <strong>2.7600 Pa</strong>（Vc = 40.0000 m/s、144.0000 km/h）で、風セットアップは h_wind = τL/(ρwgH) = <strong>1.3738 m</strong>（52.6474 %）です。波浪セットアップは h_wave = 0.1500·Hs = <strong>0.9000 m</strong>（34.4898 %）です。合計は h = <strong>2.6095 m</strong> で、斜面 1/500 では浸水距離は <strong>1304.7350 m</strong> です。LD の津波遡上 R = 4.4721 m・浸水 447.2136 m（斜面 1/100）との対比では、高さの比は 0.5835 倍、浸水距離の比は 2.9175 倍です。斜面が緩いため、高さが低くても浸水は遠くまで届きます。時間スケールも違います。LD の津波は周期 1010.1525 s の重力波で、陸棚 100.0000 km の横断時間 7142.8571 s（1.9841 h）はその 7.0711 倍です。高潮は c = √(gh) の伝播ではなく、気圧と風応力が数時間かけて海面を持ち上げる現象です。<a href="ocean-ekman-audit-map.html">LB（海洋循環とエクマン輸送）</a>の風応力 τ = ρaCdW² と同じ形で、LB では τ が海流を駆動し、本問では τ が海面の傾きを決めます。図では、3成分と合計の棒、斜面の模式（h×20 px）と浸水点、LD との高さ・時間の対照が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>成分</th><th>値</th><th>式・意味</th></tr>
+<tr><td>逆気圧 h_ib</td><td>0.3357 m（12.8628 %）</td><td>Δp/(ρwg)</td></tr>
+<tr><td>風 h_wind</td><td>1.3738 m（52.6474 %）</td><td>τL/(ρwgH)、τ = 2.7600 Pa</td></tr>
+<tr><td>波浪 h_wave</td><td>0.9000 m（34.4898 %）</td><td>0.1500·Hs（モデル値）</td></tr>
+<tr><td>合計・浸水</td><td>2.6095 m・1304.7350 m</td><td>3成分の和・h×500</td></tr>
+<tr><td>LD 対照</td><td>R = 4.4721 m・浸水 447.2136 m・T = 1010.1525 s</td><td>高さ比 0.5835・浸水比 2.9175・時間比 7.0711</td></tr>
+</table>
+<svg class="fig" data-scene="scene-typhoonSurgeAuditMap-surge" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="高潮の監査。逆気圧0.3357・風1.3738・波浪0.9000・合計2.6095mの棒、斜面の模式と浸水1304.7350m、LD津波R4.4721mと周期1010.1525sの対照。"></svg>
+<script type="application/json" id="scene-typhoonSurgeAuditMap-surge">{"type":"typhoonSurgeAuditMap","phase":"surge","g":9.8,"rhoA":1.15,"rhoW":1025,"rhoRain":1000,"TrotS":86164,"phiDeg":25,"Vmax":50,"RKm":50,"RoutKm":500,"pInfHpa":1010,"Cd":0.0015,"rainMmDay":20,"RrainKm":300,"Lv":2500000,"HblM":1000,"HmixM":50,"cp":4000,"VcMs":40,"LshelfKm":100,"HshelfM":20,"waveCoef":0.15,"HsM":6,"slopeDen":500,"landTauH":12,"sstPct":7}</script>
+<p>高潮の監査をします。決め手は「3成分を分けて合計し、LD の津波と機構で区別する」です。風が主役で逆気圧が脇役であること、合計が3成分の和になること、浸水距離が斜面で決まることが監査点です。監査の手順は「成分ごとに式を変えたか」「τ を Vc から出したか」「LD と時間スケールで比べたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>τ = 2.7600 Pa と h = 2.6095 m です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ h_ib = 0.3357 m（12.8628 %）、τ = 2.7600 Pa、h_wind = 1.3738 m（52.6474 %）、h_wave = 0.9000 m（34.4898 %）、合計 2.6095 m、浸水 1304.7350 m、LD 対照 R = 4.4721 m・浸水比 2.9175・時間比 7.0711、棚の横断 7142.8571 s（1.9841 h）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：V・p・Roの曲線を読む</h2>
+<p>グラフを監査します。V(r) 曲線はランキン分布で、目（0.0000 km, 0.0000 m/s）から RMW（50.0000 km, 50.0000 m/s）まで直線で増え、外側は 1/r で減ります。注記点は (100.0000 km, 25.0000 m/s)、(300.0000 km, 8.3333 m/s)、(500.0000 km, 5.0000 m/s) です。p(r) 曲線は勾配風積分で、pc（0.0000 km, 976.2837 hPa）から RMW（50.0000 km, 991.5448 hPa）で急に上がり、外縁（500.0000 km, 1009.8563 hPa）で周囲気圧に近づきます。気圧の落差の約半分は RMW の内側で決まります。Ro(r) 曲線（対数軸）は内側で Ro = 16.2244 の一定値、外側は 1/r² で減り、Ro = 1.0000 は r = <strong>201.3974 km</strong>、外縁で 0.1622 です。Ro = 1 の内側は旋衡的、外側は地衡的です。高潮の成分棒は 0.3357 m・1.3738 m・0.9000 m・合計 2.6095 m です。図では、V・p の2パネル、Ro(r) の対数パネル、高潮成分の棒が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>注記点</th><th>読み</th></tr>
+<tr><td>V(r)</td><td>(50.0000 km, 50.0000)・(100.0000 km, 25.0000)・(500.0000 km, 5.0000)</td><td>内側は直線、外側は 1/r</td></tr>
+<tr><td>p(r)</td><td>(0.0000 km, 976.2837)・(50.0000 km, 991.5448)・(500.0000 km, 1009.8563)</td><td>落差の約半分は RMW 内側</td></tr>
+<tr><td>Ro(r)</td><td>内側 16.2244 一定・Ro = 1.0000 は 201.3974 km・外縁 0.1622</td><td>旋衡的と地衡的の境界</td></tr>
+<tr><td>高潮成分</td><td>0.3357・1.3738・0.9000・2.6095 m</td><td>風が主役</td></tr>
+</table>
+<svg class="fig" data-scene="scene-typhoonSurgeAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。V(r)のRMW50.0000m/s、p(r)のpc976.2837と外縁1009.8563hPa、Ro(r)の16.2244から0.1622とRo=1の201.3974km、高潮成分の棒。"></svg>
+<script type="application/json" id="scene-typhoonSurgeAuditMap-graph">{"type":"typhoonSurgeAuditMap","phase":"graph","g":9.8,"rhoA":1.15,"rhoW":1025,"rhoRain":1000,"TrotS":86164,"phiDeg":25,"Vmax":50,"RKm":50,"RoutKm":500,"pInfHpa":1010,"Cd":0.0015,"rainMmDay":20,"RrainKm":300,"Lv":2500000,"HblM":1000,"HmixM":50,"cp":4000,"VcMs":40,"LshelfKm":100,"HshelfM":20,"waveCoef":0.15,"HsM":6,"slopeDen":500,"landTauH":12,"sstPct":7}</script>
+<p>グラフの監査をします。決め手は「注記点を曲線上で確かめ、Ro = 1 の境界を読む」です。V の最大が RMW にあること、p の落差が内側に集中すること、Ro が内側で一定であることが監査点です。監査の手順は「点を曲線上で確かめたか」「内側と外側で式を分けたか」「Ro = 1 の位置を言ったか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Ro = 16.2244 と Ro = 1.0000 の半径 201.3974 km です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ V(r) で注記点 (50.0000 km, 50.0000)・(100.0000 km, 25.0000)・(500.0000 km, 5.0000)、p(r) で注記点 (0.0000 km, 976.2837)・(50.0000 km, 991.5448)・(500.0000 km, 1009.8563)、Ro(r) で内側 16.2244 一定・Ro = 1.0000 は 201.3974 km・外縁 0.1622 であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①コアに地衡風を使うこと：861.2183 m/s になります（正しくは勾配風 50.0000 m/s、Ro ≫ 1 では遠心項が主役）。罠②風速は Δp に比例するとすること：Δp 2倍で 100.0000 m/s になります（正しくは 72.3780 m/s、比 1.4476 でほぼ √Δp）。罠③中心が一番風が強いとすること：中心の風速は 0.0000 m/s で、r = 10.0000 km でも 10.0000 m/s です（正しくは RMW 50.0000 km で 50.0000 m/s）。罠④高潮は逆気圧だけだとすること：0.3357 m になります（正しくは合計 2.6095 m、風 1.3738 m が主役）。罠⑤エネルギーは風の KE が主役だとすること：KE は 5.7638×10¹⁶ J ですが、潜熱は1日で 1.4137×10¹⁹ J（245.2756 倍）で、効率は 2.2770 % です。罠⑥赤道でも同じ渦ができるとすること：φ = 5.0000° では f = 1.2711×10⁻⁵ s⁻¹、Ti = 137.3085 h、Ro = 78.6720 で、回転の種が弱く発達しにくいです。f→0 で地衡バランス自体が壊れるのは LA と同じです。罠⑦上陸しても勢力を維持するとすること：減衰モデル V = V0·exp(−t/12h) で12時間後は 18.3940 m/s、24時間後は 6.7668 m/s、Δp は 119.8684 Pa まで落ちます。罠⑧高潮と津波は同じだとすること：LD は周期 1010.1525 s の重力波で R = 4.4721 m、本問は数時間の気圧・風応力で 2.6095 m です。c = √(gh) の伝播ではなく海面の持ち上げです。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①コアに地衡風</td><td>861.2183 m/s</td><td>50.0000 m/s（勾配風）</td></tr>
+<tr><td>②V ∝ Δp</td><td>100.0000 m/s</td><td>72.3780 m/s（比 1.4476）</td></tr>
+<tr><td>③中心最強</td><td>0.0000 m/s（中心）</td><td>50.0000 m/s（RMW）</td></tr>
+<tr><td>④逆気圧のみ</td><td>0.3357 m</td><td>2.6095 m（風が主役）</td></tr>
+<tr><td>⑤KE 主役</td><td>5.7638×10¹⁶ J</td><td>1.4137×10¹⁹ J（潜熱1日分）</td></tr>
+<tr><td>⑥赤道でも同じ</td><td>Ro = 16.2244</td><td>Ro = 78.6720（φ = 5.0000°）</td></tr>
+<tr><td>⑦上陸維持</td><td>50.0000 m/s</td><td>6.7668 m/s（24時間後）</td></tr>
+<tr><td>⑧津波同一</td><td>4.4721 m（LD の R）</td><td>2.6095 m（持ち上げ）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-typhoonSurgeAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。861.2183対50.0000m/s、100.0000対72.3780m/s、0.0000対50.0000m/s、0.3357対2.6095m、KE対潜熱、Ro16.2244対78.6720、50.0000対6.7668m/s、4.4721対2.6095m。"></svg>
+<script type="application/json" id="scene-typhoonSurgeAuditMap-trap">{"type":"typhoonSurgeAuditMap","phase":"trap","g":9.8,"rhoA":1.15,"rhoW":1025,"rhoRain":1000,"TrotS":86164,"phiDeg":25,"Vmax":50,"RKm":50,"RoutKm":500,"pInfHpa":1010,"Cd":0.0015,"rainMmDay":20,"RrainKm":300,"Lv":2500000,"HblM":1000,"HmixM":50,"cp":4000,"VcMs":40,"LshelfKm":100,"HshelfM":20,"waveCoef":0.15,"HsM":6,"slopeDen":500,"landTauH":12,"sstPct":7}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。Ro の判定、√Δp の比例、目と RMW の区別、3成分の合計、効率、緯度依存、上陸減衰、津波との機構の区別が監査点です。監査の手順は「Ro を先に出したか」「比例の指数を確かめたか」「成分と時間スケールを分けたか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい Vmax = 50.0000 m/s と h = 2.6095 m です。次の⑦では、観測値から渦へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で 861.2183 対 50.0000 m/s、罠②で 100.0000 対 72.3780 m/s、罠③で 0.0000 対 50.0000 m/s、罠④で 0.3357 対 2.6095 m、罠⑤で 5.7638×10¹⁶ 対 1.4137×10¹⁹ J、罠⑥で Ro 16.2244 対 78.6720、罠⑦で 50.0000 対 6.7668 m/s、罠⑧で 4.4721 対 2.6095 m であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から渦の強さへ戻る</h2>
+<p>逆算測定をします。気圧の逆算では、観測した Δp = 3371.6254 Pa（pc = 976.2837 hPa）から aV² + bV の二次方程式を解いて Vmax = <strong>50.0000 m/s</strong> が戻ります。高潮の逆算では、観測した h = 2.6095 m から逆気圧 0.3357 m と波浪 0.9000 m を差し引いて h_wind = 1.3738 m、τ = 2.7600 Pa、Vc = <strong>40.0000 m/s</strong> が戻ります。逆気圧を差し引かずに逆算すると Vc を過大評価します。回転の逆算では、RMW の回転周期 6283.1853 s から V = 2πR/T = <strong>50.0000 m/s</strong> が戻ります。雨量の逆算では、雨量 20.0000 mm/day から Plat = <strong>1.6362×10¹⁴ W</strong>、効率 2.2770 % と合わせて Pdiss = 3.7257×10¹² W、Pdiss ∝ V³ から Vmax = <strong>50.0000 m/s</strong> が戻ります。4経路が同じ Vmax に戻ることが監査点です。図では、4経路の逆算の箱、逆算した風速の棒、雨量から出力への棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>観測値</th><th>逆算</th><th>条件</th></tr>
+<tr><td>Δp = 3371.6254 Pa</td><td>Vmax = 50.0000 m/s</td><td>aV² + bV の二次方程式</td></tr>
+<tr><td>h = 2.6095 m</td><td>Vc = 40.0000 m/s</td><td>逆気圧と波浪を差し引いてから τ へ</td></tr>
+<tr><td>回転周期 6283.1853 s</td><td>V = 50.0000 m/s</td><td>2πR/T</td></tr>
+<tr><td>雨量 20.0000 mm/day</td><td>Plat = 1.6362×10¹⁴ W・Vmax = 50.0000 m/s</td><td>効率 2.2770 % と Pdiss ∝ V³</td></tr>
+</table>
+<svg class="fig" data-scene="scene-typhoonSurgeAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Δp3371.6254PaからVmax50.0000m/s、高潮1.3738mからVc40.0000m/s、周期6283.1853sからV50.0000m/s、雨量からPlat1.6362×10¹⁴W、風速と出力の棒。"></svg>
+<script type="application/json" id="scene-typhoonSurgeAuditMap-inverse">{"type":"typhoonSurgeAuditMap","phase":"inverse","g":9.8,"rhoA":1.15,"rhoW":1025,"rhoRain":1000,"TrotS":86164,"phiDeg":25,"Vmax":50,"RKm":50,"RoutKm":500,"pInfHpa":1010,"Cd":0.0015,"rainMmDay":20,"RrainKm":300,"Lv":2500000,"HblM":1000,"HmixM":50,"cp":4000,"VcMs":40,"LshelfKm":100,"HshelfM":20,"waveCoef":0.15,"HsM":6,"slopeDen":500,"landTauH":12,"sstPct":7}</script>
+<p>逆算測定の監査をします。決め手は「観測値を厳密値のまま戻し、往復で確かめる」です。4経路が同じ Vmax に戻ること、高潮の逆算で逆気圧を差し引くこと、Pdiss の V³ 比例を使うことが監査点です。監査の手順は「逆算を往復したか」「差し引く成分を区別したか」「仮定（ランキン分布と効率）を明記したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>Vmax = 50.0000 m/s、Vc = 40.0000 m/s、Plat = 1.6362×10¹⁴ W です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Δp = 3371.6254 Pa から Vmax = 50.0000 m/s、h_wind = 1.3738 m から τ = 2.7600 Pa・Vc = 40.0000 m/s、回転周期 6283.1853 s から V = 50.0000 m/s、雨量 20.0000 mm/day から Plat = 1.6362×10¹⁴ W・Pdiss 経由で Vmax = 50.0000 m/s であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：旋衡極限と地衡極限をつなぐ</h2>
+<p>変化と極限を監査します。Δp を2倍にすると V = <strong>72.3780 m/s</strong>（比 1.4476）、pc = 942.5675 hPa です。Vmax を2倍（100.0000 m/s）にすると Δp = <strong>12493.2508 Pa</strong>、pc = 885.0675 hPa で、Δp は約3.7055倍です。感度は dΔp/dV = 124.9325 Pa/(m/s) です。緯度の変化では、同じ Vmax でも φ = 5.0000° で Δp = <strong>2977.4181 Pa</strong>（pc = 980.2258 hPa）、φ = 45.0000° で Δp = <strong>3705.9324 Pa</strong>（pc = 972.9407 hPa、Ti = 16.9242 h）です。f→0 の極限では Δp = ρaV² = <strong>2875.0000 Pa</strong>（pc = 981.2500 hPa）で有限です。LA の地衡風は f→0 で発散しますが、勾配風は旋衡風 √(PGF·R) = 51.5179 m/s に有限に近づきます。海面水温 +1 K（潜熱 +7 %、モデル値）では、効率一定なら V ∝ Plat^(1/3) で V = <strong>51.1405 m/s</strong>、Δp = <strong>3515.6012 Pa</strong>、pc = 974.8440 hPa です。上陸減衰 V = V0·exp(−t/12h) では、6時間後 30.3265 m/s、12時間後 18.3940 m/s（Δp = 571.7872 Pa）、24時間後 6.7668 m/s（Δp = 119.8684 Pa）、48時間後 0.9158 m/s です。曲率半径の極限では、PGF 一定で R = 500.0000 km の勾配風は 148.2319 m/s、R = 5000.0000 km では 383.6397 m/s（Ro = 1.2449）で、R→∞ で地衡風 861.2183 m/s に近づきます（LA へ接続）。Ro→0 が地衡極限、Ro→∞ が旋衡極限です。<strong>気圧の落差が風を決め、潜熱が渦を養い、海が陸へ押し寄せる</strong>ことがこの監査の結論です。図では、上陸減衰曲線、海面水温変化の数値、緯度の Δp の棒、勾配風の R 依存の棒が見えます。これで監査は閉じます。f・Δp・Vmax・Ro・Plat・Pdiss・τ・h という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>変化</th><th>V（m/s）</th><th>Δp（Pa）</th><th>pc（hPa）</th><th>その他</th></tr>
+<tr><td>Δp 2倍</td><td>72.3780</td><td>6743.2508</td><td>942.5675</td><td>比 1.4476（ほぼ √Δp）</td></tr>
+<tr><td>Vmax 2倍</td><td>100.0000</td><td>12493.2508</td><td>885.0675</td><td>dΔp/dV = 124.9325 Pa/(m/s)</td></tr>
+<tr><td>φ = 5.0000°</td><td>50.0000</td><td>2977.4181</td><td>980.2258</td><td>Ro = 78.6720・Ti = 137.3085 h</td></tr>
+<tr><td>φ = 45.0000°</td><td>50.0000</td><td>3705.9324</td><td>972.9407</td><td>Ti = 16.9242 h</td></tr>
+<tr><td>f→0</td><td>51.5179（旋衡風）</td><td>2875.0000</td><td>981.2500</td><td>地衡風は発散、勾配風は有限</td></tr>
+<tr><td>海面水温 +1 K</td><td>51.1405</td><td>3515.6012</td><td>974.8440</td><td>潜熱 +7 %・V ∝ Plat^(1/3)</td></tr>
+</table>
+<table>
+<tr><th>上陸後の時間（h）</th><th>0.0000</th><th>6.0000</th><th>12.0000</th><th>18.0000</th><th>24.0000</th><th>36.0000</th><th>48.0000</th></tr>
+<tr><th>V（m/s）</th><td>50.0000</td><td>30.3265</td><td>18.3940</td><td>11.1565</td><td>6.7668</td><td>2.4894</td><td>0.9158</td></tr>
+</table>
+<table>
+<tr><th>R（km）</th><th>50.0000</th><th>500.0000</th><th>5000.0000</th><th>∞（地衡風）</th></tr>
+<tr><th>勾配風 V（m/s）</th><td>50.0000</td><td>148.2319</td><td>383.6397</td><td>861.2183</td></tr>
+</table>
+<svg class="fig" data-scene="scene-typhoonSurgeAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。上陸減衰で12h18.3940・24h6.7668m/s、海面水温+1KでV51.1405m/s・Δp3515.6012Pa、緯度のΔpの棒、勾配風のR依存で地衡風861.2183m/sへ。"></svg>
+<script type="application/json" id="scene-typhoonSurgeAuditMap-limit">{"type":"typhoonSurgeAuditMap","phase":"limit","g":9.8,"rhoA":1.15,"rhoW":1025,"rhoRain":1000,"TrotS":86164,"phiDeg":25,"Vmax":50,"RKm":50,"RoutKm":500,"pInfHpa":1010,"Cd":0.0015,"rainMmDay":20,"RrainKm":300,"Lv":2500000,"HblM":1000,"HmixM":50,"cp":4000,"VcMs":40,"LshelfKm":100,"HshelfM":20,"waveCoef":0.15,"HsM":6,"slopeDen":500,"landTauH":12,"sstPct":7}</script>
+<p>変化と極限の監査をします。Δp の変化では V が √Δp で増えることが要点です。緯度の変化では f の寄与が Δp を変えることが要点です。極限では、f→0 で勾配風が旋衡風に有限に近づくこと、R→∞ で地衡風に戻ること、モデルの適用範囲（ランキン分布と勾配風のつり合い）が要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Δp 2倍で V = 72.3780 m/s、f→0 で Δp = 2875.0000 Pa、海面水温 +1 K で V = 51.1405 m/s、上陸24時間後 6.7668 m/s、R→∞ で地衡風 861.2183 m/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δp 2倍で V = 72.3780 m/s（比 1.4476）、Vmax 2倍で Δp = 12493.2508 Pa、φ = 5.0000° で Δp = 2977.4181 Pa、φ = 45.0000° で 3705.9324 Pa、f→0 で 2875.0000 Pa、海面水温 +1 K で V = 51.1405 m/s・Δp = 3515.6012 Pa、上陸12時間後 18.3940 m/s・24時間後 6.7668 m/s、R = 5000.0000 km で勾配風 383.6397 m/s であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：台風（熱帯低気圧）と高潮を監査しました。①回転と気圧場の監査では、f = 6.1636×10⁻⁵ s⁻¹、Δp = 3371.6254 Pa、pc = 976.2837 hPa を見ました。②勾配風と最大風速の監査では、勾配風 50.0000 m/s と地衡風 861.2183 m/s の対照、Ro = 16.2244 を見ました。③潜熱とエネルギー収支の監査では、Plat = 1.6362×10¹⁴ W、効率 2.2770 %、ターンオーバー 4.2973 h を見ました。④高潮の監査では、3成分の和 2.6095 m と浸水 1304.7350 m、LD との対照を見ました。⑤グラフの監査では、V・p・Ro の曲線の読み方を見ました。⑥罠の監査では、地衡風・Δp 比例・中心最強・逆気圧のみ・KE 主役・赤道・上陸維持・津波同一の8つを見ました。⑦逆算測定では、Δp・高潮・回転周期・雨量からの逆算を見ました。⑧変化と極限の監査では、√Δp の比例、f→0 の旋衡極限、R→∞ の地衡極限を見ました。主シナリオの pc は 976.2837 hPa、Vmax は 50.0000 m/s、効率は 2.2770 %、h は 2.6095 m です。回転と気圧場・勾配風・潜熱と収支・高潮で切り分け、橋渡し量「f・Δp・Vmax・Ro・Plat・Pdiss・τ・h」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="coriolis-circulation-audit-map.html">組み合わせ問題LA：切り分けマップ第134問 大気循環とコリオリ力の監査——気圧傾度が風を加速し、地球の回転が風を曲げる：切り分けマップ→回転とコリオリパラメータの監査→地衡風の監査→勾配風とロスビー数の監査→角運動量と熱的風の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LA は地衡風が基準になる流れの監査で、本問は Ro = 16.2244 のコアで勾配風が地衡風から外れる監査です。R→∞ で LA の地衡風に戻ります）、<a href="tsunami-shoaling-audit-map.html">組み合わせ問題LD：切り分けマップ第137問 津波の伝播と浅水増幅の監査——深海では速く低く、浅瀬で遅く高くなる：切り分けマップ→生成の監査→伝播と分散の監査→浅水増幅の監査→到達と遡上の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LD は周期 1010.1525 s の重力波の遡上 R = 4.4721 m の監査で、本問の高潮は気圧と風応力の持ち上げ 2.6095 m の監査です。浸水距離の読みは共通です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTyphoonSurgeAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
