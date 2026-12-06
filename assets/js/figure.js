@@ -28066,8 +28066,8 @@ function radioPropagationAuditMapDerived(data) {
     ],
     xTicks: twoRows.map((r) => ({ dM: r.dM, x: txOf(r.dM), s: seg(txOf(r.dM), 231, txOf(r.dM), 234) })),
   };
-  // ②フレネル：横260px/30km・縦0.55px/m（縦を誇張）。楕円はr(x)=√(λp(d-p)/d)。
-  const fx0 = 70, fx1 = 330, fGroundY = 250, fSv = 0.55;
+  // ②フレネル：横260px/30km・縦0.50px/m（縦を誇張）。楕円はr(x)=√(λp(d-p)/d)。下端は250-10+75=315で枠内。
+  const fx0 = 70, fx1 = 330, fGroundY = 250, fSv = 0.5;
   const fXOf = (p) => fx0 + p / distM * (fx1 - fx0);
   const fLosY = (p) => fGroundY - (htM + (hrM - htM) * p / distM) * fSv;
   const fBulgeY = (p) => fGroundY - (p * (distM - p) / (2 * reffM)) * fSv;
@@ -81875,19 +81875,19 @@ if (scene.type === 'projectileRangeMap') {
       if (!near(tg.dbSeg.x1, xOf(v.db), 1e-9) || !near(tg.nullTick.x1, xOf(v.null3d), 1e-9)) return ['db・ヌルの印が一致しません'];
       const fg = d.fresnelG;
       const fxOf = (p) => 70 + p / 30000 * 260;
-      const losY = (p) => 250 - (30 + (10 - 30) * p / 30000) * 0.55;
-      const bulY = (p) => 250 - (p * (30000 - p) / (2 * (4 / 3) * 6370000)) * 0.55;
+      const losY = (p) => 250 - (30 + (10 - 30) * p / 30000) * 0.5;
+      const bulY = (p) => 250 - (p * (30000 - p) / (2 * (4 / 3) * 6370000)) * 0.5;
       const rOf = (p) => Math.sqrt(3 * p * (30000 - p) / 30000);
       fg.ground.forEach((p) => { if (!near(p.x, fxOf(p.p), 1e-9) || !near(p.y, bulY(p.p), 1e-9)) return ['膨らみ曲線の標本点が一致しません']; });
       fg.topArc.forEach((p) => {
         if (!near(p.r, rOf(p.p), 1e-9)) return ['フレネル楕円の半径が一致しません'];
-        if (!near(p.x, fxOf(p.p), 1e-9) || !near(p.y, losY(p.p) - rOf(p.p) * 0.55, 1e-9)) return ['フレネル楕円（上）の位置が一致しません'];
+        if (!near(p.x, fxOf(p.p), 1e-9) || !near(p.y, losY(p.p) - rOf(p.p) * 0.5, 1e-9)) return ['フレネル楕円（上）の位置が一致しません'];
       });
-      fg.botArc.forEach((p) => { if (!near(p.y, losY(p.p) + rOf(p.p) * 0.55, 1e-9)) return ['フレネル楕円（下）の位置が一致しません']; });
+      fg.botArc.forEach((p) => { if (!near(p.y, losY(p.p) + rOf(p.p) * 0.5, 1e-9)) return ['フレネル楕円（下）の位置が一致しません']; });
       if (!near(fg.midGY, bulY(15000), 1e-9) || !near(fg.midLosY, losY(15000), 1e-9)) return ['中点の見通し線・膨らみが一致しません'];
-      if (!near((fg.midGY - fg.midLosY) / 0.55, v.clearance, 1e-9)) return ['クリアランス寸法が一致しません'];
-      if (!near((fg.line60.y1 - fg.midLosY) / 0.55, 0.6 * v.r1, 1e-9)) return ['60%線が一致しません'];
-      if (!near((fg.midLosY - fg.r1Dim.y1) / 0.55, v.r1, 1e-9)) return ['r1寸法が一致しません'];
+      if (!near((fg.midGY - fg.midLosY) / 0.5, v.clearance, 1e-9)) return ['クリアランス寸法が一致しません'];
+      if (!near((fg.line60.y1 - fg.midLosY) / 0.5, 0.6 * v.r1, 1e-9)) return ['60%線が一致しません'];
+      if (!near((fg.midLosY - fg.r1Dim.y1) / 0.5, v.r1, 1e-9)) return ['r1寸法が一致しません'];
       const mg = d.multipathG;
       if (!near(mg.tauPx, 120, 1e-9) || !near(mg.reflX, 210, 1e-9)) return ['遅延の位置が一致しません'];
       mg.bars.forEach((b) => {
@@ -108479,7 +108479,7 @@ function drawBase(svg, scene) {
     } else if (scene.phase === 'fresnel') {
       txt(18, 22, '②フレネルと見通しの監査：見えても足りない', '#555');
       const g = d.fresnelG;
-      txtS(18, 42, '中点の断面（横260px/30km・縦0.55px/m）', 9.5);
+      txtS(18, 42, '中点の断面（横260px/30km・縦0.50px/m）', 9.5);
       txtS(18, 60, '見通し距離dh=' + f4(v.dhKm) + 'km（30kmは内側）', 9);
       txtS(18, 78, '60%確保には等高' + f4(v.reqH) + 'mの塔', 9);
       txtS(18, 96, '900MHz：r1=' + f4(v.r1_900) + 'm・60%=' + f4(v.r1_60_900) + 'm（なお不足）', 9);
@@ -108507,7 +108507,7 @@ function drawBase(svg, scene) {
       txtEndS(194, 200, 'r1=' + f4(v.r1) + 'm', 8.5, '#06c');
       txtS(208, 232, 'クリアランス' + f4(v.clearance) + 'm', 8.5, '#b00');
       txtS(120, 262, '膨らみ' + f4(v.bulge) + 'm', 8.5);
-      txtS(206, 282, '60%確保' + f4(v.r1_60) + 'm', 8.5, '#080');
+      txtS(206, 277, '60%確保' + f4(v.r1_60) + 'm', 8.5, '#080');
       txtS(18, 114, '見通し内でもフレネル不足（' + f4(v.clearancePct) + '%）', 9, '#b00');
     } else if (scene.phase === 'multipath') {
       txt(18, 22, '③回折と多重路の監査：遅延とドップラー', '#555');
