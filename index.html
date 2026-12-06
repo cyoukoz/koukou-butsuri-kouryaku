@@ -1965,6 +1965,14 @@
   <p id="progress-combo-communication-modulation-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題KM：切り分けマップ第120問 アンテナと電波の監査——大きさは波長が決め、利得は面積が決める：切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第120問。波長と共振の切り分け（λ=c/fでAM300.0000m・FM3.0000m・Wi-Fi0.1250m・衛星0.0250m。λ/2は全長・片腕λ/4、短縮率0.9500でFMダイポール物理長1.4250m、1.5000mに切ると共振95.0000MHz）と利得と指向性の切り分け（ダイポール2.1484dBi・半値幅78.0777°、パターン積分1.6409と与件の差は厳密値で0.0024dBで利得は再配分。モノポール5.1587dBi。パラボラは12GHzで35.3287dBi・Ae0.1696m²一定・半値幅2.9167°）と回線設計の切り分け（FSPL101.9842dBでダイポール両端Pr=-57.6873dBm、等方性-61.9842dBmから+4.2969dB。S・Ae経由でも一致。余裕32.3127dB・最大距離1238.0986km・容量3.7958Mbit/s）と整合と偏波の切り分け（Γ=0.1870・反射3.4966%・VSWR1.4600・損失0.1546dB。偏波45°で3.0103dB。総合-61.0068dBm・余裕28.9932dB）（切り分けマップ→波長と共振→利得と指向性→回線設計→整合と偏波→グラフ→罠→逆算→変化と極限）で切り、橋渡し量（λ・G・Ae・EIRP・FSPL・Γ/VSWR・Pr）でつなぐ。設定はAM1MHz・FM100MHz・Wi-Fi2.4GHz・衛星12GHz、ダイポールD=1.6400・73.0000Ω・短縮率0.9500、パラボラD=0.6000m・η=0.6000、Pt=10.0000W・d=30000.0000m・感度-90.0000dBm。KL（通信と変調）とは違い、KLは変調と容量の監査で、KMはその回線にアンテナを付けて利得と開口で監査する。IW（定常波）とは違い、IWは境界条件の監査で、KMはその半波長の収まりを共振長として使う監査。JD（単スリット回折）とは違い、JDは暗線の監査で、KMはその開口と幅の逆比例を半値幅として使う監査。Dは直径と指向性係数の同記号で文脈で区別する。①波長と共振：λ/4はWi-Fi厳密値0.03125m。②利得と指向性：EIRP42.1484dBm。③回線設計：AMは-17.6873dBm。④整合と偏波：指向1dBずれ0.8420°。⑤グラフ：20dB/decade。⑥罠：利得は電力を作る、dBiとdBd、λ/2と短縮、近傍界Friis、VSWRの読み、偏波直交、高周波は届かない。⑦逆算：Zは100.0000/25.0000Ωの二択。⑧変化と極限：固定開口同士は+13.9794dB、短縮効率28.3043%。橋渡し量は「λ・G・Ae・EIRP・FSPL・Γ/VSWR・Pr」。</p>
+  <p><a href="content/mechanics/antenna-radio-audit-map.html">切り分けマップ第120問 アンテナと電波の監査——大きさは波長が決め、利得は面積が決める：切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-antenna-radio-audit-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -2824,6 +2832,8 @@
       p.comboAdcSamplingAuditMapDone ? '進捗：組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-communication-modulation-audit-map').textContent =
       p.comboCommunicationModulationAuditMapDone ? '進捗：組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-antenna-radio-audit-map').textContent =
+      p.comboAntennaRadioAuditMapDone ? '進捗：組み合わせ問題KM：切り分けマップ第120問 アンテナと電波の監査——大きさは波長が決め、利得は面積が決める：切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KM：切り分けマップ第120問 アンテナと電波の監査——大きさは波長が決め、利得は面積が決める：切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3181,6 +3191,7 @@
     document.getElementById('progress-combo-digital-logic-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-adc-sampling-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-communication-modulation-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-antenna-radio-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
