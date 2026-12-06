@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>原子スペクトルを監査します。設定は、水素原子の準位 E<sub>n</sub> = −13.6000/n² eV と hc = 1240.0000 eV·nm のモデルです。求めるものは、(1) 線の位置（準位差 ΔE = hc/λ）、(2) 系列限界への密集と連続光、(3) 線の太さ（自然幅とドップラー幅、同位体シフトと分解能）、(4) 線の強さと温度（n = 2 の占有）、(5) グラフの形、(6) 罠7つ、(7) 観測からの逆算、(8) He⁺・モーズリー・ブラッグへの変化と極限、です。答えの一部は先に言っておくと、Hα（3→2）は ΔE = 1.8889 eV で <strong>656.4706 nm</strong>、バルマー系列の限界は <strong>364.7059 nm</strong>（3.4000 eV）です。線の太さは 10000.0000 K のドップラー幅 <strong>0.0468 nm</strong> が自然幅 2.288×10⁻⁵ nm の 2047.6940倍と圧倒し、バルマー吸収は n<sub>2</sub>/n<sub>1</sub> = <strong>2.894×10⁻⁵</strong>（10000.0000 K）まで温度が上がって初めて見えます。核心は、<strong>線の位置は準位差、太さは寿命と温度、強さは準位の占有が決める</strong>という切り分けです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>系列限界と基底からの電離の混同</strong>です。バルマー限界 364.7059 nm は n = 2 からの電離（3.4000 eV）であり、基底からの電離 13.6000 eV（91.1765 nm）ではありません。2つ目は、<strong>「波長の式があれば吸収線が見える」という誤り</strong>です。300.0000 K では n<sub>2</sub>/n<sub>1</sub> = 1.777×10⁻¹⁷¹ ≈ 0 であり、Hα の波長 656.4706 nm が計算できても吸収する原子が n = 2 にいません。3つ目は、<strong>モデルの定数の丸めを新しい物理と読む誤り</strong>です。hc = 1240.0000 eV·nm と 13.6000 eV のモデルは Hα を 656.4706 nm とし、リュードベリ定数 R = 1.097373×10⁷ m⁻¹ は 656.1124 nm としますが、その差 0.3582 nm は定数の丸めであり、両者はその丸めの範囲で一致します。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「位置の切り分け（準位差 ΔE = hc/λ）」「太さの切り分け（自然幅は寿命、ドップラー幅は温度）」「強さの切り分け（占有 n<sub>2</sub>/n<sub>1</sub> と遷移確率）」「同定の切り分け（逆算は整数の準位と Z を当てる）」です。橋渡し量は、ΔE = hc/λ・1/λ = R(1/n<sub>f</sub>²−1/n<sub>i</sub>²)・Δλ・n<sub>2</sub>/n<sub>1</sub>・R = λ/Δλ・√E ∝ (Z−1) です。</p>
+<p><strong>モデルの明記：</strong>準位は E<sub>n</sub> = −13.6000/n² eV、光子は ΔE = hc/λ（hc = 1240.0000 eV·nm）で計算します。モデルのリュードベリ定数は R = 13.6000/1240.0000 nm⁻¹ = 1.0968×10⁷ m⁻¹ です。自然幅は寿命 τ = 1.0×10⁻⁸ s の Δν = 1/(2πτ) から Δλ = λ²Δν/c で求め、ドップラー幅は半値全幅 Δλ/λ = √(8ln2·kT/mc²)（水素原子の質量）で求めます。占有は縮重度比4の n<sub>2</sub>/n<sub>1</sub> = 4·exp(−10.2000 eV/kT) です。同位体シフトと He⁺ の分裂は換算質量の比で計算します。格子の分解能は R = mN、モーズリーの法則は Kα の E = 10.2000(Z−1)² eV、ブラッグ回折は 2d sinθ = λ（d = 0.2000 nm）です。微細構造・超微細構造・圧力広がりは原則として無視し、線の強さは占有と遷移確率で決まることだけを監査します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。X線の波長は小数5桁で示します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>Hα（3→2）</td><td>656.4706 nm（1.8889 eV）</td><td>ΔE = hc/λ</td></tr>
+<tr><td>バルマー限界</td><td>364.7059 nm（3.4000 eV）</td><td>n<sub>i</sub>→∞</td></tr>
+<tr><td>ドップラー幅（10000 K）</td><td>0.0468 nm</td><td>√(8ln2·kT/mc²)</td></tr>
+<tr><td>自然幅</td><td>2.288×10⁻⁵ nm</td><td>λ²/(2πτc)</td></tr>
+<tr><td>n<sub>2</sub>/n<sub>1</sub>（10000 K）</td><td>2.894×10⁻⁵</td><td>4·exp(−10.2000 eV/kT)</td></tr>
+<tr><td>モーズリー（Cu Kα）</td><td>7996.8000 eV・0.15506 nm</td><td>10.2000(Z−1)²</td></tr>
+</table>
+<p>土台になっている問題：<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は光子のエネルギー E = hc/λ の監査でした。KA はその hc/λ を束縛準位の差 ΔE に移し、線の位置を監査します）、<a href="grating-audit-map.html">組み合わせ問題JE：切り分けマップ第86問 回折格子の監査——主極大は d sinθ = mλ、鋭さは N が決める：切り分けマップ→主極大の監査→鋭さと分解能の監査→包絡線と欠落次数の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JE は分解能 R = mN の監査でした。KA はその R を H/D の二重線の分離に使います）、<a href="xray-bragg-map.html">組み合わせ問題GV：切り分けマップ第25問 X線管→最短波長→ブラッグ回折</a>（GV は X線とブラッグ回折 2d sinθ = λ の監査でした。KA はそのブラッグの橋をモーズリーの Kα に接続します）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で準位差を監査します。②で系列限界と混雑を監査します。③で線の太さを監査します。④で強さと温度を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①準位差の監査</td><td>ΔE = hc/λ</td><td>8本の線と限界</td><td><strong>656.4706 nm</strong></td></tr>
+<tr><td>②系列限界と混雑の監査</td><td>間隔は限界へ縮む</td><td>密集と連続光</td><td><strong>364.7059 nm</strong></td></tr>
+<tr><td>③線の太さの監査</td><td>自然幅とドップラー幅</td><td>階層と分解能</td><td><strong>0.0468 nm</strong></td></tr>
+<tr><td>④強さと温度の監査</td><td>n<sub>2</sub>/n<sub>1</sub> は指数関数</td><td>吸収の温度条件</td><td><strong>2.894×10⁻⁵</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>λ(n) は漸近、√E は直線</td><td>漸近線と傾き</td><td><strong>364.7059 nm</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>限界・丸め・占有への立ち返り</td><td>罠7つ</td><td><strong>656.2032 nm</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測→橋渡し量→整数</td><td>準位と元素の同定</td><td><strong>42.0000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>Z² と (Z−1)²、n→∞</td><td>He⁺・モーズリー・ブラッグ</td><td><strong>22.8087°</strong></td></tr>
+</table>
+<ul>
+<li>① 準位差——Lyα 121.5686 nm、Hα 656.4706 nm、Pα 1875.6303 nm です</li>
+<li>② 混雑——間隔は 0.9970 nm から 0.0441 nm へ縮み、幅 0.0468 nm を下回ります</li>
+<li>③ 太さ——自然幅 2.288×10⁻⁵ nm、ドップラー幅 0.0468 nm、比 2047.6940倍です</li>
+<li>④ 強さ——n<sub>2</sub>/n<sub>1</sub> は 300 K で 1.777×10⁻¹⁷¹、10000 K で 2.894×10⁻⁵ です</li>
+<li>⑤ グラフ——λ(n) は 364.7059 nm へ漸近し、√E は (Z−1) の直線です</li>
+<li>⑥ 罠：限界の電離・定数の丸め・ピッカリング・強さ・占有・集積点・(Z−1)、の7つです</li>
+<li>⑦ 逆算——486.2745 nm から n<sub>f</sub> = 2、n<sub>i</sub> = 4.0000、Kα から Z = 42.0000 です</li>
+<li>⑧ 極限——n→∞ で連続光へ、T→0 で占有→0、ブラッグ角 22.8087° です</li>
+</ul>
+<p>図の縮尺：マップの下段は 0.3000 px/nm です。①のはしごは 17.0000 px/eV です。②は帯が 8.0000 px/nm、間隔の棒が 200.0000 px/nm、連続光の棒が 60.0000 px/eV です。③の対数棒は 55.0000 px/桁、H/D の帯は 800.0000 px/nm、格子の棒は 0.0500 px/本です。④は横 0.0194 px/K、縦 15.5000 px/桁です。⑤は左が横 4.0000 px/n・縦 1.3500 px/nm、右が横 2.0000 px/Z・縦 0.8000 px/√eV です。⑥は 16.0000 px/eV、300.0000 px/nm、800.0000 px/nm、0.0240 px/eV です。⑦は 45.0000 px、200.0000 px/eV、4.0000 px、0.0180 px/K です。⑧は 0.0028 px/eV と 0.3200 px/nm で、ブラッグの角度は θ = 22.8087° の実角度で描きます。縦横の縮尺が違うため図の角度は誇張されていますが（ブラッグ幾何を除く）、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-atomicSpectraAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、系列限界（ライマン91.1765nm、バルマー364.7059nm、パッシェン820.5882nm）の比較。"></svg>
+<script type="application/json" id="scene-atomicSpectraAuditMap-map">{"type":"atomicSpectraAuditMap","phase":"map","E1eV":13.6,"hcEvNm":1240,"tauS":1e-8,"kEvK":8.617333262e-5,"kJK":1.380649e-23,"mHKg":1.67262192369e-27,"cMs":299792458,"meKg":9.1093837e-31,"mdKg":3.3435837724e-27,"mHeKg":6.6446573357e-27,"rydM":10973730,"gratPerMm":1200,"braggDNm":0.2,"obs1Nm":486.2745,"obs2Nm":1875.6303,"obsKaEv":17146.2}</script>
+
+<div class="step" id="step1">
+<h2>① 準位差の監査：線の位置は準位差</h2>
+<p>準位差を監査します。準位は n = 1 で −13.6000 eV、n = 2 で −3.4000 eV、n = 3 で −1.5111 eV、n = 4 で −0.8500 eV、n = 5 で −0.5440 eV、n = 6 で −0.3778 eV です。放出線の光子は準位差 ΔE = E<sub>ni</sub> − E<sub>nf</sub> を持ち、波長は λ = hc/ΔE です。ライマン系列（n<sub>f</sub> = 1）は Lyα（2→1）が ΔE = 10.2000 eV で 121.5686 nm、Lyβ（3→1）が 12.0889 eV で 102.5735 nm です。バルマー系列（n<sub>f</sub> = 2）は Hα（3→2）が 1.8889 eV で 656.4706 nm、Hβ（4→2）が 2.5500 eV で 486.2745 nm、Hγ（5→2）が 2.8560 eV で 434.1737 nm、Hδ（6→2）が 3.0222 eV で 410.2941 nm です。パッシェン系列（n<sub>f</sub> = 3）は Pα（4→3）が 0.6611 eV で 1875.6303 nm、Pβ（5→3）が 0.9671 eV で 1282.1691 nm です。系列限界（n<sub>i</sub>→∞）は、ライマンが 13.6000 eV で 91.1765 nm、バルマーが 3.4000 eV で 364.7059 nm、パッシェンが 1.5111 eV で 820.5882 nm です。同じことは 1/λ = R(1/n<sub>f</sub>²−1/n<sub>i</sub>²)（モデルの R = 1.0968×10⁷ m⁻¹）でも書けます。線の位置を決めるのは準位差だけであり、温度も寿命も位置には効きません。図では、準位のはしごと放出の矢印（上→下）が見えます。上位準位が E = 0 へ密集する様子が、そのまま②の混雑の種です。次の②では、系列限界と混雑を監査します。</p>
+<table>
+<tr><th>線</th><th>遷移</th><th>ΔE (eV)</th><th>λ (nm)</th></tr>
+<tr><td>Lyα</td><td>2→1</td><td>10.2000</td><td>121.5686</td></tr>
+<tr><td>Lyβ</td><td>3→1</td><td>12.0889</td><td>102.5735</td></tr>
+<tr><td>Hα</td><td>3→2</td><td>1.8889</td><td>656.4706</td></tr>
+<tr><td>Hβ</td><td>4→2</td><td>2.5500</td><td>486.2745</td></tr>
+<tr><td>Hγ</td><td>5→2</td><td>2.8560</td><td>434.1737</td></tr>
+<tr><td>Hδ</td><td>6→2</td><td>3.0222</td><td>410.2941</td></tr>
+<tr><td>Pα</td><td>4→3</td><td>0.6611</td><td>1875.6303</td></tr>
+<tr><td>Pβ</td><td>5→3</td><td>0.9671</td><td>1282.1691</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicSpectraAuditMap-series" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="準位のはしご。n=1は-13.6000eV、n=2は-3.4000eV、n=3は-1.5111eV。放出矢印はLyα121.5686nm、Hα656.4706nmなど。"></svg>
+<script type="application/json" id="scene-atomicSpectraAuditMap-series">{"type":"atomicSpectraAuditMap","phase":"series","E1eV":13.6,"hcEvNm":1240,"tauS":1e-8,"kEvK":8.617333262e-5,"kJK":1.380649e-23,"mHKg":1.67262192369e-27,"cMs":299792458,"meKg":9.1093837e-31,"mdKg":3.3435837724e-27,"mHeKg":6.6446573357e-27,"rydM":10973730,"gratPerMm":1200,"braggDNm":0.2,"obs1Nm":486.2745,"obs2Nm":1875.6303,"obsKaEv":17146.2}</script>
+<p>準位差の監査をします。決め手は「位置は準位差、λ = hc/ΔE」です。バルマー限界 364.7059 nm が n = 2 からの電離 3.4000 eV に対応することと、1/λ の形でも同じ波長が出ることが、2つの監査点です。監査の手順は「準位差を E<sub>ni</sub> − E<sub>nf</sub> で求めたか」「λ を hc/ΔE で求めたか」「限界を n<sub>i</sub>→∞ で求めたか」です。次の②では、系列限界と混雑を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>ΔE = hc/λ と系列限界 364.7059 nm です。次の②では、この限界へ線がどう密集するかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Lyα が 10.2000 eV・121.5686 nm、Lyβ が 12.0889 eV・102.5735 nm、Hα が 1.8889 eV・656.4706 nm、Hβ が 2.5500 eV・486.2745 nm、Hγ が 2.8560 eV・434.1737 nm、Hδ が 3.0222 eV・410.2941 nm、Pα が 0.6611 eV・1875.6303 nm、Pβ が 0.9671 eV・1282.1691 nm であること、系列限界が 91.1765 nm（13.6000 eV）・364.7059 nm（3.4000 eV）・820.5882 nm（1.5111 eV）であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 系列限界と混雑の監査：限界へ密集し連続光へ</h2>
+<p>系列限界と混雑を監査します。バルマー線の波長は n = 7 で 397.1242 nm、n = 8 で 389.0196 nm、n = 9 で 383.6516 nm、n = 10 で 379.9020 nm、n = 12 で 375.1261 nm、n = 15 で 371.3069 nm、n = 20 で 368.3898 nm、n = 30 で 366.3340 nm、n = 40 で 365.6199 nm と、限界 364.7059 nm へ近づきます。隣り合う線の間隔は 14→15 で 0.9970 nm、20→21 で 0.3456 nm、30→31 で 0.1038 nm、39→40 で 0.0476 nm、40→41 で 0.0441 nm と縮みます。③で求める 10000.0000 K のドップラー幅 0.0468 nm と比べると、間隔は n = 39→40 の 0.0476 nm までは幅より大きく、40→41 の 0.0441 nm で幅を下回ります。つまり線は限界に届く前に幅で重なり合い、連続光へ溶け込みます。限界の短波長側は連続光です。350.0000 nm の光子は 3.5429 eV で、n = 2 からの電離 3.4000 eV を超えるため連続吸収（電離）が起きます。400.0000 nm の光子は 3.1000 eV でしきい値に届かず、電離しません。限界は線ではなく集積点であり、無限本の線が有限の波長区間に収まります。図では、スペクトル帯の密集、間隔の棒と幅の目印、連続光のしきい値が見えます。次の③では、線の太さを監査します。</p>
+<svg class="fig" data-scene="scene-atomicSpectraAuditMap-crowd" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="バルマー線の混雑。n=7は397.1242nm、n=40は365.6199nm、限界364.7059nm。間隔は0.9970nmから0.0441nmへ縮み、幅0.0468nmを下回る。"></svg>
+<script type="application/json" id="scene-atomicSpectraAuditMap-crowd">{"type":"atomicSpectraAuditMap","phase":"crowd","E1eV":13.6,"hcEvNm":1240,"tauS":1e-8,"kEvK":8.617333262e-5,"kJK":1.380649e-23,"mHKg":1.67262192369e-27,"cMs":299792458,"meKg":9.1093837e-31,"mdKg":3.3435837724e-27,"mHeKg":6.6446573357e-27,"rydM":10973730,"gratPerMm":1200,"braggDNm":0.2,"obs1Nm":486.2745,"obs2Nm":1875.6303,"obsKaEv":17146.2}</script>
+<p>系列限界と混雑の監査をします。決め手は「間隔が幅を下回ったところで線は溶ける」です。40→41 の間隔 0.0441 nm が幅 0.0468 nm を下回ることと、350.0000 nm の 3.5429 eV がしきい値 3.4000 eV を超えることが、2つの監査点です。監査の手順は「間隔を隣の線との差で求めたか」「幅と比べたか」「光子エネルギーをしきい値と比べたか」です。次の③では、線の太さを監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>バルマー線は n = 40 で 365.6199 nm、間隔は 0.9970 nm から 0.0441 nm へ縮みます。350.0000 nm（3.5429 eV）は電離し、400.0000 nm（3.1000 eV）は電離しません。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② バルマー線が n = 7 で 397.1242 nm・n = 10 で 379.9020 nm・n = 20 で 368.3898 nm・n = 40 で 365.6199 nm であること、間隔が 14→15 で 0.9970 nm・20→21 で 0.3456 nm・30→31 で 0.1038 nm・39→40 で 0.0476 nm・40→41 で 0.0441 nm であること、350.0000 nm の光子 3.5429 eV がしきい値 3.4000 eV を超えて電離し 400.0000 nm の 3.1000 eV は電離しないことを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 線の太さの監査：寿命と温度、同位体シフト</h2>
+<p>線の太さを監査します。自然幅は寿命で決まります。τ = 1.0×10⁻⁸ s では Δν = 1/(2πτ) = 1.5915×10⁷ Hz であり、Hα での波長幅は Δλ = λ²Δν/c = 2.288×10⁻⁵ nm と無視できるほど細いです。ドップラー幅（半値全幅）は温度で決まります。300.0000 K で 0.0081 nm、5800.0000 K で 0.0357 nm、10000.0000 K で 0.0468 nm です。10000.0000 K ではドップラー幅が自然幅の 2047.6940倍であり、太さは温度が支配します。②の混雑はこの幅との競争でした。同位体シフトも監査します。重水素の Dα は換算質量の違いで 656.2920 nm となり、Hα から −0.1786 nm ずれます。この二重線を分けるには分解能 R = λ/Δλ = 3676.1305 が必要です。JE の格子 R = mN では m = 1 で N = 3676.1305 本、1200.0000 本/mm の格子では 3.0634 mm の幅が要ります。図では、対数棒の階層、H/D の二重線の拡大帯、格子の棒が見えます。次の④では、強さと温度を監査します。</p>
+<svg class="fig" data-scene="scene-atomicSpectraAuditMap-broaden" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="線の太さ。自然幅2.288e-5nm、ドップラー幅は300Kで0.0081nm、10000Kで0.0468nm。Dαは656.2920nmでHαから-0.1786nm、必要な分解能3676.1305。"></svg>
+<script type="application/json" id="scene-atomicSpectraAuditMap-broaden">{"type":"atomicSpectraAuditMap","phase":"broaden","E1eV":13.6,"hcEvNm":1240,"tauS":1e-8,"kEvK":8.617333262e-5,"kJK":1.380649e-23,"mHKg":1.67262192369e-27,"cMs":299792458,"meKg":9.1093837e-31,"mdKg":3.3435837724e-27,"mHeKg":6.6446573357e-27,"rydM":10973730,"gratPerMm":1200,"braggDNm":0.2,"obs1Nm":486.2745,"obs2Nm":1875.6303,"obsKaEv":17146.2}</script>
+<p>線の太さの監査をします。決め手は「自然幅は寿命、ドップラー幅は温度」です。比 2047.6940倍で温度が支配することと、Dα のずれ −0.1786 nm が分解能 3676.1305 を要求することが、2つの監査点です。監査の手順は「Δν を 1/(2πτ) で求めたか」「Δλ を λ²Δν/c と √(8ln2·kT/mc²) で求めたか」「R を λ/Δλ で求めたか」です。次の④では、強さと温度を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>自然幅 2.288×10⁻⁵ nm、ドップラー幅 0.0081/0.0357/0.0468 nm、比 2047.6940倍です。Dα は 656.2920 nm、ずれ −0.1786 nm、R = 3676.1305、格子は 3.0634 mm です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 自然幅が Δν = 1.5915×10⁷ Hz・Δλ = 2.288×10⁻⁵ nm であること、ドップラー幅が 300.0000 K で 0.0081 nm・5800.0000 K で 0.0357 nm・10000.0000 K で 0.0468 nm で自然幅の 2047.6940倍であること、Dα が 656.2920 nm でずれ −0.1786 nm、必要な分解能が 3676.1305、格子の幅が 3.0634 mm であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 強さと温度の監査：n = 2 の占有が吸収を決める</h2>
+<p>強さと温度を監査します。バルマー吸収は n = 2 の原子が光子を吸う遷移です。占有比は n<sub>2</sub>/n<sub>1</sub> = 4·exp(−10.2000 eV/kT)（4 は縮重度比）です。300.0000 K では 1.777×10⁻¹⁷¹ ≈ 0、5800.0000 K で 5.483×10⁻⁹、10000.0000 K で 2.894×10⁻⁵、20000.0000 K で 1.076×10⁻² です。冷たいガスでは n = 2 に原子がほとんどいないため、波長の式が 656.4706 nm を与えてもバルマー吸収線は出ません。星のスペクトルでバルマー吸収が最も強いのは 10000.0000 K 付近（A型星）であり、温度が上がりすぎると電離で中性水素自体が減ります。放電管の発光は非平衡に n = 3 へ励起されるため、冷たいガスでも Hα の発光は容易です。発光と吸収の非対称は、占有の切り分けで説明できます。線の強さは準位差の大きさではなく、上準位（発光）や下準位（吸収）の占有と遷移確率で決まります。図では、log<sub>10</sub>(n<sub>2</sub>/n<sub>1</sub>) の曲線が見えます。次の⑤では、グラフを監査します。</p>
+<svg class="fig" data-scene="scene-atomicSpectraAuditMap-population" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="占有比の温度依存。5800Kで5.483e-9、10000Kで2.894e-5、20000Kで1.076e-2。300Kでは1.777e-171で吸収なし。"></svg>
+<script type="application/json" id="scene-atomicSpectraAuditMap-population">{"type":"atomicSpectraAuditMap","phase":"population","E1eV":13.6,"hcEvNm":1240,"tauS":1e-8,"kEvK":8.617333262e-5,"kJK":1.380649e-23,"mHKg":1.67262192369e-27,"cMs":299792458,"meKg":9.1093837e-31,"mdKg":3.3435837724e-27,"mHeKg":6.6446573357e-27,"rydM":10973730,"gratPerMm":1200,"braggDNm":0.2,"obs1Nm":486.2745,"obs2Nm":1875.6303,"obsKaEv":17146.2}</script>
+<p>強さと温度の監査をします。決め手は「吸収は下準位の占有、発光は上準位の占有」です。300.0000 K の 1.777×10⁻¹⁷¹ が実質0であることと、10000.0000 K の 2.894×10⁻⁵ で吸収が立つことが、2つの監査点です。監査の手順は「占有比を 4·exp(−10.2000 eV/kT) で求めたか」「発光と吸収で見る準位を切り分けたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>n<sub>2</sub>/n<sub>1</sub> は 300.0000 K で 1.777×10⁻¹⁷¹、5800.0000 K で 5.483×10⁻⁹、10000.0000 K で 2.894×10⁻⁵、20000.0000 K で 1.076×10⁻² です。バルマー吸収は 10000.0000 K 付近で最強です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ n<sub>2</sub>/n<sub>1</sub> が 300.0000 K で 1.777×10⁻¹⁷¹ ≈ 0・5800.0000 K で 5.483×10⁻⁹・10000.0000 K で 2.894×10⁻⁵・20000.0000 K で 1.076×10⁻² であること、冷たいガスでは Hα の波長が計算できても吸収線が出ないこと、放電の発光は非平衡の励起で出ることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：漸近線と直線</h2>
+<p>グラフを監査します。左の λ(n) 曲線は n = 4 の 486.2745 nm から n = 7 の 397.1242 nm、n = 10 の 379.9020 nm、n = 40 の 365.6199 nm と下がり、漸近線 364.7059 nm へ近づきます。曲線は漸近線を越えず、②の間隔の縮みはこの曲線の平らになり方そのものです。右のモーズリーのグラフは √E = 3.1937(Z−1)（√eV）の直線です。Al（Z = 13）は √E = 38.3249、Cu（Z = 29）は 89.4248、Mo（Z = 42）は 130.9435、W（Z = 74）は 233.1433 で、すべて原点ではなく Z = 1 を通る直線の上に乗ります。④の占有曲線は指数関数であり、log<sub>10</sub>(n<sub>2</sub>/n<sub>1</sub>) は 5800.0000 K で −8.2610、10000.0000 K で −4.5385、20000.0000 K で −1.9682 と、1/T に対して直線になります。3つのグラフは、漸近（λ(n)）、直線（√E–Z）、指数（占有）と形が違い、形から橋渡し量が読めます。図では、左に λ(n) と漸近線、右にモーズリーの直線が見えます。次の⑥では、罠7つを監査します。</p>
+<svg class="fig" data-scene="scene-atomicSpectraAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフ。左はλ(n)曲線（n=4で486.2745nm、n=40で365.6199nm、漸近364.7059nm）、右はモーズリー√E=3.1937(Z-1)の直線。"></svg>
+<script type="application/json" id="scene-atomicSpectraAuditMap-graph">{"type":"atomicSpectraAuditMap","phase":"graph","E1eV":13.6,"hcEvNm":1240,"tauS":1e-8,"kEvK":8.617333262e-5,"kJK":1.380649e-23,"mHKg":1.67262192369e-27,"cMs":299792458,"meKg":9.1093837e-31,"mdKg":3.3435837724e-27,"mHeKg":6.6446573357e-27,"rydM":10973730,"gratPerMm":1200,"braggDNm":0.2,"obs1Nm":486.2745,"obs2Nm":1875.6303,"obsKaEv":17146.2}</script>
+<p>グラフの監査をします。決め手は「漸近線は越えない、直線は Z = 1 を通る」です。λ(n) が 364.7059 nm の上に留まることと、√E/(Z−1) が 3.1937 で一定であることが、2つの監査点です。監査の手順は「曲線上の点が①⑧の数値と一致するか」「漸近線と直線の通過点を確認したか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>λ(n) は 486.2745 nm から 365.6199 nm へ下がり、漸近は 364.7059 nm です。√E は 38.3249/89.4248/130.9435/233.1433 で、傾き 3.1937 の直線です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ λ(n) が n = 4 で 486.2745 nm・n = 7 で 397.1242 nm・n = 40 で 365.6199 nm で漸近 364.7059 nm を越えないこと、√E が Al で 38.3249・Cu で 89.4248・Mo で 130.9435・W で 233.1433 で √E = 3.1937(Z−1) の直線に乗ること、log<sub>10</sub>(n<sub>2</sub>/n<sub>1</sub>) が −8.2610/−4.5385/−1.9682 であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「バルマー限界は基底からの電離」——限界の取り違えです。364.7059 nm は n = 2 からの電離 3.4000 eV であり、基底からの電離は 13.6000 eV・91.1765 nm です。罠②：「モデルとリュードベリ定数の差は新しい物理」——定数の丸めです。モデルの Hα 656.4706 nm と R = 1.097373×10⁷ m⁻¹ の 656.1124 nm の差 0.3582 nm は、hc = 1240.0000 eV·nm と 13.6000 eV の丸めに帰属し、両者はその丸めの範囲で一致します。表示が違うところで小数3桁の一致は主張しません。罠③：「ピッカリング線は水素の線」——He⁺ の同定です。He⁺ の 6→4 は Bohr モデルでは Hα と同じ ΔE = 1.8889 eV・656.4706 nm に一致しますが、換算質量で 656.2032 nm へ −0.2674 nm ずれます。このずれが、ピッカリング線が水素ではなく He⁺ であることの歴史的な証明でした。罠④：「最強の線は最低の遷移」——強さの誤りです。強さは占有×遷移確率で決まり、ΔE の大きさでは決まりません。罠⑤：「波長が計算できれば吸収線が見える」——占有の誤りです。300.0000 K では n<sub>2</sub>/n<sub>1</sub> = 1.777×10⁻¹⁷¹ ≈ 0 で吸収は出ません。罠⑥：「系列限界は1本の線」——集積点の誤りです。無限本の線が有限区間に収まり、限界自体は線ではありません。罠⑦：「モーズリーは Z で計算する」——遮蔽の誤りです。Cu で Z を使うと 10.2000×29² = 8578.2000 eV となり、正しい 7996.8000 eV より 7.2704% 高くなります。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①限界の電離</td><td>基底からの電離</td><td>n = 2 から 3.4000 eV（基底は 13.6000 eV）</td></tr>
+<tr><td>②定数の丸め</td><td>差は新しい物理</td><td>656.4706 と 656.1124、差 0.3582 nm は丸め</td></tr>
+<tr><td>③ピッカリング</td><td>水素の線</td><td>He⁺ 656.2032 nm、ずれ −0.2674 nm</td></tr>
+<tr><td>④強さ</td><td>最低の遷移が最強</td><td>占有×遷移確率で決まる</td></tr>
+<tr><td>⑤占有</td><td>式があれば吸収が見える</td><td>300 K で 1.777×10⁻¹⁷¹ ≈ 0、吸収なし</td></tr>
+<tr><td>⑥集積点</td><td>限界は1本の線</td><td>無限本が有限区間に収まる集積点</td></tr>
+<tr><td>⑦(Z−1)</td><td>Z で計算</td><td>8578.2000 eV は 7.2704% 高い、正しくは 7996.8000 eV</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicSpectraAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。限界の電離は3.4000eVと13.6000eV。定数の差0.3582nm。He+は656.2032nmで-0.2674nmずれる。Z使用は8578.2000eVで7.2704%高い。"></svg>
+<script type="application/json" id="scene-atomicSpectraAuditMap-trap">{"type":"atomicSpectraAuditMap","phase":"trap","E1eV":13.6,"hcEvNm":1240,"tauS":1e-8,"kEvK":8.617333262e-5,"kJK":1.380649e-23,"mHKg":1.67262192369e-27,"cMs":299792458,"meKg":9.1093837e-31,"mdKg":3.3435837724e-27,"mHeKg":6.6446573357e-27,"rydM":10973730,"gratPerMm":1200,"braggDNm":0.2,"obs1Nm":486.2745,"obs2Nm":1875.6303,"obsKaEv":17146.2}</script>
+<p>罠の検出には、限界・丸め・占有への立ち返りが必要です。「その限界はどの準位からの電離か、その差は定数の丸めか、その準位に原子はいるか」に立ち返れば、7つの罠はすべて防げます。②の罠では差 0.3582 nm の帰属が、③の罠ではずれ −0.2674 nm の有無が検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 3.4000 eV と 13.6000 eV、罠②は差 0.3582 nm、罠③は 656.2032 nm と −0.2674 nm、罠⑤は 1.777×10⁻¹⁷¹、罠⑦は 8578.2000 eV と 7.2704% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ バルマー限界が n = 2 からの電離 3.4000 eV で基底の 13.6000 eV ではないこと、Hα の差 0.3582 nm が定数の丸めであること、He⁺ の 6→4 が Bohr では 656.4706 nm に一致し換算質量で 656.2032 nm（−0.2674 nm）へずれること、強さが占有×遷移確率で決まること、300.0000 K で吸収が出ないこと、限界が集積点であること、Z の誤用が 8578.2000 eV で 7.2704% 高いことを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から当てる</h2>
+<p>逆算を監査します。観測 486.2745 nm は E = hc/λ = 2.5500 eV です。n<sub>f</sub> = 2 と置くと 1/n<sub>i</sub>² = 1/4 − 2.5500/13.6000 から n<sub>i</sub> = 4.0000 と整数になり、Hβ と同定できます。n<sub>f</sub> = 1 と置くと n<sub>i</sub> = 1.1094 と整数にならず、棄却されます。同定は整数の候補が1つだけ残ることで決まります。観測 1875.6303 nm は E = 0.6611 eV で、n<sub>f</sub> = 3 で n<sub>i</sub> = 4.0000（Pα）となり、n<sub>f</sub> = 2 では n<sub>i</sub> = 2.2283 と棄却されます。Kα のエネルギー 17146.2000 eV からは Z = 1+√(17146.2000/10.2000) = 42.0000（Mo）と元素が当たります。H/D の分離 0.1786 nm からは R = 3676.1305 が得られ、ドップラー幅 0.0468 nm からは √(8ln2·kT/mc²) を逆向きに使って T = 10000.0000 K が得られます。逆算の閉じは、得られた値から元の観測へ戻れることです。n<sub>f</sub> = 2、n<sub>i</sub> = 4 からは 486.2745 nm へ、Z = 42.0000 からは 17146.2000 eV へ、T = 10000.0000 K からは幅 0.0468 nm へ戻ります。図では、観測→エネルギー→準位の鎖と、候補の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<svg class="fig" data-scene="scene-atomicSpectraAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。486.2745nmから2.5500eV、nf=2でni=4.0000。nf=1では1.1094で非整数。Kα17146.2000eVからZ=42.0000、幅0.0468nmからT=10000.0000K。"></svg>
+<script type="application/json" id="scene-atomicSpectraAuditMap-inverse">{"type":"atomicSpectraAuditMap","phase":"inverse","E1eV":13.6,"hcEvNm":1240,"tauS":1e-8,"kEvK":8.617333262e-5,"kJK":1.380649e-23,"mHKg":1.67262192369e-27,"cMs":299792458,"meKg":9.1093837e-31,"mdKg":3.3435837724e-27,"mHeKg":6.6446573357e-27,"rydM":10973730,"gratPerMm":1200,"braggDNm":0.2,"obs1Nm":486.2745,"obs2Nm":1875.6303,"obsKaEv":17146.2}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使い、整数の候補だけを残すことです。波長から準位を割り出し、Kα から Z を割り出し、線幅から温度を割り出します。逆算の閉じの点検は、得られた値から 486.2745 nm と 17146.2000 eV へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>486.2745 nm は Hβ（n<sub>f</sub> = 2、n<sub>i</sub> = 4.0000）、n<sub>f</sub> = 1 の 1.1094 は棄却です。1875.6303 nm は Pα、Kα から Z = 42.0000（Mo）、幅から T = 10000.0000 K です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 486.2745 nm から E = 2.5500 eV・n<sub>f</sub> = 2 で n<sub>i</sub> = 4.0000（Hβ）が得られ n<sub>f</sub> = 1 の 1.1094 が非整数で棄却されること、1875.6303 nm から E = 0.6611 eV・n<sub>f</sub> = 3 で n<sub>i</sub> = 4.0000（Pα）が得られること、Kα 17146.2000 eV から Z = 42.0000（Mo）が得られること、幅 0.0468 nm から T = 10000.0000 K が得られることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：He⁺とモーズリー、ブラッグ</h2>
+<p>変化と極限を監査します。変化A（He⁺、Z = 2）：準位は −54.4000/n² eV（基底 −54.4000 eV）です。4→3 は 2.6444 eV で 468.9076 nm、7→4 は 2.2898 eV で 541.5330 nm、8→4 は 2.5500 eV で 486.2745 nm と Hβ に一致します（Bohr モデル）。水素型のエネルギーは Z² に比例します。変化B（モーズリー）：Kα は E = 10.2000(Z−1)² eV で、Al（Z = 13）が 1468.8000 eV・0.84423 nm、Cu（Z = 29）が 7996.8000 eV・0.15506 nm、Mo（Z = 42）が 17146.2000 eV・0.07232 nm、W（Z = 74）が 54355.8000 eV・0.02281 nm です。K殻の電子は残りの1個の K 電子に遮蔽されるため、Z ではなく (Z−1) が効きます。変化C（ブラッグ）：Cu Kα（0.15506 nm）を d = 0.2000 nm の結晶面で回折すると、2d sinθ = λ から θ = 22.8087° です。極限A（n→∞）：線は限界へ密集し、幅で溶けて連続光になります。極限B（T→0）：占有 n<sub>2</sub>/n<sub>1</sub>→0 で吸収は消え、線は自然幅 2.288×10⁻⁵ nm まで細くなります。極限C（Z の尺度）：水素型は Z²、遮蔽された Kα は (Z−1)² で増え、√E–Z の直線の切片が遮蔽を語ります。図では、モーズリーの棒、ブラッグ幾何、He⁺ の棒が見えます。これで監査は閉じます。ΔE・Δλ・n<sub>2</sub>/n<sub>1</sub>・R・√E という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>元素</th><th>Z</th><th>Kα E (eV)</th><th>λ (nm)</th></tr>
+<tr><td>Al</td><td>13</td><td>1468.8000</td><td>0.84423</td></tr>
+<tr><td>Cu</td><td>29</td><td>7996.8000</td><td>0.15506</td></tr>
+<tr><td>Mo</td><td>42</td><td>17146.2000</td><td>0.07232</td></tr>
+<tr><td>W</td><td>74</td><td>54355.8000</td><td>0.02281</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicSpectraAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。モーズリーKαはAl1468.8000eV、Cu7996.8000eV、Mo17146.2000eV、W54355.8000eV。ブラッグ角22.8087°、d=0.2000nm。He+の8→4は486.2745nm。"></svg>
+<script type="application/json" id="scene-atomicSpectraAuditMap-limit">{"type":"atomicSpectraAuditMap","phase":"limit","E1eV":13.6,"hcEvNm":1240,"tauS":1e-8,"kEvK":8.617333262e-5,"kJK":1.380649e-23,"mHKg":1.67262192369e-27,"cMs":299792458,"meKg":9.1093837e-31,"mdKg":3.3435837724e-27,"mHeKg":6.6446573357e-27,"rydM":10973730,"gratPerMm":1200,"braggDNm":0.2,"obs1Nm":486.2745,"obs2Nm":1875.6303,"obsKaEv":17146.2}</script>
+<p>変化と極限の監査をします。Aでは、水素型の Z² が要点です。Bでは、遮蔽の (Z−1)² が要点です。Cでは、ブラッグの 2d sinθ = λ が Kα の波長を角度へ橋渡しすることが要点です。極限では、n→∞ の密集と T→0 の占有の消滅を切り分けることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>He⁺ は基底 −54.4000 eV、4→3 が 468.9076 nm、8→4 が 486.2745 nm です。モーズリーは 1468.8000/7996.8000/17146.2000/54355.8000 eV、ブラッグ角は 22.8087° です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ He⁺ の基底が −54.4000 eV・4→3 が 2.6444 eV・468.9076 nm・7→4 が 2.2898 eV・541.5330 nm・8→4 が 2.5500 eV・486.2745 nm で Hβ と一致すること、モーズリー Kα が Al 1468.8000 eV・0.84423 nm、Cu 7996.8000 eV・0.15506 nm、Mo 17146.2000 eV・0.07232 nm、W 54355.8000 eV・0.02281 nm であること、ブラッグ角が 22.8087° であること、n→∞ と T→0 の行き先を切り分けられることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第108問です。切り分けでは、線の位置は準位差、太さは寿命と温度、強さは占有が決めることを見ました。①準位差の監査では、ΔE = hc/λ と系列限界を見ました。②系列限界と混雑の監査では、間隔が幅を下回って線が溶けることを見ました。③線の太さの監査では、自然幅とドップラー幅の階層と、同位体シフトの分解能を見ました。④強さと温度の監査では、n = 2 の占有がバルマー吸収を決めることを見ました。⑤グラフの監査では、漸近線と直線が橋渡し量を語ることを見ました。⑥罠の監査では、限界の電離など7つの取り違えを見ました。⑦逆算測定では、観測から準位と元素を当てる手順を見ました。⑧変化と極限の監査では、Z² と (Z−1)² の尺度とブラッグの橋を見ました。位置・太さ・強さ・同定で切り分け、橋渡し量「ΔE・Δλ・n<sub>2</sub>/n<sub>1</sub>・R・√E」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は E = hc/λ の監査です。KA の ΔE = hc/λ はその束縛側です）、<a href="grating-audit-map.html">組み合わせ問題JE：切り分けマップ第86問 回折格子の監査——主極大は d sinθ = mλ、鋭さは N が決める：切り分けマップ→主極大の監査→鋭さと分解能の監査→包絡線と欠落次数の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JE は R = mN の監査です。KA の 3676.1305 はその分解能の応用です）、<a href="xray-bragg-map.html">組み合わせ問題GV：切り分けマップ第25問 X線管→最短波長→ブラッグ回折</a>（GV はブラッグ回折の監査です。KA の 22.8087° はその橋の Kα 版です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAtomicSpectraAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
