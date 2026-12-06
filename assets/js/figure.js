@@ -22930,6 +22930,395 @@ function mirageAuditMapForces(data) {
   return [];
 }
 
+function thinFilmAuditMapDerived(data) {
+  const n = data.n, dNm = data.dNm, lamRefNm = data.lamRefNm, lamRedNm = data.lamRedNm;
+  const alphaRad = data.alphaRad, wedgeLenMm = data.wedgeLenMm;
+  const ng = data.ng, ncMgF2 = data.ncMgF2, dCoatNm = data.dCoatNm, nVary = data.nVary;
+  const dThickNm = data.dThickNm, whiteWidthNm = data.whiteWidthNm, measErrNm = data.measErrNm;
+  const nHigh = data.nHigh, nLim1 = data.nLim1, nLim2 = data.nLim2;
+  // 薄膜干渉の監査：JF（ニュートンリング：空気膜、反転は平板面の1回）を一般化し、
+  // 膜と基板の屈折率の大小で反転回数が変わることを監査する。JC・JD・JE と同じ
+  // 「光路差→位相→強度」の橋を、往復光路 2nd cosr で使う。位相反転は屈折率が
+  // 増える境界面で π だけ起こる。反射率は多重反射込みの正確値（Airy の式）で出し、
+  // 2光束近似との差も監査する。橋渡し量は 2nd cosr・φ=4πnd cosr/λ・m・Δλ・R。
+  // 判定はすべて厳密な値から行い、丸めた表示からは判定しない。
+  const rad = (deg) => deg * Math.PI / 180;
+  const degOf = (r) => r * 180 / Math.PI;
+  const rOf = (n0, n1) => (n0 - n1) / (n0 + n1);
+  // 多重反射込みの反射率（垂直入射、吸収なし）。δ=2πn1d/λ、e=exp(2iδ)。
+  const Rfilm = (n0, n1, n2, dd, lam) => {
+    const r01 = rOf(n0, n1), r12 = rOf(n1, n2);
+    const delta = 2 * Math.PI * n1 * dd / lam;
+    const er = Math.cos(2 * delta), ei = Math.sin(2 * delta);
+    // r=(r01+r12 e)/(1+r01 r12 e) を複素数で計算する。
+    const nr = r01 + r12 * er, ni = r12 * ei;
+    const dr = 1 + r01 * r12 * er, di = r01 * r12 * ei;
+    const den = dr * dr + di * di;
+    const rr = (nr * dr + ni * di) / den, ri = (ni * dr - nr * di) / den;
+    return (rr * rr + ri * ri) * 100;
+  };
+  // 斜入射の反射率（s・p 偏光）。明暗の波長は δ の cosr だけで決まり偏光によらないが、
+  // 明るさは偏光で変わる。対称な膜（n0=n2）では暗は両偏光で正確に0になる。
+  const Roblique = (n0, n1, n2, dd, lam, iDeg) => {
+    const i = rad(iDeg);
+    const r = Math.asin(n0 * Math.sin(i) / n1);
+    const t = Math.asin(n1 * Math.sin(r) / n2);
+    const rs = (a, b, ia, ib) => (a * Math.cos(ia) - b * Math.cos(ib)) / (a * Math.cos(ia) + b * Math.cos(ib));
+    const rp = (a, b, ia, ib) => (b * Math.cos(ia) - a * Math.cos(ib)) / (b * Math.cos(ia) + a * Math.cos(ib));
+    const one = (f) => {
+      const r01 = f(n0, n1, i, r), r12 = f(n1, n2, r, t);
+      const delta = 2 * Math.PI * n1 * dd * Math.cos(r) / lam;
+      const er = Math.cos(2 * delta), ei = Math.sin(2 * delta);
+      const nr = r01 + r12 * er, ni = r12 * ei;
+      const dr = 1 + r01 * r12 * er, di = r01 * r12 * ei;
+      const den = dr * dr + di * di;
+      const rr = (nr * dr + ni * di) / den, ri = (ni * dr - nr * di) / den;
+      return (rr * rr + ri * ri) * 100;
+    };
+    const s = one(rs), p = one(rp);
+    return { s, p, avg: (s + p) / 2 };
+  };
+  // ①光路条件：2nd と位相反転1回（上面 空気→膜で π、下面 膜→空気は反転なし）。
+  const twoNd = 2 * n * dNm;
+  const brightN = [0, 1, 2, 3].map((m) => ({ m, lam: twoNd / (m + 0.5) }));
+  const darkN = [1, 2, 3, 4].map((m) => ({ m, lam: twoNd / m }));
+  const visBright = brightN.filter((v) => v.lam >= 380 && v.lam <= 750);
+  const visDark = darkN.filter((v) => v.lam >= 380 && v.lam <= 750);
+  const r01 = rOf(1, n), r12 = rOf(n, 1);
+  const surfR = r01 * r01 * 100;
+  const RmaxExact = Rfilm(1, n, 1, dNm, brightN[2].lam);
+  const RmaxTwoBeam = Math.pow(2 * Math.abs(r01), 2) * 100;
+  const RdarkExact = Rfilm(1, n, 1, dNm, darkN[1].lam);
+  const Tbright = 100 - RmaxExact, Tdark = 100 - RdarkExact;
+  const dMinRed = lamRedNm / (4 * n), dMinRef = lamRefNm / (4 * n);
+  const phiRef = 4 * Math.PI * n * dNm / lamRefNm;
+  const phiMod = phiRef % (2 * Math.PI);
+  const RlamTable = [400, 450, 500, 550, 600, 650, 700].map((lam) => ({ lam, R: Rfilm(1, n, 1, dNm, lam) }));
+  // ②斜入射：光路差は 2nd cosr（幾何学的往復路 2nd/cosr から波面補正を引く）。
+  const oblOf = (iDeg) => {
+    const r = Math.asin(Math.sin(rad(iDeg)) / n);
+    const cosr = Math.cos(r), opd = twoNd * cosr, geom = twoNd / cosr;
+    const shift = 2 * dNm * Math.tan(r);
+    const bright1 = opd / 1.5, bright2 = opd / 2.5, dark2 = opd / 2;
+    return {
+      iDeg, rDeg: degOf(r), cosr, opd, geom, ratio: geom / opd, shift,
+      airCorr: geom - opd, bright1, bright2, dark2,
+      RoblBright1: Roblique(1, n, 1, dNm, bright1, iDeg),
+      RoblDark2: Roblique(1, n, 1, dNm, dark2, iDeg),
+    };
+  };
+  const oblique = [0, 30, 45, 60].map(oblOf);
+  const rMaxDeg = degOf(Math.asin(1 / n)), cosMin = Math.cos(Math.asin(1 / n));
+  const graze = { bright1: twoNd * cosMin / 1.5, bright2: twoNd * cosMin / 2.5, dark2: twoNd * cosMin / 2 };
+  // ③くさび膜：等厚縞。Δx=λ/(2nα)、厚さの縞間隔 Δd=λ/(2n)。端（d=0）は暗い。
+  const wedgeDxMm = (lamRefNm * 1e-9) / (2 * n * alphaRad) * 1000;
+  const wedgeDd = lamRefNm / (2 * n);
+  const wedgeMaxD = alphaRad * wedgeLenMm * 1e6;
+  const wedgePeriods = 2 * n * wedgeMaxD / lamRefNm;
+  const wedgeDark = [0, 1, 2, 3, 4].map((m) => ({ m, d: m * wedgeDd, xMm: m * wedgeDxMm }));
+  const wedgeBright = [0, 1, 2, 3].map((m) => ({ m, d: (m + 0.5) * wedgeDd, xMm: (m + 0.5) * wedgeDxMm }));
+  const wedgeDarkCount = Math.floor(wedgePeriods) + 1;
+  const wedgeLastDarkX = (wedgeDarkCount - 1) * wedgeDxMm;
+  const wedgeLastBrightX = (wedgeDarkCount - 0.5) * wedgeDxMm;
+  // ④グラフ：R–λ と R–d。Δλ=λ²/(2nd) は局所近似で、厳密な峰間隔と比べる。
+  const dLambdaRef = lamRefNm * lamRefNm / twoNd;
+  const exactSpacing = brightN[1].lam - brightN[2].lam;
+  const orderRef = twoNd / lamRefNm;
+  const RdTable = [0, 10, 25, 50, 75, dMinRef, 150, wedgeDd].map((dd) => ({ d: dd, R: Rfilm(1, n, 1, dd, lamRefNm) }));
+  const twoThick = 2 * n * dThickNm;
+  const dLamThick = lamRefNm * lamRefNm / twoThick;
+  const orderThick = twoThick / lamRefNm;
+  const LcWhite = lamRefNm * lamRefNm / whiteWidthNm;
+  const thickBrightVis = [];
+  for (let m = 0; m < 80; m++) {
+    const lam = twoThick / (m + 0.5);
+    if (lam >= 380 && lam <= 750) thickBrightVis.push({ m, lam });
+  }
+  // ⑥逆算：欠けた波長（暗）と明波長から d の候補を作る。2本でも 800nm 間隔が残り、
+  // 可視域全体（余分な峰がないこと）で解消する。
+  const lamDarkObs = darkN[1].lam, lamBrightObs = brightN[2].lam;
+  const darkCand = [1, 2, 3, 4, 5, 6].map((m) => ({ m, d: m * lamDarkObs / (2 * n) }));
+  const brightCand = [0, 1, 2, 3, 4, 5, 6, 7].map((m) => ({ m, d: (m + 0.5) * lamBrightObs / (2 * n) }));
+  const commonCand = darkCand.filter((dc) => brightCand.some((bc) => Math.abs(bc.d - dc.d) < 1e-9)).map((dc) => dc.d);
+  const ambPeriod = commonCand.length > 1 ? commonCand[1] - commonCand[0] : null;
+  const two1200 = 2 * n * commonCand[1];
+  const extraPeaks1200 = [];
+  for (let m = 0; m < 20; m++) {
+    const lam = two1200 / (m + 0.5);
+    if (lam >= 380 && lam <= 750 && !visBright.some((v) => Math.abs(v.lam - lam) < 1e-9)) extraPeaks1200.push({ m, lam });
+  }
+  const sensDark = (2 / (2 * n)) * measErrNm;
+  const sensBright = (2.5 / (2 * n)) * measErrNm;
+  const invDarkRange = [2 * (lamDarkObs - measErrNm) / (2 * n), 2 * (lamDarkObs + measErrNm) / (2 * n)];
+  const invBrightRange = [2.5 * (lamBrightObs - measErrNm) / (2 * n), 2.5 * (lamBrightObs + measErrNm) / (2 * n)];
+  // ⑦変化：反射防止膜（反転2回）と反転回数の入れ替わり、膜の屈折率変化。
+  const ncIdeal = Math.sqrt(ng);
+  const qwIdeal = lamRefNm / (4 * ncIdeal), qwMg = lamRefNm / (4 * ncMgF2);
+  const bareR = Math.pow(rOf(1, ng), 2) * 100;
+  const arOf = (nc) => {
+    const dd = lamRefNm / (4 * nc);
+    return {
+      nc, dQw: dd, r01: rOf(1, nc), r12: rOf(nc, ng),
+      table: [400, 450, 500, 550, 600, 650, 700].map((lam) => ({ lam, R: Rfilm(1, nc, ng, dd, lam) })),
+    };
+  };
+  const arIdeal = arOf(ncIdeal), arMg = arOf(ncMgF2);
+  const twoCoat = 2 * ncMgF2 * dCoatNm;
+  const coatDark = twoCoat / 0.5, coatBright = twoCoat / 1;
+  const RcoatDark = Rfilm(1, ncMgF2, ng, dCoatNm, coatDark);
+  const RcoatRef = Rfilm(1, ncMgF2, ng, dCoatNm, lamRefNm);
+  const coatD0R = Rfilm(1, ncMgF2, ng, 0, lamRefNm);
+  const revCases = [
+    { tag: 'soap', n0: 1, n1: n, n2: 1 },
+    { tag: 'ar', n0: 1, n1: ncMgF2, n2: ng },
+    { tag: 'glassSide', n0: ng, n1: ncMgF2, n2: 1 },
+    { tag: 'highIndex', n0: 1, n1: nHigh, n2: ng },
+  ].map((c) => {
+    const rev = (c.n1 > c.n0 ? 1 : 0) + (c.n2 > c.n1 ? 1 : 0);
+    return Object.assign({}, c, { rev, brightHalf: rev % 2 === 1 });
+  });
+  const twoVary = 2 * nVary * dNm;
+  const varyN = {
+    two: twoVary, bright1: twoVary / 1.5, bright2: twoVary / 2.5,
+    dark2: twoVary / 2, dark3: twoVary / 3, Rmax: Rfilm(1, nVary, 1, dNm, twoVary / 2.5),
+  };
+  // ⑧極限：n→1 で干渉が消える。d→0 の行き先は周囲で違う。
+  const nLimCases = [n, nLim1, nLim2].map((nn) => ({
+    nn, r01: rOf(1, nn), Rmax: Rfilm(1, nn, 1, dNm, 2 * nn * dNm / 2.5),
+  }));
+  // ---- 図の幾何 ----
+  const pt = (x, y) => ({ x, y });
+  const seg = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
+  const barH = (x, y, val, scale, hh) => ({ x, y, h: hh || 9, val, scale, w: val * scale, endX: x + val * scale });
+  const vsub = (p, q) => pt(p.x - q.x, p.y - q.y);
+  const vadd = (p, q) => pt(p.x + q.x, p.y + q.y);
+  const vmul = (p, k) => pt(p.x * k, p.y * k);
+  const vlen = (p) => Math.hypot(p.x, p.y);
+  const vunit = (p) => vmul(p, 1 / vlen(p));
+  const arcBetween = (c, r, dA, dB) => {
+    const uA = vunit(dA), uB = vunit(dB), pts = [];
+    for (let i = 0; i <= 16; i++) {
+      const u = vunit(vadd(vmul(uA, 1 - i / 16), vmul(uB, i / 16)));
+      pts.push(vadd(c, vmul(u, r)));
+    }
+    return pts;
+  };
+  const RcurveLam = (lam0, lam1, step, xOf, yOf) => {
+    const pts = [];
+    for (let lam = lam0; lam <= lam1 + 1e-9; lam += step) {
+      const R = Rfilm(1, n, 1, dNm, lam);
+      pts.push({ lam, R, x: xOf(lam), y: yOf(R) });
+    }
+    return pts;
+  };
+  // ⓪マップ：8箱と下段の R–λ 曲線（峰2つと谷1つ）。
+  const mapBoxes = [
+    { x: 6, y: 40, w: 90, h: 50 }, { x: 105, y: 40, w: 90, h: 50 },
+    { x: 204, y: 40, w: 90, h: 50 }, { x: 303, y: 40, w: 90, h: 50 },
+    { x: 303, y: 104, w: 90, h: 50 }, { x: 204, y: 104, w: 90, h: 50 },
+    { x: 105, y: 104, w: 90, h: 50 }, { x: 6, y: 104, w: 90, h: 50 },
+  ];
+  const mapArrows = [
+    seg(96, 65, 105, 65), seg(195, 65, 204, 65), seg(294, 65, 303, 65),
+    seg(348, 90, 348, 104), seg(303, 129, 294, 129), seg(204, 129, 195, 129), seg(105, 129, 96, 129),
+  ];
+  const mX = (lam) => 60 + (lam - 350) * 0.75, mY = (R) => 262 - R * 6;
+  const mapG = {
+    boxes: mapBoxes, arrows: mapArrows,
+    axisX: seg(60, 262, 360, 262), axisY: seg(60, 262, 60, 208),
+    curve: RcurveLam(350, 750, 5, mX, mY),
+    peak1: { lam: brightN[2].lam, R: RmaxExact, x: mX(brightN[2].lam), y: mY(RmaxExact) },
+    peak2: { lam: brightN[1].lam, R: RmaxExact, x: mX(brightN[1].lam), y: mY(RmaxExact) },
+    valley: { lam: darkN[1].lam, R: RdarkExact, x: mX(darkN[1].lam), y: mY(RdarkExact) },
+    pxLam: 0.75, pxR: 6, baseY: 262,
+  };
+  // ①光路条件：上段は膜と2光束（i=45.0000°の幾何、縦0.1000px/nm）、下段は λ の物差し。
+  const cTopY = 110, cBotY = 150, cScaleZ = (cBotY - cTopY) / dNm;
+  const obl45 = oblique[2];
+  const cShiftPx = 34, cScaleXf = cShiftPx / (dNm * Math.tan(rad(obl45.rDeg)));
+  const cA = pt(170, cTopY), cB = pt(cA.x + cShiftPx, cBotY), cC = pt(cB.x + cShiftPx, cTopY);
+  const cIn = pt(cA.x - 70, cTopY - 70 * Math.tan(rad(45)) * 0.8);
+  const cRefl1 = pt(cA.x + 70, cTopY - 70 * Math.tan(rad(45)) * 0.8);
+  const cOut2 = pt(cC.x + 70, cTopY - 70 * Math.tan(rad(45)) * 0.8);
+  const cTrans = pt(cB.x + 32, cBotY + 32);
+  const rX = (lam) => 50 + (lam - 300) * 0.64;
+  const condG = {
+    topY: cTopY, botY: cBotY, scaleZ: cScaleZ, scaleXf: cScaleXf,
+    film: { x: 90, y: cTopY, w: 210, h: cBotY - cTopY },
+    A: cA, B: cB, C: cC, inP: cIn, refl1P: cRefl1, out2P: cOut2, transP: cTrans,
+    rayIn: seg(cIn.x, cIn.y, cA.x, cA.y), rayRefl1: seg(cA.x, cA.y, cRefl1.x, cRefl1.y),
+    rayRefr1: seg(cA.x, cA.y, cB.x, cB.y), rayRefr2: seg(cB.x, cB.y, cC.x, cC.y),
+    rayOut2: seg(cC.x, cC.y, cOut2.x, cOut2.y), rayTrans: seg(cB.x, cB.y, cTrans.x, cTrans.y),
+    normal: seg(cA.x, 44, cA.x, 166),
+    arcI: arcBetween(cA, 26, pt(0, -1), vsub(cIn, cA)),
+    arcR: arcBetween(cA, 20, pt(0, 1), vsub(cB, cA)),
+    dArrow: seg(312, cTopY, 312, cBotY),
+    dTicks: [seg(306, cTopY, 318, cTopY), seg(306, cBotY, 318, cBotY)],
+    ruler: seg(50, 232, 370, 232), rulerY: 232, pxLamRuler: 0.64,
+    brightTicks: visBright.map((v) => ({ lam: v.lam, m: v.m, x: rX(v.lam), seg: seg(rX(v.lam), 232, rX(v.lam), 218) })),
+    darkTicks: [darkN[2], darkN[1]].map((v) => ({ lam: v.lam, m: v.m, x: rX(v.lam), seg: seg(rX(v.lam), 232, rX(v.lam), 246) })),
+  };
+  // ②斜入射：上段は波面補正の幾何（横ずれと空気側の補正）、下段は明波長の青方偏移の棒。
+  const oTopY = 96, oBotY = 136;
+  const oA = pt(150, oTopY), oShiftPx = 34, oScaleXf = oShiftPx / (dNm * Math.tan(rad(obl45.rDeg)));
+  const oB = pt(oA.x + oShiftPx, oBotY), oC = pt(oB.x + oShiftPx, oTopY);
+  const oIn = pt(oA.x - 54, oTopY - 54), oRefl1 = pt(oA.x + 54, oTopY - 54), oOut2 = pt(oC.x + 54, oTopY - 54);
+  const oTrans = pt(oB.x + 18, oBotY + 18);
+  const oU = vunit(vsub(oRefl1, oA)), oP = pt(-oU.y, oU.x);
+  const oD = vadd(oA, vmul(oP, (oC.x - oA.x) * oP.x + (oC.y - oA.y) * oP.y));
+  const obliqueG = {
+    topY: oTopY, botY: oBotY, scaleXf: oScaleXf,
+    film: { x: 84, y: oTopY, w: 232, h: oBotY - oTopY },
+    A: oA, B: oB, C: oC, D: oD, inP: oIn, refl1P: oRefl1, out2P: oOut2, transP: oTrans,
+    rayIn: seg(oIn.x, oIn.y, oA.x, oA.y), rayRefl1: seg(oA.x, oA.y, oRefl1.x, oRefl1.y),
+    rayRefr1: seg(oA.x, oA.y, oB.x, oB.y), rayRefr2: seg(oB.x, oB.y, oC.x, oC.y),
+    rayOut2: seg(oC.x, oC.y, oOut2.x, oOut2.y), rayTrans: seg(oB.x, oB.y, oTrans.x, oTrans.y),
+    normal: seg(oA.x, 36, oA.x, 150),
+    wavefront: seg(oA.x, oA.y, oD.x, oD.y), airSeg: seg(oD.x, oD.y, oC.x, oC.y),
+    shiftBracket: seg(oA.x, 146, oC.x, 146),
+    shiftTicks: [seg(oA.x, 141, oA.x, 151), seg(oC.x, 141, oC.x, 151)],
+    arcI: arcBetween(oA, 24, pt(0, -1), vsub(oIn, oA)),
+    bars: oblique.map((o, i) => Object.assign(barH(120, 196 + i * 18, o.bright1, 0.30, 9), { iDeg: o.iDeg })),
+  };
+  // ③くさび膜：横30.0000px/mm・縦0.0300px/nm。暗線は等厚の場所、端は黒い膜。
+  const wScaleX = 30, wScaleZ = 60 / wedgeMaxD, wTip = pt(50, 180), wBotY = 180;
+  const wTopY = (x) => wBotY - (x - wTip.x) * (wedgeMaxD * wScaleZ) / (wedgeLenMm * wScaleX);
+  const wedgeG = {
+    scaleX: wScaleX, scaleZ: wScaleZ, tip: wTip, botY: wBotY,
+    topRight: pt(wTip.x + wedgeLenMm * wScaleX, wBotY - wedgeMaxD * wScaleZ),
+    botRight: pt(wTip.x + wedgeLenMm * wScaleX, wBotY),
+    darkLines: Array.from({ length: wedgeDarkCount }, (_, m) => {
+      const x = wTip.x + m * wedgeDxMm * wScaleX;
+      return { m, xMm: m * wedgeDxMm, d: m * wedgeDd, seg: seg(x, wBotY, x, wTopY(x)) };
+    }),
+    brightLines: Array.from({ length: wedgeDarkCount }, (_, m) => {
+      const x = wTip.x + (m + 0.5) * wedgeDxMm * wScaleX;
+      return { m, xMm: (m + 0.5) * wedgeDxMm, d: (m + 0.5) * wedgeDd, seg: seg(x, wBotY, x, wTopY(x)) };
+    }),
+    dxBracket: seg(wTip.x + wedgeDxMm * wScaleX, 196, wTip.x + 2 * wedgeDxMm * wScaleX, 196),
+    dxTicks: [seg(wTip.x + wedgeDxMm * wScaleX, 191, wTip.x + wedgeDxMm * wScaleX, 201), seg(wTip.x + 2 * wedgeDxMm * wScaleX, 191, wTip.x + 2 * wedgeDxMm * wScaleX, 201)],
+    thickArrow: seg(362, wBotY - wedgeMaxD * wScaleZ, 362, wBotY),
+    thickTicks: [seg(356, wBotY - wedgeMaxD * wScaleZ, 368, wBotY - wedgeMaxD * wScaleZ), seg(356, wBotY, 368, wBotY)],
+  };
+  // ④グラフ：左 R–λ（横0.3500px/nm・縦15.0000px/%）、右 R–d（横1/3px/nm・縦15.0000px/%）。
+  const gLX = (lam) => 56 + (lam - 350) * 0.35, gLY = (R) => 190 - R * 15;
+  const gRX = (dd) => 236 + dd / 3, gRY = (R) => 190 - R * 15;
+  const gCurveR = [];
+  for (let dd = 0; dd <= 420 + 1e-9; dd += 5) {
+    const R = Rfilm(1, n, 1, dd, lamRefNm);
+    gCurveR.push({ d: dd, R, x: gRX(dd), y: gRY(R) });
+  }
+  const graphG = {
+    axisLX: seg(56, 190, 196, 190), axisLY: seg(56, 190, 56, 70),
+    axisRX: seg(236, 190, 376, 190), axisRY: seg(236, 190, 236, 70),
+    curveL: RcurveLam(350, 750, 5, gLX, gLY), curveR: gCurveR,
+    peakL1: { lam: brightN[2].lam, x: gLX(brightN[2].lam), y: gLY(RmaxExact) },
+    peakL2: { lam: brightN[1].lam, x: gLX(brightN[1].lam), y: gLY(RmaxExact) },
+    valleyL: { lam: darkN[1].lam, x: gLX(darkN[1].lam), y: gLY(RdarkExact) },
+    peakR1: { d: dMinRef, x: gRX(dMinRef), y: gRY(RmaxExact) },
+    peakR2: { d: 3 * dMinRef, x: gRX(3 * dMinRef), y: gRY(RmaxExact) },
+    zeroR: { d: wedgeDd, x: gRX(wedgeDd), y: gRY(Rfilm(1, n, 1, wedgeDd, lamRefNm)) },
+    periodBracket: seg(gRX(0), 202, gRX(wedgeDd), 202),
+    periodTicks: [seg(gRX(0), 197, gRX(0), 207), seg(gRX(wedgeDd), 197, gRX(wedgeDd), 207)],
+    pxLamL: 0.35, pxRL: 15, pxDR: 1 / 3, pxRR: 15, baseY: 190,
+  };
+  // ⑤罠：上段は d→0 の R の棒（12.0000px/%）、下段は反射と透過の補色の棒（1.6000px/%）。
+  const trapG = {
+    thinBars: RdTable.filter((v) => [0, 10, 50].indexOf(v.d) >= 0 || Math.abs(v.d - dMinRef) < 1e-9)
+      .map((v, i) => Object.assign(barH(150, 56 + i * 20, v.R, 12, 10), { d: v.d })),
+    compBars: [
+      Object.assign(barH(150, 176, RdarkExact, 1.6, 9), { tag: 'R532' }),
+      Object.assign(barH(150, 194, Tdark, 1.6, 9), { tag: 'T532' }),
+      Object.assign(barH(150, 212, RmaxExact, 1.6, 9), { tag: 'R425' }),
+      Object.assign(barH(150, 230, Tbright, 1.6, 9), { tag: 'T425' }),
+    ],
+  };
+  // ⑥逆算：鎖の箱、候補の軸（0.2500px/nm）、感度の棒（40.0000px/nm）。
+  const invG = {
+    boxes: [{ x: 10, y: 44, w: 84, h: 44 }, { x: 106, y: 44, w: 84, h: 44 }, { x: 202, y: 44, w: 84, h: 44 }, { x: 298, y: 44, w: 84, h: 44 }],
+    arrows: [seg(94, 66, 106, 66), seg(190, 66, 202, 66), seg(286, 66, 298, 66)],
+    darkAxis: seg(40, 150, 340, 150), brightAxis: seg(40, 182, 340, 182),
+    darkDots: darkCand.map((c) => ({ m: c.m, d: c.d, x: 40 + c.d * 0.25, y: 150, common: commonCand.some((v) => Math.abs(v - c.d) < 1e-9) })),
+    brightDots: brightCand.map((c) => ({ m: c.m, d: c.d, x: 40 + c.d * 0.25, y: 182, common: commonCand.some((v) => Math.abs(v - c.d) < 1e-9) })),
+    pxD: 0.25,
+    sensAxis: seg(200, 226, 200, 266),
+    sensDarkBar: Object.assign(barH(200 - sensDark * 40, 234, sensDark * 2, 40, 9), { tag: 'dark' }),
+    sensBrightBar: Object.assign(barH(200 - sensBright * 40, 254, sensBright * 2, 40, 9), { tag: 'bright' }),
+  };
+  // ⑦変化：反射防止の R–λ（横1.0000px/nm・縦28.0000px/%）と反転回数の暗波長の棒。
+  const vX = (lam) => 60 + (lam - 400) * 1.0, vY = (R) => 204 - R * 28;
+  const arCurve = (nc, dd) => {
+    const pts = [];
+    for (let lam = 400; lam <= 700 + 1e-9; lam += 5) {
+      const R = Rfilm(1, nc, ng, dd, lam);
+      pts.push({ lam, R, x: vX(lam), y: vY(R) });
+    }
+    return pts;
+  };
+  const varyG = {
+    axisX: seg(60, 204, 360, 204), axisY: seg(60, 204, 60, 80),
+    bareSeg: seg(60, vY(bareR), 360, vY(bareR)),
+    curveIdeal: arCurve(ncIdeal, qwIdeal), curveMg: arCurve(ncMgF2, qwMg),
+    designSeg: seg(vX(lamRefNm), 204, vX(lamRefNm), 140),
+    dotIdeal550: { lam: lamRefNm, x: vX(lamRefNm), y: vY(arIdeal.table[3].R) },
+    dotMg550: { lam: lamRefNm, x: vX(lamRefNm), y: vY(arMg.table[3].R) },
+    pxLam: 1.0, pxR: 28, baseY: 204,
+    swapBars: [
+      Object.assign(barH(150, 244, coatDark, 0.3, 8), { tag: 'coat' }),
+      Object.assign(barH(150, 260, lamDarkObs, 0.3, 8), { tag: 'soap' }),
+    ],
+  };
+  // ⑧極限：cosr–i 曲線（横240/90px/°・縦110.0000px）と厚い膜の縞の帯。
+  const lX = (iDeg) => 60 + iDeg * (240 / 90), lY = (c) => 150 - c * 110;
+  const cosCurve = [];
+  for (let iDeg = 0; iDeg <= 90 + 1e-9; iDeg += 3) {
+    const c = Math.cos(Math.asin(Math.sin(rad(iDeg)) / n));
+    cosCurve.push({ iDeg, cosr: c, x: lX(iDeg), y: lY(c) });
+  }
+  const sX = (lam) => 60 + (lam - 380) * (300 / 370);
+  const stripCurve = (dd, baseY, step) => {
+    const pts = [];
+    for (let lam = 380; lam <= 750 + 1e-9; lam += step) {
+      const R = Rfilm(1, n, 1, dd, lam);
+      pts.push({ lam, R, x: sX(lam), y: baseY - R * 2.33 });
+    }
+    return pts;
+  };
+  const limitG = {
+    axisX: seg(60, 150, 300, 150), axisY: seg(60, 150, 60, 36),
+    cosCurve, asymptote: seg(60, lY(cosMin), 300, lY(cosMin)),
+    dot45: { iDeg: 45, cosr: obl45.cosr, x: lX(45), y: lY(obl45.cosr) },
+    pxI: 240 / 90, pxCos: 110, baseY: 150,
+    strip400: stripCurve(dNm, 196, 5), strip5000: stripCurve(dThickNm, 232, 2),
+    stripBase400: seg(60, 196, 360, 196), stripBase5000: seg(60, 232, 360, 232),
+    pxLamStrip: 300 / 370, pxRStrip: 2.33,
+  };
+  return {
+    n, dNm, lamRefNm, lamRedNm, alphaRad, wedgeLenMm, ng, ncMgF2, dCoatNm, nVary,
+    dThickNm, whiteWidthNm, measErrNm, nHigh, nLim1, nLim2,
+    twoNd, brightN, darkN, visBright, visDark, r01, r12, surfR,
+    RmaxExact, RmaxTwoBeam, RdiffTwoBeam: RmaxTwoBeam - RmaxExact, RdarkExact,
+    Tbright, Tdark, dMinRed, dMinRef, phiRef, phiMod, RlamTable,
+    oblique, rMaxDeg, cosMin, graze,
+    wedgeDxMm, wedgeDd, wedgeMaxD, wedgePeriods, wedgeDark, wedgeBright,
+    wedgeDarkCount, wedgeLastDarkX, wedgeLastBrightX,
+    dLambdaRef, exactSpacing, spacingDiff: dLambdaRef - exactSpacing, orderRef, RdTable,
+    twoThick, dLamThick, orderThick, LcWhite, ratioMain: twoNd / LcWhite, ratioThick: twoThick / LcWhite,
+    thickBrightVis,
+    lamDarkObs, lamBrightObs, darkCand, brightCand, commonCand, ambPeriod, extraPeaks1200,
+    sensDark, sensBright, invDarkRange, invBrightRange,
+    ncIdeal, qwIdeal, qwMg, bareR, arIdeal, arMg,
+    twoCoat, coatDark, coatBright, RcoatDark, RcoatRef, coatD0R, revCases, varyN,
+    nLimCases,
+    Rfilm, Roblique,
+    mapG, condG, obliqueG, wedgeG, graphG, trapG, invG, varyG, limitG,
+  };
+}
+function thinFilmAuditMapForces(data) {
+  thinFilmAuditMapDerived(data);
+  return [];
+}
+
 function projectileRangeMapDerived(data) {
   const v0 = data.v0, g = data.g;
   const hHoriz = data.hHoriz, hCliff = data.hCliff, hCliffVary = data.hCliffVary;
@@ -40751,6 +41140,20 @@ if (type === 'slopeRailInductionTerminalMap') {
       derived: d,
       center: { x: 200, y: 150 }, centerDot: false,
       forces: mirageAuditMapForces(data),
+    };
+  }
+  if (type === 'thinFilmAuditMap') {
+    const d = thinFilmAuditMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      n: data.n, dNm: data.dNm, lamRefNm: data.lamRefNm, lamRedNm: data.lamRedNm,
+      alphaRad: data.alphaRad, wedgeLenMm: data.wedgeLenMm,
+      ng: data.ng, ncMgF2: data.ncMgF2, dCoatNm: data.dCoatNm, nVary: data.nVary,
+      dThickNm: data.dThickNm, whiteWidthNm: data.whiteWidthNm, measErrNm: data.measErrNm,
+      nHigh: data.nHigh, nLim1: data.nLim1, nLim2: data.nLim2,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: thinFilmAuditMapForces(data),
     };
   }
   if (type === 'projectileRangeMap') {
@@ -72856,6 +73259,261 @@ if (scene.type === 'projectileRangeMap') {
       }
     }
   }
+  if (scene.type === 'thinFilmAuditMap') {
+    const d = scene.derived;
+    const near = (x, c, tol) => Math.abs(x - c) <= tol;
+    const rel = (x, c) => Math.abs(x - c) <= Math.abs(c) * 1e-9 + 1e-30;
+    const near4 = (x, c) => Math.abs(x - c) <= 5.1e-5; // 小数4桁の表示値との一致
+    const checkBarsH = (bars) => bars.every((b) => near(b.w, b.val * b.scale, 1e-9) && near(b.endX, b.x + b.w, 1e-9));
+    const radV = (deg) => deg * Math.PI / 180;
+    const degV = (r) => r * 180 / Math.PI;
+    // 厳密式の再計算（derived とは別経路で書く）。反射率は Airy の式の別形
+    // R=(r01²+r12²+2r01r12 cos2δ)/(1+r01²r12²+2r01r12 cos2δ) でも検算する。
+    const RR = (n0, n1, n2, dd, lam) => {
+      const a = (n0 - n1) / (n0 + n1), b = (n1 - n2) / (n1 + n2);
+      const c2 = Math.cos(4 * Math.PI * n1 * dd / lam);
+      return (a * a + b * b + 2 * a * b * c2) / (1 + a * a * b * b + 2 * a * b * c2) * 100;
+    };
+    const nR = 1.33, dR = 400, twoR = 2 * nR * dR;
+    const r01R = (1 - nR) / (1 + nR);
+    // 与件：石鹸膜 n=1.3300・d=400.0000nm・基準550.0000nm・赤650.0000nm・くさび角
+    // 2.0000×10⁻⁴rad・長さ10.0000mm・ガラス1.5200・MgF2 1.3800・膜厚100.0000nm・
+    // 屈折率変化1.4000・厚い膜5000.0000nm・白色光の幅300.0000nm・読み誤差2.0000nm・
+    // 高屈折率膜2.3000・極限1.1000/1.0100。
+    if (!near(d.n, 1.33, 1e-15) || !near(d.dNm, 400, 1e-12) || !near(d.lamRefNm, 550, 1e-12) || !near(d.lamRedNm, 650, 1e-12)) return ['与件（膜・波長）が一致しません'];
+    if (!near(d.alphaRad, 2e-4, 1e-15) || !near(d.wedgeLenMm, 10, 1e-12) || !near(d.ng, 1.52, 1e-15) || !near(d.ncMgF2, 1.38, 1e-15)) return ['与件（くさび・ガラス）が一致しません'];
+    if (!near(d.dCoatNm, 100, 1e-12) || !near(d.nVary, 1.4, 1e-15) || !near(d.dThickNm, 5000, 1e-9) || !near(d.whiteWidthNm, 300, 1e-12)) return ['与件（変化・厚い膜）が一致しません'];
+    if (!near(d.measErrNm, 2, 1e-15) || !near(d.nHigh, 2.3, 1e-15) || !near(d.nLim1, 1.1, 1e-15) || !near(d.nLim2, 1.01, 1e-15)) return ['与件（誤差・極限）が一致しません'];
+    // ①光路条件：2nd=1064.0000nm、明709.3333/425.6000、暗532.0000、R最大7.7113%。
+    {
+      if (!rel(d.twoNd, twoR) || !near4(d.twoNd, 1064.0000)) return ['①2nd が一致しません'];
+      const eB = [[0, 2128.0000], [1, 709.3333], [2, 425.6000], [3, 304.0000]];
+      for (let k = 0; k < 4; k++) {
+        if (!near4(d.brightN[k].lam, eB[k][1]) || !rel(d.brightN[k].lam, twoR / (eB[k][0] + 0.5))) return ['①明波長が一致しません: m=' + eB[k][0]];
+        if (!rel((d.brightN[k].m + 0.5) * d.brightN[k].lam, twoR)) return ['①明条件2nd=(m+1/2)λが一致しません: m=' + eB[k][0]];
+      }
+      const eD = [[1, 1064.0000], [2, 532.0000], [3, 354.6667], [4, 266.0000]];
+      for (let k = 0; k < 4; k++) {
+        if (!near4(d.darkN[k].lam, eD[k][1]) || !rel(d.darkN[k].lam, twoR / eD[k][0])) return ['①暗波長が一致しません: m=' + eD[k][0]];
+        if (!rel(d.darkN[k].m * d.darkN[k].lam, twoR)) return ['①暗条件2nd=mλが一致しません: m=' + eD[k][0]];
+      }
+      if (!(d.visBright.length === 2 && d.visDark.length === 1)) return ['①可視域の明暗の本数が一致しません'];
+      if (!rel(d.r01, r01R) || !rel(d.r12, -r01R) || !near4(d.r01, -0.1416) || !near4(d.surfR, 2.0059)) return ['①反射係数が一致しません'];
+      if (!near4(d.RmaxExact, 7.7113) || !rel(d.RmaxExact, RR(1, nR, 1, dR, twoR / 2.5))) return ['①R最大（正確値）が一致しません'];
+      if (!rel(d.RmaxExact, Math.pow(2 * Math.abs(r01R) / (1 + r01R * r01R), 2) * 100)) return ['①R最大の閉じた形が一致しません'];
+      if (!near4(d.RmaxTwoBeam, 8.0237) || !near4(d.RdiffTwoBeam, 0.3125) || !(d.RmaxTwoBeam > d.RmaxExact)) return ['①2光束近似との差が一致しません'];
+      if (!near4(d.RdarkExact, 0.0000) || !(Math.abs(d.RdarkExact) < 1e-20)) return ['①暗でR=0（完全相殺）が一致しません'];
+      if (!near4(d.Tbright, 92.2887) || !near4(d.Tdark, 100.0000) || !rel(d.Tbright + d.RmaxExact, 100)) return ['①透過の補色（R+T=1）が一致しません'];
+      if (!near4(d.dMinRed, 122.1805) || !near4(d.dMinRef, 103.3835) || !rel(d.dMinRef, 550 / (4 * nR))) return ['①最小の明厚さが一致しません'];
+      if (!near4(d.phiRef, 12.1551) || !near4(d.phiMod, 5.8719) || !rel(d.phiRef, 4 * Math.PI * nR * dR / 550)) return ['①位相φが一致しません'];
+      const eR = [[400, 6.0295], [450, 6.4806], [500, 1.2637], [550, 0.3471], [600, 3.4446], [650, 6.4569], [700, 7.6832]];
+      for (let k = 0; k < 7; k++) {
+        if (!near4(d.RlamTable[k].R, eR[k][1]) || !rel(d.RlamTable[k].R, RR(1, nR, 1, dR, eR[k][0]))) return ['①R–λ表が一致しません: λ=' + eR[k][0]];
+      }
+      // 図の幾何：膜内の横ずれは d·tanr×縮尺、物差しの目盛は λ×縮尺で検算する。
+      const g = d.condG;
+      const r45 = Math.asin(Math.sin(radV(45)) / nR);
+      if (!near((g.B.x - g.A.x) / g.scaleXf, dR * Math.tan(r45), 1e-7)) return ['①図の膜内の横ずれが一致しません'];
+      if (!near((g.botY - g.topY) / g.scaleZ, dR, 1e-9)) return ['①図の膜厚が一致しません'];
+      if (!near(g.C.x - g.A.x, 2 * (g.B.x - g.A.x), 1e-9)) return ['①図の往復の横ずれが一致しません'];
+      if (!near(g.refl1P.x - g.A.x, g.out2P.x - g.C.x, 1e-9) || !near(g.refl1P.y, g.out2P.y, 1e-9)) return ['①図の2反射光の平行が一致しません'];
+      if (!g.arcI.every((p) => near(Math.hypot(p.x - g.A.x, p.y - g.A.y), 26, 1e-9))) return ['①図の i の弧が一致しません'];
+      if (!g.arcR.every((p) => near(Math.hypot(p.x - g.A.x, p.y - g.A.y), 20, 1e-9))) return ['①図の r の弧が一致しません'];
+      for (const t of g.brightTicks) if (!near((t.x - 50) / g.pxLamRuler, t.lam - 300, 1e-9)) return ['①図の明の目盛が一致しません: λ=' + t.lam];
+      for (const t of g.darkTicks) if (!near((t.x - 50) / g.pxLamRuler, t.lam - 300, 1e-9)) return ['①図の暗の目盛が一致しません: λ=' + t.lam];
+      if (!(g.brightTicks[0].seg.y2 < g.rulerY && g.darkTicks[0].seg.y2 > g.rulerY)) return ['①図の明暗の目盛の向きが一致しません'];
+    }
+    // ②斜入射：cosr が掛かり色は青へ。幾何学的往復路2nd/cosr は1.3940倍の誤り。
+    {
+      const eO = [
+        [0, 0.0000, 1.0000, 1064.0000, 709.3333, 425.6000, 532.0000, 1064.0000, 1.0000, 0.0000],
+        [30, 22.0824, 0.9266, 985.9493, 657.2995, 394.3797, 492.9746, 1148.2294, 1.1646, 324.5603],
+        [45, 32.1176, 0.8470, 901.1637, 600.7758, 360.4655, 450.5818, 1256.2601, 1.3940, 502.1822],
+        [60, 40.6281, 0.7590, 807.5246, 538.3497, 323.0098, 403.7623, 1401.9337, 1.7361, 686.3645],
+      ];
+      for (let k = 0; k < 4; k++) {
+        const o = d.oblique[k], e = eO[k];
+        if (!near4(o.rDeg, e[1]) || !near4(o.cosr, e[2]) || !near4(o.opd, e[3])) return ['②斜入射表（r・cosr・光路差）が一致しません: i=' + e[0]];
+        if (!near4(o.bright1, e[4]) || !near4(o.bright2, e[5]) || !near4(o.dark2, e[6])) return ['②明暗の青方偏移が一致しません: i=' + e[0]];
+        if (!near4(o.geom, e[7]) || !near4(o.ratio, e[8]) || !near4(o.shift, e[9])) return ['②幾何学的往復路の誤りが一致しません: i=' + e[0]];
+        const rR = Math.asin(Math.sin(radV(e[0])) / nR);
+        if (!rel(o.cosr, Math.cos(rR)) || !rel(o.opd, twoR * Math.cos(rR)) || !rel(o.ratio, 1 / (Math.cos(rR) * Math.cos(rR)))) return ['②斜入射の厳密式が一致しません: i=' + e[0]];
+        if (!rel(o.airCorr, o.shift * Math.sin(radV(e[0]))) || !rel(o.geom - o.airCorr, o.opd)) return ['②波面補正（ずれ×sin i）が一致しません: i=' + e[0]];
+        if (!rel(Math.sin(radV(o.rDeg)), Math.sin(radV(e[0])) / nR)) return ['②スネルの法則が一致しません: i=' + e[0]];
+      }
+      if (!(d.oblique[3].bright1 < d.oblique[2].bright1 && d.oblique[2].bright1 < d.oblique[1].bright1)) return ['②青方偏移の単調性が一致しません'];
+      if (!near4(d.oblique[2].RoblBright1.s, 18.8944) || !near4(d.oblique[2].RoblBright1.p, 1.0884) || !near4(d.oblique[2].RoblBright1.avg, 9.9914)) return ['②i=45°の偏光別の明るさが一致しません'];
+      if (!(Math.abs(d.oblique[2].RoblDark2.s) < 1e-18 && Math.abs(d.oblique[2].RoblDark2.p) < 1e-18)) return ['②斜入射でも暗が両偏光で0であることが一致しません'];
+      if (!(d.oblique[2].RoblBright1.s > d.oblique[2].RoblBright1.p)) return ['②s偏光が明るいことが一致しません'];
+      if (!near4(d.rMaxDeg, 48.7535) || !near4(d.cosMin, 0.6593) || !rel(d.cosMin, Math.cos(Math.asin(1 / nR)))) return ['②rの上限・cosrの下限が一致しません'];
+      if (!near4(d.graze.bright1, 467.6637) || !near4(d.graze.bright2, 280.5982) || !near4(d.graze.dark2, 350.7478)) return ['②擦過入射の明暗が一致しません'];
+      // 図の幾何：横ずれ・波面・空気側の補正の長さは縮尺で検算する。
+      const g = d.obliqueG, o45 = d.oblique[2];
+      if (!near((g.C.x - g.A.x) / g.scaleXf, o45.shift, 1e-7)) return ['②図の横ずれが一致しません'];
+      const cdPx = Math.hypot(g.C.x - g.D.x, g.C.y - g.D.y);
+      if (!near(cdPx / g.scaleXf, o45.airCorr, 1e-7)) return ['②図の空気側の補正が一致しません'];
+      const adx = g.D.x - g.A.x, ady = g.D.y - g.A.y, ux = g.refl1P.x - g.A.x, uy = g.refl1P.y - g.A.y;
+      if (!near(adx * ux + ady * uy, 0, 1e-9)) return ['②図の波面が反射光に垂直でありません'];
+      if (!near((g.shiftBracket.x2 - g.shiftBracket.x1) / g.scaleXf, o45.shift, 1e-7)) return ['②図のずれの括弧が一致しません'];
+      if (!checkBarsH(g.bars)) return ['②青方偏移の棒が一致しません'];
+      for (const b of g.bars) if (!rel(b.val, d.oblique[b.iDeg === 0 ? 0 : b.iDeg === 30 ? 1 : b.iDeg === 45 ? 2 : 3].bright1)) return ['②棒の値が一致しません: i=' + b.iDeg];
+    }
+    // ③くさび膜：Δx=1.0338mm、Δd=206.7669nm、端は暗い（黒い膜）。
+    {
+      if (!near4(d.wedgeDxMm, 1.0338) || !rel(d.wedgeDxMm, 550e-9 / (2 * nR * 2e-4) * 1000)) return ['③縞間隔Δxが一致しません'];
+      if (!near4(d.wedgeDd, 206.7669) || !rel(d.wedgeDd, 550 / (2 * nR))) return ['③厚さの縞間隔Δdが一致しません'];
+      if (!near4(d.wedgeMaxD, 2000.0000) || !near4(d.wedgePeriods, 9.6727) || !rel(d.wedgePeriods, 2 * nR * 2000 / 550)) return ['③くさびの最大厚と周期数が一致しません'];
+      const eWD = [[0, 0.0000, 0.0000], [1, 206.7669, 1.0338], [2, 413.5338, 2.0677], [3, 620.3008, 3.1015], [4, 827.0677, 4.1353]];
+      for (let k = 0; k < 5; k++) {
+        if (!near4(d.wedgeDark[k].d, eWD[k][1]) || !near4(d.wedgeDark[k].xMm, eWD[k][2])) return ['③暗厚さの表が一致しません: m=' + eWD[k][0]];
+        if (!rel(d.wedgeDark[k].d, eWD[k][0] * 550 / (2 * nR)) || !rel(d.wedgeDark[k].xMm, d.wedgeDark[k].d / (2e-4 * 1e6))) return ['③暗厚さの厳密式が一致しません: m=' + eWD[k][0]];
+      }
+      const eWB = [[0, 103.3835, 0.5169], [1, 310.1504, 1.5508], [2, 516.9173, 2.5846], [3, 723.6842, 3.6184]];
+      for (let k = 0; k < 4; k++) {
+        if (!near4(d.wedgeBright[k].d, eWB[k][1]) || !near4(d.wedgeBright[k].xMm, eWB[k][2])) return ['③明厚さの表が一致しません: m=' + eWB[k][0]];
+        if (!rel(d.wedgeBright[k].d, (eWB[k][0] + 0.5) * 550 / (2 * nR))) return ['③明厚さの厳密式が一致しません: m=' + eWB[k][0]];
+      }
+      if (!(d.wedgeDarkCount === 10) || !near4(d.wedgeLastDarkX, 9.3045) || !near4(d.wedgeLastBrightX, 9.8214)) return ['③暗線の本数と最後の位置が一致しません'];
+      if (!near4(RR(1, nR, 1, 0, 550), 0.0000) || !(Math.abs(RR(1, nR, 1, 0, 550)) < 1e-20)) return ['③端（d=0）が暗いことが一致しません'];
+      // 図の幾何：縞の位置は x×縮尺、上面の高さは厚さ×縮尺で検算する。
+      const g = d.wedgeG;
+      for (const ln of g.darkLines) {
+        if (!near((ln.seg.x1 - g.tip.x) / g.scaleX, ln.xMm, 1e-9)) return ['③図の暗線の位置が一致しません: m=' + ln.m];
+        if (!near((g.botY - ln.seg.y2) / g.scaleZ, ln.d, 1e-7)) return ['③図の暗線の厚さが一致しません: m=' + ln.m];
+      }
+      for (const ln of g.brightLines) {
+        if (!near((g.botY - ln.seg.y2) / g.scaleZ, ln.d, 1e-7)) return ['③図の明線の厚さが一致しません: m=' + ln.m];
+      }
+      if (!near((g.dxBracket.x2 - g.dxBracket.x1) / g.scaleX, d.wedgeDxMm, 1e-9)) return ['③図のΔxの括弧が一致しません'];
+      if (!near((g.botY - g.topRight.y) / g.scaleZ, d.wedgeMaxD, 1e-9)) return ['③図の最大厚が一致しません'];
+      if (!(g.darkLines[0].seg.x1 === g.tip.x)) return ['③図の端の暗線が一致しません'];
+    }
+    // ④グラフ：R–λの峰7.7113%・谷0.0000%、R–dの周期206.7669nm、厚い膜の詰まり。
+    {
+      if (!near4(d.dLambdaRef, 284.3045) || !rel(d.dLambdaRef, 550 * 550 / twoR)) return ['④Δλが一致しません'];
+      if (!near4(d.exactSpacing, 283.7333) || !near4(d.spacingDiff, 0.5712) || !rel(d.exactSpacing, twoR / 1.5 - twoR / 2.5)) return ['④厳密な峰間隔が一致しません'];
+      if (!near4(d.orderRef, 1.9345) || !rel(d.orderRef, twoR / 550)) return ['④次数が一致しません'];
+      const eRD = [[0, 0.0000], [10, 0.1910], [25, 1.1357], [50, 3.8120], [75, 6.4508], [103.3835, 7.7113], [150, 4.5980], [206.7669, 0.0000]];
+      for (let k = 0; k < 8; k++) {
+        if (!near4(d.RdTable[k].R, eRD[k][1]) || !rel(d.RdTable[k].R, RR(1, nR, 1, d.RdTable[k].d, 550))) return ['④R–d表が一致しません: d=' + eRD[k][0]];
+      }
+      if (!near4(d.twoThick, 13300.0000) || !near4(d.dLamThick, 22.7444) || !near4(d.orderThick, 24.1818)) return ['④厚い膜のΔλと次数が一致しません'];
+      if (!near4(d.LcWhite, 1008.3333) || !near4(d.ratioMain, 1.0552) || !near4(d.ratioThick, 13.1901)) return ['④コヒーレンス長との比が一致しません'];
+      if (!(d.thickBrightVis.length === 17)) return ['④厚い膜の可視域の明の本数が一致しません'];
+      for (const v of d.thickBrightVis) if (!rel(v.lam, 13300 / (v.m + 0.5))) return ['④厚い膜の明波長が一致しません: m=' + v.m];
+      const g = d.graphG;
+      for (const p of g.curveL) if (!rel(p.R, RR(1, nR, 1, dR, p.lam)) || !near(p.x, 56 + (p.lam - 350) * g.pxLamL, 1e-9) || !near(p.y, g.baseY - p.R * g.pxRL, 1e-9)) return ['④左曲線が一致しません: λ=' + p.lam];
+      for (const p of g.curveR) if (!rel(p.R, RR(1, nR, 1, p.d, 550)) || !near(p.x, 236 + p.d * g.pxDR, 1e-9) || !near(p.y, g.baseY - p.R * g.pxRR, 1e-9)) return ['④右曲線が一致しません: d=' + p.d];
+      if (!near(g.peakR1.x, 236 + d.dMinRef * g.pxDR, 1e-9) || !near(g.zeroR.x, 236 + d.wedgeDd * g.pxDR, 1e-9)) return ['④右図の峰と零点が一致しません'];
+      if (!near((g.periodBracket.x2 - g.periodBracket.x1) / g.pxDR, d.wedgeDd, 1e-9)) return ['④周期の括弧が一致しません'];
+      let maxL = 0;
+      for (const p of g.curveL) maxL = Math.max(maxL, p.R);
+      if (!(maxL <= d.RmaxExact + 1e-9)) return ['④左曲線がR最大を超えています'];
+    }
+    // ⑤罠：d→0は暗く、反射の欠けは透過で明るい。反転回数で明条件が入れ替わる。
+    {
+      const g = d.trapG;
+      if (!checkBarsH(g.thinBars) || !checkBarsH(g.compBars)) return ['⑤罠の棒が一致しません'];
+      const eThin = [[0, 0.0000], [10, 0.1910], [50, 3.8120], [103.3835, 7.7113]];
+      for (let k = 0; k < 4; k++) {
+        if (!near4(g.thinBars[k].val, eThin[k][1]) || !rel(g.thinBars[k].val, RR(1, nR, 1, g.thinBars[k].d, 550))) return ['⑤薄い膜の棒が一致しません: d=' + eThin[k][0]];
+      }
+      if (!(g.thinBars[0].val < g.thinBars[3].val)) return ['⑤d=0が暗いことが一致しません'];
+      const cv = { R532: d.RdarkExact, T532: d.Tdark, R425: d.RmaxExact, T425: d.Tbright };
+      for (const b of g.compBars) if (!rel(b.val, cv[b.tag])) return ['⑤補色の棒の値が一致しません: ' + b.tag];
+      if (!rel(g.compBars[0].val + g.compBars[1].val, 100) || !rel(g.compBars[2].val + g.compBars[3].val, 100)) return ['⑤R+T=1が一致しません'];
+      const eRev = { soap: [1, true], ar: [2, false], glassSide: [0, false], highIndex: [1, true] };
+      for (const c of d.revCases) {
+        if (!(c.rev === eRev[c.tag][0] && c.brightHalf === eRev[c.tag][1])) return ['⑤反転回数が一致しません: ' + c.tag];
+        const revR = (c.n1 > c.n0 ? 1 : 0) + (c.n2 > c.n1 ? 1 : 0);
+        if (!(revR === c.rev)) return ['⑤反転回数の厳密判定が一致しません: ' + c.tag];
+      }
+    }
+    // ⑥逆算：暗532.0000nm→400.0000nm。2本でも800.0000nm間隔が残り、余分な峰で解消。
+    {
+      if (!rel(d.lamDarkObs, 532) || !rel(d.lamBrightObs, 425.6)) return ['⑥観測波長が一致しません'];
+      const eDC = [200.0000, 400.0000, 600.0000, 800.0000, 1000.0000, 1200.0000];
+      for (let k = 0; k < 6; k++) {
+        if (!near4(d.darkCand[k].d, eDC[k]) || !rel(d.darkCand[k].d, (k + 1) * 532 / (2 * nR))) return ['⑥暗の候補が一致しません: m=' + (k + 1)];
+      }
+      const eBC = [80.0000, 240.0000, 400.0000, 560.0000, 720.0000, 880.0000, 1040.0000, 1200.0000];
+      for (let k = 0; k < 8; k++) {
+        if (!near4(d.brightCand[k].d, eBC[k]) || !rel(d.brightCand[k].d, (k + 0.5) * 425.6 / (2 * nR))) return ['⑥明の候補が一致しません: m=' + k];
+      }
+      if (!(d.commonCand.length === 2) || !rel(d.commonCand[0], 400) || !rel(d.commonCand[1], 1200) || !near4(d.ambPeriod, 800.0000)) return ['⑥共通候補と曖昧さの周期が一致しません'];
+      if (!(d.extraPeaks1200.length === 2) || !near4(d.extraPeaks1200[0].lam, 580.3636) || !near4(d.extraPeaks1200[1].lam, 491.0769)) return ['⑥d=1200nmの余分な峰が一致しません'];
+      for (const v of d.extraPeaks1200) if (!rel(v.lam, 3192 / (v.m + 0.5))) return ['⑥余分な峰の厳密式が一致しません: m=' + v.m];
+      if (!near4(d.sensDark, 1.5038) || !near4(d.sensBright, 1.8797)) return ['⑥感度が一致しません'];
+      if (!near4(d.invDarkRange[0], 398.4962) || !near4(d.invDarkRange[1], 401.5038)) return ['⑥暗からの逆算範囲が一致しません'];
+      if (!near4(d.invBrightRange[0], 398.1203) || !near4(d.invBrightRange[1], 401.8797)) return ['⑥明からの逆算範囲が一致しません'];
+      if (!rel(d.invDarkRange[1] - d.invDarkRange[0], 2 * d.sensDark) || !rel(d.invBrightRange[1] - d.invBrightRange[0], 2 * d.sensBright)) return ['⑥感度の伝播が一致しません'];
+      const g = d.invG;
+      for (const dt of g.darkDots) if (!near((dt.x - 40) / g.pxD, dt.d, 1e-9)) return ['⑥図の暗の候補点が一致しません: m=' + dt.m];
+      for (const dt of g.brightDots) if (!near((dt.x - 40) / g.pxD, dt.d, 1e-9)) return ['⑥図の明の候補点が一致しません: m=' + dt.m];
+      const commons = g.darkDots.filter((x) => x.common).length + g.brightDots.filter((x) => x.common).length;
+      if (!(commons === 4)) return ['⑥図の共通候補の印が一致しません'];
+      if (!near(g.sensDarkBar.x + g.sensDarkBar.w / 2, 200, 1e-9) || !near(g.sensBrightBar.x + g.sensBrightBar.w / 2, 200, 1e-9)) return ['⑥感度の棒の中心が一致しません'];
+      if (!near(g.sensDarkBar.w, 2 * d.sensDark * 40, 1e-9) || !near(g.sensBrightBar.w, 2 * d.sensBright * 40, 1e-9)) return ['⑥感度の棒の幅が一致しません'];
+      if (!(g.arrows[0].x1 === g.boxes[0].x + g.boxes[0].w && g.arrows[0].x2 === g.boxes[1].x)) return ['⑥矢印が一致しません'];
+    }
+    // ⑦変化：理想屈折率1.2329でR=0.0000%、MgF2は1.2601%。反転2回で暗は552.0000nm。
+    {
+      if (!near4(d.ncIdeal, 1.2329) || !rel(d.ncIdeal, Math.sqrt(1.52))) return ['⑦理想屈折率が一致しません'];
+      if (!near4(d.qwIdeal, 111.5272) || !near4(d.qwMg, 99.6377) || !near4(d.bareR, 4.2580)) return ['⑦4分の1波長厚と裸ガラスが一致しません'];
+      if (!rel(d.arIdeal.r01, d.arIdeal.r12) || !near4(d.arIdeal.r01, -0.1043)) return ['⑦理想膜でr01=r12が一致しません'];
+      if (!near4(d.arMg.r01, -0.1597) || !near4(d.arMg.r12, -0.0483)) return ['⑦MgF2の反射係数が一致しません'];
+      const eAI = [[400, 1.3541], [450, 0.5176], [500, 0.1087], [550, 0.0000], [600, 0.0757], [650, 0.2541], [700, 0.4828]];
+      const eAM = [[400, 2.2053], [450, 1.6204], [500, 1.3357], [550, 1.2601], [600, 1.3127], [650, 1.4368], [700, 1.5962]];
+      for (let k = 0; k < 7; k++) {
+        if (!near4(d.arIdeal.table[k].R, eAI[k][1]) || !rel(d.arIdeal.table[k].R, RR(1, Math.sqrt(1.52), 1.52, 550 / (4 * Math.sqrt(1.52)), eAI[k][0]))) return ['⑦理想膜のR–λ表が一致しません: λ=' + eAI[k][0]];
+        if (!near4(d.arMg.table[k].R, eAM[k][1]) || !rel(d.arMg.table[k].R, RR(1, 1.38, 1.52, 550 / (4 * 1.38), eAM[k][0]))) return ['⑦MgF2のR–λ表が一致しません: λ=' + eAM[k][0]];
+      }
+      if (!(Math.abs(d.arIdeal.table[3].R) < 1e-20)) return ['⑦理想膜の設計波長でR=0が一致しません'];
+      if (!(d.arIdeal.table[1].R > 0 && d.arIdeal.table[5].R > 0)) return ['⑦設計波長以外で残ることが一致しません'];
+      if (!near4(d.twoCoat, 276.0000) || !near4(d.coatDark, 552.0000) || !near4(d.coatBright, 276.0000)) return ['⑦反転2回の明暗が一致しません'];
+      if (!near4(d.RcoatDark, 1.2601) || !near4(d.RcoatRef, 1.2602) || !rel(d.RcoatDark, RR(1, 1.38, 1.52, 100, 552))) return ['⑦膜厚100nmの反射率が一致しません'];
+      if (!near4(d.coatD0R, 4.2580) || !rel(d.coatD0R, d.bareR)) return ['⑦反射防止膜のd→0が裸ガラスへ戻ることが一致しません'];
+      if (!near4(d.varyN.two, 1120.0000) || !near4(d.varyN.bright1, 746.6667) || !near4(d.varyN.bright2, 448.0000)) return ['⑦n=1.4000の明波長が一致しません'];
+      if (!near4(d.varyN.dark2, 560.0000) || !near4(d.varyN.dark3, 373.3333) || !near4(d.varyN.Rmax, 10.5186)) return ['⑦n=1.4000の暗波長とR最大が一致しません'];
+      if (!rel(d.varyN.Rmax, RR(1, 1.4, 1, 400, 448))) return ['⑦n=1.4000のR最大の厳密式が一致しません'];
+      const g = d.varyG;
+      for (const p of g.curveIdeal) if (!rel(p.R, RR(1, Math.sqrt(1.52), 1.52, 550 / (4 * Math.sqrt(1.52)), p.lam)) || !near(p.y, g.baseY - p.R * g.pxR, 1e-9)) return ['⑦理想膜の曲線が一致しません: λ=' + p.lam];
+      for (const p of g.curveMg) if (!rel(p.R, RR(1, 1.38, 1.52, 550 / (4 * 1.38), p.lam)) || !near(p.x, 60 + (p.lam - 400) * g.pxLam, 1e-9)) return ['⑦MgF2の曲線が一致しません: λ=' + p.lam];
+      if (!near(g.bareSeg.y1, g.baseY - d.bareR * g.pxR, 1e-9)) return ['⑦裸ガラスの線が一致しません'];
+      if (!checkBarsH(g.swapBars)) return ['⑦暗波長の棒が一致しません'];
+      if (!rel(g.swapBars[0].val, d.coatDark) || !rel(g.swapBars[1].val, d.lamDarkObs)) return ['⑦暗波長の棒の値が一致しません'];
+    }
+    // ⑧極限：i→90°でcosr→0.6593、n→1で干渉が消え、厚い膜では峰の高さは同じで詰まる。
+    {
+      const eNL = [[1.33, 7.7113], [1.10, 0.9029], [1.01, 0.0099]];
+      for (let k = 0; k < 3; k++) {
+        if (!near4(d.nLimCases[k].Rmax, eNL[k][1]) || !rel(d.nLimCases[k].Rmax, RR(1, eNL[k][0], 1, 400, 2 * eNL[k][0] * 400 / 2.5))) return ['⑧n→1のR最大が一致しません: n=' + eNL[k][0]];
+      }
+      if (!(d.nLimCases[2].Rmax < d.nLimCases[1].Rmax && d.nLimCases[1].Rmax < d.nLimCases[0].Rmax)) return ['⑧n→1で干渉が消える単調性が一致しません'];
+      const g = d.limitG;
+      for (const p of g.cosCurve) {
+        const cR = Math.cos(Math.asin(Math.sin(radV(p.iDeg)) / nR));
+        if (!rel(p.cosr, cR) || !near(p.x, 60 + p.iDeg * g.pxI, 1e-9) || !near(p.y, g.baseY - p.cosr * g.pxCos, 1e-9)) return ['⑧cosr曲線が一致しません: i=' + p.iDeg];
+      }
+      if (!near(g.asymptote.y1, g.baseY - d.cosMin * g.pxCos, 1e-9)) return ['⑧cosrの下限の線が一致しません'];
+      let mono = true;
+      for (let k = 1; k < g.cosCurve.length; k++) if (!(g.cosCurve[k].cosr <= g.cosCurve[k - 1].cosr)) mono = false;
+      if (!mono) return ['⑧cosrの単調減少が一致しません'];
+      if (!near(g.cosCurve[g.cosCurve.length - 1].cosr, d.cosMin, 1e-12)) return ['⑧i=90°でcosrが下限に達することが一致しません'];
+      for (const p of g.strip400) if (!near(p.R, RR(1, nR, 1, 400, p.lam), 1e-7) || !near(p.y, 196 - p.R * g.pxRStrip, 1e-9)) return ['⑧d=400nmの帯が一致しません: λ=' + p.lam];
+      for (const p of g.strip5000) if (!near(p.R, RR(1, nR, 1, 5000, p.lam), 1e-7) || !near(p.x, 60 + (p.lam - 380) * g.pxLamStrip, 1e-9)) return ['⑧d=5000nmの帯が一致しません: λ=' + p.lam];
+      let max5 = 0;
+      for (const p of g.strip5000) max5 = Math.max(max5, p.R);
+      if (!(max5 <= d.RmaxExact + 1e-9 && max5 > d.RmaxExact - 0.05)) return ['⑧厚い膜でも峰の高さが同じことが一致しません'];
+    }
+    // マップの曲線：峰と谷は縮尺で検算する。
+    {
+      const g = d.mapG;
+      for (const p of g.curve) if (!rel(p.R, RR(1, nR, 1, dR, p.lam)) || !near(p.x, 60 + (p.lam - 350) * g.pxLam, 1e-9) || !near(p.y, g.baseY - p.R * g.pxR, 1e-9)) return ['マップの曲線が一致しません: λ=' + p.lam];
+      if (!near(g.peak1.y, g.baseY - d.RmaxExact * g.pxR, 1e-9) || !near(g.valley.y, g.baseY, 1e-9)) return ['マップの峰と谷が一致しません'];
+      if (!(g.arrows[0].x1 === g.boxes[0].x + g.boxes[0].w && g.arrows[0].x2 === g.boxes[1].x)) return ['マップの矢印が一致しません'];
+    }
+  }
   if (scene.type === 'stringHarmonicsAuditMap') {
     const d = scene.derived;
     const near = (x, c, tol) => Math.abs(x - c) <= tol;
@@ -95572,6 +96230,296 @@ function drawBase(svg, scene) {
       });
       txtS(18, 264, 'ダクトは dn/dz<0 が深く続くときだけ（路面は符号逆）', 9.5);
       txtS(18, 282, 'h→0でも帯' + f4(d.gc) + '°は不変・γ→γcで zt→0', 10, '#b00');
+    }
+} else if (scene.type === 'thinFilmAuditMap') {
+    const d = scene.derived;
+    const txt = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill } : { x, y }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtS = (x, y, str, fs, fill) => { const t = el('text', { x, y, style: 'font-size:' + fs + 'px' + (fill ? ';fill:' + fill : '') }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtEndS = (x, y, str, fs, fill) => { const t = el('text', { x, y, style: 'font-size:' + fs + 'px' + (fill ? ';fill:' + fill : ''), 'text-anchor': 'end' }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtMidS = (x, y, str, fs, fill) => { const t = el('text', { x, y, style: 'font-size:' + fs + 'px' + (fill ? ';fill:' + fill : ''), 'text-anchor': 'middle' }); t.textContent = str; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const segL = (s, attrs) => line(s.x1, s.y1, s.x2, s.y2, attrs);
+    const f4 = (x) => (Math.abs(x) < 5e-5 ? 0 : x).toFixed(4);
+    const dot = (x, y, fill) => svg.appendChild(el('circle', { cx: x, cy: y, r: 3.5, fill: fill || '#b00', stroke: '#333', 'stroke-width': 1 }));
+    const arrowL = (ar, stroke, attrs) => line(ar.x1, ar.y1, ar.x2, ar.y2, Object.assign({ stroke: stroke || '#b00', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' }, attrs || {}));
+    const drawBarH = (b, fill) => rect(b.x, b.y, b.w, b.h, fill);
+    const pathOf = (pts, stroke, attrs) => {
+      const dd = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(2) + ' ' + p.y.toFixed(2)).join(' ');
+      svg.appendChild(el('path', Object.assign({ d: dd, fill: 'none', stroke, 'stroke-width': 2 }, attrs || {})));
+    };
+    if (scene.phase === 'map') {
+      txt(18, 22, '切り分けマップ：往復と位相反転', '#555');
+      const g = d.mapG;
+      const rows = [
+        ['①光路条件', f4(d.twoNd) + 'nm'], ['②斜入射', f4(d.oblique[2].cosr)],
+        ['③くさび膜', f4(d.wedgeDxMm) + 'mm'], ['④グラフ', f4(d.RmaxExact) + '%'],
+        ['⑤罠', f4(d.RdarkExact) + '%'], ['⑥逆算', f4(d.commonCand[0]) + 'nm'],
+        ['⑦変化', f4(d.ncIdeal)], ['⑧極限', f4(d.cosMin)],
+      ];
+      g.boxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMidS(bx.x + bx.w / 2, bx.y + 20, rows[i][0], 11);
+        txtMidS(bx.x + bx.w / 2, bx.y + 39, rows[i][1], 10.5, '#b00');
+      });
+      for (const ar of g.arrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      segL(g.axisY, { 'stroke-width': 2 });
+      segL(g.axisX, { 'stroke-width': 2.5 });
+      pathOf(g.curve, '#06c', { 'stroke-width': 2.5 });
+      dot(g.peak1.x, g.peak1.y, '#080');
+      dot(g.peak2.x, g.peak2.y, '#080');
+      dot(g.valley.x, g.valley.y, '#b00');
+      txtEndS(54, 214, 'R(%)', 9);
+      txtS(70, 204, '峰' + f4(d.RmaxExact) + '%', 10, '#080');
+      txtMidS(210, 224, f4(d.darkN[1].lam) + 'nmが欠ける', 10, '#b00');
+      txtEndS(372, 204, f4(d.brightN[1].lam) + 'nm', 9, '#080');
+      txtMidS(60, 278, '350', 8.5);
+      txtMidS(196, 278, '532', 8.5);
+      txtMidS(360, 278, '750', 8.5);
+      txtS(366, 254, 'λ', 9);
+      txtS(18, 296, '緑が欠けて赤紫に見える', 10.5, '#b00');
+    } else if (scene.phase === 'cond') {
+      txt(18, 22, '①光路条件：2nd と位相反転1回', '#555');
+      const g = d.condG;
+      rect(g.film.x, g.film.y, g.film.w, g.film.h, '#cfe3ff');
+      segL(g.normal, { stroke: '#080', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+      arrowL(g.rayIn, '#06c');
+      arrowL(g.rayRefl1, '#b00');
+      arrowL(g.rayRefr1, '#06c');
+      arrowL(g.rayRefr2, '#06c');
+      arrowL(g.rayOut2, '#b00');
+      arrowL(g.rayTrans, '#c60');
+      pathOf(g.arcI, '#080', { 'stroke-width': 1.5 });
+      pathOf(g.arcR, '#06c', { 'stroke-width': 1.5 });
+      dot(g.A.x, g.A.y, '#333');
+      dot(g.B.x, g.B.y, '#333');
+      dot(g.C.x, g.C.y, '#333');
+      segL(g.dArrow, { stroke: '#333', 'stroke-width': 1.5 });
+      for (const t of g.dTicks) segL(t, { 'stroke-width': 1.5 });
+      txtS(60, 48, '空気', 9);
+      txtS(232, 84, '反射1', 9, '#b00');
+      txtS(286, 96, '反射2', 9, '#b00');
+      txtS(156, 76, 'i', 9, '#080');
+      txtS(180, 144, 'r', 9, '#06c');
+      txtS(98, 134, '上面でπ反転', 9.5, '#b00');
+      txtS(246, 128, '膜n=' + f4(d.n), 8.5);
+      txtS(232, 144, '下面は反転なし', 9);
+      txtS(320, 134, 'd', 10);
+      txtS(96, 174, '空気', 9);
+      txtS(242, 180, '透過', 9, '#c60');
+      txtS(50, 192, '垂直入射の明暗', 10);
+      segL(g.ruler, { 'stroke-width': 2.5 });
+      for (const t of g.brightTicks) segL(t.seg, { stroke: '#080', 'stroke-width': 2.5 });
+      for (const t of g.darkTicks) segL(t.seg, { stroke: '#b00', 'stroke-width': 2.5 });
+      txtMidS(g.brightTicks[0].x, 210, '明' + f4(g.brightTicks[0].lam), 9, '#080');
+      txtMidS(g.brightTicks[1].x, 210, '明' + f4(g.brightTicks[1].lam), 9, '#080');
+      txtMidS(g.darkTicks[0].x, 260, '暗' + f4(g.darkTicks[0].lam), 8.5, '#b00');
+      txtMidS(g.darkTicks[1].x, 260, '暗' + f4(g.darkTicks[1].lam), 9, '#b00');
+      txtMidS(50, 222, '300nm', 8.5);
+      txtMidS(370, 222, '800nm', 8.5);
+      txtS(18, 282, '明 2nd=(m+1/2)λ・暗 2nd=mλ', 10);
+      txtS(18, 300, f4(d.darkN[1].lam) + 'nmが欠けて赤紫・R最大' + f4(d.RmaxExact) + '%', 10.5, '#b00');
+    } else if (scene.phase === 'oblique') {
+      txt(18, 22, '②斜入射：cosr が掛かる', '#555');
+      const g = d.obliqueG;
+      rect(g.film.x, g.film.y, g.film.w, g.film.h, '#cfe3ff');
+      segL(g.normal, { stroke: '#080', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+      arrowL(g.rayIn, '#06c');
+      arrowL(g.rayRefl1, '#b00');
+      arrowL(g.rayRefr1, '#06c');
+      arrowL(g.rayRefr2, '#06c');
+      arrowL(g.rayOut2, '#b00');
+      arrowL(g.rayTrans, '#c60');
+      segL(g.wavefront, { stroke: '#080', 'stroke-width': 1.5, 'stroke-dasharray': '5 3' });
+      segL(g.airSeg, { stroke: '#080', 'stroke-width': 2 });
+      pathOf(g.arcI, '#080', { 'stroke-width': 1.5 });
+      dot(g.A.x, g.A.y, '#333');
+      dot(g.B.x, g.B.y, '#333');
+      dot(g.C.x, g.C.y, '#333');
+      dot(g.D.x, g.D.y, '#080');
+      segL(g.shiftBracket, { stroke: '#333', 'stroke-width': 1.5 });
+      for (const t of g.shiftTicks) segL(t, { 'stroke-width': 1.5 });
+      txtS(60, 44, '空気', 9);
+      txtS(104, 124, '波面', 9, '#080');
+      txtS(246, 120, '膜 n=' + f4(d.n), 9.5);
+      txtS(224, 162, '横ずれ' + f4(d.oblique[2].shift) + 'nm', 9.5);
+      txtS(24, 184, '明(m=1)の青方偏移', 10);
+      const blabs = ['i=0°', 'i=30°', 'i=45°', 'i=60°'];
+      g.bars.forEach((b, i) => {
+        drawBarH(b, '#cfe3ff');
+        txtEndS(112, b.y + 7, blabs[i], 9);
+        txtS(b.endX + 6, b.y + 7, f4(b.val) + 'nm', 8.5, '#b00');
+      });
+      txtS(18, 282, '誤り2nd/cosr=' + f4(d.oblique[2].geom) + 'nmは正しい' + f4(d.oblique[2].opd) + 'nmの' + f4(d.oblique[2].ratio) + '倍', 9.5);
+      txtS(18, 300, '傾けると色は青へ・cosr下限' + f4(d.cosMin), 10.5, '#b00');
+    } else if (scene.phase === 'wedge') {
+      txt(18, 22, '③くさび膜：等厚縞と黒い膜', '#555');
+      const g = d.wedgeG;
+      svg.appendChild(el('polygon', { points: g.tip.x + ',' + g.tip.y + ' ' + g.topRight.x + ',' + g.topRight.y + ' ' + g.botRight.x + ',' + g.botRight.y, fill: '#cfe3ff', stroke: '#333', 'stroke-width': 2 }));
+      for (const ln of g.brightLines) segL(ln.seg, { stroke: '#c60', 'stroke-width': 1.5, 'stroke-dasharray': '5 3' });
+      for (const ln of g.darkLines) segL(ln.seg, { stroke: '#333', 'stroke-width': 2 });
+      segL(g.dxBracket, { stroke: '#333', 'stroke-width': 1.5 });
+      for (const t of g.dxTicks) segL(t, { 'stroke-width': 1.5 });
+      segL(g.thickArrow, { stroke: '#333', 'stroke-width': 1.5 });
+      for (const t of g.thickTicks) segL(t, { 'stroke-width': 1.5 });
+      txtS(24, 48, '暗い線は等しい厚さの場所', 10);
+      txtS(60, 96, 'くさび角α=2.0000×10⁻⁴rad', 9.5);
+      txtS(262, 106, '最大厚' + f4(d.wedgeMaxD) + 'nm', 9.5);
+      txtS(24, 150, '黒い膜 d=0', 9.5, '#b00');
+      txtS(178, 138, '暗', 9);
+      txtS(196, 124, '明', 9, '#c60');
+      txtMidS((g.dxBracket.x1 + g.dxBracket.x2) / 2, 214, 'Δx=' + f4(d.wedgeDxMm) + 'mm', 9.5);
+      txtMidS(g.darkLines[1].seg.x1, 232, f4(d.wedgeDark[1].d), 8);
+      txtMidS(g.darkLines[2].seg.x1, 248, f4(d.wedgeDark[2].d), 8);
+      txtMidS(g.darkLines[3].seg.x1, 232, f4(d.wedgeDark[3].d), 8);
+      txtS(24, 265, f4(d.wedgePeriods) + '周期・暗線' + d.wedgeDarkCount + '本', 9.5);
+      txtS(18, 283, '厚さの縞間隔Δd=' + f4(d.wedgeDd) + 'nm・端は暗い', 10);
+      txtS(18, 302, '縞は厚さの等高線・Δx=λ/(2nα)', 10.5, '#b00');
+    } else if (scene.phase === 'graph') {
+      txt(18, 22, '④グラフ：R–λ と R–d', '#555');
+      const g = d.graphG;
+      txtS(56, 44, 'R–λ（d=' + f4(d.dNm) + 'nm）', 10);
+      txtS(236, 44, 'R–d（λ=' + f4(d.lamRefNm) + 'nm）', 10);
+      segL(g.axisLY, { 'stroke-width': 2 });
+      segL(g.axisLX, { 'stroke-width': 2.5 });
+      pathOf(g.curveL, '#06c', { 'stroke-width': 2.5 });
+      dot(g.peakL1.x, g.peakL1.y, '#080');
+      dot(g.peakL2.x, g.peakL2.y, '#080');
+      dot(g.valleyL.x, g.valleyL.y, '#b00');
+      segL(g.axisRY, { 'stroke-width': 2 });
+      segL(g.axisRX, { 'stroke-width': 2.5 });
+      pathOf(g.curveR, '#c60', { 'stroke-width': 2.5 });
+      dot(g.peakR1.x, g.peakR1.y, '#080');
+      dot(g.peakR2.x, g.peakR2.y, '#080');
+      dot(g.zeroR.x, g.zeroR.y, '#b00');
+      segL(g.periodBracket, { stroke: '#333', 'stroke-width': 1.5 });
+      for (const t of g.periodTicks) segL(t, { 'stroke-width': 1.5 });
+      txtEndS(50, 66, 'R(%)', 9);
+      txtMidS(86, 64, f4(d.RmaxExact) + '%', 9, '#080');
+      txtMidS(g.valleyL.x, 206, f4(d.RdarkExact) + '%', 9, '#b00');
+      txtMidS(56, 206, '350', 8.5);
+      txtMidS(196, 206, '750', 8.5);
+      txtEndS(196, 222, 'λ(nm)', 9);
+      txtEndS(230, 66, 'R(%)', 9);
+      txtMidS(g.peakR1.x, 64, f4(d.RmaxExact) + '%', 9, '#080');
+      txtEndS(230, 206, '0', 8.5);
+      txtMidS(376, 206, '420', 8.5);
+      txtMidS((g.periodBracket.x1 + g.periodBracket.x2) / 2, 218, f4(d.wedgeDd) + 'nm', 9);
+      txtS(18, 246, 'Δλ=λ²/(2nd)=' + f4(d.dLambdaRef) + 'nm（' + f4(d.lamRefNm) + 'nm付近）', 9.5);
+      txtS(18, 264, 'd=' + f4(d.dThickNm) + 'nmではΔλ=' + f4(d.dLamThick) + 'nm・次数' + f4(d.orderThick), 9.5);
+      txtS(18, 282, '光路差' + f4(d.twoThick) + 'nmはコヒーレンス長' + f4(d.LcWhite) + 'nmの' + f4(d.ratioThick) + '倍', 9.5);
+      txtS(18, 300, '厚い膜では縞が詰まり色は洗い流される', 10.5, '#b00');
+    } else if (scene.phase === 'trap') {
+      txt(18, 22, '⑤罠の監査：7つの取り違え', '#555');
+      const g = d.trapG;
+      txtS(24, 48, '罠② d→0は暗い', 10);
+      const tlabs = ['d=0', '10.0000nm', '50.0000nm', f4(d.dMinRef) + 'nm'];
+      g.thinBars.forEach((b, i) => {
+        if (b.w > 0.5) drawBarH(b, '#cfe3ff');
+        txtEndS(142, b.y + 8, tlabs[i], 8.5);
+        txtS(b.endX + 6, b.y + 8, f4(b.val) + '%', 8.5, '#b00');
+      });
+      txtS(24, 142, '× 薄いほど明るい、は誤り', 10, '#b00');
+      txtS(24, 165, '罠⑤ 反射の欠けは透過で明るい', 10);
+      const clabs = ['反射532', '透過532', '反射425.6000', '透過425.6000'];
+      const ccols = ['#ffd9d9', '#cfe3ff', '#ffd9d9', '#cfe3ff'];
+      g.compBars.forEach((b, i) => {
+        if (b.w > 0.5) drawBarH(b, ccols[i]);
+        txtEndS(142, b.y + 7, clabs[i], 8.5);
+        txtS(b.endX + 6, b.y + 7, f4(b.val) + '%', 8.5, '#b00');
+      });
+      txtS(18, 262, '罠①反転回数で明条件が入れ替わる・罠③2nd cosr', 9.5);
+      txtS(18, 280, '罠④傾けると青へ・罠⑥厚い膜は次数が重なる', 9.5);
+      txtS(18, 298, '罠⑦色は欠けた波長の残り（532nm欠落→赤紫）', 10, '#b00');
+    } else if (scene.phase === 'inverse') {
+      txt(18, 22, '⑥逆算測定：欠けた波長は厚さ計', '#555');
+      const g = d.invG;
+      for (const bx of g.boxes) rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+      rect(g.boxes[3].x, g.boxes[3].y, g.boxes[3].w, g.boxes[3].h, '#ffe9c9');
+      for (const ar of g.arrows) arrowL(ar, '#333');
+      const bl1 = [f4(d.lamDarkObs) + 'nm', 'm=2の暗', 'd=mλ/(2n)', '明' + f4(d.lamBrightObs) + 'nm'];
+      const bl2 = ['欠けた波長', '2nd=mλ', f4(d.commonCand[0]) + 'nm', 'でも' + f4(d.commonCand[0]) + 'nm'];
+      g.boxes.forEach((bx, i) => {
+        txtMidS(bx.x + bx.w / 2, 62, bl1[i], 9, i === 2 ? '#b00' : undefined);
+        txtMidS(bx.x + bx.w / 2, 80, bl2[i], 9);
+      });
+      txtS(24, 142, '暗の候補', 9);
+      txtS(24, 174, '明の候補', 9);
+      segL(g.darkAxis, { 'stroke-width': 2 });
+      segL(g.brightAxis, { 'stroke-width': 2 });
+      for (const dt of g.darkDots) dot(dt.x, dt.y, dt.common ? '#b00' : '#06c');
+      for (const dt of g.brightDots) dot(dt.x, dt.y, dt.common ? '#b00' : '#c60');
+      txtMidS(g.darkDots[1].x, 166, f4(d.commonCand[0]), 8, '#b00');
+      txtMidS(g.darkDots[5].x, 166, f4(d.commonCand[1]), 8, '#b00');
+      txtMidS(g.brightDots[2].x, 198, f4(d.commonCand[0]), 8, '#b00');
+      txtMidS(g.brightDots[7].x, 198, f4(d.commonCand[1]), 8, '#b00');
+      txtEndS(340, 214, 'd(nm)', 9);
+      txtS(24, 224, '読み±' + f4(d.measErrNm) + 'nmの感度', 9.5);
+      segL(g.sensAxis, { stroke: '#999', 'stroke-width': 1.5 });
+      drawBarH(g.sensDarkBar, '#cfe3ff');
+      drawBarH(g.sensBrightBar, '#ffe9c9');
+      txtEndS(g.sensDarkBar.x - 6, 241, '暗', 9);
+      txtEndS(g.sensBrightBar.x - 6, 261, '明', 9);
+      txtS(g.sensDarkBar.endX + 6, 241, '±' + f4(d.sensDark) + 'nm', 8.5, '#b00');
+      txtS(g.sensBrightBar.endX + 6, 261, '±' + f4(d.sensBright) + 'nm', 8.5, '#b00');
+      txtS(18, 282, '2本でも' + f4(d.commonCand[0]) + '+' + f4(d.ambPeriod) + 'k nmが残る', 9.5);
+      txtS(18, 300, '余分な峰' + f4(d.extraPeaks1200[0].lam) + 'nmがないことで解消', 10, '#b00');
+    } else if (scene.phase === 'vary') {
+      txt(18, 22, '⑦変化の監査：反射防止膜', '#555');
+      const g = d.varyG;
+      segL(g.axisY, { 'stroke-width': 2 });
+      segL(g.axisX, { 'stroke-width': 2.5 });
+      segL(g.bareSeg, { stroke: '#999', 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+      pathOf(g.curveMg, '#c60', { 'stroke-width': 2.5 });
+      pathOf(g.curveIdeal, '#06c', { 'stroke-width': 2.5 });
+      segL(g.designSeg, { stroke: '#999', 'stroke-width': 1.5, 'stroke-dasharray': '5 3' });
+      dot(g.dotIdeal550.x, g.dotIdeal550.y, '#06c');
+      dot(g.dotMg550.x, g.dotMg550.y, '#c60');
+      txtEndS(54, 80, 'R(%)', 9);
+      txtS(70, 74, '裸ガラス' + f4(d.bareR) + '%', 9.5, '#555');
+      txtS(96, 144, '理想' + f4(d.ncIdeal), 9.5, '#06c');
+      txtS(240, 150, 'MgF2 ' + f4(d.ncMgF2), 9.5, '#c60');
+      txtMidS(60, 218, '400', 8.5);
+      txtMidS(210, 222, f4(d.lamRefNm) + 'nm', 8.5);
+      txtMidS(360, 218, '700', 8.5);
+      txtS(24, 235, '反転回数で暗波長が入れ替わる', 9.5);
+      const slabs = ['膜/ガラス（反転2回）', '石鹸膜（反転1回）'];
+      const svals = ['暗' + f4(d.coatDark) + 'nm', '暗' + f4(d.lamDarkObs) + 'nm'];
+      g.swapBars.forEach((b, i) => {
+        drawBarH(b, '#cfe3ff');
+        txtEndS(142, b.y + 7, slabs[i], 8.5);
+        txtS(b.endX + 6, b.y + 7, svals[i], 8.5, '#b00');
+      });
+      txtS(18, 284, '理想膜でも450.0000nmで' + f4(d.arIdeal.table[1].R) + '%残る', 9.5);
+      txtS(18, 302, '反射防止は設計波長だけの約束', 10.5, '#b00');
+    } else if (scene.phase === 'limit') {
+      txt(18, 22, '⑧極限の監査：青方偏移は止まる', '#555');
+      const g = d.limitG;
+      segL(g.axisY, { 'stroke-width': 2 });
+      segL(g.axisX, { 'stroke-width': 2.5 });
+      segL(g.asymptote, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+      pathOf(g.cosCurve, '#06c', { 'stroke-width': 2.5 });
+      dot(g.dot45.x, g.dot45.y, '#06c');
+      txtEndS(54, 48, 'cosr', 9);
+      txtS(84, 58, f4(1), 8.5, '#06c');
+      txtS(150, 42, 'i→90°で止まる', 9.5, '#b00');
+      txtS(306, 80, f4(d.cosMin), 9, '#b00');
+      txtMidS(60, 166, '0°', 8.5);
+      txtMidS(180, 166, '45°', 8.5);
+      txtMidS(300, 166, '90°', 8.5);
+      txtEndS(54, 200, d.dNm + 'nm', 8.5);
+      txtEndS(54, 232, d.dThickNm + 'nm', 8.5);
+      segL(g.stripBase400, { 'stroke-width': 2 });
+      segL(g.stripBase5000, { 'stroke-width': 2 });
+      pathOf(g.strip400, '#06c', { 'stroke-width': 2 });
+      pathOf(g.strip5000, '#c60', { 'stroke-width': 1.5 });
+      txtS(150, 182, '明' + d.visBright.length + '本', 9, '#06c');
+      txtMidS(60, 248, '380', 8.5);
+      txtS(290, 248, '明' + d.thickBrightVis.length + '本', 9, '#c60');
+      txtMidS(360, 248, '750', 8.5);
+      txtS(18, 264, 'n→1ではR最大' + f4(d.nLimCases[2].Rmax) + '%（n=' + f4(d.nLim2) + '）・干渉が消える', 9.5);
+      txtS(18, 281, 'd→0：石鹸膜' + f4(d.RdarkExact) + '%・反射防止膜は裸ガラス' + f4(d.bareR) + '%へ', 9.5);
+      txtS(18, 300, '極限でも2nd cosrと反転回数が決める', 10, '#b00');
     }
 } else if (scene.type === 'stringHarmonicsAuditMap') {
     const d = scene.derived;
@@ -133627,4 +134575,4 @@ function pendulumApexDopplerResPipeForces(data) {
 
 if (typeof module !== 'undefined') module.exports = { slopeForces, ladderForces, pullForces, hangForces, springForces, pulleyForces, slopePulleyForces, collisionSpringDerived, collisionSpringLayout, collisionSpringForces, chargedCircleDerived, chargedCircleForces, lcDerived, lcForces, gasPistonDerived, gasPistonForces, youngDerived, youngLayout, youngForces, capacitorDerived, capacitorForces, circleDerived, circleForces, shmDerived, shmForces, collisionDerived, collisionForces, gravitationDerived, gravitationForces, standingWaveDerived, photoelectricDerived, photoelectricForces, heatCycleDerived, heatCycleForces, railRodDerived, railRodForces, dopplerDerived, dopplerForces, dcCircuitDerived, dcCircuitForces, refractionLensDerived, refractionLensForces, bohrDerived, bohrForces, kineticTheoryDerived, kineticTheoryForces, travellingWaveDerived, travellingWaveForces, coulombFieldDerived, coulombFieldForces, calorimetryDerived, calorimetryForces, dragDerived, dragForces, decayDerived, decayForces, momentDerived, momentForces, solenoidDerived, solenoidForces, transientDerived, transientForces, twoBodyDerived, twoBodyForces, inductionDerived, inductionForces, ballisticDerived, ballisticForces, loopDerived, loopForces, projEnergyDerived, projEnergyForces, youngWaterDerived, youngWaterForces, dopplerShmDerived, dopplerShmForces, capSpringDerived, capSpringForces, slopeEnergyDerived, slopeEnergyForces, inductionLCDerived, inductionLCForces, gasResonanceDerived, gasResonanceForces, railCapCoilDerived, railCapCoilForces, capSpringGravDerived, capSpringGravForces, gasSpringCycleDerived, gasSpringCycleForces, slopeSpringDerived, slopeSpringForces, fallLoopDerived, fallLoopForces, beltSpringDerived, beltSpringForces, massSpecDerived, massSpecForces, coilHallDerived, coilHallForces, platformChargeDerived, platformChargeForces, pendulumCollideDerived, pendulumCollideForces, photoCapDerived, photoCapForces, orbitTransferDerived, orbitTransferForces, cyclotronDerived, cyclotronForces, slopeSpringFricDerived, slopeSpringFricForces, projWallDerived, projWallForces, railSpringDampDerived, railSpringDampForces, pendulumSpringDerived, pendulumSpringForces, gasPistonOscDerived, gasPistonOscForces, photoCircleDerived, photoCircleForces, earthTunnelDerived, earthTunnelForces, heaterGasDerived, heaterGasForces, specPhotoCircleDerived, specPhotoCircleForces, ottoCycleDerived, ottoCycleForces, generatorACDerived, generatorACForces, explodeProjectileDerived, explodeProjectileForces, slopePulleySpringDerived, slopePulleySpringForces, cathodeRayDerived, cathodeRayForces, conicalPendulumDerived, conicalPendulumForces, conicalDopplerResPipeDerived, conicalDopplerResPipeForces, conicalDopplerRecedeResPipeDerived, conicalDopplerRecedeResPipeForces, vertSpringDopplerResPipeDerived, vertSpringDopplerResPipeForces, vertSpringRecedeDopplerResPipeDerived, vertSpringRecedeDopplerResPipeForces, vertSpringFricDopplerResPipeDerived, vertSpringFricDopplerResPipeForces, vertSpringFricRecedeDopplerResPipeDerived, vertSpringFricRecedeDopplerResPipeForces, horizSpringFricDopplerResPipeDerived, horizSpringFricDopplerResPipeForces, horizSpringFricRecedeDopplerResPipeDerived, horizSpringFricRecedeDopplerResPipeForces, slopeSpringFricDownDopplerResPipeDerived, slopeSpringFricDownDopplerResPipeForces, slopeSpringFricRecedeDopplerResPipeDerived, slopeSpringFricRecedeDopplerResPipeForces, slopeSpringFricThirdCentreDopplerResPipeDerived, slopeSpringFricThirdCentreDopplerResPipeForces, slopeSpringFricTurnDopplerResPipeDerived, slopeSpringFricTurnDopplerResPipeForces, slopeSpringFricSecondCentreDopplerResPipeDerived, slopeSpringFricSecondCentreDopplerResPipeForces, slopeSpringFricFourthCentreDopplerResPipeDerived, slopeSpringFricFourthCentreDopplerResPipeForces, 
 slopeSpringFricSecondHarmonicDopplerResPipeDerived, slopeSpringFricSecondHarmonicDopplerResPipeForces, slopeSpringFricSecondHarmonicUpDopplerResPipeDerived, slopeSpringFricSecondHarmonicUpDopplerResPipeForces, slopeSpringFricThirdHarmonicDopplerResPipeDerived, slopeSpringFricThirdHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicDopplerResPipeDerived, slopeSpringFricFourthHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicUpDopplerResPipeDerived, slopeSpringFricFourthHarmonicUpDopplerResPipeForces, slopeSpringFricFifthHarmonicDopplerResPipeDerived, slopeSpringFricFifthHarmonicDopplerResPipeForces, slopeSpringFricFifthHarmonicUpDopplerResPipeDerived, slopeSpringFricFifthHarmonicUpDopplerResPipeForces, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSecondHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicRecedeDopplerResPipeDerived, slopeSpringFricThirdHarmonicRecedeDopplerResPipeForces, slopeSpringFricSecondHarmonicTurnDopplerResPipeDerived, slopeSpringFricSecondHarmonicTurnDopplerResPipeForces, slopeSpringFricThirdHarmonicTurnDopplerResPipeDerived, slopeSpringFricThirdHarmonicTurnDopplerResPipeForces, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFourthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFourthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFourthHarmonicTurnDopplerResPipeForces, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFifthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFifthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFifthHarmonicTurnDopplerResPipeForces, slopeSpringFricSixthHarmonicDopplerResPipeDerived, slopeSpringFricSixthHarmonicDopplerResPipeForces, slopeSpringFricSixthHarmonicUpDopplerResPipeDerived, slopeSpringFricSixthHarmonicUpDopplerResPipeForces, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSixthHarmonicRecedeDopplerResPipeForces, slopeSpringFricSixthHarmonicTurnDopplerResPipeDerived, slopeSpringFricSixthHarmonicTurnDopplerResPipeForces, slopeSpringFricSeventhHarmonicDopplerResPipeDerived, slopeSpringFricSeventhHarmonicDopplerResPipeForces, slopeSpringFricSeventhHarmonicUpDopplerResPipeDerived, slopeSpringFricSeventhHarmonicUpDopplerResPipeForces, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricSeventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricSeventhHarmonicTurnDopplerResPipeForces, slopeSpringFricEighthHarmonicDopplerResPipeDerived, slopeSpringFricEighthHarmonicDopplerResPipeForces, slopeSpringFricEighthHarmonicUpDopplerResPipeDerived, slopeSpringFricEighthHarmonicUpDopplerResPipeForces, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEighthHarmonicRecedeDopplerResPipeForces, slopeSpringFricEighthHarmonicTurnDopplerResPipeDerived, slopeSpringFricEighthHarmonicTurnDopplerResPipeForces, slopeSpringFricNinthHarmonicDopplerResPipeDerived, slopeSpringFricNinthHarmonicDopplerResPipeForces, slopeSpringFricNinthHarmonicUpDopplerResPipeDerived, slopeSpringFricNinthHarmonicUpDopplerResPipeForces, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricNinthHarmonicRecedeDopplerResPipeForces, slopeSpringFricNinthHarmonicTurnDopplerResPipeDerived, slopeSpringFricNinthHarmonicTurnDopplerResPipeForces, slopeSpringFricTenthHarmonicDopplerResPipeDerived, slopeSpringFricTenthHarmonicDopplerResPipeForces, slopeSpringFricTenthHarmonicUpDopplerResPipeDerived, slopeSpringFricTenthHarmonicUpDopplerResPipeForces, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTenthHarmonicRecedeDopplerResPipeForces, slopeSpringFricTenthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTenthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricEleventhHarmonicTurnDopplerResPipeForces, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicDopplerResPipeDerived, slopeSpringFricEleventhHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicDopplerResPipeForces, slopeSpringFricThirteenthHarmonicDopplerResPipeDerived, slopeSpringFricThirteenthHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTwelfthHarmonicUpDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicUpDopplerResPipeForces, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicUpDopplerResPipeDerived, slopeSpringFricEleventhHarmonicUpDopplerResPipeForces, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicUpDopplerResPipeDerived, slopeSpringFricThirdHarmonicUpDopplerResPipeForces, rcChargeDerived, rcChargeForces, projWallFricDerived, projWallFricForces, rlcChargeDerived, rlcChargeForces, photoCapCircleDerived, photoCapCircleForces, acRlcDerived, acRlcForces, projDragIntegrate, projDragDerived, projDragForces, pendulumSpringFricDerived, pendulumSpringFricForces, slopePulleyFricDerived, slopePulleyFricForces, selectorCircleDerived, selectorCircleForces, fallLoopCapDerived, fallLoopCapForces, genTransformerDerived, genTransformerForces, projWallSpringDerived, projWallSpringForces, genRectSmoothDerived, genRectSmoothForces, projDragWallIntegrate, projDragWallDerived, projDragWallForces, photoDopplerCircleDerived, photoDopplerCircleForces, dopplerResonanceDerived, dopplerResonanceForces, fallDragSpringDerived, fallDragSpringForces, projDragWallSpringDerived, projDragWallSpringForces, pendulumDopplerDerived, pendulumDopplerForces, gasSoundPipeDerived, gasSoundPipeForces, photoDopplerCapDerived, photoDopplerCapForces, pendulumDopplerSpringDerived, pendulumDopplerSpringForces, genRectRcDerived, genRectRcForces, slopePulleyDopplerDerived, slopePulleyDopplerForces, slopePulleyResPipeDerived, slopePulleyResPipeForces,
- slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, ballisticPendulumMapDerived, ballisticPendulumMapForces, tempSoundPipeMapDerived, tempSoundPipeMapForces, gratingPhotoMapDerived, gratingPhotoMapForces, decayHeatingMapDerived, decayHeatingMapForces, excitationEmissionGratingMapDerived, excitationEmissionGratingMapForces, orbitEnergyMapDerived, orbitEnergyMapForces, turntableReleaseMapDerived, turntableReleaseMapForces, capDielectricMapDerived, capDielectricMapForces, alphaRecoilCircleMapDerived, alphaRecoilCircleMapForces, elevatorStringBeatMapDerived, elevatorStringBeatMapForces, rlEnergyHeatMapDerived, rlEnergyHeatMapForces, velocitySelectorMassMapDerived, velocitySelectorMassMapForces, electronBroglieSlitMapDerived, electronBroglieSlitMapForces, parallelWireForceMapDerived, parallelWireForceMapForces, thinFilmInterferenceMapDerived, thinFilmInterferenceMapForces, comptonRecoilCircleMapDerived, comptonRecoilCircleMapForces, ladderMomentSlipMapDerived, ladderMomentSlipMapForces, hallSignAuditMapDerived, hallSignAuditMapForces, gratingMissingOrderMapDerived, gratingMissingOrderMapForces, prismRefractionMapDerived, prismRefractionMapForces, inductionCapacitorChargeMapDerived, inductionCapacitorChargeMapForces, wheatstoneBridgeMapDerived, wheatstoneBridgeMapForces, bindingEnergyMapDerived, bindingEnergyMapForces, lensMirrorReturnMapDerived, lensMirrorReturnMapForces, cmCollisionMapDerived, cmCollisionMapForces, arealVelocityMapDerived, arealVelocityMapForces, pointChargeMapDerived, pointChargeMapForces, batteryInternalMapDerived, batteryInternalMapForces, fluxChargeMapDerived, fluxChargeMapForces, conicalPendulumMapDerived, conicalPendulumMapForces, twoBodySpringMapDerived, twoBodySpringMapForces, dopplerReflectBeatMapDerived, dopplerReflectBeatMapForces, bohrOrbitMapDerived, bohrOrbitMapForces, verticalCircleMapDerived, verticalCircleMapForces,springSeriesParallelMapDerived, springSeriesParallelMapForces, rlcResonanceMapDerived, rlcResonanceMapForces, helixMotionMapDerived, helixMotionMapForces, carnotCycleMapDerived, carnotCycleMapForces, rollingRaceMapDerived, rollingRaceMapForces, orbitTransferMapDerived, orbitTransferMapForces, capacitorDielectricMapDerived, capacitorDielectricMapForces, riverCrossingMapDerived, riverCrossingMapForces, restitutionBounceMapDerived, restitutionBounceMapForces, kineticTheoryMapDerived, kineticTheoryMapForces, halfLifeAuditMapDerived, halfLifeAuditMapForces,  xrayBraggMapDerived, xrayBraggMapForces, verticalSpringSlackMapDerived, verticalSpringSlackMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, resistorSeriesParallelMapDerived, resistorSeriesParallelMapForces, atwoodMapDerived, atwoodMapForces, pendulumPeriodMapDerived, pendulumPeriodMapForces, dopplerAuditMapDerived, dopplerAuditMapForces, shmAuditMapDerived, shmAuditMapForces, workEnergyAuditMapDerived, workEnergyAuditMapForces, momentumImpulseAuditMapDerived, momentumImpulseAuditMapForces, vtGraphAuditMapDerived, vtGraphAuditMapForces, frictionAuditMapDerived, frictionAuditMapForces, circularMotionAuditMapDerived, circularMotionAuditMapForces, standingWaveAuditMapDerived, standingWaveAuditMapForces, travellingWaveAuditMapDerived, travellingWaveAuditMapForces, photoelectricAuditMapDerived, photoelectricAuditMapForces, gasStateAuditMapDerived, gasStateAuditMapForces, lensAuditMapDerived, lensAuditMapForces, kirchhoffAuditMapDerived, kirchhoffAuditMapForces, youngInterferenceAuditMapDerived, youngInterferenceAuditMapForces, singleSlitDiffractionAuditMapDerived, singleSlitDiffractionAuditMapForces, gratingAuditMapDerived, gratingAuditMapForces, newtonsRingsAuditMapDerived, newtonsRingsAuditMapForces, michelsonInterferometerAuditMapDerived, michelsonInterferometerAuditMapForces, fabryPerotAuditMapDerived, fabryPerotAuditMapForces, airColumnResonanceAuditMapDerived, airColumnResonanceAuditMapForces, beatsAuditMapDerived, beatsAuditMapForces, stringHarmonicsAuditMapDerived, stringHarmonicsAuditMapForces, soundSpeedAuditMapDerived, soundSpeedAuditMapForces, soundInterferenceAuditMapDerived, soundInterferenceAuditMapForces, soundDiffractionAuditMapDerived, soundDiffractionAuditMapForces, soundReflectionReverbAuditMapDerived, soundReflectionReverbAuditMapForces, soundRefractionAuditMapDerived, soundRefractionAuditMapForces, soundInsulationAuditMapDerived, soundInsulationAuditMapForces, ultrasoundEchoAuditMapDerived, ultrasoundEchoAuditMapForces, opticalFiberAuditMapDerived, opticalFiberAuditMapForces, prismDispersionAuditMapDerived, prismDispersionAuditMapForces, rainbowAuditMapDerived, rainbowAuditMapForces, apparentDepthAuditDerived, apparentDepthAuditForces, mirageAuditMapDerived, mirageAuditMapForces, projectileRangeMapDerived, projectileRangeMapForces, sceneFor, validateScene, renderFigure };
+ slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, ballisticPendulumMapDerived, ballisticPendulumMapForces, tempSoundPipeMapDerived, tempSoundPipeMapForces, gratingPhotoMapDerived, gratingPhotoMapForces, decayHeatingMapDerived, decayHeatingMapForces, excitationEmissionGratingMapDerived, excitationEmissionGratingMapForces, orbitEnergyMapDerived, orbitEnergyMapForces, turntableReleaseMapDerived, turntableReleaseMapForces, capDielectricMapDerived, capDielectricMapForces, alphaRecoilCircleMapDerived, alphaRecoilCircleMapForces, elevatorStringBeatMapDerived, elevatorStringBeatMapForces, rlEnergyHeatMapDerived, rlEnergyHeatMapForces, velocitySelectorMassMapDerived, velocitySelectorMassMapForces, electronBroglieSlitMapDerived, electronBroglieSlitMapForces, parallelWireForceMapDerived, parallelWireForceMapForces, thinFilmInterferenceMapDerived, thinFilmInterferenceMapForces, comptonRecoilCircleMapDerived, comptonRecoilCircleMapForces, ladderMomentSlipMapDerived, ladderMomentSlipMapForces, hallSignAuditMapDerived, hallSignAuditMapForces, gratingMissingOrderMapDerived, gratingMissingOrderMapForces, prismRefractionMapDerived, prismRefractionMapForces, inductionCapacitorChargeMapDerived, inductionCapacitorChargeMapForces, wheatstoneBridgeMapDerived, wheatstoneBridgeMapForces, bindingEnergyMapDerived, bindingEnergyMapForces, lensMirrorReturnMapDerived, lensMirrorReturnMapForces, cmCollisionMapDerived, cmCollisionMapForces, arealVelocityMapDerived, arealVelocityMapForces, pointChargeMapDerived, pointChargeMapForces, batteryInternalMapDerived, batteryInternalMapForces, fluxChargeMapDerived, fluxChargeMapForces, conicalPendulumMapDerived, conicalPendulumMapForces, twoBodySpringMapDerived, twoBodySpringMapForces, dopplerReflectBeatMapDerived, dopplerReflectBeatMapForces, bohrOrbitMapDerived, bohrOrbitMapForces, verticalCircleMapDerived, verticalCircleMapForces,springSeriesParallelMapDerived, springSeriesParallelMapForces, rlcResonanceMapDerived, rlcResonanceMapForces, helixMotionMapDerived, helixMotionMapForces, carnotCycleMapDerived, carnotCycleMapForces, rollingRaceMapDerived, rollingRaceMapForces, orbitTransferMapDerived, orbitTransferMapForces, capacitorDielectricMapDerived, capacitorDielectricMapForces, riverCrossingMapDerived, riverCrossingMapForces, restitutionBounceMapDerived, restitutionBounceMapForces, kineticTheoryMapDerived, kineticTheoryMapForces, halfLifeAuditMapDerived, halfLifeAuditMapForces,  xrayBraggMapDerived, xrayBraggMapForces, verticalSpringSlackMapDerived, verticalSpringSlackMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, resistorSeriesParallelMapDerived, resistorSeriesParallelMapForces, atwoodMapDerived, atwoodMapForces, pendulumPeriodMapDerived, pendulumPeriodMapForces, dopplerAuditMapDerived, dopplerAuditMapForces, shmAuditMapDerived, shmAuditMapForces, workEnergyAuditMapDerived, workEnergyAuditMapForces, momentumImpulseAuditMapDerived, momentumImpulseAuditMapForces, vtGraphAuditMapDerived, vtGraphAuditMapForces, frictionAuditMapDerived, frictionAuditMapForces, circularMotionAuditMapDerived, circularMotionAuditMapForces, standingWaveAuditMapDerived, standingWaveAuditMapForces, travellingWaveAuditMapDerived, travellingWaveAuditMapForces, photoelectricAuditMapDerived, photoelectricAuditMapForces, gasStateAuditMapDerived, gasStateAuditMapForces, lensAuditMapDerived, lensAuditMapForces, kirchhoffAuditMapDerived, kirchhoffAuditMapForces, youngInterferenceAuditMapDerived, youngInterferenceAuditMapForces, singleSlitDiffractionAuditMapDerived, singleSlitDiffractionAuditMapForces, gratingAuditMapDerived, gratingAuditMapForces, newtonsRingsAuditMapDerived, newtonsRingsAuditMapForces, michelsonInterferometerAuditMapDerived, michelsonInterferometerAuditMapForces, fabryPerotAuditMapDerived, fabryPerotAuditMapForces, airColumnResonanceAuditMapDerived, airColumnResonanceAuditMapForces, beatsAuditMapDerived, beatsAuditMapForces, stringHarmonicsAuditMapDerived, stringHarmonicsAuditMapForces, soundSpeedAuditMapDerived, soundSpeedAuditMapForces, soundInterferenceAuditMapDerived, soundInterferenceAuditMapForces, soundDiffractionAuditMapDerived, soundDiffractionAuditMapForces, soundReflectionReverbAuditMapDerived, soundReflectionReverbAuditMapForces, soundRefractionAuditMapDerived, soundRefractionAuditMapForces, soundInsulationAuditMapDerived, soundInsulationAuditMapForces, ultrasoundEchoAuditMapDerived, ultrasoundEchoAuditMapForces, opticalFiberAuditMapDerived, opticalFiberAuditMapForces, prismDispersionAuditMapDerived, prismDispersionAuditMapForces, rainbowAuditMapDerived, rainbowAuditMapForces, apparentDepthAuditDerived, apparentDepthAuditForces, mirageAuditMapDerived, mirageAuditMapForces, thinFilmAuditMapDerived, thinFilmAuditMapForces, projectileRangeMapDerived, projectileRangeMapForces, sceneFor, validateScene, renderFigure };
