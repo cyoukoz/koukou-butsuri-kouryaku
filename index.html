@@ -1978,6 +1978,13 @@
   <p><a href="content/mechanics/radio-propagation-audit-map.html">切り分けマップ第121問 電波伝搬とフェージングの監査——自由空間は理想、地面と多重路が現実を決める：切り分けマップ→地面反射の監査→フレネルゾーンと見通しの監査→回折と多重路の監査→フェージングとダイバーシティの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-radio-propagation-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第122問。片道測距の切り分け（ρ=c·tは片道で/2しない。天頂20200.0000kmで0.0673333s、スラント式√((Re+h)²-(Re cos el)²)-Re sin elで仰角30°22806.3412km・0.0760211s、10°24713.2988km・0.0823777s、地平線25795.8989km）と球の交わりの切り分け（未知数はx,y,z,c·dtの4つで衛星4機以上、3機では候補が2つ残る。σpos=DOP·σrangeで4.0000m×2.5000=10.0000m）と時計誤差の切り分け（c·dtがそのまま距離誤差で1.0000µs→300.0000m、100.0000ns→30.0000m。相対論は与件の率で特殊-7.0000µs/日・一般+45.0000µs/日・正味+38.0000µs/日→未補正で11.4000km/日）と軌道とドップラーの切り分け（v=√(GM/r)=3873.1534m/s、T=11.9735hで恒星日に1.9990回転。ドップラーは距離変化率で、v/c·f上限20339.4777Hzに対して幾何の最大視線成分v·Re/r=928.6764m/s→4876.8512Hz。チップ長293.2551m）（切り分けマップ→片道測距→球の交わり→時計誤差→軌道とドップラー→グラフ→罠→逆算→変化と極限）で切り、橋渡し量（t・ρ・dt・DOP）でつなぐ。設定はc=3.00×10⁸m/s、高度20200.0000km・地球半径6371.0000km・軌道半径26571.0000km、GM=3.986×10¹⁴m³/s²、L1 1575.4200MHz・C/A 1.0230MHz。JR（超音波エコー）とは違い、JRは往復d=c·t/2の監査で、KOは片道で/2しない測距の監査。KN（電波伝搬）とは違い、KNは地面と多重路の監査で、KOはその多重路の遅延を測距誤差として数える監査。IP（ドップラー効果）とは違い、IPは音源と観測者の監査で、KOはその周波数ずれを距離変化率として使う監査。①片道測距：仰角10°で高度との差4513.2988km。②球の交わり：時計1.0000msで300.0000kmの共通ずれ。③時計誤差：1.0000mに7.5789s。④軌道とドップラー：コード長300.0000km・L1波長0.1904m。⑤グラフ：傾き300.0000m/µs。⑥罠：/2する、高度=距離、3機で足りる、1µsは無視、v全体が視線、チップ長=精度。⑦逆算：時刻σ13.3333ns。⑧変化と極限：高度2倍で2919.3107m/s・27.9624h、c→∞で測距が崩れる。橋渡し量は「t・ρ・dt・DOP」。</p>
+  <p><a href="content/mechanics/satellite-positioning-audit-map.html">切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-satellite-positioning-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2843,6 +2850,8 @@
       p.comboAntennaRadioAuditMapDone ? '進捗：組み合わせ問題KM：切り分けマップ第120問 アンテナと電波の監査——大きさは波長が決め、利得は面積が決める：切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KM：切り分けマップ第120問 アンテナと電波の監査——大きさは波長が決め、利得は面積が決める：切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-radio-propagation-audit-map').textContent =
       p.comboRadioPropagationAuditMapDone ? '進捗：組み合わせ問題KN：切り分けマップ第121問 電波伝搬とフェージングの監査——自由空間は理想、地面と多重路が現実を決める：切り分けマップ→地面反射の監査→フレネルゾーンと見通しの監査→回折と多重路の監査→フェージングとダイバーシティの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KN：切り分けマップ第121問 電波伝搬とフェージングの監査——自由空間は理想、地面と多重路が現実を決める：切り分けマップ→地面反射の監査→フレネルゾーンと見通しの監査→回折と多重路の監査→フェージングとダイバーシティの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-satellite-positioning-audit-map').textContent =
+      p.comboSatellitePositioningAuditMapDone ? '進捗：組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3202,6 +3211,7 @@
     document.getElementById('progress-combo-communication-modulation-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-antenna-radio-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-radio-propagation-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-satellite-positioning-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
