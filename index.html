@@ -1937,6 +1937,13 @@
   <p id="progress-combo-transistor-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第116問。開ループの切り分け（vout=Aol·vidで10.0000Vにはvid=0.1000mV、飽和には0.1300mV。仮想短絡はvid=0ではなくvid=vout/Aolという近似）と帰還の切り分け（βf=R1/(R1+Rf)=0.010000、T=1000.0000、Acl=Aol/(1+T)=99.9001で誤差−0.0999%。感度係数0.000999に圧縮され抵抗許容差±0.9890%が支配する）と帯域の切り分け（fcl=f0(1+T)=10010.0000Hz、Acl·fcl=GBWは厳密値でのみ成り立ちNG·fclは+0.1000%ずれる。スルーは別の上限で20kHzでは3.9789V）と誤差の切り分け（Vos・バイアス・同相はすべて雑音利得NG=100.0000で効き最悪和125.5858mV。反転の信号利得99.0000との区別が監査点）（切り分けマップ→開ループと差動入力→負帰還と閉ループ利得→帯域とスルーレート→オフセット・バイアス・同相→グラフ→罠→逆算→変化と極限）で切り、橋渡し量（βf・T・Acl・fcl・SR・Vos）でつなぐ。設定はAol0=100000.0000・f0=10.0000Hz・GBW=1.0000MHz・SR=0.5000V/µs・電源±15.0000V・Vsat=±13.0000V・R1=1.0000kΩ・Rf=99.0000kΩ・Vos=1.0000mV・CMRR=90.0000dB。KH（トランジスタと増幅）とは違い、KHは一素子のgmとRE1帰還−8.8280の監査で、KIは差動増幅器全体の帰還で利得を抵抗比に寄せる監査。βfは帰還率でKHの電流増幅率βとは別物。JB（キルヒホッフ）とは違い、JBは節点と輪の閉じの監査で、KIはその閉じにvout=Aol·vidを連立させて節点のvid=100.0000µVを決める監査。IL（抵抗の直列・並列）とは違い、ILは抵抗だけの分圧・並列の監査で、KIは分圧βfが利得と帯域と誤差のすべてを決める監査。①開ループ：KHのgmでAolを作る負荷1327608.6847Ω。②負帰還：Acl,inv=−98.9011、Zin=2.0020GΩ・Zo=0.0749Ω。③帯域とスルー：fpは6121.3440・7957.7472・79577.4715Hz、整定109.8305µs、雑音250.5376µVrms。④オフセット：バイアス厳密値9.8901・1.9780mV、電流制限の境目520.0000Ω。⑤グラフ：位相余裕89.8663°・フォロワ71.5656°（2極モデル）。⑥罠：Acl=100ちょうど、vid=0、帯域=GBW、20kHz無歪み、Vos×1、CMRR÷90、Aol半分で半分。⑦逆算：Acl→Aol=100000.0000（感度+11.1222%/−9.1000%）。⑧変化と極限：Aol→∞でfcl→10000.0000Hz、シュミット閾値±0.1300V（比1000.0000倍）。橋渡し量は「βf・T・Acl・fcl・SR・Vos」。</p>
+  <p><a href="content/mechanics/opamp-feedback-audit-map.html">切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-opamp-feedback-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2785,6 +2792,8 @@
       p.comboLedLaserAuditMapDone ? '進捗：組み合わせ問題KG：切り分けマップ第114問 LEDとレーザーの監査——発光はEgが色を決め、レーザーは閾値で顔を変える：切り分けマップ→発光条件の監査→LEDの監査→効率の監査→レーザー閾値の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KG：切り分けマップ第114問 LEDとレーザーの監査——発光はEgが色を決め、レーザーは閾値で顔を変える：切り分けマップ→発光条件の監査→LEDの監査→効率の監査→レーザー閾値の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-transistor-audit-map').textContent =
       p.comboTransistorAuditMapDone ? '進捗：組み合わせ問題KH：切り分けマップ第115問 トランジスタと増幅の監査——小さなベース電流が大きなコレクタ電流を操り、利得は gm が決める：切り分けマップ→電流増幅の監査→相互コンダクタンスの監査→電圧利得の監査→動作点と振幅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KH：切り分けマップ第115問 トランジスタと増幅の監査——小さなベース電流が大きなコレクタ電流を操り、利得は gm が決める：切り分けマップ→電流増幅の監査→相互コンダクタンスの監査→電圧利得の監査→動作点と振幅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-opamp-feedback-audit-map').textContent =
+      p.comboOpampFeedbackAuditMapDone ? '進捗：組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3138,6 +3147,7 @@
     document.getElementById('progress-combo-solar-cell-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-led-laser-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-transistor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-opamp-feedback-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

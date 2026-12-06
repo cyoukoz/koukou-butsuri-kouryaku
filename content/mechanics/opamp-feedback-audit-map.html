@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>オペアンプと負帰還を監査します。設定は、開ループ利得 Aol0 = 100000.0000（100.0000 dB）、支配極 f0 = 10.0000 Hz、利得帯域幅積 GBW = 1.0000 MHz、スルーレート SR = 0.5000 V/µs、電源 ±15.0000 V のオペアンプに、R1 = 1.0000 kΩ・Rf = 99.0000 kΩ の帰還回路（非反転の理想利得 100.0000、反転の理想利得 −99.0000、雑音利得 NG = 100.0000）を付けた増幅器です。求めるものは、(1) 差動入力電圧と飽和、(2) 閉ループ利得と感度と入出力抵抗、(3) 帯域とスルーレートと整定と雑音、(4) オフセット予算と電流制限、(5) Bode図と位相余裕の読み方、(6) 罠7つ、(7) 利得と帯域からの逆算、(8) 極限と正帰還、です。答えの一部は先に言っておくと、閉ループ利得は Acl = <strong>99.9001</strong>（理想100との誤差 −0.0999%）、帯域は fcl = <strong>10010.0000 Hz</strong>、出力10.0000 Vに必要な差動入力は vid = <strong>0.1000 mV</strong>、オフセット予算の最悪和は <strong>125.5858 mV</strong> です。核心は、<strong>利得は抵抗比が決め、帰還は帯域と正確さを買う</strong>という切り分けです。KH（トランジスタと増幅）の RE1 帰還 −8.8280 は、この「帰還で利得を抵抗比に寄せる」仕組みの一素子版でした。KI は同じ仕組みを差動増幅器全体で監査します。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「仮想短絡だから vid = 0」と置くこと</strong>です。実際は vid = vout/Aol で、出力10.0000 Vには 100.0000 µV の差動入力が残ります。2つ目は、<strong>雑音利得 NG = 100.0000 と反転の信号利得 99.0000 を混同すること</strong>です。オフセット・帯域・位相余裕は信号利得ではなく NG で決まります。3つ目は、<strong>帯域を GBW の 1.0000 MHz だと思うこと</strong>です。利得100では帯域は 10010.0000 Hz で、しかもスルーレートが別の上限を作ります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「開ループの切り分け（vout = Aol·vid、飽和は vid = 0.1300 mV）」「帰還の切り分け（βf = R1/(R1+Rf)、T = Aol·βf、Acl = Aol/(1+T)）」「帯域の切り分け（fcl = f0(1+T)、Acl·fcl = GBW、スルーは fp = SR/(2πVp)）」「誤差の切り分け（Vos・バイアス・同相はすべて雑音利得で効く）」です。橋渡し量は、βf・T・Acl・fcl・SR・Vos です。なお βf は帰還率で、KH の電流増幅率 β とは別物です（記号の衝突そのものが監査点です）。</p>
+<p><strong>モデルの明記：</strong>電源は ±15.0000 V、出力飽和 Vsat = ±13.0000 V（ヘッドルーム 2.0000 V）、最大出力電流 Imax = 25.0000 mA です。開ループ利得 Aol0 = 100000.0000（100.0000 dB）、支配極 f0 = 10.0000 Hz、GBW = Aol0·f0 = 1.0000 MHz とします。第2極 fp2 = 3.0000 MHz は位相余裕の監査だけに使うモデル値です。スルーレート SR = 0.5000 V/µs、入力オフセット Vos = 1.0000 mV、ドリフト 5.0000 µV/K（モデル値）、バイアス電流 Ib = 100.0000 nA（平均）、オフセット電流 Ios = 20.0000 nA、CMRR = 90.0000 dB（線形 31622.7766）、差動入力抵抗 Rid = 2.0000 MΩ、開ループ出力抵抗 Zo,ol = 75.0000 Ω、入力換算電圧雑音 en = 20.0000 nV/√Hz（モデル値）です。抵抗は R1 = 1.0000 kΩ・Rf = 99.0000 kΩ で、利得1000版は Rf = 999.0000 kΩ、利得10版は Rf = 9.0000 kΩ です。定数はサイト共通の k = 1.38×10⁻²³ J/K、q = 1.60×10⁻¹⁹ C、300.0000 K（雑音の Johnson 計算だけに使います）。Vsat・Imax・fp2・ドリフト・en・Rid・Zo,ol はすべてモデル値として扱います。位相余裕は fp2 を含む2極モデル値で、単極モデルでは位相余裕はほぼ 90.0000° になることと区別します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>vid（10.0000 V時）・飽和vid</td><td>0.1000 mV・0.1300 mV</td><td>vout/Aol</td></tr>
+<tr><td>βf・T・Acl</td><td>0.010000・1000.0000・99.9001</td><td>R1/(R1+Rf)、Aol·βf、Aol/(1+T)</td></tr>
+<tr><td>Acl,inv・フォロワ</td><td>−98.9011・0.99999000</td><td>−(Rf/R1)/(1+NG/Aol)、Aol/(1+Aol)</td></tr>
+<tr><td>fcl・τ</td><td>10010.0000 Hz・15.8996 µs</td><td>f0(1+T)、1/(2πfcl)</td></tr>
+<tr><td>fp（Vp = 10.0000 V）</td><td>7957.7472 Hz</td><td>SR/(2πVp)</td></tr>
+<tr><td>オフセット最悪和</td><td>125.5858 mV</td><td>Vos項+バイアス項+同相項</td></tr>
+<tr><td>位相余裕（利得100）</td><td>89.8663°</td><td>180°−第1極−第2極（2極モデル）</td></tr>
+<tr><td>シュミット閾値</td><td>±0.1300 V</td><td>±Vsat·R1/(R1+Rf)</td></tr>
+</table>
+<p>土台になっている問題：<a href="transistor-audit-map.html">組み合わせ問題KH：切り分けマップ第115問 トランジスタと増幅の監査——小さなベース電流が大きなコレクタ電流を操り、利得は gm が決める：切り分けマップ→電流増幅の監査→相互コンダクタンスの監査→電圧利得の監査→動作点と振幅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KH の gm = 75.3234 mS と RE1 帰還 −8.8280 が、KI の「帰還で利得を抵抗比に寄せる」の一素子版です。KH の gm で Aol = 100000.0000 を作るには負荷 1327608.6847 Ω が要ることが①の橋渡しになります。ただし KI の βf は帰還率で、KH の電流増幅率 β とは別物です）、<a href="kirchhoff-audit-map.html">組み合わせ問題JB：切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JB の節点の監査が反転節点の KCL と仮想短絡の節点監査の土台です。②で v− = βf·vout と vid = vout/Aol が同時に閉じることを確かめます）、<a href="resistor-series-parallel-map.html">組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</a>（IL の分圧が βf = R1/(R1+Rf) と抵抗比の土台です。帰還で利得が抵抗比に寄る代わりに、抵抗許容差が支配的になることが②の監査点です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で開ループと差動入力を監査します。②で負帰還と閉ループ利得を監査します。③で帯域とスルーレートを監査します。④でオフセット・バイアス・同相を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①開ループと差動入力の監査</td><td>vout = Aol·vid</td><td>差動入力と飽和</td><td><strong>vid = 0.1000 mV</strong></td></tr>
+<tr><td>②負帰還と閉ループ利得の監査</td><td>Acl = Aol/(1+T)</td><td>利得と感度と入出力抵抗</td><td><strong>99.9001</strong></td></tr>
+<tr><td>③帯域とスルーレートの監査</td><td>Acl·fcl = GBW、fp = SR/(2πVp)</td><td>帯域と三重制限と整定</td><td><strong>10010.0000 Hz</strong></td></tr>
+<tr><td>④オフセット・バイアス・同相の監査</td><td>誤差は雑音利得で効く</td><td>予算の閉じと電流制限</td><td><strong>125.5858 mV</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>Bode図の交点と位相</td><td>曲線の読み方と位相余裕</td><td><strong>89.8663°</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠7つ</td><td><strong>99.9001 倍</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>Aol = Acl/(1−βf·Acl)</td><td>逆算と感度増幅</td><td><strong>100000.0000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>Aol→∞ で Acl→NG</td><td>極限と正帰還</td><td><strong>±0.1300 V</strong></td></tr>
+</table>
+<ul>
+<li>① 開ループ——10.0000 Vには vid = 0.1000 mV、飽和には 0.1300 mV が必要です</li>
+<li>② 負帰還——Acl = 99.9001（−0.0999%）、感度係数は 0.000999、抵抗比が支配します</li>
+<li>③ 帯域とスルー——fcl = 10010.0000 Hz、20.0000 kHz ではスルーが 3.9789 V で決めます</li>
+<li>④ オフセット——最悪和 125.5858 mV（補償あり 117.6737 mV）、電流制限の境目は 520.0000 Ω です</li>
+<li>⑤ グラフ——位相余裕は利得100で 89.8663°、フォロワで 71.5656°（2極モデル）です</li>
+<li>⑥ 罠：Acl = 100 ちょうど、vid = 0、帯域 = GBW、20 kHz 無歪み、Vos×1、CMRR÷90、Aol 半分で半分、の7つです</li>
+<li>⑦ 逆算——Acl から Aol = 100000.0000 が読めます。+0.1000% で NG に達し Aol→∞ になります</li>
+<li>⑧ 極限——Aol→∞ で fcl→10000.0000 Hz、正帰還の閾値は ±0.1300 V（比 1000.0000 倍）です</li>
+</ul>
+<p>図の縮尺：マップの予算棒は 1.5 px/mV です。①は横 750 px/mV・縦 6.6667 px/V です。②の利得棒は 0.19 px/倍、感度の棒は 110 px/% です。③は横が対数軸 100 px/桁・縦 12.5 px/V です。④の予算棒は 1.5 px/mV、電流棒は 1.3 px/mA です。⑤は横が対数軸 50 px/桁、上段 0.9538 px/dB、下段 0.4 px/° です。⑥は罠ごとに縮尺が違い、棒の数値が真値です。⑦の感度の棒は 9 px/% です。⑧の上段は横が Aol の対数軸・縦 4.6667 px/倍、下段の棒は 1300 px/V と 0.0015 px/Hz です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-opampFeedbackAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、オフセット予算の棒（Vos項99.9001、バイアス項9.8901、同相項15.7956、最悪和125.5858mV）。"></svg>
+<script type="application/json" id="scene-opampFeedbackAuditMap-map">{"type":"opampFeedbackAuditMap","phase":"map","aol0":100000,"f0Hz":10,"fp2Hz":3000000,"srVus":0.5,"vsatV":13,"vccV":15,"imaxMa":25,"vosMv":1,"driftUvK":5,"ibNa":100,"iosNa":20,"cmrrDb":90,"ridMohm":2,"zoOlOhm":75,"enNv":20,"r1Ohm":1000,"rfOhm":99000,"rf1000Ohm":999000,"rf10Ohm":9000,"kJK":1.38e-23,"tempK":300,"gmKhMs":75.3234,"vcmV":5,"voutRefV":10}</script>
+
+<div class="step" id="step1">
+<h2>① 開ループと差動入力の監査：仮想短絡は vid = vout/Aol</h2>
+<p>開ループと差動入力を監査します。オペアンプの基本式は vout = Aol·vid（vid = v+−v−）です。Aol0 = 100000.0000 なので、出力 1.0000 V には vid = 0.0100 mV、10.0000 V には 0.1000 mV（100.0000 µV）、飽和 13.0000 V には 0.1300 mV が必要です。「仮想短絡」は vid = 0 という等式ではなく、vid = vout/Aol という近似であることを明記します。vid が 0 なら出力も 0 で、帰還回路が動くのはこの小さな vid が残るためです。KH への橋渡しも監査します。KH の gm = 75.3234 mS で Aol = 100000.0000 を作るには負荷 Rout = Aol/gm = 1327608.6847 Ω（1.3276 MΩ）が必要で、抵抗負荷では届かず能動負荷が要ります。vid = 100.0000 µV のとき gm·vid = 7.5323 µA の差動電流が流れます。図では、急な伝達直線と ±13.0000 V の飽和クリップと、10.0000 V の点が見えます。次の②では、この開ループに負帰還をかけて閉ループ利得を監査します。</p>
+<table>
+<tr><th>vout（V）</th><th>1.0000</th><th>10.0000</th><th>13.0000（飽和）</th></tr>
+<tr><th>vid（mV）</th><td>0.0100</td><td>0.1000</td><td>0.1300</td></tr>
+</table>
+<svg class="fig" data-scene="scene-opampFeedbackAuditMap-openloop" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="開ループの監査。伝達特性は傾きAolで±13.0000Vでクリップ。10.0000Vにはvid=0.1000mV、飽和には0.1300mV。"></svg>
+<script type="application/json" id="scene-opampFeedbackAuditMap-openloop">{"type":"opampFeedbackAuditMap","phase":"openloop","aol0":100000,"f0Hz":10,"fp2Hz":3000000,"srVus":0.5,"vsatV":13,"vccV":15,"imaxMa":25,"vosMv":1,"driftUvK":5,"ibNa":100,"iosNa":20,"cmrrDb":90,"ridMohm":2,"zoOlOhm":75,"enNv":20,"r1Ohm":1000,"rfOhm":99000,"rf1000Ohm":999000,"rf10Ohm":9000,"kJK":1.38e-23,"tempK":300,"gmKhMs":75.3234,"vcmV":5,"voutRefV":10}</script>
+<p>開ループの監査をします。決め手は「vid は 0 ではなく vout/Aol」です。飽和の vid = 0.1300 mV と、帰還時の節点の vid = 100.0000 µV が同じ式で閉じることが監査点です。監査の手順は「仮想短絡を等式として使っていないか」「飽和を電源 ±15.0000 V と混同していないか（ヘッドルーム 2.0000 V）」です。次の②では、負帰還を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>vid = 0.1000 mV（10.0000 V時）と飽和 vid = 0.1300 mV です。次の②では、この vid を残したまま帰還で利得を抵抗比に寄せます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① vid が 1.0000 V で 0.0100 mV・10.0000 V で 0.1000 mV・飽和 13.0000 V で 0.1300 mV であること、仮想短絡が vid = vout/Aol という近似であること、KH の gm で Aol を作る負荷が 1327608.6847 Ω で gm·vid = 7.5323 µA であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 負帰還と閉ループ利得の監査：誤差は −1/(1+T)</h2>
+<p>負帰還と閉ループ利得を監査します。帰還率は βf = R1/(R1+Rf) = 0.010000（KH の電流増幅率 β とは別物です）、ループ利得は T = Aol·βf = 1000.0000（60.0000 dB）です。閉ループ利得は Acl = Aol/(1+T) = 99.9001（39.9913 dB）で、理想100.0000 との誤差は −0.0999%（= −1/(1+T)）です。反転では Acl,inv = −(Rf/R1)/(1+NG/Aol) = −98.9011（39.9040 dB、誤差 −0.0999%）で、雑音利得 NG = 100.0000 と信号利得 99.0000 の区別が効きます。ボルテージフォロワは 0.99999000（誤差 −0.0010%）、利得1000では βf = 0.001000・T = 100.0000・Acl = 990.0990（59.9136 dB、誤差 −0.9901%）、利得10では Acl = 9.9990 です。節点も監査します。vout = 10.0000 V のとき vin+ = 0.100100 V、v− = βf·vout = 0.100000 V で、差 vid = 100.0000 µV が①の vout/Aol と一致します。飽和入力は非反転 0.130130 V、反転 0.131444 V、利得1000では 13.1300 mV です。感度が帰還の核心です。Aol が半分（50000.0000）でも Acl = 99.8004（−0.0998%）、2倍で 99.9500（+0.0500%）、1/10で 99.0099（−0.8911%）と、感度係数 1/(1+T) = 0.000999 に圧縮されます。代わりに抵抗比に依存し、Rf +1% で Acl = 100.8881（+0.9890%）、Rf −1% で 98.9121（−0.9890%）と、有限 Aol の誤差 0.0999% より抵抗許容差が支配的です。入出力抵抗も監査します。非反転の Zin = Rid(1+T) = 2.0020 GΩ、Zo = Zo,ol/(1+T) = 0.0749 Ω、フォロワは Zin = 200.0020 GΩ・Zo = 0.7500 mΩ、反転の Zin = 1000.9900 Ω（≈R1 だが厳密には 1000.9900 Ω）です。図では、利得の棒と感度の偏差棒が見えます。次の③では、帯域とスルーレートを監査します。</p>
+<table>
+<tr><th>構成</th><th>βf</th><th>T</th><th>Acl</th><th>誤差</th></tr>
+<tr><td>非反転100</td><td>0.010000</td><td>1000.0000</td><td>99.9001</td><td>−0.0999%</td></tr>
+<tr><td>反転</td><td>0.010000</td><td>1000.0000</td><td>−98.9011</td><td>−0.0999%</td></tr>
+<tr><td>フォロワ</td><td>1.000000</td><td>100000.0000</td><td>0.99999000</td><td>−0.0010%</td></tr>
+<tr><td>利得1000</td><td>0.001000</td><td>100.0000</td><td>990.0990</td><td>−0.9901%</td></tr>
+<tr><td>利得10</td><td>0.100000</td><td>10000.0000</td><td>9.9990</td><td>−0.0100%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-opampFeedbackAuditMap-feedback" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="負帰還の監査。上はAclの棒（フォロワ0.99999000、利得10は9.9990、反転98.9011、非反転99.9001、利得1000は990.0990）。下は感度の偏差棒（Aol半分−0.0998%、Rf+1%は+0.9890%）。"></svg>
+<script type="application/json" id="scene-opampFeedbackAuditMap-feedback">{"type":"opampFeedbackAuditMap","phase":"feedback","aol0":100000,"f0Hz":10,"fp2Hz":3000000,"srVus":0.5,"vsatV":13,"vccV":15,"imaxMa":25,"vosMv":1,"driftUvK":5,"ibNa":100,"iosNa":20,"cmrrDb":90,"ridMohm":2,"zoOlOhm":75,"enNv":20,"r1Ohm":1000,"rfOhm":99000,"rf1000Ohm":999000,"rf10Ohm":9000,"kJK":1.38e-23,"tempK":300,"gmKhMs":75.3234,"vcmV":5,"voutRefV":10}</script>
+<p>負帰還の監査をします。決め手は「利得は抵抗比に寄り、Aol のばらつきは 1/(1+T) に圧縮される」です。Acl を Aol/(1+T) と 1/(βf+1/Aol) の2経路で確かめることと、節点の vid が①と閉じることが監査点です。監査の手順は「NG = 100.0000 と反転の信号利得 99.0000 を分けたか」「βf を KH の β と混同していないか」です。次の③では、帯域とスルーレートを監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>Acl = 99.9001（39.9913 dB）、Acl,inv = −98.9011、フォロワ 0.99999000、利得1000は 990.0990 です。感度係数は 0.000999 で、抵抗許容差 ±0.9890% が支配的です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② βf = 0.010000・T = 1000.0000・Acl = 99.9001（−0.0999%）・Acl,inv = −98.9011・フォロワ 0.99999000・利得1000は 990.0990 であること、節点が vin+ = 0.100100 V・v− = 0.100000 V・vid = 100.0000 µV で飽和入力が 0.130130・0.131444 V・13.1300 mV であること、感度が 99.8004・99.9500・99.0099 と Rf±1% で 100.8881・98.9121 であること、Zin = 2.0020 GΩ・Zo = 0.0749 Ω・反転 Zin = 1000.9900 Ω であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 帯域とスルーレートの監査：三重制限</h2>
+<p>帯域とスルーレートを監査します。閉ループ帯域は fcl = f0(1+T) で、利得100では 10010.0000 Hz（τ = 15.8996 µs）、利得1000では 1010.0000 Hz（τ = 157.5792 µs）、フォロワでは 1000010.0000 Hz（τ = 0.1592 µs）、利得10では 100010.0000 Hz です。Acl·fcl = 1000000.0000 Hz ちょうどですが、これは厳密な Acl と厳密な fcl の積でのみ成り立ち、NG·fcl = 1001000.0000 Hz は +0.1000% ずれます（この区別が監査点です）。|Acl| は fcl で 70.6400（−3.0103 dB、位相 −45.0000°）、20.0000 kHz で 44.7124（位相 −63.4120°）、1.0000 kHz で 99.4053（位相 −5.7049°）、100.0000 kHz で 9.9503 です。スルーレートは別の上限を作ります。全電力帯域 fp = SR/(2πVp) は Vp = 13.0000 V で 6121.3440 Hz、10.0000 V で 7957.7472 Hz、1.0000 V で 79577.4715 Hz です。10.0000 V ステップのスルー時間は 20.0000 µs、−13.0000 V から +13.0000 V は 52.0000 µs です。利得100でスルーと帯域の境目は Vp* = SR/(2πfcl) = 7.9498 V で、20.0000 kHz では Vp,max = 3.9789 V（入力換算 0.0890 Vpk）と、飽和 13.0000 V でも帯域でもなくスルーが決める三重制限になります。整定は τ = 15.8996 µs で、0.1000% まで 109.8305 µs、0.0100% まで 146.4407 µs、0.0010% まで 183.0508 µs です（大信号はスルーの直線部分と指数テールの二段であることを明記します）。雑音も帯域との取引です。出力雑音 en·Acl·√(π/2·fcl) は利得100で 250.5376 µVrms、利得1000で 788.7316 µVrms、フォロワで 25.0662 µVrms です。Rf の Johnson 雑音は 40.4900 nV/√Hz、R1 は 4.0694 nV/√Hz（300.0000 K）です。図では、飽和・スルー・帯域の三重制限と境目 Vp* が見えます。次の④では、オフセット・バイアス・同相を監査します。</p>
+<table>
+<tr><th>量</th><th>利得100</th><th>利得1000</th><th>フォロワ</th><th>利得10</th></tr>
+<tr><td>fcl（Hz）</td><td>10010.0000</td><td>1010.0000</td><td>1000010.0000</td><td>100010.0000</td></tr>
+<tr><td>出力雑音（µVrms）</td><td>250.5376</td><td>788.7316</td><td>25.0662</td><td>—</td></tr>
+</table>
+<table>
+<tr><th>Vp（V）</th><th>13.0000</th><th>10.0000</th><th>1.0000</th></tr>
+<tr><th>fp（Hz）</th><td>6121.3440</td><td>7957.7472</td><td>79577.4715</td></tr>
+</table>
+<svg class="fig" data-scene="scene-opampFeedbackAuditMap-bandwidth" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="帯域とスルーの監査。出力振幅の上限は飽和13.0000Vとスルー曲線SR/(2πf)の小さい方。境目Vp*=7.9498V（fcl=10010.0000Hz）、20kHzでは3.9789V。"></svg>
+<script type="application/json" id="scene-opampFeedbackAuditMap-bandwidth">{"type":"opampFeedbackAuditMap","phase":"bandwidth","aol0":100000,"f0Hz":10,"fp2Hz":3000000,"srVus":0.5,"vsatV":13,"vccV":15,"imaxMa":25,"vosMv":1,"driftUvK":5,"ibNa":100,"iosNa":20,"cmrrDb":90,"ridMohm":2,"zoOlOhm":75,"enNv":20,"r1Ohm":1000,"rfOhm":99000,"rf1000Ohm":999000,"rf10Ohm":9000,"kJK":1.38e-23,"tempK":300,"gmKhMs":75.3234,"vcmV":5,"voutRefV":10}</script>
+<p>帯域とスルーの監査をします。決め手は「上限は飽和・スルー・帯域の3つで、小さい方が決める」です。Acl·fcl = GBW が厳密値でのみ成り立つことと、fp が Vp に反比例することが監査点です。監査の手順は「NG·fcl の +0.1000% ずれを分けたか」「大信号の整定を指数だけで書いていないか」です。次の④では、オフセット・バイアス・同相を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>fcl = 10010.0000 Hz（τ = 15.8996 µs）、fp は 6121.3440・7957.7472・79577.4715 Hz、Vp* = 7.9498 V、20.0000 kHz の上限は 3.9789 V です。整定は 109.8305・146.4407・183.0508 µs です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ fcl が 10010.0000・1010.0000・1000010.0000・100010.0000 Hz で Acl·fcl = 1000000.0000 Hz・NG·fcl = 1001000.0000 Hz であること、|Acl| が 99.4053・70.6400・44.7124・9.9503 であること、fp が 6121.3440・7957.7472・79577.4715 Hz でスルー時間が 20.0000・52.0000 µs・Vp* = 7.9498 V・20 kHz 上限 3.9789 V であること、整定が 109.8305・146.4407・183.0508 µs で雑音が 250.5376・788.7316・25.0662 µVrms であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ オフセット・バイアス・同相の監査：予算を閉じる</h2>
+<p>オフセット・バイアス・同相を監査します。誤差はすべて雑音利得で出力に現れます。Vos 項は Vos·Acl = 99.9001 mV（理想 NG では 100.0000 mV、厳密には 99.9001 mV）で、反転でも雑音利得で効きます（信号利得 98.9011 で掛けると 0.9990 mV ずれます。これが監査点です）。バイアス項は節点方程式の厳密値を使います。補償なし（Rp = 0、Ib− = 100.0000 nA）で 9.8901 mV、補償あり（Rp = R1∥Rf = 990.0000 Ω、Ios = 20.0000 nA）で 1.9780 mV です。教科書近似 Ib·Rf = 9.9000 mV との差 0.0099 mV は有限 Aol の分で、合計は厳密値で閉じます。同相項は Vcm = 5.0000 V で Vcm/CMRR = 158.1139 µV、出力 15.7956 mV です（Vcm = 1.0000 V で 31.6228 µV→3.1591 mV、10.0000 V で 316.2278 µV→31.5912 mV）。合計は最悪和で補償なし 125.5858 mV（RSS 101.6235 mV）、補償あり 117.6737 mV（RSS 101.1605 mV）です。入力換算の最悪値は 1.2571 mV（補償なし）です。ドリフトは 30.0000 K で入力 150.0000 µV、出力 14.9850 mV です。利得1000では Vos 出力 990.0990 mV、フォロワでは 1.0000 mV です。電流制限も監査します。13.0000 V 出力に RL = 2.0000 kΩ で 6.5000 mA、600.0000 Ω で 21.6667 mA、100.0000 Ω では 130.0000 mA が必要で、Imax = 25.0000 mA が先に効き 2.5000 V でクリップします。境目は RL = 520.0000 Ω です。最大正弦波は 13.0000 Vpk = 9.1924 Vrms、2.0000 kΩ へ 42.2500 mW です。図では、予算の棒と電流制限の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>項</th><th>Vos項</th><th>バイアス項</th><th>同相項</th><th>最悪和</th><th>RSS</th></tr>
+<tr><td>補償なし（mV）</td><td>99.9001</td><td>9.8901</td><td>15.7956</td><td>125.5858</td><td>101.6235</td></tr>
+<tr><td>補償あり（mV）</td><td>99.9001</td><td>1.9780</td><td>15.7956</td><td>117.6737</td><td>101.1605</td></tr>
+</table>
+<svg class="fig" data-scene="scene-opampFeedbackAuditMap-offset" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="オフセットの監査。上は予算の棒（Vos項99.9001、バイアス項9.8901、同相項15.7956、最悪和125.5858、補償あり117.6737mV）。下は出力電流の棒とImax=25.0000mAの線。"></svg>
+<script type="application/json" id="scene-opampFeedbackAuditMap-offset">{"type":"opampFeedbackAuditMap","phase":"offset","aol0":100000,"f0Hz":10,"fp2Hz":3000000,"srVus":0.5,"vsatV":13,"vccV":15,"imaxMa":25,"vosMv":1,"driftUvK":5,"ibNa":100,"iosNa":20,"cmrrDb":90,"ridMohm":2,"zoOlOhm":75,"enNv":20,"r1Ohm":1000,"rfOhm":99000,"rf1000Ohm":999000,"rf10Ohm":9000,"kJK":1.38e-23,"tempK":300,"gmKhMs":75.3234,"vcmV":5,"voutRefV":10}</script>
+<p>オフセットの監査をします。決め手は「誤差は信号利得ではなく雑音利得で効き、合計は厳密値で閉じる」です。バイアス項を節点方程式で解くことと、最悪和と RSS の両方を出すことが監査点です。監査の手順は「反転で 98.9011 を掛けていないか」「CMRR を 90.0000 で割っていないか（31622.7766 で割ります）」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>最悪和は 125.5858 mV（補償あり 117.6737 mV）、RSS は 101.6235 mV、入力換算は 1.2571 mV です。電流制限の境目は 520.0000 Ω、最大電力は 42.2500 mW です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Vos 項が 99.9001 mV（理想 100.0000 mV・反転との差 0.9990 mV）であること、バイアス項が厳密値 9.8901・1.9780 mV（近似 9.9000 mV）で Rp = 990.0000 Ω であること、同相項が 158.1139 µV→15.7956 mV であること、最悪和 125.5858・117.6737 mV と RSS 101.6235・101.1605 mV と入力換算 1.2571 mV であること、ドリフト 14.9850 mV と電流制限（6.5000・21.6667・130.0000 mA、境目 520.0000 Ω、42.2500 mW）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：Bode図の交点が帯域と位相余裕</h2>
+<p>グラフを監査します。Bode図では、開ループ利得 Aol(f) = Aol0/√(1+(f/f0)²) が 100.0000 Hz で 9950.3719（79.9568 dB）、1.0000 kHz で 999.9500、10.0000 kHz で 100.0000（40.0000 dB）、100.0000 kHz で 10.0000、1.0000 MHz で 1.0000 と落ちます。ループ利得 T(f) は 100.0000 Hz で 99.5037、1.0000 kHz で 9.9995、10.0000 kHz で 1.0000 です。閉ループ利得の曲線は NG の水準で平らになり、Aol の曲線と交わる付近で折れて fcl を与えます（利得100の折れ点が 10010.0000 Hz です）。位相余裕は T = 1 の周波数で読みます（2極モデル値です）。利得100では T = 1 が 9999.9950 Hz で位相余裕 89.8663°（第1極 89.9427°＋第2極 0.1910°）、利得1000では 999.9500 Hz で 90.5539°、フォロワでは 1000000.0000 Hz で 71.5656°（第2極 18.4349° が効きます）です。利得が低いほど T = 1 の周波数が第2極に近づき、位相余裕が減ることが監査点です。単極モデルでは位相余裕はほぼ 90.0000° になることと区別します。伝達特性（vout 対 vin）では傾きが Acl で、入力 ±0.130130 V で出力 ±13.0000 V にクリップします。図では、Bode利得とループ位相と位相余裕の点が見えます。次の⑥では、罠7つを監査します。</p>
+<table>
+<tr><th>f（Hz）</th><th>100.0000</th><th>1000.0000</th><th>10000.0000</th><th>100000.0000</th><th>1000000.0000</th></tr>
+<tr><th>Aol(f)</th><td>9950.3719</td><td>999.9500</td><td>100.0000</td><td>10.0000</td><td>1.0000</td></tr>
+</table>
+<table>
+<tr><th>構成</th><th>T = 1 の周波数（Hz）</th><th>位相余裕</th></tr>
+<tr><td>利得100</td><td>9999.9950</td><td>89.8663°</td></tr>
+<tr><td>利得1000</td><td>999.9500</td><td>90.5539°</td></tr>
+<tr><td>フォロワ</td><td>1000000.0000</td><td>71.5656°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-opampFeedbackAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。上はBode利得（Aol、利得1000、利得100、フォロワ）とfclの点。下はループ位相と位相余裕の点（利得100は89.8663°、フォロワは71.5656°）。"></svg>
+<script type="application/json" id="scene-opampFeedbackAuditMap-graph">{"type":"opampFeedbackAuditMap","phase":"graph","aol0":100000,"f0Hz":10,"fp2Hz":3000000,"srVus":0.5,"vsatV":13,"vccV":15,"imaxMa":25,"vosMv":1,"driftUvK":5,"ibNa":100,"iosNa":20,"cmrrDb":90,"ridMohm":2,"zoOlOhm":75,"enNv":20,"r1Ohm":1000,"rfOhm":99000,"rf1000Ohm":999000,"rf10Ohm":9000,"kJK":1.38e-23,"tempK":300,"gmKhMs":75.3234,"vcmV":5,"voutRefV":10}</script>
+<p>グラフの監査をします。決め手は「交点は T = 1、平らな水準は NG、位相余裕は T = 1 で読む」です。グラフの折れ点を縮尺で割って fcl に戻ることと、位相余裕が2極モデル値であることが監査点です。監査の手順は「利得が低いほど位相余裕が減る向きを描いたか」「伝達特性のクリップが ±13.0000 V であるか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>Aol(f) は 9950.3719・999.9500・100.0000・10.0000・1.0000、位相余裕は 89.8663°・90.5539°・71.5656°（2極モデル）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Aol(f) が 9950.3719（79.9568 dB）・999.9500・100.0000（40.0000 dB）・10.0000・1.0000 であること、T(f) が 99.5037・9.9995・1.0000 であること、T = 1 の周波数と位相余裕が 9999.9950 Hz・89.8663°、999.9500 Hz・90.5539°、1000000.0000 Hz・71.5656°（2極モデル・第2極 18.4349°）であること、伝達特性が ±0.130130 V 入力で ±13.0000 V にクリップすることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「Acl = 100.0000 ちょうど」——有限 Aol の取り違えです。厳密には 99.9001（−0.0999%）です。罠②：「仮想短絡だから vid = 0、出力も 0」——近似の取り違えです。vid = 100.0000 µV で 10.0000 V が出ます。罠③：「帯域は GBW の 1.0000 MHz」——帯域の取り違えです。利得100では 10010.0000 Hz で、比 99.9001 倍の誤りです。罠④：「20.0000 kHz・10.0000 Vpk は帯域内だから無歪み」——スルーの取り違えです。スルーで Vp,max = 3.9789 V です。罠⑤：「Vos = 1.0000 mV だから出力オフセットも 1.0000 mV」——雑音利得の取り違えです。正しくは 99.9001 mV で、反転の信号利得 98.9011 で掛けるのも誤りです。罠⑥：「CMRR 90.0000 dB は 90.0000 で割る」——dB の取り違えです。31622.7766 で割り、誤りは 351.3642 倍です。罠⑦：「Aol が半分なら利得も半分」——感度の取り違えです。正しくは 99.8004（−0.0998%）で、代わりに抵抗比が支配します。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①Acl = 100ちょうど</td><td>100.0000</td><td>99.9001（−0.0999%）</td></tr>
+<tr><td>②vid = 0</td><td>0.0000 mV</td><td>0.1000 mV（10.0000 V時）</td></tr>
+<tr><td>③帯域 = GBW</td><td>1.0000 MHz</td><td>10010.0000 Hz</td></tr>
+<tr><td>④20 kHz無歪み</td><td>10.0000 V</td><td>3.9789 V</td></tr>
+<tr><td>⑤Vos×1</td><td>1.0000 mV</td><td>99.9001 mV</td></tr>
+<tr><td>⑥CMRR÷90</td><td>55.5556 mV</td><td>0.1581 mV</td></tr>
+<tr><td>⑦Aol半分で半分</td><td>49.9500</td><td>99.8004</td></tr>
+</table>
+<svg class="fig" data-scene="scene-opampFeedbackAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（100.0000対99.9001、0対0.1000mV、1.0000MHz対10010.0000Hz、10.0000対3.9789V、1.0000対99.9001mV、55.5556対0.1581mV、49.9500対99.8004）。"></svg>
+<script type="application/json" id="scene-opampFeedbackAuditMap-trap">{"type":"opampFeedbackAuditMap","phase":"trap","aol0":100000,"f0Hz":10,"fp2Hz":3000000,"srVus":0.5,"vsatV":13,"vccV":15,"imaxMa":25,"vosMv":1,"driftUvK":5,"ibNa":100,"iosNa":20,"cmrrDb":90,"ridMohm":2,"zoOlOhm":75,"enNv":20,"r1Ohm":1000,"rfOhm":99000,"rf1000Ohm":999000,"rf10Ohm":9000,"kJK":1.38e-23,"tempK":300,"gmKhMs":75.3234,"vcmV":5,"voutRefV":10}</script>
+<p>罠の検出には、厳密値・雑音利得・三重制限への立ち返りが必要です。「Acl は厳密値か、vid は vout/Aol か、誤差は NG で効くか、上限は3つの小さい方か」に立ち返れば、7つの罠はすべて防げます。①と⑦の罠では感度の切り分けが、③と④の罠では帯域とスルーの切り分けが検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 99.9001、罠②は 0.1000 mV、罠③は 10010.0000 Hz、罠④は 3.9789 V、罠⑤は 99.9001 mV、罠⑥は 0.1581 mV、罠⑦は 99.8004 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Acl が 100.0000 ではなく 99.9001 であること、vid が 0 ではなく 0.1000 mV であること、帯域が 1.0000 MHz ではなく 10010.0000 Hz（比 99.9001 倍）であること、20 kHz の上限が 3.9789 V であること、Vos 出力が 99.9001 mV であること、CMRR の割算が 31622.7766 で誤りが 351.3642 倍であること、Aol 半分で 99.8004 であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：AclからAolへ戻る</h2>
+<p>逆算を監査します。Acl = 99.9001 からは Aol = Acl/(1−βf·Acl) = 100000.0000 が読めます。感度も監査します。Acl の測定誤差 +0.0100% は Aol = 111122.2222（+11.1222%）、−0.0100% は 90900.0000（−9.1000%）として効きます。分母 1−βf·Acl が小さな差し引きで決まるため、逆算感度が増幅されます。測定値が NG = 100.0000 に達する +0.1000% で Aol→∞ になることが逆算の上限です。fcl = 10010.0000 Hz からは GBW = fcl·Aol/(1+T) = 1000000.0000 Hz が読め、近似 fcl·NG = 1001000.0000 Hz は +0.1000% の誤差です。出力オフセット最悪 125.5858 mV からは入力換算 1.2571 mV が読めます。fp = 7957.7472 Hz（Vp = 10.0000 V）からは SR = 0.5000 V/µs が読めます。Acl,inv からは Rf/R1 = 99.0000 が読め、同相項からは CMRR = 90.0000 dB が戻ります。図では、逆算の鎖と感度の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<svg class="fig" data-scene="scene-opampFeedbackAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Acl99.9001→Aol100000.0000、fcl10010.0000Hz→GBW1000000.0000Hz、fp7957.7472Hz→SR0.5000V/µs。感度は+11.1222%/−9.1000%。"></svg>
+<script type="application/json" id="scene-opampFeedbackAuditMap-inverse">{"type":"opampFeedbackAuditMap","phase":"inverse","aol0":100000,"f0Hz":10,"fp2Hz":3000000,"srVus":0.5,"vsatV":13,"vccV":15,"imaxMa":25,"vosMv":1,"driftUvK":5,"ibNa":100,"iosNa":20,"cmrrDb":90,"ridMohm":2,"zoOlOhm":75,"enNv":20,"r1Ohm":1000,"rfOhm":99000,"rf1000Ohm":999000,"rf10Ohm":9000,"kJK":1.38e-23,"tempK":300,"gmKhMs":75.3234,"vcmV":5,"voutRefV":10}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。Acl から Aol を、fcl から GBW を、fp から SR を割り出します。感度の非対称（+11.1222% と −9.1000%）と NG 到達の上限が監査点です。逆算の閉じの点検は、読み取った Aol = 100000.0000 から Acl へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>Aol = 100000.0000（感度 +11.1222% / −9.1000%）、GBW = 1000000.0000 Hz（近似は +0.1000% 誤差）、SR = 0.5000 V/µs、Rf/R1 = 99.0000 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Acl = 99.9001 から Aol = 100000.0000 が読めること、感度が +11.1222%（111122.2222）/ −9.1000%（90900.0000）で +0.1000% で NG に達すること、GBW が厳密 1000000.0000 Hz・近似 1001000.0000 Hz であること、入力換算 1.2571 mV・SR = 0.5000 V/µs・Rf/R1 = 99.0000・CMRR = 90.0000 dB が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：極限と正帰還</h2>
+<p>変化と極限を監査します。Aol→∞ の極限（GBW 固定の条件を明記します）では Acl→100.0000、fcl→GBW/NG = 10000.0000 Hz になります（利得1000では 1000.0000 Hz です）。有限 Aol の帯域 10010.0000 Hz との差 10.0000 Hz が、厳密値と極限値の区別です。βf→0 の極限では開ループに戻り fcl→f0 = 10.0000 Hz になります。Acl(Aol) の表は Aol = 1000.0000 で 90.9091、10000.0000 で 99.0099、50000.0000 で 99.8004、100000.0000 で 99.9001、1000000.0000 で 99.9900 と、NG = 100.0000 へ漸近します。正帰還の極限も監査します。シュミットトリガの閾値は ±Vsat·R1/(R1+Rf) = ±0.1300 V、ヒステリシス幅は 0.2600 V です。コンパレータの飽和 vid = 0.1300 mV との比はちょうど 1000.0000 倍で、0.1300 V と 0.1300 mV の対比が監査点です（同じ抵抗分圧でも、帰還の向きで境目が1000倍変わります）。利得10では Acl = 9.9990、fcl = 100010.0000 Hz、Vos 出力 9.9990 mV でも、スルーの fp（13.0000 V）= 6121.3440 Hz は不変です。帯域を買ってもスルーは買えません。図では、Acl(Aol) の漸近曲線と閾値と fcl の棒が見えます。これで監査は閉じます。βf・T・Acl・fcl・SR・Vos という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>Aol</th><th>1000.0000</th><th>10000.0000</th><th>50000.0000</th><th>100000.0000</th><th>1000000.0000</th></tr>
+<tr><th>Acl</th><td>90.9091</td><td>99.0099</td><td>99.8004</td><td>99.9001</td><td>99.9900</td></tr>
+</table>
+<svg class="fig" data-scene="scene-opampFeedbackAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。上段Acl(Aol)は100.0000へ漸近（99.0099、99.9001の点）。下段はシュミット閾値0.1300V対コンパレータ0.1300mV、fclの棒（10010.0000対100010.0000Hz）。"></svg>
+<script type="application/json" id="scene-opampFeedbackAuditMap-limit">{"type":"opampFeedbackAuditMap","phase":"limit","aol0":100000,"f0Hz":10,"fp2Hz":3000000,"srVus":0.5,"vsatV":13,"vccV":15,"imaxMa":25,"vosMv":1,"driftUvK":5,"ibNa":100,"iosNa":20,"cmrrDb":90,"ridMohm":2,"zoOlOhm":75,"enNv":20,"r1Ohm":1000,"rfOhm":99000,"rf1000Ohm":999000,"rf10Ohm":9000,"kJK":1.38e-23,"tempK":300,"gmKhMs":75.3234,"vcmV":5,"voutRefV":10}</script>
+<p>変化と極限の監査をします。Aol→∞ では、GBW 固定の条件と fcl→10000.0000 Hz が要点です。正帰還では、閾値 ±0.1300 V と比 1000.0000 倍が要点です。利得10では、帯域を買ってもスルーは買えないことが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Acl→100.0000、fcl→10000.0000 Hz（利得1000では 1000.0000 Hz）です。シュミット閾値は ±0.1300 V（幅 0.2600 V、比 1000.0000 倍）です。利得10でも fp = 6121.3440 Hz は不変です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Acl(Aol) 表が 90.9091・99.0099・99.8004・99.9001・99.9900 で極限が Acl→100.0000・fcl→10000.0000 Hz（GBW固定）であること、βf→0 で fcl→10.0000 Hz であること、シュミット閾値 ±0.1300 V・幅 0.2600 V・比 1000.0000 倍であること、利得10で Acl = 9.9990・fcl = 100010.0000 Hz・Vos 出力 9.9990 mV でも fp = 6121.3440 Hz が不変であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第116問です。切り分けでは、利得は抵抗比が決め、帰還は帯域と正確さを買うことを見ました。①開ループと差動入力の監査では、仮想短絡が vid = vout/Aol という近似であることを見ました。②負帰還と閉ループ利得の監査では、誤差 −1/(1+T) と感度の圧縮と抵抗比の支配を見ました。③帯域とスルーレートの監査では、Acl·fcl = GBW と三重制限と整定と雑音を見ました。④オフセット・バイアス・同相の監査では、雑音利得で効く予算の閉じと電流制限を見ました。⑤グラフの監査では、Bode図の交点と2極モデルの位相余裕の読み方を見ました。⑥罠の監査では、Acl = 100 ちょうどなど7つの取り違えを見ました。⑦逆算測定では、Acl から Aol へ戻る手順と感度の増幅と上限を見ました。⑧変化と極限の監査では、GBW 固定の極限と正帰還の閾値を見ました。開ループ・帰還・帯域・誤差で切り分け、橋渡し量「βf・T・Acl・fcl・SR・Vos」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="transistor-audit-map.html">組み合わせ問題KH：切り分けマップ第115問 トランジスタと増幅の監査——小さなベース電流が大きなコレクタ電流を操り、利得は gm が決める：切り分けマップ→電流増幅の監査→相互コンダクタンスの監査→電圧利得の監査→動作点と振幅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KH の RE1 帰還は帰還で利得を抵抗比に寄せる一素子版です。KI の βf は帰還率で KH の β とは別物です）、<a href="kirchhoff-audit-map.html">組み合わせ問題JB：切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JB の節点の閉じが KI の反転節点と仮想短絡の監査の土台です）、<a href="resistor-series-parallel-map.html">組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</a>（IL の分圧が βf と抵抗比の土台です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboOpampFeedbackAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
