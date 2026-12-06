@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KM：切り分けマップ第120問 アンテナと電波の監査——大きさは波長が決め、利得は面積が決める：切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KM：切り分けマップ第120問 アンテナと電波の監査——大きさは波長が決め、利得は面積が決める：切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>アンテナと電波を監査します。設定は、周波数 AM 1000000.0000 Hz・FM 100000000.0000 Hz・Wi-Fi 2400000000.0000 Hz・衛星放送 12000000000.0000 Hz に対して、半波長ダイポール（指向性係数 D = 1.6400、放射抵抗 73.0000 Ω、短縮率 0.9500）、λ/4 モノポール、直径 D = 0.6000 m・開口効率 η = 0.6000 のパラボラを置き、KL の回線（送信電力 Pt = 10.0000 W、距離 d = 30000.0000 m、受信感度 −90.0000 dBm）にアンテナを付け替えて監査します。求めるものは、(1) 波長と共振長、(2) 利得・指向性・実効開口面積、(3) 回線設計と最大距離、(4) 整合と偏波と指向の損失、(5) 利得・受信電力のグラフの読み方、(6) 罠7つ、(7) 測定値からの逆算、(8) 固定条件と短縮の極限、です。答えの一部は先に言っておくと、FM ダイポールの物理長は短縮率を掛けて <strong>1.4250 m</strong>、ダイポールを両端に付けると受信電力は KL の等方性 −61.9842 dBm から <strong>−57.6873 dBm</strong> へ 4.2969 dB 改善し、容量は 3.5103 Mbit/s から <strong>3.7958 Mbit/s</strong> になります。整合と偏波の損失を引いても −61.0068 dBm で、感度までの余裕は 28.9932 dB あります。核心は、<strong>アンテナの大きさは波長 λ が決め、利得は実効開口面積 Ae が決める——利得は電力を作らず再配分するだけ</strong>という切り分けです。KL（通信と変調）の自由空間損失と雑音 −114.8197 dBm が③回線設計の土台で、IW（定常波）の半波長の収まりが①共振の土台、JD（単スリット回折）の開口と幅の関係が②パラボラ半値幅の土台です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「利得は電力を増やす」と思うこと</strong>です。総放射電力は送信電力以下で、ダイポールパターンの積分指向性 1.6409 が再配分の証拠です。2つ目は、<strong>「λ/2 は片腕の長さ」と思うこと</strong>です。λ/2 は全長で片腕は λ/4、さらに短縮率 0.9500 で物理長は 1.4250 m になり、1.5000 m に切ると共振は 95.0000 MHz にずれます。3つ目は、<strong>「周波数が高いほど届かない」と思うこと</strong>です。それは両端とも固定利得の場合だけで、固定開口同士では周波数5倍で受信電力が +13.9794 dB 増えます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「波長と共振の切り分け（大きさは λ が決め、短縮率で物理長が縮む）」「利得と指向性の切り分け（利得は再配分で総量は保存し、Ae = Gλ²/(4π) が受信の物差し）」「回線設計の切り分け（Friis 式と電力密度 S・Ae の経路は一致し、損失は dB の引き算）」「整合と偏波の切り分け（反射は Γ² の割合、偏波は cos²θ、指向はずれの2乗）」です。橋渡し量は、λ（波長）・G（利得）・Ae（実効開口面積）・EIRP・FSPL（自由空間損失）・Γ/VSWR・Pr（受信電力）です。なお D はパラボラ直径であり、指向性係数にも同じ記号を使いますが文脈で区別します（記号の衝突そのものが監査点です）。</p>
+<p><strong>モデルの明記：</strong>定数は c = 3.00×10⁸ m/s です。モデル与件は、ダイポール指向性係数 1.6400、放射抵抗 73.0000 Ω、短縮率 0.9500、パラボラ開口効率 0.6000、半値幅の係数 70、損失抵抗 5.0000 Ω です。モデル式と明記するものは、ダイポールパターン F(θ) = cos((π/2)cosθ)/sinθ（θ はアンテナ軸からの角、電力比は F²）、完全導体地面上の λ/4 モノポールは上半空間にだけ放射するモデル（指向性はダイポールの2倍）、パラボラ利得 G = η(πD/λ)²、半値幅 BW = 70λ/D（度）、指向損失 L = 12(θoff/BW)² dB、自由空間 Friis 式 Pr = Pt·Gt·Gr·(λ/(4πd))²、電力密度 S = Pt·Gt/(4πd²)、Pr = S·Ae、Ae = Gλ²/(4π)、遠方界の目安である Fraunhofer 距離 2D²/λ、反射係数 Γ = (Z−50)/(Z+50)、VSWR = (1+|Γ|)/(1−|Γ|)、不整合損失 −10log10(1−|Γ|²) dB、偏波損失 cos²θ（θ は偏波面のなす角）、短縮ダイポールの放射抵抗 Rr = 80π²(L/λ)² Ω（L/λ ≤ 0.2500 の短い領域のモデル式。半波長ではこの式を使わず 73.0000 Ω の与件を使います）です。雑音は KL と同じ k = 1.38×10⁻²³ J/K・T = 300.0000 K・NF = 6.0000 dB・帯域 200000.0000 Hz で計算し、KL の引用値 −114.8197 dBm を再現します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。λ/4 の表示は JS の丸めに従い、Wi-Fi は厳密値 0.03125 m を 0.0313 m、衛星は厳密値 0.00625 m を 0.0063 m と表示します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>λ/2全長（FM・物理長）</td><td>1.5000 m・1.4250 m</td><td>λ/2、×0.9500</td></tr>
+<tr><td>ダイポール利得・Ae（FM）</td><td>2.1484 dBi・1.1746 m²</td><td>10log10(1.6400)、Gλ²/(4π)</td></tr>
+<tr><td>パラボラ利得（12 GHz）</td><td>35.3287 dBi・Ae 0.1696 m²</td><td>η(πD/λ)²</td></tr>
+<tr><td>Pr（30 km・両端ダイポール）</td><td>−57.6873 dBm（余裕 32.3127 dB）</td><td>Pt+Gt+Gr−FSPL</td></tr>
+<tr><td>整合・偏波込み</td><td>−61.0068 dBm（余裕 28.9932 dB）</td><td>−2×0.1546−3.0103 dB（厳密連鎖）</td></tr>
+<tr><td>周波数5倍の3ケース</td><td>+13.9794／0.0000／−13.9794 dB</td><td>固定開口・混合・固定利得</td></tr>
+</table>
+<p>土台になっている問題：<a href="communication-modulation-audit-map.html">組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KL の FSPL 101.9842 dB・等方性 Pr −61.9842 dBm・雑音 −114.8197 dBm・容量 3.5103 Mbit/s が③回線設計の土台です）、<a href="standing-wave-audit-map.html">組み合わせ問題IW：切り分けマップ第78問 定常波の監査——節と腹は境界条件で決まる：切り分けマップ→波速の監査→基本振動の監査→倍振動の監査→重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IW の半波長の収まりが①ダイポール共振 λ/2 の土台です）、<a href="single-slit-diffraction-audit-map.html">組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JD の開口と幅の逆比例が②パラボラ半値幅 70λ/D の土台です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で波長と共振を監査します。②で利得と指向性を監査します。③で回線設計を監査します。④で整合と偏波を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①波長と共振の監査</td><td>λ=c/f、短縮率0.9500</td><td>共振長と物理長</td><td><strong>1.4250 m</strong></td></tr>
+<tr><td>②利得と指向性の監査</td><td>Ae=Gλ²/(4π)、G=η(πD/λ)²</td><td>利得と開口</td><td><strong>35.3287 dBi</strong></td></tr>
+<tr><td>③回線設計の監査</td><td>FSPL=20log10(4πd/λ)</td><td>受信電力と余裕</td><td><strong>−57.6873 dBm</strong></td></tr>
+<tr><td>④整合と偏波の監査</td><td>Γ=(Z−50)/(Z+50)、cos²θ</td><td>損失の積み上げ</td><td><strong>−61.0068 dBm</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>20 dB/decade、−20 dB/decade</td><td>傾きの読み方</td><td><strong>13.9794 dB</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠7つ</td><td><strong>46.6321 dBm</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から素子へ戻る</td><td>逆算と往復の閉じ</td><td><strong>30.0000 km</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>固定開口と固定利得</td><td>符号と効率の崩れ</td><td><strong>+13.9794 dB</strong></td></tr>
+</table>
+<ul>
+<li>① 波長と共振——λ は AM 300.0000 m から衛星 0.0250 m まで、FM ダイポール物理長は 1.4250 m です</li>
+<li>② 利得と指向性——ダイポール 2.1484 dBi・半値幅 78.0777°、パラボラは 12 GHz で 35.3287 dBi・半値幅 2.9167° です</li>
+<li>③ 回線設計——30 km で Pr は −57.6873 dBm、最大距離は 1238.0986 km、容量は 3.7958 Mbit/s です</li>
+<li>④ 整合と偏波——反射は 3.4966% で損失 0.1546 dB、総合は −61.0068 dBm です</li>
+<li>⑤ グラフ——利得は 20 dB/decade で伸び、Pr は −20 dB/decade で落ちます</li>
+<li>⑥ 罠：利得は電力を作る、dBi と dBd、λ/2 と短縮、近傍界 Friis、VSWR の読み、偏波直交、高周波は届かない、の7つです</li>
+<li>⑦ 逆算——Pr から距離 30.0000 km、VSWR から Z の二択 100.0000／25.0000 Ω が戻ります</li>
+<li>⑧ 極限——固定開口同士は周波数で得をし、短いアンテナは効率が (L/λ)² で崩れます</li>
+</ul>
+<p>図の縮尺：マップの棒は −100 dBm 原点で 2.2 px/dB です。①は λ/2 全長の対数棒が 42 px/桁です。②は横 300 px/90°・縦 160 px（電力比 1.0000）です。③は横 115 px/桁・縦 2.2 px/dB です。④は上段の棒が 5.6 px/%、下段は横 3.2 px/°・縦 5 px/dB です。⑤は横 175 px/桁・縦 4.6 px/dBi です。⑥は罠ごとに縮尺が違い、棒の数値が真値です。⑦は箱の鎖です。⑧は ΔPr の棒が 7 px/dB、効率の棒が 1.2 px/% です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-antennaRadioAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、回線の梯子（等方性-61.9842、ダイポール両端-57.6873、整合・偏波込み-61.0068、感度-90.0000dBm）。"></svg>
+<script type="application/json" id="scene-antennaRadioAuditMap-map">{"type":"antennaRadioAuditMap","phase":"map","cMs":300000000,"fAmHz":1000000,"fFmHz":100000000,"fWifiHz":2400000000,"fBsHz":12000000000,"dipoleD":1.64,"dipoleR":73,"shorten":0.95,"dishD":0.6,"dishEta":0.6,"ptW":10,"distM":30000,"sensDbm":-90,"coaxZ":50,"rLoss":5,"ptDishDbm":30,"kJK":1.38e-23,"tempK":300,"nfDb":6,"fmChHz":200000}</script>
+
+<div class="step" id="step1">
+<h2>① 波長と共振の監査：大きさは λ が決める</h2>
+<p>波長と共振を監査します。波長は λ = c/f で、AM は 300.0000 m（λ/2 = 150.0000 m、λ/4 = 75.0000 m）、FM は 3.0000 m（λ/2 = 1.5000 m、λ/4 = 0.7500 m）、Wi-Fi は 0.1250 m（λ/2 = 0.0625 m、λ/4 は厳密値 0.03125 m で表示 0.0313 m）、衛星放送は 0.0250 m（λ/2 = 0.0125 m、λ/4 は厳密値 0.00625 m で表示 0.0063 m）です。半波長ダイポールの λ/2 は全長であり、片腕は λ/4 です。これは IW の定常波で半波長が収まる条件と同じ切り分けです。実際の導線では波が少し遅くなるため短縮率 0.9500（モデル与件）を掛け、FM ダイポールの物理長は 1.4250 m、λ/4 モノポールの物理長は 0.7125 m になります。短縮を忘れて 1.5000 m に切ると、共振は c×0.9500/(2×1.5000) = 95.0000 MHz にずれます。アンテナの大きさが周波数で決まること、AM の λ/4 が 75.0000 m もあることが監査点です。図では、4周波数の λ/2 全長の対数棒が見えます。次の②では、利得と指向性を監査します。</p>
+<table>
+<tr><th>周波数</th><th>λ（m）</th><th>λ/2全長（m）</th><th>λ/4（m）</th></tr>
+<tr><td>AM 1000000.0000 Hz</td><td>300.0000</td><td>150.0000</td><td>75.0000</td></tr>
+<tr><td>FM 100000000.0000 Hz</td><td>3.0000</td><td>1.5000</td><td>0.7500</td></tr>
+<tr><td>Wi-Fi 2400000000.0000 Hz</td><td>0.1250</td><td>0.0625</td><td>0.0313（厳密値0.03125）</td></tr>
+<tr><td>衛星 12000000000.0000 Hz</td><td>0.0250</td><td>0.0125</td><td>0.0063（厳密値0.00625）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-antennaRadioAuditMap-resonance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="波長と共振の監査。λ/2全長の対数棒（AM150.0000m、FM1.5000m、Wi-Fi0.0625m、衛星0.0125m）と短縮後の物理長1.4250m。"></svg>
+<script type="application/json" id="scene-antennaRadioAuditMap-resonance">{"type":"antennaRadioAuditMap","phase":"resonance","cMs":300000000,"fAmHz":1000000,"fFmHz":100000000,"fWifiHz":2400000000,"fBsHz":12000000000,"dipoleD":1.64,"dipoleR":73,"shorten":0.95,"dishD":0.6,"dishEta":0.6,"ptW":10,"distM":30000,"sensDbm":-90,"coaxZ":50,"rLoss":5,"ptDishDbm":30,"kJK":1.38e-23,"tempK":300,"nfDb":6,"fmChHz":200000}</script>
+<p>波長と共振の監査をします。決め手は「λ/2 は全長・片腕 λ/4、物理長には短縮率」です。λ/4 の表示が厳密値 0.03125 m の丸めであることと、1.5000 m に切ったときの 95.0000 MHz へのずれが監査点です。監査の手順は「λ/2 を片腕と置いていないか」「短縮率を掛けたか」です。次の②では、利得と指向性を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>λ と物理長 1.4250 m です。次の②では、この波長に対して利得と開口がどう決まるかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① λ が AM 300.0000 m・FM 3.0000 m・Wi-Fi 0.1250 m・衛星 0.0250 m で λ/2 全長が 150.0000・1.5000・0.0625・0.0125 m、λ/4 が 75.0000・0.7500・0.0313（厳密値 0.03125）・0.0063（厳密値 0.00625）m であること、短縮率 0.9500 で FM ダイポール物理長が 1.4250 m・モノポールが 0.7125 m であること、1.5000 m に切ると共振が 95.0000 MHz にずれることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 利得と指向性の監査：再配分の証拠と開口</h2>
+<p>利得と指向性を監査します。半波長ダイポールの利得は G = 1.6400 → 2.1484 dBi です。パターン電力比 F² は θ = 90°（軸に垂直）で 1.0000（0.0000 dB）、60°で 0.6667（−1.7609 dB、厳密値は 2/3）、45°で 0.3943（−4.0417 dB）、30°で 0.1746（−7.5808 dB）、軸方向 0°で 0 です。半電力角は 50.9611°、半値幅は 78.0777° です。パターン積分監査では、F² を全立体角で積分した指向性が 1.6409（2.1509 dBi）となり、モデル与件 1.6400 と厳密値の差で 0.0024 dB で一致します。これが「利得は電力の再配分で総量は保存」の根拠です（計算には与件 1.6400 を使います）。完全導体地面上の λ/4 モノポールは上半空間にだけ放射するモデルで、指向性は2倍の 3.2800 → 5.1587 dBi（ダイポールより +3.0103 dB）です。実効開口面積 Ae = Gλ²/(4π) は FM ダイポールで 1.1746 m²、AM ダイポールでは 11745.6348 m² と λ² 比の 10000.0000 倍になります。パラボラ G = η(πD/λ)² は 1.2000 GHz で 34.1094（15.3287 dBi）、2.4000 GHz で 136.4374（21.3493 dBi）、12.0000 GHz で 3410.9353（35.3287 dBi）です。Ae は全周波数で 0.1696 m²（= η×物理面積 0.2827 m²）で一定であり、利得の伸びは λ の縮みによるものです。半値幅 70λ/D は 29.1667°／14.5833°／2.9167° で、JD の開口と幅の逆比例と同じ切り分けです。Fraunhofer 距離 2D²/λ は 12 GHz で 28.8000 m、2.4 GHz で 5.7600 m です。EIRP は FM ダイポール（Pt = 40.0000 dBm）で 42.1484 dBm（16.4000 W）、パラボラ 12 GHz（Pt = 30.0000 dBm）で 65.3287 dBm です。図では、ダイポールパターンと半値幅が見えます。次の③では、回線設計を監査します。</p>
+<table>
+<tr><th>アンテナ</th><th>利得</th><th>Ae</th><th>半値幅・備考</th></tr>
+<tr><td>ダイポール（FM）</td><td>1.6400・2.1484 dBi</td><td>1.1746 m²</td><td>78.0777°・積分1.6409</td></tr>
+<tr><td>モノポール</td><td>3.2800・5.1587 dBi</td><td>—</td><td>ダイポール+3.0103 dB</td></tr>
+<tr><td>パラボラ 2.4000 GHz</td><td>136.4374・21.3493 dBi</td><td>0.1696 m²</td><td>14.5833°・Fraunhofer 5.7600 m</td></tr>
+<tr><td>パラボラ 12.0000 GHz</td><td>3410.9353・35.3287 dBi</td><td>0.1696 m²</td><td>2.9167°・Fraunhofer 28.8000 m</td></tr>
+</table>
+<svg class="fig" data-scene="scene-antennaRadioAuditMap-gain" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="利得と指向性の監査。ダイポールパターン電力比（90°で1.0000、60°で0.6667、45°で0.3943、30°で0.1746、半電力点50.9611°）と半値幅78.0777°。"></svg>
+<script type="application/json" id="scene-antennaRadioAuditMap-gain">{"type":"antennaRadioAuditMap","phase":"gain","cMs":300000000,"fAmHz":1000000,"fFmHz":100000000,"fWifiHz":2400000000,"fBsHz":12000000000,"dipoleD":1.64,"dipoleR":73,"shorten":0.95,"dishD":0.6,"dishEta":0.6,"ptW":10,"distM":30000,"sensDbm":-90,"coaxZ":50,"rLoss":5,"ptDishDbm":30,"kJK":1.38e-23,"tempK":300,"nfDb":6,"fmChHz":200000}</script>
+<p>利得と指向性の監査をします。決め手は「利得は再配分で、受信の物差しは Ae」です。積分指向性 1.6409 と与件の差 0.0024 dB、パラボラ Ae が周波数によらず 0.1696 m² で一定であることが監査点です。監査の手順は「利得を電力の増加として数えていないか」「Ae が λ² で変わることを数えたか」です。次の③では、回線設計を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>ダイポール 2.1484 dBi（Ae 1.1746 m²）、モノポール 5.1587 dBi、パラボラ 12 GHz で 35.3287 dBi（Ae 0.1696 m²・半値幅 2.9167°）です。EIRP は FM ダイポールで 42.1484 dBm です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② ダイポールが 2.1484 dBi でパターン電力比が 90°・60°・45°・30° で 1.0000・0.6667・0.3943・0.1746（0.0000・−1.7609・−4.0417・−7.5808 dB）、半電力角 50.9611°・半値幅 78.0777° であること、積分指向性 1.6409（2.1509 dBi）と与件の差が厳密値で 0.0024 dB であること、モノポールが 3.2800・5.1587 dBi（+3.0103 dB）であること、Ae が FM 1.1746 m²・AM 11745.6348 m²（比 10000.0000 倍）であること、パラボラ利得が 15.3287・21.3493・35.3287 dBi で Ae が 0.1696 m² 一定・半値幅 29.1667°・14.5833°・2.9167°・Fraunhofer 距離 28.8000／5.7600 m であること、EIRP が 42.1484 dBm（16.4000 W）と 65.3287 dBm であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 回線設計の監査：Friis 式と開口の二経路</h2>
+<p>回線設計を監査します。自由空間損失 FSPL = 20log10(4πd/λ) は FM・30 km で 101.9842 dB です。KL の等方性では Pr = −61.9842 dBm でしたが、ダイポールを両端に付けると Pr = 40.0000 + 2.1484 + 2.1484 − 101.9842 = −57.6873 dBm となり、改善は +4.2969 dB です。別ルート監査では、電力密度 S = Pt·G/(4πd²) = 1.4501×10⁻⁹ W/m² に Ae = 1.1746 m² を掛けても −57.6873 dBm で一致します。感度 −90.0000 dBm に対する余裕は 32.3127 dB です。最大距離はダイポール両端で 1238.0986 km、等方性で 754.9382 km、比は 1.6400 倍です。余裕 20.0000 dB を残す距離は 123.8099 km です。容量への橋渡しでは、KL の FM チャネル雑音 −114.8197 dBm に対して SNR = 57.1324 dB、C = 3.7958 Mbit/s となり、等方性の 52.8355 dB・3.5103 Mbit/s から伸びます。AM・30 km では FSPL = 61.9842 dB、ダイポール両端で Pr = −17.6873 dBm です。図では、Pr 対距離の6点と感度線が見えます。次の④では、整合と偏波を監査します。</p>
+<table>
+<tr><th>回線（30 km）</th><th>FSPL</th><th>Pr</th><th>容量・余裕</th></tr>
+<tr><td>FM・等方性（KL）</td><td>101.9842 dB</td><td>−61.9842 dBm</td><td>3.5103 Mbit/s</td></tr>
+<tr><td>FM・ダイポール両端</td><td>101.9842 dB</td><td>−57.6873 dBm</td><td>3.7958 Mbit/s・余裕32.3127 dB</td></tr>
+<tr><td>AM・ダイポール両端</td><td>61.9842 dB</td><td>−17.6873 dBm</td><td>最大距離1238.0986 km（FM）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-antennaRadioAuditMap-link" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回線設計の監査。FMダイポール両端のPr対距離6点（1kmで-28.1449、30kmで-57.6873、300kmで-77.6873dBm）と感度-90.0000dBmの線、余裕32.3127dB。"></svg>
+<script type="application/json" id="scene-antennaRadioAuditMap-link">{"type":"antennaRadioAuditMap","phase":"link","cMs":300000000,"fAmHz":1000000,"fFmHz":100000000,"fWifiHz":2400000000,"fBsHz":12000000000,"dipoleD":1.64,"dipoleR":73,"shorten":0.95,"dishD":0.6,"dishEta":0.6,"ptW":10,"distM":30000,"sensDbm":-90,"coaxZ":50,"rLoss":5,"ptDishDbm":30,"kJK":1.38e-23,"tempK":300,"nfDb":6,"fmChHz":200000}</script>
+<p>回線設計の監査をします。決め手は「Friis 式と S・Ae 経路の一致」です。最大距離の比が利得 1.6400 倍そのものであることと、容量が KL の 3.5103 Mbit/s から 3.7958 Mbit/s へ伸びることが監査点です。監査の手順は「利得を両端分足したか」「Ae 経路でも同じ Pr になるか」です。次の④では、整合と偏波を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>Pr = −57.6873 dBm（改善 +4.2969 dB）、余裕 32.3127 dB、最大距離 1238.0986 km、容量 3.7958 Mbit/s です。AM では −17.6873 dBm です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ FSPL が FM 101.9842 dB で等方性 Pr が −61.9842 dBm、ダイポール両端が −57.6873 dBm（改善 +4.2969 dB）であること、S = 1.4501×10⁻⁹ W/m² と Ae = 1.1746 m² の経路でも −57.6873 dBm で一致すること、余裕が 32.3127 dB、最大距離が 1238.0986 km（等方性 754.9382 km・比 1.6400 倍）、余裕 20.0000 dB の距離が 123.8099 km であること、雑音 −114.8197 dBm に対して SNR 57.1324 dB・容量 3.7958 Mbit/s（等方性 52.8355 dB・3.5103 Mbit/s）であること、AM が FSPL 61.9842 dB・Pr −17.6873 dBm であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 整合と偏波の監査：反射は Γ²、偏波は cos²θ</h2>
+<p>整合と偏波を監査します。73.0000 Ω のダイポールを 50.0000 Ω 同軸につなぐと、反射係数は Γ = 23/123 = 0.1870、反射電力比は 3.4966%、VSWR = 1.4600、不整合損失は 0.1546 dB、届く割合は 96.5034% です。偏波損失 cos²θ は 30°で比 0.7500・損失 1.2494 dB、45°で 0.5000・3.0103 dB、60°で 0.2500・6.0206 dB、80°で 0.0302・15.2066 dB です。円偏波から直線偏波への変換は角度によらず比 0.5000・損失 3.0103 dB です。総合予算では、厳密値の連鎖で −57.6873 − 両端不整合 − 偏波45° = −61.0068 dBm となり、感度余裕は 28.9932 dB です（表示値同士の加減は使いません）。指向損失 L = 12(θoff/BW)²（BW = 2.9167°）は、BW/4 ずれで 0.7500 dB、BW/2 ずれで 3.0000 dB、損失 1.0000 dB になるずれは 0.8420° です。図では、VSWR 4ケースの反射棒と偏波損失の点列が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>VSWR</th><th>Γ</th><th>反射電力比</th><th>不整合損失</th></tr>
+<tr><td>1.4600（73 Ω）</td><td>0.1870</td><td>3.4966%</td><td>0.1546 dB</td></tr>
+<tr><td>1.5000</td><td>0.2000</td><td>4.0000%</td><td>0.1773 dB</td></tr>
+<tr><td>2.0000</td><td>0.3333</td><td>11.1111%</td><td>0.5115 dB</td></tr>
+<tr><td>3.0000</td><td>0.5000</td><td>25.0000%</td><td>1.2494 dB</td></tr>
+</table>
+<svg class="fig" data-scene="scene-antennaRadioAuditMap-matching" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="整合と偏波の監査。VSWR4ケースの反射電力（3.4966%、4.0000%、11.1111%、25.0000%）と偏波損失の点（30°で1.2494、45°で3.0103、60°で6.0206、80°で15.2066dB）。"></svg>
+<script type="application/json" id="scene-antennaRadioAuditMap-matching">{"type":"antennaRadioAuditMap","phase":"matching","cMs":300000000,"fAmHz":1000000,"fFmHz":100000000,"fWifiHz":2400000000,"fBsHz":12000000000,"dipoleD":1.64,"dipoleR":73,"shorten":0.95,"dishD":0.6,"dishEta":0.6,"ptW":10,"distM":30000,"sensDbm":-90,"coaxZ":50,"rLoss":5,"ptDishDbm":30,"kJK":1.38e-23,"tempK":300,"nfDb":6,"fmChHz":200000}</script>
+<p>整合と偏波の監査をします。決め手は「反射は Γ² の割合で、VSWR の見かけより小さい」です。総合予算が厳密値の連鎖で −61.0068 dBm になることと、指向損失がずれの2乗で効くことが監査点です。監査の手順は「VSWR をそのまま損失率として読んでいないか」「偏波角を数えたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>Γ = 0.1870、反射 3.4966%、VSWR 1.4600、不整合損失 0.1546 dB です。総合は −61.0068 dBm（余裕 28.9932 dB）、指向 1.0000 dB のずれは 0.8420° です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Γ = 0.1870（23/123）・反射 3.4966%・VSWR 1.4600・不整合損失 0.1546 dB・届く割合 96.5034% であること、偏波損失が 30°・45°・60°・80° で 1.2494・3.0103・6.0206・15.2066 dB（比 0.7500・0.5000・0.2500・0.0302）で円偏波→直線が 3.0103 dB であること、総合が厳密連鎖で −61.0068 dBm・余裕 28.9932 dB であること、指向損失が BW/4 で 0.7500 dB・BW/2 で 3.0000 dB・1.0000 dB のずれが 0.8420° であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：傾きは 20 dB/decade</h2>
+<p>グラフを監査します。パラボラ利得対周波数（D = 0.6000 m 固定）は 0.6000 GHz で 9.3081 dBi、1.2000 GHz で 15.3287 dBi、2.4000 GHz で 21.3493 dBi、6.0000 GHz で 29.3081 dBi、12.0000 GHz で 35.3287 dBi、24.0000 GHz で 41.3493 dBi です。傾きは 20 dB/decade で、周波数5倍で +13.9794 dB です。半値幅は 1/f で 58.3333°から 1.4583°へ縮みます。Pr 対距離（FM ダイポール両端）は 1 km で −28.1449 dBm、3 km で −37.6873 dBm、10 km で −48.1449 dBm、30 km で −57.6873 dBm、100 km で −68.1449 dBm、300 km で −77.6873 dBm です。傾きは −20 dB/decade で、距離2倍で −6.0206 dB です。対数軸では直線になることがグラフの監査点です。図では、利得対周波数の6点と傾き線、半値幅の逆比例の注記が見えます。次の⑥では、罠7つを監査します。</p>
+<table>
+<tr><th>グラフ</th><th>傾き</th><th>端点</th></tr>
+<tr><td>パラボラ利得対周波数</td><td>20 dB/decade（5倍で+13.9794 dB）</td><td>9.3081→41.3493 dBi</td></tr>
+<tr><td>半値幅対周波数</td><td>1/f</td><td>58.3333°→1.4583°</td></tr>
+<tr><td>Pr対距離</td><td>−20 dB/decade（2倍で−6.0206 dB）</td><td>−28.1449→−77.6873 dBm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-antennaRadioAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。パラボラ利得対周波数6点（0.6000GHzで9.3081、2.4000GHzで21.3493、12.0000GHzで35.3287、24.0000GHzで41.3493dBi）と20dB/decadeの傾き、半値幅58.3333°から1.4583°。"></svg>
+<script type="application/json" id="scene-antennaRadioAuditMap-graph">{"type":"antennaRadioAuditMap","phase":"graph","cMs":300000000,"fAmHz":1000000,"fFmHz":100000000,"fWifiHz":2400000000,"fBsHz":12000000000,"dipoleD":1.64,"dipoleR":73,"shorten":0.95,"dishD":0.6,"dishEta":0.6,"ptW":10,"distM":30000,"sensDbm":-90,"coaxZ":50,"rLoss":5,"ptDishDbm":30,"kJK":1.38e-23,"tempK":300,"nfDb":6,"fmChHz":200000}</script>
+<p>グラフの監査をします。決め手は「対数軸の直線の傾きが法則そのもの」です。利得の +20 dB/decade と Pr の −20 dB/decade が対であること、半値幅が 1/f で縮むことが監査点です。監査の手順は「曲線の点を表の値と照合したか」「傾きを端点の差で確かめたか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>利得は 9.3081・15.3287・21.3493・29.3081・35.3287・41.3493 dBi（20 dB/decade）、Pr は −28.1449・−37.6873・−48.1449・−57.6873・−68.1449・−77.6873 dBm（−20 dB/decade）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 利得が 0.6000・1.2000・2.4000・6.0000・12.0000・24.0000 GHz で 9.3081・15.3287・21.3493・29.3081・35.3287・41.3493 dBi で傾きが 20 dB/decade（5倍で +13.9794 dB）であること、半値幅が 58.3333°から 1.4583°へ 1/f で縮むこと、Pr が 1・3・10・30・100・300 km で −28.1449・−37.6873・−48.1449・−57.6873・−68.1449・−77.6873 dBm で傾きが −20 dB/decade（2倍で −6.0206 dB）であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「利得は電力を作る」——総量保存の取り違えです。EIRP 16.4000 W は等方換算の見かけで、総放射電力は Pt = 10.0000 W 以下です。パターン積分 1.6409 が再配分の証拠です。罠②：「dBi と dBd の混同」——基準の取り違えです。差は 2.1484 dB で、パラボラ 35.3287 dBi は 33.1803 dBd、ダイポール自身は 0.0000 dBd です。罠③：「λ/2 は片腕、短縮は不要」——長さの取り違えです。λ/2 は全長・片腕 λ/4 で、物理長は 1.4250 m、1.5000 m に切ると 95.0000 MHz にずれます。罠④：「近傍界で Friis 式を使う」——適用範囲の取り違えです。パラボラ両端 d = 1.0000 m では式が Pr = 46.6321 dBm &gt; Pt = 30.0000 dBm という不合理を与え、遠方界の目安 28.8000 m より内側では式が成立しません。罠⑤：「VSWR = 1.4600 は 46% 損失」——読みの取り違えです。実際は反射 3.4966%・損失 0.1546 dB で、VSWR = 3.0000 でも反射 25.0000%・損失 1.2494 dB です。罠⑥：「偏波直交は消えるから円偏波も消える」——偏波の取り違えです。直線同士の直交は理想ヌル（90°で比 0）ですが、円偏波→直線は角度によらず比 0.5000・3.0103 dB です。罠⑦：「周波数が高いほど届かない」——固定条件の取り違えです。それは両端とも固定利得の場合（−13.9794 dB）だけで、固定開口同士では +13.9794 dB です。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①利得は電力を作る</td><td>16.4000 W（総量）</td><td>10.0000 W 以下</td></tr>
+<tr><td>②dBiとdBd</td><td>35.3287 dBd</td><td>33.1803 dBd</td></tr>
+<tr><td>③λ/2と短縮</td><td>100.0000 MHz</td><td>95.0000 MHz</td></tr>
+<tr><td>④近傍界Friis</td><td>46.6321 dBm</td><td>30.0000 dBm 以下</td></tr>
+<tr><td>⑤VSWRの読み</td><td>46.0000%</td><td>3.4966%</td></tr>
+<tr><td>⑥偏波直交</td><td>0.0000（比）</td><td>0.5000（比）</td></tr>
+<tr><td>⑦高周波は届かない</td><td>−13.9794 dB</td><td>+13.9794 dB（固定開口）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-antennaRadioAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（16.4000対10.0000W、35.3287対33.1803、100.0000対95.0000MHz、46.6321対30.0000dBm、46.0000対3.4966%、0.0000対0.5000、-13.9794対+13.9794dB）。"></svg>
+<script type="application/json" id="scene-antennaRadioAuditMap-trap">{"type":"antennaRadioAuditMap","phase":"trap","cMs":300000000,"fAmHz":1000000,"fFmHz":100000000,"fWifiHz":2400000000,"fBsHz":12000000000,"dipoleD":1.64,"dipoleR":73,"shorten":0.95,"dishD":0.6,"dishEta":0.6,"ptW":10,"distM":30000,"sensDbm":-90,"coaxZ":50,"rLoss":5,"ptDishDbm":30,"kJK":1.38e-23,"tempK":300,"nfDb":6,"fmChHz":200000}</script>
+<p>罠の検出には、総量保存・単位・λ/2・遠方界・反射率・偏波・固定条件への立ち返りが必要です。「総電力は保存するか、基準は dBi か dBd か、距離は Fraunhofer 距離の外か、固定しているのは開口か利得か」に立ち返れば、7つの罠はすべて防げます。①と⑦の罠では利得の切り分けが、④の罠では回線設計の切り分けが検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 10.0000 W 以下、罠②は 33.1803 dBd、罠③は 95.0000 MHz、罠④は 30.0000 dBm 以下、罠⑤は 3.4966%、罠⑥は比 0.5000、罠⑦は固定開口で +13.9794 dB です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 総放射電力が 10.0000 W 以下で積分指向性が 1.6409 であること、35.3287 dBi = 33.1803 dBd・ダイポールが 0.0000 dBd であること、物理長 1.4250 m で 1.5000 m では 95.0000 MHz であること、d = 1.0000 m の Friis 式が 46.6321 dBm &gt; 30.0000 dBm で Fraunhofer 距離 28.8000 m の内側では不成立であること、VSWR 1.4600 の反射が 3.4966%・VSWR 3.0000 でも 25.0000%・1.2494 dB であること、円偏波→直線が比 0.5000・3.0103 dB であること、高周波の不利は固定利得同士の −13.9794 dB だけであることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：測定値から素子へ戻る</h2>
+<p>逆算を監査します。受信電力 Pr = −57.6873 dBm からは FSPL を戻して d = 30.0000 km が得られます。VSWR = 2.0000 の測定からは Γ = 0.3333、反射 11.1111%、不整合損失 0.5115 dB が戻り、負荷候補は 100.0000 Ω または 25.0000 Ω の二択です。VSWR だけでは位相が分からず一意に決まらないことが監査点です。VSWR = 1.5000 なら Γ = 0.2000・反射 4.0000%・損失 0.1773 dB です。半値幅 2.9167°（12 GHz）からは D = 70λ/BW = 0.6000 m が戻ります。Pr と S からは Ae = 1.1746 m² が戻ります。ダイポール物理長 1.4250 m と短縮率 0.9500 からは f = 100.0000 MHz が戻ります。30 km で −90.0000 dBm を得る必要送信電力は、ダイポール両端で 7.6873 dBm（5.8713 mW）、等方性で 11.9842 dBm（15.7914 mW）、比は 2.6896 倍（= 1.6400²）です。図では、逆算の鎖が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>戻る量</th><th>式</th></tr>
+<tr><td>Pr=−57.6873 dBm</td><td>d=30.0000 km</td><td>λ/(4π)·10^(FSPL/20)</td></tr>
+<tr><td>VSWR=2.0000</td><td>Z=100.0000／25.0000 Ω</td><td>Γ=0.3333、二択</td></tr>
+<tr><td>BW=2.9167°</td><td>D=0.6000 m</td><td>70λ/BW</td></tr>
+<tr><td>L=1.4250 m</td><td>f=100.0000 MHz</td><td>c×0.9500/(2L)</td></tr>
+<tr><td>感度−90.0000 dBm・30 km</td><td>Pt=7.6873 dBm</td><td>−90−2G+FSPL</td></tr>
+</table>
+<svg class="fig" data-scene="scene-antennaRadioAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。受信電力-57.6873dBmから距離30.0000km、VSWR2.0000からΓ0.3333とZ二択100.0000/25.0000Ω、半値幅2.9167°から直径0.6000m、長さ1.4250mから周波数100.0000MHz。"></svg>
+<script type="application/json" id="scene-antennaRadioAuditMap-inverse">{"type":"antennaRadioAuditMap","phase":"inverse","cMs":300000000,"fAmHz":1000000,"fFmHz":100000000,"fWifiHz":2400000000,"fBsHz":12000000000,"dipoleD":1.64,"dipoleR":73,"shorten":0.95,"dishD":0.6,"dishEta":0.6,"ptW":10,"distM":30000,"sensDbm":-90,"coaxZ":50,"rLoss":5,"ptDishDbm":30,"kJK":1.38e-23,"tempK":300,"nfDb":6,"fmChHz":200000}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。FSPL の式を逆に解いて距離を、Γ の式を逆に解いて Z の候補を割り出します。逆算の閉じの点検は、読み取った素子から測定値へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>d = 30.0000 km、Z は 100.0000／25.0000 Ω の二択、D = 0.6000 m、Ae = 1.1746 m²、f = 100.0000 MHz、必要 Pt は 7.6873 dBm（等方性 11.9842 dBm）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Pr から d = 30.0000 km が戻ること、VSWR = 2.0000 から Γ = 0.3333・反射 11.1111%・損失 0.5115 dB・Z が 100.0000／25.0000 Ω の二択で位相が分からないこと、VSWR = 1.5000 で Γ = 0.2000・反射 4.0000%・損失 0.1773 dB であること、半値幅から D = 0.6000 m、Pr と S から Ae = 1.1746 m²、長さから f = 100.0000 MHz が戻ること、必要 Pt が 7.6873 dBm（5.8713 mW）と 11.9842 dBm（15.7914 mW）で比 2.6896 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：固定条件が符号を決める</h2>
+<p>変化と極限を監査します。直径を2倍にすると利得は +6.0206 dB、半値幅は半分（12 GHz で 1.4583°）になります。周波数 2.4000→12.0000 GHz（5倍）の3ケース（d = 10.0000 km、Pt = 30.0000 dBm）を監査します。パラボラ両端（固定開口×固定開口）は Pr が −47.3473→−33.3679 dBm（+13.9794 dB）、パラボラ×ダイポール（固定開口×固定利得）は −66.5482 dBm で不変、ダイポール両端（固定利得×固定利得）は −85.7491→−99.7285 dBm（−13.9794 dB）です。符号は固定条件が決めます。短縮ダイポール効率（Rloss = 5.0000 Ω）は L/λ = 0.2500 で Rr = 49.3480 Ω・効率 90.8000%（−0.4191 dB）、0.1000 で 7.8957 Ω・61.2273%（−2.1305 dB）、0.0500 で 1.9739 Ω・28.3043%（−5.4815 dB）です。半波長は 73.0000 Ω 与件で効率 93.5897% です。極限の監査では、固定 D で λ→0 なら G→∞ ですが半値幅→0 で指向損失が支配し、1.0000 dB の許容ずれ 0.8420° は周波数とともに縮みます（24 GHz では 0.4210°）。固定利得では低周波で Ae が λ² で巨大化し（AM ダイポール 11745.6348 m²）、小さいアンテナは効率が (L/λ)² で崩れます。図では、3ケースの ΔPr 棒と短縮効率の棒が見えます。これで監査は閉じます。λ・G・Ae・EIRP・FSPL・Γ/VSWR・Pr という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>ケース（d=10 km）</th><th>2.4000 GHz</th><th>12.0000 GHz</th><th>ΔPr</th></tr>
+<tr><td>パラボラ両端（固定開口×2）</td><td>−47.3473 dBm</td><td>−33.3679 dBm</td><td>+13.9794 dB</td></tr>
+<tr><td>パラボラ×ダイポール</td><td>−66.5482 dBm</td><td>−66.5482 dBm</td><td>0.0000 dB</td></tr>
+<tr><td>ダイポール両端（固定利得×2）</td><td>−85.7491 dBm</td><td>−99.7285 dBm</td><td>−13.9794 dB</td></tr>
+</table>
+<table>
+<tr><th>L/λ</th><th>0.2500</th><th>0.1000</th><th>0.0500</th><th>半波長（73 Ω）</th></tr>
+<tr><th>Rr・効率</th><td>49.3480 Ω・90.8000%</td><td>7.8957 Ω・61.2273%</td><td>1.9739 Ω・28.3043%</td><td>73.0000 Ω・93.5897%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-antennaRadioAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。周波数5倍の3ケース（+13.9794、0.0000、-13.9794dB）と短縮ダイポール効率（90.8000%、61.2273%、28.3043%）。"></svg>
+<script type="application/json" id="scene-antennaRadioAuditMap-limit">{"type":"antennaRadioAuditMap","phase":"limit","cMs":300000000,"fAmHz":1000000,"fFmHz":100000000,"fWifiHz":2400000000,"fBsHz":12000000000,"dipoleD":1.64,"dipoleR":73,"shorten":0.95,"dishD":0.6,"dishEta":0.6,"ptW":10,"distM":30000,"sensDbm":-90,"coaxZ":50,"rLoss":5,"ptDishDbm":30,"kJK":1.38e-23,"tempK":300,"nfDb":6,"fmChHz":200000}</script>
+<p>変化と極限の監査をします。直径の変化では、利得が面積で効き半値幅が逆に縮むことが要点です。周波数の変化では、固定しているのが開口か利得かで符号が決まることが要点です。極限では、指向の許容ずれが縮むことと、短いアンテナの効率が (L/λ)² で崩れることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>直径2倍で +6.0206 dB・半値幅は半分です。3ケースは +13.9794／0.0000／−13.9794 dB、短縮効率は 90.8000%・61.2273%・28.3043% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 直径2倍で利得 +6.0206 dB・半値幅 1.4583° であること、3ケースが −47.3473→−33.3679 dBm（+13.9794 dB）・−66.5482 dBm で不変・−85.7491→−99.7285 dBm（−13.9794 dB）であること、短縮効率が L/λ = 0.2500・0.1000・0.0500 で Rr 49.3480・7.8957・1.9739 Ω・効率 90.8000%・61.2273%・28.3043%（−0.4191・−2.1305・−5.4815 dB）で半波長が 93.5897% であること、1.0000 dB 許容ずれが 0.8420° から 24 GHz で 0.4210° へ縮むこと、AM ダイポール Ae が 11745.6348 m² であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第120問です。切り分けでは、大きさは波長が決め、利得は面積が決めることを見ました。①波長と共振の監査では、λ/2 全長と短縮率を見ました。②利得と指向性の監査では、パターン積分の再配分と Ae の一定性を見ました。③回線設計の監査では、Friis 式と S・Ae 経路の一致を見ました。④整合と偏波の監査では、反射 Γ² と偏波 cos²θ の損失の積み上げを見ました。⑤グラフの監査では、20 dB/decade の傾きの読み方を見ました。⑥罠の監査では、利得は電力を作るなど7つの取り違えを見ました。⑦逆算測定では、距離・Z 二択・直径・周波数への逆算を見ました。⑧変化と極限の監査では、固定条件が符号を決めることと短縮効率の崩れを見ました。波長と共振・利得と指向性・回線設計・整合と偏波で切り分け、橋渡し量「λ・G・Ae・EIRP・FSPL・Γ/VSWR・Pr」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="communication-modulation-audit-map.html">組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KL の回線と雑音が③の土台です）、<a href="standing-wave-audit-map.html">組み合わせ問題IW：切り分けマップ第78問 定常波の監査——節と腹は境界条件で決まる：切り分けマップ→波速の監査→基本振動の監査→倍振動の監査→重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IW の半波長の収まりが①共振の土台です）、<a href="single-slit-diffraction-audit-map.html">組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JD の開口と幅の関係が②半値幅の土台です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAntennaRadioAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
