@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KZ：切り分けマップ第133問 大気放射収支と温室効果の監査——入射と放射のつり合いが有効温度を決め、大気の放射率が地表温度を語る：切り分けマップ→放射収支と有効温度の監査→大気層モデルの監査→気温減率と放射対流の監査→スペクトルと吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KZ：切り分けマップ第133問 大気放射収支と温室効果の監査——入射と放射のつり合いが有効温度を決め、大気の放射率が地表温度を語る：切り分けマップ→放射収支と有効温度の監査→大気層モデルの監査→気温減率と放射対流の監査→スペクトルと吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>大気放射収支と温室効果を監査します。設定は、シュテファン・ボルツマン定数 σ = 5.6700×10⁻⁸ W/(m²·K⁴)、太陽定数 S0 = 1361.0000 W/m²、惑星アルベド α = 0.3000、地表温度 Ts = 288.0000 K、重力加速度 g = 9.8000 m/s²、定圧比熱 cp = 1004.0000 J/(kg·K)、乾燥空気の気体定数 Rd = 287.0000 J/(kg·K)、観測気温減率 Γobs = 6.5000 K/km、Wien 定数 2897.7720 μm·K、CO2 倍増の放射強制力の係数 5.3500 W/m²、太陽の表面温度 5800.0000 K です。求めるものは、(1) 放射収支と有効温度、(2) 大気層モデル、(3) 気温減率と放射対流、(4) スペクトルと吸収、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、吸収フラックスは <strong>238.1750 W/m²</strong>、有効放射温度は <strong>Te = 254.5823 K</strong>、温室効果は <strong>G = 151.9044 W/m²</strong>、1層モデルの放射率は <strong>ε = 0.7788</strong>、放射高度は <strong>He = 5.1412 km</strong> です。核心は、<strong>球平均の入射と放射のつり合いが有効温度 Te を決め、大気の放射率 ε が地表温度 Ts を語る</strong>という切り分けです。KY（地熱と熱流量）は熱の出入り q0 = qr+A·D の収支を見る問題で、地表熱流量 75.0000 mW/m² がその顔でした。本問では熱の出入りが放射の収支になり、地表熱流量の約 3000 倍の 238.1750 W/m² が太陽放射の吸収です。KD（X線の減衰）は透過率 e^−τ で放射の減衰を見る問題でした。本問ではその透過率が大気の吸収と放射率を決めます。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「太陽定数 S0 がそのまま地表を温める」と思うこと</strong>です。球面で平均すると入射は S0/4 = 340.2500 W/m²、アルベドで反射される分を引いた吸収は 238.1750 W/m² で、/4 を忘れると Te = 360.0338 K と 100 K 以上も高く読めてしまいます。2つ目は、<strong>「地表放射 σTs⁴ = 390.0794 W/m² が宇宙へ逃げる放射だ」と思うこと</strong>です。宇宙へ逃げるのは吸収とつり合う 238.1750 W/m² で、差の 151.9044 W/m² が大気から地表へ戻る分——これが温室効果 G です。3つ目は、<strong>「黒体大気の1層モデル（ε = 1）が現実だ」と思うこと</strong>です。ε = 1 では Ts = 302.7511 K となり、観測の 288.0000 K より 14.7511 K 高くなります。現実の ε は 0.7788 で、大気は半透明です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→放射収支と有効温度の監査→大気層モデルの監査→気温減率と放射対流の監査→スペクトルと吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「放射収支と有効温度の切り分け（吸収 = S0(1−α)/4 が Te を決め、G = σTs⁴−σTe⁴ が温室効果）」「大気層モデルの切り分け（1層モデルでは (Ts/Te)⁴ = 2/(2−ε)。ε が Ts を決め、εσTa⁴ = G）」「気温減率と放射対流の切り分け（Γobs が放射高度 He を決め、乾燥断熱 Γd = g/cp が対流の上限を決める）」「スペクトルと吸収の切り分け（Wien のピークが太陽光と地球放射を分け、透過率 e^−τ が吸収を決める）」です。橋渡し量は、吸収フラックス・Te・Ts・G・ε・Γ・He・ΔF・λ です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、吸収 = S0(1−α)/4、σTe⁴ = 吸収、G = σTs⁴−σTe⁴、1層モデル Ts⁴ = Te⁴·2/(2−ε)、大気の収支 εσTa⁴ = G、n 層黒体 Ts = Te·(n+1)^¼、乾燥断熱減率 Γd = g/cp、有効放射高度 He = (Ts−Te)/Γ、スケールハイト H = Rd·T/g、気圧比 e^(−z/H)（地表気圧 1000.0000 hPa のモデル）、Wien 則 λmax = 2897.7720/T（μm。約 2898/T と表示するが計算は 2897.7720 で行う）、透過率 e^−τ、CO2 倍増の放射強制力 ΔF = 5.3500·ln2、Planck 応答 λ0 = 4σTe³ = 4·吸収/Te、ΔT = ΔF/λ、光子エネルギー E = 1240/λ（eV、λ は nm。hc = 1240 eV·nm のモデル換算）、プランク関数の形は第2放射定数 14387.7520 μm·K のモデルで描く（ピーク位置は Wien 則で読む）です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>吸収フラックス</td><td>238.1750 W/m²</td><td>S0(1−α)/4</td></tr>
+<tr><td>有効放射温度 Te</td><td>254.5823 K</td><td>(吸収/σ)^¼</td></tr>
+<tr><td>地表放射 σTs⁴</td><td>390.0794 W/m²</td><td>σ·288.0000⁴</td></tr>
+<tr><td>温室効果 G</td><td>151.9044 W/m²</td><td>σTs⁴−σTe⁴</td></tr>
+<tr><td>放射率 ε（1層モデル）</td><td>0.7788</td><td>2−2/(Ts/Te)⁴</td></tr>
+<tr><td>放射高度 He</td><td>5.1412 km</td><td>(Ts−Te)/Γobs</td></tr>
+</table>
+<p>土台になっている問題：<a href="geothermal-audit-map.html">組み合わせ問題KY：切り分けマップ第132問 地熱と熱流量の監査——温度勾配が熱の流れを決め、熱伝導率が地温を語る：切り分けマップ→熱伝導と熱流量の監査→地温勾配と地温の監査→熱源と熱収支の監査→移流と対流の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KY は熱の出入り q0 = qr+A·D = 75.0000 mW/m² の収支を見る問題で、本問は放射の収支で同じ「出入りをつり合わせる」監査をします。放射の吸収 238.1750 W/m² は地熱の約 3000 倍です）、<a href="xray-attenuation-audit-map.html">組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KD は透過率で放射の減衰を見る問題で、本問では透過率 e^−τ が大気の吸収 0.7788 を決めます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で放射収支と有効温度を監査します。②で大気層モデルを監査します。③で気温減率と放射対流を監査します。④でスペクトルと吸収を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①放射収支と有効温度の監査</td><td>吸収 = S0(1−α)/4、σTe⁴ = 吸収</td><td>球平均とつり合い</td><td><strong>254.5823 K</strong></td></tr>
+<tr><td>②大気層モデルの監査</td><td>(Ts/Te)⁴ = 2/(2−ε)</td><td>放射率と大気温度</td><td><strong>0.7788</strong></td></tr>
+<tr><td>③気温減率と放射対流の監査</td><td>He = (Ts−Te)/Γ、Γd = g/cp</td><td>放射高度と対流の上限</td><td><strong>5.1412 km</strong></td></tr>
+<tr><td>④スペクトルと吸収の監査</td><td>λmax = 2897.7720/T、透過率 e^−τ</td><td>ピークと吸収</td><td><strong>10.0617 μm</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>σT⁴ の傾き λ0、Ts–ε 曲線</td><td>傾きと曲線を読む</td><td><strong>3.7422 W/(m²·K)</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>360.0338 K</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から物性へ戻る</td><td>Te・ε・α上限・λ の逆算</td><td><strong>255.0686 K</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>Te∝(1−α)^¼・S0^¼</td><td>アルベド変化と凍結</td><td><strong>0.0744</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiativeBalanceAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Te254.5823K、ε0.7788、He5.1412km、ピーク10.0617μm、λ0 3.7422、罠360.0338K、逆算255.0686K、α上限0.0744と吸収・地表放射の棒。"></svg>
+<script type="application/json" id="scene-radiativeBalanceAuditMap-map">{"type":"radiativeBalanceAuditMap","phase":"map","sigma":5.67e-8,"S0":1361,"alpha":0.3,"Ts":288,"g":9.8,"cp":1004,"Rd":287,"gammaObs":6.5,"wien":2897.772,"co2coef":5.35,"Tsun":5800,"olrInv":240,"ecs":3}</script>
+<p>切り分けマップの監査をします。決め手は「球平均とつり合い」「放射率と層数」「減率と放射高度」「ピークと透過率」で切ることです。KY の熱収支と KD の透過率は、どちらも放射の監査へつながる橋渡し量です。図では、8つのスライスと橋渡し量、吸収 238.1750 W/m² と地表放射 390.0794 W/m² の棒（差が温室効果 G = 151.9044 W/m²）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>吸収 238.1750 W/m² と地表放射 390.0794 W/m² です。次の①では、放射収支と有効温度を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①Te 254.5823 K、②ε 0.7788、③He 5.1412 km、④ピーク 10.0617 μm、⑤λ0 3.7422 W/(m²·K)、⑥罠 360.0338 K、⑦逆算 255.0686 K、⑧α上限 0.0744 と橋渡し量「吸収フラックス・Te・Ts・G・ε・Γ・He・ΔF・λ」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 放射収支と有効温度の監査：球平均が Te を決める</h2>
+<p>放射収支と有効温度を監査します。太陽光は地球の断面積 πR² で受け、表面積 4πR² で放射するので、球平均の入射は S0/4 = <strong>340.2500 W/m²</strong> です。アルベド α = 0.3000 で反射されるのは <strong>102.0750 W/m²</strong>、吸収されるのは 340.2500×0.7000 = <strong>238.1750 W/m²</strong> です。定常では宇宙への射出が吸収とつり合うので、σTe⁴ = 238.1750 W/m² から有効放射温度は Te = <strong>254.5823 K</strong>（−18.5677 ℃）です。地表は Ts = 288.0000 K で放射 σTs⁴ = <strong>390.0794 W/m²</strong> を出します。地表放射と吸収の差 G = 390.0794−238.1750 = <strong>151.9044 W/m²</strong> が温室効果で、地表放射の <strong>38.9419 %</strong> にあたります。温度差 Ts−Te = <strong>33.4177 K</strong> が大気による保温の大きさです。(Ts/Te)⁴ = <strong>1.6378</strong> という比が、②の1層モデルの入口になります。図では、入射・反射・吸収の棒、地表放射と G の棒、大気上端と地表のつり合い（入射 340.2500・反射 102.0750・射出 238.1750・地表放射 390.0794）が見えます。地表放射の矢印が大気上端に届いていないことが、温室効果の姿です。次の②では、大気層モデルを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>球平均の入射 S0/4</td><td>340.2500 W/m²</td><td>断面積 πR² と表面積 4πR² の比</td></tr>
+<tr><td>反射・吸収</td><td>102.0750・238.1750 W/m²</td><td>α と (1−α) の配分</td></tr>
+<tr><td>Te</td><td>254.5823 K</td><td>σTe⁴ = 吸収（つり合い）</td></tr>
+<tr><td>σTs⁴・G</td><td>390.0794・151.9044 W/m²</td><td>G は地表放射の 38.9419 %</td></tr>
+<tr><td>Ts−Te・(Ts/Te)⁴</td><td>33.4177 K・1.6378</td><td>②への橋渡し</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiativeBalanceAuditMap-balance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="放射収支と有効温度の監査。入射340.2500・反射102.0750・吸収238.1750、地表放射390.0794・G151.9044、大気上端と地表の矢印。"></svg>
+<script type="application/json" id="scene-radiativeBalanceAuditMap-balance">{"type":"radiativeBalanceAuditMap","phase":"balance","sigma":5.67e-8,"S0":1361,"alpha":0.3,"Ts":288,"g":9.8,"cp":1004,"Rd":287,"gammaObs":6.5,"wien":2897.772,"co2coef":5.35,"Tsun":5800,"olrInv":240,"ecs":3}</script>
+<p>放射収支と有効温度の監査をします。決め手は「/4 と (1−α) を掛けてからつり合わせる」です。入射−反射 = 吸収、地表放射−G = 吸収という2つの経路が同じ 238.1750 W/m² に戻ること、Te が吸収だけで決まり Ts とは別物であることが監査点です。監査の手順は「/4 を入れたか」「反射を引いたか」「射出 = 吸収で Te を出したか」です。次の②では、大気層モデルを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Te = 254.5823 K と (Ts/Te)⁴ = 1.6378 です。次の②では、この比から放射率を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 入射 340.2500・反射 102.0750・吸収 238.1750 W/m²、Te = 254.5823 K、σTs⁴ = 390.0794 W/m²、G = 151.9044 W/m²（38.9419 %）、Ts−Te = 33.4177 K、(Ts/Te)⁴ = 1.6378 であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 大気層モデルの監査：放射率 ε が地表温度を語る</h2>
+<p>大気層モデルを監査します。大気を放射率 ε の1層で表すと、大気上端の収支 (1−ε)σTs⁴+εσTa⁴ = σTe⁴ と地表の収支 σTs⁴ = σTe⁴+εσTa⁴ から、(Ts/Te)⁴ = 2/(2−ε) が得られます。観測の (Ts/Te)⁴ = 1.6378 を入れると ε = 2−2/1.6378 = <strong>0.7788</strong> です。大気の収支 εσTa⁴ = G = 151.9044 W/m² から σTa⁴ = <strong>195.0397 W/m²</strong>、大気温度は Ta = <strong>242.1782 K</strong> です。ε を変えると、ε = 0.0000 で Ts = 254.5823 K（大気なし）、ε = 0.5000 で <strong>273.5665 K</strong>、ε = 0.7700 で <strong>287.4812 K</strong>、ε = 1.0000 で <strong>302.7511 K</strong> です。黒体層を重ねると、2層で Ts = Te·3^¼ = <strong>335.0492 K</strong>、3層で Te·4^¼ = <strong>360.0338 K</strong>——層を重ねるほど地表は温まりますが、現実の大気は ε = 0.7788 の半透明な1層に近く、層数ではなく放射率が効いています。図では、ε ごとの Ts の棒、黒体層の棒、1層モデルの流れ（地表 390.0794・下向き 151.9044・射出 238.1750 W/m²）が見えます。次の③では、気温減率と放射対流を監査します。</p>
+<table>
+<tr><th>ε</th><th>0.0000</th><th>0.5000</th><th>0.7700</th><th>0.7788</th><th>1.0000</th></tr>
+<tr><th>Ts（K）</th><td>254.5823</td><td>273.5665</td><td>287.4812</td><td>288.0000</td><td>302.7511</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ε</td><td>0.7788</td><td>2−2/(Ts/Te)⁴</td></tr>
+<tr><td>σTa⁴・Ta</td><td>195.0397 W/m²・242.1782 K</td><td>εσTa⁴ = G（大気の収支）</td></tr>
+<tr><td>2層・3層黒体</td><td>335.0492 K・360.0338 K</td><td>Te·(n+1)^¼</td></tr>
+<tr><td>ε = 1 との差</td><td>14.7511 K</td><td>302.7511−288.0000（⑥の罠⑦）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiativeBalanceAuditMap-layer" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="大気層モデルの監査。εごとのTs254.5823・273.5665・288.0000・302.7511K、黒体層335.0492・360.0338K、1層モデルの矢印。"></svg>
+<script type="application/json" id="scene-radiativeBalanceAuditMap-layer">{"type":"radiativeBalanceAuditMap","phase":"layer","sigma":5.67e-8,"S0":1361,"alpha":0.3,"Ts":288,"g":9.8,"cp":1004,"Rd":287,"gammaObs":6.5,"wien":2897.772,"co2coef":5.35,"Tsun":5800,"olrInv":240,"ecs":3}</script>
+<p>大気層モデルの監査をします。決め手は「大気上端と地表の2つの収支を連立させる」です。εσTa⁴ = G で大気の収支が閉じること、ε = 0.7788 で Ts が観測の 288.0000 K に戻ること、層を重ねる効果と ε の効果が別物であることが監査点です。監査の手順は「2つの収支を書いたか」「εσTa⁴ = G を確かめたか」「ε = 1 を現実と混同していないか」です。次の③では、気温減率と放射対流を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>ε = 0.7788 と Ta = 242.1782 K です。次の③では、温度の高さ方向の分布を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② ε = 0.7788、σTa⁴ = 195.0397 W/m²・Ta = 242.1782 K、ε = 0.5000/0.7700/1.0000 で Ts = 273.5665/287.4812/302.7511 K、2層・3層黒体で 335.0492/360.0338 K、ε = 1 との差 14.7511 K であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 気温減率と放射対流の監査：放射は上空から逃げる</h2>
+<p>気温減率と放射対流を監査します。宇宙への放射は地表からではなく、大気の上空の有効放射高度 He から逃げると考えられます。観測気温減率 Γobs = 6.5000 K/km で気温が Te = 254.5823 K になる高さは He = (288.0000−254.5823)/6.5000 = <strong>5.1412 km</strong> です。乾燥断熱減率 Γd = g/cp = <strong>9.7610 K/km</strong> で読むと He = <strong>3.4236 km</strong> になります。気温プロファイルは、1.0000 km で 281.5000 K、5.0000 km で <strong>255.5000 K</strong>（乾燥断熱では 239.1952 K）、10.0000 km で 223.0000 K です。観測減率 6.5000 K/km が乾燥断熱 9.7610 K/km より小さいのは、水蒸気の凝結熱と対流が気温分布を決めるためで、放射だけでは地表付近の減率が Γd を超えて対流が起こります（放射対流平衡）。スケールハイトは H = Rd·T/g で、Te で <strong>7455.6258 m</strong>、Ts で <strong>8434.2857 m</strong> です。He での気圧比は e^(−5141.2000/8434.2857) = <strong>0.5436</strong>、地表気圧 1000.0000 hPa のモデルでは <strong>543.5916 hPa</strong>——放射はおよそ半分の気圧の高さから逃げています。図では、観測プロファイルと乾燥断熱（破線）、放射高度の2点、減率の棒が見えます。次の④では、スペクトルと吸収を監査します。</p>
+<table>
+<tr><th>高さ（km）</th><th>0.0000</th><th>1.0000</th><th>3.4236</th><th>5.0000</th><th>5.1412</th><th>10.0000</th></tr>
+<tr><th>T（K・観測減率）</th><td>288.0000</td><td>281.5000</td><td>265.7466</td><td>255.5000</td><td>254.5823</td><td>223.0000</td></tr>
+<tr><th>T（K・乾燥断熱）</th><td>288.0000</td><td>278.2390</td><td>254.5823</td><td>239.1952</td><td>237.8172</td><td>190.3904</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Γd</td><td>9.7610 K/km</td><td>g/cp（対流の上限）</td></tr>
+<tr><td>He（観測・乾燥）</td><td>5.1412 km・3.4236 km</td><td>(Ts−Te)/Γ</td></tr>
+<tr><td>H（Te・Ts）</td><td>7455.6258 m・8434.2857 m</td><td>Rd·T/g</td></tr>
+<tr><td>He の気圧</td><td>543.5916 hPa（比 0.5436）</td><td>1000.0000·e^(−He/H) のモデル</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiativeBalanceAuditMap-lapse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="気温減率と放射対流の監査。観測プロファイルと乾燥断熱の破線、放射高度5.1412kmと3.4236km、減率9.7610と6.5000K/km。"></svg>
+<script type="application/json" id="scene-radiativeBalanceAuditMap-lapse">{"type":"radiativeBalanceAuditMap","phase":"lapse","sigma":5.67e-8,"S0":1361,"alpha":0.3,"Ts":288,"g":9.8,"cp":1004,"Rd":287,"gammaObs":6.5,"wien":2897.772,"co2coef":5.35,"Tsun":5800,"olrInv":240,"ecs":3}</script>
+<p>気温減率と放射対流の監査をします。決め手は「He で T = Te になることと、Γobs &lt; Γd の意味を分ける」です。He = 5.1412 km で気温が Te に一致すること、乾燥断熱で読むと He が 3.4236 km に変わること、気圧比 0.5436 が放射の逃げる高さを語ることが監査点です。監査の手順は「Γd = g/cp を計算したか」「He で T = Te を確かめたか」「対流の上限と観測減率を混同していないか」です。次の④では、スペクトルと吸収を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>He = 5.1412 km と Γd = 9.7610 K/km です。次の④では、放射の波長の側を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Γd = 9.7610 K/km、He = 5.1412 km（乾燥断熱では 3.4236 km）、5.0000 km で 255.5000 K（乾燥断熱 239.1952 K）、H = 7455.6258/8434.2857 m、He の気圧 543.5916 hPa（比 0.5436）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ スペクトルと吸収の監査：ピークが太陽と地球を分ける</h2>
+<p>スペクトルと吸収を監査します。Wien 則 λmax = 2897.7720/T（μm）で、太陽（5800.0000 K）のピークは <strong>0.4996 μm</strong>、地表（288.0000 K）は <strong>10.0617 μm</strong>、有効放射（254.5823 K）は <strong>11.3825 μm</strong> です。ピーク波長の比は 5800.0000/288.0000 = <strong>20.1389 倍</strong>で、太陽光（短波）と地球放射（長波）が波長で分かれていることが、大気が短波を通して長波を吸収する温室効果の土台です。光子エネルギーは hc = 1240 eV·nm のモデル換算で、太陽のピークで <strong>2.4819 eV</strong>、地表のピークで <strong>0.1232 eV</strong> です。大気の吸収は透過率 e^−τ で表され、τ = 0.5000 で 0.6065、τ = 1.0000 で 0.3679、τ = 2.0000 で 0.1353、τ = 5.0000 で 0.0067 です。吸収率 1−e^−τ が ε = 0.7788 になる光学的厚さは τ = <strong>1.5089</strong> で、KD の減衰の監査と同じ指数関数が大気の半透明さを決めています。図では、太陽と地球のプランク曲線（対数目盛、ピークは Wien 則で読む）と透過率の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>放射体</th><th>T（K）</th><th>λmax（μm）</th><th>光子エネルギー（eV）</th></tr>
+<tr><td>太陽</td><td>5800.0000</td><td>0.4996</td><td>2.4819</td></tr>
+<tr><td>地表</td><td>288.0000</td><td>10.0617</td><td>0.1232</td></tr>
+<tr><td>有効放射</td><td>254.5823</td><td>11.3825</td><td>0.1089</td></tr>
+</table>
+<table>
+<tr><th>τ</th><th>0.5000</th><th>1.0000</th><th>1.5089</th><th>2.0000</th><th>5.0000</th></tr>
+<tr><th>透過率 e^−τ</th><td>0.6065</td><td>0.3679</td><td>0.2212</td><td>0.1353</td><td>0.0067</td></tr>
+<tr><th>吸収率 1−e^−τ</th><td>0.3935</td><td>0.6321</td><td>0.7788</td><td>0.8647</td><td>0.9933</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiativeBalanceAuditMap-spectrum" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="スペクトルと吸収の監査。太陽ピーク0.4996μm、地表ピーク10.0617μm、Te11.3825μm、透過率0.6065・0.3679・0.1353・0.0067。"></svg>
+<script type="application/json" id="scene-radiativeBalanceAuditMap-spectrum">{"type":"radiativeBalanceAuditMap","phase":"spectrum","sigma":5.67e-8,"S0":1361,"alpha":0.3,"Ts":288,"g":9.8,"cp":1004,"Rd":287,"gammaObs":6.5,"wien":2897.772,"co2coef":5.35,"Tsun":5800,"olrInv":240,"ecs":3}</script>
+<p>スペクトルと吸収の監査をします。決め手は「ピーク位置は Wien 則、吸収は指数関数で読む」です。λmax の比が温度の逆比 20.1389 に一致すること、τ = 1.5089 で吸収率が ε = 0.7788 に戻ること、μm と nm の単位をそろえることが監査点です。監査の手順は「2897.7720/T を μm で読んだか」「透過率と吸収率の和が 1 か」「KD の減衰と同じ指数か」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>λmax = 0.4996/10.0617 μm と τ = 1.5089 です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ λmax = 0.4996/10.0617/11.3825 μm（比 20.1389）、光子エネルギー 2.4819/0.1232 eV、透過率 0.6065/0.3679/0.1353/0.0067、τ = 1.5089 で吸収率 0.7788 であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：傾きが応答を語る</h2>
+<p>グラフを監査します。σT⁴ のグラフでは、注記点 (240.0000 K, 188.1170)、(254.5823 K, 238.1750)、(273.0000 K, 314.9442)、(288.0000 K, 390.0794)、(300.0000 K, 459.2700) W/m² が4乗曲線の上に並びます。Te での接線の傾きは λ0 = 4σTe³ = <strong>3.7422 W/(m²·K)</strong> で、温度が 1 K 上がると射出が 3.7422 W/m² 増えるという Planck 応答です。Ts での傾きは d(σT⁴)/dT = <strong>5.4178 W/(m²·K)</strong> で、曲線が急になる分だけ大きくなります。Ts–ε のグラフでは、注記点 (0.0000, 254.5823)、(0.5000, 273.5665)、(0.7788, 288.0000)、(1.0000, 302.7511) K が (2/(2−ε))^¼ の曲線の上に並び、ε が 1 に近づくほど傾きが急になります。2つのグラフはどちらも「点が曲線上にあることと、傾きが応答を語ること」が監査点です。図では、σT⁴ 曲線と接線、Ts–ε 曲線と注記点が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>注記点</th><th>傾き・読み</th></tr>
+<tr><td>σT⁴</td><td>(240.0000, 188.1170)・(254.5823, 238.1750)・(273.0000, 314.9442)</td><td>Te の接線 3.7422 W/(m²·K)</td></tr>
+<tr><td>σT⁴</td><td>(288.0000, 390.0794)・(300.0000, 459.2700)</td><td>Ts の傾き 5.4178 W/(m²·K)</td></tr>
+<tr><td>Ts–ε</td><td>(0.0000, 254.5823)・(0.5000, 273.5665)</td><td>ε = 0 で Ts = Te</td></tr>
+<tr><td>Ts–ε</td><td>(0.7788, 288.0000)・(1.0000, 302.7511)</td><td>観測点と黒体の上限</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiativeBalanceAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。σT⁴曲線188.1170・238.1750・314.9442・390.0794・459.2700と接線、Ts対ε曲線254.5823・273.5665・288.0000・302.7511K。"></svg>
+<script type="application/json" id="scene-radiativeBalanceAuditMap-graph">{"type":"radiativeBalanceAuditMap","phase":"graph","sigma":5.67e-8,"S0":1361,"alpha":0.3,"Ts":288,"g":9.8,"cp":1004,"Rd":287,"gammaObs":6.5,"wien":2897.772,"co2coef":5.35,"Tsun":5800,"olrInv":240,"ecs":3}</script>
+<p>グラフの監査をします。決め手は「注記点を曲線上で確かめ、傾きを応答として読む」です。接線の傾き 3.7422 W/(m²·K) が 4·吸収/Te と一致すること、Ts–ε 曲線が ε = 0.7788 で 288.0000 K を通ること、傾きが場所で変わることが監査点です。監査の手順は「点を曲線上で確かめたか」「傾きを2つの経路で出したか」「軸の量を言ったか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>λ0 = 3.7422 W/(m²·K) と ε = 0.7788 の点です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ σT⁴ 図で注記点 (240.0000, 188.1170)・(254.5823, 238.1750)・(273.0000, 314.9442)・(288.0000, 390.0794)・(300.0000, 459.2700) と接線の傾き 3.7422 W/(m²·K)、Ts–ε 図で注記点 (0.0000, 254.5823)・(0.5000, 273.5665)・(0.7788, 288.0000)・(1.0000, 302.7511) であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①/4 を忘れる：Te = <strong>360.0338 K</strong>（真値 254.5823 K）——球平均の /4 を落とした誤りです（偶然、3層黒体の Ts と同じ値になります）。罠②α を無視する：Te = <strong>278.3260 K</strong>——反射 102.0750 W/m² を引かなかった誤りです。罠③両方忘れる：Te = <strong>393.6124 K</strong>——S0 をそのまま σTe⁴ に入れた誤りです。罠④σTs⁴ と吸収を混同する：地表放射 <strong>390.0794 W/m²</strong> を射出と読むと G = 0 になり、温室効果が消えます（正しい射出は 238.1750 W/m²）。罠⑤Wien の μm と nm を混同する：0.4996 μm を 0.4996 nm と読むと T = <strong>5800000.0000 K</strong>——単位の読み違いです（正しくは 499.6000 nm で 5800.0000 K）。罠⑥ln を線形外挿する：CO2 4倍増で ΔF = <strong>14.8333 W/m²</strong> と読む誤り（正しくは 5.3500·ln4 = 7.4167 W/m²。倍増回数に比例します）。罠⑦1層 ε = 1 を現実と混同する：Ts = <strong>302.7511 K</strong>（観測 288.0000 K との差 14.7511 K）——黒体大気の上限を現実と読んだ誤りです。罠⑧対流を無視する：乾燥断熱のまま 5.0000 km の気温を <strong>239.1952 K</strong> と読む誤り（観測減率では 255.5000 K）——放射だけでは減率が Γd を超え、対流が分布を決めます。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①/4 を忘れる</td><td>Te = 360.0338 K</td><td>254.5823 K（S0(1−α)/4）</td></tr>
+<tr><td>②α を無視する</td><td>Te = 278.3260 K</td><td>254.5823 K（反射を引く）</td></tr>
+<tr><td>③両方忘れる</td><td>Te = 393.6124 K</td><td>254.5823 K</td></tr>
+<tr><td>④σTs⁴ と吸収の混同</td><td>射出 390.0794 W/m²（G = 0）</td><td>射出 238.1750 W/m²（G = 151.9044）</td></tr>
+<tr><td>⑤Wien の単位混同</td><td>T = 5800000.0000 K</td><td>5800.0000 K（0.4996 μm = 499.6000 nm）</td></tr>
+<tr><td>⑥ln の線形外挿</td><td>ΔF = 14.8333 W/m²（4倍増）</td><td>7.4167 W/m²（5.3500·ln4）</td></tr>
+<tr><td>⑦ε = 1 を現実と混同</td><td>Ts = 302.7511 K</td><td>288.0000 K（ε = 0.7788、差 14.7511 K）</td></tr>
+<tr><td>⑧対流を無視する</td><td>T(5.0000 km) = 239.1952 K</td><td>255.5000 K（Γobs = 6.5000 K/km）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiativeBalanceAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。/4忘れ360.0338K、α無視278.3260K、両方393.6124K、混同390.0794、Wien単位、ln線形14.8333、ε=1で302.7511K、対流無視239.1952K。"></svg>
+<script type="application/json" id="scene-radiativeBalanceAuditMap-trap">{"type":"radiativeBalanceAuditMap","phase":"trap","sigma":5.67e-8,"S0":1361,"alpha":0.3,"Ts":288,"g":9.8,"cp":1004,"Rd":287,"gammaObs":6.5,"wien":2897.772,"co2coef":5.35,"Tsun":5800,"olrInv":240,"ecs":3}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。球平均、アルベド、射出と地表放射の区別、単位、ln の性質、ε の上限、対流が監査点です。監査の手順は「/4 と (1−α) を入れたか」「単位をそろえたか」「上限と現実を分けたか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい Te = 254.5823 K と ε = 0.7788 です。次の⑦では、測定値から物性へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で 360.0338 K、罠②で 278.3260 K、罠③で 393.6124 K、罠④で 390.0794 W/m² の混同、罠⑤で 5800000.0000 K、罠⑥で 14.8333 対 7.4167 W/m²、罠⑦で 302.7511 K（差 14.7511 K）、罠⑧で 239.1952 対 255.5000 K であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：放射の測定は物性を測る実験</h2>
+<p>逆算測定をします。射出の逆算では、衛星が測る射出 OLR = 240.0000 W/m² から Te = (240.0000/σ)^¼ = <strong>255.0686 K</strong> が戻ります。放射率の逆算では、Ts = 288.0000 K と Te = 254.5823 K から ε = <strong>0.7788</strong> が戻ります。アルベドの逆算では、Te = 273.0000 K に必要な吸収は σ·273.0000⁴ = <strong>314.9442 W/m²</strong> で、α = 1−4×314.9442/1361.0000 = <strong>0.0744</strong>——温室効果なしでは α ≦ 0.0744 でないと地表が凍結域を避けられないという逆算です。太陽定数の逆算では、Te と α から S0 = 4σTe⁴/(1−α) = <strong>1361.0000 W/m²</strong> が戻ります。強制力の逆算では、CO2 倍増 ΔF = 5.3500·ln2 = <strong>3.7083 W/m²</strong>、Planck 応答 λ0 = 3.7422 W/(m²·K) から無フィードバックの温度上昇は ΔT0 = <strong>0.9909 K</strong> です。平衡気候感度 ECS = 3.0000 K のモデルでは λ = 3.7083/3.0000 = <strong>1.2361 W/(m²·K)</strong> で、フィードバック係数 f = 1−λ/λ0 = <strong>0.6697</strong>——フィードバックが応答を約3倍に増幅します。4倍増では ΔF = 7.4167 W/m²、ΔT0 = 1.9819 K、ECS のモデルでは 6.0000 K です。図では、ΔF の倍増回数への比例と、測定値から物性への逆算の箱が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>逆算</th><th>条件</th></tr>
+<tr><td>OLR = 240.0000 W/m²</td><td>Te = 255.0686 K</td><td>(OLR/σ)^¼</td></tr>
+<tr><td>Ts = 288.0000 K・Te = 254.5823 K</td><td>ε = 0.7788</td><td>2−2/(Ts/Te)⁴</td></tr>
+<tr><td>Te = 273.0000 K（必要な吸収 314.9442 W/m²）</td><td>α上限 = 0.0744</td><td>温室効果なしの凍結回避</td></tr>
+<tr><td>Te・α</td><td>S0 = 1361.0000 W/m²</td><td>4σTe⁴/(1−α)</td></tr>
+<tr><td>ΔF = 3.7083 W/m²・ECS = 3.0000 K</td><td>λ = 1.2361 W/(m²·K)、f = 0.6697</td><td>λ0 = 3.7422 との比</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiativeBalanceAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。ΔF対倍増回数0.0000・3.7083・7.4167、α上限0.0744、OLRからTe、TsとTeからε、ΔFとECSからλへの逆算の箱。"></svg>
+<script type="application/json" id="scene-radiativeBalanceAuditMap-inverse">{"type":"radiativeBalanceAuditMap","phase":"inverse","sigma":5.67e-8,"S0":1361,"alpha":0.3,"Ts":288,"g":9.8,"cp":1004,"Rd":287,"gammaObs":6.5,"wien":2897.772,"co2coef":5.35,"Tsun":5800,"olrInv":240,"ecs":3}</script>
+<p>逆算測定の監査をします。決め手は「測定値を厳密値のまま戻し、往復で確かめる」です。α上限 0.0744 で Te が 273.0000 K に戻ること、λ·ECS = ΔF の往復、ΔF が倍増回数に比例することが監査点です。監査の手順は「逆算を往復したか」「仮定（ε 固定・ECS のモデル）を明記したか」「ln の比例を読んだか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>α上限 0.0744、λ = 1.2361 W/(m²·K)、f = 0.6697 です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ OLR 240.0000 W/m² から Te = 255.0686 K、Ts・Te から ε = 0.7788、Te = 273.0000 K から α上限 0.0744（必要な吸収 314.9442 W/m²）、S0 = 1361.0000 W/m²、ΔF = 3.7083 W/m²・ΔT0 = 0.9909 K・λ = 1.2361 W/(m²·K)・f = 0.6697 であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：反射が増えれば凍る</h2>
+<p>変化と極限を監査します。アルベドの変化では（ε = 0.7788 固定）、α = 0.0000 で Te = 278.3260 K・Ts = <strong>314.8604 K</strong>、α = 0.1500 で 267.2443/302.3241 K、α = 0.3000 で 254.5823/288.0000 K、α = 0.5000 で 234.0433/<strong>264.7649 K</strong>、α = 0.6000 で 221.3445/<strong>250.3992 K</strong> です。Te は (1−α)^¼ で緩やかに下がりますが、α = 0.5000 以上では Ts が 273.0000 K を下回り、氷が増えて α がさらに上がる凍結のフィードバック（スノーボール）に入ります。太陽定数の変化では、S0 が 10.0000 % 増えると Te = <strong>260.7213 K</strong>（S0^¼ の比例）、Ts = <strong>294.9447 K</strong> です。極限では、ε→0 で Ts→Te = 254.5823 K（大気の保温が消える）、ε→1 で Ts→302.7511 K（1層黒体の上限）、τ→∞ で透過率→0（吸収が飽和し、ε→1 の極限に近づく）です。CO2 の変化では、ΔF は倍増回数に比例し、10倍増でも ΔF = 12.3188 W/m²——ln の飽和が強制力の伸びを抑えます。<strong>つり合いが Te を決め、ε と α が Ts の運命を分ける</strong>ことがこの監査の結論です。図では、α 変化の Te・Ts 曲線と凍結線、S0 変化の棒が見えます。これで監査は閉じます。吸収フラックス・Te・Ts・G・ε・Γ・He・ΔF・λ という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>α</th><th>0.0000</th><th>0.1500</th><th>0.3000</th><th>0.5000</th><th>0.6000</th></tr>
+<tr><th>Te（K）</th><td>278.3260</td><td>267.2443</td><td>254.5823</td><td>234.0433</td><td>221.3445</td></tr>
+<tr><th>Ts（K・ε固定）</th><td>314.8604</td><td>302.3241</td><td>288.0000</td><td>264.7649</td><td>250.3992</td></tr>
+</table>
+<table>
+<tr><th>極限・変化</th><th>変化前</th><th>変化後</th></tr>
+<tr><td>S0 +10.0000 %</td><td>Te = 254.5823 K・Ts = 288.0000 K</td><td>Te = 260.7213 K・Ts = 294.9447 K</td></tr>
+<tr><td>ε→0（極限）</td><td>Ts = 288.0000 K</td><td>Ts→254.5823 K（Te に一致）</td></tr>
+<tr><td>ε→1（極限）</td><td>Ts = 288.0000 K</td><td>Ts→302.7511 K（1層黒体の上限）</td></tr>
+<tr><td>CO2 10倍増</td><td>ΔF = 3.7083 W/m²（2倍増）</td><td>ΔF = 12.3188 W/m²（ln の飽和）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiativeBalanceAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。α変化のTs314.8604から250.3992K、Te221.3445K、凍結273.0000Kの線、S0+10%で294.9447K。"></svg>
+<script type="application/json" id="scene-radiativeBalanceAuditMap-limit">{"type":"radiativeBalanceAuditMap","phase":"limit","sigma":5.67e-8,"S0":1361,"alpha":0.3,"Ts":288,"g":9.8,"cp":1004,"Rd":287,"gammaObs":6.5,"wien":2897.772,"co2coef":5.35,"Tsun":5800,"olrInv":240,"ecs":3}</script>
+<p>変化と極限の監査をします。α の変化では、Te∝(1−α)^¼ の緩やかな下がりと、Ts が 273.0000 K を割る凍結域への入口が要点です。S0 の変化では、Te∝S0^¼ の比例が要点です。極限では、ε→0 で保温が消え、ε→1 で上限に達し、τ→∞ で吸収が飽和すること、モデルの適用範囲（ε 固定の仮定）が要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>α = 0.0000 で Ts = 314.8604 K、α = 0.6000 で 250.3992 K（凍結域）、S0+10.0000 % で Ts = 294.9447 K、ε→0 で Ts→Te、ε→1 で 302.7511 K が上限です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ α = 0.0000/0.1500/0.3000/0.5000/0.6000 で Te = 278.3260/267.2443/254.5823/234.0433/221.3445 K・Ts = 314.8604/302.3241/288.0000/264.7649/250.3992 K、S0+10.0000 % で Te = 260.7213 K・Ts = 294.9447 K、ε→0 で Ts→Te・ε→1 で 302.7511 K、CO2 10倍増で ΔF = 12.3188 W/m² であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：大気放射収支と温室効果を監査しました。①放射収支と有効温度の監査では、球平均の吸収 238.1750 W/m² と Te = 254.5823 K、G = 151.9044 W/m² を見ました。②大気層モデルの監査では、ε = 0.7788 と Ta = 242.1782 K、黒体層の上限を見ました。③気温減率と放射対流の監査では、He = 5.1412 km と Γd = 9.7610 K/km、対流の上限を見ました。④スペクトルと吸収の監査では、Wien ピーク 0.4996/10.0617 μm と透過率、τ = 1.5089 を見ました。⑤グラフの監査では、σT⁴ の接線 λ0 = 3.7422 W/(m²·K) と Ts–ε 曲線の読み方を見ました。⑥罠の監査では、/4・α・混同・単位・ln・ε = 1・対流の8つを見ました。⑦逆算測定では、OLR・ε・α上限 0.0744・λ の逆算を見ました。⑧変化と極限の監査では、α 変化と凍結、S0 変化、ε の極限を見ました。主シナリオの吸収は 238.1750 W/m²、Te は 254.5823 K、G は 151.9044 W/m²、ε は 0.7788 です。放射収支と有効温度・大気層モデル・気温減率と放射対流・スペクトルと吸収で切り分け、橋渡し量「吸収フラックス・Te・Ts・G・ε・Γ・He・ΔF・λ」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="geothermal-audit-map.html">組み合わせ問題KY：切り分けマップ第132問 地熱と熱流量の監査——温度勾配が熱の流れを決め、熱伝導率が地温を語る：切り分けマップ→熱伝導と熱流量の監査→地温勾配と地温の監査→熱源と熱収支の監査→移流と対流の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KY は熱の出入り q0 = qr+A·D の収支を見る問題で、本問は放射の収支で出入りをつり合わせます。地熱 75.0000 mW/m² に対し放射の吸収は 238.1750 W/m² です）、<a href="xray-attenuation-audit-map.html">組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KD は透過率で放射の減衰を見る問題で、本問では透過率 e^−τ が ε = 0.7788 を決めます。τ = 1.5089 で吸収率が ε に戻ります）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRadiativeBalanceAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
