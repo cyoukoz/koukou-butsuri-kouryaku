@@ -1853,6 +1853,12 @@
   <p><a href="content/mechanics/apparent-depth-audit-map.html">切り分けマップ第103問 見かけの深さの監査——d/n は真上の顔、斜めは tan の顔：切り分けマップ→屈折条件の監査→見かけの深さの監査→スネルの窓の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-apparent-depth-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題JW：切り分けマップ第104問 蜃気楼の監査——逃げ水は連続の全反射、鏡ではない：切り分けマップ→屈折条件の監査→転回条件の監査→逃げ水と像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第104問。屈折条件の切り分け（n = 1 + C/T_K は与えられたモデル、n cosγ が不変。θc = 89.5362°は法線から、γc = 0.4638°は水平から）と転回の切り分け（n(z_t) = n1 cosγ、R = 15263.9960 m。γ = 0.3000°で z_t = 0.2908 m、弧は解析解123.5452 m）とモデルの切り分け（臨界角は一致し、端は2層197.6712 m・連続259.4441 m と61.7729 m 違う）と像の切り分け（鏡像は2層の顔。連続像は X = 400.0000 m で442.0094 m に届かず像なし）（切り分けマップ→屈折条件→転回条件→逃げ水と像→グラフ→罠→逆算→変化→極限）で切り、橋渡し量（n cosγ・Δn・γc・z_t・R）でつなぐ。設定は上空20.0000℃・路面直上60.0000℃、目1.6000 m、層0.5000 m。JV（見かけの深さ）とは違い、JV は sinθc = 0.7500 で臨界角48.5904°の水→空気の監査で、JW は n2/n1 = 0.9999672 で89.5362°まで法線に張り付く空気どうしの監査。JP（音の屈折）とは違い、JP は R = 6800.0000 m の音線の転回で、JW は R = 15263.9960 m（2.2447倍）の光線の転回。①屈折条件：Δn = 3.2766×10⁻⁵、近似は水では0.8954°ずれる。②転回条件：転回距離は656.8936 m から259.4441 m、円近似との差0.0024 m。③逃げ水と像：帯27.8254′、太陽との比1.1500、物体像は321.2157 m から（2層）。④グラフ：γc の比1.1896は√Δn、連続は切片61.7729 m の直線。⑤罠：鏡像・基準・全反射の言葉・逃げる理由・圧力・上位・モデル距離。⑥逆算：x = 200.0000 m から58.9509℃（2層モデルでの逆算）、モデル違いは41.9632℃。⑦変化：80℃で166.1702 m、0.8000 atm で220.9982 m、層1.0000 m で321.2171 m、上位0.3622°。⑧極限：21℃で1174.7577 m、ダクト勾配の417.3874倍でも符号逆・0.5000 m で転回止まり。橋渡し量は「n cosγ・Δn・γc・z_t・R」。</p>
+  <p><a href="content/mechanics/mirage-audit-map.html">切り分けマップ第104問 蜃気楼の監査——逃げ水は連続の全反射、鏡ではない：切り分けマップ→屈折条件の監査→転回条件の監査→逃げ水と像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-mirage-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -2673,6 +2679,8 @@
       p.comboRainbowAuditMapDone ? '進捗：組み合わせ問題JU：切り分けマップ第102問 虹の監査——偏向の最小が色の輪を作る：切り分けマップ→偏向条件の監査→最小偏向の監査→色の監査→反射率と偏光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JU：切り分けマップ第102問 虹の監査——偏向の最小が色の輪を作る：切り分けマップ→偏向条件の監査→最小偏向の監査→色の監査→反射率と偏光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-apparent-depth-audit-map').textContent =
       p.comboApparentDepthAuditMapDone ? '進捗：組み合わせ問題JV：切り分けマップ第103問 見かけの深さの監査——d/n は真上の顔、斜めは tan の顔：切り分けマップ→屈折条件の監査→見かけの深さの監査→スネルの窓の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JV：切り分けマップ第103問 見かけの深さの監査——d/n は真上の顔、斜めは tan の顔：切り分けマップ→屈折条件の監査→見かけの深さの監査→スネルの窓の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-mirage-audit-map').textContent =
+      p.comboMirageAuditMapDone ? '進捗：組み合わせ問題JW：切り分けマップ第104問 蜃気楼の監査——逃げ水は連続の全反射、鏡ではない：切り分けマップ→屈折条件の監査→転回条件の監査→逃げ水と像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題JW：切り分けマップ第104問 蜃気楼の監査——逃げ水は連続の全反射、鏡ではない：切り分けマップ→屈折条件の監査→転回条件の監査→逃げ水と像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3014,6 +3022,7 @@
     document.getElementById('progress-combo-prism-dispersion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-rainbow-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-apparent-depth-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-mirage-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
