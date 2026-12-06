@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題JY：切り分けマップ第106問 光学機器の監査——倍率は角度、分解能は回折が決める：切り分けマップ→倍率条件の監査→顕微鏡の監査→望遠鏡の監査→分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題JY：切り分けマップ第106問 光学機器の監査——倍率は角度、分解能は回折が決める：切り分けマップ→倍率条件の監査→顕微鏡の監査→望遠鏡の監査→分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>光学機器（虫眼鏡・顕微鏡・望遠鏡）を監査します。設定は明視距離 D = 250.0000 mm を基準とし、顕微鏡は対物 f_o = 4.0000 mm・物体距離 a = 4.1000 mm（焦点のすぐ外）・接眼 f_e = 25.0000 mm、望遠鏡は対物 f_o = 1000.0000 mm・口径100.0000 mm・接眼 f_e = 25.0000 mm です。求めるものは、(1) 倍率条件（横倍率と角倍率の切り分け）、(2) 顕微鏡の総合倍率と感度、(3) 望遠鏡の符号・射出瞳・表面輝度、(4) 回折が決める分解能、(5) グラフの形、(6) 罠7つ、(7) 倍率からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、顕微鏡の総合倍率は明視距離像で <strong>440.0000 倍</strong>、望遠鏡はケプラー式で <strong>−40.0000 倍</strong>（倒立）です。分解能は望遠鏡で <strong>1.3840 秒角</strong>、顕微鏡（乾式）で <strong>516.1538 nm</strong> です。核心は、<strong>倍率は視角を決めるが、見える細かさは回折（口径と NA）が決める</strong>ということです。倍率だけを上げても、ぼやけが大きくなるだけで細部は増えません（空倍率）。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>横倍率と角倍率</strong>です。横倍率は像の実寸と物体の実寸の比、角倍率は視角の比であり、別の量です。対物の40.0000倍は前者、接眼の11.0000倍は後者です。2つ目は、<strong>「+1」の条件</strong>です。虫眼鏡の倍率は像が無限遠なら D/f_e、明視距離なら D/f_e + 1 であり、条件を言わない倍率は不完全です。3つ目は、<strong>倍率と分解能の混同</strong>です。接眼を短くすれば倍率は上がりますが、分解能は口径と NA で決まり動きません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→倍率条件の監査→顕微鏡の監査→望遠鏡の監査→分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「倍率の切り分け（横倍率は実寸、角倍率は視角）」「結像の切り分け（対物は実像、接眼は虫眼鏡）」「明るさの切り分け（射出瞳と瞳の大小が表面輝度を決める）」「細かさの切り分け（分解能は回折、倍率は角度）」です。橋渡し量は、横倍率 m_o = b/a・角倍率 M = D/f_e（+1）・θmin = 1.22λ/D・NA = n sinθ・射出瞳 D/|M| です。</p>
+<p><strong>モデルの明記：</strong>レンズは薄レンズとし、結像は 1/f = 1/a + 1/b、横倍率は m = −b/a の符号で倒立を表します（本問では大きさを主に述べ、符号は望遠鏡の像の向きで監査します）。明視距離250.0000 mm は倍率表示の約束事であり、個人差があることを⑥で監査します。分解能は円形開口のレイリー限界 θmin = 1.22λ/D（JD の単スリット暗線 a sinθ = mλ が与える λ/a という尺度の円形開口版であり、係数1.22は円形のエアリー像の最初の暗環です）と、顕微鏡の dmin = 0.61λ/NA で計算します。有効倍率の目安「約1000×NA」は経験則として使い、厳密な境界としては使いません。肉眼の分解能は約60.0000秒角、暗所の瞳は7.0000 mm、月の距離は384400 km、大気のシーイングは約1秒角と置きます。収差は無視し、回折限界で監査します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>虫眼鏡（f = 25.0000 mm）</td><td>10.0000倍 / 11.0000倍</td><td>M = D/f、D/f + 1</td></tr>
+<tr><td>顕微鏡の総合倍率</td><td>400.0000倍 / 440.0000倍</td><td>m_o × M（m_o = 40.0000）</td></tr>
+<tr><td>望遠鏡の倍率</td><td>−40.0000倍（倒立）</td><td>M = −f_o/f_e</td></tr>
+<tr><td>射出瞳と表面輝度</td><td>2.5000 mm、0.1276倍</td><td>D/|M|、（射出瞳/瞳）²</td></tr>
+<tr><td>分解能</td><td>1.3840秒角、516.1538 nm</td><td>1.22λ/D、0.61λ/NA</td></tr>
+<tr><td>逆算</td><td>a = 4.1000 mm</td><td>a = f_o（1 + 1/m_o）</td></tr>
+</table>
+<p>土台になっている問題：<a href="lens-audit-map.html">組み合わせ問題JA：切り分けマップ第82問 レンズの監査——像は光線の交点、倍率は符号で読む：切り分けマップ→結像の監査→共役点と倍率の監査→虚像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JA は単レンズの結像と横倍率の監査でした。JY はその結像を2段重ね、対物の横倍率に接眼の角倍率を掛ける橋を監査します）、<a href="single-slit-diffraction-audit-map.html">組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JD は暗線 a sinθ = mλ で回折の角度尺度 λ/a を監査しました。JY の 1.22λ/D はその円形開口版であり、係数1.22はエアリー像の最初の暗環です）、<a href="optical-fiber-audit-map.html">組み合わせ問題JS：切り分けマップ第100問 光ファイバーの監査——全反射は閉じ込め、広がりは速さの代償：切り分けマップ→屈折条件の監査→全反射と臨界角の監査→導光と受光の監査→端面反射と時間の広がりの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（JS は NA = 0.4200 の受光の監査でした。JY の顕微鏡の NA = n sinθ は同じ橋を「集められる角度の上限」として使い、油浸で1を超える顔を監査します）、<a href="thin-film-audit-map.html">組み合わせ問題JX：切り分けマップ第105問 薄膜干渉の監査——往復 2nd と位相反転が色を決める：切り分けマップ→光路条件の監査→斜入射の監査→くさび膜の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JX は前問で、光路差と位相の監査でした。JY は波動の回折が幾何光学の倍率に上限を与える顔を監査します）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で倍率条件を監査します。②で顕微鏡を監査します。③で望遠鏡を監査します。④で分解能を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①倍率条件の監査</td><td>角倍率は視角の比、基準は明視距離</td><td>D/f と D/f + 1</td><td><strong>11.0000倍</strong></td></tr>
+<tr><td>②顕微鏡の監査</td><td>物体は焦点のすぐ外、実の中間像</td><td>総合倍率と感度</td><td><strong>40.0000倍</strong></td></tr>
+<tr><td>③望遠鏡の監査</td><td>符号は像の向き、射出瞳は D/|M|</td><td>鏡筒長と表面輝度</td><td><strong>−40.0000倍</strong></td></tr>
+<tr><td>④分解能の監査</td><td>θmin = 1.22λ/D、dmin = 0.61λ/NA</td><td>有効倍率と空倍率</td><td><strong>1.3840秒角</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>倍率は接眼、分解能は口径・NA</td><td>2枚の曲線の独立性</td><td><strong>140.0000倍</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>横/角・条件・符号への立ち返り</td><td>罠7つ</td><td><strong>0.1276倍</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>倍率→対物倍率→物体位置</td><td>逆算と感度</td><td><strong>4.1000 mm</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>口径・油浸・シーイング・波長</td><td>2つの壁</td><td><strong>221.4521 nm</strong></td></tr>
+</table>
+<ul>
+<li>① 倍率条件——f = 25.0000 mm で10.0000/11.0000倍、物体位置22.7273 mm です</li>
+<li>② 顕微鏡——b = 164.0000 mm、m_o = 40.0000倍、総合440.0000倍です</li>
+<li>③ 望遠鏡——−40.0000倍と+40.0000倍、射出瞳2.5000 mm、表面輝度0.1276倍です</li>
+<li>④ 分解能——1.3840秒角、516.1538 nm、必要倍率43.3514倍です</li>
+<li>⑤ グラフ——倍率は双曲線+40の漸近、分解能は1/D で独立です</li>
+<li>⑥ 罠：横/角の混同・「+1」・空倍率・符号・焦点内側・明るさ・約束事、の7つです</li>
+<li>⑦ 逆算——440.0000倍から a = 4.1000 mm、感度の幅は0.0045 mm です</li>
+<li>⑧ 極限——シーイング約1秒角と dmin の下限221.4521 nm が壁です</li>
+</ul>
+<p>図の縮尺：マップの下段は0.2000 px/倍です。①の視角は110.0000 px/rad（角度を誇張）、棒は6.5000 px/倍です。②は横が破断縮尺（a と b の実寸比は数値で示す）、縦は1.2000 px/倍、感度の棒は4.4000 px/倍、虚像の棒は0.9000 px/mmです。③は鏡筒0.2400 px/mm、瞳18.0000 px/mm、輝度190.0000 px/倍です。④は78.0000 px/秒角と0.3400 px/nmです。⑤は左が横1.1800 px/mm・縦0.1450 px/倍、右が横0.1450 px/mm・縦52.0000 px/秒角です。⑥は3.3000 px/秒角と0.8500 px/mmです。⑦のズーム棒は36000.0000 px/mmです。⑧は88.0000 px/秒角、0.3400 px/nm、0.1000 px/倍です。縦横の縮尺が違うため図の角度は誇張されていますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-opticalInstrumentsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、総合倍率の3つの顔（本機440.0000倍、有効上限約650.0000倍、空倍率1040.0000倍）。"></svg>
+<script type="application/json" id="scene-opticalInstrumentsAuditMap-map">{"type":"opticalInstrumentsAuditMap","phase":"map","Dnear":250,"feEye":25,"fe50":50,"fe10":10,"foMicro":4,"aMicro":4.1,"aSensLo":4.09,"aSensHi":4.11,"aTrap":3.9,"objMm":0.01,"fieldNum":18,"foTele":1000,"feTele":25,"aperMm":100,"pupilMm":7,"lamNm":550,"moonDeg":0.5,"moonDistKm":384400,"eyeArcsec":60,"naDry":0.65,"naOil":1.4,"nOil":1.515,"aperVaryMm":200,"aperLimitM":10,"measLo":430,"measHi":450,"seeingArcsec":1}</script>
+
+<div class="step" id="step1">
+<h2>① 倍率条件の監査：倍率は視角の比</h2>
+<p>倍率条件を監査します。裸眼の基準は「明視距離250.0000 mm に置いた物体の視角」です。物体高25.0000 mm なら裸眼の視角は atan（25/250）= 0.0997 rad です。虫眼鏡（f_e = 25.0000 mm）で物体を焦点に置くと像は無限遠にでき、視角は atan（25/25）= 0.7854 rad となり、角倍率は D/f_e = 10.0000倍です。物体を焦点より内側22.7273 mm（焦点より2.2727 mm 内側）に置くと像は明視距離に結び、視角は atan（275/250）= 0.8330 rad、角倍率は D/f_e + 1 = 11.0000倍です。「+1」は像の位置の違いであり、どちらも正しい値です。条件を言わない「10倍」は不完全な記述です。f_e = 50.0000 mm なら5.0000/6.0000倍、f_e = 10.0000 mm なら25.0000/26.0000倍であり、短い接眼ほど「+1」の相対差は小さくなります。ここで横倍率と切り分けます。明視距離像の横倍率は像の実寸と物体の実寸の比として11.0000倍ですが、無限遠像には実寸がありません。倍率とは視角の比であって、像の実寸の比ではないことが、この段の監査点です。図では、上段に裸眼・無限遠像・明視距離像の視角、下段に接眼ごとの倍率の棒が見えます。次の②では、顕微鏡を監査します。</p>
+<svg class="fig" data-scene="scene-opticalInstrumentsAuditMap-mag" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="倍率条件。視角は裸眼0.0997rad、無限遠像10.0000倍、明視距離像11.0000倍。接眼25/50/10mmの倍率は10・11、5・6、25・26倍。"></svg>
+<script type="application/json" id="scene-opticalInstrumentsAuditMap-mag">{"type":"opticalInstrumentsAuditMap","phase":"mag","Dnear":250,"feEye":25,"fe50":50,"fe10":10,"foMicro":4,"aMicro":4.1,"aSensLo":4.09,"aSensHi":4.11,"aTrap":3.9,"objMm":0.01,"fieldNum":18,"foTele":1000,"feTele":25,"aperMm":100,"pupilMm":7,"lamNm":550,"moonDeg":0.5,"moonDistKm":384400,"eyeArcsec":60,"naDry":0.65,"naOil":1.4,"nOil":1.515,"aperVaryMm":200,"aperLimitM":10,"measLo":430,"measHi":450,"seeingArcsec":1}</script>
+<p>倍率条件の監査をします。決め手は「倍率は視角の比であり、基準は明視距離の裸眼」です。「+1」が像の位置の違いであることと、物体位置22.7273 mm が焦点の内側であることが、2つの監査点です。監査の手順は「像が無限遠か明視距離かを述べたか」「横倍率と角倍率を切り分けたか」です。次の②では、顕微鏡を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>角倍率 M = D/f_e（+1）です。次の②では、対物の横倍率40.0000倍にこの角倍率を掛ける橋を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① f_e = 25.0000 mm で無限遠像10.0000倍・明視距離像11.0000倍、50.0000 mm で5.0000/6.0000倍、10.0000 mm で25.0000/26.0000倍であること、明視距離像の物体位置が22.7273 mm（焦点より2.2727 mm 内側）であること、倍率が像の実寸の比ではなく視角の比であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 顕微鏡の監査：対物の実像×接眼の虫眼鏡</h2>
+<p>顕微鏡を監査します。対物 f_o = 4.0000 mm、物体距離 a = 4.1000 mm（焦点の0.1000 mm 外）では、レンズの式から像距離 b = 164.0000 mm、横倍率 m_o = b/a = 40.0000倍です。鏡筒長（対物の後側焦点から中間像まで）は L = b − f_o = 160.0000 mm であり、m_o = L/f_o = 40.0000倍と一致します。物体0.0100 mm（10 μm）は中間像0.4000 mm になります。視野数18.0000 mm なら標本面の視野直径は18/40 = 0.4500 mm です。感度を監査します。a = 4.0900 mm では b = 181.7778 mm・m_o = 44.4444倍（+11.1111%）、a = 4.1100 mm では b = 149.4545 mm・m_o = 36.3636倍（−9.0909%）です。0.0100 mm のずれで倍率が約1割動く、焦点近傍の結像は敏感です。罠の芽も監査します。a = 3.9000 mm（焦点の内側）では b = −156.0000 mm の虚像になり、実の中間像ができません。顕微鏡の物体は必ず焦点のすぐ外に置きます。総合倍率は接眼25.0000 mm で無限遠像400.0000倍、明視距離像440.0000倍（40 × 11）です。横倍率と角倍率を掛けてよいのは、中間像を「明視距離に置いた物体」とみなす橋があるからです。図では、上段に対物の中間像（倒立）と接眼、下段に感度の棒と虚像の棒が見えます。次の③では、望遠鏡を監査します。</p>
+<svg class="fig" data-scene="scene-opticalInstrumentsAuditMap-micro" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="顕微鏡の光路。物体0.0100mm、対物で中間像0.4000mm・40.0000倍、b=164.0000mm。感度はa=4.09で44.4444倍、4.11で36.3636倍、3.90では虚像-156.0000mm。"></svg>
+<script type="application/json" id="scene-opticalInstrumentsAuditMap-micro">{"type":"opticalInstrumentsAuditMap","phase":"micro","Dnear":250,"feEye":25,"fe50":50,"fe10":10,"foMicro":4,"aMicro":4.1,"aSensLo":4.09,"aSensHi":4.11,"aTrap":3.9,"objMm":0.01,"fieldNum":18,"foTele":1000,"feTele":25,"aperMm":100,"pupilMm":7,"lamNm":550,"moonDeg":0.5,"moonDistKm":384400,"eyeArcsec":60,"naDry":0.65,"naOil":1.4,"nOil":1.515,"aperVaryMm":200,"aperLimitM":10,"measLo":430,"measHi":450,"seeingArcsec":1}</script>
+<p>顕微鏡の監査をします。決め手は「対物の横倍率に接眼の角倍率を掛ける」です。感度が非対称（+11.1111%/−9.0909%）であることと、焦点内側では実像ができないことが、2つの監査点です。監査の手順は「b をレンズの式で求めたか」「L/f_o と一致するか」「a = 3.9000 mm の符号を述べたか」です。次の③では、望遠鏡を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>b = 164.0000 mm、m_o = 40.0000倍、L = 160.0000 mm です。感度は44.4444倍と36.3636倍、罠は b = −156.0000 mm です。総合は400.0000/440.0000倍です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② b = 164.0000 mm・m_o = 40.0000倍・L = 160.0000 mm で L/f_o と一致すること、物体0.0100 mm が中間像0.4000 mm・視野直径0.4500 mm であること、感度が a = 4.0900 mm で44.4444倍（+11.1111%）・4.1100 mm で36.3636倍（−9.0909%）であること、a = 3.9000 mm で b = −156.0000 mm の虚像になること、総合が400.0000/440.0000倍であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 望遠鏡の監査：符号と射出瞳</h2>
+<p>望遠鏡を監査します。ケプラー式（対物1000.0000 mm・接眼25.0000 mm）の角倍率は M = −f_o/f_e = −40.0000倍であり、負号は倒立を表します。鏡筒長は f_o + f_e = 1025.0000 mm です。ガリレイ式（接眼が凹レンズ f_e = −25.0000 mm）では M = +40.0000倍（正立）、鏡筒長は975.0000 mm です。符号は像の向きの監査であり、接眼が対物の焦点の手前に来ることが鏡筒の短さに現れます。月（視直径0.5000°）の像は対物焦点面で f_o tanθ = 8.7269 mm、見かけの視角は40 × 0.5000° = 20.0000°です。射出瞳は口径/|M| = 2.5000 mm です。暗所の瞳7.0000 mm に対して最低有効倍率は100/7 = 14.2857倍であり、これ以下では光が瞳からはみ出して無駄になります。明るさを監査します。拡がった天体（月・星雲）の表面輝度は裸眼を超えず、（2.5000/7.0000）² = 0.1276倍と射出瞳が瞳より小さい分だけ暗くなります。望遠鏡で月が「明るく」なるわけではなく、視角が大きくなって見やすくなるのです。明るくなるのは点光源（星）であり、集光面積の分だけ明るくなります。図では、上段に鏡筒長と焦点の前後、下段に射出瞳と表面輝度が見えます。次の④では、分解能を監査します。</p>
+<svg class="fig" data-scene="scene-opticalInstrumentsAuditMap-tele" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="望遠鏡の比較。ケプラーは-40.0000倍・鏡筒1025.0000mm、ガリレイは+40.0000倍・975.0000mm。射出瞳2.5000mm対瞳7.0000mm、表面輝度0.1276倍。"></svg>
+<script type="application/json" id="scene-opticalInstrumentsAuditMap-tele">{"type":"opticalInstrumentsAuditMap","phase":"tele","Dnear":250,"feEye":25,"fe50":50,"fe10":10,"foMicro":4,"aMicro":4.1,"aSensLo":4.09,"aSensHi":4.11,"aTrap":3.9,"objMm":0.01,"fieldNum":18,"foTele":1000,"feTele":25,"aperMm":100,"pupilMm":7,"lamNm":550,"moonDeg":0.5,"moonDistKm":384400,"eyeArcsec":60,"naDry":0.65,"naOil":1.4,"nOil":1.515,"aperVaryMm":200,"aperLimitM":10,"measLo":430,"measHi":450,"seeingArcsec":1}</script>
+<p>望遠鏡の監査をします。決め手は「倍率は f_o/f_e であり、符号は像の向き」です。射出瞳が瞳より小さいと表面輝度が落ちることと、点光源と拡がった天体を切り分けることが、2つの監査点です。監査の手順は「M の符号を述べたか」「射出瞳から最低有効倍率を求めたか」「表面輝度の比を2乗で求めたか」です。次の④では、分解能を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>ケプラー−40.0000倍・1025.0000 mm、ガリレイ+40.0000倍・975.0000 mm です。月の像は8.7269 mm・見かけ20.0000°、射出瞳2.5000 mm、表面輝度0.1276倍、最低有効倍率14.2857倍です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ケプラーが−40.0000倍・鏡筒長1025.0000 mm、ガリレイが+40.0000倍・975.0000 mm であること、月の像が8.7269 mm・見かけの視角20.0000°であること、射出瞳2.5000 mm・最低有効倍率14.2857倍であること、拡がった天体の表面輝度が0.1276倍で裸眼を超えないことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 分解能の監査：回折が決める上限</h2>
+<p>分解能を監査します。望遠鏡（口径100.0000 mm、λ = 550.0000 nm）のレイリー限界は θmin = 1.22λ/D = 6.7100×10⁻⁶ rad = 1.3840秒角です。月面では384400 km 先の2579.3240 m の細部までが限界です。肉眼の分解能約60.0000秒角までこの限界を引き上げるのに必要な倍率は60/1.3840 = 43.3514倍です。本機の40.0000倍では見かけは55.3615秒角と肉眼の限界にわずかに届かず、分解能をあと少し引き上げる余地が残ります（倍率と分解能のつり合い）。顕微鏡では dmin = 0.61λ/NA です。乾式 NA = 0.6500（θ = 40.5416°）で516.1538 nm、油浸 NA = 1.4000（n = 1.5150、θ = 67.5319°）で239.6429 nm です。有効倍率の目安は約1000×NA（経験則）であり、乾式では約650倍までが有効です。本機440.0000倍は有効範囲内ですが、接眼を10.0000 mm に替えると1040.0000倍となり、分解能は516.1538 nm のままです。これが空倍率であり、大きくぼやけるだけです。倍率を上げれば細かく見える、は誤りです。図では、上段に θmin の口径依存、下段に dmin の NA 依存と空倍率の境が見えます。次の⑤では、グラフを監査します。</p>
+<svg class="fig" data-scene="scene-opticalInstrumentsAuditMap-resol" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="分解能。θminは口径50/100/200/1000mmで2.7681/1.3840/0.6920/0.1384秒角。dminは乾式516.1538nm、油浸239.6429nm、下限221.4521nm。"></svg>
+<script type="application/json" id="scene-opticalInstrumentsAuditMap-resol">{"type":"opticalInstrumentsAuditMap","phase":"resol","Dnear":250,"feEye":25,"fe50":50,"fe10":10,"foMicro":4,"aMicro":4.1,"aSensLo":4.09,"aSensHi":4.11,"aTrap":3.9,"objMm":0.01,"fieldNum":18,"foTele":1000,"feTele":25,"aperMm":100,"pupilMm":7,"lamNm":550,"moonDeg":0.5,"moonDistKm":384400,"eyeArcsec":60,"naDry":0.65,"naOil":1.4,"nOil":1.515,"aperVaryMm":200,"aperLimitM":10,"measLo":430,"measHi":450,"seeingArcsec":1}</script>
+<p>分解能の監査をします。決め手は「細かさは回折が決め、倍率は角度を決める」です。40.0000倍の見かけ55.3615秒角が肉眼の限界60.0000秒角に届かないことと、1000×NA が経験則の目安であることが、2つの監査点です。監査の手順は「θmin を rad と秒角の両方で求めたか」「空倍率で dmin が不変であることを述べたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>θmin = 1.3840秒角、月面2579.3240 m、必要倍率43.3514倍です。dmin は乾式516.1538 nm・油浸239.6429 nm、有効上限は約650倍です。1040.0000倍は空倍率です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ θmin = 6.7100×10⁻⁶ rad = 1.3840秒角・月面の細部2579.3240 m であること、必要倍率43.3514倍に対して40.0000倍の見かけが55.3615秒角と肉眼の限界に届かないこと、dmin が乾式516.1538 nm（θ = 40.5416°）・油浸239.6429 nm（θ = 67.5319°）であること、1040.0000倍が空倍率で dmin が不変であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：2枚は独立</h2>
+<p>グラフを監査します。総合倍率–f_e 曲線（明視距離像）は、f_e = 10/25/50/100 mm で1040.0000/440.0000/240.0000/140.0000倍です。形は双曲線に40の漸近が付いたもので、f_e → ∞ でも対物の40.0000倍が残ります。接眼を長くしても総合倍率は40倍を下回りません。θmin–D 曲線は、D = 50/100/200/1000 mm で2.7681/1.3840/0.6920/0.1384秒角と1/D で減ります。2枚のグラフは独立です。左は接眼（f_e）だけで動き、右は口径（D）だけで動きます。倍率のグラフを動かしても分解能のグラフは動きません。この独立性が「倍率を上げても分解能は上がらない」のグラフの顔です。顕微鏡でも同じで、総合倍率は接眼で、dmin は NA で決まります。図では、左に総合倍率–f_e、右に θmin–D の曲線が見えます。次の⑥では、罠7つを監査します。</p>
+<svg class="fig" data-scene="scene-opticalInstrumentsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフ。左は総合倍率-f_e曲線（1040.0000/440.0000/240.0000/140.0000倍、漸近40.0000倍）、右はθmin-D曲線（2.7681/1.3840/0.6920/0.1384秒角）。"></svg>
+<script type="application/json" id="scene-opticalInstrumentsAuditMap-graph">{"type":"opticalInstrumentsAuditMap","phase":"graph","Dnear":250,"feEye":25,"fe50":50,"fe10":10,"foMicro":4,"aMicro":4.1,"aSensLo":4.09,"aSensHi":4.11,"aTrap":3.9,"objMm":0.01,"fieldNum":18,"foTele":1000,"feTele":25,"aperMm":100,"pupilMm":7,"lamNm":550,"moonDeg":0.5,"moonDistKm":384400,"eyeArcsec":60,"naDry":0.65,"naOil":1.4,"nOil":1.515,"aperVaryMm":200,"aperLimitM":10,"measLo":430,"measHi":450,"seeingArcsec":1}</script>
+<p>グラフの監査をします。決め手は「左は接眼、右は口径で動き、互いに独立」です。漸近40.0000倍が対物の横倍率であることと、θmin が1/D であることが、2つの監査点です。監査の手順は「曲線上の点が②④の数値と一致するか」「漸近の意味を述べたか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>総合倍率は1040.0000/440.0000/240.0000/140.0000倍で漸近40.0000倍、θmin は2.7681/1.3840/0.6920/0.1384秒角です。2枚は独立です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 総合倍率が f_e = 10/25/50/100 mm で1040.0000/440.0000/240.0000/140.0000倍であり漸近が対物の40.0000倍であること、θmin が D = 50/100/200/1000 mm で2.7681/1.3840/0.6920/0.1384秒角と1/D であること、2枚のグラフが独立であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「倍率は倍率」——横倍率と角倍率の混同です。対物の40.0000倍は実像の大きさの比、接眼の11.0000倍は視角の比であり、掛けてよいのは「中間像を明視距離の物体とみなす」橋があるからです。罠②：「この虫眼鏡は10倍」——D/f_e と D/f_e + 1 の条件忘れです。像が無限遠か明視距離かで変わり、条件なしの倍率は不完全です。罠③：「倍率を上げれば細かく見える」——分解能は回折（口径・NA）が決め、1040.0000倍の空倍率はぼやけを拡大するだけです。罠④：「望遠鏡の倍率は f_e/f_o」——逆転の罠です。正しくは f_o/f_e であり、倒立はケプラー式の−40.0000倍の符号に現れます。罠⑤：「焦点に近づけるほど倍率が上がる」——外側から近づく場合だけです。a = 3.9000 mm（内側）では b = −156.0000 mm の虚像になり実像ができません。罠⑥：「望遠鏡で月が明るくなる」——拡がった像の表面輝度は0.1276倍と裸眼以下です。明るくなるのは点光源と、視角が大きくなって見やすいことです。罠⑦：「250 mm は絶対の基準」——明視距離250.0000 mm は約束事であり個人差があります。倍率の数字はこの約束の上にあります。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①横/角の混同</td><td>倍率は1種類</td><td>横40.0000倍（実寸）と角11.0000倍（視角）は別物</td></tr>
+<tr><td>②「+1」</td><td>条件なしの10倍</td><td>無限遠像10.0000倍、明視距離像11.0000倍</td></tr>
+<tr><td>③空倍率</td><td>倍率↑で細かく見える</td><td>1040.0000倍でも dmin は516.1538 nm のまま</td></tr>
+<tr><td>④逆転と符号</td><td>M = f_e/f_o</td><td>M = −f_o/f_e = −40.0000倍（倒立）</td></tr>
+<tr><td>⑤焦点内側</td><td>近づけるほど倍率↑</td><td>a = 3.9000 mm で b = −156.0000 mm（虚像）</td></tr>
+<tr><td>⑥明るさ</td><td>月が明るくなる</td><td>表面輝度0.1276倍、裸眼以下</td></tr>
+<tr><td>⑦約束事</td><td>250 mm は絶対</td><td>明視距離は約束事（個人差あり）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-opticalInstrumentsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。40倍の見かけ55.3615秒角は肉眼の限界60.0000秒角に届かない。像距離はa=4.10で実像164.0000mm、a=3.90で虚像-156.0000mm。"></svg>
+<script type="application/json" id="scene-opticalInstrumentsAuditMap-trap">{"type":"opticalInstrumentsAuditMap","phase":"trap","Dnear":250,"feEye":25,"fe50":50,"fe10":10,"foMicro":4,"aMicro":4.1,"aSensLo":4.09,"aSensHi":4.11,"aTrap":3.9,"objMm":0.01,"fieldNum":18,"foTele":1000,"feTele":25,"aperMm":100,"pupilMm":7,"lamNm":550,"moonDeg":0.5,"moonDistKm":384400,"eyeArcsec":60,"naDry":0.65,"naOil":1.4,"nOil":1.515,"aperVaryMm":200,"aperLimitM":10,"measLo":430,"measHi":450,"seeingArcsec":1}</script>
+<p>罠の検出には、横/角・条件・符号への立ち返りが必要です。「実寸か視角か、像は無限遠か明視距離か、符号は何を表すか」に立ち返れば、7つの罠はすべて防げます。③の罠では⑤の2枚のグラフの独立性が、⑤の罠では b の符号の棒が検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は横40.0000倍と角11.0000倍、罠②は10.0000/11.0000倍、罠③は516.1538 nm 不変、罠④は−40.0000倍、罠⑤は−156.0000 mm、罠⑥は0.1276倍、罠⑦は250.0000 mm の約束です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 横倍率40.0000倍と角倍率11.0000倍が別物であること、倍率が像の位置で10.0000/11.0000倍に変わること、1040.0000倍でも dmin が516.1538 nm のままであること、望遠鏡が−40.0000倍と倒立であること、a = 3.9000 mm で虚像になること、月の表面輝度が0.1276倍であること、明視距離が約束事であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：倍率は物体位置の物差し</h2>
+<p>逆算を監査します。顕微鏡の総合倍率440.0000倍（明視距離像）と接眼25.0000 mm（11.0000倍）から、対物倍率 m_o = 440/11 = 40.0000倍が得られ、物体位置は a = f_o（1 + 1/m_o）= 4.1000 mm と逆算できます。感度も監査します。総合倍率の読みが430.0000〜450.0000倍にずれると、a は4.0978〜4.1023 mm（幅0.0045 mm）です。倍率の読みは物体位置の精密測定になります。望遠鏡では、射出瞳2.5000 mm と口径100.0000 mm から |M| = 40.0000倍が得られ、鏡筒長1025.0000 mm と合わせると f_e = 1025/41 = 25.0000 mm、f_o = 1000.0000 mm と対物と接眼を分離できます。分解能の逆算では、二重星1.3840秒角が分離できれば口径 D ≧ 100.0000 mm という下限が読めます。逆算の閉じは、得られた値から元の観測へ戻れることです。a = 4.1000 mm からは b = 164.0000 mm へ戻り、f_e = 25.0000 mm と f_o = 1000.0000 mm からは鏡筒長1025.0000 mm へ戻ります。図では、逆算の鎖、a のズーム棒、望遠鏡の分離が見えます。次の⑧では、変化と極限を監査します。</p>
+<svg class="fig" data-scene="scene-opticalInstrumentsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。総合440.0000倍からm_o=40.0000倍、a=4.1000mm。読み430〜450倍でaは4.0978〜4.1023mm。射出瞳からf_e=25.0000mm、f_o=1000.0000mm。"></svg>
+<script type="application/json" id="scene-opticalInstrumentsAuditMap-inverse">{"type":"opticalInstrumentsAuditMap","phase":"inverse","Dnear":250,"feEye":25,"fe50":50,"fe10":10,"foMicro":4,"aMicro":4.1,"aSensLo":4.09,"aSensHi":4.11,"aTrap":3.9,"objMm":0.01,"fieldNum":18,"foTele":1000,"feTele":25,"aperMm":100,"pupilMm":7,"lamNm":550,"moonDeg":0.5,"moonDistKm":384400,"eyeArcsec":60,"naDry":0.65,"naOil":1.4,"nOil":1.515,"aperVaryMm":200,"aperLimitM":10,"measLo":430,"measHi":450,"seeingArcsec":1}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。総合倍率から対物倍率を割り出し、レンズの式を逆に解いて物体位置へ戻し、感度で誤差を伝播させます。逆算の閉じの点検は、得られた値から b = 164.0000 mm と鏡筒長1025.0000 mm へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>m_o = 40.0000倍、a = 4.1000 mm です。読み430.0000〜450.0000倍で a は4.0978〜4.1023 mm（幅0.0045 mm）です。望遠鏡は f_e = 25.0000 mm・f_o = 1000.0000 mm、口径の下限は100.0000 mm です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 総合440.0000倍から m_o = 40.0000倍・a = 4.1000 mm が逆算できること、読み430.0000〜450.0000倍で a が4.0978〜4.1023 mm（幅0.0045 mm）であること、射出瞳2.5000 mm と鏡筒長1025.0000 mm から f_e = 25.0000 mm・f_o = 1000.0000 mm が分離できること、二重星1.3840秒角から D ≧ 100.0000 mm が読めることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：2つの壁</h2>
+<p>変化と極限を監査します。変化A（口径）：D = 200.0000 mm では θmin = 0.6920秒角と半分になり、集光は4倍＝1.5051等級深くなります。倍率は接眼次第で不変です。変化B（油浸）：NA が0.6500→1.4000 で dmin は516.1538→239.6429 nm になります。n = 1.5150 の油が sinθ の上限1を超える NA を許します（JS の NA と同じ橋です）。極限A（倍率）：f_e → 0 で M → ∞ ですが分解能は不変です。f_e = 5.0000 mm では2040.0000倍となり、空倍率の極限は「無限に大きくぼやけた像」です。極限B（口径）：D = 10.0000 m では θmin = 0.0138秒角ですが、大気のシーイング約1秒角が地上では上限になります。回折限界と環境限界の切り分けです。極限C（顕微鏡）：可視光550.0000 nm・NA の上限 n = 1.5150 でも dmin は221.4521 nm で止まります。波長より細かい構造は光学顕微鏡では原理的に見えません。図では、θmin とシーイングの壁、dmin の下限、空倍率の極限が見えます。これで監査は閉じます。m_o・M・θmin・NA・射出瞳という橋渡し量がすべての数値を決めています。</p>
+<svg class="fig" data-scene="scene-opticalInstrumentsAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。θminはD=100で1.3840、200で0.6920、10mで0.0138秒角、シーイング約1秒角が壁。dminは516.1538/239.6429/221.4521nm。f_e=5mmで2040.0000倍の空倍率。"></svg>
+<script type="application/json" id="scene-opticalInstrumentsAuditMap-limit">{"type":"opticalInstrumentsAuditMap","phase":"limit","Dnear":250,"feEye":25,"fe50":50,"fe10":10,"foMicro":4,"aMicro":4.1,"aSensLo":4.09,"aSensHi":4.11,"aTrap":3.9,"objMm":0.01,"fieldNum":18,"foTele":1000,"feTele":25,"aperMm":100,"pupilMm":7,"lamNm":550,"moonDeg":0.5,"moonDistKm":384400,"eyeArcsec":60,"naDry":0.65,"naOil":1.4,"nOil":1.515,"aperVaryMm":200,"aperLimitM":10,"measLo":430,"measHi":450,"seeingArcsec":1}</script>
+<p>変化と極限の監査をします。Aでは、口径が分解能と集光を変え倍率は変えないことが要点です。Bでは、油の屈折率が NA の上限を押し上げることが要点です。極限では、シーイングと波長という2つの壁が回折限界の先にあることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>D = 200.0000 mm で0.6920秒角・1.5051等級深いです。油浸で239.6429 nm、下限221.4521 nm です。D = 10.0000 m でも0.0138秒角はシーイング約1秒角に止められます。f_e = 5.0000 mm の2040.0000倍は空倍率です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ D = 200.0000 mm で θmin = 0.6920秒角・集光4倍＝1.5051等級深いこと、油浸で dmin が239.6429 nm・下限221.4521 nm であること、D = 10.0000 m の0.0138秒角がシーイング約1秒角に止められること、f_e = 5.0000 mm の2040.0000倍が空倍率の極限であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第106問です。切り分けでは、倍率は視角を決めるが細かさは回折が決めることを見ました。①倍率条件の監査では、「+1」が像の位置の違いであることを見ました。②顕微鏡の監査では、横倍率と角倍率の積と焦点近傍の感度を見ました。③望遠鏡の監査では、符号と射出瞳が像の向きと明るさを決めることを見ました。④分解能の監査では、1.22λ/D と0.61λ/NA が細かさの上限を決めることを見ました。⑤グラフの監査では、倍率と分解能の2枚が独立であることを見ました。⑥罠の監査では、横/角の混同など7つの取り違えを見ました。⑦逆算測定では、倍率が物体位置の物差しになることを見ました。⑧変化と極限の監査では、シーイングと波長という2つの壁を見ました。倍率・結像・明るさ・細かさで切り分け、橋渡し量「m_o・M・θmin・NA・射出瞳」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="lens-audit-map.html">組み合わせ問題JA：切り分けマップ第82問 レンズの監査——像は光線の交点、倍率は符号で読む：切り分けマップ→結像の監査→共役点と倍率の監査→虚像の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JA は単レンズの結像の監査です。JY の2段結像はここへつながります）、<a href="single-slit-diffraction-audit-map.html">組み合わせ問題JD：切り分けマップ第85問 単スリット回折の監査——暗線は a sinθ = mλ、幅は λL/a：切り分けマップ→暗線の監査→中央の明るさの幅の監査→強さとエネルギーの監査→ヤングとの重ね合わせの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JD は回折の角度尺度 λ/a の監査です。JY の1.22λ/D はその円形開口版です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboOpticalInstrumentsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

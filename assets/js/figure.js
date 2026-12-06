@@ -23319,6 +23319,229 @@ function thinFilmAuditMapForces(data) {
   return [];
 }
 
+function opticalInstrumentsAuditMapDerived(data) {
+  const Dnear = data.Dnear, feEye = data.feEye, fe50 = data.fe50, fe10 = data.fe10;
+  const foMicro = data.foMicro, aMicro = data.aMicro, aSensLo = data.aSensLo, aSensHi = data.aSensHi, aTrap = data.aTrap;
+  const objMm = data.objMm, fieldNum = data.fieldNum;
+  const foTele = data.foTele, feTele = data.feTele, aperMm = data.aperMm, pupilMm = data.pupilMm;
+  const lamNm = data.lamNm, moonDeg = data.moonDeg, moonDistKm = data.moonDistKm, eyeArcsec = data.eyeArcsec;
+  const naDry = data.naDry, naOil = data.naOil, nOil = data.nOil;
+  const aperVaryMm = data.aperVaryMm, aperLimitM = data.aperLimitM, measLo = data.measLo, measHi = data.measHi, seeingArcsec = data.seeingArcsec;
+  // 光学機器の監査：JA（レンズの監査）の結像を2段重ね、横倍率（像の実寸の比）と
+  // 角倍率（視角の比）を切り分ける。分解能は JD（単スリット回折：暗線 a sinθ=mλ の
+  // λ/a という尺度）の円形開口版 1.22λ/D（レイリー限界）と、JS（光ファイバー）の
+  // NA=n sinθ が決める。倍率を上げても分解能は上がらない（空倍率）ことが結論の芯。
+  // 橋渡し量は m_o=b/a・M=D/f_e(+1)・θmin=1.22λ/D・NA・射出瞳 D/|M|。
+  // 判定はすべて厳密な値から行い、丸めた表示からは判定しない。
+  const rad = (deg) => deg * Math.PI / 180;
+  const degOf = (r) => r * 180 / Math.PI;
+  const arcsecOf = (r) => r * 180 * 3600 / Math.PI;
+  const imgB = (f, a) => 1 / (1 / f - 1 / a); // レンズの式 1/f=1/a+1/b
+  // ①倍率条件：虫眼鏡の角倍率。像が無限遠なら D/f、明視距離なら D/f+1。
+  const magOf = (fe) => ({ fe, mInf: Dnear / fe, mNear: Dnear / fe + 1, aNear: Dnear * fe / (Dnear + fe) });
+  const mags = [magOf(feEye), magOf(fe50), magOf(fe10)];
+  const aNear25 = mags[0].aNear, fMinusA = feEye - aNear25;
+  // 視角の厳密値（物体高 h=25.0000mm を図の基準にする）。
+  const hObj = 25;
+  const thNaked = Math.atan(hObj / Dnear);
+  const thInf = Math.atan(hObj / feEye);
+  const thNear = Math.atan(mags[0].mNear * hObj / Dnear);
+  // ②顕微鏡：対物の横倍率 × 接眼の角倍率。物体は焦点のすぐ外。
+  const bMicro = imgB(foMicro, aMicro), moMicro = bMicro / aMicro;
+  const tubeL = bMicro - foMicro, moFromL = tubeL / foMicro;
+  const imgMm = objMm * moMicro, fieldMm = fieldNum / moMicro;
+  const sensOf = (a) => { const b = imgB(foMicro, a); return { a, b, mo: b / a }; };
+  const sens = [sensOf(aSensLo), sensOf(aMicro), sensOf(aSensHi)];
+  const trapB = imgB(foMicro, aTrap), trapMo = trapB / aTrap;
+  const sensPctLo = (sens[0].mo - moMicro) / moMicro * 100;
+  const sensPctHi = (sens[2].mo - moMicro) / moMicro * 100;
+  const totInf = moMicro * mags[0].mInf, totNear = moMicro * mags[0].mNear;
+  const totFe10 = moMicro * mags[2].mNear;
+  const totFe5 = moMicro * (Dnear / 5 + 1);
+  // ③望遠鏡：ケプラー M=-f_o/f_e（倒立）、ガリレイは接眼が凹で正立。
+  const mKep = -foTele / feTele, tubeKep = foTele + feTele;
+  const mGal = -foTele / (-feTele), tubeGal = foTele - feTele;
+  const moonImgMm = foTele * Math.tan(rad(moonDeg));
+  const moonAppDeg = Math.abs(mKep) * moonDeg;
+  const exitPupil = aperMm / Math.abs(mKep);
+  const minUsefulM = aperMm / pupilMm;
+  const brightRatio = Math.pow(exitPupil / pupilMm, 2);
+  // ④分解能：円形開口のレイリー限界 1.22λ/D と顕微鏡 0.61λ/NA。
+  const lamM = lamNm * 1e-9;
+  const thMinOf = (dMm) => 1.22 * lamM / (dMm / 1000);
+  const thMin = thMinOf(aperMm), thMinArc = arcsecOf(thMin);
+  const moonDetailM = thMin * moonDistKm * 1000;
+  const mNeed = eyeArcsec / thMinArc;
+  const appAt40 = thMinArc * Math.abs(mKep);
+  const dminOf = (na) => 0.61 * lamNm / na;
+  const dminDry = dminOf(naDry), dminOil = dminOf(naOil), dminFloor = dminOf(nOil);
+  const thDryDeg = degOf(Math.asin(naDry)), thOilDeg = degOf(Math.asin(naOil / nOil));
+  const usefulDry = 1000 * naDry, usefulOil = 1000 * naOil;
+  const thTable = [50, 100, 200, 1000].map((dMm) => ({ dMm, arc: arcsecOf(thMinOf(dMm)) }));
+  // ⑤グラフ：総合倍率-f_e（双曲線+40の漸近）と θmin-D（1/D）。2枚は独立。
+  const mtotOf = (fe) => moMicro * (Dnear / fe + 1);
+  const graphM = [10, 25, 50, 100].map((fe) => ({ fe, m: mtotOf(fe) }));
+  // ⑦逆算：総合倍率→対物倍率→物体位置。望遠鏡は射出瞳と鏡筒長から分離。
+  const invMo = totNear / mags[0].mNear;
+  const invA = foMicro * (1 + 1 / invMo);
+  const invAOf = (mtot) => foMicro * (1 + mags[0].mNear / mtot);
+  const invALo = invAOf(measHi), invAHi = invAOf(measLo);
+  const invMTel = aperMm / exitPupil;
+  const invFeTel = tubeKep / (invMTel + 1), invFoTel = invMTel * invFeTel;
+  const invDminMm = 1.22 * lamM / (thMinArc / (180 * 3600) * Math.PI) * 1000;
+  // ⑧変化と極限：口径2倍、油浸、f_e→0、D=10m とシーイング、dmin の下限。
+  const thVaryArc = arcsecOf(thMinOf(aperVaryMm));
+  const magGain = 2.5 * Math.log10(Math.pow(aperVaryMm / aperMm, 2));
+  const thLimitArc = arcsecOf(1.22 * lamM / aperLimitM);
+  // ---- 図の幾何 ----
+  const pt = (x, y) => ({ x, y });
+  const seg = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
+  const barH = (x, y, val, scale, hh) => ({ x, y, h: hh || 9, val, scale, w: val * scale, endX: x + val * scale });
+  // ⓪マップ：8箱と下段の「倍率の3つの顔」（本機・有効上限・空倍率）。
+  const mapBoxes = [
+    { x: 6, y: 38, w: 90, h: 48 }, { x: 105, y: 38, w: 90, h: 48 },
+    { x: 204, y: 38, w: 90, h: 48 }, { x: 303, y: 38, w: 90, h: 48 },
+    { x: 303, y: 96, w: 90, h: 48 }, { x: 204, y: 96, w: 90, h: 48 },
+    { x: 105, y: 96, w: 90, h: 48 }, { x: 6, y: 96, w: 90, h: 48 },
+  ];
+  const mapArrows = [
+    seg(96, 62, 105, 62), seg(195, 62, 204, 62), seg(294, 62, 303, 62),
+    seg(348, 86, 348, 96), seg(303, 120, 294, 120), seg(204, 120, 195, 120), seg(105, 120, 96, 120),
+  ];
+  const mapBars = [
+    Object.assign(barH(96, 196, totNear, 0.20), { tag: '本機' }),
+    Object.assign(barH(96, 220, usefulDry, 0.20), { tag: '有効上限' }),
+    Object.assign(barH(96, 244, totFe10, 0.20), { tag: '空倍率' }),
+  ];
+  const mapG = { boxes: mapBoxes, arrows: mapArrows, bars: mapBars, pxM: 0.20 };
+  // ①倍率条件：上段は視角（角度×110px/rad で誇張）、下段は M の棒。
+  const magEye = pt(55, 138), magX = 300, magPxRad = 110;
+  const magRays = [
+    { tag: 'naked', th: thNaked, seg: seg(magEye.x, magEye.y, magX, magEye.y - thNaked * magPxRad) },
+    { tag: 'inf', th: thInf, seg: seg(magEye.x, magEye.y, magX, magEye.y - thInf * magPxRad) },
+    { tag: 'near', th: thNear, seg: seg(magEye.x, magEye.y, magX, magEye.y - thNear * magPxRad) },
+  ];
+  const magAxis = seg(40, 138, 360, 138);
+  const magBars = [];
+  mags.forEach((mg, i) => {
+    magBars.push(Object.assign(barH(96, 192 + i * 33, mg.mInf, 6.5), { fe: mg.fe, kind: 'inf' }));
+    magBars.push(Object.assign(barH(96, 208 + i * 33, mg.mNear, 6.5), { fe: mg.fe, kind: 'near' }));
+  });
+  const magG = { eye: magEye, rays: magRays, axis: magAxis, bars: magBars, pxRad: magPxRad, imgX: magX };
+  // ②顕微鏡：上段は光路（横は破断縮尺、縦は横倍率×1.2px）、下段は感度の棒。
+  const miAxisY = 92, miObjX = 58, miLensX = 112, miImgX = 292, miEyeX = 348;
+  const miObjH = 1.2, miImgH = moMicro * 1.2;
+  const miObjTop = pt(miObjX, miAxisY - miObjH), miImgBot = pt(miImgX, miAxisY + miImgH);
+  const miRayC = seg(miObjTop.x, miObjTop.y, miImgBot.x, miImgBot.y);
+  const miRayP = seg(miObjTop.x, miObjTop.y, miLensX, miObjTop.y);
+  const miRayF = seg(miLensX, miObjTop.y, miImgBot.x, miImgBot.y);
+  const miAxis = seg(36, miAxisY, 372, miAxisY);
+  const miBars = sens.map((s, i) => Object.assign(barH(96, 200 + i * 24, s.mo, 4.4), { a: s.a }));
+  const miTrapBar = barH(96, 272, Math.abs(trapB), 0.9);
+  const microG = {
+    axisY: miAxisY, objX: miObjX, lensX: miLensX, imgX: miImgX, eyeX: miEyeX,
+    objTop: miObjTop, imgBot: miImgBot, rayC: miRayC, rayP: miRayP, rayF: miRayF, axis: miAxis,
+    pxLat: 1.2, bars: miBars, trapBar: miTrapBar,
+    objSeg: seg(miObjX, miAxisY, miObjX, miAxisY - miObjH),
+    imgSeg: seg(miImgX, miAxisY, miImgX, miAxisY + miImgH),
+  };
+  // ③望遠鏡：上段は鏡筒長の棒（0.24px/mm）、下段は射出瞳と表面輝度。
+  const teX0 = 96, tePx = 0.24;
+  const teBars = [
+    Object.assign(barH(teX0, 66, tubeKep, tePx, 12), { tag: 'kep' }),
+    Object.assign(barH(teX0, 98, tubeGal, tePx, 12), { tag: 'gal' }),
+  ];
+  const teFocalX = teX0 + foTele * tePx;
+  const puBars = [
+    Object.assign(barH(96, 176, exitPupil, 18), { tag: 'exit' }),
+    Object.assign(barH(96, 198, pupilMm, 18), { tag: 'eye' }),
+  ];
+  const brBars = [
+    Object.assign(barH(96, 240, 1, 190), { tag: 'naked' }),
+    Object.assign(barH(96, 262, brightRatio, 190), { tag: 'tele' }),
+  ];
+  const teleG = { bars: teBars, focalX: teFocalX, pxTube: tePx, x0: teX0, puBars, brBars };
+  // ④分解能：上段 θmin-D、下段 dmin-NA と有効/空倍率。
+  const reBars = thTable.map((t, i) => Object.assign(barH(96, 62 + i * 24, t.arc, 78), { dMm: t.dMm }));
+  const dmBars = [
+    Object.assign(barH(96, 196, dminDry, 0.34), { tag: 'dry' }),
+    Object.assign(barH(96, 218, dminOil, 0.34), { tag: 'oil' }),
+    Object.assign(barH(96, 240, dminFloor, 0.34), { tag: 'floor' }),
+  ];
+  const reG = { bars: reBars, dmBars };
+  // ⑤グラフ：左 Mtot-f_e、右 θmin-D。
+  const gBaseY = 248, gTopY = 66;
+  const gLx = (fe) => 58 + (fe - 8) * 1.18, gLy = (m) => gBaseY - m * 0.145;
+  const curveM = [];
+  for (let fe = 8; fe <= 120; fe += 4) curveM.push({ fe, m: mtotOf(fe), x: gLx(fe), y: gLy(mtotOf(fe)) });
+  const ptsM = graphM.map((p) => ({ fe: p.fe, m: p.m, x: gLx(p.fe), y: gLy(p.m) }));
+  const gRx = (dMm) => 232 + (dMm - 40) * 0.145, gRy = (arc) => gBaseY - arc * 52;
+  const curveT = [];
+  for (let dMm = 40; dMm <= 1000; dMm += 40) { const arc = arcsecOf(thMinOf(dMm)); curveT.push({ dMm, arc, x: gRx(dMm), y: gRy(arc) }); }
+  const ptsT = thTable.map((t) => ({ dMm: t.dMm, arc: t.arc, x: gRx(t.dMm), y: gRy(t.arc) }));
+  const graphG = {
+    baseY: gBaseY, topY: gTopY, curveM, ptsM, curveT, ptsT,
+    axisLX: seg(58, gBaseY, 196, gBaseY), axisLY: seg(58, gBaseY, 58, gTopY),
+    axisRX: seg(232, gBaseY, 376, gBaseY), axisRY: seg(232, gBaseY, 232, gTopY),
+    asymY: gLy(moMicro), pxM: 0.145, pxArc: 52,
+  };
+  // ⑥罠：見かけの角度と目の限界、表面輝度、像距離の符号。
+  const trBars = [
+    Object.assign(barH(96, 66, appAt40, 3.3), { tag: 'app' }),
+    Object.assign(barH(96, 88, eyeArcsec, 3.3), { tag: 'eye' }),
+  ];
+  const trB = [
+    Object.assign(barH(200, 150, bMicro, 0.85), { tag: 'real' }),
+    Object.assign(barH(200 - Math.abs(trapB) * 0.85, 174, Math.abs(trapB), 0.85), { tag: 'virt' }),
+  ];
+  const trapG = { bars: trBars, bBars: trB, zeroX: 200 };
+  // ⑦逆算：鎖の箱と a のズーム棒、望遠鏡の分離。
+  const invBoxes = [{ x: 30, y: 58, w: 100, h: 44 }, { x: 150, y: 58, w: 100, h: 44 }, { x: 270, y: 58, w: 100, h: 44 }];
+  const invArrows = [seg(130, 80, 150, 80), seg(250, 80, 270, 80)];
+  const invPxA = 36000, invCx = 200;
+  const invBar = barH(invCx - (aMicro - invALo) * invPxA, 160, invAHi - invALo, invPxA, 12);
+  const invMark = seg(invCx, 152, invCx, 180);
+  const invG = { boxes: invBoxes, arrows: invArrows, bar: invBar, mark: invMark, pxA: invPxA, cx: invCx };
+  // ⑧変化と極限：θmin の棒とシーイングの壁、dmin の下限、空倍率の極限。
+  const liBars = [
+    Object.assign(barH(96, 62, thMinArc, 88), { tag: 'd100' }),
+    Object.assign(barH(96, 84, thVaryArc, 88), { tag: 'd200' }),
+    Object.assign(barH(96, 106, thLimitArc, 88), { tag: 'd10m' }),
+  ];
+  const liSeeX = 96 + seeingArcsec * 88;
+  const liSee = seg(liSeeX, 54, liSeeX, 122);
+  const liDm = [
+    Object.assign(barH(96, 176, dminDry, 0.34), { tag: 'dry' }),
+    Object.assign(barH(96, 198, dminOil, 0.34), { tag: 'oil' }),
+    Object.assign(barH(96, 220, dminFloor, 0.34), { tag: 'floor' }),
+  ];
+  const liEmpty = [
+    Object.assign(barH(96, 256, usefulDry, 0.10), { tag: 'useful' }),
+    Object.assign(barH(96, 272, totFe5, 0.10), { tag: 'fe5' }),
+  ];
+  const limitG = { bars: liBars, see: liSee, seeX: liSeeX, dmBars: liDm, emptyBars: liEmpty };
+  return {
+    Dnear, feEye, fe50, fe10, foMicro, aMicro, aSensLo, aSensHi, aTrap, objMm, fieldNum,
+    foTele, feTele, aperMm, pupilMm, lamNm, moonDeg, moonDistKm, eyeArcsec,
+    naDry, naOil, nOil, aperVaryMm, aperLimitM, measLo, measHi, seeingArcsec,
+    mags, aNear25, fMinusA, hObj, thNaked, thInf, thNear,
+    bMicro, moMicro, tubeL, moFromL, imgMm, fieldMm, sens, trapB, trapMo,
+    sensPctLo, sensPctHi, totInf, totNear, totFe10, totFe5,
+    mKep, tubeKep, mGal, tubeGal, moonImgMm, moonAppDeg, exitPupil, minUsefulM, brightRatio,
+    thMin, thMinArc, moonDetailM, mNeed, appAt40, dminDry, dminOil, dminFloor,
+    thDryDeg, thOilDeg, usefulDry, usefulOil, thTable, graphM,
+    invMo, invA, invALo, invAHi, invMTel, invFeTel, invFoTel, invDminMm,
+    thVaryArc, magGain, thLimitArc,
+    mapG, magG, microG, teleG, reG, graphG, trapG, invG, limitG,
+  };
+}
+
+function opticalInstrumentsAuditMapForces(data) {
+  opticalInstrumentsAuditMapDerived(data);
+  return [];
+}
+
+
 function projectileRangeMapDerived(data) {
   const v0 = data.v0, g = data.g;
   const hHoriz = data.hHoriz, hCliff = data.hCliff, hCliffVary = data.hCliffVary;
@@ -41154,6 +41377,22 @@ if (type === 'slopeRailInductionTerminalMap') {
       derived: d,
       center: { x: 200, y: 150 }, centerDot: false,
       forces: thinFilmAuditMapForces(data),
+    };
+  }
+  if (type === 'opticalInstrumentsAuditMap') {
+    const d = opticalInstrumentsAuditMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      Dnear: data.Dnear, feEye: data.feEye, fe50: data.fe50, fe10: data.fe10,
+      foMicro: data.foMicro, aMicro: data.aMicro, aSensLo: data.aSensLo, aSensHi: data.aSensHi, aTrap: data.aTrap,
+      objMm: data.objMm, fieldNum: data.fieldNum,
+      foTele: data.foTele, feTele: data.feTele, aperMm: data.aperMm, pupilMm: data.pupilMm,
+      lamNm: data.lamNm, moonDeg: data.moonDeg, moonDistKm: data.moonDistKm, eyeArcsec: data.eyeArcsec,
+      naDry: data.naDry, naOil: data.naOil, nOil: data.nOil,
+      aperVaryMm: data.aperVaryMm, aperLimitM: data.aperLimitM, measLo: data.measLo, measHi: data.measHi, seeingArcsec: data.seeingArcsec,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: opticalInstrumentsAuditMapForces(data),
     };
   }
   if (type === 'projectileRangeMap') {
@@ -73514,6 +73753,150 @@ if (scene.type === 'projectileRangeMap') {
       if (!(g.arrows[0].x1 === g.boxes[0].x + g.boxes[0].w && g.arrows[0].x2 === g.boxes[1].x)) return ['マップの矢印が一致しません'];
     }
   }
+  if (scene.type === 'opticalInstrumentsAuditMap') {
+    const d = scene.derived;
+    const near = (x, c, tol) => Math.abs(x - c) <= tol;
+    const rel = (x, c) => Math.abs(x - c) <= Math.abs(c) * 1e-9 + 1e-30;
+    const near4 = (x, c) => Math.abs(x - c) <= 5.1e-5; // 小数4桁の表示値との一致
+    const checkBarsH = (bars) => bars.every((b) => near(b.w, b.val * b.scale, 1e-9) && near(b.endX, b.x + b.w, 1e-9));
+    // 厳密式の再計算（derived とは別経路で書く）。レンズの式は b=f·a/(a-f) の形、
+    // 秒角は 206264.8062… の換算でも検算する。
+    const bOf = (f, a) => f * a / (a - f);
+    const arcOf = (r) => r * 206264.80624709636;
+    // 与件：明視距離250・接眼25/50/10・対物4.0000/a=4.1000（感度4.0900/4.1100、罠3.9000）・
+    // 物体0.0100mm・視野数18・望遠鏡1000/25・口径100・瞳7・λ550nm・月0.5000°/384400km・
+    // 肉眼60秒角・NA0.6500/1.4000・油1.5150・口径変化200・極限10m・読み430〜450・シーイング1秒角。
+    if (!near(d.Dnear, 250, 1e-12) || !near(d.feEye, 25, 1e-12) || !near(d.fe50, 50, 1e-12) || !near(d.fe10, 10, 1e-12)) return ['与件（明視距離・接眼）が一致しません'];
+    if (!near(d.foMicro, 4, 1e-12) || !near(d.aMicro, 4.1, 1e-12) || !near(d.aSensLo, 4.09, 1e-12) || !near(d.aSensHi, 4.11, 1e-12) || !near(d.aTrap, 3.9, 1e-12)) return ['与件（顕微鏡対物）が一致しません'];
+    if (!near(d.objMm, 0.01, 1e-15) || !near(d.fieldNum, 18, 1e-12) || !near(d.foTele, 1000, 1e-9) || !near(d.feTele, 25, 1e-12)) return ['与件（物体・望遠鏡）が一致しません'];
+    if (!near(d.aperMm, 100, 1e-12) || !near(d.pupilMm, 7, 1e-12) || !near(d.lamNm, 550, 1e-12) || !near(d.moonDeg, 0.5, 1e-15) || !near(d.moonDistKm, 384400, 1e-6)) return ['与件（口径・月）が一致しません'];
+    if (!near(d.eyeArcsec, 60, 1e-12) || !near(d.naDry, 0.65, 1e-15) || !near(d.naOil, 1.4, 1e-15) || !near(d.nOil, 1.515, 1e-15)) return ['与件（分解能）が一致しません'];
+    if (!near(d.aperVaryMm, 200, 1e-12) || !near(d.aperLimitM, 10, 1e-12) || !near(d.measLo, 430, 1e-12) || !near(d.measHi, 450, 1e-12) || !near(d.seeingArcsec, 1, 1e-15)) return ['与件（変化・逆算・極限）が一致しません'];
+    // ①倍率条件：M=D/f と D/f+1、明視距離像の物体位置22.7273mm。
+    {
+      const eM = [[25, 10.0000, 11.0000], [50, 5.0000, 6.0000], [10, 25.0000, 26.0000]];
+      for (let k = 0; k < 3; k++) {
+        if (!near4(d.mags[k].mInf, eM[k][1]) || !near4(d.mags[k].mNear, eM[k][2])) return ['①角倍率が一致しません: f=' + eM[k][0]];
+        if (!rel(d.mags[k].mInf, 250 / eM[k][0]) || !rel(d.mags[k].mNear - d.mags[k].mInf, 1)) return ['①D/f と +1 の厳密式が一致しません: f=' + eM[k][0]];
+        if (!rel(1 / d.mags[k].aNear, 1 / eM[k][0] + 1 / 250)) return ['①明視距離像のレンズの式が一致しません: f=' + eM[k][0]];
+      }
+      if (!near4(d.aNear25, 22.7273) || !near4(d.fMinusA, 2.2727) || !(d.aNear25 < 25)) return ['①物体位置22.7273mmが一致しません'];
+      if (!rel(d.thNaked, Math.atan(25 / 250)) || !rel(d.thInf, Math.atan(25 / 25)) || !rel(d.thNear, Math.atan(275 / 250))) return ['①視角の厳密式が一致しません'];
+      if (!(d.thNear > d.thInf && d.thInf > d.thNaked)) return ['①視角の大小が一致しません'];
+      // 図の幾何：視角の線は角度×縮尺、棒は M×縮尺で検算する。
+      const g = d.magG;
+      for (const r of g.rays) if (!near((g.eye.y - r.seg.y2) / g.pxRad, r.th, 1e-9) || !near(r.seg.x2, g.imgX, 1e-9)) return ['①図の視角の線が一致しません: ' + r.tag];
+      if (!checkBarsH(g.bars)) return ['①倍率の棒が一致しません'];
+      for (const b of g.bars) if (!rel(b.val, b.kind === 'inf' ? 250 / b.fe : 250 / b.fe + 1)) return ['①棒の値が一致しません: f=' + b.fe];
+    }
+    // ②顕微鏡：b=164.0000mm、m_o=40.0000倍、感度と焦点内側の虚像。
+    {
+      if (!near4(d.bMicro, 164.0000) || !rel(d.bMicro, bOf(4, 4.1)) || !rel(1 / 4, 1 / 4.1 + 1 / d.bMicro)) return ['②像距離164.0000mmが一致しません'];
+      if (!near4(d.moMicro, 40.0000) || !rel(d.moMicro, d.bMicro / 4.1)) return ['②横倍率40.0000倍が一致しません'];
+      if (!near4(d.tubeL, 160.0000) || !rel(d.moFromL, d.moMicro)) return ['②鏡筒長160.0000mmと L/f_o が一致しません'];
+      if (!near4(d.imgMm, 0.4000) || !near4(d.fieldMm, 0.4500) || !rel(d.fieldMm * d.moMicro, 18)) return ['②中間像と視野直径が一致しません'];
+      const eS = [[4.09, 181.7778, 44.4444], [4.10, 164.0000, 40.0000], [4.11, 149.4545, 36.3636]];
+      for (let k = 0; k < 3; k++) {
+        if (!near4(d.sens[k].b, eS[k][1]) || !near4(d.sens[k].mo, eS[k][2]) || !rel(d.sens[k].b, bOf(4, eS[k][0]))) return ['②感度の表が一致しません: a=' + eS[k][0]];
+      }
+      if (!near4(d.sensPctLo, 11.1111) || !near4(d.sensPctHi, -9.0909)) return ['②感度の百分率が一致しません'];
+      if (!near4(d.trapB, -156.0000) || !(d.trapB < 0) || !rel(d.trapB, bOf(4, 3.9))) return ['②焦点内側の虚像-156.0000mmが一致しません'];
+      if (!near4(d.totInf, 400.0000) || !near4(d.totNear, 440.0000) || !near4(d.totFe10, 1040.0000)) return ['②総合倍率が一致しません'];
+      if (!rel(d.totNear, d.moMicro * 11) || !rel(d.totFe10, d.moMicro * 26)) return ['②総合倍率の積が一致しません'];
+      // 図の幾何：中間像の高さは横倍率×縮尺、中心光線は物体頂と像底を結ぶ。
+      const g = d.microG;
+      if (!near((g.imgBot.y - g.axisY) / g.pxLat, d.moMicro, 1e-9)) return ['②図の中間像の高さが一致しません'];
+      if (!near(g.rayC.x1, g.objTop.x, 1e-9) || !near(g.rayC.y2, g.imgBot.y, 1e-9) || !(g.imgBot.y > g.axisY)) return ['②図の中心光線と倒立が一致しません'];
+      if (!checkBarsH(g.bars)) return ['②感度の棒が一致しません'];
+      if (!near(g.trapBar.w / g.trapBar.scale, 156, 1e-9)) return ['②虚像の棒が一致しません'];
+    }
+    // ③望遠鏡：符号と鏡筒長、月の像、射出瞳と表面輝度。
+    {
+      if (!near4(d.mKep, -40.0000) || !near4(d.tubeKep, 1025.0000) || !rel(d.mKep, -1000 / 25)) return ['③ケプラー式が一致しません'];
+      if (!near4(d.mGal, 40.0000) || !near4(d.tubeGal, 975.0000) || !rel(d.mGal, -1000 / -25)) return ['③ガリレイ式が一致しません'];
+      if (!near4(d.moonImgMm, 8.7269) || !rel(d.moonImgMm, 1000 * Math.tan(0.5 * Math.PI / 180))) return ['③月の像8.7269mmが一致しません'];
+      if (!near4(d.moonAppDeg, 20.0000) || !rel(d.moonAppDeg, 40 * 0.5)) return ['③見かけの視角20.0000°が一致しません'];
+      if (!near4(d.exitPupil, 2.5000) || !near4(d.minUsefulM, 14.2857) || !rel(d.exitPupil * 40, 100)) return ['③射出瞳と最低有効倍率が一致しません'];
+      if (!near4(d.brightRatio, 0.1276) || !rel(d.brightRatio, Math.pow(2.5 / 7, 2)) || !(d.brightRatio < 1)) return ['③表面輝度0.1276倍が一致しません'];
+      const g = d.teleG;
+      if (!checkBarsH(g.bars) || !checkBarsH(g.puBars) || !checkBarsH(g.brBars)) return ['③棒が一致しません'];
+      if (!near((g.focalX - g.x0) / g.pxTube, 1000, 1e-9)) return ['③図の焦点位置が一致しません'];
+      if (!(g.bars[0].endX > g.focalX && g.bars[1].endX < g.focalX)) return ['③接眼と焦点の前後が一致しません'];
+    }
+    // ④分解能：1.22λ/D と 0.61λ/NA、空倍率の境。
+    {
+      if (!near4(d.thMinArc, 1.3840) || !rel(d.thMinArc, arcOf(1.22 * 550e-9 / 0.1))) return ['④θmin=1.3840秒角が一致しません'];
+      if (!near4(d.moonDetailM, 2579.3240) || !rel(d.moonDetailM, d.thMin * 384400000)) return ['④月面の細部2579.3240mが一致しません'];
+      if (!near4(d.mNeed, 43.3514) || !rel(d.mNeed * d.thMinArc, 60)) return ['④必要な倍率43.3514倍が一致しません'];
+      if (!near4(d.appAt40, 55.3615) || !(d.appAt40 < 60)) return ['④40倍の見かけ55.3615秒角が一致しません'];
+      if (!near4(d.dminDry, 516.1538) || !near4(d.dminOil, 239.6429) || !rel(d.dminDry, 0.61 * 550 / 0.65)) return ['④dminが一致しません'];
+      if (!near4(d.thDryDeg, 40.5416) || !near4(d.thOilDeg, 67.5319) || !rel(Math.sin(d.thOilDeg * Math.PI / 180), 1.4 / 1.515)) return ['④NAの角度が一致しません'];
+      if (!near4(d.usefulDry, 650.0000) || !(d.totNear < d.usefulDry) || !(d.totFe10 > d.usefulDry)) return ['④有効倍率の境が一致しません'];
+      if (!rel(d.dminOf ? 0 : 0, 0)) return ['④内部整合が一致しません'];
+      const g = d.reG;
+      if (!checkBarsH(g.bars) || !checkBarsH(g.dmBars)) return ['④棒が一致しません'];
+      for (const b of g.bars) if (!rel(b.val, arcOf(1.22 * 550e-9 / (b.dMm / 1000)))) return ['④θminの棒が一致しません: D=' + b.dMm];
+    }
+    // ⑤グラフ：双曲線+40の漸近と 1/D。倍率と分解能は独立。
+    {
+      const eG = [[10, 1040.0000], [25, 440.0000], [50, 240.0000], [100, 140.0000]];
+      for (let k = 0; k < 4; k++) {
+        if (!near4(d.graphM[k].m, eG[k][1]) || !rel(d.graphM[k].m, 40 * (250 / eG[k][0] + 1))) return ['⑤総合倍率の表が一致しません: f=' + eG[k][0]];
+      }
+      const eT = [[50, 2.7681], [100, 1.3840], [200, 0.6920], [1000, 0.1384]];
+      for (let k = 0; k < 4; k++) {
+        if (!near4(d.thTable[k].arc, eT[k][1]) || !rel(d.thTable[k].arc * eT[k][0], d.thTable[1].arc * 100)) return ['⑤θminの表（1/D）が一致しません: D=' + eT[k][0]];
+      }
+      const g = d.graphG;
+      for (const p of g.curveM) if (!rel(p.m, 40 * (250 / p.fe + 1)) || !near(p.y, g.baseY - p.m * g.pxM, 1e-9)) return ['⑤倍率曲線が一致しません: f=' + p.fe];
+      for (const p of g.curveT) if (!rel(p.arc, arcOf(1.22 * 550e-9 / (p.dMm / 1000))) || !near(p.y, g.baseY - p.arc * g.pxArc, 1e-9)) return ['⑤分解能曲線が一致しません: D=' + p.dMm];
+      if (!near(g.asymY, g.baseY - 40 * g.pxM, 1e-9)) return ['⑤漸近線40倍が一致しません'];
+      let mono = true;
+      for (let k = 1; k < g.curveM.length; k++) if (!(g.curveM[k].m < g.curveM[k - 1].m)) mono = false;
+      if (!mono) return ['⑤倍率曲線の単調減少が一致しません'];
+    }
+    // ⑥罠：符号・表面輝度・見かけの角度の数値監査。
+    {
+      if (!(d.trapB < 0 && d.bMicro > 0)) return ['⑥像距離の符号の罠が一致しません'];
+      if (!near4(d.brightRatio, 0.1276) || !(d.exitPupil < d.pupilMm)) return ['⑥明るさの罠が一致しません'];
+      if (!(d.mKep < 0 && d.mGal > 0)) return ['⑥倒立の符号の罠が一致しません'];
+      if (!(d.totFe10 > d.usefulDry) || !rel(d.dminDry, 0.61 * 550 / 0.65)) return ['⑥空倍率の罠が一致しません'];
+      const g = d.trapG;
+      if (!checkBarsH(g.bars)) return ['⑥棒が一致しません'];
+      if (!near(g.bBars[0].x, g.zeroX, 1e-9) || !near(g.bBars[1].endX, g.zeroX, 1e-9)) return ['⑥像距離の符号の棒が一致しません'];
+    }
+    // ⑦逆算：倍率→物体位置、射出瞳→接眼と対物の分離、口径の下限。
+    {
+      if (!near4(d.invMo, 40.0000) || !near4(d.invA, 4.1000) || !rel(d.invA, 4 * (1 + 1 / 40))) return ['⑦物体位置の逆算が一致しません'];
+      if (!rel(bOf(4, d.invA), 164)) return ['⑦逆算の閉じ（b=164）が一致しません'];
+      if (!near4(d.invALo, 4.0978) || !near4(d.invAHi, 4.1023) || !(d.invAHi - d.invALo < 0.005)) return ['⑦感度の幅が一致しません'];
+      if (!near4(d.invMTel, 40.0000) || !near4(d.invFeTel, 25.0000) || !near4(d.invFoTel, 1000.0000)) return ['⑦望遠鏡の分離が一致しません'];
+      if (!rel(d.invFoTel + d.invFeTel, 1025) || !rel(d.invFoTel / d.invFeTel, 40)) return ['⑦鏡筒長と倍率の閉じが一致しません'];
+      if (!near4(d.invDminMm, 100.0000)) return ['⑦口径の下限100.0000mmが一致しません'];
+      const g = d.invG;
+      if (!near((g.cx - g.bar.x) / g.pxA, d.aMicro - d.invALo, 1e-9)) return ['⑦図の感度棒が一致しません'];
+      if (!(g.arrows[0].x1 === g.boxes[0].x + g.boxes[0].w && g.arrows[1].x2 === g.boxes[2].x)) return ['⑦図の鎖の矢印が一致しません'];
+    }
+    // ⑧変化と極限：口径2倍、油浸、シーイングの壁、dminの下限。
+    {
+      if (!near4(d.thVaryArc, 0.6920) || !rel(d.thVaryArc, d.thMinArc / 2)) return ['⑧口径200mmのθminが一致しません'];
+      if (!near4(d.magGain, 1.5051) || !rel(d.magGain, 2.5 * Math.log10(4))) return ['⑧等級の利得1.5051が一致しません'];
+      if (!near4(d.thLimitArc, 0.0138) || !(d.thLimitArc < d.seeingArcsec)) return ['⑧D=10mのθminとシーイングが一致しません'];
+      if (!near4(d.dminFloor, 221.4521) || !rel(d.dminFloor, 0.61 * 550 / 1.515) || !(d.dminFloor < d.dminOil)) return ['⑧dminの下限221.4521nmが一致しません'];
+      if (!near4(d.totFe5, 2040.0000) || !(d.totFe5 > d.usefulDry)) return ['⑧f_e=5mmの空倍率2040倍が一致しません'];
+      if (!(d.naOil > 1) || !rel(d.naOil, d.nOil * Math.sin(d.thOilDeg * Math.PI / 180))) return ['⑧油浸NA>1が一致しません'];
+      const g = d.limitG;
+      if (!checkBarsH(g.bars) || !checkBarsH(g.dmBars) || !checkBarsH(g.emptyBars)) return ['⑧棒が一致しません'];
+      if (!near((g.seeX - 96) / 88, 1, 1e-9) || !(g.bars[2].endX < g.seeX)) return ['⑧シーイングの壁が一致しません'];
+    }
+    // マップの棒：本機・有効上限・空倍率の順序。
+    {
+      const g = d.mapG;
+      if (!checkBarsH(g.bars)) return ['マップの棒が一致しません'];
+      if (!(g.bars[0].val < g.bars[1].val && g.bars[1].val < g.bars[2].val)) return ['マップの倍率の順序が一致しません'];
+      if (!(g.arrows[0].x1 === g.boxes[0].x + g.boxes[0].w && g.arrows[0].x2 === g.boxes[1].x)) return ['マップの矢印が一致しません'];
+    }
+  }
   if (scene.type === 'stringHarmonicsAuditMap') {
     const d = scene.derived;
     const near = (x, c, tol) => Math.abs(x - c) <= tol;
@@ -96520,6 +96903,240 @@ function drawBase(svg, scene) {
       txtS(18, 264, 'n→1ではR最大' + f4(d.nLimCases[2].Rmax) + '%（n=' + f4(d.nLim2) + '）・干渉が消える', 9.5);
       txtS(18, 281, 'd→0：石鹸膜' + f4(d.RdarkExact) + '%・反射防止膜は裸ガラス' + f4(d.bareR) + '%へ', 9.5);
       txtS(18, 300, '極限でも2nd cosrと反転回数が決める', 10, '#b00');
+    }
+} else if (scene.type === 'opticalInstrumentsAuditMap') {
+    const d = scene.derived;
+    const txt = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill } : { x, y }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtS = (x, y, str, fs, fill) => { const t = el('text', { x, y, style: 'font-size:' + fs + 'px' + (fill ? ';fill:' + fill : '') }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtEndS = (x, y, str, fs, fill) => { const t = el('text', { x, y, style: 'font-size:' + fs + 'px' + (fill ? ';fill:' + fill : ''), 'text-anchor': 'end' }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtMidS = (x, y, str, fs, fill) => { const t = el('text', { x, y, style: 'font-size:' + fs + 'px' + (fill ? ';fill:' + fill : ''), 'text-anchor': 'middle' }); t.textContent = str; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const segL = (s, attrs) => line(s.x1, s.y1, s.x2, s.y2, attrs);
+    const f4 = (x) => (Math.abs(x) < 5e-5 ? 0 : x).toFixed(4);
+    const dot = (x, y, fill) => svg.appendChild(el('circle', { cx: x, cy: y, r: 3.5, fill: fill || '#b00', stroke: '#333', 'stroke-width': 1 }));
+    const arrowL = (ar, stroke, attrs) => line(ar.x1, ar.y1, ar.x2, ar.y2, Object.assign({ stroke: stroke || '#b00', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' }, attrs || {}));
+    const drawBarH = (b, fill) => rect(b.x, b.y, b.w, b.h, fill);
+    const pathOf = (pts, stroke, attrs) => {
+      const dd = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(2) + ' ' + p.y.toFixed(2)).join(' ');
+      svg.appendChild(el('path', Object.assign({ d: dd, fill: 'none', stroke, 'stroke-width': 2 }, attrs || {})));
+    };
+    if (scene.phase === 'map') {
+      txt(18, 22, '切り分けマップ：倍率と分解能', '#555');
+      const g = d.mapG;
+      const rows = [
+        ['①倍率条件', f4(d.mags[0].mNear) + '倍'], ['②顕微鏡', f4(d.moMicro) + '倍'],
+        ['③望遠鏡', f4(d.mKep) + '倍'], ['④分解能', f4(d.thMinArc) + '秒角'],
+        ['⑤グラフ', f4(d.graphM[3].m) + '倍'], ['⑥罠', f4(d.brightRatio) + '倍'],
+        ['⑦逆算', f4(d.invA) + 'mm'], ['⑧極限', f4(d.dminFloor) + 'nm'],
+      ];
+      g.boxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMidS(bx.x + bx.w / 2, bx.y + 19, rows[i][0], 11);
+        txtMidS(bx.x + bx.w / 2, bx.y + 37, rows[i][1], 10, '#b00');
+      });
+      for (const ar of g.arrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txtS(18, 172, '総合倍率の3つの顔（乾式 NA=' + f4(d.naDry) + '）', 10);
+      const blabs = ['本機', '有効上限', '空倍率'];
+      g.bars.forEach((b, i) => {
+        drawBarH(b, i === 2 ? '#f6c9c9' : '#cfe3ff');
+        txtEndS(90, b.y + 8, blabs[i], 9.5);
+        txtS(b.endX + 6, b.y + 8, f4(b.val) + '倍', 9.5, '#b00');
+      });
+      txtS(18, 280, '横倍率は実寸の比・角倍率は視角の比', 10);
+      txtS(18, 300, '分解能は回折が決める・倍率は角度を決める', 10.5, '#b00');
+    } else if (scene.phase === 'mag') {
+      txt(18, 22, '①倍率条件：視角の比が倍率', '#555');
+      const g = d.magG;
+      segL(g.axis, { 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+      arrowL(g.rays[0].seg, '#333');
+      arrowL(g.rays[1].seg, '#06c');
+      arrowL(g.rays[2].seg, '#b00');
+      dot(g.eye.x, g.eye.y, '#333');
+      txtS(24, 160, '目', 9.5);
+      txtS(170, 112, '裸眼 θ=' + f4(d.thNaked) + 'rad', 9.5);
+      txtS(120, 52, '無限遠像 ' + f4(d.mags[0].mInf) + '倍', 9.5, '#06c');
+      txtS(240, 30, '明視距離像 ' + f4(d.mags[0].mNear) + '倍', 9.5, '#b00');
+      txtS(310, 160, 'D=' + f4(d.Dnear) + 'mm', 9);
+      txtS(18, 184, '接眼ごとの角倍率（上：無限遠像、下：明視距離像）', 9.5);
+      const flabs = ['f=25', 'f=50', 'f=10'];
+      g.bars.forEach((b, i) => {
+        drawBarH(b, b.kind === 'inf' ? '#cfe3ff' : '#ffd9a8');
+        if (b.kind === 'inf') txtEndS(90, b.y + 8, flabs[Math.floor(i / 2)], 9.5);
+        txtS(b.endX + 6, b.y + 8, f4(b.val) + '倍', 9, '#b00');
+      });
+      txtS(18, 298, '明視距離像の物体位置 ' + f4(d.aNear25) + 'mm（焦点より ' + f4(d.fMinusA) + 'mm 内側）', 9.5, '#b00');
+    } else if (scene.phase === 'micro') {
+      txt(18, 22, '②顕微鏡：対物の実像×接眼', '#555');
+      const g = d.microG;
+      segL(g.axis, { 'stroke-width': 1.5, 'stroke-dasharray': '6 4' });
+      line(g.lensX, 52, g.lensX, 132, { stroke: '#06c', 'stroke-width': 3 });
+      line(g.eyeX, 62, g.eyeX, 122, { stroke: '#080', 'stroke-width': 3 });
+      arrowL(g.rayC, '#b00');
+      segL(g.rayP, { stroke: '#06c', 'stroke-width': 1.5 });
+      segL(g.rayF, { stroke: '#06c', 'stroke-width': 1.5 });
+      segL(g.imgSeg, { stroke: '#b00', 'stroke-width': 3 });
+      dot(g.objTop.x, g.objTop.y, '#333');
+      dot(g.imgBot.x, g.imgBot.y, '#b00');
+      txtS(30, 76, '物体 ' + f4(d.objMm) + 'mm', 9);
+      txtS(96, 44, '対物 f=' + f4(d.foMicro), 9, '#06c');
+      txtS(240, 158, '中間像 ' + f4(d.imgMm) + 'mm・' + f4(d.moMicro) + '倍', 9.5, '#b00');
+      txtS(322, 52, '接眼', 9, '#080');
+      txtS(120, 174, 'b=' + f4(d.bMicro) + 'mm・鏡筒長 ' + f4(d.tubeL) + 'mm・視野 ' + f4(d.fieldMm) + 'mm', 9);
+      txtS(18, 190, '感度：物体位置 a と横倍率', 9.5);
+      const slabs = ['a=4.09', 'a=4.10', 'a=4.11'];
+      g.bars.forEach((b, i) => {
+        drawBarH(b, '#cfe3ff');
+        txtEndS(90, b.y + 8, slabs[i], 9.5);
+        txtS(b.endX + 6, b.y + 8, f4(b.val) + '倍', 9, '#b00');
+      });
+      drawBarH(g.trapBar, '#f6c9c9');
+      txtEndS(90, g.trapBar.y + 8, 'a=3.90', 9.5, '#b00');
+      txtS(g.trapBar.endX + 6, g.trapBar.y + 8, 'b=' + f4(d.trapB) + 'mm 虚像', 9, '#b00');
+      txtS(18, 300, '総合 ' + f4(d.totInf) + '倍（無限遠像）・' + f4(d.totNear) + '倍（明視距離像）', 10, '#b00');
+    } else if (scene.phase === 'tele') {
+      txt(18, 22, '③望遠鏡：符号と射出瞳', '#555');
+      const g = d.teleG;
+      txtS(18, 48, '鏡筒長（焦点位置に目印）', 9.5);
+      drawBarH(g.bars[0], '#cfe3ff');
+      drawBarH(g.bars[1], '#d9f2d9');
+      txtEndS(90, g.bars[0].y + 10, 'ケプラー', 9.5);
+      txtEndS(90, g.bars[1].y + 10, 'ガリレイ', 9.5);
+      txtEndS(330, 60, f4(d.mKep) + '倍', 9, '#b00');
+      txtEndS(330, 92, '+' + f4(d.mGal) + '倍', 9, '#080');
+      line(g.focalX, 58, g.focalX, 118, { stroke: '#b00', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+      txtMidS(g.focalX, 132, '焦点 ' + f4(d.foTele) + 'mm', 8.5, '#b00');
+      txtS(96, 150, '月の像 ' + f4(d.moonImgMm) + 'mm・見かけ ' + f4(d.moonAppDeg) + '°', 9.5);
+      txtS(18, 168, '射出瞳と目の瞳', 9.5);
+      drawBarH(g.puBars[0], '#cfe3ff');
+      drawBarH(g.puBars[1], '#ffd9a8');
+      txtEndS(90, g.puBars[0].y + 8, '射出瞳', 9.5);
+      txtEndS(90, g.puBars[1].y + 8, '瞳', 9.5);
+      txtS(g.puBars[0].endX + 6, g.puBars[0].y + 8, f4(d.exitPupil) + 'mm', 9, '#b00');
+      txtS(g.puBars[1].endX + 6, g.puBars[1].y + 8, f4(d.pupilMm) + 'mm', 9);
+      txtS(18, 232, '拡がった天体の表面輝度（裸眼=1）', 9.5);
+      drawBarH(g.brBars[0], '#cfe3ff');
+      drawBarH(g.brBars[1], '#f6c9c9');
+      txtEndS(90, g.brBars[0].y + 8, '裸眼', 9.5);
+      txtEndS(90, g.brBars[1].y + 8, '望遠鏡', 9.5);
+      txtS(g.brBars[1].endX + 6, g.brBars[1].y + 8, f4(d.brightRatio) + '倍', 9, '#b00');
+      txtS(18, 300, '最低有効倍率 ' + f4(d.minUsefulM) + '倍・点光源は集光で明るくなる', 9.5, '#b00');
+    } else if (scene.phase === 'resol') {
+      txt(18, 22, '④分解能：回折が決める上限', '#555');
+      const g = d.reG;
+      txtS(18, 48, '望遠鏡 θmin=1.22λ/D（λ=' + f4(d.lamNm) + 'nm）', 9.5);
+      const dlabs = ['D=50', 'D=100', 'D=200', 'D=1000'];
+      g.bars.forEach((b, i) => {
+        drawBarH(b, '#cfe3ff');
+        txtEndS(90, b.y + 8, dlabs[i], 9.5);
+        txtS(b.endX + 6, b.y + 8, f4(b.val) + '秒角', 9, '#b00');
+      });
+      txtS(18, 170, '月面 ' + f4(d.moonDetailM) + 'm・必要倍率 ' + f4(d.mNeed) + '倍（40倍では ' + f4(d.appAt40) + '秒角）', 9);
+      txtS(18, 186, '顕微鏡 dmin=0.61λ/NA', 9.5);
+      const nlab = ['乾式', '油浸', '下限'];
+      g.dmBars.forEach((b, i) => {
+        drawBarH(b, '#d9f2d9');
+        txtEndS(90, b.y + 8, nlab[i], 9.5);
+        txtS(b.endX + 6, b.y + 8, f4(b.val) + 'nm', 9, '#b00');
+      });
+      txtS(18, 272, '有効上限 約' + f4(d.usefulDry) + '倍（1000×NAの目安）・本機 ' + f4(d.totNear) + '倍は有効内', 9);
+      txtS(18, 292, '接眼10mmの ' + f4(d.totFe10) + '倍は空倍率（dmin ' + f4(d.dminDry) + 'nm のまま）', 9.5, '#b00');
+    } else if (scene.phase === 'graph') {
+      txt(18, 22, '⑤グラフ：倍率と分解能は独立', '#555');
+      const g = d.graphG;
+      segL(g.axisLY, { 'stroke-width': 2 });
+      segL(g.axisLX, { 'stroke-width': 2.5 });
+      segL(g.axisRY, { 'stroke-width': 2 });
+      segL(g.axisRX, { 'stroke-width': 2.5 });
+      pathOf(g.curveM, '#06c', { 'stroke-width': 2.5 });
+      pathOf(g.curveT, '#b00', { 'stroke-width': 2.5 });
+      line(58, g.asymY, 196, g.asymY, { stroke: '#080', 'stroke-width': 1.5, 'stroke-dasharray': '5 3' });
+      for (const p of g.ptsM) dot(p.x, p.y, '#06c');
+      for (const p of g.ptsT) dot(p.x, p.y, '#b00');
+      txtS(64, 56, '総合倍率–f_e', 9.5, '#06c');
+      txtS(238, 56, 'θmin–D', 9.5, '#b00');
+      txtS(66, g.ptsM[0].y - 8, f4(g.ptsM[0].m), 8.5, '#06c');
+      txtS(g.ptsM[1].x + 6, g.ptsM[1].y - 6, f4(g.ptsM[1].m), 8.5, '#06c');
+      txtS(172, 218, f4(g.ptsM[3].m), 8.5, '#06c');
+      txtS(72, 262, '漸近 ' + f4(d.moMicro) + '倍', 8.5, '#080');
+      txtS(g.ptsT[0].x + 6, g.ptsT[0].y - 6, f4(g.ptsT[0].arc), 8.5, '#b00');
+      txtS(g.ptsT[1].x + 6, g.ptsT[1].y - 6, f4(g.ptsT[1].arc), 8.5, '#b00');
+      txtEndS(368, 232, f4(g.ptsT[3].arc), 8.5, '#b00');
+      txtMidS(58, 264, '8', 8.5);
+      txtMidS(190, 264, '120mm', 8.5);
+      txtMidS(232, 264, '40', 8.5);
+      txtMidS(371, 264, '1000mm', 8.5);
+      txtS(18, 282, '左は接眼で動く・右は口径で動く', 9.5);
+      txtS(18, 300, '2枚は独立：倍率を上げても分解能は上がらない', 10, '#b00');
+    } else if (scene.phase === 'trap') {
+      txt(18, 22, '⑥罠：7つの取り違え', '#555');
+      const g = d.trapG;
+      txtS(18, 50, '分解能の見かけ（肉眼の限界60秒角）', 9.5);
+      drawBarH(g.bars[0], '#cfe3ff');
+      drawBarH(g.bars[1], '#ffd9a8');
+      txtEndS(90, g.bars[0].y + 8, '40倍', 9.5);
+      txtEndS(90, g.bars[1].y + 8, '肉眼', 9.5);
+      txtS(g.bars[0].endX + 6, g.bars[0].y + 8, f4(d.appAt40) + '秒角', 9, '#b00');
+      txtS(g.bars[1].endX + 6, g.bars[1].y + 8, f4(d.eyeArcsec) + '秒角', 9);
+      txtS(18, 128, '像距離 b の符号（0がレンズ位置）', 9.5);
+      line(g.zeroX, 138, g.zeroX, 196, { stroke: '#333', 'stroke-width': 1.5 });
+      drawBarH(g.bBars[0], '#d9f2d9');
+      drawBarH(g.bBars[1], '#f6c9c9');
+      txtS(206, 144, 'a=4.10 実像 ' + f4(d.bMicro) + 'mm', 9, '#080');
+      txtS(67, 200, 'a=3.90 虚像 ' + f4(d.trapB) + 'mm', 9, '#b00');
+      txtS(18, 216, '罠：横倍率と角倍率の混同・条件なしの「10倍」', 9.5);
+      txtS(18, 236, '罠：f_e/f_o の逆転・倒立の符号 ' + f4(d.mKep) + '倍', 9.5);
+      txtS(18, 256, '罠：月が明るくなる（表面輝度 ' + f4(d.brightRatio) + '倍）', 9.5);
+      txtS(18, 276, '罠：明視距離 ' + f4(d.Dnear) + 'mm は約束事（個人差あり）', 9.5);
+      txtS(18, 298, '倍率の数字は条件と約束の上にある', 10, '#b00');
+    } else if (scene.phase === 'inverse') {
+      txt(18, 22, '⑦逆算：倍率は物体位置の物差し', '#555');
+      const g = d.invG;
+      const rows = [['総合 ' + f4(d.totNear) + '倍', '明視距離像'], ['m_o=' + f4(d.invMo) + '倍', '接眼11倍で割る'], ['a=' + f4(d.invA) + 'mm', 'f_o(1+1/m_o)']];
+      g.boxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMidS(bx.x + bx.w / 2, bx.y + 19, rows[i][0], 10);
+        txtMidS(bx.x + bx.w / 2, bx.y + 36, rows[i][1], 9, '#555');
+      });
+      for (const ar of g.arrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txtS(18, 134, '読み ' + f4(d.measLo) + '〜' + f4(d.measHi) + '倍での a の範囲', 9.5);
+      drawBarH(g.bar, '#cfe3ff');
+      segL(g.mark, { stroke: '#b00', 'stroke-width': 2 });
+      txtEndS(g.bar.x - 6, g.bar.y + 10, f4(d.invALo), 9);
+      txtS(g.bar.endX + 6, g.bar.y + 10, f4(d.invAHi) + 'mm', 9);
+      txtMidS(g.cx, 196, '幅 ' + f4(d.invAHi - d.invALo) + 'mm', 9, '#b00');
+      txtS(18, 224, '望遠鏡：射出瞳 ' + f4(d.exitPupil) + 'mm→|M|=' + f4(d.invMTel) + '倍', 9.5);
+      txtS(18, 244, '鏡筒長 ' + f4(d.tubeKep) + 'mm と合わせ f_e=' + f4(d.invFeTel) + 'mm・f_o=' + f4(d.invFoTel) + 'mm', 9.5);
+      txtS(18, 264, '二重星 ' + f4(d.thMinArc) + '秒角が分離できれば D≧' + f4(d.invDminMm) + 'mm', 9.5);
+      txtS(18, 298, '逆算は橋渡し量を逆向きに使う', 10, '#b00');
+    } else if (scene.phase === 'limit') {
+      txt(18, 22, '⑧変化と極限：2つの壁', '#555');
+      const g = d.limitG;
+      txtS(18, 48, 'θmin とシーイングの壁', 9.5);
+      const llabs = ['D=100', 'D=200', 'D=10m'];
+      g.bars.forEach((b, i) => {
+        drawBarH(b, '#cfe3ff');
+        txtEndS(90, b.y + 8, llabs[i], 9.5);
+        txtS(Math.max(b.endX, g.seeX) + 8, b.y + 8, f4(b.val) + '秒角', 9, '#b00');
+      });
+      segL(g.see, { stroke: '#b00', 'stroke-width': 2 });
+      txtS(g.seeX + 6, 50, 'シーイング約' + f4(d.seeingArcsec) + '秒角', 8.5, '#b00');
+      txtS(18, 142, '口径2倍で集光4倍＝' + f4(d.magGain) + '等級深い・倍率は不変', 9.5);
+      txtS(18, 164, 'dmin と波長の壁（λ=' + f4(d.lamNm) + 'nm）', 9.5);
+      const nlab2 = ['乾式', '油浸', '下限'];
+      g.dmBars.forEach((b, i) => {
+        drawBarH(b, '#d9f2d9');
+        txtEndS(90, b.y + 8, nlab2[i], 9.5);
+        txtS(b.endX + 6, b.y + 8, f4(b.val) + 'nm', 9, '#b00');
+      });
+      txtS(18, 246, '空倍率の極限（f_e=5mm）', 9.5);
+      drawBarH(g.emptyBars[0], '#cfe3ff');
+      drawBarH(g.emptyBars[1], '#f6c9c9');
+      txtEndS(90, g.emptyBars[0].y + 8, '有効上限', 9);
+      txtEndS(90, g.emptyBars[1].y + 8, 'f=5', 9);
+      txtS(g.emptyBars[0].endX + 6, g.emptyBars[0].y + 8, f4(d.usefulDry) + '倍', 8.5);
+      txtS(g.emptyBars[1].endX + 6, g.emptyBars[1].y + 8, f4(d.totFe5) + '倍', 8.5, '#b00');
+      txtS(18, 300, '無限に大きくぼやけた像が空倍率の極限', 10, '#b00');
     }
 } else if (scene.type === 'stringHarmonicsAuditMap') {
     const d = scene.derived;
@@ -134575,4 +135192,4 @@ function pendulumApexDopplerResPipeForces(data) {
 
 if (typeof module !== 'undefined') module.exports = { slopeForces, ladderForces, pullForces, hangForces, springForces, pulleyForces, slopePulleyForces, collisionSpringDerived, collisionSpringLayout, collisionSpringForces, chargedCircleDerived, chargedCircleForces, lcDerived, lcForces, gasPistonDerived, gasPistonForces, youngDerived, youngLayout, youngForces, capacitorDerived, capacitorForces, circleDerived, circleForces, shmDerived, shmForces, collisionDerived, collisionForces, gravitationDerived, gravitationForces, standingWaveDerived, photoelectricDerived, photoelectricForces, heatCycleDerived, heatCycleForces, railRodDerived, railRodForces, dopplerDerived, dopplerForces, dcCircuitDerived, dcCircuitForces, refractionLensDerived, refractionLensForces, bohrDerived, bohrForces, kineticTheoryDerived, kineticTheoryForces, travellingWaveDerived, travellingWaveForces, coulombFieldDerived, coulombFieldForces, calorimetryDerived, calorimetryForces, dragDerived, dragForces, decayDerived, decayForces, momentDerived, momentForces, solenoidDerived, solenoidForces, transientDerived, transientForces, twoBodyDerived, twoBodyForces, inductionDerived, inductionForces, ballisticDerived, ballisticForces, loopDerived, loopForces, projEnergyDerived, projEnergyForces, youngWaterDerived, youngWaterForces, dopplerShmDerived, dopplerShmForces, capSpringDerived, capSpringForces, slopeEnergyDerived, slopeEnergyForces, inductionLCDerived, inductionLCForces, gasResonanceDerived, gasResonanceForces, railCapCoilDerived, railCapCoilForces, capSpringGravDerived, capSpringGravForces, gasSpringCycleDerived, gasSpringCycleForces, slopeSpringDerived, slopeSpringForces, fallLoopDerived, fallLoopForces, beltSpringDerived, beltSpringForces, massSpecDerived, massSpecForces, coilHallDerived, coilHallForces, platformChargeDerived, platformChargeForces, pendulumCollideDerived, pendulumCollideForces, photoCapDerived, photoCapForces, orbitTransferDerived, orbitTransferForces, cyclotronDerived, cyclotronForces, slopeSpringFricDerived, slopeSpringFricForces, projWallDerived, projWallForces, railSpringDampDerived, railSpringDampForces, pendulumSpringDerived, pendulumSpringForces, gasPistonOscDerived, gasPistonOscForces, photoCircleDerived, photoCircleForces, earthTunnelDerived, earthTunnelForces, heaterGasDerived, heaterGasForces, specPhotoCircleDerived, specPhotoCircleForces, ottoCycleDerived, ottoCycleForces, generatorACDerived, generatorACForces, explodeProjectileDerived, explodeProjectileForces, slopePulleySpringDerived, slopePulleySpringForces, cathodeRayDerived, cathodeRayForces, conicalPendulumDerived, conicalPendulumForces, conicalDopplerResPipeDerived, conicalDopplerResPipeForces, conicalDopplerRecedeResPipeDerived, conicalDopplerRecedeResPipeForces, vertSpringDopplerResPipeDerived, vertSpringDopplerResPipeForces, vertSpringRecedeDopplerResPipeDerived, vertSpringRecedeDopplerResPipeForces, vertSpringFricDopplerResPipeDerived, vertSpringFricDopplerResPipeForces, vertSpringFricRecedeDopplerResPipeDerived, vertSpringFricRecedeDopplerResPipeForces, horizSpringFricDopplerResPipeDerived, horizSpringFricDopplerResPipeForces, horizSpringFricRecedeDopplerResPipeDerived, horizSpringFricRecedeDopplerResPipeForces, slopeSpringFricDownDopplerResPipeDerived, slopeSpringFricDownDopplerResPipeForces, slopeSpringFricRecedeDopplerResPipeDerived, slopeSpringFricRecedeDopplerResPipeForces, slopeSpringFricThirdCentreDopplerResPipeDerived, slopeSpringFricThirdCentreDopplerResPipeForces, slopeSpringFricTurnDopplerResPipeDerived, slopeSpringFricTurnDopplerResPipeForces, slopeSpringFricSecondCentreDopplerResPipeDerived, slopeSpringFricSecondCentreDopplerResPipeForces, slopeSpringFricFourthCentreDopplerResPipeDerived, slopeSpringFricFourthCentreDopplerResPipeForces, 
 slopeSpringFricSecondHarmonicDopplerResPipeDerived, slopeSpringFricSecondHarmonicDopplerResPipeForces, slopeSpringFricSecondHarmonicUpDopplerResPipeDerived, slopeSpringFricSecondHarmonicUpDopplerResPipeForces, slopeSpringFricThirdHarmonicDopplerResPipeDerived, slopeSpringFricThirdHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicDopplerResPipeDerived, slopeSpringFricFourthHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicUpDopplerResPipeDerived, slopeSpringFricFourthHarmonicUpDopplerResPipeForces, slopeSpringFricFifthHarmonicDopplerResPipeDerived, slopeSpringFricFifthHarmonicDopplerResPipeForces, slopeSpringFricFifthHarmonicUpDopplerResPipeDerived, slopeSpringFricFifthHarmonicUpDopplerResPipeForces, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSecondHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicRecedeDopplerResPipeDerived, slopeSpringFricThirdHarmonicRecedeDopplerResPipeForces, slopeSpringFricSecondHarmonicTurnDopplerResPipeDerived, slopeSpringFricSecondHarmonicTurnDopplerResPipeForces, slopeSpringFricThirdHarmonicTurnDopplerResPipeDerived, slopeSpringFricThirdHarmonicTurnDopplerResPipeForces, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFourthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFourthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFourthHarmonicTurnDopplerResPipeForces, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFifthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFifthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFifthHarmonicTurnDopplerResPipeForces, slopeSpringFricSixthHarmonicDopplerResPipeDerived, slopeSpringFricSixthHarmonicDopplerResPipeForces, slopeSpringFricSixthHarmonicUpDopplerResPipeDerived, slopeSpringFricSixthHarmonicUpDopplerResPipeForces, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSixthHarmonicRecedeDopplerResPipeForces, slopeSpringFricSixthHarmonicTurnDopplerResPipeDerived, slopeSpringFricSixthHarmonicTurnDopplerResPipeForces, slopeSpringFricSeventhHarmonicDopplerResPipeDerived, slopeSpringFricSeventhHarmonicDopplerResPipeForces, slopeSpringFricSeventhHarmonicUpDopplerResPipeDerived, slopeSpringFricSeventhHarmonicUpDopplerResPipeForces, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricSeventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricSeventhHarmonicTurnDopplerResPipeForces, slopeSpringFricEighthHarmonicDopplerResPipeDerived, slopeSpringFricEighthHarmonicDopplerResPipeForces, slopeSpringFricEighthHarmonicUpDopplerResPipeDerived, slopeSpringFricEighthHarmonicUpDopplerResPipeForces, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEighthHarmonicRecedeDopplerResPipeForces, slopeSpringFricEighthHarmonicTurnDopplerResPipeDerived, slopeSpringFricEighthHarmonicTurnDopplerResPipeForces, slopeSpringFricNinthHarmonicDopplerResPipeDerived, slopeSpringFricNinthHarmonicDopplerResPipeForces, slopeSpringFricNinthHarmonicUpDopplerResPipeDerived, slopeSpringFricNinthHarmonicUpDopplerResPipeForces, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricNinthHarmonicRecedeDopplerResPipeForces, slopeSpringFricNinthHarmonicTurnDopplerResPipeDerived, slopeSpringFricNinthHarmonicTurnDopplerResPipeForces, slopeSpringFricTenthHarmonicDopplerResPipeDerived, slopeSpringFricTenthHarmonicDopplerResPipeForces, slopeSpringFricTenthHarmonicUpDopplerResPipeDerived, slopeSpringFricTenthHarmonicUpDopplerResPipeForces, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTenthHarmonicRecedeDopplerResPipeForces, slopeSpringFricTenthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTenthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricEleventhHarmonicTurnDopplerResPipeForces, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicDopplerResPipeDerived, slopeSpringFricEleventhHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicDopplerResPipeForces, slopeSpringFricThirteenthHarmonicDopplerResPipeDerived, slopeSpringFricThirteenthHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTwelfthHarmonicUpDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicUpDopplerResPipeForces, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicUpDopplerResPipeDerived, slopeSpringFricEleventhHarmonicUpDopplerResPipeForces, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicUpDopplerResPipeDerived, slopeSpringFricThirdHarmonicUpDopplerResPipeForces, rcChargeDerived, rcChargeForces, projWallFricDerived, projWallFricForces, rlcChargeDerived, rlcChargeForces, photoCapCircleDerived, photoCapCircleForces, acRlcDerived, acRlcForces, projDragIntegrate, projDragDerived, projDragForces, pendulumSpringFricDerived, pendulumSpringFricForces, slopePulleyFricDerived, slopePulleyFricForces, selectorCircleDerived, selectorCircleForces, fallLoopCapDerived, fallLoopCapForces, genTransformerDerived, genTransformerForces, projWallSpringDerived, projWallSpringForces, genRectSmoothDerived, genRectSmoothForces, projDragWallIntegrate, projDragWallDerived, projDragWallForces, photoDopplerCircleDerived, photoDopplerCircleForces, dopplerResonanceDerived, dopplerResonanceForces, fallDragSpringDerived, fallDragSpringForces, projDragWallSpringDerived, projDragWallSpringForces, pendulumDopplerDerived, pendulumDopplerForces, gasSoundPipeDerived, gasSoundPipeForces, photoDopplerCapDerived, photoDopplerCapForces, pendulumDopplerSpringDerived, pendulumDopplerSpringForces, genRectRcDerived, genRectRcForces, slopePulleyDopplerDerived, slopePulleyDopplerForces, slopePulleyResPipeDerived, slopePulleyResPipeForces,
- slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, ballisticPendulumMapDerived, ballisticPendulumMapForces, tempSoundPipeMapDerived, tempSoundPipeMapForces, gratingPhotoMapDerived, gratingPhotoMapForces, decayHeatingMapDerived, decayHeatingMapForces, excitationEmissionGratingMapDerived, excitationEmissionGratingMapForces, orbitEnergyMapDerived, orbitEnergyMapForces, turntableReleaseMapDerived, turntableReleaseMapForces, capDielectricMapDerived, capDielectricMapForces, alphaRecoilCircleMapDerived, alphaRecoilCircleMapForces, elevatorStringBeatMapDerived, elevatorStringBeatMapForces, rlEnergyHeatMapDerived, rlEnergyHeatMapForces, velocitySelectorMassMapDerived, velocitySelectorMassMapForces, electronBroglieSlitMapDerived, electronBroglieSlitMapForces, parallelWireForceMapDerived, parallelWireForceMapForces, thinFilmInterferenceMapDerived, thinFilmInterferenceMapForces, comptonRecoilCircleMapDerived, comptonRecoilCircleMapForces, ladderMomentSlipMapDerived, ladderMomentSlipMapForces, hallSignAuditMapDerived, hallSignAuditMapForces, gratingMissingOrderMapDerived, gratingMissingOrderMapForces, prismRefractionMapDerived, prismRefractionMapForces, inductionCapacitorChargeMapDerived, inductionCapacitorChargeMapForces, wheatstoneBridgeMapDerived, wheatstoneBridgeMapForces, bindingEnergyMapDerived, bindingEnergyMapForces, lensMirrorReturnMapDerived, lensMirrorReturnMapForces, cmCollisionMapDerived, cmCollisionMapForces, arealVelocityMapDerived, arealVelocityMapForces, pointChargeMapDerived, pointChargeMapForces, batteryInternalMapDerived, batteryInternalMapForces, fluxChargeMapDerived, fluxChargeMapForces, conicalPendulumMapDerived, conicalPendulumMapForces, twoBodySpringMapDerived, twoBodySpringMapForces, dopplerReflectBeatMapDerived, dopplerReflectBeatMapForces, bohrOrbitMapDerived, bohrOrbitMapForces, verticalCircleMapDerived, verticalCircleMapForces,springSeriesParallelMapDerived, springSeriesParallelMapForces, rlcResonanceMapDerived, rlcResonanceMapForces, helixMotionMapDerived, helixMotionMapForces, carnotCycleMapDerived, carnotCycleMapForces, rollingRaceMapDerived, rollingRaceMapForces, orbitTransferMapDerived, orbitTransferMapForces, capacitorDielectricMapDerived, capacitorDielectricMapForces, riverCrossingMapDerived, riverCrossingMapForces, restitutionBounceMapDerived, restitutionBounceMapForces, kineticTheoryMapDerived, kineticTheoryMapForces, halfLifeAuditMapDerived, halfLifeAuditMapForces,  xrayBraggMapDerived, xrayBraggMapForces, verticalSpringSlackMapDerived, verticalSpringSlackMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, resistorSeriesParallelMapDerived, resistorSeriesParallelMapForces, atwoodMapDerived, atwoodMapForces, pendulumPeriodMapDerived, pendulumPeriodMapForces, dopplerAuditMapDerived, dopplerAuditMapForces, shmAuditMapDerived, shmAuditMapForces, workEnergyAuditMapDerived, workEnergyAuditMapForces, momentumImpulseAuditMapDerived, momentumImpulseAuditMapForces, vtGraphAuditMapDerived, vtGraphAuditMapForces, frictionAuditMapDerived, frictionAuditMapForces, circularMotionAuditMapDerived, circularMotionAuditMapForces, standingWaveAuditMapDerived, standingWaveAuditMapForces, travellingWaveAuditMapDerived, travellingWaveAuditMapForces, photoelectricAuditMapDerived, photoelectricAuditMapForces, gasStateAuditMapDerived, gasStateAuditMapForces, lensAuditMapDerived, lensAuditMapForces, kirchhoffAuditMapDerived, kirchhoffAuditMapForces, youngInterferenceAuditMapDerived, youngInterferenceAuditMapForces, singleSlitDiffractionAuditMapDerived, singleSlitDiffractionAuditMapForces, gratingAuditMapDerived, gratingAuditMapForces, newtonsRingsAuditMapDerived, newtonsRingsAuditMapForces, michelsonInterferometerAuditMapDerived, michelsonInterferometerAuditMapForces, fabryPerotAuditMapDerived, fabryPerotAuditMapForces, airColumnResonanceAuditMapDerived, airColumnResonanceAuditMapForces, beatsAuditMapDerived, beatsAuditMapForces, stringHarmonicsAuditMapDerived, stringHarmonicsAuditMapForces, soundSpeedAuditMapDerived, soundSpeedAuditMapForces, soundInterferenceAuditMapDerived, soundInterferenceAuditMapForces, soundDiffractionAuditMapDerived, soundDiffractionAuditMapForces, soundReflectionReverbAuditMapDerived, soundReflectionReverbAuditMapForces, soundRefractionAuditMapDerived, soundRefractionAuditMapForces, soundInsulationAuditMapDerived, soundInsulationAuditMapForces, ultrasoundEchoAuditMapDerived, ultrasoundEchoAuditMapForces, opticalFiberAuditMapDerived, opticalFiberAuditMapForces, prismDispersionAuditMapDerived, prismDispersionAuditMapForces, rainbowAuditMapDerived, rainbowAuditMapForces, apparentDepthAuditDerived, apparentDepthAuditForces, mirageAuditMapDerived, mirageAuditMapForces, thinFilmAuditMapDerived, thinFilmAuditMapForces, projectileRangeMapDerived, projectileRangeMapForces, sceneFor, validateScene, renderFigure };
+ slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, ballisticPendulumMapDerived, ballisticPendulumMapForces, tempSoundPipeMapDerived, tempSoundPipeMapForces, gratingPhotoMapDerived, gratingPhotoMapForces, decayHeatingMapDerived, decayHeatingMapForces, excitationEmissionGratingMapDerived, excitationEmissionGratingMapForces, orbitEnergyMapDerived, orbitEnergyMapForces, turntableReleaseMapDerived, turntableReleaseMapForces, capDielectricMapDerived, capDielectricMapForces, alphaRecoilCircleMapDerived, alphaRecoilCircleMapForces, elevatorStringBeatMapDerived, elevatorStringBeatMapForces, rlEnergyHeatMapDerived, rlEnergyHeatMapForces, velocitySelectorMassMapDerived, velocitySelectorMassMapForces, electronBroglieSlitMapDerived, electronBroglieSlitMapForces, parallelWireForceMapDerived, parallelWireForceMapForces, thinFilmInterferenceMapDerived, thinFilmInterferenceMapForces, comptonRecoilCircleMapDerived, comptonRecoilCircleMapForces, ladderMomentSlipMapDerived, ladderMomentSlipMapForces, hallSignAuditMapDerived, hallSignAuditMapForces, gratingMissingOrderMapDerived, gratingMissingOrderMapForces, prismRefractionMapDerived, prismRefractionMapForces, inductionCapacitorChargeMapDerived, inductionCapacitorChargeMapForces, wheatstoneBridgeMapDerived, wheatstoneBridgeMapForces, bindingEnergyMapDerived, bindingEnergyMapForces, lensMirrorReturnMapDerived, lensMirrorReturnMapForces, cmCollisionMapDerived, cmCollisionMapForces, arealVelocityMapDerived, arealVelocityMapForces, pointChargeMapDerived, pointChargeMapForces, batteryInternalMapDerived, batteryInternalMapForces, fluxChargeMapDerived, fluxChargeMapForces, conicalPendulumMapDerived, conicalPendulumMapForces, twoBodySpringMapDerived, twoBodySpringMapForces, dopplerReflectBeatMapDerived, dopplerReflectBeatMapForces, bohrOrbitMapDerived, bohrOrbitMapForces, verticalCircleMapDerived, verticalCircleMapForces,springSeriesParallelMapDerived, springSeriesParallelMapForces, rlcResonanceMapDerived, rlcResonanceMapForces, helixMotionMapDerived, helixMotionMapForces, carnotCycleMapDerived, carnotCycleMapForces, rollingRaceMapDerived, rollingRaceMapForces, orbitTransferMapDerived, orbitTransferMapForces, capacitorDielectricMapDerived, capacitorDielectricMapForces, riverCrossingMapDerived, riverCrossingMapForces, restitutionBounceMapDerived, restitutionBounceMapForces, kineticTheoryMapDerived, kineticTheoryMapForces, halfLifeAuditMapDerived, halfLifeAuditMapForces,  xrayBraggMapDerived, xrayBraggMapForces, verticalSpringSlackMapDerived, verticalSpringSlackMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, resistorSeriesParallelMapDerived, resistorSeriesParallelMapForces, atwoodMapDerived, atwoodMapForces, pendulumPeriodMapDerived, pendulumPeriodMapForces, dopplerAuditMapDerived, dopplerAuditMapForces, shmAuditMapDerived, shmAuditMapForces, workEnergyAuditMapDerived, workEnergyAuditMapForces, momentumImpulseAuditMapDerived, momentumImpulseAuditMapForces, vtGraphAuditMapDerived, vtGraphAuditMapForces, frictionAuditMapDerived, frictionAuditMapForces, circularMotionAuditMapDerived, circularMotionAuditMapForces, standingWaveAuditMapDerived, standingWaveAuditMapForces, travellingWaveAuditMapDerived, travellingWaveAuditMapForces, photoelectricAuditMapDerived, photoelectricAuditMapForces, gasStateAuditMapDerived, gasStateAuditMapForces, lensAuditMapDerived, lensAuditMapForces, kirchhoffAuditMapDerived, kirchhoffAuditMapForces, youngInterferenceAuditMapDerived, youngInterferenceAuditMapForces, singleSlitDiffractionAuditMapDerived, singleSlitDiffractionAuditMapForces, gratingAuditMapDerived, gratingAuditMapForces, newtonsRingsAuditMapDerived, newtonsRingsAuditMapForces, michelsonInterferometerAuditMapDerived, michelsonInterferometerAuditMapForces, fabryPerotAuditMapDerived, fabryPerotAuditMapForces, airColumnResonanceAuditMapDerived, airColumnResonanceAuditMapForces, beatsAuditMapDerived, beatsAuditMapForces, stringHarmonicsAuditMapDerived, stringHarmonicsAuditMapForces, soundSpeedAuditMapDerived, soundSpeedAuditMapForces, soundInterferenceAuditMapDerived, soundInterferenceAuditMapForces, soundDiffractionAuditMapDerived, soundDiffractionAuditMapForces, soundReflectionReverbAuditMapDerived, soundReflectionReverbAuditMapForces, soundRefractionAuditMapDerived, soundRefractionAuditMapForces, soundInsulationAuditMapDerived, soundInsulationAuditMapForces, ultrasoundEchoAuditMapDerived, ultrasoundEchoAuditMapForces, opticalFiberAuditMapDerived, opticalFiberAuditMapForces, prismDispersionAuditMapDerived, prismDispersionAuditMapForces, rainbowAuditMapDerived, rainbowAuditMapForces, apparentDepthAuditDerived, apparentDepthAuditForces, mirageAuditMapDerived, mirageAuditMapForces, thinFilmAuditMapDerived, thinFilmAuditMapForces, opticalInstrumentsAuditMapDerived, opticalInstrumentsAuditMapForces, projectileRangeMapDerived, projectileRangeMapForces, sceneFor, validateScene, renderFigure };
