@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KT：切り分けマップ第127問 重力探査と測地の監査——重力の異常が地下を映し、楕円体とジオイドが高度を分ける：切り分けマップ→測定と補正の監査→異常と地下モデルの監査→測地と高度の監査→時間変化と衛星重力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KT：切り分けマップ第127問 重力探査と測地の監査——重力の異常が地下を映し、楕円体とジオイドが高度を分ける：切り分けマップ→測定と補正の監査→異常と地下モデルの監査→測地と高度の監査→時間変化と衛星重力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>重力探査と測地を監査します。設定は、G = 6.6743×10⁻¹¹、平均地球半径 Re = 6371000.0000 m、基準重力 g0 = 9.8000 m/s²、地殻密度 ρc = 2670.0000 kg/m³、マントル密度 ρm = 3300.0000 kg/m³、自転角速度 Ω = 7.2921×10⁻⁵ rad/s、緯度 φ = 35.0000°（いずれもモデル値）です。楕円体は a = 6378137.0000 m、f = 1/298.2572、正規重力はソミリアナ式のモデル値 γe = 9.7803253359、γp = 9.8321849378 です。月は Mm = 7.3477×10²² kg、dm = 3.844×10⁸ m、太陽は GM = 1.3271×10²⁰、d = 1.496×10¹¹ m、地球は GM = 3.986004418×10¹⁴、J2 = 1.0826×10⁻³ です。地下の球は R = 500.0000 m、Δρ = 500.0000 kg/m³、中心深さ z = 2000.0000 m、観測点は H = 1000.0000 m、ジオイド高 N = 35.0000 m です。単位は 1 mGal = 10⁻⁵ m/s²、1 µGal = 10⁻⁸ m/s² です。求めるものは、(1) 補正（フリーエア・ブーゲー・エトベス・潮汐）と異常の出し方、(2) 球・円柱・スラブの異常と地下モデル、(3) 正規重力と高度 h = H+N、(4) 時間変化と衛星重力、(5) グラフの形、(6) 罠8つ、(7) 測定値からの逆算、(8) 深さ・高度・半径の変化と極限、です。答えの一部は先に言っておくと、H = 1000.0000 m のフリーエア補正は <strong>307.6440 mGal</strong>、ブーゲー補正は <strong>111.9688 mGal</strong>、地下の球の最大異常は <strong>0.4368 mGal</strong> で半値幅は <strong>1532.8419 m</strong>、楕円体高は <strong>h = 1035.0000 m</strong>、太陽同期の傾斜角は <strong>97.3746°</strong> です。核心は、<strong>観測した重力は補正の残りが異常になり、異常の最大値と幅が地下を決め、高さは楕円体高 h と標高 H に分かれる</strong>という切り分けです。KS（地震波と地下探査）は波の走時で地下を見る問題で、臨界角 30.0000°・交点距離 1732.0508 m・S−P時間 12.2008 s がその顔でした。本問は静的な重力場で地下を見ます。KO（衛星測位と時刻）は衛星までの距離から受信点の位置が球の交わりで決まる問題で、軌道半径 r = 26571.0000 km が与件でした。その位置の「高さ」を表すのが楕円体高 h で、本問では h = H+N と標高に分かれることを監査します（h = H+N の数値は本問の与件で、KO のページの数値ではありません）。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「フリーエア補正は引く」と思うこと</strong>です。高い場所では重力が小さいので、基準面の値に戻すには加えます。符号を逆にすると H = 1000.0000 m で 615.2880 mGal の誤差になります。2つ目は、<strong>「異常の最大値が深さを決める」と思うこと</strong>です。同じ 0.4368 mGal は z = 1000.0000 m でも z = 4000.0000 m でも作れます。深さを決めるのは半値幅です。3つ目は、<strong>「衛星測位の高さがそのまま標高」と思うこと</strong>です。楕円体高 h = 1035.0000 m と標高 H = 1000.0000 m は N = 35.0000 m だけ違い、FAC に h を使うと 10.7675 mGal ずれます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→測定と補正の監査→異常と地下モデルの監査→測地と高度の監査→時間変化と衛星重力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「測定と補正の切り分け（γ・FAC・BC・エトベス・潮汐に分けて初めて異常になる。KS の波の走時とは違い、重力は静的な場である）」「異常と地下モデルの切り分け（球・円柱・スラブは最大値と半値幅の組で分かれ、最大値だけでは深さは決まらない）」「測地と高度の切り分け（h = H+N で高さが分かれ、FAC には H を使う）」「時間変化と衛星重力の切り分け（Δg/Δh の比が隆起だけか質量流入か分け、J2 の交点移動と次数の減衰が衛星重力を決める）」です。橋渡し量は、Δg（重力異常）・FAC（フリーエア補正）・BC（ブーゲー補正）・γ（正規重力）・N（ジオイド高）・x½（半値幅）・z（深さ）・ΔM（異常質量）・J2・Ωdot（交点移動）です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、FAC = 2g0H/Re、BC = 2πGρcH、ブーゲー異常 BA = gobs−γ+FAC−BC、ソミリアナ式 γ = (aγe·cos²φ+bγp·sin²φ)/√((a·cosφ)²+(b·sinφ)²)、球の異常 Δg = GΔM·z/(x²+z²)^(3/2)、円柱の異常 Δg = 2Gλ·z/(x²+z²)、スラブの異常 Δg = 2πGΔρh、アイリーの山根 hρc/(ρm−ρc)、交点移動 Ωdot = −(3/2)J2(a/r)²n·cos i、次数の減衰 (Re/r)^(l+1)、上方接続 exp(−2πh/λ) です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません（表示値同士の引き算で差を作りません：0.3076−0.1120 = 0.1956 ではなく、厳密な差は 0.1956753 mGal/m です）。桁が効く量は 0.4368319 mGal のように7桁でも併記します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>FAC（H=1000 m）</td><td>307.6440 mGal</td><td>2g0H/Re</td></tr>
+<tr><td>BC（H=1000 m）</td><td>111.9688 mGal</td><td>2πGρcH</td></tr>
+<tr><td>球の Δgmax</td><td>0.4368 mGal（0.4368319 mGal）</td><td>GΔM/z²</td></tr>
+<tr><td>球の半値幅 x½</td><td>1532.8419 m</td><td>z√(2^(2/3)−1)</td></tr>
+<tr><td>楕円体高 h</td><td>1035.0000 m</td><td>H+N</td></tr>
+<tr><td>太陽同期の i</td><td>97.3746°</td><td>Ωdot=+0.9856°/日</td></tr>
+</table>
+<p>土台になっている問題：<a href="seismic-exploration-audit-map.html">組み合わせ問題KS：切り分けマップ第126問 地震波と地下探査の監査——P波とS波の時間差が距離、屈折波が地層を映す：切り分けマップ→走時条件の監査→屈折波と臨界角の監査→P波・S波と震源距離の監査→減衰とマグニチュードの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KS は波の走時で地下を見る問題で、臨界角 30.0000°・交点距離 1732.0508 m がその顔です。本問は静的な場で地下を見ます）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO は球の交わりで位置が決まる問題で、軌道半径 r = 26571.0000 km が与件です。その位置の高さが楕円体高 h で、本問の③で標高と分かれます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で測定と補正を監査します。②で異常と地下モデルを監査します。③で測地と高度を監査します。④で時間変化と衛星重力を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①測定と補正の監査</td><td>FAC=2g0H/Re、BC=2πGρcH、BA=gobs−γ+FAC−BC</td><td>補正の符号と異常の出し方</td><td><strong>307.6440 mGal</strong></td></tr>
+<tr><td>②異常と地下モデルの監査</td><td>球 GΔM/z²、円柱 2Gλ/z、x½=z√(2^(2/3)−1)</td><td>最大値と幅・非一意性</td><td><strong>0.4368 mGal</strong></td></tr>
+<tr><td>③測地と高度の監査</td><td>ソミリアナ式 γ、h=H+N</td><td>正規重力と2つの高さ</td><td><strong>1035.0000 m</strong></td></tr>
+<tr><td>④時間変化と衛星重力の監査</td><td>Δg/Δh の比、Ωdot=−(3/2)J2(a/r)²n·cos i</td><td>質量変化と交点移動</td><td><strong>97.3746°</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>正規化プロファイル・γ曲線・補正直線</td><td>半値幅と傾きの読み取り</td><td><strong>0.7664</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>615.2880 mGal</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から素子へ戻る</td><td>逆算と表示値のずれ</td><td><strong>2000.0000 m</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>z・高度・R の変化</td><td>比例と極限</td><td><strong>3.4947 mGal</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravityGeodesyAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。FAC307.6440mGal、球異常0.4368mGal、h=1035.0000m、太陽同期97.3746°、半値幅係数0.7664とFAC・BCの棒。"></svg>
+<script type="application/json" id="scene-gravityGeodesyAuditMap-map">{"type":"gravityGeodesyAuditMap","phase":"map","gConst":6.6743e-11,"reM":6371000,"g0Ms2":9.8,"rhoCKgM3":2670,"rhoMKgM3":3300,"omegaRadS":7.2921e-5,"phiDeg":35,"aM":6378137,"fInv":298.2572,"gammaE":9.7803253359,"gammaP":9.8321849378,"moonKg":7.3477e22,"moonDM":3.844e8,"sunGM":1.3271e20,"sunDM":1.496e11,"earthGM":3.986004418e14,"j2Val":1.0826e-3,"sphereRM":500,"drhoKgM3":500,"sphereZM":2000,"obsHM":1000,"geoidNM":35,"baMGal":-25,"dropSM":0.2,"lambdaNm":633,"waterRho":1000,"sunsyncDegDay":0.9856,"gpsRM":26560000,"gpsIDeg":55,"leoRM":6871000,"leoIDeg":89,"leo55IDeg":55,"dgDispUGal":4.1936,"baDispMGal":-111.9688,"nodedotDisp":-0.0388}</script>
+<p>切り分けマップの監査をします。決め手は「補正の残り」「最大値と幅」「2つの高さ」「比と J2」で切ることです。KS の地震波は波が走る時間で地下を見ますが、重力は静的な場なので、観測値はまず γ・FAC・BC・エトベス・潮汐に分けて初めて異常になります。図では、8つのスライスと橋渡し量、FAC 307.6440 mGal と BC 111.9688 mGal の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>FAC = 307.6440 mGal と BC = 111.9688 mGal です。次の①では、補正の符号と大きさを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①補正 307.6440 mGal、②球異常 0.4368 mGal、③楕円体高 1035.0000 m、④太陽同期 97.3746°、⑤半値幅係数 0.7664、⑥罠 615.2880 mGal、⑦逆算 2000.0000 m、⑧変化 3.4947 mGal と橋渡し量「Δg・FAC・BC・γ・N・x½・z・ΔM・J2・Ωdot」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 測定と補正の監査：異常は補正の残り</h2>
+<p>測定と補正を監査します。フリーエア勾配は 2g0/Re = <strong>0.3076 mGal/m</strong>（厳密 0.3076440）、ブーゲースラブ勾配は 2πGρc = <strong>0.1120 mGal/m</strong>（厳密 0.1119688）で、差は <strong>0.1957 mGal/m</strong>（厳密 0.1956753。表示値の引き算 0.3076−0.1120 = 0.1956 とは異なります——厳密値から判定します）です。H = 1000.0000 m では FAC = <strong>307.6440 mGal</strong>、BC = <strong>111.9688 mGal</strong> です。作業例として、γ(35°) = 9.7973 m/s²、ブーゲー異常 BA = −25.0000 mGal の観測点では、フリーエア異常は <strong>86.9688 mGal</strong>、gobs = <strong>9.7951 m/s²</strong>、gobs−γ = <strong>−220.6753 mGal</strong> です。BA = gobs−γ+FAC−BC の符号（FAC は加え、BC は引く）を監査します。エトベス補正は東向き v = 10.0000 m/s で <strong>121.0364 mGal</strong>（2Ωv·cosφ = 119.4668 と v²/Re = 1.5696 の和）、v = 250.0000 m/s（航空機）で <strong>3967.6770 mGal</strong>（2986.6693+981.0077）です。東向きでは見かけの重力が減るため補正は正に加えます。潮汐は月 <strong>110.0132 µGal</strong>（= 0.1100 mGal）、太陽 <strong>50.5064 µGal</strong>、比 0.4591、合計最大 <strong>160.5196 µGal</strong> で、補正しないと異常に化けます。絶対重力計（自由落下）は s = 0.2000 m で t = <strong>0.2020 s</strong>（厳密 0.2020305）、干渉縞（λ = 633 nm モデル値）は <strong>631911.5324 本</strong>で、1 µGal の分解には時間分解 <strong>0.1031 ns</strong>（相対 1.0204×10⁻⁹）が要ります。図では、FAC・BC・差の棒、エトベスの内訳、潮汐の棒が見えます。次の②では、異常と地下モデルを監査します。</p>
+<table>
+<tr><th>補正</th><th>勾配</th><th>H=1000 m</th><th>符号</th></tr>
+<tr><td>FAC</td><td>0.3076 mGal/m（0.3076440）</td><td>307.6440 mGal</td><td>加える</td></tr>
+<tr><td>BC</td><td>0.1120 mGal/m（0.1119688）</td><td>111.9688 mGal</td><td>引く</td></tr>
+<tr><td>FAC−BC</td><td>0.1957 mGal/m（0.1956753）</td><td>195.6753 mGal</td><td>ブーゲー異常の高度勾配</td></tr>
+<tr><td>エトベス（東 v=10）</td><td>119.4668+1.5696</td><td>121.0364 mGal</td><td>加える</td></tr>
+<tr><td>潮汐（月/太陽）</td><td>110.0132 / 50.5064 µGal</td><td>合計最大 160.5196 µGal</td><td>差し引く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravityGeodesyAuditMap-corrections" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="測定と補正の監査。FAC307.6440mGal、BC111.9688mGal、差195.6753mGal、エトベス121.0364mGal、潮汐110.0132と50.5064µGal。"></svg>
+<script type="application/json" id="scene-gravityGeodesyAuditMap-corrections">{"type":"gravityGeodesyAuditMap","phase":"corrections","gConst":6.6743e-11,"reM":6371000,"g0Ms2":9.8,"rhoCKgM3":2670,"rhoMKgM3":3300,"omegaRadS":7.2921e-5,"phiDeg":35,"aM":6378137,"fInv":298.2572,"gammaE":9.7803253359,"gammaP":9.8321849378,"moonKg":7.3477e22,"moonDM":3.844e8,"sunGM":1.3271e20,"sunDM":1.496e11,"earthGM":3.986004418e14,"j2Val":1.0826e-3,"sphereRM":500,"drhoKgM3":500,"sphereZM":2000,"obsHM":1000,"geoidNM":35,"baMGal":-25,"dropSM":0.2,"lambdaNm":633,"waterRho":1000,"sunsyncDegDay":0.9856,"gpsRM":26560000,"gpsIDeg":55,"leoRM":6871000,"leoIDeg":89,"leo55IDeg":55,"dgDispUGal":4.1936,"baDispMGal":-111.9688,"nodedotDisp":-0.0388}</script>
+<p>測定と補正の監査をします。決め手は「補正を全部書いてから異常を読む」です。FAC の符号、差の勾配を表示値の引き算で作らないこと、潮汐とエトベスを異常に混ぜないことが監査点です。監査の手順は「BA = gobs−γ+FAC−BC の符号を確かめたか」「厳密値で差を出したか」「µGal と mGal を区別したか」です。次の②では、異常と地下モデルを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>FAC = 307.6440 mGal と BC = 111.9688 mGal、BA = −25.0000 mGal です。次の②では、異常の形から地下を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 勾配が 0.3076・0.1120・差 0.1957 mGal/m（厳密 0.1956753 で表示値の引き算 0.1956 と異なる）で FAC = 307.6440・BC = 111.9688 mGal であること、作業例でフリーエア異常 86.9688 mGal・gobs = 9.7951 m/s²・gobs−γ = −220.6753 mGal であること、エトベスが v = 10 で 121.0364（119.4668+1.5696）・v = 250 で 3967.6770 mGal、潮汐が月 110.0132・太陽 50.5064・合計 160.5196 µGal、絶対重力計で t = 0.2020 s・干渉縞 631911.5324 本・1 µGal に 0.1031 ns が要ることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 異常と地下モデルの監査：最大値と幅が地下を決める</h2>
+<p>異常と地下モデルを監査します。球は ΔM = <strong>2.6180×10¹¹ kg</strong>（261799387799.1494）、Δgmax = GΔM/z² = <strong>0.4368 mGal</strong>（厳密 0.4368319）、半値幅は x½ = <strong>1532.8419 m</strong>（係数 0.7664、厳密 0.7664209、√(2^(2/3)−1)）です。プロファイルは x = 500/1000/2000/4000 m で <strong>0.3989/0.3126/0.1544/0.0391 mGal</strong>（係数 0.9131/0.7155/0.3536/0.0894）です。円柱（無限長、同じ R・Δρ・z）は線密度 λ = <strong>3.9270×10⁸ kg/m</strong>（392699081.6987）、Δgmax = 2Gλ/z = <strong>2.6210 mGal</strong>（厳密 2.6209915）で球の <strong>6.0000 倍</strong>、x½ = <strong>2000.0000 m</strong>（= z）です。プロファイルは x = 500/1000/2000/4000 m で <strong>2.4668/2.0968/1.3105/0.5242 mGal</strong> です。スラブは Δρ = 500.0000、厚さ 100.0000 m で <strong>2.0968 mGal</strong>（2πGΔρh）です。アイリーの山根は、山高 3000.0000 m で根 <strong>12714.2857 m</strong>（hρc/(ρm−ρc)）、スラブ近似のブーゲー異常は <strong>−335.9063 mGal</strong> です。有限幅では絶対値はこれより小さくなります——スラブは上限のモデルであることを監査します。非一意性として、同じ Δgmax = 0.4368 mGal は z = 1000.0000 m では ΔM = <strong>6.5450×10¹⁰ kg</strong>（Δρ = 500 で R = 314.9803 m、x½ = 766.4209 m）、z = 4000.0000 m では ΔM が <strong>4.0000 倍</strong>（x½ = 3065.6837 m）でも作れます。最大値だけでは深さは決まらず、幅が深さを決めます。図では、最大値・半値幅・山根・非一意性の棒が見えます。次の③では、測地と高度を監査します。</p>
+<table>
+<tr><th>x</th><th>500 m</th><th>1000 m</th><th>2000 m</th><th>4000 m</th></tr>
+<tr><th>球 Δg</th><td>0.3989 mGal</td><td>0.3126 mGal</td><td>0.1544 mGal</td><td>0.0391 mGal</td></tr>
+<tr><th>円柱 Δg</th><td>2.4668 mGal</td><td>2.0968 mGal</td><td>1.3105 mGal</td><td>0.5242 mGal</td></tr>
+</table>
+<table>
+<tr><th>モデル</th><th>Δgmax</th><th>x½</th></tr>
+<tr><td>球（R=500、z=2000）</td><td>0.4368 mGal</td><td>1532.8419 m</td></tr>
+<tr><td>円柱（同じ R・z）</td><td>2.6210 mGal（6.0000 倍）</td><td>2000.0000 m</td></tr>
+<tr><td>スラブ（Δρ500・100 m）</td><td>2.0968 mGal</td><td>—（一様）</td></tr>
+<tr><td>山根（山高 3000 m）</td><td>BA −335.9063 mGal（スラブ上限）</td><td>根 12714.2857 m</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravityGeodesyAuditMap-anomaly" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="異常と地下モデルの監査。球0.4368mGal・円柱2.6210mGal・スラブ2.0968mGal、半値幅1532.8419と2000.0000m、山根12714.2857m。"></svg>
+<script type="application/json" id="scene-gravityGeodesyAuditMap-anomaly">{"type":"gravityGeodesyAuditMap","phase":"anomaly","gConst":6.6743e-11,"reM":6371000,"g0Ms2":9.8,"rhoCKgM3":2670,"rhoMKgM3":3300,"omegaRadS":7.2921e-5,"phiDeg":35,"aM":6378137,"fInv":298.2572,"gammaE":9.7803253359,"gammaP":9.8321849378,"moonKg":7.3477e22,"moonDM":3.844e8,"sunGM":1.3271e20,"sunDM":1.496e11,"earthGM":3.986004418e14,"j2Val":1.0826e-3,"sphereRM":500,"drhoKgM3":500,"sphereZM":2000,"obsHM":1000,"geoidNM":35,"baMGal":-25,"dropSM":0.2,"lambdaNm":633,"waterRho":1000,"sunsyncDegDay":0.9856,"gpsRM":26560000,"gpsIDeg":55,"leoRM":6871000,"leoIDeg":89,"leo55IDeg":55,"dgDispUGal":4.1936,"baDispMGal":-111.9688,"nodedotDisp":-0.0388}</script>
+<p>異常と地下モデルの監査をします。決め手は「最大値と半値幅の組でモデルを読む」です。球と円柱で半値幅の係数が違うこと（0.7664 対 1.0000）、スラブが上限のモデルであること、最大値だけでは深さが決まらないことが監査点です。監査の手順は「x½ から z を出したか」「幾何（球・円柱・スラブ）を区別したか」「非一意性を確かめたか」です。次の③では、測地と高度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Δgmax = 0.4368 mGal と x½ = 1532.8419 m、z = 2000.0000 m です。次の③では、異常を出す基準面と高さを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 球で ΔM = 2.6180×10¹¹ kg・Δgmax = 0.4368 mGal・x½ = 1532.8419 m（係数 0.7664）、プロファイルが 0.3989/0.3126/0.1544/0.0391 mGal であること、円柱で λ = 3.9270×10⁸ kg/m・Δgmax = 2.6210 mGal（6.0000 倍）・x½ = 2000.0000 m、プロファイルが 2.4668/2.0968/1.3105/0.5242 mGal であること、スラブが 2.0968 mGal、山根が 12714.2857 m で BA = −335.9063 mGal（上限）、非一意性で z = 1000 の ΔM = 6.5450×10¹⁰ kg・R = 314.9803 m であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 測地と高度の監査：楕円体とジオイドが高度を分ける</h2>
+<p>測地と高度を監査します。ソミリアナ式の正規重力は赤道 <strong>9.7803</strong>、35° <strong>9.7973</strong>、極 <strong>9.8322 m/s²</strong> で、極−赤道 = <strong>5185.9602 mGal</strong>、35°−赤道 = <strong>1701.0677 mGal</strong>、極−35° = <strong>3484.8925 mGal</strong> です。a−b = <strong>21384.6874 m</strong> です。高度は h = H+N で、H = 1000.0000、N = 35.0000 から <strong>h = 1035.0000 m</strong> です。FAC に h を使うと誤差 <strong>10.7675 mGal</strong>（球異常 0.4368 mGal の <strong>24.6492 倍</strong>）になります。鉛直線偏差は、N が 100 km で 10.0000 m 変わると傾き 0.0001000 rad = <strong>20.6265″</strong> で、1″ の偏差は 1 km 先で <strong>4.8481 mm</strong> の高さの食い違いになります。緯度1°の弧長は赤道 <strong>110574.2758 m</strong>、35° <strong>110940.5745 m</strong>、極 <strong>111693.9796 m</strong> で、球近似 111194.9266 m とは赤道で 0.5613%、極で 0.4468% ずれます。高度の要求精度として、0.0100 mGal には H を <strong>0.0325 m</strong> まで知る必要があり、高度誤差 1.0000 m は 0.3076 mGal で球異常の <strong>70.4262%</strong> に当たります。図では、γ の差・高度・楕円体とジオイドの模式図（N は誇張）・1°弧の棒が見えます。次の④では、時間変化と衛星重力を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>意味</th></tr>
+<tr><td>γ（赤道/35°/極）</td><td>9.7803 / 9.7973 / 9.8322 m/s²</td><td>ソミリアナ式</td></tr>
+<tr><td>γ の差（極−赤道）</td><td>5185.9602 mGal</td><td>35°−赤道 1701.0677、極−35° 3484.8925</td></tr>
+<tr><td>h = H+N</td><td>1035.0000 m</td><td>H 1000.0000 + N 35.0000</td></tr>
+<tr><td>h 使用の FAC 誤差</td><td>10.7675 mGal（24.6492 倍）</td><td>FAC には H を使う</td></tr>
+<tr><td>緯度1°の弧長</td><td>110574.2758 / 110940.5745 / 111693.9796 m</td><td>赤道 / 35° / 極</td></tr>
+<tr><td>高度精度（0.0100 mGal）</td><td>0.0325 m</td><td>1.0000 m 誤差は球異常の 70.4262%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravityGeodesyAuditMap-geodesy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="測地と高度の監査。γの差5185.9602mGal、h=1035.0000mとH=1000.0000mとN=35.0000m、楕円体とジオイドの模式図、1°弧110574.2758から111693.9796m。"></svg>
+<script type="application/json" id="scene-gravityGeodesyAuditMap-geodesy">{"type":"gravityGeodesyAuditMap","phase":"geodesy","gConst":6.6743e-11,"reM":6371000,"g0Ms2":9.8,"rhoCKgM3":2670,"rhoMKgM3":3300,"omegaRadS":7.2921e-5,"phiDeg":35,"aM":6378137,"fInv":298.2572,"gammaE":9.7803253359,"gammaP":9.8321849378,"moonKg":7.3477e22,"moonDM":3.844e8,"sunGM":1.3271e20,"sunDM":1.496e11,"earthGM":3.986004418e14,"j2Val":1.0826e-3,"sphereRM":500,"drhoKgM3":500,"sphereZM":2000,"obsHM":1000,"geoidNM":35,"baMGal":-25,"dropSM":0.2,"lambdaNm":633,"waterRho":1000,"sunsyncDegDay":0.9856,"gpsRM":26560000,"gpsIDeg":55,"leoRM":6871000,"leoIDeg":89,"leo55IDeg":55,"dgDispUGal":4.1936,"baDispMGal":-111.9688,"nodedotDisp":-0.0388}</script>
+<p>測地と高度の監査をします。決め手は「高さは2つある」で分けることです。KO の球の交わりで決まる位置の高さが楕円体高 h で、標高 H とは N だけ違うこと、FAC には H を使うこと、γ の緯度変化が異常より桁違いに大きいことが監査点です。監査の手順は「h と H を区別したか」「γ を緯度で出したか」「高度誤差を異常と比べたか」です。次の④では、時間変化と衛星重力を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>γ(35°) = 9.7973 m/s² と N = 35.0000 m、h = 1035.0000 m です。次の④では、重力の時間変化を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ γ が赤道 9.7803・35° 9.7973・極 9.8322 m/s² で差が 5185.9602・1701.0677・3484.8925 mGal、a−b = 21384.6874 m であること、h = 1035.0000 m で FAC に h を使う誤差が 10.7675 mGal（24.6492 倍）であること、鉛直線偏差が 20.6265″ で 1″ が 1 km 先で 4.8481 mm になること、1°弧が 110574.2758/110940.5745/111693.9796 m（球近似と 0.5613%・0.4468% のずれ）、高度精度 0.0325 m・1.0000 m 誤差が球異常の 70.4262% であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 時間変化と衛星重力の監査：比が質量変化を分ける</h2>
+<p>時間変化と衛星重力を監査します。水のスラブは Δh = 0.1000 m（ρ = 1000）で Δg = <strong>4.1936 µGal</strong>（厳密 4.1935864）です。隆起 10.0000 mm/年はフリーエアだけなら <strong>−3.0764 µGal/年</strong> です。比 Δg/Δh はフリーエアのみ <strong>−0.3076 mGal/m</strong>、質量流入（ρc スラブ）を伴うと <strong>−0.1957 mGal/m</strong> で、比が「隆起だけか、質量も増えたか」を分けます。J2 による交点移動 Ωdot = −(3/2)J2(a/r)²n·cos i は、GPS 型（r = 26560000.0000 m、i = 55.0000°）で <strong>−0.0388 °/日</strong>（周期 11.9660 時間）、GRACE 型（r = 6871000.0000 m、i = 89.0000°）で <strong>−0.1340 °/日</strong>（周期 1.5745 時間）、同高度 i = 55.0000° では <strong>−4.4043 °/日</strong> です。太陽同期（+0.9856 °/日）には i = <strong>97.3746°</strong>（厳密 97.3746382）が要ります。GRACE の次数は、l = 60 の半波長 <strong>333.5848 km</strong>・高度 500 km での減衰 <strong>0.0100</strong>（厳密 0.0099643）、l = 120 は半波長 <strong>166.7924 km</strong>・減衰 <strong>1.0708×10⁻⁴</strong> で、高い次数は高度で消えます。図では、水と潮汐・隆起の比・交点移動・次数の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>意味</th></tr>
+<tr><td>水 0.1000 m</td><td>4.1936 µGal</td><td>2πGρΔh</td></tr>
+<tr><td>隆起 10 mm/年</td><td>−3.0764 µGal/年</td><td>フリーエアのみ</td></tr>
+<tr><td>Δg/Δh（質量流入あり）</td><td>−0.1957 mGal/m</td><td>フリーエアのみは −0.3076</td></tr>
+<tr><td>Ωdot（GPS型/GRACE型）</td><td>−0.0388 / −0.1340 °/日</td><td>周期 11.9660 / 1.5745 時間</td></tr>
+<tr><td>太陽同期 i</td><td>97.3746°（97.3746382）</td><td>Ωdot = +0.9856 °/日</td></tr>
+<tr><td>l=60 / l=120</td><td>333.5848 km・0.0100 / 166.7924 km・1.0708×10⁻⁴</td><td>半波長・減衰</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravityGeodesyAuditMap-timevar" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="時間変化と衛星重力の監査。水4.1936µGalと月潮汐110.0132µGal、比−0.3076と−0.1957、交点移動−0.0388と−0.1340と−4.4043°/日、l=60半波長333.5848km。"></svg>
+<script type="application/json" id="scene-gravityGeodesyAuditMap-timevar">{"type":"gravityGeodesyAuditMap","phase":"timevar","gConst":6.6743e-11,"reM":6371000,"g0Ms2":9.8,"rhoCKgM3":2670,"rhoMKgM3":3300,"omegaRadS":7.2921e-5,"phiDeg":35,"aM":6378137,"fInv":298.2572,"gammaE":9.7803253359,"gammaP":9.8321849378,"moonKg":7.3477e22,"moonDM":3.844e8,"sunGM":1.3271e20,"sunDM":1.496e11,"earthGM":3.986004418e14,"j2Val":1.0826e-3,"sphereRM":500,"drhoKgM3":500,"sphereZM":2000,"obsHM":1000,"geoidNM":35,"baMGal":-25,"dropSM":0.2,"lambdaNm":633,"waterRho":1000,"sunsyncDegDay":0.9856,"gpsRM":26560000,"gpsIDeg":55,"leoRM":6871000,"leoIDeg":89,"leo55IDeg":55,"dgDispUGal":4.1936,"baDispMGal":-111.9688,"nodedotDisp":-0.0388}</script>
+<p>時間変化と衛星重力の監査をします。決め手は「比と J2」で分けることです。Δg/Δh の比が質量流入を分けること、交点移動が cos i の符号で逆転すること（i &gt; 90° で正）、高い次数が高度で消えることが監査点です。監査の手順は「比を2つの値と比べたか」「Ωdot の符号を i で確かめたか」「減衰を次数で比べたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>J2 = 1.0826×10⁻³ と Ωdot = −0.0388 °/日、比 −0.1957 mGal/m です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 水 0.1000 m で 4.1936 µGal、隆起 10.0000 mm/年で −3.0764 µGal/年、比がフリーエアのみ −0.3076・質量流入あり −0.1957 mGal/m であること、Ωdot が GPS型 −0.0388（周期 11.9660 時間）・GRACE型 −0.1340（1.5745 時間）・同高度 i55 で −4.4043 °/日、太陽同期に i = 97.3746° が要ること、l = 60 が半波長 333.5848 km・減衰 0.0100、l = 120 が 166.7924 km・1.0708×10⁻⁴ であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：半値幅と傾きを読む</h2>
+<p>グラフを監査します。正規化プロファイルは球 (1+(x/z)²)^(−3/2) と円柱 (1+(x/z)²)^(−1) で、半値幅は球 <strong>0.7664</strong> と円柱 <strong>1.0000</strong> の違いを注記します。球の曲線のほうが速く落ちるため、同じ z でも半値幅が狭くなります。γ(φ) 曲線は 9.7803 から 9.8322 へ単調に増え、35° の点が 9.7973 です。FAC/BC の高度直線は傾き <strong>0.3076/0.1120 mGal/m</strong> で、H = 1000.0000 m で 307.6440 と 111.9688 mGal に届きます。図では、正規化プロファイルと半値点、γ 曲線と 35° の点、補正直線が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>読める量</th><th>値</th></tr>
+<tr><td>球の正規化曲線</td><td>半値幅（x/z）</td><td>0.7664</td></tr>
+<tr><td>円柱の正規化曲線</td><td>半値幅（x/z）</td><td>1.0000</td></tr>
+<tr><td>γ(φ) 曲線</td><td>35° の値</td><td>9.7973 m/s²</td></tr>
+<tr><td>FAC/BC 直線</td><td>傾き</td><td>0.3076 / 0.1120 mGal/m</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravityGeodesyAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。球の半値幅0.7664と円柱1.0000、γ曲線の35°点9.7973、FACとBCの直線（傾き0.3076と0.1120）。"></svg>
+<script type="application/json" id="scene-gravityGeodesyAuditMap-graph">{"type":"gravityGeodesyAuditMap","phase":"graph","gConst":6.6743e-11,"reM":6371000,"g0Ms2":9.8,"rhoCKgM3":2670,"rhoMKgM3":3300,"omegaRadS":7.2921e-5,"phiDeg":35,"aM":6378137,"fInv":298.2572,"gammaE":9.7803253359,"gammaP":9.8321849378,"moonKg":7.3477e22,"moonDM":3.844e8,"sunGM":1.3271e20,"sunDM":1.496e11,"earthGM":3.986004418e14,"j2Val":1.0826e-3,"sphereRM":500,"drhoKgM3":500,"sphereZM":2000,"obsHM":1000,"geoidNM":35,"baMGal":-25,"dropSM":0.2,"lambdaNm":633,"waterRho":1000,"sunsyncDegDay":0.9856,"gpsRM":26560000,"gpsIDeg":55,"leoRM":6871000,"leoIDeg":89,"leo55IDeg":55,"dgDispUGal":4.1936,"baDispMGal":-111.9688,"nodedotDisp":-0.0388}</script>
+<p>グラフの監査をします。決め手は「半値点と傾き」です。球と円柱の半値点が 0.7664 と 1.0000 で分かれること、γ 曲線が単調であること、直線の傾きが補正勾配そのものであることが監査点です。監査の手順は「半値線との交点を自点で読んだか」「傾きを勾配と比べたか」「35° の点を曲線上で確かめたか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>半値幅係数 0.7664 と傾き 0.3076 mGal/m です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 正規化プロファイルで球の半値幅が 0.7664・円柱が 1.0000 で球のほうが速く落ちること、γ(φ) 曲線が 9.7803 から 9.8322 へ増えて 35° で 9.7973 であること、FAC/BC 直線の傾きが 0.3076/0.1120 mGal/m で H = 1000.0000 m で 307.6440・111.9688 mGal に届くことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①FAC の符号を逆にする：H = 1000.0000 m で誤差 <strong>615.2880 mGal</strong>、BA は −640.2880 mGal になります（正しくは −25.0000 mGal）。罠②楕円体高 h を標高 H と思う：FAC は 318.4116 mGal になり誤差 <strong>10.7675 mGal</strong>（N = 35.0000 m 分）です。罠③球の半値幅を x½ = z と思う：z = <strong>1532.8419 m</strong>（−23.3579%）、ΔM は比 <strong>0.5874</strong>（−41.2599%）になります。罠④µGal と mGal の取り違え：月潮汐 110.0132 µGal を mGal と読むと 1000 倍です。潮汐は球異常 436.8319 µGal の <strong>25.1843%</strong> で、補正しないと異常に化けます。罠⑤エトベスの符号（東向きと西向き）：西向きは −117.8972 mGal で、v = 10.0000 m/s の東−西の差は <strong>238.9335 mGal</strong> です。罠⑥ブーゲー密度を 2500.0000 と置く：BC は 104.8397 mGal になり、H = 1000.0000 m で <strong>7.1291 mGal</strong> ずれます。罠⑦球の最大値にスラブ式を使う：h = <strong>20.8333 m</strong>（球の直径 1000.0000 m とは無関係——幾何が違います）。罠⑧γ の緯度変化を無視する：35° で赤道の γ を使うと gobs−γ は 1480.3924 mGal になり、誤差 <strong>1701.0677 mGal</strong> です。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①FAC符号逆</td><td>BA −640.2880 mGal（誤差 615.2880）</td><td>BA −25.0000 mGal</td></tr>
+<tr><td>②h=H誤認</td><td>FAC 318.4116 mGal（誤差 10.7675）</td><td>FAC 307.6440 mGal</td></tr>
+<tr><td>③x½=z誤認</td><td>z 1532.8419 m（−23.3579%）</td><td>z 2000.0000 m</td></tr>
+<tr><td>④µGal誤読</td><td>潮汐 110.0132 µGal（未補正）</td><td>球異常 436.8319 µGal</td></tr>
+<tr><td>⑤エトベス符号</td><td>西 −117.8972 mGal</td><td>東 +121.0364 mGal</td></tr>
+<tr><td>⑥密度2500</td><td>BC 104.8397 mGal（ずれ 7.1291）</td><td>BC 111.9688 mGal</td></tr>
+<tr><td>⑦スラブ式</td><td>h 20.8333 m</td><td>直径 1000.0000 m</td></tr>
+<tr><td>⑧γ緯度無視</td><td>gobs−γ 1480.3924 mGal（誤差 1701.0677）</td><td>gobs−γ −220.6753 mGal</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravityGeodesyAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。FAC符号でBA−640.2880mGal、h誤認で318.4116mGal、x½誤認で1532.8419m、潮汐110.0132µGal、γ無視で1480.3924mGal。"></svg>
+<script type="application/json" id="scene-gravityGeodesyAuditMap-trap">{"type":"gravityGeodesyAuditMap","phase":"trap","gConst":6.6743e-11,"reM":6371000,"g0Ms2":9.8,"rhoCKgM3":2670,"rhoMKgM3":3300,"omegaRadS":7.2921e-5,"phiDeg":35,"aM":6378137,"fInv":298.2572,"gammaE":9.7803253359,"gammaP":9.8321849378,"moonKg":7.3477e22,"moonDM":3.844e8,"sunGM":1.3271e20,"sunDM":1.496e11,"earthGM":3.986004418e14,"j2Val":1.0826e-3,"sphereRM":500,"drhoKgM3":500,"sphereZM":2000,"obsHM":1000,"geoidNM":35,"baMGal":-25,"dropSM":0.2,"lambdaNm":633,"waterRho":1000,"sunsyncDegDay":0.9856,"gpsRM":26560000,"gpsIDeg":55,"leoRM":6871000,"leoIDeg":89,"leo55IDeg":55,"dgDispUGal":4.1936,"baDispMGal":-111.9688,"nodedotDisp":-0.0388}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。符号の取り違え、高さの取り違え、幾何の取り違え、単位の取り違え、基準の取り違えが監査点です。監査の手順は「FAC の符号は加える側か」「h と H のどちらを使ったか」「球とスラブの幾何を区別したか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい BA = −25.0000 mGal と z = 2000.0000 m です。次の⑦では、測定値から素子へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で誤差 615.2880 mGal（BA −640.2880、正 −25.0000）、罠②で誤差 10.7675 mGal（FAC 318.4116、正 307.6440）、罠③で z = 1532.8419 m（−23.3579%）・ΔM 比 0.5874（−41.2599%）、罠④で潮汐が球異常の 25.1843%、罠⑤で東西差 238.9335 mGal（西 −117.8972）、罠⑥で BC のずれ 7.1291 mGal（104.8397、正 111.9688）、罠⑦で h = 20.8333 m、罠⑧で誤差 1701.0677 mGal であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：測定値から地下と軌道へ戻る</h2>
+<p>逆算測定をします。球は x½ = 1532.8419 m から <strong>z = 2000.0000 m</strong>、Δgmax = 0.4368 mGal から <strong>ΔM = 2.6180×10¹¹ kg</strong> が戻り、R = 500.0000 m を仮定すれば <strong>Δρ = 500.0000 kg/m³</strong> です。重力水準測量は ΔH = 100.0000 m で Δg = <strong>−30.7644 mGal</strong>、逆に Δg = −30.0000 mGal から <strong>ΔH = 97.5153 m</strong> です。交点移動は厳密値（表示 −0.0388 °/日）から <strong>J2 = 1.0826×10⁻³</strong> が戻り、表示値 −0.0388 から逆算すると 1.0831×10⁻³ になります——丸めた表示からの逆算はずれることも監査します。高原（H = 1000.0000 m、スラブモデル）の BA は厳密値（表示 −111.9688 mGal）から山根 <strong>4238.0952 m</strong> が戻り、表示値からは 4238.0969 m です。Δg = 4.1936 µGal から水の厚さ変化 <strong>0.1000 m</strong>、太陽同期の条件 +0.9856 °/日から <strong>i = 97.3746°</strong> です。図では、測定値から素子への逆算の箱が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>逆算</th><th>表示値からの逆算</th></tr>
+<tr><td>x½ = 1532.8419 m</td><td>z = 2000.0000 m</td><td>—</td></tr>
+<tr><td>Δgmax = 0.4368 mGal</td><td>ΔM = 2.6180×10¹¹ kg、Δρ = 500.0000 kg/m³</td><td>—</td></tr>
+<tr><td>Δg = −30.0000 mGal</td><td>ΔH = 97.5153 m</td><td>ΔH = 100.0000 m → Δg = −30.7644 mGal</td></tr>
+<tr><td>Ωdot（表示 −0.0388 °/日）</td><td>J2 = 1.0826×10⁻³</td><td>1.0831×10⁻³</td></tr>
+<tr><td>BA（表示 −111.9688 mGal）</td><td>山根 4238.0952 m</td><td>4238.0969 m</td></tr>
+<tr><td>Δg = 4.1936 µGal</td><td>水 0.1000 m</td><td>0.1000 m</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravityGeodesyAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。x½からz=2000.0000m、ΔgmaxからΔM、ΔgからΔH=97.5153m、ΩdotからJ2、BAから山根4238.0952m、水0.1000m。"></svg>
+<script type="application/json" id="scene-gravityGeodesyAuditMap-inverse">{"type":"gravityGeodesyAuditMap","phase":"inverse","gConst":6.6743e-11,"reM":6371000,"g0Ms2":9.8,"rhoCKgM3":2670,"rhoMKgM3":3300,"omegaRadS":7.2921e-5,"phiDeg":35,"aM":6378137,"fInv":298.2572,"gammaE":9.7803253359,"gammaP":9.8321849378,"moonKg":7.3477e22,"moonDM":3.844e8,"sunGM":1.3271e20,"sunDM":1.496e11,"earthGM":3.986004418e14,"j2Val":1.0826e-3,"sphereRM":500,"drhoKgM3":500,"sphereZM":2000,"obsHM":1000,"geoidNM":35,"baMGal":-25,"dropSM":0.2,"lambdaNm":633,"waterRho":1000,"sunsyncDegDay":0.9856,"gpsRM":26560000,"gpsIDeg":55,"leoRM":6871000,"leoIDeg":89,"leo55IDeg":55,"dgDispUGal":4.1936,"baDispMGal":-111.9688,"nodedotDisp":-0.0388}</script>
+<p>逆算測定の監査をします。決め手は「測定値を厳密値のまま戻し、往復で確かめる」です。x½ と Δgmax の組で z と ΔM が戻ること、表示値からの逆算がずれること（J2 と山根）、水準測量が高度差を重力で測ることが監査点です。監査の手順は「逆算を往復したか」「表示値で逆算していないか」「仮定（R）を明記したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>z = 2000.0000 m と ΔM = 2.6180×10¹¹ kg です。次の⑧では、深さと高度の変化を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ x½ = 1532.8419 m から z = 2000.0000 m、Δgmax = 0.4368 mGal から ΔM = 2.6180×10¹¹ kg・Δρ = 500.0000 kg/m³、Δg = −30.0000 mGal から ΔH = 97.5153 m（ΔH = 100.0000 m では −30.7644 mGal）、Ωdot から J2 = 1.0826×10⁻³（表示値からは 1.0831×10⁻³）、BA から山根 4238.0952 m（表示値からは 4238.0969 m）、Δg = 4.1936 µGal から水 0.1000 m、太陽同期から i = 97.3746° であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：深さと高度で異常は消える</h2>
+<p>変化と極限を監査します。z = 1000/2000/4000 m では Δgmax = <strong>1.7473/0.4368/0.1092 mGal</strong>、x½ = <strong>766.4209/1532.8419/3065.6837 m</strong> で、Δgmax は 1/z²、幅は z に比例します。航空機観測（地上 1000.0000 m、実効 z = 3000.0000 m）は係数 <strong>0.4444</strong>、Δgmax = <strong>0.1941 mGal</strong>、x½ = <strong>2299.2628 m</strong> です。上方接続 e^(−2πh/λ)（h = 1000.0000 m）は λ = 1000.0000 m で <strong>0.0019</strong>（厳密 0.0018674）、λ = 5000.0000 m で <strong>0.2846</strong>、λ = 20000.0000 m で <strong>0.7304</strong> で、短い波長は高度で消えます。R を 2 倍（1000.0000 m、球の上面は深さ 1000.0000 m）にすると Δgmax = <strong>3.4947 mGal</strong>（8 倍）です。一様球の外部重力は質点と等しいこと——殻定理——を監査します。極限では、Δρ→0 で異常→0、ΔM 一定で z→∞ では Δgmax→0・幅→∞ となり、深さより細かい構造は地表では解けません。図では、z 変化・航空機・上方接続・R2倍の棒が見えます。これで監査は閉じます。Δg・FAC・BC・γ・N・x½・z・ΔM・J2・Ωdot という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>ケース</th><th>Δgmax</th><th>x½</th></tr>
+<tr><td>z = 1000.0000 m</td><td>1.7473 mGal</td><td>766.4209 m</td></tr>
+<tr><td>基準 z = 2000.0000 m</td><td>0.4368 mGal</td><td>1532.8419 m</td></tr>
+<tr><td>z = 4000.0000 m</td><td>0.1092 mGal</td><td>3065.6837 m</td></tr>
+<tr><td>航空機（実効 z = 3000 m）</td><td>0.1941 mGal（係数 0.4444）</td><td>2299.2628 m</td></tr>
+<tr><td>R 2倍（1000.0000 m）</td><td>3.4947 mGal（8 倍）</td><td>上面深さ 1000.0000 m</td></tr>
+</table>
+<table>
+<tr><th>極限</th><th>変化前</th><th>変化後</th></tr>
+<tr><td>Δρ→0</td><td>Δgmax = 0.4368 mGal</td><td>異常→0</td></tr>
+<tr><td>z→∞（ΔM 一定）</td><td>Δgmax = 0.4368 mGal、x½ = 1532.8419 m</td><td>Δgmax→0、幅→∞（解けない）</td></tr>
+<tr><td>λ = 1000.0000 m（上方接続）</td><td>地表の異常</td><td>×0.0019（ほぼ消える）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravityGeodesyAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。z=1000で1.7473mGal、z=4000で0.1092mGal、航空機0.1941mGal、上方接続0.7304と0.0019、R2倍3.4947mGal。"></svg>
+<script type="application/json" id="scene-gravityGeodesyAuditMap-limit">{"type":"gravityGeodesyAuditMap","phase":"limit","gConst":6.6743e-11,"reM":6371000,"g0Ms2":9.8,"rhoCKgM3":2670,"rhoMKgM3":3300,"omegaRadS":7.2921e-5,"phiDeg":35,"aM":6378137,"fInv":298.2572,"gammaE":9.7803253359,"gammaP":9.8321849378,"moonKg":7.3477e22,"moonDM":3.844e8,"sunGM":1.3271e20,"sunDM":1.496e11,"earthGM":3.986004418e14,"j2Val":1.0826e-3,"sphereRM":500,"drhoKgM3":500,"sphereZM":2000,"obsHM":1000,"geoidNM":35,"baMGal":-25,"dropSM":0.2,"lambdaNm":633,"waterRho":1000,"sunsyncDegDay":0.9856,"gpsRM":26560000,"gpsIDeg":55,"leoRM":6871000,"leoIDeg":89,"leo55IDeg":55,"dgDispUGal":4.1936,"baDispMGal":-111.9688,"nodedotDisp":-0.0388}</script>
+<p>変化と極限の監査をします。z の変化では、浅いほど異常が強く狭いことが要点です。高度の変化では、短い波長から消えることが要点です。極限では、深さより細かい構造は地表では解けないことが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>z = 1000.0000 m で Δgmax = 1.7473 mGal、航空機で 0.1941 mGal、R 2倍で 3.4947 mGal、極限 z→∞ で Δgmax→0・幅→∞ です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ z = 1000/2000/4000 m で Δgmax = 1.7473/0.4368/0.1092 mGal・x½ = 766.4209/1532.8419/3065.6837 m と 1/z²・z比例であること、航空機で係数 0.4444・Δgmax = 0.1941 mGal・x½ = 2299.2628 m、上方接続が λ = 1000/5000/20000 m で 0.0019/0.2846/0.7304、R 2倍で Δgmax = 3.4947 mGal（8 倍・上面深さ 1000.0000 m）、極限 Δρ→0 で異常→0・z→∞ で Δgmax→0・幅→∞ であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第127問です。切り分けでは、観測した重力は補正の残りが異常になり、異常の最大値と幅が地下を決め、高さは楕円体高 h と標高 H に分かれることを見ました。①測定と補正の監査では、FAC・BC の符号と潮汐・エトベスの分離を見ました。②異常と地下モデルの監査では、球・円柱・スラブの最大値と半値幅、非一意性を見ました。③測地と高度の監査では、γ の緯度変化と h = H+N を見ました。④時間変化と衛星重力の監査では、Δg/Δh の比と J2 の交点移動・太陽同期 97.3746° を見ました。⑤グラフの監査では、半値幅 0.7664 と 1.0000 の違いを見ました。⑥罠の監査では、符号・高さ・幾何・単位の取り違え8つを見ました。⑦逆算測定では、x½ と Δgmax からの逆算と表示値のずれを見ました。⑧変化と極限の監査では、1/z² と上方接続・殻定理を見ました。主シナリオの FAC は 307.6440 mGal、球の Δgmax は 0.4368 mGal、x½ は 1532.8419 m、h は 1035.0000 m、太陽同期は 97.3746° です。測定と補正・異常と地下モデル・測地と高度・時間変化と衛星重力で切り分け、橋渡し量「Δg・FAC・BC・γ・N・x½・z・ΔM・J2・Ωdot」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="seismic-exploration-audit-map.html">組み合わせ問題KS：切り分けマップ第126問 地震波と地下探査の監査——P波とS波の時間差が距離、屈折波が地層を映す：切り分けマップ→走時条件の監査→屈折波と臨界角の監査→P波・S波と震源距離の監査→減衰とマグニチュードの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KS は波の走時で地下を見る問題で、本問は静的な場で地下を見ます）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO の球の交わりで決まる位置の高さが楕円体高 h で、本問の③の土台です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGravityGeodesyAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
