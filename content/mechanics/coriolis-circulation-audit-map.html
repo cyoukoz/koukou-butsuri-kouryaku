@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LA：切り分けマップ第134問 大気循環とコリオリ力の監査——気圧傾度が風を加速し、地球の回転が風を曲げる：切り分けマップ→回転とコリオリパラメータの監査→地衡風の監査→勾配風とロスビー数の監査→角運動量と熱的風の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LA：切り分けマップ第134問 大気循環とコリオリ力の監査——気圧傾度が風を加速し、地球の回転が風を曲げる：切り分けマップ→回転とコリオリパラメータの監査→地衡風の監査→勾配風とロスビー数の監査→角運動量と熱的風の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>大気循環とコリオリ力を監査します。設定は、恒星日 Trot = 86164.0000 s、地球半径 a = 6371000.0000 m、重力加速度 g = 9.8000 m/s²、地表空気密度 ρ = 1.2000 kg/m³、主緯度 φ = 45.0000°、主気圧傾度 Δp = 10.0000 hPa / Δn = 500.0000 km、勾配風の曲率半径 R = 500.0000 km（対照 Δp = 5.0000 hPa）、台風ケース R = 50.0000 km・Δp = 50.0000 hPa / 50.0000 km、高度面ケース ΔZ = 60.0000 m / 500.0000 km、慣性円の速さ U = 10.0000 m/s、熱的風 ΔT = 10.0000 K / 1000.0000 km・Tm = 260.0000 K・層厚 Δz = 5000.0000 m（ジェット対照 ΔT = 20.0000 K・Δz = 8000.0000 m）、摩擦スラブ係数 ε = 4.0000×10⁻⁵ s⁻¹・層厚 1000.0000 m、逆算与件 vg = 20.0000 m/s・Δn = 600.0000 km、Ti = 20.0000 h、Ri = 100.0000 km・U = 10.0000 m/s、惑星対照の自転周期 火星 88775.0000 s・木星 35730.0000 s、ロスビー波長 6000.0000 km / 10000.0000 km・平均流 U = 10.0000 m/s、音速対照 340.0000 m/s（モデル値）、排水渦対照 U = 0.1000 m/s・L = 0.3000 m・10.0000 s です。求めるものは、(1) 回転とコリオリパラメータ、(2) 地衡風、(3) 勾配風とロスビー数、(4) 角運動量と熱的風、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、コリオリパラメータは <strong>f = 1.0313×10⁻⁴ s⁻¹</strong>、地衡風は <strong>vg = 16.1614 m/s</strong>、勾配風（低気圧側）は <strong>V = 12.9227 m/s</strong>、熱的風シアは <strong>Δvg = 18.2748 m/s</strong>、慣性周期は <strong>Ti = 16.9242 h</strong> です。核心は、<strong>気圧傾度力 PGF が風を加速し、地球の回転 f が風を曲げ、そのつり合いが地衡風 vg = PGF/f を決める</strong>という切り分けです。KZ（大気放射収支と温室効果）は放射収支で温度分布を決める監査で、有効放射温度 Te = 254.5823 K がその顔でした。本問はその温度・気圧の傾度が風を決める監査で、熱的風の ΔT は KZ の温度差の延長です。IV（円運動）は向心加速度 v²/r の監査でした。本問の慣性円は v²/Ri = fU で半径 Ri = U/f が決まる同じ形で、コリオリ力は向心力と同じく「力の名前ではなく合力の役割」として監査します。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「コリオリ力が風を速くする」と思うこと</strong>です。コリオリ力は速度に垂直で仕事は厳密に 0 です。慣性円では速さ 10.0000 m/s・運動エネルギー 50.0000 J/kg が一定で、変わるのは向きだけです。2つ目は、<strong>「風は高圧から低圧へまっすぐ吹く」と思うこと</strong>です。北半球では地衡風は等圧線に平行で低気圧は左にあり、風は等圧線を横切りません。PGF とコリオリ加速度 f·vg がつり合って vg = 16.1614 m/s が決まります。3つ目は、<strong>「赤道でも地衡風が成り立つ」と思うこと</strong>です。f = 2Ωsinφ は赤道で 0 になり、φ = 1.0000° では vg = 654.8011 m/s と発散します。f→0 では地衡バランス自体が壊れます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→回転とコリオリパラメータの監査→地衡風の監査→勾配風とロスビー数の監査→角運動量と熱的風の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「回転とコリオリパラメータの切り分け（Ω = 2π/Trot、f = 2Ωsinφ。Ti = 2π/f と Ri = U/f が回転の時計と長さを決める）」「地衡風の切り分け（PGF = (Δp/Δn)/ρ と f·vg のつり合いが vg を決める）」「勾配風とロスビー数の切り分け（湾曲では V²/R が加わり、高気圧には上限 PGFmax = f²R/4 がある。Ro = U/(fL) が回転の効きを決める）」「角運動量と熱的風の切り分け（M 保存は u = Ωa·sin²φ/cosφ を与えるが渦が運ぶ。熱的風シア Δvg は温度傾度で決まる）」です。橋渡し量は、Ω・f・PGF・vg・Ro・M・u・Δvg です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、Ω = 2π/Trot、f = 2Ωsinφ、Ti = 2π/f、Ri = U/f、β = 2Ωcosφ/a、ロスビー波位相速度 c = −β/k²（k = 2π/λ）、気圧傾度力 PGF = (Δp/Δn)/ρ、地衡風 vg = PGF/f、高度面形 vg = (g/f)(ΔZ/Δn)、地衡調整 u = vg(1−cos ft)・v = vg·sin ft（静止から）、勾配風 低気圧側 V²/R + fV = PGF・高気圧側 fV − V²/R = PGF、高気圧上限 PGFmax = f²R/4（V = fR/2）、ロスビー数 Ro = U/(fL)、角運動量 M = (Ωa·cosφ + u)a·cosφ・保存形 u(φ) = Ωa·sin²φ/cosφ、熱的風シア Δvg = (g/(f·Tm))(ΔT/Δn)Δz、摩擦スラブ u = vg·f²/(f²+ε²)・v = vg·fε/(f²+ε²)・tanα = ε/f、鉛直流推定 w = (v/L)H です。表示は原則として小数4桁とし、f・Ω・PGF・β・ac のような小さい量は仮数4桁の ×10ⁿ 形で表示します。判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>Ω</td><td>7.2921×10⁻⁵ rad/s</td><td>2π/Trot（恒星日）</td></tr>
+<tr><td>f（45°）</td><td>1.0313×10⁻⁴ s⁻¹</td><td>2Ωsinφ</td></tr>
+<tr><td>PGF</td><td>1.6667×10⁻³ m/s²</td><td>(Δp/Δn)/ρ</td></tr>
+<tr><td>地衡風 vg</td><td>16.1614 m/s</td><td>PGF/f（つり合い）</td></tr>
+<tr><td>勾配風 V（低気圧側）</td><td>12.9227 m/s</td><td>V²/R + fV = PGF</td></tr>
+<tr><td>熱的風シア Δvg</td><td>18.2748 m/s</td><td>(g/(f·Tm))(ΔT/Δn)Δz</td></tr>
+</table>
+<p>土台になっている問題：<a href="radiative-balance-audit-map.html">組み合わせ問題KZ：切り分けマップ第133問 大気放射収支と温室効果の監査——入射と放射のつり合いが有効温度を決め、大気の放射率が地表温度を語る：切り分けマップ→放射収支と有効温度の監査→大気層モデルの監査→気温減率と放射対流の監査→スペクトルと吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KZ は放射収支で温度分布を決める監査で、本問は温度・気圧の傾度が風を決める監査です。熱的風の ΔT = 10.0000 K は KZ の温度差 Ts−Te = 33.4177 K の延長です）、<a href="circular-motion-audit-map.html">組み合わせ問題IV：切り分けマップ第77問 円運動の監査——向心力は力の名前ではなく合力の役割名：切り分けマップ→向心加速度の監査→周期の監査→円錐振り子の監査→鉛直円運動の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IV は向心加速度 v²/r の監査で、本問の慣性円は v²/Ri = fU で半径 Ri = 96.9686 km が決まる同じ形です。コリオリ力は向心力と同じく「力の名前ではなく合力の役割」として監査します）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で回転とコリオリパラメータを監査します。②で地衡風を監査します。③で勾配風とロスビー数を監査します。④で角運動量と熱的風を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①回転とコリオリパラメータの監査</td><td>f = 2Ωsinφ、Ti = 2π/f、Ri = U/f</td><td>回転の時計と長さ</td><td><strong>1.0313×10⁻⁴ s⁻¹</strong></td></tr>
+<tr><td>②地衡風の監査</td><td>PGF = f·vg</td><td>つり合いで風速を決める</td><td><strong>16.1614 m/s</strong></td></tr>
+<tr><td>③勾配風とロスビー数の監査</td><td>V²/R + fV = PGF、Ro = U/(fL)</td><td>湾曲の補正と上限</td><td><strong>12.9227 m/s</strong></td></tr>
+<tr><td>④角運動量と熱的風の監査</td><td>u = Ωa·sin²φ/cosφ、Δvg ∝ ΔT/f</td><td>循環とシア</td><td><strong>18.2748 m/s</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>f∝sinφ、vg∝1/sinφ、V(R)→vg</td><td>曲線と対数軸を読む</td><td><strong>0.1567</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>11.4279 m/s</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から物性へ戻る</td><td>Δp・φ・ΔT の逆算</td><td><strong>14.8502 hPa</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>vg∝1/Ω、R→∞で V→vg</td><td>惑星対照と極限</td><td><strong>6.7017 m/s</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-coriolisCirculationAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。f1.0313×10⁻⁴、vg16.1614m/s、V12.9227m/s、Δvg18.2748m/s、Ro0.1567、罠11.4279m/s、逆算14.8502hPa、木星6.7017m/sと風速の棒。"></svg>
+<script type="application/json" id="scene-coriolisCirculationAuditMap-map">{"type":"coriolisCirculationAuditMap","phase":"map","Trot":86164,"a":6371000,"g":9.8,"rho":1.2,"phiDeg":45,"dpHpa":10,"dnKm":500,"Rkm":500,"dp5Hpa":5,"tyRkm":50,"tyDpHpa":50,"dZ":60,"Uinert":10,"dT":10,"dnTKm":1000,"Tm":260,"dz":5000,"jetDT":20,"jetDz":8000,"epsFric":0.00004,"slabH":1000,"vgInv":20,"dnInvKm":600,"TiInvH":20,"RiInvKm":100,"marsT":88775,"jupT":35730,"lam1Km":6000,"lam2Km":10000,"Umean":10,"sound":340,"basinU":0.1,"basinL":0.3}</script>
+<p>切り分けマップの監査をします。決め手は「回転の時計と長さ」「つり合い」「湾曲と上限」「角運動量とシア」で切ることです。KZ の温度分布と IV の向心加速度は、どちらも風の監査へつながる橋渡し量です。図では、8つのスライスと橋渡し量、地衡風 16.1614 m/s・勾配風 12.9227 m/s・熱的風シア 18.2748 m/s の棒（同じ縮尺）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>f = 1.0313×10⁻⁴ s⁻¹ と vg = 16.1614 m/s です。次の①では、回転とコリオリパラメータを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①f 1.0313×10⁻⁴ s⁻¹、②vg 16.1614 m/s、③V 12.9227 m/s、④Δvg 18.2748 m/s、⑤Ro 0.1567、⑥罠 11.4279 m/s、⑦逆算 14.8502 hPa、⑧木星 6.7017 m/s と橋渡し量「Ω・f・PGF・vg・Ro・M・u・Δvg」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 回転とコリオリパラメータの監査：f が回転の時計を決める</h2>
+<p>回転とコリオリパラメータを監査します。地球の自転角速度は恒星日 Trot = 86164.0000 s から Ω = 2π/Trot = <strong>7.2921×10⁻⁵ rad/s</strong> です。赤道の地表速度は Ωa = <strong>464.5812 m/s</strong>、45° では Ωa·cos45° = <strong>328.5085 m/s</strong> です。遠心加速度は赤道で <strong>0.0339 m/s²</strong>（g の 0.3457 %）、45° で 0.0169 m/s² です。コリオリパラメータは f = 2Ωsinφ で、45° では f = <strong>1.0313×10⁻⁴ s⁻¹</strong> です。1/f = <strong>9696.8569 s = 2.6936 h</strong>、慣性周期は Ti = 2π/f = <strong>16.9242 h</strong> です。β = 2Ωcosφ/a = <strong>1.6187×10⁻¹¹ /(m·s)</strong> で、1000.0000 km 北へ行くと f は Δf = 0.1619×10⁻⁴ s⁻¹ 増えます。フーコーの振り子（<a href="pendulum.html">単振り子の動きを見る</a>）の振動面は 45° で <strong>10.6357 °/h</strong> 回り、周期は 33.8484 h です（30° で 47.8689 h、極で 23.9344 h = 恒星日）。慣性円では、速さ U = 10.0000 m/s の空気塊は ac = fU = <strong>1.0313×10⁻³ m/s²</strong>（g の 1.0523×10⁻⁴ 倍）で曲げられ、半径 Ri = U/f = <strong>96.9686 km</strong>（直径 193.9371 km）の円を時計回りに描きます。v²/Ri = ac は IV の向心加速度と同形で、運動エネルギーは 50.0000 J/kg 一定です（コリオリ力は仕事をしません）。ロスビー波の位相速度は c = −β/k² で、波長 6000.0000 km で <strong>−14.7606 m/s</strong>、10000.0000 km で −41.0017 m/s です。平均流 10.0000 m/s との合成は −4.7606 m/s で、静止する波長は λs = 4938.5467 km です。図では、地球断面と φ = 45.0000° の点、緯度ごとの f の棒、慣性円（速度と ac の矢印）が見えます。次の②では、地衡風を監査します。</p>
+<table>
+<tr><th>φ（°）</th><th>0.0000</th><th>15.0000</th><th>30.0000</th><th>45.0000</th><th>60.0000</th><th>75.0000</th><th>90.0000</th></tr>
+<tr><th>f（×10⁻⁴ s⁻¹）</th><td>0.0000</td><td>0.3775</td><td>0.7292</td><td>1.0313</td><td>1.2630</td><td>1.4087</td><td>1.4584</td></tr>
+<tr><th>Ti（h）</th><td>∞</td><td>46.2378</td><td>23.9344</td><td>16.9242</td><td>13.8186</td><td>12.3894</td><td>11.9672</td></tr>
+<tr><th>フーコー（°/h）</th><td>0.0000</td><td>3.8929</td><td>7.5205</td><td>10.6357</td><td>13.0260</td><td>14.5286</td><td>15.0411</td></tr>
+<tr><th>Ri（km・U = 10.0000）</th><td>∞</td><td>264.9231</td><td>137.1343</td><td>96.9686</td><td>79.1745</td><td>70.9859</td><td>68.5671</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Ω・Ωa</td><td>7.2921×10⁻⁵ rad/s・464.5812 m/s</td><td>2π/Trot（恒星日）</td></tr>
+<tr><td>f（45°）・Ti</td><td>1.0313×10⁻⁴ s⁻¹・16.9242 h</td><td>2Ωsinφ・2π/f</td></tr>
+<tr><td>慣性円 Ri・ac</td><td>96.9686 km・1.0313×10⁻³ m/s²</td><td>U/f・fU（v²/Ri と同形）</td></tr>
+<tr><td>ロスビー波 c・λs</td><td>−14.7606 m/s・4938.5467 km</td><td>−β/k²・2π√(U/β)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-coriolisCirculationAuditMap-rotation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回転とコリオリパラメータの監査。地球断面とφ45°、fの棒0.3775から1.4584、慣性円Ri96.9686kmと速度・acの矢印。"></svg>
+<script type="application/json" id="scene-coriolisCirculationAuditMap-rotation">{"type":"coriolisCirculationAuditMap","phase":"rotation","Trot":86164,"a":6371000,"g":9.8,"rho":1.2,"phiDeg":45,"dpHpa":10,"dnKm":500,"Rkm":500,"dp5Hpa":5,"tyRkm":50,"tyDpHpa":50,"dZ":60,"Uinert":10,"dT":10,"dnTKm":1000,"Tm":260,"dz":5000,"jetDT":20,"jetDz":8000,"epsFric":0.00004,"slabH":1000,"vgInv":20,"dnInvKm":600,"TiInvH":20,"RiInvKm":100,"marsT":88775,"jupT":35730,"lam1Km":6000,"lam2Km":10000,"Umean":10,"sound":340,"basinU":0.1,"basinL":0.3}</script>
+<p>回転とコリオリパラメータの監査をします。決め手は「恒星日で Ω を出し、sinφ を掛けて f にする」です。Ti = Trot/(2sinφ) の別経路で 16.9242 h に戻ること、v²/Ri = fU が IV の向心加速度と同形であること、フーコーの回転率が Ωsinφ であることが監査点です。監査の手順は「太陽日ではなく恒星日を使ったか」「sinφ を入れたか」「Ti と Ri を f から出したか」です。次の②では、地衡風を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>f = 1.0313×10⁻⁴ s⁻¹ と Ti = 16.9242 h です。次の②では、この f で地衡風を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Ω = 7.2921×10⁻⁵ rad/s・Ωa = 464.5812 m/s、f(45°) = 1.0313×10⁻⁴ s⁻¹・Ti = 16.9242 h・1/f = 2.6936 h、慣性円 Ri = 96.9686 km・ac = 1.0313×10⁻³ m/s²・KE = 50.0000 J/kg、フーコー 10.6357 °/h、ロスビー波 c = −14.7606 m/s・λs = 4938.5467 km であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 地衡風の監査：つり合いが風速を決める</h2>
+<p>地衡風を監査します。気圧傾度力は PGF = (Δp/Δn)/ρ = (1000.0000/500000.0000)/1.2000 = <strong>1.6667×10⁻³ m/s²</strong> です。地衡風は PGF とコリオリ加速度 f·vg のつり合いで、vg = PGF/f = <strong>16.1614 m/s</strong> です（f·vg = PGF を確かめます）。北半球では風は等圧線に平行で低気圧は左にあります（ボイス・バロットの法則）。地衡風は等圧線を横切らないので、定常では圧力の仕事は 0 です。同じ傾度でも緯度で vg は変わり、15° で 44.1538 m/s、90° で 11.4279 m/s です。Δp に対しては比例し、40.0000 hPa で 64.6457 m/s です。高度面形では ΔZ = 60.0000 m / 500.0000 km で vg = (g/f)(ΔZ/Δn) = <strong>11.4035 m/s</strong>（PGFz = 1.1760×10⁻³ m/s²）です。静止から出発する地衡調整では u = vg(1−cos ft)・v = vg·sin ft と振動し、t = Ti/4 = 4.2311 h で v 最大 16.1614 m/s・u = 16.1614 m/s、t = Ti/2 = 8.4621 h で u 最大 <strong>32.3229 m/s</strong> です。運動エネルギー（単位質量あたり）は地衡状態で 130.5959 J/kg、時間平均 261.1918 J/kg、最大 522.3835 J/kg です。コリオリ力の仕事は常に 0 で、圧力の仕事が運動エネルギーを供給します。図では、等圧線と PGF・コリオリ・風の矢印、つり合いの棒、地衡調整の振動が見えます。次の③では、勾配風とロスビー数を監査します。</p>
+<table>
+<tr><th>φ（°）</th><th>15.0000</th><th>30.0000</th><th>45.0000</th><th>60.0000</th><th>75.0000</th><th>90.0000</th></tr>
+<tr><th>vg（m/s）</th><td>44.1538</td><td>22.8557</td><td>16.1614</td><td>13.1958</td><td>11.8310</td><td>11.4279</td></tr>
+</table>
+<table>
+<tr><th>Δp（hPa/500.0000 km）</th><th>2.0000</th><th>5.0000</th><th>10.0000</th><th>20.0000</th><th>40.0000</th></tr>
+<tr><th>vg（m/s・45°）</th><td>3.2323</td><td>8.0807</td><td>16.1614</td><td>32.3229</td><td>64.6457</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>PGF</td><td>1.6667×10⁻³ m/s²</td><td>(Δp/Δn)/ρ</td></tr>
+<tr><td>vg</td><td>16.1614 m/s</td><td>PGF/f（f·vg = PGF）</td></tr>
+<tr><td>高度面形 vg</td><td>11.4035 m/s</td><td>(g/f)(ΔZ/Δn)</td></tr>
+<tr><td>調整の u 最大・KE 最大</td><td>32.3229 m/s・522.3835 J/kg</td><td>2vg・½(2vg)²（t = Ti/2）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-coriolisCirculationAuditMap-geostrophic" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="地衡風の監査。等圧線とPGF・コリオリ・vgの矢印、つり合い1.6667×10⁻³、調整振動u最大32.3229とv最大16.1614。"></svg>
+<script type="application/json" id="scene-coriolisCirculationAuditMap-geostrophic">{"type":"coriolisCirculationAuditMap","phase":"geostrophic","Trot":86164,"a":6371000,"g":9.8,"rho":1.2,"phiDeg":45,"dpHpa":10,"dnKm":500,"Rkm":500,"dp5Hpa":5,"tyRkm":50,"tyDpHpa":50,"dZ":60,"Uinert":10,"dT":10,"dnTKm":1000,"Tm":260,"dz":5000,"jetDT":20,"jetDz":8000,"epsFric":0.00004,"slabH":1000,"vgInv":20,"dnInvKm":600,"TiInvH":20,"RiInvKm":100,"marsT":88775,"jupT":35730,"lam1Km":6000,"lam2Km":10000,"Umean":10,"sound":340,"basinU":0.1,"basinL":0.3}</script>
+<p>地衡風の監査をします。決め手は「PGF と f·vg をつり合わせて vg を出す」です。f·vg = PGF に戻ること、風が等圧線に平行で低気圧が左にあること、調整では圧力の仕事だけが KE を供給しコリオリ力の仕事が 0 であることが監査点です。監査の手順は「PGF の単位をそろえたか」「f·vg = PGF を確かめたか」「仕事の出所を分けたか」です。次の③では、勾配風とロスビー数を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>PGF = 1.6667×10⁻³ m/s² と vg = 16.1614 m/s です。次の③では、等圧線の湾曲を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② PGF = 1.6667×10⁻³ m/s²、vg = 16.1614 m/s（f·vg = PGF）、高度面形 11.4035 m/s、調整で t = 4.2311 h に v 最大 16.1614 m/s・t = 8.4621 h に u 最大 32.3229 m/s、KE は 130.5959/261.1918/522.3835 J/kg であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 勾配風とロスビー数の監査：湾曲が補正を決める</h2>
+<p>勾配風とロスビー数を監査します。等圧線が曲率半径 R = 500.0000 km で曲がると、向心加速度 V²/R がつり合いに加わります。fR/2 = <strong>25.7815 m/s</strong>、高気圧の上限は PGFmax = f²R/4 = <strong>1.3294×10⁻³ m/s²</strong>（Δp 換算 7.9763 hPa / 500.0000 km）です。主ケース Δp = 10.0000 hPa では PGF &gt; PGFmax のため高気圧側につり合い解はなく、低気圧側は V²/R + fV = PGF から V = <strong>12.9227 m/s</strong>（vg 比 0.7996、内訳 V²/R 20.0396 %・fV 79.9604 %）です。対照 Δp = 5.0000 hPa（vg = 8.0807 m/s）では低気圧側 7.1024 m/s（比 0.8789）、高気圧側 10.0328 m/s（比 1.2416）で、高気圧側が地衡風より速くなります。台風ケースでは PGF = 0.0833 m/s²、勾配風は <strong>62.0230 m/s</strong>、旋衡風（V²/R のみ）は 64.5497 m/s で、fV の寄与は 7.6754 %（V²/R = 0.0769・fV = 0.0064 m/s²）です。地衡風換算 808.0714 m/s は無意味で、Ro_R = 12.0286 です。ロスビー数 Ro = U/(fL) は、惑星規模 0.0246、総観規模 0.1567、台風 9.6969、竜巻 3393.8999、排水渦 3232.2856 で、Ro = 1 が回転の効く境界です。V(R) は R = 50.0000 km で 6.9076 m/s（比 0.4274）から R = 20000.0000 km で 16.0367 m/s（比 0.9923）へ増え、R→∞ で地衡風へ近づきます。図では、低・高気圧の湾曲等圧線と力の矢印、V と vg の棒、台風の棒が見えます。次の④では、角運動量と熱的風を監査します。</p>
+<table>
+<tr><th>R（km・Δp = 5.0000 hPa）</th><th>250.0000</th><th>500.0000</th><th>1000.0000</th></tr>
+<tr><th>fR/2（m/s）・Δpmax（hPa）</th><td>12.8908・3.9881</td><td>25.7815・7.9763</td><td>51.5631・15.9525</td></tr>
+<tr><th>低気圧側 V（m/s）</th><td>6.4614</td><td>7.1024</td><td>7.5308</td></tr>
+<tr><th>高気圧側 V（m/s）</th><td>解なし</td><td>10.0328</td><td>8.8382</td></tr>
+</table>
+<table>
+<tr><th>規模</th><th>惑星（L = a）</th><th>総観（1000.0000 km）</th><th>台風（50.0000 km）</th><th>竜巻（200.0000 m）</th><th>排水渦（0.3000 m）</th></tr>
+<tr><th>Ro</th><td>0.0246</td><td>0.1567</td><td>9.6969</td><td>3393.8999</td><td>3232.2856</td></tr>
+</table>
+<table>
+<tr><th>R（km）</th><th>50.0000</th><th>100.0000</th><th>500.0000</th><th>1000.0000</th><th>5000.0000</th><th>20000.0000</th></tr>
+<tr><th>V（m/s・低気圧側）</th><td>6.9076</td><td>8.7453</td><td>12.9227</td><td>14.2048</td><td>15.6843</td><td>16.0367</td></tr>
+<tr><th>V/vg</th><td>0.4274</td><td>0.5411</td><td>0.7996</td><td>0.8789</td><td>0.9705</td><td>0.9923</td></tr>
+</table>
+<svg class="fig" data-scene="scene-coriolisCirculationAuditMap-gradient" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="勾配風とロスビー数の監査。低・高気圧の湾曲等圧線と矢印、V12.9227対vg16.1614、高10.0328、台風62.0230と旋衡風64.5497、PGFmax。"></svg>
+<script type="application/json" id="scene-coriolisCirculationAuditMap-gradient">{"type":"coriolisCirculationAuditMap","phase":"gradient","Trot":86164,"a":6371000,"g":9.8,"rho":1.2,"phiDeg":45,"dpHpa":10,"dnKm":500,"Rkm":500,"dp5Hpa":5,"tyRkm":50,"tyDpHpa":50,"dZ":60,"Uinert":10,"dT":10,"dnTKm":1000,"Tm":260,"dz":5000,"jetDT":20,"jetDz":8000,"epsFric":0.00004,"slabH":1000,"vgInv":20,"dnInvKm":600,"TiInvH":20,"RiInvKm":100,"marsT":88775,"jupT":35730,"lam1Km":6000,"lam2Km":10000,"Umean":10,"sound":340,"basinU":0.1,"basinL":0.3}</script>
+<p>勾配風とロスビー数の監査をします。決め手は「低は V²/R + fV = PGF、高は fV − V²/R = PGF と符号を分ける」です。V²/R + fV = PGF に戻ること、高気圧には PGFmax の上限があり主ケースで解がないこと、Ro が 1 を境に回転の効きが変わることが監査点です。監査の手順は「符号を低・高で分けたか」「判別式で解の有無を確かめたか」「Ro で規模を分けたか」です。次の④では、角運動量と熱的風を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>V = 12.9227 m/s と Ro = 0.1567 です。次の④では、大規模循環を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ fR/2 = 25.7815 m/s・PGFmax = 1.3294×10⁻³ m/s²（7.9763 hPa）、主ケース低 12.9227 m/s（比 0.7996）・高は解なし、対照低 7.1024・高 10.0328 m/s、台風 62.0230 m/s（fV 寄与 7.6754 %）、Ro は 0.0246/0.1567/9.6969/3393.8999/3232.2856 であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 角運動量と熱的風の監査：渦が運び、温度傾度がシアを決める</h2>
+<p>角運動量と熱的風を監査します。赤道から角運動量 M を保存して極向きに動くと u(φ) = Ωa·sin²φ/cosφ となり、30° で <strong>134.1130 m/s</strong>、45° で 328.5085 m/s、60° で 696.8718 m/s と発散します。u = 30.0000 m/s になる緯度は 14.4802°、音速 340.0000 m/s に達する緯度は 45.6591° です。観測対照として 30° で u = 30.0000 m/s なら Mobs/Meq = <strong>0.8059</strong>（不足 19.4077 %）、M 保存値との比は 0.2237 です。渦が角運動量を運び、ハドレー循環は 30° 付近で壊れます。熱的風シアは Δvg = (g/(f·Tm))(ΔT/Δn)Δz = <strong>18.2748 m/s</strong>（5.0000 km 層、3.6550 m/s/km）で、地表 5.0000 m/s から上層 23.2748 m/s になります。符号反転では −13.2748 m/s です。ジェット対照は 58.4795 m/s、Tm = 280.0000 K では 16.9695 m/s、ΔT = 5.0000 K では 9.1374 m/s です。摩擦スラブ（ε = 4.0000×10⁻⁵ s⁻¹、τ = 6.9444 h）では tanα = 0.3879、α = <strong>21.2000°</strong>、u = 14.0480 m/s、v = 5.4488 m/s（低気圧向き）、|V| = 15.0677 m/s（比 0.9323）で、鉛直流推定は w = 1.0898×10⁻² m/s = 941.5601 m/day です。対照 ε = 2.0000×10⁻⁵ s⁻¹ では α = 10.9755°・u = 15.5756・v = 3.0207・|V| = 15.8658 m/s、ε = 8.0000×10⁻⁵ s⁻¹ では α = 37.8025°・u = 10.0896・v = 7.8270・|V| = 12.7696 m/s です。図では、ハドレー循環の子午面、uM の棒、熱的風プロファイル、地表の摩擦スラブの矢印が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>φ（°）</th><th>5.0000</th><th>10.0000</th><th>15.0000</th><th>20.0000</th><th>25.0000</th><th>30.0000</th><th>35.0000</th><th>40.0000</th><th>45.0000</th><th>50.0000</th><th>60.0000</th><th>80.0000</th></tr>
+<tr><th>uM（m/s）</th><td>3.5425</td><td>14.2249</td><td>32.2189</td><td>57.8335</td><td>91.5551</td><td>134.1130</td><td>186.5863</td><td>250.5778</td><td>328.5085</td><td>424.1330</td><td>696.8718</td><td>2594.7428</td></tr>
+</table>
+<table>
+<tr><th>ε（×10⁻⁵ s⁻¹）</th><th>2.0000</th><th>4.0000</th><th>8.0000</th></tr>
+<tr><th>α（°）</th><td>10.9755</td><td>21.2000</td><td>37.8025</td></tr>
+<tr><th>u・v（m/s）</th><td>15.5756・3.0207</td><td>14.0480・5.4488</td><td>10.0896・7.8270</td></tr>
+<tr><th>|V|（m/s）</th><td>15.8658</td><td>15.0677</td><td>12.7696</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>uM（30°）・Mobs/Meq</td><td>134.1130 m/s・0.8059</td><td>保存形と観測対照（不足 19.4077 %）</td></tr>
+<tr><td>熱的風シア Δvg</td><td>18.2748 m/s</td><td>(g/(f·Tm))(ΔT/Δn)Δz</td></tr>
+<tr><td>上層風・ジェット対照</td><td>23.2748 m/s・58.4795 m/s</td><td>5.0000 + Δvg</td></tr>
+<tr><td>摩擦スラブ α・w</td><td>21.2000°・941.5601 m/day</td><td>tanα = ε/f・w = (v/L)H</td></tr>
+</table>
+<svg class="fig" data-scene="scene-coriolisCirculationAuditMap-circulation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="角運動量と熱的風の監査。ハドレー循環、uMの棒32.2189・134.1130・328.5085、熱的風プロファイル5.0000から23.2748、摩擦スラブα21.2000°。"></svg>
+<script type="application/json" id="scene-coriolisCirculationAuditMap-circulation">{"type":"coriolisCirculationAuditMap","phase":"circulation","Trot":86164,"a":6371000,"g":9.8,"rho":1.2,"phiDeg":45,"dpHpa":10,"dnKm":500,"Rkm":500,"dp5Hpa":5,"tyRkm":50,"tyDpHpa":50,"dZ":60,"Uinert":10,"dT":10,"dnTKm":1000,"Tm":260,"dz":5000,"jetDT":20,"jetDz":8000,"epsFric":0.00004,"slabH":1000,"vgInv":20,"dnInvKm":600,"TiInvH":20,"RiInvKm":100,"marsT":88775,"jupT":35730,"lam1Km":6000,"lam2Km":10000,"Umean":10,"sound":340,"basinU":0.1,"basinL":0.3}</script>
+<p>角運動量と熱的風の監査をします。決め手は「M 保存の発散と観測の不足を比べ、シアを ΔT と f で読む」です。u = 30.0000 m/s の緯度 14.4802° と観測の 30° のずれが渦輸送を語ること、シアが ΔT に比例し f に反比例すること、摩擦で風が低気圧向きに α = 21.2000° 横切ることが監査点です。監査の手順は「uM を (1−cos²φ)/cosφ の別経路で出したか」「シアの往復を確かめたか」「v/u = ε/f を確かめたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Mobs/Meq = 0.8059 と Δvg = 18.2748 m/s です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ uM(30°) = 134.1130 m/s・u = 30.0000 m/s の緯度 14.4802°・音速の緯度 45.6591°、Mobs/Meq = 0.8059（不足 19.4077 %）、シア 18.2748 m/s・上層 23.2748 m/s・ジェット 58.4795 m/s、スラブ α = 21.2000°・|V| = 15.0677 m/s・w = 941.5601 m/day であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：曲線と対数軸が領域を分ける</h2>
+<p>グラフを監査します。f(φ) は sin 曲線で、45° での傾き df/dφ = 2Ωcosφ は βa と同値です。vg(φ) は 1/sinφ 曲線で赤道へ発散し、φ = 10.0000° で 65.8104 m/s、5.0000° で 131.1199 m/s、2.0000° で 327.4504 m/s、1.0000° で 654.8011 m/s です。V(R) は R→∞ で vg = 16.1614 m/s へ漸近し、高気圧側は PGFmax で枝が終わります。Ro は対数軸で惑星 0.0246 → 総観 0.1567 → 台風 9.6969 → 竜巻 3393.8999 と領域が分かれ、Ro = 1 が境界です。uM(φ) は極へ発散し、30.0000 m/s の水平線との交点は 14.4802°、音速 340.0000 m/s との交点は 45.6591° です。熱的風シアは ΔT に比例し f に反比例するので、グラフでは接線の傾きとして読みます。図では、f(φ) 曲線、vg(φ) 曲線、V(R) 曲線と漸近線、Ro の対数棒が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>注記点</th><th>傾き・読み</th></tr>
+<tr><td>f(φ)</td><td>(45.0000°, 1.0313×10⁻⁴ s⁻¹)</td><td>傾き 2Ωcosφ = βa</td></tr>
+<tr><td>vg(φ)</td><td>(15.0000°, 44.1538)・(45.0000°, 16.1614)</td><td>1/sinφ で赤道へ発散</td></tr>
+<tr><td>V(R)</td><td>(500.0000 km, 12.9227)</td><td>R→∞ で vg = 16.1614 へ漸近</td></tr>
+<tr><td>Ro（対数）</td><td>0.0246・0.1567・9.6969・3393.8999</td><td>Ro = 1 が境界</td></tr>
+</table>
+<svg class="fig" data-scene="scene-coriolisCirculationAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。f(φ)曲線45°で1.0313、vg(φ)曲線15°44.1538と45°16.1614、V(R)R500で12.9227と漸近線、Ro対数棒0.0246から3393.8999。"></svg>
+<script type="application/json" id="scene-coriolisCirculationAuditMap-graph">{"type":"coriolisCirculationAuditMap","phase":"graph","Trot":86164,"a":6371000,"g":9.8,"rho":1.2,"phiDeg":45,"dpHpa":10,"dnKm":500,"Rkm":500,"dp5Hpa":5,"tyRkm":50,"tyDpHpa":50,"dZ":60,"Uinert":10,"dT":10,"dnTKm":1000,"Tm":260,"dz":5000,"jetDT":20,"jetDz":8000,"epsFric":0.00004,"slabH":1000,"vgInv":20,"dnInvKm":600,"TiInvH":20,"RiInvKm":100,"marsT":88775,"jupT":35730,"lam1Km":6000,"lam2Km":10000,"Umean":10,"sound":340,"basinU":0.1,"basinL":0.3}</script>
+<p>グラフの監査をします。決め手は「注記点を曲線上で確かめ、傾きと漸近線を読む」です。f の傾きが βa と同値であること、vg が 1/sinφ で発散すること、V(R) が vg へ漸近し Ro = 1 で領域が分かれることが監査点です。監査の手順は「点を曲線上で確かめたか」「漸近線を引いたか」「対数軸の境界を言ったか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Ro = 0.1567 と vg = 16.1614 m/s の漸近線です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ f(φ) で注記点 (45.0000°, 1.0313×10⁻⁴)、vg(φ) で注記点 (15.0000°, 44.1538)・(45.0000°, 16.1614) と発散 65.8104/131.1199/654.8011 m/s、V(R) で注記点 (500.0000 km, 12.9227) と漸近線 16.1614、Ro の対数棒 0.0246/0.1567/9.6969/3393.8999 であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①太陽日 86400.0000 s を使う：Ω = 7.2722×10⁻⁵ rad/s、f は −0.2731 %、vg = <strong>16.2057 m/s</strong>（+0.2739 % の系統誤差）——正しくは恒星日 86164.0000 s です。罠②sinφ 忘れ（f = 2Ω）：f = 1.4584×10⁻⁴ s⁻¹、vg = <strong>11.4279 m/s</strong>（正値の 0.7071 倍）——45° では sinφ = 0.7071 が効きます。罠③赤道で地衡風：φ = 5.0000° で 131.1199 m/s、φ = 1.0000° で <strong>654.8011 m/s</strong> と発散します。f→0 では地衡バランス自体が壊れます（Ro 大）。罠④コリオリ力が風を速くする：仕事は厳密に 0 です。慣性円では速さ 10.0000 m/s・KE 50.0000 J/kg が一定で、変わるのは向きだけです。罠⑤勾配風の符号取違え：高気圧側に低気圧式を使うと 7.1024 m/s（正値 10.0328 の −29.2084 %）です。高気圧には上限 PGFmax（Δp 7.9763 hPa / 500.0000 km）があり、10.0000 hPa ケースは解なしです。罠⑥排水渦はコリオリで決まる：Ro = 3232.2856、ac = 1.0313×10⁻⁵ m/s² は U²/L = 0.0333 m/s² の 0.0309 %、10.0000 s の変位は 0.5156 mm です。向きは初期角運動量と槽の形で決まります。罠⑦角運動量保存で極まで：u(60°) = 696.8718 m/s、u(80°) = <strong>2594.7428 m/s</strong> は不可能です。渦輸送で Mobs/Meq = 0.8059 まで減ります。罠⑧南半球の符号：f(−45°) = −1.0313×10⁻⁴ s⁻¹、同じ傾度で vg = <strong>−16.1614 m/s</strong>（低気圧は右、慣性円は反時計回り）です。北半球の向きをそのまま写すと逆になります。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①太陽日を使う</td><td>vg = 16.2057 m/s（+0.2739 %）</td><td>16.1614 m/s（恒星日 86164.0000 s）</td></tr>
+<tr><td>②sinφ 忘れ</td><td>vg = 11.4279 m/s（0.7071 倍）</td><td>16.1614 m/s（f = 2Ωsinφ）</td></tr>
+<tr><td>③赤道で地衡風</td><td>654.8011 m/s（φ = 1.0000°）</td><td>バランス自体が壊れる（Ro 大）</td></tr>
+<tr><td>④コリオリ力が仕事をする</td><td>速さが変わる</td><td>仕事 0・KE 50.0000 J/kg 一定</td></tr>
+<tr><td>⑤勾配風の符号取違え</td><td>7.1024 m/s（−29.2084 %）</td><td>10.0328 m/s（高気圧式・上限あり）</td></tr>
+<tr><td>⑥排水渦はコリオリ</td><td>ac が向きを決める</td><td>Ro = 3232.2856・変位 0.5156 mm</td></tr>
+<tr><td>⑦M 保存で極まで</td><td>u(80°) = 2594.7428 m/s</td><td>渦輸送で Mobs/Meq = 0.8059</td></tr>
+<tr><td>⑧南半球の符号</td><td>vg = +16.1614 m/s</td><td>vg = −16.1614 m/s（低気圧は右）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-coriolisCirculationAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。太陽日16.2057、sinφ忘れ11.4279、赤道654.8011、仕事0でKE50.0000、符号7.1024対10.0328、排水渦、M保存2594.7428、南半球−16.1614。"></svg>
+<script type="application/json" id="scene-coriolisCirculationAuditMap-trap">{"type":"coriolisCirculationAuditMap","phase":"trap","Trot":86164,"a":6371000,"g":9.8,"rho":1.2,"phiDeg":45,"dpHpa":10,"dnKm":500,"Rkm":500,"dp5Hpa":5,"tyRkm":50,"tyDpHpa":50,"dZ":60,"Uinert":10,"dT":10,"dnTKm":1000,"Tm":260,"dz":5000,"jetDT":20,"jetDz":8000,"epsFric":0.00004,"slabH":1000,"vgInv":20,"dnInvKm":600,"TiInvH":20,"RiInvKm":100,"marsT":88775,"jupT":35730,"lam1Km":6000,"lam2Km":10000,"Umean":10,"sound":340,"basinU":0.1,"basinL":0.3}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。恒星日、sinφ、赤道の発散、仕事 0、勾配風の符号と上限、Ro の大小、M 保存の限界、南半球の符号が監査点です。監査の手順は「恒星日と sinφ を入れたか」「符号と上限を分けたか」「Ro で規模を分けたか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい vg = 16.1614 m/s と f = 1.0313×10⁻⁴ s⁻¹ です。次の⑦では、測定値から物性へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で 16.2057 m/s（+0.2739 %）、罠②で 11.4279 m/s（0.7071 倍）、罠③で 654.8011 m/s、罠④で仕事 0・KE 50.0000 J/kg、罠⑤で 7.1024 対 10.0328 m/s（−29.2084 %）、罠⑥で Ro = 3232.2856・変位 0.5156 mm、罠⑦で 2594.7428 m/s、罠⑧で −16.1614 m/s であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：風の測定は緯度と気圧を測る実験</h2>
+<p>逆算測定をします。気圧傾度の逆算では、vg = 20.0000 m/s・Δn = 600.0000 km・45°・ρ = 1.2000 kg/m³ から Δp = ρf·vg·Δn = <strong>1485.0173 Pa = 14.8502 hPa</strong> が戻ります。緯度の逆算では、Ti = 20.0000 h から sinφ = 0.5984、φ = <strong>36.7526°</strong> が戻ります。フーコー周期 40.0000 h からも同じ sinφ が得られ、2経路一致の監査になります。慣性円の逆算では、Ri = 100.0000 km・U = 10.0000 m/s から f = 1.0000×10⁻⁴ s⁻¹、sinφ = 0.6857、φ = <strong>43.2884°</strong> が戻ります。勾配風の逆算では、低気圧側 V = 12.9227 m/s・R = 500.0000 km から PGF = V²/R + fV を経て Δp = 10.0000 hPa に戻り、高気圧側 V = 10.0328 m/s から Δp = 5.0000 hPa に戻ります。熱的風の逆算では、シア 18.2748 m/s（5.0000 km 層、Tm = 260.0000 K）から ΔT = 10.0000 K / 1000.0000 km に戻ります（上層風から温度傾度を読む）。ジェット逆算では、u = 30.0000 m/s の M 保存緯度 14.4802° と観測の亜熱帯ジェット 30° のずれが渦輸送量 19.4077 % を語ります。図では、3経路の逆算の箱、勾配風と熱的風の逆算の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>逆算</th><th>条件</th></tr>
+<tr><td>vg = 20.0000 m/s・Δn = 600.0000 km</td><td>Δp = 14.8502 hPa（1485.0173 Pa）</td><td>ρf·vg·Δn</td></tr>
+<tr><td>Ti = 20.0000 h</td><td>φ = 36.7526°（sinφ = 0.5984）</td><td>フーコー 40.0000 h と2経路一致</td></tr>
+<tr><td>Ri = 100.0000 km・U = 10.0000 m/s</td><td>φ = 43.2884°（f = 1.0000×10⁻⁴ s⁻¹）</td><td>f = U/Ri</td></tr>
+<tr><td>V = 12.9227 / 10.0328 m/s</td><td>Δp = 10.0000 / 5.0000 hPa</td><td>勾配風の往復</td></tr>
+<tr><td>シア 18.2748 m/s</td><td>ΔT = 10.0000 K / 1000.0000 km</td><td>熱的風の往復</td></tr>
+</table>
+<svg class="fig" data-scene="scene-coriolisCirculationAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。vgからΔp14.8502hPa、Tiからφ36.7526°、Riからφ43.2884°、勾配風と熱的風の逆算の棒。"></svg>
+<script type="application/json" id="scene-coriolisCirculationAuditMap-inverse">{"type":"coriolisCirculationAuditMap","phase":"inverse","Trot":86164,"a":6371000,"g":9.8,"rho":1.2,"phiDeg":45,"dpHpa":10,"dnKm":500,"Rkm":500,"dp5Hpa":5,"tyRkm":50,"tyDpHpa":50,"dZ":60,"Uinert":10,"dT":10,"dnTKm":1000,"Tm":260,"dz":5000,"jetDT":20,"jetDz":8000,"epsFric":0.00004,"slabH":1000,"vgInv":20,"dnInvKm":600,"TiInvH":20,"RiInvKm":100,"marsT":88775,"jupT":35730,"lam1Km":6000,"lam2Km":10000,"Umean":10,"sound":340,"basinU":0.1,"basinL":0.3}</script>
+<p>逆算測定の監査をします。決め手は「測定値を厳密値のまま戻し、往復で確かめる」です。Δp = 14.8502 hPa から vg = 20.0000 m/s に戻ること、Ti とフーコー周期の2経路が同じ φ を与えること、勾配風と熱的風の逆算が与件に戻ることが監査点です。監査の手順は「逆算を往復したか」「2経路の一致を確かめたか」「仮定（ρ・Tm のモデル値）を明記したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>Δp = 14.8502 hPa、φ = 36.7526°、ΔT = 10.0000 K です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ vg = 20.0000 m/s から Δp = 14.8502 hPa、Ti = 20.0000 h から φ = 36.7526°（フーコー 40.0000 h と一致）、Ri = 100.0000 km から φ = 43.2884°、勾配風の往復で 10.0000/5.0000 hPa、熱的風の往復で ΔT = 10.0000 K であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：回転が流れを拘束する</h2>
+<p>変化と極限を監査します。惑星対照（同一 PGF・45°）では、地球 f = 1.0313×10⁻⁴ s⁻¹・vg = 16.1614 m/s・Ti = 16.9242 h、火星 1.0009×10⁻⁴ s⁻¹・16.6512 m/s・17.4371 h、木星 2.4869×10⁻⁴ s⁻¹・<strong>6.7017 m/s</strong>・7.0180 h です。Ω×2 では f = 2.0625×10⁻⁴ s⁻¹、vg = 8.0807 m/s、Ti = 8.4621 h、uM(30°) = 268.2261 m/s、u = 30.0000 m/s の緯度は 10.2674°（ハドレー循環は狭まります）、Ro（U 固定）は 0.0784 です。Ω×0.1 では f = 0.1031×10⁻⁴ s⁻¹、vg = <strong>161.6143 m/s</strong>（地衡風の破綻）、Ti = 169.2421 h、Ro（U 固定）は 1.5671 です。極限では、φ→90° で vg 最小 11.4279 m/s、φ→0 で発散します。R→∞ で V→vg、R→0 で旋衡風です。Δp→0 で vg→0（比例）です。Ω→0 で f→0・Ti→∞・バランス消滅、Ω 大で Ro→0（回転が流れを拘束）です。<strong>気圧傾度が風を加速し、回転が風を曲げる</strong>ことがこの監査の結論です。図では、惑星対照と Ω 変化の棒、R 極限の棒が見えます。これで監査は閉じます。Ω・f・PGF・vg・Ro・M・u・Δvg という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>惑星（45°）</th><th>地球</th><th>火星</th><th>木星</th></tr>
+<tr><th>f（×10⁻⁴ s⁻¹）</th><td>1.0313</td><td>1.0009</td><td>2.4869</td></tr>
+<tr><th>vg（m/s）</th><td>16.1614</td><td>16.6512</td><td>6.7017</td></tr>
+<tr><th>Ti（h）</th><td>16.9242</td><td>17.4371</td><td>7.0180</td></tr>
+</table>
+<table>
+<tr><th>極限・変化</th><th>変化前</th><th>変化後</th></tr>
+<tr><td>Ω×2</td><td>vg = 16.1614 m/s・Ti = 16.9242 h</td><td>vg = 8.0807 m/s・Ti = 8.4621 h（u = 30.0000 の緯度 10.2674°）</td></tr>
+<tr><td>Ω×0.1</td><td>vg = 16.1614 m/s</td><td>vg = 161.6143 m/s（破綻）・Ro = 1.5671</td></tr>
+<tr><td>R→∞（極限）</td><td>V = 12.9227 m/s（R = 500.0000 km）</td><td>V→16.1614 m/s（地衡風）</td></tr>
+<tr><td>φ→90° / φ→0（極限）</td><td>vg = 16.1614 m/s（45°）</td><td>最小 11.4279 m/s / 発散</td></tr>
+</table>
+<svg class="fig" data-scene="scene-coriolisCirculationAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。惑星対照vg16.1614・16.6512・6.7017、Ω変化8.0807と161.6143、R極限6.9076から16.1614。"></svg>
+<script type="application/json" id="scene-coriolisCirculationAuditMap-limit">{"type":"coriolisCirculationAuditMap","phase":"limit","Trot":86164,"a":6371000,"g":9.8,"rho":1.2,"phiDeg":45,"dpHpa":10,"dnKm":500,"Rkm":500,"dp5Hpa":5,"tyRkm":50,"tyDpHpa":50,"dZ":60,"Uinert":10,"dT":10,"dnTKm":1000,"Tm":260,"dz":5000,"jetDT":20,"jetDz":8000,"epsFric":0.00004,"slabH":1000,"vgInv":20,"dnInvKm":600,"TiInvH":20,"RiInvKm":100,"marsT":88775,"jupT":35730,"lam1Km":6000,"lam2Km":10000,"Umean":10,"sound":340,"basinU":0.1,"basinL":0.3}</script>
+<p>変化と極限の監査をします。惑星対照では、vg∝1/Ω の比例と Ti の変化が要点です。Ω×2 ではハドレー循環が狭まり、Ω×0.1 では地衡風が破綻することが要点です。極限では、R→∞ で勾配風が地衡風に戻り、φ→0 でバランスが消え、Ω 大で Ro→0 となり回転が流れを拘束すること、モデルの適用範囲（Ro ≪ 1 の地衡近似）が要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>木星で vg = 6.7017 m/s、Ω×2 で vg = 8.0807 m/s、Ω×0.1 で 161.6143 m/s（破綻）、R→∞ で V→vg = 16.1614 m/s、φ→90° で最小 11.4279 m/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 惑星対照で vg = 16.1614/16.6512/6.7017 m/s・Ti = 16.9242/17.4371/7.0180 h、Ω×2 で vg = 8.0807 m/s・u = 30.0000 の緯度 10.2674°、Ω×0.1 で vg = 161.6143 m/s・Ro = 1.5671、R→∞ で V→vg、φ→90° で最小 11.4279 m/s であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：大気循環とコリオリ力を監査しました。①回転とコリオリパラメータの監査では、f = 1.0313×10⁻⁴ s⁻¹ と Ti = 16.9242 h、慣性円 Ri = 96.9686 km を見ました。②地衡風の監査では、PGF = 1.6667×10⁻³ m/s² と vg = 16.1614 m/s、地衡調整を見ました。③勾配風とロスビー数の監査では、V = 12.9227 m/s と高気圧の上限 PGFmax、Ro の領域を見ました。④角運動量と熱的風の監査では、Mobs/Meq = 0.8059 とシア 18.2748 m/s、摩擦スラブを見ました。⑤グラフの監査では、f・vg・V(R) の曲線と Ro の対数軸の読み方を見ました。⑥罠の監査では、太陽日・sinφ・赤道・仕事 0・符号・排水渦・M 保存・南半球の8つを見ました。⑦逆算測定では、Δp・φ・ΔT の逆算を見ました。⑧変化と極限の監査では、惑星対照、Ω 変化、R と φ の極限を見ました。主シナリオの f は 1.0313×10⁻⁴ s⁻¹、vg は 16.1614 m/s、V は 12.9227 m/s、Δvg は 18.2748 m/s です。回転とコリオリパラメータ・地衡風・勾配風とロスビー数・角運動量と熱的風で切り分け、橋渡し量「Ω・f・PGF・vg・Ro・M・u・Δvg」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="radiative-balance-audit-map.html">組み合わせ問題KZ：切り分けマップ第133問 大気放射収支と温室効果の監査——入射と放射のつり合いが有効温度を決め、大気の放射率が地表温度を語る：切り分けマップ→放射収支と有効温度の監査→大気層モデルの監査→気温減率と放射対流の監査→スペクトルと吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KZ は放射収支で温度分布を決める監査で、本問は温度・気圧の傾度が風を決める監査です。熱的風の ΔT は KZ の温度差の延長です）、<a href="circular-motion-audit-map.html">組み合わせ問題IV：切り分けマップ第77問 円運動の監査——向心力は力の名前ではなく合力の役割名：切り分けマップ→向心加速度の監査→周期の監査→円錐振り子の監査→鉛直円運動の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IV は向心加速度 v²/r の監査で、本問の慣性円は v²/Ri = fU で半径 Ri = 96.9686 km が決まる同じ形です。コリオリ力は向心力と同じく合力の役割として監査します）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCoriolisCirculationAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
