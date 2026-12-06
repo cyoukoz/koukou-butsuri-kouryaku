@@ -103857,7 +103857,7 @@ function drawBase(svg, scene) {
         txtEndS(262, b.y + 7, b.T + 'K', 8.5);
         txtS(b.endX + 5, b.y + 7, f4(b.val), 8.5, '#b00');
       });
-      txtS(16, 312, 'RE=0では330Kで' + f4(d.re0HotIc * 1000) + 'mAを要求し飽和へ', 9, '#b00');
+      txtS(16, 292, 'RE=0では330Kで' + f4(d.re0HotIc * 1000) + 'mAを要求し飽和へ', 9, '#b00');
     }
 } else if (scene.type === 'stringHarmonicsAuditMap') {
     const d = scene.derived;
