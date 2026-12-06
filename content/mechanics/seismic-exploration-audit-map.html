@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KS：切り分けマップ第126問 地震波と地下探査の監査——P波とS波の時間差が距離、屈折波が地層を映す：切り分けマップ→走時条件の監査→屈折波と臨界角の監査→P波・S波と震源距離の監査→減衰とマグニチュードの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KS：切り分けマップ第126問 地震波と地下探査の監査——P波とS波の時間差が距離、屈折波が地層を映す：切り分けマップ→走時条件の監査→屈折波と臨界角の監査→P波・S波と震源距離の監査→減衰とマグニチュードの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>地震波と地下探査を監査します。設定は2層モデルで、上層のP波速度 v1 = 2000.0000 m/s、下層のP波速度 v2 = 4000.0000 m/s、境界面の深さ h = 500.0000 m（水平境界面、いずれもモデル値）です。震源距離の監査用に vp = 6000.0000 m/s、vs = 3464.1016 m/s（vp/√3、ポアソン固体 ν = 0.2500 のモデル値）を使います。減衰は Q = 100.0000（モデル値）で振幅 A = A0·exp(−πft/Q)、マグニチュードとエネルギーは log10E(J) = 1.5M+4.8（グーテンベルク–リヒターのモデル式）、分解能は f = 50.0000 Hz・v = 4000.0000 m/s で λ = 80.0000 m、傾斜層の比較は傾斜 ξ = 5.0000° です。求めるものは、(1) 直接波・屈折波・反射波の3経路の走時と最初に届く波、(2) 臨界角・臨界距離・交点距離と傾斜層の見かけ速度、(3) P波・S波の時間差からの震源距離、(4) Q減衰とマグニチュードのエネルギー、(5) グラフの形、(6) 罠6つ、(7) 測定値からの逆算、(8) v2・h・Q の変化と極限、です。答えの一部は先に言っておくと、臨界角は <strong>30.0000°</strong>、切片時間は <strong>0.4330 s</strong>、交点距離は <strong>1732.0508 m</strong>、臨界距離は <strong>577.3503 m</strong> です。x = 2000.0000 m では屈折波（0.9330 s）が最初に届き、震源距離 100.0000 km のS−P時間は <strong>12.2008 s</strong>、マグニチュードが1増えるとエネルギーは <strong>31.6228 倍</strong>になります。核心は、<strong>地震波は往復ではなく片道の3経路競合で、「屈折波が存在する距離」と「屈折波が最初に届く距離」は別物、P波とS波の時間差が震源距離を決める</strong>という切り分けです。KR（ソナーと水中音響）の往復時間と Ru = 1500.0000 m・ΔR = 0.7500 m が①の対比の土台、KP（レーダーとエコー）の往復と Ru = 150.0000 km が①の対比の土台、JR（超音波エコー）の d = c0·t/2 が①⑦の土台、KO（衛星測位と時刻）の球の交わりが③の土台です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「屈折波が存在すれば最初に届く」と思うこと</strong>です。臨界距離 577.3503 m では屈折波は存在しますが、走時は 0.5774 s で直接波 0.2887 s より遅く、最初に届くのは交点距離 1732.0508 m を超えてからです。2つ目は、<strong>「S−P時間をP波の速さだけで距離に換算する」と思うこと</strong>です。Δt = 12.2008 s に vp を掛けると 73.2051 km になり、正しい 100.0000 km より 26.7949% 過小になります。3つ目は、<strong>「マグニチュードが1増えるとエネルギーは10倍」と思うこと</strong>です。10倍は振幅の比で、エネルギーは 31.6228 倍です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→走時条件の監査→屈折波と臨界角の監査→P波・S波と震源距離の監査→減衰とマグニチュードの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「走時条件の切り分け（片道の3経路競合で、最初に届く波が距離で入れ替わる。KR・KP・JR の往復とは違う）」「屈折波と臨界角の切り分け（臨界距離は存在の距離、交点距離は最初の距離で、臨界距離では屈折波と反射波が同時到着する）」「P波・S波の切り分け（S−P時間が距離を決め、3観測点の円の交わりは KO の球の交わりの2次元版）」「減衰とマグニチュードの切り分け（Q は周期あたりの減衰、M+1 は振幅×10・エネルギー×31.6228）」です。橋渡し量は、t（走時）・ti（切片時間）・xcross（交点距離）・xcrit（臨界距離）・ic（臨界角）・Δt（S−P時間）・vp/vs・Q・M・E です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。2層モデルは水平境界面・一定速度のモデル値で、実際の地層は速度が深さとともに変わります。モデル式と明記するものは、走時式 td = x/v1、tr = x/v2+ti、trefl = √(x²+(2h)²)/v1、切片時間 ti = 2h√(v2²−v1²)/(v1v2)、臨界角 ic = asin(v1/v2)、ポアソン固体の vp/vs = √3（ν = 0.2500）、S−P時間 Δt = d(1/vs−1/vp)、減衰 A = A0·exp(−πft/Q)、マグニチュード–エネルギー式 log10E(J) = 1.5M+4.8、フレネル半径 √(λz/2)、傾斜層の見かけ速度 v1/sin(ic±ξ) です。校正の逆解は二分法（区間 [2000.0001, 100000.0000]、200回）で解きます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません（表示値同士の引き算で差を作りません）。ti のように桁が効く量は 0.4330127 s のように7桁でも併記します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>臨界角 ic</td><td>30.0000°</td><td>asin(v1/v2)</td></tr>
+<tr><td>切片時間 ti</td><td>0.4330 s（0.4330127 s）</td><td>2h√(v2²−v1²)/(v1v2)</td></tr>
+<tr><td>交点距離 xcross</td><td>1732.0508 m</td><td>2h√((v2+v1)/(v2−v1))</td></tr>
+<tr><td>臨界距離 xcrit</td><td>577.3503 m</td><td>2h·tan(ic)</td></tr>
+<tr><td>S−P時間（100 km）</td><td>12.2008 s</td><td>d(1/vs−1/vp)</td></tr>
+<tr><td>M+1のエネルギー比</td><td>31.6228 倍</td><td>10^1.5</td></tr>
+</table>
+<p>土台になっている問題：<a href="sonar-acoustic-audit-map.html">組み合わせ問題KR：切り分けマップ第125問 ソナーと水中音響の監査——音は水中を遠くまで行く：切り分けマップ→音の往復時間と分解能の監査→ソナー方程式と伝搬損失の監査→雑音・残響と検出限界の監査→ドップラーと方位の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KR の往復時間 R = c·t/2 と Ru = 1500.0000 m が①の対比の土台で、本問は片道の3経路競合です）、<a href="radar-echo-audit-map.html">組み合わせ問題KP：切り分けマップ第123問 レーダーとエコーの監査——距離は往復時間、強さは4乗で減る：切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KP の往復と Ru = 150.0000 km が①の対比の土台です）、<a href="ultrasound-echo-audit-map.html">組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JR の往復 d = c0·t/2 が①⑦の土台で、本問の反射波だけが往復の形をします）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO の球の交わりが③の土台で、本問はその2次元版の円の交わりです）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で走時条件を監査します。②で屈折波と臨界角を監査します。③でP波・S波と震源距離を監査します。④で減衰とマグニチュードを監査します。⑤でグラフを監査します。⑥で罠6つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①走時条件の監査</td><td>td=x/v1、tr=x/v2+ti、trefl=√(x²+(2h)²)/v1</td><td>3経路の競合と最初に届く波</td><td><strong>0.9330 s</strong></td></tr>
+<tr><td>②屈折波と臨界角の監査</td><td>ic=asin(v1/v2)、xcrit=2h·tan(ic)</td><td>存在の距離と最初の距離・傾斜復元</td><td><strong>30.0000°</strong></td></tr>
+<tr><td>③P波・S波の監査</td><td>Δt=d(1/vs−1/vp)、vp/vs=√3</td><td>S−P時間からの震源距離</td><td><strong>12.2008 s</strong></td></tr>
+<tr><td>④減衰とマグニチュードの監査</td><td>A=A0·exp(−πft/Q)、log10E=1.5M+4.8</td><td>Q減衰とエネルギー比・分解能</td><td><strong>31.6228 倍</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>走時曲線・S−P直線・M直線</td><td>傾きと交点の読み取り</td><td><strong>1732.0508 m</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠6つ</td><td><strong>26.7949%</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から素子へ戻る</td><td>逆算と校正</td><td><strong>500.0000 m</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>v2・h・Q の変化</td><td>比例と極限</td><td><strong>1527.5252 m</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-seismicExplorationAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。走時条件0.9330s、臨界角30.0000°、S−P時間12.2008s、エネルギー比31.6228倍、交点距離1732.0508mと臨界距離577.3503mの棒。"></svg>
+<script type="application/json" id="scene-seismicExplorationAuditMap-map">{"type":"seismicExplorationAuditMap","phase":"map","v1Ms":2000,"v2Ms":4000,"hM":500,"vpMs":6000,"qVal":100,"fResHz":50,"vResMs":4000,"zFresM":2000,"dipDeg":5,"tiDispS":0.433,"dtDisp1S":6.1004,"dtDisp2S":24.4017,"eInvJ":1.9953e12,"tiCalS":0.45}</script>
+<p>切り分けマップの監査をします。決め手は「片道の3経路競合」「存在の距離と最初の距離」「S−P時間」「振幅とエネルギーの比」で切ることです。KR・KP・JR の往復 R = c·t/2 とは違い、地震波は震源から受振器への片道で、直接波・屈折波・反射波の3経路が競合します。反射波だけは JR のエコーと同じ往復の形（深さ 2h を往復）で、同じ v1 の中では常に最後に届きます。図では、8つのスライスと橋渡し量、臨界距離 577.3503 m と交点距離 1732.0508 m の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>ti = 0.4330 s と xcross = 1732.0508 m、xcrit = 577.3503 m です。次の①では、3経路の走時を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①走時条件 0.9330 s、②臨界角 30.0000°、③S−P時間 12.2008 s、④エネルギー比 31.6228 倍、⑤交点距離 1732.0508 m、⑥罠 26.7949%、⑦逆算 500.0000 m、⑧変化 1527.5252 m と橋渡し量「t・ti・xcross・xcrit・ic・Δt・vp/vs・Q・M・E」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 走時条件の監査：最初に届く波が距離で入れ替わる</h2>
+<p>走時条件を監査します。3経路は直接波 td = x/v1、屈折波（ヘッドウェーブ）tr = x/v2+ti、反射波 trefl = √(x²+(2h)²)/v1 です。x = 0・500・1000・1500・2000・2500・3000 m で td = 0.0000・0.2500・0.5000・0.7500・1.0000・1.2500・1.5000 s、tr = 0.4330・0.5580・0.6830・0.8080・0.9330・1.0580・1.1830 s、trefl = 0.5000・0.5590・0.7071・0.9014・1.1180・1.3463・1.5811 s です。x = 1000.0000 m では直接波 0.5000 s が最初、x = 2000.0000 m では屈折波 0.9330 s が最初で、「最初に届く波」が距離で入れ替わります。x = 500.0000 m は臨界距離 577.3503 m より近いので屈折波は存在せず、tr の式の値 0.5580 s は形式上の値にすぎません。反射波の NMO（trefl−2h/v1）は x = 1000・2000・3000 m で 0.2071・0.6180・1.0811 s で、反射波は同じ v1 の中を遠回りするので常に3経路中最後です。屈折波の内訳は、脚の長さ h/cos(ic) = 577.3503 m（水平距離 288.6751 m）で、x = 2000.0000 m では脚2本の時間 0.5774 s と境界面上の走行 1422.6497 m の時間 0.3557 s の和が 0.9330 s になります。反射経路長は x = 1000・2000・3000 m で 1414.2136・2236.0680・3162.2777 m、入射角は 45.0000・63.4349・71.5651° です。図では、x = 1000 m と 2000 m の走時の棒と、x = 2000 m の3経路の模式図が見えます。次の②では、屈折波と臨界角を監査します。</p>
+<table>
+<tr><th>x</th><th>0 m</th><th>500 m</th><th>1000 m</th><th>1500 m</th><th>2000 m</th><th>2500 m</th><th>3000 m</th></tr>
+<tr><th>直接波 td</th><td>0.0000 s</td><td>0.2500 s</td><td>0.5000 s</td><td>0.7500 s</td><td>1.0000 s</td><td>1.2500 s</td><td>1.5000 s</td></tr>
+<tr><th>屈折波 tr</th><td>0.4330 s</td><td>0.5580 s（不存在）</td><td>0.6830 s</td><td>0.8080 s</td><td>0.9330 s</td><td>1.0580 s</td><td>1.1830 s</td></tr>
+<tr><th>反射波 trefl</th><td>0.5000 s</td><td>0.5590 s</td><td>0.7071 s</td><td>0.9014 s</td><td>1.1180 s</td><td>1.3463 s</td><td>1.5811 s</td></tr>
+<tr><th>最初</th><td>直接</td><td>直接</td><td>直接</td><td>直接</td><td>屈折</td><td>屈折</td><td>屈折</td></tr>
+</table>
+<svg class="fig" data-scene="scene-seismicExplorationAuditMap-traveltime" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="走時条件の監査。x=1000mでは直接波0.5000sが最初、x=2000mでは屈折波0.9330sが最初。反射波は常に最後。"></svg>
+<script type="application/json" id="scene-seismicExplorationAuditMap-traveltime">{"type":"seismicExplorationAuditMap","phase":"traveltime","v1Ms":2000,"v2Ms":4000,"hM":500,"vpMs":6000,"qVal":100,"fResHz":50,"vResMs":4000,"zFresM":2000,"dipDeg":5,"tiDispS":0.433,"dtDisp1S":6.1004,"dtDisp2S":24.4017,"eInvJ":1.9953e12,"tiCalS":0.45}</script>
+<p>走時条件の監査をします。決め手は「3経路を同じ x で比べ、最初に届く波を決める」です。KR・KP・JR の往復とは違い片道の競合であること、x &lt; xcrit では屈折波が存在しないこと、反射波は常に最後であることが監査点です。監査の手順は「3経路を全部書いたか」「存在するかを xcrit と比べたか」「反射波を最初にしていないか」です。次の②では、屈折波と臨界角を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>ti = 0.4330 s と脚の水平距離 288.6751 m です。次の②では、臨界角と2つの距離を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① td・tr・trefl が x = 1000・2000・3000 m で 0.5000/0.6830/0.7071・1.0000/0.9330/1.1180・1.5000/1.1830/1.5811 s で最初に届く波が直接波から屈折波へ入れ替わること、x = 500.0000 m では屈折波が存在しないこと、NMO が 0.2071・0.6180・1.0811 s で反射波が常に最後であること、屈折波の内訳が脚 0.5774 s + 境界面 0.3557 s = 0.9330 s であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 屈折波と臨界角の監査：存在する距離と最初に届く距離は別</h2>
+<p>屈折波と臨界角を監査します。臨界角は ic = asin(v1/v2) = <strong>30.0000°</strong>、臨界距離は xcrit = 2h·tan(ic) = <strong>577.3503 m</strong>（屈折波が存在し始める距離）、切片時間は ti = 2h√(v2²−v1²)/(v1v2) = <strong>0.4330127 s</strong>、交点距離は xcross = 2h√((v2+v1)/(v2−v1)) = <strong>1732.0508 m</strong> で交点走時は 0.8660254 s（直接波 x/v1 と屈折波 x/v2+ti の両経路で一致）です。xcrit では td = 0.2887 s、tr = 0.5774 s で直接波が先に届きます。「存在する」と「最初に届く」は別です。さらに xcrit では反射波も trefl = 0.5774 s で屈折波と同時到着します（どちらも 2h/(v1·cos ic) に等しく、臨界反射の顔です）。傾斜層 ξ = 5.0000° では見かけ速度は下り <strong>3486.8936 m/s</strong>・上り <strong>4732.4032 m/s</strong>（v1/sin(ic±ξ)）で、asin(v1/vapp) から ic+ξ = 35.0000°、ic−ξ = 25.0000° を復元し、平均と差から ic = 30.0000°、ξ = 5.0000°、v2 = 4000.0000 m/s に戻ります。片方向だけでは v2 を誤ります。図では、臨界角の模式図と2つの距離・見かけ速度の棒が見えます。次の③では、P波・S波と震源距離を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>意味</th></tr>
+<tr><td>臨界角 ic</td><td>30.0000°</td><td>asin(v1/v2)</td></tr>
+<tr><td>切片時間 ti</td><td>0.4330127 s</td><td>屈折波走時の切片</td></tr>
+<tr><td>臨界距離 xcrit</td><td>577.3503 m</td><td>屈折波が存在し始める距離（td 0.2887 s が先）</td></tr>
+<tr><td>交点距離 xcross</td><td>1732.0508 m</td><td>屈折波が最初に届き始める距離（0.8660254 s）</td></tr>
+<tr><td>見かけ速度（下り/上り）</td><td>3486.8936 / 4732.4032 m/s</td><td>復元で ic 30.0000°・ξ 5.0000°・v2 4000.0000 m/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-seismicExplorationAuditMap-refraction" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="屈折波と臨界角の監査。ic=30.0000°、臨界距離577.3503mと交点距離1732.0508m、傾斜層の見かけ速度3486.8936と4732.4032m/s。"></svg>
+<script type="application/json" id="scene-seismicExplorationAuditMap-refraction">{"type":"seismicExplorationAuditMap","phase":"refraction","v1Ms":2000,"v2Ms":4000,"hM":500,"vpMs":6000,"qVal":100,"fResHz":50,"vResMs":4000,"zFresM":2000,"dipDeg":5,"tiDispS":0.433,"dtDisp1S":6.1004,"dtDisp2S":24.4017,"eInvJ":1.9953e12,"tiCalS":0.45}</script>
+<p>屈折波と臨界角の監査をします。決め手は「xcrit は存在、xcross は最初」で分けることです。xcrit で屈折波と反射波が同時到着しても直接波が先であること、傾斜層は両方向の見かけ速度から復元することが監査点です。監査の手順は「2つの距離を取り違えていないか」「交点を両経路で確かめたか」「片方向の見かけ速度を v2 にしていないか」です。次の③では、P波・S波と震源距離を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>ic = 30.0000° と ti = 0.4330127 s、xcross = 1732.0508 m です。次の③では、P波とS波の時間差を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② ic = 30.0000°、ti = 0.4330127 s、xcross = 1732.0508 m（交点走時 0.8660254 s を両経路で確認）、xcrit = 577.3503 m で td = 0.2887 s が先で tr = trefl = 0.5774 s の同時到着であること、見かけ速度 3486.8936・4732.4032 m/s から ic = 30.0000°・ξ = 5.0000°・v2 = 4000.0000 m/s に復元できることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ P波・S波と震源距離の監査：時間差が距離を決める</h2>
+<p>P波・S波と震源距離を監査します。vp/vs = <strong>1.7321</strong>（√3）で、ポアソン比は ν = ((vp/vs)²−2)/(2((vp/vs)²−1)) = <strong>0.2500</strong> です。S−P時間は Δt = d(1/vs−1/vp) で、d = 50・100・200 km で <strong>6.1004・12.2008・24.4017 s</strong>、換算は <strong>8.1962 km/s</strong>（S−P 1秒あたり、傾きは 0.1220 s/km）です。P波到達は 8.3333・16.6667・33.3333 s、S波到達は 14.4338・28.8675・57.7350 s で、その差が Δt です。逆算では Δt = 12.2008 s から d = 100.0000 km が戻ります。1つの観測点の Δt は震源までの距離（円の半径）を決め、3観測点の円の交わりで震源の位置が決まります。これは KO（衛星測位と時刻）の球の交わり（未知数 x・y・z・c·dt に4衛星）の2次元版で、未知数が x・y の2つなので円は3つで交点が定まります。図では、到達時刻と Δt の棒、3観測点の円の交わりが見えます。次の④では、減衰とマグニチュードを監査します。</p>
+<table>
+<tr><th>震源距離 d</th><th>50 km</th><th>100 km</th><th>200 km</th></tr>
+<tr><th>P波到達 tp</th><td>8.3333 s</td><td>16.6667 s</td><td>33.3333 s</td></tr>
+<tr><th>S波到達 ts</th><td>14.4338 s</td><td>28.8675 s</td><td>57.7350 s</td></tr>
+<tr><th>S−P時間 Δt</th><td>6.1004 s</td><td>12.2008 s</td><td>24.4017 s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-seismicExplorationAuditMap-pswave" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="P波・S波の監査。100kmでP波16.6667s・S波28.8675s・Δt=12.2008s。3観測点の円の交わりで震源が決まる。"></svg>
+<script type="application/json" id="scene-seismicExplorationAuditMap-pswave">{"type":"seismicExplorationAuditMap","phase":"pswave","v1Ms":2000,"v2Ms":4000,"hM":500,"vpMs":6000,"qVal":100,"fResHz":50,"vResMs":4000,"zFresM":2000,"dipDeg":5,"tiDispS":0.433,"dtDisp1S":6.1004,"dtDisp2S":24.4017,"eInvJ":1.9953e12,"tiCalS":0.45}</script>
+<p>P波・S波と震源距離の監査をします。決め手は「Δt は2つの速さの逆数の差で決まる」です。vp だけで換算しないこと、Δt が距離に比例すること、円の交わりで位置が決まることが監査点です。監査の手順は「1/vs−1/vp を使ったか」「換算 8.1962 km/s と比べたか」「KO の球の交わりとの対応を見たか」です。次の④では、減衰とマグニチュードを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Δt = 12.2008 s と換算 8.1962 km/s、vp/vs = 1.7321 です。次の④では、波の弱り方とエネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ vp/vs = 1.7321・ν = 0.2500 で Δt が d = 50・100・200 km で 6.1004・12.2008・24.4017 s（tp 8.3333・16.6667・33.3333 s、ts 14.4338・28.8675・57.7350 s）、換算 8.1962 km/s・傾き 0.1220 s/km で Δt = 12.2008 s から d = 100.0000 km に戻ること、3観測点の円の交わりで震源が決まることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 減衰とマグニチュードの監査：振幅×10、エネルギー×31.6228</h2>
+<p>減衰とマグニチュードを監査します。Q = 100.0000 では振幅は1周期で ×<strong>0.9691</strong>、エネルギーは振幅の2乗で ×<strong>0.9391</strong> になります。f = 10.0000 Hz・t = 10.0000 s では振幅 ×<strong>0.0432</strong>（= e^(−π)）で、f = 1・5・20・50 Hz では ×0.7304・0.2079・0.0019・1.5070×10⁻⁷ と、高い周波数ほど速く消えます。マグニチュードとエネルギーは log10E = 1.5M+4.8 で、M4 = 6.3096×10¹⁰ J、M5 = 1.9953×10¹² J、M6 = 6.3096×10¹³ J、M7 = 1.9953×10¹⁵ J（log10E = 10.8000・12.3000・13.8000・15.3000）です。M が1増えると振幅 ×<strong>10.0000</strong>、エネルギー ×<strong>31.6228</strong> です。分解能は λ = 80.0000 m で鉛直分解能 λ/4 = 20.0000 m、深さ z = 2000.0000 m のフレネル半径は 282.8427 m です。図では、Q減衰と log10E、分解能の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>f（t=10 s、Q=100）</th><th>1 Hz</th><th>5 Hz</th><th>10 Hz</th><th>20 Hz</th><th>50 Hz</th></tr>
+<tr><th>振幅比</th><td>0.7304</td><td>0.2079</td><td>0.0432</td><td>0.0019</td><td>1.5070×10⁻⁷</td></tr>
+</table>
+<table>
+<tr><th>M</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><th>log10E</th><td>10.8000</td><td>12.3000</td><td>13.8000</td><td>15.3000</td></tr>
+<tr><th>E（J）</th><td>6.3096×10¹⁰</td><td>1.9953×10¹²</td><td>6.3096×10¹³</td><td>1.9953×10¹⁵</td></tr>
+</table>
+<svg class="fig" data-scene="scene-seismicExplorationAuditMap-magnitude" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="減衰とマグニチュードの監査。Q=100で振幅は1周期×0.9691、f10・t10で×0.0432。M+1でエネルギー×31.6228。分解能λ/4=20.0000m、フレネル半径282.8427m。"></svg>
+<script type="application/json" id="scene-seismicExplorationAuditMap-magnitude">{"type":"seismicExplorationAuditMap","phase":"magnitude","v1Ms":2000,"v2Ms":4000,"hM":500,"vpMs":6000,"qVal":100,"fResHz":50,"vResMs":4000,"zFresM":2000,"dipDeg":5,"tiDispS":0.433,"dtDisp1S":6.1004,"dtDisp2S":24.4017,"eInvJ":1.9953e12,"tiCalS":0.45}</script>
+<p>減衰とマグニチュードの監査をします。決め手は「Q は周期あたり、M は対数」で分けることです。エネルギーは振幅の2乗であること、M+1 の 10倍は振幅でエネルギーは 31.6228 倍であること、分解能 λ/4 とフレネル半径が別の量であることが監査点です。監査の手順は「振幅とエネルギーを混同していないか」「log10E の傾き 1.5000 を使ったか」「λ/4 とフレネル半径を比べたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Q = 100.0000 とエネルギー比 31.6228、λ = 80.0000 m です。次の⑤では、グラフの傾きと交点を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Q = 100.0000 で振幅が1周期 ×0.9691・エネルギー ×0.9391、f = 10.0000 Hz・t = 10.0000 s で ×0.0432（f = 1・5・20 Hz で 0.7304・0.2079・0.0019）であること、E が M4〜M7 で 6.3096×10¹⁰・1.9953×10¹²・6.3096×10¹³・1.9953×10¹⁵ J で M+1 が振幅 ×10.0000・エネルギー ×31.6228 であること、λ/4 = 20.0000 m・フレネル半径 282.8427 m であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：傾きが速度、交点が2つの距離</h2>
+<p>グラフを監査します。走時曲線は直接波（傾き 1/v1 の直線）・屈折波（傾き 1/v2、切片 ti の直線、xcrit から始まる）・反射波（双曲線）の3曲線です。交点は (1732.0508 m, 0.8660 s)、臨界距離は 577.3503 m で、傾きから v1 = 2000.0000 m/s、v2 = 4000.0000 m/s が読めます（傾きの逆数が速度です）。反射波の双曲線は x = 0 で 0.5000 s から始まり、遠方では直接波の直線に漸近します。S−P対距離の直線は傾き 0.1220 s/km（= 1/8.1962 s/km）で原点を通り、M対log10Eの直線は傾き 1.5000 で切片 4.8000 です。図では、走時曲線と2つの直線が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>傾き</th><th>読める量</th></tr>
+<tr><td>直接波</td><td>1/v1</td><td>v1 = 2000.0000 m/s</td></tr>
+<tr><td>屈折波</td><td>1/v2、切片 ti = 0.4330 s</td><td>v2 = 4000.0000 m/s、始点 xcrit = 577.3503 m</td></tr>
+<tr><td>S−P対距離</td><td>0.1220 s/km</td><td>換算 8.1962 km/s</td></tr>
+<tr><td>M対log10E</td><td>1.5000</td><td>M+1でエネルギー×31.6228</td></tr>
+</table>
+<svg class="fig" data-scene="scene-seismicExplorationAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。走時曲線の交点(1732.0508m,0.8660s)と臨界距離577.3503m、S−P対距離の直線とM対log10Eの直線（傾き1.5000）。"></svg>
+<script type="application/json" id="scene-seismicExplorationAuditMap-graph">{"type":"seismicExplorationAuditMap","phase":"graph","v1Ms":2000,"v2Ms":4000,"hM":500,"vpMs":6000,"qVal":100,"fResHz":50,"vResMs":4000,"zFresM":2000,"dipDeg":5,"tiDispS":0.433,"dtDisp1S":6.1004,"dtDisp2S":24.4017,"eInvJ":1.9953e12,"tiCalS":0.45}</script>
+<p>グラフの監査をします。決め手は「傾きの逆数が速度、交点と始点が2つの距離」です。屈折波の直線が xcrit から始まること、反射波が双曲線で常に上（遅い）にあること、2つの直線の傾きが換算とエネルギー比を決めることが監査点です。監査の手順は「傾きを逆数にしたか」「交点と始点を区別したか」「切片 ti を読んだか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>交点 (1732.0508 m, 0.8660 s) と傾き 1.5000 です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 走時曲線で直接波の傾きから v1 = 2000.0000 m/s・屈折波の傾きから v2 = 4000.0000 m/s が読め、交点が (1732.0508 m, 0.8660 s)・屈折波の始点が臨界距離 577.3503 m であること、S−P対距離の傾きが 0.1220 s/km、M対log10Eの傾きが 1.5000 であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：6つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①反射波を屈折波と取り違える：x = 2000.0000 m の trefl = 1.1180 s から ti = 0.6180 s と読むと h = 713.6442 m になり、正しい 500.0000 m を大きく外れます。罠②xcrit を交点と取り違える：577.3503 m で屈折波が最初だと思うと、走時を tr−td = 0.2887 s 遅く読みます（0.5774 s 対 0.2887 s）。罠③S−Pを vp だけで換算する：d = vp·Δt = 73.2051 km で、正しい 100.0000 km より 26.7949% 過小です。罠④M のエネルギー比を10倍と思う：10.0000 倍は振幅の比で、エネルギーは 31.6228 倍です。罠⑤片方向の見かけ速度を v2 と思う：下り 3486.8936 m/s は 12.8277% 過小、上り 4732.4032 m/s は 18.3101% 過大です。罠⑥反射の往復を割り忘れる：trefl(0) = 0.5000 s から h = v1·t = 1000.0000 m とすると正しい 500.0000 m の2倍になります（JR の d = c0·t/2 の /2 と同じ罠です）。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①反射→屈折の取り違え</td><td>h = 713.6442 m</td><td>h = 500.0000 m</td></tr>
+<tr><td>②xcrit を交点と思う</td><td>0.5774 s（0.2887 s 遅い）</td><td>0.2887 s（直接波）</td></tr>
+<tr><td>③vp のみで換算</td><td>73.2051 km（26.7949% 過小）</td><td>100.0000 km</td></tr>
+<tr><td>④エネルギー比10倍</td><td>10.0000 倍</td><td>31.6228 倍</td></tr>
+<tr><td>⑤片方向の見かけ速度</td><td>3486.8936（12.8277% 過小）/ 4732.4032 m/s（18.3101% 過大）</td><td>4000.0000 m/s</td></tr>
+<tr><td>⑥往復を割り忘れる</td><td>h = 1000.0000 m</td><td>h = 500.0000 m</td></tr>
+</table>
+<svg class="fig" data-scene="scene-seismicExplorationAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。反射→屈折の取り違えでh=713.6442m、vpのみ換算で73.2051km、エネルギー比は10倍ではなく31.6228倍、割り忘れで1000.0000m。"></svg>
+<script type="application/json" id="scene-seismicExplorationAuditMap-trap">{"type":"seismicExplorationAuditMap","phase":"trap","v1Ms":2000,"v2Ms":4000,"hM":500,"vpMs":6000,"qVal":100,"fResHz":50,"vResMs":4000,"zFresM":2000,"dipDeg":5,"tiDispS":0.433,"dtDisp1S":6.1004,"dtDisp2S":24.4017,"eInvJ":1.9953e12,"tiCalS":0.45}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。経路の取り違え、2つの距離の取り違え、換算の取り違え、比の取り違え、片方向の取り違え、/2 の割り忘れが監査点です。監査の手順は「どの経路の走時か」「xcrit と xcross のどちらか」「振幅とエネルギーのどちらか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい h = 500.0000 m と d = 100.0000 km です。次の⑦では、測定値から素子へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で h = 713.6442 m（正 500.0000 m）、罠②で 0.2887 s 遅く読むこと、罠③で 73.2051 km（26.7949% 過小、正 100.0000 km）、罠④でエネルギー比 31.6228 倍（10.0000 倍は振幅）、罠⑤で見かけ速度 3486.8936・4732.4032 m/s（12.8277% 過小・18.3101% 過大、正 4000.0000 m/s）、罠⑥で h = 1000.0000 m（正 500.0000 m）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：測定値から地層と震源へ戻る</h2>
+<p>逆算測定をします。ti = 0.4330127 s から h = ti·v1v2/(2√(v2²−v1²)) = <strong>500.0000 m</strong> が戻ります。表示値 ti = 0.4330 s から逆算すると h = 499.9853 m で、丸めた表示からの逆算はずれることも監査します。Δt = 6.1004 s から d = 50.0000 km、Δt = 24.4017 s から d = 200.0000 km が戻り、表示値からの逆算は 49.9998・200.0001 km です。trefl(0) = 0.5000 s から h = v1·t/2 = 500.0000 m で、反射経路でも屈折経路でも同じ h に一致します。E = 1.9953×10¹² J から M = (log10E−4.8)/1.5 = 5.0000 が戻ります。校正では、既知 h = 500.0000 m で ti = 0.4500 s が測れると v2 = 4588.3147 m/s（二分法、区間 [2000.0001, 100000.0000]、200回）で、ti = 0.5000 s は v2→∞ の極限値なので校正には使えません。図では、測定値から素子への逆算の箱が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>逆算</th><th>表示値からの逆算</th></tr>
+<tr><td>ti = 0.4330127 s</td><td>h = 500.0000 m</td><td>ti = 0.4330 s → 499.9853 m</td></tr>
+<tr><td>Δt = 6.1004 s</td><td>d = 50.0000 km</td><td>49.9998 km</td></tr>
+<tr><td>Δt = 24.4017 s</td><td>d = 200.0000 km</td><td>200.0001 km</td></tr>
+<tr><td>trefl(0) = 0.5000 s</td><td>h = 500.0000 m</td><td>—</td></tr>
+<tr><td>E = 1.9953×10¹² J</td><td>M = 5.0000</td><td>—</td></tr>
+<tr><td>ti = 0.4500 s（校正）</td><td>v2 = 4588.3147 m/s</td><td>ti = 0.5000 s は極限値で不可</td></tr>
+</table>
+<svg class="fig" data-scene="scene-seismicExplorationAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。tiからh=500.0000m、Δtからd=50.0000・200.0000km、EからM=5.0000、校正ti=0.4500sからv2=4588.3147m/s。"></svg>
+<script type="application/json" id="scene-seismicExplorationAuditMap-inverse">{"type":"seismicExplorationAuditMap","phase":"inverse","v1Ms":2000,"v2Ms":4000,"hM":500,"vpMs":6000,"qVal":100,"fResHz":50,"vResMs":4000,"zFresM":2000,"dipDeg":5,"tiDispS":0.433,"dtDisp1S":6.1004,"dtDisp2S":24.4017,"eInvJ":1.9953e12,"tiCalS":0.45}</script>
+<p>逆算測定の監査をします。決め手は「測定値を厳密値のまま戻し、往復で確かめる」です。屈折経路と反射経路で h が一致すること、表示値からの逆算がずれること、校正は極限値ではできないことが監査点です。監査の手順は「逆算を往復したか」「表示値で逆算していないか」「校正の挟み込みがあるか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>h = 500.0000 m と校正 v2 = 4588.3147 m/s です。次の⑧では、v2 と h の変化を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ ti = 0.4330127 s から h = 500.0000 m（表示 0.4330 s からは 499.9853 m）、Δt = 6.1004・24.4017 s から d = 50.0000・200.0000 km（表示からは 49.9998・200.0001 km）、trefl(0) = 0.5000 s から h = 500.0000 m で反射経路と一致すること、E = 1.9953×10¹² J から M = 5.0000、校正 ti = 0.4500 s から v2 = 4588.3147 m/s であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：2つの距離は h に比例し、極限で消える</h2>
+<p>変化と極限を監査します。v2 = 5000.0000 m/s では ic = 23.5782°、ti = 0.4582576 s、xcross = 1527.5252 m、xcrit = 436.4358 m です。v2 = 3000.0000 m/s では ic = 41.8103°、ti = 0.3726780 s、xcross = 2236.0680 m、xcrit = 894.4272 m です。h = 1000.0000 m では ti = 0.8660254 s、xcross = 3464.1016 m、xcrit = 1154.7005 m で、ti・xcross・xcrit はすべて h に比例します（2倍で2倍）。極限では、v2→v1 で ic→90°、ti→0、xcross→∞ となり屈折波の優位が消えます。v2→∞ では ti→2h/v1 = 0.5000 s、xcross→2h = 1000.0000 m、xcrit→0 です。Q = 10.0000 では f = 10.0000 Hz・t = 10.0000 s で振幅 ×e^(−10π) = 2.2711×10⁻¹⁴ とほぼ消えます。図では、xcross と ti の変化、h = 1000.0000 m の棒が見えます。これで監査は閉じます。t・ti・xcross・xcrit・ic・Δt・vp/vs・Q・M・E という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>ケース</th><th>ic</th><th>ti</th><th>xcross</th><th>xcrit</th></tr>
+<tr><td>v2 = 3000.0000 m/s</td><td>41.8103°</td><td>0.3726780 s</td><td>2236.0680 m</td><td>894.4272 m</td></tr>
+<tr><td>基準 v2 = 4000.0000 m/s</td><td>30.0000°</td><td>0.4330127 s</td><td>1732.0508 m</td><td>577.3503 m</td></tr>
+<tr><td>v2 = 5000.0000 m/s</td><td>23.5782°</td><td>0.4582576 s</td><td>1527.5252 m</td><td>436.4358 m</td></tr>
+<tr><td>h = 1000.0000 m</td><td>30.0000°</td><td>0.8660254 s</td><td>3464.1016 m</td><td>1154.7005 m</td></tr>
+</table>
+<table>
+<tr><th>極限</th><th>変化前</th><th>変化後</th></tr>
+<tr><td>v2→v1</td><td>ic = 30.0000°、xcross = 1732.0508 m</td><td>ic→90°、ti→0、xcross→∞（屈折波の優位が消える）</td></tr>
+<tr><td>v2→∞</td><td>ti = 0.4330127 s、xcross = 1732.0508 m</td><td>ti→0.5000 s、xcross→1000.0000 m、xcrit→0</td></tr>
+<tr><td>Q = 10.0000</td><td>Q = 100.0000 で ×0.0432</td><td>×2.2711×10⁻¹⁴（ほぼ消える）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-seismicExplorationAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。v2=5000でxcross=1527.5252m、v2=3000で2236.0680m、h=1000で3464.1016m。v2→∞でti→0.5000s。"></svg>
+<script type="application/json" id="scene-seismicExplorationAuditMap-limit">{"type":"seismicExplorationAuditMap","phase":"limit","v1Ms":2000,"v2Ms":4000,"hM":500,"vpMs":6000,"qVal":100,"fResHz":50,"vResMs":4000,"zFresM":2000,"dipDeg":5,"tiDispS":0.433,"dtDisp1S":6.1004,"dtDisp2S":24.4017,"eInvJ":1.9953e12,"tiCalS":0.45}</script>
+<p>変化と極限の監査をします。v2 の変化では、速い下層ほど臨界角が小さく交点が近づくことが要点です。h の変化では ti・xcross・xcrit がすべて比例することが要点です。極限では、v2→v1 で屈折波の優位が消え、v2→∞ で ti が往復時間 2h/v1 に近づくことが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>v2 = 5000.0000 m/s で xcross = 1527.5252 m、h = 1000.0000 m で ti = 0.8660254 s・xcross = 3464.1016 m、極限 v2→∞ で ti→0.5000 s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ v2 = 5000.0000 m/s で ic = 23.5782°・ti = 0.4582576 s・xcross = 1527.5252 m・xcrit = 436.4358 m、v2 = 3000.0000 m/s で ic = 41.8103°・ti = 0.3726780 s・xcross = 2236.0680 m・xcrit = 894.4272 m、h = 1000.0000 m で ti = 0.8660254 s・xcross = 3464.1016 m・xcrit = 1154.7005 m とすべて h に比例すること、極限 v2→v1 で ic→90°・ti→0・xcross→∞、v2→∞ で ti→0.5000 s・xcross→1000.0000 m、Q = 10.0000 で振幅 ×2.2711×10⁻¹⁴ であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第126問です。切り分けでは、地震波は往復ではなく片道の3経路競合で、屈折波が存在する距離と最初に届く距離は別物、P波とS波の時間差が震源距離を決めることを見ました。①走時条件の監査では、3経路の競合と最初に届く波の入れ替わりを見ました。②屈折波と臨界角の監査では、臨界距離での同時到着と傾斜層の復元を見ました。③P波・S波と震源距離の監査では、S−P時間と円の交わりを見ました。④減衰とマグニチュードの監査では、Q減衰とエネルギー比 31.6228 倍を見ました。⑤グラフの監査では、傾きと交点の読み取りを見ました。⑥罠の監査では、経路と距離と比の取り違え6つを見ました。⑦逆算測定では、ti と Δt と E からの逆算と校正を見ました。⑧変化と極限の監査では、h への比例と極限を見ました。主シナリオの臨界角は 30.0000°、交点距離は 1732.0508 m、臨界距離は 577.3503 m、震源距離 100.0000 km のS−P時間は 12.2008 s、マグニチュード+1のエネルギーは 31.6228 倍です。走時条件・屈折波と臨界角・P波とS波・減衰とマグニチュードで切り分け、橋渡し量「t・ti・xcross・xcrit・ic・Δt・vp/vs・Q・M・E」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="sonar-acoustic-audit-map.html">組み合わせ問題KR：切り分けマップ第125問 ソナーと水中音響の監査——音は水中を遠くまで行く：切り分けマップ→音の往復時間と分解能の監査→ソナー方程式と伝搬損失の監査→雑音・残響と検出限界の監査→ドップラーと方位の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KR の往復との対比が①の土台です）、<a href="radar-echo-audit-map.html">組み合わせ問題KP：切り分けマップ第123問 レーダーとエコーの監査——距離は往復時間、強さは4乗で減る：切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KP の往復・Ru との対比が①の土台です）、<a href="ultrasound-echo-audit-map.html">組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JR の往復 /2 が①⑦の土台です）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO の球の交わりが③の土台です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSeismicExplorationAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
