@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LB：切り分けマップ第135問 海洋循環とエクマン輸送の監査——風が海面を駆動し、コリオリが輸送を直角に曲げる：切り分けマップ→風応力とエクマン層の監査→エクマン輸送と湧昇の監査→地衡流と海面高度の監査→深層循環と熱輸送の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LB：切り分けマップ第135問 海洋循環とエクマン輸送の監査——風が海面を駆動し、コリオリが輸送を直角に曲げる：切り分けマップ→風応力とエクマン層の監査→エクマン輸送と湧昇の監査→地衡流と海面高度の監査→深層循環と熱輸送の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>海洋循環とエクマン輸送を監査します。設定は、恒星日 Trot = 86164.0000 s、地球半径 a = 6371000.0000 m、重力加速度 g = 9.8000 m/s²、海水密度 ρw = 1025.0000 kg/m³、空気密度 ρa = 1.2000 kg/m³、抵抗係数 Cd = 1.3000×10⁻³（モデル値）、風速 W = 10.0000 m/s、渦粘性 Az = 0.0100 m²/s（モデル値）、主緯度 φ = 45.0000°、風応力カール Δτ = 0.1000 N/m² / Δy = 500.0000 km、沿岸棚幅 50.0000 km、貿易風応力 0.0800 N/m²・赤道発散幅 400.0000 km、海面高度差 Δη = 0.5000 m / 200.0000 km（黒潮対照 1.0000 m / 100.0000 km、湾流対照 1.2000 m / 80.0000 km）、熱的風 Δρ = 1.0000 kg/m³ / 200.0000 km・層厚 H = 500.0000 m、2層モデル Δρ = 2.0000 kg/m³・上層厚 500.0000 m・界面傾斜 Δh = 50.0000 m / 100.0000 km、亜熱帯ジャイア Δτx = 0.1800 N/m² / Δy = 1500.0000 km・緯度 30.0000°・海盆幅 5000.0000 km・内部深さ 800.0000 m・西岸境界流幅 80.0000 km・ジャイア面積 1.5000×10¹³ m²・温度差 5.0000 K、水平渦粘性 Ah = 1000.0000 m²/s（モデル値）・ストンメル対照 r = 1.0000×10⁻⁶ s⁻¹、子午面循環 Ψ = 17.0000 Sv（1 Sv = 10⁶ m³/s）・ΔT = 10.0000 K、比熱 cp = 4000.0000 J/(kg·K)（モデル値）、深層水形成面積 2.0000×10¹² m²・沈降面積 1.0000×10¹² m²、深層体積 1.0000×10¹⁸ m³、鉛直拡散 κ = 1.0000×10⁻⁴ m²/s・深さ 4000.0000 m、熱膨張 α = 2.0000×10⁻⁴ /K・塩分収縮 βS = 7.6000×10⁻⁴ /psu（モデル値）、冷却 ΔT = 5.0000 K・淡水化 ΔS = 1.0000 psu、海洋面積 3.6000×10¹⁴ m²、水温勾配 0.0800 K/m、海岸長 1000.0000 km、渦対照 U = 0.2000 m/s・L = 50.0000 km、逆算与件 MEk = 2.0000 m²/s、vg = 0.5000 m/s・Δn = 200.0000 km、DE = 50.0000 m、Q = 1.0000 PW・ΔT = 8.0000 K、湧昇 w = 1.0000 m/day・棚幅 40.0000 km、深層年齢 1500.0000 year、Rd = 25.0000 km・H = 400.0000 m、表面流速 0.2000 m/s です。求めるものは、(1) 風応力とエクマン層、(2) エクマン輸送と湧昇、(3) 地衡流と海面高度、(4) 深層循環と熱輸送、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、風応力は <strong>τ = 0.1560 N/m²</strong>、表面流速は <strong>V0 = 0.1499 m/s</strong>（風の右45°）、エクマン輸送は <strong>MEk = 1.4758 m²/s</strong>（風の右90°）、地衡流は <strong>vg = 0.2376 m/s</strong>、子午面循環の熱輸送は <strong>Q = 0.6970 PW</strong> です。核心は、<strong>風応力 τ が海面を駆動し、地球の回転 f が輸送を直角に曲げ、海面高度 η の傾度が地衡流を決める</strong>という切り分けです。LA（大気循環とコリオリ力）は気圧傾度 PGF と f のつり合いで地衡風 vg = 16.1614 m/s を決める監査でした。本問は同じ f = 1.0313×10⁻⁴ s⁻¹ で海洋の輸送と地衡流を監査し、慣性周期 Ti = 16.9242 h も LA からそのまま引き継ぎます。IH（浮力・アルキメデス）は圧力差と密度が浮力を決める監査でした。本問の深層水形成は、冷却と塩分で密度が増えて水が沈む同じ密度の監査で、Δρ = ρw(−αΔT + βSΔS) が橋渡しになります。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「表面流は風下へ流れる」と思うこと</strong>です。北半球では表面流は風の右45°へ流れ、層全体の輸送は風の右90°です。風下へ流れると思うと、沿岸湧昇の符号まで逆になります。2つ目は、<strong>「渦粘性 Az を変えると輸送も変わる」と思うこと</strong>です。Az を4倍にしても輸送 MEk = 1.4758 m²/s は不変で、変わるのは層の厚さ DE と表面流速 V0 だけです。3つ目は、<strong>「地衡流は海面の坂を下る」と思うこと</strong>です。坂を下るトリチェリの速さ √(2gΔη) = 3.1305 m/s は正値 0.2376 m/s の 13.1770 倍で、地衡流は海面の等高線に平行に流れます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→風応力とエクマン層の監査→エクマン輸送と湧昇の監査→地衡流と海面高度の監査→深層循環と熱輸送の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「風応力とエクマン層の切り分け（τ = ρa·Cd·W²、δ = √(2Az/f)・DE = πδ。表面流は風の右45°で深さとともに回転する）」「エクマン輸送と湧昇の切り分け（MEk = τ/(ρw·f) は風の右90°で Az によらない。curlτ がエクマンポンピング wE を決める）」「地衡流と海面高度の切り分け（vg = (g/f)(Δη/Δn)。密度の傾度は熱的風シアと変形半径 Rd を決める）」「深層循環と熱輸送の切り分け（スベルドラップ輸送は西岸で強化され、Q = ρw·cp·Ψ·ΔT と密度が深層水形成を決める）」です。橋渡し量は、τ・f・MEk・wE・η・vg・Ψ・Q です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、Ω = 2π/Trot、f = 2Ωsinφ、β = 2Ωcosφ/a、風応力 τ = ρa·Cd·W²、エクマン深さ δ = √(2Az/f)・DE = πδ、表面流速 V0 = τ/(ρw√(Az·f))（北半球では風の右45°）、深さ z の流速比 exp(−z/δ)・風からの角度 45° + (z/δ) rad、エクマン輸送 MEk = τ/(ρw·f)（風の右90°、Az によらない）、エクマンポンピング wE = curlτ/(ρw·f)（β補正 βτx/(ρw·f²) を別に監査）、沿岸湧昇 w = MEk/棚幅、赤道発散 w = 2MEk/発散幅、地衡流 vg = (g/f)(Δη/Δn)、熱的風シア Δv = (g/(f·ρw))(Δρ/Δn)H、換算重力 g′ = gΔρ/ρw、内部波速 c = √(g′H)、変形半径 Rd = c/f（赤道では √(c/β)）、界面地衡流 v = (g′/f)(Δh/Δn)、成層 N² = (g/ρw)(Δρ/H)、スベルドラップ輸送 V = curlτ/(ρw·β)、ジャイア輸送 Ψ = V·海盆幅、西岸境界流速 vWBC = Ψ/(幅·深さ)、マンク境界幅 (Ah/β)^{1/3}、熱輸送 Q = ρw·cp·Ψ·ΔT、形成熱フラックス Q/面積、滞留時間 体積/Ψ、深層湧昇 w = κ/H、密度変化 Δρ = ρw(−αΔT + βSΔS)、浮力フラックス B = gαQflux/(ρw·cp)、ロスビー数 Ro = U/(fL) です。表示は原則として小数4桁とし、f・τ/ρw・curlτ・wE・N のような小さい量は仮数4桁の ×10ⁿ 形で表示します。判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>τ</td><td>0.1560 N/m²</td><td>ρa·Cd·W²</td></tr>
+<tr><td>f（45°）</td><td>1.0313×10⁻⁴ s⁻¹</td><td>2Ωsinφ（LAと同一）</td></tr>
+<tr><td>V0・DE</td><td>0.1499 m/s・43.7502 m</td><td>τ/(ρw√(Az·f))・π√(2Az/f)</td></tr>
+<tr><td>MEk</td><td>1.4758 m²/s</td><td>τ/(ρw·f)（風の右90°）</td></tr>
+<tr><td>地衡流 vg</td><td>0.2376 m/s</td><td>(g/f)(Δη/Δn)</td></tr>
+<tr><td>熱輸送 Q</td><td>0.6970 PW</td><td>ρw·cp·Ψ·ΔT（Ψ = 17.0000 Sv・ΔT = 10.0000 K）</td></tr>
+</table>
+<p>土台になっている問題：<a href="coriolis-circulation-audit-map.html">組み合わせ問題LA：切り分けマップ第134問 大気循環とコリオリ力の監査——気圧傾度が風を加速し、地球の回転が風を曲げる：切り分けマップ→回転とコリオリパラメータの監査→地衡風の監査→勾配風とロスビー数の監査→角運動量と熱的風の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LA は大気の地衡風 vg = PGF/f の監査で、本問は同じ f で海洋のエクマン輸送と地衡流を監査します。f = 1.0313×10⁻⁴ s⁻¹ と Ti = 16.9242 h は LA からそのまま引き継ぎます）、<a href="buoyancy-archimedes-map.html">組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小</a>（IH は圧力差と密度が浮力を決める監査で、本問の深層水形成は冷却・塩分で密度が増えて沈む同じ密度の監査です。Δρ = ρw(−αΔT + βSΔS) が橋渡しになります）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で風応力とエクマン層を監査します。②でエクマン輸送と湧昇を監査します。③で地衡流と海面高度を監査します。④で深層循環と熱輸送を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①風応力とエクマン層の監査</td><td>τ = ρa·Cd·W²、DE = π√(2Az/f)</td><td>層の厚さと表面流</td><td><strong>0.1499 m/s</strong></td></tr>
+<tr><td>②エクマン輸送と湧昇の監査</td><td>MEk = τ/(ρw·f)、wE = curlτ/(ρw·f)</td><td>直角輸送と湧昇</td><td><strong>1.4758 m²/s</strong></td></tr>
+<tr><td>③地衡流と海面高度の監査</td><td>vg = (g/f)(Δη/Δn)、Rd = c/f</td><td>等高線に平行な流れ</td><td><strong>0.2376 m/s</strong></td></tr>
+<tr><td>④深層循環と熱輸送の監査</td><td>V = curlτ/(ρw·β)、Q = ρw·cp·Ψ·ΔT</td><td>西岸強化と熱輸送</td><td><strong>0.6970 PW</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>exp(−z/δ)、MEk∝1/sinφ、τ∝W²</td><td>曲線と直線の束を読む</td><td><strong>57.2958 °/δ</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>1260.5914 m²/s</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から物性へ戻る</td><td>W・Δη・Az・Ψ の逆算</td><td><strong>11.6412 m/s</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>MEk∝1/Ω、Q∝Ψ·ΔT</td><td>台風と極限</td><td><strong>36.8954 m²/s</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-oceanEkmanAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。τ0.1560、MEk1.4758、vg0.2376、Q0.6970PW、57.2958°/δ、罠1260.5914、逆算11.6412、台風36.8954と流速の棒。"></svg>
+<script type="application/json" id="scene-oceanEkmanAuditMap-map">{"type":"oceanEkmanAuditMap","phase":"map","Trot":86164,"a":6371000,"g":9.8,"rhoW":1025,"rhoA":1.2,"Cd":0.0013,"W":10,"Az":0.01,"phiDeg":45,"dTauPump":0.1,"dyPumpKm":500,"shelfKm":50,"tradeTau":0.08,"eqWidthKm":400,"eqPhiDeg":5,"dEta":0.5,"dnEtaKm":200,"kuroEta":1,"kuroDnKm":100,"gulfEta":1.2,"gulfDnKm":80,"dRhoTherm":1,"dnThermKm":200,"Htherm":500,"dRho2":2,"Hupper":500,"dHint":50,"dnHintKm":100,"gyreDTau":0.18,"gyreDyKm":1500,"gyrePhiDeg":30,"basinKm":5000,"interiorH":800,"wbcKm":80,"Ah":1000,"stommelR":0.000001,"gyreArea":15000000000000,"gyreDT":5,"PsiSv":17,"dTAmoc":10,"cp":4000,"formArea":2000000000000,"sinkArea":1000000000000,"deepVol":1000000000000000000,"kappa":0.0001,"Hdeep":4000,"alphaT":0.0002,"betaS":0.00076,"coolDT":5,"freshDS":1,"oceanArea":360000000000000,"tempGrad":0.08,"coastKm":1000,"pumpBoxKm":500,"eddyU":0.2,"eddyLKm":50,"MInv":2,"vgInv":0.5,"dnInvKm":200,"DEInv":50,"QInvPW":1,"dTInv":8,"wInvDay":1,"shelfInvKm":40,"ageInvYr":1500,"RdInvKm":25,"HInv":400,"V0Obs":0.2}</script>
+<p>切り分けマップの監査をします。決め手は「風応力と層」「直角輸送と湧昇」「等高線に平行な流れ」「西岸強化と熱輸送」で切ることです。LA の f と IH の密度は、どちらも海洋循環の監査へつながる橋渡し量です。図では、8つのスライスと橋渡し量、表面流 0.1499 m/s・地衡流 0.2376 m/s・西岸境界流 0.4614 m/s の棒（同じ縮尺）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>τ = 0.1560 N/m² と f = 1.0313×10⁻⁴ s⁻¹ です。次の①では、風応力とエクマン層を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①τ 0.1560 N/m²、②MEk 1.4758 m²/s、③vg 0.2376 m/s、④Q 0.6970 PW、⑤57.2958 °/δ、⑥罠 1260.5914 m²/s、⑦逆算 11.6412 m/s、⑧台風 36.8954 m²/s と橋渡し量「τ・f・MEk・wE・η・vg・Ψ・Q」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 風応力とエクマン層の監査：風が海面を駆動し、層が回転する</h2>
+<p>風応力とエクマン層を監査します。地球の回転は LA と同じで、Ω = 7.2921×10⁻⁵ rad/s、45° では f = 2Ωsinφ = <strong>1.0313×10⁻⁴ s⁻¹</strong>、慣性周期は Ti = 16.9242 h です。風応力は τ = ρa·Cd·W² = 1.2000×1.3000×10⁻³×10.0000² = <strong>0.1560 N/m²</strong> で、海水の単位質量あたりでは τ/ρw = 1.5220×10⁻⁴ m²/s² です。エクマン層の厚さは δ = √(2Az/f) = <strong>13.9261 m</strong>、エクマン深度は DE = πδ = <strong>43.7502 m</strong> です。表面流速は V0 = τ/(ρw√(Az·f)) = <strong>0.1499 m/s</strong>（風速の 1.4987 %）で、北半球では風の右45°へ流れ、風下成分・風直交成分はともに 0.1060 m/s です。深さとともに流速は exp(−z/δ) で減衰し、向きは δ あたり 57.2958° 右へ回転します。z = δ では速さ 36.7879 %（0.0551 m/s）・角度 102.2958°、z = DE では速さ 4.3214 %（0.0065 m/s）で表面流と逆向きになります。この回転する流速の集まりがエクマンらせんです。風の仕事は τ·V0 = 0.0234 W/m² で、海洋全体では 8.4167 TW です。Az を4倍にすると DE = 87.5005 m・V0 = 0.0749 m/s になりますが、輸送 MEk = 1.4758 m²/s は変わりません（②で監査します）。Az を4分の1にすると DE = 21.8751 m・V0 = 0.2997 m/s です。図では、海面の点から出る風応力と深さごとの流速矢印（長さは速さに比例）、δ と DE の線、速さ比の減衰曲線、Az 変化の棒が見えます。次の②では、エクマン輸送と湧昇を監査します。</p>
+<table>
+<tr><th>z/δ</th><th>0.0000</th><th>0.5000</th><th>1.0000</th><th>1.5000</th><th>2.0000</th><th>π</th></tr>
+<tr><th>速さ比（%）</th><td>100.0000</td><td>60.6531</td><td>36.7879</td><td>22.3130</td><td>13.5335</td><td>4.3214</td></tr>
+<tr><th>風からの角度（°）</th><td>45.0000</td><td>73.6479</td><td>102.2958</td><td>130.9437</td><td>159.5916</td><td>225.0000</td></tr>
+<tr><th>速さ（m/s）</th><td>0.1499</td><td>0.0909</td><td>0.0551</td><td>0.0334</td><td>0.0203</td><td>0.0065</td></tr>
+</table>
+<table>
+<tr><th>φ（°）</th><th>15.0000</th><th>30.0000</th><th>45.0000</th><th>60.0000</th><th>75.0000</th><th>90.0000</th></tr>
+<tr><th>f（×10⁻⁴ s⁻¹）</th><td>0.3775</td><td>0.7292</td><td>1.0313</td><td>1.2630</td><td>1.4087</td><td>1.4584</td></tr>
+<tr><th>DE（m）</th><td>72.3144</td><td>52.0281</td><td>43.7502</td><td>39.5328</td><td>37.4327</td><td>36.7894</td></tr>
+<tr><th>V0（m/s）</th><td>0.2477</td><td>0.1782</td><td>0.1499</td><td>0.1354</td><td>0.1282</td><td>0.1260</td></tr>
+<tr><th>MEk（m²/s）</th><td>4.0320</td><td>2.0871</td><td>1.4758</td><td>1.2050</td><td>1.0804</td><td>1.0436</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>τ・τ/ρw</td><td>0.1560 N/m²・1.5220×10⁻⁴ m²/s²</td><td>ρa·Cd·W²（風の駆動）</td></tr>
+<tr><td>δ・DE</td><td>13.9261 m・43.7502 m</td><td>√(2Az/f)・πδ（層の厚さ）</td></tr>
+<tr><td>V0</td><td>0.1499 m/s（1.4987 %）</td><td>τ/(ρw√(Az·f))、風の右45°</td></tr>
+<tr><td>風の仕事</td><td>0.0234 W/m²・8.4167 TW</td><td>τ·V0（海洋全体）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-oceanEkmanAuditMap-ekman" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="風応力とエクマン層の監査。風τ0.1560と深さごとの流速矢印、δ13.9261mとDE43.7502m、速さ比100.0000から4.3214への減衰、Az変化の棒。"></svg>
+<script type="application/json" id="scene-oceanEkmanAuditMap-ekman">{"type":"oceanEkmanAuditMap","phase":"ekman","Trot":86164,"a":6371000,"g":9.8,"rhoW":1025,"rhoA":1.2,"Cd":0.0013,"W":10,"Az":0.01,"phiDeg":45,"dTauPump":0.1,"dyPumpKm":500,"shelfKm":50,"tradeTau":0.08,"eqWidthKm":400,"eqPhiDeg":5,"dEta":0.5,"dnEtaKm":200,"kuroEta":1,"kuroDnKm":100,"gulfEta":1.2,"gulfDnKm":80,"dRhoTherm":1,"dnThermKm":200,"Htherm":500,"dRho2":2,"Hupper":500,"dHint":50,"dnHintKm":100,"gyreDTau":0.18,"gyreDyKm":1500,"gyrePhiDeg":30,"basinKm":5000,"interiorH":800,"wbcKm":80,"Ah":1000,"stommelR":0.000001,"gyreArea":15000000000000,"gyreDT":5,"PsiSv":17,"dTAmoc":10,"cp":4000,"formArea":2000000000000,"sinkArea":1000000000000,"deepVol":1000000000000000000,"kappa":0.0001,"Hdeep":4000,"alphaT":0.0002,"betaS":0.00076,"coolDT":5,"freshDS":1,"oceanArea":360000000000000,"tempGrad":0.08,"coastKm":1000,"pumpBoxKm":500,"eddyU":0.2,"eddyLKm":50,"MInv":2,"vgInv":0.5,"dnInvKm":200,"DEInv":50,"QInvPW":1,"dTInv":8,"wInvDay":1,"shelfInvKm":40,"ageInvYr":1500,"RdInvKm":25,"HInv":400,"V0Obs":0.2}</script>
+<p>風応力とエクマン層の監査をします。決め手は「τ を W² で出し、δ と DE を分けて読む」です。V0 が √(Az·f) = fδ/√2 の別経路でも同じ値になること、DE では角度が 225.0000° で表面と逆向きになること、Az×4 で DE が2倍・V0 が半分になることが監査点です。監査の手順は「τ に W² を入れたか」「δ と DE を混同していないか」「角度の起点が45°か」です。次の②では、エクマン輸送と湧昇を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>τ = 0.1560 N/m² と V0 = 0.1499 m/s です。次の②では、この τ で層全体の輸送を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① τ = 0.1560 N/m²・τ/ρw = 1.5220×10⁻⁴ m²/s²、δ = 13.9261 m・DE = 43.7502 m、V0 = 0.1499 m/s（1.4987 %・右45°・成分 0.1060 m/s）、らせんは δ で 36.7879 %・102.2958°、DE で 4.3214 %・225.0000°、風の仕事 0.0234 W/m²・8.4167 TW、Az×4 で DE = 87.5005 m・V0 = 0.0749 m/s であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② エクマン輸送と湧昇の監査：輸送は風に直角で、Az によらない</h2>
+<p>エクマン輸送と湧昇を監査します。層全体の輸送は MEk = τ/(ρw·f) = <strong>1.4758 m²/s</strong> で、北半球では風の右90°へ向かいます。海岸 1000.0000 km 沿いでは 1.4758 Sv の輸送になります。MEk は Az を含まないので、Az×4 でも 1.4758 m²/s のままです（V0·δ/√2 の別経路でも同じ値になります）。風速に対しては τ∝W² なので、W = 20.0000 m/s では τ = 0.6240 N/m²・MEk = 5.9033 m²/s・V0 = 0.5995 m/s、台風級 W = 50.0000 m/s では τ = 3.9000 N/m²・MEk = 36.8954 m²/s・V0 = 3.7468 m/s です。風応力のカール curlτ = 2.0000×10⁻⁷ N/m³ はエクマンポンピング wE = curlτ/(ρw·f) = 1.8921×10⁻⁶ m/s = <strong>0.1635 m/day</strong> = 59.7092 m/year を決めます。f の緯度変化による β補正は 2.3165×10⁻⁷ m/s（主項の 12.2430 %）で、合計 0.1835 m/day です。500.0000×500.0000 km の箱では主項だけで 0.4730 Sv、β補正込みで 0.5309 Sv の湧昇になります。沿岸湧昇は、棚幅 50.0000 km に対して w = MEk/棚幅 = 2.9516×10⁻⁵ m/s = <strong>2.5502 m/day</strong> で、10日で 25.5021 m 持ち上げ、水温勾配 0.0800 K/m で 2.0402 K 冷却します。赤道では、貿易風 0.0800 N/m² が両半球で極向き輸送（各側 6.1403 m²/s、f(5°) = 1.2711×10⁻⁵ s⁻¹）を作り、幅 400.0000 km で w = <strong>2.6526 m/day</strong> = 968.8579 m/year の発散湧昇になります。貿易風の MEk（15°）は 2.0677 m²/s です。南半球では f(−45°) = −1.0313×10⁻⁴ s⁻¹ で MEk = −1.4758 m²/s（風の左90°）と符号が反転します。図では、平面図の風・表面流・輸送の直角関係、断面の湧昇循環、赤道発散、湧昇速度の棒が見えます。次の③では、地衡流と海面高度を監査します。</p>
+<table>
+<tr><th>W（m/s）</th><th>5.0000</th><th>10.0000</th><th>15.0000</th><th>20.0000</th><th>30.0000</th><th>50.0000</th></tr>
+<tr><th>τ（N/m²）</th><td>0.0390</td><td>0.1560</td><td>0.3510</td><td>0.6240</td><td>1.4040</td><td>3.9000</td></tr>
+<tr><th>MEk（m²/s）</th><td>0.3690</td><td>1.4758</td><td>3.3206</td><td>5.9033</td><td>13.2823</td><td>36.8954</td></tr>
+<tr><th>V0（m/s）</th><td>0.0375</td><td>0.1499</td><td>0.3372</td><td>0.5995</td><td>1.3488</td><td>3.7468</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>MEk</td><td>1.4758 m²/s（右90°）</td><td>τ/(ρw·f)、Az によらない</td></tr>
+<tr><td>wE（主項・β補正）</td><td>0.1635・0.1835 m/day</td><td>curlτ/(ρw·f)＋β補正 12.2430 %</td></tr>
+<tr><td>沿岸湧昇</td><td>2.5502 m/day・2.0402 K 冷却</td><td>MEk/棚幅（10日で 25.5021 m）</td></tr>
+<tr><td>赤道発散</td><td>2.6526 m/day・968.8579 m/year</td><td>2MEk/幅（両半球）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-oceanEkmanAuditMap-transport" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エクマン輸送と湧昇の監査。平面図で風とMEkの直角とV0の45°、断面の湧昇2.5502m/day、赤道発散2.6526m/day、湧昇速度の棒。"></svg>
+<script type="application/json" id="scene-oceanEkmanAuditMap-transport">{"type":"oceanEkmanAuditMap","phase":"transport","Trot":86164,"a":6371000,"g":9.8,"rhoW":1025,"rhoA":1.2,"Cd":0.0013,"W":10,"Az":0.01,"phiDeg":45,"dTauPump":0.1,"dyPumpKm":500,"shelfKm":50,"tradeTau":0.08,"eqWidthKm":400,"eqPhiDeg":5,"dEta":0.5,"dnEtaKm":200,"kuroEta":1,"kuroDnKm":100,"gulfEta":1.2,"gulfDnKm":80,"dRhoTherm":1,"dnThermKm":200,"Htherm":500,"dRho2":2,"Hupper":500,"dHint":50,"dnHintKm":100,"gyreDTau":0.18,"gyreDyKm":1500,"gyrePhiDeg":30,"basinKm":5000,"interiorH":800,"wbcKm":80,"Ah":1000,"stommelR":0.000001,"gyreArea":15000000000000,"gyreDT":5,"PsiSv":17,"dTAmoc":10,"cp":4000,"formArea":2000000000000,"sinkArea":1000000000000,"deepVol":1000000000000000000,"kappa":0.0001,"Hdeep":4000,"alphaT":0.0002,"betaS":0.00076,"coolDT":5,"freshDS":1,"oceanArea":360000000000000,"tempGrad":0.08,"coastKm":1000,"pumpBoxKm":500,"eddyU":0.2,"eddyLKm":50,"MInv":2,"vgInv":0.5,"dnInvKm":200,"DEInv":50,"QInvPW":1,"dTInv":8,"wInvDay":1,"shelfInvKm":40,"ageInvYr":1500,"RdInvKm":25,"HInv":400,"V0Obs":0.2}</script>
+<p>エクマン輸送と湧昇の監査をします。決め手は「輸送を τ と f だけで出し、湧昇を輸送の発散で読む」です。MEk が V0·δ/√2 の別経路でも同じ値になること、輸送が風に直角で右側を向くこと、沿岸湧昇が MEk/棚幅で決まることが監査点です。監査の手順は「ρw で割ったか」「Az を輸送に入れていないか」「南半球で符号を反転したか」です。次の③では、地衡流と海面高度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>MEk = 1.4758 m²/s と wE = 0.1635 m/day です。次の③では、湧昇が作る海面高度 η の傾度を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② MEk = 1.4758 m²/s（右90°・1000.0000 km で 1.4758 Sv・Az によらない）、W = 20.0000 で τ = 0.6240・MEk = 5.9033、wE = 0.1635 m/day・β補正込み 0.1835 m/day（箱で 0.4730/0.5309 Sv）、沿岸湧昇 2.5502 m/day・25.5021 m・2.0402 K、赤道発散 2.6526 m/day、南半球 MEk = −1.4758 m²/s であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 地衡流と海面高度の監査：流れは等高線に平行で、坂を下らない</h2>
+<p>地衡流と海面高度を監査します。海面高度の傾度は Δη/Δn = 2.5000×10⁻⁶ で、地衡流は vg = (g/f)(Δη/Δn) = <strong>0.2376 m/s</strong> です。流れは海面の等高線に平行で、高圧側（η の高い側）は右にあります（f·vg = g·傾度 のつり合いを確かめます）。黒潮対照（1.0000 m / 100.0000 km）は 0.9503 m/s、湾流対照（1.2000 m / 80.0000 km）は 1.4254 m/s です。vg = 1.0000 m/s には Δη = 2.1046 m が必要です。一様深さ H = 500.0000 m の輸送は (gH/f)Δη で幅が消え、主ケース 23.7573 Sv、黒潮対照 47.5146 Sv です。密度の水平傾度は熱的風シア Δv = (g/(f·ρw))(Δρ/Δn)H = <strong>0.2318 m/s</strong>（100 m あたり 0.0464 m/s）を作ります。表面 0.2376 m/s からシアを引くと底層は 0.0058 m/s でほぼ静止し、平均 0.1217 m/s、シアあり輸送は 12.1684 Sv（一様仮定の約半分）です。2層モデルでは g′ = 0.0191 m/s²、内部波速 c = √(g′H) = 3.0921 m/s、変形半径 Rd = c/f = <strong>29.9835 km</strong>（30° で 42.4030 km、60° で 24.4814 km）、界面地衡流（Δh = 50.0000 m / 100.0000 km）は 0.0927 m/s です。順圧 Rd（H = 4000.0000 m）は 1919.8797 km、赤道では √(c/β) = 367.5254 km が長さを与えます。成層は N² = 3.8244×10⁻⁵ s⁻²、N = 6.1842×10⁻³ s⁻¹、周期 16.9335 min、N/f = 59.9670 です。ロスビー数は地衡流 0.0115、西岸境界流 0.0791、渦（U = 0.2000 m/s・L = 50.0000 km）0.0388 で、すべて Ro≪1、LA の総観 0.1567 よりさらに小さい値です。図では、海面等高線と力のつり合いの矢印、熱的風プロファイル、Rd の物差し、地衡流と輸送の棒が見えます。次の④では、深層循環と熱輸送を監査します。</p>
+<table>
+<tr><th>Δη（m/200.0000 km）</th><th>0.1000</th><th>0.2500</th><th>0.5000</th><th>1.0000</th><th>2.0000</th></tr>
+<tr><th>vg（m/s）</th><td>0.0475</td><td>0.1188</td><td>0.2376</td><td>0.4751</td><td>0.9503</td></tr>
+</table>
+<table>
+<tr><th>φ（°）</th><th>15.0000</th><th>30.0000</th><th>45.0000</th><th>60.0000</th><th>90.0000</th></tr>
+<tr><th>vg（m/s・同一傾度）</th><td>0.6491</td><td>0.3360</td><td>0.2376</td><td>0.1940</td><td>0.1680</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>vg（主・黒潮・湾流）</td><td>0.2376・0.9503・1.4254 m/s</td><td>(g/f)(Δη/Δn)（等高線に平行）</td></tr>
+<tr><td>輸送（一様・シアあり）</td><td>23.7573・12.1684 Sv</td><td>(gH/f)Δη・平均流速×断面</td></tr>
+<tr><td>シア・底層</td><td>0.2318・0.0058 m/s</td><td>熱的風（底層はほぼ静止）</td></tr>
+<tr><td>g′・c・Rd</td><td>0.0191 m/s²・3.0921 m/s・29.9835 km</td><td>√(g′H)・c/f（渦の長さ）</td></tr>
+<tr><td>N・Ro</td><td>6.1842×10⁻³ s⁻¹・0.0115</td><td>成層と回転の効き</td></tr>
+</table>
+<svg class="fig" data-scene="scene-oceanEkmanAuditMap-geostrophic" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="地衡流と海面高度の監査。等高線とPGF・コリオリ・vgの矢印、Δη0.5000m、熱的風プロファイル表面0.2376から底層0.0058、Rd29.9835km、地衡流と輸送の棒。"></svg>
+<script type="application/json" id="scene-oceanEkmanAuditMap-geostrophic">{"type":"oceanEkmanAuditMap","phase":"geostrophic","Trot":86164,"a":6371000,"g":9.8,"rhoW":1025,"rhoA":1.2,"Cd":0.0013,"W":10,"Az":0.01,"phiDeg":45,"dTauPump":0.1,"dyPumpKm":500,"shelfKm":50,"tradeTau":0.08,"eqWidthKm":400,"eqPhiDeg":5,"dEta":0.5,"dnEtaKm":200,"kuroEta":1,"kuroDnKm":100,"gulfEta":1.2,"gulfDnKm":80,"dRhoTherm":1,"dnThermKm":200,"Htherm":500,"dRho2":2,"Hupper":500,"dHint":50,"dnHintKm":100,"gyreDTau":0.18,"gyreDyKm":1500,"gyrePhiDeg":30,"basinKm":5000,"interiorH":800,"wbcKm":80,"Ah":1000,"stommelR":0.000001,"gyreArea":15000000000000,"gyreDT":5,"PsiSv":17,"dTAmoc":10,"cp":4000,"formArea":2000000000000,"sinkArea":1000000000000,"deepVol":1000000000000000000,"kappa":0.0001,"Hdeep":4000,"alphaT":0.0002,"betaS":0.00076,"coolDT":5,"freshDS":1,"oceanArea":360000000000000,"tempGrad":0.08,"coastKm":1000,"pumpBoxKm":500,"eddyU":0.2,"eddyLKm":50,"MInv":2,"vgInv":0.5,"dnInvKm":200,"DEInv":50,"QInvPW":1,"dTInv":8,"wInvDay":1,"shelfInvKm":40,"ageInvYr":1500,"RdInvKm":25,"HInv":400,"V0Obs":0.2}</script>
+<p>地衡流と海面高度の監査をします。決め手は「η の傾度を f で割って等高線に平行な流れを出す」です。f·vg = g·傾度 に戻ること、一様輸送で幅が消えること、表面からシアを引いた底層がほぼ静止することが監査点です。監査の手順は「傾度の単位をそろえたか」「流れを等高線に平行に描いたか」「シアの符号（表面−底層）を確かめたか」です。次の④では、深層循環と熱輸送を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>η の傾度 2.5000×10⁻⁶ と vg = 0.2376 m/s です。次の④では、この地衡流が集まるジャイアと深層循環を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ vg = 0.2376 m/s（黒潮 0.9503・湾流 1.4254 m/s・vg = 1.0000 には Δη = 2.1046 m）、輸送は一様 23.7573 Sv・シアあり 12.1684 Sv、シア 0.2318 m/s・底層 0.0058 m/s、g′ = 0.0191 m/s²・c = 3.0921 m/s・Rd = 29.9835 km・界面流 0.0927 m/s、N = 6.1842×10⁻³ s⁻¹・周期 16.9335 min、Ro = 0.0115/0.0791/0.0388 であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 深層循環と熱輸送の監査：西岸で強化され、密度が深層水を作る</h2>
+<p>深層循環と熱輸送を監査します。亜熱帯ジャイアでは curlτ = 1.2000×10⁻⁷ N/m³、スベルドラップ輸送 V = curlτ/(ρw·β) = 5.9054 m²/s、海盆幅 5000.0000 km で Ψ = <strong>29.5271 Sv</strong> です。内部流速（深さ 800.0000 m）は 0.0074 m/s（0.7382 cm/s）ですが、西岸境界流速は 0.4614 m/s で、比は 62.5000 倍（海盆幅と西岸幅の比 5000.0000/80.0000 そのもの）です。これが西岸強化です。マンク境界幅は (Ah/β)^{1/3} = 36.9486 km、ストンメル幅（r = 1.0000×10⁻⁶ s⁻¹ 対照）は 50.4421 km です。ジャイアの沈降は wE = 0.1387 m/day = 50.6649 m/year、面積 1.5000×10¹³ m² で 24.0821 Sv、ジャイアの熱輸送（ΔT = 5.0000 K）は 0.6053 PW です。子午面循環 Ψ = 17.0000 Sv の熱輸送 Q = ρw·cp·Ψ·ΔT は、ΔT = 5.0000 K で 0.3485 PW、10.0000 K で <strong>0.6970 PW</strong>、15.0000 K で 1.0455 PW（1 Sv·K あたり 0.0041 PW）です。海洋面積で平均すると 0.6970 PW は 1.9361 W/m² で、KZ の吸収 238.1750 W/m² とは桁が違います。深層水形成では、ΔT = 10.0000 K の冷却熱フラックス（面積 2.0000×10¹² m²）は 348.5000 W/m²（1 K あたり 34.8500 W/m²）、浮力フラックス B = 1.6660×10⁻⁷ m²/s³、塩分フラックス（ΔS = 1.0000 psu）は 1.7425×10⁷ kg/s、沈降速度（1.0000×10¹² m²）は 1.4688 m/day です。密度は、冷却 5.0000 K で Δρ = +1.0250 kg/m³、淡水化 1.0000 psu で −0.7790 kg/m³ 変わります。1.0000 psu の淡水化は 3.8000 K の冷却を打ち消し、5.0000 K 冷却の打ち消しには ΔS = 1.3158 psu が必要です。冷却 2.0000 K＋塩分 +0.5000 psu では +0.7995 kg/m³ で、IH の密度監査の延長です。深層の滞留時間は体積 1.0000×10¹⁸ m³ / 17.0000 Sv = <strong>1864.0052 year</strong> です。深層湧昇は κ = 1.0000×10⁻⁴ m²/s で w = κ/H = 0.7889 m/year、海洋全体で 9.0000 Sv です。17.0000 Sv を支えるには κ = 1.8889×10⁻⁴ m²/s が必要です。図では、ジャイア平面図（矢印は向きの模式、速さは棒で定量）、子午面循環の断面、熱輸送と流速の棒、密度の数値が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>スベルドラップ V・Ψ</td><td>5.9054 m²/s・29.5271 Sv</td><td>curlτ/(ρw·β)・V·海盆幅</td></tr>
+<tr><td>内部・西岸流速</td><td>0.0074・0.4614 m/s（62.5000 倍）</td><td>Ψ/(幅·深さ)（西岸強化）</td></tr>
+<tr><td>マンク幅・沈降</td><td>36.9486 km・24.0821 Sv</td><td>(Ah/β)^{1/3}・wE×面積</td></tr>
+<tr><td>Q（ΔT = 5/10/15 K）</td><td>0.3485・0.6970・1.0455 PW</td><td>ρw·cp·Ψ·ΔT</td></tr>
+<tr><td>形成フラックス・沈降</td><td>348.5000 W/m²・1.4688 m/day</td><td>Q/面積・Ψ/面積</td></tr>
+<tr><td>滞留・深層湧昇</td><td>1864.0052 year・0.7889 m/year</td><td>体積/Ψ・κ/H</td></tr>
+</table>
+<table>
+<tr><th>密度変化</th><th>冷却 5.0000 K</th><th>淡水化 1.0000 psu</th><th>冷却 2.0000 K＋塩分 +0.5000 psu</th></tr>
+<tr><th>Δρ（kg/m³）</th><td>+1.0250</td><td>−0.7790</td><td>+0.7995</td></tr>
+</table>
+<svg class="fig" data-scene="scene-oceanEkmanAuditMap-overturning" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="深層循環と熱輸送の監査。ジャイアの西岸0.4614と内部0.0074、子午面循環Ψ17.0000Sv、熱輸送0.3485から1.0455PW、滞留1864.0052year。"></svg>
+<script type="application/json" id="scene-oceanEkmanAuditMap-overturning">{"type":"oceanEkmanAuditMap","phase":"overturning","Trot":86164,"a":6371000,"g":9.8,"rhoW":1025,"rhoA":1.2,"Cd":0.0013,"W":10,"Az":0.01,"phiDeg":45,"dTauPump":0.1,"dyPumpKm":500,"shelfKm":50,"tradeTau":0.08,"eqWidthKm":400,"eqPhiDeg":5,"dEta":0.5,"dnEtaKm":200,"kuroEta":1,"kuroDnKm":100,"gulfEta":1.2,"gulfDnKm":80,"dRhoTherm":1,"dnThermKm":200,"Htherm":500,"dRho2":2,"Hupper":500,"dHint":50,"dnHintKm":100,"gyreDTau":0.18,"gyreDyKm":1500,"gyrePhiDeg":30,"basinKm":5000,"interiorH":800,"wbcKm":80,"Ah":1000,"stommelR":0.000001,"gyreArea":15000000000000,"gyreDT":5,"PsiSv":17,"dTAmoc":10,"cp":4000,"formArea":2000000000000,"sinkArea":1000000000000,"deepVol":1000000000000000000,"kappa":0.0001,"Hdeep":4000,"alphaT":0.0002,"betaS":0.00076,"coolDT":5,"freshDS":1,"oceanArea":360000000000000,"tempGrad":0.08,"coastKm":1000,"pumpBoxKm":500,"eddyU":0.2,"eddyLKm":50,"MInv":2,"vgInv":0.5,"dnInvKm":200,"DEInv":50,"QInvPW":1,"dTInv":8,"wInvDay":1,"shelfInvKm":40,"ageInvYr":1500,"RdInvKm":25,"HInv":400,"V0Obs":0.2}</script>
+<p>深層循環と熱輸送の監査をします。決め手は「輸送の総量を幅で割って西岸強化を読み、熱輸送を Ψ と ΔT の積で読む」です。西岸比が幅比 62.5000 そのものであること、マンク幅の3乗が Ah/β に戻ること、密度補償（1.0000 psu = 3.8000 K）が IH の密度の読みとつながることが監査点です。監査の手順は「β を30°で出したか」「Q に ΔT を掛けたか」「滞留を体積/Ψ で出したか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Ψ = 17.0000 Sv と Q = 0.6970 PW です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ ジャイア Ψ = 29.5271 Sv・内部 0.0074 m/s・西岸 0.4614 m/s（62.5000 倍）・マンク幅 36.9486 km、Q は 0.3485/0.6970/1.0455 PW（海洋平均 1.9361 W/m²）、形成 348.5000 W/m²・沈降 1.4688 m/day、密度は冷却 +1.0250・淡水化 −0.7790 kg/m³（補償 3.8000 K・1.3158 psu）、滞留 1864.0052 year・深層湧昇 0.7889 m/year であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：減衰・発散・放物線・直線の束を読む</h2>
+<p>グラフを監査します。エクマンらせんの速さは exp(−z/δ) で減衰し、向きは δ あたり 57.2958° 回転します（0 で 45.0000°、δ で 102.2958°、πδ で 225.0000°）。MEk(φ) は 1/sinφ 曲線で赤道へ発散し、1.0000° で 59.7945 m²/s、2.0000° で 29.9018 m²/s、5.0000° で 11.9735 m²/s です。τ(W) は放物線で、W = 20.0000 m/s では τ = 0.6240 N/m²、線形の誤り 0.3120 N/m² との開きがグラフで読み取れます。vg(Δη) は直線（傾き g/(f·Δn)）で、Q(Ψ) は ΔT ごとの直線の束（傾き ρw·cp·ΔT、ΔT = 5.0000/10.0000/15.0000 K で 0.0205/0.0410/0.0615 PW/Sv）です。内部 0.0074 m/s と西岸 0.4614 m/s の 62.5000 倍の開きは、同じ縮尺の棒では内部がほぼ見えなくなることで読みます（対数軸なら等間隔に読めます）。図では、らせん減衰、MEk(φ) 曲線、τ(W) 放物線と線形誤りの直線、Q(Ψ) の直線の束が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>注記点</th><th>傾き・読み</th></tr>
+<tr><td>らせん減衰</td><td>(δ, 36.7879 %)・(πδ, 4.3214 %)</td><td>exp(−z/δ)、回転 57.2958 °/δ</td></tr>
+<tr><td>MEk(φ)</td><td>(15.0000°, 4.0320)・(45.0000°, 1.4758)</td><td>1/sinφ で赤道へ発散</td></tr>
+<tr><td>τ(W)</td><td>(20.0000 m/s, 0.6240)</td><td>放物線、線形誤り 0.3120 との開き</td></tr>
+<tr><td>Q(Ψ)</td><td>(17.0000 Sv, 0.6970 PW)</td><td>ΔT ごとの直線の束</td></tr>
+</table>
+<svg class="fig" data-scene="scene-oceanEkmanAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。らせん減衰δで36.7879%とπδで4.3214%、MEk曲線15°4.0320と45°1.4758、τ放物線W20で0.6240と線形誤り0.3120、Q直線の束17Svで0.6970。"></svg>
+<script type="application/json" id="scene-oceanEkmanAuditMap-graph">{"type":"oceanEkmanAuditMap","phase":"graph","Trot":86164,"a":6371000,"g":9.8,"rhoW":1025,"rhoA":1.2,"Cd":0.0013,"W":10,"Az":0.01,"phiDeg":45,"dTauPump":0.1,"dyPumpKm":500,"shelfKm":50,"tradeTau":0.08,"eqWidthKm":400,"eqPhiDeg":5,"dEta":0.5,"dnEtaKm":200,"kuroEta":1,"kuroDnKm":100,"gulfEta":1.2,"gulfDnKm":80,"dRhoTherm":1,"dnThermKm":200,"Htherm":500,"dRho2":2,"Hupper":500,"dHint":50,"dnHintKm":100,"gyreDTau":0.18,"gyreDyKm":1500,"gyrePhiDeg":30,"basinKm":5000,"interiorH":800,"wbcKm":80,"Ah":1000,"stommelR":0.000001,"gyreArea":15000000000000,"gyreDT":5,"PsiSv":17,"dTAmoc":10,"cp":4000,"formArea":2000000000000,"sinkArea":1000000000000,"deepVol":1000000000000000000,"kappa":0.0001,"Hdeep":4000,"alphaT":0.0002,"betaS":0.00076,"coolDT":5,"freshDS":1,"oceanArea":360000000000000,"tempGrad":0.08,"coastKm":1000,"pumpBoxKm":500,"eddyU":0.2,"eddyLKm":50,"MInv":2,"vgInv":0.5,"dnInvKm":200,"DEInv":50,"QInvPW":1,"dTInv":8,"wInvDay":1,"shelfInvKm":40,"ageInvYr":1500,"RdInvKm":25,"HInv":400,"V0Obs":0.2}</script>
+<p>グラフの監査をします。決め手は「注記点を曲線上で確かめ、傾きと発散を読む」です。らせんの回転が δ あたり 57.2958° であること、MEk が 1/sinφ で発散すること、τ の放物線と線形誤りの開き、Q の直線の束の傾きが ΔT に比例することが監査点です。監査の手順は「点を曲線上で確かめたか」「発散の向きを言ったか」「傾きの比例を確かめたか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>57.2958 °/δ と MEk(45°) = 1.4758 m²/s です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ らせん減衰で注記点 (δ, 36.7879 %)・(πδ, 4.3214 %) と回転 57.2958 °/δ、MEk(φ) で注記点 (15.0000°, 4.0320)・(45.0000°, 1.4758) と発散 59.7945/29.9018/11.9735 m²/s、τ(W) で注記点 (20.0000, 0.6240) と線形誤り 0.3120、Q(Ψ) で注記点 (17.0000 Sv, 0.6970 PW) と傾き 0.0205/0.0410/0.0615 PW/Sv であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①表面流は風下へ流れる：正しくは風の右45°、輸送は右90°です。風下仮定では沿岸湧昇の符号が逆になり、湧昇 2.5502 m/day を沈降 −2.5502 m/day と誤判定します。罠②輸送に空気密度を使う：MEk = 1260.5914 m²/s（正値の 854.1667 倍）になります。海の輸送は ρw で割ります。罠③Az を変えると輸送も変わる：Az×4 でも MEk = 1.4758 m²/s で不変です。変わるのは DE（43.7502→87.5005 m）と V0（0.1499→0.0749 m/s）だけです。比例と誤ると 5.9033 m²/s になります。罠④δ と DE の混同：δ = 13.9261 m では角度 102.2958°・速さ 36.7879 %（0.0551 m/s）で反転しません。反転は DE = 43.7502 m・4.3214 %（0.0065 m/s）です。罠⑤地衡流は海面の坂を下る：トリチェリ誤値 √(2gΔη) = 3.1305 m/s（正値 0.2376 m/s の 13.1770 倍）です。地衡流は等高線に平行で坂を下りません。罠⑥赤道でエクマン輸送が発散する：φ = 1.0000° で 59.7945 m²/s と式は発散しますが、f→0 ではバランス自体が壊れます。赤道湧昇は両半球の発散（各側 6.1403 m²/s、2.6526 m/day）で決まります。罠⑦南半球の符号：f(−45°) = −1.0313×10⁻⁴ s⁻¹、MEk = −1.4758 m²/s（風の左90°、表面流は左45°）です。北半球の向きを写すと湧昇と沈降が逆になります。罠⑧風応力は W に比例する：W = 20.0000 m/s では τ = 0.6240 N/m²（線形誤り 0.3120 N/m² の2倍）、MEk = 5.9033 m²/s（誤り 2.9516 m²/s）です。τ∝W² です。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①風下仮定</td><td>−2.5502 m/day（沈降と誤判定）</td><td>2.5502 m/day（右45°・右90°）</td></tr>
+<tr><td>②空気密度を使う</td><td>1260.5914 m²/s（854.1667 倍）</td><td>1.4758 m²/s（ρw で割る）</td></tr>
+<tr><td>③Az比例</td><td>5.9033 m²/s（Az×4）</td><td>1.4758 m²/s（不変）</td></tr>
+<tr><td>④δとDEの混同</td><td>36.7879 %（δで反転と誤判定）</td><td>4.3214 %（DEで反転）</td></tr>
+<tr><td>⑤坂下り</td><td>3.1305 m/s（13.1770 倍）</td><td>0.2376 m/s（等高線に平行）</td></tr>
+<tr><td>⑥赤道発散</td><td>59.7945 m²/s（φ = 1.0000°）</td><td>6.1403 m²/s（両半球の発散）</td></tr>
+<tr><td>⑦南半球の符号</td><td>+1.4758 m²/s</td><td>−1.4758 m²/s（左90°）</td></tr>
+<tr><td>⑧W比例</td><td>τ = 0.3120 N/m²</td><td>τ = 0.6240 N/m²（τ∝W²）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-oceanEkmanAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。風下仮定−2.5502、空気密度1260.5914、Az比例5.9033、δ混同36.7879%対4.3214%、坂下り3.1305対0.2376、赤道59.7945対6.1403、南半球−1.4758、W比例0.3120対0.6240。"></svg>
+<script type="application/json" id="scene-oceanEkmanAuditMap-trap">{"type":"oceanEkmanAuditMap","phase":"trap","Trot":86164,"a":6371000,"g":9.8,"rhoW":1025,"rhoA":1.2,"Cd":0.0013,"W":10,"Az":0.01,"phiDeg":45,"dTauPump":0.1,"dyPumpKm":500,"shelfKm":50,"tradeTau":0.08,"eqWidthKm":400,"eqPhiDeg":5,"dEta":0.5,"dnEtaKm":200,"kuroEta":1,"kuroDnKm":100,"gulfEta":1.2,"gulfDnKm":80,"dRhoTherm":1,"dnThermKm":200,"Htherm":500,"dRho2":2,"Hupper":500,"dHint":50,"dnHintKm":100,"gyreDTau":0.18,"gyreDyKm":1500,"gyrePhiDeg":30,"basinKm":5000,"interiorH":800,"wbcKm":80,"Ah":1000,"stommelR":0.000001,"gyreArea":15000000000000,"gyreDT":5,"PsiSv":17,"dTAmoc":10,"cp":4000,"formArea":2000000000000,"sinkArea":1000000000000,"deepVol":1000000000000000000,"kappa":0.0001,"Hdeep":4000,"alphaT":0.0002,"betaS":0.00076,"coolDT":5,"freshDS":1,"oceanArea":360000000000000,"tempGrad":0.08,"coastKm":1000,"pumpBoxKm":500,"eddyU":0.2,"eddyLKm":50,"MInv":2,"vgInv":0.5,"dnInvKm":200,"DEInv":50,"QInvPW":1,"dTInv":8,"wInvDay":1,"shelfInvKm":40,"ageInvYr":1500,"RdInvKm":25,"HInv":400,"V0Obs":0.2}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。向き（右45°・右90°）、密度（ρw）、Az の不変性、δ と DE の区別、等高線に平行な流れ、赤道の発散、南半球の符号、τ∝W² が監査点です。監査の手順は「向きと符号を分けたか」「ρw と Az の役割を分けたか」「δ と DE を分けたか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい MEk = 1.4758 m²/s と vg = 0.2376 m/s です。次の⑦では、測定値から物性へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で −2.5502 対 2.5502 m/day、罠②で 1260.5914 m²/s（854.1667 倍）、罠③で 5.9033 対 1.4758 m²/s、罠④で 36.7879 % 対 4.3214 %、罠⑤で 3.1305 対 0.2376 m/s（13.1770 倍）、罠⑥で 59.7945 対 6.1403 m²/s、罠⑦で −1.4758 m²/s、罠⑧で 0.3120 対 0.6240 N/m² であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：海の測定は風と循環を測る実験</h2>
+<p>逆算測定をします。輸送の逆算では、MEk = 2.0000 m²/s（45°）から τ = ρw·f·MEk = 0.2114 N/m²、W = √(τ/(ρa·Cd)) = <strong>11.6412 m/s</strong> が戻ります。表面流速 0.2000 m/s からは τ = 0.2082 N/m²、W = 11.5520 m/s が戻り、輸送経路と2経路一致の監査になります（差は 0.0892 m/s）。地衡流の逆算では、vg = 0.5000 m/s・Δn = 200.0000 km から Δη = vg·f·Δn/g = <strong>1.0523 m</strong> が戻ります（衛星高度計の読み方です）。エクマン深度の逆算では、DE = 50.0000 m から Az = (DE/π)²·f/2 = 1.3061×10⁻² m²/s が戻ります。熱輸送の逆算では、Q = 1.0000 PW・ΔT = 8.0000 K から Ψ = Q/(ρw·cp·ΔT) = 30.4878 Sv が戻ります。湧昇の逆算では、w = 1.0000 m/day・棚幅 40.0000 km から MEk = 0.4630 m²/s、τ = 0.0489 N/m²、W = 5.6009 m/s が戻ります。深層年齢の逆算では、1500.0000 year・体積 1.0000×10¹⁸ m³ から Ψ = 21.1254 Sv が戻ります。変形半径の逆算では、Rd = 25.0000 km・H = 400.0000 m から g′ = (Rd·f)²/H = 0.0166 m/s²、Δρ = 1.7380 kg/m³ が戻ります。図では、3経路の逆算の箱、風速と循環の逆算の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>逆算</th><th>条件</th></tr>
+<tr><td>MEk = 2.0000 m²/s</td><td>τ = 0.2114 N/m²・W = 11.6412 m/s</td><td>ρw·f·MEk・√(τ/(ρa·Cd))</td></tr>
+<tr><td>表面流速 0.2000 m/s</td><td>τ = 0.2082 N/m²・W = 11.5520 m/s</td><td>輸送経路と2経路一致</td></tr>
+<tr><td>vg = 0.5000 m/s・200.0000 km</td><td>Δη = 1.0523 m</td><td>vg·f·Δn/g（高度計）</td></tr>
+<tr><td>DE = 50.0000 m</td><td>Az = 1.3061×10⁻² m²/s</td><td>(DE/π)²·f/2</td></tr>
+<tr><td>Q = 1.0000 PW・ΔT = 8.0000 K</td><td>Ψ = 30.4878 Sv</td><td>Q/(ρw·cp·ΔT)</td></tr>
+<tr><td>w = 1.0000 m/day・40.0000 km</td><td>MEk = 0.4630 m²/s・W = 5.6009 m/s</td><td>w×棚幅→τ→W</td></tr>
+<tr><td>年齢 1500.0000 year</td><td>Ψ = 21.1254 Sv</td><td>体積/年齢</td></tr>
+<tr><td>Rd = 25.0000 km・H = 400.0000 m</td><td>g′ = 0.0166 m/s²・Δρ = 1.7380 kg/m³</td><td>(Rd·f)²/H</td></tr>
+</table>
+<svg class="fig" data-scene="scene-oceanEkmanAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。MEkからW11.6412m/s、vgからΔη1.0523m、DEからAz1.3061×10⁻²、風速と循環の逆算の棒。"></svg>
+<script type="application/json" id="scene-oceanEkmanAuditMap-inverse">{"type":"oceanEkmanAuditMap","phase":"inverse","Trot":86164,"a":6371000,"g":9.8,"rhoW":1025,"rhoA":1.2,"Cd":0.0013,"W":10,"Az":0.01,"phiDeg":45,"dTauPump":0.1,"dyPumpKm":500,"shelfKm":50,"tradeTau":0.08,"eqWidthKm":400,"eqPhiDeg":5,"dEta":0.5,"dnEtaKm":200,"kuroEta":1,"kuroDnKm":100,"gulfEta":1.2,"gulfDnKm":80,"dRhoTherm":1,"dnThermKm":200,"Htherm":500,"dRho2":2,"Hupper":500,"dHint":50,"dnHintKm":100,"gyreDTau":0.18,"gyreDyKm":1500,"gyrePhiDeg":30,"basinKm":5000,"interiorH":800,"wbcKm":80,"Ah":1000,"stommelR":0.000001,"gyreArea":15000000000000,"gyreDT":5,"PsiSv":17,"dTAmoc":10,"cp":4000,"formArea":2000000000000,"sinkArea":1000000000000,"deepVol":1000000000000000000,"kappa":0.0001,"Hdeep":4000,"alphaT":0.0002,"betaS":0.00076,"coolDT":5,"freshDS":1,"oceanArea":360000000000000,"tempGrad":0.08,"coastKm":1000,"pumpBoxKm":500,"eddyU":0.2,"eddyLKm":50,"MInv":2,"vgInv":0.5,"dnInvKm":200,"DEInv":50,"QInvPW":1,"dTInv":8,"wInvDay":1,"shelfInvKm":40,"ageInvYr":1500,"RdInvKm":25,"HInv":400,"V0Obs":0.2}</script>
+<p>逆算測定の監査をします。決め手は「測定値を厳密値のまま戻し、往復で確かめる」です。W = 11.6412 m/s から MEk = 2.0000 m²/s に戻ること、輸送経路と表面流経路の2経路が近い W を与えること、Δη = 1.0523 m から vg = 0.5000 m/s に戻ることが監査点です。監査の手順は「逆算を往復したか」「2経路の一致を確かめたか」「仮定（Cd・Az のモデル値）を明記したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>W = 11.6412 m/s、Δη = 1.0523 m、Ψ = 30.4878 Sv です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ MEk = 2.0000 m²/s から τ = 0.2114 N/m²・W = 11.6412 m/s、表面流速 0.2000 m/s から W = 11.5520 m/s（差 0.0892 m/s）、vg = 0.5000 m/s から Δη = 1.0523 m、DE = 50.0000 m から Az = 1.3061×10⁻² m²/s、Q = 1.0000 PW から Ψ = 30.4878 Sv、湧昇から W = 5.6009 m/s、年齢から Ψ = 21.1254 Sv、Rd から Δρ = 1.7380 kg/m³ であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：輸送は応力と f だけで決まる</h2>
+<p>変化と極限を監査します。緯度変化では、MEk は 15° で 4.0320 m²/s、90° で 1.0436 m²/s、DE は 72.3144 m から 36.7894 m へ変わります。風速変化では台風 W = 50.0000 m/s で τ = 3.9000 N/m²、MEk = 36.8954 m²/s、V0 = 3.7468 m/s です。Ψ 変化（ΔT = 10.0000 K）では、10.0000 Sv で 0.4100 PW、17.0000 Sv で 0.6970 PW、25.0000 Sv で 1.0250 PW、30.0000 Sv で 1.2300 PW です。ΔT = 0 では Ψ があっても Q = 0 です（熱輸送は Ψ と ΔT の積です）。Ω×2 では f = 2.0625×10⁻⁴ s⁻¹、MEk = 0.7379 m²/s、DE = 30.9361 m、V0 = 0.1060 m/s、vg = 0.1188 m/s、Rd = 14.9917 km です。Ω×0.1 では f = 1.0313×10⁻⁵ s⁻¹、MEk = 14.7581 m²/s、DE = 138.3504 m、V0 = 0.4739 m/s、vg = 2.3757 m/s、Rd = 299.8348 km で、バランス破綻の方向です。極限では、f→0 で MEk・vg・Rd は発散し地衡・エクマンのバランスが壊れます（赤道では √(c/β) = 367.5254 km が長さを与えます）。τ→0 で MEk→0 です。Az→0 で DE→0・V0→∞ ですが MEk は有限です（輸送は応力と f だけで決まります）。Δρ→0 でシア→0・Rd→0 です。H→∞ で Rd∝√H です。<strong>風が海面を駆動し、コリオリが輸送を直角に曲げる</strong>ことがこの監査の結論です。図では、緯度・Ω・Ψ・DE の変化の棒が見えます。これで監査は閉じます。τ・f・MEk・wE・η・vg・Ψ・Q という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>Ψ（Sv・ΔT = 10.0000 K）</th><th>10.0000</th><th>17.0000</th><th>25.0000</th><th>30.0000</th></tr>
+<tr><th>Q（PW）</th><td>0.4100</td><td>0.6970</td><td>1.0250</td><td>1.2300</td></tr>
+</table>
+<table>
+<tr><th>極限・変化</th><th>変化前</th><th>変化後</th></tr>
+<tr><td>Ω×2</td><td>MEk = 1.4758 m²/s・vg = 0.2376 m/s</td><td>MEk = 0.7379 m²/s・vg = 0.1188 m/s・Rd = 14.9917 km</td></tr>
+<tr><td>Ω×0.1</td><td>MEk = 1.4758 m²/s</td><td>MEk = 14.7581 m²/s・vg = 2.3757 m/s（破綻の方向）</td></tr>
+<tr><td>f→0（極限）</td><td>MEk = 1.4758 m²/s（45°）</td><td>発散（赤道では Rd = 367.5254 km）</td></tr>
+<tr><td>Az→0（極限）</td><td>DE = 43.7502 m・V0 = 0.1499 m/s</td><td>DE→0・V0→∞・MEk 有限</td></tr>
+</table>
+<svg class="fig" data-scene="scene-oceanEkmanAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。緯度MEk4.0320から1.0436、Ω変化0.7379と14.7581、Ψ変化Q0.4100から1.2300PW、DE30.9361と138.3504。"></svg>
+<script type="application/json" id="scene-oceanEkmanAuditMap-limit">{"type":"oceanEkmanAuditMap","phase":"limit","Trot":86164,"a":6371000,"g":9.8,"rhoW":1025,"rhoA":1.2,"Cd":0.0013,"W":10,"Az":0.01,"phiDeg":45,"dTauPump":0.1,"dyPumpKm":500,"shelfKm":50,"tradeTau":0.08,"eqWidthKm":400,"eqPhiDeg":5,"dEta":0.5,"dnEtaKm":200,"kuroEta":1,"kuroDnKm":100,"gulfEta":1.2,"gulfDnKm":80,"dRhoTherm":1,"dnThermKm":200,"Htherm":500,"dRho2":2,"Hupper":500,"dHint":50,"dnHintKm":100,"gyreDTau":0.18,"gyreDyKm":1500,"gyrePhiDeg":30,"basinKm":5000,"interiorH":800,"wbcKm":80,"Ah":1000,"stommelR":0.000001,"gyreArea":15000000000000,"gyreDT":5,"PsiSv":17,"dTAmoc":10,"cp":4000,"formArea":2000000000000,"sinkArea":1000000000000,"deepVol":1000000000000000000,"kappa":0.0001,"Hdeep":4000,"alphaT":0.0002,"betaS":0.00076,"coolDT":5,"freshDS":1,"oceanArea":360000000000000,"tempGrad":0.08,"coastKm":1000,"pumpBoxKm":500,"eddyU":0.2,"eddyLKm":50,"MInv":2,"vgInv":0.5,"dnInvKm":200,"DEInv":50,"QInvPW":1,"dTInv":8,"wInvDay":1,"shelfInvKm":40,"ageInvYr":1500,"RdInvKm":25,"HInv":400,"V0Obs":0.2}</script>
+<p>変化と極限の監査をします。緯度変化では MEk∝1/sinφ の発散と DE の縮小が要点です。Ω×2 では輸送と地衡流が半分になり、Ω×0.1 ではバランスが破綻する方向へ進むことが要点です。極限では、Az→0 でも MEk が有限に残ること、ΔT = 0 では Ψ があっても Q = 0 であること、モデルの適用範囲（Ro≪1 の地衡・エクマン近似）が要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>台風で MEk = 36.8954 m²/s、Ω×2 で MEk = 0.7379 m²/s、Ω×0.1 で 14.7581 m²/s、Ψ = 30.0000 Sv で Q = 1.2300 PW、f→0 で発散（赤道 Rd = 367.5254 km）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 緯度で MEk = 4.0320/1.0436 m²/s・DE = 72.3144/36.7894 m、台風で τ = 3.9000 N/m²・MEk = 36.8954 m²/s、Ψ 変化で Q = 0.4100/0.6970/1.0250/1.2300 PW、Ω×2 で MEk = 0.7379 m²/s・Rd = 14.9917 km、Ω×0.1 で MEk = 14.7581 m²/s・vg = 2.3757 m/s、Az→0 で MEk 有限であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：海洋循環とエクマン輸送を監査しました。①風応力とエクマン層の監査では、τ = 0.1560 N/m² と V0 = 0.1499 m/s、DE = 43.7502 m を見ました。②エクマン輸送と湧昇の監査では、MEk = 1.4758 m²/s と wE = 0.1635 m/day、沿岸・赤道の湧昇を見ました。③地衡流と海面高度の監査では、vg = 0.2376 m/s と熱的風シア、Rd = 29.9835 km を見ました。④深層循環と熱輸送の監査では、西岸強化 62.5000 倍と Q = 0.6970 PW、密度と滞留を見ました。⑤グラフの監査では、減衰・発散・放物線・直線の束の読み方を見ました。⑥罠の監査では、風下仮定・空気密度・Az比例・δ混同・坂下り・赤道発散・南半球・W比例の8つを見ました。⑦逆算測定では、W・Δη・Az・Ψ の逆算を見ました。⑧変化と極限の監査では、緯度・台風・Ψ・Ω の変化と極限を見ました。主シナリオの τ は 0.1560 N/m²、MEk は 1.4758 m²/s、vg は 0.2376 m/s、Q は 0.6970 PW です。風応力とエクマン層・エクマン輸送と湧昇・地衡流と海面高度・深層循環と熱輸送で切り分け、橋渡し量「τ・f・MEk・wE・η・vg・Ψ・Q」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="coriolis-circulation-audit-map.html">組み合わせ問題LA：切り分けマップ第134問 大気循環とコリオリ力の監査——気圧傾度が風を加速し、地球の回転が風を曲げる：切り分けマップ→回転とコリオリパラメータの監査→地衡風の監査→勾配風とロスビー数の監査→角運動量と熱的風の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LA は大気の地衡風の監査で、本問は同じ f で海洋の輸送と地衡流を監査します。f と Ti は LA から引き継ぎます）、<a href="buoyancy-archimedes-map.html">組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小</a>（IH は圧力差と密度の監査で、本問の深層水形成は密度が増えて沈む同じ密度の監査です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboOceanEkmanAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
