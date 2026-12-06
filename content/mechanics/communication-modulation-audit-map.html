@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>通信と変調を監査します。設定は、AM（搬送波 fc = 1000000.0000 Hz、単一トーン変調 fm = 5000.0000 Hz、変調度 m = 0.8000、搬送波電力 Pc = 100.0000 W、チャネル帯域 10000.0000 Hz）と FM（fc = 100000000.0000 Hz、fm = 5000.0000 Hz、周波数偏移 Δf = 75000.0000 Hz、チャネル間隔 200000.0000 Hz）を、送信電力 Pt = 10.0000 W・距離 d = 30000.0000 m の自由空間伝搬と、受信電力 S = −90.0000 dBm の遠方受信シナリオで監査します。求めるものは、(1) AM と FM の側波帯と占有帯域、(2) 自由空間損失と受信電力、(3) 雑音と出力 SNR と閾値、(4) Shannon 容量とデジタルレートの照合、(5) η・容量・スペクトルのグラフの読み方、(6) 罠7つ、(7) 測定値からの逆算、(8) β・温度・帯域の極限、です。答えの一部は先に言っておくと、AM の情報を持つ側波帯は総電力の <strong>24.2424%</strong> だけで上限でも 33.3333%、FM の占有帯域は Carson 則で <strong>160000.0000 Hz</strong>、遠方受信では FM 出力 SNR が <strong>66.1230 dB</strong>（AM の 34.6861 dB の 1392.1875 倍）で、FM チャネルの容量 <strong>1649.9345 kbit/s</strong> に CD の 1411.2000 kbit/s が容量の 85.5307% で収まります。核心は、<strong>情報の量は帯域 B と雑音に対する信号の比 SNR で決まり、FM は帯域を払って SNR を買うが閾値以下で崩れる</strong>という切り分けです。KK（A/D変換と標本化）のデジタルレート 576.0000 kbit/s と CD の 1411.2000 kbit/s が④の容量照合の土台で、JJ（うなり）の和・差の周波数が①の側波帯 fc±fm の土台、KJ（論理回路とデジタル）のビットとクロックが④のレートの土台です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「AM の送信電力は全部情報だ」と思うこと</strong>です。搬送波の 75.7576% は情報を運ばず、m = 1.0000 でも側波帯は 33.3333% が上限です。2つ目は、<strong>「帯域を2倍にすれば容量も2倍」と思うこと</strong>です。固定電力では雑音も帯域に比例して増え、100 kHz→200 kHz で容量は 1.7842 倍にしかなりません。3つ目は、<strong>「FM は雑音に強いからどこでも高音質」と思うこと</strong>です。占有帯域内 CNR が約 10.0000 dB の閾値を下回ると FM の公式は成立せず、S = −110.0000 dBm では CNR = 5.7888 dB で急激に崩れます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「変調の切り分け（AM 側波帯は2本だけ、FM 側波帯は Bessel の無限族で総電力は一定）」「伝搬の切り分け（自由空間損失は周波数比と距離比の dB の足し算）」「雑音と SNR の切り分け（N = N0eff·B、FM は帯域を払って SNR を買うが閾値以下で崩れる）」「容量の切り分け（C = B·log2(1+SNR) は到達可能な上限の式で、Eb/N0 の壁 −1.5917 dB には届かない）」です。橋渡し量は、m（変調度）・β（FM 変調指数）・BT（占有帯域）・N0（雑音密度）・SNR・C（容量）・Eb/N0 です。なお B は帯域であり磁束密度ではなく、C は容量であり静電容量ではなく、β は FM 変調指数であり KH の電流増幅率ではありません（記号の衝突そのものが監査点です）。</p>
+<p><strong>モデルの明記：</strong>定数は c = 3.00×10⁸ m/s、k = 1.38×10⁻²³ J/K、受信機温度 T = 300.0000 K、雑音指数 NF = 6.0000 dB（F = 10^(NF/10) = 3.9811）で、実効雑音密度は N0eff = kT·F = 1.6482×10⁻²⁰ W/Hz（−167.8300 dBm/Hz。素の kT は −173.8300 dBm/Hz）です。アンテナは等方性 Gt = Gr = 0 dBi のモデル、遠方受信の S = −90.0000 dBm は実測与件として置きます。デジタルレートは音声 PCM 8000×8 = 64.0000 kbit/s、CD 44100×16×2 = 1411.2000 kbit/s、KK の12ビット48 kHzモノラル 576.0000 kbit/s です。モデル式と明記するものは、Carson 則 BT ≈ 2(Δf+fm)、自由空間 Friis 式 Pr = Pt·Gt·Gr·(λ/(4πd))²、Shannon 式 C = B·log2(1+SNR)（到達可能な上限の式）、下記の FOM 式です。FOM の定義を明示します：基準 (S/N)ref = Pt/(N0eff·fm)（Pt は総平均電力）。AM トーン FOM = m²/(2+m²)、FM トーン FOM = 3β²/2（ただし占有帯域内 CNR が約 10.0000 dB 以上の閾値以上でのみ成立するモデル条件付き）です。dBm と W の換算、SNR の dB 値は信号 dBm − 雑音 dBm の引き算であり、線形値と dB 値を混同しないことが監査点です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>AM側波帯・占有帯域・η</td><td>995.0000／1005.0000 kHz・10.0000 kHz・24.2424%</td><td>fc±fm、2fm、(m²/2)/(1+m²/2)</td></tr>
+<tr><td>FM β・BT・ガード</td><td>15.0000・160000.0000 Hz・40000.0000 Hz</td><td>Δf/fm、2(Δf+fm)</td></tr>
+<tr><td>FSPL・Pr（30 km）</td><td>FM 101.9842 dB・−61.9842 dBm</td><td>20·log10(4πd/λ)</td></tr>
+<tr><td>出力SNR（S=−90 dBm）</td><td>AM 34.6861 dB・FM 66.1230 dB</td><td>基準40.8403 dB＋FOM</td></tr>
+<tr><td>容量（FMチャネル）</td><td>1649.9345 kbit/s（η=8.2497）</td><td>B·log2(1+SNR)</td></tr>
+<tr><td>Eb/N0・壁・漸近容量</td><td>15.6553 dB・−1.5917 dB・87.5335 Mbit/s</td><td>SNR/η、ln2、S/(N0eff·ln2)</td></tr>
+</table>
+<p>土台になっている問題：<a href="adc-sampling-audit-map.html">組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KK の SNR とデジタルレート 576.0000 kbit/s・CD の 1411.2000 kbit/s が④容量照合の土台です）、<a href="beats-audit-map.html">組み合わせ問題JJ：切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JJ の和・差の周波数が①側波帯 fc±fm の土台です）、<a href="digital-logic-audit-map.html">組み合わせ問題KJ：切り分けマップ第117問 論理回路とデジタルの監査——0と1は電圧の約束、余裕が誤りを防ぐ：切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KJ のビットとクロックが④デジタルレートの土台です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で変調を監査します。②で伝搬を監査します。③で雑音と SNR を監査します。④で容量を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①変調の監査</td><td>AM 2fm、FM BT≈2(Δf+fm)</td><td>側波帯と占有帯域</td><td><strong>160000.0000 Hz</strong></td></tr>
+<tr><td>②伝搬の監査</td><td>FSPL=20·log10(4πd/λ)</td><td>損失と受信電力</td><td><strong>−61.9842 dBm</strong></td></tr>
+<tr><td>③雑音とSNRの監査</td><td>N=N0eff·B、FOM</td><td>出力SNRと閾値</td><td><strong>66.1230 dB</strong></td></tr>
+<tr><td>④容量の監査</td><td>C=B·log2(1+SNR)</td><td>レート照合と壁</td><td><strong>1649.9345 kbit/s</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>対数と漸近線</td><td>曲線の読み方</td><td><strong>8.2497 bit/s/Hz</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠7つ</td><td><strong>31.4370 dB</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から素子へ戻る</td><td>逆算と往復の閉じ</td><td><strong>12.0241 kHz</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>β²則、壁への漸近</td><td>変化と上限</td><td><strong>87.5335 Mbit/s</strong></td></tr>
+</table>
+<ul>
+<li>① 変調——AM 側波帯は 995.0000／1005.0000 kHz の2本、η = 24.2424%、FM は β = 15.0000 で BT = 160000.0000 Hz です</li>
+<li>② 伝搬——30 km で FM の FSPL は 101.9842 dB、AM との差はちょうど 40.0000 dB です</li>
+<li>③ 雑音と SNR——基準 40.8403 dB から AM 出力 34.6861 dB、FM 出力 66.1230 dB、閾値は S = −105.7888 dBm です</li>
+<li>④ 容量——FM チャネル 1649.9345 kbit/s に CD が 85.5307% で収まり、AM チャネル 125.6709 kbit/s に KK の 576.0000 kbit/s は収まりません</li>
+<li>⑤ グラフ——η は対数で鈍り、C は B→∞ で 87.5335 Mbit/s に漸近します</li>
+<li>⑥ 罠：AM 電力は全部情報、m を上げれば良い、FM 帯域は 2Δf、帯域2倍で容量2倍、Shannon 容量は実現可、FM はどこでも高音質、低周波が最良、の7つです</li>
+<li>⑦ 逆算——電力比 0.3200 から m = 0.8000、搬送波消滅から Δf = 12.0241 kHz が戻ります</li>
+<li>⑧ 極限——β は 19.0000 がチャネル上限、η→0 で Eb/N0 は壁 −1.5917 dB に近づきます</li>
+</ul>
+<p>図の縮尺：マップの棒は 2.2 px/dB です。①は上段が振幅1を 70 px・横 0.01 px/Hz、下段の Bessel 棒は |Jn| 1を 300 px です。②は上段の棒が 1.4 px/dB、下段は横 75 px/桁・縦 1.35 px/dB です。③は上段の棒が 4 px/dB、下段が 2.2 px/dB です。④は容量の棒が 0.09 px/(kbit/s)、η の棒が 12 px/(bit/s/Hz)、Eb/N0 の棒が 8 px/dB（原点 −2.0000 dB）です。⑤は η 対 SNR が横 3.5 px/dB・縦 7 px/(bit/s/Hz)、C 対 B が横 32.5 px/桁・縦 1.05 px/(Mbit/s)、Bessel 棒が 260 px、FOM の棒が 0.09 px です。⑥は罠ごとに縮尺が違い、棒の数値が真値です。⑦は箱の鎖です。⑧は FOM の棒が 0.11 px、容量の棒が 70 px/(Mbit/s)、壁の差の棒が 14 px/dB、AM 上限の棒が 4 px/% です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-communicationModulationAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、出力SNRの梯子（基準40.8403、AM出力34.6861、FM出力66.1230、CNR閾値10.0000dB）。"></svg>
+<script type="application/json" id="scene-communicationModulationAuditMap-map">{"type":"communicationModulationAuditMap","phase":"map","cMs":300000000,"kJK":1.38e-23,"tempK":300,"nfDb":6,"amFcHz":1000000,"amFmHz":5000,"amM":0.8,"amPcW":100,"amBwHz":10000,"fmFcHz":100000000,"fmFmHz":5000,"fmDfHz":75000,"fmChHz":200000,"ptW":10,"distM":30000,"sDbm":-90,"voiceKbps":64,"cdKbps":1411.2,"kkKbps":576,"psbRatioMeas":0.32,"cMeasKbps":1000,"noiseMeasDbm":-114.8197}</script>
+
+<div class="step" id="step1">
+<h2>① 変調の監査：側波帯の数と電力の行き先</h2>
+<p>変調を監査します。AM（単一トーン）の側波帯は fc±fm = 995.0000／1005.0000 kHz の2本だけです。これは JJ のうなりと同じ和・差の周波数であり、占有帯域は 2fm = 10.0000 kHz です。側波帯振幅は搬送波の m/2 = 0.4000 倍、電力は各 (m/2)²Pc = 16.0000 W です。総電力は Pt = Pc(1+m²/2) = 132.0000 W で、情報を持つ側波帯の割合は η = (m²/2)/(1+m²/2) = 24.2424%、搬送波の 75.7576% は情報を運びません。m = 0.5000 では η = 11.1111%、m = 1.0000 でも 33.3333% が上限です。FM を監査します。変調指数は β = Δf/fm = 15.0000、Carson 則（モデル式）で BT = 2(75000+5000) = 160000.0000 Hz、チャネル 200000.0000 Hz に対してガードは 40000.0000 Hz です。FM 側波帯は Bessel Jn(β) の無限族で、搬送波成分は J0(15) = −0.0142（電力比 0.0202%）、最大は J13(15) = 0.2787（7.7682%）です。|n|≤16 で全電力の 98.8070%（|n|≤15 では 96.1078%）であり、Carson 則はこの「ほぼ全部」の近似であることを明記します。FM 総電力は変調によらず一定で、ΣJn² = 1.0000（|n|≤40 で確認）です。狭帯域 FM β = 0.2000（Δf = 1000.0000 Hz）では J0 = 0.9900、J1 = 0.0995、BT = 12000.0000 Hz で AM 並みの帯域になります。図では、AM の2本の側波帯と FM の Bessel 棒が見えます。次の②では、伝搬を監査します。</p>
+<table>
+<tr><th>量</th><th>AM</th><th>FM</th></tr>
+<tr><td>側波帯</td><td>995.0000／1005.0000 kHz の2本</td><td>Jn(15) の無限族（最大 J13）</td></tr>
+<tr><td>占有帯域</td><td>10.0000 kHz</td><td>160000.0000 Hz（ガード 40000.0000 Hz）</td></tr>
+<tr><td>電力</td><td>総 132.0000 W・側波帯 各 16.0000 W</td><td>総電力は一定（ΣJn²=1.0000）</td></tr>
+<tr><td>効率・指標</td><td>η=24.2424%（上限 33.3333%）</td><td>β=15.0000・|n|≤16 で 98.8070%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-communicationModulationAuditMap-modulation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変調の監査。上はAMスペクトル（995.0000、fc=1000.0000、1005.0000kHz、側波帯各16.0000W）。下はFMのBessel棒（J0=-0.0142、J13=0.2787が最大）。"></svg>
+<script type="application/json" id="scene-communicationModulationAuditMap-modulation">{"type":"communicationModulationAuditMap","phase":"modulation","cMs":300000000,"kJK":1.38e-23,"tempK":300,"nfDb":6,"amFcHz":1000000,"amFmHz":5000,"amM":0.8,"amPcW":100,"amBwHz":10000,"fmFcHz":100000000,"fmFmHz":5000,"fmDfHz":75000,"fmChHz":200000,"ptW":10,"distM":30000,"sDbm":-90,"voiceKbps":64,"cdKbps":1411.2,"kkKbps":576,"psbRatioMeas":0.32,"cMeasKbps":1000,"noiseMeasDbm":-114.8197}</script>
+<p>変調の監査をします。決め手は「AM は側波帯2本で搬送波が無情報、FM は無限族で総電力が一定」です。η の上限 33.3333% と、Carson 則が 98.8070% の近似であることが監査点です。監査の手順は「搬送波電力を情報として数えていないか」「BT を 2Δf と置いていないか」です。次の②では、伝搬を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>BT = 160000.0000 Hz と AM 帯域 10000.0000 Hz です。次の②では、この帯域を持つ信号が距離でどう減るかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① AM 側波帯が 995.0000／1005.0000 kHz の2本で占有帯域 10.0000 kHz、側波帯 各 16.0000 W・総 132.0000 W・η = 24.2424%（搬送波 75.7576%、m = 0.5000 で 11.1111%・m = 1.0000 で 33.3333%）であること、FM が β = 15.0000・BT = 160000.0000 Hz・ガード 40000.0000 Hz で J0 = −0.0142（0.0202%）・J13 = 0.2787（7.7682%）・|n|≤16 で 98.8070%（|n|≤15 で 96.1078%）・ΣJn² = 1.0000 であること、狭帯域 FM が J0 = 0.9900・J1 = 0.0995・BT = 12000.0000 Hz であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 伝搬の監査：損失は周波数比と距離比の dB</h2>
+<p>伝搬を監査します。波長は λAM = 300.0000 m（λ/4 = 75.0000 m）、λFM = 3.0000 m（λ/4 = 0.7500 m）です。自由空間損失 FSPL = 20·log10(4πd/λ)（Friis 式のモデル、Gt = Gr = 0 dBi）は d = 30000.0000 m で FM が 101.9842 dB、受信電力は Pr = 40.0000 − 101.9842 = −61.9842 dBm です。AM は 61.9842 dB で Pr = −21.9842 dBm です。差はちょうど 40.0000 dB = 20·log10(100) で、周波数比の法則そのものです。距離2倍（60000.0000 m）では FM は 108.0048 dB（+6.0206 dB）、Pr = −68.0048 dBm になります。dB の世界では損失は引き算で積み上がることが監査点です。30 km の FM 受信ではチャネル SNR = 52.8355 dB、容量 3.5103 Mbit/s、占有帯域内 CNR = 53.8046 dB です。図では、FSPL の棒と Pr 対距離の曲線が見えます。次の③では、雑音と SNR を監査します。</p>
+<table>
+<tr><th>量</th><th>AM（1 MHz）</th><th>FM（100 MHz）</th><th>FM・60 km</th></tr>
+<tr><td>λ・λ/4</td><td>300.0000 m・75.0000 m</td><td>3.0000 m・0.7500 m</td><td>3.0000 m・0.7500 m</td></tr>
+<tr><td>FSPL・Pr</td><td>61.9842 dB・−21.9842 dBm</td><td>101.9842 dB・−61.9842 dBm</td><td>108.0048 dB・−68.0048 dBm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-communicationModulationAuditMap-propagation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="伝搬の監査。上はFSPLの棒（61.9842、101.9842、108.0048dB）。下はFM受信電力対距離（30kmで-61.9842dBm、60kmで-68.0048dBm）。"></svg>
+<script type="application/json" id="scene-communicationModulationAuditMap-propagation">{"type":"communicationModulationAuditMap","phase":"propagation","cMs":300000000,"kJK":1.38e-23,"tempK":300,"nfDb":6,"amFcHz":1000000,"amFmHz":5000,"amM":0.8,"amPcW":100,"amBwHz":10000,"fmFcHz":100000000,"fmFmHz":5000,"fmDfHz":75000,"fmChHz":200000,"ptW":10,"distM":30000,"sDbm":-90,"voiceKbps":64,"cdKbps":1411.2,"kkKbps":576,"psbRatioMeas":0.32,"cMeasKbps":1000,"noiseMeasDbm":-114.8197}</script>
+<p>伝搬の監査をします。決め手は「損失の差は周波数比と距離比の 20·log10 で決まる」です。40.0000 dB の周波数差と 6.0206 dB の距離2倍が監査点です。監査の手順は「Pr を線形で割っていないか」「λ/4 アンテナの大きさも数えたか」です。次の③では、雑音と SNR を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>FM は FSPL 101.9842 dB で Pr = −61.9842 dBm、AM は 61.9842 dB で −21.9842 dBm です。30 km FM の SNR は 52.8355 dB、容量は 3.5103 Mbit/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② λ が AM 300.0000 m（λ/4 = 75.0000 m）・FM 3.0000 m（λ/4 = 0.7500 m）であること、FSPL が AM 61.9842 dB・FM 101.9842 dB で差が 40.0000 dB、Pr が −21.9842／−61.9842 dBm であること、60 km で 108.0048 dB・−68.0048 dBm（+6.0206 dB）であること、30 km FM の SNR 52.8355 dB・容量 3.5103 Mbit/s・CNR 53.8046 dB であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 雑音とSNRの監査：帯域を払って買う、閾値で崩れる</h2>
+<p>雑音と SNR を監査します。雑音は N = N0eff·B で、N0eff = −167.8300 dBm/Hz です。S = −90.0000 dBm の遠方受信では、AM チャネル（B = 10000.0000 Hz）の雑音は −127.8300 dBm で SNR = 37.8300 dB、FM チャネル（B = 200000.0000 Hz）は −114.8197 dBm で SNR = 24.8197 dB です。占有帯域 BT = 160000.0000 Hz 内では −115.7888 dBm で CNR = 25.7888 dB、閾値 10.0000 dB 以上なので FM 公式が使えます。基準 (S/N)ref = S/(N0eff·fm) = 40.8403 dB から、AM 出力 SNR = 40.8403 + (−6.1542) = 34.6861 dB（FOM = m²/(2+m²) = 0.2424）、FM 出力 SNR = 40.8403 + 25.2827 = 66.1230 dB（FOM = 3β²/2 = 337.5000、閾値以上でのみ成立するモデル条件付き）です。FM/AM 比は 1392.1875 倍 = 31.4370 dB で、FM は帯域16倍（160000.0000 Hz 対 10000.0000 Hz）を払って SNR を買います。閾値も監査します。CNR = 10.0000 dB になるのは S = −105.7888 dBm で、S = −110.0000 dBm では CNR = 5.7888 dB と閾値以下になり、FM 公式は成立せず急激に崩れます（閾値効果）。図では、チャネル SNR と出力 SNR の棒が見えます。次の④では、容量を監査します。</p>
+<table>
+<tr><th>帯域</th><th>雑音N（dBm）</th><th>SNR・CNR（dB）</th><th>出力SNR（dB）</th></tr>
+<tr><td>AM 10000.0000 Hz</td><td>−127.8300</td><td>37.8300</td><td>34.6861</td></tr>
+<tr><td>FM 200000.0000 Hz</td><td>−114.8197</td><td>24.8197</td><td>66.1230</td></tr>
+<tr><td>BT 160000.0000 Hz</td><td>−115.7888</td><td>25.7888（CNR）</td><td>閾値10.0000以上</td></tr>
+<tr><td>基準 fm=5000.0000 Hz</td><td>−130.8403</td><td>40.8403</td><td>—</td></tr>
+</table>
+<svg class="fig" data-scene="scene-communicationModulationAuditMap-noise" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="雑音とSNRの監査。上はチャネルSNR（37.8300、24.8197、25.7888、40.8403dB）。下は出力SNR（AM34.6861、FM66.1230dB、閾値10.0000dB）。"></svg>
+<script type="application/json" id="scene-communicationModulationAuditMap-noise">{"type":"communicationModulationAuditMap","phase":"noise","cMs":300000000,"kJK":1.38e-23,"tempK":300,"nfDb":6,"amFcHz":1000000,"amFmHz":5000,"amM":0.8,"amPcW":100,"amBwHz":10000,"fmFcHz":100000000,"fmFmHz":5000,"fmDfHz":75000,"fmChHz":200000,"ptW":10,"distM":30000,"sDbm":-90,"voiceKbps":64,"cdKbps":1411.2,"kkKbps":576,"psbRatioMeas":0.32,"cMeasKbps":1000,"noiseMeasDbm":-114.8197}</script>
+<p>雑音と SNR の監査をします。決め手は「雑音は帯域に比例し、FM の利得は閾値以上でのみ成立する」です。SNR の dB が信号 dBm − 雑音 dBm の引き算であることと、CNR 25.7888 dB が閾値の上にあることが監査点です。監査の手順は「SNR の線形値と dB 値を混同していないか」「FM 公式を閾値以下で使っていないか」です。次の④では、容量を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>AM 出力 34.6861 dB、FM 出力 66.1230 dB、比は 1392.1875 倍（31.4370 dB）です。閾値は S = −105.7888 dBm で、−110.0000 dBm では 5.7888 dB に崩れます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 雑音が AM −127.8300・FM −114.8197・BT −115.7888 dBm で SNR が 37.8300・24.8197・25.7888 dB であること、基準 40.8403 dB から AM 出力 34.6861 dB（FOM 0.2424・−6.1542 dB）と FM 出力 66.1230 dB（FOM 337.5000・25.2827 dB）で比が 1392.1875 倍（31.4370 dB）であること、閾値が S = −105.7888 dBm で S = −110.0000 dBm では CNR = 5.7888 dB であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 容量の監査：上限の式でレートを照合する</h2>
+<p>容量を監査します。Shannon 式 C = B·log2(1+SNR)（到達可能な上限の式、モデル式）で、FM チャネルは η = log2(1+SNR) = 8.2497 bit/s/Hz、C = 1649.9345 kbit/s です。CD の 1411.2000 kbit/s は容量の 85.5307% で収まり、余裕は 238.7345 kbit/s、必要帯域は 171.0613 kHz です。AM チャネルは η = 12.5671、C = 125.6709 kbit/s で、音声 64.0000 kbit/s は容量の 50.9267% で収まります（必要帯域 5.0927 kHz）が、KK の 576.0000 kbit/s は容量の 458.3400% で収まりません。η が大きい AM チャネルでも B が小さいため容量は小さいことが監査点です。CD がちょうど収まる閾値も監査します。ηneed = 7.0560、SNRneed = 132.0662（21.2079 dB）、S = −93.6118 dBm で、これより弱いと CD は送れません。Eb/N0 = SNR/η は FM チャネルで 15.6553 dB、Shannon の壁 (Eb/N0)min = ln2 = −1.5917 dB との差 17.2471 dB が「符号化で詰められる余地」です。図では、容量・η・Eb/N0 の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>チャネル</th><th>η（bit/s/Hz）</th><th>C（kbit/s）</th><th>レート照合</th></tr>
+<tr><td>FM 200000.0000 Hz</td><td>8.2497</td><td>1649.9345</td><td>CD 85.5307%・余裕 238.7345</td></tr>
+<tr><td>AM 10000.0000 Hz</td><td>12.5671</td><td>125.6709</td><td>音声 50.9267%・KK 458.3400%で不可</td></tr>
+</table>
+<svg class="fig" data-scene="scene-communicationModulationAuditMap-capacity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="容量の監査。容量の棒（125.6709kbit/s、1.6499Mbit/s）とCD1411.2000の参照線、ηの棒（12.5671、8.2497）、Eb/N0（15.6553dBと壁-1.5917dB）。"></svg>
+<script type="application/json" id="scene-communicationModulationAuditMap-capacity">{"type":"communicationModulationAuditMap","phase":"capacity","cMs":300000000,"kJK":1.38e-23,"tempK":300,"nfDb":6,"amFcHz":1000000,"amFmHz":5000,"amM":0.8,"amPcW":100,"amBwHz":10000,"fmFcHz":100000000,"fmFmHz":5000,"fmDfHz":75000,"fmChHz":200000,"ptW":10,"distM":30000,"sDbm":-90,"voiceKbps":64,"cdKbps":1411.2,"kkKbps":576,"psbRatioMeas":0.32,"cMeasKbps":1000,"noiseMeasDbm":-114.8197}</script>
+<p>容量の監査をします。決め手は「容量は B と η の積で、Shannon 式は上限の式」です。CD 閾値 S = −93.6118 dBm と、壁との差 17.2471 dB が監査点です。監査の手順は「容量をそのまま実現できる値として扱っていないか」「η の大きさだけで比べていないか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>FM 容量 1649.9345 kbit/s（η = 8.2497）、AM 容量 125.6709 kbit/s（η = 12.5671）です。CD 閾値は S = −93.6118 dBm、Eb/N0 は 15.6553 dB で壁まで 17.2471 dB です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ FM が η = 8.2497・C = 1649.9345 kbit/s で CD が 85.5307%・余裕 238.7345 kbit/s・必要帯域 171.0613 kHz であること、AM が η = 12.5671・C = 125.6709 kbit/s で音声が 50.9267%・必要帯域 5.0927 kHz、KK の 576.0000 kbit/s が 458.3400% で収まらないこと、CD 閾値が ηneed = 7.0560・SNRneed = 132.0662（21.2079 dB）・S = −93.6118 dBm であること、Eb/N0 = 15.6553 dB・壁 −1.5917 dB・差 17.2471 dB であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：対数の鈍りと漸近線を読む</h2>
+<p>グラフを監査します。η = log2(1+SNR) 曲線は SNR 0.0000 dB で 1.0000、10.0000 dB で 3.4594、20.0000 dB で 6.6582、30.0000 dB で 9.9672、40.0000 dB で 13.2879 bit/s/Hz です。SNR を10倍（+10.0000 dB）にしても η の増え方は鈍り、対数であることがグラフの監査点です。固定電力 S = −90.0000 dBm の C 対 B は、B = 10000.0000 Hz で 0.1257 Mbit/s、100000.0000 Hz で 0.9247 Mbit/s、200000.0000 Hz で 1.6499 Mbit/s、1000000.0000 Hz で 5.9466 Mbit/s、10000000.0000 Hz で 28.2117 Mbit/s、100000000.0000 Hz で 68.4133 Mbit/s、B→∞ で 87.5335 Mbit/s（漸近線 C∞ = S/(N0eff·ln2)）です。B を 100000.0000→200000.0000 Hz の2倍にしても C は 1.7842 倍で、SNR が半分になるためです。FM Bessel スペクトルは J13 が最大で搬送波はほぼ消滅し、FOM 対 β は β² で伸びます。グラフの端点を縮尺で割って物理量に戻ることが監査点です。図では、η 対 SNR・C 対 B・Bessel 棒・FOM 対 β の4面が見えます。次の⑥では、罠7つを監査します。</p>
+<table>
+<tr><th>グラフ</th><th>傾き・形</th><th>端点・漸近線</th></tr>
+<tr><td>η対SNR</td><td>対数で鈍る</td><td>40.0000 dBで13.2879</td></tr>
+<tr><td>C対B（S固定）</td><td>2倍で1.7842倍</td><td>漸近線87.5335 Mbit/s</td></tr>
+<tr><td>Bessel棒</td><td>J13最大</td><td>J0=-0.0142（ほぼ消滅）</td></tr>
+<tr><td>FOM対β</td><td>β²で伸びる</td><td>β=19.0000で541.5000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-communicationModulationAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。η対SNR（1.0000、6.6582、13.2879）、C対B（1.6499、68.4133Mbit/s、漸近線87.5335）、Bessel棒（J13最大）、FOM対β（37.5000、84.3750、337.5000、541.5000）。"></svg>
+<script type="application/json" id="scene-communicationModulationAuditMap-graph">{"type":"communicationModulationAuditMap","phase":"graph","cMs":300000000,"kJK":1.38e-23,"tempK":300,"nfDb":6,"amFcHz":1000000,"amFmHz":5000,"amM":0.8,"amPcW":100,"amBwHz":10000,"fmFcHz":100000000,"fmFmHz":5000,"fmDfHz":75000,"fmChHz":200000,"ptW":10,"distM":30000,"sDbm":-90,"voiceKbps":64,"cdKbps":1411.2,"kkKbps":576,"psbRatioMeas":0.32,"cMeasKbps":1000,"noiseMeasDbm":-114.8197}</script>
+<p>グラフの監査をします。決め手は「η は対数、C は漸近線、FOM は β²」です。C 対 B で SNR が B とともに下がることと、漸近線 87.5335 Mbit/s の由来 S/(N0eff·ln2) が監査点です。監査の手順は「曲線の点を表の値と照合したか」「漸近線を到達値として読んでいないか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>η は 1.0000・3.4594・6.6582・9.9672・13.2879、C は 2倍で 1.7842 倍・漸近線 87.5335 Mbit/s です。Bessel は J13 最大、FOM は β² で伸びます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ η が SNR 0・10・20・30・40 dB で 1.0000・3.4594・6.6582・9.9672・13.2879 であること、C が B = 10k・100k・200k・1M・10M・100M Hz で 0.1257・0.9247・1.6499・5.9466・28.2117・68.4133 Mbit/s で漸近線が 87.5335 Mbit/s・2倍で 1.7842 倍であること、Bessel は J13 最大で J0 = −0.0142 であること、FOM が β² で伸びることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「AM の送信電力は全部情報」——搬送波の取り違えです。搬送波 75.7576% は無情報で、η の上限は 33.3333% です。罠②：「m を上げればいくらでも良くなる」——過変調の取り違えです。m = 1.2000 では包絡線が負になる区間が周期の 18.6429%（67.1146°）あり、包絡線検波が破綻してスプラッタが出ます。m = 2.0000 では 33.3333% です。罠③：「FM 帯域は 2Δf」——Carson 則の取り違えです。正しくは 2(Δf+fm) で、β は fm で変わります。fm = 15000.0000 Hz では β = 5.0000・BT = 180000.0000 Hz、fm = 1000.0000 Hz では β = 75.0000・BT = 152000.0000 Hz です。罠④：「帯域を2倍にすれば容量も2倍」——雑音比例の取り違えです。固定電力では 1.7842 倍で、雑音も帯域に比例して増えます。罠⑤：「Shannon 容量がそのまま実現できる」——上限の取り違えです。Eb/N0 = −1.5917 dB は到達できない壁で、実用は符号化利得との差 17.2471 dB で決まります。罠⑥：「FM は雑音に強いからどこでも高音質」——閾値の取り違えです。CNR が 10.0000 dB 未満で崩壊し、S = −110.0000 dBm では 5.7888 dB です。罠⑦：「低い周波数が伝搬に有利だから AM 帯が最良」——トレードオフの取り違えです。損失は 40.0000 dB 有利ですが、帯域 10000.0000 Hz と λ/4 = 75.0000 m のアンテナが不利で、帯域比は 16.0000 倍です。周波数選択は損失・帯域・アンテナのトレードオフです。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①AM電力は全部情報</td><td>100.0000%</td><td>24.2424%</td></tr>
+<tr><td>②mを上げれば良い</td><td>0.0000%</td><td>18.6429%（負区間）</td></tr>
+<tr><td>③FM帯域は2Δf</td><td>150.0000 kHz</td><td>160.0000 kHz</td></tr>
+<tr><td>④帯域2倍で容量2倍</td><td>2.0000倍</td><td>1.7842倍</td></tr>
+<tr><td>⑤Shannon容量は実現可</td><td>0.0000 dB（差）</td><td>17.2471 dB（差）</td></tr>
+<tr><td>⑥FMはどこでも高音質</td><td>25.7888 dB</td><td>5.7888 dB</td></tr>
+<tr><td>⑦低周波が最良</td><td>1.0000倍（帯域比）</td><td>16.0000倍（帯域比）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-communicationModulationAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（100.0000対24.2424%、0.0000対18.6429%、150.0000対160.0000kHz、2.0000対1.7842倍、0.0000対17.2471dB、25.7888対5.7888dB、1.0000対16.0000倍）。"></svg>
+<script type="application/json" id="scene-communicationModulationAuditMap-trap">{"type":"communicationModulationAuditMap","phase":"trap","cMs":300000000,"kJK":1.38e-23,"tempK":300,"nfDb":6,"amFcHz":1000000,"amFmHz":5000,"amM":0.8,"amPcW":100,"amBwHz":10000,"fmFcHz":100000000,"fmFmHz":5000,"fmDfHz":75000,"fmChHz":200000,"ptW":10,"distM":30000,"sDbm":-90,"voiceKbps":64,"cdKbps":1411.2,"kkKbps":576,"psbRatioMeas":0.32,"cMeasKbps":1000,"noiseMeasDbm":-114.8197}</script>
+<p>罠の検出には、m・Carson 則・Shannon 式・閾値への立ち返りが必要です。「搬送波は情報を運ぶか、帯域は 2(Δf+fm) か、容量は上限か、CNR は閾値の上か」に立ち返れば、7つの罠はすべて防げます。①と②の罠では変調の切り分けが、⑤と⑥の罠では容量と閾値の切り分けが検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 24.2424%、罠②は 18.6429%、罠③は 160.0000 kHz、罠④は 1.7842 倍、罠⑤は差 17.2471 dB、罠⑥は 5.7888 dB、罠⑦は帯域比 16.0000 倍です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ η が 24.2424%（上限 33.3333%）であること、m = 1.2000 の負区間が 18.6429%（67.1146°）・m = 2.0000 で 33.3333% であること、BT が 160.0000 kHz で fm = 15000.0000 Hz では 180000.0000 Hz・fm = 1000.0000 Hz では 152000.0000 Hz であること、容量比が 1.7842 倍であること、壁との差が 17.2471 dB であること、CNR が 5.7888 dB に崩れること、帯域比が 16.0000 倍であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：測定値から素子へ戻る</h2>
+<p>逆算を監査します。側波帯/搬送波の電力比 0.3200 からは m = √(2×0.3200) = 0.8000 が戻ります。搬送波消滅法も監査します。fm = 5000.0000 Hz で搬送波が消えたら β = 2.4048（J0 の第1零点）で Δf = 12.0241 kHz が戻ります。第2零点 5.5201 では Δf = 27.6004 kHz（比 2.2954）です。容量実測 C = 1000.0000 kbit/s・B = 200000.0000 Hz からは η = 5.0000、SNR = 31.0000（14.9136 dB）、S = −99.9061 dBm が戻ります。受信電力 −61.9842 dBm・Pt = 40.0000 dBm・100000000.0000 Hz からは FSPL = 101.9842 dB、d = 30000.0000 m が戻ります。感度も監査します。Pr が 1.0000 dB ずれると距離は 0.8913 倍／1.1220 倍になります。雑音実測 −114.8197 dBm（200000.0000 Hz、300.0000 K）からは F = N/(kTB) = 3.9811、NF = 6.0000 dB が戻ります。図では、逆算の鎖が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>戻る量</th><th>式</th></tr>
+<tr><td>電力比0.3200</td><td>m=0.8000</td><td>√(2×比)</td></tr>
+<tr><td>搬送波消滅</td><td>Δf=12.0241 kHz</td><td>2.4048×fm</td></tr>
+<tr><td>C=1000.0000 kbit/s</td><td>S=−99.9061 dBm</td><td>2^η−1</td></tr>
+<tr><td>Pr=−61.9842 dBm</td><td>d=30000.0000 m</td><td>λ/(4π)·10^(FSPL/20)</td></tr>
+<tr><td>雑音−114.8197 dBm</td><td>NF=6.0000 dB</td><td>N/(kTB)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-communicationModulationAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。電力比0.3200からm=0.8000、搬送波消滅β=2.4048からΔf=12.0241kHz、容量1000.0000kbit/sからS=-99.9061dBm、受信電力-61.9842dBmから距離30000.0000m。"></svg>
+<script type="application/json" id="scene-communicationModulationAuditMap-inverse">{"type":"communicationModulationAuditMap","phase":"inverse","cMs":300000000,"kJK":1.38e-23,"tempK":300,"nfDb":6,"amFcHz":1000000,"amFmHz":5000,"amM":0.8,"amPcW":100,"amBwHz":10000,"fmFcHz":100000000,"fmFmHz":5000,"fmDfHz":75000,"fmChHz":200000,"ptW":10,"distM":30000,"sDbm":-90,"voiceKbps":64,"cdKbps":1411.2,"kkKbps":576,"psbRatioMeas":0.32,"cMeasKbps":1000,"noiseMeasDbm":-114.8197}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。電力比の式を逆に解いて m を、J0 の零点から β を割り出します。逆算の閉じの点検は、読み取った素子から測定値へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>m = 0.8000、Δf = 12.0241 kHz（第2零点 27.6004 kHz）、S = −99.9061 dBm、d = 30000.0000 m、NF = 6.0000 dB です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 電力比 0.3200 から m = 0.8000 が戻ること、搬送波消滅から Δf = 12.0241 kHz・第2零点で 27.6004 kHz（比 2.2954）が戻ること、容量から η = 5.0000・SNR = 31.0000（14.9136 dB）・S = −99.9061 dBm が戻ること、距離 30000.0000 m と感度 0.8913／1.1220 倍であること、雑音から F = 3.9811・NF = 6.0000 dB が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：壁には近づくが届かない</h2>
+<p>変化と極限を監査します。β を半分（Δf = 37500.0000 Hz、β = 7.5000）にすると BT = 85000.0000 Hz、FOM = 84.3750（19.2621 dB）で出力 SNR は 6.0206 dB 低下します（β² 則）。β = 5.0000 では BT = 60000.0000 Hz、FOM = 37.5000（15.7403 dB）です。チャネル上限は BT ≤ 200000.0000 Hz から β ≤ 19.0000（Δf ≤ 95000.0000 Hz）で、FOMmax = 541.5000（27.3360 dB）です。β = 30.0000 は BT = 310000.0000 Hz でチャネルに入りません。温度も監査します。T = 77.0000 K では雑音が −5.9063 dB 下がり FM 容量は 2.0416 Mbit/s、T = 600.0000 K では +3.0103 dB 上がり容量は 1.4509 Mbit/s で、CD の 1411.2000 kbit/s は容量の 97.2650% で辛うじて収まります。極限の監査では、B→∞ で C は 87.5335 Mbit/s（S = −90.0000 dBm）に漸近し、Eb/N0 は −1.5917 dB の壁に近づきます。η = 1.0000 で Eb/N0 = 0.0000 dB・壁まで 1.5917 dB、η = 0.1000 で −1.4404 dB・壁まで 0.1514 dB、η = 5.0000 では 7.9239 dB・壁まで 9.5157 dB です。AM の極限では m→1 でも η = 33.3333% で頭打ちであり、搬送波の無駄は包絡線 AM の宿命です。搬送波を送らない方式なら FOM = 1.0000（0.0000 dB）で m = 1.0000 の AM より 4.7712 dB 有利ですが、同期検波が要ることを注記します。図では、β 対 FOM・温度対容量・壁への接近の棒が見えます。これで監査は閉じます。m・β・BT・N0・SNR・C・Eb/N0 という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>β</th><th>5.0000</th><th>7.5000</th><th>15.0000</th><th>19.0000</th><th>30.0000</th></tr>
+<tr><th>BT・FOM</th><td>60000.0000 Hz・37.5000</td><td>85000.0000 Hz・84.3750</td><td>160000.0000 Hz・337.5000</td><td>200000.0000 Hz・541.5000</td><td>310000.0000 Hz・1350.0000</td></tr>
+</table>
+<table>
+<tr><th>η</th><th>5.0000</th><th>1.0000</th><th>0.1000</th></tr>
+<tr><th>Eb/N0・壁までの差</th><td>7.9239 dB・9.5157 dB</td><td>0.0000 dB・1.5917 dB</td><td>−1.4404 dB・0.1514 dB</td></tr>
+</table>
+<svg class="fig" data-scene="scene-communicationModulationAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。β対FOM（37.5000、84.3750、337.5000、541.5000、1350.0000）、温度対容量（2.0416、1.6499、1.4509Mbit/s）、壁への差0.1514dBとAM上限33.3333%。"></svg>
+<script type="application/json" id="scene-communicationModulationAuditMap-limit">{"type":"communicationModulationAuditMap","phase":"limit","cMs":300000000,"kJK":1.38e-23,"tempK":300,"nfDb":6,"amFcHz":1000000,"amFmHz":5000,"amM":0.8,"amPcW":100,"amBwHz":10000,"fmFcHz":100000000,"fmFmHz":5000,"fmDfHz":75000,"fmChHz":200000,"ptW":10,"distM":30000,"sDbm":-90,"voiceKbps":64,"cdKbps":1411.2,"kkKbps":576,"psbRatioMeas":0.32,"cMeasKbps":1000,"noiseMeasDbm":-114.8197}</script>
+<p>変化と極限の監査をします。β の変化では、FOM が β² で効きチャネル上限 β = 19.0000 があることが要点です。温度では、容量が雑音の dB 変化で動くことが要点です。極限では、B→∞ でも容量が漸近し、Eb/N0 が壁に届かないことが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>β 半分で出力は 6.0206 dB 低下、β 上限は 19.0000（FOMmax 541.5000）です。T = 600.0000 K で容量 1.4509 Mbit/s（CD は 97.2650%）、η = 0.1000 で壁まで 0.1514 dB です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ β = 5.0000・7.5000・15.0000・19.0000・30.0000 で BT が 60000.0000・85000.0000・160000.0000・200000.0000・310000.0000 Hz、FOM が 37.5000・84.3750・337.5000・541.5000・1350.0000（15.7403・19.2621・25.2827・27.3360・31.3033 dB）で β 半分の低下が 6.0206 dB・上限 β = 19.0000（Δf = 95000.0000 Hz）であること、T = 77.0000 K で −5.9063 dB・2.0416 Mbit/s、T = 600.0000 K で +3.0103 dB・1.4509 Mbit/s（CD 97.2650%）であること、Eb/N0 が η = 5.0000・1.0000・0.1000 で 7.9239・0.0000・−1.4404 dB（差 9.5157・1.5917・0.1514 dB）であること、AM 上限 33.3333% と搬送波なし方式の利得 4.7712 dB であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第119問です。切り分けでは、情報は帯域と雑音の比で決まり、FM は帯域を払って SNR を買うことを見ました。①変調の監査では、AM 側波帯2本と η の上限、FM の Bessel 族と Carson 則を見ました。②伝搬の監査では、周波数比 40.0000 dB と距離2倍 6.0206 dB の dB の足し算を見ました。③雑音と SNR の監査では、基準からの FOM と閾値効果を見ました。④容量の監査では、Shannon 上限でのレート照合と Eb/N0 の壁を見ました。⑤グラフの監査では、対数の鈍りと漸近線の読み方を見ました。⑥罠の監査では、AM 電力は全部情報など7つの取り違えを見ました。⑦逆算測定では、搬送波消滅法と容量・距離・雑音からの逆算を見ました。⑧変化と極限の監査では、β² 則とチャネル上限、壁への漸近を見ました。変調・伝搬・雑音と SNR・容量で切り分け、橋渡し量「m・β・BT・N0・SNR・C・Eb/N0」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="adc-sampling-audit-map.html">組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KK のデジタルレートが④容量照合の土台です）、<a href="beats-audit-map.html">組み合わせ問題JJ：切り分けマップ第91問 うなりの監査——聞こえるのは差、符号は蝋で決める：切り分けマップ→うなり条件の監査→包絡線と強さの監査→音高の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JJ の和・差の周波数が①側波帯の土台です）、<a href="digital-logic-audit-map.html">組み合わせ問題KJ：切り分けマップ第117問 論理回路とデジタルの監査——0と1は電圧の約束、余裕が誤りを防ぐ：切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KJ のビットとクロックが④レートの土台です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCommunicationModulationAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
