@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KH：切り分けマップ第115問 トランジスタと増幅の監査——小さなベース電流が大きなコレクタ電流を操り、利得は gm が決める：切り分けマップ→電流増幅の監査→相互コンダクタンスの監査→電圧利得の監査→動作点と振幅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KH：切り分けマップ第115問 トランジスタと増幅の監査——小さなベース電流が大きなコレクタ電流を操り、利得は gm が決める：切り分けマップ→電流増幅の監査→相互コンダクタンスの監査→電圧利得の監査→動作点と振幅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>トランジスタと増幅を監査します。設定は、NPNトランジスタ（電流増幅率 β = 100.0000、飽和電流 IS = 1.0000×10⁻¹⁴ A）のエミッタ接地増幅回路で、電源 VCC = 12.0000 V、ベース分圧 R1 = 33.0000 kΩ・R2 = 10.0000 kΩ、コレクタ抵抗 RC = 2.0000 kΩ、エミッタ抵抗 RE合計 = 1.0000 kΩ（うち RE1 = 100.0000 Ω はバイパスなし、残り 900.0000 Ω はバイパスあり）、負荷 RL = 2.0000 kΩ、信号源抵抗 Rs = 1.0000 kΩ、温度は 300.0000 K です。求めるものは、(1) 動作点（Q点）と電力配分、(2) 相互コンダクタンス gm と小信号抵抗、(3) 電圧利得と入力抵抗、(4) 飽和と最大無歪み振幅、(5) グラフの形、(6) 罠7つ、(7) 利得と入力抵抗からの逆算、(8) β・温度・MOSFETへの変化、です。答えの一部は先に言っておくと、動作点は ICQ = <strong>1.9490 mA</strong>・VCEQ = <strong>6.1335 V</strong>（IBQ = <strong>19.4899 µA</strong>）、gm = <strong>75.3234 mS</strong>、帰還なしの利得は Av = <strong>−75.3234</strong>、RE1帰還ありでは Avd = <strong>−8.8280</strong>、入力抵抗は Rin = <strong>4591.1489 Ω</strong>、最大無歪み振幅は <strong>1.9490 Vpk</strong> です。核心は、<strong>小さなベース電流が β 倍のコレクタ電流を操り、その傾き gm = IC/Vt が利得を決め、動作点が振幅の上限を決める</strong>という切り分けです。KG（LEDとレーザー）は接合の指数で電圧が決まる監査でした。KH は同じ指数の「傾き」で増幅が決まる監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>VBE = 0.7000 V と固定して動作点を解くこと</strong>です。実際は VBE = Vt·ln(IC/IS) の指数と分圧の式を連立して解き、VBEQ = 0.6726 V になります。2つ目は、<strong>利得を −gm·RC や −RC/RE合計 で書くこと</strong>です。交流負荷は Rac = RC∥RL = 1000.0000 Ω で、帰還に入るのはバイパスなしの RE1 = 100.0000 Ω だけです。3つ目は、<strong>β が飽和でも 100.0000 のままだと思うこと</strong>です。飽和ではコレクタ電流が回路で頭打ちになり、強制βは 78.4053 まで下がります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→電流増幅の監査→相互コンダクタンスの監査→電圧利得の監査→動作点と振幅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「電流の切り分け（IE = IC+IB、IC = β·IB、分圧はテブナンでベース負荷込み）」「指数の切り分け（KEのダイオード方程式の微分が gm = IC/Vt）」「利得の切り分け（Av = −gm·Rac、RE1帰還で −Rac/(re+RE1)、Rin は分圧と並列）」「振幅の切り分け（遮断側 ICQ·Rac と飽和側 VCEQ−VCEsat の小さい方）」です。橋渡し量は、β・ICQ・gm・Av・VCEQ・Rin です。</p>
+<p><strong>モデルの明記：</strong>定数は k = 1.3800×10⁻²³ J/K、q = 1.6000×10⁻¹⁹ C、熱電圧 Vt(300 K) = kT/q = 0.025875 V（厳密値で計算し、表示の 0.0259 V と区別します）、電流10倍の電圧は Vt·ln10 = 0.059579 V です。接合は KE と同じモデルで IC = IS·exp(VBE/Vt)（IS = 1.0000×10⁻¹⁴ A）、IC = β·IB、IE = IC+IB とします。動作点は VBE = Vt·ln(IC/IS) と分圧のテブナン（Vth = 2.7907 V、Rth = 7674.4186 Ω）を連立して反復で解きます（VBE = 0.7000 V 固定では解きません）。バイアス計算では Early 効果を無視し、Early 電圧 VA = 100.0000 V（モデル値）は出力抵抗 ro と出力特性の傾きだけに使います。飽和電圧 VCEsat = 0.2000 V はモデル値です。小信号モデルは ic = gm·vbe（gm = ICQ/Vt）の線形近似で、vbe が Vt に近づくと破れます（④で最大入力がちょうど Vt になることがその境目です）。温度モデルは dVBE/dT = −2.0000 mV/K、β は +0.7000%/K、gm の Vt は温度に比例するモデル値です。MOSFET対比の過剰電圧 Vov = 0.2500 V もモデル値です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>ICQ・VCEQ</td><td>1.9490 mA・6.1335 V</td><td>VBEの指数と分圧の連立</td></tr>
+<tr><td>gm・re・rπ</td><td>75.3234 mS・13.2761 Ω・1327.6081 Ω</td><td>ICQ/Vt、1/gm、β/gm</td></tr>
+<tr><td>Av・Avd・Avs</td><td>−75.3234・−8.8280・−7.2491</td><td>−gm·Rac、−Rac/(re+RE1)、分圧込み</td></tr>
+<tr><td>Rin</td><td>4591.1489 Ω</td><td>Rth∥(rπ+(β+1)RE1)</td></tr>
+<tr><td>ICsat</td><td>3.9203 mA</td><td>(VCC−VCEsat)/(RC+RE/α)</td></tr>
+<tr><td>最大振幅</td><td>1.9490 Vpk（3.8980 Vpp）</td><td>ICQ·Rac（遮断側）</td></tr>
+<tr><td>Po,max・効率上限</td><td>0.9496 mW・3.5446%</td><td>Vpk²/(2RL)、対 Psupply</td></tr>
+<tr><td>ro・Av（ro込み）</td><td>51308.5269 Ω・−73.8834</td><td>VA/ICQ、−gm·(Rac∥ro)</td></tr>
+</table>
+<p>土台になっている問題：<a href="led-laser-audit-map.html">組み合わせ問題KG：切り分けマップ第114問 LEDとレーザーの監査——発光はEgが色を決め、レーザーは閾値で顔を変える：切り分けマップ→発光条件の監査→LEDの監査→効率の監査→レーザー閾値の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KG の接合電圧 Vj(I) = 1.9500 + Vt·ln(I/20.0000 mA) と10倍電圧 0.059579 V は、KH の VBE = Vt·ln(IC/IS) と同じ接合の法則です。KG は指数で電圧が決まる監査、KH は指数の傾き gm で増幅が決まる監査です）、<a href="semiconductor-pn-audit-map.html">組み合わせ問題KE：切り分けマップ第112問 半導体とp-n接合の監査——ドーピングは少数派を決め、接合は指数で開く：切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KE のダイオード方程式 I = Is(exp(V/Vt) − 1) の微分 dIC/dVBE = IC/Vt が、KH の gm そのものです。KE で「0.7000 V は見かけ」と監査した指数が、KH では動作点と利得の両方を決めます）、<a href="kirchhoff-audit-map.html">組み合わせ問題JB：切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JB の節点の監査が IE = IC+IB、輪の監査が VCC = IC·RC+VCE+IE·RE です。KH の動作点は、この2つの閉じと指数の連立で決まります）、<a href="resistor-series-parallel-map.html">組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</a>（IL の分圧と並列と電力配分が、KH のベース分圧・交流負荷 Rac = RC∥RL・電力の監査の土台です。ただし KH の分圧はベース電流という負荷がつながるため、テブナンで負荷込みに解きます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で電流増幅を監査します。②で相互コンダクタンスを監査します。③で電圧利得を監査します。④で動作点と振幅を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①電流増幅の監査</td><td>IE = IC+IB、VBE = Vt·ln(IC/IS)</td><td>動作点と電力配分</td><td><strong>ICQ = 1.9490 mA</strong></td></tr>
+<tr><td>②相互コンダクタンスの監査</td><td>gm = IC/Vt</td><td>指数の傾きと小信号抵抗</td><td><strong>75.3234 mS</strong></td></tr>
+<tr><td>③電圧利得の監査</td><td>Av = −gm·Rac、Avd = −Rac/(re+RE1)</td><td>利得と入力抵抗</td><td><strong>−8.8280</strong></td></tr>
+<tr><td>④動作点と振幅の監査</td><td>振幅 = min(ICQ·Rac, VCEQ−VCEsat)</td><td>飽和と最大振幅と負荷線</td><td><strong>1.9490 Vpk</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>伝達特性の傾きとクリップ</td><td>曲線の読み方</td><td><strong>25.8750 mVpk</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>指数・並列・飽和への立ち返り</td><td>罠7つ</td><td><strong>78.4053</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>re = Rac/|Avd|−RE1</td><td>逆算と感度</td><td><strong>β = 100.0000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>β→∞ で IC→2.1159 mA</td><td>β・温度・MOSFET</td><td><strong>8.5323 倍</strong></td></tr>
+</table>
+<ul>
+<li>① 電流増幅——ICQ = 1.9490 mA、VCEQ = 6.1335 V。供給電力 26.7912 mW の配分が閉じます</li>
+<li>② gm——gm = 75.3234 mS、re = 13.2761 Ω。電流10倍で VBE は 0.059579 V 増えます</li>
+<li>③ 利得——Av = −75.3234、帰還あり −8.8280、信号源込み −7.2491 です</li>
+<li>④ 動作点と振幅——ICsat = 3.9203 mA、最大振幅は遮断側の 1.9490 Vpk です</li>
+<li>⑤ グラフ——伝達特性は傾きが利得、±1.9490 V でクリップします</li>
+<li>⑥ 罠：RL忘れ、re忘れ、バイパス誤り、RE忘れ、飽和電流、分圧のみ、飽和のβ、の7つです</li>
+<li>⑦ 逆算——Avd から ICQ、Rin から β = 100.0000 が読めます。感度は帰還で増幅されます</li>
+<li>⑧ 極限——β→∞ でも IC は 2.1159 mA、帰還あり利得はほぼ不変です</li>
+</ul>
+<p>図の縮尺：マップの電力棒は 5.2 px/mW です。①の上段は 19 px/V、下段は 95 px/mA です。②は横 300 px/0.1200 V・縦 200 px/6.0000 mA です。③の利得棒は 2.2 px/倍、Rac の棒は 0.082 px/Ω、Rin の棒は 0.0185 px/Ω です。④は横 24 px/V・縦 210 px/8.6000 mA です。⑤は横 2.5 px/mV・縦 210 px/4.6000 V です。⑥は罠ごとに縮尺が違い、棒の数値が真値です。⑦の感度の棒は 9 px/% です。⑧の上段は横が β の対数軸・縦 196 px/mA、下段の棒は 11 px/倍・0.85 px/mS・38 px/mA です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-transistorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、電力の棒（供給26.7912、トランジスタ11.9542、RC7.5972、RE3.8749mW）。"></svg>
+<script type="application/json" id="scene-transistorAuditMap-map">{"type":"transistorAuditMap","phase":"map","kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"vtV":0.025875,"beta":100,"isA":1e-14,"vccV":12,"r1Ohm":33000,"r2Ohm":10000,"rcOhm":2000,"reTotOhm":1000,"re1Ohm":100,"rlOhm":2000,"rsOhm":1000,"vceSatV":0.2,"vaV":100,"dvbeDtMvK":-2,"betaPctPerK":0.7,"vovV":0.25}</script>
+
+<div class="step" id="step1">
+<h2>① 電流増幅の監査：IE = IC+IB、動作点は連立で解く</h2>
+<p>電流増幅を監査します。節点では IE = IC+IB、電流増幅は IC = β·IB です。α = β/(β+1) = 0.990099、1−α = 0.009901 で、IE と IC の差はちょうど IB の分、IC に対して 1.0000% です。ベース分圧は、ベース電流が負荷になるため、テブナン等価回路（Vth = VCC·R2/(R1+R2) = 2.7907 V、Rth = R1∥R2 = 7674.4186 Ω）で負荷込みに解きます。動作点は、Vth = IB·Rth+VBE+IE·RE合計 と VBE = Vt·ln(IC/IS) を連立して反復で解きます。下表のとおり、IBQ = 19.4899 µA、ICQ = 1.9490 mA、IEQ = 1.9685 mA、VBEQ = 0.6726 V、VE = 1.9685 V、VB = 2.6411 V、VC = 8.1020 V、VCEQ = 6.1335 V です。分圧の無負荷電圧 2.7907 V から VB が 0.1496 V 下がるのは、IB·Rth の降下（ベース負荷）です。分圧電流は R1 経由 283.6023 µA、R2 経由 264.1124 µA で、その差がちょうど IBQ になります。電力も監査します。供給電力 Psupply = 26.7912 mW は、トランジスタの PQ = VCEQ·ICQ = 11.9542 mW、ベース接合の IBQ·VBEQ = 0.0131 mW、RC の 7.5972 mW、RE の 3.8749 mW、R1 の 2.6542 mW、R2 の 0.6976 mW に配分され、合計が供給電力に一致します。図では、電圧の階段（VCC→VC→VB→VE）と電流の棒（IB は真の縮尺で IC の 1.0000%）が見えます。次の②では、指数の傾き gm を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>量</th><th>値</th></tr>
+<tr><td>IBQ</td><td>19.4899 µA</td><td>VE</td><td>1.9685 V</td></tr>
+<tr><td>ICQ</td><td>1.9490 mA</td><td>VB</td><td>2.6411 V</td></tr>
+<tr><td>IEQ</td><td>1.9685 mA</td><td>VC</td><td>8.1020 V</td></tr>
+<tr><td>VBEQ</td><td>0.6726 V</td><td>VCEQ</td><td>6.1335 V</td></tr>
+</table>
+<table>
+<tr><th>電力</th><th>Psupply</th><th>PQ</th><th>ベース</th><th>RC</th><th>RE</th><th>R1</th><th>R2</th></tr>
+<tr><td>mW</td><td>26.7912</td><td>11.9542</td><td>0.0131</td><td>7.5972</td><td>3.8749</td><td>2.6542</td><td>0.6976</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transistorAuditMap-current" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電流増幅の監査。上段は電圧の階段（VCC12.0000、VC8.1020、VB2.6411、VE1.9685V）とVBE=0.6726V。下段は電流の棒でIBは真の縮尺。"></svg>
+<script type="application/json" id="scene-transistorAuditMap-current">{"type":"transistorAuditMap","phase":"current","kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"vtV":0.025875,"beta":100,"isA":1e-14,"vccV":12,"r1Ohm":33000,"r2Ohm":10000,"rcOhm":2000,"reTotOhm":1000,"re1Ohm":100,"rlOhm":2000,"rsOhm":1000,"vceSatV":0.2,"vaV":100,"dvbeDtMvK":-2,"betaPctPerK":0.7,"vovV":0.25}</script>
+<p>電流増幅の監査をします。決め手は「節点・輪・指数の3つの閉じが同時に成り立つこと」です。IE = IC+IB、VCC = IC·RC+VCE+IE·RE、VBE = Vt·ln(IC/IS) の3式と、分圧の閉じ VB = Vth−IB·Rth が監査点です。監査の手順は「分圧を無負荷で解いていないか」「VBE を 0.7000 V 固定にしていないか」「電力の合計が供給電力に一致するか」です。次の②では、相互コンダクタンスを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>ICQ = 1.9490 mA と VBEQ = 0.6726 V です。次の②では、この動作点における指数の傾き gm を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① IBQ = 19.4899 µA・ICQ = 1.9490 mA・IEQ = 1.9685 mA・VBEQ = 0.6726 V・VCEQ = 6.1335 V であること、Vth = 2.7907 V・Rth = 7674.4186 Ω でベース負荷の降下が 0.1496 V であること、電力配分（26.7912 = 11.9542+0.0131+7.5972+3.8749+2.6542+0.6976 mW）が閉じることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 相互コンダクタンスの監査：指数の微分が gm</h2>
+<p>相互コンダクタンスを監査します。IC = IS·exp(VBE/Vt) を VBE で微分すると gm = dIC/dVBE = IC/Vt になります。これは KE のダイオード方程式の微分そのもので、動作点では gm = 1.9490 mA/0.025875 V = 75.3234 mS です。小信号抵抗は rπ = β/gm = 1327.6081 Ω、re = 1/gm = 13.2761 Ω です。下表のとおり、VBE は IC = 0.2000 mA で 0.6137 V、1.0000 mA で 0.6554 V、2.0000 mA で 0.6733 V、10.0000 mA で 0.7150 V と、電流10倍で 0.059579 V だけ増えます。動作点の VBEQ = 0.6726 V は 2.0000 mA の 0.6733 V のすぐ近くにあります。gm は IC に比例するため、動作点電流が利得を直接決めます。図では、指数曲線と Q 点における接線（傾き gm）と、10倍電圧の括弧が見えます。次の③では、この gm で電圧利得を監査します。</p>
+<table>
+<tr><th>IC（mA）</th><th>0.2000</th><th>1.0000</th><th>2.0000</th><th>10.0000</th></tr>
+<tr><th>VBE（V）</th><td>0.6137</td><td>0.6554</td><td>0.6733</td><td>0.7150</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transistorAuditMap-gm" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="gmの監査。IC-VBE指数曲線とQ点の接線（gm=75.3234mS）。10倍で0.059579Vの括弧。"></svg>
+<script type="application/json" id="scene-transistorAuditMap-gm">{"type":"transistorAuditMap","phase":"gm","kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"vtV":0.025875,"beta":100,"isA":1e-14,"vccV":12,"r1Ohm":33000,"r2Ohm":10000,"rcOhm":2000,"reTotOhm":1000,"re1Ohm":100,"rlOhm":2000,"rsOhm":1000,"vceSatV":0.2,"vaV":100,"dvbeDtMvK":-2,"betaPctPerK":0.7,"vovV":0.25}</script>
+<p>相互コンダクタンスの監査をします。決め手は「gm は指数の微分で、IC/Vt に等しい」です。接線の傾きが gm に一致することと、rπ·gm = β、re·gm = 1 が閉じることが監査点です。監査の手順は「gm を β や抵抗から作っていないか」「VBE 表が10倍で 0.059579 V になっているか」です。次の③では、電圧利得を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>gm = 75.3234 mS、rπ = 1327.6081 Ω、re = 13.2761 Ω です。VBE 表は 0.6137・0.6554・0.6733・0.7150 V です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② gm = ICQ/Vt = 75.3234 mS・rπ = 1327.6081 Ω・re = 13.2761 Ω であること、VBE 表が 0.6137・0.6554・0.6733・0.7150 V で10倍電圧が 0.059579 V であること、gm が KE のダイオード方程式の微分であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 電圧利得の監査：Av = −gm·Rac、帰還で下がる</h2>
+<p>電圧利得を監査します。交流では電源 VCC は交流接地になるため、コレクタ側の負荷は Rac = RC∥RL = 1000.0000 Ω です。帰還なしの利得は Av = −gm·Rac = −75.3234（37.5386 dB）で、負号は位相が反転することを表します。バイパスなしの RE1 = 100.0000 Ω はエミッタ帰還となり、利得は Avd = −Rac/(re+RE1) = −8.8280（18.9172 dB）まで下がります。低下比は (re+RE1)/re = 8.5323 倍です。入力抵抗は、ベース側から見た Rin(base) = rπ+(β+1)RE1 = 11427.6081 Ω（エミッタ抵抗が β+1 倍されて見えます）と分圧 Rth の並列で Rin = 4591.1489 Ω です。信号源 Rs = 1.0000 kΩ 込みの総合利得は Avs = Avd·Rin/(Rin+Rs) = −7.2491（17.2056 dB）です。信号の例も監査します。入力 vb = 10.0000 mVpk では、vbe は re と RE1 の分圧で 1.1720 mVpk、ic = 0.0883 mA、ib = 0.8828 µA、出力は帰還あり −88.2799 mVpk、帰還なし −753.2343 mVpk です。入力の大部分（8.8280 mVpk）は RE1 にかかり、接合にかかるのは 1.1720 mVpk だけです。これが帰還で利得が下がる代わりに安定する仕組みです。図では、利得・Rac・Rin の棒が見えます。次の④では、動作点と振幅を監査します。</p>
+<table>
+<tr><th>利得</th><th>Av（帰還なし）</th><th>Avd（RE1帰還）</th><th>Avs（Rs込み）</th></tr>
+<tr><td>値（dB）</td><td>−75.3234（37.5386 dB）</td><td>−8.8280（18.9172 dB）</td><td>−7.2491（17.2056 dB）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transistorAuditMap-gain" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電圧利得の監査。利得の棒（75.3234、8.8280、7.2491）、Racの棒（RC・RL2000、Rac1000Ω）、Rinの棒（Rth7674.4186、Rin(base)11427.6081、Rin4591.1489Ω）。"></svg>
+<script type="application/json" id="scene-transistorAuditMap-gain">{"type":"transistorAuditMap","phase":"gain","kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"vtV":0.025875,"beta":100,"isA":1e-14,"vccV":12,"r1Ohm":33000,"r2Ohm":10000,"rcOhm":2000,"reTotOhm":1000,"re1Ohm":100,"rlOhm":2000,"rsOhm":1000,"vceSatV":0.2,"vaV":100,"dvbeDtMvK":-2,"betaPctPerK":0.7,"vovV":0.25}</script>
+<p>電圧利得の監査をします。決め手は「交流負荷は並列、帰還は RE1 だけ、入力抵抗は分圧と並列」です。Avd を −Rac/(re+RE1) と −gm·Rac/(1+gm·RE1) の2経路で確かめることと、vout = −ic·Rac が閉じることが監査点です。監査の手順は「RL を落としていないか」「バイパスした 900.0000 Ω を帰還に入れていないか」「Rin に分圧を並列に入れたか」です。次の④では、動作点と振幅を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>Av = −75.3234、Avd = −8.8280、Avs = −7.2491 です。Rin(base) = 11427.6081 Ω、Rin = 4591.1489 Ω です。10.0000 mVpk 入力で出力は −88.2799 mVpk（帰還あり）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Rac = 1000.0000 Ω・Av = −75.3234（37.5386 dB）・Avd = −8.8280（18.9172 dB）・低下比 8.5323 倍であること、Rin(base) = 11427.6081 Ω・Rin = 4591.1489 Ω・Avs = −7.2491 であること、10.0000 mVpk で vbe = 1.1720 mV・ic = 0.0883 mA・出力 −88.2799 mVpk であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 動作点と振幅の監査：決めるのは小さい方</h2>
+<p>動作点と振幅を監査します。飽和電流は ICsat = (VCC−VCEsat)/(RC+RE合計/α) = 3.9203 mA、IBsat = 39.2027 µA です。IBQ/IBsat = 0.4972 で、動作点は飽和までの約半分の位置にあります。IB = 50.0000 µA を流しても IC は 3.9203 mA で頭打ちになり、強制βは 78.4053 まで下がります。最大無歪み振幅は、遮断側（IC が 0 になる側）の ICQ·Rac = 1.9490 Vpk と、飽和側の VCEQ−VCEsat = 5.9335 Vpk の小さい方で決まり、遮断側の 1.9490 Vpk（3.8980 Vpp）です。最大入力は帰還あり 220.7744 mVpk、帰還なし 25.8750 mVpk で、帰還なしの値はちょうど Vt そのものです（ic_pk = ICQ で線形近似が破れる境目です）。最大出力は Po,max = Vpk²/(2RL) = 0.9496 mW、供給電力に対する効率上限は 3.5446% です。これは抵抗負荷のこの回路の上限で、変圧器結合などの理想条件での A級理想 25.0000% とは条件が違います（分圧と RE の消費と Rac での電流制限が効きます）。Early 効果も監査します。ro = VA/ICQ = 51308.5269 Ω で、ro 込みの利得は −73.8834（−1.9117%）です。負荷線では、直流負荷線が VCE = 12.0000 V（IC = 0）から IC = 3.9867 mA（VCE = 0）へ、交流負荷線が Q 点を通って VCE = 8.0825 V（IC = 0）へ引かれます。交流負荷線の飽和側の電流 7.8825 mA は直流の ICsat = 3.9203 mA とは別物です（交流ではコンデンサが直流分を遮るためです）。出力特性（VA = 100.0000 V モデル）では IB = 20.0000 µA で IC = 2.0400 mA（VCE = 2.0000 V）、2.1227 mA（6.1335 V）、2.2000 mA（10.0000 V）と傾きます。図では、出力特性と2本の負荷線と Q 点と振幅の括弧が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>量</th><th>値</th></tr>
+<tr><td>ICsat・IBsat</td><td>3.9203 mA・39.2027 µA</td><td>最大振幅</td><td>1.9490 Vpk</td></tr>
+<tr><td>IBQ/IBsat</td><td>0.4972</td><td>最大入力（帰還あり）</td><td>220.7744 mVpk</td></tr>
+<tr><td>遮断側・飽和側</td><td>1.9490・5.9335 Vpk</td><td>最大入力（帰還なし）</td><td>25.8750 mVpk</td></tr>
+<tr><td>Po,max・効率上限</td><td>0.9496 mW・3.5446%</td><td>ro・Av（ro込み）</td><td>51308.5269 Ω・−73.8834</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transistorAuditMap-qpoint" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="動作点の監査。出力特性（IB=10、20、30µA）と直流・交流負荷線、Q点（6.1335V、1.9490mA）、遮断側1.9490Vpkの括弧。"></svg>
+<script type="application/json" id="scene-transistorAuditMap-qpoint">{"type":"transistorAuditMap","phase":"qpoint","kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"vtV":0.025875,"beta":100,"isA":1e-14,"vccV":12,"r1Ohm":33000,"r2Ohm":10000,"rcOhm":2000,"reTotOhm":1000,"re1Ohm":100,"rlOhm":2000,"rsOhm":1000,"vceSatV":0.2,"vaV":100,"dvbeDtMvK":-2,"betaPctPerK":0.7,"vovV":0.25}</script>
+<p>動作点と振幅の監査をします。決め手は「振幅は遮断側と飽和側の小さい方、交流と直流の飽和電流は別物」です。交流負荷線の傾きが −1/Rac であることと、最大入力（帰還なし）が Vt に一致することが監査点です。監査の手順は「効率上限 3.5446% を A級理想 25.0000% と混同していないか」「交流の 7.8825 mA と直流の 3.9203 mA を分けたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>ICsat = 3.9203 mA、最大振幅は 1.9490 Vpk（遮断側）、最大入力は 220.7744 mVpk（帰還あり）・25.8750 mVpk（帰還なし）です。Po,max = 0.9496 mW、効率上限は 3.5446% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ ICsat = 3.9203 mA・IBsat = 39.2027 µA・IBQ/IBsat = 0.4972・強制β = 78.4053 であること、最大振幅が遮断側 1.9490 Vpk（飽和側 5.9335 Vpk）で最大入力が 220.7744・25.8750 mVpk であること、Po,max = 0.9496 mW・効率 3.5446%・ro = 51308.5269 Ω・Av（ro込み）= −73.8834 であること、交流の飽和側 7.8825 mA と直流の 3.9203 mA が別物であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：傾きが利得、平らな所がクリップ</h2>
+<p>グラフを監査します。伝達特性（vout 対 vb）では、直線の傾きが電圧利得そのものです。帰還ありは傾き −8.8280 の緩い直線、帰還なしは傾き −75.3234 の急な直線で、どちらも負の傾き（反転）です。帰還なしは vb = ±25.8750 mVpk で ±1.9490 V の振幅限界に届き、それ以上は平らにクリップします。vb = 50.0000 mVpk では −3766.1716 mVpk が要求されますが、実際は −1.9490 V で頭打ちになります。vb = 10.0000 mVpk の点では、帰還あり −88.2799 mVpk、帰還なし −753.2343 mVpk です。④の負荷線のグラフでは、直流負荷線と Q 点の交わりが動作点、交流負荷線の傾き −1/Rac と Q 点から遮断側の端までの水平距離が最大振幅 1.9490 Vpk を与えます。出力特性のグラフでは、IB = 10.0000 µA ごとの曲線の間隔が β·ΔIB = 1.0000 mA で、Early 効果による右上がりの傾き（IB = 20.0000 µA で VCE = 2.0000 V の 2.0400 mA から 10.0000 V の 2.2000 mA へ）が ro を表します。図では、伝達特性の2本の直線とクリップと3つの点が見えます。次の⑥では、罠7つを監査します。</p>
+<svg class="fig" data-scene="scene-transistorAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。伝達特性は帰還あり傾き−8.8280、帰還なし−75.3234で±1.9490Vでクリップ。10mVの点は−88.2799と−753.2343mV。"></svg>
+<script type="application/json" id="scene-transistorAuditMap-graph">{"type":"transistorAuditMap","phase":"graph","kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"vtV":0.025875,"beta":100,"isA":1e-14,"vccV":12,"r1Ohm":33000,"r2Ohm":10000,"rcOhm":2000,"reTotOhm":1000,"re1Ohm":100,"rlOhm":2000,"rsOhm":1000,"vceSatV":0.2,"vaV":100,"dvbeDtMvK":-2,"betaPctPerK":0.7,"vovV":0.25}</script>
+<p>グラフの監査をします。決め手は「傾きは利得、平らな所は振幅限界、折れ点は Vt」です。グラフの傾きを縮尺で割って利得に戻ることと、クリップの水準が ±1.9490 V であることが監査点です。監査の手順は「反転（負の傾き）を描いたか」「要求値 −3766.1716 mVpk と実際のクリップを分けたか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>傾きは −8.8280（帰還あり）と −75.3234（帰還なし）、クリップは ±1.9490 V、折れ点は ±25.8750 mVpk です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 伝達特性の傾きが −8.8280 と −75.3234 であること、±1.9490 V でクリップし折れ点が ±25.8750 mVpk であること、10.0000 mVpk の点が −88.2799・−753.2343 mVpk で 50.0000 mVpk の要求が −3766.1716 mVpk であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「Av = −gm·RC = −150.6469」——負荷の取り違えです。RL を忘れると利得がちょうど2倍になります。正しくは Rac = RC∥RL で −75.3234 です。罠②：「Avd ≈ −Rac/RE1 = −10.0000」——re の取り違えです。re = 13.2761 Ω を落とすと誤差は 13.2761% になり、正しくは −8.8280 です。罠③：「Av = −RC/RE合計 = −2.0000」——バイパスの取り違えです。帰還に入るのはバイパスなしの RE1 = 100.0000 Ω だけで、900.0000 Ω は交流では短絡されます。罠④：「VCE = VCC−IC·RC = 8.1020 V」——RE の取り違えです。8.1020 V は VC で、VCEQ は VE = 1.9685 V を引いた 6.1335 V です。罠⑤：「ICsat = VCC/RC = 6.0000 mA」——飽和の取り違えです。RC と RE/α の両方と VCEsat が効き、正しくは 3.9203 mA です。罠⑥：「IB は分圧と VBE だけで決まる：IB = 275.9893 µA → IC = 27.5989 mA」——ベース負荷の取り違えです。IE·RE合計の降下を忘れると IC は飽和電流の7倍を要求します。正しくは連立で解いた 1.9490 mA です。罠⑦：「β は飽和でも 100.0000」——β の取り違えです。飽和では強制βが 78.4053 まで下がります。続きとして「電流を増やせば帰還ありでも利得が比例して増える」も罠で、IC を 1.0000 mA から 4.0000 mA へ4倍にしても Avd は −7.9444 から −9.3924 へしか変わりません（帰還が利得を抵抗比に固定するためです）。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①RL忘れ</td><td>−150.6469</td><td>−75.3234（Rac = RC∥RL）</td></tr>
+<tr><td>②re忘れ</td><td>−10.0000</td><td>−8.8280（誤差 13.2761%）</td></tr>
+<tr><td>③バイパス誤り</td><td>−2.0000</td><td>−8.8280（RE1だけ帰還）</td></tr>
+<tr><td>④RE忘れ</td><td>8.1020 V</td><td>6.1335 V（VCではなくVCE）</td></tr>
+<tr><td>⑤飽和電流</td><td>6.0000 mA</td><td>3.9203 mA</td></tr>
+<tr><td>⑥分圧のみ</td><td>27.5989 mA</td><td>1.9490 mA（連立で解く）</td></tr>
+<tr><td>⑦飽和のβ</td><td>100.0000</td><td>78.4053（強制β）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transistorAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（−150.6469対−75.3234、−10.0000対−8.8280、−2.0000対−8.8280、8.1020対6.1335V、6.0000対3.9203mA、27.5989対1.9490mA、100.0000対78.4053）。"></svg>
+<script type="application/json" id="scene-transistorAuditMap-trap">{"type":"transistorAuditMap","phase":"trap","kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"vtV":0.025875,"beta":100,"isA":1e-14,"vccV":12,"r1Ohm":33000,"r2Ohm":10000,"rcOhm":2000,"reTotOhm":1000,"re1Ohm":100,"rlOhm":2000,"rsOhm":1000,"vceSatV":0.2,"vaV":100,"dvbeDtMvK":-2,"betaPctPerK":0.7,"vovV":0.25}</script>
+<p>罠の検出には、指数・並列・飽和への立ち返りが必要です。「負荷は並列か、帰還は RE1 だけか、電流は飽和の手前か、動作点は連立で解いたか」に立ち返れば、7つの罠はすべて防げます。①と③の罠では交流回路の切り分けが、⑥と⑦の罠では動作点と飽和の切り分けが検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は −75.3234、罠②は −8.8280、罠③は −8.8280、罠④は 6.1335 V、罠⑤は 3.9203 mA、罠⑥は 1.9490 mA、罠⑦は 78.4053 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Av が −150.6469 ではなく −75.3234 であること、Avd が −10.0000 ではなく −8.8280（誤差 13.2761%）であること、−RC/RE合計 = −2.0000 が誤りであること、VCEQ が 8.1020 ではなく 6.1335 V であること、ICsat が 6.0000 ではなく 3.9203 mA であること、分圧のみの 27.5989 mA が誤りであること、強制βが 78.4053 で帰還あり利得が −7.9444→−9.3924 とほぼ不変であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：利得と Rin から読む</h2>
+<p>逆算を監査します。帰還あり利得 Avd = −8.8280 からは re = Rac/|Avd|−RE1 = 13.2761 Ω、さらに ICQ = Vt/re = 1.9490 mA が読めます。入力抵抗 Rin = 4591.1489 Ω からは Rin(base) = 11427.6081 Ω、さらに β = (Rin(base)−RE1)/(re+RE1) = 100.0000 が読めます。感度も監査します。Avd の測定誤差 ±1.0000% は IC の逆算に +9.2274% / −7.9347% として効きます。re が「Rac/|Avd| と RE1 の差」という小さな差し引きで決まるため、帰還が逆算感度を増幅します。Rin の誤差 ±1.0000% は β に +2.5490% / −2.4742% として効きます。接合そのものの感度では、VBE の ±1.0000 mV が IC を ×1.0394 / ×0.9621（+3.9404%）変えます（これは VBE を直接駆動した場合の指数の感度で、この回路では RE の帰還が実際の変化を抑えます）。図では、逆算の鎖と感度の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<svg class="fig" data-scene="scene-transistorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Avd−8.8280→re13.2761Ω→ICQ1.9490mA、Rin4591.1489Ω→Rin(base)11427.6081Ω→β100.0000。感度はIC+9.2274/−7.9347%、β+2.5490/−2.4742%。"></svg>
+<script type="application/json" id="scene-transistorAuditMap-inverse">{"type":"transistorAuditMap","phase":"inverse","kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"vtV":0.025875,"beta":100,"isA":1e-14,"vccV":12,"r1Ohm":33000,"r2Ohm":10000,"rcOhm":2000,"reTotOhm":1000,"re1Ohm":100,"rlOhm":2000,"rsOhm":1000,"vceSatV":0.2,"vaV":100,"dvbeDtMvK":-2,"betaPctPerK":0.7,"vovV":0.25}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。Avd から re を経て ICQ を、Rin から Rin(base) を経て β を割り出します。感度の非対称（+9.2274% と −7.9347%）と増幅が監査点です。逆算の閉じの点検は、読み取った ICQ = 1.9490 mA から gm と Avd へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>re = 13.2761 Ω、ICQ = 1.9490 mA（感度 +9.2274% / −7.9347%）、β = 100.0000（感度 +2.5490% / −2.4742%）です。VBE ±1.0000 mV は IC を ×1.0394 / ×0.9621 変えます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ re = Rac/|Avd|−RE1 = 13.2761 Ω から ICQ = 1.9490 mA が読めること、感度が +9.2274% / −7.9347% であること、Rin から β = 100.0000 が読め感度が +2.5490% / −2.4742% であること、VBE ±1.0000 mV が ×1.0394 / ×0.9621（+3.9404%）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：β・温度・MOSFET</h2>
+<p>変化と極限を監査します。β を変えると、下表のとおり β = 50.0000 で IC = 1.8066 mA・Avd = −8.7472・Rin = 3308.6420 Ω、β = 200.0000 で 2.0290 mA・−8.8690・5732.2303 Ω、β = 1000.0000 で 2.0980 mA・−8.9021・7184.0535 Ω です。β→∞ の極限では IB→0 で VB→Vth となり、IC→2.1159 mA、Avd→−8.9104、Rin→Rth = 7674.4186 Ω に近づきます。帰還あり利得は β にほぼ依りません。安定係数は S = 8.0618、(β+1)RE合計/Rth = 13.1606 で、エミッタ帰還が分圧抵抗より支配的です。温度を変えると（モデル値）、330.0000 K（β = 121.0000）で IC = 2.0314 mA（+4.2261%）・gm = 71.3697 mS、270.0000 K（β = 79.0000）で IC = 1.8556 mA（−4.7929%）・gm = 79.6814 mS です。RE合計 = 0 なら 330.0000 K の能動モデルは IC = 33.1842 mA を要求し、飽和（3.9203 mA）へ落ちます。RE が熱暴走を止めています。MOSFET と対比します（Vov = 0.2500 V のモデル、同じ ID = 1.9490 mA）。gmM = 2ID/Vov = 15.5920 mS、AvM = −15.5920 で、BJT との比は 4.8309 です。gm/ID は BJT が 1/Vt = 38.6473 /V、MOS が 2/Vov = 8.0000 /V で、BJT は同じ電流で大きな gm を得ます。RS1 = 100.0000 Ω の帰還では MOS は −6.0925 です。極限では、RE1→0 で Avd→Av = −75.3234、RL→∞ で Rac→RC となり罠①の −150.6469 が極限値になります。図では、IC(β) の曲線と漸近線、|Avd| の棒、gm の対比、温度の棒が見えます。これで監査は閉じます。β・ICQ・gm・Av・VCEQ・Rin という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>β</th><th>IC（mA）</th><th>Avd</th><th>Rin（Ω）</th></tr>
+<tr><td>50.0000</td><td>1.8066</td><td>−8.7472</td><td>3308.6420</td></tr>
+<tr><td>100.0000</td><td>1.9490</td><td>−8.8280</td><td>4591.1489</td></tr>
+<tr><td>200.0000</td><td>2.0290</td><td>−8.8690</td><td>5732.2303</td></tr>
+<tr><td>1000.0000</td><td>2.0980</td><td>−8.9021</td><td>7184.0535</td></tr>
+<tr><td>∞</td><td>2.1159</td><td>−8.9104</td><td>7674.4186</td></tr>
+</table>
+<table>
+<tr><th>T（K）</th><th>β</th><th>IC（mA）</th><th>変化率</th><th>gm（mS）</th></tr>
+<tr><td>270.0000</td><td>79.0000</td><td>1.8556</td><td>−4.7929%</td><td>79.6814</td></tr>
+<tr><td>300.0000</td><td>100.0000</td><td>1.9490</td><td>0.0000%</td><td>75.3234</td></tr>
+<tr><td>330.0000</td><td>121.0000</td><td>2.0314</td><td>+4.2261%</td><td>71.3697</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transistorAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。上段IC(β)はβ→∞で2.1159mAへ漸近。下段は|Avd|の棒、gm対比（BJT75.3234対MOS15.5920mS）、温度の棒（1.8556、1.9490、2.0314mA）。"></svg>
+<script type="application/json" id="scene-transistorAuditMap-limit">{"type":"transistorAuditMap","phase":"limit","kJK":1.38e-23,"qC":1.6e-19,"tempK":300,"vtV":0.025875,"beta":100,"isA":1e-14,"vccV":12,"r1Ohm":33000,"r2Ohm":10000,"rcOhm":2000,"reTotOhm":1000,"re1Ohm":100,"rlOhm":2000,"rsOhm":1000,"vceSatV":0.2,"vaV":100,"dvbeDtMvK":-2,"betaPctPerK":0.7,"vovV":0.25}</script>
+<p>変化と極限の監査をします。β では、IC の変化が小さく帰還あり利得がほぼ不変なことが要点です。温度では、RE が熱暴走を止めることが要点です。MOSFET対比では、gm/ID の差が要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>β 表は β→∞ で IC = 2.1159 mA・Avd = −8.9104 です。温度表は 330.0000 K で 2.0314 mA（+4.2261%）、RE = 0 では 33.1842 mA を要求します。MOS は gm = 15.5920 mS（比 4.8309）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ β 表が 1.8066・2.0290・2.0980 mA と β→∞ の 2.1159 mA・−8.9104 であること、S = 8.0618・(β+1)RE/Rth = 13.1606 であること、温度表が 330.0000 K で 2.0314 mA（+4.2261%）・270.0000 K で 1.8556 mA（−4.7929%）で RE = 0 では 33.1842 mA であること、MOS の gm = 15.5920 mS・比 4.8309・gm/ID が 38.6473 対 8.0000 /V であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第115問です。切り分けでは、小さなベース電流が β 倍のコレクタ電流を操り、指数の傾き gm = IC/Vt が利得を決め、動作点が振幅の上限を決めることを見ました。①電流増幅の監査では、動作点の連立と電力の閉じを見ました。②相互コンダクタンスの監査では、gm が KE のダイオード方程式の微分であることを見ました。③電圧利得の監査では、Rac と RE1 帰還と Rin を見ました。④動作点と振幅の監査では、飽和と遮断側で決まる最大振幅と負荷線を見ました。⑤グラフの監査では、伝達特性の傾きとクリップの読み方を見ました。⑥罠の監査では、RL忘れなど7つの取り違えを見ました。⑦逆算測定では、Avd と Rin から読む手順と感度の増幅を見ました。⑧変化と極限の監査では、β・温度・MOSFET対比を見ました。電流・指数・利得・振幅で切り分け、橋渡し量「β・ICQ・gm・Av・VCEQ・Rin」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="led-laser-audit-map.html">組み合わせ問題KG：切り分けマップ第114問 LEDとレーザーの監査——発光はEgが色を決め、レーザーは閾値で顔を変える：切り分けマップ→発光条件の監査→LEDの監査→効率の監査→レーザー閾値の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KG は指数で電圧が決まる監査です。KH は指数の傾きで増幅が決まる監査です）、<a href="semiconductor-pn-audit-map.html">組み合わせ問題KE：切り分けマップ第112問 半導体とp-n接合の監査——ドーピングは少数派を決め、接合は指数で開く：切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KE のダイオード方程式の微分が KH の gm です）、<a href="kirchhoff-audit-map.html">組み合わせ問題JB：切り分けマップ第83問 キルヒホッフの監査——節点では電流が保存し、輪では電圧が閉じる：切り分けマップ→節点の監査→輪の監査→電力の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JB の節点と輪の閉じが KH の動作点を決めます）、<a href="resistor-series-parallel-map.html">組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</a>（IL の分圧・並列・電力配分が KH の土台です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTransistorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
