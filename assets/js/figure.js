@@ -24722,6 +24722,224 @@ function pairProductionAuditMapForces(data) {
   pairProductionAuditMapDerived(data);
   return [];
 }
+function xrayAttenuationAuditMapDerived(data) {
+  const mec2keV = data.mec2keV, na = data.na, reCm = data.reCm;
+  const pePb100 = data.pePb100;
+  const mats = {
+    Pb: { Z: data.pbZ, A: data.pbA, rho: data.pbRho },
+    Al: { Z: data.alZ, A: data.alA, rho: data.alRho },
+    Sn: { Z: data.snZ, A: data.snA, rho: data.snRho },
+  };
+  const kEdgeKeV = data.kEdgeKeV, jump = data.jump, pairThKeV = data.pairThKeV;
+  const pairPb = { 2000: data.pp2MeV, 5000: data.pp5MeV, 10000: data.pp10MeV, 20000: data.pp20MeV };
+  const ppAsym = data.ppAsym, buildupB = data.buildupB;
+  const invXcm = data.invXcm, invT = data.invT, porousF = data.porousF;
+  // X線の減衰の監査：質量減弱係数は光電・コンプトン・対生成の三成分の和で、
+  // μ=ρ(μ/ρ)、I=I0 exp(−μx)（狭いビーム）。半価層=ln2/μ は単一エネルギー
+  // でのみ定数で、2エネルギー線束ではビーム硬化で第2半価層が伸びる。
+  // 光電は (Z³/A)E⁻³、コンプトンは Klein–Nishina 全断面積 σ_e(α) から
+  // N_A(Z/A)σ_e、対生成は 1022keV 以下で厳密に 0（KC のしきい値）。
+  // 橋渡し量は μ/ρ の三成分・μ・半価層・交差エネルギー・透過率 T。
+  // m_ec²=510.99895keV で計算し、表示は小数4桁、判定は厳密値から行う。
+  const sigmaE = (E) => { // Klein–Nishina 全断面積（電子1個、cm²）
+    const a = E / mec2keV;
+    return 2 * Math.PI * reCm * reCm * ((1 + a) / (a * a) * (2 * (1 + a) / (1 + 2 * a) - Math.log(1 + 2 * a) / a) + Math.log(1 + 2 * a) / (2 * a) - (1 + 3 * a) / Math.pow(1 + 2 * a, 2));
+  };
+  const peOf = (m, E) => pePb100 * ((mats[m].Z ** 3 / mats[m].A) / (82 ** 3 / 207.2)) * Math.pow(100 / E, 3);
+  const cOf = (m, E) => na * (mats[m].Z / mats[m].A) * sigmaE(E);
+  const ppOf = (m, E) => {
+    if (E <= pairThKeV) return 0;
+    const base = pairPb[E];
+    if (base === undefined) return NaN;
+    return base * ((mats[m].Z * mats[m].Z / mats[m].A) / (82 * 82 / 207.2));
+  };
+  const totOf = (m, E) => peOf(m, E) + cOf(m, E) + ppOf(m, E);
+  const muOf = (m, E) => totOf(m, E) * mats[m].rho;
+  const hvlOf = (m, E) => Math.log(2) / muOf(m, E); // cm
+  const rowOf = (m, E) => {
+    const pe = peOf(m, E), c = cOf(m, E), pp = ppOf(m, E), tot = pe + c + pp, mu = tot * mats[m].rho;
+    return { mat: m, E, pe, c, pp, tot, mu, hvlCm: Math.log(2) / mu, hvlMm: Math.log(2) / mu * 10, tvlCm: Math.log(10) / mu, fPe: 100 * pe / tot, fC: 100 * c / tot, fPp: 100 * pp / tot };
+  };
+  // ①三出口：Pb/Al × 100keV/5MeV の成分と割合。
+  const exitRows = [rowOf('Pb', 100), rowOf('Pb', 5000), rowOf('Al', 100), rowOf('Al', 5000)];
+  const sigBarn = [50, 100, 5000].map((E) => ({ E, barn: sigmaE(E) / 1e-24 }));
+  // ②半価層：十価層、10⁻⁶ までの半価層数、代表透過率。
+  const hvlCount1e6 = Math.log(1e6) / Math.log(2);
+  const thick1e6Pb100Mm = Math.log(1e6) / muOf('Pb', 100) * 10;
+  const tPb1mm = Math.exp(-muOf('Pb', 100) * 0.1);
+  const tAl1cm = Math.exp(-muOf('Al', 100) * 1.0);
+  // ③スケーリング：光電比32.7028、対生成比0.1929、交差エネルギー（二分法）。
+  const peRatioPbAl = (82 ** 3 / 207.2) / (13 ** 3 / 27.0);
+  const ppRatioAlPb = (13 * 13 / 27.0) / (82 * 82 / 207.2);
+  const crossOf = (m) => {
+    let lo = 30, hi = 3000;
+    for (let k = 0; k < 100; k++) { const mid = (lo + hi) / 2; if (peOf(m, mid) > cOf(m, mid)) lo = mid; else hi = mid; }
+    const E = (lo + hi) / 2;
+    return { mat: m, E, val: peOf(m, E) };
+  };
+  const crossPb = crossOf('Pb'), crossAl = crossOf('Al');
+  // ④吸収端と硬化：Pb K端88keV（跳躍比5.0）と 50+150keV 等強度線束。
+  const cEdge = cOf('Pb', kEdgeKeV);
+  const edgeAbove = { pe: peOf('Pb', kEdgeKeV) };
+  edgeAbove.tot = edgeAbove.pe + cEdge; edgeAbove.mu = edgeAbove.tot * 11.34; edgeAbove.hvlMm = Math.log(2) / edgeAbove.mu * 10;
+  const edgeBelow = { pe: edgeAbove.pe / jump };
+  edgeBelow.tot = edgeBelow.pe + cEdge; edgeBelow.mu = edgeBelow.tot * 11.34; edgeBelow.hvlMm = Math.log(2) / edgeBelow.mu * 10;
+  const mu50 = muOf('Pb', 50), mu150 = muOf('Pb', 150);
+  const hardT = (xCm) => 0.5 * Math.exp(-mu50 * xCm) + 0.5 * Math.exp(-mu150 * xCm);
+  const hardRows = [0.05, 0.1, 0.2, 0.3, 0.5, 1.0].map((xmm) => ({ xmm, T: hardT(xmm / 10), muEff: -Math.log(hardT(xmm / 10)) / (xmm / 10) }));
+  const thickFor = (target) => { let lo = 0, hi = 5; for (let k = 0; k < 100; k++) { const mid = (lo + hi) / 2; if (hardT(mid) > target) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+  const hvl1Mm = thickFor(0.5) * 10, hvl12Mm = thickFor(0.25) * 10;
+  const hvl2Mm = hvl12Mm - hvl1Mm, hvlRatio = hvl2Mm / hvl1Mm;
+  const hvl150Mm = Math.log(2) / mu150 * 10, hvl50Mm = Math.log(2) / mu50 * 10;
+  // ⑤グラフ：Pb μ/ρ(E) 表（最小は2MeV付近）と漸近0.0450。
+  const graphRows = [100, 500, 1000, 2000, 5000, 10000, 20000].map((E) => rowOf('Pb', E));
+  const graphMin = graphRows.reduce((a, b) => (b.tot < a.tot ? b : a));
+  const c20MeV = cOf('Pb', 20000);
+  // ⑥罠：μ/ρ で半価層を誤る値、ビルドアップ、コンプトン散乱光子の残存。
+  const wrongHvlCm = Math.log(2) / totOf('Pb', 100);
+  const narrow3 = Math.pow(0.5, 3), broad3 = narrow3 * buildupB;
+  const ePrime90 = (E) => E / (1 + E / mec2keV);
+  const trapCompton = { E: 100, Ep: ePrime90(100), recoil: 100 - ePrime90(100) };
+  // ⑦逆算：Pb x=0.500cm、T=0.0100 → μ → μ/ρ → E（二分法、pp=0 の枝）。
+  const invMu = -Math.log(invT) / invXcm, invMur = invMu / 11.34;
+  const eFromMur = (mur) => { let lo = 100, hi = pairThKeV; for (let k = 0; k < 100; k++) { const mid = (lo + hi) / 2; if (peOf('Pb', mid) + cOf('Pb', mid) > mur) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+  const invE = eFromMur(invMur);
+  const invSens = [0.009, 0.011].map((Tv) => { const mur = -Math.log(Tv) / invXcm / 11.34; return { T: Tv, mur, E: eFromMur(mur) }; });
+  // ⑧変化と極限：多孔質Pb（ρ×0.9）、Sn 100keV、E→0 の ×8、E→∞ の漸近。
+  const porous = { mu: muOf('Pb', 100) * porousF, hvlMm: Math.log(2) / (muOf('Pb', 100) * porousF) * 10, mur: totOf('Pb', 100) };
+  const snRow = rowOf('Sn', 100);
+  const pe50 = peOf('Pb', 50), pe100 = peOf('Pb', 100);
+  // ---- 図の幾何（400×320、すべて物理量×縮尺） ----
+  const pt = (x, y) => ({ x, y });
+  const seg = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
+  const barH = (x, y, val, scale, hh) => ({ x, y, h: hh || 9, val, scale, w: val * scale, endX: x + val * scale });
+  // ⓪マップ：8箱＋下段は Pb の割合帯（100keV と 5MeV、300px=100%）。
+  const mapBoxes = [
+    { x: 6, y: 36, w: 90, h: 46 }, { x: 105, y: 36, w: 90, h: 46 },
+    { x: 204, y: 36, w: 90, h: 46 }, { x: 303, y: 36, w: 90, h: 46 },
+    { x: 303, y: 92, w: 90, h: 46 }, { x: 204, y: 92, w: 90, h: 46 },
+    { x: 105, y: 92, w: 90, h: 46 }, { x: 6, y: 92, w: 90, h: 46 },
+  ];
+  const mapArrows = [
+    seg(96, 59, 105, 59), seg(195, 59, 204, 59), seg(294, 59, 303, 59),
+    seg(348, 82, 348, 92), seg(303, 115, 294, 115), seg(204, 115, 195, 115), seg(105, 115, 96, 115),
+  ];
+  const stackOf = (r, x, y) => {
+    const wPe = r.fPe * 3, wC = r.fC * 3, wPp = r.fPp * 3;
+    return { x, y, h: 12, wPe, wC, wPp, xC: x + wPe, xPp: x + wPe + wC, endX: x + wPe + wC + wPp, row: r };
+  };
+  const mapG = { boxes: mapBoxes, arrows: mapArrows, stacks: [stackOf(exitRows[0], 60, 176), stackOf(exitRows[1], 60, 212)] };
+  // ①三出口：4本の割合帯（300px=100%）。
+  const exitsG = { stacks: exitRows.map((r, i) => stackOf(r, 60, 64 + i * 56)) };
+  // ②半価層：上段 T(n)=2^-n（n=0..4）、下段 半価層の対数棒（mm）。
+  const hvX = (n) => 60 + n * 75, hvY = (T) => 140 - T * 100;
+  const hvCurve = [];
+  for (let k = 0; k <= 40; k++) { const n = k * 0.1; hvCurve.push({ n, T: Math.pow(0.5, n), x: hvX(n), y: hvY(Math.pow(0.5, n)) }); }
+  const hvlG = {
+    xOf: hvX, yOf: hvY, curve: hvCurve,
+    axisX: seg(60, 140, 365, 140), axisY: seg(60, 140, 60, 36),
+    dots: [1, 2, 3].map((n) => ({ n, T: Math.pow(0.5, n), x: hvX(n), y: hvY(Math.pow(0.5, n)) })),
+    dash: seg(hvX(1), hvY(0.5), hvX(1), 140),
+    logBars: exitRows.map((r, i) => {
+      const v = Math.log10(r.hvlMm) + 1; // 0.1mm を原点
+      return Object.assign(barH(110, 182 + i * 20, v, 70, 9), { tag: r.mat + r.E, hvlMm: r.hvlMm, logv: v });
+    }),
+  };
+  // ③スケーリング：対数–対数 pe/C 曲線（E=50..1000keV）。
+  const scX = (E) => 60 + (Math.log10(E) - Math.log10(50)) * 300 / (Math.log10(1000) - Math.log10(50));
+  const scY = (v) => 170 - (Math.log10(v) + 2) * 36;
+  const scCurve = (m, kind) => {
+    const pts = [];
+    for (let k = 0; k <= 30; k++) { const E = 50 * Math.pow(20, k / 30); const v = kind === 'pe' ? peOf(m, E) : cOf(m, E); pts.push({ E, v, x: scX(E), y: scY(v) }); }
+    return pts;
+  };
+  const scalingG = {
+    xOf: scX, yOf: scY,
+    axisX: seg(60, 252, 365, 252), axisY: seg(60, 252, 60, 40),
+    pePb: scCurve('Pb', 'pe'), cPb: scCurve('Pb', 'c'), peAl: scCurve('Al', 'pe'), cAl: scCurve('Al', 'c'),
+    crossPbPt: pt(scX(crossPb.E), scY(crossPb.val)), crossAlPt: pt(scX(crossAl.E), scY(crossAl.val)),
+    xTicks: [50, 100, 200, 500, 1000].map((E) => ({ E, x: scX(E), s: seg(scX(E), 252, scX(E), 256) })),
+  };
+  // ④吸収端と硬化：上段 pe の段差棒、下段 T(x) 曲線（x=0..1mm）。
+  const edX = (xmm) => 60 + xmm * 300, edY = (T) => 262 - T * 90;
+  const edCurve = [];
+  for (let k = 0; k <= 40; k++) { const xmm = k * 0.025; edCurve.push({ xmm, T: hardT(xmm / 10), x: edX(xmm), y: edY(hardT(xmm / 10)) }); }
+  const edgeG = {
+    xOf: edX, yOf: edY, curve: edCurve,
+    axisX: seg(60, 262, 365, 262), axisY: seg(60, 262, 60, 164),
+    dots: hardRows.map((r) => ({ xmm: r.xmm, T: r.T, x: edX(r.xmm), y: edY(r.T) })),
+    hvl1Seg: seg(edX(hvl1Mm), edY(0.5), edX(hvl1Mm), 262),
+    hvl12Seg: seg(edX(hvl12Mm), edY(0.25), edX(hvl12Mm), 262),
+    peBars: [
+      Object.assign(barH(150, 62, edgeBelow.pe, 26, 10), { tag: 'below' }),
+      Object.assign(barH(150, 84, edgeAbove.pe, 26, 10), { tag: 'above' }),
+    ],
+  };
+  // ⑤グラフ：上段 lnT（直線 vs 曲線）、下段 μ/ρ(E) 対数–対数。
+  const grX = (xmm) => 60 + xmm * 300, grY1 = (lnT) => 48 - lnT * 34;
+  const grStraight = [], grCurved = [];
+  for (let k = 0; k <= 20; k++) { const xmm = k * 0.05; grStraight.push({ xmm, lnT: -mu150 * xmm / 10, x: grX(xmm), y: grY1(-mu150 * xmm / 10) }); grCurved.push({ xmm, lnT: Math.log(hardT(xmm / 10)), x: grX(xmm), y: grY1(Math.log(hardT(xmm / 10))) }); }
+  const grX2 = (E) => 60 + (Math.log10(E) - 2) * 300 / (Math.log10(20000) - 2);
+  const grY2 = (v) => 262 - (Math.log10(v) + 1.6) * 34;
+  const graphG = {
+    xOf: grX, y1: grY1, straight: grStraight, curved: grCurved,
+    axisX1: seg(60, 48, 365, 48), axisY1: seg(60, 48, 60, 142),
+    x2Of: grX2, y2: grY2,
+    pts: graphRows.map((r) => ({ E: r.E, tot: r.tot, x: grX2(r.E), y: grY2(r.tot) })),
+    asymSeg: seg(60, grY2(ppAsym), 365, grY2(ppAsym)),
+    axisX2: seg(60, 272, 365, 272),
+    minPt: pt(grX2(graphMin.E), grY2(graphMin.tot)),
+  };
+  // ⑥罠：7行、誤りと正しい値の棒の対。
+  const trapRowY = (i) => 48 + i * 34;
+  const trapG = {
+    rows: [
+      { n: 1, wrong: barH(150, trapRowY(0), wrongHvlCm, 1200, 6), right: barH(150, trapRowY(0) + 15, hvlOf('Pb', 100), 1200, 6) },
+      { n: 2, wrong: barH(150, trapRowY(1), hvl1Mm, 600, 6), right: barH(150, trapRowY(1) + 15, hvl2Mm, 600, 6) },
+      { n: 3, wrong: barH(150, trapRowY(2), 1000, 0.16, 6), right: barH(150, trapRowY(2) + 15, pairThKeV, 0.16, 6) },
+      { n: 4, wrong: barH(150, trapRowY(3), edgeAbove.pe, 26, 6), right: barH(150, trapRowY(3) + 15, edgeBelow.pe, 26, 6) },
+      { n: 5, wrong: barH(150, trapRowY(4), trapCompton.recoil, 2.0, 6), right: barH(150, trapRowY(4) + 15, trapCompton.Ep, 2.0, 6) },
+      { n: 6, wrong: barH(150, trapRowY(5), narrow3, 600, 6), right: barH(150, trapRowY(5) + 15, broad3, 600, 6) },
+      { n: 7, wrong: barH(150, trapRowY(6), muOf('Pb', 100), 2.6, 6), right: barH(150, trapRowY(6) + 15, porous.mu, 2.6, 6) },
+    ],
+  };
+  // ⑦逆算：箱の鎖と E 軸の感度。
+  const invX = (E) => 210 + (E - invE) * 40;
+  const inverseG = {
+    boxes: [{ x: 16, y: 44, w: 84, h: 44 }, { x: 112, y: 44, w: 84, h: 44 }, { x: 208, y: 44, w: 84, h: 44 }, { x: 304, y: 44, w: 84, h: 44 }],
+    arrows: [seg(100, 66, 112, 66), seg(196, 66, 208, 66), seg(292, 66, 304, 66)],
+    axis: seg(60, 160, 365, 160), xOf: invX,
+    ticks: [invSens[0].E, invE, invSens[1].E].map((E) => ({ E, x: invX(E), s: seg(invX(E), 152, invX(E), 160) })),
+    centre: seg(210, 196, 210, 248),
+    minusBar: { x: 210 - Math.abs(invSens[0].E - invE) * 40, y: 210, h: 9, val: Math.abs(invSens[0].E - invE), scale: 40, w: Math.abs(invSens[0].E - invE) * 40, endX: 210 },
+    plusBar: barH(210, 226, invSens[1].E - invE, 40, 9),
+  };
+  // ⑧変化と極限：半価層の対数棒（Pb・多孔質・Sn・Al、100keV）。
+  const varyRows = [
+    { tag: 'Pb', hvlMm: hvlOf('Pb', 100) * 10 },
+    { tag: 'porous', hvlMm: porous.hvlMm },
+    { tag: 'Sn', hvlMm: snRow.hvlMm },
+    { tag: 'Al', hvlMm: hvlOf('Al', 100) * 10 },
+  ];
+  const varyG = {
+    bars: varyRows.map((r, i) => Object.assign(barH(110, 70 + i * 24, Math.log10(r.hvlMm) + 1, 90, 10), { tag: r.tag, hvlMm: r.hvlMm })),
+  };
+  return {
+    mec2keV, na, reCm, pePb100, mats, kEdgeKeV, jump, pairThKeV, ppAsym, buildupB, invXcm, invT, porousF,
+    exitRows, sigBarn, hvlCount1e6, thick1e6Pb100Mm, tPb1mm, tAl1cm,
+    peRatioPbAl, ppRatioAlPb, crossPb, crossAl,
+    cEdge, edgeAbove, edgeBelow, mu50, mu150, hardRows, hvl1Mm, hvl2Mm, hvl12Mm, hvlRatio, hvl150Mm, hvl50Mm,
+    graphRows, graphMin, c20MeV, wrongHvlCm, narrow3, broad3, trapCompton,
+    invMu, invMur, invE, invSens, porous, snRow, pe50, pe100,
+    mapG, exitsG, hvlG, scalingG, edgeG, graphG, trapG, inverseG, varyG, varyRows,
+  };
+}
+
+function xrayAttenuationAuditMapForces(data) {
+  xrayAttenuationAuditMapDerived(data);
+  return [];
+}
+
 function projectileRangeMapDerived(data) {
   const v0 = data.v0, g = data.g;
   const hHoriz = data.hHoriz, hCliff = data.hCliff, hCliffVary = data.hCliffVary;
@@ -42633,6 +42851,22 @@ if (type === 'slopeRailInductionTerminalMap') {
       derived: d,
       center: { x: 200, y: 150 }, centerDot: false,
       forces: pairProductionAuditMapForces(data),
+    };
+  }
+  if (type === 'xrayAttenuationAuditMap') {
+    const d = xrayAttenuationAuditMapDerived(data);
+    return {
+      type, phase: (data && data.phase) || 'map',
+      mec2keV: data.mec2keV, na: data.na, reCm: data.reCm, pePb100: data.pePb100,
+      pbZ: data.pbZ, pbA: data.pbA, pbRho: data.pbRho,
+      alZ: data.alZ, alA: data.alA, alRho: data.alRho,
+      snZ: data.snZ, snA: data.snA, snRho: data.snRho,
+      kEdgeKeV: data.kEdgeKeV, jump: data.jump, pairThKeV: data.pairThKeV,
+      pp2MeV: data.pp2MeV, pp5MeV: data.pp5MeV, pp10MeV: data.pp10MeV, pp20MeV: data.pp20MeV,
+      ppAsym: data.ppAsym, buildupB: data.buildupB, invXcm: data.invXcm, invT: data.invT, porousF: data.porousF,
+      derived: d,
+      center: { x: 200, y: 150 }, centerDot: false,
+      forces: xrayAttenuationAuditMapForces(data),
     };
   }
   if (type === 'projectileRangeMap') {
@@ -76107,6 +76341,201 @@ if (scene.type === 'projectileRangeMap') {
       if (!(g.arrows[0].x1 === g.boxes[0].x + g.boxes[0].w && g.arrows[0].x2 === g.boxes[1].x)) return ['マップの矢印が一致しません'];
     }
   }
+  if (scene.type === 'xrayAttenuationAuditMap') {
+    const d = scene.derived;
+    const near = (x, c, tol) => Math.abs(x - c) <= tol;
+    const rel = (x, c) => Math.abs(x - c) <= Math.abs(c) * 1e-9 + 1e-30;
+    const near4 = (x, c) => Math.abs(x - c) <= 5.1e-5; // 小数4桁の表示値との一致
+    const checkBarsH = (bars) => bars.every((b) => near(b.w, b.val * b.scale, 1e-9) && near(b.endX, b.x + b.w, 1e-9));
+    // 厳密式の再計算（derived とは別経路で書く）。σ_e は α の式を書き直し、
+    // 交差・半価層厚さ・逆算は二分法、硬化は exp の直接計算で検算する。
+    const mecR = 510.99895, naR = 6.02214076e23, reR = 2.8179403262e-13;
+    const sigR = (E) => { const a = E / mecR; const l = Math.log(1 + 2 * a); return 2 * Math.PI * reR * reR * ((1 + a) * (2 * (1 + a) / (1 + 2 * a) - l / a) / (a * a) + l / (2 * a) - (1 + 3 * a) / ((1 + 2 * a) * (1 + 2 * a))); };
+    const mR = { Pb: [82, 207.2, 11.34], Al: [13, 27.0, 2.70], Sn: [50, 118.7, 7.29] };
+    const peR = (m, E) => 5.3 * Math.pow(mR[m][0] / 82, 3) * (207.2 / mR[m][1]) * Math.pow(100 / E, 3);
+    const cR = (m, E) => naR * mR[m][0] / mR[m][1] * sigR(E);
+    const ppR = (m, E) => (E <= 1022 ? 0 : ({ 2000: 0.012, 5000: 0.03, 10000: 0.038, 20000: 0.042 })[E] * (mR[m][0] * mR[m][0] / mR[m][1]) / (82 * 82 / 207.2));
+    const totR = (m, E) => peR(m, E) + cR(m, E) + ppR(m, E);
+    const muR = (m, E) => totR(m, E) * mR[m][2];
+    const crossR = (m) => { let lo = 30, hi = 3000; for (let k = 0; k < 100; k++) { const mid = (lo + hi) / 2; if (peR(m, mid) > cR(m, mid)) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+    const hardTR = (x) => 0.5 * Math.exp(-muR('Pb', 50) * x) + 0.5 * Math.exp(-muR('Pb', 150) * x);
+    const thickR = (t) => { let lo = 0, hi = 5; for (let k = 0; k < 100; k++) { const mid = (lo + hi) / 2; if (hardTR(mid) > t) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+    const eFromMurR = (mur) => { let lo = 100, hi = 1022; for (let k = 0; k < 100; k++) { const mid = (lo + hi) / 2; if (peR('Pb', mid) + cR('Pb', mid) > mur) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+    // 与件：m_ec²=510.99895keV・Pb100keV光電5.3000・K端88keV・跳躍比5.0・
+    // 対生成表・漸近0.0450・B=2.5・逆算x=0.500cm・T=0.0100・多孔質0.9。
+    if (!near(d.mec2keV, 510.99895, 1e-9) || !near(d.pePb100, 5.3, 1e-12) || !near(d.kEdgeKeV, 88, 1e-12) || !near(d.jump, 5, 1e-12)) return ['与件（定数・K端）が一致しません'];
+    if (!near(d.pairThKeV, 1022, 1e-12) || !near(d.ppAsym, 0.045, 1e-15) || !near(d.buildupB, 2.5, 1e-15)) return ['与件（対生成・ビルドアップ）が一致しません'];
+    if (!near(d.invXcm, 0.5, 1e-15) || !near(d.invT, 0.01, 1e-15) || !near(d.porousF, 0.9, 1e-15)) return ['与件（逆算・多孔質）が一致しません'];
+    // ①三出口：成分の和と割合、σ_e の barn 値、対生成は1022keV以下で0。
+    {
+      const eRows = [
+        ['Pb', 100, 5.3000, 0.1174, 0.0000, 5.4174, 97.8323, 2.1677, 0.0000],
+        ['Pb', 5000, 0.0000, 0.0197, 0.0300, 0.0498, 0.0852, 39.6636, 60.2512],
+        ['Al', 100, 0.1621, 0.1429, 0.0000, 0.3049, 53.1466, 46.8534, 0.0000],
+        ['Al', 5000, 0.0000, 0.0240, 0.0058, 0.0298, 0.0043, 80.5880, 19.4077],
+      ];
+      for (let i = 0; i < 4; i++) {
+        const r = d.exitRows[i], e = eRows[i];
+        if (r.mat !== e[0] || r.E !== e[1]) return ['①三出口の行が一致しません: i=' + i];
+        if (!near4(r.pe, e[2]) || !near4(r.c, e[3]) || !near4(r.pp, e[4]) || !near4(r.tot, e[5])) return ['①成分の表が一致しません: ' + e[0] + e[1]];
+        if (!near4(r.fPe, e[6]) || !near4(r.fC, e[7]) || !near4(r.fPp, e[8])) return ['①割合の表が一致しません: ' + e[0] + e[1]];
+        if (!rel(r.pe, peR(e[0], e[1])) || !rel(r.c, cR(e[0], e[1])) || !rel(r.pp, ppR(e[0], e[1]))) return ['①成分の厳密式が一致しません: ' + e[0] + e[1]];
+        if (!rel(r.pe + r.c + r.pp, r.tot) || !near(r.fPe + r.fC + r.fPp, 100, 1e-9)) return ['①成分の和・割合の和が一致しません: ' + e[0] + e[1]];
+        if (!rel(r.mu, totR(e[0], e[1]) * mR[e[0]][2])) return ['①μ=ρ(μ/ρ)が一致しません: ' + e[0] + e[1]];
+      }
+      if (!(d.exitRows[0].pp === 0 && d.exitRows[2].pp === 0)) return ['①100keVで対生成が0であることが一致しません'];
+      if (!near4(d.sigBarn[0].barn, 0.5615) || !near4(d.sigBarn[1].barn, 0.4927) || !near4(d.sigBarn[2].barn, 0.0829)) return ['①σ_eのbarn値が一致しません'];
+      for (const s of d.sigBarn) if (!rel(s.barn, sigR(s.E) / 1e-24)) return ['①σ_eの厳密式が一致しません: E=' + s.E];
+      const g = d.exitsG;
+      for (const st of g.stacks) {
+        if (!near(st.wPe + st.wC + st.wPp, 300, 1e-9) || !near(st.endX, 360, 1e-9)) return ['①割合帯の全長が一致しません'];
+        if (!near(st.wPe, st.row.fPe * 3, 1e-9) || !near(st.xC, st.x + st.wPe, 1e-9)) return ['①割合帯の区切りが一致しません'];
+      }
+    }
+    // ②半価層：μ・半価層・十価層、10⁻⁶ の厚さ、代表透過率。
+    {
+      const eH = [
+        [61.4337, 0.1128, 0.0375], [0.5646, 12.2760, 4.0780],
+        [0.8233, 8.4187, 2.7966], [0.0805, 86.1050, 28.6035],
+      ];
+      for (let i = 0; i < 4; i++) {
+        const r = d.exitRows[i];
+        if (!near4(r.mu, eH[i][0]) || !near4(r.hvlMm, eH[i][1]) || !near4(r.tvlCm, eH[i][2])) return ['②半価層の表が一致しません: i=' + i];
+        if (!near(Math.exp(-r.mu * r.hvlCm), 0.5, 1e-12) || !near(Math.exp(-r.mu * r.tvlCm), 0.1, 1e-12)) return ['②半価層・十価層の定義が一致しません: i=' + i];
+        if (!rel(r.tvlCm / r.hvlCm, Math.log(10) / Math.log(2))) return ['②十価層/半価層の比が一致しません: i=' + i];
+      }
+      if (!near4(d.hvlCount1e6, 19.9316) || !rel(d.hvlCount1e6, Math.log(1e6) / Math.log(2))) return ['②10⁻⁶までの半価層数19.9316が一致しません'];
+      if (!near4(d.thick1e6Pb100Mm, 2.2488) || !near(Math.exp(-muR('Pb', 100) * d.thick1e6Pb100Mm / 10), 1e-6, 1e-15)) return ['②Pb100keVで2.2488mmが一致しません'];
+      if (!near4(d.tPb1mm, 0.0021) || !rel(d.tPb1mm, Math.exp(-muR('Pb', 100) * 0.1))) return ['②Pb1mm透過率0.002148が一致しません'];
+      if (!near4(d.tAl1cm, 0.4390) || !rel(d.tAl1cm, Math.exp(-muR('Al', 100) * 1))) return ['②Al1cm透過率0.4390が一致しません'];
+      const g = d.hvlG;
+      for (const p of g.curve) if (!rel(p.T, Math.pow(0.5, p.n)) || !near(p.x, 60 + p.n * 75, 1e-9) || !near(p.y, 140 - p.T * 100, 1e-9)) return ['②減衰曲線が一致しません: n=' + p.n];
+      for (const dt of g.dots) if (!near(dt.T, Math.pow(0.5, dt.n), 1e-15)) return ['②半価層の点が一致しません: n=' + dt.n];
+      if (!checkBarsH(g.logBars)) return ['②半価層の対数棒が一致しません'];
+      for (let i = 0; i < 4; i++) if (!rel(g.logBars[i].hvlMm, d.exitRows[i].hvlMm) || !near(g.logBars[i].logv, Math.log10(d.exitRows[i].hvlMm) + 1, 1e-12)) return ['②対数棒の値が一致しません: i=' + i];
+    }
+    // ③スケーリング：比32.7028・0.1929、交差414.5233/104.6642keV。
+    {
+      if (!near4(d.peRatioPbAl, 32.7028) || !rel(d.peRatioPbAl, (82 ** 3 / 207.2) / (13 ** 3 / 27))) return ['③光電比32.7028が一致しません'];
+      if (!near4(d.ppRatioAlPb, 0.1929) || !rel(d.ppRatioAlPb, (13 * 13 / 27) / (82 * 82 / 207.2))) return ['③対生成比0.1929が一致しません'];
+      if (!rel(peR('Al', 100) * d.peRatioPbAl, 5.3)) return ['③0.1621×32.7028=5.3000が一致しません'];
+      if (!rel(0.03 * d.ppRatioAlPb, ppR('Al', 5000))) return ['③0.0300×0.1929=0.005786が一致しません'];
+      if (!near4(d.crossPb.E, 414.5233) || !near4(d.crossPb.val, 0.0744) || !rel(d.crossPb.E, crossR('Pb'))) return ['③Pb交差414.5233keVが一致しません'];
+      if (!near4(d.crossAl.E, 104.6642) || !near4(d.crossAl.val, 0.1413) || !rel(d.crossAl.E, crossR('Al'))) return ['③Al交差104.6642keVが一致しません'];
+      if (!near(peR('Pb', d.crossPb.E), cR('Pb', d.crossPb.E), 1e-9) || !near(peR('Al', d.crossAl.E), cR('Al', d.crossAl.E), 1e-9)) return ['③交差でpe=Cであることが一致しません'];
+      if (!(d.crossPb.E > d.crossAl.E)) return ['③Pbの交差がAlより高いことが一致しません'];
+      if (!near4(cR('Pb', 100), 0.1174) || !near4(cR('Al', 100), 0.1429)) return ['③コンプトンの物質間比較が一致しません'];
+      const g = d.scalingG;
+      for (const p of g.pePb) if (!rel(p.v, peR('Pb', p.E)) || !near(p.x, 60 + (Math.log10(p.E) - Math.log10(50)) * 300 / (Math.log10(1000) - Math.log10(50)), 1e-9)) return ['③Pb光電曲線が一致しません: E=' + p.E];
+      for (const p of g.cPb) if (!rel(p.v, cR('Pb', p.E))) return ['③Pbコンプトン曲線が一致しません: E=' + p.E];
+      for (const p of g.peAl) if (!rel(p.v, peR('Al', p.E))) return ['③Al光電曲線が一致しません: E=' + p.E];
+      for (const p of g.cAl) if (!rel(p.v, cR('Al', p.E))) return ['③Alコンプトン曲線が一致しません: E=' + p.E];
+      if (!near(g.crossPbPt.x, 60 + (Math.log10(d.crossPb.E) - Math.log10(50)) * 300 / (Math.log10(1000) - Math.log10(50)), 1e-9)) return ['③Pb交差点の位置が一致しません'];
+      if (!(g.crossPbPt.x > g.crossAlPt.x)) return ['③交差点の左右が一致しません'];
+    }
+    // ④吸収端と硬化：跳躍比5.0、直下のほうが透過する、第2半価層6.3176倍。
+    {
+      if (!near4(d.edgeAbove.pe, 7.7773) || !near4(d.edgeAbove.tot, 7.8981) || !near4(d.edgeAbove.mu, 89.5648) || !near4(d.edgeAbove.hvlMm, 0.0774)) return ['④K端直上の表が一致しません'];
+      if (!near4(d.edgeBelow.pe, 1.5555) || !near4(d.edgeBelow.tot, 1.6763) || !near4(d.edgeBelow.mu, 19.0093) || !near4(d.edgeBelow.hvlMm, 0.3646)) return ['④K端直下の表が一致しません'];
+      if (!rel(d.edgeAbove.pe / d.edgeBelow.pe, 5) || !rel(d.edgeAbove.pe, peR('Pb', 88))) return ['④跳躍比5.0が一致しません'];
+      if (!(d.edgeBelow.hvlMm > d.edgeAbove.hvlMm)) return ['④直下の半価層が長いことが一致しません'];
+      if (!near4(d.mu50, 482.3336) || !near4(d.mu150, 19.0069) || !rel(d.mu50, muR('Pb', 50)) || !rel(d.mu150, muR('Pb', 150))) return ['④μ50・μ150が一致しません'];
+      if (!near4(d.hvl50Mm, 0.0144) || !near4(d.hvl150Mm, 0.3647)) return ['④純成分の半価層が一致しません'];
+      const eHard = [[0.05, 0.4995, 138.8281], [0.1, 0.4175, 87.3540], [0.2, 0.3419, 53.6595], [0.5, 0.1933, 32.8698], [1.0, 0.0747, 25.9384]];
+      for (const [xmm, T, me] of eHard) {
+        const r = d.hardRows.find((x) => x.xmm === xmm);
+        if (!near4(r.T, T) || !near4(r.muEff, me) || !rel(r.T, hardTR(xmm / 10))) return ['④硬化の表が一致しません: x=' + xmm];
+      }
+      let mono = true;
+      for (let k = 1; k < d.hardRows.length; k++) if (!(d.hardRows[k].muEff < d.hardRows[k - 1].muEff)) mono = false;
+      if (!mono) return ['④μ_effの単調減少が一致しません'];
+      if (!near4(d.hvl1Mm, 0.0498) || !near4(d.hvl2Mm, 0.3148) || !near4(d.hvlRatio, 6.3176)) return ['④第1・第2半価層が一致しません'];
+      if (!near(hardTR(d.hvl1Mm / 10), 0.5, 1e-9) || !near(hardTR(d.hvl12Mm / 10), 0.25, 1e-9)) return ['④半価層の定義（T=1/2・1/4）が一致しません'];
+      if (!rel(d.hvl1Mm, thickR(0.5) * 10) || !rel(d.hvl12Mm, thickR(0.25) * 10)) return ['④半価層の二分法が一致しません'];
+      if (!(d.hvl2Mm < d.hvl150Mm && d.hvl2Mm > d.hvl1Mm)) return ['④第2半価層が純150keVへ近づくことが一致しません'];
+      const g = d.edgeG;
+      for (const p of g.curve) if (!rel(p.T, hardTR(p.xmm / 10)) || !near(p.x, 60 + p.xmm * 300, 1e-9)) return ['④硬化曲線が一致しません: x=' + p.xmm];
+      if (!checkBarsH(g.peBars) || !rel(g.peBars[1].val / g.peBars[0].val, 5)) return ['④K端の棒が一致しません'];
+    }
+    // ⑤グラフ：lnT 直線 vs 曲線、μ/ρ(E) の最小2MeV、漸近0.0450。
+    {
+      const eG = [[100, 5.4174], [500, 0.1113], [1000, 0.0556], [2000, 0.0475], [5000, 0.0498], [10000, 0.0502], [20000, 0.0492]];
+      for (const [E, tot] of eG) {
+        const r = d.graphRows.find((x) => x.E === E);
+        if (!near4(r.tot, tot) || !rel(r.tot, totR('Pb', E))) return ['⑤μ/ρ(E)の表が一致しません: E=' + E];
+      }
+      if (d.graphMin.E !== 2000 || !near4(d.graphMin.tot, 0.0475)) return ['⑤最小が2MeVであることが一致しません'];
+      if (!near4(d.c20MeV, 0.0072) || !rel(d.c20MeV, cR('Pb', 20000))) return ['⑤20MeVのコンプトン残存0.007209が一致しません'];
+      if (!(d.graphRows[6].tot > d.ppAsym && d.graphMin.tot > d.ppAsym)) return ['⑤合計が漸近0.0450の上にあることが一致しません'];
+      const g = d.graphG;
+      for (const p of g.straight) if (!rel(p.lnT, -muR('Pb', 150) * p.xmm / 10)) return ['⑤lnT直線が一致しません: x=' + p.xmm];
+      for (const p of g.curved) if (!rel(p.lnT, Math.log(hardTR(p.xmm / 10)))) return ['⑤lnT曲線が一致しません: x=' + p.xmm];
+      // 曲線は直線（純150keV）より下から始まり、傾きの大きさが減る（上に凸）。
+      const slope1 = (g.curved[4].lnT - g.curved[0].lnT) / 0.2, slope2 = (g.curved[20].lnT - g.curved[16].lnT) / 0.2;
+      if (!(slope1 < slope2 && slope2 < 0)) return ['⑤硬化曲線の傾き緩和が一致しません'];
+      for (const p of g.pts) if (!rel(p.tot, totR('Pb', p.E)) || !near(p.x, 60 + (Math.log10(p.E) - 2) * 300 / (Math.log10(20000) - 2), 1e-9)) return ['⑤μ/ρ(E)の点が一致しません: E=' + p.E];
+      if (!near(g.asymSeg.y1, 262 - (Math.log10(0.045) + 1.6) * 34, 1e-9)) return ['⑤漸近線の位置が一致しません'];
+    }
+    // ⑥罠：7つの数値監査。
+    {
+      if (!near4(d.wrongHvlCm, 0.1279) || !rel(d.wrongHvlCm, Math.log(2) / totR('Pb', 100))) return ['⑥罠1（μ/ρで誤る半価層）が一致しません'];
+      if (!(d.wrongHvlCm > Math.log(2) / muR('Pb', 100) * 10)) return ['⑥罠1の向きが一致しません'];
+      if (!near4(d.hvlRatio, 6.3176)) return ['⑥罠2（第2半価層6.3176倍）が一致しません'];
+      if (!(ppR('Pb', 1000) === 0 && ppR('Pb', 1022) === 0 && ppR('Pb', 2000) > 0)) return ['⑥罠3（しきい値以下で0）が一致しません'];
+      if (!rel(d.edgeAbove.pe / d.edgeBelow.pe, 5)) return ['⑥罠4（吸収端の跳躍）が一致しません'];
+      if (!near4(d.trapCompton.Ep, 83.6334) || !near4(d.trapCompton.recoil, 16.3666)) return ['⑥罠5（散乱光子の残存）が一致しません'];
+      if (!rel(d.trapCompton.Ep, 100 / (1 + 100 / mecR)) || !rel(d.trapCompton.Ep + d.trapCompton.recoil, 100)) return ['⑥罠5のエネルギー閉合が一致しません'];
+      if (!near4(d.narrow3, 0.1250) || !near4(d.broad3, 0.3125) || !rel(d.broad3, d.narrow3 * 2.5)) return ['⑥罠6（ビルドアップ）が一致しません'];
+      if (!rel(d.porous.mur, totR('Pb', 100)) || !rel(d.porous.mu, muR('Pb', 100) * 0.9)) return ['⑥罠7（密度とμ/ρ）が一致しません'];
+      const g = d.trapG;
+      for (const r of g.rows) if (!checkBarsH([r.wrong, r.right])) return ['⑥罠の棒が一致しません: 罠' + r.n];
+      if (!rel(g.rows[1].right.val / g.rows[1].wrong.val, d.hvlRatio)) return ['⑥罠2の棒の比が一致しません'];
+      if (!rel(g.rows[3].wrong.val / g.rows[3].right.val, 5)) return ['⑥罠4の棒の比が一致しません'];
+      if (!rel(g.rows[4].wrong.val + g.rows[4].right.val, 100)) return ['⑥罠5の棒の和が一致しません'];
+      if (!rel(g.rows[6].right.val / g.rows[6].wrong.val, 0.9)) return ['⑥罠7の棒の比が一致しません'];
+    }
+    // ⑦逆算：T=0.0100 → E=195.0219keV、感度の非対称。
+    {
+      if (!near4(d.invMu, 9.2103) || !rel(d.invMu, -Math.log(0.01) / 0.5)) return ['⑦μ=9.2103が一致しません'];
+      if (!near4(d.invMur, 0.8122) || !rel(d.invMur, d.invMu / 11.34)) return ['⑦μ/ρ=0.8122が一致しません'];
+      if (!near4(d.invE, 195.0219) || !rel(d.invE, eFromMurR(d.invMur))) return ['⑦E=195.0219keVが一致しません'];
+      if (!near4(peR('Pb', d.invE), 0.7145) || !near4(cR('Pb', d.invE), 0.0977)) return ['⑦逆算点の成分が一致しません'];
+      if (!near(Math.exp(-muR('Pb', d.invE) * 0.5), 0.01, 1e-9)) return ['⑦逆算の閉じ（Tへ戻る）が一致しません'];
+      if (!near4(d.invSens[0].E, 193.3831) || !near4(d.invSens[1].E, 196.5528)) return ['⑦感度の表が一致しません'];
+      if (!near4(d.invSens[0].E - d.invE, -1.6388) || !near4(d.invSens[1].E - d.invE, 1.5309)) return ['⑦感度の非対称が一致しません'];
+      for (const s of d.invSens) if (!near(Math.exp(-muR('Pb', s.E) * 0.5), s.T, 1e-9)) return ['⑦感度の閉じが一致しません: T=' + s.T];
+      const g = d.inverseG;
+      if (!(g.arrows[0].x1 === g.boxes[0].x + g.boxes[0].w && g.arrows[2].x2 === g.boxes[3].x)) return ['⑦図の鎖の矢印が一致しません'];
+      for (const t of g.ticks) if (!near(t.x, 210 + (t.E - d.invE) * 40, 1e-9)) return ['⑦E軸の目盛りが一致しません: E=' + t.E];
+      if (!checkBarsH([g.minusBar, g.plusBar])) return ['⑦感度の棒が一致しません'];
+      if (!near(g.minusBar.endX, 210, 1e-9) || !near(g.plusBar.x, 210, 1e-9)) return ['⑦感度の棒の中心が一致しません'];
+    }
+    // ⑧変化と極限：多孔質・Sn・E→0 の×8・E→∞ の漸近。
+    {
+      if (!near4(d.porous.mu, 55.2903) || !near4(d.porous.hvlMm, 0.1254)) return ['⑧多孔質Pbの表が一致しません'];
+      if (!rel(d.porous.hvlMm / (Math.log(2) / muR('Pb', 100) * 10), 1 / 0.9)) return ['⑧多孔質の半価層比1.1111が一致しません'];
+      if (!near4(d.snRow.pe, 2.0974) || !near4(d.snRow.c, 0.1250) || !near4(d.snRow.tot, 2.2224)) return ['⑧Snの成分が一致しません'];
+      if (!near4(d.snRow.mu, 16.2013) || !near4(d.snRow.hvlMm, 0.4278)) return ['⑧Snのμ・半価層が一致しません'];
+      if (!rel(d.snRow.pe, peR('Sn', 100)) || !rel(d.snRow.c, cR('Sn', 100))) return ['⑧Snの厳密式が一致しません'];
+      if (!(d.snRow.hvlMm > Math.log(2) / muR('Pb', 100) * 10 && d.snRow.hvlMm < Math.log(2) / muR('Al', 100) * 10)) return ['⑧SnがPbとAlの間であることが一致しません'];
+      if (!near4(d.pe50, 42.4000) || !rel(d.pe50 / d.pe100, 8)) return ['⑧E→0でpeが×8になることが一致しません'];
+      if (!(cR('Pb', 100000) < cR('Pb', 20000) && cR('Pb', 20000) < cR('Pb', 5000))) return ['⑧C→0の単調減少が一致しません'];
+      if (!near4(d.ppAsym, 0.0450) || !(d.graphMin.tot > d.ppAsym)) return ['⑧漸近0.0450と最小値の関係が一致しません'];
+      const g = d.varyG;
+      if (!checkBarsH(g.bars)) return ['⑧半価層の棒が一致しません'];
+      let mono = true;
+      for (let k = 1; k < g.bars.length; k++) if (!(g.bars[k].hvlMm > g.bars[k - 1].hvlMm)) mono = false;
+      if (!mono) return ['⑧半価層の順序（Pb<多孔質<Sn<Al）が一致しません'];
+    }
+    // マップの帯：Pb 100keV は光電優勢、5MeV は対生成優勢。
+    {
+      const g = d.mapG;
+      for (const st of g.stacks) if (!near(st.wPe + st.wC + st.wPp, 300, 1e-9)) return ['マップの割合帯が一致しません'];
+      if (!(g.stacks[0].wPe > 290 && g.stacks[1].wPp > g.stacks[1].wC)) return ['マップの優勢成分が一致しません'];
+      if (!(g.arrows[0].x1 === g.boxes[0].x + g.boxes[0].w && g.arrows[0].x2 === g.boxes[1].x)) return ['マップの矢印が一致しません'];
+    }
+  }
+
   if (scene.type === 'stringHarmonicsAuditMap') {
     const d = scene.derived;
     const near = (x, c, tol) => Math.abs(x - c) <= tol;
@@ -100428,6 +100857,188 @@ function drawBase(svg, scene) {
       });
       txtS(18, 282, f4(d.muonRatio) + '倍・q_min→0でも0にはならない', 9.5, '#b00');
     }
+} else if (scene.type === 'xrayAttenuationAuditMap') {
+    const d = scene.derived;
+    const txt = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill } : { x, y }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtS = (x, y, str, fs, fill) => { const t = el('text', { x, y, style: 'font-size:' + fs + 'px' + (fill ? ';fill:' + fill : '') }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtEndS = (x, y, str, fs, fill) => { const t = el('text', { x, y, style: 'font-size:' + fs + 'px' + (fill ? ';fill:' + fill : ''), 'text-anchor': 'end' }); t.textContent = str; svg.appendChild(t); return t; };
+    const txtMidS = (x, y, str, fs, fill) => { const t = el('text', { x, y, style: 'font-size:' + fs + 'px' + (fill ? ';fill:' + fill : ''), 'text-anchor': 'middle' }); t.textContent = str; svg.appendChild(t); return t; };
+    const line = (x1, y1, x2, y2, attrs) => svg.appendChild(el('line', Object.assign({ x1, y1, x2, y2, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const rect = (x, y, w, h, fill, attrs) => svg.appendChild(el('rect', Object.assign({ x, y, width: w, height: h, fill, stroke: '#333', 'stroke-width': 2 }, attrs || {})));
+    const segL = (s, attrs) => line(s.x1, s.y1, s.x2, s.y2, attrs);
+    const f4 = (x) => (Math.abs(x) < 5e-5 ? 0 : x).toFixed(4);
+    const dot = (x, y, fill) => svg.appendChild(el('circle', { cx: x, cy: y, r: 3.5, fill: fill || '#b00', stroke: '#333', 'stroke-width': 1 }));
+    const arrowL = (ar, stroke, attrs) => line(ar.x1, ar.y1, ar.x2, ar.y2, Object.assign({ stroke: stroke || '#b00', 'stroke-width': 2.5, 'marker-end': 'url(#fig-arrow)' }, attrs || {}));
+    const drawBarH = (b, fill) => rect(b.x, b.y, b.w, b.h, fill);
+    const pathOf = (pts, stroke, attrs) => {
+      const dd = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(2) + ' ' + p.y.toFixed(2)).join(' ');
+      svg.appendChild(el('path', Object.assign({ d: dd, fill: 'none', stroke, 'stroke-width': 2 }, attrs || {})));
+    };
+    const drawStack = (st) => {
+      if (st.wPe > 0.5) rect(st.x, st.y, st.wPe, st.h, '#f6c9c9');
+      if (st.wC > 0.5) rect(st.xC, st.y, st.wC, st.h, '#cfe3ff');
+      if (st.wPp > 0.5) rect(st.xPp, st.y, st.wPp, st.h, '#ffe9c9');
+    };
+    if (scene.phase === 'map') {
+      txt(18, 22, '切り分けマップ：X線の減衰', '#555');
+      const g = d.mapG;
+      const rows = [
+        ['①三出口', f4(d.exitRows[0].tot)], ['②半価層', f4(d.exitRows[0].hvlMm)],
+        ['③スケーリング', f4(d.crossPb.E)], ['④吸収端と硬化', f4(d.hvlRatio)],
+        ['⑤グラフ', f4(d.graphMin.tot)], ['⑥罠', f4(d.broad3)],
+        ['⑦逆算', f4(d.invE)], ['⑧変化と極限', f4(d.ppAsym)],
+      ];
+      g.boxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
+        txtMidS(bx.x + bx.w / 2, bx.y + 19, rows[i][0], 9.5);
+        txtMidS(bx.x + bx.w / 2, bx.y + 37, rows[i][1], 9.5, '#b00');
+      });
+      for (const ar of g.arrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
+      txtS(18, 164, 'Pbの三成分の割合（桃=光電・青=コンプトン・黄=対生成）', 9.5);
+      g.stacks.forEach((st, i) => {
+        drawStack(st);
+        txtEndS(54, st.y + 10, i === 0 ? '100keV' : '5MeV', 9);
+      });
+      txtS(60, 204, '光電' + f4(d.exitRows[0].fPe) + '%', 9, '#b00');
+      txtS(60, 240, '対生成' + f4(d.exitRows[1].fPp) + '%', 9, '#b00');
+      txtS(18, 268, '三つの出口が半価層を決める', 10, '#b00');
+      txtS(18, 288, '橋渡し量：三成分・μ・半価層・交差・T', 9.5, '#555');
+    } else if (scene.phase === 'exits') {
+      txt(18, 22, '①三出口：成分の割合', '#555');
+      const g = d.exitsG;
+      const labs = ['Pb 100keV', 'Pb 5MeV', 'Al 100keV', 'Al 5MeV'];
+      g.stacks.forEach((st, i) => {
+        drawStack(st);
+        txtS(60, st.y - 6, labs[i] + ' 合計' + f4(st.row.tot) + 'cm²/g', 9.5);
+        txtS(60, st.y + 28, '光電' + f4(st.row.fPe) + '%・コンプトン' + f4(st.row.fC) + '%・対生成' + f4(st.row.fPp) + '%', 9, '#b00');
+      });
+      txtS(18, 296, '対生成は1022keV以下で0（KCのしきい値）', 9.5, '#b00');
+    } else if (scene.phase === 'hvl') {
+      txt(18, 22, '②半価層：指数減衰と半価層', '#555');
+      const g = d.hvlG;
+      segL(g.axisX, { 'stroke-width': 2.5 }); segL(g.axisY, { 'stroke-width': 2.5 });
+      pathOf(g.curve, '#06c');
+      segL(g.dash, { stroke: '#b00', 'stroke-dasharray': '4 3', 'stroke-width': 1.5 });
+      for (const dt of g.dots) dot(dt.x, dt.y);
+      txtS(196, 52, 'T=2^-n', 9.5, '#06c');
+      txtS(g.dots[0].x + 8, g.dots[0].y - 8, '半価層で0.5000', 9, '#b00');
+      txtS(g.dots[2].x + 8, g.dots[2].y - 8, '3半価層で0.1250', 9, '#b00');
+      txtS(150, 158, 'n（半価層の数）', 9);
+      txtS(18, 174, '半価層（mm、対数棒）', 9.5);
+      const blab = ['Pb100keV', 'Pb5MeV', 'Al100keV', 'Al5MeV'];
+      g.logBars.forEach((b, i) => {
+        drawBarH(b, '#cfe3ff');
+        txtEndS(104, b.y + 8, blab[i], 8.5);
+        txtS(b.endX + 6, b.y + 8, f4(b.hvlMm) + 'mm', 8.5, '#b00');
+      });
+      txtS(18, 282, '10^-6には' + f4(d.hvlCount1e6) + '半価層（Pb100keVで' + f4(d.thick1e6Pb100Mm) + 'mm）', 9.5, '#b00');
+    } else if (scene.phase === 'scaling') {
+      txt(18, 22, '③スケーリング：光電とコンプトンの交差', '#555');
+      const g = d.scalingG;
+      segL(g.axisX, { 'stroke-width': 2.5 }); segL(g.axisY, { 'stroke-width': 2.5 });
+      pathOf(g.pePb, '#b00'); pathOf(g.cPb, '#06c');
+      pathOf(g.peAl, '#b00', { 'stroke-dasharray': '5 3' }); pathOf(g.cAl, '#06c', { 'stroke-dasharray': '5 3' });
+      dot(g.crossPbPt.x, g.crossPbPt.y); dot(g.crossAlPt.x, g.crossAlPt.y, '#06c');
+      txtS(250, 52, 'Pb光電（実線）', 9, '#b00');
+      txtS(250, 70, 'Al光電（破線）', 9, '#b00');
+      txtS(245, 112, 'Pb交差' + f4(d.crossPb.E) + 'keV', 9, '#b00');
+      txtS(70, 160, 'Al交差' + f4(d.crossAl.E) + 'keV', 9, '#06c');
+      for (const t of g.xTicks) { segL(t.s, { 'stroke-width': 1.5 }); txtMidS(t.x, 268, String(t.E), 8.5); }
+      txtS(150, 288, 'E（keV、対数軸）', 9);
+      txtS(18, 306, '光電比Pb/Al=' + f4(d.peRatioPbAl) + '・対生成比Al/Pb=' + f4(d.ppRatioAlPb), 9.5, '#b00');
+    } else if (scene.phase === 'edge') {
+      txt(18, 22, '④吸収端と硬化：K端の跳躍とビーム硬化', '#555');
+      const g = d.edgeG;
+      txtS(18, 52, 'Pb K端88keVの光電（cm²/g）', 9.5);
+      g.peBars.forEach((b, i) => {
+        drawBarH(b, i === 0 ? '#cfe3ff' : '#f6c9c9');
+        txtEndS(144, b.y + 8, i === 0 ? '直下' : '直上', 9);
+        txtS(b.endX + 6, b.y + 8, f4(b.val), 9, '#b00');
+      });
+      txtS(18, 122, '直下の半価層' + f4(d.edgeBelow.hvlMm) + 'mm＞直上' + f4(d.edgeAbove.hvlMm) + 'mm', 9.5, '#b00');
+      txtS(18, 142, '2エネルギー線束（50+150keV）の透過率', 9.5);
+      segL(g.axisX, { 'stroke-width': 2.5 }); segL(g.axisY, { 'stroke-width': 2.5 });
+      pathOf(g.curve, '#06c');
+      segL(g.hvl1Seg, { stroke: '#b00', 'stroke-dasharray': '4 3', 'stroke-width': 1.5 });
+      segL(g.hvl12Seg, { stroke: '#b00', 'stroke-dasharray': '4 3', 'stroke-width': 1.5 });
+      for (const dt of g.dots) dot(dt.x, dt.y);
+      txtS(g.hvl1Seg.x1 + 10, 186, '第1半価層' + f4(d.hvl1Mm) + 'mm', 8.5, '#b00');
+      txtS(g.hvl12Seg.x1 + 8, 206, '第2半価層' + f4(d.hvl2Mm) + 'mm', 8.5, '#b00');
+      txtS(150, 280, 'x（mm）', 9);
+      txtS(18, 300, '第2/第1=' + f4(d.hvlRatio) + '倍（硬化）', 9.5, '#b00');
+    } else if (scene.phase === 'graph') {
+      txt(18, 22, '⑤グラフ：lnTとμ/ρ(E)', '#555');
+      const g = d.graphG;
+      segL(g.axisX1, { 'stroke-width': 2.5 }); segL(g.axisY1, { 'stroke-width': 2.5 });
+      pathOf(g.straight, '#06c'); pathOf(g.curved, '#b00');
+      txtS(240, 66, '単一エネルギー（直線）', 9, '#06c');
+      txtS(90, 135, '2エネルギー（曲線）', 9, '#b00');
+      txtS(150, 158, 'x（mm）・縦はlnT', 9);
+      segL(g.asymSeg, { stroke: '#555', 'stroke-dasharray': '5 3', 'stroke-width': 1.5 });
+      pathOf(g.pts, '#06c');
+      for (const p of g.pts) dot(p.x, p.y, '#06c');
+      dot(g.minPt.x, g.minPt.y);
+      txtS(g.minPt.x - 30, g.minPt.y - 14, '最小2MeV ' + f4(d.graphMin.tot), 9, '#b00');
+      txtS(70, g.asymSeg.y1 - 8, '漸近' + f4(d.ppAsym), 9, '#555');
+      txtS(150, 290, 'E（keV、対数軸）・縦はμ/ρ（対数）', 9);
+    } else if (scene.phase === 'trap') {
+      txt(18, 22, '⑥罠の監査：7つの取り違え', '#555');
+      const g = d.trapG;
+      const glabs = ['①μとμ/ρ', '②半価層一定', '③対生成', '④端の外挿', '⑤吸収', '⑥広いビーム', '⑦密度'];
+      const vals = [
+        [f4(d.wrongHvlCm) + 'cm', f4(d.exitRows[0].hvlCm) + 'cm'],
+        [f4(d.hvl1Mm) + 'mm', f4(d.hvl2Mm) + 'mm'],
+        ['1000keV', f4(d.pairThKeV) + 'keV'],
+        [f4(d.edgeAbove.pe), f4(d.edgeBelow.pe)],
+        [f4(d.trapCompton.recoil) + 'keV', f4(d.trapCompton.Ep) + 'keV'],
+        [f4(d.narrow3), f4(d.broad3)],
+        [f4(d.exitRows[0].mu), f4(d.porous.mu)],
+      ];
+      g.rows.forEach((r, i) => {
+        drawBarH(r.wrong, '#ddd'); drawBarH(r.right, '#cfe3ff');
+        txtEndS(144, r.wrong.y + 21, glabs[i], 9.5);
+        txtS(r.wrong.endX + 6, r.wrong.y + 7, vals[i][0], 8.5, '#555');
+        txtS(r.right.endX + 6, r.right.y + 7, vals[i][1], 8.5, '#b00');
+      });
+      txtS(18, 298, '上の棒=誤り・下の棒=正しい値', 9.5, '#b00');
+    } else if (scene.phase === 'inverse') {
+      txt(18, 22, '⑦逆算測定：透過率からエネルギーへ', '#555');
+      const g = d.inverseG;
+      const blab = [['T', f4(d.invT)], ['μ', f4(d.invMu)], ['μ/ρ', f4(d.invMur)], ['E(keV)', f4(d.invE)]];
+      g.boxes.forEach((bx, i) => {
+        rect(bx.x, bx.y, bx.w, bx.h, i === 3 ? '#ffe9c9' : '#eef4ff');
+        txtMidS(bx.x + bx.w / 2, bx.y + 18, blab[i][0], 9.5);
+        txtMidS(bx.x + bx.w / 2, bx.y + 35, blab[i][1], 9.5, '#b00');
+      });
+      for (const ar of g.arrows) arrowL(ar, '#333');
+      txtS(18, 116, 'Pb x=' + f4(d.invXcm) + 'cmでT=' + f4(d.invT) + 'を測る', 9.5);
+      segL(g.axis, { 'stroke-width': 2.5 });
+      for (const t of g.ticks) { segL(t.s, { 'stroke-width': 1.5 }); txtMidS(t.x, 180, f4(t.E), 8.5); }
+      txtS(150, 198, 'E（keV）', 9);
+      segL(g.centre, { stroke: '#555', 'stroke-dasharray': '4 3', 'stroke-width': 1.5 });
+      drawBarH(g.minusBar, '#cfe3ff'); drawBarH(g.plusBar, '#ffd9d9');
+      txtEndS(g.minusBar.x - 6, 218, f4(d.invSens[0].E - d.invE) + 'keV', 9, '#06c');
+      txtS(g.plusBar.endX + 6, 234, '+' + f4(d.invSens[1].E - d.invE) + 'keV', 9, '#b00');
+      txtS(18, 268, 'Tの±10%でEは非対称にずれる', 9.5, '#b00');
+      txtS(18, 288, '逆算点：光電' + f4(d.exitRows[0].pe * Math.pow(100 / d.invE, 3)) + '・コンプトン' + f4(d.invMur - d.exitRows[0].pe * Math.pow(100 / d.invE, 3)), 9.5);
+    } else if (scene.phase === 'vary') {
+      txt(18, 22, '⑧変化と極限：密度・Sn・漸近', '#555');
+      const g = d.varyG;
+      txtS(18, 52, '100keVの半価層（mm、対数棒）', 9.5);
+      const blab = ['Pb', '多孔質Pb', 'Sn', 'Al'];
+      g.bars.forEach((b, i) => {
+        drawBarH(b, '#cfe3ff');
+        txtEndS(104, b.y + 8, blab[i], 9);
+        txtS(b.endX + 6, b.y + 8, f4(b.hvlMm) + 'mm', 9, '#b00');
+      });
+      txtS(18, 188, '多孔質：μ/ρ不変・半価層×' + f4(1 / d.porousF), 9.5, '#b00');
+      txtS(18, 208, 'Sn：光電' + f4(d.snRow.pe) + '・合計' + f4(d.snRow.tot) + '（PbとAlの間）', 9.5);
+      txtS(18, 228, 'E→0：光電は半分ごとに×8（50keVで' + f4(d.pe50) + '）', 9.5);
+      txtS(18, 248, 'E→∞：μ/ρ→' + f4(d.ppAsym) + '（対生成漸近）', 9.5, '#b00');
+      txtS(18, 268, '最小' + f4(d.graphMin.tot) + '（2MeV）は漸近より上', 9.5);
+      txtS(18, 292, '20MeVでもコンプトン' + f4(d.c20MeV) + 'が残る', 9.5, '#555');
+    }
+
 } else if (scene.type === 'stringHarmonicsAuditMap') {
     const d = scene.derived;
     const txt = (x, y, str, fill) => { const t = el('text', fill ? { x, y, style: 'fill:' + fill } : { x, y }); t.textContent = str; svg.appendChild(t); return t; };
@@ -138482,4 +139093,4 @@ function pendulumApexDopplerResPipeForces(data) {
 
 if (typeof module !== 'undefined') module.exports = { slopeForces, ladderForces, pullForces, hangForces, springForces, pulleyForces, slopePulleyForces, collisionSpringDerived, collisionSpringLayout, collisionSpringForces, chargedCircleDerived, chargedCircleForces, lcDerived, lcForces, gasPistonDerived, gasPistonForces, youngDerived, youngLayout, youngForces, capacitorDerived, capacitorForces, circleDerived, circleForces, shmDerived, shmForces, collisionDerived, collisionForces, gravitationDerived, gravitationForces, standingWaveDerived, photoelectricDerived, photoelectricForces, heatCycleDerived, heatCycleForces, railRodDerived, railRodForces, dopplerDerived, dopplerForces, dcCircuitDerived, dcCircuitForces, refractionLensDerived, refractionLensForces, bohrDerived, bohrForces, kineticTheoryDerived, kineticTheoryForces, travellingWaveDerived, travellingWaveForces, coulombFieldDerived, coulombFieldForces, calorimetryDerived, calorimetryForces, dragDerived, dragForces, decayDerived, decayForces, momentDerived, momentForces, solenoidDerived, solenoidForces, transientDerived, transientForces, twoBodyDerived, twoBodyForces, inductionDerived, inductionForces, ballisticDerived, ballisticForces, loopDerived, loopForces, projEnergyDerived, projEnergyForces, youngWaterDerived, youngWaterForces, dopplerShmDerived, dopplerShmForces, capSpringDerived, capSpringForces, slopeEnergyDerived, slopeEnergyForces, inductionLCDerived, inductionLCForces, gasResonanceDerived, gasResonanceForces, railCapCoilDerived, railCapCoilForces, capSpringGravDerived, capSpringGravForces, gasSpringCycleDerived, gasSpringCycleForces, slopeSpringDerived, slopeSpringForces, fallLoopDerived, fallLoopForces, beltSpringDerived, beltSpringForces, massSpecDerived, massSpecForces, coilHallDerived, coilHallForces, platformChargeDerived, platformChargeForces, pendulumCollideDerived, pendulumCollideForces, photoCapDerived, photoCapForces, orbitTransferDerived, orbitTransferForces, cyclotronDerived, cyclotronForces, slopeSpringFricDerived, slopeSpringFricForces, projWallDerived, projWallForces, railSpringDampDerived, railSpringDampForces, pendulumSpringDerived, pendulumSpringForces, gasPistonOscDerived, gasPistonOscForces, photoCircleDerived, photoCircleForces, earthTunnelDerived, earthTunnelForces, heaterGasDerived, heaterGasForces, specPhotoCircleDerived, specPhotoCircleForces, ottoCycleDerived, ottoCycleForces, generatorACDerived, generatorACForces, explodeProjectileDerived, explodeProjectileForces, slopePulleySpringDerived, slopePulleySpringForces, cathodeRayDerived, cathodeRayForces, conicalPendulumDerived, conicalPendulumForces, conicalDopplerResPipeDerived, conicalDopplerResPipeForces, conicalDopplerRecedeResPipeDerived, conicalDopplerRecedeResPipeForces, vertSpringDopplerResPipeDerived, vertSpringDopplerResPipeForces, vertSpringRecedeDopplerResPipeDerived, vertSpringRecedeDopplerResPipeForces, vertSpringFricDopplerResPipeDerived, vertSpringFricDopplerResPipeForces, vertSpringFricRecedeDopplerResPipeDerived, vertSpringFricRecedeDopplerResPipeForces, horizSpringFricDopplerResPipeDerived, horizSpringFricDopplerResPipeForces, horizSpringFricRecedeDopplerResPipeDerived, horizSpringFricRecedeDopplerResPipeForces, slopeSpringFricDownDopplerResPipeDerived, slopeSpringFricDownDopplerResPipeForces, slopeSpringFricRecedeDopplerResPipeDerived, slopeSpringFricRecedeDopplerResPipeForces, slopeSpringFricThirdCentreDopplerResPipeDerived, slopeSpringFricThirdCentreDopplerResPipeForces, slopeSpringFricTurnDopplerResPipeDerived, slopeSpringFricTurnDopplerResPipeForces, slopeSpringFricSecondCentreDopplerResPipeDerived, slopeSpringFricSecondCentreDopplerResPipeForces, slopeSpringFricFourthCentreDopplerResPipeDerived, slopeSpringFricFourthCentreDopplerResPipeForces, 
 slopeSpringFricSecondHarmonicDopplerResPipeDerived, slopeSpringFricSecondHarmonicDopplerResPipeForces, slopeSpringFricSecondHarmonicUpDopplerResPipeDerived, slopeSpringFricSecondHarmonicUpDopplerResPipeForces, slopeSpringFricThirdHarmonicDopplerResPipeDerived, slopeSpringFricThirdHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicDopplerResPipeDerived, slopeSpringFricFourthHarmonicDopplerResPipeForces, slopeSpringFricFourthHarmonicUpDopplerResPipeDerived, slopeSpringFricFourthHarmonicUpDopplerResPipeForces, slopeSpringFricFifthHarmonicDopplerResPipeDerived, slopeSpringFricFifthHarmonicDopplerResPipeForces, slopeSpringFricFifthHarmonicUpDopplerResPipeDerived, slopeSpringFricFifthHarmonicUpDopplerResPipeForces, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricThirdHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSecondHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSecondHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSecondHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicRecedeDopplerResPipeDerived, slopeSpringFricThirdHarmonicRecedeDopplerResPipeForces, slopeSpringFricSecondHarmonicTurnDopplerResPipeDerived, slopeSpringFricSecondHarmonicTurnDopplerResPipeForces, slopeSpringFricThirdHarmonicTurnDopplerResPipeDerived, slopeSpringFricThirdHarmonicTurnDopplerResPipeForces, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFourthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFourthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFourthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFourthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFourthHarmonicTurnDopplerResPipeForces, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricFifthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricFifthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricFifthHarmonicRecedeDopplerResPipeForces, slopeSpringFricFifthHarmonicTurnDopplerResPipeDerived, slopeSpringFricFifthHarmonicTurnDopplerResPipeForces, slopeSpringFricSixthHarmonicDopplerResPipeDerived, slopeSpringFricSixthHarmonicDopplerResPipeForces, slopeSpringFricSixthHarmonicUpDopplerResPipeDerived, slopeSpringFricSixthHarmonicUpDopplerResPipeForces, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSixthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSixthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSixthHarmonicRecedeDopplerResPipeForces, slopeSpringFricSixthHarmonicTurnDopplerResPipeDerived, slopeSpringFricSixthHarmonicTurnDopplerResPipeForces, slopeSpringFricSeventhHarmonicDopplerResPipeDerived, slopeSpringFricSeventhHarmonicDopplerResPipeForces, slopeSpringFricSeventhHarmonicUpDopplerResPipeDerived, slopeSpringFricSeventhHarmonicUpDopplerResPipeForces, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricSeventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricSeventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricSeventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricSeventhHarmonicTurnDopplerResPipeForces, slopeSpringFricEighthHarmonicDopplerResPipeDerived, slopeSpringFricEighthHarmonicDopplerResPipeForces, slopeSpringFricEighthHarmonicUpDopplerResPipeDerived, slopeSpringFricEighthHarmonicUpDopplerResPipeForces, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEighthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEighthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEighthHarmonicRecedeDopplerResPipeForces, slopeSpringFricEighthHarmonicTurnDopplerResPipeDerived, slopeSpringFricEighthHarmonicTurnDopplerResPipeForces, slopeSpringFricNinthHarmonicDopplerResPipeDerived, slopeSpringFricNinthHarmonicDopplerResPipeForces, slopeSpringFricNinthHarmonicUpDopplerResPipeDerived, slopeSpringFricNinthHarmonicUpDopplerResPipeForces, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricNinthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricNinthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricNinthHarmonicRecedeDopplerResPipeForces, slopeSpringFricNinthHarmonicTurnDopplerResPipeDerived, slopeSpringFricNinthHarmonicTurnDopplerResPipeForces, slopeSpringFricTenthHarmonicDopplerResPipeDerived, slopeSpringFricTenthHarmonicDopplerResPipeForces, slopeSpringFricTenthHarmonicUpDopplerResPipeDerived, slopeSpringFricTenthHarmonicUpDopplerResPipeForces, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTenthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTenthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTenthHarmonicRecedeDopplerResPipeForces, slopeSpringFricTenthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTenthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicTurnDopplerResPipeDerived, slopeSpringFricEleventhHarmonicTurnDopplerResPipeForces, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicTurnDopplerResPipeForces, slopeSpringFricEleventhHarmonicDopplerResPipeDerived, slopeSpringFricEleventhHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicDopplerResPipeForces, slopeSpringFricThirteenthHarmonicDopplerResPipeDerived, slopeSpringFricThirteenthHarmonicDopplerResPipeForces, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricTwelfthHarmonicUpDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicUpDopplerResPipeForces, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicUpDopplerResPipeDerived, slopeSpringFricEleventhHarmonicUpDopplerResPipeForces, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicThirdCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeDerived, slopeSpringFricEleventhHarmonicFourthCentreDopplerResPipeForces, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeDerived, slopeSpringFricEleventhHarmonicRecedeDopplerResPipeForces, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeDerived, slopeSpringFricTwelfthHarmonicRecedeDopplerResPipeForces, slopeSpringFricThirdHarmonicUpDopplerResPipeDerived, slopeSpringFricThirdHarmonicUpDopplerResPipeForces, rcChargeDerived, rcChargeForces, projWallFricDerived, projWallFricForces, rlcChargeDerived, rlcChargeForces, photoCapCircleDerived, photoCapCircleForces, acRlcDerived, acRlcForces, projDragIntegrate, projDragDerived, projDragForces, pendulumSpringFricDerived, pendulumSpringFricForces, slopePulleyFricDerived, slopePulleyFricForces, selectorCircleDerived, selectorCircleForces, fallLoopCapDerived, fallLoopCapForces, genTransformerDerived, genTransformerForces, projWallSpringDerived, projWallSpringForces, genRectSmoothDerived, genRectSmoothForces, projDragWallIntegrate, projDragWallDerived, projDragWallForces, photoDopplerCircleDerived, photoDopplerCircleForces, dopplerResonanceDerived, dopplerResonanceForces, fallDragSpringDerived, fallDragSpringForces, projDragWallSpringDerived, projDragWallSpringForces, pendulumDopplerDerived, pendulumDopplerForces, gasSoundPipeDerived, gasSoundPipeForces, photoDopplerCapDerived, photoDopplerCapForces, pendulumDopplerSpringDerived, pendulumDopplerSpringForces, genRectRcDerived, genRectRcForces, slopePulleyDopplerDerived, slopePulleyDopplerForces, slopePulleyResPipeDerived, slopePulleyResPipeForces,
- slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, ballisticPendulumMapDerived, ballisticPendulumMapForces, tempSoundPipeMapDerived, tempSoundPipeMapForces, gratingPhotoMapDerived, gratingPhotoMapForces, decayHeatingMapDerived, decayHeatingMapForces, excitationEmissionGratingMapDerived, excitationEmissionGratingMapForces, orbitEnergyMapDerived, orbitEnergyMapForces, turntableReleaseMapDerived, turntableReleaseMapForces, capDielectricMapDerived, capDielectricMapForces, alphaRecoilCircleMapDerived, alphaRecoilCircleMapForces, elevatorStringBeatMapDerived, elevatorStringBeatMapForces, rlEnergyHeatMapDerived, rlEnergyHeatMapForces, velocitySelectorMassMapDerived, velocitySelectorMassMapForces, electronBroglieSlitMapDerived, electronBroglieSlitMapForces, parallelWireForceMapDerived, parallelWireForceMapForces, thinFilmInterferenceMapDerived, thinFilmInterferenceMapForces, comptonRecoilCircleMapDerived, comptonRecoilCircleMapForces, ladderMomentSlipMapDerived, ladderMomentSlipMapForces, hallSignAuditMapDerived, hallSignAuditMapForces, gratingMissingOrderMapDerived, gratingMissingOrderMapForces, prismRefractionMapDerived, prismRefractionMapForces, inductionCapacitorChargeMapDerived, inductionCapacitorChargeMapForces, wheatstoneBridgeMapDerived, wheatstoneBridgeMapForces, bindingEnergyMapDerived, bindingEnergyMapForces, lensMirrorReturnMapDerived, lensMirrorReturnMapForces, cmCollisionMapDerived, cmCollisionMapForces, arealVelocityMapDerived, arealVelocityMapForces, pointChargeMapDerived, pointChargeMapForces, batteryInternalMapDerived, batteryInternalMapForces, fluxChargeMapDerived, fluxChargeMapForces, conicalPendulumMapDerived, conicalPendulumMapForces, twoBodySpringMapDerived, twoBodySpringMapForces, dopplerReflectBeatMapDerived, dopplerReflectBeatMapForces, bohrOrbitMapDerived, bohrOrbitMapForces, verticalCircleMapDerived, verticalCircleMapForces,springSeriesParallelMapDerived, springSeriesParallelMapForces, rlcResonanceMapDerived, rlcResonanceMapForces, helixMotionMapDerived, helixMotionMapForces, carnotCycleMapDerived, carnotCycleMapForces, rollingRaceMapDerived, rollingRaceMapForces, orbitTransferMapDerived, orbitTransferMapForces, capacitorDielectricMapDerived, capacitorDielectricMapForces, riverCrossingMapDerived, riverCrossingMapForces, restitutionBounceMapDerived, restitutionBounceMapForces, kineticTheoryMapDerived, kineticTheoryMapForces, halfLifeAuditMapDerived, halfLifeAuditMapForces,  xrayBraggMapDerived, xrayBraggMapForces, verticalSpringSlackMapDerived, verticalSpringSlackMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, resistorSeriesParallelMapDerived, resistorSeriesParallelMapForces, atwoodMapDerived, atwoodMapForces, pendulumPeriodMapDerived, pendulumPeriodMapForces, dopplerAuditMapDerived, dopplerAuditMapForces, shmAuditMapDerived, shmAuditMapForces, workEnergyAuditMapDerived, workEnergyAuditMapForces, momentumImpulseAuditMapDerived, momentumImpulseAuditMapForces, vtGraphAuditMapDerived, vtGraphAuditMapForces, frictionAuditMapDerived, frictionAuditMapForces, circularMotionAuditMapDerived, circularMotionAuditMapForces, standingWaveAuditMapDerived, standingWaveAuditMapForces, travellingWaveAuditMapDerived, travellingWaveAuditMapForces, photoelectricAuditMapDerived, photoelectricAuditMapForces, gasStateAuditMapDerived, gasStateAuditMapForces, lensAuditMapDerived, lensAuditMapForces, kirchhoffAuditMapDerived, kirchhoffAuditMapForces, youngInterferenceAuditMapDerived, youngInterferenceAuditMapForces, singleSlitDiffractionAuditMapDerived, singleSlitDiffractionAuditMapForces, gratingAuditMapDerived, gratingAuditMapForces, newtonsRingsAuditMapDerived, newtonsRingsAuditMapForces, michelsonInterferometerAuditMapDerived, michelsonInterferometerAuditMapForces, fabryPerotAuditMapDerived, fabryPerotAuditMapForces, airColumnResonanceAuditMapDerived, airColumnResonanceAuditMapForces, beatsAuditMapDerived, beatsAuditMapForces, stringHarmonicsAuditMapDerived, stringHarmonicsAuditMapForces, soundSpeedAuditMapDerived, soundSpeedAuditMapForces, soundInterferenceAuditMapDerived, soundInterferenceAuditMapForces, soundDiffractionAuditMapDerived, soundDiffractionAuditMapForces, soundReflectionReverbAuditMapDerived, soundReflectionReverbAuditMapForces, soundRefractionAuditMapDerived, soundRefractionAuditMapForces, soundInsulationAuditMapDerived, soundInsulationAuditMapForces, ultrasoundEchoAuditMapDerived, ultrasoundEchoAuditMapForces, opticalFiberAuditMapDerived, opticalFiberAuditMapForces, prismDispersionAuditMapDerived, prismDispersionAuditMapForces, rainbowAuditMapDerived, rainbowAuditMapForces, apparentDepthAuditDerived, apparentDepthAuditForces, mirageAuditMapDerived, mirageAuditMapForces, thinFilmAuditMapDerived, thinFilmAuditMapForces, opticalInstrumentsAuditMapDerived, opticalInstrumentsAuditMapForces, eyeCameraAuditMapDerived, eyeCameraAuditMapForces, atomicSpectraAuditMapDerived, atomicSpectraAuditMapForces, comptonScatteringAuditMapDerived, comptonScatteringAuditMapForces, projectileRangeMapDerived, projectileRangeMapForces, pairProductionAuditMapDerived, pairProductionAuditMapForces, sceneFor, validateScene, renderFigure };
+ slopePulleyTurnResPipeDerived, slopePulleyTurnResPipeForces, slopePulleySecondCentreResPipeDerived, slopePulleySecondCentreResPipeForces, gasCarnotCycleDerived, gasCarnotCycleForces, fallDragDopplerDerived, fallDragDopplerForces, dopplerResPipeDerived, dopplerResPipeForces, forkDopplerResPipeDerived, forkDopplerResPipeForces, fallLoopCapSpringDerived, fallLoopCapSpringForces, fallLoopCapDopplerResPipeDerived, fallLoopCapDopplerResPipeForces, fallLoopCapEnterResPipeDerived, fallLoopCapEnterResPipeForces, fallLoopCapReboundResPipeDerived, fallLoopCapReboundResPipeForces, fallLoopCapEnterF2ResPipeDerived, fallLoopCapEnterF2ResPipeForces, projDragWallDopplerResPipeDerived, projDragWallDopplerResPipeForces, projDragWallDopplerResPipeSeries, projDragWallLandResPipeDerived, projDragWallLandResPipeForces, projDragWallLandResPipeSeries, projDragWallSpringResPipeDerived, projDragWallSpringResPipeForces, projDragWallSpringResPipeSeries, gasCycleResPipeDerived, gasCycleResPipeForces, gasCycleDopplerResPipeDerived, gasCycleDopplerResPipeForces, gasDescentResPipeDerived, gasDescentResPipeForces, fallDopplerResPipeDerived, fallDopplerResPipeForces, pendulumDopplerResPipeDerived, pendulumDopplerResPipeForces, pendulumRiseDopplerResPipeDerived, pendulumRiseDopplerResPipeForces, pendulumReboundDopplerResPipeDerived, pendulumReboundDopplerResPipeForces, pendulumFirstCollideDopplerResPipeDerived, pendulumFirstCollideDopplerResPipeForces, pendulumApexDopplerResPipeDerived, pendulumApexDopplerResPipeForces, slopeSpringFricDopplerResPipeDerived, slopeSpringFricDopplerResPipeForces, slopeSpringFricFirstCentreResPipeDerived, slopeSpringFricFirstCentreResPipeForces, slopeSpringFricLastCentreResPipeDerived, slopeSpringFricLastCentreResPipeForces, slopeSpringFricThirdCentreResPipeDerived, slopeSpringFricThirdCentreResPipeForces, slopeSpringFricTurnResPipeDerived, slopeSpringFricTurnResPipeForces, beltSlopeSpringCollideShmMapDerived, beltSlopeSpringCollideShmMapForces, chargeEfieldBfieldDriftMapDerived, chargeEfieldBfieldDriftMapForces, slopeRailInductionTerminalMapDerived, slopeRailInductionTerminalMapForces, pendulumCollideSlopeMapDerived, pendulumCollideSlopeMapForces, capShareLcMapDerived, capShareLcMapForces, fricSlopeProjCartSpringMapDerived, fricSlopeProjCartSpringMapForces, slopeLoopProjMapDerived, slopeLoopProjMapForces, gasProcessMapDerived, gasProcessMapForces, stringSoundBeatMapDerived, stringSoundBeatMapForces, genTransHeatMapDerived, genTransHeatMapForces, photoAccelCircleMapDerived, photoAccelCircleMapForces, plateLensMapDerived, plateLensMapForces, gasSpringOscMapDerived, gasSpringOscMapForces, genRlcResMapDerived, genRlcResMapForces, ballisticPendulumMapDerived, ballisticPendulumMapForces, tempSoundPipeMapDerived, tempSoundPipeMapForces, gratingPhotoMapDerived, gratingPhotoMapForces, decayHeatingMapDerived, decayHeatingMapForces, excitationEmissionGratingMapDerived, excitationEmissionGratingMapForces, orbitEnergyMapDerived, orbitEnergyMapForces, turntableReleaseMapDerived, turntableReleaseMapForces, capDielectricMapDerived, capDielectricMapForces, alphaRecoilCircleMapDerived, alphaRecoilCircleMapForces, elevatorStringBeatMapDerived, elevatorStringBeatMapForces, rlEnergyHeatMapDerived, rlEnergyHeatMapForces, velocitySelectorMassMapDerived, velocitySelectorMassMapForces, electronBroglieSlitMapDerived, electronBroglieSlitMapForces, parallelWireForceMapDerived, parallelWireForceMapForces, thinFilmInterferenceMapDerived, thinFilmInterferenceMapForces, comptonRecoilCircleMapDerived, comptonRecoilCircleMapForces, ladderMomentSlipMapDerived, ladderMomentSlipMapForces, hallSignAuditMapDerived, hallSignAuditMapForces, gratingMissingOrderMapDerived, gratingMissingOrderMapForces, prismRefractionMapDerived, prismRefractionMapForces, inductionCapacitorChargeMapDerived, inductionCapacitorChargeMapForces, wheatstoneBridgeMapDerived, wheatstoneBridgeMapForces, bindingEnergyMapDerived, bindingEnergyMapForces, lensMirrorReturnMapDerived, lensMirrorReturnMapForces, cmCollisionMapDerived, cmCollisionMapForces, arealVelocityMapDerived, arealVelocityMapForces, pointChargeMapDerived, pointChargeMapForces, batteryInternalMapDerived, batteryInternalMapForces, fluxChargeMapDerived, fluxChargeMapForces, conicalPendulumMapDerived, conicalPendulumMapForces, twoBodySpringMapDerived, twoBodySpringMapForces, dopplerReflectBeatMapDerived, dopplerReflectBeatMapForces, bohrOrbitMapDerived, bohrOrbitMapForces, verticalCircleMapDerived, verticalCircleMapForces,springSeriesParallelMapDerived, springSeriesParallelMapForces, rlcResonanceMapDerived, rlcResonanceMapForces, helixMotionMapDerived, helixMotionMapForces, carnotCycleMapDerived, carnotCycleMapForces, rollingRaceMapDerived, rollingRaceMapForces, orbitTransferMapDerived, orbitTransferMapForces, capacitorDielectricMapDerived, capacitorDielectricMapForces, riverCrossingMapDerived, riverCrossingMapForces, restitutionBounceMapDerived, restitutionBounceMapForces, kineticTheoryMapDerived, kineticTheoryMapForces, halfLifeAuditMapDerived, halfLifeAuditMapForces,  xrayBraggMapDerived, xrayBraggMapForces, verticalSpringSlackMapDerived, verticalSpringSlackMapForces, gasCarnotDopplerResPipeDerived, gasCarnotDopplerResPipeForces, gasBF2ResPipeDerived, gasBF2ResPipeForces, gasDF1ResPipeDerived, gasDF1ResPipeForces, loopTopDopplerResPipeDerived, loopTopDopplerResPipeForces, resistorSeriesParallelMapDerived, resistorSeriesParallelMapForces, atwoodMapDerived, atwoodMapForces, pendulumPeriodMapDerived, pendulumPeriodMapForces, dopplerAuditMapDerived, dopplerAuditMapForces, shmAuditMapDerived, shmAuditMapForces, workEnergyAuditMapDerived, workEnergyAuditMapForces, momentumImpulseAuditMapDerived, momentumImpulseAuditMapForces, vtGraphAuditMapDerived, vtGraphAuditMapForces, frictionAuditMapDerived, frictionAuditMapForces, circularMotionAuditMapDerived, circularMotionAuditMapForces, standingWaveAuditMapDerived, standingWaveAuditMapForces, travellingWaveAuditMapDerived, travellingWaveAuditMapForces, photoelectricAuditMapDerived, photoelectricAuditMapForces, gasStateAuditMapDerived, gasStateAuditMapForces, lensAuditMapDerived, lensAuditMapForces, kirchhoffAuditMapDerived, kirchhoffAuditMapForces, youngInterferenceAuditMapDerived, youngInterferenceAuditMapForces, singleSlitDiffractionAuditMapDerived, singleSlitDiffractionAuditMapForces, gratingAuditMapDerived, gratingAuditMapForces, newtonsRingsAuditMapDerived, newtonsRingsAuditMapForces, michelsonInterferometerAuditMapDerived, michelsonInterferometerAuditMapForces, fabryPerotAuditMapDerived, fabryPerotAuditMapForces, airColumnResonanceAuditMapDerived, airColumnResonanceAuditMapForces, beatsAuditMapDerived, beatsAuditMapForces, stringHarmonicsAuditMapDerived, stringHarmonicsAuditMapForces, soundSpeedAuditMapDerived, soundSpeedAuditMapForces, soundInterferenceAuditMapDerived, soundInterferenceAuditMapForces, soundDiffractionAuditMapDerived, soundDiffractionAuditMapForces, soundReflectionReverbAuditMapDerived, soundReflectionReverbAuditMapForces, soundRefractionAuditMapDerived, soundRefractionAuditMapForces, soundInsulationAuditMapDerived, soundInsulationAuditMapForces, ultrasoundEchoAuditMapDerived, ultrasoundEchoAuditMapForces, opticalFiberAuditMapDerived, opticalFiberAuditMapForces, prismDispersionAuditMapDerived, prismDispersionAuditMapForces, rainbowAuditMapDerived, rainbowAuditMapForces, apparentDepthAuditDerived, apparentDepthAuditForces, mirageAuditMapDerived, mirageAuditMapForces, thinFilmAuditMapDerived, thinFilmAuditMapForces, opticalInstrumentsAuditMapDerived, opticalInstrumentsAuditMapForces, eyeCameraAuditMapDerived, eyeCameraAuditMapForces, atomicSpectraAuditMapDerived, atomicSpectraAuditMapForces, comptonScatteringAuditMapDerived, comptonScatteringAuditMapForces, projectileRangeMapDerived, projectileRangeMapForces, pairProductionAuditMapDerived, pairProductionAuditMapForces, xrayAttenuationAuditMapDerived, xrayAttenuationAuditMapForces, sceneFor, validateScene, renderFigure };
