@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KE：切り分けマップ第112問 半導体とp-n接合の監査——ドーピングは少数派を決め、接合は指数で開く：切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KE：切り分けマップ第112問 半導体とp-n接合の監査——ドーピングは少数派を決め、接合は指数で開く：切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>半導体とp-n接合を監査します。設定は、Si の p-n 接合で、p 側のアクセプタ濃度 Na = 1.0000×10¹⁷ cm⁻³、n 側のドナー濃度 Nd = 1.0000×10¹⁵ cm⁻³、温度 300.0000 K です。求めるものは、(1) 多数派と少数派の濃度と伝導率、(2) 内蔵電位 Vbi、(3) 空乏層の幅と最大電界と接合容量、(4) ダイオード電流と「開く電圧」の正体、(5) グラフの形、(6) 罠7つ、(7) C-V・I-V・吸収端からの逆算、(8) 温度・材料・極限への変化、です。答えの一部は先に言っておくと、n 側の少数派である正孔は <strong>2.2500×10⁵ cm⁻³</strong> だけ残り、内蔵電位は <strong>0.6940 V</strong>、空乏層は <strong>0.9525 µm</strong> でその <strong>99.0099%</strong> が薄い n 側へ広がります。ダイオードは「0.7 V で開く」のではなく指数で開き、0.5000 V でも <strong>2.4670 µA</strong> が流れ、電流が10倍になるごとに電圧は <strong>0.0596 V</strong> しか増えません。一定電流の順電圧は温度が上がると下がり、その傾きは 300 K 付近で <strong>−1.8075 mV/K</strong> です。核心は、<strong>ドーピングは積 np = ni² で少数派を決め、接合の障壁は対数で決まり、電流はその障壁を指数で越える</strong>という切り分けです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>n 型には正孔がないと思うこと</strong>です。少数派は 2.2500×10⁵ cm⁻³ 存在し、逆方向電流と飽和電流 Is はこの少数派が決めます。2つ目は、<strong>Vbi が端子で測れる電圧だと思うこと</strong>です。平衡では端子電圧は 0 で、Vbi は内部の障壁です。3つ目は、<strong>「0.7 V しきい値」を物理的な境目だと思うこと</strong>です。電流は指数関数で、しきい値はグラフの表示レンジの見かけです。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「数の切り分け（np = ni² が多数派と少数派を同時に決める）」「電位の切り分け（Vbi は対数で決まり、端子電圧ではない）」「空間の切り分け（空乏層は薄い側へ広がる）」「電流の切り分け（順方向は指数、10倍で 0.0596 V）」です。橋渡し量は、np = ni²・Vbi・W（空乏層幅）・Vt・Is です。</p>
+<p><strong>モデルの明記：</strong>Si のバンドギャップ Eg = 1.1200 eV、真性キャリア密度 ni(300 K) = 1.5000×10¹⁰ cm⁻³、比誘電率 ε = 11.7000 ε₀（ε₀ = 8.8500×10⁻¹² F/m）です。定数は k = 1.3800×10⁻²³ J/K、q = 1.6000×10⁻¹⁹ C とし、熱電圧 Vt(300 K) = kT/q = 0.025875 V（厳密値で計算し、表示の 0.0259 V と区別します）。ドーピングは完全電離モデルで、多数派濃度はドーピング濃度に等しいとします。移動度は低濃度モデルの値 μn = 1350.0000 cm²/(V·s)、μp = 480.0000 cm²/(V·s）で、高濃度では下がることを罠で扱います。ダイオードは理想方程式 I = Is(exp(V/Vt) − 1）、Is = 1.0000×10⁻¹⁴ A（300 K のモデル値）です。温度変化は ni(T) = ni(300)·(T/300)<sup>1.5</sup>·exp(−(Eg·q/(2k))(1/T − 1/300）)、Is(T) ∝ ni(T)² のモデルで、Eg は温度によらないとします。降伏の目安として臨界電界 Ecrit = 300.0000 kV/cm をモデルとして置きます。光子の換算は hc = 1240.0000 eV·nm です。②のバンド図では、フェルミ準位の位置を描くために真性準位 Ei をギャップ中央に置く模式を使います（障壁 qVbi と Eg の値はこの模式によらず決まります）。表示は原則として小数4桁（電流・密度は有効数字5桁の指数表記）とし、Vt・Vbi など厳密値との区別が要る量は小数6桁でも示します。判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>少数派 pn0（n側正孔）</td><td>2.2500×10⁵ cm⁻³</td><td>ni²/Nd</td></tr>
+<tr><td>少数派 np0（p側電子）</td><td>2.2500×10³ cm⁻³</td><td>ni²/Na</td></tr>
+<tr><td>Vbi</td><td>0.6940 V（0.693970 V）</td><td>Vt·ln(Na·Nd/ni²)</td></tr>
+<tr><td>W（V = 0）</td><td>0.9525 µm（xn が 99.0099%）</td><td>√(2εVbi/q·(1/Na+1/Nd))</td></tr>
+<tr><td>Emax（V = 0）</td><td>14.5720 kV/cm</td><td>2Vbi/W</td></tr>
+<tr><td>I（0.5000 V）</td><td>2.4670×10⁻⁶ A</td><td>Is(exp(V/Vt) − 1)</td></tr>
+<tr><td>10倍電圧</td><td>0.0596 V（0.059579 V）</td><td>Vt·ln10</td></tr>
+<tr><td>真性化温度</td><td>565.3038 K</td><td>ni(T) = Nd</td></tr>
+</table>
+<p>土台になっている問題：<a href="hall-sign-audit-map.html">組み合わせ問題HE：切り分けマップ第34問 ドリフト速度→ホール電場のつり合い→極性の符号監査→逆算測定の監査</a>（HE はドリフトとホール電場でキャリアの符号と密度を読む監査でした。KE はその密度 Na・Nd と少数派を、接合の側から決めます）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は光子1個のエネルギー E = hf の監査でした。KE は Eg との比較で光検出の境目 λg = hc/Eg に接続します）、<a href="capacitor-series-dielectric-map.html">組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定</a>（IB はコンデンサの容量とエネルギーの監査でした。KE の空乏層は、電圧で幅が変わるコンデンサ C = εA/W として読め、1/C² が V に直線になります）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KA は準位差とボルツマン因子の監査でした。KE の exp(V/Vt) と ni(T) は同じ指数の物理です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でドーピングと質量作用を監査します。②で内蔵電位を監査します。③で空乏層を監査します。④でダイオード方程式を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①ドーピングと質量作用の監査</td><td>np = ni²</td><td>少数派と伝導率</td><td><strong>2.2500×10⁵ cm⁻³</strong></td></tr>
+<tr><td>②内蔵電位の監査</td><td>Vbi = Vt·ln(Na·Nd/ni²)</td><td>Vbi と障壁 Vbi−V</td><td><strong>0.6940 V</strong></td></tr>
+<tr><td>③空乏層の監査</td><td>Na·xp = Nd·xn</td><td>W・Emax・C・降伏目安</td><td><strong>0.9525 µm</strong></td></tr>
+<tr><td>④ダイオード方程式の監査</td><td>I = Is(exp(V/Vt) − 1)</td><td>I-V と直列抵抗</td><td><strong>0.0596 V/桁</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>log I は直線・1/C² は直線</td><td>傾きと切片</td><td><strong>1.2193×10²⁰ F⁻²/V</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>少数派・障壁・指数への立ち返り</td><td>罠7つ</td><td><strong>−1.8075 mV/K</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>切片→Vbi・傾き→Nd・2点→Vt</td><td>逆算と感度</td><td><strong>Eg = 1.1200 eV</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>ni(T) と Vbi(T→0) → Eg/q</td><td>温度・材料・太陽電池</td><td><strong>565.3038 K</strong></td></tr>
+</table>
+<ul>
+<li>① 質量作用——少数派は pn0 = 2.2500×10⁵・np0 = 2.2500×10³ cm⁻³、積は両側で 2.2500×10²⁰ cm⁻⁶ です</li>
+<li>② 内蔵電位——Vbi = 0.6940 V で、積 Na·Nd だけで決まり、端子電圧ではありません</li>
+<li>③ 空乏層——W = 0.9525 µm の 99.0099% が n 側、Emax = 14.5720 kV/cm です</li>
+<li>④ ダイオード——0.5000 V で 2.4670 µA、10倍で 0.0596 V、逆方向は −Is に飽和します</li>
+<li>⑤ グラフ——log I−V は直線、1/C²−V は直線で切片が Vbi、傾きは厳密に 1.2193×10²⁰ F⁻²/V です</li>
+<li>⑥ 罠：少数派・Vbiと端子・しきい値・空乏層の偏り・温度・逆電流・モデル限界、の7つです</li>
+<li>⑦ 逆算——切片から Vbi、傾きから Nd、I-V の2点から Vt、吸収端から Eg が読めます</li>
+<li>⑧ 極限——真性化は 565.3038 K、低温極限は Vbi → 1.1200 V（凍結でモデル外）です</li>
+</ul>
+<p>図の縮尺：マップの空乏層帯は 96 px/µm です。①の対数棒は 14 px/桁（1×10³ cm⁻³ を原点）です。②のバンド図は縦 70 px/eV で、バンドの曲がる横幅 40 px は模式です。③の横軸は 220 px/µm の真の縮尺で、電界は 70 px が 14.5720 kV/cm です。④の左窓は横 130 px/0.8500 V・縦 100 px/0.2800 A、右窓は横 125 px/0.8500 V・縦 100 px/14 桁です。⑤の上段は横 300 px/10.6000 V・縦 90 px/4.0000 µm、下段は横 300 px/10.7000 V・縦 70 px/(1.4000×10²¹ F⁻²）です。⑥は罠ごとに縮尺が違い、棒の数値が真値です。⑦の感度の棒は 2.5 px/% です。⑧の上段は横 300 px/400.0000 K・縦 100 px/10 桁、下段は横 300 px/450.0000 K・縦 80 px/0.8000 V です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-semiconductorPnAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、空乏層0.9525µmがn側へ99.0099%広がるp-n接合帯。"></svg>
+<script type="application/json" id="scene-semiconductorPnAuditMap-map">{"type":"semiconductorPnAuditMap","phase":"map","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":1.5e10,"naCm3":1e17,"ndCm3":1e15,"epsR":11.7,"eps0":8.85e-12,"muN":1350,"muP":480,"isA":1e-14,"hcEvNm":1240,"areaMm2":1,"ecritKvCm":300,"slabUm":10,"iscA":0.03,"isSolarA":1e-10,"egGeEv":0.66,"egGaAsEv":1.42,"egGaNEv":3.4}</script>
+
+<div class="step" id="step1">
+<h2>① ドーピングと質量作用の監査：積が少数派を決める</h2>
+<p>ドーピングと質量作用を監査します。熱平衡では、電子密度 n と正孔密度 p の積が np = ni² = 2.2500×10²⁰ cm⁻⁶ に固定されます（質量作用の法則）。完全電離モデルでは多数派はドーピング濃度に等しいので、n 側の正孔は pn0 = ni²/Nd = 2.2500×10⁵ cm⁻³、p 側の電子は np0 = ni²/Na = 2.2500×10³ cm⁻³ です。多数派との比は Nd/pn0 = 4.4444×10⁹、Na/np0 = 4.4444×10¹³ で、少数派は桁違いに少ないのに、消えてはいません。ドーピングは片方を増やすと、同じ積を保つために他方を減らします。伝導率は σn = q·Nd·μn = 0.2160 S/cm（ρn = 4.6296 Ω·cm）、σp = q·Na·μp = 7.6800 S/cm（ρp = 0.1302 Ω·cm）で、真性 Si の σi = q·ni(μn+μp) = 4.3920×10⁻⁶ S/cm（ρi = 2.2769×10⁵ Ω·cm）と比べると σn/σi = 4.9180×10⁴ 倍です。熱電圧は Vt = 0.025875 V で、電流が10倍になる電圧 Vt·ln10 = 0.059579 V（約 60 mV/桁）が④以降の物差しになります。図では、5つの濃度の対数棒が見えます。次の②では、内蔵電位を監査します。</p>
+<table>
+<tr><th>量</th><th>p 側（Na = 1.0000×10¹⁷）</th><th>n 側（Nd = 1.0000×10¹⁵）</th></tr>
+<tr><td>多数派</td><td>正孔 1.0000×10¹⁷ cm⁻³</td><td>電子 1.0000×10¹⁵ cm⁻³</td></tr>
+<tr><td>少数派</td><td>電子 np0 = 2.2500×10³ cm⁻³</td><td>正孔 pn0 = 2.2500×10⁵ cm⁻³</td></tr>
+<tr><td>多数派/少数派</td><td>4.4444×10¹³</td><td>4.4444×10⁹</td></tr>
+<tr><td>σ（S/cm）</td><td>7.6800</td><td>0.2160</td></tr>
+<tr><td>ρ（Ω·cm）</td><td>0.1302</td><td>4.6296</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorPnAuditMap-doping" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ドーピング。濃度の対数棒：Na1.0000e17、Nd1.0000e15、ni1.5000e10、pn02.2500e5、np02.2500e3。積np=ni²は両側で同じ。"></svg>
+<script type="application/json" id="scene-semiconductorPnAuditMap-doping">{"type":"semiconductorPnAuditMap","phase":"doping","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":1.5e10,"naCm3":1e17,"ndCm3":1e15,"epsR":11.7,"eps0":8.85e-12,"muN":1350,"muP":480,"isA":1e-14,"hcEvNm":1240,"areaMm2":1,"ecritKvCm":300,"slabUm":10,"iscA":0.03,"isSolarA":1e-10,"egGeEv":0.66,"egGaAsEv":1.42,"egGaNEv":3.4}</script>
+<p>ドーピングと質量作用の監査をします。決め手は「積 np = ni² が両側で同じ」です。Nd·pn0 = Na·np0 = ni² であることと、σ = q·（濃度）·μ で抵抗率がその逆数であることが、2つの監査点です。監査の手順は「少数派を ni²/多数派で求めたか」「積が両側で一致するか」「伝導率に移動度のモデル値を明記したか」です。次の②では、内蔵電位を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>np = ni² と多数派濃度 Na・Nd です。次の②では、その比の対数から Vbi を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Vt = 0.025875 V・10倍電圧 0.059579 V であること、pn0 = 2.2500×10⁵・np0 = 2.2500×10³ cm⁻³ で Nd·pn0 = Na·np0 = 2.2500×10²⁰ cm⁻⁶ であること、比が 4.4444×10⁹・4.4444×10¹³ であること、σn = 0.2160・σp = 7.6800・σi = 4.3920×10⁻⁶ S/cm で ρn = 4.6296・ρp = 0.1302・ρi = 2.2769×10⁵ Ω·cm であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 内蔵電位の監査：対数が障壁を決める</h2>
+<p>内蔵電位を監査します。p 側と n 側を接合すると、キャリアの拡散とドリフトがつり合い、フェルミ準位がそろうまでバンドが曲がります。その段差が内蔵電位 Vbi = Vt·ln(Na·Nd/ni²) = 0.693970 V で、電子にとっての障壁は qVbi = 0.6940 eV です。Vbi は積 Na·Nd だけで決まります。Na = Nd = 1.0000×10¹⁶ cm⁻³ でも積が同じなので Vbi = 0.693970 V のままで、配分は③の空乏層の配分で効きます。Na = 1.0000×10¹⁸・Nd = 1.0000×10¹⁶ では Vbi = 0.813129 V、Na = Nd = 1.0000×10¹⁵ では 0.574811 V で、両側を10倍すると +0.119159 V（= 2×0.059579 V）増えます。バンド図の模式では、Ef は p 側で Ev から 0.1534 eV 上、n 側で Ec から 0.2726 eV 下にあり、その和の関係から段差 0.6940 eV が閉じます。Vbi は端子で直接測れる電圧ではありません。平衡では端子電圧は 0 で、金属との接触電位差が内部の段差と打ち消し合います。外部バイアス V（p 側が正で順方向）は障壁を Vbi − V に変えます。V = 0.5000 V では障壁は 0.1940 V、V = 0.6000 V では 0.0940 V です。図では、平衡のバンド図と障壁 qVbi が見えます。次の③では、空乏層を監査します。</p>
+<table>
+<tr><th>Na（cm⁻³）</th><th>Nd（cm⁻³）</th><th>Vbi（V）</th></tr>
+<tr><td>1.0000×10¹⁷</td><td>1.0000×10¹⁵</td><td>0.693970</td></tr>
+<tr><td>1.0000×10¹⁶</td><td>1.0000×10¹⁶</td><td>0.693970</td></tr>
+<tr><td>1.0000×10¹⁸</td><td>1.0000×10¹⁶</td><td>0.813129</td></tr>
+<tr><td>1.0000×10¹⁵</td><td>1.0000×10¹⁵</td><td>0.574811</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorPnAuditMap-builtin" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="内蔵電位。平衡のバンド図でフェルミ準位がそろい、障壁qVbi=0.6940eV、Eg=1.1200eV。端子電圧は0。"></svg>
+<script type="application/json" id="scene-semiconductorPnAuditMap-builtin">{"type":"semiconductorPnAuditMap","phase":"builtin","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":1.5e10,"naCm3":1e17,"ndCm3":1e15,"epsR":11.7,"eps0":8.85e-12,"muN":1350,"muP":480,"isA":1e-14,"hcEvNm":1240,"areaMm2":1,"ecritKvCm":300,"slabUm":10,"iscA":0.03,"isSolarA":1e-10,"egGeEv":0.66,"egGaAsEv":1.42,"egGaNEv":3.4}</script>
+<p>内蔵電位の監査をします。決め手は「Vbi は積の対数で決まる」です。積が同じ配分で Vbi が変わらないことと、両側10倍で 2×0.059579 V 増えることが、2つの監査点です。監査の手順は「対数の中が Na·Nd/ni² か」「Vbi を端子電圧と混同していないか」「バイアスで障壁が Vbi−V になるか」です。次の③では、空乏層を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>Vbi = 0.693970 V（障壁 0.6940 eV）です。配分を変えても積が同じなら Vbi は同じで、両側10倍で 0.813129 V、両側 1.0000×10¹⁵ で 0.574811 V です。障壁は V = 0.5000 V で 0.1940 V、0.6000 V で 0.0940 V です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Vbi = Vt·ln(Na·Nd/ni²) = 0.693970 V であること、Na = Nd = 1.0000×10¹⁶ でも同じ値であること、1.0000×10¹⁸/1.0000×10¹⁶ で 0.813129 V・両側 1.0000×10¹⁵ で 0.574811 V であること、Ef の位置が p 側で Ev+0.1534 eV・n 側で Ec−0.2726 eV であること、障壁が V = 0.5000 V で 0.1940 V・0.6000 V で 0.0940 V であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 空乏層の監査：薄い側へ広がる</h2>
+<p>空乏層を監査します。接合付近ではキャリアが掃き出され、ドーパントの固定電荷だけが残ります。電荷中性 Na·xp = Nd·xn のため、空乏層は濃度の薄い側へ広がります。幅は W(V) = √(2ε(Vbi−V)/q·(1/Na+1/Nd)) で、V = 0 では W = 0.9525 µm、内訳は xp = 0.0094 µm（0.9901%）、xn = 0.9430 µm（99.0099%）です。電界は三角分布で、接合位置の最大電界 Emax = 2(Vbi−V)/W = 14.5720 kV/cm です。逆バイアス V = −5.0000 V では W = 2.7283 µm・Emax = 41.7405 kV/cm、V = −10.0000 V では W = 3.7390 µm・Emax = 57.2031 kV/cm へ広がり、順バイアス V = 0.5000 V では W = 0.5036 µm・Emax = 7.7040 kV/cm、V = 0.6000 V では W = 0.3505 µm・Emax = 5.3622 kV/cm へ狭まります。対称ドーピング Na = Nd = 1.0000×10¹⁶ cm⁻³ では W = 0.4238 µm で xp = xn = 0.2119 µm となり、対称な絵はこの配分のときだけ正しくなります。接合容量は C = εA/W で、A = 1.0000 mm² では C(0) = 108.7123 pF、C(−5 V) = 37.9526 pF、C(0.5000 V) = 205.6278 pF です。降伏の目安として Emax が Ecrit = 300.0000 kV/cm に達する逆電圧は Vr = 293.4385 V で、そのとき W = 19.6088 µm です（Ecrit 一定はモデルで、実際の降伏はドーピングで変わります）。図では、真の縮尺の電荷帯と三角電界が見えます。次の④では、ダイオード方程式を監査します。</p>
+<table>
+<tr><th>V（V）</th><th>W（µm）</th><th>xp（µm）</th><th>xn（µm）</th><th>Emax（kV/cm）</th><th>C（pF、1 mm²）</th></tr>
+<tr><td>0.0000</td><td>0.9525</td><td>0.0094</td><td>0.9430</td><td>14.5720</td><td>108.7123</td></tr>
+<tr><td>−5.0000</td><td>2.7283</td><td>0.0270</td><td>2.7013</td><td>41.7405</td><td>37.9526</td></tr>
+<tr><td>−10.0000</td><td>3.7390</td><td>0.0370</td><td>3.7019</td><td>57.2031</td><td>27.6936</td></tr>
+<tr><td>0.5000</td><td>0.5036</td><td>0.0050</td><td>0.4986</td><td>7.7040</td><td>205.6278</td></tr>
+<tr><td>0.6000</td><td>0.3505</td><td>0.0035</td><td>0.3470</td><td>5.3622</td><td>295.4300</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorPnAuditMap-depletion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="空乏層。V=0でW=0.9525µm、xp=0.0094µm、xn=0.9430µmで99.0099%がn側。三角電界のEmax=14.5720kV/cm。"></svg>
+<script type="application/json" id="scene-semiconductorPnAuditMap-depletion">{"type":"semiconductorPnAuditMap","phase":"depletion","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":1.5e10,"naCm3":1e17,"ndCm3":1e15,"epsR":11.7,"eps0":8.85e-12,"muN":1350,"muP":480,"isA":1e-14,"hcEvNm":1240,"areaMm2":1,"ecritKvCm":300,"slabUm":10,"iscA":0.03,"isSolarA":1e-10,"egGeEv":0.66,"egGaAsEv":1.42,"egGaNEv":3.4}</script>
+<p>空乏層の監査をします。決め手は「電荷中性 Na·xp = Nd·xn が配分を決める」です。xp+xn = W であることと、Emax = 2(Vbi−V)/W が電荷から求めた最大電界と一致することが、2つの監査点です。監査の手順は「広がる側を濃度で決めたか」「W が √(Vbi−V) で変わるか」「C = εA/W で容量が逆向きに変わるか」です。次の④では、ダイオード方程式を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>W は V = 0 で 0.9525 µm（xp 0.0094・xn 0.9430 µm）、−5.0000 V で 2.7283 µm、0.6000 V で 0.3505 µm です。Emax は 14.5720・41.7405・5.3622 kV/cm、C は 108.7123・37.9526・295.4300 pF です。降伏目安は 293.4385 V（W = 19.6088 µm）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ W が 0.9525・2.7283・3.7390・0.5036・0.3505 µm であること、xp = 0.0094 µm（0.9901%）・xn = 0.9430 µm（99.0099%）で Na·xp = Nd·xn であること、Emax が 14.5720・41.7405・57.2031・7.7040・5.3622 kV/cm であること、C が 108.7123・37.9526・205.6278 pF であること、対称ケースで W = 0.4238 µm・xp = xn = 0.2119 µm であること、降伏目安が 293.4385 V であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ ダイオード方程式の監査：接合は指数で開く</h2>
+<p>ダイオード方程式を監査します。理想ダイオード方程式 I = Is(exp(V/Vt) − 1)（Is = 1.0000×10⁻¹⁴ A）では、電流は下表のとおり指数で増えます。0.3000 V で 1.0847×10⁻⁹ A、0.5000 V で 2.4670×10⁻⁶ A、0.6000 V で 1.1765×10⁻⁴ A、0.7000 V で 5.6109×10⁻³ A、0.8000 V で 2.6759×10⁻¹ A です。逆向きに解くと、I = 1.0000 mA で V = 0.655373 V、10.0000 mA で 0.714953 V、1.0000 A で 0.834111 V、1.0000 nA でも V = 0.2979 V です。「0.7 V で開く」は指数の見かけで、0.5000 V でも 2.4670 µA が流れています。電圧が 0.059579 V 増えるごとに電流は10倍になり、対数グラフの傾きは 16.7843 /V です。逆方向 V = −5.0000 V では I = −1.0000×10⁻¹⁴ A（= −Is に飽和）で、逆電流は少数派が障壁を下り坂で越える流れです。直列抵抗も監査します。n 側スラブ（厚さ 10.0000 µm、A = 1.0000 mm²）の抵抗は R = ρn·L/A = 0.4630 Ω で、I = 0.2676 A では 0.1239 V 落ちるため、理想方程式の V = 0.8000 V の点は端子では 0.9239 V になります。図では、線形窓で 0.5000 V が軸上に張り付き、対数窓で直線になることが見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>V（V）</th><th>I（A）</th><th>I（A）→ V（V）</th></tr>
+<tr><td>0.3000</td><td>1.0847×10⁻⁹</td><td>1.0000×10⁻⁹ → 0.2979</td></tr>
+<tr><td>0.5000</td><td>2.4670×10⁻⁶</td><td>1.0000×10⁻³ → 0.655373</td></tr>
+<tr><td>0.6000</td><td>1.1765×10⁻⁴</td><td>1.0000×10⁻² → 0.714953</td></tr>
+<tr><td>0.7000</td><td>5.6109×10⁻³</td><td>1.0000 → 0.834111</td></tr>
+<tr><td>0.8000</td><td>2.6759×10⁻¹</td><td>−5.0000 V → −1.0000×10⁻¹⁴</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorPnAuditMap-diode" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ダイオード方程式。線形窓では0.5000Vの2.4670µAが軸上に張り付き、対数窓では直線で10倍の幅が0.0596V。"></svg>
+<script type="application/json" id="scene-semiconductorPnAuditMap-diode">{"type":"semiconductorPnAuditMap","phase":"diode","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":1.5e10,"naCm3":1e17,"ndCm3":1e15,"epsR":11.7,"eps0":8.85e-12,"muN":1350,"muP":480,"isA":1e-14,"hcEvNm":1240,"areaMm2":1,"ecritKvCm":300,"slabUm":10,"iscA":0.03,"isSolarA":1e-10,"egGeEv":0.66,"egGaAsEv":1.42,"egGaNEv":3.4}</script>
+<p>ダイオード方程式の監査をします。決め手は「電流は指数、電圧はその対数」です。V を 0.1000 V 増やすと電流がほぼ exp(0.1000/Vt) 倍になること（−1 の項で 10⁻⁸ 以下だけずれます）と、逆算した V から I へ戻れることが、2つの監査点です。監査の手順は「しきい値を物理的な境目にしていないか」「逆方向で −Is に飽和するか」「大電流で直列抵抗の電圧降下を引いたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>I は 0.3000 V で 1.0847×10⁻⁹ A、0.5000 V で 2.4670×10⁻⁶ A、0.8000 V で 2.6759×10⁻¹ A です。逆算は 1.0000 mA で 0.655373 V、1.0000 A で 0.834111 V、1.0000 nA で 0.2979 V です。直列抵抗 0.4630 Ω により 0.8000 V の点は端子で 0.9239 V です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ I が 1.0847×10⁻⁹・2.4670×10⁻⁶・1.1765×10⁻⁴・5.6109×10⁻³・2.6759×10⁻¹ A であること、逆算電圧が 0.655373・0.714953・0.834111・0.2979 V であること、10倍電圧が 0.059579 V・傾きが 16.7843 /V であること、逆方向で −1.0000×10⁻¹⁴ A に飽和すること、直列抵抗 0.4630 Ω で端子電圧が 0.9239 V になることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：直線になる座標を選ぶ</h2>
+<p>グラフを監査します。線形 I-V では電流は「しきい値」のように見えますが、log I−V では直線で、傾きは 1 桁あたり 0.059579 V（16.7843 /V）です。W(V) は √(Vbi−V) の曲線で、V = −5.0000 V の W は V = 0 の √(5.693970/0.693970) = 2.8644 倍（2.7283 µm）です。1/C²−V は直線で、1/C² = (2/(qεA²))(1/Na+1/Nd)(Vbi−V) です。切片は Vbi = 0.693970 V、傾きの大きさは厳密に 1.2193×10²⁰ F⁻²/V（A = 1.0000 mm²）で、1/C² は V = 0 で 8.4614×10¹⁹ F⁻²、V = −5.0000 V で 6.9425×10²⁰ F⁻² です。片側接合近似（Na ≫ Nd として 1/Na を落とす）の傾きは 1.2072×10²⁰ F⁻²/V で、厳密値と 1.0100 倍違います。この差は 1/Na が 1/Nd の 1.0000% あるためで、近似の傾きを厳密な直線の傾きと取り違えると⑦の逆算がずれます。ni(T) と Vbi(T) の曲線は⑧で監査します。図では、W(V) の平方根曲線と 1/C²(V) の直線と切片が見えます。次の⑥では、罠7つを監査します。</p>
+<svg class="fig" data-scene="scene-semiconductorPnAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフ。上段W(V)は平方根曲線で-5Vで2.7283µm、下段1/C²(V)は直線で切片Vbi=0.6940V、傾き1.2193e20。"></svg>
+<script type="application/json" id="scene-semiconductorPnAuditMap-graph">{"type":"semiconductorPnAuditMap","phase":"graph","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":1.5e10,"naCm3":1e17,"ndCm3":1e15,"epsR":11.7,"eps0":8.85e-12,"muN":1350,"muP":480,"isA":1e-14,"hcEvNm":1240,"areaMm2":1,"ecritKvCm":300,"slabUm":10,"iscA":0.03,"isSolarA":1e-10,"egGeEv":0.66,"egGaAsEv":1.42,"egGaNEv":3.4}</script>
+<p>グラフの監査をします。決め手は「直線になる座標で読む」です。log I の3点の傾きがそろうことと、1/C² の2点の差分傾きが厳密な傾き 1.2193×10²⁰ F⁻²/V に一致することが、2つの監査点です。監査の手順は「端点が表と一致するか」「切片が Vbi か」「片側近似の傾きと厳密な傾きを区別したか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>log I−V は傾き 16.7843 /V の直線です。W(−5 V)/W(0) = 2.8644 倍です。1/C² は切片 0.693970 V・厳密な傾き 1.2193×10²⁰ F⁻²/V の直線で、片側近似の傾き 1.2072×10²⁰ F⁻²/V とは 1.0100 倍違います。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ log I−V が直線で傾き 16.7843 /V であること、W が √(Vbi−V) で −5.0000 V が 2.8644 倍であること、1/C² が V = 0 で 8.4614×10¹⁹・−5.0000 V で 6.9425×10²⁰ F⁻² であること、切片が 0.693970 V・厳密な傾きが 1.2193×10²⁰・片側近似が 1.2072×10²⁰ F⁻²/V で比が 1.0100 倍であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「n 型に正孔はない」——少数派の取り違えです。n 型でも正孔は pn0 = 2.2500×10⁵ cm⁻³ 存在し、逆方向電流と Is は少数派が決めます。罠②：「Vbi が端子電圧」——電位の取り違えです。平衡では端子電圧は 0 で、バイアス V は障壁を Vbi−V に変えます（V = 0.5000 V で障壁 0.1940 V）。罠③：「0.7 V しきい値」——表示の取り違えです。電流は指数で、0.5000 V で 2.4670 µA、0.3000 V で 1.0847 nA、1.0000 nA は 0.2979 V で流れます。罠④：「空乏層は対称に広がる」——配分の取り違えです。広がるのは薄い側で、xn が 99.0099% を占め、対称な絵は Na = Nd のときだけ正しくなります。罠⑤：「温度が上がると開く電圧も上がる」——符号の取り違えです。一定電流 1.0000 mA の Vf は 280 K で 0.691347 V、300 K で 0.655373 V、320 K で 0.619054 V、350 K で 0.563975 V と下がり、300 K 付近の傾きは −1.8075 mV/K です。Vt が増えるのに Vf が下がるのは、Is ∝ ni² の増加が勝つためです。罠⑥：「逆電流は −Is で一定」——温度の取り違えです。Is 自体が 350 K で 769.7201 倍、400 K で 118693.7892 倍に増え、降伏目安 293.4385 V でも破れます。罠⑦：「モデル値を実測値として使う」——適用範囲の取り違えです。μ は高濃度で下がり σp = 7.6800 S/cm はモデル値です。低温では不完全電離（凍結）でキャリアが減り、形式上の Vbi = 1.1146 V（10 K）は完全電離モデルの外です。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①少数派</td><td>n 型に正孔はない</td><td>pn0 = 2.2500×10⁵ cm⁻³</td></tr>
+<tr><td>②Vbiと端子</td><td>端子電圧 = 0.6940 V</td><td>端子 0 V・障壁 0.1940 V（V = 0.5000 V）</td></tr>
+<tr><td>③しきい値</td><td>0.7000 V で突然開く</td><td>1.0000 nA は 0.2979 V</td></tr>
+<tr><td>④空乏層の偏り</td><td>対称 0.4762 µm</td><td>xn = 0.9430 µm（99.0099%）</td></tr>
+<tr><td>⑤温度と Vf</td><td>温度で Vf が上がる</td><td>350 K で 0.5640 V（−1.8075 mV/K）</td></tr>
+<tr><td>⑥逆電流</td><td>−Is で一定（1 倍）</td><td>350 K で 769.7201 倍</td></tr>
+<tr><td>⑦モデル限界</td><td>10 K でも完全電離 1.1146 V</td><td>300 K の 0.6940 V がモデルの範囲</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorPnAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（少数派2.2500e5、障壁0.1940V、1nAは0.2979V、xn99.0099%、Vf低下、Is769.7201倍）。"></svg>
+<script type="application/json" id="scene-semiconductorPnAuditMap-trap">{"type":"semiconductorPnAuditMap","phase":"trap","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":1.5e10,"naCm3":1e17,"ndCm3":1e15,"epsR":11.7,"eps0":8.85e-12,"muN":1350,"muP":480,"isA":1e-14,"hcEvNm":1240,"areaMm2":1,"ecritKvCm":300,"slabUm":10,"iscA":0.03,"isSolarA":1e-10,"egGeEv":0.66,"egGaAsEv":1.42,"egGaNEv":3.4}</script>
+<p>罠の検出には、少数派・障壁・指数への立ち返りが必要です。「少数派を数えたか、障壁は Vbi−V か、電流は指数で読んだか」に立ち返れば、7つの罠はすべて防げます。①の罠では積 np = ni² が、⑤の罠では Is ∝ ni² が検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 2.2500×10⁵ cm⁻³、罠②は障壁 0.1940 V、罠③は 0.2979 V、罠④は 99.0099%、罠⑤は −1.8075 mV/K、罠⑥は 769.7201 倍、罠⑦はモデル範囲の明記です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 少数派 pn0 = 2.2500×10⁵ cm⁻³ が存在すること、端子電圧 0 で障壁が Vbi−V であること、1.0000 nA が 0.2979 V で流れること、xn が 99.0099% であること、Vf が 0.691347・0.655373・0.619054・0.563975 V と下がること、Is が 350 K で 769.7201 倍・400 K で 118693.7892 倍になること、σp = 7.6800 S/cm がモデル値で低温では凍結することを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：切片・傾き・2点・吸収端から読む</h2>
+<p>逆算を監査します。C-V では、1/C² 直線の切片が Vbi = 0.693970 V を与えます。傾きは厳密に 1.2193×10²⁰ F⁻²/V で、片側近似の式 Nd = 2/(qεA²×傾き）で読むと Nd = 9.9010×10¹⁴ cm⁻³（真値より 0.9901% 低い）となり、Vbi との積から Na = ni²·exp(Vbi/Vt)/Nd = 1.0100×10¹⁷ cm⁻³（1.0000% 高い）が得られます。厳密な傾きの式 (1/Na+1/Nd) と積 Na·Nd の2式を使えば、両方とも真値に戻ります。感度も監査します。Vbi の測定誤差 ±0.0100 V は、積 Na·Nd に exp(±0.0100/0.025875) = ×1.4718 / ×0.6794（+47.1781% / −32.0551%）として効きます。対数は誤差を指数に変えるため、Vbi の小数3桁目の誤差が濃度の数十%の誤差になります。I-V では、2点の差 V(2 mA) − V(1 mA) = Vt·ln2 = 0.017935 V から Vt（つまり温度）が読め、log I 直線の切片から Is = 1.0000×10⁻¹⁴ A が読めます。光検出の境目は λg = hc/Eg = 1107.1429 nm で、600.0000 nm の光子（2.0667 eV）は吸収され、1300.0000 nm（0.9538 eV）は素通りします。吸収端の測定から Eg = 1.1200 eV が読めます。図では、逆算の鎖と感度の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<svg class="fig" data-scene="scene-semiconductorPnAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。1/C²切片0.6940V、傾き1.2193e20からNd9.9010e14、I-V2点差0.0179VからVt、吸収端1107.1429nmからEg。感度は+47.1781%と-32.0551%。"></svg>
+<script type="application/json" id="scene-semiconductorPnAuditMap-inverse">{"type":"semiconductorPnAuditMap","phase":"inverse","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":1.5e10,"naCm3":1e17,"ndCm3":1e15,"epsR":11.7,"eps0":8.85e-12,"muN":1350,"muP":480,"isA":1e-14,"hcEvNm":1240,"areaMm2":1,"ecritKvCm":300,"slabUm":10,"iscA":0.03,"isSolarA":1e-10,"egGeEv":0.66,"egGaAsEv":1.42,"egGaNEv":3.4}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。切片から Vbi を、傾きから濃度を、2点差から Vt を、吸収端から Eg を割り出します。感度の非対称（+47.1781% と −32.0551%）と、片側近似のずれ（Nd が 0.9901% 低く、Na が 1.0000% 高い）が監査点です。逆算の閉じの点検は、読み取った Na・Nd から Vbi = 0.693970 V と傾き 1.2193×10²⁰ F⁻²/V へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>切片から Vbi = 0.693970 V、傾きから Nd = 9.9010×10¹⁴ cm⁻³（片側近似）、積から Na = 1.0100×10¹⁷ cm⁻³ です。2点差 0.017935 V から Vt = 0.025875 V、吸収端 1107.1429 nm から Eg = 1.1200 eV です。感度は ×1.4718 / ×0.6794 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 切片が 0.693970 V・厳密な傾きが 1.2193×10²⁰ F⁻²/V であること、片側近似で Nd = 9.9010×10¹⁴（−0.9901%）・Na = 1.0100×10¹⁷ cm⁻³（+1.0000%）になること、感度が ×1.4718（+47.1781%）/ ×0.6794（−32.0551%）であること、2点差 0.017935 V から Vt が読めること、λg = 1107.1429 nm で 600.0000 nm（2.0667 eV）が吸収され 1300.0000 nm（0.9538 eV）が素通りすることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：真性化と低温極限</h2>
+<p>変化と極限を監査します。温度を変えると、ni は指数で増え、Vbi は下がります。下表のとおり、280 K では ni = 2.8825×10⁹ cm⁻³・Vbi = 0.727370 V、350 K では ni = 4.1616×10¹¹ cm⁻³・Vbi = 0.609005 V・Is は 769.7201 倍、400 K では ni = 5.1678×10¹² cm⁻³・Vbi = 0.522185 V・Is は 118693.7892 倍です。傾きは dVbi/dT ≈ −1.6789 mV/K です。真性化の限界では、ni(T) = Nd = 1.0000×10¹⁵ cm⁻³ になる 565.3038 K で n 側のドーピングが効かなくなり始めます。形式上の Vbi は ni = √(Na·Nd) = 1.0000×10¹⁶ cm⁻³ の 685.4715 K で 0 になり、それより高温では負になりますが、これは多数派近似が破れた合図で、物理的な障壁が負になるのではありません。ni = Na になるのは 863.8270 K です。低温極限では Vbi(T→0) → Eg/q = 1.1200 V で、100 K で 1.006417 V、50 K で 1.072176 V、10 K で 1.114600 V ですが、凍結で完全電離モデルは破れます。材料を変えると λg = hc/Eg は Ge（Eg = 0.6600 eV）で 1878.7879 nm、GaAs（1.4200 eV）で 873.2394 nm、GaN（3.4000 eV）で 364.7059 nm です。Eg が大きいほど Is は小さく、Vbi は Eg/q に近づきます。太陽電池では Voc = Vt·ln(Isc/Is+1) で、Isc = 0.0300 A・太陽電池側の Is = 1.0000×10⁻¹⁰ A（ダイオードの Is とは別のモデル値）では Voc = 0.505062 V です。Voc が Vbi を下回る条件は Isc/Is &lt; Na·Nd/ni² = 4.4444×10¹¹ で、この例の比 3.0000×10⁸ はその下にあります。ダイオードの Is = 1.0000×10⁻¹⁴ A をそのまま使うと形式上 Voc = 0.7434 V &gt; Vbi となりますが、V が Vbi に近づくと空乏層が消えて理想ダイオード模型自体が破れるため、Vbi が実効的な上限の目安になります。図では、ni(T) と Vbi(T) の曲線と真性化・低温極限が見えます。これで監査は閉じます。np = ni²・Vbi・W・Vt・Is という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>T（K）</th><th>ni（cm⁻³）</th><th>Vt（V）</th><th>Vbi（V）</th><th>Is 倍率</th><th>Vf（1 mA、V）</th></tr>
+<tr><td>280.0000</td><td>2.8825×10⁹</td><td>0.024150</td><td>0.727370</td><td>0.0369</td><td>0.691347</td></tr>
+<tr><td>300.0000</td><td>1.5000×10¹⁰</td><td>0.025875</td><td>0.693970</td><td>1.0000</td><td>0.655373</td></tr>
+<tr><td>320.0000</td><td>6.3913×10¹⁰</td><td>0.027600</td><td>0.660224</td><td>18.1547</td><td>0.619054</td></tr>
+<tr><td>350.0000</td><td>4.1616×10¹¹</td><td>0.030188</td><td>0.609005</td><td>769.7201</td><td>0.563975</td></tr>
+<tr><td>400.0000</td><td>5.1678×10¹²</td><td>0.034500</td><td>0.522185</td><td>118693.7892</td><td>0.470723</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorPnAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。ni(T)がNdと交わる真性化565.3038K、Vbi(T)は低温でEg/q=1.1200Vへ近づく。dVbi/dT=-1.6789mV/K。"></svg>
+<script type="application/json" id="scene-semiconductorPnAuditMap-limit">{"type":"semiconductorPnAuditMap","phase":"limit","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":1.5e10,"naCm3":1e17,"ndCm3":1e15,"epsR":11.7,"eps0":8.85e-12,"muN":1350,"muP":480,"isA":1e-14,"hcEvNm":1240,"areaMm2":1,"ecritKvCm":300,"slabUm":10,"iscA":0.03,"isSolarA":1e-10,"egGeEv":0.66,"egGaAsEv":1.42,"egGaNEv":3.4}</script>
+<p>変化と極限の監査をします。温度では、ni の増加が Vbi と Vf を下げ、Is を増やすことが要点です。真性化では、565.3038 K で n 側のドーピングが効かなくなり、形式上の Vbi = 0（685.4715 K）はモデルの破れの合図であることが要点です。低温では、Vbi が Eg/q = 1.1200 V へ近づく一方で凍結がモデルを破ることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>温度表は 280 K で ni = 2.8825×10⁹・Vbi = 0.727370 V、400 K で ni = 5.1678×10¹²・Vbi = 0.522185 V・Is 118693.7892 倍です。真性化は 565.3038 K、形式上の Vbi = 0 は 685.4715 K、ni = Na は 863.8270 K です。低温極限は 1.1200 V、材料の λg は Ge 1878.7879・GaAs 873.2394・GaN 364.7059 nm、Voc = 0.505062 V です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 温度表が 280 K で 2.8825×10⁹・0.727370 V・0.0369 倍、350 K で 4.1616×10¹¹・0.609005 V・769.7201 倍、400 K で 5.1678×10¹²・0.522185 V・118693.7892 倍であること、dVbi/dT ≈ −1.6789 mV/K であること、真性化が 565.3038 K・形式上の Vbi = 0 が 685.4715 K・ni = Na が 863.8270 K であること、低温で Vbi が 1.006417・1.072176・1.114600 V と 1.1200 V へ近づくこと、λg が Ge 1878.7879・GaAs 873.2394・GaN 364.7059 nm であること、Voc = 0.505062 V で比の条件 4.4444×10¹¹ の下にあることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第112問です。切り分けでは、ドーピングは積 np = ni² で少数派を決め、接合の障壁は対数で決まり、電流はその障壁を指数で越えることを見ました。①ドーピングと質量作用の監査では、少数派と伝導率を見ました。②内蔵電位の監査では、Vbi が積の対数で決まり端子電圧ではないことを見ました。③空乏層の監査では、薄い側へ 99.0099% 広がる幅と三角電界を見ました。④ダイオード方程式の監査では、「0.7 V」が指数の見かけであることを見ました。⑤グラフの監査では、直線になる座標と 1/C² の傾きの厳密値と近似の差を見ました。⑥罠の監査では、少数派・端子・しきい値など7つの取り違えを見ました。⑦逆算測定では、切片・傾き・2点・吸収端から読む手順と感度の非対称を見ました。⑧変化と極限の監査では、温度・真性化・低温極限・材料・太陽電池を見ました。数・電位・空間・電流で切り分け、橋渡し量「np = ni²・Vbi・W・Vt・Is」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="hall-sign-audit-map.html">組み合わせ問題HE：切り分けマップ第34問 ドリフト速度→ホール電場のつり合い→極性の符号監査→逆算測定の監査</a>（HE はキャリアの符号と密度を読む監査です。KE はその密度を接合の側から決めます）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は E = hf の監査です。KE の λg はその光子エネルギーと Eg の比較です）、<a href="capacitor-series-dielectric-map.html">組み合わせ問題IB：切り分けマップ第57問 コンデンサーの直列・並列と誘電体挿入のエネルギー監査：直列・並列の合成監査→電荷再配分の監査→誘電体挿入・V一定の監査→誘電体挿入・Q一定の監査→エネルギー監査→変奏の監査→罠の監査→逆算測定</a>（IB は容量の監査です。KE の空乏層は幅が電圧で変わるコンデンサとして読めます）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KA はボルツマン因子の監査です。KE の指数は同じ物理です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSemiconductorPnAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
