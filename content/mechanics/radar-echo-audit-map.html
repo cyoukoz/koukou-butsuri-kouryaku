@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KP：切り分けマップ第123問 レーダーとエコーの監査——距離は往復時間、強さは4乗で減る：切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KP：切り分けマップ第123問 レーダーとエコーの監査——距離は往復時間、強さは4乗で減る：切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>レーダーとエコーを監査します。設定は、光速 c = 3.00×10⁸ m/s、ボルツマン定数 k = 1.38×10⁻²³ J/K、周波数 f = 10000000000.0000 Hz（λ = 0.0300 m）、尖頭電力 Pt = 10000.0000 W、利得 G = 10000.0000（40.0000 dBi）、目標のレーダー断面積 σ = 1.0000 m²、パルス幅 τ = 0.0000010000 s（帯域 B = 1/τ = 1000000.0000 Hz）、パルス繰り返し周波数 PRF = 1000.0000 Hz（PRI = 1000.0000 µs）、受信機の温度 T = 290.0000 K・雑音指数 F = 2.0000（3.0103 dB）、損失 L = 2.0000（3.0103 dB）、開口効率 η = 0.6000、アンテナ高 30.0000 m、目標高度 10000.0000 m です。求めるものは、(1) 往復時間から距離を出す測距と距離分解能・無曖昧距離、(2) レーダー方程式と距離の4乗則、(3) 雑音と SNR と最大距離、(4) ドップラーと折り返し、(5) グラフの形、(6) 罠7つ、(7) 測定値からの逆算、(8) σ・周波数・PRF・パルス圧縮の変化と極限、です。答えの一部は先に言っておくと、距離 100000.0000 m の往復遅延は <strong>666.6667 µs</strong>、距離分解能は <strong>150.0000 m</strong>、無曖昧距離は <strong>150000.0000 m</strong> です。受信電力は 100 km で <strong>−116.4442 dBm</strong>、雑音は −110.9669 dBm なので単一パルスの SNR は −5.4772 dB と検出基準 10.0000 dB に届かず、最大距離は <strong>41026.9243 m（41.0269 km）</strong>、100パルス積分でも 129738.5263 m（129.7385 km）です。核心は、<strong>距離は往復時間の半分で測り、強さは往復で2回減衰するので距離の4乗で減る</strong>という切り分けです。JR（超音波エコー）の往復 d = c0·t/2 が①の土台で、KO（衛星測位）の片道測距との対比が罠①の土台、KM（アンテナと電波）の Ae = Gλ²/(4π) と半値幅 70λ/D が①②の土台、KN（電波伝搬）の等価地球半径 Reff と見通しが③の土台、KK（A/D変換と標本化）の折り返しが④の土台です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「距離は c·t だ」と思うこと</strong>です。レーダーは送って戻る往復時間を測るので、距離はその半分です。KO の GPS は発信時刻を載せた片道方式で /2 しませんでしたが、レーダーは /2 します。2つ目は、<strong>「通信と同じ2乗則で減る」と思うこと</strong>です。電波は往路と復路で2回広がるので、受信電力は距離の4乗で減ります。距離を2倍にすると −12.0412 dB で、通信の −6.0206 dB の2倍です。3つ目は、<strong>「パルスを100回足せば距離も100倍」と思うこと</strong>です。積分利得は電力で100倍（20.0000 dB）でも、距離はその4乗根の 3.1623 倍しか伸びません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「往復時間の切り分け（距離は往復時間の半分で、PRF が無曖昧距離を決める）」「4乗則の切り分け（往復の2回減衰が Pr の4乗則を作る）」「雑音と SNR の切り分け（N との比が検出を決め、積分は4乗根でしか距離を伸ばさない）」「折り返しの切り分け（ドップラーは PRF の幅に折れて符号まで反転しうる）」です。橋渡し量は、ΔR（距離分解能）・Ru（無曖昧距離）・Pr（受信電力）・N（雑音電力）・SNR・Rmax（最大距離）・fd（ドップラー周波数）・vu（無曖昧速度）・σ（レーダー断面積）です。</p>
+<p><strong>モデルの明記：</strong>定数は c = 3.00×10⁸ m/s、k = 1.38×10⁻²³ J/K です。モデル与件は、検出基準 SNR = 10.0000（10.0000 dB）、コヒーレント積分の利得がパルス数 n 倍になること、σ = 1.0000 m² という有効面積の値、半値幅の係数 70 です。モデル式と明記するものは、Ae = Gλ²/(4π)（KM と同じ）、半値幅 θ = 70λ/D（KM と同じモデル係数）、距離分解能 ΔR = cτ/2、無曖昧距離 Ru = c/(2·PRF)、レーダー方程式 Pr = Pt·G²·λ²·σ/((4π)³R⁴L)、雑音 N = k·T·B·F、ドップラー fd = 2v/λ、等価地球半径 Reff = (4/3)·6370 km（KN と同じモデル）、レイリー領域の球 σ = 9πr²(kr)⁴ です。σ は物理面積ではなく、向き・材質・波長で変わる有効面積として受け取ります。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません（表示値同士の引き算で差を作りません）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>往復遅延（100 km）</td><td>666.6667 µs</td><td>2R/c</td></tr>
+<tr><td>距離分解能 ΔR</td><td>150.0000 m</td><td>cτ/2</td></tr>
+<tr><td>無曖昧距離 Ru</td><td>150000.0000 m</td><td>c/(2·PRF)</td></tr>
+<tr><td>受信電力（100 km）</td><td>−116.4442 dBm</td><td>レーダー方程式</td></tr>
+<tr><td>雑音 N</td><td>−110.9669 dBm</td><td>k·T·B·F</td></tr>
+<tr><td>最大距離 Rmax</td><td>41026.9243 m（41.0269 km）</td><td>SNR=10.0000 dB</td></tr>
+</table>
+<p>土台になっている問題：<a href="ultrasound-echo-audit-map.html">組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JR の往復 d = c0·t/2 と PRF の上限 c0/(2d) が①の土台で、本問はその電波版です）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO の片道測距 ρ = c·t は /2 しません。その対比が罠①の土台です）、<a href="antenna-radio-audit-map.html">組み合わせ問題KM：切り分けマップ第120問 アンテナと電波の監査——大きさは波長が決め、利得は面積が決める：切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KM の Ae = Gλ²/(4π) と半値幅 70λ/D、自由空間の回線が①②の土台です）、<a href="radio-propagation-audit-map.html">組み合わせ問題KN：切り分けマップ第121問 電波伝搬とフェージングの監査——自由空間は理想、地面と多重路が現実を決める：切り分けマップ→地面反射の監査→フレネルゾーンと見通しの監査→回折と多重路の監査→フェージングとダイバーシティの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KN の Reff = (4/3)·6370 km と見通しの 4.12 近似が③の土台です）、<a href="adc-sampling-audit-map.html">組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KK の標本化の折り返しが④ドップラーの折り返しの土台です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で往復時間と距離分解能を監査します。②でレーダー方程式と4乗則を監査します。③で雑音・SNRと最大距離を監査します。④でドップラーと折り返しを監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①往復時間の監査</td><td>R=c·t/2、ΔR=cτ/2、Ru=c/(2PRF)</td><td>遅延・分解能・化けた目標</td><td><strong>150.0000 m</strong></td></tr>
+<tr><td>②4乗則の監査</td><td>Pr∝1/R⁴</td><td>受信電力と2経路の一致</td><td><strong>−116.4442 dBm</strong></td></tr>
+<tr><td>③雑音とSNRの監査</td><td>N=kTBF、SNR=Pr/N</td><td>最大距離と積分</td><td><strong>41.0269 km</strong></td></tr>
+<tr><td>④折り返しの監査</td><td>fd=2v/λ、PRF幅に折れる</td><td>見かけ速度とブラインド</td><td><strong>−333.3333 Hz</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>傾き−40 dB/decade</td><td>交点の読み方</td><td><strong>129.7385 km</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠7つ</td><td><strong>40.0000 dB</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から素子へ戻る</td><td>逆算とドウェル</td><td><strong>120.0000 km</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>σ・f・PRF・圧縮</td><td>4乗根の伸び方</td><td><strong>15.0000 m</strong></td></tr>
+</table>
+<ul>
+<li>① 往復時間——100 km で 666.6667 µs、ΔR は 150.0000 m、Ru は 150000.0000 m です</li>
+<li>② 4乗則——Pr は 100 km で −116.4442 dBm、距離2倍で −12.0412 dB です</li>
+<li>③ 雑音とSNR——N は −110.9669 dBm、Rmax は 41.0269 km、積分で 129.7385 km です</li>
+<li>④ 折り返し——fd 16666.6667 Hz が −333.3333 Hz に折れ、見かけ速度は −5.0000 m/s です</li>
+<li>⑤ グラフ——SNR 対距離の傾きは −40 dB/decade です</li>
+<li>⑥ 罠：片道で計算、2乗則、σは物理面積、尖頭と平均の混同、Ru超え、符号反転、積分の誤読、の7つです</li>
+<li>⑦ 逆算——遅延 800.0000 µs から 120.0000 km、ドウェルから 47 パルスが戻ります</li>
+<li>⑧ 極限——パルス圧縮で ΔR は 15.0000 m、Rmax は Pt の4乗根でしか伸びません</li>
+</ul>
+<p>図の縮尺：マップの棒は 1.1 px/km です。①は時間軸が 0.2 px/µs、距離軸が 1.6 px/km です。②は Pr の棒が +130 dBm 原点で 2.2 px/dB です。③は SNR の棒が 3 px/dB、Rmax の棒が 1.1 px/km です。④は周波数軸が 0.28 px/Hz、速度の棒は 10 px/(m/s) と 0.4 px/(m/s) です。⑤は横 2 px/km・縦 3.6 px/dB です。⑥は罠ごとに縮尺が違い（④は対数）、棒の数値が真値です。⑦は箱の鎖です。⑧は σ の棒が 2.6 px/km、圧縮の棒は対数です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-radarEchoAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと最大距離の棒（単一41.0269km、積分129.7385km）。"></svg>
+<script type="application/json" id="scene-radarEchoAuditMap-map">{"type":"radarEchoAuditMap","phase":"map","cMs":300000000,"kB":1.38e-23,"fHz":10000000000,"ptW":10000,"gain":10000,"sigmaM2":1,"tauS":1e-06,"prfHz":1000,"tempK":290,"noiseF":2,"lossL":2,"eta":0.6,"snrReq":10,"antHM":30,"tgtHM":10000,"earthKm":6370,"vMs":250,"nInt":100,"scanS":10,"fVaryHz":3000000000,"prfVaryHz":10000,"chirpTauS":0.0001,"chirpBHz":10000000,"rayRM":0.001,"sigmaInvM2":2.5,"delayInvS":0.0008}</script>
+
+<div class="step" id="step1">
+<h2>① 往復時間と距離分解能の監査：距離は往復時間の半分</h2>
+<p>往復時間を監査します。まずアンテナの物差しをそろえます。実効開口面積は Ae = Gλ²/(4π) = <strong>0.7162 m²</strong>、物理面積は Ae/η = 1.1937 m²、直径は D = 1.2328 m、半値幅は θ = 70λ/D = <strong>1.7034°</strong> です（70 は KM と同じモデル係数です）。距離 R = 100000.0000 m の往復遅延は t = 2R/c = <strong>666.6667 µs</strong> で、距離は R = c·t/2 と半分にします（JR の超音波エコー d = c0·t/2 の電波版で、KO の片道測距とは違います）。パルス幅 τ = 0.0000010000 s から距離分解能は ΔR = cτ/2 = <strong>150.0000 m</strong> で、150 m 以内に並んだ2目標は1つに見えます。繰り返しの PRI = 1000.0000 µs から無曖昧距離は Ru = c/(2·PRF) = <strong>150000.0000 m</strong> で、真距離 200000.0000 m の目標は次のパルスのエコーと混ざって 50000.0000 m に現れます（200−150 です）。横方向の分解能は R·θ = 2973.0410 m（100 km）で、分解能セルは 150.0000 m × 2973.0410 m（0.4460 km²）です。距離方向と横方向で桁が違うことが監査点です。図では、時間軸の遅延と PRI、距離軸の化けた目標と ΔR の内側が見えます。次の②では、レーダー方程式を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>実効開口面積 Ae</td><td>0.7162 m²</td><td>Gλ²/(4π)</td></tr>
+<tr><td>直径 D・半値幅 θ</td><td>1.2328 m・1.7034°</td><td>√(4Ae/(πη))、70λ/D</td></tr>
+<tr><td>往復遅延（100 km）</td><td>666.6667 µs</td><td>2R/c</td></tr>
+<tr><td>距離分解能 ΔR</td><td>150.0000 m</td><td>cτ/2</td></tr>
+<tr><td>無曖昧距離 Ru</td><td>150000.0000 m</td><td>c/(2·PRF)</td></tr>
+<tr><td>横方向分解能（100 km）</td><td>2973.0410 m</td><td>R·θ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radarEchoAuditMap-range" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="往復時間の監査。往復遅延666.6667µsとPRI1000.0000µs、距離軸で真200.0000kmが50.0000kmに化け、ΔR=150.0000mの内側は1つに見える。"></svg>
+<script type="application/json" id="scene-radarEchoAuditMap-range">{"type":"radarEchoAuditMap","phase":"range","cMs":300000000,"kB":1.38e-23,"fHz":10000000000,"ptW":10000,"gain":10000,"sigmaM2":1,"tauS":1e-06,"prfHz":1000,"tempK":290,"noiseF":2,"lossL":2,"eta":0.6,"snrReq":10,"antHM":30,"tgtHM":10000,"earthKm":6370,"vMs":250,"nInt":100,"scanS":10,"fVaryHz":3000000000,"prfVaryHz":10000,"chirpTauS":0.0001,"chirpBHz":10000000,"rayRM":0.001,"sigmaInvM2":2.5,"delayInvS":0.0008}</script>
+<p>往復時間の監査をします。決め手は「距離は往復時間の半分で、PRF が無曖昧距離を決める」です。ΔR の内側が1つに見えること、Ru を超えた目標が近い距離に化けること、横方向と距離方向で桁が違うことが監査点です。監査の手順は「/2 したか」「Ru と比べたか」です。次の②では、レーダー方程式を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>ΔR = 150.0000 m と Ru = 150000.0000 m です。次の②では、この距離で受信電力がどれだけになるかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Ae = 0.7162 m²、物理面積 1.1937 m²、D = 1.2328 m、θ = 1.7034° であること、100 km の往復遅延が 666.6667 µs で R = c·t/2 と半分にすること、ΔR = 150.0000 m、Ru = 150000.0000 m で真 200000.0000 m が 50000.0000 m に化けること、横方向 2973.0410 m・セル 0.4460 km² であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② レーダー方程式と4乗則の監査：往復で2回減衰する</h2>
+<p>レーダー方程式を監査します。受信電力は Pr = Pt·G²·λ²·σ/((4π)³R⁴L) で、距離の4乗で減ります。R = 10000.0000 m で −76.4442 dBm、50000.0000 m で −104.4030 dBm、100000.0000 m で <strong>−116.4442 dBm</strong>（2.267686×10⁻¹⁵ W）、150000.0000 m で −123.4878 dBm です。2経路の監査では、電力密度 S1 = Pt·G/(4πR²) = 7.9577×10⁻⁴ W/m²（100 km）が目標で散乱して S2 = S1·σ/(4πR²) = 6.3326×10⁻¹⁵ W/m² になり、Pr = S2·Ae/L が直接式と比 <strong>1.0000</strong> で一致します。往路で 1/R²、復路で 1/R² と2回減衰するのが4乗則の正体です。距離を2倍にすると 10·log10(1/16) = <strong>−12.0412 dB</strong> で、通信の2乗則の −6.0206 dB（KL・KM の自由空間）の2倍です。最大距離を2倍にするには Pt が 16.0000 倍必要です。図では、2経路の鎖と Pr の棒が見えます。次の③では、雑音と SNR を監査します。</p>
+<table>
+<tr><th>距離 R</th><th>10000.0000 m</th><th>50000.0000 m</th><th>100000.0000 m</th><th>150000.0000 m</th></tr>
+<tr><th>Pr</th><td>−76.4442 dBm</td><td>−104.4030 dBm</td><td>−116.4442 dBm</td><td>−123.4878 dBm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radarEchoAuditMap-equation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="レーダー方程式の監査。2経路（S1、散乱、Pr）の鎖とPrの棒（10kmで-76.4442、100kmで-116.4442dBm）。距離2倍で-12.0412dB。"></svg>
+<script type="application/json" id="scene-radarEchoAuditMap-equation">{"type":"radarEchoAuditMap","phase":"equation","cMs":300000000,"kB":1.38e-23,"fHz":10000000000,"ptW":10000,"gain":10000,"sigmaM2":1,"tauS":1e-06,"prfHz":1000,"tempK":290,"noiseF":2,"lossL":2,"eta":0.6,"snrReq":10,"antHM":30,"tgtHM":10000,"earthKm":6370,"vMs":250,"nInt":100,"scanS":10,"fVaryHz":3000000000,"prfVaryHz":10000,"chirpTauS":0.0001,"chirpBHz":10000000,"rayRM":0.001,"sigmaInvM2":2.5,"delayInvS":0.0008}</script>
+<p>レーダー方程式の監査をします。決め手は「往復の2回減衰が4乗則を作る」です。2経路の比が 1.0000 で閉じること、通信の2乗則との差が距離2倍で2倍になることが監査点です。監査の手順は「4乗で減らしたか」「2経路で閉じたか」です。次の③では、雑音と SNR を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>Pr は 100 km で −116.4442 dBm、距離2倍で −12.0412 dB、2経路の比は 1.0000 です。次の③では、この Pr を雑音と比べます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Pr が 10・50・100・150 km で −76.4442・−104.4030・−116.4442・−123.4878 dBm であること、S1 = 7.9577×10⁻⁴ W/m²・S2 = 6.3326×10⁻¹⁵ W/m² の2経路が直接式と比 1.0000 で一致すること、距離2倍で −12.0412 dB（通信は −6.0206 dB）で Rmax を2倍にするには Pt が 16.0000 倍必要であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 雑音・SNRと最大距離の監査：4乗根でしか伸びない</h2>
+<p>雑音と SNR を監査します。雑音電力は N = k·T·B·F = 8.004000×10⁻¹⁵ W（<strong>−110.9669 dBm</strong>）です。単一パルスの SNR は 10 km で 34.5228 dB、50 km で 6.5640 dB、100 km で <strong>−5.4772 dB</strong>、150 km で −12.5209 dB で、100 km では単一パルスで検出できません。検出基準 SNR = 10.0000 dB での最大距離は Rmax = <strong>41026.9243 m（41.0269 km）</strong> で、この距離で SNR がちょうど 10.0000 dB になることで検算できます。n = 100.0000 パルスのコヒーレント積分（利得 20.0000 dB、モデル与件）では Rmax = 129738.5263 m（129.7385 km）、100 km の SNR は 14.5228 dB になります。Rmax は n の4乗根でしか伸びません。見通し距離は √(2·Reff·h1)+√(2·Reff·h2) = 434723.1621 m（434.7232 km）で、4.12 近似の 434566.1694 m（434.5662 km）との差は 0.0361% です。電力限界 129.7385 km が見通し 434.7232 km より短いので、本回線は電力限界です。図では、雑音と SNR の棒、検出基準線と Rmax の棒が見えます。次の④では、ドップラーを監査します。</p>
+<table>
+<tr><th>距離 R</th><th>10 km</th><th>50 km</th><th>100 km</th><th>150 km</th></tr>
+<tr><th>単一SNR</th><td>34.5228 dB</td><td>6.5640 dB</td><td>−5.4772 dB</td><td>−12.5209 dB</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>意味</th></tr>
+<tr><td>雑音 N</td><td>−110.9669 dBm</td><td>k·T·B·F</td></tr>
+<tr><td>Rmax（単一）</td><td>41026.9243 m</td><td>SNR=10.0000 dB</td></tr>
+<tr><td>Rmax（積分100）</td><td>129738.5263 m</td><td>n の4乗根</td></tr>
+<tr><td>見通し距離</td><td>434723.1621 m</td><td>Reff の地平線</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radarEchoAuditMap-snr" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="雑音とSNRの監査。雑音-110.9669dBm、単一SNR（10kmで34.5228、100kmで-5.4772dB）、検出基準10.0000dB、Rmax 41.0269kmと積分129.7385km。"></svg>
+<script type="application/json" id="scene-radarEchoAuditMap-snr">{"type":"radarEchoAuditMap","phase":"snr","cMs":300000000,"kB":1.38e-23,"fHz":10000000000,"ptW":10000,"gain":10000,"sigmaM2":1,"tauS":1e-06,"prfHz":1000,"tempK":290,"noiseF":2,"lossL":2,"eta":0.6,"snrReq":10,"antHM":30,"tgtHM":10000,"earthKm":6370,"vMs":250,"nInt":100,"scanS":10,"fVaryHz":3000000000,"prfVaryHz":10000,"chirpTauS":0.0001,"chirpBHz":10000000,"rayRM":0.001,"sigmaInvM2":2.5,"delayInvS":0.0008}</script>
+<p>雑音と SNR の監査をします。決め手は「N との比が検出を決め、積分は4乗根でしか距離を伸ばさない」です。Rmax で SNR が基準に戻ること、電力限界と見通しの大小が監査点です。監査の手順は「Pr を N で割ったか」「見通しと比べたか」です。次の④では、ドップラーを監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>N は −110.9669 dBm、Rmax は 41.0269 km、積分で 129.7385 km、見通しは 434.7232 km で電力限界です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ N = 8.004000×10⁻¹⁵ W（−110.9669 dBm）であること、単一SNRが 10・50・100・150 km で 34.5228・6.5640・−5.4772・−12.5209 dB であること、Rmax = 41026.9243 m（41.0269 km）で SNR が 10.0000 dB に戻ること、積分100で Rmax = 129738.5263 m・100 km SNR = 14.5228 dB であること、見通し 434723.1621 m（4.12近似 434566.1694 m、差 0.0361%）より電力限界が短いことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ ドップラーと折り返しの監査：符号まで反転する</h2>
+<p>ドップラーを監査します。接近速度 v = 250.0000 m/s のドップラーは fd = 2v/λ = <strong>16666.6667 Hz</strong> です（反射体が観測者と音源を兼ねるので2回効きます。JR の血流ドップラーと同じ形です）。パルス方式では fd は PRF の幅 [−500, 500] Hz に折れて <strong>−333.3333 Hz</strong> になり、見かけ速度は −5.0000 m/s です。接近しているのに遠ざかるように見えます。無曖昧速度は vu = λ·PRF/4 = <strong>7.5000 m/s</strong> で、これを超えると折り返します（KK の標本化で fs/2 を超えた周波数が折り返すのと同じ仕組みです）。v = 15.0000 m/s では fd = 1000.0000 Hz = PRF となり 0 に折れるので、動いているのに静止に見えます。これがブラインド速度で、一般形は n·λ·PRF/2 です。図では、PRF 幅への折り返しと速度の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>ドップラー fd</td><td>16666.6667 Hz</td><td>2v/λ</td></tr>
+<tr><td>折り返し後</td><td>−333.3333 Hz</td><td>[−500,500] Hz に折れる</td></tr>
+<tr><td>見かけ速度</td><td>−5.0000 m/s</td><td>fapp·λ/2</td></tr>
+<tr><td>無曖昧速度 vu</td><td>7.5000 m/s</td><td>λ·PRF/4</td></tr>
+<tr><td>ブラインド速度</td><td>15.0000 m/s</td><td>λ·PRF/2</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radarEchoAuditMap-doppler" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ドップラーの監査。真16666.6667Hzが-333.3333Hzに折れ、見かけ速度-5.0000m/s。vu=7.5000m/s、ブラインド15.0000m/s。"></svg>
+<script type="application/json" id="scene-radarEchoAuditMap-doppler">{"type":"radarEchoAuditMap","phase":"doppler","cMs":300000000,"kB":1.38e-23,"fHz":10000000000,"ptW":10000,"gain":10000,"sigmaM2":1,"tauS":1e-06,"prfHz":1000,"tempK":290,"noiseF":2,"lossL":2,"eta":0.6,"snrReq":10,"antHM":30,"tgtHM":10000,"earthKm":6370,"vMs":250,"nInt":100,"scanS":10,"fVaryHz":3000000000,"prfVaryHz":10000,"chirpTauS":0.0001,"chirpBHz":10000000,"rayRM":0.001,"sigmaInvM2":2.5,"delayInvS":0.0008}</script>
+<p>ドップラーの監査をします。決め手は「fd は PRF の幅に折れて符号まで反転しうる」です。vu を超えたら折り返すこと、ブラインド速度で静止に見えることが監査点です。監査の手順は「fd を PRF 幅に折ったか」「vu と比べたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>fd は 16666.6667 Hz から −333.3333 Hz に折れ、見かけ速度は −5.0000 m/s、vu は 7.5000 m/s、ブラインド速度は 15.0000 m/s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ fd = 16666.6667 Hz が [−500, 500] Hz に折れて −333.3333 Hz、見かけ速度 −5.0000 m/s になること、vu = 7.5000 m/s、ブラインド速度 15.0000 m/s で fd = 1000.0000 Hz = PRF となり静止に見えること、KK の標本化折り返しと同じ仕組みであることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：傾きは −40 dB/decade</h2>
+<p>グラフを監査します。単一パルスの SNR 対距離は、20 km で 22.4816 dB、40 km で 10.4404 dB、60 km で 3.3967 dB、80 km で −1.6008 dB、100 km で −5.4772 dB、120 km で −8.6445 dB、140 km で −11.3224 dB です。距離が10倍で −40 dB 下がる傾き −40 dB/decade が4乗則の顔です。検出基準 10.0000 dB の水平線との交点が Rmax = 41.0269 km、積分後の曲線（+20.0000 dB）との交点が 129.7385 km です。交点の読みが③の数値と一致することが監査点です。図では、SNR 曲線と積分曲線、検出基準線と2つの交点が見えます。次の⑥では、罠7つを監査します。</p>
+<table>
+<tr><th>距離</th><th>20 km</th><th>40 km</th><th>60 km</th><th>80 km</th><th>100 km</th><th>120 km</th><th>140 km</th></tr>
+<tr><th>SNR</th><td>22.4816</td><td>10.4404</td><td>3.3967</td><td>−1.6008</td><td>−5.4772</td><td>−8.6445</td><td>−11.3224</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radarEchoAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。SNR曲線（20kmで22.4816、100kmで-5.4772dB、傾き-40dB/decade）と積分曲線、検出基準との交点41.0269kmと129.7385km。"></svg>
+<script type="application/json" id="scene-radarEchoAuditMap-graph">{"type":"radarEchoAuditMap","phase":"graph","cMs":300000000,"kB":1.38e-23,"fHz":10000000000,"ptW":10000,"gain":10000,"sigmaM2":1,"tauS":1e-06,"prfHz":1000,"tempK":290,"noiseF":2,"lossL":2,"eta":0.6,"snrReq":10,"antHM":30,"tgtHM":10000,"earthKm":6370,"vMs":250,"nInt":100,"scanS":10,"fVaryHz":3000000000,"prfVaryHz":10000,"chirpTauS":0.0001,"chirpBHz":10000000,"rayRM":0.001,"sigmaInvM2":2.5,"delayInvS":0.0008}</script>
+<p>グラフの監査をします。決め手は「傾き −40 dB/decade が4乗則そのもの、交点が Rmax そのもの」です。曲線の点が表の値と一致すること、2つの交点が③の Rmax と一致することが監査点です。監査の手順は「曲線の点を表と照合したか」「交点を③と照合したか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>傾きは −40 dB/decade、交点は 41.0269 km と 129.7385 km です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ SNR が 20・40・60・80・100・120・140 km で 22.4816・10.4404・3.3967・−1.6008・−5.4772・−8.6445・−11.3224 dB であること、傾きが −40 dB/decade であること、検出基準との交点が 41.0269 km と 129.7385 km であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「片道で計算する」——往復の取り違えです。遅延 666.6667 µs に R = c·t と置くと 200.0000 km になり、正しい 100.0000 km の2倍です（KO の片道測距は /2 しませんが、レーダーは往復です）。罠②：「通信の2乗則で見積もる」——減衰の取り違えです。1 km を基準に 100 km へ外挿すると、真の低下は 80.0000 dB なのに2乗則では 40.0000 dB と見積もり、Pr を 40.0000 dB 過大評価します。罠③：「σ は物理面積」——有効面積の取り違えです。σ は向き・材質・波長で変わる有効面積で、σ が 10.0000 m² なら Rmax は 72.9573 km、0.0100 m² なら 12.9739 km と大きく変わります。罠④：「尖頭電力と平均電力の混同」——電力の取り違えです。平均電力は Pt·τ·PRF = 10.0000 W（デューティ 0.0010）で、尖頭 10000.0000 W とは1000倍違います。罠⑤：「Ru を超えた目標は近い距離に化ける」——曖昧さの取り違えです。200.0000 km の目標は 50.0000 km に現れます。遅延 800.0000 µs は 120.0000 km ですが、+150.0000 km ごとの候補が残ります。罠⑥：「ドップラーの符号まで反転する」——折り返しの取り違えです。250.0000 m/s の接近が −5.0000 m/s に見えます。罠⑦：「積分利得は n 倍の距離」——4乗根の取り違えです。100パルスで距離は 3.1623 倍にしかなりません。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①片道で計算</td><td>200.0000 km</td><td>100.0000 km</td></tr>
+<tr><td>②2乗則</td><td>低下40.0000 dB</td><td>低下80.0000 dB（40.0000 dB過大）</td></tr>
+<tr><td>③σは物理面積</td><td>σ10で固定</td><td>Rmax 72.9573〜12.9739 km</td></tr>
+<tr><td>④尖頭と平均</td><td>10000.0000 W</td><td>平均10.0000 W</td></tr>
+<tr><td>⑤Ru超え</td><td>50.0000 km表示</td><td>真200.0000 km</td></tr>
+<tr><td>⑥符号反転</td><td>−5.0000 m/s</td><td>真250.0000 m/s接近</td></tr>
+<tr><td>⑦積分の読み</td><td>100.0000倍</td><td>3.1623倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radarEchoAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（200.0000対100.0000km、40.0000対80.0000dB、10000.0000対10.0000W、50.0000対200.0000km、-5.0000対250.0000m/s、100.0000対3.1623倍）。"></svg>
+<script type="application/json" id="scene-radarEchoAuditMap-trap">{"type":"radarEchoAuditMap","phase":"trap","cMs":300000000,"kB":1.38e-23,"fHz":10000000000,"ptW":10000,"gain":10000,"sigmaM2":1,"tauS":1e-06,"prfHz":1000,"tempK":290,"noiseF":2,"lossL":2,"eta":0.6,"snrReq":10,"antHM":30,"tgtHM":10000,"earthKm":6370,"vMs":250,"nInt":100,"scanS":10,"fVaryHz":3000000000,"prfVaryHz":10000,"chirpTauS":0.0001,"chirpBHz":10000000,"rayRM":0.001,"sigmaInvM2":2.5,"delayInvS":0.0008}</script>
+<p>罠の検出には、往復・4乗則・有効面積・デューティ・無曖昧距離・折り返し・4乗根への立ち返りが必要です。「/2 したか、4乗で減らしたか、σ を有効面積として扱ったか、平均電力を数えたか、Ru と比べたか、PRF 幅に折ったか、4乗根を取ったか」に立ち返れば、7つの罠はすべて防げます。①の罠では往復時間の切り分けが、②と⑦の罠では4乗則と SNR の切り分けが検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 100.0000 km、罠②は低下 80.0000 dB、罠③は Rmax 72.9573〜12.9739 km、罠④は平均 10.0000 W、罠⑤は真 200.0000 km、罠⑥は真 250.0000 m/s、罠⑦は 3.1623 倍です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 片道で計算すると 200.0000 km になること、2乗則では低下 40.0000 dB と見積もって 40.0000 dB 過大評価すること（真は 80.0000 dB）、σ で Rmax が 72.9573〜12.9739 km と変わること、平均電力が 10.0000 W（デューティ 0.0010）であること、200.0000 km が 50.0000 km に化けて遅延 800.0000 µs の候補が 120.0000 km + 150.0000 km ごとに残ること、250.0000 m/s 接近が −5.0000 m/s に見えること、積分100で距離は 3.1623 倍であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：測定値から素子へ戻る</h2>
+<p>逆算を監査します。遅延 0.0008000000 s（800.0000 µs）が測れれば R = c·t/2 = <strong>120000.0000 m</strong> が戻りますが、120.0000 km + 150.0000 km ごとの候補が残ります。PRF を変えた2回目の測定で候補を分離します（KK の2つの標本化周波数で折り返しを分離するのと同じ手です）。100 km で Pr を測れば、σ = Pr·(4π)³R⁴L/(Pt·G²λ²) から <strong>σ = 2.5000 m²</strong> が戻り、往復検算で 2.5000 に戻ります。ドウェルの監査では、走査周期 10.0000 s・ビーム幅 1.7034° の滞在時間は 0.0473 s、パルス数は 47.3174 → 47 パルスです。利得は 16.7210 dB、Rmax = 107422.0473 m（107.4220 km）、100 km の SNR は 11.2437 dB で検出できます。n = 100.0000 の仮定には走査周期 21.1339 s が要ることが逆算できます。図では、逆算の鎖が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>戻る量</th><th>式</th></tr>
+<tr><td>遅延800.0000 µs</td><td>120.0000 km（+150n）</td><td>c·t/2</td></tr>
+<tr><td>Pr（100 km）</td><td>σ=2.5000 m²</td><td>レーダー方程式の逆解</td></tr>
+<tr><td>走査10.0000 s</td><td>47.3174→47パルス</td><td>滞在×PRF</td></tr>
+<tr><td>47パルス</td><td>16.7210 dB・107.4220 km</td><td>利得と4乗根</td></tr>
+<tr><td>100パルス</td><td>走査21.1339 s</td><td>滞在の逆算</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radarEchoAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。遅延800.0000µsから120.0000km、Prからσ=2.5000m²、走査10.0000sから47.3174パルス、47パルスから16.7210dBと107.4220km。"></svg>
+<script type="application/json" id="scene-radarEchoAuditMap-inverse">{"type":"radarEchoAuditMap","phase":"inverse","cMs":300000000,"kB":1.38e-23,"fHz":10000000000,"ptW":10000,"gain":10000,"sigmaM2":1,"tauS":1e-06,"prfHz":1000,"tempK":290,"noiseF":2,"lossL":2,"eta":0.6,"snrReq":10,"antHM":30,"tgtHM":10000,"earthKm":6370,"vMs":250,"nInt":100,"scanS":10,"fVaryHz":3000000000,"prfVaryHz":10000,"chirpTauS":0.0001,"chirpBHz":10000000,"rayRM":0.001,"sigmaInvM2":2.5,"delayInvS":0.0008}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。R = c·t/2 を逆に解いて距離を、レーダー方程式を逆に解いて σ を割り出します。逆算の閉じの点検は、読み取った素子から測定値へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>距離 120.0000 km（候補付き）、σ = 2.5000 m²、47 パルスで 16.7210 dB・107.4220 km、100パルスには 21.1339 s です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 遅延 800.0000 µs から 120.0000 km（+150.0000 km ごとの候補付きで、PRF を変えて分離する）が戻ること、Pr から σ = 2.5000 m² が往復で戻ること、走査 10.0000 s の滞在 0.0473 s から 47.3174→47 パルス、利得 16.7210 dB・Rmax 107422.0473 m・100 km SNR 11.2437 dB が戻ること、100パルスには 21.1339 s が要ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：条件付きの伸び方</h2>
+<p>変化と極限を監査します。σ = 0.0100 m² の小型目標では Rmax = 12973.8526 m（12.9739 km、比 0.3162 = 0.01 の4乗根）、σ = 10.0000 m² では 72957.3348 m（72.9573 km）です。同じ皿で 3 GHz 化すると λ = 0.1000 m、G = 900.0000（29.5424 dBi）になり、Pr は 10 GHz の 1/11.1111（0.0900 倍、−10.4576 dB）です。同じ皿では Pr は周波数の2乗に比例します。逆に同じ G（大きな皿）なら Pr は λ² に比例して 3 GHz が 11.1111 倍になります。「周波数を上げると届く」は皿の条件付きです。PRF = 10000.0000 Hz では Ru = 15000.0000 m、vu = 75.0000 m/s で、積 Ru·vu = 1125000.0000 = cλ/8 と一定です。距離と速度の曖昧さは積一定でトレードオフします。パルス圧縮では、τ = 100.0000 µs・B = 10000000.0000 Hz のチャープが ΔR = c/(2B) = <strong>15.0000 m</strong>（圧縮なしなら 15000.0000 m）、圧縮比 1000.0000（30.0000 dB）、パルスエネルギー 1.0000 J（主シナリオ 0.0100 J）です。分解能は τ でなく B が決めます。レイリー領域では半径 0.0010 m の球は kr = 0.2094、σ = 9πr²(kr)⁴ = 5.4404×10⁻⁸ m² で、周波数を2倍にすると σ は 16.0000 倍（8.7046×10⁻⁷ m²）になります。光学領域の σ = πr² = 3.1416×10⁻⁶ m² は周波数によりません。極限では、R→∞ で SNR は4乗で消え、Pt→∞ でも Rmax は Pt の4乗根でしか伸びず、PRF→∞ で Ru→0 になります。図では、σ・周波数・PRF・圧縮の変化が見えます。これで監査は閉じます。ΔR・Ru・Pr・N・SNR・Rmax・fd・vu・σ という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>ケース</th><th>変化前</th><th>変化後</th></tr>
+<tr><td>σ</td><td>1.0000 m²→41.0269 km</td><td>0.0100→12.9739 km、10.0000→72.9573 km</td></tr>
+<tr><td>周波数（同皿）</td><td>10 GHz基準1.0000</td><td>3 GHzで0.0900（−10.4576 dB）</td></tr>
+<tr><td>PRF</td><td>Ru150.0000 km・vu7.5000</td><td>Ru15.0000 km・vu75.0000（積一定）</td></tr>
+<tr><td>圧縮</td><td>ΔR15000.0000 m</td><td>ΔR15.0000 m（比1000.0000）</td></tr>
+<tr><td>レイリーσ</td><td>5.4404×10⁻⁸ m²</td><td>f2倍で16.0000倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radarEchoAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。σとRmax（12.9739、41.0269、72.9573km）、同じ皿のPr比、PRFとRu、圧縮のΔR（15000.0000から15.0000m）。"></svg>
+<script type="application/json" id="scene-radarEchoAuditMap-limit">{"type":"radarEchoAuditMap","phase":"limit","cMs":300000000,"kB":1.38e-23,"fHz":10000000000,"ptW":10000,"gain":10000,"sigmaM2":1,"tauS":1e-06,"prfHz":1000,"tempK":290,"noiseF":2,"lossL":2,"eta":0.6,"snrReq":10,"antHM":30,"tgtHM":10000,"earthKm":6370,"vMs":250,"nInt":100,"scanS":10,"fVaryHz":3000000000,"prfVaryHz":10000,"chirpTauS":0.0001,"chirpBHz":10000000,"rayRM":0.001,"sigmaInvM2":2.5,"delayInvS":0.0008}</script>
+<p>変化と極限の監査をします。σ の変化では4乗根が要点です。周波数の変化では、皿を固定するか利得を固定するかで結論が逆転することが要点です。PRF の変化では積 Ru·vu の一定が要点です。圧縮では分解能が B で決まることが要点です。極限では、SNR の4乗の消え方と Rmax の4乗根の伸び方が要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>σ0.0100 で 12.9739 km、同じ皿の3 GHzで Pr は 0.0900 倍、積 Ru·vu は 1125000.0000 で一定、圧縮で ΔR は 15.0000 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ σ = 0.0100 m² で Rmax = 12973.8526 m（比 0.3162）、σ = 10.0000 m² で 72957.3348 m であること、同じ皿の3 GHzで λ = 0.1000 m・G = 900.0000（29.5424 dBi）・Pr が 0.0900 倍（−10.4576 dB）で同じ G なら 11.1111 倍になること、PRF = 10000.0000 Hz で Ru = 15000.0000 m・vu = 75.0000 m/s・積 1125000.0000 一定であること、圧縮で ΔR = 15.0000 m（なしは 15000.0000 m、比 1000.0000・30.0000 dB、エネルギー 1.0000 J）であること、レイリーで kr = 0.2094・σ = 5.4404×10⁻⁸ m²・f2倍で 16.0000 倍であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第123問です。切り分けでは、距離は往復時間、強さは4乗で減ることを見ました。①往復時間と距離分解能の監査では、R = c·t/2 と ΔR・Ru を見ました。②レーダー方程式と4乗則の監査では、往復の2回減衰と2経路の一致を見ました。③雑音・SNRと最大距離の監査では、4乗根の伸び方と電力限界を見ました。④ドップラーと折り返しの監査では、符号の反転とブラインド速度を見ました。⑤グラフの監査では、−40 dB/decade の傾きと交点を見ました。⑥罠の監査では、片道で計算するなどの7つの取り違えを見ました。⑦逆算測定では、距離・σ・ドウェルへの逆算を見ました。⑧変化と極限の監査では、条件付きの周波数の結論と圧縮を見ました。往復時間・4乗則・雑音とSNR・折り返しで切り分け、橋渡し量「ΔR・Ru・Pr・N・SNR・Rmax・fd・vu・σ」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="ultrasound-echo-audit-map.html">組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JR の往復 /2 が①の土台です）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO の片道との対比が罠①の土台です）、<a href="antenna-radio-audit-map.html">組み合わせ問題KM：切り分けマップ第120問 アンテナと電波の監査——大きさは波長が決め、利得は面積が決める：切り分けマップ→波長と共振の監査→利得と指向性の監査→回線設計の監査→整合と偏波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KM の Ae と半値幅が①②の土台です）、<a href="radio-propagation-audit-map.html">組み合わせ問題KN：切り分けマップ第121問 電波伝搬とフェージングの監査——自由空間は理想、地面と多重路が現実を決める：切り分けマップ→地面反射の監査→フレネルゾーンと見通しの監査→回折と多重路の監査→フェージングとダイバーシティの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KN の Reff と見通しが③の土台です）、<a href="adc-sampling-audit-map.html">組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KK の折り返しが④の土台です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRadarEchoAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
