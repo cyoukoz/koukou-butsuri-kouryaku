@@ -97795,7 +97795,7 @@ function drawBase(svg, scene) {
       txtS(294, 172, '交点 N=' + f4(d.nCross), 8.5, '#080');
       txtS(294, 190, 'ナイキスト ' + f4(d.nyquistUm) + 'µm', 8.5, '#080');
       txtS(18, 282, '調節量は 1/a・エアリー径は N に比例', 9.5);
-      txtS(18, 300, '最適は交点付近 N=' + f4(d.nCross) + '（≒f/8）', 10, '#b00');
+      txtS(18, 300, '最適は交点付近 N=' + f4(d.nCross) + '（≈f/8）', 10, '#b00');
     } else if (scene.phase === 'trap') {
       txt(18, 22, '⑥罠：7つの取り違え', '#555');
       const g = d.trapG;
