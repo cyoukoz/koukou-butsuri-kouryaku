@@ -1902,6 +1902,14 @@
   <p id="progress-combo-pair-production-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第111問。出口の切り分け（μ/ρは光電・コンプトン・対生成の三成分の和で、対生成は1022.0000keV以下で厳密に0。Pb100keVは合計5.4174cm²/gで光電97.8323%、Pb5MeVは対生成60.2512%）と厚さの切り分け（半価層はμ=ρ(μ/ρ)で決まり、Pb100keVで0.1128mm・10^-6には19.9316半価層）と物質の切り分け（光電はZ³/Aで比32.7028、コンプトンはZ/Aでほぼ同じ、対生成はZ²/Aで比0.1929。交差はPb414.5233keV・Al104.6642keV）と端と硬化の切り分け（PbK端88keVで跳躍比5.0000、直下の半価層0.3646mmは直上0.0774mmより長く、2エネルギー線束では第2半価層が6.3176倍）（切り分けマップ→三出口→半価層→スケーリング→吸収端と硬化→グラフ→罠→逆算→変化と極限）で切り、橋渡し量（μ/ρの三成分・μ・半価層・交差エネルギー・透過率T）でつなぐ。設定はPb100keV光電5.3000cm²/g（与件）・Klein–Nishina全断面積・対生成与件表・K端88keV跳躍比5.0000。KC（対生成と消滅）とは違い、KCは境目1022.0000keVそのものの監査で、KDはその境目で切り替わる三成分の合計と半価層の監査。KB（コンプトン散乱）とは違い、KBは保存則とΔλの監査で、KDは全断面積σ_eを質量減弱係数へ換算する監査。IY（光電効果）とは違い、IYはE=hfの監査で、KDは光電吸収の頻度の監査。①三出口：Al100keVは光電53.1466%とコンプトン46.8534%。②半価層：Pb1mm透過率0.002148、Al1cm0.4390。③スケーリング：交差でpe=C。④端と硬化：μ_effは138.8281から25.9384cm⁻¹へ減少。⑤グラフ：μ/ρ(E)の最小は2MeVの0.0475、漸近0.0450に上から近づく。⑥罠：μ/μ/ρ・半価層一定・しきい値・端の外挿・吸収・ビルドアップ・密度。⑦逆算：T=0.0100からE=195.0219keV、感度−1.6388/+1.5309keV。⑧変化と極限：多孔質で半価層×1.1111、Sn0.4278mm、E→∞でμ/ρ→0.0450。橋渡し量は「μ/ρの三成分・μ・半価層・交差エネルギー・透過率T」。</p>
+  <p><a href="content/mechanics/xray-attenuation-audit-map.html">切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-xray-attenuation-audit-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -2738,6 +2746,8 @@
       p.comboComptonScatteringAuditMapDone ? '進捗：組み合わせ問題KB：切り分けマップ第109問 コンプトン散乱の監査——光はエネルギーと運動量の両方を運ぶ：切り分けマップ→光子運動量の監査→保存則とΔλの監査→反跳電子の監査→束縛電子と未シフト線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KB：切り分けマップ第109問 コンプトン散乱の監査——光はエネルギーと運動量の両方を運ぶ：切り分けマップ→光子運動量の監査→保存則とΔλの監査→反跳電子の監査→束縛電子と未シフト線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-pair-production-audit-map').textContent =
       p.comboPairProductionAuditMapDone ? '進捗：組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-xray-attenuation-audit-map').textContent =
+      p.comboXrayAttenuationAuditMapDone ? '進捗：組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3086,6 +3096,7 @@
     document.getElementById('progress-combo-atomic-spectra-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-compton-scattering-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-pair-production-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-xray-attenuation-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

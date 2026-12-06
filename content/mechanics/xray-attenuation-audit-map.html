@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>X線の減衰を監査します。設定は、狭いビームのX線が物質を通るモデルで、代表例は 100.0000 keV のX線が Pb と Al を通る場合です。求めるものは、(1) 三つの出口（光電・コンプトン・対生成）の割合、(2) 半価層と十価層、(3) 物質とエネルギーによるスケーリングと交差エネルギー、(4) K吸収端とビーム硬化、(5) グラフの形、(6) 罠7つ、(7) 透過率からの逆算、(8) 密度・物質・極限への変化、です。答えの一部は先に言っておくと、Pb の 100.0000 keV では質量減弱係数は <strong>5.4174 cm²/g</strong> で光電が <strong>97.8323%</strong> を占め、半価層はわずか <strong>0.1128 mm</strong> です。5.0000 MeV では合計 0.0498 cm²/g で対生成が 60.2512% に増え、半価層は 1.2276 cm まで伸びます。対生成は KC のしきい値 1022.0000 keV 以下で厳密に 0 です。2エネルギー線束では第2半価層が第1半価層の <strong>6.3176 倍</strong>になり、半価層は定数ではありません。核心は、<strong>μ/ρ は三成分の和、半価層は μ=ρ(μ/ρ) で決まり、成分の交差と吸収端と硬化がその値を動かす</strong>という切り分けです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>μ（cm⁻¹）と μ/ρ（cm²/g）を混同すること</strong>です。半価層を決めるのは μ で、μ/ρ ではありません。2つ目は、<strong>半価層がいつも定数だと思うこと</strong>です。定数なのは単一エネルギー・狭いビームのときだけで、2エネルギー線束では硬化で伸びます。3つ目は、<strong>コンプトン散乱を吸収だと思うこと</strong>です。μ は線束からの除去を数え、散乱光子はエネルギーを残して出ていきます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「出口の切り分け（μ/ρ は光電・コンプトン・対生成の三成分の和で、対生成は 1022.0000 keV 以下で 0）」「厚さの切り分け（半価層は μ で決まり、単一エネルギーでのみ定数）」「物質の切り分け（光電は Z³/A、コンプトンは Z/A、対生成は Z²/A で効く）」「端と硬化の切り分け（吸収端で跳躍し、2エネルギー線束では実効 μ が減る）」です。橋渡し量は、μ/ρ の三成分・μ・半価層・交差エネルギー・透過率 T です。</p>
+<p><strong>モデルの明記：</strong>質量減弱係数は三成分の和 μ/ρ = (μ/ρ)<sub>pe</sub>＋(μ/ρ)<sub>C</sub>＋(μ/ρ)<sub>pp</sub> で、μ = ρ(μ/ρ)、I = I<sub>0</sub>exp(−μx)（狭いビーム）、半価層 = ln2/μ、十価層 = ln10/μ です。光電は Pb の 100.0000 keV で (μ/ρ)<sub>pe</sub> = 5.3000 cm²/g（与件）とし、(μ/ρ)<sub>pe</sub> ∝ (Z³/A)E⁻³ で換算します。コンプトンは電子1個あたりの Klein–Nishina 全断面積 σ<sub>e</sub>(α)、α = E/(m<sub>e</sub>c²) から (μ/ρ)<sub>C</sub> = N<sub>A</sub>(Z/A)σ<sub>e</sub> とし、m<sub>e</sub>c² = 510.9990 keV（計算は 510.99895 keV で統一）、N<sub>A</sub> = 6.02214076×10²³ /mol、r<sub>e</sub> = 2.8179403262×10⁻¹³ cm です。対生成は E ≤ 1022.0000 keV で 0、Pb の与件表は 2 MeV で 0.0120、5 MeV で 0.0300、10 MeV で 0.0380、20 MeV で 0.0420 cm²/g、漸近値 0.0450 cm²/g で、他物質へは Z²/A で換算します。物質は Pb（Z = 82、A = 207.2、ρ = 11.34 g/cm³）、Al（Z = 13、A = 27.0、ρ = 2.70 g/cm³）、Sn（Z = 50、A = 118.7、ρ = 7.29 g/cm³、変化監査のみ）です。Pb の K吸収端は 88.0000 keV、跳躍比 5.0000（与件）です。表示は原則として小数4桁（小さい成分は6桁）とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>μ/ρ（Pb、100 keV）</td><td>5.4174 cm²/g</td><td>5.3000＋0.1174＋0</td></tr>
+<tr><td>μ（Pb、100 keV）</td><td>61.4337 cm⁻¹</td><td>ρ(μ/ρ)</td></tr>
+<tr><td>半価層（Pb、100 keV）</td><td>0.1128 mm</td><td>ln2/μ</td></tr>
+<tr><td>半価層（Pb、5 MeV）</td><td>1.2276 cm</td><td>ln2/μ</td></tr>
+<tr><td>交差（Pb）</td><td>414.5233 keV</td><td>(μ/ρ)<sub>pe</sub> = (μ/ρ)<sub>C</sub></td></tr>
+<tr><td>交差（Al）</td><td>104.6642 keV</td><td>(μ/ρ)<sub>pe</sub> = (μ/ρ)<sub>C</sub></td></tr>
+<tr><td>第2/第1半価層</td><td>6.3176 倍</td><td>硬化（50+150 keV）</td></tr>
+<tr><td>逆算 E</td><td>195.0219 keV</td><td>T = 0.0100、x = 0.5000 cm</td></tr>
+</table>
+<p>土台になっている問題：<a href="pair-production-audit-map.html">組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KC は対生成の境目 1022.0000 keV の監査でした。KD はその境目の下では対生成が 0 で、上では三成分のひとつになることを引き継ぎます）、<a href="compton-scattering-audit-map.html">組み合わせ問題KB：切り分けマップ第109問 コンプトン散乱の監査——光はエネルギーと運動量の両方を運ぶ：切り分けマップ→光子運動量の監査→保存則とΔλの監査→反跳電子の監査→束縛電子と未シフト線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KB はコンプトン散乱の保存則と Δλ の監査でした。KD はその全断面積 σ<sub>e</sub> を質量減弱係数へ換算します）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は光子1個のエネルギー E = hf の監査でした。KD の光電成分は、その光電吸収が物質中でどれだけ起こるかの監査です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で三出口を監査します。②で半価層を監査します。③でスケーリングを監査します。④で吸収端と硬化を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①三出口の監査</td><td>μ/ρ = pe＋C＋pp</td><td>4条件の成分と割合</td><td><strong>5.4174 cm²/g</strong></td></tr>
+<tr><td>②半価層の監査</td><td>半価層 = ln2/μ</td><td>μ・半価層・十価層・T</td><td><strong>0.1128 mm</strong></td></tr>
+<tr><td>③スケーリングの監査</td><td>pe ∝ Z³/A・C ∝ Z/A・pp ∝ Z²/A</td><td>比と交差エネルギー</td><td><strong>414.5233 keV</strong></td></tr>
+<tr><td>④吸収端と硬化の監査</td><td>跳躍比 5.0000・μ<sub>eff</sub> 減少</td><td>K端と第2半価層</td><td><strong>6.3176 倍</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>lnT は直線／曲線</td><td>μ/ρ(E) の最小と漸近</td><td><strong>0.0475 cm²/g</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>三成分・μ・端への立ち返り</td><td>罠7つ</td><td><strong>0.3125</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>T → μ → μ/ρ → E</td><td>E と感度</td><td><strong>195.0219 keV</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>μ/ρ → 0.0450（E→∞）</td><td>多孔質・Sn・極限</td><td><strong>0.0450 cm²/g</strong></td></tr>
+</table>
+<ul>
+<li>① 三出口——Pb 100 keV は光電 97.8323%、Pb 5 MeV は対生成 60.2512% です</li>
+<li>② 半価層——Pb 100 keV で 0.1128 mm、10⁻⁶ には 19.9316 半価層（2.2488 mm）です</li>
+<li>③ スケーリング——交差は Pb 414.5233 keV、Al 104.6642 keV です</li>
+<li>④ 端と硬化——K端直下の半価層 0.3646 mm は直上 0.0774 mm より長く、第2半価層は 6.3176 倍です</li>
+<li>⑤ グラフ——μ/ρ(E) の最小は 2 MeV の 0.0475 cm²/g、漸近は 0.0450 cm²/g です</li>
+<li>⑥ 罠：μ/μ/ρ・半価層一定・しきい値・端の外挿・吸収・ビルドアップ・密度、の7つです</li>
+<li>⑦ 逆算——T = 0.0100 から E = 195.0219 keV、感度は −1.6388/+1.5309 keV です</li>
+<li>⑧ 極限——多孔質で半価層 ×1.1111、Sn は 0.4278 mm、E→∞ で μ/ρ → 0.0450 です</li>
+</ul>
+<p>図の縮尺：マップと①の割合帯は 3 px/% です。②の上段は横 75 px/半価層・縦 100 px（T = 1.0000 が 100 px）、下段の対数棒は 70 px/桁です。③は対数–対数で横 300 px（50–1000 keV）・縦 42 px/桁です。④の上段の棒は 26 px/(cm²/g)、下段は横 300 px/mm・縦 90 px（T = 1.0000 が 90 px）です。⑤の上段は横 300 px/mm・縦 34 px（lnT = −1.0000 が 34 px）、下段は対数–対数で横 300 px（100–20000 keV）・縦 34 px/桁です。⑥は罠ごとに縮尺が違い、棒の数値が真値です。⑦の E 軸は 40 px/keV、感度の棒も 40 px/keV です。⑧の対数棒は 90 px/桁です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-xrayAttenuationAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、Pbの三成分の割合（100keVは光電97.8323%、5MeVは対生成60.2512%）。"></svg>
+<script type="application/json" id="scene-xrayAttenuationAuditMap-map">{"type":"xrayAttenuationAuditMap","phase":"map","mec2keV":510.99895,"na":6.02214076e+23,"reCm":2.8179403262e-13,"pePb100":5.3,"pbZ":82,"pbA":207.2,"pbRho":11.34,"alZ":13,"alA":27.0,"alRho":2.7,"snZ":50,"snA":118.7,"snRho":7.29,"kEdgeKeV":88,"jump":5.0,"pairThKeV":1022,"pp2MeV":0.012,"pp5MeV":0.03,"pp10MeV":0.038,"pp20MeV":0.042,"ppAsym":0.045,"buildupB":2.5,"invXcm":0.5,"invT":0.01,"porousF":0.9}</script>
+
+<div class="step" id="step1">
+<h2>① 三出口の監査：和が μ/ρ を決める</h2>
+<p>三出口を監査します。光子が線束から消える出口は3つです。光電吸収、コンプトン散乱、そして対生成です。質量減弱係数はその和 μ/ρ = (μ/ρ)<sub>pe</sub>＋(μ/ρ)<sub>C</sub>＋(μ/ρ)<sub>pp</sub> です。下表のとおり、Pb の 100.0000 keV では光電 5.3000、コンプトン 0.1174、対生成 0 で合計 5.4174 cm²/g、光電が 97.8323% を占めます。コンプトンの σ<sub>e</sub> は 50 keV で 0.5615 barn、100 keV で 0.4927 barn、5 MeV で 0.0829 barn です。Pb の 5.0000 MeV では光電 0.000042、コンプトン 0.0197、対生成 0.0300 で合計 0.0498 cm²/g、対生成が 60.2512% に増えます。Al の 100.0000 keV では光電 0.1621 とコンプトン 0.1429 がほぼ半々（53.1466% と 46.8534%）で、Al の 5.0000 MeV ではコンプトン 80.5880%、対生成 19.4077% です。対生成は KC の境目 1022.0000 keV 以下で厳密に 0 で、100.0000 keV の行に対生成が入らないことが最初の監査点です。図では、4条件の割合帯が見えます。次の②では、合計から半価層を監査します。</p>
+<table>
+<tr><th>条件</th><th>光電</th><th>コンプトン</th><th>対生成</th><th>合計 μ/ρ (cm²/g)</th></tr>
+<tr><td>Pb 100 keV</td><td>5.3000</td><td>0.1174</td><td>0.0000</td><td>5.4174</td></tr>
+<tr><td>Pb 5 MeV</td><td>0.000042</td><td>0.0197</td><td>0.0300</td><td>0.0498</td></tr>
+<tr><td>Al 100 keV</td><td>0.1621</td><td>0.1429</td><td>0.0000</td><td>0.3049</td></tr>
+<tr><td>Al 5 MeV</td><td>0.000001</td><td>0.0240</td><td>0.0058</td><td>0.0298</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayAttenuationAuditMap-exits" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="三出口。Pb100keVは光電97.8323%、Pb5MeVは対生成60.2512%、Al100keVは光電53.1466%とコンプトン46.8534%、Al5MeVはコンプトン80.5880%。"></svg>
+<script type="application/json" id="scene-xrayAttenuationAuditMap-exits">{"type":"xrayAttenuationAuditMap","phase":"exits","mec2keV":510.99895,"na":6.02214076e+23,"reCm":2.8179403262e-13,"pePb100":5.3,"pbZ":82,"pbA":207.2,"pbRho":11.34,"alZ":13,"alA":27.0,"alRho":2.7,"snZ":50,"snA":118.7,"snRho":7.29,"kEdgeKeV":88,"jump":5.0,"pairThKeV":1022,"pp2MeV":0.012,"pp5MeV":0.03,"pp10MeV":0.038,"pp20MeV":0.042,"ppAsym":0.045,"buildupB":2.5,"invXcm":0.5,"invT":0.01,"porousF":0.9}</script>
+<p>三出口の監査をします。決め手は「合計は三成分の和、対生成は 1022.0000 keV 以下で 0」です。成分の和が合計に一致することと、割合の和が 100.0000% であることが、2つの監査点です。監査の手順は「三成分を分けたか」「1022.0000 keV 以下で対生成を 0 にしたか」「σ<sub>e</sub> から (μ/ρ)<sub>C</sub> へ換算したか」です。次の②では、半価層を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>μ/ρ の三成分と合計です。次の②では、μ = ρ(μ/ρ) から半価層を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Pb 100 keV が光電 5.3000・コンプトン 0.1174・対生成 0・合計 5.4174 cm²/g（97.8323%・2.1677%）であること、Pb 5 MeV が 0.000042・0.0197・0.0300・合計 0.0498（対生成 60.2512%）であること、Al 100 keV が 0.1621・0.1429・合計 0.3049（53.1466%・46.8534%）であること、Al 5 MeV がコンプトン 80.5880%・対生成 19.4077% であること、σ<sub>e</sub> が 0.5615・0.4927・0.0829 barn であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 半価層の監査：μ が厚さを決める</h2>
+<p>半価層を監査します。μ = ρ(μ/ρ) で、半価層 = ln2/μ、十価層 = ln10/μ です。下表のとおり、Pb の 100.0000 keV では μ = 61.4337 cm⁻¹、半価層 0.0113 cm（0.1128 mm）、十価層 0.0375 cm です。Pb の 5.0000 MeV では μ = 0.5646 cm⁻¹、半価層 1.2276 cm、十価層 4.0780 cm です。Al の 100.0000 keV では μ = 0.8233 cm⁻¹、半価層 0.8419 cm、十価層 2.7966 cm、Al の 5.0000 MeV では μ = 0.0805 cm⁻¹、半価層 8.6105 cm、十価層 28.6035 cm です。透過率 10⁻⁶ には ln(10⁶)/ln2 = 19.9316 半価層が必要で、Pb 100 keV では 2.2488 mm です。代表透過率は、Pb 1.0000 mm（100 keV）で 0.002148、Al 1.0000 cm（100 keV）で 0.4390 です。図では、T = 2<sup>−n</sup> の曲線（n = 1 で 0.5000、3 で 0.1250）と、半価層の対数棒が見えます。半価層が定数なのは単一エネルギー・狭いビームのときだけです。次の③では、成分のスケーリングを監査します。</p>
+<table>
+<tr><th>条件</th><th>μ (cm⁻¹)</th><th>半価層</th><th>十価層</th></tr>
+<tr><td>Pb 100 keV</td><td>61.4337</td><td>0.1128 mm</td><td>0.0375 cm</td></tr>
+<tr><td>Pb 5 MeV</td><td>0.5646</td><td>1.2276 cm</td><td>4.0780 cm</td></tr>
+<tr><td>Al 100 keV</td><td>0.8233</td><td>0.8419 cm</td><td>2.7966 cm</td></tr>
+<tr><td>Al 5 MeV</td><td>0.0805</td><td>8.6105 cm</td><td>28.6035 cm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayAttenuationAuditMap-hvl" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="半価層。T=2^-nで半価層ごとに半分になり、半価層はPb100keVで0.1128mm、Al5MeVで86.1050mm。10^-6には19.9316半価層。"></svg>
+<script type="application/json" id="scene-xrayAttenuationAuditMap-hvl">{"type":"xrayAttenuationAuditMap","phase":"hvl","mec2keV":510.99895,"na":6.02214076e+23,"reCm":2.8179403262e-13,"pePb100":5.3,"pbZ":82,"pbA":207.2,"pbRho":11.34,"alZ":13,"alA":27.0,"alRho":2.7,"snZ":50,"snA":118.7,"snRho":7.29,"kEdgeKeV":88,"jump":5.0,"pairThKeV":1022,"pp2MeV":0.012,"pp5MeV":0.03,"pp10MeV":0.038,"pp20MeV":0.042,"ppAsym":0.045,"buildupB":2.5,"invXcm":0.5,"invT":0.01,"porousF":0.9}</script>
+<p>半価層の監査をします。決め手は「半価層は μ で決まる」です。exp(−μ×半価層) = 0.5000 であることと、十価層/半価層 = ln10/ln2 であることが、2つの監査点です。監査の手順は「μ/ρ に ρ を掛けたか」「ln2/μ を使ったか」「10⁻⁶ を半価層の数で数えたか」です。次の③では、スケーリングを監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>半価層は Pb 100 keV で 0.1128 mm、Pb 5 MeV で 1.2276 cm、Al 100 keV で 0.8419 cm、Al 5 MeV で 8.6105 cm です。10⁻⁶ には 19.9316 半価層、Pb 100 keV では 2.2488 mm です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② μ が 61.4337・0.5646・0.8233・0.0805 cm⁻¹ であること、半価層が 0.1128 mm・1.2276 cm・0.8419 cm・8.6105 cm であること、十価層が 0.0375・4.0780・2.7966・28.6035 cm であること、10⁻⁶ に 19.9316 半価層（Pb 100 keV で 2.2488 mm）が必要であること、Pb 1 mm の透過率が 0.002148・Al 1 cm が 0.4390 であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ スケーリングの監査：Z の効き方が成分で違う</h2>
+<p>スケーリングを監査します。光電の質量係数は (Z³/A)E⁻³ で効くため、Pb/Al の比は (82³/207.2)/(13³/27.0) = 32.7028 です。実際 0.1621×32.7028 = 5.3000 で Pb の与件に戻ります。コンプトンの質量係数は Z/A で決まるため物質間でほぼ同じで、100 keV では Pb 0.1174、Al 0.1429 cm²/g です（Z/A は Pb 0.3958、Al 0.4815 で、電子密度の差だけです）。対生成の質量係数比 Al/Pb は (13²/27.0)/(82²/207.2) = 0.1929 で、0.0300×0.1929 = 0.005786 が Al 5 MeV の対生成です。光電とコンプトンが等しくなる交差エネルギーは、Pb で 414.5233 keV（両成分とも 0.0744 cm²/g）、Al で 104.6642 keV（0.1413 cm²/g）です。Z が大きいほど光電優勢域が高エネルギーまで伸びます。図では、対数–対数の pe 曲線と C 曲線の交差が見えます。次の④では、吸収端と硬化を監査します。</p>
+<svg class="fig" data-scene="scene-xrayAttenuationAuditMap-scaling" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="スケーリング。光電とコンプトンの交差はPbで414.5233keV、Alで104.6642keV。光電比Pb/Al=32.7028、対生成比Al/Pb=0.1929。"></svg>
+<script type="application/json" id="scene-xrayAttenuationAuditMap-scaling">{"type":"xrayAttenuationAuditMap","phase":"scaling","mec2keV":510.99895,"na":6.02214076e+23,"reCm":2.8179403262e-13,"pePb100":5.3,"pbZ":82,"pbA":207.2,"pbRho":11.34,"alZ":13,"alA":27.0,"alRho":2.7,"snZ":50,"snA":118.7,"snRho":7.29,"kEdgeKeV":88,"jump":5.0,"pairThKeV":1022,"pp2MeV":0.012,"pp5MeV":0.03,"pp10MeV":0.038,"pp20MeV":0.042,"ppAsym":0.045,"buildupB":2.5,"invXcm":0.5,"invT":0.01,"porousF":0.9}</script>
+<p>スケーリングの監査をします。決め手は「光電は Z³/A、コンプトンは Z/A、対生成は Z²/A」です。比を掛けて与件に戻ることと、交差で pe = C であることが、2つの監査点です。監査の手順は「成分ごとに Z の効き方を分けたか」「E⁻³ を光電だけに使ったか」「交差を二分法で求めたか」です。次の④では、吸収端と硬化を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>光電比 Pb/Al は 32.7028、対生成比 Al/Pb は 0.1929 です。交差は Pb 414.5233 keV（0.0744 cm²/g）、Al 104.6642 keV（0.1413 cm²/g）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 光電比が 32.7028 で 0.1621×32.7028 = 5.3000 になること、コンプトンが Pb 0.1174・Al 0.1429 cm²/g とほぼ同じであること、対生成比が 0.1929 で 0.0300×0.1929 = 0.005786 になること、交差が Pb 414.5233 keV（0.0744）・Al 104.6642 keV（0.1413）で pe = C であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 吸収端と硬化の監査：低いほうが通る場所がある</h2>
+<p>吸収端と硬化を監査します。Pb の K吸収端 88.0000 keV では光電が跳躍比 5.0000 で跳びます。直上では光電 7.7773、合計 7.8981 cm²/g、μ = 89.5648 cm⁻¹、半価層 0.0774 mm です。直下では光電 1.5555（÷5.0000）、合計 1.6763、μ = 19.0093、半価層 0.3646 mm です。エネルギーが低い直下のほうが透過します。E⁻³ 法則を吸収端の向こうへそのまま延ばすと、この跳躍を落とします。次に 50 keV と 150 keV の等強度線束を Pb に通すと、μ<sub>50</sub> = 482.3336 cm⁻¹（半価層 0.0144 mm）、μ<sub>150</sub> = 19.0069 cm⁻¹（半価層 0.3647 mm）で、透過率は x = 0.0500 mm で 0.4995、0.1000 mm で 0.4175、0.2000 mm で 0.3419、0.5000 mm で 0.1933、1.0000 mm で 0.0747 です。実効 μ<sub>eff</sub> は 138.8281（0.0500 mm）から 25.9384 cm⁻¹（1.0000 mm）へ単調に減ります。第1半価層は 0.0498 mm、第2半価層は 0.3148 mm で比は 6.3176 倍です。第2半価層は純 150 keV の 0.3647 mm に近づきます。これがビーム硬化です。図では、K端の段差と硬化曲線が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>x (mm)</th><th>T</th><th>μ<sub>eff</sub> (cm⁻¹)</th></tr>
+<tr><td>0.0500</td><td>0.4995</td><td>138.8281</td></tr>
+<tr><td>0.1000</td><td>0.4175</td><td>87.3540</td></tr>
+<tr><td>0.2000</td><td>0.3419</td><td>53.6595</td></tr>
+<tr><td>0.3000</td><td>0.2827</td><td>42.1118</td></tr>
+<tr><td>0.5000</td><td>0.1933</td><td>32.8698</td></tr>
+<tr><td>1.0000</td><td>0.0747</td><td>25.9384</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayAttenuationAuditMap-edge" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="吸収端と硬化。K端直下の光電1.5555・直上7.7773で半価層は0.3646mm対0.0774mm。第1半価層0.0498mm、第2半価層0.3148mmで比6.3176倍。"></svg>
+<script type="application/json" id="scene-xrayAttenuationAuditMap-edge">{"type":"xrayAttenuationAuditMap","phase":"edge","mec2keV":510.99895,"na":6.02214076e+23,"reCm":2.8179403262e-13,"pePb100":5.3,"pbZ":82,"pbA":207.2,"pbRho":11.34,"alZ":13,"alA":27.0,"alRho":2.7,"snZ":50,"snA":118.7,"snRho":7.29,"kEdgeKeV":88,"jump":5.0,"pairThKeV":1022,"pp2MeV":0.012,"pp5MeV":0.03,"pp10MeV":0.038,"pp20MeV":0.042,"ppAsym":0.045,"buildupB":2.5,"invXcm":0.5,"invT":0.01,"porousF":0.9}</script>
+<p>吸収端と硬化の監査をします。決め手は「端で跳躍し、硬化で μ<sub>eff</sub> が減る」です。直上/直下の光電比が 5.0000 であることと、T(第1半価層) = 0.5000・T(第1+第2半価層) = 0.2500 であることが、2つの監査点です。監査の手順は「E⁻³ を端の向こうへ延ばしていないか」「2成分を別々に exp で減らしたか」「μ<sub>eff</sub> の単調減少を見たか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>K端直上は半価層 0.0774 mm、直下は 0.3646 mm です。硬化では第1半価層 0.0498 mm、第2半価層 0.3148 mm、比 6.3176 倍、μ<sub>eff</sub> は 138.8281 から 25.9384 cm⁻¹ へ減ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ K端直上が光電 7.7773・合計 7.8981・μ = 89.5648・半価層 0.0774 mm であること、直下が光電 1.5555・合計 1.6763・μ = 19.0093・半価層 0.3646 mm で直下のほうが透過すること、μ<sub>50</sub> = 482.3336・μ<sub>150</sub> = 19.0069 cm⁻¹ であること、透過率が 0.4995・0.4175・0.3419・0.1933・0.0747 であること、μ<sub>eff</sub> が 138.8281 から 25.9384 へ減ること、第1半価層 0.0498 mm・第2半価層 0.3148 mm・比 6.3176 倍であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：直線と曲線、最小と漸近</h2>
+<p>グラフを監査します。単一エネルギーでは lnT は x の直線（傾き −μ）です。2エネルギー線束では lnT は上に凸に曲がり、傾きの大きさが減ります。Pb の μ/ρ(E) は下表のとおり、100 keV で 5.4174、500 keV で 0.1113、1 MeV で 0.0556、2 MeV で 0.0475、5 MeV で 0.0498、10 MeV で 0.0502、20 MeV で 0.0492 cm²/g で、最小は 2 MeV 付近です。E→∞ ではコンプトンは (lnE)/E 型で 0 へ減り、対生成は 0.0450 cm²/g へ近づくため、合計は 0.0450 に上から近づきます。20 MeV でもコンプトン 0.0072 cm²/g が残り、最小値 0.0475 は漸近値より上です。図では、lnT の直線と曲線、μ/ρ(E) の最小と漸近線が見えます。次の⑥では、罠7つを監査します。</p>
+<table>
+<tr><th>E (keV)</th><th>光電</th><th>コンプトン</th><th>対生成</th><th>合計 μ/ρ</th></tr>
+<tr><td>100</td><td>5.3000</td><td>0.1174</td><td>0.0000</td><td>5.4174</td></tr>
+<tr><td>500</td><td>0.0424</td><td>0.0689</td><td>0.0000</td><td>0.1113</td></tr>
+<tr><td>1000</td><td>0.0053</td><td>0.0503</td><td>0.0000</td><td>0.0556</td></tr>
+<tr><td>2000</td><td>0.0007</td><td>0.0349</td><td>0.0120</td><td>0.0475</td></tr>
+<tr><td>5000</td><td>0.000042</td><td>0.0197</td><td>0.0300</td><td>0.0498</td></tr>
+<tr><td>10000</td><td>0.000005</td><td>0.0122</td><td>0.0380</td><td>0.0502</td></tr>
+<tr><td>20000</td><td>0.000001</td><td>0.0072</td><td>0.0420</td><td>0.0492</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayAttenuationAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフ。lnTは単一エネルギーで直線、2エネルギーで曲線。μ/ρ(E)は2MeVで最小0.0475、漸近0.0450に上から近づく。"></svg>
+<script type="application/json" id="scene-xrayAttenuationAuditMap-graph">{"type":"xrayAttenuationAuditMap","phase":"graph","mec2keV":510.99895,"na":6.02214076e+23,"reCm":2.8179403262e-13,"pePb100":5.3,"pbZ":82,"pbA":207.2,"pbRho":11.34,"alZ":13,"alA":27.0,"alRho":2.7,"snZ":50,"snA":118.7,"snRho":7.29,"kEdgeKeV":88,"jump":5.0,"pairThKeV":1022,"pp2MeV":0.012,"pp5MeV":0.03,"pp10MeV":0.038,"pp20MeV":0.042,"ppAsym":0.045,"buildupB":2.5,"invXcm":0.5,"invT":0.01,"porousF":0.9}</script>
+<p>グラフの監査をします。決め手は「lnT は直線か曲線か、μ/ρ(E) は最小と漸近を持つ」です。曲線上の点が④の表と一致することと、最小値が漸近値 0.0450 より上であることが、2つの監査点です。監査の手順は「端点が表と一致するか」「漸近線の下に点がないか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>μ/ρ(E) は 5.4174（100 keV）から 0.0475（2 MeV、最小）へ減り、0.0492（20 MeV）です。漸近は 0.0450 cm²/g で、合計は上から近づきます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ lnT が単一エネルギーで直線・2エネルギーで上に凸の曲線であること、μ/ρ(E) が 5.4174・0.1113・0.0556・0.0475・0.0498・0.0502・0.0492 であること、最小が 2 MeV の 0.0475 であること、20 MeV でコンプトン 0.0072 が残り合計が漸近 0.0450 の上にあることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「μ/ρ で半価層を求める」——単位の取り違えです。半価層は μ で決まり、μ/ρ を使うと 0.1279 cm と誤ります（正しくは 0.0113 cm）。罠②：「半価層はいつも定数」——条件の誤りです。2エネルギー線束では第2半価層が 6.3176 倍になります。罠③：「1022 keV 以下でも対生成を数える」——しきい値の誤りです。対生成は 1022.0000 keV 以下で厳密に 0 です。罠④：「E⁻³ 法則を吸収端の向こうへ延ばす」——外挿の誤りです。88 keV で跳躍比 5.0000 の段差があります。罠⑤：「コンプトン散乱は吸収」——出口の誤りです。μ は線束からの除去で、100 keV の 90° 散乱光子は 83.6334 keV を残して出ていき、電子への移行は 16.3666 keV です。エネルギー吸収 μ<sub>en</sub> とは別です。罠⑥：「広いビームでも exp(−μx) のまま」——ビルドアップの誤りです。3半価層で狭いビームは 0.1250 ですが、B = 2.5000（与件）なら 0.3125 です。罠⑦：「密度を変えると μ/ρ も変わる」——密度の誤りです。μ/ρ は変わらず、変わるのは μ と半価層（∝1/ρ）です。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①μとμ/ρ</td><td>μ/ρ で半価層 0.1279 cm</td><td>μ で 0.0113 cm</td></tr>
+<tr><td>②半価層一定</td><td>半価層は定数</td><td>第2半価層は 6.3176 倍</td></tr>
+<tr><td>③対生成</td><td>1022 keV 以下でも数える</td><td>厳密に 0</td></tr>
+<tr><td>④端の外挿</td><td>E⁻³ を端の向こうへ延ばす</td><td>跳躍比 5.0000</td></tr>
+<tr><td>⑤吸収</td><td>コンプトンは吸収</td><td>83.6334 keV が残る</td></tr>
+<tr><td>⑥広いビーム</td><td>exp(−μx) のまま 0.1250</td><td>B = 2.5000 で 0.3125</td></tr>
+<tr><td>⑦密度</td><td>μ/ρ も変わる</td><td>μ/ρ 不変・μ ∝ ρ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayAttenuationAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（半価層0.1279対0.0113cm、第2半価層6.3176倍、ビルドアップ0.1250対0.3125）。"></svg>
+<script type="application/json" id="scene-xrayAttenuationAuditMap-trap">{"type":"xrayAttenuationAuditMap","phase":"trap","mec2keV":510.99895,"na":6.02214076e+23,"reCm":2.8179403262e-13,"pePb100":5.3,"pbZ":82,"pbA":207.2,"pbRho":11.34,"alZ":13,"alA":27.0,"alRho":2.7,"snZ":50,"snA":118.7,"snRho":7.29,"kEdgeKeV":88,"jump":5.0,"pairThKeV":1022,"pp2MeV":0.012,"pp5MeV":0.03,"pp10MeV":0.038,"pp20MeV":0.042,"ppAsym":0.045,"buildupB":2.5,"invXcm":0.5,"invT":0.01,"porousF":0.9}</script>
+<p>罠の検出には、三成分・μ・端への立ち返りが必要です。「三成分に分けたか、μ に ρ を掛けたか、端としきい値をまたいでいないか」に立ち返れば、7つの罠はすべて防げます。①の罠では単位が、②の罠では μ<sub>eff</sub> の減少が検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 0.0113 cm、罠②は 6.3176 倍、罠③は 0、罠④は 5.0000、罠⑤は 83.6334 keV、罠⑥は 0.3125、罠⑦は μ/ρ 不変です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 半価層が μ で決まり μ/ρ では 0.1279 cm と誤ること、半価層が単一エネルギーでのみ定数で第2半価層が 6.3176 倍であること、対生成が 1022.0000 keV 以下で 0 であること、E⁻³ を端の向こうへ延ばせないこと、コンプトン散乱光子が 83.6334 keV を残すこと、ビルドアップ B = 2.5000 で 0.1250 が 0.3125 になること、密度で μ/ρ が変わらないことを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：透過率からエネルギーへ</h2>
+<p>逆算を監査します。Pb の x = 0.5000 cm で透過率 T = 0.0100 を測ると、μ = −lnT/x = 9.2103 cm⁻¹、μ/ρ = 0.8122 cm²/g です。μ/ρ(E) の関係（対生成 0 の枝）を逆向きに解くと E = 195.0219 keV で、その点の成分は光電 0.7145、コンプトン 0.0977 cm²/g です。感度も監査します。T = 0.0090 では E = 193.3831 keV、T = 0.0110 では E = 196.5528 keV で、T の ±10.0000% に対して E は −1.6388/+1.5309 keV と非対称に変わります。図では、T → μ → μ/ρ → E の鎖と感度の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<svg class="fig" data-scene="scene-xrayAttenuationAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。T=0.0100からμ=9.2103、μ/ρ=0.8122、E=195.0219keV。感度は−1.6388/+1.5309keV。"></svg>
+<script type="application/json" id="scene-xrayAttenuationAuditMap-inverse">{"type":"xrayAttenuationAuditMap","phase":"inverse","mec2keV":510.99895,"na":6.02214076e+23,"reCm":2.8179403262e-13,"pePb100":5.3,"pbZ":82,"pbA":207.2,"pbRho":11.34,"alZ":13,"alA":27.0,"alRho":2.7,"snZ":50,"snA":118.7,"snRho":7.29,"kEdgeKeV":88,"jump":5.0,"pairThKeV":1022,"pp2MeV":0.012,"pp5MeV":0.03,"pp10MeV":0.038,"pp20MeV":0.042,"ppAsym":0.045,"buildupB":2.5,"invXcm":0.5,"invT":0.01,"porousF":0.9}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。T から μ を、μ から μ/ρ を、μ/ρ から E を割り出します。感度の非対称（−1.6388 keV と +1.5309 keV）が監査点です。逆算の閉じの点検は、E = 195.0219 keV から exp(−μx) = 0.0100 へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>T = 0.0100 から μ = 9.2103 cm⁻¹、μ/ρ = 0.8122 cm²/g、E = 195.0219 keV です。感度は −1.6388/+1.5309 keV です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ T = 0.0100 から μ = 9.2103 cm⁻¹・μ/ρ = 0.8122 cm²/g・E = 195.0219 keV へ戻れること、逆算点の成分が光電 0.7145・コンプトン 0.0977 であること、感度が T = 0.0090 で 193.3831 keV・T = 0.0110 で 196.5528 keV（−1.6388/+1.5309 keV）と非対称であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：漸近と適用範囲</h2>
+<p>変化と極限を監査します。変化A（多孔質 Pb、ρ×0.9000）：μ/ρ は 5.4174 cm²/g のまま変わらず、μ = 55.2903 cm⁻¹、半価層は 0.1254 mm（×1.1111）です。変化B（Sn、100 keV）：光電 2.0974、コンプトン 0.1250、合計 2.2224 cm²/g、μ = 16.2013 cm⁻¹、半価層 0.4278 mm で、Pb（0.1128 mm）と Al（8.4187 mm）の間にあり、Z³ スケーリングで予測できます。極限では、E→0 で光電が E⁻³ で発散します（エネルギーを半分にするごとに ×8.0000、50 keV で 42.4000 cm²/g）が、吸収端ごとに跳躍し、モデル外のコヒーレント散乱も効くため、モデルの適用範囲は端の間の E⁻³ 域に限ります。E→∞ ではコンプトンは 0 へ減り、μ/ρ → 0.0450 cm²/g（対生成漸近）です。最小値 0.0475 cm²/g（2 MeV）は漸近値より上にあります。図では、半価層の対数棒と極限の数値が見えます。これで監査は閉じます。μ/ρ の三成分・μ・半価層・交差エネルギー・透過率 T という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>変化</th><th>μ/ρ (cm²/g)</th><th>μ (cm⁻¹)</th><th>半価層</th></tr>
+<tr><td>Pb 100 keV（基準）</td><td>5.4174</td><td>61.4337</td><td>0.1128 mm</td></tr>
+<tr><td>多孔質 Pb（ρ×0.9）</td><td>5.4174</td><td>55.2903</td><td>0.1254 mm</td></tr>
+<tr><td>Sn 100 keV</td><td>2.2224</td><td>16.2013</td><td>0.4278 mm</td></tr>
+<tr><td>Al 100 keV</td><td>0.3049</td><td>0.8233</td><td>8.4187 mm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayAttenuationAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。半価層はPb0.1128mm、多孔質0.1254mm、Sn0.4278mm、Al8.4187mm。E→∞でμ/ρ→0.0450。"></svg>
+<script type="application/json" id="scene-xrayAttenuationAuditMap-vary">{"type":"xrayAttenuationAuditMap","phase":"vary","mec2keV":510.99895,"na":6.02214076e+23,"reCm":2.8179403262e-13,"pePb100":5.3,"pbZ":82,"pbA":207.2,"pbRho":11.34,"alZ":13,"alA":27.0,"alRho":2.7,"snZ":50,"snA":118.7,"snRho":7.29,"kEdgeKeV":88,"jump":5.0,"pairThKeV":1022,"pp2MeV":0.012,"pp5MeV":0.03,"pp10MeV":0.038,"pp20MeV":0.042,"ppAsym":0.045,"buildupB":2.5,"invXcm":0.5,"invT":0.01,"porousF":0.9}</script>
+<p>変化と極限の監査をします。Aでは、μ/ρ が不変で半価層だけが 1/ρ で伸びることが要点です。Bでは、Sn が Z³ スケーリングの予測どおり Pb と Al の間にあることが要点です。極限では、E→0 の発散がモデルの適用範囲を区切り、E→∞ の漸近 0.0450 が最小値より下にあることを切り分けることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>多孔質 Pb は μ = 55.2903 cm⁻¹・半価層 0.1254 mm（×1.1111）です。Sn は合計 2.2224 cm²/g・半価層 0.4278 mm です。E→∞ で μ/ρ → 0.0450 cm²/g、E→0 で光電は半分ごとに ×8.0000 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 多孔質 Pb で μ/ρ が 5.4174 のまま μ = 55.2903 cm⁻¹・半価層 0.1254 mm（×1.1111）であること、Sn が光電 2.0974・コンプトン 0.1250・合計 2.2224・μ = 16.2013・半価層 0.4278 mm であること、E→0 で光電が半分ごとに ×8.0000（50 keV で 42.4000）になること、E→∞ で μ/ρ → 0.0450 で最小値 0.0475 がその上にあることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第111問です。切り分けでは、μ/ρ は三成分の和、半価層は μ で決まり、成分の交差と吸収端と硬化がその値を動かすことを見ました。①三出口の監査では、4条件の成分と割合を見ました。②半価層の監査では、μ・半価層・十価層と 10⁻⁶ の厚さを見ました。③スケーリングの監査では、Z の効き方の違いと交差エネルギーを見ました。④吸収端と硬化の監査では、K端の跳躍と第2半価層 6.3176 倍を見ました。⑤グラフの監査では、lnT の直線と曲線、μ/ρ(E) の最小と漸近を見ました。⑥罠の監査では、単位・条件・しきい値など7つの取り違えを見ました。⑦逆算測定では、透過率からエネルギーへ戻る手順と感度の非対称を見ました。⑧変化と極限の監査では、多孔質・Sn と、E→0・E→∞ の極限を見ました。出口・厚さ・物質・端と硬化で切り分け、橋渡し量「μ/ρ の三成分・μ・半価層・交差エネルギー・透過率 T」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="pair-production-audit-map.html">組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KC は 1022.0000 keV の境目の監査です。KD の対生成成分はその境目で切り替わります）、<a href="compton-scattering-audit-map.html">組み合わせ問題KB：切り分けマップ第109問 コンプトン散乱の監査——光はエネルギーと運動量の両方を運ぶ：切り分けマップ→光子運動量の監査→保存則とΔλの監査→反跳電子の監査→束縛電子と未シフト線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KB は σ<sub>e</sub> の背後にある保存則の監査です。KD はその全断面積を使います）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は E = hf の監査です。KD の光電成分はその吸収の頻度の監査です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboXrayAttenuationAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
