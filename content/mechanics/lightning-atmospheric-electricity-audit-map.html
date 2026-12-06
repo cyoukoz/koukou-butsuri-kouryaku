@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LG：切り分けマップ第140問 雷と大気電気の監査——雲の電荷が電場を作り、空気が破れて放電し、音が距離を教える：切り分けマップ→電荷分離と電場の監査→絶縁破壊の監査→放電と電流の監査→雷鳴と距離の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LG：切り分けマップ第140問 雷と大気電気の監査——雲の電荷が電場を作り、空気が破れて放電し、音が距離を教える：切り分けマップ→電荷分離と電場の監査→絶縁破壊の監査→放電と電流の監査→雷鳴と距離の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>雷と大気電気を監査します。設定は、真空の誘電率 ε0 = 8.8500×10⁻¹² F/m、クーロン定数 k = 1/(4πε0) = 8.9918×10⁹ N·m²/C²（ε0 から計算）、光速 c = 3.0000×10⁸ m/s、重力加速度 g = 9.8000 m/s² です。雲の電荷中心は、下部に −Q（Q = 40.0000 C、モデル値）が高さ z1 = 3000.0000 m、上部に +Q が z2 = 6000.0000 m（モデル値）にあります。観測点は地面（z = 0）で、雲の軸からの水平距離を x とします。絶縁破壊電場は地表気圧で Eb0 = 3.0000×10⁶ V/m（モデル値）、空気密度比は exp(−z/Hs)（Hs = 8500.0000 m、モデル値）です。帰還雷撃はピーク電流 Ipeak = 30.0000 kA、三角波パルス幅 τ = 100.0000 μs、1回の閃光は4回の雷撃（モデル値）です。土の抵抗率は ρsoil = 100.0000 Ω·m（モデル値）、歩幅は 0.8000 m です。地球半径は R = 6.3700×10⁶ m、電離層の高さは h = 60000.0000 m（モデル値）、晴天電場は E0 = 100.0000 V/m（下向き、モデル値）、電離層電位は Vi = 250000.0000 V（モデル値）、空気の電気伝導率は σair = 1.0000×10⁻¹⁴ S/m（モデル値）です。求めるものは、(1) 電荷分離と電場、(2) 絶縁破壊、(3) 放電と電流、(4) 雷鳴と距離、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、雲の直下の地面の電場は <strong>Ez = +29972.6823 V/m</strong>（上向き）、高さ 3000.0000 m の破壊電場は <strong>Eb = 2107855.5680 V/m</strong>、雲の電位は <strong>Vcloud = 119890729.2594 V</strong>、1回の雷撃が運ぶ電荷は <strong>Qs = 1.5000 C</strong>、雷鳴9.0000 s の距離は <strong>d = 3091.5000 m</strong> です。核心は、<strong>雲の中で分離した電荷が電場を作り、空気の絶縁が破れて放電し、音の遅れが距離を教える</strong>という切り分けです。LF（雲と降水）とは違い、LF は雲の水の監査で、本問は同じ雲の中で分離した電荷が作る電場と放電の監査です。HN（点電荷の電場・電位の重ね合わせ）とは違い、HN は真空中の点電荷の重ね合わせそのものの監査で、本問は空気の絶縁破壊と放電・音の遅れまでつなぐ監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「地面の電場が破壊電場に達して、地面から放電が始まる」と思うこと</strong>です。地面の電場 29972.6823 V/m は破壊電場の 0.0099909 倍でしかなく、放電は地面では始まりません。2つ目は、<strong>「30.0000 kA が 100.0000 μs 流れ続ける」と思うこと</strong>です。電流は三角波で、運ぶ電荷は矩形波の 3.0000 C ではなく 1.5000 C です。3つ目は、<strong>「3秒ルールは正確だ」と思うこと</strong>です。誤差は 20.0000 °C で −2.9597 %、−10.0000 °C で +2.4066 % と、気温で符号まで変わります。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→電荷分離と電場の監査→絶縁破壊の監査→放電と電流の監査→雷鳴と距離の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「電荷分離と電場の切り分け（点電荷2つの重ね合わせ、晴天電場との反転、双極子型の遠方減衰）」「絶縁破壊の切り分け（密度で下がる Eb(z)、σmax とエネルギー密度、点電荷モデルと一様電場モデルの対比）」「放電と電流の切り分け（三角波の面積が電荷、エネルギーは Qs·Vcloud、ステップ電圧）」「雷鳴と距離の切り分け（音速の気温依存、3秒ルールの誤差、光との時間差）」です。橋渡し量は、p・Ez・Eb・σmax・Vcloud・Qs・W・cs・d・ΔV・τrel です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、k = 1/(4πε0)（ε0 から計算）、地面の点 (x, 0) の電場は点電荷2つの重ね合わせ Ez = k(−Q)(−z1)/r1³ + k(+Q)(−z2)/r2³・Ex = k(−Q)x/r1³ + k(+Q)x/r2³（ri = √(x² + zi²)、Ez &gt; 0 は上向き、晴天電場は下向きで Ez = −100.0000 V/m）、電位 Vg = k(−Q)/r1 + k(+Q)/r2（無限遠基準）、Ez = 0 の交点は区間 [3000.0000, 10000.0000] m の二分法、破壊電場 Eb(z) = Eb0·exp(−z/Hs)、雲の電位 Vcloud = kQ/z1（点電荷モデル）、雷撃電荷 Qs = ½·Ipeak·τ（三角波）、エネルギー W = Qs·Vcloud、音速 cs(T) = 331.5000 + 0.6000·T（T は °C、モデル）、ステップ電圧は半球モデル V(r) = I·ρsoil/(2πr)、地球―電離層は平行板容量 Cplate = ε0·4πR²/h と球殻容量 Csph = 4πε0·R(R + h)/h、ガウス経路 Qgauss = ε0·E0·4πR²、緩和時間 τrel = ε0/σair です。表示は原則として小数4桁とし、小さい量は仮数4桁の ×10ⁿ 形で表示します。判定はすべて厳密な値から行い、丸めた表示からは判定しません。図の棒の長さは物理量×縮尺で決め、電場ベクトルの矢印は計算した成分 (Ex, Ez) から描きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>Ez（x = 0）</td><td>+29972.6823 V/m</td><td>点電荷2つの重ね合わせ</td></tr>
+<tr><td>Eb（3000 m）</td><td>2107855.5680 V/m</td><td>Eb0·exp(−z/Hs)</td></tr>
+<tr><td>Vcloud</td><td>119890729.2594 V</td><td>kQ/z1</td></tr>
+<tr><td>Qs・W</td><td>1.5000 C・179836093.8891 J</td><td>½·Ipeak·τ・Qs·Vcloud</td></tr>
+<tr><td>d（t = 9 s）</td><td>3091.5000 m</td><td>cs(T)·t</td></tr>
+<tr><td>ΔV（r = 10 m）</td><td>3536.7765 V</td><td>V(r) − V(r + 0.8000)</td></tr>
+</table>
+<p>土台になっている問題：<a href="cloud-rain-audit-map.html">組み合わせ問題LF：切り分けマップ第139問 雲と降水の監査——空気が冷えて飽和し、潜熱が雲を暖め、粒が育って雨になる：切り分けマップ→飽和と露点の監査→断熱上昇と雲底の監査→湿潤断熱と浮力の監査→落下と雨の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LF は雲の水の監査で、本問は同じ雲の中で分離した電荷が作る電場と放電の監査です。LF の雲底 630.3335 m と凝結量 7.1752 g/kg は、本問の電荷中心の高さ 3000.0000 m・6000.0000 m とは別の量で、雲の成長と電荷分離は別の切り分けです）、<a href="point-charge-map.html">組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定</a>（HN は真空中の点電荷の重ね合わせそのものの監査で、本問はその重ね合わせに空気の絶縁破壊と放電・音の遅れをつなぐ監査です。電場と電位の重ね合わせの数え方は HN から引き継ぎます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で電荷分離と電場を監査します。②で絶縁破壊を監査します。③で放電と電流を監査します。④で雷鳴と距離を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①電荷分離と電場の監査</td><td>点電荷2つの重ね合わせ</td><td>地面の電場と反転</td><td><strong>29972.6823 V/m</strong></td></tr>
+<tr><td>②絶縁破壊の監査</td><td>Eb(z) = Eb0·exp(−z/Hs)</td><td>破壊電場と雲の電位</td><td><strong>2107855.5680 V/m</strong></td></tr>
+<tr><td>③放電と電流の監査</td><td>三角波の面積が電荷</td><td>電荷・エネルギー・ステップ電圧</td><td><strong>1.5000 C</strong></td></tr>
+<tr><td>④雷鳴と距離の監査</td><td>cs(T) = 331.5000 + 0.6000·T</td><td>距離と3秒ルールの誤差</td><td><strong>3091.5000 m</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>Ez(x)・Eb(z)・I(t)・d(t)</td><td>曲線の束を読む</td><td><strong>6079.9004 m</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>3536.7765 V</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から雲と電流へ戻る</td><td>距離・電荷・電流の逆算</td><td><strong>2079.0000 m</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>高さ・伝導率・二経路</td><td>地球―電離層の漏れ</td><td><strong>5550.4967 V/m</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-lightningAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Ez29972.6823V/m、Eb2.1079×10⁶V/m、Qs1.5000C、距離3091.5000m、x06079.9004m、罠3536.7765V、逆算2079.0000m、変化5550.4967V/mとEzの棒。"></svg>
+<script type="application/json" id="scene-lightningAuditMap-map">{"type":"lightningAuditMap","phase":"map","eps0":8.85e-12,"cLight":300000000,"g":9.8,"Q":40,"z1":3000,"z2":6000,"Eb0":3000000,"Hs":8500,"Ipeak":30000,"tauUs":100,"nStroke":4,"rhoSoil":100,"stepM":0.8,"earthR":6370000,"ionH":60000,"E0fair":100,"Vi":250000,"sigmaAir":1e-14}</script>
+<p>切り分けマップの監査をします。決め手は「電場の重ね合わせ」「密度で下がる破壊電場」「三角波の面積」「音速の気温依存」で切ることです。LF の雲の成長と HN の重ね合わせは、どちらも雷の監査へつながる橋渡し量です。図では、8つのスライスと橋渡し量、地面の Ez の棒（同じ縮尺）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>p = 120000.0000 C·m と Ez = 29972.6823 V/m です。次の①では、電荷分離と電場を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①Ez 29972.6823 V/m、②Eb 2107855.5680 V/m、③Qs 1.5000 C、④距離 3091.5000 m、⑤x0 6079.9004 m、⑥罠 3536.7765 V、⑦逆算 2079.0000 m、⑧変化 5550.4967 V/m と橋渡し量「p・Ez・Eb・σmax・Vcloud・Qs・W・cs・d・ΔV・τrel」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 電荷分離と電場の監査：雷雲の下では電場が反転する</h2>
+<p>電荷分離と電場を監査します。双極子モーメントは p = Q·(z2 − z1) = <strong>120000.0000 C·m</strong> です。雲の直下（x = 0）では、下部の −Q だけの電場は <strong>+39963.5764 V/m</strong>（上向き）、上部の +Q だけの電場は <strong>−9990.8941 V/m</strong>（下向き）で、重ね合わせは Ez = <strong>+29972.6823 V/m</strong> です。晴天電場（下向き 100.0000 V/m）とは符号が逆で、大きさは <strong>299.7268 倍</strong>です。雷雲の下では電場が反転します。地面に誘導される面電荷密度は σind = ε0·Ez = <strong>2.6526×10⁻⁷ C/m²</strong> です。電位は Vg = <strong>−59945364.6297 V</strong> です。x = 1000.0000 m では Ez = 24532.8927 V/m、Ex = −9775.7321 V/m、|E| = <strong>26408.8576 V/m</strong> です。Ex が負なのは、電場が雲の軸へ向かう成分を持つからです。x = 3000.0000 m では Ez = 6980.3561 V/m、Ex = −10554.8070 V/m、|E| = 12654.2215 V/m です。Ez = 0 の交点は x0 = <strong>6079.9004 m</strong> で、これより遠いと Ez は下向きに戻ります。交点での Ex は −3508.5669 V/m です。晴天値 −100.0000 V/m との交差は x = <strong>20508.8613 m</strong> です。x = 10000.0000 m では Ez = −412.4857 V/m、x = 30000.0000 m では Ez = −35.9891 V/m です。遠方比 Ez(100 km)/Ez(30 km) = <strong>0.0297</strong> で、双極子の (3/10)³ = 0.0270 に近づきます。点電荷の逆二乗（0.0900）ではありません。地面の電場は破壊電場の <strong>0.0099909 倍</strong>でしかなく、|Ez(0)| = Eb0 には Q = <strong>4003.6457 C</strong> が要ります。放電は地面では始まりません。図では、電荷中心 ±Q と地面の電場ベクトル（実線は合成、破線は Ex・Ez 成分で、成分の和が合成になります）、Ez = 0 の目盛、晴天電場の矢印が見えます。次の②では、絶縁破壊を監査します。</p>
+<table>
+<tr><th>x（m）</th><th>0.0000</th><th>1000.0000</th><th>3000.0000</th><th>10000.0000</th><th>30000.0000</th></tr>
+<tr><th>Ez（V/m）</th><td>29972.6823</td><td>24532.8927</td><td>6980.3561</td><td>−412.4857</td><td>−35.9891</td></tr>
+<tr><th>Ex（V/m）</th><td>0.0000</td><td>−9775.7321</td><td>−10554.8070</td><td>−892.8150</td><td>−16.9123</td></tr>
+<tr><th>|E|（V/m）</th><td>29972.6823</td><td>26408.8576</td><td>12654.2215</td><td>983.4953</td><td>39.7648</td></tr>
+<tr><th>Vg（V）</th><td>−59945364.6297</td><td>−54608589.0069</td><td>−31158783.5615</td><td>−3608711.8922</td><td>−173320.2068</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>p・k</td><td>120000.0000 C·m・8.9918×10⁹</td><td>Q·(z2 − z1)・1/(4πε0)</td></tr>
+<tr><td>Ez の内訳（x = 0）</td><td>+39963.5764 − 9990.8941</td><td>下部のみ・上部のみの重ね合わせ</td></tr>
+<tr><td>x0・晴天交差</td><td>6079.9004 m・20508.8613 m</td><td>Ez = 0・Ez = −100.0000 の解</td></tr>
+<tr><td>遠方比</td><td>0.0297（双極子 0.0270 へ）</td><td>Ez(100 km)/Ez(30 km)</td></tr>
+<tr><td>|Ez(0)|/Eb0</td><td>0.0099909（Q = 4003.6457 C で等号）</td><td>地面では破壊しない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lightningAuditMap-field" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電荷分離と電場の監査。電荷中心±Q、x=0で29972.6823・1000mで24532.8927・3000mで6980.3561V/mのベクトルと成分、x06079.9004m、晴天−100V/mとの反転。"></svg>
+<script type="application/json" id="scene-lightningAuditMap-field">{"type":"lightningAuditMap","phase":"field","eps0":8.85e-12,"cLight":300000000,"g":9.8,"Q":40,"z1":3000,"z2":6000,"Eb0":3000000,"Hs":8500,"Ipeak":30000,"tauUs":100,"nStroke":4,"rhoSoil":100,"stepM":0.8,"earthR":6370000,"ionH":60000,"E0fair":100,"Vi":250000,"sigmaAir":1e-14}</script>
+<p>電荷分離と電場の監査をします。決め手は「2つの点電荷の寄与を分けてから足し、符号で読む」です。下部と上部の寄与の符号、x0 での符号反転、遠方で双極子型になることが監査点です。監査の手順は「成分 Ex・Ez を分けたか」「晴天電場と符号を比べたか」「逆二乗と双極子型を区別したか」です。次の②では、絶縁破壊を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Ez = 29972.6823 V/m と p = 120000.0000 C·m です。次の②では、この電場が空気を破る条件を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① p = 120000.0000 C·m、x = 0 で下部 +39963.5764・上部 −9990.8941・合計 +29972.6823 V/m、反転 299.7268 倍、σind = 2.6526×10⁻⁷ C/m²、x = 1000 m で Ez = 24532.8927・Ex = −9775.7321・|E| = 26408.8576 V/m、x0 = 6079.9004 m、晴天交差 20508.8613 m、遠方比 0.0297、|Ez(0)|/Eb0 = 0.0099909 であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 絶縁破壊の監査：破壊電場は高度で下がり、電位は一様ではない</h2>
+<p>絶縁破壊を監査します。破壊電場は空気密度に比例するモデルで、Eb(3000.0000 m) = <strong>2107855.5680 V/m</strong>（密度比 0.7026）、Eb(6000.0000 m) = <strong>1481018.3652 V/m</strong>（密度比 0.4937）です。地表値 3.0000×10⁶ V/m をそのまま使うと過大評価になります。導体表面の最大面電荷密度 σmax = ε0·Eb は、地表で <strong>2.6550×10⁻⁵ C/m²</strong>、z1 で <strong>1.8655×10⁻⁵ C/m²</strong> です。破壊のエネルギー密度 u = ½ε0Eb² は、地表で <strong>39.8250 J/m³</strong>、z1 で <strong>19.6605 J/m³</strong> です。点電荷モデルで下部中心の電場が Eb(z1) に達する距離は r = <strong>413.0789 m</strong> で、中心の周りこの範囲が破壊圏の目安です。雲の電位は点電荷モデルで Vcloud = kQ/z1 = <strong>119890729.2594 V</strong> です。一様電場モデルでは Eb0·z1 = 9000000000.0000 V（<strong>75.0684 倍</strong>の過大評価）、Eb(z1)·z1 = 6323566703.9670 V でも <strong>52.7444 倍</strong>です。電場は一様ではなく、地面の Ez は Eb0 の 0.0099909 倍しかありません。図では、Eb(z) 曲線と注記点、破壊圏の模式、σmax と u の棒、電位の3モデルの棒が見えます。次の③では、放電と電流を監査します。</p>
+<table>
+<tr><th>z（m）</th><th>0.0000</th><th>3000.0000</th><th>6000.0000</th></tr>
+<tr><th>Eb（V/m）</th><td>3000000.0000</td><td>2107855.5680</td><td>1481018.3652</td></tr>
+<tr><th>密度比</th><td>1.0000</td><td>0.7026</td><td>0.4937</td></tr>
+<tr><th>σmax（C/m²）</th><td>2.6550×10⁻⁵</td><td>1.8655×10⁻⁵</td><td>1.3107×10⁻⁵</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>u（地表・z1）</td><td>39.8250・19.6605 J/m³</td><td>½ε0Eb²</td></tr>
+<tr><td>破壊圏 r</td><td>413.0789 m</td><td>√(kQ/Eb(z1))</td></tr>
+<tr><td>Vcloud（点電荷）</td><td>119890729.2594 V</td><td>kQ/z1</td></tr>
+<tr><td>一様モデル</td><td>9000000000.0000 V（75.0684 倍）・6323566703.9670 V（52.7444 倍）</td><td>Eb0·z1・Eb(z1)·z1</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lightningAuditMap-breakdown" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="絶縁破壊の監査。Eb曲線で3.0000×10⁶・2.1079×10⁶・1.4810×10⁶V/m、破壊圏r=413.0789m、σmaxとuの棒、電位の3モデルの棒。"></svg>
+<script type="application/json" id="scene-lightningAuditMap-breakdown">{"type":"lightningAuditMap","phase":"breakdown","eps0":8.85e-12,"cLight":300000000,"g":9.8,"Q":40,"z1":3000,"z2":6000,"Eb0":3000000,"Hs":8500,"Ipeak":30000,"tauUs":100,"nStroke":4,"rhoSoil":100,"stepM":0.8,"earthR":6370000,"ionH":60000,"E0fair":100,"Vi":250000,"sigmaAir":1e-14}</script>
+<p>絶縁破壊の監査をします。決め手は「破壊電場を高度ごとに読み、電位のモデルを分ける」です。密度比で Eb が下がること、点電荷モデルと一様電場モデルの倍率が監査点です。監査の手順は「Eb(z) を使ったか」「σmax と u を Eb から出したか」「電場が一様でないことを言ったか」です。次の③では、放電と電流を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Eb = 2107855.5680 V/m、σmax = 1.8655×10⁻⁵ C/m²、Vcloud = 119890729.2594 V です。次の③では、破れた空気を流れる電流を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Eb(3000 m) = 2107855.5680 V/m（密度比 0.7026）、Eb(6000 m) = 1481018.3652 V/m（0.4937）、σmax は地表 2.6550×10⁻⁵・z1 1.8655×10⁻⁵ C/m²、u は 39.8250・19.6605 J/m³、破壊圏 r = 413.0789 m、Vcloud = 119890729.2594 V、一様モデルは 75.0684 倍・52.7444 倍の過大評価であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 放電と電流の監査：三角波の面積が運ぶ電荷を決める</h2>
+<p>放電と電流を監査します。帰還雷撃の電荷は三角波の面積で Qs = ½ × 30000.0000 × 100.0000×10⁻⁶ = <strong>1.5000 C</strong> です。矩形波と誤ると 3.0000 C（2倍）になります。1回の雷撃は雲の電荷 40.0000 C の <strong>3.7500 %</strong>しか運ばず、中和には <strong>26.6667 回</strong>分が要ります。4回の閃光では Qtot = <strong>6.0000 C</strong>（15.0000 %）です。エネルギーは W = Qs·Vcloud = <strong>179836093.8891 J</strong>／雷撃、4回で 719344375.5566 J です。ピーク電力は P = Vcloud·Ipeak = <strong>3.5967×10¹² W</strong> ですが、瞬時値で持続しません。雷撃後、x = 0 の Ez は ΔEz = k·Qs/z1² = <strong>1498.6341 V/m</strong>（5.0000 %）だけ下がり、29972.6823 → <strong>28474.0482 V/m</strong> になります。電場変化で電荷を測れます。リーダー先端（−1.5000 C）が地面上 100.0000 m にあるモデルでは地面の電場は <strong>1.3488×10⁶ V/m</strong>（Eb0 の 0.4496 倍）、10.0000 m では <strong>1.3488×10⁸ V/m</strong> で、先端が近づくと地面側も破壊に近づきます（点電荷モデルの目安）。ステップ電圧は、V(10.0000 m) = <strong>47746.4829 V</strong>、V(10.8000 m) = 44209.7064 V で、ΔV(10.0000 → 10.8000 m) = <strong>3536.7765 V</strong> です。r = 100.0000 m では V = 4774.6483 V、ΔV = <strong>37.8940 V</strong> あります。地面は等電位ではありません。図では、三角波 I(t) と面積、電荷とエネルギーの棒、ステップ電圧の棒が見えます。次の④では、雷鳴と距離を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Qs（三角波・矩形波の誤り）</td><td>1.5000 C・3.0000 C</td><td>½·Ipeak·τ・Ipeak·τ</td></tr>
+<tr><td>割合・中和</td><td>3.7500 %・26.6667 回・4回で 6.0000 C</td><td>Qs/Q・Q/Qs</td></tr>
+<tr><td>W・P</td><td>179836093.8891 J・3.5967×10¹² W</td><td>Qs·Vcloud・Vcloud·Ipeak</td></tr>
+<tr><td>ΔEz・Ez後</td><td>1498.6341 V/m・28474.0482 V/m</td><td>k·Qs/z1²</td></tr>
+<tr><td>先端の電場</td><td>1.3488×10⁶ V/m（100 m）・1.3488×10⁸ V/m（10 m）</td><td>k·Qs/h²</td></tr>
+<tr><td>V・ΔV</td><td>V(10 m) = 47746.4829 V・V(10.8 m) = 44209.7064 V・ΔV = 3536.7765 V、V(100 m) = 4774.6483 V・ΔV = 37.8940 V</td><td>I·ρ/(2πr) の差</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lightningAuditMap-discharge" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="放電と電流の監査。三角波I(t)の面積1.5000Cと矩形波3.0000C、エネルギーの棒、ステップ電圧3536.7765V、ピーク電力3.5967×10¹²W。"></svg>
+<script type="application/json" id="scene-lightningAuditMap-discharge">{"type":"lightningAuditMap","phase":"discharge","eps0":8.85e-12,"cLight":300000000,"g":9.8,"Q":40,"z1":3000,"z2":6000,"Eb0":3000000,"Hs":8500,"Ipeak":30000,"tauUs":100,"nStroke":4,"rhoSoil":100,"stepM":0.8,"earthR":6370000,"ionH":60000,"E0fair":100,"Vi":250000,"sigmaAir":1e-14}</script>
+<p>放電と電流の監査をします。決め手は「電流波形の面積で電荷を読み、電位を掛けてエネルギーにする」です。三角波と矩形波の2倍の差、1回で消えないこと、ステップ電圧の勾配が監査点です。監査の手順は「面積を出したか」「割合を出したか」「地面の勾配を言ったか」です。次の④では、雷鳴と距離を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Qs = 1.5000 C、W = 179836093.8891 J、ΔV = 3536.7765 V です。次の④では、放電の音が教える距離を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Qs = 1.5000 C（矩形波の誤り 3.0000 C）、割合 3.7500 %・中和 26.6667 回・4回で 6.0000 C、W = 179836093.8891 J・4回で 719344375.5566 J、P = 3.5967×10¹² W、ΔEz = 1498.6341 V/m で Ez は 28474.0482 V/m へ、先端 100 m で 1.3488×10⁶ V/m、ΔV(10 m) = 3536.7765 V・ΔV(100 m) = 37.8940 V であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 雷鳴と距離の監査：3秒ルールの誤差は気温で符号が変わる</h2>
+<p>雷鳴と距離を監査します。T = 20.0000 °C では音速は cs = <strong>343.5000 m/s</strong> です。光が見えてから音が届くまで t = 9.0000 s なら、距離は d = cs·t = <strong>3091.5000 m</strong> です。3秒ルール（(t/3) × 1000.0000 m）では 3000.0000 m で、誤差は <strong>−2.9597 %</strong> です。光の到達時間は d/c = <strong>1.0305×10⁻⁵ s</strong> で、音の 9.0000 s とは桁違いです。t = 3.0000 s（20.0000 °C）では d = <strong>1030.5000 m</strong> で、「3秒で約1 km」の根拠と誤差がここにあります。T = −10.0000 °C では cs = 325.5000 m/s、d = <strong>2929.5000 m</strong>（3秒ルールは +2.4066 %）です。T = 35.0000 °C では cs = 352.5000 m/s、d = <strong>3172.5000 m</strong>（−5.4374 %）です。3秒ルールの誤差は気温で符号まで変わります。図では、光と音の矢印（模式）、気温ごとの距離と音速の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>T（°C）</th><th>−10.0000</th><th>20.0000</th><th>35.0000</th></tr>
+<tr><th>cs（m/s）</th><td>325.5000</td><td>343.5000</td><td>352.5000</td></tr>
+<tr><th>d（t = 9 s, m）</th><td>2929.5000</td><td>3091.5000</td><td>3172.5000</td></tr>
+<tr><th>3秒ルール誤差</th><td>+2.4066 %</td><td>−2.9597 %</td><td>−5.4374 %</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>光の時間</td><td>1.0305×10⁻⁵ s</td><td>d/c（音 9.0000 s と桁違い）</td></tr>
+<tr><td>d（t = 3 s）</td><td>1030.5000 m</td><td>「3秒で約1 km」の根拠</td></tr>
+<tr><td>ルールの傾き</td><td>333.3333 m/s</td><td>1000.0000/3.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lightningAuditMap-thunder" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="雷鳴と距離の監査。光1.0305×10⁻⁵sと音9.0000s、d=3091.5000m、気温ごとの距離と音速の棒、3秒ルールの誤差。"></svg>
+<script type="application/json" id="scene-lightningAuditMap-thunder">{"type":"lightningAuditMap","phase":"thunder","eps0":8.85e-12,"cLight":300000000,"g":9.8,"Q":40,"z1":3000,"z2":6000,"Eb0":3000000,"Hs":8500,"Ipeak":30000,"tauUs":100,"nStroke":4,"rhoSoil":100,"stepM":0.8,"earthR":6370000,"ionH":60000,"E0fair":100,"Vi":250000,"sigmaAir":1e-14}</script>
+<p>雷鳴と距離の監査をします。決め手は「音速を気温から出してから距離にし、ルールの誤差を符号まで読む」です。光と音の時間差、誤差の符号変化が監査点です。監査の手順は「cs(T) を使ったか」「光の時間を比べたか」「誤差の符号を言ったか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>cs = 343.5000 m/s と d = 3091.5000 m です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ cs(20 °C) = 343.5000 m/s、t = 9.0000 s で d = 3091.5000 m、3秒ルール 3000.0000 m は −2.9597 %、光は 1.0305×10⁻⁵ s、t = 3.0000 s で 1030.5000 m、−10.0000 °C で 2929.5000 m（+2.4066 %）、35.0000 °C で 3172.5000 m（−5.4374 %）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：Ez(x)の符号反転、Eb(z)の指数減衰、I(t)の面積、d(t)の3直線</h2>
+<p>グラフを監査します。Ez(x) グラフでは、x = 0 で +29972.6823 V/m、x0 = <strong>6079.9004 m</strong> で 0 になり符号が反転し、負の最小値を過ぎると遠方で双極子型に 0 へ戻ります。晴天値 −100.0000 V/m との交差は 20508.8613 m で、0 線のすぐ下にあります。注記点は (0.0000 m, 29972.6823 V/m) と (6079.9004 m, 0.0000 V/m) です。Eb(z) グラフは exp(−z/8500.0000) の指数減衰で、3.0000×10⁶ → 2.1079×10⁶（3000.0000 m）→ 1.4810×10⁶ V/m（6000.0000 m）です。I(t) グラフは三角波で、面積が Qs = 1.5000 C、矩形波の 3.0000 C と対比します。注記点はピーク (50.0000 μs, 30.0000 kA) です。d(t) グラフは傾き cs の直線3本（325.5000・343.5000・352.5000 m/s）と3秒ルール直線（傾き 333.3333 m/s）で、t = 9.0000 s の注記点は 20.0000 °C の 3091.5000 m です。図では、4つのパネルが見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>注記点</th><th>読み</th></tr>
+<tr><td>Ez(x)</td><td>(0.0000 m, 29972.6823)・(6079.9004 m, 0.0000)・(20508.8613 m, −100.0000)</td><td>x0 で符号反転、遠方は双極子型</td></tr>
+<tr><td>Eb(z)</td><td>(3000.0000 m, 2107855.5680)・(6000.0000 m, 1481018.3652)</td><td>指数減衰（密度比 0.7026・0.4937）</td></tr>
+<tr><td>I(t)</td><td>(50.0000 μs, 30.0000 kA)</td><td>面積 1.5000 C（矩形波 3.0000 C）</td></tr>
+<tr><td>d(t)</td><td>(9.0000 s, 3091.5000 m)</td><td>傾き 325.5000・343.5000・352.5000 とルール 333.3333</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lightningAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Ez(x)は29972.6823からx06079.9004mで符号反転、Eb(z)は2.1079×10⁶と1.4810×10⁶、I(t)三角波30.0000kAと1.5000C、d(t)は20°Cで3091.5000m。"></svg>
+<script type="application/json" id="scene-lightningAuditMap-graph">{"type":"lightningAuditMap","phase":"graph","eps0":8.85e-12,"cLight":300000000,"g":9.8,"Q":40,"z1":3000,"z2":6000,"Eb0":3000000,"Hs":8500,"Ipeak":30000,"tauUs":100,"nStroke":4,"rhoSoil":100,"stepM":0.8,"earthR":6370000,"ionH":60000,"E0fair":100,"Vi":250000,"sigmaAir":1e-14}</script>
+<p>グラフの監査をします。決め手は「注記点を曲線上で確かめ、符号と面積と傾きを読む」です。x0 の符号反転、Eb の指数減衰、三角波の面積、d(t) の傾きの大小が監査点です。監査の手順は「点を曲線上で確かめたか」「晴天値との交差を言ったか」「傾きと音速を結んだか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>x0 = 6079.9004 m と面積 1.5000 C です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Ez(x) で注記点 (0.0000 m, 29972.6823 V/m)・(6079.9004 m, 0.0000 V/m)・晴天交差 20508.8613 m、Eb(z) で 2107855.5680・1481018.3652 V/m、I(t) でピーク 30.0000 kA・面積 1.5000 C、d(t) で傾き 325.5000・343.5000・352.5000・ルール 333.3333 m/s・注記点 3091.5000 m であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①電場は距離に比例して弱まる（逆二乗で読む）こと：遠方の双極子では Ez(100 km)/Ez(30 km) = <strong>0.0297</strong> で、(3/10)³ = 0.0270 に近づきます。逆二乗の 0.0900 ではありません。x = 0 → 1000.0000 m でも Ez は 29972.6823 → 24532.8927 V/m で、重ね合わせのため単純な比例でも逆二乗でもありません。罠②破壊電場はどこでも 3.0000×10⁶ V/m だとすること：正しくは Eb(3000.0000 m) = <strong>2107855.5680 V/m</strong>（密度比 0.7026）で、σmax も 1.8655×10⁻⁵ C/m² に下がります。罠③雲の電位は Eb×高さだとすること：誤りは 9000000000.0000 V、正しくは点電荷モデルの <strong>119890729.2594 V</strong> です。電場は一様ではなく、地面の Ez は Eb0 の 0.0099909 倍しかありません。罠④30.0000 kA が 100.0000 μs 流れ続けるとすること：誤りは 3.0000 C、正しくは三角波で <strong>1.5000 C</strong> です。エネルギーも2倍に誤ります。罠⑤1回の雷撃で雲の電荷が消えるとすること：正しくは <strong>3.7500 %</strong>（1.5000/40.0000）で、Ez の低下も 1498.6341 V/m（5.0000 %）だけです。罠⑥光と音は同時に届くとすること：光 1.0305×10⁻⁵ s に対して音は 9.0000 s です。3秒ルールは 20.0000 °C で −2.9597 %、−10.0000 °C で +2.4066 % と気温で符号が変わります。罠⑦地面に触れていれば安全（地面は等電位）だとすること：正しくは ΔV(10.0000 m) = <strong>3536.7765 V</strong>、r = 100.0000 m でも 37.8940 V です。V(r) = I·ρ/(2πr) で勾配があります。罠⑧大気は絶縁体だから地球の電荷は減らないとすること：正しくは緩和時間 τrel = ε0/σair = <strong>885.0000 s</strong> で漏れます。Qgauss = 451265.3619 C を保つには I = <strong>509.9044 A</strong> の連続充電が要ります（6.0000 C の閃光で 84.9841 回/s 分）。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①逆二乗</td><td>0.0900 倍</td><td>0.0297 倍（双極子 0.0270 へ）</td></tr>
+<tr><td>②破壊一定</td><td>3.0000×10⁶ V/m</td><td>2107855.5680 V/m</td></tr>
+<tr><td>③Eb×高さ</td><td>9000000000.0000 V</td><td>119890729.2594 V</td></tr>
+<tr><td>④矩形波</td><td>3.0000 C</td><td>1.5000 C</td></tr>
+<tr><td>⑤1回で消える</td><td>100.0000 %</td><td>3.7500 %</td></tr>
+<tr><td>⑥同時到着</td><td>9.0000 s（光も）</td><td>1.0305×10⁻⁵ s</td></tr>
+<tr><td>⑦等電位</td><td>0.0000 V</td><td>3536.7765 V</td></tr>
+<tr><td>⑧漏れない</td><td>0.0000 A</td><td>509.9044 A（τrel = 885.0000 s）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lightningAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。0.0900対0.0297倍、3.0000対2.1079×10⁶V/m、9.0000対0.1199×10⁹V、3.0000対1.5000C、100.0000対3.7500%、9.0000s対1.0305×10⁻⁵s、0対3536.7765V、0対509.9044A。"></svg>
+<script type="application/json" id="scene-lightningAuditMap-trap">{"type":"lightningAuditMap","phase":"trap","eps0":8.85e-12,"cLight":300000000,"g":9.8,"Q":40,"z1":3000,"z2":6000,"Eb0":3000000,"Hs":8500,"Ipeak":30000,"tauUs":100,"nStroke":4,"rhoSoil":100,"stepM":0.8,"earthR":6370000,"ionH":60000,"E0fair":100,"Vi":250000,"sigmaAir":1e-14}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。双極子型の減衰、密度依存、モデルの倍率、波形の面積、割合、時間差、地面の勾配、緩和時間が監査点です。監査の手順は「重ね合わせを分けたか」「厳密値で判定したか」「モデル近似を明記したか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい Qs = 1.5000 C と ΔV = 3536.7765 V です。次の⑦では、観測値から雲と電流へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で 0.0900 対 0.0297 倍、罠②で 3.0000×10⁶ 対 2107855.5680 V/m、罠③で 9000000000.0000 対 119890729.2594 V、罠④で 3.0000 対 1.5000 C、罠⑤で 100.0000 対 3.7500 %、罠⑥で 9.0000 s 対 1.0305×10⁻⁵ s、罠⑦で 0.0000 対 3536.7765 V、罠⑧で 0.0000 対 509.9044 A であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から距離・電荷・電流へ戻る</h2>
+<p>逆算測定をします。雷鳴の逆算では、t = 6.0000 s、T = 25.0000 °C（cs = 346.5000 m/s）から d = <strong>2079.0000 m</strong> が戻ります。3秒ルールの 2000.0000 m は −3.7999 % の誤差です。電場変化の逆算では、x = 0 の ΔEz = 1498.6341 V/m から ΔQ = ΔEz·z1²/k = <strong>1.5000 C</strong> が戻ります。雷撃電荷を電場変化で測れます。ステップ電圧の逆算では、500.0000 V（r = 10.0000 m、歩幅 0.8000 m）から I = <strong>4241.1501 A</strong> が戻ります。エネルギーの逆算では、W = 1.8000×10⁸ J と Vcloud = 119890729.2594 V から Q = <strong>1.5014 C</strong> が戻ります。1.5000 C との差は W の丸めで、厳密には W = 179836093.8891 J で 1.5000 C です。4経路が往復で元の観測値に戻ることが監査点です。図では、4経路の逆算の箱と逆算値の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>観測値</th><th>逆算</th><th>条件</th></tr>
+<tr><td>雷鳴 6.0000 s・25.0000 °C</td><td>d = 2079.0000 m</td><td>d = cs(T)·t（ルール 2000.0000 m は −3.7999 %）</td></tr>
+<tr><td>ΔEz = 1498.6341 V/m</td><td>ΔQ = 1.5000 C</td><td>ΔQ = ΔEz·z1²/k</td></tr>
+<tr><td>ステップ電圧 500.0000 V</td><td>I = 4241.1501 A</td><td>r = 10.0000 m・歩幅 0.8000 m</td></tr>
+<tr><td>W = 1.8000×10⁸ J</td><td>Q = 1.5014 C</td><td>Q = W/Vcloud（差は W の丸め）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lightningAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。雷鳴6.0000sからd2079.0000m、ΔEzからΔQ1.5000C、ステップ500.0000VからI4241.1501A、WからQ1.5014C、逆算値の棒。"></svg>
+<script type="application/json" id="scene-lightningAuditMap-inverse">{"type":"lightningAuditMap","phase":"inverse","eps0":8.85e-12,"cLight":300000000,"g":9.8,"Q":40,"z1":3000,"z2":6000,"Eb0":3000000,"Hs":8500,"Ipeak":30000,"tauUs":100,"nStroke":4,"rhoSoil":100,"stepM":0.8,"earthR":6370000,"ionH":60000,"E0fair":100,"Vi":250000,"sigmaAir":1e-14}</script>
+<p>逆算測定の監査をします。決め手は「観測値を厳密値のまま戻し、往復で確かめる」です。距離の逆算で t = 6.0000 s に戻ること、ΔQ の逆算で ΔEz に戻ること、Q の差が W の丸めであることが監査点です。監査の手順は「逆算を往復したか」「丸めの差を明記したか」「条件を言ったか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>d = 2079.0000 m、ΔQ = 1.5000 C、I = 4241.1501 A です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 雷鳴 6.0000 s・25.0000 °C から d = 2079.0000 m（ルール −3.7999 %）、ΔEz = 1498.6341 V/m から ΔQ = 1.5000 C、ステップ 500.0000 V から I = 4241.1501 A、W = 1.8000×10⁸ J から Q = 1.5014 C（厳密 179836093.8891 J で 1.5000 C）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：高さで電場が弱まり、地球は漏れ続ける</h2>
+<p>変化と極限を監査します。電荷中心の高さの変化では、z1 = 6000.0000 m、z2 = 9000.0000 m（Q は同じ）で Ez(0) = <strong>5550.4967 V/m</strong>、Eb(6000.0000 m) = 1481018.3652 V/m、Vcloud = <strong>59945364.6297 V</strong>（半分）です。高さ2倍で地面の電場は比 0.1852、約 1/5.4000 になります。伝導率の変化では、σair ×10 で τrel = <strong>88.5000 s</strong>、必要電流は <strong>5099.0436 A</strong> です。σair → 0 で τrel → ∞ になり、絶縁体の極限では漏れません。二経路監査（地球―電離層）では、ガウス経路 Qgauss = ε0·E0·4πR² = <strong>451265.3619 C</strong> に対して、コンデンサ経路 Csph·Vi = <strong>18979.8291 C</strong>（Csph = 0.0759 F、Cplate = 0.0752 F、比 1.0094）です。比 <strong>0.0421</strong> の差は電場が一様でないためで、有効高さ heff = Vi/E0 = <strong>2500.0000 m</strong>、有効容量 Ceff = <strong>1.8051 F</strong> と置けば二経路は一致します。これはモデル近似の範囲の一致で、3桁一致とは言いません。Qgauss を Csph で割ると 5944012.4417 V となり、Vi = 250000.0000 V と合わないことも同じ理由です。Q → 0 では Ez は晴天値 −100.0000 V/m に戻ります。x → ∞ では Ez は双極子型（比 0.0297 → 0.0270）で 0 に近づき、晴天電場が残ります。密度 → 0（高高度極限）では Eb → 0 となりますが、これはモデルの外挿で、実際はパッシェン最小があるため単調には下がりません（モデルの限界）。<strong>雲の電荷が電場を作り、空気が破れて放電し、音が距離を教える</strong>ことがこの監査の結論です。図では、高さと伝導率の棒、二経路の電荷と容量の棒が見えます。これで監査は閉じます。p・Ez・Eb・σmax・Vcloud・Qs・W・cs・d・ΔV・τrel という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>変化</th><th>Ez(0)（V/m）</th><th>Vcloud（V）</th><th>その他</th></tr>
+<tr><td>主シナリオ（3000・6000 m）</td><td>29972.6823</td><td>119890729.2594</td><td>Eb(3000 m) = 2107855.5680 V/m</td></tr>
+<tr><td>高さ2倍（6000・9000 m）</td><td>5550.4967（比 0.1852）</td><td>59945364.6297（半分）</td><td>Eb(6000 m) = 1481018.3652 V/m</td></tr>
+</table>
+<table>
+<tr><th>経路</th><th>電荷（C）</th><th>容量（F）</th><th>読み</th></tr>
+<tr><td>ガウス経路</td><td>451265.3619</td><td>Ceff = 1.8051</td><td>ε0·E0·4πR²</td></tr>
+<tr><td>コンデンサ経路</td><td>18979.8291</td><td>Csph = 0.0759・Cplate = 0.0752</td><td>Csph·Vi（比 0.0421 はモデル近似）</td></tr>
+<tr><td>有効量</td><td>451265.3619</td><td>heff = 2500.0000 m</td><td>heff = Vi/E0 で二経路が一致</td></tr>
+</table>
+<table>
+<tr><th>σair</th><th>τrel（s）</th><th>必要電流（A）</th></tr>
+<tr><td>1.0000×10⁻¹⁴ S/m</td><td>885.0000</td><td>509.9044</td></tr>
+<tr><td>×10</td><td>88.5000</td><td>5099.0436</td></tr>
+<tr><td>→ 0（極限）</td><td>→ ∞</td><td>→ 0.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lightningAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。高さ2倍でEz5550.4967V/m、σ×10でτ88.5000s・5099.0436A、二経路451265.3619対18979.8291C、heff2500.0000m、容量の棒。"></svg>
+<script type="application/json" id="scene-lightningAuditMap-limit">{"type":"lightningAuditMap","phase":"limit","eps0":8.85e-12,"cLight":300000000,"g":9.8,"Q":40,"z1":3000,"z2":6000,"Eb0":3000000,"Hs":8500,"Ipeak":30000,"tauUs":100,"nStroke":4,"rhoSoil":100,"stepM":0.8,"earthR":6370000,"ionH":60000,"E0fair":100,"Vi":250000,"sigmaAir":1e-14}</script>
+<p>変化と極限の監査をします。高さの変化では Ez が距離の逆二乗の重ね合わせで弱まることが要点です。伝導率の変化では τrel が漏れの速さを決めることが要点です。極限では、Q → 0 で晴天電場に戻ること、x → ∞ で双極子型になること、Eb → 0 の外挿がパッシェン最小で止まることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>高さ2倍で Ez = 5550.4967 V/m、σair ×10 で τrel = 88.5000 s、二経路は 451265.3619 対 18979.8291 C で heff = 2500.0000 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 高さ2倍で Ez = 5550.4967 V/m（比 0.1852）・Vcloud = 59945364.6297 V、σair ×10 で τrel = 88.5000 s・必要電流 5099.0436 A、二経路 451265.3619 対 18979.8291 C（比 0.0421 はモデル近似）・heff = 2500.0000 m・Ceff = 1.8051 F、Q → 0 で晴天値へ、Eb → 0 はパッシェン最小で止まる外挿であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：雷と大気電気を監査しました。①電荷分離と電場の監査では、Ez = 29972.6823 V/m の反転と x0 = 6079.9004 m を見ました。②絶縁破壊の監査では、Eb = 2107855.5680 V/m と Vcloud = 119890729.2594 V を見ました。③放電と電流の監査では、Qs = 1.5000 C、W = 179836093.8891 J、ΔV = 3536.7765 V を見ました。④雷鳴と距離の監査では、d = 3091.5000 m と3秒ルールの誤差を見ました。⑤グラフの監査では、Ez(x)・Eb(z)・I(t)・d(t) の曲線の読み方を見ました。⑥罠の監査では、逆二乗・破壊一定・Eb×高さ・矩形波・1回で消える・同時到着・等電位・漏れないの8つを見ました。⑦逆算測定では、雷鳴・電場変化・ステップ電圧・エネルギーからの逆算を見ました。⑧変化と極限の監査では、高さ2倍の Ez、伝導率と τrel、二経路監査を見ました。主シナリオの Ez は 29972.6823 V/m、Qs は 1.5000 C、d は 3091.5000 m です。電荷分離と電場・絶縁破壊・放電と電流・雷鳴と距離で切り分け、橋渡し量「p・Ez・Eb・σmax・Vcloud・Qs・W・cs・d・ΔV・τrel」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="cloud-rain-audit-map.html">組み合わせ問題LF：切り分けマップ第139問 雲と降水の監査——空気が冷えて飽和し、潜熱が雲を暖め、粒が育って雨になる：切り分けマップ→飽和と露点の監査→断熱上昇と雲底の監査→湿潤断熱と浮力の監査→落下と雨の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LF は雲の水の監査で、本問は同じ雲の中で分離した電荷が作る電場と放電の監査です。LF の雨量 18.0000 mm/h は本問の雷鳴距離 3091.5000 m とは別の量で、水と電荷は別の切り分けです）、<a href="point-charge-map.html">組み合わせ問題HN：切り分けマップ第43問 点電荷の電場の重ね合わせ→電位の重ね合わせ→ゼロ点の監査→仕事と位置エネルギー→逆算測定</a>（HN は真空中の点電荷の重ね合わせそのものの監査で、本問は空気の絶縁破壊と放電・音の遅れまでつなぐ監査です。HN のゼロ点の読み方は本問の x0 = 6079.9004 m の読み方につながります）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboLightningAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
