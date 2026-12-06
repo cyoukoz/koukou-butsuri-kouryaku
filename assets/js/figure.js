@@ -105846,7 +105846,8 @@ function drawBase(svg, scene) {
       txtEndS(58, 52, 'f_alias', 8.5);
       txtS(142, 40, 'fN=' + f4(d.fNHz) + 'Hz', 8.5, '#b00');
       txtS(152, 56, '28000→20000', 8);
-      txtS(232, 128, '30000→18000', 8);
+      segL({ x1: 155, y1: 72, x2: 174, y2: 84 }, { stroke: '#999', 'stroke-width': 1 });
+      txtS(178, 96, '30000→18000', 8);
       txtEndS(188, 144, '44000→4000', 8);
       txtS(224, 144, '52000→4000', 8);
       const tickLabs = ['0', '24k', '48k', '72k', '96k'];
