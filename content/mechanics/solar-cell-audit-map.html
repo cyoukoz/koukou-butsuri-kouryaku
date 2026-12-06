@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KF：切り分けマップ第113問 太陽電池と光検出の監査——光は電流になり、電圧は対数で決まる：切り分けマップ→光子の監査→電流の監査→電圧の監査→最大電力点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KF：切り分けマップ第113問 太陽電池と光検出の監査——光は電流になり、電圧は対数で決まる：切り分けマップ→光子の監査→電流の監査→電圧の監査→最大電力点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>太陽電池と光検出を監査します。設定は、Si 太陽電池（Eg = 1.1200 eV）に G = 1000.0000 W/m² の光が入る場合で、セル面積は 100.0000 cm²、温度は 300.0000 K です。求めるものは、(1) 光子のエネルギーと損失の段階切り分け、(2) 短絡電流 Jsc と感度 R(λ) と光検出、(3) 開放電圧 Voc、(4) 最大電力点と曲線因子 FF と影・直列抵抗、(5) グラフの形、(6) 罠7つ、(7) Voc・λg・η からの逆算、(8) 温度・集光・タンデムへの変化、です。答えの一部は先に言っておくと、Jsc は <strong>40.0000 mA/cm²</strong>、Voc は <strong>0.631664 V</strong>（Eg/q = 1.1200 V の <strong>56.3986%</strong>）、最大電力点は Vm = <strong>0.551325 V</strong>・FF = <strong>0.833686</strong>・効率 η = <strong>21.0644%</strong> です。損失は 1000.0000 → 770.0000 → 448.0000 → 252.6657 → 210.6438 W/m² と段階ごとに切り分けられます。36枚直列のうち1枚が影（25.0000%の光）になると、バイパスなしでは出力が <strong>70.6678%</strong> 失われ、バイパスありでは損失は <strong>2.7778%</strong> にとどまります。核心は、<strong>光は光子束で電流になり、電圧は Jsc/J0 の対数で決まり、電力の損失は段階ごとに切り分けられる</strong>という切り分けです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>Voc が Eg/q に等しいと思うこと</strong>です。実際は 0.631664 V で、J0 の対数が 0.4883 V を差し引きます。2つ目は、<strong>光を2倍にすると電圧も2倍になると思うこと</strong>です。2倍になるのは Jsc で、Voc は +0.017935 V だけ増えます。3つ目は、<strong>波長が長いほど感度が大きいと思うこと</strong>です。R ∝ λ は λ &lt; λg のみで、1200.0000 nm の感度は 0.9677 A/W ではなく 0 です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→光子の監査→電流の監査→電圧の監査→最大電力点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「光子の切り分け（Eg より大きい光子だけが対を作り、余剰は熱になる）」「電流の切り分け（Jsc は光子束で決まり、感度 R は λ に比例して λg で切れる）」「電圧の切り分け（Voc は Jsc/J0 の対数で決まり Eg/q ではない）」「電力の切り分け（最大電力点は内部にあり、損失は段階ごとに切り分けられる）」です。橋渡し量は、Φ（光子束）・Jsc・Voc・J0・FF（曲線因子）・R（感度 A/W）です。</p>
+<p><strong>モデルの明記：</strong>定数は KE と同じ k = 1.3800×10⁻²³ J/K、q = 1.6000×10⁻¹⁹ C、hc = 1240.0000 eV·nm とし、Si の Eg = 1.1200 eV、λg = hc/Eg = 1107.1429 nm、熱電圧 Vt(300 K) = kT/q = 0.025875 V（厳密値で計算し、表示の 0.0259 V と区別します）です。入射は G = 1000.0000 W/m²（100.0000 mW/cm²）で、スペクトルは与えられたモデルとして明示します：λ &lt; λg の使える光子束 Φ = 2.5000×10²¹ m⁻²s⁻¹、その電力 770.0000 W/m²（平均光子エネルギー 1.9250 eV）、λ &gt; λg の電力 230.0000 W/m² は対を作りません。理想化として EQE = 1（λ &lt; λg の光子1個→電子正孔対1個、余剰エネルギーは熱）、反射なし、Jsc は温度によらないモデルとします。ダイオードは J(V) = Jsc − J0(exp(V/Vt) − 1)（出力電流を正）、J0 = 1.0000×10⁻¹² A/cm²（300 K のモデル値）、セル面積 100.0000 cm²（Is = J0·A = 1.0000×10⁻¹⁰ A、Isc = 4.0000 A）です。温度モデルは KE と同じ ni(T) = ni(300)·(T/300)<sup>1.5</sup>·exp(−(Eg·q/(2k))(1/T − 1/300))、ni(300) = 1.5000×10¹⁰ cm⁻³、J0(T) ∝ ni(T)² で、Eg は温度によらないとします。直列抵抗の監査値は Rs = 0.5000 Ω·cm²（モデル値）です。タンデムは上 Eg = 1.7000 eV（λg = 729.4118 nm）、光子束の配分 Φ上 = 1.2000×10²¹・Φ下 = 1.3000×10²¹ m⁻²s⁻¹（合計 2.5000×10²¹）、J0 ∝ exp(−Eg/kT)・前因子共通のモデル（J0上/J0下 = exp(−0.5800/Vt) = 1.8412×10⁻¹⁰）です。表示は原則として小数4桁（電流密度は mA/cm²、指数は有効数字5桁）とし、Voc・Vm など厳密値との区別が要る量は小数6桁でも示します。判定はすべて厳密な値から行い、丸めた表示からは判定しません。最大電力点は exp(x)(1+x) = (Jph+J0)/J0 の二分法、文字列とタンデムの最大電力点は三分割探索で解きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>λg</td><td>1107.1429 nm</td><td>hc/Eg</td></tr>
+<tr><td>Jsc</td><td>40.0000 mA/cm²（Isc = 4.0000 A）</td><td>qΦ</td></tr>
+<tr><td>Voc</td><td>0.631664 V（Eg/q の 56.3986%）</td><td>Vt·ln(Jsc/J0+1)</td></tr>
+<tr><td>Vm・Jm</td><td>0.551325 V・38.2069 mA/cm²</td><td>exp(x)(1+x) = (Jph+J0)/J0</td></tr>
+<tr><td>Pmax・FF・η</td><td>21.0644 mW/cm²・0.833686・21.0644%</td><td>Vm·Jm、Pmax/(Voc·Jsc)</td></tr>
+<tr><td>損失カスケード</td><td>1000→770→448→252.6657→210.6438 W/m²</td><td>段階切り分け</td></tr>
+<tr><td>影1枚の損失</td><td>70.6678%（バイパスで 2.7778%）</td><td>文字列の三分割探索</td></tr>
+<tr><td>タンデム η</td><td>30.9620%（単接合の 1.4699 倍）</td><td>直列の三分割探索</td></tr>
+</table>
+<p>土台になっている問題：<a href="semiconductor-pn-audit-map.html">組み合わせ問題KE：切り分けマップ第112問 半導体とp-n接合の監査——ドーピングは少数派を決め、接合は指数で開く：切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KE は p-n 接合そのものの監査で、ダイオード方程式と Voc = Vt·ln(Isc/Is+1) = 0.505062 V（Isc = 0.0300 A、Is = 1.0000×10⁻¹⁰ A の小セル）を監査しました。KF は同じ式を面積 100.0000 cm²・J0 密度の形で太陽電池として監査し、KE の λg = 1107.1429 nm を光検出の境目として使います）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は光子1個の E = hf と限界振動数の監査で、電子が外へ出る外部光電効果でした。KF は対ができて電流になる内部光電効果で、境目は仕事関数ではなく Eg です）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KA は E = hc/λ とボルツマン因子の監査でした。KF の exp(V/Vt) と J0(T) ∝ ni² は同じ指数の物理です）、<a href="eye-camera-audit-map.html">組み合わせ問題JZ：切り分けマップ第107問 眼とカメラの監査——像は網膜とセンサーに結び、明るさは絞り、細かさは回折と画素が決める：切り分けマップ→結像条件の監査→網膜像と回折の監査→調節と屈折異常の監査→絞りと被写界深度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（JZ は検出側である網膜とセンサーの監査でした。KF の感度 R(λ) はセンサーの量子効率の側の量です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で光子を監査します。②で電流を監査します。③で電圧を監査します。④で最大電力点を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①光子の監査</td><td>E = hc/λ、E ≥ Eg で対</td><td>余剰（熱）と損失の段階</td><td><strong>λg = 1107.1429 nm</strong></td></tr>
+<tr><td>②電流の監査</td><td>Jsc = qΦ、R = EQE·λ/1240</td><td>Jsc・R・光検出</td><td><strong>40.0000 mA/cm²</strong></td></tr>
+<tr><td>③電圧の監査</td><td>Voc = Vt·ln(Jsc/J0+1)</td><td>Voc と光量依存</td><td><strong>0.631664 V</strong></td></tr>
+<tr><td>④最大電力点の監査</td><td>exp(x)(1+x) = (Jph+J0)/J0</td><td>Vm・FF・Rs・影</td><td><strong>FF = 0.833686</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>J−V・P−V・R(λ)・対数直線</td><td>曲線と面積比</td><td><strong>0.059579 V/桁</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>対数・λg・内部最大への立ち返り</td><td>罠7つ</td><td><strong>70.6678%</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>J0 = Jsc/(exp(Voc/Vt)−1)</td><td>逆算と感度</td><td><strong>×1.4718 / ×0.6794</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>J0 ∝ ni²、Voc(T→0) → Eg/q</td><td>温度・集光・タンデム</td><td><strong>30.9620%</strong></td></tr>
+</table>
+<ul>
+<li>① 光子——400.0000 nm は 3.1000 eV で余剰 1.9800 eV（熱 63.8710%）、1200.0000 nm は 1.0333 eV で対を作りません</li>
+<li>② 電流——Jsc = qΦ = 40.0000 mA/cm²、R は λg = 1107.1429 nm で 0.8929 A/W から 0 へ切れます</li>
+<li>③ 電圧——Voc = 0.631664 V は Eg/q の 56.3986%、光10倍で +0.059579 V です</li>
+<li>④ 最大電力点——Vm = 0.551325 V・FF = 0.833686・η = 21.0644%、影1枚で 70.6678% 損失です</li>
+<li>⑤ グラフ——P は内部で最大、R(λ) は三角、Voc は log(光量) に対して直線です</li>
+<li>⑥ 罠：Voc = Eg/q、光2倍で電圧2倍、R の λg 切れ、効率 = Eg/E、FF = 1、直列電流と影、温度、の7つです</li>
+<li>⑦ 逆算——Voc から J0（感度 ×1.4718 / ×0.6794）、λg から Eg、Pmin から Is が読めます</li>
+<li>⑧ 極限——330 K で 18.6029%、集光×100 で 25.6358%、タンデム 30.9620%、T→0 で Voc → 1.1200 V です</li>
+</ul>
+<p>図の縮尺：マップのカスケード帯は 0.22 px/(W/m²) です。①の縦棒は 55 px/eV です。②の R(λ) は横 0.23 px/nm・縦 100 px/(A/W) です。③の縦棒は 120 px/V です。④は横 296 px/0.7200 V・縦（J）180 px/45.0000 mA/cm²・縦（P）180 px/26.0000 mW/cm² です。⑤のカスケード棒は 0.20 px/(W/m²)、下段は横 280 px/3 桁・縦 64 px/0.2200 V です。⑥は罠ごとに縮尺が違い、棒の数値が真値です。⑦の感度の棒は 2.5 px/% です。⑧の上段は横 296 px/360.0000 K・縦 104 px/0.6500 V、下段の棒は 120 px/V です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-solarCellAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、損失カスケード1000→770→448→252.6657→210.6438 W/m²の棒。"></svg>
+<script type="application/json" id="scene-solarCellAuditMap-map">{"type":"solarCellAuditMap","phase":"map","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":15000000000.0,"hcEvNm":1240,"gWm2":1000,"phiUsable":2.5e+21,"usableWm2":770,"j0Acm2":1e-12,"areaCm2":100,"rsOhmCm2":0.5,"egTopEv":1.7,"phiTop":1.2e+21,"phiBot":1.3e+21,"isDarkA":1e-14,"iscKeA":0.03,"isKeA":1e-10,"shadeFrac":0.25,"nSeries":36}</script>
+
+<div class="step" id="step1">
+<h2>① 光子の監査：Eg より大きい光子だけが対を作る</h2>
+<p>光子を監査します。光子エネルギーは E = hc/λ で、Eg = 1.1200 eV との比較が対を作るかどうかを決めます。下表のとおり、400.0000 nm は 3.1000 eV（余剰 1.9800 eV・熱 63.8710%）、500.0000 nm は 2.4800 eV（余剰 1.3600 eV・54.8387%）、800.0000 nm は 1.5500 eV（余剰 0.4300 eV・27.7419%）、1100.0000 nm は 1.1273 eV（余剰 0.0073 eV・0.6452%）です。1200.0000 nm は 1.0333 eV で Eg 未満のため、どれだけ光子が多くても対を作りません。境目は λg = hc/Eg = 1107.1429 nm です。損失は段階ごとに切り分けます。入射 1000.0000 W/m² から、帯域外 230.0000 W/m²（23.0000%）を除いた使える電力は 770.0000 W/m²（77.0000%）です。使える光子がすべて Eg の対になると仮定した究極電力は Φ·Eg·q = 448.0000 W/m²（44.8000%）で、差の熱化損失は 322.0000 W/m²（使える電力の 41.8182%）です。そこから Voc·Jsc = 252.6657 W/m²（25.2666%）、最大電力 Pmax = 210.6438 W/m²（21.0644%）へと下がります。単色 500.0000 nm・1000.0000 W/m² では光子束は 2.5202×10²¹ m⁻²s⁻¹、Jsc は 403.2258 A/m²、究極効率 Eg/E は 45.1613% です。図では、光子エネルギーの棒と Eg 線と余剰（熱）の区間が見えます。次の②では、電流を監査します。</p>
+<table>
+<tr><th>λ（nm）</th><th>E（eV）</th><th>余剰（eV）</th><th>熱の割合</th><th>対</th></tr>
+<tr><td>400.0000</td><td>3.1000</td><td>1.9800</td><td>63.8710%</td><td>作る</td></tr>
+<tr><td>500.0000</td><td>2.4800</td><td>1.3600</td><td>54.8387%</td><td>作る</td></tr>
+<tr><td>550.0000</td><td>2.2545</td><td>1.1345</td><td>50.3226%</td><td>作る</td></tr>
+<tr><td>800.0000</td><td>1.5500</td><td>0.4300</td><td>27.7419%</td><td>作る</td></tr>
+<tr><td>1000.0000</td><td>1.2400</td><td>0.1200</td><td>9.6774%</td><td>作る</td></tr>
+<tr><td>1100.0000</td><td>1.1273</td><td>0.0073</td><td>0.6452%</td><td>作る</td></tr>
+<tr><td>1200.0000</td><td>1.0333</td><td>−0.0867</td><td>—</td><td>作らない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarCellAuditMap-photon" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光子の監査。光子エネルギーの棒とEg=1.1200eVの線。上段は余剰（熱）で、1200nmはEg未満で対を作らない。"></svg>
+<script type="application/json" id="scene-solarCellAuditMap-photon">{"type":"solarCellAuditMap","phase":"photon","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":15000000000.0,"hcEvNm":1240,"gWm2":1000,"phiUsable":2.5e+21,"usableWm2":770,"j0Acm2":1e-12,"areaCm2":100,"rsOhmCm2":0.5,"egTopEv":1.7,"phiTop":1.2e+21,"phiBot":1.3e+21,"isDarkA":1e-14,"iscKeA":0.03,"isKeA":1e-10,"shadeFrac":0.25,"nSeries":36}</script>
+<p>光子の監査をします。決め手は「対を作るかどうかは E ≥ Eg で決まり、余剰は熱になる」です。E − 余剰 = Eg であることと、カスケードの各段が前の段以下であることが、2つの監査点です。監査の手順は「E = hc/λ で計算したか」「1200.0000 nm を対の側に入れていないか」「損失を段階ごとに切り分けたか」です。次の②では、電流を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>使える光子束 Φ = 2.5000×10²¹ m⁻²s⁻¹ と境目 λg = 1107.1429 nm です。次の②では、その光子束から Jsc と感度 R を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① E が 400.0000 nm で 3.1000 eV（余剰 1.9800 eV・熱 63.8710%）、1100.0000 nm で 1.1273 eV（余剰 0.0073 eV・0.6452%）、1200.0000 nm で 1.0333 eV（Eg 未満）であること、λg = 1107.1429 nm であること、カスケードが 1000.0000→770.0000→448.0000→252.6657→210.6438 W/m² で熱化損失が 322.0000 W/m²（41.8182%）であること、単色 500.0000 nm で Φ = 2.5202×10²¹ m⁻²s⁻¹・Jsc = 403.2258 A/m²・究極効率 45.1613% であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 電流の監査：Jsc は光子束、感度は λg で切れる</h2>
+<p>電流を監査します。EQE = 1 のモデルでは、使える光子1個が対1個になるため、短絡電流密度は Jsc = qΦ = 400.0000 A/m² = 40.0000 mA/cm² です。100.0000 cm² のセルでは Isc = 4.0000 A、飽和電流は Is = J0·A = 1.0000×10⁻¹⁰ A です。感度（応答度）は R = EQE·qλ/(hc) = EQE·λ/1240 A/W（λ は nm）で、EQE = 1 では 400.0000 nm で 0.3226 A/W、500.0000 nm で 0.4032 A/W、800.0000 nm で 0.6452 A/W、1100.0000 nm で 0.8871 A/W、λg で 0.8929 A/W です。ただし R ∝ λ は λ &lt; λg のみで、1200.0000 nm は λ/1240 = 0.9677 A/W ではなく、E &lt; Eg のため R = 0 です。R(λ) は λg まで直線で増え、λg で 0 に切れる三角になります。光検出の例では、550.0000 nm・EQE = 0.8000・P = 1.0000 µW で R = 0.3548 A/W、光電流は Iph = 3.5484×10⁻⁷ A です。KE の暗電流 Is = 1.0000×10⁻¹⁴ A との比は 3.5484×10⁷ で、Iph = Is になる最小電力は Pmin = 2.8182×10⁻¹⁴ W です。EQE = 0.9000（一様）では Jsc = 36.0000 mA/cm²、Voc = 0.628938 V（−0.002726 V）、η = 18.8642% となり、電流は EQE に比例し、電圧は対数で少しだけ下がります。図では、R(λ) の三角と Φ→Jsc→Isc の換算が見えます。次の③では、電圧を監査します。</p>
+<table>
+<tr><th>λ（nm）</th><th>R（A/W、EQE = 1）</th><th>備考</th></tr>
+<tr><td>400.0000</td><td>0.3226</td><td>λ/1240</td></tr>
+<tr><td>500.0000</td><td>0.4032</td><td>λ/1240</td></tr>
+<tr><td>800.0000</td><td>0.6452</td><td>λ/1240</td></tr>
+<tr><td>1100.0000</td><td>0.8871</td><td>λ/1240</td></tr>
+<tr><td>1107.1429（λg）</td><td>0.8929</td><td>切れ目</td></tr>
+<tr><td>1200.0000</td><td>0</td><td>素朴には 0.9677 だが E &lt; Eg</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarCellAuditMap-current" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電流の監査。感度R(λ)はλg=1107.1429nmまで直線で増えて0に切れる三角。下段はΦ→Jsc=40.0000mA/cm²→Isc=4.0000Aの換算。"></svg>
+<script type="application/json" id="scene-solarCellAuditMap-current">{"type":"solarCellAuditMap","phase":"current","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":15000000000.0,"hcEvNm":1240,"gWm2":1000,"phiUsable":2.5e+21,"usableWm2":770,"j0Acm2":1e-12,"areaCm2":100,"rsOhmCm2":0.5,"egTopEv":1.7,"phiTop":1.2e+21,"phiBot":1.3e+21,"isDarkA":1e-14,"iscKeA":0.03,"isKeA":1e-10,"shadeFrac":0.25,"nSeries":36}</script>
+<p>電流の監査をします。決め手は「Jsc は光子束で決まり、R は λg で切れる」です。Jsc = qΦ の単位換算（A/m²→mA/cm²）が閉じることと、1200.0000 nm で R = 0 になることが、2つの監査点です。監査の手順は「光子束に q を掛けたか」「R の式を λg の外へ伸ばしていないか」「EQE の変化を電流は比例・電圧は対数で分けたか」です。次の③では、電圧を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>Jsc = 40.0000 mA/cm²（Isc = 4.0000 A、Is = 1.0000×10⁻¹⁰ A）です。R は 400.0000 nm で 0.3226 A/W、λg で 0.8929 A/W、1200.0000 nm で 0 です。光検出は R = 0.3548 A/W・Iph = 3.5484×10⁻⁷ A・Pmin = 2.8182×10⁻¹⁴ W です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Jsc = qΦ = 400.0000 A/m² = 40.0000 mA/cm² で Isc = 4.0000 A・Is = 1.0000×10⁻¹⁰ A であること、R が 0.3226・0.4032・0.6452・0.8871・0.8929 A/W で 1200.0000 nm では 0（素朴には 0.9677）であること、光検出で R = 0.3548 A/W・Iph = 3.5484×10⁻⁷ A・比 3.5484×10⁷・Pmin = 2.8182×10⁻¹⁴ W であること、EQE = 0.9000 で Jsc = 36.0000 mA/cm²・Voc = 0.628938 V・η = 18.8642% であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 電圧の監査：Voc は対数で決まる</h2>
+<p>電圧を監査します。開放電圧は J(Voc) = 0 から Voc = Vt·ln(Jsc/J0+1) = 0.631664 V です。これは Eg/q = 1.1200 V の 56.3986% で、差は 0.4883 V です。Voc は Eg/q ではなく、Jsc/J0 の対数で決まります。KE との接続も監査します。KE の小セル（Isc = 0.0300 A、Is = 1.0000×10⁻¹⁰ A）は Voc = 0.505062 V でした。KF のセルは Is が同じ 1.0000×10⁻¹⁰ A でも Isc = 4.0000 A のため Voc = 0.631664 V になります。比 Isc/Is が電圧を決めます。光量を変えると、電流は比例し、電圧は対数でだけ動きます。下表のとおり、×0.1 で 0.572085 V（−0.059579 V）、×0.5 で 0.613729 V（−0.017935 V）、×2 で 0.649599 V（+0.017935 V）、×10 で 0.691244 V（+0.059579 V）、×100 で 0.750823 V（+0.119159 V）です。10倍で 0.059579 V は KE の10倍電圧と同じです。図では、光量ごとの Voc の棒と Eg/q の線と KE の小セルとの対比が見えます。次の④では、最大電力点を監査します。</p>
+<table>
+<tr><th>光量</th><th>Voc（V）</th><th>基準との差（V）</th></tr>
+<tr><td>×0.1</td><td>0.572085</td><td>−0.059579</td></tr>
+<tr><td>×0.5</td><td>0.613729</td><td>−0.017935</td></tr>
+<tr><td>×1</td><td>0.631664</td><td>0.0000</td></tr>
+<tr><td>×2</td><td>0.649599</td><td>+0.017935</td></tr>
+<tr><td>×10</td><td>0.691244</td><td>+0.059579</td></tr>
+<tr><td>×100</td><td>0.750823</td><td>+0.119159</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarCellAuditMap-voltage" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電圧の監査。Vocの棒はEg/q=1.1200Vの線より低く、光10倍で+0.059579V。KE小セルの0.505062Vとの対比。"></svg>
+<script type="application/json" id="scene-solarCellAuditMap-voltage">{"type":"solarCellAuditMap","phase":"voltage","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":15000000000.0,"hcEvNm":1240,"gWm2":1000,"phiUsable":2.5e+21,"usableWm2":770,"j0Acm2":1e-12,"areaCm2":100,"rsOhmCm2":0.5,"egTopEv":1.7,"phiTop":1.2e+21,"phiBot":1.3e+21,"isDarkA":1e-14,"iscKeA":0.03,"isKeA":1e-10,"shadeFrac":0.25,"nSeries":36}</script>
+<p>電圧の監査をします。決め手は「Voc は Jsc/J0 の対数で決まる」です。Voc から Jsc へ戻れること（J0(exp(Voc/Vt)−1) = Jsc）と、光量の対数ステップが Vt·ln10 と Vt·ln2 に一致することが、2つの監査点です。監査の手順は「Voc を Eg/q と取り違えていないか」「光量の変化を電流は比例・電圧は対数で分けたか」「KE との差を比 Isc/Is で説明したか」です。次の④では、最大電力点を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>Voc = 0.631664 V（Eg/q の 56.3986%、差 0.4883 V）です。KE の小セルは 0.505062 V で、差は比 Isc/Is の対数です。光量は ×0.1 で 0.572085 V、×10 で 0.691244 V、×100 で 0.750823 V です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Voc = Vt·ln(Jsc/J0+1) = 0.631664 V で Eg/q の 56.3986%（差 0.4883 V）であること、KE の小セルが 0.505062 V で比 Isc/Is が電圧を決めること、光量で 0.572085・0.613729・0.649599・0.691244・0.750823 V（差 −0.059579・−0.017935・+0.017935・+0.059579・+0.119159 V）になることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 最大電力点の監査：最大は曲線の内部にある</h2>
+<p>最大電力点を監査します。電力 P = V·J(V) の最大は、x = Vm/Vt として exp(x)(1+x) = (Jph+J0)/J0 を満たす内部の点で、二分法で解くと Vm = 0.551325 V、Jm = 38.2069 mA/cm²、Pmax = 21.0644 mW/cm² です。曲線因子は FF = Pmax/(Voc·Jsc) = 0.833686、効率は η = 21.0644% です。J−V 点は、V = 0 で J = 40.0000 mA/cm²・P = 0、0.3000 V で 39.9999・12.0000、0.5000 V で 39.7533・19.8767、Vm で 38.2069・21.0644、0.6000 V で 28.2349・16.9409、Voc で 0 です。長方形 Voc·Jsc = 25.2666 mW/cm² は到達できず、FF = 1 の誤りは η = 25.2666% を与えます。直列抵抗 Rs = 0.5000 Ω·cm² では、Jm での降下は 0.0191 V、最大電力点は Vm = 0.533967 V・Jm = 38.0862 mA/cm²・Pmax = 20.3368 mW/cm²・FF = 0.8049 へ移ります。Voc は J = 0 で降下 0 のため不変の 0.631664 V です（KE の直列抵抗の罠と同じ構造です）。直列・並列も監査します。36直列モジュールは Voc = 22.7399 V、Isc = 4.0000 A、Pmax = 75.8318 W です。並列は電流が増え、電圧は同じです。影の監査では、36枚中1枚が 25.0000% の光（Jph = 10.0000 mA/cm²）のとき、バイパスなしの文字列の最大電力点は J = 9.9882 mA/cm²・良いセル 0.6242 V・影セル 0.4213 V・文字列 22.2693 V・P = 22.2431 W（29.3322% へ低下、損失 70.6678%）です。バイパスあり（影セルを飛ばす）では 73.7253 W（損失 2.7778% = 1/36）です。文字列の最大電力点は J·(35·Vgood(J)+Vshade(J)) の最大化（三分割探索）で解きます。図では、J−V 曲線と最大電力点の長方形と Voc·Jsc の長方形の面積比が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>V（V）</th><th>J（mA/cm²）</th><th>P（mW/cm²）</th></tr>
+<tr><td>0.0000</td><td>40.0000</td><td>0.0000</td></tr>
+<tr><td>0.3000</td><td>39.9999</td><td>12.0000</td></tr>
+<tr><td>0.5000</td><td>39.7533</td><td>19.8767</td></tr>
+<tr><td>0.551325（Vm）</td><td>38.2069</td><td>21.0644</td></tr>
+<tr><td>0.6000</td><td>28.2349</td><td>16.9409</td></tr>
+<tr><td>0.631664（Voc）</td><td>0.0000</td><td>0.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarCellAuditMap-mpp" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="最大電力点。J-V曲線とP-V曲線、MPP長方形とVoc·Jsc長方形の面積比がFF=0.833686。Vm=0.551325V。"></svg>
+<script type="application/json" id="scene-solarCellAuditMap-mpp">{"type":"solarCellAuditMap","phase":"mpp","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":15000000000.0,"hcEvNm":1240,"gWm2":1000,"phiUsable":2.5e+21,"usableWm2":770,"j0Acm2":1e-12,"areaCm2":100,"rsOhmCm2":0.5,"egTopEv":1.7,"phiTop":1.2e+21,"phiBot":1.3e+21,"isDarkA":1e-14,"iscKeA":0.03,"isKeA":1e-10,"shadeFrac":0.25,"nSeries":36}</script>
+<p>最大電力点の監査をします。決め手は「最大は内部にあり、長方形の面積比が FF である」です。exp(x)(1+x) の条件が閉じることと、P が Vm の両側で小さいことが、2つの監査点です。監査の手順は「Voc·Jsc を到達可能な電力にしていないか」「Rs で Voc が不変である理由（J = 0）を述べたか」「影の損失を 1/36 と取り違えていないか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>Vm = 0.551325 V・Jm = 38.2069 mA/cm²・Pmax = 21.0644 mW/cm²・FF = 0.833686・η = 21.0644% です。Rs では 20.3368 mW/cm²・FF = 0.8049、Voc は不変です。36直列は 22.7399 V・75.8318 W、影1枚は 22.2431 W（損失 70.6678%）、バイパスで 73.7253 W（損失 2.7778%）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Vm = 0.551325 V・Jm = 38.2069 mA/cm²・Pmax = 21.0644 mW/cm²・FF = 0.833686・η = 21.0644% であること、J−V 点が 0.5000 V で 39.7533・19.8767、0.6000 V で 28.2349・16.9409 であること、Voc·Jsc = 25.2666 mW/cm² が到達できないこと、Rs で降下 0.0191 V・Vm = 0.533967 V・Pmax = 20.3368 mW/cm²・FF = 0.8049 で Voc が不変であること、36直列が 22.7399 V・4.0000 A・75.8318 W であること、影で J = 9.9882 mA/cm²・22.2693 V・22.2431 W（損失 70.6678%）、バイパスで 73.7253 W（損失 2.7778%）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：面積比と対数直線で読む</h2>
+<p>グラフを監査します。J−V 曲線は V = 0 で Jsc = 40.0000 mA/cm²、V = Voc で 0 となり、P−V 曲線は両端で 0、内部の Vm = 0.551325 V で最大 21.0644 mW/cm² になります。最大電力点の長方形と Voc·Jsc の長方形の面積比が FF = 0.833686 です。R(λ) は λg = 1107.1429 nm まで直線で増え、λg で 0 に切れる三角です。Voc は光量の対数に対して直線で、傾きは 0.059579 V/桁です。損失カスケード棒は 1000.0000→770.0000→448.0000→252.6657→210.6438 W/m² と段階ごとに切り分けられます。図では、カスケード棒と Voc 対 log(光量) の直線が見えます。次の⑥では、罠7つを監査します。</p>
+<svg class="fig" data-scene="scene-solarCellAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。上段は損失カスケード棒1000→770→448→252.6657→210.6438、下段はVoc対log(光量)の直線で傾き0.059579V/桁。"></svg>
+<script type="application/json" id="scene-solarCellAuditMap-graph">{"type":"solarCellAuditMap","phase":"graph","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":15000000000.0,"hcEvNm":1240,"gWm2":1000,"phiUsable":2.5e+21,"usableWm2":770,"j0Acm2":1e-12,"areaCm2":100,"rsOhmCm2":0.5,"egTopEv":1.7,"phiTop":1.2e+21,"phiBot":1.3e+21,"isDarkA":1e-14,"iscKeA":0.03,"isKeA":1e-10,"shadeFrac":0.25,"nSeries":36}</script>
+<p>グラフの監査をします。決め手は「面積比は FF、対数軸では直線」です。長方形の面積比が FF に一致することと、Voc の3点の傾きがそろうことが、2つの監査点です。監査の手順は「端点が表と一致するか」「P の最大が内部にあるか」「R の三角が λg で切れているか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>面積比は FF = 0.833686、Voc の傾きは 0.059579 V/桁の直線です。R(λ) は λg で切れる三角、カスケードは 1000.0000→770.0000→448.0000→252.6657→210.6438 W/m² です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ P が両端 0 で Vm = 0.551325 V で最大 21.0644 mW/cm² であること、面積比が FF = 0.833686 であること、R(λ) が λg = 1107.1429 nm で切れる三角であること、Voc が log(光量) に対して傾き 0.059579 V/桁の直線であること、カスケードが 1000.0000→770.0000→448.0000→252.6657→210.6438 W/m² であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「Voc = Eg/q = 1.1200 V」——電圧の取り違えです。実際は 0.631664 V で、1.7731 倍の過大評価です。Eg/q は T→0 の極限であり、300 K では J0 の対数が 0.4883 V を差し引きます。罠②：「光を2倍にすると電圧も2倍」——比例の取り違えです。Voc は +0.017935 V だけ増えて 0.649599 V で、2倍になるのは Jsc です。罠③：「波長が長いほど感度が大きい」——λg の取り違えです。R ∝ λ は λ &lt; λg のみで、1200.0000 nm は 0.9677 A/W ではなく 0 です。罠④：「効率 = Eg/Ephoton」——段階の取り違えです。500.0000 nm 単色でも究極 45.1613% から Voc と FF でさらに下がります。損失は①のカスケードで段階切り分けします。罠⑤：「FF = 1（長方形）」——面積の取り違えです。η は 25.2666% ではなく 21.0644% で、最大電力点は曲線の内部です。罠⑥：「直列で電流も増える／影1枚は 1/36 の損失」——直列の取り違えです。直列の Isc は 4.0000 A のまま（144.0000 A ではありません）。影1枚（25.0000% の光）でバイパスなしは 70.6678% の損失です。罠⑦：「暑いほど効率が上がる」——温度の取り違えです。330 K で η = 18.6029%（300 K の 21.0644% より低い）です。Voc は −1.8865 mV/K、η は −0.0823 pp/K で、J0 ∝ ni² の増加が勝ちます（KE の Vf 低下と同じです）。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①Voc = Eg/q</td><td>1.1200 V</td><td>0.631664 V（1.7731 倍の過大評価）</td></tr>
+<tr><td>②光2倍で電圧2倍</td><td>1.2633 V</td><td>0.649599 V（+0.017935 V）</td></tr>
+<tr><td>③R の λg 切れ</td><td>1200 nm で 0.9677 A/W</td><td>0</td></tr>
+<tr><td>④効率 = Eg/E</td><td>45.1613% で終わり</td><td>カスケードで 21.0644% へ</td></tr>
+<tr><td>⑤FF = 1</td><td>η = 25.2666%</td><td>η = 21.0644%</td></tr>
+<tr><td>⑥直列電流と影</td><td>144.0000 A／損失 2.7778%</td><td>4.0000 A／損失 70.6678%</td></tr>
+<tr><td>⑦温度</td><td>330 K で効率が上がる</td><td>330 K で 18.6029%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarCellAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（1.1200対0.631664、1.2633対0.649599、0.9677対0、25.2666対21.0644、144.0000対4.0000、330K 18.6029対21.0644）。"></svg>
+<script type="application/json" id="scene-solarCellAuditMap-trap">{"type":"solarCellAuditMap","phase":"trap","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":15000000000.0,"hcEvNm":1240,"gWm2":1000,"phiUsable":2.5e+21,"usableWm2":770,"j0Acm2":1e-12,"areaCm2":100,"rsOhmCm2":0.5,"egTopEv":1.7,"phiTop":1.2e+21,"phiBot":1.3e+21,"isDarkA":1e-14,"iscKeA":0.03,"isKeA":1e-10,"shadeFrac":0.25,"nSeries":36}</script>
+<p>罠の検出には、対数・λg・内部最大への立ち返りが必要です。「Voc は対数か、λ は λg の内側か、最大は内部か」に立ち返れば、7つの罠はすべて防げます。①と②の罠では対数が、③の罠では λg が、⑥の罠では文字列の最大化が検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 0.631664 V、罠②は 0.649599 V、罠③は 0、罠④はカスケード、罠⑤は 21.0644%、罠⑥は 4.0000 A と 70.6678%、罠⑦は 18.6029% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Voc が Eg/q ではなく 0.631664 V（1.7731 倍の過大評価）であること、光2倍で Voc が 0.649599 V（+0.017935 V）であること、1200.0000 nm の R が 0 であること、効率が Eg/E の 45.1613% で終わらずカスケードで下がること、FF = 1 の 25.2666% ではなく 21.0644% であること、直列 Isc が 4.0000 A で影の損失が 70.6678% であること、330 K で η = 18.6029%（−1.8865 mV/K・−0.0823 pp/K）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：Voc・λg・η から読む</h2>
+<p>逆算を監査します。Voc と Jsc から J0 = Jsc/(exp(Voc/Vt)−1) = 1.0000×10⁻¹² A/cm² が読めます。感度も監査します。Voc の誤差 ±0.0100 V は J0 に ×1.4718（+47.1781%）/ ×0.6794（−32.0551%）として効きます（KE と同じ感度です）。η と FF と Jsc からは Voc = Pmax/(FF·Jsc) = 0.631664 V が読めます。感度 R の切れ目 λg = 1107.1429 nm からは Eg = 1240/λg = 1.1200 eV が読め、λg の ±1.0000 nm の誤差で Eg は 1.1210 / 1.1190 eV になります。Pmin = Is/R = 2.8182×10⁻¹⁴ W（暗電流と信号が等しくなる電力）からは Is が読めます。図では、逆算の鎖と感度の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<svg class="fig" data-scene="scene-solarCellAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Voc→J0=1.0000e-12、λg=1107.1429nm→Eg=1.1200eV、η・FF→Voc、Pmin=2.8182e-14W。感度は×1.4718と×0.6794。"></svg>
+<script type="application/json" id="scene-solarCellAuditMap-inverse">{"type":"solarCellAuditMap","phase":"inverse","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":15000000000.0,"hcEvNm":1240,"gWm2":1000,"phiUsable":2.5e+21,"usableWm2":770,"j0Acm2":1e-12,"areaCm2":100,"rsOhmCm2":0.5,"egTopEv":1.7,"phiTop":1.2e+21,"phiBot":1.3e+21,"isDarkA":1e-14,"iscKeA":0.03,"isKeA":1e-10,"shadeFrac":0.25,"nSeries":36}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。Voc から J0 を、λg から Eg を、Pmin から Is を割り出します。感度の非対称（+47.1781% と −32.0551%）が監査点です。逆算の閉じの点検は、読み取った J0 から Voc = 0.631664 V へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>J0 = 1.0000×10⁻¹² A/cm²（感度 ×1.4718 / ×0.6794）、Voc = 0.631664 V、Eg = 1.1200 eV（±1.0000 nm で 1.1210 / 1.1190 eV）、Pmin = 2.8182×10⁻¹⁴ W です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ J0 = Jsc/(exp(Voc/Vt)−1) = 1.0000×10⁻¹² A/cm² であること、感度が ×1.4718（+47.1781%）/ ×0.6794（−32.0551%）であること、Voc = Pmax/(FF·Jsc) = 0.631664 V であること、λg = 1107.1429 nm から Eg = 1.1200 eV（±1.0000 nm で 1.1210 / 1.1190 eV）が読めること、Pmin = 2.8182×10⁻¹⁴ W から Is が読めることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：温度・集光・タンデム</h2>
+<p>変化と極限を監査します。温度を変えると、J0 ∝ ni² の増加が勝ち、Voc と η は下がります。下表のとおり、280 K では Voc = 0.669219 V・FF = 0.8485・η = 22.7131%（J0 比 0.0369）、320 K では 0.593765 V・0.8177・19.4214%（18.1547 倍）、330 K では 0.574692 V・0.8093・18.6029%（68.0970 倍）、350 K では 0.536315 V・0.7912・16.9731%（769.7201 倍）です。傾きは dVoc/dT ≈ −1.8865 mV/K、dη/dT ≈ −0.0823 pp/K です。低温極限では Voc(200 K) = 0.815426 V、100 K で 0.985648 V、50 K で 1.061792 V、30 K で 1.089040 V と、T→0 で Eg/q = 1.1200 V へ近づきます（J0 ∝ ni² のモデルで Vt·Eg/(kT) の項が Eg/q を残すためです）。集光では、×10 で Voc = 0.691244 V・Vm = 0.608462 V・FF = 0.8443・η = 23.3457%、×100 で 0.750823 V・0.665802 V・0.8536・25.6358% です。集光は Voc と FF を上げて効率を上げます（入射も比例して増えるので η の分母に注意します）。タンデムでは、究極電力は 559.3600 W/m²（55.9360%）で単接合の 448.0000 W/m² を上回ります。Voc上 = 1.192673 V（Eg/q の 70.1572%）、Voc下 = 0.614744 V（54.8878%）、合計 1.807417 V です。直列の最大電力点は Jm = 188.4974 A/m²、Vm = 1.642568 V（上 1.0891 V + 下 0.5535 V）、Pmax = 309.6197 W/m²、η = 30.9620%、FF = 0.8922（単接合の 1.4699 倍）です。電流整合の罠も監査します。配分 1.2500/1.2500×10²¹（整合 200.0000 A/m²）では η = 31.5447%・究極 564.0000 W/m²、1.0000/1.5000 では整合 160.0000 A/m²・η = 26.3208%・究極 540.8000 W/m²、1.5000/1.0000 では整合 160.0000 A/m²・η = 26.3208%・究極 587.2000 W/m² です。究極電力は違っても直列の最大電力点は同じになります（電圧和は (J上−J)(J下−J) の積の対数で決まるためです）。直列電流は小さい方で決まります。図では、Voc(T) の曲線とタンデムの2接合の棒が見えます。これで監査は閉じます。Φ・Jsc・Voc・J0・FF・R という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>T（K）</th><th>Voc（V）</th><th>Vm（V）</th><th>FF</th><th>η</th><th>J0 比</th></tr>
+<tr><td>280.0000</td><td>0.669219</td><td>0.591030</td><td>0.8485</td><td>22.7131%</td><td>0.0369</td></tr>
+<tr><td>300.0000</td><td>0.631664</td><td>0.551325</td><td>0.8337</td><td>21.0644%</td><td>1.0000</td></tr>
+<tr><td>320.0000</td><td>0.593765</td><td>0.511724</td><td>0.8177</td><td>19.4214%</td><td>18.1547</td></tr>
+<tr><td>330.0000</td><td>0.574692</td><td>0.491978</td><td>0.8093</td><td>18.6029%</td><td>68.0970</td></tr>
+<tr><td>350.0000</td><td>0.536315</td><td>0.452629</td><td>0.7912</td><td>16.9731%</td><td>769.7201</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarCellAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。上段Voc(T)はT→0でEg/q=1.1200Vへ近づく。下段タンデムはVoc上1.192673Vと下0.614744Vの積み上げで合計1.807417V、η=30.9620%。"></svg>
+<script type="application/json" id="scene-solarCellAuditMap-limit">{"type":"solarCellAuditMap","phase":"limit","kJk":1.38e-23,"qC":1.6e-19,"t0K":300,"egEv":1.12,"ni300":15000000000.0,"hcEvNm":1240,"gWm2":1000,"phiUsable":2.5e+21,"usableWm2":770,"j0Acm2":1e-12,"areaCm2":100,"rsOhmCm2":0.5,"egTopEv":1.7,"phiTop":1.2e+21,"phiBot":1.3e+21,"isDarkA":1e-14,"iscKeA":0.03,"isKeA":1e-10,"shadeFrac":0.25,"nSeries":36}</script>
+<p>変化と極限の監査をします。温度では、J0 の増加が Voc と η を下げることが要点です。低温では、Voc が Eg/q へ近づくことが要点です。タンデムでは、直列電流が小さい方で決まり、整合配分が最良であることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>温度表は 280 K で 22.7131%、350 K で 16.9731% です。低温極限は 30 K で 1.089040 V と 1.1200 V へ近づきます。集光×100 で 25.6358%、タンデムは η = 30.9620%（Voc上 1.192673 V + 下 0.614744 V）です。整合配分では 31.5447% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 温度表が 280 K で 0.669219 V・22.7131%・0.0369 倍、330 K で 0.574692 V・18.6029%・68.0970 倍、350 K で 0.536315 V・16.9731%・769.7201 倍であること、dVoc/dT = −1.8865 mV/K・dη/dT = −0.0823 pp/K であること、低温で Voc が 0.815426・0.985648・1.061792・1.089040 V と 1.1200 V へ近づくこと、集光×10 で 23.3457%・×100 で 25.6358% であること、タンデムが究極 559.3600 W/m²・Voc上 1.192673 V・下 0.614744 V・合計 1.807417 V・η = 30.9620% であること、整合配分で 31.5447%・不整合で 26.3208% であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第113問です。切り分けでは、光は光子束で電流になり、電圧は Jsc/J0 の対数で決まり、電力の損失は段階ごとに切り分けられることを見ました。①光子の監査では、Eg より大きい光子だけが対を作り余剰は熱になることと、損失カスケードを見ました。②電流の監査では、Jsc = qΦ と λg で切れる感度 R を見ました。③電圧の監査では、Voc が Eg/q ではなく対数で決まることを見ました。④最大電力点の監査では、最大が内部にあり、影1枚で 70.6678% 失われることを見ました。⑤グラフの監査では、面積比 FF と対数直線を見ました。⑥罠の監査では、Voc = Eg/q など7つの取り違えを見ました。⑦逆算測定では、Voc・λg・η から読む手順と感度の非対称を見ました。⑧変化と極限の監査では、温度・集光・タンデム・低温極限を見ました。光子・電流・電圧・電力で切り分け、橋渡し量「Φ・Jsc・Voc・J0・FF・R」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="semiconductor-pn-audit-map.html">組み合わせ問題KE：切り分けマップ第112問 半導体とp-n接合の監査——ドーピングは少数派を決め、接合は指数で開く：切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KE は接合そのものです。KF は光を入れた接合の電流・電圧・電力です）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は外部光電効果です。KF は内部光電効果で境目は Eg です）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KA のボルツマン因子と KF の指数は同じ物理です）、<a href="eye-camera-audit-map.html">組み合わせ問題JZ：切り分けマップ第107問 眼とカメラの監査——像は網膜とセンサーに結び、明るさは絞り、細かさは回折と画素が決める：切り分けマップ→結像条件の監査→網膜像と回折の監査→調節と屈折異常の監査→絞りと被写界深度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（JZ は検出側の監査で、KF の R(λ) はその量子効率の側です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSolarCellAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
