@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LF：切り分けマップ第139問 雲と降水の監査——空気が冷えて飽和し、潜熱が雲を暖め、粒が育って雨になる：切り分けマップ→飽和と露点の監査→断熱上昇と雲底の監査→湿潤断熱と浮力の監査→落下と雨の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LF：切り分けマップ第139問 雲と降水の監査——空気が冷えて飽和し、潜熱が雲を暖め、粒が育って雨になる：切り分けマップ→飽和と露点の監査→断熱上昇と雲底の監査→湿潤断熱と浮力の監査→落下と雨の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>雲と降水を監査します。設定は、重力加速度 g = 9.8000 m/s²、空気の定圧比熱 cp = 1004.0000 J/(kg·K)、潜熱 Lv = 2.5000×10⁶ J/kg、水蒸気の気体定数 Rv = 461.5000 J/(kg·K)、乾燥空気の気体定数 Rd = 287.0000 J/(kg·K)、ε = Rd/Rv = 0.6219 です。飽和水蒸気圧は Lv 一定のクラウジウス・クラペイロン積分形 es(T) = 611.2000·exp[(Lv/Rv)(1/273.1500 − 1/T)] Pa（モデル）で決めます。地表は気温 T0 = 25.0000 °C、露点 Td0 = 20.0000 °C、気圧 p0 = 1000.0000 hPa です。環境の気温減率は 6.5000 K/km（モデル値）、雲頂は z = 4000.0000 m（モデル値）です。水の密度 ρw = 1000.0000 kg/m³、空気の粘性 η = 1.8000×10⁻⁵ Pa·s（モデル値）、抗力係数 Cd = 0.5000（モデル値）、地表付近の空気密度 ρa = 1.1500 kg/m³、上昇流 w = 1.0000 m/s（モデル値）、平均落下速度 5.0000 m/s・液水量 LWC = 1.0000 g/m³（モデル値）、雲層の平均空気密度 0.9000 kg/m³・雲底下層の平均密度 1.1000 kg/m³（モデル値）です。求めるものは、(1) 飽和と露点、(2) 断熱上昇と雲底、(3) 湿潤断熱と浮力、(4) 落下と雨、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、雲底は <strong>zLCL = 630.3335 m</strong>、凝結量は <strong>Δqs = 7.1752 g/kg</strong>、潜熱による暖まりは <strong>17.3836 K</strong>、CAPE は <strong>196.8507 J/kg</strong>、雨量は <strong>R = 18.0000 mm/h</strong> です。核心は、<strong>空気塊が断熱的に冷えて飽和に達し、凝結の潜熱が冷えを緩めて浮力を生み、粒が育って雨になる</strong>という切り分けです。LE（台風と高潮）とは違い、LE は渦全体のエネルギー収支の監査で、本問は空気塊1つが冷えて飽和し粒が育つまでの監査です。LE の「海面水温 +1 K で潜熱 +7 %」はモデル近似で、本問はクラウジウス・クラペイロンの厳密値 6.0939 %/K で監査します。IJ（熱量保存・相転移）とは違い、IJ は相転移の熱量そのものの監査で、本問は潜熱が気温減率と浮力を変える監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「雲粒が落ちるから雲も落ちる」と思うこと</strong>です。雲粒の終端速度は 0.0121 m/s で、上昇流 1.0000 m/s に対して正味 +0.9879 m/s と上昇します。2つ目は、<strong>「気温減率はいつも乾燥断熱の 9.7610 K/km だ」と思うこと</strong>です。雲の中では潜熱で緩み、湿潤断熱減率は 4.1818〜5.0953 K/km です。3つ目は、<strong>「飽和水蒸気量は温度に比例する」と思うこと</strong>です。0 °C から 25 °C で 5.2747 倍になる指数関数で、比例ではありません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→飽和と露点の監査→断熱上昇と雲底の監査→湿潤断熱と浮力の監査→落下と雨の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「飽和と露点の切り分け（es(T) の指数関数、相対湿度、混合比）」「断熱上昇と雲底の切り分け（乾燥断熱 Γd = g/cp、露点線との交点 LCL）」「湿潤断熱と浮力の切り分け（Γm、凝結量、環境線との温度差が作る CIN と CAPE）」「落下と雨の切り分け（ストークス式と抗力式の入替、雨量 R = LWC·v/ρw、雲底下の蒸発）」です。橋渡し量は、es・RH・Γd・zLCL・Γm・Δqs・CAPE・vt・R です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、es(T) = 611.2000·exp[(Lv/Rv)(1/273.1500 − 1/T)] Pa（Lv 一定）、qs = ε·es/(p − es)、Γd = g/cp、LCL は混合比一定で qs − w = 0 を区間 [0, 3000] m の二分法で解く、Γm = (g/cp)(1 + Lv·qs/(Rd·T))/(1 + Lv²·qs/(cp·Rv·T²))、空気塊は dz = 10.0000 m 刻みで積分（浮力は各ステップ開始時に評価して CIN/CAPE へ加算し、z &lt; zLCL は乾燥断熱、それ以外は湿潤断熱、その後静水圧で気圧を更新）、ストークス終端速度 (2/9)ρwg r²/η、抗力終端速度 √(8ρwg r/(3Cdρa))、Re = 2rρav/η、雨量 R = LWC·v/ρw、雲の柱の凝結水は平均密度×凝結量×雲層厚、雲底下の蒸発上限は飽和不足×層の空気量です。LE の雨量 20.0000 mm/day と「+7 %」は LE のモデル値との対照です。表示は原則として小数4桁とし、小さい量は仮数4桁の ×10ⁿ 形で表示します。判定はすべて厳密な値から行い、丸めた表示からは判定しません。図の棒の長さは物理量×縮尺で決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>RH・w</td><td>73.3524 %・15.0626 g/kg</td><td>es(Td)/es(T)・ε·es(Td)/(p − es(Td))</td></tr>
+<tr><td>zLCL</td><td>630.3335 m</td><td>qs − w = 0 の解</td></tr>
+<tr><td>Δqs・暖まり</td><td>7.1752 g/kg・17.3836 K</td><td>w − qs(雲頂)・湿潤−乾燥</td></tr>
+<tr><td>CAPE</td><td>196.8507 J/kg</td><td>正の浮力の面積</td></tr>
+<tr><td>vt（雨滴）</td><td>6.7416 m/s</td><td>√(8ρwg r/(3Cdρa))</td></tr>
+<tr><td>R</td><td>18.0000 mm/h</td><td>LWC·v/ρw</td></tr>
+</table>
+<p>土台になっている問題：<a href="typhoon-surge-audit-map.html">組み合わせ問題LE：切り分けマップ第138問 台風（熱帯低気圧）と高潮の監査——気圧の落差が風を決め、潜熱が渦を養い、海が陸へ押し寄せる：切り分けマップ→回転と気圧場の監査→勾配風と最大風速の監査→潜熱とエネルギー収支の監査→高潮の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LE は Lv = 2.5000×10⁶ J/kg と潜熱出力 Plat = 1.6362×10¹⁴ W・「海面水温 +1 K で潜熱 +7 %」のモデルを持つ渦全体のエネルギー収支の監査で、本問は空気塊1つの監査です。LE の +7 % はモデル近似で、本問は厳密値 6.0939 %/K で監査します。LE の雨 20.0000 mm/day は本問の雨量との対照に使います）、<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（IJ は相転移の熱量そのもの（潜熱×質量）の監査で、本問はその潜熱が気温減率 Γm と浮力を変える監査です。熱量の数え方は IJ から引き継ぎます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で飽和と露点を監査します。②で断熱上昇と雲底を監査します。③で湿潤断熱と浮力を監査します。④で落下と雨を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①飽和と露点の監査</td><td>es(T) の指数関数、RH と混合比</td><td>あと何 K 冷やせば飽和か</td><td><strong>73.3524 %</strong></td></tr>
+<tr><td>②断熱上昇と雲底の監査</td><td>Γd = g/cp、混合比一定</td><td>LCL の厳密値</td><td><strong>630.3335 m</strong></td></tr>
+<tr><td>③湿潤断熱と浮力の監査</td><td>Γm、環境線との温度差</td><td>凝結量と CAPE</td><td><strong>196.8507 J/kg</strong></td></tr>
+<tr><td>④落下と雨の監査</td><td>Re で式を選ぶ、R = LWC·v/ρw</td><td>終端速度と雨量</td><td><strong>18.0000 mm/h</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>T(z)・es(T)・v(r) の曲線</td><td>曲線の束を読む</td><td><strong>8.9749 K/km</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>120.9877 m/s</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から空気塊へ戻る</td><td>露点・粒径・LWC の逆算</td><td><strong>17.0379 °C</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>環境減率・冷たい極限・重力</td><td>対流の有無と月の雲底</td><td><strong>3813.1286 m</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-cloudRainAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。RH73.3524%、LCL630.3335m、CAPE196.8507J/kg、雨量18.0000mm/h、Γm8.9749K/km、罠120.9877m/s、逆算17.0379°C、月3813.1286mと減率の棒。"></svg>
+<script type="application/json" id="scene-cloudRainAuditMap-map">{"type":"cloudRainAuditMap","phase":"map","g":9.8,"cp":1004,"Lv":2500000,"Rv":461.5,"Rd":287,"T0C":25,"Td0C":20,"p0Hpa":1000,"GammaEnvKkm":6.5,"zTopM":4000,"rhoW":1000,"eta":0.000018,"Cd":0.5,"rhoA":1.15,"wUp":1,"vMean":5,"LWCg":1,"rhoCloud":0.9,"rhoSub":1.1}</script>
+<p>切り分けマップの監査をします。決め手は「飽和までの距離」「雲底の交点」「潜熱が変える減率と浮力」「粒の大きさで入替わる落下式」で切ることです。LE の潜熱と雨量、IJ の相転移の熱量は、どちらも雲の監査へつながる橋渡し量です。図では、8つのスライスと橋渡し量、乾燥断熱 9.7610 K/km・環境 6.5000 K/km・湿潤断熱 4.1818 K/km の棒（同じ縮尺）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>RH = 73.3524 % と混合比 w = 15.0626 g/kg です。次の①では、飽和と露点を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①RH 73.3524 %、②LCL 630.3335 m、③CAPE 196.8507 J/kg、④雨量 18.0000 mm/h、⑤Γm 8.9749 K/km、⑥罠 120.9877 m/s、⑦逆算 17.0379 °C、⑧月 3813.1286 m と橋渡し量「es・RH・Γd・zLCL・Γm・Δqs・CAPE・vt・R」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 飽和と露点の監査：esは指数関数で、+1Kで6.0939 %増える</h2>
+<p>飽和と露点を監査します。飽和水蒸気圧は es(25.0000 °C) = <strong>32.2390 hPa</strong>、es(20.0000 °C) = <strong>23.6481 hPa</strong> で、相対湿度は RH = es(Td0)/es(T0) = <strong>73.3524 %</strong> です。飽和混合比は qs(25.0000 °C, 1000.0000 hPa) = <strong>20.7169 g/kg</strong>、実際の混合比は w = <strong>15.0626 g/kg</strong> です。クラウジウス・クラペイロン率は (1/es)des/dT = Lv/(RvT²) = <strong>6.0939 %/K</strong>（25.0000 °C）で、+1 K の比は 1.0626、倍増には <strong>11.3744 K</strong> かかります。LE の「+7 %」はモデル近似で、厳密値は 6.0939 %/K です。es の表は −20.0000 °C で 1.2756 hPa、−10.0000 °C で 2.8766 hPa、0.0000 °C で 6.1120 hPa、10.0000 °C で 12.3131 hPa、30.0000 °C で 43.5039 hPa です。0.0000 °C から 25.0000 °C で <strong>5.2747 倍</strong>になり、温度への比例ではありません。定圧で露点まで冷やすには 5.0000 K 必要で、その熱量は cp·ΔT = <strong>5020.0000 J/kg</strong> です。図では、es(T) の指数曲線と注記点、es の棒、相対湿度の棒が見えます。次の②では、断熱上昇と雲底を監査します。</p>
+<table>
+<tr><th>T（°C）</th><th>−20.0000</th><th>−10.0000</th><th>0.0000</th><th>10.0000</th><th>20.0000</th><th>25.0000</th><th>30.0000</th></tr>
+<tr><th>es（hPa）</th><td>1.2756</td><td>2.8766</td><td>6.1120</td><td>12.3131</td><td>23.6481</td><td>32.2390</td><td>43.5039</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>RH・w</td><td>73.3524 %・15.0626 g/kg</td><td>es(Td)/es(T)・ε·es(Td)/(p − es(Td))</td></tr>
+<tr><td>qs（25 °C）</td><td>20.7169 g/kg</td><td>ε·es/(p − es)</td></tr>
+<tr><td>増え方・倍増</td><td>6.0939 %/K・11.3744 K</td><td>Lv/(RvT²)・ln2÷率</td></tr>
+<tr><td>冷やす熱量</td><td>5020.0000 J/kg</td><td>cp·5.0000 K</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cloudRainAuditMap-saturation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="飽和と露点の監査。es曲線で0°C6.1120・20°C23.6481・25°C32.2390hPa、esの棒、RH73.3524%の棒、倍増11.3744K。"></svg>
+<script type="application/json" id="scene-cloudRainAuditMap-saturation">{"type":"cloudRainAuditMap","phase":"saturation","g":9.8,"cp":1004,"Lv":2500000,"Rv":461.5,"Rd":287,"T0C":25,"Td0C":20,"p0Hpa":1000,"GammaEnvKkm":6.5,"zTopM":4000,"rhoW":1000,"eta":0.000018,"Cd":0.5,"rhoA":1.15,"wUp":1,"vMean":5,"LWCg":1,"rhoCloud":0.9,"rhoSub":1.1}</script>
+<p>飽和と露点の監査をします。決め手は「es を指数関数として読み、比例と混同しない」です。+1 K の比が 1.0626 であること、0.0000 °C から 25.0000 °C で 5.2747 倍になること、LE の +7 % が近似であることが監査点です。監査の手順は「es(Td) と es(T) を分けたか」「混合比と相対湿度を区別したか」「倍増の温度を言ったか」です。次の②では、断熱上昇と雲底を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>es = 32.2390 hPa と RH = 73.3524 % です。次の②では、この空気が上昇してどこで飽和するかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① es(25 °C) = 32.2390 hPa、es(20 °C) = 23.6481 hPa、RH = 73.3524 %、qs = 20.7169 g/kg、w = 15.0626 g/kg、増え方 6.0939 %/K、倍増 11.3744 K、es の表（1.2756・6.1120・43.5039 hPa）、5.2747 倍、熱量 5020.0000 J/kg であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 断熱上昇と雲底の監査：温度線と露点線の交点が630.3335 m</h2>
+<p>断熱上昇と雲底を監査します。乾燥断熱減率は Γd = g/cp = <strong>9.7610 K/km</strong> です。空気塊が混合比 w = 15.0626 g/kg 一定で上昇すると、気温は T(z) = T0 − Γd·z、気圧は p(z) = p0·(T/T0)^(cp/Rd) で下がります。飽和混合比 qs(T, p) が w に等しくなる高さが雲底（LCL）で、二分法の解は zLCL = <strong>630.3335 m</strong>、雲底温度は <strong>18.8473 °C</strong>、気圧は 929.6513 hPa、es は 21.9845 hPa です。近似「125.0000 m/°C」では 625.0000 m で、誤差は <strong>0.8461 %</strong> です。厳密な換算は <strong>126.0667 m/K</strong> です。雲底温度が地表露点 20.0000 °C ではないのは、露点も圧力低下で <strong>1.8286 K/km</strong> 下がるからです。気温線と露点線の両方が下がり、その交点が雲底になります。図では、乾燥断熱線と露点線が LCL で交わる様子、雲底の高さの棒、減率の棒が見えます。次の③では、湿潤断熱と浮力を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Γd</td><td>9.7610 K/km</td><td>g/cp</td></tr>
+<tr><td>zLCL・TLCL・pLCL</td><td>630.3335 m・18.8473 °C・929.6513 hPa</td><td>qs − w = 0 の解</td></tr>
+<tr><td>125近似</td><td>625.0000 m（誤差 0.8461 %）</td><td>125.0000×5.0000 K</td></tr>
+<tr><td>厳密換算・露点減率</td><td>126.0667 m/K・1.8286 K/km</td><td>zLCL÷露点差・(Td0 − TLCL)/zLCL</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cloudRainAuditMap-lcl" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="断熱上昇と雲底の監査。気温線と露点線がLCL630.3335m・18.8473°Cで交わる、125近似625.0000mの棒、減率の棒。"></svg>
+<script type="application/json" id="scene-cloudRainAuditMap-lcl">{"type":"cloudRainAuditMap","phase":"lcl","g":9.8,"cp":1004,"Lv":2500000,"Rv":461.5,"Rd":287,"T0C":25,"Td0C":20,"p0Hpa":1000,"GammaEnvKkm":6.5,"zTopM":4000,"rhoW":1000,"eta":0.000018,"Cd":0.5,"rhoA":1.15,"wUp":1,"vMean":5,"LWCg":1,"rhoCloud":0.9,"rhoSub":1.1}</script>
+<p>断熱上昇と雲底の監査をします。決め手は「雲底を2線の交点として読み、近似と厳密値を分ける」です。LCL で qs = w になること、雲底温度が 18.8473 °C であること、125.0000 m/°C 近似の誤差が 0.8461 % であることが監査点です。監査の手順は「混合比一定を置いたか」「露点の低下を入れたか」「近似の誤差を言ったか」です。次の③では、湿潤断熱と浮力を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Γd = 9.7610 K/km と zLCL = 630.3335 m です。次の③では、雲の中で減率がどう変わるかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Γd = 9.7610 K/km、zLCL = 630.3335 m、TLCL = 18.8473 °C、pLCL = 929.6513 hPa、es = 21.9845 hPa、125近似 625.0000 m（誤差 0.8461 %）、厳密 126.0667 m/K、露点減率 1.8286 K/km であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 湿潤断熱と浮力の監査：潜熱が17.3836 K暖め、CAPEが196.8507 J/kg</h2>
+<p>湿潤断熱と浮力を監査します。雲の中では凝結の潜熱が冷えを緩め、湿潤断熱減率は Γm = <strong>4.1818 K/km</strong>（雲底）です。地表で飽和していれば 3.7815 K/km、1000.0000 m で 4.2581 K/km、2000.0000 m で 4.4806 K/km、3000.0000 m で 4.7551 K/km、雲頂で <strong>5.0953 K/km</strong> です。冷えるほど水蒸気が減り、Γm は Γd へ近づきます。空気塊の温度は 1000.0000 m で 17.2331 °C（環境 18.5000 °C、ΔT = −1.2669 K）、2000.0000 m で 12.8687 °C（環境 12.0000 °C、ΔT = +0.8687 K）、3000.0000 m で 8.2571 °C（環境 5.5000 °C、ΔT = +2.7571 K）、雲頂 4000.0000 m で <strong>3.3398 °C</strong>・620.1126 hPa（環境 −1.0000 °C、ΔT = +4.3398 K）です。凝結量は Δqs = 15.0626 − 7.8874 = <strong>7.1752 g/kg</strong> です。乾燥断熱のままなら雲頂は −14.0438 °C で、潜熱による暖まりは <strong>17.3836 K</strong> です。二経路監査では cp·ΔT = 17453.1131 J/kg に対して Lv·Δqs = 17938.0599 J/kg、比は <strong>0.9730</strong>（差 2.7035 %）です。この差は Γm 式の qs 近似・Lv 一定・10.0000 m 刻みのモデル近似によるもので、一致はこの近似の範囲内です（3桁一致とは言いません）。浮力は、LFC（自由対流高度）が <strong>1590.0000 m</strong>、CIN = <strong>−54.6234 J/kg</strong>、CAPE = <strong>196.8507 J/kg</strong> です。√(2·CAPE) = 19.8419 m/s は上昇流の上限であって、実際の上昇流ではありません。雲頂の浮力加速度は 0.1563 m/s² です。雲の柱の凝結水は 0.9000×7.1752 g/kg×(4000.0000 − 630.3335) m = <strong>21.7603 mm</strong> で、LE の雨 20.0000 mm/day（0.8333 mm/h）では 26.1124 h 分です。雨は柱の水量だけでなく水蒸気の補給で決まります。図では、乾燥・湿潤・環境の3線と LFC、Γm の棒、CIN/CAPE の棒が見えます。次の④では、落下と雨を監査します。</p>
+<table>
+<tr><th>z（m）</th><th>0.0000</th><th>630.3335</th><th>1000.0000</th><th>2000.0000</th><th>3000.0000</th><th>4000.0000</th></tr>
+<tr><th>空気塊（°C）</th><td>25.0000</td><td>18.8473</td><td>17.2331</td><td>12.8687</td><td>8.2571</td><td>3.3398</td></tr>
+<tr><th>環境（°C）</th><td>25.0000</td><td>20.9028</td><td>18.5000</td><td>12.0000</td><td>5.5000</td><td>−1.0000</td></tr>
+<tr><th>ΔT（K）</th><td>0.0000</td><td>−2.0555</td><td>−1.2669</td><td>0.8687</td><td>2.7571</td><td>4.3398</td></tr>
+<tr><th>Γm（K/km）</th><td>3.7815</td><td>4.1818</td><td>4.2581</td><td>4.4806</td><td>4.7551</td><td>5.0953</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δqs・暖まり</td><td>7.1752 g/kg・17.3836 K</td><td>w − qs(雲頂)・湿潤−乾燥</td></tr>
+<tr><td>二経路</td><td>17453.1131 対 17938.0599 J/kg（比 0.9730）</td><td>cp·ΔT 対 Lv·Δqs（差 2.7035 %はモデル近似）</td></tr>
+<tr><td>LFC・CIN・CAPE</td><td>1590.0000 m・−54.6234・196.8507 J/kg</td><td>浮力の符号転換と面積</td></tr>
+<tr><td>w上限・柱の水</td><td>19.8419 m/s・21.7603 mm（26.1124 h分）</td><td>√(2·CAPE)・平均密度×Δqs×雲層厚</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cloudRainAuditMap-moist" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="湿潤断熱と浮力の監査。乾燥・湿潤・環境の3線、LFC1590.0000m、雲頂3.3398°C、Γmの棒、CIN/CAPEの棒、凝結7.1752g/kg。"></svg>
+<script type="application/json" id="scene-cloudRainAuditMap-moist">{"type":"cloudRainAuditMap","phase":"moist","g":9.8,"cp":1004,"Lv":2500000,"Rv":461.5,"Rd":287,"T0C":25,"Td0C":20,"p0Hpa":1000,"GammaEnvKkm":6.5,"zTopM":4000,"rhoW":1000,"eta":0.000018,"Cd":0.5,"rhoA":1.15,"wUp":1,"vMean":5,"LWCg":1,"rhoCloud":0.9,"rhoSub":1.1}</script>
+<p>湿潤断熱と浮力の監査をします。決め手は「環境線との温度差の符号で浮力を読み、二経路の差を近似として明記する」です。LFC の下では持ち上げが必要で、上では自ら加速すること、凝結量と暖まりが二経路で比 0.9730 になることが監査点です。監査の手順は「Γm を温度ごとに変えたか」「CIN と CAPE を面積で分けたか」「上限と実際の上昇流を区別したか」です。次の④では、落下と雨を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Γm = 4.1818 K/km、Δqs = 7.1752 g/kg、CAPE = 196.8507 J/kg です。次の④では、この凝結水がどう雨になるかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Γm は雲底 4.1818・雲頂 5.0953 K/km、空気塊は 1000 m で 17.2331 °C（ΔT = −1.2669 K）・雲頂 3.3398 °C（ΔT = +4.3398 K）、Δqs = 7.1752 g/kg、暖まり 17.3836 K、二経路 17453.1131 対 17938.0599 J/kg（比 0.9730、差 2.7035 %はモデル近似）、LFC = 1590.0000 m、CIN = −54.6234 J/kg、CAPE = 196.8507 J/kg、w上限 19.8419 m/s、柱の水 21.7603 mm（26.1124 h分）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 落下と雨の監査：Reで式が入替わり、雨量は18.0000 mm/h</h2>
+<p>落下と雨を監査します。雲粒 r = 10.0000 μm のストークス終端速度は <strong>0.0121 m/s</strong>、Re = <strong>0.0155</strong> でストークス式が有効です。上昇流 1.0000 m/s に対して正味 <strong>+0.9879 m/s</strong> で上昇し、静止空気で 1000.0000 m 落ちるのに 22.9592 h かかります。雨滴 r = 1.0000 mm では抗力のつり合いから v = √(8ρwg r/(3Cdρa)) = <strong>6.7416 m/s</strong>、Re = <strong>861.4277</strong> です。ストークス式を当てると 120.9877 m/s になりますが、Re ≫ 1 で無効です。1000.0000 m の落下は 148.3326 s です。雨滴の体積は雲粒の <strong>1000000.0000 倍</strong>（質量 4.1888 mg）で、凝結だけでは育たず衝突併合が要ります。雨量は R = LWC·v/ρw で、LWC = 1.0000 g/m³・v = 5.0000 m/s で <strong>18.0000 mm/h</strong>、v = 6.7416 m/s で 24.2698 mm/h です。LE の 0.8333 mm/h には LWC = 0.0463 g/m³ で足ります。雲底下では、層の空気 693.3668 kg/m² の飽和不足分 <strong>3.9205 mm</strong> 分まで雨が蒸発しえます（尾流雲）。1.0000 mm 蒸発ごとの冷却は 3.5912 K が上限です（層全体に混ざるモデルの上限値）。図では、終端速度・雨量・水の柱の棒と、上昇する雲粒と落ちる雨滴の模式が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>量</th><th>雲粒（10.0000 μm）</th><th>雨滴（1.0000 mm）</th></tr>
+<tr><td>終端速度</td><td>0.0121 m/s（ストークス）</td><td>6.7416 m/s（抗力）</td></tr>
+<tr><td>Re</td><td>0.0155（有効）</td><td>861.4277（ストークス無効）</td></tr>
+<tr><td>1000 m落下</td><td>22.9592 h（上昇流で正味上昇）</td><td>148.3326 s</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>R（v = 5 / 6.7416）</td><td>18.0000・24.2698 mm/h</td><td>LWC·v/ρw</td></tr>
+<tr><td>LE対照</td><td>0.8333 mm/h・LWC = 0.0463 g/m³</td><td>20.0000 mm/day÷24・逆算</td></tr>
+<tr><td>蒸発上限・冷却上限</td><td>3.9205 mm・3.5912 K/mm</td><td>飽和不足×693.3668 kg/m²・Lv/(cp·M)</td></tr>
+<tr><td>体積比・質量</td><td>1000000.0000 倍・4.1888 mg</td><td>(1 mm/10 μm)³・(4/3)πr³ρw</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cloudRainAuditMap-fall" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="落下と雨の監査。雲粒0.0121・上昇流1.0000・雨滴6.7416m/s、雨量18.0000mm/h、柱21.7603mmと蒸発上限3.9205mm、雲粒と雨滴の模式。"></svg>
+<script type="application/json" id="scene-cloudRainAuditMap-fall">{"type":"cloudRainAuditMap","phase":"fall","g":9.8,"cp":1004,"Lv":2500000,"Rv":461.5,"Rd":287,"T0C":25,"Td0C":20,"p0Hpa":1000,"GammaEnvKkm":6.5,"zTopM":4000,"rhoW":1000,"eta":0.000018,"Cd":0.5,"rhoA":1.15,"wUp":1,"vMean":5,"LWCg":1,"rhoCloud":0.9,"rhoSub":1.1}</script>
+<p>落下と雨の監査をします。決め手は「Re を先に出してから落下式を選ぶ」です。雲粒でストークス式が有効で雨滴で無効になること、雨量が LWC と落下速度の積で決まること、雲底下で蒸発しうることが監査点です。監査の手順は「Re を出したか」「体積比で成長の必要を言ったか」「LE の雨量と比べたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>vt = 6.7416 m/s と R = 18.0000 mm/h です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 雲粒 0.0121 m/s・Re = 0.0155・正味 +0.9879 m/s・22.9592 h、雨滴 6.7416 m/s・Re = 861.4277・ストークス誤値 120.9877 m/s・148.3326 s、体積比 1000000.0000 倍・4.1888 mg、雨量 18.0000・24.2698 mm/h、LE 対照 LWC = 0.0463 g/m³、蒸発上限 3.9205 mm・冷却上限 3.5912 K/mm であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：T(z)の3線、es(T)の指数、v(r)の入替わり</h2>
+<p>グラフを監査します。T(z) グラフでは、乾燥断熱線・湿潤断熱線・環境線（6.5000 K/km）と露点線が LCL 630.3335 m で交わり、LFC 1590.0000 m で浮力が正に転じます。注記点は地表（0.0000 m, 25.0000 °C）、LCL（630.3335 m, 18.8473 °C）、雲頂（4000.0000 m, 3.3398 °C）です。乾燥断熱線は雲頂で −14.0438 °C まで下がり、湿潤断熱線との差 17.3836 K が潜熱の暖まりです。es(T) 曲線は指数関数で、倍増は 11.3744 K です。Γm(T) は 3.7815 K/km（25.0000 °C 飽和）から 5.0953 K/km（雲頂）、8.9749 K/km（−40.0000 °C）へ増え、Γd = 9.7610 K/km に近づきます。終端速度 v(r) は両対数で、ストークス曲線（v ∝ r²）と抗力曲線（v ∝ √r）が Re = 1.0000 付近（r = 40.1422 μm、v = 0.1950 m/s）で入替わります。注記点は雲粒（10.0000 μm, 0.0121 m/s）と雨滴（1000.0000 μm, 6.7416 m/s）です。雨量 R(LWC) は直線で、LWC = 1.0000 g/m³ で 18.0000 mm/h です。図では、T(z) の3線と v(r) の2曲線が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>注記点</th><th>読み</th></tr>
+<tr><td>T(z)</td><td>(630.3335 m, 18.8473 °C)・(1590.0000 m, LFC)・(4000.0000 m, 3.3398 °C)</td><td>LCLで交わり、LFCで浮力が転じる</td></tr>
+<tr><td>es(T)</td><td>(0.0000 °C, 6.1120)・(25.0000 °C, 32.2390)</td><td>指数関数・倍増 11.3744 K</td></tr>
+<tr><td>v(r)</td><td>(10.0000 μm, 0.0121)・(40.1422 μm, Re = 1)・(1000.0000 μm, 6.7416)</td><td>Re = 1 付近で式が入替わる</td></tr>
+<tr><td>R(LWC)</td><td>LWC = 1.0000 で 18.0000 mm/h</td><td>直線（比例）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cloudRainAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。T(z)の3線とLFC1590.0000m・雲頂3.3398°C、v(r)のストークス/抗力2曲線、雲粒0.0121・雨滴6.7416m/s、Re=1は40.1422μm。"></svg>
+<script type="application/json" id="scene-cloudRainAuditMap-graph">{"type":"cloudRainAuditMap","phase":"graph","g":9.8,"cp":1004,"Lv":2500000,"Rv":461.5,"Rd":287,"T0C":25,"Td0C":20,"p0Hpa":1000,"GammaEnvKkm":6.5,"zTopM":4000,"rhoW":1000,"eta":0.000018,"Cd":0.5,"rhoA":1.15,"wUp":1,"vMean":5,"LWCg":1,"rhoCloud":0.9,"rhoSub":1.1}</script>
+<p>グラフの監査をします。決め手は「注記点を曲線上で確かめ、入替わりの境界を読む」です。LCL と LFC の位置、es の倍増、Re = 1.0000 の半径が監査点です。監査の手順は「点を曲線上で確かめたか」「乾燥と湿潤の差を暖まりと結んだか」「Re = 1 の位置を言ったか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>LFC = 1590.0000 m と Re = 1.0000 の半径 40.1422 μm です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ T(z) で注記点 (630.3335 m, 18.8473 °C)・(4000.0000 m, 3.3398 °C)・LFC 1590.0000 m、es(T) で倍増 11.3744 K、Γm が 3.7815→8.9749→9.7610 K/km、v(r) で注記点 (10.0000 μm, 0.0121)・(1000.0000 μm, 6.7416)・Re = 1 は 40.1422 μm であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①雲粒は落ちるから雲も落ちること：0.0121 m/s は上昇流 1.0000 m/s より小さく、正味 +0.9879 m/s で雲は浮きます。罠②雨滴にもストークス式を使うこと：120.9877 m/s になります（正しくは 6.7416 m/s、Re = 861.4277 で式が無効。雲粒は Re = 0.0155 で有効）。罠③気温減率はいつも 9.7610 K/km だとすること：雲の中は Γm = 4.1818〜5.0953 K/km です（潜熱で緩む。冷たい雲では 8.9749 K/km まで戻る）。罠④雲底の温度は地表の露点 20.0000 °C だとすること：正しくは 18.8473 °C です（露点も 1.8286 K/km で下がる。LCL 630.3335 m、125.0000 m/°C 近似は 625.0000 m）。罠⑤飽和水蒸気量は温度に比例するとすること：0.0000 °C から 25.0000 °C で 5.2747 倍です（正しくは指数関数。6.0939 %/K、倍増 11.3744 K。LE の +7 % はモデル近似）。罠⑥潜熱は空気を冷やすとすること：凝結は暖めます。雲頂 3.3398 °C に対して乾燥断熱は −14.0438 °C、暖まりは 17.3836 K です（二経路の比 0.9730、差 2.7035 % はモデル近似）。罠⑦CAPE の 19.8419 m/s が実際の上昇流だとすること：正しくは上限値です。モデル上昇流 1.0000 m/s との差は取り込みと水の重さです。LFC 1590.0000 m までは CIN = −54.6234 J/kg の持ち上げが要ります。罠⑧雨は雲底からそのまま地面に届くとすること：雲底下の飽和不足 3.9205 mm 分は蒸発しえます（尾流雲）。柱の凝結水 21.7603 mm も LE の雨量では 26.1124 h 分で、補給が雨量を決めます。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①雲も落ちる</td><td>0.0121 m/s（落下）</td><td>+0.9879 m/s（上昇）</td></tr>
+<tr><td>②雨滴にStokes</td><td>120.9877 m/s</td><td>6.7416 m/s（Re = 861.4277）</td></tr>
+<tr><td>③減率一定</td><td>9.7610 K/km</td><td>4.1818 K/km（雲底のΓm）</td></tr>
+<tr><td>④雲底=露点</td><td>20.0000 °C</td><td>18.8473 °C</td></tr>
+<tr><td>⑤es比例</td><td>1.0000 倍（比例）</td><td>5.2747 倍（指数）</td></tr>
+<tr><td>⑥潜熱で冷える</td><td>−14.0438 °C（乾燥）</td><td>3.3398 °C（湿潤）</td></tr>
+<tr><td>⑦CAPE=上昇流</td><td>19.8419 m/s</td><td>1.0000 m/s（モデル上昇流）</td></tr>
+<tr><td>⑧雨は届く</td><td>21.7603 mm（柱の水）</td><td>3.9205 mm（蒸発しうる分）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cloudRainAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。0.0121対0.9879m/s、120.9877対6.7416m/s、9.7610対4.1818K/km、20.0000対18.8473°C、比例対5.2747倍、−14.0438対3.3398°C、19.8419対1.0000m/s、21.7603対3.9205mm。"></svg>
+<script type="application/json" id="scene-cloudRainAuditMap-trap">{"type":"cloudRainAuditMap","phase":"trap","g":9.8,"cp":1004,"Lv":2500000,"Rv":461.5,"Rd":287,"T0C":25,"Td0C":20,"p0Hpa":1000,"GammaEnvKkm":6.5,"zTopM":4000,"rhoW":1000,"eta":0.000018,"Cd":0.5,"rhoA":1.15,"wUp":1,"vMean":5,"LWCg":1,"rhoCloud":0.9,"rhoSub":1.1}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。上昇流との比較、Re の判定、減率の入替わり、露点の低下、指数関数、潜熱の符号、上限と実際の区別、蒸発と補給が監査点です。監査の手順は「Re を先に出したか」「厳密値で判定したか」「上限と実際を分けたか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい zLCL = 630.3335 m と R = 18.0000 mm/h です。次の⑦では、観測値から空気塊へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で 0.0121 対 +0.9879 m/s、罠②で 120.9877 対 6.7416 m/s、罠③で 9.7610 対 4.1818 K/km、罠④で 20.0000 対 18.8473 °C、罠⑤で比例 対 5.2747 倍、罠⑥で −14.0438 対 3.3398 °C、罠⑦で 19.8419 対 1.0000 m/s、罠⑧で 21.7603 対 3.9205 mm であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から露点・粒径・液水量へ戻る</h2>
+<p>逆算測定をします。雲底の逆算では、観測した雲底 1000.0000 m から露点差は <strong>7.9621 K</strong>、露点は Td = <strong>17.0379 °C</strong> が戻ります（125.0000 m/°C 近似の 8.0000 K と対照）。落下速度の逆算では、観測した 0.0500 m/s から粒径は r = <strong>20.3289 μm</strong> が戻ります。Re = 0.1299 でストークス式が有効であることを確認してから逆算します。雨量の逆算では、雨量 10.0000 mm/h・v = 5.0000 m/s から LWC = <strong>0.5556 g/m³</strong> が戻ります。暖まりの逆算では、暖まり 17.3836 K から Δqs = <strong>6.9812 g/kg</strong> が戻ります。直接の 7.1752 g/kg との差は、二経路の 2.7035 % をそのまま引き継ぎます。4経路が往復で元の観測値に戻ることが監査点です。図では、4経路の逆算の箱と逆算値の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>観測値</th><th>逆算</th><th>条件</th></tr>
+<tr><td>雲底 1000.0000 m</td><td>Td = 17.0379 °C（露点差 7.9621 K）</td><td>LCL の二分法を逆に解く</td></tr>
+<tr><td>落下速度 0.0500 m/s</td><td>r = 20.3289 μm（Re = 0.1299）</td><td>Re &lt; 1 を確認してからストークス逆算</td></tr>
+<tr><td>雨量 10.0000 mm/h</td><td>LWC = 0.5556 g/m³</td><td>R = LWC·v/ρw（v = 5.0000 m/s）</td></tr>
+<tr><td>暖まり 17.3836 K</td><td>Δqs = 6.9812 g/kg</td><td>cp·ΔT/Lv（差は二経路の 2.7035 %）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cloudRainAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。雲底1000.0000mからTd17.0379°C、落下0.0500m/sからr20.3289μm、雨量10.0000mm/hからLWC0.5556g/m³、暖まりからΔqs6.9812g/kg、逆算値の棒。"></svg>
+<script type="application/json" id="scene-cloudRainAuditMap-inverse">{"type":"cloudRainAuditMap","phase":"inverse","g":9.8,"cp":1004,"Lv":2500000,"Rv":461.5,"Rd":287,"T0C":25,"Td0C":20,"p0Hpa":1000,"GammaEnvKkm":6.5,"zTopM":4000,"rhoW":1000,"eta":0.000018,"Cd":0.5,"rhoA":1.15,"wUp":1,"vMean":5,"LWCg":1,"rhoCloud":0.9,"rhoSub":1.1}</script>
+<p>逆算測定の監査をします。決め手は「観測値を厳密値のまま戻し、往復で確かめる」です。雲底の逆算で LCL が 1000.0000 m に戻ること、粒径の逆算で Re を確認すること、Δqs の差が二経路の近似を引き継ぐことが監査点です。監査の手順は「逆算を往復したか」「式の有効性を確認したか」「近似の差を明記したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>Td = 17.0379 °C、r = 20.3289 μm、LWC = 0.5556 g/m³ です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 雲底 1000.0000 m から露点差 7.9621 K・Td = 17.0379 °C、落下 0.0500 m/s から r = 20.3289 μm（Re = 0.1299）、雨量 10.0000 mm/h から LWC = 0.5556 g/m³、暖まり 17.3836 K から Δqs = 6.9812 g/kg（直接 7.1752 g/kg との差は二経路の 2.7035 %）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：環境が対流を決め、冷たい雲でΓm→Γd</h2>
+<p>変化と極限を監査します。気温の変化では、T0 +1 K（露点固定）で RH = 69.0299 %、LCL = <strong>756.0396 m</strong>、雲底温度 18.6203 °C です。露点の変化では、Td +1 K で RH = 78.1084 %、LCL = <strong>504.9092 m</strong>、雲底温度 20.0716 °C、qs は 1.0665 倍です。Td = 15.0000 °C では RH = 53.2303 %、LCL = 1252.7570 m です。露点差→0 で LCL→0 になり、地表の霧になります。環境減率の変化では、5.0000 K/km で CAPE = <strong>0.0000 J/kg</strong>、CIN = −272.8458 J/kg で対流は起きません。8.0000 K/km では LFC = 940.0000 m、CIN = −17.6065 J/kg、CAPE = <strong>587.1098 J/kg</strong>、w上限 34.2669 m/s です。冷たい極限では Γm(−40.0000 °C, 300.0000 hPa) = <strong>8.9749 K/km</strong> で、Γd = 9.7610 K/km に近づきます（qs→0 で潜熱が効かない）。上昇流 5.0000 m/s で支えられる最大の粒は抗力式で r = <strong>0.5501 mm</strong>（Re = 351.4296）です。雹にはもっと強い上昇流が要ります。r→0 で v→0 になり、霧は落ちません。重力の変化（モデル）では、g = 1.6200 m/s²（月）で Γd = 1.6135 K/km、同じ露点差 5.0000 K でも LCL = <strong>3813.1286 m</strong> です（g = 3.7100 m/s² で 1665.0319 m）。<strong>空気が冷えて飽和し、潜熱が雲を暖め、粒が育って雨になる</strong>ことがこの監査の結論です。図では、環境減率と CAPE の棒、Γm の棒、地球・火星・月の LCL の棒、相対湿度の棒が見えます。これで監査は閉じます。es・RH・Γd・zLCL・Γm・Δqs・CAPE・vt・R という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>変化</th><th>RH（%）</th><th>LCL（m）</th><th>その他</th></tr>
+<tr><td>T0 +1 K</td><td>69.0299</td><td>756.0396</td><td>雲底 18.6203 °C</td></tr>
+<tr><td>Td +1 K</td><td>78.1084</td><td>504.9092</td><td>雲底 20.0716 °C・qs 1.0665 倍</td></tr>
+<tr><td>Td = 15.0000 °C</td><td>53.2303</td><td>1252.7570</td><td>露点差→0 で霧</td></tr>
+</table>
+<table>
+<tr><th>環境減率（K/km）</th><th>5.0000</th><th>6.5000</th><th>8.0000</th></tr>
+<tr><th>LFC（m）</th><td>なし</td><td>1590.0000</td><td>940.0000</td></tr>
+<tr><th>CIN（J/kg）</th><td>−272.8458</td><td>−54.6234</td><td>−17.6065</td></tr>
+<tr><th>CAPE（J/kg）</th><td>0.0000</td><td>196.8507</td><td>587.1098</td></tr>
+<tr><th>w上限（m/s）</th><td>0.0000</td><td>19.8419</td><td>34.2669</td></tr>
+</table>
+<table>
+<tr><th>重力</th><th>地球 9.8000</th><th>火星 3.7100</th><th>月 1.6200</th></tr>
+<tr><th>Γd（K/km）</th><td>9.7610</td><td>3.6952</td><td>1.6135</td></tr>
+<tr><th>LCL（m）</th><td>630.3335</td><td>1665.0319</td><td>3813.1286</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cloudRainAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。環境5.0でCAPE0.0000・8.0で587.1098J/kg、Γmが8.9749からΓd9.7610K/kmへ、地球630.3335・火星1665.0319・月3813.1286mのLCL、RHの棒。"></svg>
+<script type="application/json" id="scene-cloudRainAuditMap-limit">{"type":"cloudRainAuditMap","phase":"limit","g":9.8,"cp":1004,"Lv":2500000,"Rv":461.5,"Rd":287,"T0C":25,"Td0C":20,"p0Hpa":1000,"GammaEnvKkm":6.5,"zTopM":4000,"rhoW":1000,"eta":0.000018,"Cd":0.5,"rhoA":1.15,"wUp":1,"vMean":5,"LWCg":1,"rhoCloud":0.9,"rhoSub":1.1}</script>
+<p>変化と極限の監査をします。露点の変化では LCL が露点差で決まることが要点です。環境減率の変化では CAPE の有無が対流を決めることが要点です。極限では、冷たい雲で Γm が Γd に近づくこと、r→0 で霧が落ちないこと、モデルの適用範囲（Lv 一定・取り込みなし）が要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>T0 +1 K で LCL = 756.0396 m、環境 5.0000 K/km で CAPE = 0.0000 J/kg、冷たい極限で Γm = 8.9749 K/km、月で LCL = 3813.1286 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ T0 +1 K で RH = 69.0299 %・LCL = 756.0396 m、Td +1 K で RH = 78.1084 %・LCL = 504.9092 m・qs 1.0665 倍、Td = 15.0000 °C で LCL = 1252.7570 m、環境 5.0000 K/km で CAPE = 0.0000・CIN = −272.8458 J/kg、環境 8.0000 K/km で LFC = 940.0000 m・CAPE = 587.1098 J/kg、Γm(−40 °C) = 8.9749 K/km、上昇流 5.0000 m/s の最大粒 0.5501 mm、月で Γd = 1.6135 K/km・LCL = 3813.1286 m であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：雲と降水を監査しました。①飽和と露点の監査では、es = 32.2390 hPa、RH = 73.3524 %、増え方 6.0939 %/K を見ました。②断熱上昇と雲底の監査では、Γd = 9.7610 K/km、zLCL = 630.3335 m を見ました。③湿潤断熱と浮力の監査では、Γm = 4.1818 K/km、Δqs = 7.1752 g/kg、暖まり 17.3836 K、CAPE = 196.8507 J/kg を見ました。④落下と雨の監査では、雲粒 0.0121 m/s と雨滴 6.7416 m/s の入替わり、雨量 18.0000 mm/h を見ました。⑤グラフの監査では、T(z)・es(T)・v(r) の曲線の読み方を見ました。⑥罠の監査では、雲の落下・ストークス誤用・減率一定・雲底=露点・es比例・潜熱の符号・CAPE誤読・雨の到達の8つを見ました。⑦逆算測定では、雲底・落下速度・雨量・暖まりからの逆算を見ました。⑧変化と極限の監査では、環境減率と対流、冷たい極限 Γm→Γd、月の雲底を見ました。主シナリオの zLCL は 630.3335 m、Δqs は 7.1752 g/kg、CAPE は 196.8507 J/kg、R は 18.0000 mm/h です。飽和と露点・断熱上昇と雲底・湿潤断熱と浮力・落下と雨で切り分け、橋渡し量「es・RH・Γd・zLCL・Γm・Δqs・CAPE・vt・R」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="typhoon-surge-audit-map.html">組み合わせ問題LE：切り分けマップ第138問 台風（熱帯低気圧）と高潮の監査——気圧の落差が風を決め、潜熱が渦を養い、海が陸へ押し寄せる：切り分けマップ→回転と気圧場の監査→勾配風と最大風速の監査→潜熱とエネルギー収支の監査→高潮の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LE は渦全体のエネルギー収支の監査で、本問は空気塊1つの監査です。LE の +7 % はモデル近似で、本問の厳密値 6.0939 %/K と比べます。LE の雨 20.0000 mm/day は本問の雨量 18.0000 mm/h との対照です）、<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（IJ は相転移の熱量そのものの監査で、本問は潜熱が Γm と浮力を変える監査です。二経路の比 0.9730 は IJ の熱量の数え方で読みます）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCloudRainAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
