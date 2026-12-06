@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KB：切り分けマップ第109問 コンプトン散乱の監査——光はエネルギーと運動量の両方を運ぶ：切り分けマップ→光子運動量の監査→保存則とΔλの監査→反跳電子の監査→束縛電子と未シフト線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KB：切り分けマップ第109問 コンプトン散乱の監査——光はエネルギーと運動量の両方を運ぶ：切り分けマップ→光子運動量の監査→保存則とΔλの監査→反跳電子の監査→束縛電子と未シフト線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>コンプトン散乱を監査します。設定は、波長 λ<sub>0</sub> = 70.0000 pm の X線（E<sub>0</sub> = 17714.2857 eV、α<sub>0</sub> = E<sub>0</sub>/(m<sub>e</sub>c²) = 0.034666）が静止した自由電子に当たるモデルです。求めるものは、(1) 光子の運動量（p·c = E）、(2) 保存則から出る波長の伸び Δλ と散乱光子のエネルギー E′、(3) 反跳電子の角度 φ と運動エネルギー KE、(4) 束縛電子と未シフト線、(5) グラフの形、(6) 罠7つ、(7) 散乱波長からの逆算、(8) γ線への変化と後方散乱の極限、です。答えの一部は先に言っておくと、散乱角 θ = 90° では Δλ = <strong>2.4266 pm</strong>、λ′ = 72.4266 pm、E′ = 17120.7782 eV、電子の KE = 593.5075 eV、反跳角 φ = <strong>44.0239°</strong> です。Δλ は θ = 180° で最大 4.8532 pm になり、入射エネルギーをいくら上げても後方散乱光は <strong>255500.0 eV</strong> を超えません。核心は、<strong>光はエネルギーと運動量の両方を運び、散乱は2つの保存則を連立して初めて決まる</strong>という切り分けです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>エネルギー保存だけで解けると思うこと</strong>です。未知数は E′ と φ の2つで、エネルギー保存は式1つです。運動量保存を連立しなければ決まりません。2つ目は、<strong>Δλ が入射波長や物質で変わると思うこと</strong>です。Δλ = λ<sub>C</sub>(1−cosθ) は θ と λ<sub>C</sub> だけで決まり、λ<sub>0</sub> にも物質にもよりません。3つ目は、<strong>エネルギーを失った光子は遅くなると思うこと</strong>です。光速 c は不変であり、変わるのは波長が伸びることです。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→光子運動量の監査→保存則とΔλの監査→反跳電子の監査→束縛電子と未シフト線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「保存の切り分け（エネルギーだけでは決まらず、運動量と連立して初めて決まる）」「角度の切り分け（Δλ は θ だけで決まり、λ<sub>0</sub> と物質によらない）」「束縛の切り分け（自由電子はシフト線、原子全体の反跳は未シフト線）」「近似の切り分け（非相対論 KE は α が小さいときだけ使える）」です。橋渡し量は、p = h/λ（p·c = E）・Δλ = λ<sub>C</sub>(1−cosθ)・α = E/(m<sub>e</sub>c²)・φ（反跳角）・λ<sub>C</sub> です。</p>
+<p><strong>モデルの明記：</strong>モデル定数は hc = 1240.0000 eV·nm と m<sub>e</sub>c² = 511000.0000 eV です。コンプトン波長は λ<sub>C</sub> = hc/(m<sub>e</sub>c²) = 2.426614 pm で、実測 2.426310 pm との差 +0.0125% は定数の丸めであり、新しい物理ではありません（KA のリュードベリ注記と同じ扱いで、両者はその丸めの範囲で一致します）。入射 X線は λ<sub>0</sub> = 70.0000 pm、自由電子は静止しているとします。束縛の監査では、炭素原子の質量比 M<sub>C</sub>/m<sub>e</sub> = 21874.7、K殻の結合 284.0000 eV、価電子の結合 10.0000 eV を与えたモデルとして明示します。光子は E = hc/λ と p = h/λ（p·c = E）で扱い、電子は相対論的に扱います。非相対論の KE = p²/2m は監査の対象として誤差を数えます。表示は原則として小数4桁（β は小数6桁、γ線のエネルギーは小数2桁）とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>λ<sub>C</sub></td><td>2.426614 pm</td><td>hc/(m<sub>e</sub>c²)</td></tr>
+<tr><td>E<sub>0</sub>（λ<sub>0</sub> = 70.0000 pm）</td><td>17714.2857 eV</td><td>hc/λ<sub>0</sub></td></tr>
+<tr><td>Δλ（90°）</td><td>2.4266 pm</td><td>λ<sub>C</sub>(1−cosθ)</td></tr>
+<tr><td>E′（90°）</td><td>17120.7782 eV</td><td>E<sub>0</sub>/(1+α(1−cosθ))</td></tr>
+<tr><td>KE（90°）</td><td>593.5075 eV</td><td>E<sub>0</sub>−E′</td></tr>
+<tr><td>φ（90°）</td><td>44.0239°</td><td>cotφ = (1+α)tan(θ/2)</td></tr>
+<tr><td>Δλ（180°）</td><td>4.8532 pm</td><td>2λ<sub>C</sub></td></tr>
+<tr><td>後方散乱の上限</td><td>255500.0 eV</td><td>m<sub>e</sub>c²/2</td></tr>
+</table>
+<p>土台になっている問題：<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KA は E = hc/λ と分解能 R の監査でした。KB はその光子に運動量 p = h/λ を足し、R を可視光のシフトが見えない理由の計算に使います）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IS は運動量保存が系の選び方で決まる監査でした。KB は光子＋電子を系として保存を連立します）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は光子のエネルギー E = hc/λ の監査でした。KB はエネルギーに運動量を加えた散乱です）、<a href="grating-audit-map.html">組み合わせ問題JE：切り分けマップ第86問 回折格子の監査——主極大は d sinθ = mλ、鋭さは N が決める：切り分けマップ→主極大の監査→鋭さと分解能の監査→包絡線と欠落次数の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JE は分解能 R = mN の監査でした。KB は可視光のシフトが見えない理由を R で数えます）、<a href="compton-recoil-circle-map.html">組み合わせ問題HC：切り分けマップ第32問 コンプトン散乱→反跳電子→円運動→スクリーン変位の監査</a>（HC は Δλ の式を前提に、反跳電子を磁場の円運動とスクリーン変位まで送る監査でした。KB は式そのものを保存則から導き、束縛・近似・逆算・極限までを監査します）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で光子の運動量を監査します。②で保存則と Δλ を監査します。③で反跳電子を監査します。④で束縛電子と未シフト線を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①光子運動量の監査</td><td>p·c = E</td><td>運動量三角形</td><td><strong>17714.2857 eV</strong></td></tr>
+<tr><td>②保存則とΔλの監査</td><td>Δλ = λ<sub>C</sub>(1−cosθ)</td><td>θ の表と2経路一致</td><td><strong>2.4266 pm</strong></td></tr>
+<tr><td>③反跳電子の監査</td><td>cotφ = (1+α)tan(θ/2)</td><td>φ と KE、非相対論誤差</td><td><strong>44.0239°</strong></td></tr>
+<tr><td>④束縛電子と未シフト線の監査</td><td>KE と結合の大小</td><td>2本線としきい値</td><td><strong>57.9955°</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>E′/E<sub>0</sub> と φ の α 依存</td><td>重ねた曲線</td><td><strong>0.3333</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>保存・角度・近似への立ち返り</td><td>罠7つ</td><td><strong>33.3333%</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>λ′→λ<sub>C</sub>→m<sub>e</sub>c²</td><td>電子の質量と感度</td><td><strong>511000.0 eV</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>E′(180°)→m<sub>e</sub>c²/2</td><td>γ線と飽和</td><td><strong>255500.0 eV</strong></td></tr>
+</table>
+<ul>
+<li>① 光子運動量——p<sub>0</sub>·c = 17714.2857 eV、θ = 90° の三角形で p<sub>e</sub>·c = 24635.6848 eV です</li>
+<li>② 保存と Δλ——Δλ は 0.3251 pm（30°）から 4.8532 pm（180°）へ、E′ は 17632.3947 eV から 16565.7516 eV へです</li>
+<li>③ 反跳——φ は 74.5046°（30°）から 0.0000°（180°）へ、KE の最大は 1148.5341 eV です</li>
+<li>④ 束縛——原子反跳の Δλ は 1.109×10⁻⁴ pm、K殻のしきい値は θ = 57.9955° です</li>
+<li>⑤ グラフ——E′/E<sub>0</sub>（180°）は α<sub>0</sub> で 0.9352、α = 1 で 0.3333 です</li>
+<li>⑥ 罠：λ<sub>0</sub> 依存・保存の本数・光速・p²/2m・θ = φ・未シフト線・最大値、の7つです</li>
+<li>⑦ 逆算——λ′ = 72.4266 pm から λ<sub>C</sub> = 2.4266 pm、m<sub>e</sub>c² = 511000.0 eV です</li>
+<li>⑧ 極限——E′(180°) は 255500.0 eV へ、E′(90°) は 511000.0 eV へ飽和します</li>
+</ul>
+<p>図の縮尺：マップの下段は 46.0000 px/pm です。①の衝突の矢印は 0.0045 px/eV、運動量三角形は 0.0060 px/eV で、角度は実角度です。②は上段 20.0000 px/pm、下段 0.0700 px/eV、θ 軸は 1.7222 px/° です。③は上段 1.0500 px/°、下段 0.0850 px/eV です。④はスペクトル 46.4286 px/pm、KE の棒 0.2000 px/eV、R の棒 0.0011 px です。⑤は上段 140.0000 px/単位、下段 1.0500 px/° です。⑥は 0.00045 px/eV、40.0000 px/pm、2.0000 px/° です。⑦は λ′ 軸 3000.0000 px/pm、感度の棒 90.0000 px/%、閉じの棒 0.0004 px/eV です。⑧は横 86.1111 px/桁、縦 0.00038 px/eV です。縦横の縮尺が違うため図の角度は誇張されていますが（①を除く）、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-comptonScatteringAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、Δλの比較（30°で0.3251pm、90°で2.4266pm、180°で4.8532pm）。"></svg>
+<script type="application/json" id="scene-comptonScatteringAuditMap-map">{"type":"comptonScatteringAuditMap","phase":"map","hcEvNm":1240,"mec2Ev":511000,"lam0Pm":70,"lamCRealPm":2.426310,"massRatioC":21874.7,"kShellEv":284,"valenceEv":10,"visLamNm":500,"kaR":3676.1305,"gammaE0Ev":511000,"pairE0Ev":1022000,"hugeE0Ev":51100000,"obsLamp90Pm":72.4266}</script>
+
+<div class="step" id="step1">
+<h2>① 光子運動量の監査：光は運動量も運ぶ</h2>
+<p>光子の運動量を監査します。光子はエネルギー E = hc/λ と運動量 p = h/λ の両方を持ち、2つは p·c = E で結ばれます。入射 X線は λ<sub>0</sub> = 70.0000 pm で E<sub>0</sub> = 17714.2857 eV、運動量は p<sub>0</sub>·c = 17714.2857 eV です。KA は E = hc/λ の顔だけを使いましたが、散乱では運動量の顔が必須です。系は光子＋電子とし、運動量はベクトルとして保存します。θ = 90° では散乱光子が入射方向と直角に進むため、運動量三角形は直角三角形になります。斜辺は p<sub>e</sub>·c = √(E<sub>0</sub>²+E′²) = 24635.6848 eV、反跳角は φ = atan(E′/E<sub>0</sub>) = 44.0239° です。図では、衝突の3本の矢印（長さは p·c 比例）と、閉じた運動量三角形が見えます。三角形の角として現れる φ が、③の cotφ 公式と一致することが後の監査点です。次の②では、保存則と Δλ を監査します。</p>
+<svg class="fig" data-scene="scene-comptonScatteringAuditMap-momentum" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="衝突と運動量三角形。入射p0·c=17714.2857eV、散乱p′·c=17120.7782eV、反跳p_e·c=24635.6848eV。θ=90.0000°、φ=44.0239°。"></svg>
+<script type="application/json" id="scene-comptonScatteringAuditMap-momentum">{"type":"comptonScatteringAuditMap","phase":"momentum","hcEvNm":1240,"mec2Ev":511000,"lam0Pm":70,"lamCRealPm":2.426310,"massRatioC":21874.7,"kShellEv":284,"valenceEv":10,"visLamNm":500,"kaR":3676.1305,"gammaE0Ev":511000,"pairE0Ev":1022000,"hugeE0Ev":51100000,"obsLamp90Pm":72.4266}</script>
+<p>光子運動量の監査をします。決め手は「p·c = E、運動量はベクトルとして閉じる」です。θ = 90° で p<sub>e</sub>·c = 24635.6848 eV が √(E<sub>0</sub>²+E′²) と一致することと、φ = 44.0239° が atan(E′/E<sub>0</sub>) と一致することが、2つの監査点です。監査の手順は「p を h/λ で求めたか」「系を光子＋電子としたか」「三角形が閉じるか」です。次の②では、保存則と Δλ を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>p·c = E と運動量三角形です。次の②では、この保存をエネルギー保存と連立して Δλ を出します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 入射光子が E<sub>0</sub> = 17714.2857 eV・p<sub>0</sub>·c = 17714.2857 eV であること、θ = 90° で p<sub>e</sub>·c = 24635.6848 eV が √(E<sub>0</sub>²+E′²) と一致すること、φ = 44.0239° が atan(E′/E<sub>0</sub>) と一致すること、λ<sub>C</sub> = 2.426614 pm と実測との差 +0.0125% が定数の丸めであることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 保存則とΔλの監査：伸びはθだけ</h2>
+<p>保存則と Δλ を監査します。未知数は散乱光子のエネルギー E′ と反跳角 φ の2つです。エネルギー保存 E<sub>0</sub>+m<sub>e</sub>c² = E′+γm<sub>e</sub>c² と、運動量保存の2成分を連立すると、E′ = E<sub>0</sub>/(1+α(1−cosθ)) が出ます。波長で書くと Δλ = λ′−λ<sub>0</sub> = λ<sub>C</sub>(1−cosθ) となり、伸びは θ と λ<sub>C</sub> だけで決まります。表のとおり、Δλ は 30° で 0.3251 pm、90° で 2.4266 pm、180° で 4.8532 pm です。2経路の一致も監査します。保存則の連立から出る E′ 経由の λ′−λ<sub>0</sub> と、公式 λ<sub>C</sub>(1−cosθ) は厳密に一致します。小角近似 Δλ ≈ λ<sub>C</sub>θ²/2 の誤差は、10° で +0.2542%、30° で +2.3163%、45° で +5.3029% と、角度が増えると急に悪くなります。図では、Δλ(θ) の (1−cosθ) 曲線と小角近似の破線、E′(θ) の単調減少が見えます。次の③では、反跳電子を監査します。</p>
+<table>
+<tr><th>θ (°)</th><th>Δλ (pm)</th><th>λ′ (pm)</th><th>E′ (eV)</th><th>KE (eV)</th><th>φ (°)</th><th>p<sub>e</sub>·c (eV)</th><th>β</th><th>非相対論誤差</th></tr>
+<tr><td>30</td><td>0.3251</td><td>70.3251</td><td>17632.3947</td><td>81.8911</td><td>74.5046</td><td>9148.7360</td><td>0.017901</td><td>+0.0080%</td></tr>
+<tr><td>45</td><td>0.7107</td><td>70.7107</td><td>17536.2331</td><td>178.0526</td><td>66.8014</td><td>13490.7925</td><td>0.026392</td><td>+0.0174%</td></tr>
+<tr><td>60</td><td>1.2133</td><td>71.2133</td><td>17412.4760</td><td>301.8098</td><td>59.1474</td><td>17565.3256</td><td>0.034354</td><td>+0.0295%</td></tr>
+<tr><td>90</td><td>2.4266</td><td>72.4266</td><td>17120.7782</td><td>593.5075</td><td>44.0239</td><td>24635.6848</td><td>0.048155</td><td>+0.0581%</td></tr>
+<tr><td>120</td><td>3.6399</td><td>73.6399</td><td>16838.6925</td><td>875.5932</td><td>29.1618</td><td>29926.9593</td><td>0.058465</td><td>+0.0857%</td></tr>
+<tr><td>135</td><td>4.1425</td><td>74.1425</td><td>16724.5529</td><td>989.7328</td><td>21.8180</td><td>31819.5924</td><td>0.062149</td><td>+0.0968%</td></tr>
+<tr><td>180</td><td>4.8532</td><td>74.8532</td><td>16565.7516</td><td>1148.5341</td><td>0.0000</td><td>34280.0373</td><td>0.066934</td><td>+0.1124%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-comptonScatteringAuditMap-shift" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Δλ(θ)曲線とE′(θ)曲線。Δλは45°で0.7107pm、90°で2.4266pm、180°で4.8532pm。E′は90°で17120.7782eV、180°で16565.7516eV。"></svg>
+<script type="application/json" id="scene-comptonScatteringAuditMap-shift">{"type":"comptonScatteringAuditMap","phase":"shift","hcEvNm":1240,"mec2Ev":511000,"lam0Pm":70,"lamCRealPm":2.426310,"massRatioC":21874.7,"kShellEv":284,"valenceEv":10,"visLamNm":500,"kaR":3676.1305,"gammaE0Ev":511000,"pairE0Ev":1022000,"hugeE0Ev":51100000,"obsLamp90Pm":72.4266}</script>
+<p>保存則と Δλ の監査をします。決め手は「未知数2つに保存則2本、Δλ は θ だけ」です。E′ 経由と公式経由の Δλ が一致することと、小角近似の誤差が 45° で +5.3029% まで育つことが、2つの監査点です。監査の手順は「エネルギーと運動量を連立したか」「Δλ を λ′−λ<sub>0</sub> と λ<sub>C</sub>(1−cosθ) の両方で求めたか」「近似の誤差を数えたか」です。次の③では、反跳電子を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>Δλ は 0.3251/0.7107/1.2133/2.4266/3.6399/4.1425/4.8532 pm、E′ は 17632.3947 eV から 16565.7516 eV へ単調減少です。小角近似の誤差は +0.2542/+2.3163/+5.3029% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Δλ が 30° で 0.3251 pm・45° で 0.7107 pm・60° で 1.2133 pm・90° で 2.4266 pm・120° で 3.6399 pm・135° で 4.1425 pm・180° で 4.8532 pm であること、E′ が 17632.3947/17536.2331/17412.4760/17120.7782/16838.6925/16724.5529/16565.7516 eV であること、KE が 81.8911 eV から 1148.5341 eV へ増えること、E′ 経由と公式経由の Δλ が一致すること、小角近似の誤差が +0.2542/+2.3163/+5.3029% であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 反跳電子の監査：φは90°以下</h2>
+<p>反跳電子を監査します。反跳角は cotφ = (1+α)tan(θ/2) で決まります。φ は 30° で 74.5046°、90° で 44.0239°、180° で 0.0000° と、常に 90° 以下です。θ = 180° は正面衝突の反跳で、電子は入射方向へまっすぐ弾かれます。KE は 180° で最大 1148.5341 eV、β = 0.066934 です。非相対論の KE = p²/2m の誤差は、この X線域では最大でも +0.1124%（180°）と小さいですが、⑧の γ線では +33.3333% になります。近似が使えるのは α が小さいときだけです。ビリヤードの対称から θ = φ と置くのは誤りで、図の破線 φ = θ は φ 曲線と大きく離れています。次の④では、束縛電子と未シフト線を監査します。</p>
+<svg class="fig" data-scene="scene-comptonScatteringAuditMap-recoil" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="φ(θ)とKE(θ)。φは30°で74.5046°、90°で44.0239°、180°で0.0000°。KEは90°で593.5075eV、180°で1148.5341eV。K殻しきい値はθ=57.9955°。"></svg>
+<script type="application/json" id="scene-comptonScatteringAuditMap-recoil">{"type":"comptonScatteringAuditMap","phase":"recoil","hcEvNm":1240,"mec2Ev":511000,"lam0Pm":70,"lamCRealPm":2.426310,"massRatioC":21874.7,"kShellEv":284,"valenceEv":10,"visLamNm":500,"kaR":3676.1305,"gammaE0Ev":511000,"pairE0Ev":1022000,"hugeE0Ev":51100000,"obsLamp90Pm":72.4266}</script>
+<p>反跳電子の監査をします。決め手は「cotφ = (1+α)tan(θ/2)、φ は 90° 以下」です。φ(90°) = 44.0239° が①の三角形の角と一致することと、非相対論誤差が X線域で最大 +0.1124% に留まることが、2つの監査点です。監査の手順は「φ を cotφ の公式で求めたか」「KE を E<sub>0</sub>−E′ で求めたか」「p²/2m との誤差を数えたか」です。次の④では、束縛電子と未シフト線を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>φ は 74.5046/66.8014/59.1474/44.0239/29.1618/21.8180/0.0000°、KE は 81.8911 eV から 1148.5341 eV、β は 0.017901 から 0.066934 です。非相対論誤差は最大 +0.1124% です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ φ が 30° で 74.5046°・45° で 66.8014°・60° で 59.1474°・90° で 44.0239°・120° で 29.1618°・135° で 21.8180°・180° で 0.0000° と常に 90° 以下であること、p<sub>e</sub>·c が 9148.7360 eV から 34280.0373 eV へ増えること、β が 0.017901 から 0.066934 へ増えること、非相対論誤差が +0.0080% から +0.1124% へ増えることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 束縛電子と未シフト線の監査：2本線になる</h2>
+<p>束縛電子と未シフト線を監査します。電子が原子に強く束縛されていると、反跳するのは電子ではなく原子全体です。炭素原子の質量比 M<sub>C</sub>/m<sub>e</sub> = 21874.7 では、原子全体の反跳による Δλ は自由電子の 21874.7 分の1、90° で 1.109×10⁻⁴ pm、180° で 2.219×10⁻⁴ pm となり、図の縮尺では 0.0052 px と見えません。この散乱光は λ<sub>0</sub> = 70.0000 pm に残り、未シフト線となります。散乱スペクトルは、自由電子のシフト線と原子反跳の未シフト線の2本線です。どちらになるかは KE と結合エネルギーの大小で切り替わります。K殻（284.0000 eV）では KE = 284.0000 eV になる θ = 57.9955° が境目で、これより小さい θ では K殻電子は弾き出せず束縛として振る舞い、大きい θ では準自由です。E<sub>0</sub>/結合 = 62.3742 です。価電子（10.0000 eV）の境目は θ = 10.3571° で、ほぼ全角度で準自由です。可視光 500.0000 nm では Δλ(90°) = 2.4266 pm は同じですが、相対変化は 4.853×10⁻⁶、ΔE = 1.204×10⁻⁵ eV と小さく、分離に必要な分解能は R = 206048.3871 で、KA の格子の R = 3676.1305 の 56.0503倍です。シフト自体は存在しても、可視光では見えません。次の⑤では、グラフを監査します。</p>
+<svg class="fig" data-scene="scene-comptonScatteringAuditMap-bound" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="2本線スペクトル。未シフト70.0000pm、シフト90°で72.4266pm、180°で74.8532pm。原子反跳は1.109e-4pm。K殻しきい値284.0000eVはθ=57.9955°。可視光に必要なRは206048.3871でKAの56.0503倍。"></svg>
+<script type="application/json" id="scene-comptonScatteringAuditMap-bound">{"type":"comptonScatteringAuditMap","phase":"bound","hcEvNm":1240,"mec2Ev":511000,"lam0Pm":70,"lamCRealPm":2.426310,"massRatioC":21874.7,"kShellEv":284,"valenceEv":10,"visLamNm":500,"kaR":3676.1305,"gammaE0Ev":511000,"pairE0Ev":1022000,"hugeE0Ev":51100000,"obsLamp90Pm":72.4266}</script>
+<p>束縛電子と未シフト線の監査をします。決め手は「反跳する質量が Δλ を決める」です。原子反跳の Δλ が自由電子の 21874.7 分の1であることと、K殻の境目が θ = 57.9955° であることが、2つの監査点です。監査の手順は「Δλ を反跳質量で割ったか」「KE を結合エネルギーと比べたか」「必要な R を λ/Δλ で求めたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>原子反跳の Δλ は 1.109×10⁻⁴ pm（90°）と 2.219×10⁻⁴ pm（180°）で、未シフト線は 70.0000 pm に残ります。K殻の境目は 57.9955°、価電子は 10.3571°、可視光に必要な R は 206048.3871（56.0503倍）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 原子全体の反跳で Δλ が 90° で 1.109×10⁻⁴ pm・180° で 2.219×10⁻⁴ pm と自由電子の 21874.7 分の1になること、K殻の境目が θ = 57.9955°・価電子が 10.3571° であること、E<sub>0</sub>/結合 = 62.3742 であること、可視光 500.0000 nm で Δλ = 2.4266 pm・相対変化 4.853×10⁻⁶・ΔE = 1.204×10⁻⁵ eV・必要な R = 206048.3871 が KA の 3676.1305 の 56.0503倍であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：αで形が変わる</h2>
+<p>グラフを監査します。Δλ(θ) は 0 から 4.8532 pm への (1−cosθ) 曲線で、α によらず同じ形です。E′(θ) は単調減少ですが、落ち方は α で変わります。E′/E<sub>0</sub> の 180° 値は、α<sub>0</sub> = 0.034666 で 0.9352、α = 1 で 0.3333 です。X線では後方散乱でもエネルギーの 93.52% が残りますが、γ線では 33.33% しか残りません。φ(θ) は 90° から 0° へ下がり、φ(90°) は α<sub>0</sub> で 44.0239°、α = 1 で 26.5651° と、α が大きいほど電子は前方へ寄ります。3つのグラフは、Δλ の α 非依存、E′/E<sub>0</sub> の α 依存、φ の α 依存と、形から橋渡し量が読めます。図では、E′/E<sub>0</sub> と φ を α<sub>0</sub> と α = 1 で重ねて見えます。次の⑥では、罠7つを監査します。</p>
+<svg class="fig" data-scene="scene-comptonScatteringAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの重ね。E′/E0はα=1の90°で255500.00eV、180°で170333.33eV、α0の180°で16565.7516eV。φ(90°)はα0で44.0239°、α=1で26.5651°。"></svg>
+<script type="application/json" id="scene-comptonScatteringAuditMap-graph">{"type":"comptonScatteringAuditMap","phase":"graph","hcEvNm":1240,"mec2Ev":511000,"lam0Pm":70,"lamCRealPm":2.426310,"massRatioC":21874.7,"kShellEv":284,"valenceEv":10,"visLamNm":500,"kaR":3676.1305,"gammaE0Ev":511000,"pairE0Ev":1022000,"hugeE0Ev":51100000,"obsLamp90Pm":72.4266}</script>
+<p>グラフの監査をします。決め手は「Δλ は α によらず、E′/E<sub>0</sub> と φ は α で変わる」です。E′/E<sub>0</sub>(180°) が 0.9352 と 0.3333 に分かれることと、φ(90°) が 44.0239° と 26.5651° に分かれることが、2つの監査点です。監査の手順は「曲線上の点が②③⑧の数値と一致するか」「α を変えたとき何が不変かを確認したか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>E′/E<sub>0</sub>(180°) は α<sub>0</sub> で 0.9352、α = 1 で 0.3333 です。φ(90°) は 44.0239° と 26.5651° です。Δλ はどちらの α でも 2.4266 pm（90°）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ E′/E<sub>0</sub>(180°) が α<sub>0</sub> で 0.9352・α = 1 で 0.3333 であること、φ(90°) が α<sub>0</sub> で 44.0239°・α = 1 で 26.5651° であること、Δλ(90°) = 2.4266 pm が α によらないこと、E′(θ) が単調減少で φ(θ) が 90° から 0° へ下がることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「Δλ は λ<sub>0</sub> や物質で変わる」——角度の取り違えです。Δλ = λ<sub>C</sub>(1−cosθ) は θ と λ<sub>C</sub> だけで決まり、可視光でも X線でも 90° で 2.4266 pm です。罠②：「エネルギー保存だけで解ける」——保存の本数の誤りです。未知数2つ（E′、φ）に式1つでは決まらず、運動量保存が必須です（IS の系の切り分け）。罠③：「光子はエネルギーを失うと遅くなる」——光速の誤りです。c は不変で、λ が伸びます。罠④：「電子の KE はいつも p²/2m」——近似の誤りです。γ線の後方散乱では非相対論値が +33.3333% 高くなります。罠⑤：「θ = φ（ビリヤードの対称）」——角度の誤りです。φ(90°) = 44.0239° で、φ は常に 90° 以下です。罠⑥：「未シフト線は散乱していない光」——束縛の誤りです。原子全体の反跳で Δλ が 21874.7 分の1になった散乱光です。罠⑦：「Δλ の最大は λ<sub>C</sub>」——最大値の誤りです。180° で 2λ<sub>C</sub> = 4.8532 pm です。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①λ<sub>0</sub> 依存</td><td>Δλ は λ<sub>0</sub> や物質で変わる</td><td>θ と λ<sub>C</sub> だけ。90° で 2.4266 pm</td></tr>
+<tr><td>②保存の本数</td><td>エネルギー保存だけで解ける</td><td>未知数2つに保存則2本が必須</td></tr>
+<tr><td>③光速</td><td>光子は遅くなる</td><td>c は不変、λ が伸びる</td></tr>
+<tr><td>④p²/2m</td><td>KE はいつも p²/2m</td><td>γ線後方散乱で +33.3333% の誤差</td></tr>
+<tr><td>⑤θ = φ</td><td>ビリヤードの対称</td><td>φ(90°) = 44.0239°、φ は 90° 以下</td></tr>
+<tr><td>⑥未シフト線</td><td>散乱していない光</td><td>原子反跳で Δλ が 21874.7 分の1の散乱光</td></tr>
+<tr><td>⑦最大値</td><td>Δλ の最大は λ<sub>C</sub></td><td>180° で 2λ<sub>C</sub> = 4.8532 pm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-comptonScatteringAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。γ線KEの厳密値と非相対論値（誤差+11.3270%、+25.0000%、+33.3333%）。Δλの最大は2.4266pmではなく4.8532pm。φ(90°)は90.0000°ではなく44.0239°。"></svg>
+<script type="application/json" id="scene-comptonScatteringAuditMap-trap">{"type":"comptonScatteringAuditMap","phase":"trap","hcEvNm":1240,"mec2Ev":511000,"lam0Pm":70,"lamCRealPm":2.426310,"massRatioC":21874.7,"kShellEv":284,"valenceEv":10,"visLamNm":500,"kaR":3676.1305,"gammaE0Ev":511000,"pairE0Ev":1022000,"hugeE0Ev":51100000,"obsLamp90Pm":72.4266}</script>
+<p>罠の検出には、保存・角度・近似への立ち返りが必要です。「保存則は何本か、その量は θ だけで決まるか、その近似は α が小さいときのものか」に立ち返れば、7つの罠はすべて防げます。④の罠では誤差 +33.3333% の有無が、⑤の罠では φ = 44.0239° が検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 2.4266 pm の λ<sub>0</sub> 非依存、罠④は +33.3333%、罠⑤は 44.0239°、罠⑥は 21874.7 分の1、罠⑦は 4.8532 pm です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Δλ が λ<sub>0</sub> と物質によらず θ と λ<sub>C</sub> だけで決まること、未知数2つにエネルギーと運動量の保存2本が必須であること、光子は遅くならず λ が伸びること、γ線後方散乱で非相対論 KE が +33.3333% 高いこと、φ(90°) = 44.0239° で θ ≠ φ であること、未シフト線が原子反跳の散乱光であること、Δλ の最大が 2λ<sub>C</sub> = 4.8532 pm であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：λ′から電子の質量へ</h2>
+<p>逆算を監査します。θ = 90° の散乱波長 λ′ = 72.4266 pm を測ると、Δλ = λ′−λ<sub>0</sub> = 2.4266 pm（厳密値 2.426614 pm）が得られ、これはそのまま λ<sub>C</sub> です。λ<sub>C</sub> = hc/(m<sub>e</sub>c²) を逆向きに使うと m<sub>e</sub>c² = hc/λ<sub>C</sub> = 511000.0 eV と、散乱の測定から電子の質量へ戻れます。感度も監査します。m<sub>e</sub> の変化は dm/m = −dλ′/λ<sub>C</sub> で、λ′ の測定誤差 +0.0100 pm で −0.4121%（有限差分の厳密値は −0.4104%）、+0.0500 pm で −2.0605%（厳密値は −2.0189%）です。符号は、λ′ が大きいほど m<sub>e</sub> は小さい、です。表示の丸めも数えます。表示値 2.4266 pm で割ると 511003.0495 eV となり、厳密値との差 +0.0006% は表示の丸めに帰属します。逆算の閉じは、511000.0 eV から λ<sub>C</sub> = 2.4266 pm を経て λ′ = 72.4266 pm へ戻れることです。図では、測定→λ<sub>C</sub>→m<sub>e</sub>c² の鎖、λ′ 軸の誤差、感度の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<svg class="fig" data-scene="scene-comptonScatteringAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。λ′(90°)=72.4266pmからλ_C=2.4266pm、m_ec²=511000.0eV。感度は+0.0100pmで-0.4121%、+0.0500pmで-2.0605%。"></svg>
+<script type="application/json" id="scene-comptonScatteringAuditMap-inverse">{"type":"comptonScatteringAuditMap","phase":"inverse","hcEvNm":1240,"mec2Ev":511000,"lam0Pm":70,"lamCRealPm":2.426310,"massRatioC":21874.7,"kShellEv":284,"valenceEv":10,"visLamNm":500,"kaR":3676.1305,"gammaE0Ev":511000,"pairE0Ev":1022000,"hugeE0Ev":51100000,"obsLamp90Pm":72.4266}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。λ′ から Δλ = λ<sub>C</sub> を割り出し、λ<sub>C</sub> から m<sub>e</sub>c² を割り出します。感度の符号と、表示の丸め +0.0006% の帰属が監査点です。逆算の閉じの点検は、得られた値から 72.4266 pm へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>λ′ = 72.4266 pm から λ<sub>C</sub> = 2.4266 pm、m<sub>e</sub>c² = 511000.0 eV です。感度は +0.0100 pm で −0.4121%（厳密値 −0.4104%）、+0.0500 pm で −2.0605%（厳密値 −2.0189%）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ λ′(90°) = 72.4266 pm から Δλ = λ<sub>C</sub> = 2.4266 pm（厳密値 2.426614 pm）が得られ m<sub>e</sub>c² = 511000.0 eV へ戻れること、感度が +0.0100 pm で −0.4121%（厳密値 −0.4104%）・+0.0500 pm で −2.0605%（厳密値 −2.0189%）と負の符号であること、表示値で割った 511003.0495 eV との差 +0.0006% が表示の丸めであることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：後方散乱の上限</h2>
+<p>変化と極限を監査します。変化A（γ線、E<sub>0</sub> = 511000.0000 eV、α = 1）：90° では E′ = 255500.00 eV、KE = 255500.00 eV とエネルギーが半分ずつに分かれ、φ = 26.5651°、β = 0.745356、非相対論誤差は +25.0000% です。180° では E′ = 170333.33 eV、KE = 340666.67 eV、γ = 1.666667、β = 0.800000 ちょうど、誤差は +33.3333%、λ′ = 7.2798 pm です。45° では E′ = 395237.59 eV、KE = 115762.41 eV、φ = 50.3607°、β = 0.579037、誤差 +11.3270% です。変化B（対生成の境目、E<sub>0</sub> = 1022000.0000 eV、α = 2）：E′(180°) = 204400.00 eV、KE = 817600.00 eV、β = 0.923077、E′(90°) = 340666.67 eV、β = 0.903508 です。極限A（E<sub>0</sub>→∞）：E′(180°)→255500.0 eV（m<sub>e</sub>c²/2）、E′(90°)→511000.0 eV（m<sub>e</sub>c²）へ飽和します。E<sub>0</sub> = 51100000.0000 eV でも E′(180°) = 254228.86 eV で、後方散乱光のエネルギーは入射をいくら上げても 255500.0 eV を超えません。余分はすべて電子の KE へ回ります。極限B（α→0）：E′→E<sub>0</sub>、Δλ の相対変化→0 で、④の可視光の見えなさへつながります。図では、E′(180°) と E′(90°) の飽和曲線と漸近線が見えます。これで監査は閉じます。p·c = E・Δλ・α・φ・λ<sub>C</sub> という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>入射</th><th>θ (°)</th><th>E′ (eV)</th><th>KE (eV)</th><th>φ (°)</th><th>β</th><th>非相対論誤差</th></tr>
+<tr><td>γ線（α = 1）</td><td>45</td><td>395237.59</td><td>115762.41</td><td>50.3607</td><td>0.579037</td><td>+11.3270%</td></tr>
+<tr><td>γ線（α = 1）</td><td>90</td><td>255500.00</td><td>255500.00</td><td>26.5651</td><td>0.745356</td><td>+25.0000%</td></tr>
+<tr><td>γ線（α = 1）</td><td>180</td><td>170333.33</td><td>340666.67</td><td>0.0000</td><td>0.800000</td><td>+33.3333%</td></tr>
+<tr><td>対生成の境目（α = 2）</td><td>90</td><td>340666.67</td><td>681333.33</td><td>18.4349</td><td>0.903508</td><td>—</td></tr>
+<tr><td>対生成の境目（α = 2）</td><td>180</td><td>204400.00</td><td>817600.00</td><td>0.0000</td><td>0.923077</td><td>—</td></tr>
+</table>
+<svg class="fig" data-scene="scene-comptonScatteringAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。E′(180°)はα=1で170333.33eV（β=0.800000）、α=2で204400.00eV（β=0.923077）、E0=51100000eVで254228.86eV。漸近線は255500.0eVと511000.0eV。"></svg>
+<script type="application/json" id="scene-comptonScatteringAuditMap-limit">{"type":"comptonScatteringAuditMap","phase":"limit","hcEvNm":1240,"mec2Ev":511000,"lam0Pm":70,"lamCRealPm":2.426310,"massRatioC":21874.7,"kShellEv":284,"valenceEv":10,"visLamNm":500,"kaR":3676.1305,"gammaE0Ev":511000,"pairE0Ev":1022000,"hugeE0Ev":51100000,"obsLamp90Pm":72.4266}</script>
+<p>変化と極限の監査をします。Aでは、α = 1 でエネルギーが半分ずつに分かれることと、β = 0.800000 のちょうどよい値が要点です。Bでは、対生成の境目でも E′(180°) が 204400.00 eV と上限の下にあることが要点です。極限では、E′(180°) の飽和 255500.0 eV と E′(90°) の飽和 511000.0 eV を切り分けることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>γ線は 90° で 255500.00 eV ずつ、180° で E′ = 170333.33 eV・β = 0.800000 です。対生成の境目は E′(180°) = 204400.00 eV、β = 0.923077 です。極限は 255500.0 eV と 511000.0 eV です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ γ線（α = 1）が 45° で E′ = 395237.59 eV・KE = 115762.41 eV・φ = 50.3607°・β = 0.579037・誤差 +11.3270%、90° で E′ = 255500.00 eV・KE = 255500.00 eV・φ = 26.5651°・β = 0.745356・誤差 +25.0000%、180° で E′ = 170333.33 eV・KE = 340666.67 eV・γ = 1.666667・β = 0.800000・誤差 +33.3333%・λ′ = 7.2798 pm であること、対生成の境目（α = 2）が E′(180°) = 204400.00 eV・KE = 817600.00 eV・β = 0.923077 であること、E<sub>0</sub> = 51100000.0000 eV でも E′(180°) = 254228.86 eV で上限 255500.0 eV を超えないことを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第109問です。切り分けでは、光はエネルギーと運動量の両方を運び、散乱は2つの保存則を連立して初めて決まることを見ました。①光子運動量の監査では、p·c = E と運動量三角形を見ました。②保存則とΔλの監査では、Δλ = λ<sub>C</sub>(1−cosθ) が θ だけで決まることを見ました。③反跳電子の監査では、φ が 90° 以下で非相対論誤差が α で育つことを見ました。④束縛電子と未シフト線の監査では、反跳する質量が2本線を分けることを見ました。⑤グラフの監査では、Δλ の不変と E′/E<sub>0</sub>・φ の α 依存を見ました。⑥罠の監査では、保存の本数など7つの取り違えを見ました。⑦逆算測定では、散乱波長から電子の質量へ戻る手順を見ました。⑧変化と極限の監査では、後方散乱光の上限 255500.0 eV を見ました。保存・角度・束縛・近似で切り分け、橋渡し量「p·c = E・Δλ・α・φ・λ<sub>C</sub>」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KA は E = hc/λ の監査です。KB の p = h/λ はその光子のもう一つの顔です）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IS は系の切り分けの監査です。KB の連立はその光子＋電子版です）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IY は E = hc/λ の監査です。KB はエネルギーに運動量を加えた散乱です）、<a href="grating-audit-map.html">組み合わせ問題JE：切り分けマップ第86問 回折格子の監査——主極大は d sinθ = mλ、鋭さは N が決める：切り分けマップ→主極大の監査→鋭さと分解能の監査→包絡線と欠落次数の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JE は R = mN の監査です。KB の 206048.3871 はその分解能の応用です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboComptonScatteringAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
