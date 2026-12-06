@@ -1916,6 +1916,13 @@
   <p id="progress-combo-semiconductor-pn-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題KF：切り分けマップ第113問 太陽電池と光検出の監査——光は電流になり、電圧は対数で決まる：切り分けマップ→光子の監査→電流の監査→電圧の監査→最大電力点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第113問。光子の切り分け（Eg=1.1200eVより大きい光子だけが対を作り余剰は熱。損失は1000→770→448→252.6657→210.6438W/m²と段階で切り分ける）と電流の切り分け（Jsc=qΦ=40.0000mA/cm²、感度Rはλに比例しλg=1107.1429nmで切れる）と電圧の切り分け（Voc=Vt·ln(Jsc/J0+1)=0.631664VはEg/qの56.3986%。光10倍で+0.059579V）と電力の切り分け（Vm=0.551325V・FF=0.833686・η=21.0644%。影1枚で70.6678%損失、バイパスで2.7778%）（切り分けマップ→光子→電流→電圧→最大電力点→グラフ→罠→逆算→変化と極限）で切り、橋渡し量（Φ・Jsc・Voc・J0・FF・R）でつなぐ。設定はSi Eg=1.1200eV・G=1000.0000W/m²・Φ=2.5000×10²¹m⁻²s⁻¹・J0=1.0000×10⁻¹²A/cm²・面積100.0000cm²・300K。KE（半導体とp-n接合）とは違い、KEは接合そのものの監査で、KFは光を入れた接合の電流・電圧・電力の監査。IY（光電効果）とは違い、IYは電子が外へ出る外部光電効果の監査で、KFは対ができて電流になる内部光電効果で境目はEgの監査。KA（原子スペクトル）とは違い、KAは準位差とボルツマン因子の監査で、KFは同じ指数がVocとJ0(T)を決める監査。JZ（眼とカメラ）とは違い、JZは検出側の監査で、KFのR(λ)はセンサーの量子効率の側の監査。①光子：400nmは熱63.8710%、1200nmは対なし。②電流：Rはλgで0.8929A/Wから0へ、Pmin=2.8182×10⁻¹⁴W。③電圧：KE小セル0.505062Vとの差は比Isc/Is。④最大電力点：Rsで20.3368mW/cm²、36直列75.8318W。⑤グラフ：面積比FFと対数直線0.059579V/桁。⑥罠：Voc=Eg/q、光2倍で電圧2倍、Rのλg切れ、効率=Eg/E、FF=1、直列電流と影、温度。⑦逆算：感度×1.4718/×0.6794、λg→Eg。⑧変化と極限：330Kで18.6029%、集光×100で25.6358%、タンデム30.9620%、T→0でVoc→1.1200V。橋渡し量は「Φ・Jsc・Voc・J0・FF・R」。</p>
+  <p><a href="content/mechanics/solar-cell-audit-map.html">切り分けマップ第113問 太陽電池と光検出の監査——光は電流になり、電圧は対数で決まる：切り分けマップ→光子の監査→電流の監査→電圧の監査→最大電力点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-solar-cell-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2757,6 +2764,8 @@
       p.comboXrayAttenuationAuditMapDone ? '進捗：組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-semiconductor-pn-audit-map').textContent =
       p.comboSemiconductorPnAuditMapDone ? '進捗：組み合わせ問題KE：切り分けマップ第112問 半導体とp-n接合の監査——ドーピングは少数派を決め、接合は指数で開く：切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KE：切り分けマップ第112問 半導体とp-n接合の監査——ドーピングは少数派を決め、接合は指数で開く：切り分けマップ→ドーピングと質量作用の監査→内蔵電位の監査→空乏層の監査→ダイオード方程式の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-solar-cell-audit-map').textContent =
+      p.comboSolarCellAuditMapDone ? '進捗：組み合わせ問題KF：切り分けマップ第113問 太陽電池と光検出の監査——光は電流になり、電圧は対数で決まる：切り分けマップ→光子の監査→電流の監査→電圧の監査→最大電力点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KF：切り分けマップ第113問 太陽電池と光検出の監査——光は電流になり、電圧は対数で決まる：切り分けマップ→光子の監査→電流の監査→電圧の監査→最大電力点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3107,6 +3116,7 @@
     document.getElementById('progress-combo-pair-production-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-xray-attenuation-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-semiconductor-pn-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-solar-cell-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
