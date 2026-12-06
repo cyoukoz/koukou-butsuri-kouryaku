@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LD：切り分けマップ第137問 津波の伝播と浅水増幅の監査——深海では速く低く、浅瀬で遅く高くなる：切り分けマップ→生成の監査→伝播と分散の監査→浅水増幅の監査→到達と遡上の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LD：切り分けマップ第137問 津波の伝播と浅水増幅の監査——深海では速く低く、浅瀬で遅く高くなる：切り分けマップ→生成の監査→伝播と分散の監査→浅水増幅の監査→到達と遡上の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>津波の伝播と浅水増幅を監査します。設定は、重力加速度 g = 9.8000 m/s²、海水の密度 ρ = 1025.0000 kg/m³、深海の水深 h0 = 4000.0000 m、波源長 Ls = 100.0000 km、波峰幅 W = 500.0000 km、海底隆起 Δ = 1.0000 m、砕波基準 A/h = 0.3900（モデル値）、伝播距離 8000.0000 km（うち 7800.0000 km は h = 4000.0000 m、200.0000 km は平均 h = 50.0000 m）、海岸斜面 1/100、湾の水深 20.0000 m、湾の長さ 3500.0000 m、湾共鳴増幅 1.8000 倍（モデル値）です。求めるものは、(1) 生成、(2) 伝播と分散、(3) 浅水増幅、(4) 到達と遡上、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、深海の波速は <strong>c0 = 197.9899 m/s</strong>、周期は <strong>T = 1010.1525 s</strong>、水深 10.0000 m での振幅は <strong>A10 = 2.2361 m</strong>、到達時間は <strong>t = 13.4531 h</strong>、遡上高は <strong>R = 4.4721 m</strong> です。核心は、<strong>周期 T が伝播の間ずっと保たれるため、水深が浅くなると波速と波長が落ち、エネルギーフラックスの保存が振幅を h^(−1/4) で押し上げる</strong>という切り分けです。LC（潮汐力と海の潮汐）は月の重力の差が周期 12.4206 h の潮を作り、湾の共鳴 4L/c が潮差を増幅する監査でした。本問の湾共鳴も同じ 4L/c ですが、周期は 1010.1525 s の重力波です。IX（進行波）は波形が v = λ/T で進み媒質は進まない監査でした。本問では λ 自体が水深で変わり、分散が主題になります。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「津波は潮の波だ」と思うこと</strong>です。M2周期との比は 44.2648 倍で、津波は海底の隆起が作る重力波です。2つ目は、<strong>「深海でも巨大な波だ」と思うこと</strong>です。深海の振幅は 0.5000 m、最大傾斜は 1.5708×10⁻⁵ rad で、船は気づきません。3つ目は、<strong>「振幅は水深に反比例する」と思うこと</strong>です。正しくは A ∝ h^(−1/4) で、水深 10.0000 m では 2.2361 m です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→生成の監査→伝播と分散の監査→浅水増幅の監査→到達と遡上の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「生成の切り分け（海底隆起 Δ と初期水面、両方向への分裂 A0 = Δ/2、位置エネルギーと等配分）」「伝播と分散の切り分け（厳密分散 ω² = gk·tanh(kh)。kh≪1 が浅水で c = √(gh)、kh≫1 が深水で c = √(gλ/2π)）」「浅水増幅の切り分け（フラックス保存 E·cg = 一定から A ∝ h^(−1/4)、周期一定から λ = cT ∝ √h、砕波 A/h = 0.3900）」「到達と遡上の切り分け（到達時間は区間ごとの和、遡上は反射で2倍、湾共鳴は L = Tc/4）」です。橋渡し量は、Δ・c・T・λ・A・F・t・R です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、λ0 = 2Ls、c0 = √(gh0)、T = λ0/c0、初期位置エネルギー PE0 = ρgΔ²LsW/4、エネルギー密度 E = ½ρgA²、フラックス F = E·c、厳密分散 ω² = gk·tanh(kh)、群速度 cg = (c/2)(1+2kh/sinh(2kh))、グリーンの法則 A = A0(h0/h)^(1/4)、λ = cT、砕波 h_break = (A0·h0^(1/4)/0.3900)^0.8、非線形の波峰・谷速度 √(g(h±A))、到達時間 t = D1/c0 + D2/√(g·50)、遡上 R = 2A、浸水距離 R×100、湾共鳴 L = Tc/4、逆算 h_eff = (D/t)²/g です。砕波基準 0.3900 と湾共鳴増幅 1.8000 倍はモデル値です。表示は原則として小数4桁とし、小さい量は仮数4桁の ×10ⁿ 形で表示します。判定はすべて厳密な値から行い、丸めた表示からは判定しません。図の波形と斜面は模式・誇張と明記し、棒の長さは物理量×縮尺で決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>c0</td><td>197.9899 m/s</td><td>√(gh0)（712.7636 km/h）</td></tr>
+<tr><td>T</td><td>1010.1525 s（16.8359 min）</td><td>λ0/c0（伝播中は一定）</td></tr>
+<tr><td>A10</td><td>2.2361 m</td><td>A0(h0/10)^(1/4)（グリーンの法則）</td></tr>
+<tr><td>t</td><td>48431.0283 s（13.4531 h）</td><td>区間ごとの和</td></tr>
+<tr><td>R</td><td>4.4721 m</td><td>2A10（反射で2倍）</td></tr>
+<tr><td>F</td><td>248601.0666 W/m</td><td>E·c（全水深で保存）</td></tr>
+</table>
+<p>土台になっている問題：<a href="tide-audit-map.html">組み合わせ問題LC：切り分けマップ第136問 潮汐力と海の潮汐の監査——月の重力の「差」が二つの満ち潮を作り、共鳴が湾を増幅する：切り分けマップ→潮汐力の監査→平衡潮汐の監査→太陽潮と大潮・小潮の監査→周期と動的潮汐の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LC は月の重力の差と周期 12.4206 h の伝播・湾共鳴 4L/c の監査で、本問は周期 1010.1525 s の重力波の伝播と浅水増幅の監査です。c = √(gh) と湾共鳴 4L/c は LC から引き継ぎます）、<a href="travelling-wave-audit-map.html">組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IX は v = λ/T と波形・媒質の区別の監査で、本問では λ が水深で圧縮され、分散と水深依存が主題です。T が一定で λ = cT が変わる読みは IX の延長です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で生成を監査します。②で伝播と分散を監査します。③で浅水増幅を監査します。④で到達と遡上を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①生成の監査</td><td>A0 = Δ/2、PE0 = ρgΔ²LsW/4</td><td>分裂と等配分</td><td><strong>197.9899 m/s</strong></td></tr>
+<tr><td>②伝播と分散の監査</td><td>ω² = gk·tanh(kh)、kh の判定</td><td>浅水と深水の切り分け</td><td><strong>197.4714 m/s</strong></td></tr>
+<tr><td>③浅水増幅の監査</td><td>F = 一定、A ∝ h^(−1/4)、λ = cT</td><td>増幅と砕波</td><td><strong>2.2361 m</strong></td></tr>
+<tr><td>④到達と遡上の監査</td><td>t = 区間の和、R = 2A、L = Tc/4</td><td>到達と遡上</td><td><strong>13.4531 h</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>分散曲線・グリーン曲線</td><td>曲線の束を読む</td><td><strong>6.4082 m</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>15.8533 倍</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から波源へ戻る</td><td>h_eff・A0・Ls の逆算</td><td><strong>2784.2390 m</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>Δ²・kh→0・T = M2</td><td>変化と近似の限界</td><td><strong>8852.9520 km</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-tsunamiShoalingAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。c0197.9899m/s、厳密c197.4714m/s、A102.2361m、到達13.4531h、砕波6.4082m、罠15.8533倍、逆算2784.2390m、M2波長8852.9520kmと振幅の棒。"></svg>
+<script type="application/json" id="scene-tsunamiShoalingAuditMap-map">{"type":"tsunamiShoalingAuditMap","phase":"map","g":9.8,"rho":1025,"h0":4000,"LsKm":100,"WKm":500,"Delta":1,"breakRatio":0.39,"distKm":8000,"deepDistKm":7800,"shelfDistKm":200,"shelfH":50,"slopeDen":100,"bayH":20,"bayL":3500,"bayAmp":1.8,"M2h":12.4206}</script>
+<p>切り分けマップの監査をします。決め手は「生成と等配分」「kh による分散の判定」「フラックス保存による増幅」「区間ごとの到達と反射」で切ることです。LC の c = √(gh) と湾共鳴、IX の v = λ/T は、どちらも津波の監査へつながる橋渡し量です。図では、8つのスライスと橋渡し量、水深 4000.0000 m・50.0000 m・10.0000 m の振幅 0.5000 m・1.4953 m・2.2361 m の棒（同じ縮尺）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>c0 = 197.9899 m/s と T = 1010.1525 s です。次の①では、生成を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①c0 197.9899 m/s、②厳密 c 197.4714 m/s、③A10 2.2361 m、④到達 13.4531 h、⑤砕波 6.4082 m、⑥罠 15.8533 倍、⑦逆算 2784.2390 m、⑧M2波長 8852.9520 km と橋渡し量「Δ・c・T・λ・A・F・t・R」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 生成の監査：海底の隆起が半正弦の盛り上がりを作り、両方向へ分裂する</h2>
+<p>生成を監査します。波源長 Ls = 100.0000 km の海底隆起 Δ = 1.0000 m は、初期水面に半正弦の盛り上がりを作ります。波長は λ0 = 2Ls = <strong>200.0000 km</strong>、深海の波速は c0 = √(gh0) = <strong>197.9899 m/s</strong>（712.7636 km/h）、周期は T = λ0/c0 = <strong>1010.1525 s</strong>（16.8359 min）です。kh0 = 2πh0/λ0 = <strong>0.125664</strong> で、kh≪1 の浅水側です（②で厳密分散を監査します）。初期水面は両方向へ分裂し、各進行波の振幅は A0 = Δ/2 = <strong>0.5000 m</strong> です。初期位置エネルギーは PE0 = ρgΔ²LsW/4 = <strong>1.2556×10¹⁴ J</strong>（30.0102 kt TNT換算）で、両方向へ半分ずつ 6.2781×10¹³ J が運ばれます。進行波では位置エネルギーと運動エネルギーが等配分されるため、片側の波の全エネルギーは初期位置エネルギーの半分と一致します。深海ではエネルギー密度 E0 = ½ρgA0² = <strong>1255.6250 J/m²</strong>、フラックスは F = E0·c0 = <strong>248601.0666 W/m</strong>、波峰幅 500.0000 km では 1.2430×10¹¹ W です。パケット照合 F·W·(Ls/c0) = 6.2781×10¹³ J が片側のエネルギーと一致します。深海の急峻度は A0/λ0 = 2.5000×10⁻⁶、最大傾斜は 1.5708×10⁻⁵ rad（0.0009°）、水面の最大上下速度は 3.1100×10⁻³ m/s で、船は気づきません。図では、初期の盛り上がり（Δ×24 px）と海底隆起、分裂後の2波（A0×24 px）、エネルギーの棒が見えます。次の②では、伝播と分散を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>λ0・c0・T</td><td>200.0000 km・197.9899 m/s・1010.1525 s</td><td>2Ls・√(gh0)・λ0/c0</td></tr>
+<tr><td>kh0</td><td>0.125664</td><td>2πh0/λ0（浅水側）</td></tr>
+<tr><td>PE0・片側</td><td>1.2556×10¹⁴ J・6.2781×10¹³ J</td><td>ρgΔ²LsW/4・等配分</td></tr>
+<tr><td>E0・F</td><td>1255.6250 J/m²・248601.0666 W/m</td><td>½ρgA0²・E0·c0</td></tr>
+<tr><td>急峻度・傾斜・上下速度</td><td>2.5000×10⁻⁶・1.5708×10⁻⁵ rad・3.1100×10⁻³ m/s</td><td>A0/λ0・A0k0・A0·2π/T</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tsunamiShoalingAuditMap-generation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="生成の監査。初期の盛り上がりΔ1.0000mと海底隆起、Ls100.0000km、分裂後のA00.5000mの2波、λ0200.0000km、エネルギーの棒。"></svg>
+<script type="application/json" id="scene-tsunamiShoalingAuditMap-generation">{"type":"tsunamiShoalingAuditMap","phase":"generation","g":9.8,"rho":1025,"h0":4000,"LsKm":100,"WKm":500,"Delta":1,"breakRatio":0.39,"distKm":8000,"deepDistKm":7800,"shelfDistKm":200,"shelfH":50,"slopeDen":100,"bayH":20,"bayL":3500,"bayAmp":1.8,"M2h":12.4206}</script>
+<p>生成の監査をします。決め手は「初期水面と分裂後の進行波を分けて読む」です。A0 が Δ の半分であること、等配分で片側のエネルギーが PE0 の半分になること、パケット照合が一致することが監査点です。監査の手順は「λ0 = 2Ls を使ったか」「分裂で半分にしたか」「F·W·(Ls/c0) の往復を確かめたか」です。次の②では、伝播と分散を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>T = 1010.1525 s と kh0 = 0.125664 です。次の②では、この波が浅水近似でよいかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① λ0 = 200.0000 km、c0 = 197.9899 m/s、T = 1010.1525 s（16.8359 min）、kh0 = 0.125664、A0 = 0.5000 m、PE0 = 1.2556×10¹⁴ J（30.0102 kt）、片側 6.2781×10¹³ J、E0 = 1255.6250 J/m²、F = 248601.0666 W/m、急峻度 2.5000×10⁻⁶、最大傾斜 1.5708×10⁻⁵ rad、上下速度 3.1100×10⁻³ m/s であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 伝播と分散の監査：khが浅水と深水を切り分ける</h2>
+<p>伝播と分散を監査します。重力波の厳密分散は ω² = gk·tanh(kh) です。津波では kh0 = 0.125664 で、厳密な波速は c = <strong>197.4714 m/s</strong>、浅水近似 √(gh0) = 197.9899 m/s より <strong>0.2619 %</strong> 遅く、比は 0.997381 です。群速度は cg = <strong>196.4396 m/s</strong> で、8000.0000 km 先へのエネルギー到達は浅水近似より <strong>318.8920 s</strong>（5.3149 min）遅れます。判定基準は kh です。kh≪1 が浅水（非分散、c = √(gh)、cg = c）、kh≫1 が深水（c = √(gλ/2π)、cg = c/2）です。風浪との対照では、水深 4000.0000 m で λ = 100.0000 m の波は kh = 251.3274、c = <strong>12.4889 m/s</strong>、cg = 6.2444 m/s です。ここに √(gh) = 197.9899 m/s を使うと <strong>15.8533 倍</strong>の誤りになります。λ = 10.0000 m では c = 3.9493 m/s、λ = 2000.0000 m では c = 55.8519 m/s（cg = 27.9260 m/s）です。水深ごとの浅水波速は h = 1000.0000 m で 98.9949 m/s、50.0000 m で 22.1359 m/s（79.6894 km/h）、10.0000 m で 9.8995 m/s です。図では、c = √(gh) の棒、厳密分散の補正（197.4714 m/s と 197.9899 m/s）、風浪との対照が見えます。次の③では、浅水増幅を監査します。</p>
+<table>
+<tr><th>λ（m）</th><th>10.0000</th><th>100.0000</th><th>2000.0000</th><th>200000.0000（津波）</th></tr>
+<tr><th>kh</th><td>2513.2741</td><td>251.3274</td><td>12.5664</td><td>0.125664</td></tr>
+<tr><th>c（m/s）</th><td>3.9493</td><td>12.4889</td><td>55.8519</td><td>197.4714</td></tr>
+<tr><th>cg（m/s）</th><td>1.9747</td><td>6.2444</td><td>27.9260</td><td>196.4396</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>厳密 c・比・遅れ</td><td>197.4714 m/s・0.997381・0.2619 %</td><td>√(tanh(kh)/kh) の経路でも一致</td></tr>
+<tr><td>cg・エネルギー遅れ</td><td>196.4396 m/s・318.8920 s</td><td>8000.0000 km で 5.3149 min</td></tr>
+<tr><td>風浪の誤り</td><td>15.8533 倍</td><td>√(gh)/c（λ = 100.0000 m）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tsunamiShoalingAuditMap-propagation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="伝播と分散の監査。水深ごとのc、厳密c197.4714と浅水197.9899と群速度196.4396、風浪12.4889との対照、kh判定。"></svg>
+<script type="application/json" id="scene-tsunamiShoalingAuditMap-propagation">{"type":"tsunamiShoalingAuditMap","phase":"propagation","g":9.8,"rho":1025,"h0":4000,"LsKm":100,"WKm":500,"Delta":1,"breakRatio":0.39,"distKm":8000,"deepDistKm":7800,"shelfDistKm":200,"shelfH":50,"slopeDen":100,"bayH":20,"bayL":3500,"bayAmp":1.8,"M2h":12.4206}</script>
+<p>伝播と分散の監査をします。決め手は「kh で浅水と深水を分けてから式を選ぶ」です。津波の kh0 が 1 より十分小さいこと、厳密比が √(tanh(kh)/kh) の経路でも同じ値になること、風浪では cg = c/2 になることが監査点です。監査の手順は「kh を先に出したか」「位相速度と群速度を分けたか」「風浪に √(gh) を使っていないか」です。次の③では、浅水増幅を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>c = √(gh) と T = 1010.1525 s です。次の③では、水深が浅くなると振幅と波長がどう変わるかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 厳密 c = 197.4714 m/s（比 0.997381・0.2619 % 遅い）、cg = 196.4396 m/s、エネルギー遅れ 318.8920 s、風浪 λ = 100.0000 m で kh = 251.3274・c = 12.4889 m/s・cg = 6.2444 m/s、√(gh) の誤りは 15.8533 倍、λ = 10.0000 m で 3.9493 m/s、λ = 2000.0000 m で 55.8519 m/s であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 浅水増幅の監査：フラックス保存が振幅を押し上げ、波長を圧縮する</h2>
+<p>浅水増幅を監査します。浅水では cg = √(gh) で、フラックス保存 E·cg = 一定（E = ½ρgA²）からグリーンの法則 A ∝ h^(−1/4) が出ます。周期 T は伝播中一定なので、λ = cT ∝ √h で波長は圧縮されます。水深 4000.0000 m では c = 197.9899 m/s、A = 0.5000 m、λ = 200.0000 km です。水深 1000.0000 m では c = 98.9949 m/s、A = 0.7071 m、λ = 100.0000 km です。水深 200.0000 m では c = 44.2719 m/s、A = 1.0574 m、λ = 44.7214 km です。水深 50.0000 m では c = 22.1359 m/s、A = 1.4953 m、λ = 22.3607 km です。水深 10.0000 m では c = 9.8995 m/s、A = <strong>2.2361 m</strong>、λ = <strong>10.0000 km</strong> です。フラックスは全水深で F = 248601.0666 W/m に保存されます。砕波は A/h = 0.3900（モデル値）で起こり、h_break = <strong>6.4082 m</strong>、A_break = <strong>2.4992 m</strong> です。水深 4.0000 m への外挿 A = 2.8117 m（A/h = 0.7029）は砕波後で無効です。非線形の急峻化では、水深 10.0000 m で波峰の速度 √(g(h+A)) = <strong>10.9505 m/s</strong>、谷の速度は 8.7228 m/s、差は 2.2277 m/s です。λ/2 = 5000.0000 m を追いつくのに 2244.4259 s かかり、その間に 22.2187 km 進んで段波化します（モデル推定）。図では、水深 4000.0000 m・50.0000 m・10.0000 m の波形（振幅 A×7 px、波長 λkm×1.6 px）、A の棒、砕波点が見えます。次の④では、到達と遡上を監査します。</p>
+<table>
+<tr><th>h（m）</th><th>4000.0000</th><th>1000.0000</th><th>200.0000</th><th>50.0000</th><th>10.0000</th><th>4.0000</th></tr>
+<tr><th>c（m/s）</th><td>197.9899</td><td>98.9949</td><td>44.2719</td><td>22.1359</td><td>9.8995</td><td>6.2610</td></tr>
+<tr><th>A（m）</th><td>0.5000</td><td>0.7071</td><td>1.0574</td><td>1.4953</td><td>2.2361</td><td>2.8117</td></tr>
+<tr><th>λ（km）</th><td>200.0000</td><td>100.0000</td><td>44.7214</td><td>22.3607</td><td>10.0000</td><td>6.3246</td></tr>
+<tr><th>A/h</th><td>0.0001</td><td>0.0007</td><td>0.0053</td><td>0.0299</td><td>0.2236</td><td>0.7029</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>F</td><td>248601.0666 W/m</td><td>全水深で保存（E·c）</td></tr>
+<tr><td>砕波点</td><td>h = 6.4082 m・A = 2.4992 m</td><td>A/h = 0.3900 とグリーンの法則の交点</td></tr>
+<tr><td>波峰・谷速度</td><td>10.9505・8.7228 m/s（差 2.2277 m/s）</td><td>√(g(h±A))（h = 10.0000 m）</td></tr>
+<tr><td>追いつき</td><td>2244.4259 s・22.2187 km</td><td>(λ/2)/差・段波化（モデル推定）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tsunamiShoalingAuditMap-shoaling" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="浅水増幅の監査。h4000・50・10mの波形でA増大とλ圧縮、Aの棒、砕波h6.4082m・A2.4992m。"></svg>
+<script type="application/json" id="scene-tsunamiShoalingAuditMap-shoaling">{"type":"tsunamiShoalingAuditMap","phase":"shoaling","g":9.8,"rho":1025,"h0":4000,"LsKm":100,"WKm":500,"Delta":1,"breakRatio":0.39,"distKm":8000,"deepDistKm":7800,"shelfDistKm":200,"shelfH":50,"slopeDen":100,"bayH":20,"bayL":3500,"bayAmp":1.8,"M2h":12.4206}</script>
+<p>浅水増幅の監査をします。決め手は「フラックス保存から指数 −1/4 を出し、周期一定で λ を決める」です。全水深で F が同じ値になること、砕波点が A/h = 0.3900 とグリーンの法則の両方を満たすこと、水深 4.0000 m の外挿が砕波後で無効であることが監査点です。監査の手順は「E ∝ A² を使ったか」「λ = cT で T を一定にしたか」「砕波で打ち切ったか」です。次の④では、到達と遡上を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>A10 = 2.2361 m と F = 248601.0666 W/m です。次の④では、到達時間と遡上を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ グリーンの表で h = 1000.0000 m の A = 0.7071 m、h = 200.0000 m の A = 1.0574 m・λ = 44.7214 km、h = 50.0000 m の A = 1.4953 m・λ = 22.3607 km、h = 10.0000 m の A = 2.2361 m・λ = 10.0000 km、F = 248601.0666 W/m の保存、砕波 h = 6.4082 m・A = 2.4992 m、波峰 10.9505 m/s・谷 8.7228 m/s、追いつき 2244.4259 s・22.2187 km であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 到達と遡上の監査：到達時間は区間ごとの和、遡上は反射で2倍</h2>
+<p>到達と遡上を監査します。到達時間は区間ごとの和です。深海部 7800.0000 km は 7800000/197.9899 = <strong>39395.9492 s</strong>（10.9433 h）、浅海部 200.0000 km は 200000/22.1359 = <strong>9035.0790 s</strong>（2.5097 h）、合計は <strong>48431.0283 s</strong>（13.4531 h）です。全深海と仮定すると 40406.1018 s（11.2239 h）で、差は <strong>8024.9265 s</strong>（2.2291 h）です。距離の 2.5000 % しかない浅海部が時間の 18.6556 % を占めます。遡上では、垂直壁反射で水面は2倍になり、R = 2A10 = <strong>4.4721 m</strong> です。斜面 1/100 では浸水距離は 447.2136 m です。先行する谷の引き波では汀線が 223.6068 m 後退します。湾共鳴では、水深 20.0000 m で c = 14.0000 m/s、共鳴長は L = Tc/4 = <strong>3535.5339 m</strong> です。L = 3500.0000 m の湾は T_bay = 1000.0000 s（比 0.989949）でほぼ共鳴し、増幅モデル 1.8000 倍で R = <strong>8.0498 m</strong>、浸水距離は 804.9845 m です。LC の湾（300.0000 km・12.7267 h）と同じ 4L/c です。図では、到達時間の2区間と合計・全深海仮定の棒、斜面の遡上と引き波（模式、R×6 px）、湾共鳴の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>区間</th><th>距離</th><th>時間</th><th>意味</th></tr>
+<tr><td>深海部</td><td>7800.0000 km</td><td>39395.9492 s（10.9433 h）</td><td>c0 = 197.9899 m/s</td></tr>
+<tr><td>浅海部</td><td>200.0000 km</td><td>9035.0790 s（2.5097 h）</td><td>c = 22.1359 m/s</td></tr>
+<tr><td>合計・全深海仮定</td><td>8000.0000 km</td><td>48431.0283 s・40406.1018 s</td><td>差 8024.9265 s</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>R・浸水・後退</td><td>4.4721 m・447.2136 m・223.6068 m</td><td>2A10・斜面 1/100</td></tr>
+<tr><td>湾共鳴長・T_bay</td><td>3535.5339 m・1000.0000 s</td><td>Tc/4・4L/c（比 0.989949）</td></tr>
+<tr><td>湾の R・浸水</td><td>8.0498 m・804.9845 m</td><td>増幅 1.8000 倍（モデル値）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tsunamiShoalingAuditMap-arrival" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="到達と遡上の監査。到達時間10.9433hと2.5097hの合計13.4531h、全深海11.2239h、遡上R4.4721m・浸水447.2136m・引き波223.6068m、湾共鳴R8.0498m。"></svg>
+<script type="application/json" id="scene-tsunamiShoalingAuditMap-arrival">{"type":"tsunamiShoalingAuditMap","phase":"arrival","g":9.8,"rho":1025,"h0":4000,"LsKm":100,"WKm":500,"Delta":1,"breakRatio":0.39,"distKm":8000,"deepDistKm":7800,"shelfDistKm":200,"shelfH":50,"slopeDen":100,"bayH":20,"bayL":3500,"bayAmp":1.8,"M2h":12.4206}</script>
+<p>到達と遡上の監査をします。決め手は「到達時間を区間ごとに割り、遡上では反射の2倍を入れる」です。合計が区間の和になること、浅海部の時間割合が距離割合より大きいこと、湾の共鳴長で T_bay = T に戻ることが監査点です。監査の手順は「区間ごとに c を変えたか」「反射の2倍を入れたか」「4L/c の L を確かめたか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>t = 48431.0283 s と R = 4.4721 m です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 深海部 39395.9492 s（10.9433 h）・浅海部 9035.0790 s（2.5097 h）・合計 48431.0283 s（13.4531 h）、全深海仮定 40406.1018 s との差 8024.9265 s、R = 4.4721 m・浸水 447.2136 m・後退 223.6068 m、湾共鳴長 3535.5339 m・T_bay = 1000.0000 s・湾の R = 8.0498 m であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：分散曲線とグリーン曲線を読む</h2>
+<p>グラフを監査します。分散曲線 c(λ)（対数軸、水深 4000.0000 m）は、浅水漸近線 197.9899 m/s と深水漸近線 √(gλ/2π) の間を移ります。津波点（200.0000 km, 197.4714 m/s）は浅水漸近線のすぐ下、風浪点（100.0000 m, 12.4889 m/s）は深水漸近線上です。グリーン曲線 A(h) は水深 4000.0000 m で 0.5000 m、50.0000 m で 1.4953 m、10.0000 m で 2.2361 m を通り、砕波点（6.4082 m, 2.4992 m）で打ち切られます。λ(h) は周期一定のため √h で圧縮され、200.0000 km → 22.3607 km → 10.0000 km と変わります。A/h は 0.0001 → 0.2236 → 砕波 0.3900 と増えます。図では、分散曲線（2漸近線と2点）とグリーン曲線 A(h)（砕波で打ち切り）、λ の棒が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>注記点</th><th>読み</th></tr>
+<tr><td>分散曲線 c(λ)</td><td>(200.0000 km, 197.4714)・(100.0000 m, 12.4889)</td><td>浅水と深水の漸近線</td></tr>
+<tr><td>グリーン曲線 A(h)</td><td>(4000.0000 m, 0.5000)・(50.0000 m, 1.4953)・(10.0000 m, 2.2361)</td><td>砕波点で打ち切り</td></tr>
+<tr><td>λ(h)</td><td>200.0000・22.3607・10.0000 km</td><td>T 一定で √h 圧縮</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tsunamiShoalingAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。分散曲線の津波197.4714と風浪12.4889、浅水・深水漸近線、グリーン曲線の0.5000・1.4953・2.2361mと砕波2.4992m、λの棒。"></svg>
+<script type="application/json" id="scene-tsunamiShoalingAuditMap-graph">{"type":"tsunamiShoalingAuditMap","phase":"graph","g":9.8,"rho":1025,"h0":4000,"LsKm":100,"WKm":500,"Delta":1,"breakRatio":0.39,"distKm":8000,"deepDistKm":7800,"shelfDistKm":200,"shelfH":50,"slopeDen":100,"bayH":20,"bayL":3500,"bayAmp":1.8,"M2h":12.4206}</script>
+<p>グラフの監査をします。決め手は「注記点を曲線上で確かめ、漸近線との位置を読む」です。津波点が浅水漸近線のすぐ下にあること、風浪点が深水漸近線上にあること、グリーン曲線が砕波点で止まることが監査点です。監査の手順は「点を曲線上で確かめたか」「漸近線との上下を言ったか」「打ち切りを確かめたか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>砕波点 6.4082 m と分散比 0.997381 です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 分散曲線で注記点 (200.0000 km, 197.4714)・(100.0000 m, 12.4889)、グリーン曲線で注記点 (4000.0000 m, 0.5000)・(50.0000 m, 1.4953)・(10.0000 m, 2.2361) と砕波点 (6.4082 m, 2.4992 m)、λ が 200.0000 km → 10.0000 km に圧縮されることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①「潮の波」：M2周期との比は 44.2648 倍で、津波は潮汐ではありません。罠②深海でも沿岸級の高さだと思うこと：深海の A0 = 0.5000 m で、沿岸の 2.2361 m ではありません。最大傾斜は 1.5708×10⁻⁵ rad です。罠③風浪に √(gh) を使うこと：197.9899 m/s は正値 12.4889 m/s の 15.8533 倍の過大評価です。罠④A ∝ 1/√h とすること：水深 10.0000 m で 10.0000 m になります（正しくは 2.2361 m）。A ∝ 1/h なら 200.0000 m です。罠⑤λ 一定とすること：沿岸でも 200.0000 km のままになります（正しくは 10.0000 km）。罠⑥到達時間を全深海で計算すること：11.2239 h になります（正しくは 13.4531 h）。平均水深 3901.2500 m を使っても 40914.2937 s で、7516.7346 s ずれます。1/√h の重みが効くためです。罠⑦遡上＝沖の振幅とすること：2.2361 m になります（正しくは反射で2倍の 4.4721 m）。罠⑧エネルギーは振幅に比例するとすること：Δ を2倍にすると2倍になります（正しくは4倍、5.0225×10¹⁴ J）。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①潮の波</td><td>周期比 ×1.0000</td><td>×44.2648（重力波）</td></tr>
+<tr><td>②深海で巨大</td><td>2.2361 m</td><td>0.5000 m（傾斜 1.5708×10⁻⁵ rad）</td></tr>
+<tr><td>③風浪に √(gh)</td><td>197.9899 m/s</td><td>12.4889 m/s（15.8533 倍の誤り）</td></tr>
+<tr><td>④A ∝ 1/√h</td><td>10.0000 m</td><td>2.2361 m（h^(−1/4)）</td></tr>
+<tr><td>⑤λ 一定</td><td>200.0000 km</td><td>10.0000 km（λ = cT）</td></tr>
+<tr><td>⑥全深海で到達</td><td>11.2239 h</td><td>13.4531 h（区間の和）</td></tr>
+<tr><td>⑦遡上＝A</td><td>2.2361 m</td><td>4.4721 m（反射で2倍）</td></tr>
+<tr><td>⑧E ∝ A</td><td>×2.0000</td><td>×4.0000（Δ²）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tsunamiShoalingAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。周期比1対44.2648、深海2.2361対0.5000m、風浪197.9899対12.4889m/s、10.0000対2.2361m、200.0000対10.0000km、11.2239対13.4531h、2.2361対4.4721m、×2対×4。"></svg>
+<script type="application/json" id="scene-tsunamiShoalingAuditMap-trap">{"type":"tsunamiShoalingAuditMap","phase":"trap","g":9.8,"rho":1025,"h0":4000,"LsKm":100,"WKm":500,"Delta":1,"breakRatio":0.39,"distKm":8000,"deepDistKm":7800,"shelfDistKm":200,"shelfH":50,"slopeDen":100,"bayH":20,"bayL":3500,"bayAmp":1.8,"M2h":12.4206}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。周期の区別、深海と沿岸の振幅の区別、kh の判定、指数 −1/4、λ の圧縮、区間ごとの到達、反射の2倍、Δ² の比例が監査点です。監査の手順は「kh を先に出したか」「指数を確かめたか」「区間と反射を入れたか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい A10 = 2.2361 m と t = 48431.0283 s です。次の⑦では、測定値から波源へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で ×1.0000 対 ×44.2648、罠②で 2.2361 対 0.5000 m、罠③で 197.9899 対 12.4889 m/s、罠④で 10.0000 対 2.2361 m、罠⑤で 200.0000 対 10.0000 km、罠⑥で 11.2239 対 13.4531 h、罠⑦で 2.2361 対 4.4721 m、罠⑧で ×2.0000 対 ×4.0000 であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：検潮儀の読みから波源と海底へ戻る</h2>
+<p>逆算測定をします。到達時間の逆算では、到達時間 48431.0283 s と距離 8000.0000 km から有効水深 h_eff = (D/t)²/g = <strong>2784.2390 m</strong> が戻ります。算術平均 3901.2500 m ではなく、1/√h の重みで決まる値です。平均速度は 165.1834 m/s です。検潮儀の逆算では、水深 10.0000 m の検潮儀の読み A = 2.2361 m と T = 1010.1525 s から、A0 = 2.2361×(10/4000)^(1/4) = <strong>0.5000 m</strong>、λ0 = <strong>200000.0000 m</strong>、波源長 Ls = <strong>100.0000 km</strong> が戻ります。深海の2検潮儀の逆算では、1000.0000 km 間隔の到達差 5050.7627 s から c = 197.9899 m/s、水深 h = c²/g = <strong>4000.0000 m</strong> が戻ります。湾の逆算では、共鳴周期から湾の長さ L = <strong>3535.5339 m</strong> が戻ります。図では、3経路の逆算の箱、有効水深と算術平均の棒、波長と波源長の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>逆算</th><th>条件</th></tr>
+<tr><td>t = 48431.0283 s・D = 8000.0000 km</td><td>h_eff = 2784.2390 m</td><td>(D/t)²/g（平均 3901.2500 m ではない）</td></tr>
+<tr><td>A10 = 2.2361 m・T = 1010.1525 s</td><td>A0 = 0.5000 m・λ0 = 200000.0000 m・Ls = 100.0000 km</td><td>グリーンの法則と λ = cT の逆算</td></tr>
+<tr><td>到達差 5050.7627 s（1000.0000 km 間隔）</td><td>c = 197.9899 m/s・h = 4000.0000 m</td><td>c²/g</td></tr>
+<tr><td>湾の共鳴周期 1010.1525 s</td><td>L = 3535.5339 m</td><td>Tc/4（c = 14.0000 m/s）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tsunamiShoalingAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。t48431.0283sからh_eff2784.2390m、A102.2361mからA00.5000m、到達差5050.7627sからh4000.0000m、有効水深と波長の棒。"></svg>
+<script type="application/json" id="scene-tsunamiShoalingAuditMap-inverse">{"type":"tsunamiShoalingAuditMap","phase":"inverse","g":9.8,"rho":1025,"h0":4000,"LsKm":100,"WKm":500,"Delta":1,"breakRatio":0.39,"distKm":8000,"deepDistKm":7800,"shelfDistKm":200,"shelfH":50,"slopeDen":100,"bayH":20,"bayL":3500,"bayAmp":1.8,"M2h":12.4206}</script>
+<p>逆算測定の監査をします。決め手は「測定値を厳密値のまま戻し、往復で確かめる」です。h_eff が算術平均と違うこと、A0 = 0.5000 m から A10 = 2.2361 m に戻ること、2検潮儀の逆算で水深 4000.0000 m が戻ることが監査点です。監査の手順は「逆算を往復したか」「平均の種類を区別したか」「仮定（グリーンの法則と浅水近似）を明記したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>h_eff = 2784.2390 m、A0 = 0.5000 m、Ls = 100.0000 km です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ t = 48431.0283 s から h_eff = 2784.2390 m（平均速度 165.1834 m/s）、A10 = 2.2361 m から A0 = 0.5000 m・λ0 = 200000.0000 m・Ls = 100.0000 km、到達差 5050.7627 s から c = 197.9899 m/s・h = 4000.0000 m、湾共鳴長 L = 3535.5339 m であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：津波と潮汐は同じ浅水物理の周期違い</h2>
+<p>変化と極限を監査します。Δ = 2.0000 m では A10 = <strong>4.4721 m</strong>、R = <strong>8.9443 m</strong>、PE0 = <strong>5.0225×10¹⁴ J</strong>（4倍）、h_break = 11.1573 m です。Ls = 200.0000 km（λ0 = 400.0000 km）では T = <strong>2020.3051 s</strong>、kh = 0.062832、λ10 = 20.0000 km、A10 は不変で 2.2361 m、PE0 = 2.5112×10¹⁴ J、湾共鳴長は 7071.0678 m です。h0 = 2000.0000 m では c0 = 140.0000 m/s、T = 1428.5714 s、A10 = 1.8803 m、λ10 = 14.1421 km、深海部の到達は 55714.2857 s です。極限では、kh→0 で c → √(gh)(1−(kh)²/6) となり、kh0 = 0.125664 では補正 −0.2632 % で厳密値 −0.2619 % と 0.0013 ポイントの差で一致します。kh が大きいほど c/√(gh) は下がり、kh = 1.0000 で 0.8727、風浪の kh = 251.3274 で 0.0631 です。T = M2（12.4206 h）になる波長は λ = <strong>8852.9520 km</strong>（kh = 0.002839）で、LC の平衡潮汐の波長 8852.9527 km と丸めの範囲内で一致します。津波と潮汐は同じ浅水物理の周期違いです。<strong>深海では速く低く、浅瀬で遅く高くなる</strong>ことがこの監査の結論です。図では、Δ・Ls・h0 の変化の棒と kh 依存の棒が見えます。これで監査は閉じます。Δ・c・T・λ・A・F・t・R という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>変化</th><th>A10（m）</th><th>T（s）</th><th>PE0（J）</th><th>その他</th></tr>
+<tr><td>Δ = 2.0000 m</td><td>4.4721</td><td>1010.1525</td><td>5.0225×10¹⁴</td><td>R = 8.9443 m・h_break = 11.1573 m</td></tr>
+<tr><td>Ls = 200.0000 km</td><td>2.2361</td><td>2020.3051</td><td>2.5112×10¹⁴</td><td>λ10 = 20.0000 km・湾共鳴長 7071.0678 m</td></tr>
+<tr><td>h0 = 2000.0000 m</td><td>1.8803</td><td>1428.5714</td><td>1.2556×10¹⁴</td><td>c0 = 140.0000 m/s・深海部 55714.2857 s</td></tr>
+</table>
+<table>
+<tr><th>kh</th><th>0.002839</th><th>0.062832</th><th>0.125664</th><th>1.0000</th><th>251.3274</th></tr>
+<tr><th>c/√(gh)</th><td>1.0000</td><td>0.9993</td><td>0.9974</td><td>0.8727</td><td>0.0631</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tsunamiShoalingAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。Δ2.0mでA104.4721m、Ls200kmでT2020.3051s、h02000mでA101.8803m、kh依存の棒、M2波長8852.9520km。"></svg>
+<script type="application/json" id="scene-tsunamiShoalingAuditMap-limit">{"type":"tsunamiShoalingAuditMap","phase":"limit","g":9.8,"rho":1025,"h0":4000,"LsKm":100,"WKm":500,"Delta":1,"breakRatio":0.39,"distKm":8000,"deepDistKm":7800,"shelfDistKm":200,"shelfH":50,"slopeDen":100,"bayH":20,"bayL":3500,"bayAmp":1.8,"M2h":12.4206}</script>
+<p>変化と極限の監査をします。Δ の変化ではエネルギーが Δ² で4倍になることが要点です。Ls の変化では T が2倍になっても A10 が不変であることが要点です。極限では、kh→0 で浅水近似に戻ること、T = M2 で LC の波長につながること、モデルの適用範囲（kh≪1 の浅水近似と砕波までのグリーンの法則）が要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Δ = 2.0000 m で A10 = 4.4721 m・PE0 = 5.0225×10¹⁴ J、Ls = 200.0000 km で T = 2020.3051 s、h0 = 2000.0000 m で A10 = 1.8803 m、T = M2 で λ = 8852.9520 km です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δ = 2.0000 m で A10 = 4.4721 m・R = 8.9443 m・PE0 = 5.0225×10¹⁴ J・h_break = 11.1573 m、Ls = 200.0000 km で T = 2020.3051 s・λ10 = 20.0000 km・PE0 = 2.5112×10¹⁴ J、h0 = 2000.0000 m で c0 = 140.0000 m/s・A10 = 1.8803 m、補正 −0.2632 %、T = M2 で λ = 8852.9520 km・kh = 0.002839 であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：津波の伝播と浅水増幅を監査しました。①生成の監査では、c0 = 197.9899 m/s、T = 1010.1525 s、PE0 と等配分を見ました。②伝播と分散の監査では、厳密 c = 197.4714 m/s と kh の判定、風浪との対照を見ました。③浅水増幅の監査では、A10 = 2.2361 m、λ の圧縮、砕波点を見ました。④到達と遡上の監査では、t = 13.4531 h、R = 4.4721 m、湾共鳴を見ました。⑤グラフの監査では、分散曲線とグリーン曲線の読み方を見ました。⑥罠の監査では、潮の波・深海で巨大・風浪に √(gh)・A ∝ 1/√h・λ 一定・全深海で到達・遡上＝A・E ∝ A の8つを見ました。⑦逆算測定では、h_eff・A0・Ls・水深の逆算を見ました。⑧変化と極限の監査では、Δ² の比例、kh→0 の補正、T = M2 での LC との接続を見ました。主シナリオの c0 は 197.9899 m/s、T は 1010.1525 s、A10 は 2.2361 m、R は 4.4721 m です。生成・伝播と分散・浅水増幅・到達と遡上で切り分け、橋渡し量「Δ・c・T・λ・A・F・t・R」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="tide-audit-map.html">組み合わせ問題LC：切り分けマップ第136問 潮汐力と海の潮汐の監査——月の重力の「差」が二つの満ち潮を作り、共鳴が湾を増幅する：切り分けマップ→潮汐力の監査→平衡潮汐の監査→太陽潮と大潮・小潮の監査→周期と動的潮汐の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LC は周期 12.4206 h の潮の伝播と湾共鳴 4L/c の監査で、本問は周期 1010.1525 s の重力波の伝播と増幅の監査です。T = M2 で波長がつながります）、<a href="travelling-wave-audit-map.html">組み合わせ問題IX：切り分けマップ第79問 進行波の監査——波形は進む、媒質は進まない：切り分けマップ→波速の監査→位相の監査→y-xグラフの監査→y-tグラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IX は v = λ/T の監査で、本問では T 一定のまま λ = cT が水深で圧縮される点が橋渡しになります）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTsunamiShoalingAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
