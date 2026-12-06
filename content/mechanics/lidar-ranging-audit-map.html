@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KQ：切り分けマップ第124問 ライダーと光測距の監査——光子を数えて距離を測る：切り分けマップ→光の往復時間と分解能の監査→ライダー方程式と2乗則・4乗則の監査→光子雑音と検出限界の監査→走査と速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KQ：切り分けマップ第124問 ライダーと光測距の監査——光子を数えて距離を測る：切り分けマップ→光の往復時間と分解能の監査→ライダー方程式と2乗則・4乗則の監査→光子雑音と検出限界の監査→走査と速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>ライダーと光測距を監査します。設定は、光速 c = 3.00×10⁸ m/s、プランク定数 h = 6.63×10⁻³⁴ J·s、波長 λ = 905.0000 nm、パルスエネルギー Ep = 1.0000×10⁻⁸ J（10.0000 nJ）、パルス幅 τ = 5.0000 ns、パルス繰り返し周波数 PRF = 100000.0000 Hz（PRI = 10.0000 µs）、ビーム広がり θ = 2.0000 mrad、受信開口 D = 0.0500 m、光学効率 η = 0.5000、目標反射率 ρ = 0.2000（拡散・ランバート面モデル）、片道大気透過率 Tatm = 0.9000（100 m 基準のモデル値）です。求めるものは、(1) 光の往復時間から距離を出す測距と距離分解能・無曖昧距離、(2) ライダー方程式と2乗則・4乗則の切り分け、(3) 光子雑音と検出限界、(4) 走査の点数と FMCW の速度、(5) グラフの形、(6) 罠7つ、(7) 測定値からの逆算、(8) 波長・開口・反射率・霧の変化と極限、です。答えの一部は先に言っておくと、距離 100.0000 m の往復遅延は <strong>0.6667 µs</strong>、距離分解能は <strong>0.7500 m</strong>、無曖昧距離は <strong>1500.0000 m</strong> です。受信光子数は 100 m で <strong>230.3450 光子</strong>、太陽背景は 14.4730 光子で昼の SNR は 14.7216、最大距離は光子数基準で <strong>479.9427 m</strong>、SNR 基準では昼 255.5860 m・夜 303.5364 m です。核心は、<strong>距離は時刻で測り、明るさは光子数で数え、面目標は2乗則・点目標は4乗則</strong>という切り分けです。KP（レーダーとエコー）の往復時間・Ru・4乗則が①②の土台で、JR（超音波エコー）の往復 d = c0·t/2 が①の土台、KG（LEDとレーザー）の光子エネルギー Eph = hc/λ が①②の土台、KO（衛星測位）の片道測距との対比が罠①の土台、KK（A/D変換と標本化）の候補の分離が⑦の土台です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「距離は c·t だ」と思うこと</strong>です。ライダーは送って戻る往復時間を測るので、距離はその半分です。KO の GPS は発信時刻を載せた片道方式で /2 しませんでしたが、ライダーは /2 します。2つ目は、<strong>「レーダーと同じ4乗則で減る」と思うこと</strong>です。目標がビームを満たす面目標では受信光子数は距離の2乗で減り、スポットより小さい点目標でだけ4乗則に戻ります。3つ目は、<strong>「明るい目標は近い」と思うこと</strong>です。明るさは反射率と距離の両方で決まるので、明るさだけでは距離は決まりません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→光の往復時間と分解能の監査→ライダー方程式と2乗則・4乗則の監査→光子雑音と検出限界の監査→走査と速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「往復時間の切り分け（距離は往復時間の半分で、PRF が無曖昧距離を決める）」「2乗則と4乗則の切り分け（目標がビームを満たすかどうかで法則が切り替わる）」「光子雑音の切り分け（Nr と Nbg の比が SNR を決め、積分利得は支配雑音で決まる）」「走査と速度の切り分け（PRF と点数がトレードオフし、FMCW は上下チャープ対で距離と速度を分離する）」です。橋渡し量は、t（往復時間）・ΔR（距離分解能）・Ru（無曖昧距離）・Nr（受信光子数）・Nbg（背景光子数）・SNR・Rmax（最大距離）・ρ（反射率）・α（減衰係数）です。</p>
+<p><strong>モデルの明記：</strong>定数は c = 3.00×10⁸ m/s、h = 6.63×10⁻³⁴ J·s、e = 1.602×10⁻¹⁹ C です。モデル与件は、検出基準 Nr ≥ 10.0000 光子と SNR = Nr/√(Nr+Nbg+Ndark) ≥ 5.0000、片道大気透過率 Tatm = 0.9000（100 m 基準のモデル値）、太陽背景の地表分光放射照度 0.8000 W/m²/nm・フィルタ幅 1.0000 nm・受信視野角 3.0000 mrad・ゲート 10.0000 ns・暗計数率 100000.0000 /s、1550 nm 化の検出効率 0.3000 と目の安全の許容 Ep 20.0000 倍です。モデル式と明記するものは、光子エネルギー Eph = hc/λ（KG と同じ）、拡散・ランバート面のライダー方程式 Nr = (Ep/Eph)·(ρ/π)·(A/R²)·η·Tatm²、点目標の受光割合 = 目標面積/スポット面積、距離分解能 ΔR = cτ/2、無曖昧距離 Ru = c/(2·PRF)、太陽背景 Pbg = Esun·Δλ·(ρ/π)·A·Ω·η·Tatm（Ω = π(θrx/2)²）、FMCW のビート fb = (B/T)·2R/c とドップラー fd = 2v/λ、大気減衰 Tatm = exp(−αR) です。hc = 1240 eV·nm 経路と h = 6.63×10⁻³⁴ 直接経路の差 0.1267% は hc の丸めによるものであると明記し（非相対論近似ではありません）、主経路は h の直接計算とします。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません（表示値同士の引き算で差を作りません）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>往復遅延（100 m）</td><td>0.6667 µs</td><td>2R/c</td></tr>
+<tr><td>距離分解能 ΔR</td><td>0.7500 m</td><td>cτ/2</td></tr>
+<tr><td>無曖昧距離 Ru</td><td>1500.0000 m</td><td>c/(2·PRF)</td></tr>
+<tr><td>受信光子数（100 m）</td><td>230.3450 光子</td><td>ライダー方程式</td></tr>
+<tr><td>太陽背景 Nbg</td><td>14.4730 光子</td><td>Pbg·ゲート/Eph</td></tr>
+<tr><td>最大距離 Rmax</td><td>479.9427 m（Nr基準）</td><td>Nr=10.0000</td></tr>
+</table>
+<p>土台になっている問題：<a href="radar-echo-audit-map.html">組み合わせ問題KP：切り分けマップ第123問 レーダーとエコーの監査——距離は往復時間、強さは4乗で減る：切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KP の往復時間・Ru・4乗則が①②の土台で、本問はその光版です）、<a href="ultrasound-echo-audit-map.html">組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JR の往復 d = c0·t/2 が①の土台です）、<a href="led-laser-audit-map.html">組み合わせ問題KG：切り分けマップ第114問 LEDとレーザーの監査——発光はEgが色を決め、レーザーは閾値で顔を変える：切り分けマップ→発光条件の監査→LEDの監査→効率の監査→レーザー閾値の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KG の光子エネルギー Eph = hc/λ が①②の土台です）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO の片道測距 ρ = c·t は /2 しません。その対比が罠①の土台です）、<a href="adc-sampling-audit-map.html">組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KK の2つの標本化周波数で候補を分離する手が⑦の土台です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で光の往復時間と分解能を監査します。②でライダー方程式と2乗則・4乗則を監査します。③で光子雑音と検出限界を監査します。④で走査と速度を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①往復時間の監査</td><td>R=c·t/2、ΔR=cτ/2、Ru=c/(2PRF)</td><td>遅延・分解能・化けた目標</td><td><strong>0.7500 m</strong></td></tr>
+<tr><td>②2乗・4乗則の監査</td><td>Nr∝1/R²（面）・1/R⁴（点）</td><td>受信光子数と2経路の一致</td><td><strong>230.3450 光子</strong></td></tr>
+<tr><td>③光子雑音の監査</td><td>SNR=Nr/√(Nr+Nbg+Ndark)</td><td>最大距離と積分</td><td><strong>479.9427 m</strong></td></tr>
+<tr><td>④走査と速度の監査</td><td>点数とPRF、fd=2v/λ</td><td>チャネル数と上下チャープ</td><td><strong>33.1492 m</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>傾き−20/−40 dB/decade</td><td>交点の読み方</td><td><strong>255.5860 m</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠7つ</td><td><strong>4.0000 倍</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から素子へ戻る</td><td>逆算と縮退</td><td><strong>120.0000 m</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>λ・D・ρ・α</td><td>√の伸び方と霧</td><td><strong>2175.8132 m</strong></td></tr>
+</table>
+<ul>
+<li>① 往復時間——100 m で 0.6667 µs、ΔR は 0.7500 m、Ru は 1500.0000 m です</li>
+<li>② 2乗・4乗則——Nr は 100 m で 230.3450 光子、面は距離2倍で −6.0206 dB、点は −12.0412 dB です</li>
+<li>③ 光子雑音——Nbg は 14.4730 光子、Rmax は Nr基準 479.9427 m・SNR基準 昼 255.5860 m です</li>
+<li>④ 走査と速度——単一ビームは 0.2778 fps、FMCW の単一チャープ誤差は 33.1492 m です</li>
+<li>⑤ グラフ——Nr 対距離の傾きは面 −20・点 −40 dB/decade です</li>
+<li>⑥ 罠：片道で計算、法則の誤用、尖頭と平均の混同、Ru超え、明るさで距離、積分の誤読、単一チャープ、の7つです</li>
+<li>⑦ 逆算——遅延 0.8000 µs から 120.0000 m、Nr から ρ = 0.2000 が戻ります</li>
+<li>⑧ 極限——1550 nm 化で Rmax は 2175.8132 m、霧 α = 0.0100 /m で 136.3674 m です</li>
+</ul>
+<p>図の縮尺：マップの棒は 0.34 px/m です。①は時間軸が 20 px/µs、距離軸が 0.16 px/m です。②は Nr の棒が 4.2 px/dB、円は面積比の縮尺です。③は光子数の棒が 0.8 px/光子、SNR の棒が 5 px、Rmax の棒が 0.42 px/m です。④は fps の棒が 10 px/fps、ビートの棒が 1.8 px/MHz です。⑤は横が対数で 150 px/decade、縦が 4.6 px/dB です。⑥は罠ごとに縮尺が違い（③は対数）、棒の数値が真値です。⑦は箱の鎖です。⑧は Rmax の棒が 0.09 px/m です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-lidarRangingAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと最大距離の棒（Nr基準479.9427m、SNR昼255.5860m）。"></svg>
+<script type="application/json" id="scene-lidarRangingAuditMap-map">{"type":"lidarRangingAuditMap","phase":"map","cMs":300000000,"hJs":6.63e-34,"eC":1.602e-19,"hcEvNm":1240,"lamNm":905,"epJ":1e-8,"tauS":5e-9,"prfHz":100000,"thetaMrad":2,"diaM":0.05,"eta":0.5,"rho":0.2,"tatm":0.9,"nrReq":10,"snrReq":5,"esunW":0.8,"filtNm":1,"thetaRxMrad":3,"gateS":1e-8,"dcrHz":100000,"tgtAreaM2":0.01,"fovHDeg":120,"fovVDeg":30,"resDeg":0.1,"vMs":10,"chirpBHz":1000000000,"chirpTS":0.00001,"lam2Nm":1550,"eta2":0.3,"eyeFactor":20,"delayInvS":8e-7,"nrInv":100,"nInt":100}</script>
+
+<div class="step" id="step1">
+<h2>① 光の往復時間と分解能の監査：距離は往復時間の半分</h2>
+<p>光の往復時間を監査します。まず光子の物差しをそろえます。光子エネルギーは Eph = hc/λ = <strong>2.1978×10⁻¹⁹ J</strong>（1.3702 eV）で、1240 eV·nm 経路では 2.1950×10⁻¹⁹ J となり、差 0.1267% は hc の丸めによるものです（KG の光子エネルギーと同じ物差しです）。1パルスの光子数は Nt = Ep/Eph = 4.5500×10¹⁰ 個です。距離 R = 100.0000 m の往復遅延は t = 2R/c = <strong>0.6667 µs</strong> で、距離は R = c·t/2 と半分にします（JR の超音波エコー d = c0·t/2・KP のレーダーの光版で、KO の片道測距とは違います）。10・50・200 m では 0.0667・0.3333・1.3333 µs です。パルス幅 τ = 5.0000 ns から距離分解能は ΔR = cτ/2 = <strong>0.7500 m</strong> で、0.7500 m 以内に並んだ2目標は1つに見えます。時刻ジッタ 100.0000 ps は 1.5000 cm、1.0000 ns は 0.1500 m に相当し、分解能（分けられる最小間隔）と精度（測れる細かさ）は別物です。繰り返しの PRI = 10.0000 µs から無曖昧距離は Ru = c/(2·PRF) = <strong>1500.0000 m</strong> で、真距離 2000.0000 m（遅延 13.3333 µs）の目標は次のパルスのエコーと混ざって 500.0000 m に現れます。横方向の分解能はスポット径 R·θ = 0.2000 m（100 m、面積 0.0314 m²）で、角度が決めます。図では、時間軸の遅延と PRI、距離軸の化けた目標と ΔR の内側が見えます。次の②では、ライダー方程式を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>光子エネルギー Eph</td><td>2.1978×10⁻¹⁹ J（1.3702 eV）</td><td>hc/λ（h直接）</td></tr>
+<tr><td>1パルスの光子数 Nt</td><td>4.5500×10¹⁰ 個</td><td>Ep/Eph</td></tr>
+<tr><td>往復遅延（100 m）</td><td>0.6667 µs</td><td>2R/c</td></tr>
+<tr><td>距離分解能 ΔR</td><td>0.7500 m</td><td>cτ/2</td></tr>
+<tr><td>無曖昧距離 Ru</td><td>1500.0000 m</td><td>c/(2·PRF)</td></tr>
+<tr><td>スポット径（100 m）</td><td>0.2000 m（0.0314 m²）</td><td>R·θ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lidarRangingAuditMap-tof" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="往復時間の監査。往復遅延0.6667µsとPRI10.0000µs、距離軸で真2000.0000mが500.0000mに化け、ΔR=0.7500mの内側は1つに見える。"></svg>
+<script type="application/json" id="scene-lidarRangingAuditMap-tof">{"type":"lidarRangingAuditMap","phase":"tof","cMs":300000000,"hJs":6.63e-34,"eC":1.602e-19,"hcEvNm":1240,"lamNm":905,"epJ":1e-8,"tauS":5e-9,"prfHz":100000,"thetaMrad":2,"diaM":0.05,"eta":0.5,"rho":0.2,"tatm":0.9,"nrReq":10,"snrReq":5,"esunW":0.8,"filtNm":1,"thetaRxMrad":3,"gateS":1e-8,"dcrHz":100000,"tgtAreaM2":0.01,"fovHDeg":120,"fovVDeg":30,"resDeg":0.1,"vMs":10,"chirpBHz":1000000000,"chirpTS":0.00001,"lam2Nm":1550,"eta2":0.3,"eyeFactor":20,"delayInvS":8e-7,"nrInv":100,"nInt":100}</script>
+<p>往復時間の監査をします。決め手は「距離は往復時間の半分で、PRF が無曖昧距離を決める」です。ΔR の内側が1つに見えること、Ru を超えた目標が近い距離に化けること、分解能と精度が別物であることが監査点です。監査の手順は「/2 したか」「Ru と比べたか」です。次の②では、ライダー方程式を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>ΔR = 0.7500 m と Ru = 1500.0000 m、光子数 4.5500×10¹⁰ 個です。次の②では、この光子がどれだけ戻るかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Eph = 2.1978×10⁻¹⁹ J（1.3702 eV、1240経路 2.1950×10⁻¹⁹ J との差 0.1267% は hc の丸め）で Nt = 4.5500×10¹⁰ 個であること、100 m の往復遅延が 0.6667 µs で R = c·t/2 と半分にすること、ΔR = 0.7500 m でジッタ 100.0000 ps が 1.5000 cm に相当すること、Ru = 1500.0000 m で真 2000.0000 m が 500.0000 m に化けること、スポット径 0.2000 m（0.0314 m²）であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② ライダー方程式と2乗則・4乗則の監査：目標がビームを満たすか</h2>
+<p>ライダー方程式を監査します。拡散・面目標（ビームが目標に収まる）では受信光子数は Nr = (Ep/Eph)·(ρ/π)·(A/R²)·η·Tatm² で、受信開口面積は A = π(D/2)² = 1.9635×10⁻³ m² です。R = 10・50・100・150・200・300・400 m で Nr = 23034.5023・921.3801・<strong>230.3450</strong>・102.3756・57.5863・25.5939・14.3966 光子（受信エネルギー Er = Nr·Eph は 100 m で 5.0625×10⁻¹⁷ J）です。2経路の監査では、照射照度 Ep/スポット面積から輝度 ×ρ/π を経て Er = L·スポット面積·(A/R²)·η·Tatm² と戻す経路が直接式と比 <strong>1.0000</strong> で一致します（100 m）。面目標は距離2倍で 1/4（<strong>−6.0206 dB</strong>、2乗則）です。KP レーダーの4乗則との違いは「目標がビームを満たすかどうか」です。点目標（面積 0.0100 m²、スポットより小さい）では受光割合が目標面積/スポット面積になり、R = 50・100・200・300 m で Nr = 921.3801・73.3211・4.5826・0.9052 光子です。距離2倍で 1/16（<strong>−12.0412 dB</strong>、4乗則に戻ります）。境界はスポット面積 = 目標面積となる R = <strong>56.4190 m</strong> です。図では、2経路の鎖と面・点の Nr の棒、スポットと目標の円が見えます。次の③では、光子雑音を監査します。</p>
+<table>
+<tr><th>距離 R</th><th>10 m</th><th>50 m</th><th>100 m</th><th>200 m</th><th>400 m</th></tr>
+<tr><th>面目標 Nr</th><td>23034.5023</td><td>921.3801</td><td>230.3450</td><td>57.5863</td><td>14.3966</td></tr>
+<tr><th>点目標 Nr</th><td>—</td><td>921.3801</td><td>73.3211</td><td>4.5826</td><td>—</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lidarRangingAuditMap-equation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ライダー方程式の監査。2経路の鎖と面目標Nrの棒（100mで230.3450光子）、点目標の棒、スポット0.0314m²と目標0.0100m²の円。距離2倍で面-6.0206dB・点-12.0412dB。"></svg>
+<script type="application/json" id="scene-lidarRangingAuditMap-equation">{"type":"lidarRangingAuditMap","phase":"equation","cMs":300000000,"hJs":6.63e-34,"eC":1.602e-19,"hcEvNm":1240,"lamNm":905,"epJ":1e-8,"tauS":5e-9,"prfHz":100000,"thetaMrad":2,"diaM":0.05,"eta":0.5,"rho":0.2,"tatm":0.9,"nrReq":10,"snrReq":5,"esunW":0.8,"filtNm":1,"thetaRxMrad":3,"gateS":1e-8,"dcrHz":100000,"tgtAreaM2":0.01,"fovHDeg":120,"fovVDeg":30,"resDeg":0.1,"vMs":10,"chirpBHz":1000000000,"chirpTS":0.00001,"lam2Nm":1550,"eta2":0.3,"eyeFactor":20,"delayInvS":8e-7,"nrInv":100,"nInt":100}</script>
+<p>ライダー方程式の監査をします。決め手は「目標がビームを満たすかどうかで法則が切り替わる」です。2経路の比が 1.0000 で閉じること、境界 56.4190 m の内側では点目標も面目標と同じ数になることが監査点です。監査の手順は「目標がビームを満たすか」「2経路で閉じたか」です。次の③では、光子雑音を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>Nr は 100 m で 230.3450 光子、面は距離2倍で −6.0206 dB、点は −12.0412 dB、2経路の比は 1.0000 です。次の③では、この Nr を背景と比べます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② A = 1.9635×10⁻³ m² で Nr が 10・50・100・150・200・300・400 m で 23034.5023・921.3801・230.3450・102.3756・57.5863・25.5939・14.3966 光子（Er は 100 m で 5.0625×10⁻¹⁷ J）であること、照射照度→輝度→受信の2経路が直接式と比 1.0000 で一致すること、面目標が距離2倍で −6.0206 dB であること、点目標 Nr が 50・100・200・300 m で 921.3801・73.3211・4.5826・0.9052 で −12.0412 dB であること、境界が 56.4190 m であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 光子雑音と検出限界の監査：支配雑音が積分利得を決める</h2>
+<p>光子雑音を監査します。太陽背景は、受信立体角 Ω = π(θrx/2)² = 7.0686×10⁻⁶ sr から Pbg = 0.8000×(ρ/π)·A·Ω·η·Tatm = 3.1809×10⁻¹⁰ W、ゲート 10.0000 ns 内の背景光子数は Nbg = <strong>14.4730 光子</strong>、暗計数は Ndark = 0.0010 光子で無視できます。昼の SNR = Nr/√(Nr+Nbg+Ndark) は 50・100・150・200・250・300 m で 30.1186・<strong>14.7216</strong>・9.4707・6.7838・5.1442・4.0433 です。夜（Nbg = 0）では 100 m で 15.1771、200 m で 7.5885、300 m で 5.0589 と、昼夜差は遠距離で効きます。最大距離は、Nr = 10.0000 光子の基準で Rmax = <strong>479.9427 m</strong>、SNR = 5.0000 の基準では昼 <strong>255.5860 m</strong>・夜 303.5364 m と、2つの基準が違う距離を与えます。パルス積分 n = 100.0000 では SNR = 5.0000 の Rmax は昼 1064.8741 m（比 4.1664）、夜 3029.3956 m（比 9.9803）です。背景支配では n^(1/4) = 3.1623 に近く、信号支配では √n = 10.0000 に近づきます。積分利得は支配雑音で決まります。図では、Nr と Nbg の棒、昼 SNR の棒と基準線、3つの Rmax の棒が見えます。次の④では、走査と速度を監査します。</p>
+<table>
+<tr><th>距離 R</th><th>50 m</th><th>100 m</th><th>150 m</th><th>200 m</th><th>250 m</th><th>300 m</th></tr>
+<tr><th>昼SNR</th><td>30.1186</td><td>14.7216</td><td>9.4707</td><td>6.7838</td><td>5.1442</td><td>4.0433</td></tr>
+<tr><th>夜SNR</th><td>—</td><td>15.1771</td><td>—</td><td>7.5885</td><td>—</td><td>5.0589</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>意味</th></tr>
+<tr><td>背景 Nbg</td><td>14.4730 光子</td><td>太陽背景（ゲート内）</td></tr>
+<tr><td>Rmax（Nr基準）</td><td>479.9427 m</td><td>Nr=10.0000</td></tr>
+<tr><td>Rmax（SNR昼/夜）</td><td>255.5860 / 303.5364 m</td><td>SNR=5.0000</td></tr>
+<tr><td>Rmax（積分100 昼/夜）</td><td>1064.8741 / 3029.3956 m</td><td>比 4.1664 / 9.9803</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lidarRangingAuditMap-photon" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光子雑音の監査。100mでNr230.3450光子とNbg14.4730光子、昼SNR（100mで14.7216、300mで4.0433）と基準5.0000、Rmax 479.9427mと255.5860mと303.5364m。"></svg>
+<script type="application/json" id="scene-lidarRangingAuditMap-photon">{"type":"lidarRangingAuditMap","phase":"photon","cMs":300000000,"hJs":6.63e-34,"eC":1.602e-19,"hcEvNm":1240,"lamNm":905,"epJ":1e-8,"tauS":5e-9,"prfHz":100000,"thetaMrad":2,"diaM":0.05,"eta":0.5,"rho":0.2,"tatm":0.9,"nrReq":10,"snrReq":5,"esunW":0.8,"filtNm":1,"thetaRxMrad":3,"gateS":1e-8,"dcrHz":100000,"tgtAreaM2":0.01,"fovHDeg":120,"fovVDeg":30,"resDeg":0.1,"vMs":10,"chirpBHz":1000000000,"chirpTS":0.00001,"lam2Nm":1550,"eta2":0.3,"eyeFactor":20,"delayInvS":8e-7,"nrInv":100,"nInt":100}</script>
+<p>光子雑音の監査をします。決め手は「Nr と Nbg の比が SNR を決め、積分利得は支配雑音で決まる」です。Rmax で SNR が基準 5.0000 に戻ること、2つの基準が違う距離を与えることが監査点です。監査の手順は「Nr を √(Nr+Nbg+Ndark) で割ったか」「どちらの雑音が支配的か」です。次の④では、走査と速度を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>Nbg は 14.4730 光子、Rmax は Nr基準 479.9427 m・SNR基準 昼 255.5860 m・夜 303.5364 m、積分100で昼 1064.8741 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Ω = 7.0686×10⁻⁶ sr・Pbg = 3.1809×10⁻¹⁰ W・Nbg = 14.4730 光子・Ndark = 0.0010 光子であること、昼SNRが 50・100・150・200・250・300 m で 30.1186・14.7216・9.4707・6.7838・5.1442・4.0433 で夜は 100・200・300 m で 15.1771・7.5885・5.0589 であること、Rmax が Nr基準 479.9427 m・SNR基準 昼 255.5860 m・夜 303.5364 m であること、積分100で昼 1064.8741 m（比 4.1664）・夜 3029.3956 m（比 9.9803）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 走査と速度の監査：点数と PRF のトレードオフ</h2>
+<p>走査と速度を監査します。点群は視野 120.0000°×30.0000°・角度刻み 0.1000° で 360000.0000 点/フレームです。10.0000 fps には 3600000.0000 点/s が要り、単一ビームでは PRF がそのまま点数率になるので Ru = 41.6667 m に潰れます（PRF と点数のトレードオフです）。PRF = 100000.0000 Hz の単一ビームは 3.6000 s/フレーム（<strong>0.2778 fps</strong>）、16 チャネルで 4.4444 fps、64 チャネルで 17.7778 fps です。10.0000 fps には 36.0000 チャネル必要です。横方向点間隔（0.1000°）は 50 m で 0.0873 m、100 m で 0.1745 m、200 m で 0.3491 m です。FMCW の速度では、ドップラー fd = 2v/λ は v = 10.0000 m/s で 905 nm が 22099447.5138 Hz（<strong>22.0994 MHz</strong>）、1550 nm が 12.9032 MHz です。チャープ B = 1.0000 GHz・T = 10.0000 µs（傾き 1.0000×10¹⁴ Hz/s）では R = 100 m のビートは 66666666.6667 Hz、距離分解能は c/(2B) = <strong>0.1500 m</strong> です。単一チャープではドップラーが距離に <strong>33.1492 m</strong> の誤差として混入します。上り 88766114.1805 Hz と下り 44567219.1529 Hz の平均が距離、半差が速度（10.0000 m/s に戻ります）を与えます。図では、fps の棒と 10.0000 fps の線、上下ビートの棒と平均線が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>点数</td><td>360000.0000 点/フレーム</td><td>(120/0.1)×(30/0.1)</td></tr>
+<tr><td>単一ビーム</td><td>3.6000 s・0.2778 fps</td><td>点数/PRF</td></tr>
+<tr><td>16 / 64 チャネル</td><td>4.4444 / 17.7778 fps</td><td>チャネル×PRF/点数</td></tr>
+<tr><td>ドップラー fd</td><td>22.0994 MHz（905 nm）</td><td>2v/λ</td></tr>
+<tr><td>ビート（100 m）</td><td>66666666.6667 Hz</td><td>(B/T)·2R/c</td></tr>
+<tr><td>単一チャープ誤差</td><td>33.1492 m</td><td>fd·c/(2·傾き)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lidarRangingAuditMap-scan" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="走査と速度の監査。fpsの棒（1ch 0.2778、16ch 4.4444、64ch 17.7778）と10.0000fpsの線、FMCW上下ビート88.7661MHzと44.5672MHzと平均66.6667MHz。"></svg>
+<script type="application/json" id="scene-lidarRangingAuditMap-scan">{"type":"lidarRangingAuditMap","phase":"scan","cMs":300000000,"hJs":6.63e-34,"eC":1.602e-19,"hcEvNm":1240,"lamNm":905,"epJ":1e-8,"tauS":5e-9,"prfHz":100000,"thetaMrad":2,"diaM":0.05,"eta":0.5,"rho":0.2,"tatm":0.9,"nrReq":10,"snrReq":5,"esunW":0.8,"filtNm":1,"thetaRxMrad":3,"gateS":1e-8,"dcrHz":100000,"tgtAreaM2":0.01,"fovHDeg":120,"fovVDeg":30,"resDeg":0.1,"vMs":10,"chirpBHz":1000000000,"chirpTS":0.00001,"lam2Nm":1550,"eta2":0.3,"eyeFactor":20,"delayInvS":8e-7,"nrInv":100,"nInt":100}</script>
+<p>走査と速度の監査をします。決め手は「PRF と点数がトレードオフし、FMCW は上下チャープ対で距離と速度を分離する」です。点数を増やすと Ru が潰れること、平均と半差で距離と速度が戻ることが監査点です。監査の手順は「点数率と Ru を比べたか」「上下の平均・半差を取ったか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>単一ビームは 0.2778 fps、10.0000 fps には 36.0000 チャネル、FMCW の距離分解能は 0.1500 m、単一チャープ誤差は 33.1492 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 点数が 360000.0000 点/フレームで 10.0000 fps には 3600000.0000 点/s が要り単一ビームでは Ru = 41.6667 m に潰れること、単一ビームが 3.6000 s/フレーム（0.2778 fps）で 16 チャネル 4.4444 fps・64 チャネル 17.7778 fps・10.0000 fps には 36.0000 チャネル必要であること、横間隔が 50・100・200 m で 0.0873・0.1745・0.3491 m であること、fd が 905 nm で 22099447.5138 Hz（22.0994 MHz）・1550 nm で 12.9032 MHz であること、ビート 66666666.6667 Hz・ΔR 0.1500 m・誤差 33.1492 m で上下 88766114.1805・44567219.1529 Hz の平均と半差が距離と 10.0000 m/s を与えることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：傾きは −20 と −40 dB/decade</h2>
+<p>グラフを監査します。面目標の Nr 対距離（対数）は、20・40・60・80・100・120・150・200・250・300・400 m で 10·log10(Nr) = 37.6032・31.5826・28.0608・25.5620・23.6238・22.0402・20.1020・17.6032・15.6650・14.0814・11.5826 dB です。距離が10倍で −20 dB 下がる傾き <strong>−20 dB/decade</strong> が2乗則の顔です。点目標の曲線は −40 dB/decade で下がります。Nr = 10.0000 の水平線（10.0000 dB）との交点が Rmax = 479.9427 m、SNR = 5.0000 の昼・夜交点（255.5860・303.5364 m）が面目標曲線の上に乗ります。交点の読みが③の数値と一致することが監査点です。図では、面目標と点目標の曲線、Nr 基準線と3つの交点が見えます。次の⑥では、罠7つを監査します。</p>
+<table>
+<tr><th>距離</th><th>20 m</th><th>40 m</th><th>60 m</th><th>80 m</th><th>100 m</th><th>120 m</th><th>150 m</th><th>200 m</th><th>250 m</th><th>300 m</th><th>400 m</th></tr>
+<tr><th>10log10(Nr)</th><td>37.6032</td><td>31.5826</td><td>28.0608</td><td>25.5620</td><td>23.6238</td><td>22.0402</td><td>20.1020</td><td>17.6032</td><td>15.6650</td><td>14.0814</td><td>11.5826</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lidarRangingAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。面目標曲線（20mで37.6032、100mで23.6238、400mで11.5826dB、傾き-20dB/decade）と点目標曲線、Nr=10.0000の線、交点255.5860mと303.5364mと479.9427m。"></svg>
+<script type="application/json" id="scene-lidarRangingAuditMap-graph">{"type":"lidarRangingAuditMap","phase":"graph","cMs":300000000,"hJs":6.63e-34,"eC":1.602e-19,"hcEvNm":1240,"lamNm":905,"epJ":1e-8,"tauS":5e-9,"prfHz":100000,"thetaMrad":2,"diaM":0.05,"eta":0.5,"rho":0.2,"tatm":0.9,"nrReq":10,"snrReq":5,"esunW":0.8,"filtNm":1,"thetaRxMrad":3,"gateS":1e-8,"dcrHz":100000,"tgtAreaM2":0.01,"fovHDeg":120,"fovVDeg":30,"resDeg":0.1,"vMs":10,"chirpBHz":1000000000,"chirpTS":0.00001,"lam2Nm":1550,"eta2":0.3,"eyeFactor":20,"delayInvS":8e-7,"nrInv":100,"nInt":100}</script>
+<p>グラフの監査をします。決め手は「傾き −20 dB/decade が2乗則そのもの、−40 dB/decade が4乗則そのもの、交点が Rmax そのもの」です。曲線の点が表の値と一致すること、3つの交点が③の Rmax と一致することが監査点です。監査の手順は「曲線の点を表と照合したか」「交点を③と照合したか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>傾きは面 −20・点 −40 dB/decade、交点は 255.5860・303.5364・479.9427 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 10·log10(Nr) が 20・40・60・80・100・120・150・200・250・300・400 m で 37.6032・31.5826・28.0608・25.5620・23.6238・22.0402・20.1020・17.6032・15.6650・14.0814・11.5826 dB であること、傾きが面 −20・点 −40 dB/decade であること、交点が 255.5860・303.5364・479.9427 m であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「片道で計算する」——往復の取り違えです。遅延 0.8000 µs に R = c·t と置くと 240.0000 m になり、正しい 120.0000 m の2倍です（KO の片道測距は /2 しませんが、ライダーは往復です）。罠②：「面目標に4乗則を使う」——法則の取り違えです。200 m の Nr を 4.0000 倍過小評価します（真 57.5863 対 予測 14.3966）。逆に点目標に2乗則を使うと過大評価します。目標がビームを満たすかで法則が切り替わります。罠③：「尖頭電力と平均電力の混同」——電力の取り違えです。尖頭は 2.0000 W、平均は 0.0010 W（デューティ 0.0005）で、目の安全はパルスエネルギーと平均の両方が効きます。罠④：「Ru を超えた目標は近くに化ける」——曖昧さの取り違えです。2000.0000 m の目標は 500.0000 m に現れます。遅延 0.8000 µs は 120.0000 m ですが、+1500.0000 m ごとの候補が残ります。罠⑤：「明るさから距離を決める」——縮退の取り違えです。ρ = 0.0500 の目標が 100 m で返す 57.5863 光子は、ρ = 0.2000 の目標が 200 m で返す数と一致します（ρ と R の縮退です。距離は時刻で測ります）。罠⑥：「積分で Rmax が n 倍になる」——支配雑音の取り違えです。背景支配では n^(1/4) 寄りで、n = 100.0000 で昼 4.1664 倍・夜 9.9803 倍と支配雑音で変わります。罠⑦：「FMCW の単一チャープで速度が距離に化ける」——分離の取り違えです。v = 10.0000 m/s で 33.1492 m の誤差が混入し、上下チャープ対で分離します。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①片道で計算</td><td>240.0000 m</td><td>120.0000 m</td></tr>
+<tr><td>②4乗則を誤用</td><td>14.3966 光子</td><td>57.5863 光子（4.0000倍）</td></tr>
+<tr><td>③尖頭と平均</td><td>2.0000 W</td><td>平均0.0010 W</td></tr>
+<tr><td>④Ru超え</td><td>500.0000 m表示</td><td>真2000.0000 m</td></tr>
+<tr><td>⑤明るさで距離</td><td>ρ0.0500@100m</td><td>ρ0.2000@200mと同数57.5863</td></tr>
+<tr><td>⑥積分の読み</td><td>100.0000倍</td><td>昼4.1664倍・夜9.9803倍</td></tr>
+<tr><td>⑦単一チャープ</td><td>133.1492 m</td><td>100.0000 m（誤差33.1492 m）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lidarRangingAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（240.0000対120.0000m、14.3966対57.5863、2.0000対0.0010W、500.0000対2000.0000m、縮退の同長、100.0000対4.1664倍、133.1492対100.0000m）。"></svg>
+<script type="application/json" id="scene-lidarRangingAuditMap-trap">{"type":"lidarRangingAuditMap","phase":"trap","cMs":300000000,"hJs":6.63e-34,"eC":1.602e-19,"hcEvNm":1240,"lamNm":905,"epJ":1e-8,"tauS":5e-9,"prfHz":100000,"thetaMrad":2,"diaM":0.05,"eta":0.5,"rho":0.2,"tatm":0.9,"nrReq":10,"snrReq":5,"esunW":0.8,"filtNm":1,"thetaRxMrad":3,"gateS":1e-8,"dcrHz":100000,"tgtAreaM2":0.01,"fovHDeg":120,"fovVDeg":30,"resDeg":0.1,"vMs":10,"chirpBHz":1000000000,"chirpTS":0.00001,"lam2Nm":1550,"eta2":0.3,"eyeFactor":20,"delayInvS":8e-7,"nrInv":100,"nInt":100}</script>
+<p>罠の検出には、往復・法則の切り分け・デューティ・無曖昧距離・縮退・支配雑音・上下チャープ対への立ち返りが必要です。「/2 したか、目標がビームを満たすか、平均電力を数えたか、Ru と比べたか、距離を時刻で測ったか、支配雑音を見たか、上下の平均・半差を取ったか」に立ち返れば、7つの罠はすべて防げます。①の罠では往復時間の切り分けが、②と⑤の罠では2乗則と4乗則の切り分けが検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は 120.0000 m、罠②は 57.5863 光子、罠③は平均 0.0010 W、罠④は真 2000.0000 m、罠⑤は同数 57.5863 光子、罠⑥は昼 4.1664 倍、罠⑦は誤差 33.1492 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 片道で計算すると 240.0000 m になること、面目標に4乗則を使うと 200 m の Nr を 4.0000 倍過小評価すること（57.5863 対 14.3966）、尖頭 2.0000 W・平均 0.0010 W（デューティ 0.0005）であること、2000.0000 m が 500.0000 m に化けて遅延 0.8000 µs の候補が 120.0000 m + 1500.0000 m ごとに残ること、ρ = 0.0500 の 100 m と ρ = 0.2000 の 200 m が同数 57.5863 光子であること、積分100で昼 4.1664 倍・夜 9.9803 倍であること、単一チャープで 33.1492 m の誤差が混入することを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：測定値から素子へ戻る</h2>
+<p>逆算を監査します。遅延 0.0000008000 s（0.8000 µs）が測れれば R = c·t/2 = <strong>120.0000 m</strong> が戻りますが、120.0000 m + 1500.0000 m ごとの候補が残ります。PRF を変えた2回目の測定で候補を分離します（KK の2つの標本化周波数で折り返しを分離するのと同じ手です）。100 m で Nr = 230.3450 光子を測れば、ρ = Nr·πR²·Eph/(Ep·A·η·Tatm²) から <strong>ρ = 0.2000</strong> が戻り、往復検算で 0.2000 に戻ります。Nr = 100.0000 光子からは R = <strong>151.7712 m</strong> が戻りますが、ρ が未知なら距離は決まりません（罠⑤の縮退を逆算でも確認します）。時刻測定 1.0118 µs が R を確定させます。図では、逆算の鎖が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>戻る量</th><th>式</th></tr>
+<tr><td>遅延0.8000 µs</td><td>120.0000 m（+1500n）</td><td>c·t/2</td></tr>
+<tr><td>Nr230.3450（100 m）</td><td>ρ=0.2000</td><td>ライダー方程式の逆解</td></tr>
+<tr><td>Nr100.0000</td><td>151.7712 m（ρ既知）</td><td>√(K/Nr)</td></tr>
+<tr><td>時刻1.0118 µs</td><td>151.7712 m確定</td><td>c·t/2</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lidarRangingAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。遅延0.8000µsから120.0000m、Nr230.3450からρ=0.2000、Nr100.0000から151.7712m、時刻1.0118µsから151.7712m確定。"></svg>
+<script type="application/json" id="scene-lidarRangingAuditMap-inverse">{"type":"lidarRangingAuditMap","phase":"inverse","cMs":300000000,"hJs":6.63e-34,"eC":1.602e-19,"hcEvNm":1240,"lamNm":905,"epJ":1e-8,"tauS":5e-9,"prfHz":100000,"thetaMrad":2,"diaM":0.05,"eta":0.5,"rho":0.2,"tatm":0.9,"nrReq":10,"snrReq":5,"esunW":0.8,"filtNm":1,"thetaRxMrad":3,"gateS":1e-8,"dcrHz":100000,"tgtAreaM2":0.01,"fovHDeg":120,"fovVDeg":30,"resDeg":0.1,"vMs":10,"chirpBHz":1000000000,"chirpTS":0.00001,"lam2Nm":1550,"eta2":0.3,"eyeFactor":20,"delayInvS":8e-7,"nrInv":100,"nInt":100}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。R = c·t/2 を逆に解いて距離を、ライダー方程式を逆に解いて ρ を割り出します。逆算の閉じの点検は、読み取った素子から測定値へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>距離 120.0000 m（候補付き）、ρ = 0.2000、Nr100.0000 から 151.7712 m（ρ既知のとき）、時刻 1.0118 µs が確定させます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 遅延 0.8000 µs から 120.0000 m（+1500.0000 m ごとの候補付きで、PRF を変えて分離する）が戻ること、Nr = 230.3450 から ρ = 0.2000 が往復で戻ること、Nr = 100.0000 から 151.7712 m が戻るが ρ が未知なら決まらず時刻 1.0118 µs が確定させることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：波長選択は目の安全と検出器が決める</h2>
+<p>変化と極限を監査します。1550 nm 化では Eph = 1.2832×10⁻¹⁹ J（光子数は 1.7127 倍）、検出効率 0.3000（モデル与件）では Nr 比 1.0276・Rmax 比 1.0137 でほぼ互角です。目の安全で許容 Ep が 20.0000 倍（モデル与件）になると Nr 比 20.5525・Rmax = <strong>2175.8132 m</strong>（比 4.5335）です。波長選択は光子エネルギーでなく目の安全と検出器が決めます。開口 D を2倍にすると A が4倍で Rmax = <strong>959.8855 m</strong>（2倍、2乗則の √ 則です。KP の4乗則なら 1.4142 倍です）。反射率では ρ = 0.0500 で Rmax = 239.9714 m（比 0.5000）、ρ = 0.9000 で 1018.1123 m（比 2.1213）です。大気減衰 Tatm = exp(−αR) では、α = 0.0005・0.0020・0.0100 /m で 100 m の往復透過率は 0.9048・0.6703・0.1353、Nr = 257.3146・190.6233・38.4862 です。Rmax（Nr = 10.0000）は α = 0.0020 /m で 295.3809 m、α = 0.0100 /m（霧）で <strong>136.3674 m</strong>、α = 0.0500 /m で 48.1105 m です。一定 Tatm = 0.9000 の近似（479.9427 m）は α = 0.001054 /m 相当で、距離が伸びるほど過大評価になり、α 厳密では 363.5690 m です。極限では、R→∞ で Nr は2乗で消え、Ep→∞ でも Rmax は √Ep でしか伸びず、PRF→∞ で Ru→0 になり、α→∞ で到達距離は 1/α の桁に潰れます。図では、波長・開口・反射率・霧の変化が見えます。これで監査は閉じます。t・ΔR・Ru・Nr・Nbg・SNR・Rmax・ρ・α という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>ケース</th><th>変化前</th><th>変化後</th></tr>
+<tr><td>波長</td><td>905 nm→479.9427 m</td><td>1550 nm・目の安全20倍→2175.8132 m</td></tr>
+<tr><td>開口</td><td>D基準→479.9427 m</td><td>D2倍→959.8855 m（2倍）</td></tr>
+<tr><td>反射率</td><td>ρ0.2000→479.9427 m</td><td>ρ0.0500→239.9714 m、ρ0.9000→1018.1123 m</td></tr>
+<tr><td>霧</td><td>定数T→479.9427 m</td><td>α厳密→363.5690 m、α0.0100→136.3674 m</td></tr>
+</table>
+<svg class="fig" data-scene="scene-lidarRangingAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。波長とRmax（479.9427から2175.8132m）、開口2倍で959.8855m、反射率で239.9714mと1018.1123m、霧で363.5690mと136.3674m。"></svg>
+<script type="application/json" id="scene-lidarRangingAuditMap-limit">{"type":"lidarRangingAuditMap","phase":"limit","cMs":300000000,"hJs":6.63e-34,"eC":1.602e-19,"hcEvNm":1240,"lamNm":905,"epJ":1e-8,"tauS":5e-9,"prfHz":100000,"thetaMrad":2,"diaM":0.05,"eta":0.5,"rho":0.2,"tatm":0.9,"nrReq":10,"snrReq":5,"esunW":0.8,"filtNm":1,"thetaRxMrad":3,"gateS":1e-8,"dcrHz":100000,"tgtAreaM2":0.01,"fovHDeg":120,"fovVDeg":30,"resDeg":0.1,"vMs":10,"chirpBHz":1000000000,"chirpTS":0.00001,"lam2Nm":1550,"eta2":0.3,"eyeFactor":20,"delayInvS":8e-7,"nrInv":100,"nInt":100}</script>
+<p>変化と極限の監査をします。波長の変化では、光子数の増加と検出効率の低下がほぼ打ち消し合い、目の安全が決め手になることが要点です。開口の変化では √ 則が要点です。反射率の変化では √ρ が要点です。霧の変化では、定数 Tatm の近似が距離とともに過大評価になることが要点です。極限では、Nr の2乗の消え方と Rmax の √ の伸び方が要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>1550 nm 化で 2175.8132 m、開口2倍で 959.8855 m、ρ = 0.9000 で 1018.1123 m、霧 α = 0.0100 /m で 136.3674 m です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 1550 nm で Eph = 1.2832×10⁻¹⁹ J（光子数 1.7127 倍）・同Epでは Nr 比 1.0276・Rmax 比 1.0137 で、目の安全 20.0000 倍では Nr 比 20.5525・Rmax = 2175.8132 m（比 4.5335）であること、開口2倍で Rmax = 959.8855 m であること、ρ = 0.0500 で 239.9714 m（比 0.5000）・ρ = 0.9000 で 1018.1123 m（比 2.1213）であること、霧の往復透過率が α = 0.0005・0.0020・0.0100 /m で 0.9048・0.6703・0.1353（Nr 257.3146・190.6233・38.4862）で Rmax が 295.3809・136.3674・48.1105 m であること、定数Tの 479.9427 m が α = 0.001054 /m 相当で α 厳密では 363.5690 m であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第124問です。切り分けでは、距離は時刻、明るさは光子数、面目標は2乗則・点目標は4乗則であることを見ました。①光の往復時間と分解能の監査では、R = c·t/2 と ΔR・Ru を見ました。②ライダー方程式と2乗則・4乗則の監査では、目標がビームを満たすかどうかと2経路の一致を見ました。③光子雑音と検出限界の監査では、支配雑音で決まる積分利得を見ました。④走査と速度の監査では、点数と PRF のトレードオフと上下チャープ対を見ました。⑤グラフの監査では、−20 と −40 dB/decade の傾きと交点を見ました。⑥罠の監査では、片道で計算するなどの7つの取り違えを見ました。⑦逆算測定では、距離・ρ への逆算と縮退を見ました。⑧変化と極限の監査では、目の安全が決める波長選択と霧の過大評価を見ました。往復時間・2乗則と4乗則・光子雑音・走査と速度で切り分け、橋渡し量「t・ΔR・Ru・Nr・Nbg・SNR・Rmax・ρ・α」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="radar-echo-audit-map.html">組み合わせ問題KP：切り分けマップ第123問 レーダーとエコーの監査——距離は往復時間、強さは4乗で減る：切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KP の往復時間・Ru・4乗則が①②の土台です）、<a href="ultrasound-echo-audit-map.html">組み合わせ問題JR：切り分けマップ第99問 超音波エコーの監査——戻り時間は深さ、反射はインピーダンスの顔：切り分けマップ→エコー条件の監査→反射と透過の監査→分解能と減衰の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JR の往復 /2 が①の土台です）、<a href="led-laser-audit-map.html">組み合わせ問題KG：切り分けマップ第114問 LEDとレーザーの監査——発光はEgが色を決め、レーザーは閾値で顔を変える：切り分けマップ→発光条件の監査→LEDの監査→効率の監査→レーザー閾値の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KG の光子エネルギーが①②の土台です）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO の片道との対比が罠①の土台です）、<a href="adc-sampling-audit-map.html">組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KK の候補の分離が⑦の土台です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboLidarRangingAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
