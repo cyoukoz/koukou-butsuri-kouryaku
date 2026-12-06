@@ -1991,6 +1991,13 @@
   <p id="progress-combo-radar-echo-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題KQ：切り分けマップ第124問 ライダーと光測距の監査——光子を数えて距離を測る：切り分けマップ→光の往復時間と分解能の監査→ライダー方程式と2乗則・4乗則の監査→光子雑音と検出限界の監査→走査と速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第124問。往復時間の切り分け（R=c·t/2で100mの往復遅延0.6667µs、ΔR=cτ/2=0.7500m、Ru=c/(2PRF)=1500.0000mで真2000.0000mが500.0000mに化ける。Eph=hc/λ=2.1978×10⁻¹⁹J、Nt=4.5500×10¹⁰個）と2乗則・4乗則の切り分け（面目標Nr=(Ep/Eph)·(ρ/π)·(A/R²)·η·Tatm²で100m230.3450光子、照射照度→輝度の2経路と比1.0000で一致。面は距離2倍で−6.0206dB、点目標は−12.0412dBで境界56.4190m）と光子雑音の切り分け（Nbg=14.4730光子、昼SNRは100mで14.7216。RmaxはNr基準479.9427m・SNR基準昼255.5860m、積分100で昼1064.8741mは比4.1664）と走査と速度の切り分け（360000.0000点/フレームで単一ビーム0.2778fps、10fpsには36.0000チャネル。FMCWのfd=22.0994MHz、単一チャープ誤差33.1492mを上下対で分離）（切り分けマップ→往復時間→2乗・4乗則→光子雑音→走査と速度→グラフ→罠→逆算→変化と極限）で切り、橋渡し量（t・ΔR・Ru・Nr・Nbg・SNR・Rmax・ρ・α）でつなぐ。設定はc=3.00×10⁸m/s・h=6.63×10⁻³⁴J·s、λ=905.0000nm・Ep=10.0000nJ・τ=5.0000ns・PRF=100000.0000Hz・θ=2.0000mrad・D=0.0500m・η=0.5000・ρ=0.2000・Tatm=0.9000。KP（レーダーとエコー）とは違い、KPは電波の4乗則の監査で、KQはその光版で面目標の2乗則と光子数まで数える監査。JR（超音波エコー）とは違い、JRは音の往復d=c0·t/2の監査で、KQは光の往復に光子雑音を足す監査。KG（LEDとレーザー）とは違い、KGは発光の監査で、KQはその光子エネルギーを数えて距離を測る監査。①往復時間：ジッタ100.0000psは1.5000cm。②2乗・4乗則：Erは100mで5.0625×10⁻¹⁷J。③光子雑音：夜300mで5.0589。④走査と速度：ΔRは0.1500m。⑤グラフ：傾き面-20・点-40dB/decade。⑥罠：片道で計算、法則の誤用、尖頭と平均、Ru超え、明るさで距離、積分の誤読、単一チャープ。⑦逆算：時刻1.0118µsが151.7712mを確定。⑧変化と極限：1550nmで2175.8132m、霧で136.3674m。橋渡し量は「t・ΔR・Ru・Nr・Nbg・SNR・Rmax・ρ・α」。</p>
+  <p><a href="content/mechanics/lidar-ranging-audit-map.html">切り分けマップ第124問 ライダーと光測距の監査——光子を数えて距離を測る：切り分けマップ→光の往復時間と分解能の監査→ライダー方程式と2乗則・4乗則の監査→光子雑音と検出限界の監査→走査と速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-lidar-ranging-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2861,6 +2868,8 @@
       p.comboSatellitePositioningAuditMapDone ? '進捗：組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-radar-echo-audit-map').textContent =
       p.comboRadarEchoAuditMapDone ? '進捗：組み合わせ問題KP：切り分けマップ第123問 レーダーとエコーの監査——距離は往復時間、強さは4乗で減る：切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KP：切り分けマップ第123問 レーダーとエコーの監査——距離は往復時間、強さは4乗で減る：切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-lidar-ranging-audit-map').textContent =
+      p.comboLidarRangingAuditMapDone ? '進捗：組み合わせ問題KQ：切り分けマップ第124問 ライダーと光測距の監査——光子を数えて距離を測る：切り分けマップ→光の往復時間と分解能の監査→ライダー方程式と2乗則・4乗則の監査→光子雑音と検出限界の監査→走査と速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KQ：切り分けマップ第124問 ライダーと光測距の監査——光子を数えて距離を測る：切り分けマップ→光の往復時間と分解能の監査→ライダー方程式と2乗則・4乗則の監査→光子雑音と検出限界の監査→走査と速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3222,6 +3231,7 @@
     document.getElementById('progress-combo-radio-propagation-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-satellite-positioning-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-radar-echo-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-lidar-ranging-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
