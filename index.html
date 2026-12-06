@@ -1998,6 +1998,13 @@
   <p id="progress-combo-lidar-ranging-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題KR：切り分けマップ第125問 ソナーと水中音響の監査——音は水中を遠くまで行く：切り分けマップ→音の往復時間と分解能の監査→ソナー方程式と伝搬損失の監査→雑音・残響と検出限界の監査→ドップラーと方位の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第125問。往復時間の切り分け（R=c·t/2で1000mの往復遅延1.3333s、ΔR=cτ/2=0.7500m、Ru=c·Tping/2=1500.0000mで真2000.0000mが500.0000mに化ける。光なら6.6667µsで200000倍の桁違い）と伝搬損失の切り分け（TL=20·log10(R)+αRで1000m61.1870dBは拡散60.0000+吸収1.1870、圧力経路と強さ経路が61.1870dBで一致。EL=SL−2TL+TSで91.6053dB、円筒拡散との差は10000mで23.0103dB）と雑音・残響の切り分け（FOM=145.7403dB、Rmaxは球面2943.2228m・円筒12547.9084m、受動同源44464.0310m。Sv=−50.0000dBでは残響交点1545.0968mで残響限界に切り替わりSLを上げても届かない）とドップラーと方位の切り分け（fd=2v·f0/cでv=5.0000m/sで66.6667Hzは電波の200000倍、θ=7.6394°、d=0.2000mで偽方位−14.4775°）（切り分けマップ→往復時間→伝搬損失→雑音・残響→ドップラーと方位→グラフ→罠→逆算→変化と極限）で切り、橋渡し量（t・ΔR・Ru・TL・α・EL・TS・DI・FOM・SE・Rmax・fd・θ）でつなぐ。設定はc=1500.0000m/s・ρ=1000.0000kg/m³（モデル値）、f0=10000.0000Hz・τ=1.0000ms・Tping=2.0000s・SL=220.0000dB・NL=70.0000dB・DT=10.0000dB・TS=−6.0206dB・DI=11.7609dB。KP（レーダーとエコー）とは違い、KPは電波の4乗則の監査で、KRはその水中音版で拡散と吸収の内訳まで分ける監査。KQ（ライダーと光測距）とは違い、KQは光子を数える監査で、KRは音圧と強さの2経路で閉じる監査。JR（超音波エコー）とは違い、JRは体内エコーの監査で、KRは海中伝搬と残響まで監査する。JL（音速）とは違い、JLは空気の340.0000m/sの監査で、KRは水中の1500.0000m/sを使う監査。①往復時間：チャープでΔRは0.1500m。②伝搬損失：P=83775.8041W。③雑音・残響：積分100で4330.1750m。④ドップラー：σθ=1.7082°。⑤グラフ：最適5.5000kHzで3219.3226m。⑥罠：割り忘れ、空気の音速、片道TL、10log誤用、αの単位、TS断面積、片道ドップラー。⑦逆算：校正でc=1450.0000m/s。⑧変化と極限：TS+10.0000dBで5336.7632m。橋渡し量は「t・ΔR・Ru・TL・α・EL・TS・DI・FOM・SE・Rmax・fd・θ」。</p>
+  <p><a href="content/mechanics/sonar-acoustic-audit-map.html">切り分けマップ第125問 ソナーと水中音響の監査——音は水中を遠くまで行く：切り分けマップ→音の往復時間と分解能の監査→ソナー方程式と伝搬損失の監査→雑音・残響と検出限界の監査→ドップラーと方位の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-sonar-acoustic-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -2870,6 +2877,8 @@
       p.comboRadarEchoAuditMapDone ? '進捗：組み合わせ問題KP：切り分けマップ第123問 レーダーとエコーの監査——距離は往復時間、強さは4乗で減る：切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KP：切り分けマップ第123問 レーダーとエコーの監査——距離は往復時間、強さは4乗で減る：切り分けマップ→往復時間と距離分解能の監査→レーダー方程式と4乗則の監査→雑音・SNRと最大距離の監査→ドップラーと折り返しの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-lidar-ranging-audit-map').textContent =
       p.comboLidarRangingAuditMapDone ? '進捗：組み合わせ問題KQ：切り分けマップ第124問 ライダーと光測距の監査——光子を数えて距離を測る：切り分けマップ→光の往復時間と分解能の監査→ライダー方程式と2乗則・4乗則の監査→光子雑音と検出限界の監査→走査と速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KQ：切り分けマップ第124問 ライダーと光測距の監査——光子を数えて距離を測る：切り分けマップ→光の往復時間と分解能の監査→ライダー方程式と2乗則・4乗則の監査→光子雑音と検出限界の監査→走査と速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-sonar-acoustic-audit-map').textContent =
+      p.comboSonarAcousticAuditMapDone ? '進捗：組み合わせ問題KR：切り分けマップ第125問 ソナーと水中音響の監査——音は水中を遠くまで行く：切り分けマップ→音の往復時間と分解能の監査→ソナー方程式と伝搬損失の監査→雑音・残響と検出限界の監査→ドップラーと方位の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KR：切り分けマップ第125問 ソナーと水中音響の監査——音は水中を遠くまで行く：切り分けマップ→音の往復時間と分解能の監査→ソナー方程式と伝搬損失の監査→雑音・残響と検出限界の監査→ドップラーと方位の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3232,6 +3241,7 @@
     document.getElementById('progress-combo-satellite-positioning-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-radar-echo-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-lidar-ranging-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-sonar-acoustic-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
