@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KX：切り分けマップ第131問 地下水流動と透水性の監査——水頭が流れを決め、揚水が透水量を語る：切り分けマップ→水頭とダルシーの監査→孔隙率と実流速の監査→揚水と水位低下の監査→塩水楔と貯留の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KX：切り分けマップ第131問 地下水流動と透水性の監査——水頭が流れを決め、揚水が透水量を語る：切り分けマップ→水頭とダルシーの監査→孔隙率と実流速の監査→揚水と水位低下の監査→塩水楔と貯留の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>地下水流動と透水性を監査します。設定は、淡水密度 ρ = 1000.0000 kg/m³、海水密度 ρs = 1025.0000 kg/m³、g = 9.80665 m/s²、粘性 μ = 1.0000×10⁻³ Pa·s（20℃級のモデル値）、被圧帯水層の層厚 b = 20.0000 m、透水係数 K = 1.0000×10⁻⁴ m/s（8.6400 m/day、中砂のモデル値）、全孔隙率 n = 0.2500、有効孔隙率 ne = 0.2000、水頭は x = 0.0000 m で h1 = 102.0000 m、x = 1000.0000 m で h2 = 100.0000 m、帯水層の幅（流れに直交）W = 500.0000 m、揚水量 Q = 0.0100 m³/s（864.0000 m³/day）、影響半径 R = 500.0000 m、井戸半径 rw = 0.1500 m、被圧貯留係数 S = 1.0000×10⁻⁴（比貯留 Ss = 5.0000×10⁻⁶ /m）、不圧比産出量 Sy = 0.2000、粒径 d = 1.0000 mm です。求めるものは、(1) 水頭とダルシーの法則からの流れ、(2) 実流速と汚染物質の到達時間、(3) 揚水による水位低下の形、(4) 塩水楔と貯留、(5) グラフの形、(6) 罠8つ、(7) 揚水試験からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、動水勾配は <strong>i = 0.0020</strong>、ダルシー流束は <strong>q = 0.0173 m/day</strong>（厳密値 0.01728 m/day）、孔隙中の実流速は <strong>v = 31.5360 m/year</strong>、透水量係数は <strong>T = 172.8000 m²/day</strong>、井戸の水位低下は <strong>s = 6.4551 m</strong> です。核心は、<strong>水は「深さ」ではなく水頭 h の高い方から低い方へ流れ、揚水の水位低下の形（対数）から透水量が、時間変化から貯留が読める</strong>という切り分けです。KV（比抵抗と電磁探査）は電流の広がりで地下を見る問題で、ρ = 100.0000 Ω·m・δ = 159.1549 m（f = 1000.0000 Hz）がその顔でした。本問ではアーチーの式で KV の比抵抗が孔隙率とつながります。KW（地中レーダー）は誘電率 εr = 9.0000 で v = 0.1000 m/ns の波で地下を見る問題でした。本問では Topp の式で KW の誘電率が含水率とつながります。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「深い所ほど圧力が大きいから、深い方へ流れる」と思うこと</strong>です。流れを決めるのは水頭 h = z+ψ（位置水頭＋圧力水頭）で、標高 z = 60.0000 m の点は圧力 411.8793 kPa と大きくても h = 102.0000 m は同じで、流れは起きません。2つ目は、<strong>「ダルシー流束 q が水の速さだ」と思うこと</strong>です。q は断面全体の平均で、孔隙の中の水の速さは v = q/ne = 5.0000 倍速く、汚染物質の到達時間は v が決めます。q で読むと到達時間は 158.5490 year（真値 31.7098 year の 5.0000 倍）になります。3つ目は、<strong>「揚水の水位低下は井戸の近くだけの問題だ」と思うこと</strong>です。水位低下は対数で遠くまで広がり、捕捉域の幅は 2500.0000 m に達します。井戸は点ではなく面の水を集めます。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→水頭とダルシーの監査→孔隙率と実流速の監査→揚水と水位低下の監査→塩水楔と貯留の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「水頭とダルシーの切り分け（h = z+ψ、q = Ki。K は岩と流体の両方、固有透水係数 k は岩だけの量）」「孔隙率と実流速の切り分け（v = q/ne が到達時間を決める。Re≪1 がダルシーの適用範囲）」「揚水と水位低下の切り分け（Thiem の ln r 直線と Cooper–Jacob の log t 直線の傾きが T、切片が S を語る）」「塩水楔と貯留の切り分け（密度差 25.0000 kg/m³ の小ささが 40.0000 倍の増幅を生み、被圧と不圧で貯留は 2000.0000 倍違う）」です。橋渡し量は、h（水頭）・i（動水勾配）・K（透水係数）・T（透水量係数）・q（ダルシー流束）・v（実流速）・s（水位低下量）・S（貯留係数）です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、h = z+ψ、q = Ki、T = Kb、v = q/ne、固有透水係数 k = Kμ/(ρg)、被圧・定常の Thiem s = Q/(2πT)·ln(R/r)、非定常の Cooper–Jacob s = Q/(4πT)·ln(2.25Tt/(r²S))（2.25 は 4e^-γ = 2.2458 の丸めた定数です）、不圧の Dupuit Q = πK(H²−hw²)/ln(R/rw)、捕捉域 Wcap = Q/(Ti)、ガイベン・ヘルツベルグ z = ρ/(ρs−ρ)·hf、アーチーの式 F = ρ/ρw = 1/φ²（a = 1.0000、m = 2.0000）、Topp の式 θ = −0.053+0.0292εr−5.5×10⁻⁴εr²+4.3×10⁻⁶εr³ です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません（q は厳密値 0.01728 m/day で、表示は 0.0173 m/day です）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>動水勾配 i</td><td>0.0020（0.2000 %）</td><td>(102.0000−100.0000)/1000.0000</td></tr>
+<tr><td>ダルシー流束 q</td><td>0.0173 m/day（厳密値 0.01728 m/day）</td><td>Ki</td></tr>
+<tr><td>実流速 v</td><td>31.5360 m/year（0.0864 m/day）</td><td>q/ne</td></tr>
+<tr><td>透水量係数 T</td><td>172.8000 m²/day（2.0000×10⁻³ m²/s）</td><td>Kb</td></tr>
+<tr><td>井戸水位低下 s（被圧・定常）</td><td>6.4551 m</td><td>Q/(2πT)·ln(R/rw)</td></tr>
+<tr><td>塩水境界面の係数</td><td>40.0000 倍</td><td>ρ/(ρs−ρ)</td></tr>
+</table>
+<p>土台になっている問題：<a href="resistivity-em-audit-map.html">組み合わせ問題KV：切り分けマップ第129問 比抵抗と電磁探査の監査——電流の広がりが地下を決め、周波数が深さを決める：切り分けマップ→電極と幾何係数の監査→二層モデルと見かけ比抵抗の監査→電磁誘導と表皮深さの監査→等価性・異方性と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KV は電流の広がりと拡散で地下を見る問題で、ρ = 100.0000 Ω·m・δ = 159.1549 m、アーチーの式で φ = 0.3162 のとき F = 10.0000 となることがその顔でした。本問ではアーチーの式で比抵抗から孔隙率へ戻ります）、<a href="gpr-audit-map.html">組み合わせ問題KW：切り分けマップ第130問 地中レーダーの監査——誘電率が速度を決め、往復時間が深さを決める：切り分けマップ→伝播速度と往復時間の監査→反射と双曲線の監査→分解能と周波数の監査→減衰と到達深度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KW は波の往復時間で地下を見る問題で、εr = 9.0000 で v = 0.1000 m/ns がその顔でした。本問では Topp の式で誘電率から含水率 θ = 0.1684 へ戻ります）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で水頭とダルシーを監査します。②で孔隙率と実流速を監査します。③で揚水と水位低下を監査します。④で塩水楔と貯留を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①水頭とダルシーの監査</td><td>h = z+ψ、q = Ki</td><td>勾配・圧力・透水量</td><td><strong>0.0173 m/day</strong></td></tr>
+<tr><td>②孔隙率と実流速の監査</td><td>v = q/ne、Re≪1</td><td>到達時間・物性への橋</td><td><strong>31.5360 m/year</strong></td></tr>
+<tr><td>③揚水と水位低下の監査</td><td>Thiem・Cooper–Jacob・Dupuit</td><td>対数の形・捕捉域</td><td><strong>6.4551 m</strong></td></tr>
+<tr><td>④塩水楔と貯留の監査</td><td>z = 40.0000·hf、S と Sy</td><td>増幅・貯留差</td><td><strong>40.0000 倍</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>s−ln r 直線・s−log t 直線</td><td>傾きと切片を読む</td><td><strong>3.1131 m</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>129.1022 m</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から物性へ戻る</td><td>T・S・K・φ の逆算</td><td><strong>8.6400 m/day</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>Q・K・i の変化</td><td>比例と極限</td><td><strong>12.9102 m</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-groundwaterFlowAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。q0.0173m/day、v31.5360m/年、s6.4551m、増幅40.0000倍、罠129.1022m、逆算8.6400m/dayとq・vの棒。"></svg>
+<script type="application/json" id="scene-groundwaterFlowAuditMap-map">{"type":"groundwaterFlowAuditMap","phase":"map","rho":1000,"rhos":1025,"g":9.80665,"mu":0.001,"K":0.0001,"b":20,"n":0.25,"ne":0.2,"h1":102,"h2":100,"Lx":1000,"W":500,"Q":0.01,"R":500,"rw":0.15,"S":0.0001,"Sy":0.2,"dGrain":0.001,"rhow":10}</script>
+<p>切り分けマップの監査をします。決め手は「水頭と深さ」「流束と実流速」「水位低下の形と物性」で切ることです。KV の比抵抗と KW の誘電率は、どちらも孔隙と水の量を語る物性で、本問の流れの監査へつながります。図では、8つのスライスと橋渡し量、q = 6.3072 m/year と v = 31.5360 m/year の棒（5.0000 倍の違い）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>i = 0.0020 と q = 0.0173 m/day（厳密値 0.01728 m/day）です。次の①では、水頭とダルシーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①q 0.0173 m/day、②v 31.5360 m/year、③s 6.4551 m、④増幅 40.0000 倍、⑤グラフ 3.1131 m、⑥罠 129.1022 m、⑦逆算 8.6400 m/day、⑧変化 12.9102 m と橋渡し量「h・i・K・T・q・v・s・S」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 水頭とダルシーの監査：流れは水頭の勾配が決める</h2>
+<p>水頭とダルシーを監査します。水頭は h = z+ψ（位置水頭＋圧力水頭）で、標高 z = 80.0000 m・h = 102.0000 m の点では ψ = <strong>22.0000 m</strong>、p = ρgψ = <strong>215746.3000 Pa</strong>（215.7463 kPa）です。同じ h で z = 60.0000 m まで深くすると ψ = <strong>42.0000 m</strong>・p = <strong>411.8793 kPa</strong>（圧力差 196.1330 kPa）——深いほど圧力は大きいが水頭は同じで、流れは起きません。速度水頭 v²/(2g) = 5.0986×10⁻¹⁴ m 級で無視でき、ベルヌーイの3項のうち地下水では位置水頭と圧力水頭の2項が効きます。動水勾配は i = (102.0000−100.0000)/1000.0000 = <strong>0.0020</strong>（0.2000 %）で、流れの向きは等水頭線に直交し、h の減る向きです。ダルシーの法則は q = Ki = 2.0000×10⁻⁷ m/s（厳密値 <strong>0.01728 m/day</strong>、4桁表示 <strong>0.0173 m/day</strong>）です。透水量係数は T = Kb = 2.0000×10⁻³ m²/s（<strong>172.8000 m²/day</strong>）で、幅 W = 500.0000 m の断面流量は Qflow = TW i = <strong>0.0020 m³/s</strong>（172.8000 m³/day）です。K の中身として、固有透水係数は k = Kμ/(ρg) = 1.0197×10⁻¹¹ m²（<strong>10.3323 darcy</strong>）です。K は岩と流体の両方、k は岩だけの量であることを切り分けます。K の表（i = 0.0020、ne = 0.2000）では、K = 1.0000×10⁻⁷/1.0000×10⁻⁵/1.0000×10⁻⁴/1.0000×10⁻³/1.0000×10⁻² m/s で K = 0.0086/0.8640/8.6400/86.4000/864.0000 m/day、実流速は 0.0315/3.1536/31.5360/315.3600/3153.6000 m/year——粘土から礫まで5桁（100000.0000 倍）にわたります。図では、圧力水頭の棒、q と v の棒、水頭の勾配と流れの模式図が見えます。次の②では、孔隙率と実流速を監査します。</p>
+<table>
+<tr><th>K（m/s）</th><th>1.0000×10⁻⁷</th><th>1.0000×10⁻⁵</th><th>1.0000×10⁻⁴</th><th>1.0000×10⁻³</th><th>1.0000×10⁻²</th></tr>
+<tr><th>K（m/day）</th><td>0.0086</td><td>0.8640</td><td>8.6400</td><td>86.4000</td><td>864.0000</td></tr>
+<tr><th>実流速（m/year）</th><td>0.0315</td><td>3.1536</td><td>31.5360</td><td>315.3600</td><td>3153.6000</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ψ・p（z = 80.0000 m）</td><td>22.0000 m・215.7463 kPa</td><td>ψ = h−z、p = ρgψ</td></tr>
+<tr><td>ψ・p（z = 60.0000 m）</td><td>42.0000 m・411.8793 kPa（h は同じ）</td><td>深くても流れは無い</td></tr>
+<tr><td>速度水頭</td><td>5.0986×10⁻¹⁴ m（無視できる）</td><td>v²/(2g)</td></tr>
+<tr><td>Qflow（W = 500.0000 m）</td><td>0.0020 m³/s（172.8000 m³/day）</td><td>TW i</td></tr>
+<tr><td>固有透水係数 k</td><td>1.0197×10⁻¹¹ m²（10.3323 darcy）</td><td>Kμ/(ρg)、岩だけの量</td></tr>
+</table>
+<svg class="fig" data-scene="scene-groundwaterFlowAuditMap-headDarcy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="水頭とダルシーの監査。圧力水頭22.0000・42.0000m、q0.0173とv0.0864m/day、水頭102.0000から100.0000mへの勾配と流れの模式図。"></svg>
+<script type="application/json" id="scene-groundwaterFlowAuditMap-headDarcy">{"type":"groundwaterFlowAuditMap","phase":"headDarcy","rho":1000,"rhos":1025,"g":9.80665,"mu":0.001,"K":0.0001,"b":20,"n":0.25,"ne":0.2,"h1":102,"h2":100,"Lx":1000,"W":500,"Q":0.01,"R":500,"rw":0.15,"S":0.0001,"Sy":0.2,"dGrain":0.001,"rhow":10}</script>
+<p>水頭とダルシーの監査をします。決め手は「h = z+ψ を往復させ、流向は h の勾配で読む」です。深い点の圧力が大きくても水頭が同じなら流れが無いこと、q の厳密値 0.01728 m/day から表示 0.0173 m/day を判定すること、K と k の切り分けが監査点です。監査の手順は「深さで流向を読んでいないか」「T = Kb の層厚を入れたか」「速度水頭を無視できる根拠を言ったか」です。次の②では、孔隙率と実流速を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>q = 0.0173 m/day（厳密値 0.01728 m/day）と T = 172.8000 m²/day です。次の②では、孔隙の中の水の速さを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① i = 0.0020（0.2000 %）、q = 0.0173 m/day（厳密値 0.01728 m/day）、T = 172.8000 m²/day、Qflow = 0.0020 m³/s、ψ = 22.0000/42.0000 m で p = 215.7463/411.8793 kPa でも h が同じで流れが無いこと、速度水頭 5.0986×10⁻¹⁴ m、k = 10.3323 darcy、K の表が 5 桁にわたることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 孔隙率と実流速の監査：到達時間は v が決める</h2>
+<p>孔隙率と実流速を監査します。実流速は v = q/ne = 1.0000×10⁻⁶ m/s（<strong>0.0864 m/day、31.5360 m/year</strong>）です。q と v の比は 1/ne = <strong>5.0000 倍</strong>——q は断面全体の平均、v は孔隙の中の水の速さです。到達時間は、1000.0000 m 先まで <strong>11574.0741 day</strong>（<strong>31.7098 year</strong>）です。100.0000 year で汚染プルームは <strong>3153.6000 m</strong> 進みます（q で読むと 630.7200 m——5.0000 倍の過小評価です）。ダルシーの適用範囲として、レイノルズ数は Re = ρvd/μ = <strong>0.0010</strong>≪1 で層流（ダルシー域）です。礫 K = 1.0000×10⁻² m/s でも v = 8.6400 m/day・Re = <strong>0.1000</strong> でなお層流級ですが、Re が 1〜10 を超えると慣性（フォルヒハイマー）域に入り q∝i が崩れます——式の適用範囲の監査です。KV・KW との接続（物性への橋）として、アーチーの式は F = ρ/ρw = 1/φ²（a = 1.0000、m = 2.0000）で、φ = 0.2500 で F = <strong>16.0000</strong>、ρw = 10.0000 Ω·m なら ρ = <strong>160.0000 Ω·m</strong> です。φ = 0.1000/0.2000/0.3000/0.4000 で ρ = 1000.0000/250.0000/111.1111/62.5000 Ω·m——KV の比抵抗が孔隙率を語ります。KW の誘電率からは Topp の式 θ = −0.053+0.0292εr−5.5×10⁻⁴εr²+4.3×10⁻⁶εr³ で体積含水率が決まり、εr = 9.0000 で θ = <strong>0.1684</strong>、εr = 16.0000 で <strong>0.2910</strong>、εr = 81.0000（水）で <strong>0.9888</strong>——KW の速度が水の量を語ります。図では、到達時間の棒、アーチーの式の棒、Topp の式の棒が見えます。次の③では、揚水と水位低下を監査します。</p>
+<table>
+<tr><th>φ</th><th>0.1000</th><th>0.2000</th><th>0.2500</th><th>0.3000</th><th>0.4000</th></tr>
+<tr><th>F = 1/φ²</th><td>100.0000</td><td>25.0000</td><td>16.0000</td><td>11.1111</td><td>6.2500</td></tr>
+<tr><th>ρ（Ω·m・ρw = 10.0000）</th><td>1000.0000</td><td>250.0000</td><td>160.0000</td><td>111.1111</td><td>62.5000</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>到達時間（1000.0000 m）</td><td>11574.0741 day（31.7098 year）</td><td>距離/v、v = q/ne</td></tr>
+<tr><td>100.0000 year のプルーム</td><td>3153.6000 m（q では 630.7200 m）</td><td>5.0000 倍の過小評価</td></tr>
+<tr><td>Re（中砂・礫）</td><td>0.0010・0.1000（どちらも層流級）</td><td>ρvd/μ、ダルシー域</td></tr>
+<tr><td>Topp の θ（εr = 9.0000/16.0000/81.0000）</td><td>0.1684 / 0.2910 / 0.9888</td><td>KW の εr から含水率へ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-groundwaterFlowAuditMap-poreVelocity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="孔隙率と実流速の監査。到達時間31.7098年と誤り158.5490年、アーチーのρ1000.0000から62.5000Ω·m、Toppのθ0.1684・0.2910・0.9888。"></svg>
+<script type="application/json" id="scene-groundwaterFlowAuditMap-poreVelocity">{"type":"groundwaterFlowAuditMap","phase":"poreVelocity","rho":1000,"rhos":1025,"g":9.80665,"mu":0.001,"K":0.0001,"b":20,"n":0.25,"ne":0.2,"h1":102,"h2":100,"Lx":1000,"W":500,"Q":0.01,"R":500,"rw":0.15,"S":0.0001,"Sy":0.2,"dGrain":0.001,"rhow":10}</script>
+<p>孔隙率と実流速の監査をします。決め手は「q と v を分け、到達時間は v で読む」です。ne で割ることの 5.0000 倍の効き、Re≪1 という式の適用範囲、アーチーと Topp の2つの物性への橋が監査点です。監査の手順は「ne で割ったか」「Re の範囲を言ったか」「KV・KW の数値を実在確認してから引用したか」です。次の③では、揚水と水位低下を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>v = 31.5360 m/year と到達時間 31.7098 year です。次の③では、揚水が水位をどう下げるかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② v = 0.0864 m/day（31.5360 m/year）で q の 5.0000 倍であること、到達時間 11574.0741 day（31.7098 year）、100.0000 year のプルーム 3153.6000 m（q では 630.7200 m）、Re = 0.0010（礫でも 0.1000）でダルシー域であること、アーチーで φ = 0.2500→ρ = 160.0000 Ω·m、Topp で εr = 9.0000→θ = 0.1684 であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 揚水と水位低下の監査：対数の形が T を語る</h2>
+<p>揚水と水位低下を監査します。被圧・定常（Thiem）は s = Q/(2πT)·ln(R/r) で、Q = 0.0100 m³/s、T = 2.0000×10⁻³ m²/s、R = 500.0000 m では r = 0.1500/1.0000/10.0000/50.0000/100.0000/250.0000 m に対して s = <strong>6.4551/4.9454/3.1131/1.8323/1.2807/0.5516 m</strong>（ln(R/rw) = 8.1117）です。s は ln r に対して直線——形そのものが T の証拠です。非定常（Cooper–Jacob）は s = Q/(4πT)·ln(2.25Tt/(r²S)) で、r = 10.0000 m、S = 1.0000×10⁻⁴ では t = 0.0100/0.1000/1.0000/10.0000/100.0000 day に対して s = <strong>2.3726/3.2888/4.2050/5.1211/6.0373 m</strong> です。対数1桁（10倍）あたりの傾きは <strong>0.9162 m</strong> です。定数 2.25 は Theis の近似 −γ−ln u（γ はオイラー定数）から来る 4e^-γ = <strong>2.2458</strong> の丸めた値で、t = 1.0000 day では厳密な対数近似 4.2042 m との差は 0.0007 m です。u = r²S/(4Tt) = 1.4468×10⁻⁵（t = 1.0000 day）≪1 で近似が効きます。Thiem（R = 500.0000 m の定水頭境界あり）と Cooper–Jacob（無限帯水層）の s が違うのはモデルの境界条件の違いで、矛盾ではありません。不圧（Dupuit）は Q = πK(H²−hw²)/ln(R/rw) で、H = 20.0000 m では hw = <strong>11.9078 m</strong>、s = <strong>8.0922 m</strong>——飽和厚が減る分、被圧の 6.4551 m より深く下がります。Jacob 補正 s−s²/(2H) = <strong>6.4551 m</strong> で被圧換算に厳密に戻ります。捕捉域として、自然勾配 i = 0.0020 の中の揚水井は幅 Wcap = Q/(Ti) = <strong>2500.0000 m</strong> の流れを捕捉し、下流よどみ点は xs = Q/(2πTi) = <strong>397.8874 m</strong>——井戸は点ではなく面の水を集めます。図では、Thiem の棒と Cooper–Jacob の棒（同じ縮尺）が見えます。次の④では、塩水楔と貯留を監査します。</p>
+<table>
+<tr><th>r（m）</th><th>0.1500</th><th>1.0000</th><th>10.0000</th><th>50.0000</th><th>100.0000</th><th>250.0000</th></tr>
+<tr><th>Thiem s（m）</th><td>6.4551</td><td>4.9454</td><td>3.1131</td><td>1.8323</td><td>1.2807</td><td>0.5516</td></tr>
+</table>
+<table>
+<tr><th>t（day・r = 10.0000 m）</th><th>0.0100</th><th>0.1000</th><th>1.0000</th><th>10.0000</th><th>100.0000</th></tr>
+<tr><th>Cooper–Jacob s（m）</th><td>2.3726</td><td>3.2888</td><td>4.2050</td><td>5.1211</td><td>6.0373</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>意味</th></tr>
+<tr><td>不圧 hw・s（H = 20.0000 m）</td><td>11.9078 m・8.0922 m</td><td>飽和厚が減る分深く下がる</td></tr>
+<tr><td>Jacob 補正 s−s²/(2H)</td><td>6.4551 m（被圧 sw と厳密に一致）</td><td>換算の証拠</td></tr>
+<tr><td>捕捉域幅・よどみ点</td><td>2500.0000 m・397.8874 m</td><td>Wcap = Q/(Ti)、xs = Wcap/(2π)</td></tr>
+<tr><td>u（r = 10.0000 m、t = 1.0000 day）</td><td>1.4468×10⁻⁵≪1</td><td>対数近似が効く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-groundwaterFlowAuditMap-pumping" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="揚水と水位低下の監査。Thiemのs6.4551から0.5516m、Cooper–Jacobのs2.3726から6.0373m、傾き0.9162m/桁。"></svg>
+<script type="application/json" id="scene-groundwaterFlowAuditMap-pumping">{"type":"groundwaterFlowAuditMap","phase":"pumping","rho":1000,"rhos":1025,"g":9.80665,"mu":0.001,"K":0.0001,"b":20,"n":0.25,"ne":0.2,"h1":102,"h2":100,"Lx":1000,"W":500,"Q":0.01,"R":500,"rw":0.15,"S":0.0001,"Sy":0.2,"dGrain":0.001,"rhow":10}</script>
+<p>揚水と水位低下の監査をします。決め手は「s の形（対数）が T の証拠になる」です。Thiem と Cooper–Jacob の違いが境界条件の違いであること、2.25 が 4e^-γ = 2.2458 の丸めであること、Jacob 補正が厳密に被圧換算へ戻ることが監査点です。監査の手順は「ln r と log t の直線を読んだか」「境界条件を明記したか」「捕捉域の幅を入れたか」です。次の④では、塩水楔と貯留を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>sw = 6.4551 m と傾き 0.9162 m/桁 です。次の④では、塩水と貯留を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Thiem で s = 6.4551/4.9454/3.1131/1.8323/1.2807/0.5516 m、Cooper–Jacob で s = 2.3726/3.2888/4.2050/5.1211/6.0373 m（傾き 0.9162 m/桁、u = 1.4468×10⁻⁵、2.25≈4e^-γ = 2.2458）、不圧で hw = 11.9078 m・s = 8.0922 m・Jacob 補正 6.4551 m、捕捉域 2500.0000 m・よどみ点 397.8874 m であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 塩水楔と貯留の監査：小さな密度差が大きく効く</h2>
+<p>塩水楔と貯留を監査します。ガイベン・ヘルツベルグでは、塩水境界面の海面下深さは z = ρ/(ρs−ρ)·hf = <strong>40.0000</strong>·hf です。淡水水頭 hf = 0.1000/0.2500/0.5000/1.0000 m で境界面は <strong>4.0000/10.0000/20.0000/40.0000 m</strong> です。揚水で hf が 0.1000 m 下がると境界面は 4.0000 m 上がります——40.0000 倍の増幅が塩水化の怖さです。貯留の切り分けとして、面積 1.0000×10⁶ m²・水位低下 1.0000 m で解放される水は被圧 S = 1.0000×10⁻⁴ で <strong>100.0000 m³</strong>、不圧 Sy = 0.2000 で <strong>200000.0000 m³</strong>——<strong>2000.0000 倍</strong>違います。被圧の水位低下が遠くまで速く伝わるのは、出す水が少ない（弾性貯留）からです。水質への接続として、境界面の上昇（アップコーニング）と捕捉域（③の 2500.0000 m）が重なると、井戸は下の塩水を吸い上げます。揚水量の上限は水量だけでなく水質が決めることを監査します。図では、境界面の深さの棒、解放される水の棒、塩水楔の模式図が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>hf（m）</th><th>0.1000</th><th>0.2500</th><th>0.5000</th><th>1.0000</th></tr>
+<tr><th>境界面の海面下深さ（m）</th><td>4.0000</td><td>10.0000</td><td>20.0000</td><td>40.0000</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>意味</th></tr>
+<tr><td>解放される水（被圧 S = 1.0000×10⁻⁴）</td><td>100.0000 m³</td><td>弾性貯留（少ない）</td></tr>
+<tr><td>解放される水（不圧 Sy = 0.2000）</td><td>200000.0000 m³（2000.0000 倍）</td><td>重力排水（多い）</td></tr>
+<tr><td>hf の 0.1000 m 低下</td><td>境界面が 4.0000 m 上昇</td><td>40.0000 倍の増幅</td></tr>
+</table>
+<svg class="fig" data-scene="scene-groundwaterFlowAuditMap-saltStorage" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="塩水楔と貯留の監査。境界面4.0000から40.0000m、解放される水100.0000と200000.0000m³、海と淡水・塩水の模式図。"></svg>
+<script type="application/json" id="scene-groundwaterFlowAuditMap-saltStorage">{"type":"groundwaterFlowAuditMap","phase":"saltStorage","rho":1000,"rhos":1025,"g":9.80665,"mu":0.001,"K":0.0001,"b":20,"n":0.25,"ne":0.2,"h1":102,"h2":100,"Lx":1000,"W":500,"Q":0.01,"R":500,"rw":0.15,"S":0.0001,"Sy":0.2,"dGrain":0.001,"rhow":10}</script>
+<p>塩水楔と貯留の監査をします。決め手は「密度差 25.0000 kg/m³ の小ささが 40.0000 倍の増幅を生む」です。被圧と不圧で貯留が 2000.0000 倍違うこと、水位低下の伝わり方が貯留の大小で決まること、揚水の上限を水質が決めることが監査点です。監査の手順は「40.0000 倍を入れたか」「S と Sy を区別したか」「捕捉域とアップコーニングの重なりを言ったか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>増幅 40.0000 倍と貯留比 2000.0000 倍 です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 境界面が hf = 0.1000/0.2500/0.5000/1.0000 m で 4.0000/10.0000/20.0000/40.0000 m（40.0000 倍）、hf の 0.1000 m 低下で 4.0000 m 上昇すること、解放される水が被圧 100.0000 m³・不圧 200000.0000 m³（2000.0000 倍）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：2本の直線の傾きと切片を読む</h2>
+<p>グラフを監査します。s−ln r 図では、Thiem の直線（r = 0.1500 m で <strong>6.4551 m</strong>、r = 500.0000 m で <strong>0.0000 m</strong>）と観測点 r = 10.0000 m（<strong>3.1131 m</strong>）・r = 100.0000 m（<strong>1.2807 m</strong>）を注記します。傾きから T が読めること、r に対しては対数で緩やかになることを監査します。1桁（10倍）あたりの s の差は 1.8323 m で、これが T の直接の証拠です。s−log t 図では、Cooper–Jacob の直線（傾き <strong>0.9162 m/桁</strong>、r = 10.0000 m）と注記点 t = 0.0100 day（2.3726 m）・t = 1.0000 day（4.2050 m）・t = 100.0000 day（6.0373 m）を注記します。切片 t0 = <strong>2.2222 s</strong>（0.0370 min）から S が読めること、直線の傾きと切片が別々の物性（T と S）を語ることを監査します。2本の直線はどちらも「対数軸で直線になる」ことが物性の証拠で、直線から外れる所に境界や不均質が現れます。図では、s−ln r 直線と注記点、s−log t 直線と注記点が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>読める量</th><th>値</th></tr>
+<tr><td>s−ln r 直線</td><td>注記点</td><td>(0.1500, 6.4551)・(10.0000, 3.1131)・(100.0000, 1.2807)</td></tr>
+<tr><td>s−ln r 直線</td><td>1桁あたりの差</td><td>1.8323 m（T の証拠）</td></tr>
+<tr><td>s−log t 直線</td><td>傾き・注記点</td><td>0.9162 m/桁・(0.0100, 2.3726)・(1.0000, 4.2050)・(100.0000, 6.0373)</td></tr>
+<tr><td>s−log t 直線</td><td>切片 t0</td><td>2.2222 s（0.0370 min、S の証拠）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-groundwaterFlowAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Thiem直線6.4551・3.1131・1.2807m、Cooper–Jacob直線2.3726・4.2050・6.0373m、傾き0.9162m/桁。"></svg>
+<script type="application/json" id="scene-groundwaterFlowAuditMap-graph">{"type":"groundwaterFlowAuditMap","phase":"graph","rho":1000,"rhos":1025,"g":9.80665,"mu":0.001,"K":0.0001,"b":20,"n":0.25,"ne":0.2,"h1":102,"h2":100,"Lx":1000,"W":500,"Q":0.01,"R":500,"rw":0.15,"S":0.0001,"Sy":0.2,"dGrain":0.001,"rhow":10}</script>
+<p>グラフの監査をします。決め手は「傾きが T、切片が S を分けて決める」です。注記点を直線上で読むこと、s−ln r の差 1.8323 m と s−log t の傾き 0.9162 m/桁 が 2.0000 倍の関係（2π と 4π の違い）にあること、直線から外れる所が境界の証拠になることが監査点です。監査の手順は「点を直線上で確かめたか」「傾きと切片を別々に読んだか」「対数軸であることを言ったか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>s = 3.1131 m（r = 10.0000 m）と傾き 0.9162 m/桁 です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ s−ln r 図で注記点 (0.1500, 6.4551)・(10.0000, 3.1131)・(100.0000, 1.2807) と1桁の差 1.8323 m、s−log t 図で傾き 0.9162 m/桁・注記点 (0.0100, 2.3726)・(1.0000, 4.2050)・(100.0000, 6.0373)・切片 t0 = 2.2222 s であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①深さで流向を読む：z = 60.0000 m の点は圧力水頭 42.0000 m・圧力 411.8793 kPa と大きいが h は同じ 102.0000 m で水頭差は <strong>0.0000 m</strong>、流れは無い。流向は h の勾配が決めます。罠②q を実流速と読む：到達時間は <strong>158.5490 year</strong>（真値 31.7098 year の 5.0000 倍）——ne で割ることを忘れた誤りです。プルーム長も 630.7200 m と 5.0000 倍過小評価します。罠③K と T の取り違え：s の式に K を入れると sw = <strong>129.1022 m</strong>（真値 6.4551 m の 20.0000 倍＝b 倍）——層厚を忘れた誤りです。罠④S と Sy の取り違え：Cooper–Jacob に Sy = 0.2000 を入れると s = <strong>1.1807 m</strong>（真値 4.2050 m）——貯留の桁を間違えると時間応答がずれます。罠⑤被圧式を不圧にそのまま使う：6.4551 m と読むが真値は <strong>8.0922 m</strong>（Jacob 補正 6.4551 m が換算の証拠）です。罠⑥塩水境界面を 1:1 で読む：水頭 0.1000 m の低下で境界面は <strong>4.0000 m</strong> 上昇（40.0000 倍）——密度差 25.0000 kg/m³ の小ささが増幅を生みます。罠⑦井戸内水位＝帯水層水位と読む：井戸損失（井戸近傍の乱流・スクリーン損失）で井戸内は余分に下がるため、T の逆算には観測井の s（r = 10.0000 m で 3.1131 m）を使います（モデルとして明記し、数値は観測井側で監査します）。罠⑧勾配の向き：等水頭線に平行に流れると読む誤りです。流れは等水頭線に直交し、捕捉域幅 2500.0000 m の向きも勾配が決めます。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①深さで流向を読む</td><td>ψ = 42.0000 m で流れを読む</td><td>水頭差 0.0000 m（h = 102.0000 m）</td></tr>
+<tr><td>②q を実流速と読む</td><td>到達時間 158.5490 year</td><td>31.7098 year（v = q/ne）</td></tr>
+<tr><td>③K と T の取違え</td><td>sw = 129.1022 m（20.0000 倍）</td><td>sw = 6.4551 m（T = Kb）</td></tr>
+<tr><td>④S と Sy の取違え</td><td>s = 1.1807 m</td><td>s = 4.2050 m（S = 1.0000×10⁻⁴）</td></tr>
+<tr><td>⑤被圧式を不圧に使う</td><td>s = 6.4551 m</td><td>s = 8.0922 m（Jacob 補正 6.4551 m）</td></tr>
+<tr><td>⑥塩水を 1:1 で読む</td><td>上昇 0.1000 m</td><td>上昇 4.0000 m（40.0000 倍）</td></tr>
+<tr><td>⑦井戸内水位で逆算</td><td>井戸内 6.4551 m（損失含む）</td><td>観測井 3.1131 m（r = 10.0000 m）</td></tr>
+<tr><td>⑧勾配の向きの誤り</td><td>捕捉域 0.0000 m</td><td>捕捉域 2500.0000 m（等水頭線に直交）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-groundwaterFlowAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。深さ42.0000m、到達158.5490年、取違え129.1022m、貯留1.1807m、不圧6.4551m、塩水0.1000m、井戸6.4551m、勾配0.0000m。"></svg>
+<script type="application/json" id="scene-groundwaterFlowAuditMap-trap">{"type":"groundwaterFlowAuditMap","phase":"trap","rho":1000,"rhos":1025,"g":9.80665,"mu":0.001,"K":0.0001,"b":20,"n":0.25,"ne":0.2,"h1":102,"h2":100,"Lx":1000,"W":500,"Q":0.01,"R":500,"rw":0.15,"S":0.0001,"Sy":0.2,"dGrain":0.001,"rhow":10}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。水頭と深さ、q と v、K と T、S と Sy、被圧と不圧、塩水の増幅、井戸損失、勾配の向きが監査点です。監査の手順は「h で読んだか」「ne で割ったか」「層厚 b を入れたか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい sw = 6.4551 m と観測井 s = 3.1131 m です。次の⑦では、測定値から物性へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で水頭差 0.0000 m、罠②で 158.5490 year（5.0000 倍）、罠③で 129.1022 m（20.0000 倍）、罠④で 1.1807 m、罠⑤で真値 8.0922 m、罠⑥で上昇 4.0000 m（40.0000 倍）、罠⑦で観測井 3.1131 m を使うこと、罠⑧で捕捉域 2500.0000 m であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：揚水試験は物性を測る実験</h2>
+<p>逆算測定をします。2観測井逆算では、r = 10.0000 m で s = 3.1131 m、r = 100.0000 m で s = 1.2807 m（差 <strong>1.8323 m</strong>）から T = Q·ln(100/10)/(2π·1.8323) = <strong>2.0000×10⁻³ m²/s</strong>、K = T/b = <strong>1.0000×10⁻⁴ m/s</strong> が戻ります。Cooper–Jacob でも s(10) = 4.2050 m、s(100) = 2.3726 m の差は同じ 1.8323 m——定常でも非定常でも差は T だけを語ります。時間逆算では、s−log t の傾き 0.9162 m/桁から T = 2.3026·Q/(4π·0.9162) = <strong>2.0000×10⁻³ m²/s</strong> が戻ります。切片 t0 = 2.2222 s（r = 10.0000 m）から S = 2.25Tt0/r² = <strong>1.0000×10⁻⁴</strong> が戻ります。傾きが T、切片が S を分けて決めます。到達時間逆算では、トレーサーが 1000.0000 m を 31.7098 year で来たことから v = 31.5360 m/year、q = v·ne = 0.0173 m/day（厳密値 0.01728 m/day）、K = q/i = <strong>1.0000×10⁻⁴ m/s</strong> が戻ります。物性逆算では、ρ = 160.0000 Ω·m、ρw = 10.0000 Ω·m から φ = √(ρw/ρ) = <strong>0.2500</strong>（アーチー）、εr = 9.0000 から θ = <strong>0.1684</strong>（Topp）、境界面 20.0000 m から hf = <strong>0.5000 m</strong>（40.0000 で割る）が戻ります。図では、測定値から物性への逆算の箱が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>測定値</th><th>逆算</th><th>条件</th></tr>
+<tr><td>s 差 1.8323 m（10→100 m）</td><td>T = 2.0000×10⁻³ m²/s、K = 1.0000×10⁻⁴ m/s</td><td>Thiem でも CJ でも同じ差</td></tr>
+<tr><td>傾き 0.9162 m/桁</td><td>T = 2.0000×10⁻³ m²/s（172.8000 m²/day）</td><td>2.3026·Q/(4π·傾き)</td></tr>
+<tr><td>切片 t0 = 2.2222 s（r = 10.0000 m）</td><td>S = 1.0000×10⁻⁴</td><td>2.25Tt0/r²</td></tr>
+<tr><td>トレーサー 31.7098 year（1000.0000 m）</td><td>v = 31.5360 m/year、K = 8.6400 m/day</td><td>q = v·ne、K = q/i</td></tr>
+<tr><td>ρ = 160.0000 Ω·m・εr = 9.0000</td><td>φ = 0.2500・θ = 0.1684</td><td>アーチー・Topp（KV・KW へ）</td></tr>
+<tr><td>境界面 20.0000 m</td><td>hf = 0.5000 m</td><td>40.0000 で割る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-groundwaterFlowAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。差1.8323mからT、傾き0.9162からT、切片2.2222sからS、トレーサーからK、ρとεrからφとθ、境界面からhf。"></svg>
+<script type="application/json" id="scene-groundwaterFlowAuditMap-inverse">{"type":"groundwaterFlowAuditMap","phase":"inverse","rho":1000,"rhos":1025,"g":9.80665,"mu":0.001,"K":0.0001,"b":20,"n":0.25,"ne":0.2,"h1":102,"h2":100,"Lx":1000,"W":500,"Q":0.01,"R":500,"rw":0.15,"S":0.0001,"Sy":0.2,"dGrain":0.001,"rhow":10}</script>
+<p>逆算測定の監査をします。決め手は「測定値を厳密値のまま戻し、往復で確かめる」です。定常と非定常で s の差が同じ 1.8323 m になること、傾きと切片が T と S を分けること、物性逆算が KV・KW の量へ戻ることが監査点です。監査の手順は「逆算を往復したか」「観測井の s を使ったか」「仮定（境界条件）を明記したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>T = 172.8000 m²/day、S = 1.0000×10⁻⁴、K = 8.6400 m/day です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 差 1.8323 m から T = 2.0000×10⁻³ m²/s・K = 1.0000×10⁻⁴ m/s、傾き 0.9162 m/桁から T、切片 t0 = 2.2222 s から S = 1.0000×10⁻⁴、トレーサーから K = 8.6400 m/day、ρ = 160.0000 Ω·m から φ = 0.2500・εr = 9.0000 から θ = 0.1684、境界面 20.0000 m から hf = 0.5000 m であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：境界がモデルの限界を決める</h2>
+<p>変化と極限を監査します。Q の変化（被圧）では、Q = 0.0050/0.0100/0.0200 m³/s で sw = <strong>3.2276/6.4551/12.9102 m</strong>——被圧では s∝Q の線形です。不圧では hw が下がって T が減るため非線形で、Q = 0.0050 m³/s では hw = 16.4590 m（s = 3.5410 m）、Q = 0.0200 m³/s では上限 Qmax = <strong>0.0155 m³/s</strong> を超えて井戸は涸れます（H = 20.0000 m で Q を増やすと井戸は涸れる方向です）。K の変化では、K = 5.0000×10⁻⁵/1.0000×10⁻⁴/2.0000×10⁻⁴ m/s で T = 86.4000/172.8000/345.6000 m²/day、sw = 12.9102/6.4551/3.2276 m、v = 15.7680/31.5360/63.0720 m/year——K は s と v の両方に効きます。i の変化では、i = 0.0040 で v = 63.0720 m/year、捕捉域幅は 1250.0000 m に半減します。i→0 の極限では捕捉域幅→∞（勾配が無いと井戸は全方位から集める）、xs→∞です。ρs→ρ の極限では 40.0000 倍の係数→∞——密度差が無いと境界面は定まりません（混ざります）。b→0 では T→0 で sw→∞（薄い帯水層は揚水に耐えません）。ne→n の極限では v→q/n = 25.2288 m/year で、死水域が無い理想化であることを明記します。時間の極限では、Cooper–Jacob は log t で際限なく増えますが、t = <strong>0.0643 day</strong> で Thiem の定常 3.1131 m（r = 10.0000 m）に一致し、実際は境界（R = 500.0000 m の定水頭・補給）が来て定常へ寄ります——無限モデルの限界として明記します。図では、Q 変化・K 変化・捕捉域の棒が見えます。これで監査は閉じます。h・i・K・T・q・v・s・S という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>ケース</th><th>sw（被圧）</th><th>意味</th></tr>
+<tr><td>Q = 0.0050 m³/s</td><td>3.2276 m</td><td>半分（線形）</td></tr>
+<tr><td>Q = 0.0100 m³/s</td><td>6.4551 m</td><td>基準</td></tr>
+<tr><td>Q = 0.0200 m³/s</td><td>12.9102 m</td><td>2倍（不圧では涸れる）</td></tr>
+</table>
+<table>
+<tr><th>極限</th><th>変化前</th><th>変化後</th></tr>
+<tr><td>K：5.0000×10⁻⁵→2.0000×10⁻⁴ m/s</td><td>sw = 12.9102 m・v = 15.7680 m/year</td><td>sw = 3.2276 m・v = 63.0720 m/year</td></tr>
+<tr><td>i：0.0020→0.0040</td><td>捕捉域 2500.0000 m</td><td>捕捉域 1250.0000 m・v = 63.0720 m/year</td></tr>
+<tr><td>i→0</td><td>捕捉域 2500.0000 m</td><td>捕捉域→∞（全方位から集める）</td></tr>
+<tr><td>ρs→ρ</td><td>増幅 40.0000 倍</td><td>増幅→∞（境界面が定まらない）</td></tr>
+<tr><td>b→0</td><td>sw = 6.4551 m</td><td>sw→∞（薄い帯水層は耐えない）</td></tr>
+<tr><td>ne→n</td><td>v = 31.5360 m/year</td><td>v = 25.2288 m/year（死水域なしの理想化）</td></tr>
+<tr><td>t→∞（境界あり）</td><td>CJ は log t で増加</td><td>Thiem 定常 3.1131 m へ寄る（0.0643 day で一致）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-groundwaterFlowAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。Q変化で3.2276・6.4551・12.9102m、K変化で12.9102・6.4551・3.2276m、捕捉域2500.0000・1250.0000m。"></svg>
+<script type="application/json" id="scene-groundwaterFlowAuditMap-limit">{"type":"groundwaterFlowAuditMap","phase":"limit","rho":1000,"rhos":1025,"g":9.80665,"mu":0.001,"K":0.0001,"b":20,"n":0.25,"ne":0.2,"h1":102,"h2":100,"Lx":1000,"W":500,"Q":0.01,"R":500,"rw":0.15,"S":0.0001,"Sy":0.2,"dGrain":0.001,"rhow":10}</script>
+<p>変化と極限の監査をします。Q の変化では、被圧の線形と不圧の非線形（涸れる上限 0.0155 m³/s）が要点です。K の変化では、s と v の両方に効くことが要点です。極限では、i→0・ρs→ρ・b→0 の発散がモデルの適用範囲を語ること、時間の極限で境界が無限モデルを止めることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Q = 0.0200 m³/s で sw = 12.9102 m（不圧では上限 0.0155 m³/s を超えて涸れる）、i = 0.0040 で捕捉域 1250.0000 m、Cooper–Jacob は 0.0643 day で Thiem の 3.1131 m に一致します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Q = 0.0050/0.0100/0.0200 m³/s で sw = 3.2276/6.4551/12.9102 m（不圧では上限 0.0155 m³/s で涸れる）、K の変化で T = 86.4000/172.8000/345.6000 m²/day・v = 15.7680/31.5360/63.0720 m/year、i = 0.0040 で捕捉域 1250.0000 m、i→0・ρs→ρ・b→0 の発散、ne→n で v = 25.2288 m/year、時間の極限で 0.0643 day に Thiem へ一致することを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：地下水流動と透水性を監査しました。①水頭とダルシーの監査では、h = z+ψ と q = Ki、深さではなく水頭が流れを決めることを見ました。②孔隙率と実流速の監査では、v = q/ne が到達時間を決めること、Re の適用範囲、アーチーと Topp の物性への橋を見ました。③揚水と水位低下の監査では、Thiem と Cooper–Jacob の対数の形、Dupuit と Jacob 補正、捕捉域を見ました。④塩水楔と貯留の監査では、40.0000 倍の増幅と 2000.0000 倍の貯留差を見ました。⑤グラフの監査では、2本の直線の傾きと切片の読み方を見ました。⑥罠の監査では、深さ・流速・K と T・S と Sy・被圧と不圧・塩水・井戸損失・勾配の向きの8つを見ました。⑦逆算測定では、差・傾き・切片・トレーサー・物性からの逆算を見ました。⑧変化と極限の監査では、Q・K・i の変化と境界によるモデルの限界を見ました。主シナリオの q は 0.0173 m/day（厳密値 0.01728 m/day）、v は 31.5360 m/year、sw は 6.4551 m、捕捉域は 2500.0000 m です。水頭とダルシー・孔隙率と実流速・揚水と水位低下・塩水楔と貯留で切り分け、橋渡し量「h・i・K・T・q・v・s・S」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="resistivity-em-audit-map.html">組み合わせ問題KV：切り分けマップ第129問 比抵抗と電磁探査の監査——電流の広がりが地下を決め、周波数が深さを決める：切り分けマップ→電極と幾何係数の監査→二層モデルと見かけ比抵抗の監査→電磁誘導と表皮深さの監査→等価性・異方性と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KV は電流の広がりで地下を見る問題で、本問は水の流れで地下を見ます。アーチーの式が比抵抗と孔隙率をつなぎます）、<a href="gpr-audit-map.html">組み合わせ問題KW：切り分けマップ第130問 地中レーダーの監査——誘電率が速度を決め、往復時間が深さを決める：切り分けマップ→伝播速度と往復時間の監査→反射と双曲線の監査→分解能と周波数の監査→減衰と到達深度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KW は波の往復時間で地下を見る問題で、εr = 9.0000 で v = 0.1000 m/ns でした。Topp の式が誘電率と含水率をつなぎます）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGroundwaterFlowAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
