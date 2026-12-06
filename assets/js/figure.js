@@ -22487,7 +22487,7 @@ function apparentDepthAuditDerived(data) {
     rBracket: seg(wF.x, 138, wR.x, 138), rTickL: seg(wF.x, 132, wF.x, 144), rTickR: seg(wR.x, 132, wR.x, 144),
     arc: arcBetween(wF, 42, pt(-Math.sin(rad(tc)), -Math.cos(rad(tc))), pt(Math.sin(rad(tc)), -Math.cos(rad(tc)))),
     tirIn: seg(wF.x, wF.y, wT.x, wT.y), tirOut: seg(wT.x, wT.y, wRefl.x, wRefl.y),
-    fishBars: fish.map((f, i) => Object.assign(barH(170, 262 + i * 14.5, f.app, 1.8, 8), { elev: f.elev })),
+    fishBars: fish.map((f, i) => Object.assign(barH(170, 253 + i * 14.5, f.app, 1.8, 8), { elev: f.elev })),
   };
   // ④グラフ：左 d'/d 対 θa、右 θw 対 θa（θc で飽和）。
   const gLX = (ta) => 56 + ta * (150 / 90), gLY = (v) => 192 - v * 136;
@@ -94564,7 +94564,7 @@ function drawBase(svg, scene) {
       txtS(18, 180, '全天' + f4(d.coneFull) + '°', 9);
       txtS(268, 214, 'θc=' + f4(d.tc) + '°', 9, '#b00');
       txtS(330, 196, '全反射', 9, '#b00');
-      txtS(212, 252, '魚', 9);
+      txtS(212, 246, '魚', 9);
       txtS(18, 258, '魚から見た太陽の仰角', 9);
       const flabs = ['真0°', '真30°', '真60°', '真90°'];
       g.fishBars.forEach((b, i) => {
