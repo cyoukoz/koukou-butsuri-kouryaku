@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>A/D変換と標本化を監査します。設定は、信号帯域 fmax = 20000.0000 Hz（音声帯域のモデル値）に対して標本化周波数 fs = 48000.0000 Hz、フルスケール VFS = 4.0960 V（0〜4.0960 V の単極性モデル）の N = 12 ビット変換器を中心に、SAR 型変換（クロック 10.0000 MHz、13 周期）、アパーチャ・ジッタ、アンチエイリアス・フィルタ、D/A 再構成を置いた監査です。求めるものは、(1) 標本化の条件と保護帯域、(2) 折り返しとアンチエイリアス、(3) 量子化の刻みと SNR、(4) 変換時間とジッタと再構成、(5) 折り返し・SNR・ZOH のグラフの読み方、(6) 罠7つ、(7) 測定値からの逆算、(8) オーバーサンプリングと熱雑音の極限、です。答えの一部は先に言っておくと、ナイキスト周波数は fN = <strong>24000.0000 Hz</strong> で保護帯域は 4000.0000 Hz、12 ビットの量子化 SNR は <strong>74.0081 dB</strong>、ジッタ 1.0000 ns と合成すると <strong>72.5549 dB</strong>（ENOB = 11.7586 ビット）、帯域外の 30000.0000 Hz は消えずに <strong>18000.0000 Hz</strong> に化けて帯域内に入ります。核心は、<strong>標本化の速さ fs は折り返しの行き先を決め、量子化の刻み q は誤差の大きさを決める</strong>という切り分けです。KJ（論理回路とデジタル）のクロックと遅延・fmax が④の SAR 時間と fs の土台で、KI（オペアンプと負帰還）のコンパレータとスルーレートが④の最大傾きとサンプルホールドの土台、JL（音速）の可聴域 20 Hz〜20000.0000 Hz が信号帯域という与件の土台です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「fs = 2·fmax ちょうどで足りる」と思うこと</strong>です。標本化定理は fs &gt; 2·fmax の厳密な不等号で、ちょうどでは位相0の正弦波の標本がすべて 0.0000 になります。2つ目は、<strong>「帯域外の音は標本化で消える」と思うこと</strong>です。帯域外成分は消えず、f_alias = |f − k·fs| で帯域内に化けて現れます。3つ目は、<strong>「24 ビットなら実効 146.2553 dB」と思うこと</strong>です。実効値は kT/C 熱雑音とジッタが決め、C = 1.0000 pF では熱雑音だけで 87.0463 dB が上限です。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「標本化の切り分け（fs &gt; 2·fmax の厳密な不等号と保護帯域）」「折り返しの切り分け（帯域外は消えず、最も近い k·fs からの距離で化ける）」「量子化の切り分け（q = VFS/2^N、誤差は ±q/2 に有界で決定的）」「変換と再構成の切り分け（時間は周期数、誤差は傾き×時間、再構成は階段と像）」です。橋渡し量は、fs・fN（= fs/2）・q（LSB）・SNR/ENOB・tj（ジッタ）・C（kT/C ノイズ）です。なお q は量子化刻みであり、KE の電荷 q = 1.60×10⁻¹⁹ C とは別物です（記号の衝突そのものが監査点です）。</p>
+<p><strong>モデルの明記：</strong>信号帯域は fmax = 20000.0000 Hz（モデル値）、標本化周波数は fs = 48000.0000 Hz（比較用に 44100.0000 Hz と 192000.0000 Hz）です。フルスケールは VFS = 4.0960 V の単極性モデルで、フルスケール正弦波は振幅 VFS/2 = 2.0480 V、実効値 1.4482 V です。主役は N = 12 ビット（4096 レベル）です。SAR 型変換はクロック 10.0000 MHz、サンプル1周期＋12回のビット判定＝13周期のモデルです。アパーチャ・ジッタは tj = 1.0000 ns（比較 100.0000 ps、10.0000 ps）、アパーチャ時間の例は 10.0000 ns です。サンプリング容量は C = 1.0000 pF（比較 10.0000 pF、100.0000 pF、1.0000 nF）です。アンチエイリアス・フィルタは Butterworth 型の減衰式 10·log10(1 + (f/fc)^(2n)) dB（fc = 20000.0000 Hz、次数 n = 1、2、4、8）のモデル式です。D/A 再構成は零次ホールド（ZOH）モデルで、応答は |sin(πf/fs)/(πf/fs)| です。SNR の式 6.0206·N + 1.7609 は「フルスケール正弦波・量子化雑音が一様」のモデル式であり、直流や小信号では使えません。ENOB は測定 SNR から逆算する実効ビット数で、公称ビット数 N と区別します。定数はサイト共通の k = 1.38×10⁻²³ J/K、T = 300.0000 K（kT = 4.1400×10⁻²¹ J）です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>fN・Ts・保護帯域</td><td>24000.0000 Hz・20.8333 µs・4000.0000 Hz</td><td>fs/2、1/fs、fN − fmax</td></tr>
+<tr><td>折り返し（30000 Hz）</td><td>18000.0000 Hz</td><td>|f − k·fs|</td></tr>
+<tr><td>q・量子化SNR（12bit）</td><td>1.0000 mV・74.0081 dB</td><td>VFS/2^N、6.0206N + 1.7609</td></tr>
+<tr><td>SAR時間・合成SNR</td><td>1.3000 µs・72.5549 dB</td><td>13周期/10 MHz、電力和</td></tr>
+<tr><td>ZOH垂れ（20 kHz）・像</td><td>−2.6399 dB・−2.9226 dB</td><td>sin(πf/fs)/(πf/fs)</td></tr>
+<tr><td>OSR利得（256倍）・熱上限</td><td>24.0824 dB・87.0463 dB</td><td>10·log10(OSR)、√(kT/C)</td></tr>
+</table>
+<p>土台になっている問題：<a href="digital-logic-audit-map.html">組み合わせ問題KJ：切り分けマップ第117問 論理回路とデジタルの監査——0と1は電圧の約束、余裕が誤りを防ぐ：切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KJ のクロックと伝搬遅延・fmax = 11.2360 MHz が④の SAR 変換時間と fs という「速さ」の土台です）、<a href="opamp-feedback-audit-map.html">組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KI のコンパレータとスルーレート SR = 0.5000 V/µs が④の最大傾き 0.2574 V/µs とサンプルホールドの土台です）、<a href="sound-speed-audit-map.html">組み合わせ問題JL：切り分けマップ第93問 音速の監査——340 m/s は温度の顔、圧力では決まらない：切り分けマップ→音速条件の監査→温度依存の監査→圧力と媒質の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JL の可聴域 20 Hz〜20000.0000 Hz が信号帯域 fmax = 20000.0000 Hz という与件の土台です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で標本化を監査します。②で折り返しを監査します。③で量子化を監査します。④で変換と再構成を監査します。⑤でグラフを監査します。⑥で罠7つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①標本化の監査</td><td>fN = fs/2、fs &gt; 2·fmax</td><td>保護帯域と境界の標本</td><td><strong>24000.0000 Hz</strong></td></tr>
+<tr><td>②折り返しの監査</td><td>f_alias = |f − k·fs|</td><td>化ける行き先と減衰</td><td><strong>18000.0000 Hz</strong></td></tr>
+<tr><td>③量子化の監査</td><td>q = VFS/2^N</td><td>刻みと誤差と SNR</td><td><strong>74.0081 dB</strong></td></tr>
+<tr><td>④変換と再構成の監査</td><td>SNRj = −20·log10(2πf·tj)</td><td>SAR・ジッタ・ZOH</td><td><strong>72.5549 dB</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>傾きと折れ目</td><td>曲線の読み方</td><td><strong>6.0206 dB/bit</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠7つ</td><td><strong>87.0463 dB</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>測定値から素子へ戻る</td><td>逆算と往復の閉じ</td><td><strong>11.3343 bit</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>10·log10(OSR)、√(kT/C)</td><td>利得と熱の上限</td><td><strong>24.0824 dB</strong></td></tr>
+</table>
+<ul>
+<li>① 標本化——fN = 24000.0000 Hz、1周期あたり 2.4000 個、保護帯域は 4000.0000 Hz です</li>
+<li>② 折り返し——30000.0000 Hz は 18000.0000 Hz に化け、28 kHz の減衰は n = 8 でも 23.4004 dB です</li>
+<li>③ 量子化——q = 1.0000 mV、誤差は ±0.5000 mV に有界、SNR は 74.0081 dB です</li>
+<li>④ 変換と再構成——SAR は 1.3000 µs、合成は 72.5549 dB（ENOB 11.7586）、像は −2.9226 dB です</li>
+<li>⑤ グラフ——折り返しは fN で折れる三角波、SNR 対 N は傾き 6.0206 dB/bit の直線です</li>
+<li>⑥ 罠：fs = 2·fmax で足りる、帯域外は消える、24 bit = 146 dB、誤差はランダム、fs 2倍で1 bit、D/A は滑らか、観測4 kHz = 入力、の7つです</li>
+<li>⑦ 逆算——SNR 70.0000 dB から ENOB = 11.3343 bit、2つの fs で候補が分離できます</li>
+<li>⑧ 極限——OSR = 256 で 24.0824 dB、1 bit 増やすごとに必要な C は 4.0000 倍です</li>
+</ul>
+<p>図の縮尺：マップの棒は 1.5 px/dB です。①は上段が横 3 px/µs・縦 45 px（振幅1）、下段は振幅1を 26 px です。②は上段が横 0.003 px/Hz・縦 0.0045 px/Hz、下段の棒は 2.2 px/dB です。③は上段が横 30000 px/V・縦 12000 px/V、下段の棒は 1.1 px/dB です。④は SAR の棒が 7 px/µs、ジッタの棒が 1.1 px/dB、ZOH 曲線は横 0.0125 px/Hz・縦 14 px/dB です。⑤は折り返しが横 0.0014 px/Hz・縦 0.00408 px/Hz、ZOH が横 0.0054 px/Hz・縦 30 px/dB、SNR 対 N が横 5.83 px/bit・縦 0.5 px/dB、SNRj 対 f が横 65 px/桁・縦 1.6 px/dB です。⑥は罠ごとに縮尺が違い、棒の数値が真値です。⑦は箱の鎖です。⑧は OSR の棒が 6 px/dB、kT/C の棒が 2 px/µV、SNR 上限の棒が 1.1 px/dB です。縦横の縮尺が違うグラフでは図の角度は誇張されますが、端点と曲線はすべて物理量×縮尺で計算し、ラベルの数値は真値です。</p>
+<svg class="fig" data-scene="scene-adcSamplingAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。8つのスライスと、SNRの梯子（量子化74.0081、ジッタ78.0158、合成72.5549、熱上限87.0463dB）。"></svg>
+<script type="application/json" id="scene-adcSamplingAuditMap-map">{"type":"adcSamplingAuditMap","phase":"map","fmaxHz":20000,"fsHz":48000,"fsAltHz":44100,"fsOsHz":192000,"vfsV":4.096,"nBits":12,"sarClockHz":10000000,"sarCycles":13,"tjNs":1,"apertureNs":10,"capPf":1,"kJK":1.38e-23,"tempK":300,"fcHz":20000,"vinEx1V":1.2348,"vinEx2V":1.2342,"vinSatV":4.0956,"snrMeasDb":70,"lsbMeasUv":62.5,"noiseMeasUv":64.3428,"dataBits":16}</script>
+
+<div class="step" id="step1">
+<h2>① 標本化の監査：厳密な不等号と保護帯域</h2>
+<p>標本化を監査します。ナイキスト周波数は fN = fs/2 = 24000.0000 Hz、標本周期は Ts = 1/fs = 20.8333 µs です。20 kHz 正弦波1周期（50.0000 µs）あたりの標本は 2.4000 個しかありません。標本値は n = 0、1、2、3、4 で 0.0000、0.5000、−0.8660、1.0000、−0.8660（振幅1）と、山の頂点はちょうど1回だけ拾えます。保護帯域は fN − fmax = 4000.0000 Hz で、44.1 kHz では 2050.0000 Hz まで狭まります。この帯域が、②で見るアンチエイリアス・フィルタの遷移に使える幅です。標本化定理は fs &gt; 2·fmax の厳密な不等号であることを監査します。fs = 40000.0000 Hz ちょうどでは、20 kHz 正弦波（位相0）の標本はすべて 0.0000（零交差を拾い続けます）で、位相30°では ±0.5000 の交代になります。振幅と位相が区別できないことが、等号では足りない理由です。fN ちょうど（24000.0000 Hz）でも正弦波は全標本 0.0000、余弦波は ±1.0000 の交代で、同じ標本列が無数の波に対応します。図では、20 kHz 正弦波とその標本と、fN ちょうどの標本が見えます。次の②では、帯域外成分がどこへ化けるかを監査します。</p>
+<table>
+<tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><th>標本値（20 kHz）</th><td>0.0000</td><td>0.5000</td><td>−0.8660</td><td>1.0000</td><td>−0.8660</td></tr>
+<tr><th>fN正弦波</th><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>0.0000</td></tr>
+<tr><th>fN余弦波</th><td>1.0000</td><td>−1.0000</td><td>1.0000</td><td>−1.0000</td><td>1.0000</td></tr>
+</table>
+<table>
+<tr><th>fs</th><th>48000.0000 Hz</th><th>44100.0000 Hz</th><th>40000.0000 Hz</th></tr>
+<tr><td>fN・保護帯域</td><td>24000.0000・4000.0000 Hz</td><td>22050.0000・2050.0000 Hz</td><td>20000.0000・0.0000 Hz</td></tr>
+</table>
+<svg class="fig" data-scene="scene-adcSamplingAuditMap-sampling" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="標本化の監査。上は20kHz正弦波と標本（0.0000、0.5000、−0.8660、1.0000、−0.8660）。下はfNちょうどで正弦波は全標本0.0000、余弦波は±1.0000交代。"></svg>
+<script type="application/json" id="scene-adcSamplingAuditMap-sampling">{"type":"adcSamplingAuditMap","phase":"sampling","fmaxHz":20000,"fsHz":48000,"fsAltHz":44100,"fsOsHz":192000,"vfsV":4.096,"nBits":12,"sarClockHz":10000000,"sarCycles":13,"tjNs":1,"apertureNs":10,"capPf":1,"kJK":1.38e-23,"tempK":300,"fcHz":20000,"vinEx1V":1.2348,"vinEx2V":1.2342,"vinSatV":4.0956,"snrMeasDb":70,"lsbMeasUv":62.5,"noiseMeasUv":64.3428,"dataBits":16}</script>
+<p>標本化の監査をします。決め手は「fs &gt; 2·fmax の厳密な不等号と、fN − fmax の保護帯域」です。等号で標本が退化することと、保護帯域がフィルタの遷移幅であることが監査点です。監査の手順は「fs = 2·fmax ちょうどで位相0の正弦波を拾っていないか」「保護帯域を 0 として設計していないか」です。次の②では、折り返しを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>fN = 24000.0000 Hz と保護帯域 4000.0000 Hz です。次の②では、fN より上の成分がこの帯域のどこへ折り返すかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① fN = 24000.0000 Hz・Ts = 20.8333 µs・標本 2.4000 個/周期・保護帯域 4000.0000 Hz（44.1 kHz では 2050.0000 Hz）であること、標本値が 0.0000・0.5000・−0.8660・1.0000・−0.8660 であること、fs = 40000.0000 Hz ちょうどでは位相0で全標本 0.0000・位相30°で ±0.5000 交代、fN ちょうどでは正弦波が全標本 0.0000・余弦波が ±1.0000 交代であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 折り返しの監査：帯域外は消えずに化ける</h2>
+<p>折り返しを監査します。帯域外の成分は標本化で消えず、f_alias = |f − k·fs|（k は最も近い整数、結果は 0〜fN）で帯域内に化けて現れます。fs = 48 kHz では、28000.0000 Hz は 20000.0000 Hz に、30000.0000 Hz は 18000.0000 Hz に、44000.0000 Hz と 52000.0000 Hz はどちらも 4000.0000 Hz に、70000.0000 Hz は 22000.0000 Hz に、92000.0000 Hz と 100000.0000 Hz は 4000.0000 Hz に化けます。化けた成分は本物の信号と区別がつかないため、標本化の前にアナログ・フィルタで落とすしかありません。アンチエイリアス監査をします。20 kHz に化ける 28 kHz 成分への減衰は、fc = 20 kHz の Butterworth で n = 1 が 4.7129 dB、n = 2 が 6.8499 dB、n = 4 が 11.9750 dB、n = 8 が 23.4004 dB です。いずれも12ビットの 74.0081 dB 級には遠く及びません。保護帯域 4000.0000 Hz の狭さが、急峻なアナログ・フィルタを要求します。fs = 192 kHz（4倍オーバーサンプリング）では、20 kHz に化けるのは 172000.0000 Hz で、n = 4 の減衰は 74.7599 dB になります。オーバーサンプリングはアナログ・フィルタの仕事を軽くすることが監査点です。図では、折り返しの三角波と減衰の棒が見えます。次の③では、量子化を監査します。</p>
+<table>
+<tr><th>入力f（Hz）</th><th>28000.0000</th><th>30000.0000</th><th>44000.0000</th><th>52000.0000</th><th>70000.0000</th><th>92000.0000</th><th>100000.0000</th></tr>
+<tr><th>f_alias（Hz）</th><td>20000.0000</td><td>18000.0000</td><td>4000.0000</td><td>4000.0000</td><td>22000.0000</td><td>4000.0000</td><td>4000.0000</td></tr>
+</table>
+<table>
+<tr><th>次数n</th><th>1</th><th>2</th><th>4</th><th>8</th><th>4（192 kHz）</th></tr>
+<tr><th>減衰（dB）</th><td>4.7129</td><td>6.8499</td><td>11.9750</td><td>23.4004</td><td>74.7599</td></tr>
+</table>
+<svg class="fig" data-scene="scene-adcSamplingAuditMap-alias" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="折り返しの監査。上はf_aliasの三角波（28000→20000、30000→18000、44000→4000、52000→4000Hz）。下はアンチエイリアス減衰（4.7129、6.8499、11.9750、23.4004、74.7599dB）と74.0081dB級の参照線。"></svg>
+<script type="application/json" id="scene-adcSamplingAuditMap-alias">{"type":"adcSamplingAuditMap","phase":"alias","fmaxHz":20000,"fsHz":48000,"fsAltHz":44100,"fsOsHz":192000,"vfsV":4.096,"nBits":12,"sarClockHz":10000000,"sarCycles":13,"tjNs":1,"apertureNs":10,"capPf":1,"kJK":1.38e-23,"tempK":300,"fcHz":20000,"vinEx1V":1.2348,"vinEx2V":1.2342,"vinSatV":4.0956,"snrMeasDb":70,"lsbMeasUv":62.5,"noiseMeasUv":64.3428,"dataBits":16}</script>
+<p>折り返しの監査をします。決め手は「化ける行き先は最も近い k·fs からの距離で決まり、化けたあとは区別できない」です。減衰を 74.0081 dB 級と比べることと、オーバーサンプリングで化ける相手が遠ざかることが監査点です。監査の手順は「帯域外成分を消えたものとして扱っていないか」「フィルタの減衰を化ける相手の周波数で評価したか」です。次の③では、量子化を監査します。</p>
+<div class="bridge"><strong>答え（②まで）：</strong>30000.0000 Hz は 18000.0000 Hz に化けます。28 kHz への減衰は n = 8 でも 23.4004 dB で、fs = 192 kHz では 74.7599 dB になります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 折り返しが 28000→20000.0000・30000→18000.0000・44000→4000.0000・52000→4000.0000・70000→22000.0000・92000→4000.0000・100000→4000.0000 Hz であること、減衰が n = 1、2、4、8 で 4.7129・6.8499・11.9750・23.4004 dB であること、fs = 192 kHz では相手が 172000.0000 Hz で n = 4 の減衰が 74.7599 dB であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 量子化の監査：刻みが誤差を決める</h2>
+<p>量子化を監査します。刻みは q = VFS/2^N です。N = 12 では q = 1.0000 mV、量子化誤差の上限は ±0.5000 mV、実効値は q/√12 = 288.6751 µV です。フルスケール正弦波の実効値 1.4482 V との比が SNR = 74.0081 dB で、式 6.0206·N + 1.7609 と一致します。6.0206 = 20·log10(2)（1ビットで刻みが半分になる分）と 1.7609 = 10·log10(1.5)（正弦波の実効値と一様雑音の実効値の比）の由来を明記します。ビット数を変えると、N = 8 で q = 16.0000 mV・SNR 49.9257 dB、N = 16 で 62.5000 µV・98.0905 dB、N = 20 で 3.9063 µV・122.1729 dB、N = 24 で 0.2441 µV・146.2553 dB です。階段の例（最近接丸め）も監査します。Vin = 1.2348 V はコード 1235、再構成 1.2350 V で誤差 +0.2000 mV、Vin = 1.2342 V はコード 1234、再構成 1.2340 V で誤差 −0.2000 mV です。誤差は決定的で ±0.5000 mV に有界であり、「忙しい信号」では雑音として扱えますが、直流では一定のずれになります。飽和も監査します。コードは 0〜4095 で、入力 4.0956 V は丸めれば 4096 ですが上限 4095 で頭打ち（クリッピング）になります。図では、階段と SNR の棒が見えます。次の④では、変換と再構成を監査します。</p>
+<table>
+<tr><th>N</th><th>8</th><th>12</th><th>16</th><th>20</th><th>24</th></tr>
+<tr><th>q</th><td>16.0000 mV</td><td>1.0000 mV</td><td>62.5000 µV</td><td>3.9063 µV</td><td>0.2441 µV</td></tr>
+<tr><th>SNR（dB）</th><td>49.9257</td><td>74.0081</td><td>98.0905</td><td>122.1729</td><td>146.2553</td></tr>
+</table>
+<table>
+<tr><th>Vin（V）</th><th>1.2348</th><th>1.2342</th><th>4.0956</th></tr>
+<tr><td>コード・再構成・誤差</td><td>1235・1.2350 V・+0.2000 mV</td><td>1234・1.2340 V・−0.2000 mV</td><td>4095（頭打ち）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-adcSamplingAuditMap-quantize" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="量子化の監査。上は階段（1.2348V→1.2350Vで+0.2000mV、1.2342V→1.2340Vで−0.2000mV）。下はSNR対ビット数（49.9257、74.0081、98.0905、122.1729、146.2553dB）。"></svg>
+<script type="application/json" id="scene-adcSamplingAuditMap-quantize">{"type":"adcSamplingAuditMap","phase":"quantize","fmaxHz":20000,"fsHz":48000,"fsAltHz":44100,"fsOsHz":192000,"vfsV":4.096,"nBits":12,"sarClockHz":10000000,"sarCycles":13,"tjNs":1,"apertureNs":10,"capPf":1,"kJK":1.38e-23,"tempK":300,"fcHz":20000,"vinEx1V":1.2348,"vinEx2V":1.2342,"vinSatV":4.0956,"snrMeasDb":70,"lsbMeasUv":62.5,"noiseMeasUv":64.3428,"dataBits":16}</script>
+<p>量子化の監査をします。決め手は「誤差は ±q/2 に有界で、入力が決まれば誤差も決まる」です。SNR 式がフルスケール正弦波のモデル式であることと、直流では誤差が一定のずれになることが監査点です。監査の手順は「誤差をいつもランダム雑音として扱っていないか」「飽和でコードが頭打ちになることを数えたか」です。次の④では、変換と再構成を監査します。</p>
+<div class="bridge"><strong>答え（③まで）：</strong>q = 1.0000 mV、誤差上限 ±0.5000 mV、実効値 288.6751 µV、SNR = 74.0081 dB です。階段の誤差は +0.2000 mV と −0.2000 mV、飽和は 4095 で頭打ちです。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ q が N = 8、12、16、20、24 で 16.0000 mV・1.0000 mV・62.5000 µV・3.9063 µV・0.2441 µV、SNR が 49.9257・74.0081・98.0905・122.1729・146.2553 dB（傾き 6.0206・切片 1.7609）であること、実効値が 288.6751 µV で誤差上限が ±0.5000 mV であること、階段が 1235/+0.2000 mV と 1234/−0.2000 mV で飽和が 4095 であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 変換と再構成の監査：時間と垂れと像</h2>
+<p>変換と再構成を監査します。SAR 変換時間は 13周期/10 MHz = 1.3000 µs で、最大スループットは 769.2308 kS/s です。Ts = 20.8333 µs に対して余裕があります。変換中の信号の動きも監査します。最大傾きは 2π·f·A = 257359.2702 V/s = 0.2574 V/µs（20 kHz・振幅 2.0480 V）で、KI のスルーレート SR = 0.5000 V/µs と同じ「傾き」の量です。アパーチャ 10.0000 ns の間に信号は最大 2.5736 mV 動き、2.5736 LSB の誤差になります。ジッタも監査します。SNRj = −20·log10(2π·f·tj) は 20 kHz で tj = 1.0000 ns が 78.0158 dB、100.0000 ps が 98.0158 dB、10.0000 ps が 118.0158 dB です。量子化 74.0081 dB と電力和で合成すると 72.5549 dB、ENOB = 11.7586 ビットで、0.2414 ビットの損失です。D/A 再構成も監査します。ZOH 応答比は 1 kHz で 0.9993（−0.0062 dB）、10 kHz で 0.9301（−0.6292 dB）、20 kHz で 0.7379（−2.6399 dB の垂れ）です。像（イメージ）は fs ± f に現れ、20 kHz の像 28 kHz は主信号比 −2.9226 dB しか下がらず、再構成フィルタが要ります。データ量も監査します。16ビット・48 kHz ステレオは 1536.0000 kbit/s、1分で 11.5200 MB（10⁶ バイト換算）です。図では、SAR の棒とジッタの棒と ZOH の垂れが見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>量</th><th>SAR時間</th><th>最大傾き</th><th>アパーチャ誤差</th><th>合成SNR・ENOB</th></tr>
+<tr><td>値</td><td>1.3000 µs</td><td>0.2574 V/µs</td><td>2.5736 mV</td><td>72.5549 dB・11.7586 bit</td></tr>
+</table>
+<table>
+<tr><th>f</th><th>1 kHz</th><th>10 kHz</th><th>20 kHz</th><th>像28 kHz</th></tr>
+<tr><th>ZOH応答</th><td>0.9993・−0.0062 dB</td><td>0.9301・−0.6292 dB</td><td>0.7379・−2.6399 dB</td><td>−2.9226 dB（主信号比）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-adcSamplingAuditMap-convert" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変換と再構成の監査。SAR変換1.3000µsとTs20.8333µs、ジッタSNR（78.0158、98.0158、118.0158dB）と合成72.5549dB、ZOHの垂れ（−0.0062、−0.6292、−2.6399dB）と像−2.9226dB。"></svg>
+<script type="application/json" id="scene-adcSamplingAuditMap-convert">{"type":"adcSamplingAuditMap","phase":"convert","fmaxHz":20000,"fsHz":48000,"fsAltHz":44100,"fsOsHz":192000,"vfsV":4.096,"nBits":12,"sarClockHz":10000000,"sarCycles":13,"tjNs":1,"apertureNs":10,"capPf":1,"kJK":1.38e-23,"tempK":300,"fcHz":20000,"vinEx1V":1.2348,"vinEx2V":1.2342,"vinSatV":4.0956,"snrMeasDb":70,"lsbMeasUv":62.5,"noiseMeasUv":64.3428,"dataBits":16}</script>
+<p>変換と再構成の監査をします。決め手は「誤差は傾き×時間で決まり、再構成は階段と像を持つ」です。合成を電力和（dB の単純な足し算ではない）で行うことと、ZOH の垂れと像の両方を数えることが監査点です。監査の手順は「ジッタを量子化と別に数えたか」「D/A 出力を滑らかな正弦波として扱っていないか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>答え（④まで）：</strong>SAR は 1.3000 µs（769.2308 kS/s）、最大傾き 0.2574 V/µs、アパーチャ誤差 2.5736 mV です。合成は 72.5549 dB（ENOB 11.7586）、ZOH は 20 kHz で −2.6399 dB、像は −2.9226 dB です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ SAR 時間が 1.3000 µs・スループット 769.2308 kS/s であること、最大傾きが 257359.2702 V/s（0.2574 V/µs）でアパーチャ誤差が 2.5736 mV（2.5736 LSB）であること、SNRj が 78.0158・98.0158・118.0158 dB で合成が 72.5549 dB・ENOB 11.7586（損失 0.2414）であること、ZOH が −0.0062・−0.6292・−2.6399 dB で像が −2.9226 dB、データ量が 1536.0000 kbit/s・11.5200 MB であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：傾きと折れ目を読む</h2>
+<p>グラフを監査します。折り返し図（f_alias 対 f）は fN で折れる三角波で、28→20、30→18、44→4、52→4（kHz）の点が②の表と一致します。折れ目の位置が fN = 24000.0000 Hz であり、fs の倍数で 0 に戻ることがグラフの監査点です。SNR 対 N は直線で、傾き 6.0206 dB/bit、切片 1.7609 dB です。N = 0 の切片が 0 でないのは、フルスケール正弦波と一様雑音の実効値の比 10·log10(1.5) の分です。SNRj 対 f は −20 dB/decade の直線で、tj = 1.0000 ns では 1 kHz で 104.0364 dB、100 kHz で 64.0364 dB です。周波数が10倍で 20.0000 dB 下がることが、ジッタ誤差が傾き（∝ f）に比例することの表れです。ZOH 応答の垂れは 20 kHz で −2.6399 dB で、f = 0 の 0.0000 dB から単調に下がります。グラフの端点を縮尺で割って物理量に戻ることが監査点です。図では、折り返し・ZOH・SNR 対 N・SNRj 対 f の4面が見えます。次の⑥では、罠7つを監査します。</p>
+<table>
+<tr><th>グラフ</th><th>傾き・折れ目</th><th>切片・端点</th></tr>
+<tr><td>f_alias対f</td><td>fN = 24000.0000 Hzで折れる</td><td>fsの倍数で0.0000 Hz</td></tr>
+<tr><td>SNR対N</td><td>6.0206 dB/bit</td><td>切片1.7609 dB</td></tr>
+<tr><td>SNRj対f</td><td>−20.0000 dB/decade</td><td>1 kHzで104.0364 dB</td></tr>
+<tr><td>ZOH垂れ</td><td>単調に低下</td><td>20 kHzで−2.6399 dB</td></tr>
+</table>
+<svg class="fig" data-scene="scene-adcSamplingAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。折り返しの三角波（28→20、30→18、44→4、52→4）、ZOH垂れ（−0.0062、−0.6292、−2.6399dB）、SNR対Nの直線（49.9257、74.0081、98.0905、146.2553dB）、SNRj対f（104.0364、78.0158、64.0364dB）。"></svg>
+<script type="application/json" id="scene-adcSamplingAuditMap-graph">{"type":"adcSamplingAuditMap","phase":"graph","fmaxHz":20000,"fsHz":48000,"fsAltHz":44100,"fsOsHz":192000,"vfsV":4.096,"nBits":12,"sarClockHz":10000000,"sarCycles":13,"tjNs":1,"apertureNs":10,"capPf":1,"kJK":1.38e-23,"tempK":300,"fcHz":20000,"vinEx1V":1.2348,"vinEx2V":1.2342,"vinSatV":4.0956,"snrMeasDb":70,"lsbMeasUv":62.5,"noiseMeasUv":64.3428,"dataBits":16}</script>
+<p>グラフの監査をします。決め手は「折れ目は fN、傾きは1単位あたりの変化、切片は0での値」です。SNRj の −20 dB/decade が f 比例の表れであることと、SNR 対 N の切片 1.7609 dB の由来が監査点です。監査の手順は「折り返しの点を三角波の上で確かめたか」「切片を 0 と置いていないか」です。次の⑥では、罠7つを監査します。</p>
+<div class="bridge"><strong>答え（⑤まで）：</strong>折り返しは fN = 24000.0000 Hz で折れる三角波です。SNR は傾き 6.0206 dB/bit・切片 1.7609 dB、SNRj は −20.0000 dB/decade、ZOH は 20 kHz で −2.6399 dB です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 折り返しの点が 28→20・30→18・44→4・52→4（kHz）で折れ目が fN = 24000.0000 Hz であること、SNR 対 N が傾き 6.0206 dB/bit・切片 1.7609 dB であること、SNRj が 1 kHz で 104.0364 dB・100 kHz で 64.0364 dB（−20.0000 dB/decade）であること、ZOH の垂れが 20 kHz で −2.6399 dB であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：7つの取り違え</h2>
+<p>罠を監査します。罠①：「fs = 2·fmax ちょうどで足りる」——不等号の取り違えです。位相0の正弦波は全標本 0.0000 で、厳密な &gt; が要ります。罠②：「帯域外の 30 kHz は消える」——折り返しの取り違えです。18000.0000 Hz に化けて帯域内に入ります。罠③：「24ビットなら実効 146.2553 dB」——公称と実効の取り違えです。kT/C とジッタが ENOB を決め、C = 1.0000 pF では熱雑音だけで 87.0463 dB が上限です。罠④：「量子化誤差はいつもランダム雑音」——決定的誤差の取り違えです。直流では +0.2000 mV のような一定のずれになり、±0.5000 mV に有界です。罠⑤：「fs を2倍にすれば1ビット増える」——対数の取り違えです。帯域内では +3.0103 dB = 0.5000 ビットで、4倍でやっと1ビットです。罠⑥：「D/A 出力は滑らかな正弦波」——階段と像の取り違えです。28 kHz 像は −2.9226 dB、20 kHz 自身も −2.6399 dB 垂れます。罠⑦：「観測した 4 kHz は入力も 4 kHz」——候補族の取り違えです。候補は 4000.0000、44000.0000、52000.0000、92000.0000、100000.0000 Hz…の無限族 f = k·fs ± fa です。次の⑦では、逆算を監査します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①fs = 2·fmaxで足りる</td><td>標本最大1.0000</td><td>全標本0.0000</td></tr>
+<tr><td>②30 kHzは消える</td><td>0.0000 Hz</td><td>18000.0000 Hz</td></tr>
+<tr><td>③24 bit = 146 dB</td><td>146.2553 dB</td><td>87.0463 dB（熱上限）</td></tr>
+<tr><td>④誤差はいつも雑音</td><td>0.0000 mV</td><td>+0.2000 mV（一定のずれ）</td></tr>
+<tr><td>⑤fs 2倍で1 bit</td><td>6.0206 dB</td><td>3.0103 dB（0.5000 bit）</td></tr>
+<tr><td>⑥D/Aは滑らか</td><td>0.0000 dB</td><td>像−2.9226 dB</td></tr>
+<tr><td>⑦観測4 kHz = 入力</td><td>1.0000通り</td><td>5.0000通り（候補族）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-adcSamplingAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。誤りと正しい値の対（1.0000対0.0000、0.0000対18000.0000Hz、146.2553対87.0463dB、0.0000対0.2000mV、6.0206対3.0103dB、0.0000対2.9226dB、1.0000対5.0000通り）。"></svg>
+<script type="application/json" id="scene-adcSamplingAuditMap-trap">{"type":"adcSamplingAuditMap","phase":"trap","fmaxHz":20000,"fsHz":48000,"fsAltHz":44100,"fsOsHz":192000,"vfsV":4.096,"nBits":12,"sarClockHz":10000000,"sarCycles":13,"tjNs":1,"apertureNs":10,"capPf":1,"kJK":1.38e-23,"tempK":300,"fcHz":20000,"vinEx1V":1.2348,"vinEx2V":1.2342,"vinSatV":4.0956,"snrMeasDb":70,"lsbMeasUv":62.5,"noiseMeasUv":64.3428,"dataBits":16}</script>
+<p>罠の検出には、fs &gt; 2·fmax・折り返し・ENOB への立ち返りが必要です。「等号で退化しないか、化ける行き先はどこか、実効値は熱とジッタで決まるか」に立ち返れば、7つの罠はすべて防げます。①と②の罠では標本化と折り返しの切り分けが、③と⑤の罠では量子化と極限の切り分けが検出の決め手です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>答え（⑥まで）：</strong>罠①は全標本 0.0000、罠②は 18000.0000 Hz、罠③は 87.0463 dB、罠④は +0.2000 mV、罠⑤は 3.0103 dB、罠⑥は像 −2.9226 dB、罠⑦は候補 5.0000 通りです。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ fs = 2·fmax で全標本 0.0000 であること、30 kHz が 18000.0000 Hz に化けること、熱上限が 87.0463 dB であること、直流のずれが +0.2000 mV であること、fs 2倍の利得が 3.0103 dB（0.5000 bit）であること、像が −2.9226 dB であること、4 kHz 観測の候補が 5.0000 通りであることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：測定値から素子へ戻る</h2>
+<p>逆算を監査します。測定 SNR = 70.0000 dB からは ENOB = (70.0000 − 1.7609)/6.0206 = 11.3343 ビットが戻ります。折り返し観測 4 kHz（fs = 48 kHz）の候補族 4000.0000、44000.0000、52000.0000、92000.0000、100000.0000 Hz は、fs = 44.1 kHz で再測定すると 4000.0000、100.0000、7900.0000、3800.0000、11800.0000 Hz と分かれ、本物が特定できます。2つの fs による逆算が候補族を分離することが監査点です。LSB 実測 62.5000 µV と VFS = 4.0960 V からは N = 16（65536 レベル）が戻ります。SNRj = 78.0158 dB（20 kHz）からは tj = 1.0000 ns が戻ります。16ビット級（98.0905 dB）を 20 kHz で保つには tj ≤ 99.1436 ps、12ビット級では 1586.2972 ps が上限です。雑音実測 64.3428 µV（300.0000 K）からは C = kT/V² = 1.0000 pF が戻ります。図では、逆算の鎖が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>候補f（Hz）</th><th>4000.0000</th><th>44000.0000</th><th>52000.0000</th><th>92000.0000</th><th>100000.0000</th></tr>
+<tr><th>44.1 kHzでの観測（Hz）</th><td>4000.0000</td><td>100.0000</td><td>7900.0000</td><td>3800.0000</td><td>11800.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-adcSamplingAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。SNR70.0000dBからENOB11.3343bit、4kHz観測の候補5通りは44.1kHz再測で100.0000Hz等に分離、LSB62.5000µVからN=16、SNRj78.0158dBからtj=1.0000ns。"></svg>
+<script type="application/json" id="scene-adcSamplingAuditMap-inverse">{"type":"adcSamplingAuditMap","phase":"inverse","fmaxHz":20000,"fsHz":48000,"fsAltHz":44100,"fsOsHz":192000,"vfsV":4.096,"nBits":12,"sarClockHz":10000000,"sarCycles":13,"tjNs":1,"apertureNs":10,"capPf":1,"kJK":1.38e-23,"tempK":300,"fcHz":20000,"vinEx1V":1.2348,"vinEx2V":1.2342,"vinSatV":4.0956,"snrMeasDb":70,"lsbMeasUv":62.5,"noiseMeasUv":64.3428,"dataBits":16}</script>
+<p>逆算を監査します。逆算の手順は、橋渡し量の関係を逆向きに使うことです。SNR の式を逆に解いて ENOB を、折り返しの式を2つの fs で連立させて候補を割り出します。逆算の閉じの点検は、読み取った素子から測定値へ戻れることです。次の⑧では、条件を変えた場合と極限を監査します。</p>
+<div class="bridge"><strong>答え（⑦まで）：</strong>ENOB = 11.3343 bit、候補は 100.0000・7900.0000・3800.0000・11800.0000 Hz に分離、N = 16、tj = 1.0000 ns、tj 上限 99.1436 ps、C = 1.0000 pF です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ SNR 70.0000 dB から ENOB = 11.3343 bit が戻ること、候補が 44.1 kHz で 4000.0000・100.0000・7900.0000・3800.0000・11800.0000 Hz に分離すること、LSB 62.5000 µV から N = 16 が戻ること、tj = 1.0000 ns・上限 99.1436 ps（16 bit級）と 1586.2972 ps（12 bit級）であること、雑音 64.3428 µV から C = 1.0000 pF が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：ビットは容量で買う</h2>
+<p>変化と極限を監査します。オーバーサンプリング利得は 10·log10(OSR) で、OSR = 2 で 3.0103 dB（0.5000 ビット）、4 で 6.0206 dB（1.0000 ビット）、16 で 12.0412 dB（2.0000 ビット）、64 で 18.0618 dB（3.0000 ビット）、256 で 24.0824 dB（4.0000 ビット）です。ただし帯域内フィルタ（デシメーション）が前提であり、本ページの OSR 利得式は雑音整形なしの素朴な平均化と明記します。kT/C 雑音 √(kT/C) は C = 1.0000 pF で 64.3428 µV、10.0000 pF で 20.3470 µV、100.0000 pF で 6.4343 µV、1.0000 nF で 2.0347 µV です。熱雑音＝量子化雑音になる容量 Cneed = kT/(q²/12) は N = 12 で 0.0497 pF、16 で 12.7181 pF、20 で 3255.8285 pF、24 で 833492.0909 pF（833.4921 nF）です。1ビット増やすごとに C は 4.0000 倍（16ビットは12ビットの 256.0000 倍）で、ビットは容量と電力で買うことが極限の監査点です。C = 1.0000 pF のまま16ビット化すると合成雑音 66.8246 µV、実効 SNR 86.7176 dB、ENOB 14.1110 で、熱雑音単独の上限 87.0463 dB に張り付きます。温度も監査します。77.0000 K で 32.5975 µV、400.0000 K で 74.2967 µV と √T 則で効きます。極限の監査では、N→∞ でも SNR は kT/C とジッタで頭打ちになり、fs→∞ でもジッタ項は f 比例で残ります（100 kHz・1.0000 ns で 64.0364 dB）。1ビット（SNR 7.7815 dB）でも OSR = 256 の帯域内利得で 31.8639 dB 相当まで行きますが、実用デルタシグマは雑音整形が別に効くことを注記します。図では、OSR 利得と kT/C 雑音と SNR 上限の棒が見えます。これで監査は閉じます。fs・fN・q・SNR/ENOB・tj・C という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>OSR</th><th>2</th><th>4</th><th>16</th><th>64</th><th>256</th></tr>
+<tr><th>利得（dB・bit）</th><td>3.0103・0.5000</td><td>6.0206・1.0000</td><td>12.0412・2.0000</td><td>18.0618・3.0000</td><td>24.0824・4.0000</td></tr>
+</table>
+<table>
+<tr><th>N</th><th>12</th><th>16</th><th>20</th><th>24</th></tr>
+<tr><th>Cneed</th><td>0.0497 pF</td><td>12.7181 pF</td><td>3255.8285 pF</td><td>833492.0909 pF</td></tr>
+</table>
+<svg class="fig" data-scene="scene-adcSamplingAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。OSR利得（3.0103、6.0206、12.0412、18.0618、24.0824dB）、kT/C雑音（64.3428、20.3470、6.4343、2.0347µV）、SNR上限（公称24bit146.2553dBと16bit+1pF実効86.7176dB）。"></svg>
+<script type="application/json" id="scene-adcSamplingAuditMap-limit">{"type":"adcSamplingAuditMap","phase":"limit","fmaxHz":20000,"fsHz":48000,"fsAltHz":44100,"fsOsHz":192000,"vfsV":4.096,"nBits":12,"sarClockHz":10000000,"sarCycles":13,"tjNs":1,"apertureNs":10,"capPf":1,"kJK":1.38e-23,"tempK":300,"fcHz":20000,"vinEx1V":1.2348,"vinEx2V":1.2342,"vinSatV":4.0956,"snrMeasDb":70,"lsbMeasUv":62.5,"noiseMeasUv":64.3428,"dataBits":16}</script>
+<p>変化と極限の監査をします。オーバーサンプリングでは、利得が 10·log10(OSR) で帯域内フィルタが前提であることが要点です。kT/C では、1ビットで C が 4.0000 倍になることが要点です。極限では、N→∞ でも熱とジッタで頭打ちになることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>OSR = 256 で 24.0824 dB（4.0000 bit）、Cneed は 1 bit で 4.0000 倍です。16 bit + 1 pF の実効は 86.7176 dB（ENOB 14.1110）、熱上限は 87.0463 dB です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ OSR 利得が 3.0103・6.0206・12.0412・18.0618・24.0824 dB（0.5000・1.0000・2.0000・3.0000・4.0000 bit）であること、kT/C 雑音が 64.3428・20.3470・6.4343・2.0347 µV であること、Cneed が 0.0497・12.7181・3255.8285・833492.0909 pF（833.4921 nF）で 1 bit 4.0000 倍・16 bit は 256.0000 倍であること、16 bit + 1 pF が 66.8246 µV・86.7176 dB・ENOB 14.1110 であること、温度が 32.5975・74.2967 µV で 1 bit + OSR256 が 31.8639 dB であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>切り分けマップ第118問です。切り分けでは、標本化の速さは折り返しを決め、量子化の刻みは誤差を決めることを見ました。①標本化の監査では、fs &gt; 2·fmax の厳密な不等号と保護帯域 4000.0000 Hz を見ました。②折り返しの監査では、帯域外が化けて戻ることとアンチエイリアス減衰の不足を見ました。③量子化の監査では、誤差が ±0.5000 mV に有界で決定的であることと SNR 74.0081 dB を見ました。④変換と再構成の監査では、SAR 時間とジッタ合成 72.5549 dB と ZOH の垂れ・像を見ました。⑤グラフの監査では、三角波の折れ目と傾き・切片の読み方を見ました。⑥罠の監査では、fs = 2·fmax で足りるなど7つの取り違えを見ました。⑦逆算測定では、ENOB と2つの fs による候補分離を見ました。⑧変化と極限の監査では、OSR 利得と、ビットが容量で買われることを見ました。標本化・折り返し・量子化・変換と再構成で切り分け、橋渡し量「fs・fN・q・SNR/ENOB・tj・C」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="digital-logic-audit-map.html">組み合わせ問題KJ：切り分けマップ第117問 論理回路とデジタルの監査——0と1は電圧の約束、余裕が誤りを防ぐ：切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KJ のクロックと遅延・fmax が④の SAR 時間と fs の土台です）、<a href="opamp-feedback-audit-map.html">組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KI のコンパレータとスルーレートが④の最大傾きとサンプルホールドの土台です）、<a href="sound-speed-audit-map.html">組み合わせ問題JL：切り分けマップ第93問 音速の監査——340 m/s は温度の顔、圧力では決まらない：切り分けマップ→音速条件の監査→温度依存の監査→圧力と媒質の監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（JL の可聴域が信号帯域 20000.0000 Hz という与件の土台です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAdcSamplingAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -1951,6 +1951,14 @@
   <p id="progress-combo-digital-logic-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第118問。標本化の切り分け（fN=fs/2=24000.0000Hz、1周期あたり2.4000個、保護帯域4000.0000Hz。fs=2·fmaxちょうどでは位相0の正弦波の標本が全て0.0000で厳密な&gt;が要る）と折り返しの切り分け（帯域外は消えずf_alias=|f−k·fs|で化ける。30000.0000Hzは18000.0000Hz、28kHzへのButterworth減衰はn=8でも23.4004dBで74dB級に届かず、fs=192kHzでは相手172000.0000Hzで74.7599dB）と量子化の切り分け（q=VFS/2^N=1.0000mV、誤差は±0.5000mVに有界で決定的、SNR=74.0081dB=6.0206N+1.7609。直流では一定のずれ）と変換と再構成の切り分け（SAR1.3000µs、最大傾き0.2574V/µs、ジッタ1nsと合成72.5549dBでENOB11.7586。ZOHは20kHzで−2.6399dB垂れ像28kHzは−2.9226dB）（切り分けマップ→標本化→折り返し→量子化→変換と再構成→グラフ→罠→逆算→変化と極限）で切り、橋渡し量（fs・fN・q・SNR/ENOB・tj・C）でつなぐ。設定はfmax=20000.0000Hz・fs=48000.0000Hz・VFS=4.0960V・N=12bit・SAR10MHz13周期・tj=1.0000ns・C=1.0000pF。KJ（論理回路とデジタル）とは違い、KJは0と1の約束と遅延の監査で、KKはそのクロックを標本化の速さとして使う監査。KI（オペアンプと負帰還）とは違い、KIは帰還で利得を抵抗比に寄せる監査で、KKはそのスルーレートを信号の最大傾きとして使う監査。JL（音速）とは違い、JLは音速と可聴域の波長の監査で、KKはその可聴域上限20000.0000Hzを信号帯域の与件として使う監査。qは量子化刻みでKEの電荷とは別物。①標本化：Ts=20.8333µs、標本値0.5000・−0.8660・1.0000。②折り返し：44000と52000は共に4000.0000Hz。③量子化：実効値288.6751µV、階段+0.2000/−0.2000mV、飽和4095。④変換と再構成：769.2308kS/s、アパーチャ2.5736mV、データ1536.0000kbit/s。⑤グラフ：SNRjは−20dB/decade。⑥罠：fs=2fmax、帯域外は消える、24bit=146dB、誤差はランダム、fs2倍で1bit、D/Aは滑らか、観測4kHz=入力。⑦逆算：ENOB11.3343、2つのfsで候補分離、tj上限99.1436ps。⑧変化と極限：OSR256で24.0824dB、1bitでC×4.0000、熱上限87.0463dB。橋渡し量は「fs・fN・q・SNR/ENOB・tj・C」。</p>
+  <p><a href="content/mechanics/adc-sampling-audit-map.html">切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-adc-sampling-audit-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -2804,6 +2812,8 @@
       p.comboOpampFeedbackAuditMapDone ? '進捗：組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KI：切り分けマップ第116問 オペアンプと負帰還の監査——利得は抵抗比が決め、帰還は帯域と正確さを買う：切り分けマップ→開ループと差動入力の監査→負帰還と閉ループ利得の監査→帯域とスルーレートの監査→オフセット・バイアス・同相の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-digital-logic-audit-map').textContent =
       p.comboDigitalLogicAuditMapDone ? '進捗：組み合わせ問題KJ：切り分けマップ第117問 論理回路とデジタルの監査——0と1は電圧の約束、余裕が誤りを防ぐ：切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KJ：切り分けマップ第117問 論理回路とデジタルの監査——0と1は電圧の約束、余裕が誤りを防ぐ：切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-adc-sampling-audit-map').textContent =
+      p.comboAdcSamplingAuditMapDone ? '進捗：組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3159,6 +3169,7 @@
     document.getElementById('progress-combo-transistor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-opamp-feedback-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-digital-logic-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-adc-sampling-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
