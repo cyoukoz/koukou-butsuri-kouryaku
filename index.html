@@ -1958,6 +1958,14 @@
   <p id="progress-combo-adc-sampling-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第119問。変調の切り分け（AM側波帯はfc±fm=995.0000/1005.0000kHzの2本だけ、側波帯各16.0000W・総132.0000Wでη=24.2424%、搬送波75.7576%は無情報で上限33.3333%。FMはβ=15.0000・Carson則BT=160000.0000Hz、側波帯はBessel無限族でJ0=-0.0142・最大J13=0.2787、|n|≤16で98.8070%）と伝搬の切り分け（FSPLはFM101.9842dB・AM61.9842dBで差は周波数比の40.0000dB、距離2倍で+6.0206dB。λ/4はAM75.0000m・FM0.7500m）と雑音とSNRの切り分け（N=N0eff・B、基準40.8403dBからAM出力34.6861dB・FM出力66.1230dBで比1392.1875倍=31.4370dB。FMは帯域16倍を払って買うがCNR10.0000dBの閾値以下で崩れる）と容量の切り分け（C=B・log2(1+SNR)は上限の式。FM1649.9345kbit/sにCD1411.2000が85.5307%で収まり、AM125.6709kbit/sにKKの576.0000は収まらない。Eb/N0の壁-1.5917dBまで17.2471dB）（切り分けマップ→変調→伝搬→雑音とSNR→容量→グラフ→罠→逆算→変化と極限）で切り、橋渡し量（m・β・BT・N0・SNR・C・Eb/N0）でつなぐ。設定はAM fc=1000000.0000Hz・m=0.8000・Pc=100.0000W、FM fc=100000000.0000Hz・Δf=75000.0000Hz、Pt=10.0000W・d=30000.0000m・S=-90.0000dBm・NF=6.0000dB。KK（A/D変換と標本化）とは違い、KKは標本化と量子化の監査で、KLはそのデジタルレートを容量で照合する監査。JJ（うなり）とは違い、JJは差の周波数の監査で、KLはその和・差を側波帯として使う監査。KJ（論理回路とデジタル）とは違い、KJは0と1の約束の監査で、KLはそのビットのレートを帯域と雑音で決める監査。Bは帯域・Cは容量・βはFM変調指数で他単元の同記号とは別物。①変調：狭帯域FMはBT=12000.0000Hz。②伝搬：30km FM容量3.5103Mbit/s。③雑音とSNR：閾値S=-105.7888dBm。④容量：CD閾値S=-93.6118dBm。⑤グラフ：C漸近線87.5335Mbit/s。⑥罠：AM電力は全部情報、mを上げれば良い、FM帯域は2Δf、帯域2倍で容量2倍、Shannon容量は実現可、FMはどこでも高音質、低周波が最良。⑦逆算：搬送波消滅でΔf=12.0241kHz。⑧変化と極限：β上限19.0000、T=600KでCD97.2650%。橋渡し量は「m・β・BT・N0・SNR・C・Eb/N0」。</p>
+  <p><a href="content/mechanics/communication-modulation-audit-map.html">切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-communication-modulation-audit-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -2814,6 +2822,8 @@
       p.comboDigitalLogicAuditMapDone ? '進捗：組み合わせ問題KJ：切り分けマップ第117問 論理回路とデジタルの監査——0と1は電圧の約束、余裕が誤りを防ぐ：切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KJ：切り分けマップ第117問 論理回路とデジタルの監査——0と1は電圧の約束、余裕が誤りを防ぐ：切り分けマップ→スイッチとしてのトランジスタの監査→論理レベルとノイズマージンの監査→ファンアウトと伝搬遅延の監査→CMOS電力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-adc-sampling-audit-map').textContent =
       p.comboAdcSamplingAuditMapDone ? '進捗：組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KK：切り分けマップ第118問 A/D変換と標本化の監査——速さは折り返しを決め、刻みは誤差を決める：切り分けマップ→標本化の監査→折り返しの監査→量子化の監査→変換と再構成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-communication-modulation-audit-map').textContent =
+      p.comboCommunicationModulationAuditMapDone ? '進捗：組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3170,6 +3180,7 @@
     document.getElementById('progress-combo-opamp-feedback-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-digital-logic-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-adc-sampling-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-communication-modulation-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
