@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LV：切り分けマップ第155問 小惑星と衝突防御の監査——軌道が接近を決め、運動量が進路を変える：切り分けマップ→軌道と接近の監査→大気突入と空中爆発の監査→衝突エネルギーとクレーターの監査→防御と軌道変更の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LV：切り分けマップ第155問 小惑星と衝突防御の監査——軌道が接近を決め、運動量が進路を変える：切り分けマップ→軌道と接近の監査→大気突入と空中爆発の監査→衝突エネルギーとクレーターの監査→防御と軌道変更の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>小惑星と衝突防御を監査します。設定は、G = 6.6740×10⁻¹¹（SI）、太陽質量 1.9890×10³⁰ kg、地球質量 5.9720×10²⁴ kg、地球半径 6.3710×10⁶ m、1 AU = 1.4960×10¹¹ m、1 Mt（TNT）= 4.1840×10¹⁵ J、1年 = 365.2500日、小惑星は直径 D = 100.0000 m・密度 ρ = 3000.0000 kg/m³（球）・軌道長半径 a = 1.2000 AU・離心率 e = 0.3000・接近速度 v∞ = 15000.0000 m/s（地球重力圏外の相対速度、遭遇幾何のモデル値）・アルベド 0.1400、大気は海面密度 ρ0 = 1.2250 kg/m³・スケールハイト 7500.0000 m・抗力係数 Cd = 1.0000・破砕強度 Y = 1.0000×10⁶ Pa、クレーターモデルは Dcr = kc·E^(1/3)・kc = 2.0000×10⁻³ m/J^(1/3)（地面に到達した場合のみ適用）、防御は探査機質量 500.0000 kg・相対速度 6000.0000 m/s・運動量増強 β = 3.0000、探査の限界等級は mlim = 21.0000 です（与件はすべてモデル値）。求めるものは、(1) 軌道と接近、(2) 大気突入と空中爆発、(3) 衝突エネルギーとクレーター、(4) 防御と軌道変更、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、警告時間は <strong>51.5069 日</strong>、破砕高度は <strong>45.4591 km</strong>、衝突エネルギーは <strong>65.7227 Mt</strong> でクレーター径は <strong>1300.5662 m</strong>、防御の Δv は <strong>5.7296 mm/s</strong> で10年後に <strong>5424.3519 km</strong> ずれます。核心は、<strong>軌道が接近を決め、運動量が進路を変える</strong>という切り分けです。LL（惑星とケプラーの法則）とは違い、LL は太陽を回る惑星の軌道と温度の監査で、本問は地球軌道を横切る小天体の接近と防御の監査です。LN（銀河と宇宙膨張）とは違い、LN は距離のはしごで宇宙膨張を測る監査で、本問は太陽系内の小天体の接近と防御の監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「衝突エネルギーは v∞ で計算する」と思うこと</strong>です。地球の重力が加速するので突入速度は vent = 18711.5065 m/s で、エネルギーは 1.5561 倍になります。2つ目は、<strong>「防御はエネルギーで決まる」と思うこと</strong>です。衝突は運動量で決まり、エネルギーで計算すると Δv を 590.8180 倍に過大評価します。3つ目は、<strong>「直径20 mでもクレーター径 260.1132 m ができる」と思うこと</strong>です。20 m は空中爆発の側で、260.1132 m は地面到達を仮定した値であり、実際には形成されません。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、P = a^1.5（年・AU）、vis-viva、H = 5log10(1329/(Dkm·√アルベド))、m = H+5log10(r·Δ)（r・Δ は AU）、vent = √(v∞²+vesc²)、E = ½m·vent²、Dcr = kc·E^(1/3)（地面到達時のみ）、破砕はラム圧 ρv² = Y・ρ = ρ0·exp(-h/Hscale)、B = m/(Cd·A)、減速度 = ρv²/(2B)、無破砕モデルの速度保持率は exp(-ρ0·Hscale/(2B))、Δv = β·msc·vrel/m（運動量）、Δx ≈ 3·Δv·t（円軌道近似の増幅3倍モデル）です。v∞ = 15000.0000 m/s は遭遇幾何の与件で、1 AU での軌道速度の差 2386.7357 m/s と混同しません（速度ベクトルの向きの違いを含めた相対速度です）。LK（月と食）とは違い、LK は影の幾何が食を決める監査で、本問は軌道の幾何が接近を決める監査です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>P・H・Δmax</td><td>1.3145 年・22.7523・0.4462 AU</td><td>軌道が接近を決める</td></tr>
+<tr><td>警告時間</td><td>51.5069 日</td><td>Δmax/v∞</td></tr>
+<tr><td>vent・hbreak・B</td><td>18711.5065 m/s・45.4591 km・200000.0000 kg/m²</td><td>大気が止めるか決める</td></tr>
+<tr><td>E・Dcr</td><td>65.7227 Mt・1300.5662 m</td><td>地面到達時のみ</td></tr>
+<tr><td>Δv・Δx(10年)</td><td>5.7296 mm/s・5424.3519 km</td><td>運動量が進路を変える</td></tr>
+<tr><td>2Reのリードタイム</td><td>23.4904 年</td><td>変化と極限</td></tr>
+</table>
+<p>土台になっている問題：<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は太陽系の惑星の軌道と温度の監査で、本問は地球軌道を横切る小天体の接近の監査です。P = a^1.5 と vis-viva の式は共通です）、<a href="moon-eclipse-audit-map.html">組み合わせ問題LK：切り分けマップ第144問 月と食の監査——影の幾何が食を決め、軌道の傾きが食の季節を作る：切り分けマップ→月の満ち欠けと位相の監査→影と本影の幾何の監査→食の条件と季節の監査→月の距離と潮汐後退の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LK とは違い、LK は影の幾何が食の季節を作る監査で、本問は軌道の幾何が接近の機会を作る監査です。会合周期 4.1793 年が接近の間隔を与えます）、<a href="exoplanet-habitability-audit-map.html">組み合わせ問題LU：切り分けマップ第154問 系外惑星と居住可能性の監査——光が大気を暴き、軌道が温度を決める：切り分けマップ→トランジットと半径の監査→平衡温度と居住可能域の監査→視線速度と質量の監査→大気と透過光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LU とは違い、LU は光と速度の観測から見えない惑星の半径・質量・大気を測る監査で、本問は等級の観測から小天体の距離と警告時間を測る監査です。距離で暗くなる光の扱いは共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で軌道と接近を監査します。②で大気突入と空中爆発を監査します。③で衝突エネルギーとクレーターを監査します。④で防御と軌道変更を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①軌道と接近の監査</td><td>P=a^1.5・m=H+5log10(rΔ)</td><td>軌道が接近を決める</td><td><strong>51.5069</strong></td></tr>
+<tr><td>②大気突入と空中爆発の監査</td><td>ρv²=Y・B=m/(Cd·A)</td><td>大気が止めるか決める</td><td><strong>45.4591</strong></td></tr>
+<tr><td>③衝突エネルギーとクレーターの監査</td><td>E=½m·vent²・Dcr∝E^(1/3)</td><td>エネルギーが被害を決める</td><td><strong>65.7227</strong></td></tr>
+<tr><td>④防御と軌道変更の監査</td><td>Δv=β·msc·vrel/m・Δx≈3Δv·t</td><td>運動量が進路を変える</td><td><strong>5.7296</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>傾き3・1/3・1・5</td><td>4つの図</td><td><strong>5424.3519</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>590.8180</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から直径・βへ</td><td>Dの逆算</td><td><strong>100.0000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>D・v∞・ρの変化</td><td>答えの移動</td><td><strong>192.4301</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-asteroidImpactAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。警告時間51.5069日、破砕高度45.4591km、E65.7227Mt、Δv5.7296mm/s、Δx5424.3519km、罠590.8180倍、逆算100.0000m、変化192.4301Mtと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-asteroidImpactAuditMap-map">{"type":"asteroidImpactAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"mtJ":4.184e+15,"yearS":31557600,"dM":100,"rhoAst":3000,"aAU":1.2,"ecc":0.3,"vinf":15000,"albedo":0.14,"rho0":1.225,"hScale":7500,"cd":1,"yPa":1000000,"kc":0.002,"mSc":500,"vRel":6000,"beta":3,"mLim":21,"hiroMt":0.015,"dSmall":20,"dLarge":1000,"dTiny":10,"vinfVary":30000,"rhoIron":8000,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「軌道と接近」「大気突入」「衝突エネルギー」「防御」で切ることです。LL のケプラーの法則の監査と LK の会合周期の監査は、どちらも本問の橋渡し量 P と Δ につながります。図では、8つのスライスと橋渡し量、E・Dcr・警告時間・Δx の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>a = 1.2000 AU、P = 1.3145 年、H = 22.7523 です。次の①では、軌道と接近を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①警告時間 51.5069 日、②破砕高度 45.4591 km、③E 65.7227 Mt、④Δv 5.7296 mm/s、⑤Δx 5424.3519 km、⑥罠 590.8180 倍、⑦逆算 100.0000 m、⑧変化 192.4301 Mt と橋渡し量「a・P・H・m等級・Δ・v∞・vent・E・Dcr・hbreak・B・Δv・Δx・tlead」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 軌道と接近の監査：軌道が接近を決める</h2>
+<p>軌道と接近を監査します。軌道周期は P = a^1.5 = <strong>1.3145 年</strong> で、離心率 e = 0.3000 から近日点は q = <strong>0.8400 AU</strong>、遠日点は Q = <strong>1.5600 AU</strong> と、地球軌道（1.0000 AU）を横切ります。地球の円軌道速度は <strong>29788.2298 m/s</strong>、小惑星の 1 AU での速度は vis-viva で <strong>32174.9656 m/s</strong> です。その差は 2386.7357 m/s ですが、v∞ = 15000.0000 m/s は速度ベクトルの向きの違いを含めた遭遇幾何の与件であり、速度の大きさの差と混同しません。地球との会合周期は <strong>4.1793 年</strong> で、接近の機会の間隔を与えます。絶対等級は H = 5log10(1329/(Dkm·√アルベド)) = <strong>22.7523</strong> で、見かけの等級は Δ = 0.0100 AU で <strong>12.7523</strong>、0.1000 AU で <strong>17.7523</strong>、1.0000 AU で <strong>22.7523</strong> です。Δ が10倍で5等級暗くなります。限界等級 mlim = 21.0000 から検出限界は Δmax = <strong>0.4462 AU</strong> で、警告時間は t = Δmax·AU/v∞ = <strong>4450198.3807 s</strong> = <strong>51.5069 日</strong> です。Δ = 0.1000 AU で気づけば残りは 11.5432 日しかありません。決め手は、m = 21.0000 の往復（H+5log10(0.4462) = 21.0000）と、等級の5/桁の経路が一致することです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>P・q・Q</td><td>1.3145 年・0.8400 AU・1.5600 AU</td><td>地球軌道を横切る</td></tr>
+<tr><td>v地球・v小惑星(1AU)</td><td>29788.2298 m/s・32174.9656 m/s</td><td>vis-viva（差とv∞は別）</td></tr>
+<tr><td>H・m(0.1AU)</td><td>22.7523・17.7523</td><td>m=H+5log10(rΔ)</td></tr>
+<tr><td>Δmax・警告時間</td><td>0.4462 AU・51.5069 日</td><td>mlim=21.0000から</td></tr>
+</table>
+<svg class="fig" data-scene="scene-asteroidImpactAuditMap-orbit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="軌道と接近の監査。小惑星軌道a=1.2000AUが地球軌道を横切り、検出圏は0.4462AU、警告時間は51.5069日、Hは22.7523。"></svg>
+<script type="application/json" id="scene-asteroidImpactAuditMap-orbit">{"type":"asteroidImpactAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"mtJ":4.184e+15,"yearS":31557600,"dM":100,"rhoAst":3000,"aAU":1.2,"ecc":0.3,"vinf":15000,"albedo":0.14,"rho0":1.225,"hScale":7500,"cd":1,"yPa":1000000,"kc":0.002,"mSc":500,"vRel":6000,"beta":3,"mLim":21,"hiroMt":0.015,"dSmall":20,"dLarge":1000,"dTiny":10,"vinfVary":30000,"rhoIron":8000,"phase":"orbit"}</script>
+<p>軌道と接近の監査をします。決め手は「等級は5/桁で暗くなり、警告時間は Δ/v∞」です。P² = a³ の往復、vis-viva の経路、等級の5/桁の経路、Δmax の往復が監査点です。監査の手順は「51.5069 日を言ったか」「2386.7357 m/s と v∞ を分けたか」「0.4462 AU の往復を言ったか」です。次の②では、大気が止めるかどうかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v∞ = 15000.0000 m/s、Δmax = 0.4462 AU、警告時間 51.5069 日です。次の②では、大気突入と空中爆発を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① P = 1.3145 年・q = 0.8400 AU・Q = 1.5600 AU、H = 22.7523・m(0.1000 AU) = 17.7523、Δmax = 0.4462 AU・警告時間 51.5069 日、会合周期 4.1793 年であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div><div class="step" id="step2">
+<h2>② 大気突入と空中爆発の監査：大気が止めるか決める</h2>
+<p>大気突入と空中爆発を監査します。地球の脱出速度は vesc = <strong>11185.7265 m/s</strong>（11.1857 km/s）で、突入速度は vent = √(v∞²+vesc²) = <strong>18711.5065 m/s</strong>（18.7115 km/s）です。エネルギー保存 ½vent² = ½v∞²+GM/R の経路でも一致します。重力集束因子は 1+(vesc/v∞)² = <strong>1.5561</strong> で、実効的な標的半径は 1.2474 倍に広がります。破砕はラム圧 ρv² = Y で起こるモデルで、破砕密度は ρbreak = Y/vent² = <strong>2.8562×10⁻³ kg/m³</strong>、破砕高度は hbreak = <strong>45459.1362 m</strong>（45.4591 km）です。海面のラム圧は Y の <strong>428.8976 倍</strong>に達します。弾道係数は B = m/(Cd·A) = <strong>200000.0000 kg/m²</strong> で、(2/3)ρD の経路でも一致します。海面での抗力減速度は <strong>1072.2440 m/s²</strong>（109.1950 g）ですが、破砕点では 2.5000 m/s² です。大気柱の質量 ρ0·Hscale = 9187.5000 kg/m² に対して B は 21.7687 倍で、無破砕モデルの速度保持率は <strong>0.9773</strong> です。D = 20.0000 m では B = 40000.0000 kg/m²（大気柱の 4.3537 倍）・保持率 0.8915 と、抗力だけでは止まりません。空中爆発の結論は、破砕後に破片が広がって実効面積が増えることで決まります。抗力だけの保持率は、その広がりを入れていないモデルの値です。破砕高度は D によらず ρbreak で決まりますが、地表に届くかどうかは B と破砕後の広がりで分かれます。破砕から地表までは約 2.4295 s です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>vesc・vent</td><td>11185.7265 m/s・18711.5065 m/s</td><td>重力が加速する</td></tr>
+<tr><td>ρbreak・hbreak</td><td>2.8562×10⁻³ kg/m³・45.4591 km</td><td>ρv²=Y</td></tr>
+<tr><td>B・減速度（海面）</td><td>200000.0000 kg/m²・1072.2440 m/s²</td><td>B=(2/3)ρD</td></tr>
+<tr><td>保持率（100m・20m）</td><td>0.9773・0.8915</td><td>無破砕モデルの値</td></tr>
+</table>
+<svg class="fig" data-scene="scene-asteroidImpactAuditMap-atmosphere" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="大気突入と空中爆発の監査。破砕高度45.4591km、vent18.7115km/s、Bは200000.0000kg/m²、海面減速度は1072.2440m/s²。"></svg>
+<script type="application/json" id="scene-asteroidImpactAuditMap-atmosphere">{"type":"asteroidImpactAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"mtJ":4.184e+15,"yearS":31557600,"dM":100,"rhoAst":3000,"aAU":1.2,"ecc":0.3,"vinf":15000,"albedo":0.14,"rho0":1.225,"hScale":7500,"cd":1,"yPa":1000000,"kc":0.002,"mSc":500,"vRel":6000,"beta":3,"mLim":21,"hiroMt":0.015,"dSmall":20,"dLarge":1000,"dTiny":10,"vinfVary":30000,"rhoIron":8000,"phase":"atmosphere"}</script>
+<p>大気突入と空中爆発の監査をします。決め手は「破砕高度は ρbreak で決まり、届くかどうかは B と広がりで決まる」です。vent のエネルギー経路、B = (2/3)ρD の経路、破砕高度の往復、保持率の経路が監査点です。監査の手順は「45.4591 km を言ったか」「0.9773 と 0.8915 が無破砕モデルの値であることを言ったか」「428.8976 倍を言ったか」です。次の③では、地面に届いた場合のエネルギーを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>vent = 18711.5065 m/s、B = 200000.0000 kg/m²、hbreak = 45.4591 km です。次の③では、衝突エネルギーとクレーターを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② vesc = 11185.7265 m/s・vent = 18711.5065 m/s、破砕高度 45.4591 km、B = 200000.0000 kg/m²・海面減速度 1072.2440 m/s²、保持率は 100 m で 0.9773・20 m で 0.8915（無破砕モデル）であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div><div class="step" id="step3">
+<h2>③ 衝突エネルギーとクレーターの監査：エネルギーが被害を決める</h2>
+<p>衝突エネルギーとクレーターを監査します。質量は m = (π/6)D³ρ = <strong>1.5708×10⁹ kg</strong> で、エネルギーは E = ½m·vent² = <strong>2.7498×10¹⁷ J</strong> = <strong>65.7227 Mt</strong> です。広島型 0.0150 Mt の <strong>4381.5166 倍</strong>にあたります。単位質量あたりでは 175060238.5811 J/kg です。クレーター径は Dcr = kc·E^(1/3) = <strong>1300.5662 m</strong> で、直径の 13.0057 倍です。Dcr の3乗の往復（(Dcr/kc)³ = E）で確認できます。D = 20.0000 m では E = <strong>0.5258 Mt</strong> で、クレーター式の値は 260.1132 m ですが、これは地面到達を仮定した値であり、空中爆発の側では実際には形成されません。D = 1000.0000 m では E = <strong>65722.7485 Mt</strong>（65.7227 Gt）・Dcr = <strong>13005.6619 m</strong> です。E は D³ に比例し（D×10でE×1000）、Dcr は E^(1/3) なので D に比例します。クレーター式は地面に到達した場合のみ適用するモデルであり、空中爆発の側にそのまま使ってはいけません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>m・E</td><td>1.5708×10⁹ kg・2.7498×10¹⁷ J</td><td>E=½m·vent²</td></tr>
+<tr><td>E[Mt]・広島型比</td><td>65.7227 Mt・4381.5166 倍</td><td>Mtからの往復</td></tr>
+<tr><td>Dcr</td><td>1300.5662 m（Dの13.0057倍）</td><td>Dcr=kc·E^(1/3)</td></tr>
+<tr><td>D=20m・1000m</td><td>0.5258 Mt・65.7227 Gt</td><td>E∝D³・20mは仮定値</td></tr>
+</table>
+<svg class="fig" data-scene="scene-asteroidImpactAuditMap-impact" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="衝突エネルギーとクレーターの監査。Eは65.7227Mtで広島型の4381.5166倍、クレーター径は1300.5662m、20mの260.1132mは地面到達を仮定した値。"></svg>
+<script type="application/json" id="scene-asteroidImpactAuditMap-impact">{"type":"asteroidImpactAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"mtJ":4.184e+15,"yearS":31557600,"dM":100,"rhoAst":3000,"aAU":1.2,"ecc":0.3,"vinf":15000,"albedo":0.14,"rho0":1.225,"hScale":7500,"cd":1,"yPa":1000000,"kc":0.002,"mSc":500,"vRel":6000,"beta":3,"mLim":21,"hiroMt":0.015,"dSmall":20,"dLarge":1000,"dTiny":10,"vinfVary":30000,"rhoIron":8000,"phase":"impact"}</script>
+<p>衝突エネルギーとクレーターの監査をします。決め手は「E は D³、Dcr は E^(1/3)、式は地面到達時のみ」です。Mt からの往復、Dcr の3乗の往復、E∝D³ の経路、Dcr∝D の経路が監査点です。監査の手順は「65.7227 Mt を言ったか」「1300.5662 m の往復を言ったか」「260.1132 m が仮定値であることを言ったか」です。次の④では、進路を変える方法を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>m = 1.5708×10⁹ kg、E = 65.7227 Mt、Dcr = 1300.5662 m です。次の④では、防御と軌道変更を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ m = 1.5708×10⁹ kg、E = 2.7498×10¹⁷ J（65.7227 Mt・広島型の 4381.5166 倍）、Dcr = 1300.5662 m、20 m の 260.1132 m は地面到達を仮定した値であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ 防御と軌道変更の監査：運動量が進路を変える</h2>
+<p>防御と軌道変更を監査します。探査機をぶつける運動量衝突では、Δv はエネルギーではなく運動量で決まります。小惑星の運動量は <strong>2.9392×10¹³ kg·m/s</strong>、探査機の運動量は 3000000.0000 kg·m/s で、比は 9.7973×10⁶ 倍です。噴出物の反作用を含む増強 β = 3.0000 で、Δv = β·msc·vrel/m = <strong>0.0057 m/s</strong>（5.7296 mm/s）です。β = 1 なら 0.0019 m/s（1.9099 mm/s）です。軌道方向のずれは円軌道近似で Δx ≈ 3·Δv·t と周期変化の増幅3倍を含み、1年で <strong>542.4352 km</strong>、10年で <strong>5424.3519 km</strong>（0.8514 Re）、20年で <strong>10848.7037 km</strong>（1.7028 Re）です。単純な Δv·t はその1/3（10年で 1808.1173 km）です。Δx = Re には <strong>11.7452 年</strong>、2Re には <strong>23.4904 年</strong>のリードタイムが要ります。10年で 2Re ずらすには Δv = <strong>0.0135 m/s</strong> が必要で、本問の 0.0057 m/s では足りません。警告時間 51.5069 日は「発見してから衝突まで」の時間であり、防御のリードタイム 23.4904 年とは桁が違います。防御は、衝突の何年も前に軌道を確定してぶつける計画です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>運動量（小惑星・探査機）</td><td>2.9392×10¹³・3000000.0000 kg·m/s</td><td>比9.7973×10⁶倍</td></tr>
+<tr><td>Δv（β=3・β=1）</td><td>5.7296 mm/s・1.9099 mm/s</td><td>運動量で決まる</td></tr>
+<tr><td>Δx（1・10・20年）</td><td>542.4352・5424.3519・10848.7037 km</td><td>3倍増幅込み</td></tr>
+<tr><td>リードタイム（Re・2Re）</td><td>11.7452 年・23.4904 年</td><td>警告時間とは別</td></tr>
+</table>
+<svg class="fig" data-scene="scene-asteroidImpactAuditMap-defense" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="防御と軌道変更の監査。Δvは5.7296mm/s、10年で5424.3519kmずれ、2Reには23.4904年のリードタイムが要る。"></svg>
+<script type="application/json" id="scene-asteroidImpactAuditMap-defense">{"type":"asteroidImpactAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"mtJ":4.184e+15,"yearS":31557600,"dM":100,"rhoAst":3000,"aAU":1.2,"ecc":0.3,"vinf":15000,"albedo":0.14,"rho0":1.225,"hScale":7500,"cd":1,"yPa":1000000,"kc":0.002,"mSc":500,"vRel":6000,"beta":3,"mLim":21,"hiroMt":0.015,"dSmall":20,"dLarge":1000,"dTiny":10,"vinfVary":30000,"rhoIron":8000,"phase":"defense"}</script>
+<p>防御と軌道変更の監査をします。決め手は「Δv は運動量、Δx は3倍増幅」です。運動量の往復（Δv·m = β·msc·vrel）、増幅3倍の経路、リードタイムの往復が監査点です。監査の手順は「5.7296 mm/s を言ったか」「5424.3519 km が 0.8514 Re であることを言ったか」「23.4904 年と 51.5069 日を分けたか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Δv = 5.7296 mm/s、Δx(10年) = 5424.3519 km、tlead(2Re) = 23.4904 年です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Δv = 0.0057 m/s（5.7296 mm/s・β = 1 で 1.9099 mm/s）、Δx は10年で 5424.3519 km（0.8514 Re）、2Re のリードタイムは 23.4904 年であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div><div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の E-D 図は対数・対数で傾き3の直線で、D = 10.0000 m で 0.0657 Mt、20.0000 m で 0.5258 Mt、100.0000 m で 65.7227 Mt、1000.0000 m で 65722.7485 Mt です。B の Dcr-E 図は対数・対数で傾き 1/3 の直線で、Dcr は 130.0566 m・260.1132 m・1300.5662 m・13005.6619 m と、E が1000倍で10倍になります。C の Δx-t 図は傾き1の直線が2本あり、3倍増幅の線は10年で 5424.3519 km（0.8514 Re）とまだ Re の線の下にあり、20年で 10848.7037 km（1.7028 Re）と Re の線と 2Re の線のあいだに入ります。増幅なしの線はその1/3です。D の m-Δ 図は傾き5/桁の直線で、mlim = 21.0000 の線との交点が Δmax = 0.4462 AU で、Δ = 0.1000 AU の点は 17.7523 です。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:E-D図</td><td>0.0657→65722.7485 Mt</td><td>傾き3</td></tr>
+<tr><td>B:Dcr-E図</td><td>130.0566→13005.6619 m</td><td>傾き1/3</td></tr>
+<tr><td>C:Δx-t図</td><td>10年で5424.3519 km</td><td>傾き1・2本の線</td></tr>
+<tr><td>D:m-Δ図</td><td>傾き5/桁</td><td>交点がΔmax</td></tr>
+</table>
+<svg class="fig" data-scene="scene-asteroidImpactAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。E-D図の傾き3、Dcr-E図の傾き1/3、Δx-t図の傾き1とRe・2Reの線、m-Δ図の傾き5とmlimの交点。"></svg>
+<script type="application/json" id="scene-asteroidImpactAuditMap-graph">{"type":"asteroidImpactAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"mtJ":4.184e+15,"yearS":31557600,"dM":100,"rhoAst":3000,"aAU":1.2,"ecc":0.3,"vinf":15000,"albedo":0.14,"rho0":1.225,"hScale":7500,"cd":1,"yPa":1000000,"kc":0.002,"mSc":500,"vRel":6000,"beta":3,"mLim":21,"hiroMt":0.015,"dSmall":20,"dLarge":1000,"dTiny":10,"vinfVary":30000,"rhoIron":8000,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「傾きが指数を語る」です。E の傾き3、Dcr の傾き 1/3、Δx の傾き1と2本の線の比、m の傾き5が監査点です。監査の手順は「4つの傾きを言ったか」「10年の点が Re 未満で20年の点が Re と 2Re のあいだにあることを言ったか」「交点が 0.4462 AU であることを言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>E = 65.7227 Mt、Dcr = 1300.5662 m、Δx = 5424.3519 km、Δmax = 0.4462 AU です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は傾き3、B は傾き 1/3、C は傾き1で10年の点が Re 未満・20年の点が Re と 2Re のあいだ、D は傾き5で mlim との交点が 0.4462 AU であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div><div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①E に v∞ を使う（地球重力の加速忘れ）：1.7671×10¹⁷ J と <strong>1.5561 倍</strong>の過小評価です（正しくは 2.7498×10¹⁷ J）。この 1.5561 は重力集束因子と同じ値です。②質量を D³ρ とする（球の π/6 忘れ）：3.0000×10⁹ kg と <strong>1.9099 倍</strong>の過大評価です（正しくは (π/6)D³ρ）。③Mt と kt の混同：65.7227 kt と誤読すると <strong>1000.0000 倍</strong>の過小評価です（正しくは 65.7227 Mt）。④クレーター径が E に比例すると誤認：E×8 で Dcr×8 と予測しますが、正しくは E^(1/3) で ×2.0000 であり、誤認は <strong>4.0000 倍</strong>のずれです。⑤防御 Δv をエネルギーで計算：vrel·√(msc/m) = 3.3851 m/s と <strong>590.8180 倍</strong>の過大評価です（正しくは運動量で 0.0057 m/s）。⑥β = 1（噴出物の増強忘れ）：0.0019 m/s と <strong>3.0000 倍</strong>の過小評価です。⑦Δx = Δv·t で軌道増幅3倍忘れ：10年で 1808.1173 km と <strong>3.0000 倍</strong>の過小評価です（正しくは 5424.3519 km）。⑧等級で Δ×2 のとき m+5 と誤認：正しくは +1.5051（5log10(2)）であり、誤認は <strong>3.3219 倍</strong>のずれです。フラックスは 1/Δ² で減ります。⑤は桁が変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①v∞でE・②π/6</td><td>1.7671×10¹⁷ 対 2.7498×10¹⁷ J・3.0000×10⁹ kg</td><td>1.5561倍・1.9099倍</td></tr>
+<tr><td>③Mtとkt・④線形</td><td>65.7227 kt 対 Mt・×8 対 ×2.0000</td><td>1000.0000倍・4.0000倍</td></tr>
+<tr><td>⑤エネルギー・⑥β=1</td><td>3.3851 対 0.0057 m/s・0.0019 m/s</td><td>590.8180倍・3.0000倍</td></tr>
+<tr><td>⑦増幅なし・⑧等級</td><td>1808.1173 対 5424.3519 km・+5 対 +1.5051</td><td>3.0000倍・3.3219倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-asteroidImpactAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。1.7671×10¹⁷対2.7498×10¹⁷J、3.3851対0.0057m/sなど8組と倍率。"></svg>
+<script type="application/json" id="scene-asteroidImpactAuditMap-trap">{"type":"asteroidImpactAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"mtJ":4.184e+15,"yearS":31557600,"dM":100,"rhoAst":3000,"aAU":1.2,"ecc":0.3,"vinf":15000,"albedo":0.14,"rho0":1.225,"hScale":7500,"cd":1,"yPa":1000000,"kc":0.002,"mSc":500,"vRel":6000,"beta":3,"mLim":21,"hiroMt":0.015,"dSmall":20,"dLarge":1000,"dTiny":10,"vinfVary":30000,"rhoIron":8000,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。vent、π/6、単位、E^(1/3)、運動量、β、増幅3倍、5log10(2) が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「590.8180 倍と 1000.0000 倍の比を言ったか」「1.5561 が重力集束因子と同じであることを言ったか」です。次の⑦では、観測から直径と β へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>E = 65.7227 Mt、Dcr = 1300.5662 m、Δv = 5.7296 mm/s、Δmax = 0.4462 AU です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①1.7671×10¹⁷ 対 2.7498×10¹⁷ J（1.5561 倍）、②3.0000×10⁹ kg（1.9099 倍）、③65.7227 kt 対 Mt（1000.0000 倍）、④×8 対 ×2.0000（4.0000 倍）、⑤3.3851 対 0.0057 m/s（590.8180 倍）、⑥0.0019 m/s（3.0000 倍）、⑦1808.1173 対 5424.3519 km（3.0000 倍）、⑧+5 対 +1.5051（3.3219 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div><div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から直径・距離・βへ戻る</h2>
+<p>逆算を監査します。Dcr = 1300.5662 m からは、E = (Dcr/kc)³ = <strong>2.7498×10¹⁷ J</strong> が戻り、vent と ρ の与件で D = <strong>100.0000 m</strong> が戻ります。クレーターの測定が衝突体の大きさを測ります。m = 17.7523 の観測からは、H の与件で Δ = <strong>0.1000 AU</strong> が戻ります。Δv = 5.7296 mm/s の観測からは β = <strong>3.0000</strong> が戻り、噴出物の増強の測定になります。警告時間 51.5069 日からは Δmax = 0.4462 AU が戻り、mlim = <strong>21.0000</strong> と往復します。感度は、Dcr が +1.0000% ずれると E は <strong>1.0303 倍</strong>（3乗の逆算）・D は 1.0100 倍、m が +0.1000 等ずれると Δ は <strong>1.0471 倍</strong>、Δv が +1.0000% ずれると β は 1.0100 倍です。Dcr の誤差は E で3倍に増幅されるので、クレーター径の測定精度がエネルギーの精度を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>DcrからのE・D</td><td>2.7498×10¹⁷ J・100.0000 m</td><td>3乗の往復</td></tr>
+<tr><td>mからのΔ</td><td>0.1000 AU</td><td>H与件で戻る</td></tr>
+<tr><td>Δvからのβ</td><td>3.0000</td><td>増強の測定</td></tr>
+<tr><td>警告時間からのmlim</td><td>21.0000</td><td>往復で確認</td></tr>
+<tr><td>感度</td><td>1.0303倍・1.0471倍</td><td>Dcr+1%・m+0.1等</td></tr>
+</table>
+<svg class="fig" data-scene="scene-asteroidImpactAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。DcrからD100.0000m、mからΔ0.1000AU、Δvからβ3.0000、警告時間からmlim21.0000、逆算値の棒。"></svg>
+<script type="application/json" id="scene-asteroidImpactAuditMap-inverse">{"type":"asteroidImpactAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"mtJ":4.184e+15,"yearS":31557600,"dM":100,"rhoAst":3000,"aAU":1.2,"ecc":0.3,"vinf":15000,"albedo":0.14,"rho0":1.225,"hScale":7500,"cd":1,"yPa":1000000,"kc":0.002,"mSc":500,"vRel":6000,"beta":3,"mLim":21,"hiroMt":0.015,"dSmall":20,"dLarge":1000,"dTiny":10,"vinfVary":30000,"rhoIron":8000,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。D の往復、Δ の往復、β の往復、mlim の往復、感度の往復が監査点です。監査の手順は「4つの経路で元の値が戻ることを言ったか」「感度の 1.0303 倍と 1.0471 倍を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>D = 100.0000 m、Δ = 0.1000 AU、β = 3.0000 です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Dcr から E = 2.7498×10¹⁷ J・D = 100.0000 m、m から Δ = 0.1000 AU、Δv から β = 3.0000、警告時間から mlim = 21.0000 が戻り、感度は Dcr+1% で 1.0303 倍・m+0.1等で 1.0471 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div><div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：大きさと速度が答えを動かす</h2>
+<p>変化と極限を監査します。直径を変えると、D = 20.0000 m で E = <strong>0.5258 Mt</strong>（空中爆発の側）、100.0000 m で 65.7227 Mt、1000.0000 m で <strong>65.7227 Gt</strong> と、D×10で E×1000 です。v∞ = 30000.0000 m/s では vent = <strong>32017.5027 m/s</strong>・E = <strong>192.4301 Mt</strong> と vent² の比で <strong>2.9279 倍</strong>です。ρ = 8000.0000 kg/m³（鉄質）では E = <strong>175.2607 Mt</strong> と密度比で 2.6667 倍です。防御は D = 1000.0000 m で Δv = <strong>5.7296×10⁻⁶ m/s</strong> と 1/1000 になり、同じ探査機では 2Re に <strong>23490.3640 年</strong>のリードタイムが要ります。Δv ∝ 1/D³ で防御は急速に困難になります。逆に D = 20.0000 m では Δv = 0.7162 m/s・2Re には 0.1879 年です。D → 小では B ∝ D となり大気で止まる側（空中爆発）へ、D → 大ではクレーター式と防御の両方がモデルの外へ出ます。破砕高度は D によらず ρbreak で決まりますが、到達可否は B で分かれます。無破砕モデルの保持率は D = 10.0000 m で 0.7948、1000.0000 m で 0.9977 と単調に増えます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>D=20・100・1000m</td><td>0.5258 Mt・65.7227 Mt・65.7227 Gt</td><td>E∝D³</td></tr>
+<tr><td>v∞=30km/s</td><td>32017.5027 m/s・192.4301 Mt</td><td>2.9279倍</td></tr>
+<tr><td>ρ=8000</td><td>175.2607 Mt</td><td>2.6667倍</td></tr>
+<tr><td>D=1000mの防御</td><td>5.7296×10⁻⁶ m/s・23490.3640 年</td><td>Δv∝1/D³</td></tr>
+</table>
+<svg class="fig" data-scene="scene-asteroidImpactAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。D=1000mで65.7227Gt、v∞30km/sで192.4301Mt、D=1000mのΔvは5.7296×10⁻⁶m/sで23490.3640年。"></svg>
+<script type="application/json" id="scene-asteroidImpactAuditMap-limit">{"type":"asteroidImpactAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"mtJ":4.184e+15,"yearS":31557600,"dM":100,"rhoAst":3000,"aAU":1.2,"ecc":0.3,"vinf":15000,"albedo":0.14,"rho0":1.225,"hScale":7500,"cd":1,"yPa":1000000,"kc":0.002,"mSc":500,"vRel":6000,"beta":3,"mLim":21,"hiroMt":0.015,"dSmall":20,"dLarge":1000,"dTiny":10,"vinfVary":30000,"rhoIron":8000,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「D・v∞・ρ の3つの変化を分ける」です。E ∝ D³ の経路、E ∝ vent² の経路、Δv ∝ 1/D³ の経路、保持率の単調性の経路が監査点です。監査の手順は「2.9279 倍を言ったか」「23490.3640 年を言ったか」「D → 小で空中爆発・D → 大で防御困難を言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>D = 1000.0000 m で E = 65.7227 Gt・防御には 23490.3640 年が要り、v∞ = 30000.0000 m/s で E = 192.4301 Mt（2.9279 倍）です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ D = 20.0000 m で 0.5258 Mt（空中爆発）、1000.0000 m で 65.7227 Gt、v∞ = 30000.0000 m/s で 192.4301 Mt（2.9279 倍）、ρ = 8000.0000 で 175.2607 Mt、D = 1000.0000 m の Δv = 5.7296×10⁻⁶ m/s・23490.3640 年であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：小惑星と衝突防御を監査しました。①軌道と接近では、警告時間 51.5069 日と等級の5/桁を見ました。②大気突入と空中爆発では、破砕高度 45.4591 km と B = 200000.0000 kg/m² を見ました。③衝突エネルギーとクレーターでは、E = 65.7227 Mt と Dcr = 1300.5662 m を見ました。④防御と軌道変更では、Δv = 5.7296 mm/s と Δx = 5424.3519 km を見ました。⑤グラフでは、傾き3・1/3・1・5を見ました。⑥罠では、v∞・π/6・単位・E^(1/3)・運動量・β・増幅・等級の8つの取り違えを数値で見ました。⑦逆算では、D = 100.0000 m の往復と感度を見ました。⑧変化と極限では、D = 1000.0000 m の防御の限界 23490.3640 年を見ました。軌道が接近を決め、運動量が進路を変える、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は太陽系の惑星の軌道の監査で、本問は小天体の接近の監査です）、<a href="moon-eclipse-audit-map.html">組み合わせ問題LK：切り分けマップ第144問 月と食の監査——影の幾何が食を決め、軌道の傾きが食の季節を作る：切り分けマップ→月の満ち欠けと位相の監査→影と本影の幾何の監査→食の条件と季節の監査→月の距離と潮汐後退の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LK とは違い、LK は影の幾何の監査で、本問は軌道の幾何の監査です）、<a href="exoplanet-habitability-audit-map.html">組み合わせ問題LU：切り分けマップ第154問 系外惑星と居住可能性の監査——光が大気を暴き、軌道が温度を決める：切り分けマップ→トランジットと半径の監査→平衡温度と居住可能域の監査→視線速度と質量の監査→大気と透過光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LU とは違い、LU は観測から惑星を測る監査で、本問は観測から警告時間を測る監査です）</p>
+<p>前問：<a href="exoplanet-habitability-audit-map.html">組み合わせ問題LU：切り分けマップ第154問 系外惑星と居住可能性の監査——光が大気を暴き、軌道が温度を決める：切り分けマップ→トランジットと半径の監査→平衡温度と居住可能域の監査→視線速度と質量の監査→大気と透過光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAsteroidImpactAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
