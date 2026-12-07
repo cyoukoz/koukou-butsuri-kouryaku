@@ -35176,9 +35176,9 @@ function moonEclipseAuditMapDerived(data) {
   const seasonG = {
     xOf: eXOf, yOf: eYOf, betaOf, curve: eCurve,
     axisX: seg(60, 168, 360, 168), axisY: seg(60, 168, 60, 44),
-    limSolar: seg(60, eYOf(betaSolar), 360, eYOf(betaSolar)),
-    limLunarP: seg(60, eYOf(betaLunarPartial), 360, eYOf(betaLunarPartial)),
-    limLunarT: seg(60, eYOf(betaLunarTotal), 360, eYOf(betaLunarTotal)),
+    limSolar: seg(60, eYOf(betaSolar), 302, eYOf(betaSolar)),
+    limLunarP: seg(60, eYOf(betaLunarPartial), 302, eYOf(betaLunarPartial)),
+    limLunarT: seg(60, eYOf(betaLunarTotal), 302, eYOf(betaLunarTotal)),
     vSolarL: seg(eXOf(-sSolar.u), 168, eXOf(-sSolar.u), eYOf(betaSolar)),
     vSolarR: seg(eXOf(sSolar.u), 168, eXOf(sSolar.u), eYOf(betaSolar)),
     vLunarPL: seg(eXOf(-sLunarP.u), 168, eXOf(-sLunarP.u), eYOf(betaLunarPartial)),
@@ -128011,9 +128011,9 @@ function drawBase(svg, scene) {
       txtS(64, 60, '月の黄緯β(u)', 8.5, '#333');
       txtS(64, 76, '最大黄緯' + f4(d.incDeg) + '°', 8.5, '#555');
       txtEndS(56, 52, 'β°', 8.5);
-      txtS(300, 132, '日食' + f4(v.betaSolar) + '°', 8.5, '#b00');
-      txtS(300, 144, '部分' + f4(v.betaLunarPartial) + '°', 8.5, '#b00');
-      txtS(300, 155.25, '皆既' + f4(v.betaLunarTotal) + '°', 8.5, '#b00');
+      txtS(308, g.limSolar.y1 + 3, '日食' + f4(v.betaSolar) + '°', 8.5, '#b00');
+      txtS(308, g.limLunarP.y1 + 3, '部分' + f4(v.betaLunarPartial) + '°', 8.5, '#b00');
+      txtS(308, g.limLunarT.y1 + 3, '皆既' + f4(v.betaLunarTotal) + '°', 8.5, '#b00');
       txtMidS(60, 180, '−40', 8.5);
       txtMidS(210, 180, '0', 8.5);
       txtMidS(360, 180, '40', 8.5);
