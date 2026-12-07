@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LU：切り分けマップ第154問 系外惑星と居住可能性の監査——光が大気を暴き、軌道が温度を決める：切り分けマップ→トランジットと半径の監査→平衡温度と居住可能域の監査→視線速度と質量の監査→大気と透過光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LU：切り分けマップ第154問 系外惑星と居住可能性の監査——光が大気を暴き、軌道が温度を決める：切り分けマップ→トランジットと半径の監査→平衡温度と居住可能域の監査→視線速度と質量の監査→大気と透過光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>系外惑星と居住可能性を監査します。設定は、G = 6.6740×10⁻¹¹（SI）、太陽質量 1.9890×10³⁰ kg、太陽半径 6.9600×10⁸ m、地球質量 5.9720×10²⁴ kg、地球半径 6.3710×10⁶ m、1 AU = 1.4960×10¹¹ m、シュテファン・ボルツマン定数 5.6700×10⁻⁸ W/m²K⁴、ボルツマン定数 1.3810×10⁻²³ J/K、陽子質量 1.6730×10⁻²⁷ kg、恒星は M* = 1.0000 Msun・R* = 1.0000 Rsun・T* = 5780.0000 K、惑星は公転周期 P = 400.0000 日・半径 Rp = 1.6000 Rearth・アルベド A = 0.3000・視線速度の半振幅 K = 0.4000 m/s・離心率 e = 0・衝突パラメータ b = 0.3000、大気の平均分子量は水素主体 μ = 2.3000・窒素主体 μ = 29.0000、透過信号は 5 スケールハイト分、居住可能域の放射フラックス境界は内縁 1.1070 S0・外縁 0.3560 S0 です（与件はすべてモデル値）。求めるものは、(1) トランジットと半径、(2) 平衡温度と居住可能域、(3) 視線速度と質量、(4) 大気と透過光、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、トランジットの減光は <strong>214.5046 ppm</strong>、平衡温度は <strong>247.3758 K</strong> で惑星は居住可能域の内側、質量は <strong>4.6100 Mearth</strong>・平均密度は <strong>6205.1470 kg/m³</strong>、透過信号は <strong>10.5653 ppm</strong> です。核心は、<strong>光が大気を暴き、軌道が温度を決める</strong>という切り分けです。LL（惑星とケプラーの法則）とは違い、LL は太陽を回る惑星の軌道と温度の監査で、本問は光と速度の観測から見えない惑星の半径・質量・大気を測る監査です。LM（恒星）とは違い、LM は恒星そのものの光度と寿命の監査で、本問は恒星の光の減り方が惑星を測る監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「減光の深さは半径比 k そのものだ」と思うこと</strong>です。深さは面積比 k² で、k = 0.0146 に対して深さは 214.5046 ppm と、k をそのまま使うと 68.2781 倍の過大評価になります。2つ目は、<strong>「平衡温度 247.3758 K は 273 K より低いから凍る」と即断すること</strong>です。平衡温度は大気なし・全球再分配のモデル値で、アルベド 0 なら 270.4473 K、温室効果は含まれていません。「凍る」はモデル仮定の外の主張です。3つ目は、<strong>「視線速度から出る質量は真の質量だ」と思うこと</strong>です。出るのは Mp sini で下限であり、傾斜 i = 60° なら質量は 1.1547 倍の 5.3232 Mearth になります。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、ケプラーの第3法則 a³ = G M* P²/(4π²)（Mp &lt;&lt; M*）、減光 δ = (Rp/R*)²、継続時間 T14 = (P/π) asin((R*/a)√((1+k)²-b²)/sini)・T23 は (1-k)（円軌道・一様円盤モデル、sini は b = (a/R*) cosi から厳密に求める）、恒星密度 ρ* = 3π/(G P²)(a/R*)³、放射フラックス S = L*/(4πa²)、平衡温度 Teq = [S(1-A)/(4σ)]^1/4（全球再分配・大気なし）、直下点温度 = [S(1-A)/σ]^1/4（再分配なし）、居住可能域は放射フラックス境界 1.1070 S0・0.3560 S0（与件モデル値）、K = (2πG/P)^1/3 Mp sini/(M*+Mp)^2/3/√(1-e²)（Mp は反復で解く）、スケールハイト H = kB Teq/(μ mp gp)、透過信号は環の面積比 2Rp·(5H)/R*²、Jeans パラメータ λ = Rp/H です。LJ（太陽と太陽風・宇宙天気）とは違い、LJ は太陽1個から届く光と粒子の監査で、本問はその光の届き方を他の恒星系で測る監査です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません（sini と Mp は厳密な反復から求めます）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>δ・T14・ρ*</td><td>214.5046 ppm・12.9692 h・1408.3755 kg/m³</td><td>光が半径を測る</td></tr>
+<tr><td>a・S・Teq</td><td>1.0625 AU・1213.3155 W/m²・247.3758 K</td><td>軌道が温度を決める</td></tr>
+<tr><td>居住可能域</td><td>0.9504〜1.6760 AU（惑星は域内）</td><td>フラックス境界</td></tr>
+<tr><td>Mp・ρp・gp</td><td>4.6100 Mearth・6205.1470 kg/m³・17.6829 m/s²</td><td>岩石質の側</td></tr>
+<tr><td>H・透過信号・λ</td><td>50.2080 km・10.5653 ppm・203.0276</td><td>光が大気を暴く</td></tr>
+<tr><td>P2倍の行方</td><td>a=1.6866 AU・Teq=196.3423 K（域外へ）</td><td>変化と極限</td></tr>
+</table>
+<p>土台になっている問題：<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は太陽系の惑星の軌道と温度の監査で、本問は系外惑星の観測から半径・質量・大気を逆算する監査です。ケプラーの第3法則と Teq の式は共通です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は恒星の質量が光度と寿命を決める監査で、本問は恒星の光度 L* = 3.8523×10²⁶ W から惑星の温度を決める監査です）、<a href="solar-wind-space-weather-audit-map.html">組み合わせ問題LJ：切り分けマップ第143問 太陽と太陽風・宇宙天気の監査——光は8分で届き、嵐は数日遅れてやってくる：切り分けマップ→太陽放射と黒点の監査→太陽風とパーカー螺旋の監査→フレア・CMEと到達時刻の監査→磁気嵐と磁気圏の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LJ とは違い、LJ は太陽から地球へ届く光 S = 1388.8340 W/m² の監査で、本問は S0 = 1369.7765 W/m² を基準に惑星の S = 1213.3155 W/m² を測る監査です。S0 の違いは L* の与件の違いによるもので、値が一致とは言いません）、<a href="supernova-elements-audit-map.html">組み合わせ問題LT：切り分けマップ第153問 超新星と元素の起源の監査——崩壊が光を生み、膨張が距離を測る：切り分けマップ→重力崩壊とエネルギーの監査→光度曲線とニッケル崩壊の監査→膨張とドップラーの監査→標準光源と距離の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LT とは違い、LT は星の最期の爆発が鉄を作る監査で、本問は惑星が鉄などの元素からできて岩石質になる側の監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でトランジットと半径を監査します。②で平衡温度と居住可能域を監査します。③で視線速度と質量を監査します。④で大気と透過光を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①トランジットと半径の監査</td><td>δ=k²・T14・ρ*=3π/(GP²)(a/R*)³</td><td>光が半径を測る</td><td><strong>214.5046</strong></td></tr>
+<tr><td>②平衡温度と居住可能域の監査</td><td>Teq=[S(1-A)/(4σ)]^1/4</td><td>軌道が温度を決める</td><td><strong>247.3758</strong></td></tr>
+<tr><td>③視線速度と質量の監査</td><td>K∝Mp sini</td><td>揺れが質量を測る</td><td><strong>4.6100</strong></td></tr>
+<tr><td>④大気と透過光の監査</td><td>H=kB Teq/(μ mp gp)</td><td>光が大気を暴く</td><td><strong>10.5653</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>傾き-1/2・-2・2</td><td>4つの図</td><td><strong>12.9692</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>68.2781</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から半径・質量へ</td><td>Rpの逆算</td><td><strong>1.6000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>A・P・Rp・e・bの変化</td><td>答えの移動</td><td><strong>196.3423</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-exoplanetHabitabilityAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。δ214.5046ppm、Teq247.3758K、Mp4.6100Mearth、透過信号10.5653ppm、T14 12.9692h、罠68.2781倍、逆算1.6000Rearth、変化196.3423Kと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-exoplanetHabitabilityAuditMap-map">{"type":"exoplanetHabitabilityAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"RsunM":696000000,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"sigmaSB":5.67e-08,"kB":1.381e-23,"mpKg":1.673e-27,"dayS":86400,"mStarMsun":1,"rStarRsun":1,"tStarK":5780,"periodD":400,"rpRearth":1.6,"albedo":0.3,"kObsMs":0.4,"ecc":0,"impactB":0.3,"muH2":2.3,"muN2":29,"nH":5,"sIn":1.107,"sOut":0.356,"albedo0":0,"albedo7":0.7,"periodMul":2,"eccVary":0.3,"rpMul":2,"deltaLim":0.01,"inclTrapDeg":60,"bVary":0.9,"freezeK":273.15,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「トランジット」「平衡温度」「視線速度」「透過光」で切ることです。LL のケプラーの法則の監査と LM の光度の監査は、どちらも本問の橋渡し量 a と S につながります。図では、8つのスライスと橋渡し量、δ・Teq・Mp・透過信号の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>P = 400.0000 日、a = 1.0625 AU、k = 0.0146 です。次の①では、トランジットと半径を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①δ 214.5046 ppm、②Teq 247.3758 K、③Mp 4.6100 Mearth、④透過信号 10.5653 ppm、⑤T14 12.9692 h、⑥罠 68.2781 倍、⑦逆算 1.6000 Rearth、⑧変化 196.3423 K と橋渡し量「P・a・k・δ・T14・ρ*・S・Teq・K・Mp・ρp・gp・H・λ」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① トランジットと半径の監査：光の減り方が半径と恒星密度を測る</h2>
+<p>トランジットと半径を監査します。恒星の光度は L* = 4πR*²σT*⁴ = <strong>3.8523×10²⁶ W</strong> で、1 AU での放射フラックスは S0 = <strong>1369.7765 W/m²</strong> です。周期 P = 400.0000 日から、ケプラーの第3法則で軌道半径は a = <strong>1.5895×10¹¹ m</strong> = <strong>1.0625 AU</strong>、a/R* = <strong>228.3812</strong> です。b = 0.3000 から sini = <strong>1.0000</strong>（厳密には 0.9999991372）で、トランジットが見える幾何学的な確率は R*/a = <strong>0.4379%</strong> です。半径比は k = Rp/R* = <strong>0.0146</strong> で、減光の深さは面積比 δ = k² = <strong>214.5046 ppm</strong>（<strong>0.0215%</strong>）です。地球の δ = 83.7909 ppm の 2.5600 倍で、Rp = 1.6000 Rearth の 2 乗にあたります。継続時間は、惑星の中心が恒星の縁を横切る T14 = <strong>12.9692 h</strong>、完全に重なる T23 = <strong>12.5583 h</strong>、入射（ingress）は片側 <strong>12.3259 min</strong> で、入射は T14 の 0.0158 の割合です。b = 0 なら T14 = <strong>13.5762 h</strong> と長くなり、弦が中心からずれるほど短くなります。トランジットの占有率は T14/P = <strong>0.1351%</strong> で、1 年あたり <strong>0.9131 回</strong>のトランジットが見えます。決め手は、トランジットの形から測る恒星密度 ρ* = 3π/(G P²)(a/R*)³ = <strong>1408.3755 kg/m³</strong> が、真値 M*/(4/3πR*³) = 1408.3755 kg/m³ と比 1.0000 で一致することです。恒星の内部モデルなしに、周期と継続時間だけで恒星の平均密度が測れます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>L*・S0</td><td>3.8523×10²⁶ W・1369.7765 W/m²</td><td>光の基準</td></tr>
+<tr><td>a・a/R*・確率</td><td>1.0625 AU・228.3812・0.4379%</td><td>ケプラーの第3法則</td></tr>
+<tr><td>k・δ</td><td>0.0146・214.5046 ppm</td><td>δ=k²（面積比）</td></tr>
+<tr><td>T14・T23・入射</td><td>12.9692 h・12.5583 h・12.3259 min</td><td>弦の長さで決まる</td></tr>
+<tr><td>ρ*</td><td>1408.3755 kg/m³（真値と一致）</td><td>モデルなしで測れる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-exoplanetHabitabilityAuditMap-transit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="トランジットと半径の監査。恒星円盤と弦、惑星は拡大。光度曲線はT14 12.9692h・T23 12.5583h、δは214.5046ppm、ρ*は1408.3755kg/m³、入射は12.3259min。"></svg>
+<script type="application/json" id="scene-exoplanetHabitabilityAuditMap-transit">{"type":"exoplanetHabitabilityAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"RsunM":696000000,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"sigmaSB":5.67e-08,"kB":1.381e-23,"mpKg":1.673e-27,"dayS":86400,"mStarMsun":1,"rStarRsun":1,"tStarK":5780,"periodD":400,"rpRearth":1.6,"albedo":0.3,"kObsMs":0.4,"ecc":0,"impactB":0.3,"muH2":2.3,"muN2":29,"nH":5,"sIn":1.107,"sOut":0.356,"albedo0":0,"albedo7":0.7,"periodMul":2,"eccVary":0.3,"rpMul":2,"deltaLim":0.01,"inclTrapDeg":60,"bVary":0.9,"freezeK":273.15,"phase":"transit"}</script>
+<p>トランジットと半径の監査をします。決め手は「深さは面積比 k² で、継続時間は弦の長さ」です。a³ の往復、δ = k² の経路、入射 = (T14-T23)/2 の経路、ρ* が真値と一致する経路が監査点です。監査の手順は「214.5046 ppm を言ったか」「12.9692 h と 12.3259 min を言ったか」「1408.3755 kg/m³ の一致を言ったか」です。次の②では、軌道が温度を決めることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>a = 1.0625 AU、δ = 214.5046 ppm、ρ* = 1408.3755 kg/m³ です。次の②では、平衡温度と居住可能域を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① L* = 3.8523×10²⁶ W・S0 = 1369.7765 W/m²、a = 1.0625 AU・a/R* = 228.3812、k = 0.0146・δ = 214.5046 ppm、T14 = 12.9692 h・T23 = 12.5583 h・入射 12.3259 min、ρ* = 1408.3755 kg/m³ が真値と一致することを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div><div class="step" id="step2">
+<h2>② 平衡温度と居住可能域の監査：軌道が温度を決める</h2>
+<p>平衡温度と居住可能域を監査します。惑星の位置での放射フラックスは S = L*/(4πa²) = <strong>1213.3155 W/m²</strong> で、S/S0 = <strong>0.8858</strong> です。これは 1/a² = 1/1.0625² と一致します。平衡温度は Teq = [S(1-A)/(4σ)]^1/4 = <strong>247.3758 K</strong>（<strong>-25.7742 °C</strong>）で、T*√(R*/2a)(1-A)^1/4 の経路でも 247.3758 K と一致します。アルベド 0 なら <strong>270.4473 K</strong>、再分配なしの直下点温度は <strong>349.8422 K</strong> で、Teq の √2 = 1.4142 倍です。1 AU の地球型（同じ A = 0.3000）なら Teq = <strong>254.9918 K</strong> で、惑星は地球より 7.6160 K 冷たい側です。居住可能域は放射フラックス境界で定義するモデルで、内縁 Sin = 1.1070 S0 から a = <strong>0.9504 AU</strong>（Teq = <strong>261.5550 K</strong>）、外縁 Sout = 0.3560 S0 から a = <strong>1.6760 AU</strong>（Teq = <strong>196.9648 K</strong>）です。帯の幅は <strong>0.7256 AU</strong> で、惑星の 1.0625 AU は内縁から 0.1121 AU、外縁まで 0.6135 AU の位置にあり、域内です。ただし居住可能域は「温度」そのものではなくフラックス境界のモデルであり、Teq = 247.3758 K が 273 K より低いことは、大気なし平衡温度の仮定の話です。温室効果とアルベドの仮定で実際の表面温度は変わります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>S・S/S0</td><td>1213.3155 W/m²・0.8858</td><td>S∝1/a²</td></tr>
+<tr><td>Teq（2経路）</td><td>247.3758 K・-25.7742 °C</td><td>全球再分配・大気なし</td></tr>
+<tr><td>A=0・直下点</td><td>270.4473 K・349.8422 K</td><td>直下点は√2倍</td></tr>
+<tr><td>居住可能域</td><td>0.9504〜1.6760 AU・幅0.7256 AU</td><td>惑星は域内</td></tr>
+</table>
+<svg class="fig" data-scene="scene-exoplanetHabitabilityAuditMap-temperature" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="平衡温度と居住可能域の監査。居住可能域0.9504〜1.6760AUの帯と惑星軌道1.0625AU、Sは1213.3155W/m²、Teqは247.3758K、直下点は349.8422K。"></svg>
+<script type="application/json" id="scene-exoplanetHabitabilityAuditMap-temperature">{"type":"exoplanetHabitabilityAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"RsunM":696000000,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"sigmaSB":5.67e-08,"kB":1.381e-23,"mpKg":1.673e-27,"dayS":86400,"mStarMsun":1,"rStarRsun":1,"tStarK":5780,"periodD":400,"rpRearth":1.6,"albedo":0.3,"kObsMs":0.4,"ecc":0,"impactB":0.3,"muH2":2.3,"muN2":29,"nH":5,"sIn":1.107,"sOut":0.356,"albedo0":0,"albedo7":0.7,"periodMul":2,"eccVary":0.3,"rpMul":2,"deltaLim":0.01,"inclTrapDeg":60,"bVary":0.9,"freezeK":273.15,"phase":"temperature"}</script>
+<p>平衡温度と居住可能域の監査をします。決め手は「Teq は2経路で一致し、域はフラックス境界」です。S/S0 = 1/a² の経路、Teq の2経路、直下点/Teq = √2 の経路、境界の往復 a²·S = 1 の経路が監査点です。監査の手順は「247.3758 K を2経路で言ったか」「0.9504〜1.6760 AU の域内であることを言ったか」「Teq 単独では決まらないことを言ったか」です。次の③では、恒星の揺れが質量を測ることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>S = 1213.3155 W/m²、Teq = 247.3758 K、a = 1.0625 AU です。次の③では、視線速度と質量を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② S = 1213.3155 W/m²・S/S0 = 0.8858、Teq = 247.3758 K（-25.7742 °C）が2経路で一致し、A = 0 で 270.4473 K・直下点 349.8422 K、居住可能域 0.9504〜1.6760 AU の内側に惑星があることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div><div class="step" id="step3">
+<h2>③ 視線速度と質量の監査：恒星の揺れが質量を測る</h2>
+<p>視線速度と質量を監査します。恒星の視線速度は半振幅 K = 0.4000 m/s で正弦波状に揺れます。K = (2πG/P)^1/3 Mp sini/(M*+Mp)^2/3/√(1-e²) を反復で解くと、Mp = <strong>4.6100 Mearth</strong>（<strong>2.7531×10²⁵ kg</strong>）です。sini = 1.0000（厳密には 0.9999991372）なので Mp sini = 4.6100 Mearth と表示4桁で一致しますが、視線速度だけでは Mp sini が下限であり、i = 60° なら Mp = <strong>5.3232 Mearth</strong> と 1.1547 倍になります。トランジットが見えていることが sini ≈ 1 を保証し、下限を真の質量に変えます。平均密度は ρp = Mp/(4/3πRp³) = <strong>6205.1470 kg/m³</strong> で、地球の 5513.2587 kg/m³ の <strong>1.1255 倍</strong>です。半径 1.6000 Rearth でこの密度は岩石質の側であり、水素の外層を持つガス惑星の側ではありません。表面重力は gp = <strong>17.6829 m/s²</strong>（地球の 9.8195 m/s² の 1.8008 倍）、脱出速度は vesc = <strong>18.9870 km/s</strong> です。惑星の軌道速度は <strong>28.8985 km/s</strong> で、恒星の重心まわりの振幅は a* = <strong>2200149.6803 m</strong>（2200.1497 km）と、恒星半径の 0.0032 倍しかありません。0.4000 m/s の揺れは、歩く速さの 1/3 ほどの小ささです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>K・Mp</td><td>0.4000 m/s・4.6100 Mearth</td><td>Kへの往復で確認</td></tr>
+<tr><td>i=60°のMp</td><td>5.3232 Mearth（1.1547倍）</td><td>Mp siniは下限</td></tr>
+<tr><td>ρp</td><td>6205.1470 kg/m³（地球の1.1255倍）</td><td>岩石質の側</td></tr>
+<tr><td>gp・vesc</td><td>17.6829 m/s²・18.9870 km/s</td><td>vesc=√(2gpRp)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-exoplanetHabitabilityAuditMap-rv" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="視線速度と質量の監査。恒星の視線速度は半振幅0.4000m/sの正弦波、Mpは4.6100Mearth、ρpは6205.1470kg/m³、gpは17.6829m/s²、vescは18.9870km/s。"></svg>
+<script type="application/json" id="scene-exoplanetHabitabilityAuditMap-rv">{"type":"exoplanetHabitabilityAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"RsunM":696000000,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"sigmaSB":5.67e-08,"kB":1.381e-23,"mpKg":1.673e-27,"dayS":86400,"mStarMsun":1,"rStarRsun":1,"tStarK":5780,"periodD":400,"rpRearth":1.6,"albedo":0.3,"kObsMs":0.4,"ecc":0,"impactB":0.3,"muH2":2.3,"muN2":29,"nH":5,"sIn":1.107,"sOut":0.356,"albedo0":0,"albedo7":0.7,"periodMul":2,"eccVary":0.3,"rpMul":2,"deltaLim":0.01,"inclTrapDeg":60,"bVary":0.9,"freezeK":273.15,"phase":"rv"}</script>
+<p>視線速度と質量の監査をします。決め手は「K への往復で元の 0.4000 m/s に戻る」ことです。Mp の反復、i = 60° での 1.1547 倍、ρp の経路、vesc = √(2gpRp) の経路、a* = KP/(2πsini) の経路が監査点です。監査の手順は「4.6100 Mearth を言ったか」「下限であることを言ったか」「6205.1470 kg/m³ が岩石質の側であることを言ったか」です。次の④では、光が大気を暴くことを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Mp = 4.6100 Mearth、gp = 17.6829 m/s²、Teq = 247.3758 K です。次の④では、大気と透過光を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ K = 0.4000 m/s から Mp = 4.6100 Mearth（2.7531×10²⁵ kg）が戻り、i = 60° では 5.3232 Mearth、ρp = 6205.1470 kg/m³・gp = 17.6829 m/s²・vesc = 18.9870 km/s であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div><div class="step" id="step4">
+<h2>④ 大気と透過光の監査：光が大気を暴く</h2>
+<p>大気と透過光を監査します。トランジット中、恒星光の一部は惑星の大気の環を通ります。スケールハイトは H = kB Teq/(μ mp gp) で、水素主体（μ = 2.3000）では H = <strong>50.2080 km</strong>、窒素主体（μ = 29.0000）では H = <strong>3.9820 km</strong> です。比は μ の比 29/2.3 = <strong>12.6087 倍</strong>で、軽い大気ほど膨らみます。H/Rp = 0.0049 と、大気は惑星半径の 0.5% ほどの薄さです。透過信号は環の面積比 2Rp·(5H)/R*² で、水素主体では 5H 分で <strong>10.5653 ppm</strong>（1H あたり <strong>2.1131 ppm</strong>）、窒素主体では <strong>0.8379 ppm</strong>（1H あたり 0.1676 ppm）です。信号比は H 比と等しく 12.6087 倍で、観測された 10.5653 ppm は軽い大気の証拠になります。Jeans パラメータは λ = Rp/H = <strong>203.0276</strong>（水素主体）・2559.9126（窒素主体）で、λ が大きいほど大気は逃げにくく、本問の惑星は大気を保持する側です。λ = GMp μ mp/(kB Teq Rp) の経路でも同じ値になります。透過光の監査は「信号の大きさ → H → μ」の順で大気の重さを暴きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>H（H2・N2）</td><td>50.2080 km・3.9820 km</td><td>比12.6087倍=μ比</td></tr>
+<tr><td>透過信号（5H）</td><td>10.5653 ppm・0.8379 ppm</td><td>環の面積比</td></tr>
+<tr><td>1Hあたり</td><td>2.1131 ppm・0.1676 ppm</td><td>信号比=H比</td></tr>
+<tr><td>λ</td><td>203.0276・2559.9126</td><td>保持される側</td></tr>
+</table>
+<svg class="fig" data-scene="scene-exoplanetHabitabilityAuditMap-atmosphere" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="大気と透過光の監査。大気の環を通る恒星光、H(H2)は50.2080km・H(N2)は3.9820km、透過信号は10.5653ppm対0.8379ppm、λは203.0276。"></svg>
+<script type="application/json" id="scene-exoplanetHabitabilityAuditMap-atmosphere">{"type":"exoplanetHabitabilityAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"RsunM":696000000,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"sigmaSB":5.67e-08,"kB":1.381e-23,"mpKg":1.673e-27,"dayS":86400,"mStarMsun":1,"rStarRsun":1,"tStarK":5780,"periodD":400,"rpRearth":1.6,"albedo":0.3,"kObsMs":0.4,"ecc":0,"impactB":0.3,"muH2":2.3,"muN2":29,"nH":5,"sIn":1.107,"sOut":0.356,"albedo0":0,"albedo7":0.7,"periodMul":2,"eccVary":0.3,"rpMul":2,"deltaLim":0.01,"inclTrapDeg":60,"bVary":0.9,"freezeK":273.15,"phase":"atmosphere"}</script>
+<p>大気と透過光の監査をします。決め手は「信号比 = H 比 = μ 比」です。H 比の経路、信号 = 環の面積比の経路、λ の2経路が監査点です。監査の手順は「50.2080 km と 3.9820 km を言ったか」「10.5653 ppm と 0.8379 ppm の桁の違いを言ったか」「203.0276 で保持側であることを言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>H = 50.2080 km、透過信号 10.5653 ppm、λ = 203.0276 です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ H は水素主体 50.2080 km・窒素主体 3.9820 km（比 12.6087 倍）、透過信号は 10.5653 ppm 対 0.8379 ppm、λ = 203.0276 で大気は保持される側であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div><div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の Teq-a 図は Teq ∝ a^-1/2 の曲線で、0.5000 AU で 360.6128 K、0.8000 AU で 285.0895 K、1.0000 AU で 254.9918 K、惑星の 1.0625 AU で 247.3758 K、1.3000 AU で 223.6426 K、外縁 1.6760 AU で 196.9648 K です。居住可能域の帯（0.9504〜1.6760 AU）の中に惑星と地球の点が入ります。B の S/S0-a 図は対数軸で傾き -2 の直線で、S/S0 は 4.0000・1.5625・1.0000・0.8858・0.5917・0.3560 と減り、Sin = 1.1070 と Sout = 0.3560 の境界線のあいだに惑星の点があります。C の δ-k 図は対数・対数で傾き 2 の直線で、惑星（k = 0.0146、214.5046 ppm）と地球（83.7909 ppm）が直線上に乗り、罠の点 δ = k（14645.9770 ppm）は同じ k のまま真上にずれます。D の T14-b 図は b = 0 で 13.5762 h、惑星の b = 0.3000 で 12.9692 h、b = 0.9000 で 6.2689 h と減り、b → 1.0146 で 0 になります。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:Teq-a図</td><td>360.6128→196.9648 K</td><td>傾き-1/2・帯の中</td></tr>
+<tr><td>B:S/S0-a図</td><td>4.0000→0.3560</td><td>傾き-2・境界線</td></tr>
+<tr><td>C:δ-k図</td><td>傾き2</td><td>罠は真上にずれる</td></tr>
+<tr><td>D:T14-b図</td><td>13.5762→0 h</td><td>b→1+kで消える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-exoplanetHabitabilityAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Teq-a図の傾き-1/2と居住可能域の帯、S/S0-a図の傾き-2と境界線、δ-k図の傾き2と罠の真上のずれ、T14-b図の13.5762hから0への減少。"></svg>
+<script type="application/json" id="scene-exoplanetHabitabilityAuditMap-graph">{"type":"exoplanetHabitabilityAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"RsunM":696000000,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"sigmaSB":5.67e-08,"kB":1.381e-23,"mpKg":1.673e-27,"dayS":86400,"mStarMsun":1,"rStarRsun":1,"tStarK":5780,"periodD":400,"rpRearth":1.6,"albedo":0.3,"kObsMs":0.4,"ecc":0,"impactB":0.3,"muH2":2.3,"muN2":29,"nH":5,"sIn":1.107,"sOut":0.356,"albedo0":0,"albedo7":0.7,"periodMul":2,"eccVary":0.3,"rpMul":2,"deltaLim":0.01,"inclTrapDeg":60,"bVary":0.9,"freezeK":273.15,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「傾きが指数を語り、罠の点のずれ方が誤りの種類を語る」です。Teq の傾き -1/2、S の傾き -2、δ の傾き 2、T14 の単調減少と端点が監査点です。監査の手順は「3つの傾きを言ったか」「惑星の点が帯の中にあることを言ったか」「罠の点のずれ方を言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Teq = 247.3758 K、δ = 214.5046 ppm、T14 = 12.9692 h です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は傾き -1/2 で惑星の点が居住可能域の帯の中、B は傾き -2 で境界線のあいだ、C は傾き 2 で罠の点が真上にずれ、D は T14 が b = 0 で 13.5762 h から b → 1.0146 で 0 になることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div><div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①δ = k（2乗し忘れ）：14645.9770 ppm と <strong>68.2781 倍</strong>の過大評価です（正しくは 214.5046 ppm）。②Teq の 1/2 因子（全球再分配）忘れ：直下点温度 349.8422 K を Teq と誤り、<strong>1.4142 倍</strong>（√2 倍）です（正しくは 247.3758 K）。③ρ* 式の π 忘れ：448.2998 kg/m³ と <strong>3.1416 倍</strong>の過小評価です（正しくは 1408.3755 kg/m³）。④H で μ = 1：115.4783 km と <strong>2.3000 倍</strong>の過大評価です（正しくは μ = 2.3000 で 50.2080 km）。⑤S ∝ 1/a（逆二乗でない）：S/S0 = 0.9412 と <strong>1.0625 倍</strong>です（正しくは 0.8858）。⑥T14 ∝ P と誤認：P 2倍で 2.0000 倍と予測しますが、正しくは P^1/3 で <strong>1.2599 倍</strong>（T14 = 16.3401 h）であり、誤認は 1.5874 倍のずれです。⑦sini = 1 を質量そのものと主張：Mp sini は下限で、i = 60° なら <strong>1.1547 倍</strong>の 5.3232 Mearth です。⑧Teq &lt; 273 K だから凍ると即断：Teq は大気なし平衡温度で、A = 0 なら 270.4473 K（1.0933 倍）と仮定に依存し、温室効果は含まれていません。「凍る」はモデル仮定の外です。①と③は桁が変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①δ=k</td><td>14645.9770 対 214.5046 ppm</td><td>68.2781倍</td></tr>
+<tr><td>②1/2因子・③π</td><td>349.8422 対 247.3758 K・448.2998 対 1408.3755</td><td>1.4142倍・3.1416倍</td></tr>
+<tr><td>④μ=1・⑤1/a</td><td>115.4783 対 50.2080 km・0.9412 対 0.8858</td><td>2.3000倍・1.0625倍</td></tr>
+<tr><td>⑥T14∝P・⑦sini・⑧即断</td><td>2.0000 対 1.2599 倍・5.3232 Mearth・270.4473 K</td><td>1.5874・1.1547・1.0933倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-exoplanetHabitabilityAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。14645.9770対214.5046ppm、349.8422対247.3758K、448.2998対1408.3755kg/m³など8組と倍率。"></svg>
+<script type="application/json" id="scene-exoplanetHabitabilityAuditMap-trap">{"type":"exoplanetHabitabilityAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"RsunM":696000000,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"sigmaSB":5.67e-08,"kB":1.381e-23,"mpKg":1.673e-27,"dayS":86400,"mStarMsun":1,"rStarRsun":1,"tStarK":5780,"periodD":400,"rpRearth":1.6,"albedo":0.3,"kObsMs":0.4,"ecc":0,"impactB":0.3,"muH2":2.3,"muN2":29,"nH":5,"sIn":1.107,"sOut":0.356,"albedo0":0,"albedo7":0.7,"periodMul":2,"eccVary":0.3,"rpMul":2,"deltaLim":0.01,"inclTrapDeg":60,"bVary":0.9,"freezeK":273.15,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。k²、√2、π、μ、1/a²、P^1/3、sini、モデル仮定が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「68.2781 倍と 3.1416 倍の比を言ったか」「⑧が仮定の外の主張であることを言ったか」です。次の⑦では、観測から半径と質量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>δ = 214.5046 ppm、Teq = 247.3758 K、Mp = 4.6100 Mearth、信号 10.5653 ppm です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①14645.9770 対 214.5046 ppm（68.2781 倍）、②349.8422 対 247.3758 K（1.4142 倍）、③448.2998 対 1408.3755 kg/m³（3.1416 倍）、④115.4783 対 50.2080 km（2.3000 倍）、⑤0.9412 対 0.8858（1.0625 倍）、⑥2.0000 対 1.2599 倍、⑦5.3232 Mearth（1.1547 倍）、⑧270.4473 K（1.0933 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div><div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から半径・密度・質量・大気へ戻る</h2>
+<p>逆算を監査します。δ = 214.5046 ppm と R* からは、Rp = √δ R* = <strong>1.6000 Rearth</strong> が戻ります。T14・P・b からは a/R* = <strong>228.3812</strong> が戻り、ρ* = <strong>1408.3755 kg/m³</strong> が恒星内部モデルなしで測れます。K = 0.4000 m/s からは Mp sini = <strong>4.6100 Mearth</strong> が戻り、Rp と合わせて ρp = <strong>6205.1470 kg/m³</strong> と岩石質の側であることが分かります。透過信号 10.5653 ppm からは H = <strong>50.2080 km</strong> が戻り、μ = <strong>2.3000</strong> と軽い大気であることが分かります。窒素主体なら信号は 0.8379 ppm で桁が違うため、信号の大きさだけで大気の重さが切り分けられます。感度は、δ が +1.0000% ずれると Rp は <strong>1.0050 倍</strong>（√ の逆算）、T14 が +1.0000% ずれると ρ* は <strong>0.9706 倍</strong>（3 乗の逆算）、K が +1.0000% ずれると Mp はほぼ 1.0100 倍、信号が +1.0000% ずれると H は 1.0100 倍・μ は 0.9901 倍です。ρ* は T14 の誤差を 3 倍に増幅するので、継続時間の測定精度が恒星密度の精度を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>δからのRp</td><td>1.6000 Rearth</td><td>√δ R*（往復）</td></tr>
+<tr><td>T14からのρ*</td><td>228.3812・1408.3755 kg/m³</td><td>モデルなしで測れる</td></tr>
+<tr><td>KからのMp・ρp</td><td>4.6100 Mearth・6205.1470 kg/m³</td><td>岩石質の側</td></tr>
+<tr><td>信号からのH・μ</td><td>50.2080 km・2.3000</td><td>軽い大気</td></tr>
+<tr><td>感度</td><td>1.0050倍・0.9706倍</td><td>δ・T14の+1%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-exoplanetHabitabilityAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。δからRp1.6000Rearth、T14からρ*1408.3755kg/m³、KからMp4.6100Mearth、信号からμ2.3000、逆算値の棒。"></svg>
+<script type="application/json" id="scene-exoplanetHabitabilityAuditMap-inverse">{"type":"exoplanetHabitabilityAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"RsunM":696000000,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"sigmaSB":5.67e-08,"kB":1.381e-23,"mpKg":1.673e-27,"dayS":86400,"mStarMsun":1,"rStarRsun":1,"tStarK":5780,"periodD":400,"rpRearth":1.6,"albedo":0.3,"kObsMs":0.4,"ecc":0,"impactB":0.3,"muH2":2.3,"muN2":29,"nH":5,"sIn":1.107,"sOut":0.356,"albedo0":0,"albedo7":0.7,"periodMul":2,"eccVary":0.3,"rpMul":2,"deltaLim":0.01,"inclTrapDeg":60,"bVary":0.9,"freezeK":273.15,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。Rp の往復、a/R* の往復、Mp の往復、μ の往復、感度の往復が監査点です。監査の手順は「4つの経路で元の値が戻ることを言ったか」「感度の 1.0050 倍と 0.9706 倍を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>Rp = 1.6000 Rearth、Mp = 4.6100 Mearth、μ = 2.3000 です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ δ から Rp = 1.6000 Rearth、T14 から ρ* = 1408.3755 kg/m³、K から Mp = 4.6100 Mearth・ρp = 6205.1470 kg/m³、信号から H = 50.2080 km・μ = 2.3000 が戻り、感度は δ+1% で 1.0050 倍・T14+1% で 0.9706 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div><div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：軌道と仮定が答えを動かす</h2>
+<p>変化と極限を監査します。アルベドを変えると Teq は A = 0 で <strong>270.4473 K</strong>、A = 0.3000 で 247.3758 K、A = 0.7000 で <strong>200.1534 K</strong> と、(1-A)^1/4 で動きます。周期を 2 倍にすると a = <strong>1.6866 AU</strong> と外縁 1.6760 AU を越え、Teq = <strong>196.3423 K</strong> と外縁の 196.9648 K を下回って居住可能域の外へ出ます。K は <strong>0.3175 m/s</strong> と 0.7937 倍（P^-1/3）になり、T14 は 16.3401 h と 1.2599 倍（P^1/3）になります。離心率 e = 0.3000 では K = <strong>0.4193 m/s</strong> と 1.0483 倍（1/√(1-e²)）です。半径を 2 倍にすると δ = <strong>858.0186 ppm</strong> と 4 倍になります。b = 0.9000 では T14 = <strong>6.2689 h</strong> と半分以下になり、b → 1.0146（1+k）の極限で T14 → 0 と、かすめるトランジットは消えます。δ = 1.0000% の限界では Rp = <strong>10.9245 Rearth</strong> で、木星級の半径にあたります。a → 大では Teq → 0・S → 0 ですが、居住可能域は温度ではなくフラックス境界のモデルであり、Teq 単独では居住可能性は決まりません。大気の温室効果とアルベドの仮定が、実際の表面温度を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A=0・0.3・0.7</td><td>270.4473・247.3758・200.1534 K</td><td>Teq∝(1-A)^1/4</td></tr>
+<tr><td>P2倍</td><td>1.6866 AU・196.3423 K・0.3175 m/s</td><td>域外へ・0.7937倍</td></tr>
+<tr><td>e=0.3・Rp2倍</td><td>0.4193 m/s・858.0186 ppm</td><td>1.0483倍・4倍</td></tr>
+<tr><td>b=0.9・δ=1%</td><td>6.2689 h・10.9245 Rearth</td><td>b→1.0146で0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-exoplanetHabitabilityAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。A=0.7でTeq200.1534K、P2倍で1.6866AU・196.3423K、Rp2倍でδ858.0186ppm、δ=1%の限界は10.9245Rearth。"></svg>
+<script type="application/json" id="scene-exoplanetHabitabilityAuditMap-limit">{"type":"exoplanetHabitabilityAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"RsunM":696000000,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"sigmaSB":5.67e-08,"kB":1.381e-23,"mpKg":1.673e-27,"dayS":86400,"mStarMsun":1,"rStarRsun":1,"tStarK":5780,"periodD":400,"rpRearth":1.6,"albedo":0.3,"kObsMs":0.4,"ecc":0,"impactB":0.3,"muH2":2.3,"muN2":29,"nH":5,"sIn":1.107,"sOut":0.356,"albedo0":0,"albedo7":0.7,"periodMul":2,"eccVary":0.3,"rpMul":2,"deltaLim":0.01,"inclTrapDeg":60,"bVary":0.9,"freezeK":273.15,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「A・P・e・Rp・b の5つの変化を分ける」です。Teq ∝ (1-A)^1/4 の経路、K ∝ P^-1/3 と T14 ∝ P^1/3 の経路、δ ∝ Rp² の経路、b → 1+k の極限の経路が監査点です。監査の手順は「P2倍で域外へ出ることを言ったか」「0.7937 倍と 1.2599 倍を言ったか」「10.9245 Rearth を言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>P2倍で a = 1.6866 AU・Teq = 196.3423 K と居住可能域の外へ出て、δ = 1.0000% の限界は Rp = 10.9245 Rearth です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ A = 0.7000 で Teq = 200.1534 K、P2倍で a = 1.6866 AU・Teq = 196.3423 K・K = 0.3175 m/s（0.7937 倍）、e = 0.3000 で K = 0.4193 m/s、Rp2倍で δ = 858.0186 ppm、b = 0.9000 で T14 = 6.2689 h、δ = 1.0000% の限界は Rp = 10.9245 Rearth であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：系外惑星と居住可能性を監査しました。①トランジットと半径では、δ = 214.5046 ppm と ρ* = 1408.3755 kg/m³ の一致を見ました。②平衡温度と居住可能域では、Teq = 247.3758 K の2経路と 0.9504〜1.6760 AU の帯を見ました。③視線速度と質量では、Mp = 4.6100 Mearth と ρp = 6205.1470 kg/m³ を見ました。④大気と透過光では、H = 50.2080 km と信号 10.5653 ppm を見ました。⑤グラフでは、傾き -1/2・-2・2 と T14 の消え方を見ました。⑥罠では、k²・√2・π・μ・1/a²・P^1/3・sini・即断の8つの取り違えを数値で見ました。⑦逆算では、Rp = 1.6000 Rearth の往復と感度を見ました。⑧変化と極限では、P2倍で域外へ出ることと δ = 1.0000% の限界 10.9245 Rearth を見ました。光が大気を暴き、軌道が温度を決める、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は太陽系の惑星の軌道の監査で、本問は観測から系外惑星を測る監査です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は恒星そのものの監査で、本問は恒星の光で惑星を測る監査です）、<a href="solar-wind-space-weather-audit-map.html">組み合わせ問題LJ：切り分けマップ第143問 太陽と太陽風・宇宙天気の監査——光は8分で届き、嵐は数日遅れてやってくる：切り分けマップ→太陽放射と黒点の監査→太陽風とパーカー螺旋の監査→フレア・CMEと到達時刻の監査→磁気嵐と磁気圏の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LJ とは違い、LJ は太陽から届く光の監査で、本問は他の恒星系で光の届き方を測る監査です）</p>
+<p>前問：<a href="supernova-elements-audit-map.html">組み合わせ問題LT：切り分けマップ第153問 超新星と元素の起源の監査——崩壊が光を生み、膨張が距離を測る：切り分けマップ→重力崩壊とエネルギーの監査→光度曲線とニッケル崩壊の監査→膨張とドップラーの監査→標準光源と距離の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboExoplanetHabitabilityAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
