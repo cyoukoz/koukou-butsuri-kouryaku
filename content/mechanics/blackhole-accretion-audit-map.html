@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LS：切り分けマップ第152問 ブラックホール降着円盤とジェットの監査——重力が熱を生み、影が質量を測る：切り分けマップ→重力半径とISCOの監査→エディントン光度と降着率の監査→円盤温度とスペクトルの監査→ジェットと影の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LS：切り分けマップ第152問 ブラックホール降着円盤とジェットの監査——重力が熱を生み、影が質量を測る：切り分けマップ→重力半径とISCOの監査→エディントン光度と降着率の監査→円盤温度とスペクトルの監査→ジェットと影の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>ブラックホール降着円盤とジェットを監査します。設定は、G = 6.6700×10⁻¹¹（SI）、c = 3.0000×10⁸ m/s、太陽質量 2.0000×10³⁰ kg、陽子質量 1.6700×10⁻²⁷ kg、トムソン散乱断面積 6.6500×10⁻²⁹ m²、シュテファン・ボルツマン定数 5.6700×10⁻⁸ W/m²K⁴、ボルツマン定数 1.3800×10⁻²³ J/K、電気素量 1.6000×10⁻¹⁹ C、1 pc = 3.0900×10¹⁶ m、1 AU = 1.5000×10¹¹ m、1年 = 3.1600×10⁷ s、Wien の変位定数 2.9000×10⁻³ m·K、hc = 1240.0000 eV·nm、ケースA は M = 10.0000 Msun、ケースB は M = 1.0000×10⁸ Msun、どちらもエディントン比 0.1000、ジェット出力は光度の 0.1000 倍、いて座A* は M = 4.3000×10⁶ Msun・距離 8.3000 kpc です（与件はすべてモデル値）。求めるものは、(1) 重力半径とISCO、(2) エディントン光度と降着率、(3) 円盤温度とスペクトル、(4) ジェットと影、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、ケースA のシュバルツシルト半径は <strong>29.6444 km</strong>、効率は <strong>η = 0.0572</strong>、円盤最高温度は <strong>4.8550×10⁶ K</strong>（X線）、ケースB では <strong>8.6335×10⁴ K</strong>（紫外線）で温度比は <strong>56.2341</strong>、いて座A* の影の角直径は <strong>53.2699 μas</strong> です。核心は、<strong>重力が熱を生み、影が質量を測る</strong>という切り分けです。LR（中性子星とパルサー）とは違い、LR は密度が重力と赤方偏移を決める監査で、本問は重力半径が効率と温度を決める監査です。LQ（重力波とブラックホール合体）とは違い、LQ は波形が質量と距離を測る監査で、本問は影が質量を測る監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「降着の効率は核融合と同じ 0.0070 だ」と思うこと</strong>です。シュバルツシルト効率は 0.0572 で、核融合の 8.1701 倍のエネルギーが単位質量あたり出ます。2つ目は、<strong>「影の直径は地平面の 2rs だ」と思うこと</strong>です。影の直径は 3√3 rs = 5.1962 rs で、2rs では 2.5981 倍の過小評価になります。3つ目は、<strong>「重いブラックホールほど円盤は熱い」と思うこと</strong>です。温度は T ∝ M^-1/4 で、1.0000×10⁸ Msun の円盤は 10 Msun の 1/56.2341 の温度です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、rs = 2GM/c²、光子球 = 1.5rs、ISCO = 3rs、η = 1-√(8/9)（シュバルツシルト）、Ledd = 4πGMmpc/σT、Ṁ = L/(ηc²)、Tmax = 0.488×(3GMṀ/(8πσrin³))^1/4（rin = ISCO、0.488 はモデル係数）、T(r) = Tmax(r/rin)^-3/4（モデル近似）、λmax = b/T（b = 2.9000×10⁻³ m·K、モデル値）、ピークエネルギー = 2.82kT、影の直径 = 3√3 rs、ISCO 公転周期 = 2π√(r³/GM)・vISCO = c/√6（LQ の ISCO 式と共通）です。λmax（Bλ ピーク）と 2.82kT（Bν ピーク）は別のピーク定義であり、E = hc/λ ではつながりません（hc = 1240.0000 eV·nm はモデル値）。LM のシュバルツシルト半径は LM の定数での値で、本問の rs とは定数が違うため一致とは言いません（式は共通）。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>rs・ISCO（A）</td><td>29.6444・88.9333 km</td><td>円盤の内縁</td></tr>
+<tr><td>η・Ledd（A）</td><td>0.0572・1.2629×10³² W</td><td>重力が熱を生む</td></tr>
+<tr><td>Tmax（A・B）</td><td>4.8550×10⁶・8.6335×10⁴ K</td><td>比56.2341・X線と紫外線</td></tr>
+<tr><td>ηj・合計効率</td><td>0.0057・0.0629</td><td>ジェットは1割</td></tr>
+<tr><td>影・θ（いて座A*）</td><td>5.1962 rs・53.2699 μas</td><td>影が質量を測る</td></tr>
+<tr><td>成長時間</td><td>2.5795×10⁸年</td><td>Mによらない</td></tr>
+</table>
+<p>土台になっている問題：<a href="neutron-star-pulsar-audit-map.html">組み合わせ問題LR：切り分けマップ第151問 中性子星とパルサーの監査——密度が重力を決め、回転の衰えが磁場を測る：切り分けマップ→密度と重力の監査→回転と光円筒の監査→スピンダウンと磁場の監査→連星と重力波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LR とは違い、LR は中性子星の密度が重力と赤方偏移を決める監査で、本問はブラックホールの重力半径が降着の効率と温度を決める監査です。rs = 2GM/c² の式は共通です）、<a href="gravitational-wave-merger-audit-map.html">組み合わせ問題LQ：切り分けマップ第150問 重力波とブラックホール合体の監査——うなりが質量を測り、ひずみが距離を測る：切り分けマップ→うなりと質量の監査→ISCOと合体の監査→ひずみと距離の監査→リングダウンとエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LQ とは違い、LQ は重力波の波形から質量と距離を測る監査で、本問は影の角直径から質量を測る監査です。ISCO の式 rISCO = 3rs・vISCO = c/√6 は LQ と共通です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は恒星の質量が光度と寿命と最期を決める監査で、本問は最期の1つであるブラックホールへの降着が熱とジェットを生む監査です。LM のシュバルツシルト半径は LM の定数での値で、本問の rs とは定数が違うため一致とは言いません）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で重力半径とISCOを監査します。②でエディントン光度と降着率を監査します。③で円盤温度とスペクトルを監査します。④でジェットと影を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①重力半径とISCOの監査</td><td>rs=2GM/c²・ISCO=3rs</td><td>円盤の内縁</td><td><strong>29.6444</strong></td></tr>
+<tr><td>②エディントン光度と降着率の監査</td><td>Ledd=4πGMmpc/σT・Ṁ=L/(ηc²)</td><td>光の圧力が上限</td><td><strong>1.2629×10³²</strong></td></tr>
+<tr><td>③円盤温度とスペクトルの監査</td><td>Tmax∝(Ṁ/M²)^1/4</td><td>重いほど冷たい</td><td><strong>4.8550×10⁶</strong></td></tr>
+<tr><td>④ジェットと影の監査</td><td>影=3√3 rs・θ∝M/D</td><td>影が質量を測る</td><td><strong>53.2699</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>両対数の傾き</td><td>-1/4・-3/4・+1・+1</td><td><strong>56.2341</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>8.1701</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から質量へ</td><td>Mの逆算</td><td><strong>10.0000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>η・M・λの変化</td><td>答えの移動</td><td><strong>2.9492×10⁶</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-blackholeAccretionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。rs29.6444km、Ledd1.2629×10³²W、Tmax4.8550×10⁶K、θ53.2699μas、グラフ56.2341、罠8.1701、逆算10.0000Msun、変化2.9492×10⁶KとTmaxのはしごの対数棒。"></svg>
+<script type="application/json" id="scene-blackholeAccretionAuditMap-map">{"type":"blackholeAccretionAuditMap","G":6.67e-11,"cL":300000000,"MsunKg":2e+30,"mpKg":1.67e-27,"sigmaT":6.65e-29,"sigmaSB":5.67e-08,"kB":1.38e-23,"eCharge":1.6e-19,"pcM":3.09e+16,"auM":150000000000.0,"yrS":31600000,"bWien":0.0029,"hcEvNm":1240,"mAMsun":10,"mBMsun":100000000,"lamEdd":0.1,"etaFusion":0.007,"etaKerr":0.42,"m100Msun":100,"m9Msun":1000000000,"m3Msun":3,"sgrMMsun":4300000,"sgrDKpc":8.3,"jetFrac":0.1,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「半径」「上限」「温度」「影」で切ることです。LR の密度の監査と LQ の波形の監査は、どちらも本問の橋渡し量 rs と ISCO につながります。図では、8つのスライスと橋渡し量、Tmax のはしごの対数棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>rs = 29.6444 km と ISCO = 88.9333 km です。次の①では、重力半径とISCOを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①rs 29.6444 km、②Ledd 1.2629×10³² W、③Tmax 4.8550×10⁶ K、④θ 53.2699 μas、⑤グラフ 56.2341、⑥罠 8.1701、⑦逆算 10.0000 Msun、⑧変化 2.9492×10⁶ K と橋渡し量「M・Ṁ・η・T・rs・Ledd・θ」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 重力半径とISCOの監査：3つの半径が円盤の内縁を決める</h2>
+<p>重力半径とISCOを監査します。ケースA（M = 10.0000 Msun）では、重力半径は rg = GM/c² = <strong>14.8222 km</strong>、シュバルツシルト半径は rs = 2GM/c² = <strong>29.6444 km</strong>、光子球は rph = 1.5rs = <strong>44.4667 km</strong>、最内安定円軌道は ISCO = 3rs = <strong>88.9333 km</strong> です。ISCO の公転周期は T = 2π√(r³/GM) = <strong>4.5625 ms</strong>（<strong>219.1801 Hz</strong>）で、公転速度は vISCO = c/√6 = <strong>0.4082c</strong>（<strong>1.2247×10⁸ m/s</strong>、LQ の ISCO 式と共通）です。ケースB（M = 1.0000×10⁸ Msun）では rs = <strong>2.9644×10¹¹ m</strong>（<strong>1.9763 AU</strong>）、ISCO = <strong>5.9289 AU</strong> で、半径はすべて質量に比例します（rs ∝ M、比は 1.0000×10⁷ 倍）。降着円盤の内縁は ISCO で決まり、ここより内側では物質は安定に回れず落下します。1 Msun あたりの rs は 2.9644 km です（LM の rs は LM の定数での値で、式は共通ですが定数が違うため一致とは言いません）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>rg・rs・rph・ISCO（A）</td><td>14.8222・29.6444・44.4667・88.9333 km</td><td>比1:2:3:6</td></tr>
+<tr><td>TISCO・fISCO・vISCO（A）</td><td>4.5625 ms・219.1801 Hz・0.4082c</td><td>v=c/√6（LQ式）</td></tr>
+<tr><td>rs・ISCO（B）</td><td>1.9763・5.9289 AU</td><td>rs∝M</td></tr>
+</table>
+<svg class="fig" data-scene="scene-blackholeAccretionAuditMap-radii" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="重力半径とISCOの監査。rgは14.8222、rsは29.6444、光子球は44.4667、ISCOは88.9333km、BのISCOは5.9289AU、fISCOは219.1801Hz、円の模式図。"></svg>
+<script type="application/json" id="scene-blackholeAccretionAuditMap-radii">{"type":"blackholeAccretionAuditMap","G":6.67e-11,"cL":300000000,"MsunKg":2e+30,"mpKg":1.67e-27,"sigmaT":6.65e-29,"sigmaSB":5.67e-08,"kB":1.38e-23,"eCharge":1.6e-19,"pcM":3.09e+16,"auM":150000000000.0,"yrS":31600000,"bWien":0.0029,"hcEvNm":1240,"mAMsun":10,"mBMsun":100000000,"lamEdd":0.1,"etaFusion":0.007,"etaKerr":0.42,"m100Msun":100,"m9Msun":1000000000,"m3Msun":3,"sgrMMsun":4300000,"sgrDKpc":8.3,"jetFrac":0.1,"phase":"radii"}</script>
+<p>重力半径とISCOの監査をします。決め手は「半径の比 1:2:3:6 と、ISCO が円盤の内縁を決める」です。rs = 2rg の経路、周期 = 2π·6^3/2·GM/c³ の経路、f·T = 1 の往復、rs ∝ M の比が監査点です。監査の手順は「44.4667 km と 88.9333 km を分けたか」「0.4082c を言ったか」「B の ISCO が 5.9289 AU であることを言ったか」です。次の②では、光度の上限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>rs = 29.6444 km、ISCO = 88.9333 km、fISCO = 219.1801 Hz です。次の②では、エディントン光度と降着率を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① rg = 14.8222 km・rs = 29.6444 km・光子球 = 44.4667 km・ISCO = 88.9333 km（比 1:2:3:6）、TISCO = 4.5625 ms・fISCO = 219.1801 Hz・vISCO = 0.4082c、B の rs = 1.9763 AU・ISCO = 5.9289 AU であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div><div class="step" id="step2">
+<h2>② エディントン光度と降着率の監査：光の圧力が上限を決める</h2>
+<p>エディントン光度と降着率を監査します。放射圧と重力が釣り合う上限は Ledd = 4πGMmpc/σT で、1 Msun あたり <strong>1.2629×10³¹ W</strong> です。ケースA では Ledd = <strong>1.2629×10³² W</strong>、観測光度はその 0.1000 倍の L = <strong>1.2629×10³¹ W</strong> です。シュバルツシルト効率は η = 1-√(8/9) = <strong>0.0572</strong> で、降着率は Ṁ = L/(ηc²) = <strong>2.4536×10¹⁵ kg/s</strong>（<strong>3.8768×10⁻⁸ Msun/yr</strong>）です。ケースB では Ledd = <strong>1.2629×10³⁹ W</strong>・L = <strong>1.2629×10³⁸ W</strong>・Ṁ = <strong>2.4536×10²² kg/s</strong>（<strong>0.3877 Msun/yr</strong>）で、Ledd も Ṁ も質量に比例します。成長時間 M/Ṁ は <strong>2.5795×10⁸年</strong>で、同じエディントン比・同じ効率では質量によらず同じです。単位質量あたりの降着エネルギーは ηc² = <strong>5.1472×10¹⁵ J/kg</strong>（陽子あたり <strong>53.7238 MeV</strong>）で、核融合の 6.3000×10¹⁴ J/kg（6.5756 MeV）の <strong>8.1701 倍</strong>です。重力は核融合より効率よく熱を生みます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Ledd（1Msun・A・B）</td><td>1.2629×10³¹・1.2629×10³²・1.2629×10³⁹ W</td><td>Ledd∝M</td></tr>
+<tr><td>L・Ṁ（A）</td><td>1.2629×10³¹ W・3.8768×10⁻⁸ Msun/yr</td><td>η=0.0572</td></tr>
+<tr><td>Ṁ（B）・成長時間</td><td>0.3877 Msun/yr・2.5795×10⁸年</td><td>Mによらない</td></tr>
+<tr><td>ηc²（降着・核融合）</td><td>5.1472×10¹⁵・6.3000×10¹⁴ J/kg</td><td>比8.1701</td></tr>
+</table>
+<svg class="fig" data-scene="scene-blackholeAccretionAuditMap-eddington" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エディントン光度と降着率の監査。Leddは1.2629×10³²と1.2629×10³⁹W、Ṁは3.8768×10⁻⁸と0.3877Msun/yr、成長時間は2.5795×10⁸年。"></svg>
+<script type="application/json" id="scene-blackholeAccretionAuditMap-eddington">{"type":"blackholeAccretionAuditMap","G":6.67e-11,"cL":300000000,"MsunKg":2e+30,"mpKg":1.67e-27,"sigmaT":6.65e-29,"sigmaSB":5.67e-08,"kB":1.38e-23,"eCharge":1.6e-19,"pcM":3.09e+16,"auM":150000000000.0,"yrS":31600000,"bWien":0.0029,"hcEvNm":1240,"mAMsun":10,"mBMsun":100000000,"lamEdd":0.1,"etaFusion":0.007,"etaKerr":0.42,"m100Msun":100,"m9Msun":1000000000,"m3Msun":3,"sgrMMsun":4300000,"sgrDKpc":8.3,"jetFrac":0.1,"phase":"eddington"}</script>
+<p>エディントン光度と降着率の監査をします。決め手は「Ledd ∝ M と、成長時間が M によらない」です。Ledd = 1 Msun あたり × M の経路、Ṁ = Eddington 降着率 × λ の経路、M/Ṁ の往復、核融合との比の経路が監査点です。監査の手順は「1.2629×10³¹ W を言ったか」「2.5795×10⁸年 が A でも B でも同じであることを言ったか」「8.1701 倍を言ったか」です。次の③では、降着の熱が温度を決めることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Ledd = 1.2629×10³² W、Ṁ = 2.4536×10¹⁵ kg/s、η = 0.0572 です。次の③では、円盤温度とスペクトルを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Ledd は 1 Msun あたり 1.2629×10³¹ W・A で 1.2629×10³² W・B で 1.2629×10³⁹ W、L = 1.2629×10³¹ W・Ṁ = 2.4536×10¹⁵ kg/s（3.8768×10⁻⁸ Msun/yr）・B の Ṁ = 0.3877 Msun/yr、成長時間は 2.5795×10⁸年 で質量によらず、ηc² は核融合の 8.1701 倍であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div><div class="step" id="step3">
+<h2>③ 円盤温度とスペクトルの監査：重いほど冷たい</h2>
+<p>円盤温度とスペクトルを監査します。円盤の最高温度は Tmax = 0.488×(3GMṀ/(8πσrin³))^1/4（rin = ISCO、0.488 はモデル係数）で、ケースA では <strong>4.8550×10⁶ K</strong> です。kT = <strong>0.4187 keV</strong>、スペクトルのピーク 2.82kT = <strong>1.1809 keV</strong> の X線です。波長のピークは Wien の変位則 λmax = b/T（b = 2.9000×10⁻³ m·K、モデル値）で <strong>0.5973 nm</strong> であり、その光子のエネルギー hc/λ = <strong>2.0759 keV</strong> は 2.82kT とは別のピーク定義（Bλ ピークと Bν ピーク）です。温度の半径分布は T(r) = Tmax(r/rin)^-3/4（モデル近似）で、2rin で <strong>2.8868×10⁶ K</strong>、10rin で <strong>8.6335×10⁵ K</strong>、100rin で <strong>1.5353×10⁵ K</strong> です。ケースB では Tmax = <strong>8.6335×10⁴ K</strong>・kT = <strong>7.4464 eV</strong>・ピーク <strong>20.9989 eV</strong>・λmax = <strong>33.5900 nm</strong> の紫外線です。温度比は TA/TB = <strong>56.2341</strong> で、T ∝ M^-1/4（(1.0000×10⁷)^1/4）です。重いブラックホールほど円盤は冷たくなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Tmax・kT・2.82kT（A）</td><td>4.8550×10⁶ K・0.4187・1.1809 keV</td><td>X線</td></tr>
+<tr><td>λmax・hc/λ（A）</td><td>0.5973 nm・2.0759 keV</td><td>Bλピーク（別定義）</td></tr>
+<tr><td>T(r)（2・10・100rin）</td><td>2.8868×10⁶・8.6335×10⁵・1.5353×10⁵ K</td><td>r^-3/4</td></tr>
+<tr><td>Tmax・λmax（B）</td><td>8.6335×10⁴ K・33.5900 nm</td><td>紫外線・比56.2341</td></tr>
+</table>
+<svg class="fig" data-scene="scene-blackholeAccretionAuditMap-disk" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="円盤温度とスペクトルの監査。T(r)は4.8550×10⁶から1.5353×10⁵K、Aのピークは1.1809keV、Bは20.9989eV、λは0.5973と33.5900nm。"></svg>
+<script type="application/json" id="scene-blackholeAccretionAuditMap-disk">{"type":"blackholeAccretionAuditMap","G":6.67e-11,"cL":300000000,"MsunKg":2e+30,"mpKg":1.67e-27,"sigmaT":6.65e-29,"sigmaSB":5.67e-08,"kB":1.38e-23,"eCharge":1.6e-19,"pcM":3.09e+16,"auM":150000000000.0,"yrS":31600000,"bWien":0.0029,"hcEvNm":1240,"mAMsun":10,"mBMsun":100000000,"lamEdd":0.1,"etaFusion":0.007,"etaKerr":0.42,"m100Msun":100,"m9Msun":1000000000,"m3Msun":3,"sgrMMsun":4300000,"sgrDKpc":8.3,"jetFrac":0.1,"phase":"disk"}</script>
+<p>円盤温度とスペクトルの監査をします。決め手は「T ∝ M^-1/4 と、2つのピーク定義を分ける」です。λmax·T = b の往復、TB = TA(MB/MA)^-1/4 の経路、T(r) ∝ r^-3/4 の経路が監査点です。監査の手順は「56.2341 倍を言ったか」「1.1809 keV と 2.0759 keV が別のピークであることを言ったか」「X線と紫外線を分けたか」です。次の④では、ジェットと影を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Tmax = 4.8550×10⁶ K（A）・8.6335×10⁴ K（B）、温度比 56.2341 です。次の④では、ジェットと影を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ A は Tmax = 4.8550×10⁶ K・kT = 0.4187 keV・ピーク 1.1809 keV の X線・λmax = 0.5973 nm（hc/λ = 2.0759 keV は別定義）、T(r) は 2.8868×10⁶・8.6335×10⁵・1.5353×10⁵ K、B は Tmax = 8.6335×10⁴ K・λmax = 33.5900 nm の紫外線で温度比は 56.2341 であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div><div class="step" id="step4">
+<h2>④ ジェットと影の監査：影が質量を測る</h2>
+<p>ジェットと影を監査します。ジェット出力は Pj = 0.1000L で、ケースA では <strong>1.2629×10³⁰ W</strong>、効率は ηj = Pj/(Ṁc²) = <strong>0.0057</strong>、円盤と合わせた合計効率は <strong>0.0629</strong> です。ケースB では Pj = <strong>1.2629×10³⁷ W</strong> です。いて座A*（M = 4.3000×10⁶ Msun、D = 8.3000 kpc）では rs = <strong>1.2747×10¹⁰ m</strong>、影の直径は 3√3 rs = <strong>5.1962 rs</strong> = <strong>6.6236×10¹⁰ m</strong>（<strong>0.4416 AU</strong>）で、角直径は θ = <strong>53.2699 μas</strong> です。影は地平面（直径 2rs）より大きく、光子球（1.5rs）の外側を回る光の捕捉で決まります。いて座A* の ISCO は <strong>0.2549 AU</strong> です。影の角直径は θ ∝ M/D で、距離が分かれば影が質量を測ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Pj・ηj・合計効率（A）</td><td>1.2629×10³⁰ W・0.0057・0.0629</td><td>Pj=0.1L</td></tr>
+<tr><td>rs・影の直径（いて座A*）</td><td>1.2747×10¹⁰・6.6236×10¹⁰ m</td><td>3√3 rs・0.4416 AU</td></tr>
+<tr><td>θ・ISCO（いて座A*）</td><td>53.2699 μas・0.2549 AU</td><td>θ∝M/D</td></tr>
+</table>
+<svg class="fig" data-scene="scene-blackholeAccretionAuditMap-jetshadow" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ジェットと影の監査。ηは0.0572・0.0057・合計0.0629、Pjは1.2629×10³⁰W、θは53.2699μas、影の模式図。"></svg>
+<script type="application/json" id="scene-blackholeAccretionAuditMap-jetshadow">{"type":"blackholeAccretionAuditMap","G":6.67e-11,"cL":300000000,"MsunKg":2e+30,"mpKg":1.67e-27,"sigmaT":6.65e-29,"sigmaSB":5.67e-08,"kB":1.38e-23,"eCharge":1.6e-19,"pcM":3.09e+16,"auM":150000000000.0,"yrS":31600000,"bWien":0.0029,"hcEvNm":1240,"mAMsun":10,"mBMsun":100000000,"lamEdd":0.1,"etaFusion":0.007,"etaKerr":0.42,"m100Msun":100,"m9Msun":1000000000,"m3Msun":3,"sgrMMsun":4300000,"sgrDKpc":8.3,"jetFrac":0.1,"phase":"jetshadow"}</script>
+<p>ジェットと影の監査をします。決め手は「影の直径は 2rs ではなく 3√3 rs」です。ηj = 0.1η の経路、影 = 3√3 rs の経路、θ = 影直径/D の経路、AU 換算の往復が監査点です。監査の手順は「5.1962 rs を言ったか」「53.2699 μas を言ったか」「合計効率 0.0629 を言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>ηj = 0.0057、影の直径 = 5.1962 rs、θ = 53.2699 μas です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Pj = 1.2629×10³⁰ W・ηj = 0.0057・合計効率 0.0629（B の Pj = 1.2629×10³⁷ W）、いて座A* の rs = 1.2747×10¹⁰ m・影の直径 = 6.6236×10¹⁰ m（0.4416 AU）・θ = 53.2699 μas・ISCO = 0.2549 AU であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div><div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。log Tmax 対 log M の図は傾き <strong>-1/4</strong> の直線で、点は 10 Msun で 4.8550×10⁶ K、100 Msun で 2.7302×10⁶ K、1.0000×10⁸ Msun で 8.6335×10⁴ K、1.0000×10⁹ Msun で 4.8550×10⁴ K です。T(r) の両対数は傾き <strong>-3/4</strong> で、rin で 4.8550×10⁶ K、10rin で 8.6335×10⁵ K、100rin で 1.5353×10⁵ K です。log Ledd 対 log M は傾き <strong>+1</strong> で、L = 0.1000Ledd の直線は 1 桁下に平行に走ります。log θ 対 log M（D = 8.3000 kpc 固定）は傾き <strong>+1</strong> で、いて座A* の点は 53.2699 μas、10 Msun では 1.2388×10⁻⁴ μas です。曲線と直線の端点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>T-M図</td><td>傾き-1/4</td><td>T∝M^-1/4</td></tr>
+<tr><td>T(r)図</td><td>傾き-3/4</td><td>T∝r^-3/4</td></tr>
+<tr><td>Ledd図・θ図</td><td>傾き+1・+1</td><td>Ledd∝M・θ∝M</td></tr>
+</table>
+<svg class="fig" data-scene="scene-blackholeAccretionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。T-M図の傾き-1/4と4点、T(r)の傾き-3/4、Leddとθの傾き+1、いて座A*は53.2699μas。"></svg>
+<script type="application/json" id="scene-blackholeAccretionAuditMap-graph">{"type":"blackholeAccretionAuditMap","G":6.67e-11,"cL":300000000,"MsunKg":2e+30,"mpKg":1.67e-27,"sigmaT":6.65e-29,"sigmaSB":5.67e-08,"kB":1.38e-23,"eCharge":1.6e-19,"pcM":3.09e+16,"auM":150000000000.0,"yrS":31600000,"bWien":0.0029,"hcEvNm":1240,"mAMsun":10,"mBMsun":100000000,"lamEdd":0.1,"etaFusion":0.007,"etaKerr":0.42,"m100Msun":100,"m9Msun":1000000000,"m3Msun":3,"sgrMMsun":4300000,"sgrDKpc":8.3,"jetFrac":0.1,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「4つの傾き -1/4・-3/4・+1・+1」です。両対数の傾きの再現、点の座標、L = 0.1000Ledd 線の間隔、θ(M) 式の往復が監査点です。監査の手順は「4つの傾きを分けたか」「いて座A* の点の位置を言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>傾き -1/4・-3/4・+1・+1、θ = 53.2699 μas です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ T-M 図は傾き -1/4 で4点（10・100・1.0000×10⁸・1.0000×10⁹ Msun）が乗り、T(r) は傾き -3/4、Ledd 図と θ 図は傾き +1 で、いて座A* の点は 53.2699 μas であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div><div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①η = 0.0070（核融合）を使う：Ṁ は 2.0047×10¹⁶ kg/s と <strong>8.1701 倍</strong>に過大評価します（正しくは 2.4536×10¹⁵ kg/s）。②影の直径 = 2rs：θ は 20.5036 μas と <strong>2.5981 倍</strong>過小評価します（正しくは 53.2699 μas）。③T ∝ M^-1：B の温度は 0.4855 K と <strong>177827.9410 倍</strong>の誤りです（正しくは T ∝ M^-1/4 で 8.6335×10⁴ K）。④Ledd ∝ M²：B の Ledd は 1.2629×10⁴⁶ W と <strong>1.0000×10⁷ 倍</strong>の誤りです（正しくは ∝ M で 1.2629×10³⁹ W）。⑤λmax を 2.82kT から hc/λ で出す：1.0501 nm と <strong>1.7580 倍</strong>の誤りです（Bν ピークと Bλ ピークは別定義、正しくは Wien の 0.5973 nm）。⑥rin = rs とする：Tmax は 1.1067×10⁷ K と <strong>2.2795 倍</strong>の過大評価です（正しくは rin = ISCO = 3rs で 4.8550×10⁶ K）。⑦η = 1（全質量が放射）：Ṁ は 1.4033×10¹⁴ kg/s と <strong>17.4853 倍</strong>の過小評価です。⑧影の半径を直径とする：θ は 26.6350 μas と 2.0000 倍の過小評価です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①η=核融合・②影=2rs</td><td>2.0047×10¹⁶対2.4536×10¹⁵ kg/s・20.5036対53.2699 μas</td><td>8.1701倍・2.5981倍</td></tr>
+<tr><td>③T∝M^-1・④Ledd∝M²</td><td>0.4855対8.6335×10⁴ K・1.2629×10⁴⁶対1.2629×10³⁹ W</td><td>指数の誤り</td></tr>
+<tr><td>⑤λピーク・⑥rin=rs</td><td>1.0501対0.5973 nm・1.1067×10⁷対4.8550×10⁶ K</td><td>1.7580倍・2.2795倍</td></tr>
+<tr><td>⑦η=1・⑧影半径</td><td>1.4033×10¹⁴対2.4536×10¹⁵ kg/s・26.6350対53.2699 μas</td><td>17.4853倍・2.0000倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-blackholeAccretionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。2.0047×10¹⁶対2.4536×10¹⁵kg/s、20.5036対53.2699μas、0.4855対8.6335×10⁴K、1.2629×10⁴⁶対1.2629×10³⁹W、1.0501対0.5973nm、1.1067×10⁷対4.8550×10⁶K、1.4033×10¹⁴対2.4536×10¹⁵kg/s、26.6350対53.2699μas。"></svg>
+<script type="application/json" id="scene-blackholeAccretionAuditMap-trap">{"type":"blackholeAccretionAuditMap","G":6.67e-11,"cL":300000000,"MsunKg":2e+30,"mpKg":1.67e-27,"sigmaT":6.65e-29,"sigmaSB":5.67e-08,"kB":1.38e-23,"eCharge":1.6e-19,"pcM":3.09e+16,"auM":150000000000.0,"yrS":31600000,"bWien":0.0029,"hcEvNm":1240,"mAMsun":10,"mBMsun":100000000,"lamEdd":0.1,"etaFusion":0.007,"etaKerr":0.42,"m100Msun":100,"m9Msun":1000000000,"m3Msun":3,"sgrMMsun":4300000,"sgrDKpc":8.3,"jetFrac":0.1,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。η と核融合の効率、影と地平面、指数 -1/4 と -1、2つのピーク定義が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「8.1701 倍と 2.5981 倍の比を言ったか」です。次の⑦では、観測から質量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>η = 0.0572、θ = 53.2699 μas、T ∝ M^-1/4 です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①2.0047×10¹⁶ 対 2.4536×10¹⁵ kg/s、②20.5036 対 53.2699 μas、③0.4855 対 8.6335×10⁴ K、④1.2629×10⁴⁶ 対 1.2629×10³⁹ W、⑤1.0501 対 0.5973 nm、⑥1.1067×10⁷ 対 4.8550×10⁶ K、⑦1.4033×10¹⁴ 対 2.4536×10¹⁵ kg/s、⑧26.6350 対 53.2699 μas であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div><div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から質量へ戻る</h2>
+<p>逆算を監査します。L = 1.2629×10³¹ W と Tmax = 4.8550×10⁶ K からは、M ∝ L^1/2 T^-2 の関係で M = <strong>10.0000 Msun</strong> が戻り、逆にこの M から Tmax が戻ります。θ = 53.2699 μas と D = 8.3000 kpc からは M = <strong>4.3000×10⁶ Msun</strong> が戻ります。fISCO = 219.1801 Hz からは M = <strong>10.0000 Msun</strong> が戻ります。温度比 56.2341 からは質量比 <strong>1.0000×10⁷</strong> が戻ります。感度は、Tmax が +1.0000% ずれると M は <strong>0.9803 倍</strong>、L が +1.0000% ずれると M は <strong>1.0050 倍</strong>になります。温度の測定誤差は質量に2倍効きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>LとTmaxからのM</td><td>10.0000 Msun</td><td>M∝L^1/2 T^-2（往復）</td></tr>
+<tr><td>θとDからのM</td><td>4.3000×10⁶ Msun</td><td>影が質量を測る</td></tr>
+<tr><td>fISCO・T比からのM</td><td>10.0000 Msun・質量比1.0000×10⁷</td><td>往復で確認</td></tr>
+<tr><td>感度</td><td>T+1%で0.9803倍・L+1%で1.0050倍</td><td>温度が2倍効く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-blackholeAccretionAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。LとTmaxからM10.0000Msun、θからM4.3000×10⁶Msun、fISCOからM10.0000Msun、質量比1.0000×10⁷、逆算値の棒。"></svg>
+<script type="application/json" id="scene-blackholeAccretionAuditMap-inverse">{"type":"blackholeAccretionAuditMap","G":6.67e-11,"cL":300000000,"MsunKg":2e+30,"mpKg":1.67e-27,"sigmaT":6.65e-29,"sigmaSB":5.67e-08,"kB":1.38e-23,"eCharge":1.6e-19,"pcM":3.09e+16,"auM":150000000000.0,"yrS":31600000,"bWien":0.0029,"hcEvNm":1240,"mAMsun":10,"mBMsun":100000000,"lamEdd":0.1,"etaFusion":0.007,"etaKerr":0.42,"m100Msun":100,"m9Msun":1000000000,"m3Msun":3,"sgrMMsun":4300000,"sgrDKpc":8.3,"jetFrac":0.1,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。M の往復（L・Tmax 経由、θ 経由、fISCO 経由）、質量比の往復、感度の往復が監査点です。監査の手順は「3つの経路で同じ M が戻ることを言ったか」「感度の 0.9803 倍と 1.0050 倍を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>M = 10.0000 Msun（3経路）、感度 0.9803 倍・1.0050 倍 です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ L と Tmax から M = 10.0000 Msun、θ と D から M = 4.3000×10⁶ Msun、fISCO から M = 10.0000 Msun、温度比から質量比 1.0000×10⁷ が戻り、感度は T+1% で 0.9803 倍・L+1% で 1.0050 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div><div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：回転と質量が答えを動かす</h2>
+<p>変化と極限を監査します。Kerr 効率 η = 0.4200 では、同じ L に対して Ṁ は <strong>3.3411×10¹⁴ kg/s</strong>（<strong>5.2789×10⁻⁹ Msun/yr</strong>）と <strong>1/7.3438</strong> になり、Tmax は <strong>2.9492×10⁶ K</strong>（<strong>1/1.6462</strong>、kT = 0.2544 keV、λmax = 0.9833 nm）、成長時間は <strong>1.8943×10⁹年</strong>に延びます。M = 100.0000 Msun（同じエディントン比）では rs = <strong>296.4444 km</strong>・Tmax = <strong>2.7302×10⁶ K</strong>（<strong>1/1.7783</strong>）・Ṁ = <strong>3.8768×10⁻⁷ Msun/yr</strong>・fISCO = <strong>21.9180 Hz</strong> です。極限 M = 1.0000×10⁹ Msun では Tmax = <strong>4.8550×10⁴ K</strong>・λmax = <strong>59.7324 nm</strong>・rs = <strong>19.7630 AU</strong>・Ṁ = <strong>3.8768 Msun/yr</strong>・ISCO 周期は <strong>5.2806日</strong>です。M = 3.0000 Msun では rs = <strong>8.8933 km</strong>・Tmax = <strong>6.5601×10⁶ K</strong>・fISCO = <strong>730.6005 Hz</strong> です。Eddington 限界 λ = 1.0000（A）では Ṁ は 10.0000 倍の 3.8768×10⁻⁷ Msun/yr、Tmax は <strong>1.7783 倍</strong>の <strong>8.6335×10⁶ K</strong>、成長時間は <strong>2.5795×10⁷年</strong>です。温度の順序は 3 Msun の 6.5601×10⁶ K &gt; A の 4.8550×10⁶ K &gt; 100 Msun の 2.7302×10⁶ K &gt; B の 8.6335×10⁴ K &gt; 1.0000×10⁹ Msun の 4.8550×10⁴ K です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Kerr（Ṁ・Tmax・成長）</td><td>5.2789×10⁻⁹ Msun/yr・2.9492×10⁶ K・1.8943×10⁹年</td><td>1/7.3438・1/1.6462</td></tr>
+<tr><td>100Msun（rs・Tmax）</td><td>296.4444 km・2.7302×10⁶ K</td><td>1/1.7783</td></tr>
+<tr><td>1e9Msun（Tmax・λmax）</td><td>4.8550×10⁴ K・59.7324 nm</td><td>rs=19.7630 AU</td></tr>
+<tr><td>3Msun・Edd限界</td><td>6.5601×10⁶ K・8.6335×10⁶ K</td><td>f=730.6005 Hz・1.7783倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-blackholeAccretionAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。KerrはTmax2.9492×10⁶K、100Msunは2.7302×10⁶K、1e9Msunは4.8550×10⁴K、λは59.7324nm、成長時間は1.8943×10⁹年。"></svg>
+<script type="application/json" id="scene-blackholeAccretionAuditMap-limit">{"type":"blackholeAccretionAuditMap","G":6.67e-11,"cL":300000000,"MsunKg":2e+30,"mpKg":1.67e-27,"sigmaT":6.65e-29,"sigmaSB":5.67e-08,"kB":1.38e-23,"eCharge":1.6e-19,"pcM":3.09e+16,"auM":150000000000.0,"yrS":31600000,"bWien":0.0029,"hcEvNm":1240,"mAMsun":10,"mBMsun":100000000,"lamEdd":0.1,"etaFusion":0.007,"etaKerr":0.42,"m100Msun":100,"m9Msun":1000000000,"m3Msun":3,"sgrMMsun":4300000,"sgrDKpc":8.3,"jetFrac":0.1,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「η・M・λ の3つの変化を分ける」です。T ∝ η^-1/4 の経路、Ṁ 比の経路、温度の順序、Eddington 限界の 10^1/4 倍が監査点です。監査の手順は「1/7.3438 と 1/1.6462 を分けたか」「温度の順序を言ったか」「λ = 1.0000 で温度が 1.7783 倍になることを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Kerr では Tmax = 2.9492×10⁶ K、1.0000×10⁹ Msun では λmax = 59.7324 nm、Eddington 限界では Tmax = 8.6335×10⁶ K です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Kerr η = 0.4200 では Ṁ = 5.2789×10⁻⁹ Msun/yr（1/7.3438）・Tmax = 2.9492×10⁶ K（1/1.6462）・成長時間 1.8943×10⁹年、100 Msun では Tmax = 2.7302×10⁶ K（1/1.7783）、1.0000×10⁹ Msun では Tmax = 4.8550×10⁴ K・λmax = 59.7324 nm、3 Msun では Tmax = 6.5601×10⁶ K、Eddington 限界では Tmax = 8.6335×10⁶ K であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：ブラックホール降着円盤とジェットを監査しました。①重力半径とISCOでは、rs = 29.6444 km と ISCO = 88.9333 km を見ました。②エディントン光度と降着率では、Ledd = 1.2629×10³² W と成長時間 2.5795×10⁸年 を見ました。③円盤温度とスペクトルでは、Tmax = 4.8550×10⁶ K と温度比 56.2341 を見ました。④ジェットと影では、影の直径 5.1962 rs と θ = 53.2699 μas を見ました。⑤グラフでは、傾き -1/4・-3/4・+1・+1 の直線を見ました。⑥罠では、η・影・指数の8つの取り違えを数値で見ました。⑦逆算では、M の3つの経路の往復と感度を見ました。⑧変化と極限では、Kerr の Tmax = 2.9492×10⁶ K と Eddington 限界を見ました。重力が熱を生み、影が質量を測る、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="neutron-star-pulsar-audit-map.html">組み合わせ問題LR：切り分けマップ第151問 中性子星とパルサーの監査——密度が重力を決め、回転の衰えが磁場を測る：切り分けマップ→密度と重力の監査→回転と光円筒の監査→スピンダウンと磁場の監査→連星と重力波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LR とは違い、LR は密度が重力を決める監査で、本問は重力半径が効率と温度を決める監査です。rs = 2GM/c² の式は共通です）、<a href="gravitational-wave-merger-audit-map.html">組み合わせ問題LQ：切り分けマップ第150問 重力波とブラックホール合体の監査——うなりが質量を測り、ひずみが距離を測る：切り分けマップ→うなりと質量の監査→ISCOと合体の監査→ひずみと距離の監査→リングダウンとエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LQ とは違い、LQ は波形が質量と距離を測る監査で、本問は影が質量を測る監査です。rISCO = 3rs・vISCO = c/√6 は LQ と共通です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は恒星の質量が光度と寿命を決める監査で、本問はブラックホールへの降着の監査です。LM の rs は LM の定数での値で、本問の rs とは定数が違うため一致とは言いません）</p>
+<p>前問：<a href="neutron-star-pulsar-audit-map.html">組み合わせ問題LR：切り分けマップ第151問 中性子星とパルサーの監査——密度が重力を決め、回転の衰えが磁場を測る：切り分けマップ→密度と重力の監査→回転と光円筒の監査→スピンダウンと磁場の監査→連星と重力波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBlackholeAccretionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
