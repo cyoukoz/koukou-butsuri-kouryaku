@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LW：切り分けマップ第156問 彗星と尾の監査——軌道が活動を決め、光が塵を運ぶ：切り分けマップ→軌道とケプラーの監査→昇華と活動の監査→尾と放射圧の監査→明るさと流星群の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LW：切り分けマップ第156問 彗星と尾の監査——軌道が活動を決め、光が塵を運ぶ：切り分けマップ→軌道とケプラーの監査→昇華と活動の監査→尾と放射圧の監査→明るさと流星群の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>彗星と尾を監査します。設定は、G = 6.6740×10⁻¹¹（SI）、太陽質量 1.9890×10³⁰ kg、地球質量 5.9720×10²⁴ kg、地球半径 6.3710×10⁶ m、1 AU = 1.4960×10¹¹ m、1年 = 365.2500日、光速 c = 2.9980×10⁸ m/s、σ = 5.6700×10⁻⁸、アボガドロ数 6.0220×10²³、1 AU での太陽定数 S0 = 1361.0000 W/m²（太陽光度は Lsun = 4π·AU²·S0 = 3.8276×10²⁶ W と導出して使います）、彗星軌道は近日点 q = 0.6000 AU・遠日点 Q = 35.4000 AU（黄道面内・順行のモデル。逆行は変化ケースB）、核は半径 Rn = 5.0000 km・密度 500.0000 kg/m³（球）・アルベド 0.0400、昇華熱 2.8300×10⁶ J/kg・H2O のモル質量 0.0180 kg/mol、塵の密度 1000.0000 kg/m³・放射圧効率 1.0000、太陽風速度 400000.0000 m/s、塵粒質量 1.0000 mg です（与件はすべてモデル値）。求めるものは、(1) 軌道とケプラー、(2) 昇華と活動、(3) 尾と放射圧、(4) 明るさと流星群、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、周期は <strong>76.3675 年</strong>、活動できる滞在時間は <strong>509.7925 日</strong>、1回の回帰の質量損失は <strong>7.9271×10¹¹ kg</strong> で残り <strong>330.2588 回帰</strong>、1 μm 粒の β は <strong>0.5740</strong>、明るさの差は <strong>13.9794 等級</strong>、流星の突入速度は <strong>28461.3216 m/s</strong> です。核心は、<strong>軌道が活動を決め、光が塵を運ぶ</strong>という切り分けです。LV（小惑星と衝突防御）とは違い、LV は小惑星の接近・衝突・防御の監査で、本問は彗星の活動・尾・流星群の監査です。LL（惑星とケプラーの法則）とは違い、LL は太陽を回る惑星の軌道と温度の監査で、本問は離心率の大きい彗星軌道が活動の季節を作る監査です。LJ（太陽と太陽風・宇宙天気）とは違い、LJ は太陽から届く光と嵐の監査で、本問は太陽風がイオン尾を運ぶ監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「尾は進行方向の真後ろに伸びる」と思うこと</strong>です。尾の基準は反太陽方向で、1 AU では進行方向の真後ろ（−v 方向）と <strong>128.8299°</strong> ずれます。2つ目は、<strong>「太陽に近づくと放射圧の β は増える」と思うこと</strong>です。放射圧も重力も 1/r² で、3 AU から近日点では両方 25.0000 倍になるため β は変わりません。3つ目は、<strong>「明るさは距離 Δ の 1/Δ² だけで変わる」と思うこと</strong>です。活動の r^-4 を含めると等級差は 3.4949 等級ではなく <strong>13.9794 等級</strong>になります。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、P = a^1.5（年・AU。周期はケプラー第3法則で決め、速度・角運動量は GM = 1.3275×10²⁰ から計算します）、vis-viva、ケプラー方程式 M = E − e·sinE（Newton 法で解きます）、S = S0/r²、Tss = [(1−アルベド)S/σ]^1/4（太陽直下点の平衡温度）、ṁ = (1−アルベド)S·πRn²/Lsub（吸収電力の全てが昇華に使われる全面昇華の上限モデル）、活動条件 Tss ≥ 200.0000 K（モデル与件）、ΔM = ṁ(q)·q²/h·2ν_act（ṁ∝1/r² と dt = r²/h·dν の積分）、β = 3·Lsun·Qpr/(16π·GM·c·ρd·s)、イオン尾の傾き ε = atan(v_t/vsw)、明るさ F ∝ r^-6·Δ^-2（照明 r^-2 × 活動 r^-4）、流星の突入速度 vent = √(|Δv|²+vesc²) です。地球の円軌道速度は 29788.2298 m/s、地球の脱出速度は 11185.7265 m/s です。流星は、地球が彗星軌道と交差する点（r = 1 AU、彗星は遠ざかる側）で塵粒に遭遇するモデルです。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>a・e・P</td><td>18.0000 AU・0.9667・76.3675 年</td><td>軌道が活動を決める</td></tr>
+<tr><td>v_q・滞在（r&lt;1AU）</td><td>53930.5003 m/s・77.7330 日</td><td>周期の 0.2787%</td></tr>
+<tr><td>r_act・ΔM</td><td>3.7950 AU・7.9271×10¹¹ kg</td><td>残り 330.2588 回帰</td></tr>
+<tr><td>β(1μm)・ε</td><td>0.5740・4.6249°</td><td>光が塵を運ぶ</td></tr>
+<tr><td>Δm・vent</td><td>13.9794 等級・28461.3216 m/s</td><td>明るさと流星</td></tr>
+<tr><td>逆行の KE</td><td>2332.8164 J</td><td>順行の 5.7597 倍</td></tr>
+</table>
+<p>土台になっている問題：<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は太陽系の惑星の軌道と温度の監査で、本問は離心率 0.9667 の彗星軌道の監査です。P = a^1.5 と vis-viva の式は共通です）、<a href="solar-wind-space-weather-audit-map.html">組み合わせ問題LJ：切り分けマップ第143問 太陽と太陽風・宇宙天気の監査——光は8分で届き、嵐は数日遅れてやってくる：切り分けマップ→太陽放射と黒点の監査→太陽風とパーカー螺旋の監査→フレア・CMEと到達時刻の監査→磁気嵐と磁気圏の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LJ とは違い、LJ は太陽風が地球に届くまでの監査で、本問は太陽風がイオン尾の向きを決める監査です。vsw = 400000.0000 m/s の扱いは共通です）、<a href="asteroid-impact-audit-map.html">組み合わせ問題LV：切り分けマップ第155問 小惑星と衝突防御の監査——軌道が接近を決め、運動量が進路を変える：切り分けマップ→軌道と接近の監査→大気突入と空中爆発の監査→衝突エネルギーとクレーターの監査→防御と軌道変更の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LV とは違い、LV は小惑星の接近・衝突・防御の監査で、本問は彗星の活動・尾・流星群の監査です。地球軌道を横切る軌道の扱いは共通ですが、LV の vent は地球重力による加速で、本問の vent は流星の突入速度です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で軌道とケプラーを監査します。②で昇華と活動を監査します。③で尾と放射圧を監査します。④で明るさと流星群を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①軌道とケプラーの監査</td><td>P=a^1.5・M=E−e·sinE</td><td>軌道が活動を決める</td><td><strong>76.3675</strong></td></tr>
+<tr><td>②昇華と活動の監査</td><td>S∝1/r²・ΔM=ṁ(q)q²/h·2ν_act</td><td>太陽光が活動を決める</td><td><strong>509.7925</strong></td></tr>
+<tr><td>③尾と放射圧の監査</td><td>β∝1/s・ε=atan(v_t/vsw)</td><td>光が塵を運ぶ</td><td><strong>0.5740</strong></td></tr>
+<tr><td>④明るさと流星群の監査</td><td>F∝r^-6Δ^-2・vent=√(|Δv|²+vesc²)</td><td>活動が明るさと流星を決める</td><td><strong>28461.3216</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>ケプラー方程式・傾き-1・15log10</td><td>4つの図</td><td><strong>3.7950</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>5.5966</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測からa・vsw・fへ</td><td>活動面率の逆算</td><td><strong>0.2473</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>q・逆行・粒径の変化</td><td>答えの移動</td><td><strong>4.2511</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-cometTailAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。P76.3675年、活動滞在509.7925日、β0.5740、vent28461.3216m/s、r_act3.7950AU、罠5.5966倍、逆算0.2473、変化4.2511倍と橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-cometTailAuditMap-map">{"type":"cometTailAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"sigmaSB":5.67e-08,"nAvogadro":6.022e+23,"s0":1361,"qAU":0.6,"QAU":35.4,"rnM":5000,"rhoN":500,"albedo":0.04,"lSub":2830000,"mMol":0.018,"tActK":200,"rhoD":1000,"qPr":1,"vSw":400000,"nAct":4,"mGrainKg":1e-06,"qObs":3e+29,"qSungrazeAU":0.05,"deltaQAU":0.5,"delta3AU":2.5,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「軌道とケプラー」「昇華と活動」「尾と放射圧」「明るさと流星群」で切ることです。LL のケプラーの法則の監査と LJ の太陽風の監査は、どちらも本問の橋渡し量 P と vsw につながります。図では、8つのスライスと橋渡し量、P・活動滞在・ΔM・突入速度の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>a = 18.0000 AU、e = 0.9667、P = 76.3675 年です。次の①では、軌道とケプラーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①P 76.3675 年、②活動滞在 509.7925 日、③β 0.5740、④vent 28461.3216 m/s、⑤r_act 3.7950 AU、⑥罠 5.5966 倍、⑦逆算 0.2473、⑧変化 4.2511 倍と橋渡し量「a・e・P・v_q・v_t/v_r・滞在時間・S・Tss・ṁ・ΔM・β・ε・Δm・|Δv|・vent」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+
+<div class="step" id="step1">
+<h2>① 軌道とケプラーの監査：軌道が活動を決める</h2>
+<p>軌道とケプラーを監査します。近日点 q = 0.6000 AU と遠日点 Q = 35.4000 AU から、長半径は a = <strong>18.0000 AU</strong>、離心率は e = <strong>0.9667</strong>、半直弦は p = a(1−e²) = <strong>1.1800 AU</strong> です。周期は P = a^1.5 = <strong>76.3675 年</strong> で、P² = a³ の往復で確認できます。近日点速度は vis-viva で v_q = <strong>53930.5003 m/s</strong>（53.9305 km/s）、遠日点速度は v_Q = <strong>914.0763 m/s</strong>（0.9141 km/s）で、比は <strong>59.0000</strong> と Q/q に一致します（角運動量保存。v_q = h/q の経路でも一致します）。r = 1 AU では速度は <strong>41537.7019 m/s</strong> で、横方向成分 v_t = <strong>32358.3002 m/s</strong>、動径成分 v_r = <strong>26044.5981 m/s</strong>、飛行経路角は横方向から <strong>38.8299°</strong> です。真近点角は 1 AU で <strong>79.2685°</strong>、3 AU で <strong>128.8723°</strong> です。滞在時間はケプラー方程式 M = E − e·sinE から求めます。r &lt; 1 AU では E = 0.2148、M = 0.0088 で、片道 38.8665 日・往復 <strong>77.7330 日</strong>（周期の 0.2787%）しかありません。r &lt; 2 AU では 213.0117 日、r &lt; 3 AU では <strong>369.0011 日</strong>（1.3229%）です。周期のほとんどは遠日点付近で過ごし、活動できるのは近日点付近の短い季節だけです。決め手は、周期は a で決まることと、滞在時間はケプラー方程式の残差（Newton 法で 1e-9 未満）で確認できることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>a・e・p・P</td><td>18.0000 AU・0.9667・1.1800 AU・76.3675 年</td><td>P=a^1.5</td></tr>
+<tr><td>v_q・v_Q</td><td>53930.5003 m/s・914.0763 m/s</td><td>比 59.0000=Q/q</td></tr>
+<tr><td>v_t・v_r（1AU）</td><td>32358.3002 m/s・26044.5981 m/s</td><td>飛行経路角 38.8299°</td></tr>
+<tr><td>滞在（1・3AU）</td><td>77.7330 日・369.0011 日</td><td>ケプラー方程式</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cometTailAuditMap-orbit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="軌道とケプラーの監査。真スケール全体図で太陽は焦点、拡大図で地球軌道との交点r=1AUと速度ベクトル、Pは76.3675年、v_qは53.9305km/s。"></svg>
+<script type="application/json" id="scene-cometTailAuditMap-orbit">{"type":"cometTailAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"sigmaSB":5.67e-08,"nAvogadro":6.022e+23,"s0":1361,"qAU":0.6,"QAU":35.4,"rnM":5000,"rhoN":500,"albedo":0.04,"lSub":2830000,"mMol":0.018,"tActK":200,"rhoD":1000,"qPr":1,"vSw":400000,"nAct":4,"mGrainKg":1e-06,"qObs":3e+29,"qSungrazeAU":0.05,"deltaQAU":0.5,"delta3AU":2.5,"phase":"orbit"}</script>
+<p>軌道とケプラーの監査をします。決め手は「周期は a、滞在時間はケプラー方程式」です。P² = a³ の往復、v_q = h/q の経路、速度成分の二乗和、r = 1 AU の交差（p/(1+e·cosν) = 1）の往復が監査点です。監査の手順は「76.3675 年を言ったか」「77.7330 日が周期の 0.2787% であることを言ったか」「比 59.0000 を言ったか」です。次の②では、太陽光が核を昇華させるかどうかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>P = 76.3675 年、v_q = 53930.5003 m/s、r &lt; 3 AU の滞在 369.0011 日です。次の②では、昇華と活動を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① a = 18.0000 AU・e = 0.9667・P = 76.3675 年、v_q = 53930.5003 m/s・v_Q = 914.0763 m/s（比 59.0000）、1 AU で v_t = 32358.3002 m/s・v_r = 26044.5981 m/s、滞在は r &lt; 1 AU で 77.7330 日・r &lt; 3 AU で 369.0011 日であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>② 昇華と活動の監査：太陽光が活動を決める</h2>
+<p>昇華と活動を監査します。太陽光は S = S0/r² で、近日点では S(q) = <strong>3780.5556 W/m²</strong>、太陽直下点の平衡温度は Tss(q) = <strong>502.9919 K</strong>、昇華率は ṁ(q) = <strong>1.0072×10⁵ kg/s</strong> です。1 AU では S = 1361.0000 W/m²・Tss = 389.6158 K・ṁ = 3.6260×10⁴ kg/s、3 AU では S = 151.2222 W/m²・Tss = 224.9448 K・ṁ = 4.0289×10³ kg/s、遠日点では Tss(Q) = 65.4840 K と凍りつきます。活動条件 Tss ≥ 200.0000 K から、活動限界の太陽光は S_act = 94.5000 W/m²、活動限界距離は r_act = <strong>3.7950 AU</strong> で、r_act の内側の滞在は <strong>509.7925 日</strong>（ν_act = 135.4653°）です。ガス生成率は Q(q) = 3.3698×10³⁰ /s、Q(1 AU) = 1.2131×10³⁰ /s です。核質量は Mn = 2.6180×10¹⁴ kg で、1回の回帰の質量損失は、ṁ∝1/r² と dt = r²/h·dν の積分から ΔM = ṁ(q)·q²/h·2ν_act = <strong>7.9271×10¹¹ kg</strong>（核質量の 0.3028%）です。残りは <strong>330.2588 回帰</strong>（25221.0465 年）で、表面は1回帰に 5.0465 m 後退します。核の脱出速度は 2.6437 m/s と小さく、昇華ガスは容易に逃げてコマを作ります。決め手は、ΔM は矩形近似ではなく積分で決まることと、活動限界の往復（Tss(r_act) = 200.0000 K）が一致することです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>S・Tss・ṁ（q）</td><td>3780.5556 W/m²・502.9919 K・1.0072×10⁵ kg/s</td><td>全面昇華の上限モデル</td></tr>
+<tr><td>r_act・活動滞在</td><td>3.7950 AU・509.7925 日</td><td>Tss≥200.0000K</td></tr>
+<tr><td>Mn・ΔM</td><td>2.6180×10¹⁴ kg・7.9271×10¹¹ kg</td><td>0.3028%/回帰</td></tr>
+<tr><td>残り・後退</td><td>330.2588 回帰・5.0465 m/回帰</td><td>往復で確認</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cometTailAuditMap-sublimation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="昇華と活動の監査。Tss(q)は502.9919K、活動限界は3.7950AU、ΔMは7.9271×10¹¹kgで残り330.2588回帰。"></svg>
+<script type="application/json" id="scene-cometTailAuditMap-sublimation">{"type":"cometTailAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"sigmaSB":5.67e-08,"nAvogadro":6.022e+23,"s0":1361,"qAU":0.6,"QAU":35.4,"rnM":5000,"rhoN":500,"albedo":0.04,"lSub":2830000,"mMol":0.018,"tActK":200,"rhoD":1000,"qPr":1,"vSw":400000,"nAct":4,"mGrainKg":1e-06,"qObs":3e+29,"qSungrazeAU":0.05,"deltaQAU":0.5,"delta3AU":2.5,"phase":"sublimation"}</script>
+<p>昇華と活動の監査をします。決め手は「S∝1/r²、ΔM は積分」です。S の比の経路、活動条件の往復、ΔM の積分の経路、後退からの往復が監査点です。監査の手順は「3.7950 AU を言ったか」「7.9271×10¹¹ kg が 0.3028% であることを言ったか」「330.2588 回帰を言ったか」です。次の③では、放出された塵とガスが尾になるかどうかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>ṁ(q) = 1.0072×10⁵ kg/s、ΔM = 7.9271×10¹¹ kg、r_act = 3.7950 AUです。次の③では、尾と放射圧を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Tss(q) = 502.9919 K・ṁ(q) = 1.0072×10⁵ kg/s、活動限界 3.7950 AU・活動滞在 509.7925 日、ΔM = 7.9271×10¹¹ kg（0.3028%）・残り 330.2588 回帰・後退 5.0465 m/回帰であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>③ 尾と放射圧の監査：光が塵を運ぶ</h2>
+<p>尾と放射圧を監査します。放射圧と重力の比 β = 3·Lsun·Qpr/(16π·GM·c·ρd·s) は粒径 s に反比例し、太陽からの距離 r にはよりません（放射圧も重力も 1/r² です）。β は 0.1 μm 粒で <strong>5.7402</strong>、1 μm 粒で <strong>0.5740</strong>、10 μm 粒で 0.0574、1 mm 粒で 5.7402×10⁻⁴、1 cm 粒で 5.7402×10⁻⁵ です。β = 1 の臨界粒径は <strong>0.5740 μm</strong> です。近日点で放出された粒は、β &gt; q/(2a) = <strong>0.0167</strong> で双曲線軌道に脱出します。1 μm 粒は v∞ = <strong>40602.3231 m/s</strong>（40.6023 km/s）、10 μm 粒も v∞ = 10976.6995 m/s で離れます。1 mm 粒は束縛され、長半径 18.6314 AU・周期 80.4205 年の軌道で帯が軌道方向に伸びます。イオン尾は太陽風に運ばれ、反太陽方向から ε = atan(v_t/vsw) だけ傾きます。ε は 1 AU で <strong>4.6249°</strong>、近日点で 7.6787° です。塵の尾は β ごとに軌道が違うため曲がります。尾の基準は反太陽方向であり、1 AU では −v 方向と 128.8299° ずれます。決め手は、β は r によらないことと、脱出の分かれは β = 1 ではなく β = 0.0167 であることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>β（0.1・1・10μm）</td><td>5.7402・0.5740・0.0574</td><td>β∝1/s・rによらない</td></tr>
+<tr><td>臨界粒径・脱出閾値</td><td>0.5740 μm・0.0167</td><td>β&gt;q/(2a)で脱出</td></tr>
+<tr><td>v∞（1・10μm）</td><td>40602.3231 m/s・10976.6995 m/s</td><td>エネルギー経路</td></tr>
+<tr><td>ε（1AU・近日点）</td><td>4.6249°・7.6787°</td><td>atan(v_t/vsw)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cometTailAuditMap-tail" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="尾と放射圧の監査。β(1μm)は0.5740、脱出閾値は0.0167、イオン尾の傾きは4.6249°、1μm粒のv∞は40.6023km/s。"></svg>
+<script type="application/json" id="scene-cometTailAuditMap-tail">{"type":"cometTailAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"sigmaSB":5.67e-08,"nAvogadro":6.022e+23,"s0":1361,"qAU":0.6,"QAU":35.4,"rnM":5000,"rhoN":500,"albedo":0.04,"lSub":2830000,"mMol":0.018,"tActK":200,"rhoD":1000,"qPr":1,"vSw":400000,"nAct":4,"mGrainKg":1e-06,"qObs":3e+29,"qSungrazeAU":0.05,"deltaQAU":0.5,"delta3AU":2.5,"phase":"tail"}</script>
+<p>尾と放射圧の監査をします。決め手は「β∝1/s、脱出は β &gt; 0.0167」です。β の経路（Lsun = 4π·AU²·S0）、β∝1/s の比、v∞ のエネルギー経路、ε の往復が監査点です。監査の手順は「β が r によらないことを言ったか」「0.0167 を言ったか」「ε = 4.6249° を言ったか」です。次の④では、活動が明るさと流星群にどう現れるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>β(1 μm) = 0.5740、ε = 4.6249°、1 mm 粒の周期 80.4205 年です。次の④では、明るさと流星群を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ β は 0.1 μm で 5.7402・1 μm で 0.5740・10 μm で 0.0574（r によらない）、臨界粒径 0.5740 μm・脱出閾値 0.0167、1 μm 粒 v∞ = 40602.3231 m/s、ε は 1 AU で 4.6249° であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ 明るさと流星群の監査：活動が明るさと流星を決める</h2>
+<p>明るさと流星群を監査します。明るさは F ∝ r^-6·Δ^-2（照明 r^-2 × 活動 r^-4）で、近日点（r = 0.6000 AU・Δ = 0.5000 AU）と 3 AU（Δ = 2.5000 AU）ではフラックス比は <strong>3.9063×10⁵</strong>、等級差は Δm = <strong>13.9794 等級</strong>です。Δ = 1 AU 固定では Δm(r) = 15·log10(r/0.6) で、r = 1 AU で 3.3277 等級、r = 3 AU で 10.4846 等級暗くなります。流星は、地球が彗星軌道と交差する点（r = 1 AU、遠ざかる側）で塵粒に遭遇するモデルです。相対速度は速さの差ではなくベクトル差で、|Δv| = <strong>26171.0977 m/s</strong> です（v_t − vE = 2570.0704 m/s と v_r = 26044.5981 m/s の二乗和）。突入速度は vent = √(|Δv|²+vesc²) = <strong>28461.3216 m/s</strong> で、1 mg 粒の運動エネルギーは <strong>405.0234 J</strong> です。放射点は地球の進行方向（apex）から <strong>95.6357°</strong> の方向です。決め手は、明るさは r^-6 で決まることと、流星の相対速度はベクトル差で決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>フラックス比・Δm</td><td>3.9063×10⁵・13.9794 等級</td><td>F∝r^-6Δ^-2</td></tr>
+<tr><td>|Δv|・vent</td><td>26171.0977 m/s・28461.3216 m/s</td><td>ベクトル差</td></tr>
+<tr><td>KE（1mg）・放射点</td><td>405.0234 J・95.6357°</td><td>apexから</td></tr>
+<tr><td>Δm（r=1・3AU）</td><td>3.3277・10.4846 等級</td><td>15log10(r/0.6)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cometTailAuditMap-meteor" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="明るさと流星群の監査。Δmは13.9794等級、|Δv|は26171.0977m/s、ventは28461.3216m/s、1mg粒は405.0234J、放射点は95.6357°。"></svg>
+<script type="application/json" id="scene-cometTailAuditMap-meteor">{"type":"cometTailAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"sigmaSB":5.67e-08,"nAvogadro":6.022e+23,"s0":1361,"qAU":0.6,"QAU":35.4,"rnM":5000,"rhoN":500,"albedo":0.04,"lSub":2830000,"mMol":0.018,"tActK":200,"rhoD":1000,"qPr":1,"vSw":400000,"nAct":4,"mGrainKg":1e-06,"qObs":3e+29,"qSungrazeAU":0.05,"deltaQAU":0.5,"delta3AU":2.5,"phase":"meteor"}</script>
+<p>明るさと流星群の監査をします。決め手は「明るさは r^-6、流星はベクトル差」です。Δm の往復、|Δv| のベクトル経路、vent のエネルギー経路、放射点からの成分の往復が監査点です。監査の手順は「13.9794 等級を言ったか」「26171.0977 m/s を言ったか」「放射点 95.6357° を言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Δm = 13.9794 等級、|Δv| = 26171.0977 m/s、vent = 28461.3216 m/s です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ フラックス比 3.9063×10⁵・Δm = 13.9794 等級、|Δv| = 26171.0977 m/s・vent = 28461.3216 m/s、1 mg 粒 405.0234 J、放射点 95.6357° であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の r-t 図はケプラー方程式を Newton 法で解いた曲線で、近日点からの時間 ±10 日で 0.6381 AU、±30 日で 0.8697 AU、±50 日で 1.1695 AU、±100 日で 1.9092 AU、±200 日で 3.1824 AU です。1 AU の線と r_act = 3.7950 AU の線が引かれ、±200 日の点はまだ r_act の内側にあります。B の ṁ-r 図は対数で傾き −2 の直線で、r = 1.5 AU で 1.6116×10⁴ kg/s、r = 2 AU で 9.0651×10³ kg/s、r = 4 AU で 2.2663×10³ kg/s です。r_act の点は 2517.7145 kg/s です。C の β-s 図は対数・対数で傾き −1 の直線で、β = 1 の線と脱出閾値 0.0167 の線のあいだに 1 μm 粒の点があります。D の Δm-r 図は 15·log10(r/0.6) の曲線で、r = 1 AU で 3.3277 等級、r = 3 AU で 10.4846 等級です。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:r-t図</td><td>±100日で1.9092 AU</td><td>ケプラー方程式</td></tr>
+<tr><td>B:ṁ-r図</td><td>r_actで2517.7145 kg/s</td><td>傾き-2（対数）</td></tr>
+<tr><td>C:β-s図</td><td>1μmは0.5740</td><td>傾き-1・2本の線</td></tr>
+<tr><td>D:Δm-r図</td><td>3AUで10.4846等級</td><td>15log10(r/0.6)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cometTailAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。r-t図のケプラー曲線と1AU・r_actの線、ṁ-r図の傾き-2、β-s図の傾き-1とβ=1・脱出閾値の線、Δm-r図の15log10。"></svg>
+<script type="application/json" id="scene-cometTailAuditMap-graph">{"type":"cometTailAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"sigmaSB":5.67e-08,"nAvogadro":6.022e+23,"s0":1361,"qAU":0.6,"QAU":35.4,"rnM":5000,"rhoN":500,"albedo":0.04,"lSub":2830000,"mMol":0.018,"tActK":200,"rhoD":1000,"qPr":1,"vSw":400000,"nAct":4,"mGrainKg":1e-06,"qObs":3e+29,"qSungrazeAU":0.05,"deltaQAU":0.5,"delta3AU":2.5,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「傾きと線が物理を語る」です。r(t) の端点と残差、ṁ の傾き −2、β の傾き −1 と1 μm 粒の位置、Δm の点が監査点です。監査の手順は「±100 日の点を言ったか」「1 μm 粒が β = 1 と脱出閾値のあいだにあることを言ったか」「r_act の点を言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>r(±100日) = 1.9092 AU、β = 0.5740、Δm = 10.4846 等級、r_act = 3.7950 AUです。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A はケプラー曲線で ±100 日が 1.9092 AU、B は傾き −2 で r_act の点が 2517.7145 kg/s、C は傾き −1 で 1 μm 粒が β = 1 と脱出閾値のあいだ、D は 15log10 で 3 AU が 10.4846 等級であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①近日点速度に円軌道速度 √(GM/q) を使う：38456.4393 m/s と <strong>1.4024 倍</strong>の過小評価です（正しくは vis-viva で 53930.5003 m/s）。②周期を近日点距離から計算する：q^1.5 = 0.4648 年と <strong>164.3168 倍</strong>の過小評価です（正しくは a^1.5 = 76.3675 年。周期は a で決まります）。③β は太陽に近づくと増える：3 AU から近日点で β が 14.3506 になると誤りますが、放射圧も重力も 25.0000 倍になるため β は 0.5740 のままです（<strong>25.0000 倍</strong>の誤り）。④ΔM を矩形近似 ṁ(q)×滞在時間で見積もる：4.4365×10¹² kg と <strong>5.5966 倍</strong>の過大評価です（正しくは積分で 7.9271×10¹¹ kg）。⑤尾は進行方向の真後ろに伸びる：−v 方向とのずれは 0.0000° ではなく <strong>128.8299°</strong> です（基準は反太陽方向で、イオン尾はさらに ε = 4.6249° 傾きます）。⑥明るさは 1/Δ² だけで変わる：Δm = 3.4949 等級と <strong>4.0000 倍</strong>の過小評価です（正しくは活動 r^-4 込みの r^-6 で 13.9794 等級）。⑦流星の相対速度を速さの単純差で計算する：11749.4721 m/s と <strong>2.2274 倍</strong>の過小評価です（正しくはベクトル差 26171.0977 m/s）。⑧β &lt; 1 の塵は彗星と一緒に回り続ける：脱出の閾値は β = 1.0000 ではなく β = 0.0167 で、<strong>60.0000 倍</strong>のずれです（10 μm 粒 β = 0.0574 でも v∞ = 10976.6995 m/s で離れます）。②は桁が変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①円軌道速度・②周期</td><td>38456.4393 対 53930.5003 m/s・0.4648 対 76.3675 年</td><td>1.4024倍・164.3168倍</td></tr>
+<tr><td>③β増加・④矩形近似</td><td>14.3506 対 0.5740・4.4365×10¹² 対 7.9271×10¹¹ kg</td><td>25.0000倍・5.5966倍</td></tr>
+<tr><td>⑤真後ろ・⑥1/Δ²</td><td>0.0000 対 128.8299°・3.4949 対 13.9794 等</td><td>128.8299°ずれ・4.0000倍</td></tr>
+<tr><td>⑦速さの差・⑧β&lt;1</td><td>11749.4721 対 26171.0977 m/s・1.0000 対 0.0167</td><td>2.2274倍・60.0000倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cometTailAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。38456.4393対53930.5003m/s、4.4365×10¹²対7.9271×10¹¹kgなど8組と倍率。"></svg>
+<script type="application/json" id="scene-cometTailAuditMap-trap">{"type":"cometTailAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"sigmaSB":5.67e-08,"nAvogadro":6.022e+23,"s0":1361,"qAU":0.6,"QAU":35.4,"rnM":5000,"rhoN":500,"albedo":0.04,"lSub":2830000,"mMol":0.018,"tActK":200,"rhoD":1000,"qPr":1,"vSw":400000,"nAct":4,"mGrainKg":1e-06,"qObs":3e+29,"qSungrazeAU":0.05,"deltaQAU":0.5,"delta3AU":2.5,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。vis-viva、a、1/r² の相殺、積分、反太陽方向、r^-6、ベクトル差、脱出閾値が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「164.3168 倍の比を言ったか」「128.8299° のずれを言ったか」です。次の⑦では、観測から軌道と太陽風へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>P = 76.3675 年、β = 0.5740、ΔM = 7.9271×10¹¹ kg、Δm = 13.9794 等級です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①38456.4393 対 53930.5003 m/s（1.4024 倍）、②0.4648 対 76.3675 年（164.3168 倍）、③14.3506 対 0.5740（25.0000 倍）、④4.4365×10¹² 対 7.9271×10¹¹ kg（5.5966 倍）、⑤0.0000 対 128.8299°、⑥3.4949 対 13.9794 等（4.0000 倍）、⑦11749.4721 対 26171.0977 m/s（2.2274 倍）、⑧1.0000 対 0.0167（60.0000 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から軌道・太陽風・活動面率へ戻る</h2>
+<p>逆算を監査します。周期 P = 76.3675 年からは、a = P^(2/3) = <strong>18.0000 AU</strong> が戻ります。周期の測定が軌道の大きさを測ります。イオン尾の傾き ε = 4.6249°（1 AU、v_t の与件）からは、vsw = v_t/tanε = <strong>400000.0000 m/s</strong> が戻り、尾の傾きが太陽風の測定になります。1 AU でのガス生成率の観測 Qobs = 3.0000×10²⁹ /s からは、ṁobs = 8.9671×10³ kg/s が戻り、活動面率は f = <strong>0.2473</strong> と、全面昇華モデルの約1/4であることが分かります。表面後退 5.0465 m/回帰からは ΔM = 7.9271×10¹¹ kg が戻り、残り 330.2588 回帰（25221.0465 年）が戻ります。流星の |Δv| = 26171.0977 m/s と放射点 95.6357° からは、v_t = 32358.3002 m/s・v_r = 26044.5981 m/s の分解が戻ります。感度は、P が +1.0000% ずれると a は <strong>1.0067 倍</strong>、ε が +0.1000° ずれると vsw は <strong>0.9787 倍</strong>、Qobs が +1.0000% ずれると f は 1.0100 倍です。ε の誤差は vsw にほぼそのまま効くので、尾の傾きの測定精度が太陽風速度の精度を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Pからのa</td><td>18.0000 AU</td><td>P^(2/3)の往復</td></tr>
+<tr><td>εからのvsw</td><td>400000.0000 m/s</td><td>太陽風の測定</td></tr>
+<tr><td>Qobsからのf</td><td>0.2473</td><td>全面昇華の約1/4</td></tr>
+<tr><td>後退からの残り</td><td>330.2588 回帰</td><td>ΔMの往復</td></tr>
+<tr><td>感度</td><td>1.0067倍・0.9787倍</td><td>P+1%・ε+0.1°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cometTailAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Pからa18.0000AU、εからvsw400000.0000m/s、Qobsからf0.2473、後退から残り330.2588回帰、逆算値の棒。"></svg>
+<script type="application/json" id="scene-cometTailAuditMap-inverse">{"type":"cometTailAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"sigmaSB":5.67e-08,"nAvogadro":6.022e+23,"s0":1361,"qAU":0.6,"QAU":35.4,"rnM":5000,"rhoN":500,"albedo":0.04,"lSub":2830000,"mMol":0.018,"tActK":200,"rhoD":1000,"qPr":1,"vSw":400000,"nAct":4,"mGrainKg":1e-06,"qObs":3e+29,"qSungrazeAU":0.05,"deltaQAU":0.5,"delta3AU":2.5,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。a の往復、vsw の往復、f の往復、ΔM の往復、流星の成分の往復が監査点です。監査の手順は「5つの経路で元の値が戻ることを言ったか」「感度の 1.0067 倍と 0.9787 倍を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>a = 18.0000 AU、vsw = 400000.0000 m/s、f = 0.2473 です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ P から a = 18.0000 AU、ε から vsw = 400000.0000 m/s、Qobs から f = 0.2473、後退から ΔM = 7.9271×10¹¹ kg・残り 330.2588 回帰、流星から v_t = 32358.3002 m/s・v_r = 26044.5981 m/s が戻り、感度は P+1% で 1.0067 倍・ε+0.1° で 0.9787 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：近日点と向きが答えを動かす</h2>
+<p>変化と極限を監査します。変化Aはサングレーザー q = 0.0500 AU（a は同じ）です。e = 0.9972、v_q = <strong>188266.4305 m/s</strong>、S(q) = 544400.0000 W/m²、Tss = <strong>1742.4149 K</strong>、ṁ(q) = 1.4504×10⁷ kg/s となります。Tss = 1742.4149 K は氷の昇華モデルの外で、実際には核の分裂・蒸発が先に来ます（モデル外であることを明記します）。ΔM = 3.3699×10¹² kg と基準の <strong>4.2511 倍</strong>で、残りは 77.6881 回帰です。q を 12.0000 分の1にしても ΔM は 4.2511 倍で、q^-1/2 の目安（√12 = 3.4641 倍）よりやや大きく増えます（ν_act が 135.4653° から 167.5271° へ広がるためです）。変化Bは逆行の流星です。|Δv| = 67383.3235 m/s、vent = <strong>68305.4373 m/s</strong>、1 mg 粒のエネルギーは <strong>2332.8164 J</strong> と順行 405.0234 J の 5.7597 倍です。変化Cは粒径です。0.1 μm 粒は β = 5.7402 で反発側にあり v∞ = 130112.0890 m/s でほぼ反太陽方向へ吹き飛び、1 cm 粒は β = 5.7402×10⁻⁵ で帯に残ります。1 mm 粒は a_g = 18.6314 AU・P_g = 80.4205 年で帯が伸びます。極限 e → 1（放物線）では、v_q → 54385.6181 m/s と楕円の 53930.5003 m/s に近く、1 AU 内の滞在は 76.2517 日（楕円 77.7330 日）です。近日点付近の運動は放物線近似でほぼ決まります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:サングレーザー</td><td>v_q 188266.4305 m/s・ΔM 4.2511 倍</td><td>Tssはモデル外</td></tr>
+<tr><td>B:逆行の流星</td><td>vent 68305.4373 m/s・2332.8164 J</td><td>順行の 5.7597 倍</td></tr>
+<tr><td>C:粒径</td><td>0.1μm v∞ 130112.0890 m/s</td><td>1cmは帯に残る</td></tr>
+<tr><td>放物線極限</td><td>v_q 54385.6181 m/s・滞在 76.2517 日</td><td>楕円と近い</td></tr>
+</table>
+<svg class="fig" data-scene="scene-cometTailAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。サングレーザーでΔMは4.2511倍・Tssは1742.4149K（モデル外）、逆行でventは68305.4373m/s、放物線滞在は76.2517日。"></svg>
+<script type="application/json" id="scene-cometTailAuditMap-limit">{"type":"cometTailAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"sigmaSB":5.67e-08,"nAvogadro":6.022e+23,"s0":1361,"qAU":0.6,"QAU":35.4,"rnM":5000,"rhoN":500,"albedo":0.04,"lSub":2830000,"mMol":0.018,"tActK":200,"rhoD":1000,"qPr":1,"vSw":400000,"nAct":4,"mGrainKg":1e-06,"qObs":3e+29,"qSungrazeAU":0.05,"deltaQAU":0.5,"delta3AU":2.5,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「q・逆行・粒径の3つの変化を分ける」です。ΔM の積分の経路、逆行のベクトル経路、β の分かれ、放物線（Barker 式）の経路が監査点です。監査の手順は「4.2511 倍を言ったか」「5.7597 倍を言ったか」「Tss = 1742.4149 K がモデル外であることを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>サングレーザーで ΔM は 4.2511 倍・残り 77.6881 回帰、逆行の流星は 2332.8164 J（5.7597 倍）、放物線極限の滞在は 76.2517 日です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ サングレーザー q = 0.0500 AU で v_q = 188266.4305 m/s・Tss = 1742.4149 K（モデル外）・ΔM 4.2511 倍・残り 77.6881 回帰、逆行で vent = 68305.4373 m/s・2332.8164 J（5.7597 倍）、放物線極限で v_q = 54385.6181 m/s・滞在 76.2517 日であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：彗星と尾を監査しました。①軌道とケプラーでは、周期 76.3675 年と滞在 77.7330 日を見ました。②昇華と活動では、活動限界 3.7950 AU と ΔM = 7.9271×10¹¹ kg を見ました。③尾と放射圧では、β = 0.5740 と脱出閾値 0.0167 を見ました。④明るさと流星群では、Δm = 13.9794 等級と vent = 28461.3216 m/s を見ました。⑤グラフでは、ケプラー曲線と傾き −1・15log10 を見ました。⑥罠では、円軌道速度・周期・β・矩形近似・尾の方向・明るさ・速さの差・束縛の8つの取り違えを数値で見ました。⑦逆算では、a = 18.0000 AU と活動面率 0.2473 の往復を見ました。⑧変化と極限では、サングレーザーの ΔM 4.2511 倍と放物線極限を見ました。軌道が活動を決め、光が塵を運ぶ、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は太陽系の惑星の軌道の監査で、本問は彗星軌道の監査です）、<a href="solar-wind-space-weather-audit-map.html">組み合わせ問題LJ：切り分けマップ第143問 太陽と太陽風・宇宙天気の監査——光は8分で届き、嵐は数日遅れてやってくる：切り分けマップ→太陽放射と黒点の監査→太陽風とパーカー螺旋の監査→フレア・CMEと到達時刻の監査→磁気嵐と磁気圏の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LJ とは違い、LJ は太陽風が地球に届く監査で、本問は太陽風が尾を運ぶ監査です）、<a href="asteroid-impact-audit-map.html">組み合わせ問題LV：切り分けマップ第155問 小惑星と衝突防御の監査——軌道が接近を決め、運動量が進路を変える：切り分けマップ→軌道と接近の監査→大気突入と空中爆発の監査→衝突エネルギーとクレーターの監査→防御と軌道変更の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LV とは違い、LV は小惑星の接近・衝突・防御の監査で、本問は彗星の活動・尾・流星群の監査です）</p>
+<p>前問：<a href="asteroid-impact-audit-map.html">組み合わせ問題LV：切り分けマップ第155問 小惑星と衝突防御の監査——軌道が接近を決め、運動量が進路を変える：切り分けマップ→軌道と接近の監査→大気突入と空中爆発の監査→衝突エネルギーとクレーターの監査→防御と軌道変更の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCometTailAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
