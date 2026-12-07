@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LT：切り分けマップ第153問 超新星と元素の起源の監査——崩壊が光を生み、膨張が距離を測る：切り分けマップ→重力崩壊とエネルギーの監査→光度曲線とニッケル崩壊の監査→膨張とドップラーの監査→標準光源と距離の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LT：切り分けマップ第153問 超新星と元素の起源の監査——崩壊が光を生み、膨張が距離を測る：切り分けマップ→重力崩壊とエネルギーの監査→光度曲線とニッケル崩壊の監査→膨張とドップラーの監査→標準光源と距離の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>超新星と元素の起源を監査します。設定は、G = 6.6740×10⁻¹¹（SI）、c = 2.9980×10⁸ m/s、太陽質量 1.9890×10³⁰ kg、1 pc = 3.0860×10¹⁶ m、1 eV = 1.6020×10⁻¹⁹ J、シュテファン・ボルツマン定数 5.6700×10⁻⁸ W/m²K⁴、原子質量単位 1.6605×10⁻²⁷ kg（56核の質量は 56×1.6605×10⁻²⁷ kg）、1 AU = 1.4960×10¹¹ m、Wien の変位定数 2.8980×10⁻³ m·K、鉄コアは M = 1.4000 Msun・Ri = 5.0000×10⁶ m から Rf = 1.0000×10⁴ m（中性子星）へ崩壊し、エネルギーの配分はニュートリノ 99.0000%・運動エネルギー 0.9000%・光 0.1000%、ニュートリノの平均エネルギーは 15.0000 MeV、SN1987A の距離は 51.4000 kpc、56Ni は M(Ni) = 0.0700 Msun・半減期 6.0770 日・Q = 1.7200 MeV/崩壊（堆積分）、56Co は半減期 77.2000 日・Q = 3.6100 MeV/崩壊、Hα 線 656.3000 nm の吸収極小は 635.0000 nm、爆発後 20.0000 日、Ia型は MB = -19.3000・m = 12.5000・H0 = 70.0000 km/s/Mpc です（与件はすべてモデル値）。求めるものは、(1) 重力崩壊とエネルギー、(2) 光度曲線とニッケル崩壊、(3) 膨張とドップラー、(4) 標準光源と距離、(5) グラフの形、(6) 罠4つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、重力崩壊で解放されるエネルギーは <strong>3.0988×10⁴⁶ J</strong>、20日の光度は <strong>1.2728×10³⁵ W</strong>、光球の温度は <strong>5013.8041 K</strong> でピーク波長は <strong>578.0042 nm</strong>、Ia型までの距離は <strong>22.9087 Mpc</strong>、生成される 56Fe は <strong>0.0700 Msun</strong> です。核心は、<strong>崩壊が光を生み、膨張が距離を測る</strong>という切り分けです。LR（中性子星とパルサー）とは違い、LR は崩壊の産物である中性子星の密度が重力を決める監査で、本問は崩壊そのもののエネルギー配分と、その後に残る放射性崩壊が光を決める監査です。LM（恒星）とは違い、LM は恒星の質量が光度と寿命と最期を決める監査で、本問は最期の爆発が元素を作る監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「超新星のエネルギーは光が主成分だ」と思うこと</strong>です。光は 0.1000% の 3.0988×10⁴³ J だけで、99.0000% の 3.0678×10⁴⁶ J はニュートリノとして逃げます。2つ目は、<strong>「光度曲線は最後まで Ni の半減期 6.0770 日で減る」と思うこと</strong>です。末期は Co の半減期 77.2000 日で決まり、Ni 単独で 100 日を計算すると 6567.0818 倍の過小評価になります。3つ目は、<strong>「吸収極小の青方偏移は後退の証拠だ」と思うこと</strong>です。吸収は手前側の膨張物質が作るので、青方偏移は近づく膨張の速さ 9729.9101 km/s を測ります。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、Egrav = (3/5)GM²(1/Rf-1/Ri)（均一球モデル。LR の Ebind = (3/5)GM²/R と式は共通ですが、LR は R = 12000.0000 m・本問は Rf = 10000.0000 m から Ri の項を引くため、値が一致とは言いません）、配分 99.0000%・0.9000%・0.1000%（モデル値）、Nν = Eν/⟨Eν⟩、フルエンス = Nν/(4πD²)、Bateman 解 NNi = N0e^{-λNi t}・NCo = N0λNi/(λCo-λNi)(e^{-λNi t}-e^{-λCo t})・L = λNiNNiQNi+λCoNCoQCo（Q は堆積分、モデル値）、v = cΔλ/λ0（非相対論的ドップラー、吸収極小は手前側の膨張）、R = vt（自由膨張）、T = (L/4πσR²)^1/4（黒体近似）、λmax = b/T（b = 2.8980×10⁻³ m·K、モデル値）、μ = m-M = 5log10(d/pc)-5、vH = H0d、z = vH/c（低z近似）です。IF（放射性崩壊・半減期）とは違い、IF は1種類の核種の崩壊の監査で、本問は Ni→Co→Fe の2段階連鎖が光度を決める監査です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません（温度とピーク波長は厳密な半径から計算します）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Egrav・配分</td><td>3.0988×10⁴⁶ J・ν99%・運動0.9%・光0.1%</td><td>崩壊が光を生む</td></tr>
+<tr><td>Nν・フルエンス</td><td>1.2767×10⁵⁸ 個・4.0378×10¹⁰ /cm²</td><td>51.4 kpc</td></tr>
+<tr><td>L(20日)・組成</td><td>1.2728×10³⁵ W・Ni0.1022・Co0.7961</td><td>連鎖が光る</td></tr>
+<tr><td>v・R・T・λmax</td><td>9729.9101 km/s・112.3883 AU・5013.8041 K・578.0042 nm</td><td>膨張が測る</td></tr>
+<tr><td>μ・d・vH</td><td>31.8000・22.9087 Mpc・1603.6074 km/s</td><td>標準光源</td></tr>
+<tr><td>56Fe・銀河の蓄積</td><td>0.0700 Msun・7.0000×10⁶ Msun</td><td>元素の起源</td></tr>
+</table>
+<p>土台になっている問題：<a href="neutron-star-pulsar-audit-map.html">組み合わせ問題LR：切り分けマップ第151問 中性子星とパルサーの監査——密度が重力を決め、回転の衰えが磁場を測る：切り分けマップ→密度と重力の監査→回転と光円筒の監査→スピンダウンと磁場の監査→連星と重力波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LR とは違い、LR は崩壊の産物である中性子星の密度が重力と赤方偏移を決める監査で、本問は崩壊で解放されるエネルギーと、その後の放射性崩壊の光を監査します。Ebind = (3/5)GM²/R の式は共通ですが、半径と定数が違うため値が一致とは言いません）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は恒星の質量が光度と寿命と最期を決める監査で、本問は最期の1つである重力崩壊が鉄を作る監査です）、<a href="half-life-audit-map.html">組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定</a>（IF とは違い、IF は1種類の核種の崩壊定数と平均寿命の監査で、本問は Ni→Co→Fe の2段階連鎖を Bateman 解で解き、崩壊熱が光度になる監査です）、<a href="galaxy-expansion-audit-map.html">組み合わせ問題LN：切り分けマップ第147問 銀河と宇宙膨張の監査——距離のはしごが膨張を測り、赤方偏移が過去を測る：切り分けマップ→距離のはしごの監査→標準光源の監査→超新星とハッブル則の監査→赤方偏移の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LN とは違い、LN は距離のはしご全体とハッブル則の監査で、本問は Ia型を1つの標準光源として距離を出し、その光源の物理である Ni 崩壊まで監査します）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で重力崩壊とエネルギーを監査します。②で光度曲線とニッケル崩壊を監査します。③で膨張とドップラーを監査します。④で標準光源と距離を監査します。⑤でグラフを監査します。⑥で罠4つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①重力崩壊とエネルギーの監査</td><td>Egrav=(3/5)GM²(1/Rf-1/Ri)</td><td>エネルギーの配分</td><td><strong>3.0988×10⁴⁶</strong></td></tr>
+<tr><td>②光度曲線とニッケル崩壊の監査</td><td>L=λNiNNiQNi+λCoNCoQCo</td><td>連鎖が光る</td><td><strong>1.2728×10³⁵</strong></td></tr>
+<tr><td>③膨張とドップラーの監査</td><td>v=cΔλ/λ0・R=vt・T=(L/4πσR²)^1/4</td><td>膨張が測る</td><td><strong>9729.9101</strong></td></tr>
+<tr><td>④標準光源と距離の監査</td><td>μ=m-M・d=10^(μ/5+1)</td><td>明るさが距離を測る</td><td><strong>22.9087</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>折れ曲がり・傾き5</td><td>2つの半減期</td><td><strong>1.5666</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠4つ</td><td><strong>6567.0818</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から質量・距離へ</td><td>M(Ni)の逆算</td><td><strong>0.0700</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>M・M(Ni)・vの変化</td><td>答えの移動</td><td><strong>6.3241×10⁴⁶</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-supernovaElementsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Egrav3.0988×10⁴⁶J、L1.2728×10³⁵W、v9729.9101km/s、d22.9087Mpc、グラフ1.5666、罠6567.0818、逆算0.0700Msun、変化6.3241×10⁴⁶Jと光度のはしごの対数棒。"></svg>
+<script type="application/json" id="scene-supernovaElementsAuditMap-map">{"type":"supernovaElementsAuditMap","G":6.674e-11,"cL":299800000,"MsunKg":1.989e+30,"pcM":3.086e+16,"eVJ":1.602e-19,"sigmaSB":5.67e-08,"amuKg":1.6605e-27,"auM":149600000000,"bWien":0.002898,"dayS":86400,"mCoreMsun":1.4,"rCoreIM":5000000,"rCoreFM":10000,"fracNu":0.99,"fracKin":0.009,"fracLight":0.001,"eNuMeV":15,"distKpc":51.4,"mNiMsun":0.07,"tHalfNiD":6.077,"qNiMeV":1.72,"tHalfCoD":77.2,"qCoMeV":3.61,"lam0Nm":656.3,"lamObsNm":635,"tExpD":20,"mAbsB":-19.3,"mApp":12.5,"h0KmsMpc":70,"mCore1Msun":1,"mChMsun":1.44,"mCore2Msun":2,"galRateYr":100,"galYears":10000000000,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「崩壊」「連鎖」「膨張」「標準光源」で切ることです。LR の結合エネルギーの監査と IF の半減期の監査は、どちらも本問の橋渡し量 Egrav と L につながります。図では、8つのスライスと橋渡し量、光度のはしごの対数棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>Egrav = 3.0988×10⁴⁶ J と M(Ni) = 0.0700 Msun です。次の①では、重力崩壊とエネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①Egrav 3.0988×10⁴⁶ J、②L 1.2728×10³⁵ W、③v 9729.9101 km/s、④d 22.9087 Mpc、⑤グラフ 1.5666、⑥罠 6567.0818、⑦逆算 0.0700 Msun、⑧変化 6.3241×10⁴⁶ J と橋渡し量「M・Egrav・M(Ni)・L・v・R・T・d・μ」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 重力崩壊とエネルギーの監査：99%はニュートリノとして逃げる</h2>
+<p>重力崩壊とエネルギーを監査します。鉄コア（M = 1.4000 Msun）が Ri = 5.0000×10⁶ m から Rf = 1.0000×10⁴ m へ崩壊すると、解放される重力エネルギーは Egrav = (3/5)GM²(1/Rf-1/Ri) = <strong>3.0988×10⁴⁶ J</strong> です。半径比は Ri/Rf = <strong>500.0000</strong> で、Egrav は Mc² の <strong>0.1238</strong>、核子あたり <strong>115.3472 MeV</strong> にあたります。配分は、ニュートリノ 99.0000% で <strong>3.0678×10⁴⁶ J</strong>、運動エネルギー 0.9000% で <strong>2.7889×10⁴⁴ J</strong>、光 0.1000% で <strong>3.0988×10⁴³ J</strong> です。私たちが見ている光は、解放エネルギーの 1000 分の 1 にすぎません。ニュートリノの平均エネルギーを 15.0000 MeV とすると、個数は Nν = <strong>1.2767×10⁵⁸ 個</strong> です。SN1987A の距離 51.4000 kpc（<strong>1.5862×10²¹ m</strong>）では、フルエンスは Nν/(4πD²) = <strong>4.0378×10¹⁰ /cm²</strong> になります。LR の Ebind = (3/5)GM²/R と式は共通ですが、LR は R = 12000.0000 m での値であり、本問は Rf = 10000.0000 m の項から Ri の項を引くため、値が一致とは言いません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Egrav・配分</td><td>3.0988×10⁴⁶ J・3.0678×10⁴⁶・2.7889×10⁴⁴・3.0988×10⁴³ J</td><td>ν99%・運動0.9%・光0.1%</td></tr>
+<tr><td>Nν・フルエンス</td><td>1.2767×10⁵⁸ 個・4.0378×10¹⁰ /cm²</td><td>⟨Eν⟩=15 MeV・51.4 kpc</td></tr>
+<tr><td>Egrav/Mc²・核子あたり</td><td>0.1238・115.3472 MeV</td><td>Ri/Rf=500.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-supernovaElementsAuditMap-collapse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="重力崩壊とエネルギーの監査。配分は3.0678×10⁴⁶・2.7889×10⁴⁴・3.0988×10⁴³J、Nνは1.2767×10⁵⁸個、フルエンスは4.0378×10¹⁰/cm²、崩壊の模式図。"></svg>
+<script type="application/json" id="scene-supernovaElementsAuditMap-collapse">{"type":"supernovaElementsAuditMap","G":6.674e-11,"cL":299800000,"MsunKg":1.989e+30,"pcM":3.086e+16,"eVJ":1.602e-19,"sigmaSB":5.67e-08,"amuKg":1.6605e-27,"auM":149600000000,"bWien":0.002898,"dayS":86400,"mCoreMsun":1.4,"rCoreIM":5000000,"rCoreFM":10000,"fracNu":0.99,"fracKin":0.009,"fracLight":0.001,"eNuMeV":15,"distKpc":51.4,"mNiMsun":0.07,"tHalfNiD":6.077,"qNiMeV":1.72,"tHalfCoD":77.2,"qCoMeV":3.61,"lam0Nm":656.3,"lamObsNm":635,"tExpD":20,"mAbsB":-19.3,"mApp":12.5,"h0KmsMpc":70,"mCore1Msun":1,"mChMsun":1.44,"mCore2Msun":2,"galRateYr":100,"galYears":10000000000,"phase":"collapse"}</script>
+<p>重力崩壊とエネルギーの監査をします。決め手は「配分の和が Egrav に戻ることと、光は 0.1000% だけ」です。Egrav = Ebind(Rf)-Ebind(Ri) の経路、配分の和の経路、フルエンスの m² 換算の経路、核子あたりへの往復が監査点です。監査の手順は「99.0000% がニュートリノであることを言ったか」「4.0378×10¹⁰ /cm² を言ったか」「0.1238 を言ったか」です。次の②では、残された放射性核が光ることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Egrav = 3.0988×10⁴⁶ J、光の配分 3.0988×10⁴³ J、M(Ni) = 0.0700 Msun です。次の②では、光度曲線とニッケル崩壊を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Egrav = 3.0988×10⁴⁶ J（配分は ν 3.0678×10⁴⁶ J・運動 2.7889×10⁴⁴ J・光 3.0988×10⁴³ J）、Nν = 1.2767×10⁵⁸ 個・フルエンス 4.0378×10¹⁰ /cm²、Egrav/Mc² = 0.1238・核子あたり 115.3472 MeV・Ri/Rf = 500.0000 であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div><div class="step" id="step2">
+<h2>② 光度曲線とニッケル崩壊の監査：連鎖が光を決める</h2>
+<p>光度曲線とニッケル崩壊を監査します。爆発で作られた 56Ni（M(Ni) = 0.0700 Msun、核の個数 N0 = <strong>1.4973×10⁵⁴ 個</strong>）は、56Ni→56Co→56Fe の2段階連鎖で崩壊します。崩壊定数は λNi = <strong>1.1406×10⁻¹ /日</strong>（平均寿命 <strong>8.7673 日</strong>）、λCo = <strong>8.9786×10⁻³ /日</strong>（平均寿命 <strong>111.3761 日</strong>）です。Bateman 解で光度 L = λNiNNiQNi+λCoNCoQCo を計算すると、L(0) = <strong>5.4465×10³⁵ W</strong>、L(10日) = <strong>2.3215×10³⁵ W</strong>、L(20日) = <strong>1.2728×10³⁵ W</strong>、L(30日) = <strong>8.9205×10³⁴ W</strong>、L(100日) = <strong>3.9801×10³⁴ W</strong>、L(150日) = <strong>2.5402×10³⁴ W</strong>、L(200日) = <strong>1.6215×10³⁴ W</strong>、L(300日) = <strong>6.6065×10³³ W</strong> です。20日では組成は Ni <strong>0.1022</strong>・Co <strong>0.7961</strong>・Fe <strong>0.1017</strong> で、光度の内訳は Ni分 <strong>5.5642×10³⁴ W</strong>・Co分 <strong>7.1640×10³⁴ W</strong> と、すでに Co分が Ni分の <strong>1.2875 倍</strong>を上回ります。Co の割合は <strong>24.1895 日</strong>で最大 <strong>0.8048</strong> になります。末期の傾きは Co の半減期で決まり、L150/L200 = <strong>1.5666</strong> は Co 単独の比と表示4桁で一致し、100〜300日の実効半減期は <strong>77.1946 日</strong>、等級の低下率は 100 日あたり <strong>0.9748 mag</strong> です。初期の実効半減期は 0〜10日で <strong>8.1283 日</strong>、10〜30日で <strong>14.4941 日</strong>と、2つの半減期のあいだを移っていきます。崩壊の総エネルギーは <strong>1.2785×10⁴² J</strong> で、最終的に生成される 56Fe は <strong>0.0700 Msun</strong> です。これが元素の起源です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>L(0・20・100・300日)</td><td>5.4465×10³⁵・1.2728×10³⁵・3.9801×10³⁴・6.6065×10³³ W</td><td>Bateman解</td></tr>
+<tr><td>組成（20日）・内訳</td><td>0.1022・0.7961・0.1017・5.5642×10³⁴対7.1640×10³⁴ W</td><td>Co分が上回る</td></tr>
+<tr><td>末期の傾き</td><td>L150/L200=1.5666・実効半減期77.1946日・0.9748 mag/100日</td><td>Coの半減期</td></tr>
+<tr><td>56Fe・総エネルギー</td><td>0.0700 Msun・1.2785×10⁴² J</td><td>元素の起源</td></tr>
+</table>
+<svg class="fig" data-scene="scene-supernovaElementsAuditMap-nickel" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光度曲線とニッケル崩壊の監査。Lは5.4465×10³⁵から6.6065×10³³W、20日の組成は0.1022・0.7961・0.1017、内訳は5.5642×10³⁴と7.1640×10³⁴W、連鎖の箱。"></svg>
+<script type="application/json" id="scene-supernovaElementsAuditMap-nickel">{"type":"supernovaElementsAuditMap","G":6.674e-11,"cL":299800000,"MsunKg":1.989e+30,"pcM":3.086e+16,"eVJ":1.602e-19,"sigmaSB":5.67e-08,"amuKg":1.6605e-27,"auM":149600000000,"bWien":0.002898,"dayS":86400,"mCoreMsun":1.4,"rCoreIM":5000000,"rCoreFM":10000,"fracNu":0.99,"fracKin":0.009,"fracLight":0.001,"eNuMeV":15,"distKpc":51.4,"mNiMsun":0.07,"tHalfNiD":6.077,"qNiMeV":1.72,"tHalfCoD":77.2,"qCoMeV":3.61,"lam0Nm":656.3,"lamObsNm":635,"tExpD":20,"mAbsB":-19.3,"mApp":12.5,"h0KmsMpc":70,"mCore1Msun":1,"mChMsun":1.44,"mCore2Msun":2,"galRateYr":100,"galYears":10000000000,"phase":"nickel"}</script>
+<p>光度曲線とニッケル崩壊の監査をします。決め手は「末期の傾きは Co の半減期で決まる」です。λ を秒単位で書く経路、L = Ni分+Co分 の経路、組成の和 = 1 の経路、実効半減期の経路が監査点です。監査の手順は「1.5666 を言ったか」「20日で Co分が上回ることを言ったか」「77.1946 日を言ったか」です。次の③では、膨張が速さと温度を測ることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>L(20日) = 1.2728×10³⁵ W、組成 Co 0.7961、56Fe 0.0700 Msun です。次の③では、膨張とドップラーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② L は 0日 5.4465×10³⁵ W・20日 1.2728×10³⁵ W・100日 3.9801×10³⁴ W・300日 6.6065×10³³ W、20日の組成は Ni 0.1022・Co 0.7961・Fe 0.1017 で内訳は Co分 7.1640×10³⁴ W が Ni分 5.5642×10³⁴ W を上回り、L150/L200 = 1.5666・実効半減期 77.1946 日、生成される 56Fe は 0.0700 Msun であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div><div class="step" id="step3">
+<h2>③ 膨張とドップラーの監査：青方偏移が速さを測る</h2>
+<p>膨張とドップラーを監査します。Hα 線（静止波長 656.3000 nm）の吸収極小が 635.0000 nm に見えます。Δλ = <strong>21.3000 nm</strong> で、膨張速度は v = cΔλ/λ0 = <strong>9729.9101 km/s</strong>（v/c = <strong>0.0325</strong>）です。吸収は手前側の物質が作るので、この青方偏移は近づく膨張を測ります。20日では半径は R = vt = <strong>1.6813×10¹³ m</strong> = <strong>112.3883 AU</strong>（<strong>5.4482×10⁻⁴ pc</strong>）で、膨張率は 1 日あたり <strong>5.6194 AU</strong> です。L(20日) = 1.2728×10³⁵ W と R から光球の温度は T = (L/4πσR²)^1/4 = <strong>5013.8041 K</strong>、ピーク波長は λmax = b/T = <strong>578.0042 nm</strong> で、観測の可視ピークと一致します。表面の放射束は σT⁴ = <strong>3.5830×10⁷ W/m²</strong> です。温度は 10日 <strong>8240.1171 K</strong>（λmax <strong>351.6940 nm</strong>）→20日 5013.8041 K→40日 <strong>3083.8595 K</strong>（λmax <strong>939.7315 nm</strong>）→60日 <strong>2372.8649 K</strong>（λmax <strong>1221.3084 nm</strong>）と冷えていき、ピークは紫外線から可視光を経て赤外線へ移ります。半径は 10日 <strong>56.1941 AU</strong>・40日 <strong>224.7765 AU</strong> で、R ∝ t です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δλ・v・v/c</td><td>21.3000 nm・9729.9101 km/s・0.0325</td><td>青方偏移=手前側</td></tr>
+<tr><td>R（20日）・膨張率</td><td>1.6813×10¹³ m・112.3883 AU・5.6194 AU/日</td><td>R=vt</td></tr>
+<tr><td>T・λmax（20日）</td><td>5013.8041 K・578.0042 nm</td><td>可視ピークと一致</td></tr>
+<tr><td>T（10・40・60日）</td><td>8240.1171・3083.8595・2372.8649 K</td><td>冷えていく</td></tr>
+</table>
+<svg class="fig" data-scene="scene-supernovaElementsAuditMap-expansion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="膨張とドップラーの監査。吸収極小は635.0nm、vは9729.9101km/s、Rは112.3883AU、Tは5013.8041K、λmaxは578.0042nm、スペクトルの模式図。"></svg>
+<script type="application/json" id="scene-supernovaElementsAuditMap-expansion">{"type":"supernovaElementsAuditMap","G":6.674e-11,"cL":299800000,"MsunKg":1.989e+30,"pcM":3.086e+16,"eVJ":1.602e-19,"sigmaSB":5.67e-08,"amuKg":1.6605e-27,"auM":149600000000,"bWien":0.002898,"dayS":86400,"mCoreMsun":1.4,"rCoreIM":5000000,"rCoreFM":10000,"fracNu":0.99,"fracKin":0.009,"fracLight":0.001,"eNuMeV":15,"distKpc":51.4,"mNiMsun":0.07,"tHalfNiD":6.077,"qNiMeV":1.72,"tHalfCoD":77.2,"qCoMeV":3.61,"lam0Nm":656.3,"lamObsNm":635,"tExpD":20,"mAbsB":-19.3,"mApp":12.5,"h0KmsMpc":70,"mCore1Msun":1,"mChMsun":1.44,"mCore2Msun":2,"galRateYr":100,"galYears":10000000000,"phase":"expansion"}</script>
+<p>膨張とドップラーの監査をします。決め手は「分母は静止波長 λ0 で、吸収は手前側」です。v/c = Δλ/λ0 の経路、R = vt の経路、L = 4πσR²T⁴ への往復、λmax·T = b の往復が監査点です。監査の手順は「9729.9101 km/s を言ったか」「578.0042 nm が可視であることを言ったか」「厳密な R から T を出したか」です。次の④では、標準光源が距離を測ることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>v = 9729.9101 km/s、R = 112.3883 AU、T = 5013.8041 K、λmax = 578.0042 nm です。次の④では、標準光源と距離を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Δλ = 21.3000 nm・v = 9729.9101 km/s（v/c = 0.0325）、R = 1.6813×10¹³ m = 112.3883 AU・膨張率 5.6194 AU/日、T = 5013.8041 K・λmax = 578.0042 nm で可視ピークと一致し、温度は 10日 8240.1171 K から 40日 3083.8595 K へ下がることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div><div class="step" id="step4">
+<h2>④ 標準光源と距離の監査：明るさが距離を測る</h2>
+<p>標準光源と距離を監査します。Ia型超新星は絶対等級 MB = -19.3000 の標準光源として扱います。見かけの等級 m = 12.5000 との差、距離指数は μ = m-MB = <strong>31.8000</strong> です。距離は d = 10^(μ/5+1) = <strong>2.2909×10⁷ pc</strong> = <strong>22.9087 Mpc</strong> です。ハッブル則 vH = H0d（H0 = 70.0000 km/s/Mpc）から後退速度は <strong>1603.6074 km/s</strong>、赤方偏移は z = vH/c = <strong>5.3489×10⁻³</strong> です。距離のはしごは「視等級 m → 距離指数 μ → 距離 d → 後退速度 vH」とつながり、各段は往復で確かめられます。LN の距離のはしごの監査とは違い、本問は Ia型という1つの標準光源に絞り、その明るさの物理である Ni 崩壊（②）まで監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>m・MB・μ</td><td>12.5000・-19.3000・31.8000</td><td>μ=m-MB</td></tr>
+<tr><td>d</td><td>2.2909×10⁷ pc・22.9087 Mpc</td><td>10^(μ/5+1)</td></tr>
+<tr><td>vH・z</td><td>1603.6074 km/s・5.3489×10⁻³</td><td>vH=H0d・z=vH/c</td></tr>
+</table>
+<svg class="fig" data-scene="scene-supernovaElementsAuditMap-distance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="標準光源と距離の監査。μは31.8000、dは22.9087Mpc、vHは1603.6074km/s、zは5.3489×10⁻³、距離のはしごの箱。"></svg>
+<script type="application/json" id="scene-supernovaElementsAuditMap-distance">{"type":"supernovaElementsAuditMap","G":6.674e-11,"cL":299800000,"MsunKg":1.989e+30,"pcM":3.086e+16,"eVJ":1.602e-19,"sigmaSB":5.67e-08,"amuKg":1.6605e-27,"auM":149600000000,"bWien":0.002898,"dayS":86400,"mCoreMsun":1.4,"rCoreIM":5000000,"rCoreFM":10000,"fracNu":0.99,"fracKin":0.009,"fracLight":0.001,"eNuMeV":15,"distKpc":51.4,"mNiMsun":0.07,"tHalfNiD":6.077,"qNiMeV":1.72,"tHalfCoD":77.2,"qCoMeV":3.61,"lam0Nm":656.3,"lamObsNm":635,"tExpD":20,"mAbsB":-19.3,"mApp":12.5,"h0KmsMpc":70,"mCore1Msun":1,"mChMsun":1.44,"mCore2Msun":2,"galRateYr":100,"galYears":10000000000,"phase":"distance"}</script>
+<p>標準光源と距離の監査をします。決め手は「対数の底は 10 で、μ = 5log10(d/pc)-5 の往復」です。μ への往復、vH = H0d の経路、z = vH/c の経路が監査点です。監査の手順は「31.8000 を言ったか」「22.9087 Mpc を言ったか」「5.3489×10⁻³ を言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>μ = 31.8000、d = 22.9087 Mpc、vH = 1603.6074 km/s です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ μ = 31.8000・d = 2.2909×10⁷ pc = 22.9087 Mpc・vH = 1603.6074 km/s・z = 5.3489×10⁻³ で、μ = 5log10(d/pc)-5 の往復が成り立つことを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div><div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の log L 対 t の図は、初期の急傾斜（Ni、半減期 6.0770 日）から末期の緩傾斜（Co、半減期 77.2000 日）へ折れ曲がります。末期の傾きは log10 で 1 日あたり <strong>-0.0039</strong> で、実効半減期 77.1946 日として読み取れます。Ni 単独の破線は 45 日付近で図の下端を抜け、Co の破線は末期の実線に重なります。B の組成の図では、Ni が減り、Co が 24.1895 日で最大 0.8048 になり、Fe が 100 日で 0.5577 まで増えます。C の T-t の図では、温度が 10日 8240.1171 K から 40日 3083.8595 K へ下がり、20日の点で λmax = 578.0042 nm です。D の μ-log d の図は傾き <strong>5</strong> の直線で、Ia の点（22.9087 Mpc）が直線上に乗り、対数の底を取り違えた罠の点は同じ μ のまま水平にずれます。曲線と直線の端点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:logL-t図</td><td>末期の傾き-0.0039/日</td><td>実効半減期77.1946日</td></tr>
+<tr><td>B:組成図</td><td>Co最大0.8048（24.1895日）</td><td>Ni→Co→Fe</td></tr>
+<tr><td>C:T-t図</td><td>8240.1171→3083.8595 K</td><td>λmax578.0042nm</td></tr>
+<tr><td>D:μ-logd図</td><td>傾き5</td><td>罠は水平にずれる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-supernovaElementsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。logL-tの折れ曲がりと末期の傾き、組成のCo最大0.8048、T-tの冷却、μ-logdの傾き5と罠の水平のずれ。"></svg>
+<script type="application/json" id="scene-supernovaElementsAuditMap-graph">{"type":"supernovaElementsAuditMap","G":6.674e-11,"cL":299800000,"MsunKg":1.989e+30,"pcM":3.086e+16,"eVJ":1.602e-19,"sigmaSB":5.67e-08,"amuKg":1.6605e-27,"auM":149600000000,"bWien":0.002898,"dayS":86400,"mCoreMsun":1.4,"rCoreIM":5000000,"rCoreFM":10000,"fracNu":0.99,"fracKin":0.009,"fracLight":0.001,"eNuMeV":15,"distKpc":51.4,"mNiMsun":0.07,"tHalfNiD":6.077,"qNiMeV":1.72,"tHalfCoD":77.2,"qCoMeV":3.61,"lam0Nm":656.3,"lamObsNm":635,"tExpD":20,"mAbsB":-19.3,"mApp":12.5,"h0KmsMpc":70,"mCore1Msun":1,"mChMsun":1.44,"mCore2Msun":2,"galRateYr":100,"galYears":10000000000,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「折れ曲がりが2つの半減期を分け、μ-logd の傾きは 5」です。末期の傾きと Co の λ の一致、組成の和 = 1、T-t の端点、Ia の点が直線上にあることが監査点です。監査の手順は「折れ曲がりの位置を言ったか」「傾き 5 を言ったか」「罠の点のずれ方を言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>末期の実効半減期 77.1946 日、傾き 5、Co最大 0.8048 です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は Ni から Co へ折れ曲がり末期の実効半減期は 77.1946 日、B は Co が 24.1895 日で最大 0.8048、C は温度が 8240.1171 K から 3083.8595 K へ下がり、D は傾き 5 で Ia の点が直線上に乗ることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div><div class="step" id="step6">
+<h2>⑥ 罠の監査：4つの取り違えを数値で見る</h2>
+<p>罠を監査します。①Egrav の 3/5 と Ri を無視する：GM²/Rf = <strong>5.1750×10⁴⁶ J</strong> と <strong>1.6700 倍</strong>の過大評価です（正しくは 3.0988×10⁴⁶ J）。内訳は、3/5 を落とすだけで <strong>1.6667 倍</strong>、Ri の項を落とすだけで <strong>1.0020 倍</strong>で、積が 1.6700 倍になります。②末期に Ni の半減期を使う：Ni 単独で 100 日を計算すると <strong>6.0607×10³⁰ W</strong> と <strong>6567.0818 倍</strong>の過小評価です（正しくは Co が支える 3.9801×10³⁴ W）。③ドップラーの符号と分母を取り違える：符号を逆にすると後退と誤読し、分母に λobs を使うと v = <strong>10056.2835 km/s</strong> と <strong>1.0335 倍</strong>（<strong>3.3543%</strong>）の過大評価です（正しくは λ0 で割る 9729.9101 km/s）。④距離指数の対数の底を取り違える：自然対数で計算すると d = <strong>1571.8366 pc</strong> と <strong>14574.4647 倍</strong>の過小評価です（正しくは常用対数で 2.2909×10⁷ pc）。②と④は桁が変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①Egrav 3/5・Ri</td><td>5.1750×10⁴⁶ 対 3.0988×10⁴⁶ J</td><td>1.6700倍（1.6667×1.0020）</td></tr>
+<tr><td>②L100 Ni単独</td><td>6.0607×10³⁰ 対 3.9801×10³⁴ W</td><td>6567.0818倍</td></tr>
+<tr><td>③v 分母</td><td>10056.2835 対 9729.9101 km/s</td><td>1.0335倍・3.3543%</td></tr>
+<tr><td>④d 対数の底</td><td>1571.8366 対 2.2909×10⁷ pc</td><td>14574.4647倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-supernovaElementsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。5.1750×10⁴⁶対3.0988×10⁴⁶J、6.0607×10³⁰対3.9801×10³⁴W、10056.2835対9729.9101km/s、1571.8366対2.2909×10⁷pcと倍率の棒。"></svg>
+<script type="application/json" id="scene-supernovaElementsAuditMap-trap">{"type":"supernovaElementsAuditMap","G":6.674e-11,"cL":299800000,"MsunKg":1.989e+30,"pcM":3.086e+16,"eVJ":1.602e-19,"sigmaSB":5.67e-08,"amuKg":1.6605e-27,"auM":149600000000,"bWien":0.002898,"dayS":86400,"mCoreMsun":1.4,"rCoreIM":5000000,"rCoreFM":10000,"fracNu":0.99,"fracKin":0.009,"fracLight":0.001,"eNuMeV":15,"distKpc":51.4,"mNiMsun":0.07,"tHalfNiD":6.077,"qNiMeV":1.72,"tHalfCoD":77.2,"qCoMeV":3.61,"lam0Nm":656.3,"lamObsNm":635,"tExpD":20,"mAbsB":-19.3,"mApp":12.5,"h0KmsMpc":70,"mCore1Msun":1,"mChMsun":1.44,"mCore2Msun":2,"galRateYr":100,"galYears":10000000000,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。3/5 と Ri の項、2段階連鎖、分母 λ0、対数の底 10 が監査点です。監査の手順は「4組すべてで誤りと正しい値を言ったか」「1.6700 倍の内訳を言ったか」「6567.0818 倍と 14574.4647 倍の比を言ったか」です。次の⑦では、観測から質量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Egrav = 3.0988×10⁴⁶ J、L100 = 3.9801×10³⁴ W、v = 9729.9101 km/s、d = 22.9087 Mpc です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①5.1750×10⁴⁶ 対 3.0988×10⁴⁶ J（1.6700 倍）、②6.0607×10³⁰ 対 3.9801×10³⁴ W（6567.0818 倍）、③10056.2835 対 9729.9101 km/s（1.0335 倍）、④1571.8366 対 2.2909×10⁷ pc（14574.4647 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div><div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から質量へ戻る</h2>
+<p>逆算を監査します。L(150日) = 2.5402×10³⁴ W からは、1 Msun あたりの光度 <strong>3.6289×10³⁵ W</strong> で割って M(Ni) = <strong>0.0700 Msun</strong> が戻ります。Egrav = 3.0988×10⁴⁶ J からは、Mcore = √(Egrav/((3/5)G(1/Rf-1/Ri))) = <strong>1.4000 Msun</strong> が戻ります。吸収極小 635.0000 nm からは v = <strong>9729.9101 km/s</strong> が戻り、逆にこの v から λobs = 635.0000 nm が戻ります。μ = 31.8000 からは d = <strong>22.9087 Mpc</strong> が戻り、m = 12.5000 への往復も成り立ちます。感度は、L が +1.0000% ずれると M(Ni) は <strong>1.0100 倍</strong>、Egrav が +1.0000% ずれると Mcore は <strong>1.0050 倍</strong>、等級が 0.1000 mag ずれると d は <strong>1.0471 倍</strong>、吸収極小が 1.0000 nm ずれると v は <strong>456.8033 km/s</strong> ずれます。M(Ni) は光度に比例するので、光度の測定誤差がそのまま質量の誤差になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>L150からのM(Ni)</td><td>0.0700 Msun</td><td>3.6289×10³⁵ W/Msun（往復）</td></tr>
+<tr><td>EgravからのMcore</td><td>1.4000 Msun</td><td>√の逆算</td></tr>
+<tr><td>λminからのv・μからのd</td><td>9729.9101 km/s・22.9087 Mpc</td><td>往復で確認</td></tr>
+<tr><td>感度</td><td>1.0100倍・1.0050倍・1.0471倍・456.8033 km/s</td><td>L・E・mag・nm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-supernovaElementsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。L150からM(Ni)0.0700Msun、EgravからMcore1.4000Msun、λminからv9729.9101km/s、μからd22.9087Mpc、逆算値の棒。"></svg>
+<script type="application/json" id="scene-supernovaElementsAuditMap-inverse">{"type":"supernovaElementsAuditMap","G":6.674e-11,"cL":299800000,"MsunKg":1.989e+30,"pcM":3.086e+16,"eVJ":1.602e-19,"sigmaSB":5.67e-08,"amuKg":1.6605e-27,"auM":149600000000,"bWien":0.002898,"dayS":86400,"mCoreMsun":1.4,"rCoreIM":5000000,"rCoreFM":10000,"fracNu":0.99,"fracKin":0.009,"fracLight":0.001,"eNuMeV":15,"distKpc":51.4,"mNiMsun":0.07,"tHalfNiD":6.077,"qNiMeV":1.72,"tHalfCoD":77.2,"qCoMeV":3.61,"lam0Nm":656.3,"lamObsNm":635,"tExpD":20,"mAbsB":-19.3,"mApp":12.5,"h0KmsMpc":70,"mCore1Msun":1,"mChMsun":1.44,"mCore2Msun":2,"galRateYr":100,"galYears":10000000000,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。M(Ni) の往復、Mcore の往復、λobs への往復、m への往復、感度の往復が監査点です。監査の手順は「4つの経路で元の値が戻ることを言ったか」「感度の 1.0100 倍と 1.0050 倍を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>M(Ni) = 0.0700 Msun、Mcore = 1.4000 Msun、感度 1.0100 倍・1.0050 倍 です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ L150 から M(Ni) = 0.0700 Msun、Egrav から Mcore = 1.4000 Msun、λmin から v = 9729.9101 km/s、μ から d = 22.9087 Mpc が戻り、感度は L+1% で 1.0100 倍・E+1% で 1.0050 倍・0.1000 mag で 1.0471 倍・1.0000 nm で 456.8033 km/s であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div><div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：質量が答えを動かす</h2>
+<p>変化と極限を監査します。M(Ni) を 2 倍にすると光度は 2 倍（L(20日) = <strong>2.5456×10³⁵ W</strong>）になり、等級は Δm = <strong>-0.7526 mag</strong> 明るくなります。半分では <strong>6.3641×10³⁴ W</strong>・Δm = <strong>0.7526 mag</strong> です。コア質量を 2.0000 Msun にすると Egrav = <strong>6.3241×10⁴⁶ J</strong> と <strong>2.0408 倍</strong>（M² 比例）になり、1.0000 Msun では <strong>1.5810×10⁴⁶ J</strong>（<strong>0.5102 倍</strong>）です。チャンドラセカール限界 1.4400 Msun では Egrav = <strong>3.2784×10⁴⁶ J</strong>（<strong>1.0580 倍</strong>）で、モデルではこの質量が Ia型（熱核暴走）と重力崩壊型の境目とされます。Egrav の順序は 2.0000 Msun の 6.3241×10⁴⁶ J &gt; 1.4400 Msun の 3.2784×10⁴⁶ J &gt; 1.4000 Msun の 3.0988×10⁴⁶ J &gt; 1.0000 Msun の 1.5810×10⁴⁶ J です。膨張速度を 2 倍にすると、20日の温度は <strong>3545.2949 K</strong>（1/√2 倍）、λmax は <strong>817.4214 nm</strong> になります。距離を 2 倍にすると μ は <strong>1.5051</strong> 増え、m = <strong>14.0051</strong> になります。銀河の鉄の蓄積は、100 年に 1 回の超新星が 1.0000×10¹⁰ 年続くと 1.0000×10⁸ 回 × 0.0700 Msun = <strong>7.0000×10⁶ Msun</strong> の 56Fe（1 年あたり <strong>7.0000×10⁻⁴ Msun</strong>）になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Ni2倍・半分</td><td>2.5456×10³⁵・6.3641×10³⁴ W</td><td>Δm=-0.7526・0.7526 mag</td></tr>
+<tr><td>コア2.0・1.44・1.0 Msun</td><td>6.3241×10⁴⁶・3.2784×10⁴⁶・1.5810×10⁴⁶ J</td><td>2.0408・1.0580・0.5102倍</td></tr>
+<tr><td>v2倍・距離2倍</td><td>3545.2949 K・817.4214 nm・m=14.0051</td><td>T∝v^-1/2・μ+1.5051</td></tr>
+<tr><td>鉄の蓄積</td><td>7.0000×10⁶ Msun</td><td>7.0000×10⁻⁴ Msun/yr</td></tr>
+</table>
+<svg class="fig" data-scene="scene-supernovaElementsAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。Ni2倍は2.5456×10³⁵W、2.0Msunは6.3241×10⁴⁶J、v2倍は3545.2949K、鉄の蓄積は7.0000×10⁶Msun。"></svg>
+<script type="application/json" id="scene-supernovaElementsAuditMap-limit">{"type":"supernovaElementsAuditMap","G":6.674e-11,"cL":299800000,"MsunKg":1.989e+30,"pcM":3.086e+16,"eVJ":1.602e-19,"sigmaSB":5.67e-08,"amuKg":1.6605e-27,"auM":149600000000,"bWien":0.002898,"dayS":86400,"mCoreMsun":1.4,"rCoreIM":5000000,"rCoreFM":10000,"fracNu":0.99,"fracKin":0.009,"fracLight":0.001,"eNuMeV":15,"distKpc":51.4,"mNiMsun":0.07,"tHalfNiD":6.077,"qNiMeV":1.72,"tHalfCoD":77.2,"qCoMeV":3.61,"lam0Nm":656.3,"lamObsNm":635,"tExpD":20,"mAbsB":-19.3,"mApp":12.5,"h0KmsMpc":70,"mCore1Msun":1,"mChMsun":1.44,"mCore2Msun":2,"galRateYr":100,"galYears":10000000000,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「M(Ni)・Mcore・v・d の4つの変化を分ける」です。L ∝ M(Ni) の経路、Egrav ∝ M² の経路、T ∝ v^-1/2 の経路、距離 2 倍で μ が 1.5051 増える経路が監査点です。監査の手順は「-0.7526 mag を言ったか」「1.0580 倍を言ったか」「7.0000×10⁶ Msun を言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Ni 2倍で Δm = -0.7526 mag、2.0000 Msun で Egrav = 6.3241×10⁴⁶ J、銀河の鉄の蓄積は 7.0000×10⁶ Msun です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Ni 2倍では L = 2.5456×10³⁵ W・Δm = -0.7526 mag、コア 2.0000 Msun では Egrav = 6.3241×10⁴⁶ J（2.0408 倍）・1.4400 Msun では 3.2784×10⁴⁶ J（1.0580 倍）、v 2倍では T = 3545.2949 K・λmax = 817.4214 nm、距離 2倍では m = 14.0051、鉄の蓄積は 7.0000×10⁶ Msun であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：超新星と元素の起源を監査しました。①重力崩壊とエネルギーでは、Egrav = 3.0988×10⁴⁶ J と配分を見ました。②光度曲線とニッケル崩壊では、L(20日) = 1.2728×10³⁵ W と末期の実効半減期 77.1946 日を見ました。③膨張とドップラーでは、v = 9729.9101 km/s と T = 5013.8041 K・λmax = 578.0042 nm を見ました。④標準光源と距離では、μ = 31.8000 と d = 22.9087 Mpc を見ました。⑤グラフでは、折れ曲がりと傾き 5 の直線を見ました。⑥罠では、3/5・連鎖・分母・底の4つの取り違えを数値で見ました。⑦逆算では、M(Ni) = 0.0700 Msun の往復と感度を見ました。⑧変化と極限では、Egrav ∝ M² と鉄の蓄積 7.0000×10⁶ Msun を見ました。崩壊が光を生み、膨張が距離を測る、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="neutron-star-pulsar-audit-map.html">組み合わせ問題LR：切り分けマップ第151問 中性子星とパルサーの監査——密度が重力を決め、回転の衰えが磁場を測る：切り分けマップ→密度と重力の監査→回転と光円筒の監査→スピンダウンと磁場の監査→連星と重力波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LR とは違い、LR は崩壊の産物の密度が重力を決める監査で、本問は崩壊のエネルギーと放射性崩壊の光の監査です。Ebind = (3/5)GM²/R の式は共通です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は恒星の質量が光度と寿命を決める監査で、本問は最期の爆発が元素を作る監査です）、<a href="half-life-audit-map.html">組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定</a>（IF とは違い、IF は1種類の核種の崩壊の監査で、本問は2段階連鎖が光度を決める監査です）、<a href="galaxy-expansion-audit-map.html">組み合わせ問題LN：切り分けマップ第147問 銀河と宇宙膨張の監査——距離のはしごが膨張を測り、赤方偏移が過去を測る：切り分けマップ→距離のはしごの監査→標準光源の監査→超新星とハッブル則の監査→赤方偏移の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LN とは違い、LN は距離のはしご全体の監査で、本問は Ia型1つの標準光源とその物理の監査です）</p>
+<p>前問：<a href="blackhole-accretion-audit-map.html">組み合わせ問題LS：切り分けマップ第152問 ブラックホール降着円盤とジェットの監査——重力が熱を生み、影が質量を測る：切り分けマップ→重力半径とISCOの監査→エディントン光度と降着率の監査→円盤温度とスペクトルの監査→ジェットと影の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSupernovaElementsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
