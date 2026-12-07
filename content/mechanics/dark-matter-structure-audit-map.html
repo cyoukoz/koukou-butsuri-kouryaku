@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LP：切り分けマップ第149問 暗黒物質と構造形成の監査——見えない質量が銀河を回し、ゆらぎを育てる：切り分けマップ→回転曲線の監査→銀河団と重力レンズの監査→物質量の監査→構造形成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LP：切り分けマップ第149問 暗黒物質と構造形成の監査——見えない質量が銀河を回し、ゆらぎを育てる：切り分けマップ→回転曲線の監査→銀河団と重力レンズの監査→物質量の監査→構造形成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>暗黒物質と構造形成を監査します。設定は、G = 6.6743×10⁻¹¹（SI）、太陽質量 1.9885×10³⁰ kg（厳密値 1.98847×10³⁰ kg）、1 pc = 3.085677581491367×10¹⁶ m、c = 299792458 m/s、銀河の回転速度 v = 220.0000 km/s（半径によらず平坦、LN と同じ）、光る質量のモデル M_lum = 6.0000×10¹⁰ Msun（8.0000 kpc の内側にすべてあるモデル値）、銀河団の速度分散 σ = 1000.0000 km/s・半径 R = 1.0000 Mpc（モデル値）、レンズの幾何 Dl = 1.0000 Gpc・Ds = 2.0000 Gpc・Dls = 1.0000 Gpc（ユークリッド幾何のモデル）、銀河レンズの質量 1.0000×10¹¹ Msun、Ωb h² = 0.0224・Ωc h² = 0.1200・h = 0.7000（モデル値）、η = 6.1000×10⁻¹⁰・nγ = 410.5008 /cm³・ρc = 9.2039×10⁻²⁷ kg/m³・mp = 1.67262192369×10⁻²⁷ kg・zeq = 3259.8696・rs = 144.3867 Mpc（LO の値）、再結合 zrec = 1100.0000、再結合時のゆらぎ δrec = 1.0000×10⁻⁵（モデル値）、放射期の暗黒物質の井戸の対数成長 ×10.0000（モデル値）、球崩壊のしきい値 δc = 1.6860（モデル値）、MOND の a0 = 1.2000×10⁻¹⁰ m/s²（モデル値）、WIMP 質量 100.0000 GeV・凍結 x = 20.0000・⟨σv⟩ = 3.0000×10⁻²⁶ cm³/s（熱的モデル、Ωc h² ∝ 1/⟨σv⟩ のモデル比例）、Xe-131 核は核子131個×0.9315 GeV（モデル値）、局所の暗黒物質密度 0.3000 GeV/cm³（モデル値、1 eV/c² = 1.78266192×10⁻³⁶ kg）です。求めるものは、(1) 回転曲線、(2) 銀河団と重力レンズ、(3) 物質量、(4) 構造形成、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、平坦な回転曲線は 25.0000 kpc の内側に <strong>2.8133×10¹¹ Msun</strong> を要求し（8.0000 kpc の <strong>3.1250 倍</strong>）、銀河団のレンズは <strong>53.2942 arcsec</strong>、バリオンは物質の <strong>0.1573</strong> だけ、バリオンだけではゆらぎが <strong>90.8265 倍</strong>足りません。核心は、<strong>見えない質量が銀河を回し、ゆらぎを育てる</strong>という切り分けです。LN（銀河と宇宙膨張）とは違い、LN は距離のはしごで膨張を測る監査で、本問は LN の平坦な回転曲線の先にある質量の監査です。LO（CMBと初期宇宙）とは違い、LO は光が自由になった温度の監査で、本問は LO の再結合の先にある構造の成長の監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「平坦な回転曲線は一定密度だ」と思うこと</strong>です。平坦曲線の密度は ρ ∝ r⁻² で、一定密度なら 25.0000 kpc で 687.5000 km/s になります。2つ目は、<strong>「質量は光る縁で止まる」と思うこと</strong>です。M(&lt;r) は 25.0000 kpc まで 3.1250 倍に増え続けます。3つ目は、<strong>「暗い＝光を吸収する」と思うこと</strong>です。暗黒物質は電磁相互作用を持たず透明で、吸収分率は 0.0000 です（モデル）。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、M(&lt;r) = v²r/G、平坦曲線の密度 ρ = v²/(4πGr²)、銀河団のビリアル質量 M = 3σ²R/G、アインシュタイン半径 θE = √(4GM/c²·Dls/(DlDs))（ユークリッド幾何のモデル）、Ω = Ωh²/h²、ρb = η·nγ·mp、物質期の成長 δ ∝ a、放射期の対数成長 ×10.0000（モデル値）、球崩壊 δc = 1.6860 とビリアル密度 18π² = 177.6529（モデル値）、MOND の v⁴ = GMa0（深い極限のモデル比較）、WIMP の Ωc h² ∝ 1/⟨σv⟩（モデル比例）、反跳の最大エネルギー Emax = 2μ²v²/mN です。光る質量の分布・銀河団の σ と R・レンズ幾何・Ωh²・δrec・対数成長・δc・a0・WIMP の数値はモデル値（与件）です。LN の v = 220.0000 km/s・M の3値・ケプラー2値と LO の η・nγ・ρc・zeq・rs は本問の再計算と一致します（実ファイルの数値を確認済み）。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>M(<r)（8・16・25kpc）</td><td>9.0025×10¹⁰・1.8005×10¹¹・2.8133×10¹¹ Msun</td><td>v²r/G（LNと一致）</td></tr>
+<tr><td>ケプラー・光る質量のみ（25kpc）</td><td>124.4508・101.5998 km/s</td><td>観測220.0000との差</td></tr>
+<tr><td>銀河団質量・θE</td><td>6.9750×10¹⁴ Msun・53.2942 arcsec</td><td>3σ²R/G・√M</td></tr>
+<tr><td>Ωb・Ωc・fb</td><td>0.0457・0.2449・0.1573</td><td>Ωh²/h²</td></tr>
+<tr><td>成長の不足</td><td>90.8265 倍</td><td>バリオンのみ</td></tr>
+<tr><td>DMの井戸のδ0</td><td>0.3261</td><td>対数成長×10.0000</td></tr>
+</table>
+<p>土台になっている問題：<a href="galaxy-expansion-audit-map.html">組み合わせ問題LN：切り分けマップ第147問 銀河と宇宙膨張の監査——距離のはしごが膨張を測り、赤方偏移が過去を測る：切り分けマップ→距離のはしごの監査→標準光源の監査→超新星とハッブル則の監査→赤方偏移の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LN とは違い、LN は距離のはしごで膨張を測る監査で、本問は LN の回転曲線が要求する質量の監査です。LN の v = 220.0000 km/s・M = 9.0025×10¹⁰・1.8005×10¹¹・2.8133×10¹¹ Msun・ケプラー 155.5635・124.4508 km/s は本問の再計算と一致します）、<a href="cmb-early-universe-audit-map.html">組み合わせ問題LO：切り分けマップ第148問 宇宙マイクロ波背景と初期宇宙の監査——光が自由になった温度が、元素と構造の出発点を決める：切り分けマップ→黒体放射の監査→温度と時間の監査→再結合と音響尺度の監査→元素合成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LO とは違い、LO は光が自由になった温度と元素合成の監査で、本問は LO の再結合の先にある構造形成の監査です。LO の η = 6.1000×10⁻¹⁰・nγ = 410.5008 /cm³・ρc = 9.2039×10⁻²⁷ kg/m³・zeq = 3259.8696・rs = 144.3867 Mpc は本問の再計算と一致します）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で回転曲線を監査します。②で銀河団と重力レンズを監査します。③で物質量を監査します。④で構造形成を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①回転曲線の監査</td><td>M(<r)=v²r/G</td><td>平坦は質量の増加</td><td><strong>2.8133×10¹¹</strong></td></tr>
+<tr><td>②銀河団と重力レンズの監査</td><td>θE∝√M</td><td>光なしで測る</td><td><strong>53.2942</strong></td></tr>
+<tr><td>③物質量の監査</td><td>Ω=Ωh²/h²</td><td>バリオンは一部</td><td><strong>0.0457</strong></td></tr>
+<tr><td>④構造形成の監査</td><td>δ∝a</td><td>井戸が先に育つ</td><td><strong>0.3261</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>曲線の束</td><td>平坦と傾き</td><td><strong>3.1250</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>687.5000</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から質量へ</td><td>M・Ωb・δの逆算</td><td><strong>2.4558×10¹¹</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>MONDとWIMP</td><td>答えの移動</td><td><strong>175.8184</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-darkMatterStructureAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。回転曲線2.8133×10¹¹Msun、銀河団とレンズ53.2942arcsec、物質量0.0457、構造形成0.3261、グラフ3.1250、罠687.5000km/s、逆算2.4558×10¹¹Msun、変化175.8184km/sと質量のはしごの対数棒。"></svg>
+<script type="application/json" id="scene-darkMatterStructureAuditMap-map">{"type":"darkMatterStructureAuditMap","G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"cL":299792458,"vKms":220,"MlumMsun":60000000000.0,"sigKms":1000,"RclMpc":1,"DlGpc":1,"DsGpc":2,"DlsGpc":1,"MgalMsun":100000000000.0,"Obh2":0.0224,"Och2":0.12,"hHub":0.7,"eta":6.1e-10,"ngCm3":410.5008,"rhoc":9.2039e-27,"mpKg":1.67262192369e-27,"zeq":3259.8696,"zrec":1100,"dRec":1e-05,"logGrow":10,"deltaC":1.686,"a0":1.2e-10,"mWimp":100,"xFreeze":20,"sigmav":3e-26,"xeN":131,"gevNuc":0.9315,"rhoLocGeV":0.3,"eVkg":1.78266192e-36,"OmRef":0.3,"rsMpc":144.3867,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「半径」「質量」「密度パラメータ」「ゆらぎ」で切ることです。LN の回転曲線と LO の再結合は、どちらも本問の橋渡し量 M(&lt;r) と δ につながります。図では、8つのスライスと橋渡し量、質量のはしごの対数棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>回転速度 220.0000 km/s と M25 = 2.8133×10¹¹ Msun です。次の①では、回転曲線を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①回転曲線 2.8133×10¹¹ Msun、②銀河団とレンズ 53.2942 arcsec、③物質量 0.0457、④構造形成 0.3261、⑤グラフ 3.1250、⑥罠 687.5000 km/s、⑦逆算 2.4558×10¹¹ Msun、⑧変化 175.8184 km/s と橋渡し量「M(&lt;r)・v・Ωb・Ωc・δ・θE」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 回転曲線の監査：平坦は質量が増え続ける証拠</h2>
+<p>回転曲線を監査します。円運動では M(&lt;r) = v²r/G で、v = 220.0000 km/s が平坦なら M(&lt;8.0000 kpc) = <strong>9.0025×10¹⁰ Msun</strong>、M(&lt;16.0000 kpc) = <strong>1.8005×10¹¹ Msun</strong>、M(&lt;25.0000 kpc) = <strong>2.8133×10¹¹ Msun</strong> です。LN の値と一致し、比は <strong>3.1250 倍</strong>（M ∝ r）です。質量が 8.0000 kpc で止まればケプラー回転で 16.0000 kpc で <strong>155.5635 km/s</strong>、25.0000 kpc で <strong>124.4508 km/s</strong> に落ちます（LN と一致）。光る質量だけ（6.0000×10¹⁰ Msun、8.0000 kpc の内側にすべてあるモデル）では <strong>179.6047・126.9997・101.5998 km/s</strong> です。25.0000 kpc の内側の暗黒物質分率は 1 − 6.0000×10¹⁰/2.8133×10¹¹ = <strong>0.7867</strong> です。平坦曲線の密度は ρ = v²/(4πGr²) ∝ r⁻² で、8.0000 kpc で <strong>9.4700×10⁻²² kg/m³ = 1.3992×10⁷ Msun/kpc³</strong>、25.0000 kpc で <strong>9.6973×10⁻²³ kg/m³ = 1.4328×10⁶ Msun/kpc³</strong>、比は <strong>9.7656 倍</strong>（(25.0000/8.0000)²）です。一定密度ではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>M(<r)（8・16・25kpc）</td><td>9.0025×10¹⁰・1.8005×10¹¹・2.8133×10¹¹ Msun</td><td>v²r/G・比3.1250（LNと一致）</td></tr>
+<tr><td>ケプラー（16・25kpc）</td><td>155.5635・124.4508 km/s</td><td>質量が8kpcで止まる場合</td></tr>
+<tr><td>光る質量のみ（8・16・25kpc）</td><td>179.6047・126.9997・101.5998 km/s</td><td>6.0000×10¹⁰ Msun</td></tr>
+<tr><td>DM分率・ρ（8・25kpc）</td><td>0.7867・9.4700×10⁻²²・9.6973×10⁻²³ kg/m³</td><td>ρ∝r⁻²・比9.7656</td></tr>
+</table>
+<svg class="fig" data-scene="scene-darkMatterStructureAuditMap-rotation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回転曲線の監査。M(<r)は9.0025×10¹⁰・1.8005×10¹¹・2.8133×10¹¹Msun、25kpcの速度は観測220.0000・ケプラー124.4508・光る質量101.5998km/s、密度は9.4700×10⁻²²と9.6973×10⁻²³kg/m3、DM分率は0.7867。"></svg>
+<script type="application/json" id="scene-darkMatterStructureAuditMap-rotation">{"type":"darkMatterStructureAuditMap","G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"cL":299792458,"vKms":220,"MlumMsun":60000000000.0,"sigKms":1000,"RclMpc":1,"DlGpc":1,"DsGpc":2,"DlsGpc":1,"MgalMsun":100000000000.0,"Obh2":0.0224,"Och2":0.12,"hHub":0.7,"eta":6.1e-10,"ngCm3":410.5008,"rhoc":9.2039e-27,"mpKg":1.67262192369e-27,"zeq":3259.8696,"zrec":1100,"dRec":1e-05,"logGrow":10,"deltaC":1.686,"a0":1.2e-10,"mWimp":100,"xFreeze":20,"sigmav":3e-26,"xeN":131,"gevNuc":0.9315,"rhoLocGeV":0.3,"eVkg":1.78266192e-36,"OmRef":0.3,"rsMpc":144.3867,"phase":"rotation"}</script>
+<p>回転曲線の監査をします。決め手は「v が平坦なら M ∝ r」です。M → v の往復、ケプラー比 √(8.0000/r) の経路、ρ ∝ r⁻² の比が監査点です。監査の手順は「M の3値を再現したか」「ケプラーと光る質量のみの2つの落ち方を分けたか」「ρ が一定でないことを言ったか」です。次の②では、光なしで質量を測る方法を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>M25 = 2.8133×10¹¹ Msun、DM分率 0.7867、ρ ∝ r⁻² です。次の②では、銀河団と重力レンズを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① M(&lt;r) は 9.0025×10¹⁰・1.8005×10¹¹・2.8133×10¹¹ Msun（比 3.1250、LN と一致）、ケプラーは 155.5635・124.4508 km/s、光る質量のみは 179.6047・126.9997・101.5998 km/s、25.0000 kpc 内のDM分率は 0.7867、ρ は 9.4700×10⁻²²・9.6973×10⁻²³ kg/m³ で比 9.7656（ρ ∝ r⁻²）であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>② 銀河団と重力レンズの監査：光らなくても質量は測れる</h2>
+<p>銀河団と重力レンズを監査します。銀河団のビリアル質量は M = 3σ²R/G で、σ = 1000.0000 km/s・R = 1.0000 Mpc では <strong>6.9750×10¹⁴ Msun</strong> です。σ だけでは決まらず、同じ σ でも R が半分なら <strong>3.4875×10¹⁴ Msun</strong> と半分になります。重力レンズのアインシュタイン半径は θE = √(4GM/c²·Dls/(DlDs))（ユークリッド幾何のモデル）で、銀河（1.0000×10¹¹ Msun）では <strong>0.6381 arcsec</strong>、光る質量のみ（6.0000×10¹⁰ Msun）では <strong>0.4943 arcsec</strong>、銀河団では <strong>53.2942 arcsec</strong> です。比は <strong>83.5167 倍</strong>で、θE ∝ √M です。レンズは光の曲がりで全質量を測るので、レンズが光る必要はありません。回転曲線（力学）とレンズ（光の曲がり）は別のスライスで、どちらも見えない質量を要求します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>銀河団質量（R=1・0.5Mpc）</td><td>6.9750×10¹⁴・3.4875×10¹⁴ Msun</td><td>3σ²R/G（σとRの両方）</td></tr>
+<tr><td>θE（銀河・光のみ・銀河団）</td><td>0.6381・0.4943・53.2942 arcsec</td><td>√M・比83.5167</td></tr>
+<tr><td>レンズの意味</td><td>全質量を測る</td><td>光る必要はない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-darkMatterStructureAuditMap-lens" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="銀河団と重力レンズの監査。θEは銀河0.6381・光のみ0.4943・銀河団53.2942arcsec、銀河団質量は6.9750×10¹⁴MsunでR半分では3.4875×10¹⁴Msun、レンズの模式図。"></svg>
+<script type="application/json" id="scene-darkMatterStructureAuditMap-lens">{"type":"darkMatterStructureAuditMap","G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"cL":299792458,"vKms":220,"MlumMsun":60000000000.0,"sigKms":1000,"RclMpc":1,"DlGpc":1,"DsGpc":2,"DlsGpc":1,"MgalMsun":100000000000.0,"Obh2":0.0224,"Och2":0.12,"hHub":0.7,"eta":6.1e-10,"ngCm3":410.5008,"rhoc":9.2039e-27,"mpKg":1.67262192369e-27,"zeq":3259.8696,"zrec":1100,"dRec":1e-05,"logGrow":10,"deltaC":1.686,"a0":1.2e-10,"mWimp":100,"xFreeze":20,"sigmav":3e-26,"xeN":131,"gevNuc":0.9315,"rhoLocGeV":0.3,"eVkg":1.78266192e-36,"OmRef":0.3,"rsMpc":144.3867,"phase":"lens"}</script>
+<p>銀河団と重力レンズの監査をします。決め手は「θE ∝ √M で、光は要らない」です。θ² ∝ M の比、M ∝ R の比例、光のみとの比が監査点です。監査の手順は「σ だけでは質量が決まらないことを言ったか」「θE の3値を分けたか」「レンズが全質量を測ることを言ったか」です。次の③では、宇宙全体の物質量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>銀河団 6.9750×10¹⁴ Msun、θE = 53.2942 arcsec です。次の③では、物質量を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 銀河団質量は 6.9750×10¹⁴ Msun（R 半分で 3.4875×10¹⁴ Msun、σ だけでは決まらない）、θE は銀河 0.6381・光のみ 0.4943・銀河団 53.2942 arcsec（比 83.5167、θE ∝ √M）で、レンズは光る必要なく全質量を測ることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>③ 物質量の監査：バリオンは物質の一部だけ</h2>
+<p>物質量を監査します。Ω = Ωh²/h²（h = 0.7000）で、Ωb = 0.0224/0.4900 = <strong>0.0457</strong>、Ωc = 0.1200/0.4900 = <strong>0.2449</strong>、合計 <strong>0.2906</strong> です（Ωm = 0.3000 との差はモデル値の丸めとして明記します）。バリオン分率は fb = <strong>0.1573</strong>、宇宙の暗黒物質分率は <strong>0.8427</strong>、Ωc/Ωb = <strong>5.3571 倍</strong>です。LO の経路でも一致します：ρb = η·nγ·mp = <strong>4.1883×10⁻²⁸ kg/m³</strong>、Ωb(η) = ρb/ρc = <strong>0.0455</strong> で、Ωb の <strong>0.9954 倍</strong>です（BBN と CMB の2経路が一致）。しかし Ωm = 0.3000 には <strong>6.5925 倍</strong>足りません。バリオンだけでは物質量が合いません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Ωb・Ωc・合計</td><td>0.0457・0.2449・0.2906</td><td>Ωh²/h²（Ωm参照0.3000）</td></tr>
+<tr><td>fb・宇宙のDM分率・Ωc/Ωb</td><td>0.1573・0.8427・5.3571</td><td>分率の往復</td></tr>
+<tr><td>ρb・Ωb(η)</td><td>4.1883×10⁻²⁸ kg/m³・0.0455</td><td>η·nγ·mp（LOと一致）</td></tr>
+<tr><td>不足倍率</td><td>6.5925 倍</td><td>0.3000/0.0455</td></tr>
+</table>
+<svg class="fig" data-scene="scene-darkMatterStructureAuditMap-omega" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="物質量の監査。Ωb0.0457・Ωc0.2449・合計0.2906・Ωm参照0.3000、Ωb(η)0.0455、fb0.1573・宇宙のDM分率0.8427、ρb4.1883×10⁻²⁸kg/m3。"></svg>
+<script type="application/json" id="scene-darkMatterStructureAuditMap-omega">{"type":"darkMatterStructureAuditMap","G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"cL":299792458,"vKms":220,"MlumMsun":60000000000.0,"sigKms":1000,"RclMpc":1,"DlGpc":1,"DsGpc":2,"DlsGpc":1,"MgalMsun":100000000000.0,"Obh2":0.0224,"Och2":0.12,"hHub":0.7,"eta":6.1e-10,"ngCm3":410.5008,"rhoc":9.2039e-27,"mpKg":1.67262192369e-27,"zeq":3259.8696,"zrec":1100,"dRec":1e-05,"logGrow":10,"deltaC":1.686,"a0":1.2e-10,"mWimp":100,"xFreeze":20,"sigmav":3e-26,"xeN":131,"gevNuc":0.9315,"rhoLocGeV":0.3,"eVkg":1.78266192e-36,"OmRef":0.3,"rsMpc":144.3867,"phase":"omega"}</script>
+<p>物質量の監査をします。決め手は「2経路の Ωb が一致し、それでも Ωm に足りない」です。Ωh² の往復、ρb の往復、分率の往復が監査点です。監査の手順は「Ωb(η) = 0.0455 を再現したか」「6.5925 倍の不足を言ったか」「合計 0.2906 と Ωm 参照 0.3000 の差をモデル丸めと言ったか」です。次の④では、ゆらぎの成長を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Ωb = 0.0455（η 経路）、fb = 0.1573、Ωc = 0.2449 です。次の④では、構造形成を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Ωb = 0.0457・Ωc = 0.2449・合計 0.2906、fb = 0.1573・宇宙のDM分率 0.8427・Ωc/Ωb = 5.3571、LO の η 経路で ρb = 4.1883×10⁻²⁸ kg/m³・Ωb(η) = 0.0455（Ωb の 0.9954 倍で一致）でも Ωm = 0.3000 には 6.5925 倍足りないことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ 構造形成の監査：暗黒物質の井戸が先に育つ</h2>
+<p>構造形成を監査します。物質期ではゆらぎは δ ∝ a で育ち、成長倍率は等密度から今日まで <strong>3260.8696 倍</strong>、再結合から今日まで <strong>1101.0000 倍</strong>です（LO の zeq = 3259.8696）。今日 δ0 = 1.0000 になるには δeq = <strong>3.0667×10⁻⁴</strong>、δrec = <strong>9.0827×10⁻⁴</strong> が要ります。しかし再結合の観測値は δrec = 1.0000×10⁻⁵ で、バリオンだけでは δ0 = <strong>0.0110</strong> にしかならず、<strong>90.8265 倍</strong>不足します。暗黒物質は放射期に対数成長（モデル値 ×10.0000）で井戸を先に育て、等密度で δeq = <strong>1.0000×10⁻⁴</strong>、今日 <strong>0.3261</strong> になります。平均が 0.3261 でも、ピークは <strong>5.1704 倍</strong>で球崩壊のしきい値 δc = 1.6860 に届いて崩壊し、ビリアル密度は 18π² = <strong>177.6529 倍</strong>です。LO の音響尺度 rs = 144.3867 Mpc はバリオンのゆらぎを rs より小さいスケールで消しますが、暗黒物質は光と相互作用しないので井戸は残ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>成長倍率（等密度・再結合→今日）</td><td>3260.8696・1101.0000 倍</td><td>δ∝a（LO zeq）</td></tr>
+<tr><td>必要なδeq・δrec</td><td>3.0667×10⁻⁴・9.0827×10⁻⁴</td><td>δ0=1.0000</td></tr>
+<tr><td>バリオンのみ・不足</td><td>δ0=0.0110・90.8265 倍</td><td>観測1.0000×10⁻⁵</td></tr>
+<tr><td>DMの井戸・ピーク・ビリアル</td><td>δ0=0.3261・5.1704 倍・177.6529</td><td>δc=1.6860・18π²</td></tr>
+</table>
+<svg class="fig" data-scene="scene-darkMatterStructureAuditMap-growth" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="構造形成の監査。成長倍率は3260.8696と1101.0000、δは再結合1.0000×10⁻⁵・等密度1.0000×10⁻⁴・バリオン0.0110・DMの井戸0.3261・δc1.6860、不足倍率90.8265。"></svg>
+<script type="application/json" id="scene-darkMatterStructureAuditMap-growth">{"type":"darkMatterStructureAuditMap","G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"cL":299792458,"vKms":220,"MlumMsun":60000000000.0,"sigKms":1000,"RclMpc":1,"DlGpc":1,"DsGpc":2,"DlsGpc":1,"MgalMsun":100000000000.0,"Obh2":0.0224,"Och2":0.12,"hHub":0.7,"eta":6.1e-10,"ngCm3":410.5008,"rhoc":9.2039e-27,"mpKg":1.67262192369e-27,"zeq":3259.8696,"zrec":1100,"dRec":1e-05,"logGrow":10,"deltaC":1.686,"a0":1.2e-10,"mWimp":100,"xFreeze":20,"sigmav":3e-26,"xeN":131,"gevNuc":0.9315,"rhoLocGeV":0.3,"eVkg":1.78266192e-36,"OmRef":0.3,"rsMpc":144.3867,"phase":"growth"}</script>
+<p>構造形成の監査をします。決め手は「バリオンは再結合まで育てず、井戸が先に育つ」です。δ·(1+z) = 1.0000 の往復、不足倍率の往復、ピーク倍率の往復が監査点です。監査の手順は「90.8265 倍の不足を言ったか」「対数成長 ×10.0000 がモデル値であることを言ったか」「rs がバリオンだけを消すことを言ったか」です。次の⑤では、4つの曲線を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>δ0 = 0.3261（DMの井戸）、不足 90.8265 倍、δc = 1.6860 です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 成長倍率は等密度から 3260.8696 倍・再結合から 1101.0000 倍、δ0 = 1.0000 には δeq = 3.0667×10⁻⁴・δrec = 9.0827×10⁻⁴ が要り、バリオンのみでは δ0 = 0.0110 で 90.8265 倍不足、DMの井戸は δeq = 1.0000×10⁻⁴ から δ0 = 0.3261（ピーク ×5.1704 で δc = 1.6860、ビリアル 177.6529）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの曲線</h2>
+<p>グラフを監査します。回転曲線は平坦な <strong>220.0000 km/s</strong>（実線）に対して、ケプラー曲線（破線）は 16.0000 kpc で <strong>155.5635 km/s</strong>、光る質量のみ（点線）は 25.0000 kpc で <strong>101.5998 km/s</strong> です。M(&lt;r) は原点から 25.0000 kpc で <strong>2.8133×10¹¹ Msun</strong> への直線（M ∝ r）で、光る質量は 6.0000×10¹⁰ Msun の水平線です。成長の両対数は傾き 1.0000（δ ∝ a）の2直線で、DMの井戸は今日 <strong>0.3261</strong>、バリオンは <strong>0.0110</strong>、再結合の点は 1.0000×10⁻⁵ です。δ = 1.0000 の線と δc = 1.6860 の線が崩壊の目安です。θE 対 M の両対数は θE ∝ √M（傾き 0.5000）で、銀河 <strong>0.6381 arcsec</strong>、銀河団 <strong>53.2942 arcsec</strong>、θE = 1.0000 arcsec は 2.4558×10¹¹ Msun です。曲線の端点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>回転曲線の点</td><td>220.0000・155.5635・101.5998 km/s</td><td>平坦・ケプラー・光のみ</td></tr>
+<tr><td>M(<r)の端点</td><td>2.8133×10¹¹ Msun</td><td>M∝r・比3.1250</td></tr>
+<tr><td>成長の端点</td><td>0.3261・0.0110</td><td>傾き1.0000・δ=1.0000の線</td></tr>
+<tr><td>θEの点</td><td>0.6381・53.2942 arcsec</td><td>θE∝√M・傾き0.5000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-darkMatterStructureAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。回転曲線は220.0000・155.5635・101.5998km/s、M(<r)は2.8133×10¹¹Msun、成長は0.3261と0.0110で再結合の点、θEは0.6381と53.2942arcsec。"></svg>
+<script type="application/json" id="scene-darkMatterStructureAuditMap-graph">{"type":"darkMatterStructureAuditMap","G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"cL":299792458,"vKms":220,"MlumMsun":60000000000.0,"sigKms":1000,"RclMpc":1,"DlGpc":1,"DsGpc":2,"DlsGpc":1,"MgalMsun":100000000000.0,"Obh2":0.0224,"Och2":0.12,"hHub":0.7,"eta":6.1e-10,"ngCm3":410.5008,"rhoc":9.2039e-27,"mpKg":1.67262192369e-27,"zeq":3259.8696,"zrec":1100,"dRec":1e-05,"logGrow":10,"deltaC":1.686,"a0":1.2e-10,"mWimp":100,"xFreeze":20,"sigmav":3e-26,"xeN":131,"gevNuc":0.9315,"rhoLocGeV":0.3,"eVkg":1.78266192e-36,"OmRef":0.3,"rsMpc":144.3867,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「平坦・直線・傾き1.0000・傾き0.5000」です。ケプラー曲線の √(8.0000/r) の再現、M ∝ r の傾き、成長の傾き 1.0000、θ ∝ √M が監査点です。監査の手順は「3つの速度を分けたか」「δ = 1.0000 の線を言ったか」「θE = 1.0000 arcsec の質量を言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>平坦 220.0000 km/s、M ∝ r、成長の傾き 1.0000 です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 回転曲線は 220.0000・155.5635・101.5998 km/s、M(&lt;r) は 2.8133×10¹¹ Msun への直線（比 3.1250）、成長の両対数は傾き 1.0000 で 0.3261 と 0.0110（δ = 1.0000 の線）、θE 対 M は傾き 0.5000 で 0.6381 と 53.2942 arcsec であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①平坦曲線は一定密度：誤り 687.5000 km/s（v ∝ r、質量比 30.5176）、正しくは 220.0000 km/s で ρ ∝ r⁻²・質量比 3.1250 です。②質量は光る縁で止まる：誤り 9.0025×10¹⁰ Msun、正しくは 2.8133×10¹¹ Msun です。③Ωb(η) が物質の全部：誤り 0.0455、正しくは Ωm = 0.3000 で 6.5925 倍足りません。④レンズはレンズが光る必要がある：誤り 0.4943 arcsec（光のみ）、正しくは全質量の 0.6381 arcsec です。⑤放射期・等密度の成長倍率を再結合のバリオンにそのまま掛ける：誤り 0.0326、正しくは 0.0110 です（0.3261 は対数成長 ×10.0000 のDMの井戸で、別のスライスです）。⑥銀河団質量は σ だけで決まる：誤り 3.4875×10¹⁴ Msun（R 半分でも同じ σ という読み）、正しくは σ と R で 6.9750×10¹⁴ Msun です。⑦「暗い」は光を吸収する：誤り吸収分率 0.7867、正しくは 0.0000（透明、モデル）です。⑧25.0000 kpc 内の分率 0.7867 が宇宙の分率：誤り 0.7867、正しくは宇宙のDM分率 0.8427（fb = 0.1573）で、分率は半径依存の別スライスです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①一定密度・②質量が止まる</td><td>687.5000対220.0000 km/s・9.0025×10¹⁰対2.8133×10¹¹ Msun</td><td>ρ∝r⁻²・M∝r</td></tr>
+<tr><td>③Ωb=Ωm・④光が要る</td><td>0.0455対0.3000・0.4943対0.6381 arcsec</td><td>6.5925倍不足・全質量</td></tr>
+<tr><td>⑤成長倍率・⑥σだけ</td><td>0.0326対0.0110・3.4875×10¹⁴対6.9750×10¹⁴ Msun</td><td>別スライス・σとR</td></tr>
+<tr><td>⑦吸収・⑧分率は普遍</td><td>0.7867対0.0000・0.7867対0.8427</td><td>透明・半径依存</td></tr>
+</table>
+<svg class="fig" data-scene="scene-darkMatterStructureAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。687.5000対220.0000km/s、9.0025×10¹⁰対2.8133×10¹¹Msun、0.0455対0.3000、0.4943対0.6381arcsec、0.0326対0.0110、3.4875×10¹⁴対6.9750×10¹⁴Msun、0.7867対0.0000、0.7867対0.8427。"></svg>
+<script type="application/json" id="scene-darkMatterStructureAuditMap-trap">{"type":"darkMatterStructureAuditMap","G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"cL":299792458,"vKms":220,"MlumMsun":60000000000.0,"sigKms":1000,"RclMpc":1,"DlGpc":1,"DsGpc":2,"DlsGpc":1,"MgalMsun":100000000000.0,"Obh2":0.0224,"Och2":0.12,"hHub":0.7,"eta":6.1e-10,"ngCm3":410.5008,"rhoc":9.2039e-27,"mpKg":1.67262192369e-27,"zeq":3259.8696,"zrec":1100,"dRec":1e-05,"logGrow":10,"deltaC":1.686,"a0":1.2e-10,"mWimp":100,"xFreeze":20,"sigmav":3e-26,"xeN":131,"gevNuc":0.9315,"rhoLocGeV":0.3,"eVkg":1.78266192e-36,"OmRef":0.3,"rsMpc":144.3867,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。密度は r⁻²、質量は増え続け、分率は半径依存、成長はスライスごと、が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「0.3261 が別のスライスであることを言ったか」「吸収 0.0000 を言ったか」です。次の⑦では、観測から質量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>M25 = 2.8133×10¹¹ Msun、Ωb = 0.0455、δ0 = 0.0110 です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①687.5000 対 220.0000 km/s、②9.0025×10¹⁰ 対 2.8133×10¹¹ Msun、③0.0455 対 0.3000、④0.4943 対 0.6381 arcsec、⑤0.0326 対 0.0110、⑥3.4875×10¹⁴ 対 6.9750×10¹⁴ Msun、⑦0.7867 対 0.0000、⑧0.7867 対 0.8427 であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から質量へ戻る</h2>
+<p>逆算を監査します。v = 220.0000 km/s・r = 8.0000 kpc から M = v²r/G = <strong>9.0025×10¹⁰ Msun</strong> が戻り、逆にこの M から v = 220.0000 km/s が戻ります。θE = 1.0000 arcsec（同じレンズ幾何）からは M = <strong>2.4558×10¹¹ Msun</strong> が戻り、この M の θE は 1.0000 arcsec です。η と nγ からは Ωb = <strong>0.0455</strong> が戻り、逆に η = 6.1000×10⁻¹⁰ が戻ります。δ0 = 1.0000 からは δeq = <strong>3.0667×10⁻⁴</strong> が戻ります。銀河団の σ と R からは <strong>6.9750×10¹⁴ Msun</strong> が戻ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>v・rからのM</td><td>9.0025×10¹⁰ Msun</td><td>v²r/G（往復220.0000）</td></tr>
+<tr><td>θE=1.0000からのM</td><td>2.4558×10¹¹ Msun</td><td>θ²∝M（往復1.0000）</td></tr>
+<tr><td>η・nγからのΩb</td><td>0.0455</td><td>η·nγ·mp/ρc</td></tr>
+<tr><td>δ0=1.0000からのδeq</td><td>3.0667×10⁻⁴</td><td>1/(1+zeq)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-darkMatterStructureAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。v220.0000km/sと8kpcからM9.0025×10¹⁰Msun、θE1.0000arcsecからM2.4558×10¹¹Msun、ηとnγからΩb0.0455、δ0=1.0000からδeq3.0667×10⁻⁴、逆算値の棒。"></svg>
+<script type="application/json" id="scene-darkMatterStructureAuditMap-inverse">{"type":"darkMatterStructureAuditMap","G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"cL":299792458,"vKms":220,"MlumMsun":60000000000.0,"sigKms":1000,"RclMpc":1,"DlGpc":1,"DsGpc":2,"DlsGpc":1,"MgalMsun":100000000000.0,"Obh2":0.0224,"Och2":0.12,"hHub":0.7,"eta":6.1e-10,"ngCm3":410.5008,"rhoc":9.2039e-27,"mpKg":1.67262192369e-27,"zeq":3259.8696,"zrec":1100,"dRec":1e-05,"logGrow":10,"deltaC":1.686,"a0":1.2e-10,"mWimp":100,"xFreeze":20,"sigmav":3e-26,"xeN":131,"gevNuc":0.9315,"rhoLocGeV":0.3,"eVkg":1.78266192e-36,"OmRef":0.3,"rsMpc":144.3867,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。M → v の往復、θE の往復、η の往復、δ の往復が監査点です。監査の手順は「θE = 1.0000 arcsec の質量を戻したか」「Ωb = 0.0455 を戻したか」「δeq を戻したか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>M8 = 9.0025×10¹⁰ Msun、Ωb = 0.0455、δeq = 3.0667×10⁻⁴ です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ v = 220.0000 km/s・8.0000 kpc から M = 9.0025×10¹⁰ Msun、θE = 1.0000 arcsec から M = 2.4558×10¹¹ Msun、η と nγ から Ωb = 0.0455、δ0 = 1.0000 から δeq = 3.0667×10⁻⁴、σ と R から 6.9750×10¹⁴ Msun が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：別の読みと粒子の候補</h2>
+<p>変化と極限を監査します。MOND の読みでは加速度 a = v²/r は 8.0000 kpc で <strong>1.9607×10⁻¹⁰ m/s²（a/a0 = 1.6339）</strong>、16.0000 kpc で <strong>9.8034×10⁻¹¹ m/s²（0.8169）</strong>、25.0000 kpc で <strong>6.2741×10⁻¹¹ m/s²（0.5228）</strong> と a0 を跨ぎます。深い極限のモデル v⁴ = GMa0 では、光る質量 6.0000×10¹⁰ Msun から v = <strong>175.8184 km/s</strong>（観測の <strong>0.7992 倍</strong>）で、逆に v = 220.0000 km/s にはバリオン <strong>1.4709×10¹¹ Msun</strong> が要ります。回転曲線だけでは「見えない質量」と「力学の読み替え」の2つの読みがあり（モデル比較として両方を監査します）、レンズと構造形成のスライスが読みを分けます。WIMP の熱的モデルでは凍結温度は 100.0000/20.0000 = <strong>5.0000 GeV</strong>、⟨σv⟩ を2倍（6.0000×10⁻²⁶ cm³/s）にすると Ωc h² = <strong>0.0600</strong>、半分（1.5000×10⁻²⁶ cm³/s）では <strong>0.2400</strong> です（モデル比例）。直接検出では Xe-131（mN = <strong>122.0265 GeV</strong>）と 100.0000 GeV の粒子で換算質量 μ = <strong>54.9603 GeV</strong>、反跳の最大は <strong>26.6611 keV</strong> です。局所密度 0.3000 GeV/cm³ は <strong>5.3480×10⁻²² kg/m³</strong>、数密度は <strong>0.0030 /cm³</strong> です。v を 200.0000 km/s に変えると M8 = <strong>7.4400×10¹⁰ Msun</strong>（<strong>0.8264 倍</strong>）です。極限では Ωc → 0.0000 でもバリオンの不足 90.8265 倍は残り、熱い暗黒物質は自由運動で小さいスケールのゆらぎを消します（定性的なモデル注記）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>a（8・16・25kpc）</td><td>1.9607×10⁻¹⁰・9.8034×10⁻¹¹・6.2741×10⁻¹¹ m/s²</td><td>a/a0=1.6339・0.8169・0.5228</td></tr>
+<tr><td>BTFR・必要なバリオン</td><td>175.8184 km/s・1.4709×10¹¹ Msun</td><td>v⁴=GMa0・0.7992倍</td></tr>
+<tr><td>WIMP凍結・Ωc h²</td><td>5.0000 GeV・0.0600・0.2400</td><td>⟨σv⟩比例（モデル）</td></tr>
+<tr><td>反跳・局所密度</td><td>26.6611 keV・5.3480×10⁻²² kg/m³</td><td>μ=54.9603 GeV・0.0030 /cm³</td></tr>
+<tr><td>v=200.0000・極限</td><td>7.4400×10¹⁰ Msun・不足90.8265倍</td><td>0.8264倍・Ωc→0.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-darkMatterStructureAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。a/a0は1.6339・0.8169・0.5228、BTFR175.8184km/s対観測220.0000km/s、Ωc h²は0.0600・0.1200・0.2400、Emax26.6611keV、v200でM8は7.4400×10¹⁰Msun。"></svg>
+<script type="application/json" id="scene-darkMatterStructureAuditMap-limit">{"type":"darkMatterStructureAuditMap","G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"cL":299792458,"vKms":220,"MlumMsun":60000000000.0,"sigKms":1000,"RclMpc":1,"DlGpc":1,"DsGpc":2,"DlsGpc":1,"MgalMsun":100000000000.0,"Obh2":0.0224,"Och2":0.12,"hHub":0.7,"eta":6.1e-10,"ngCm3":410.5008,"rhoc":9.2039e-27,"mpKg":1.67262192369e-27,"zeq":3259.8696,"zrec":1100,"dRec":1e-05,"logGrow":10,"deltaC":1.686,"a0":1.2e-10,"mWimp":100,"xFreeze":20,"sigmav":3e-26,"xeN":131,"gevNuc":0.9315,"rhoLocGeV":0.3,"eVkg":1.78266192e-36,"OmRef":0.3,"rsMpc":144.3867,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「回転曲線の2つの読みを両方監査し、他のスライスで分ける」です。a·r = v² の往復、v⁴ = GMa0 の往復、換算質量の往復、反跳の kg 経路が監査点です。監査の手順は「175.8184 km/s と 1.4709×10¹¹ Msun の両読みを言ったか」「26.6611 keV を言ったか」「Ωc → 0.0000 の極限を言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>a/a0 は 1.6339 から 0.5228、BTFR は 175.8184 km/s、反跳は 26.6611 keV、Ωc → 0.0000 でも不足 90.8265 倍は残ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ a/a0 は 1.6339・0.8169・0.5228、BTFR では 175.8184 km/s（0.7992 倍）で v = 220.0000 km/s には 1.4709×10¹¹ Msun が要り、WIMP は凍結 5.0000 GeV・Ωc h² = 0.0600・0.2400、反跳は μ = 54.9603 GeV で 26.6611 keV、局所密度 5.3480×10⁻²² kg/m³、v = 200.0000 km/s で M8 = 7.4400×10¹⁰ Msun であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：暗黒物質と構造形成を監査しました。①回転曲線では、M ∝ r の 2.8133×10¹¹ Msun と ρ ∝ r⁻² を見ました。②銀河団と重力レンズでは、σ と R の両方が要る質量と、光なしで測る θE = 53.2942 arcsec を見ました。③物質量では、2経路で一致する Ωb = 0.0455 と 6.5925 倍の不足を見ました。④構造形成では、バリオンの 90.8265 倍の不足と、DMの井戸の δ0 = 0.3261 を見ました。⑤グラフでは、平坦・直線・傾き1.0000・傾き0.5000 の4つの曲線を見ました。⑥罠では、密度・質量・分率の8つの取り違えを数値で見ました。⑦逆算では、M・Ωb・δ の往復を見ました。⑧変化と極限では、MOND の2つの読みと WIMP の反跳 26.6611 keV を見ました。見えない質量が銀河を回し、ゆらぎを育てる、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="galaxy-expansion-audit-map.html">組み合わせ問題LN：切り分けマップ第147問 銀河と宇宙膨張の監査——距離のはしごが膨張を測り、赤方偏移が過去を測る：切り分けマップ→距離のはしごの監査→標準光源の監査→超新星とハッブル則の監査→赤方偏移の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LN とは違い、LN は距離のはしごで膨張を測る監査で、本問は LN の回転曲線が要求する質量の監査です。LN のケプラー 155.5635・124.4508 km/s は本問の再計算と一致します）、<a href="cmb-early-universe-audit-map.html">組み合わせ問題LO：切り分けマップ第148問 宇宙マイクロ波背景と初期宇宙の監査——光が自由になった温度が、元素と構造の出発点を決める：切り分けマップ→黒体放射の監査→温度と時間の監査→再結合と音響尺度の監査→元素合成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LO とは違い、LO は光が自由になった温度の監査で、本問は LO の再結合の先にある構造形成の監査です。LO の rs = 144.3867 Mpc は本問のバリオンのゆらぎを消す尺度です）</p>
+<p>前問：<a href="cmb-early-universe-audit-map.html">組み合わせ問題LO：切り分けマップ第148問 宇宙マイクロ波背景と初期宇宙の監査——光が自由になった温度が、元素と構造の出発点を決める：切り分けマップ→黒体放射の監査→温度と時間の監査→再結合と音響尺度の監査→元素合成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboDarkMatterStructureAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
