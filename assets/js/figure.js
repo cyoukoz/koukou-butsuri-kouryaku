@@ -33951,9 +33951,9 @@ function auroraAuditMapDerived(data) {
     leadFoot: seg(miPt(lamFoot).x, miPt(lamFoot).y, 340, 130),
     leadEq: seg(miPt(0).x, miPt(0).y, 62, 162),
     sin2Bars: [
-      Object.assign(barH(150, 212, Math.pow(Math.sin(alphaP * deg), 2), 3000, 7), { label: 'α=2°' }),
-      Object.assign(barH(150, 226, vals.invSin2LC, 3000, 7), { label: 'αLC' }),
-      Object.assign(barH(150, 240, Math.pow(Math.sin(alphaT * deg), 2), 3000, 7), { label: 'α=10°' }),
+      Object.assign(barH(150, 210, Math.pow(Math.sin(alphaP * deg), 2), 3000, 7), { label: 'α=2°' }),
+      Object.assign(barH(150, 224, vals.invSin2LC, 3000, 7), { label: 'αLC' }),
+      Object.assign(barH(150, 238, Math.pow(Math.sin(alphaT * deg), 2), 3000, 7), { label: 'α=10°' }),
     ],
     tauBars: [
       Object.assign(barH(150, 262, vals.tauBe, 0.95, 7), { label: '電子τb' }),
@@ -33974,8 +33974,8 @@ function auroraAuditMapDerived(data) {
     leads: [seg(110, prYOf(vals.h1), 126, 68), seg(110, prYOf(vals.h10), 126, 106), seg(110, prYOf(vals.h100), 126, 144)],
     eArrows: [seg(260, 54, 260, 92), seg(310, 54, 310, 92)],
     ephBars: [
-      Object.assign(barH(150, 200, vals.EphGreen, 45, 7), { label: '緑557.7nm' }),
-      Object.assign(barH(150, 214, vals.EphRed, 45, 7), { label: '赤630.0nm' }),
+      Object.assign(barH(150, 198, vals.EphGreen, 45, 7), { label: '緑557.7nm' }),
+      Object.assign(barH(150, 212, vals.EphRed, 45, 7), { label: '赤630.0nm' }),
     ],
     krBars: [
       Object.assign(barH(150, 238, vals.kR, 2.2, 7), { label: '緑色発光' }),
@@ -124903,7 +124903,7 @@ function drawBase(svg, scene) {
       segL(g.vSeg, { 'marker-end': 'url(#fig-arrow)', stroke: '#b00', 'stroke-width': 2 });
       txtS(96, 66, 'v α=' + f4(d.alphaT) + '°', 8.5, '#b00');
       txtS(198, 98, 'v⊥', 8.5, '#639');
-      txtS(128, 142, 'v∥', 8.5, '#639');
+      txtS(196, 118, 'v∥', 8.5, '#639');
       txtS(50, 148, '赤道rL=' + f4(v.rLe90) + 'm', 8.5, '#36c');
       txtS(214, 148, '足元rL=' + f4(v.rLe90Foot) + 'm', 8.5, '#36c');
       txtS(18, 168, 'エネルギー配分（eV・同じ縮尺）', 9.5);
@@ -124939,10 +124939,10 @@ function drawBase(svg, scene) {
       txtS(18, 204, 'sin²αとロスコーン（同じ縮尺）', 9.5);
       const sfills = ['#e6d9ff', '#ffd9d9', '#d9f2d9'];
       g.sin2Bars.forEach((b, i) => barRowT(b, sfills[i], sci4(b.val)));
-      txtS(18, 256, 'バウンス周期τb（s・同じ縮尺）', 9.5);
+      txtS(18, 258, 'バウンス周期τb（s・同じ縮尺）', 9.5);
       const tfills = ['#ffd9d9', '#cde8ff'];
       g.tauBars.forEach((b, i) => barRow(b, tfills[i], 's'));
-      txtS(18, 292, 'hm=' + f4(v.hmKm) + 'km・τb/Tgyro=' + f4(v.tauRatioE), 8.5, '#b00');
+      txtS(18, 295, 'hm=' + f4(v.hmKm) + 'km・τb/Tgyro=' + f4(v.tauRatioE), 8.5, '#b00');
     } else if (scene.phase === 'precipitation') {
       txt(18, 22, '④降下粒子と発光の監査：柱密度が止まる高さを決める', '#555');
       const g = d.precipG;
@@ -124960,11 +124960,11 @@ function drawBase(svg, scene) {
       txtS(130, 66, '1keV ' + f4(v.h1) + 'km', 8.5, '#b00');
       txtS(130, 104, '10keV ' + f4(v.h10) + 'km', 8.5, '#b00');
       txtS(130, 142, '100keV ' + f4(v.h100) + 'km', 8.5, '#b00');
-      txtS(58, 266, '0km', 8.5, '#555');
-      txtS(76, 194, '光子エネルギー（eV・同じ縮尺）', 9.5);
+      txtEndS(64, 246, '0km', 8.5, '#555');
+      txtS(76, 192, '光子エネルギー（eV・同じ縮尺）', 9.5);
       const efills = ['#d9f2d9', '#ffd9d9'];
       g.ephBars.forEach((b, i) => barRow(b, efills[i], 'eV'));
-      txtS(76, 230, '緑色発光（kR・η=1%モデル）', 9.5);
+      txtS(76, 232, '緑色発光（kR・η=1%モデル）', 9.5);
       g.krBars.forEach((b) => barRow(b, '#d9f2d9', 'kR'));
       txtS(18, 266, '柱イオン化 ' + sci4(v.colIon) + 'm⁻²s⁻¹', 8.5, '#b00');
       txtS(18, 280, 'ΦE=' + f4(v.PhiEMw) + 'mW/m²・j=' + f4(v.jUa) + 'μA/m²', 8.5, '#b00');
