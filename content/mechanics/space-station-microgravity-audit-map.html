@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LZ：切り分けマップ第159問 宇宙ステーションと微小重力の監査——落下し続ける実験室が重力を消す：切り分けマップ→軌道と自由落下の監査→潮汐力と微小重力の質の監査→ランデブーとドッキングの監査→人工重力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LZ：切り分けマップ第159問 宇宙ステーションと微小重力の監査——落下し続ける実験室が重力を消す：切り分けマップ→軌道と自由落下の監査→潮汐力と微小重力の質の監査→ランデブーとドッキングの監査→人工重力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>宇宙ステーションと微小重力を監査します。設定は、G = 6.6740×10⁻¹¹（SI）、地球質量 5.9720×10²⁴ kg、地球半径 6.3710×10⁶ m、ステーションは高度 400.0000 km の円軌道（軌道半径 6771000.0000 m）、動径方向の広がりは重心から ±50.0000 m、モジュール長 10.0000 m、宇宙飛行士の質量 70.0000 kg、壁を蹴る力積 140.0000 N·s、チェイサーはステーションの 30.0000° 後方・高度 390.0000 km の円軌道から開始し、人工重力リングの半径は基準 50.0000 m（比較 10.0000・25.0000・100.0000・200.0000 m）、目標重力は地表の g0、身長 1.8000 m、歩行速度 1.5000 m/s、はしご昇降 0.5000 m/s、落下高さ 1.8000 m、快適基準は回転数 2.0000 rpm 以下（モデル基準）、μg0 は g0 の 10⁻⁶ 倍です（与件はすべてモデル値）。求めるものは、(1) 軌道と自由落下、(2) 潮汐力と微小重力の質、(3) ランデブーとドッキング、(4) 人工重力、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、400 km 軌道の速度は <strong>7672.3180 m/s</strong>・周期は <strong>5545.0579 s</strong>、高度 400 km の重力は <strong>8.6936 m/s²</strong>（地表の 88.5339%）で重力は消えておらず、無重力は自由落下で垂直抗力が 0 になる現象です。重心から 50.0000 m の端では潮汐加速度が <strong>13.0755 μg0</strong>、動径方向に 10.0000 m ずれて放出された物体は 1 周で <strong>376.9911 m</strong> 後方へずれ、10.0000 km 下のチェイサーは 1 周あたり <strong>0.7990°</strong> 詰めて 30.0000° を <strong>2.4097日</strong> で詰め、半径 50.0000 m のリングで 1g0 には <strong>4.2319 rpm</strong> が必要で、落とした球は反回転方向へ <strong>0.3220 m</strong> 偏向します。核心は、<strong>落下し続ける実験室が重力を消す</strong>という切り分けです。LY（スペースデブリと衝突回避）とは違い、LY は軌道上のデブリ環境と衝突リスク管理で、本問はステーション内部の微小重力の質と運用の監査です。LX（ロケット推進と重力アシスト）とは違い、LX は推進と惑星間遷移で、本問は地球周回軌道上の滞在環境の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「宇宙には重力がない」と思うこと</strong>です。高度 400.0000 km でも重力は <strong>8.6936 m/s²</strong>（地表の 88.5339%）あり、無重力はステーションも飛行士も同じ加速度で落下し続けるため垂直抗力が 0 になる現象です。2つ目は、<strong>「追いつくには加速する」と思うこと</strong>です。加速すると軌道が高くなって周期が長くなり、+10.0000 m/s では 1 周あたり <strong>1.4077°</strong> 余分に遅れます。正解は下の軌道に入ることで、10.0000 km 下がれば 1 周あたり <strong>0.7990°</strong> 詰まります。3つ目は、<strong>「リングの中では落球が真下に落ちる」と思うこと</strong>です。回転系ではコリオリ力で反回転方向へ <strong>0.3220 m</strong>（慣性系の厳密値 0.3346 m）偏向します。</p>
+
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、円軌道速度 v = √(GMe/r)、周期 T = 2π√(r³/GMe)、重力 g = GMe/r²、潮汐加速度 Δa = 2μΔr/r³（= 2gΔr/r）、動径ずれの運動は CW 方程式（平均ドリフト 6nΔr・1 周で 12πΔr・動径方向の最大 7Δr）、位相利得 Δn·T（近似 3πΔr/r と比較する）、ホーマン遷移は vis-viva、人工重力は ω = √(g0/R)、歩行の有効重力は (ωR ± u)²/R、昇降のコリオリ加速度は 2ωv、落球の偏向はコリオリモデル（a = 2ωgt の積分）を主とし慣性系の直線運動による厳密値と比較する、快適基準 2.0000 rpm 以下（モデル基準）です。導出定数は GMe = 3.9857×10¹⁴、g0 = 9.8195 m/s² です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>400 km軌道 v・T</td><td>7672.3180 m/s・5545.0579 s</td><td>落下し続ける実験室</td></tr>
+<tr><td>g(400 km)</td><td>8.6936 m/s²（88.5339%）</td><td>重力は消えていない</td></tr>
+<tr><td>潮汐（50 m端）</td><td>13.0755 μg0</td><td>Δa=2μΔr/r³</td></tr>
+<tr><td>位相利得・詰める日数</td><td>0.7990°/周・2.4097日</td><td>下の軌道が速い</td></tr>
+<tr><td>人工重力 R=50 m</td><td>4.2319 rpm・偏向 0.3220 m</td><td>ω=√(g0/R)</td></tr>
+<tr><td>2 rpmで1g0の半径</td><td>223.8585 m</td><td>快適基準（モデル基準）</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="orbit-transfer-map.html">組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定</a>（第56問とは違い、第56問は地球周回軌道の乗り換えの監査で、本問は軌道上の滞在環境の監査です。ホーマン遷移の式は共通です）、<a href="circular-motion-audit-map.html">組み合わせ問題IV：切り分けマップ第77問 円運動の監査——向心力は力の名前ではなく合力の役割名：切り分けマップ→向心加速度の監査→周期の監査→円錐振り子の監査→鉛直円運動の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第77問とは違い、第77問は向心力の役割名の監査で、本問は重力が向心力になる自由落下と人工重力の監査です）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第74問とは違い、第74問は運動量保存と系の選び方の監査で、本問は力積による蹴り出しと慣性の監査です）、<a href="rocket-gravity-assist-audit-map.html">組み合わせ問題LX：切り分けマップ第157問 ロケット推進と重力アシストの監査——質量比が速度を決め、惑星が進路を曲げる：切り分けマップ→ロケット方程式の監査→段構成とΔv予算の監査→惑星間遷移（ホーマン）の監査→重力アシストの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LX とは違い、LX は推進と惑星間遷移で、本問は地球周回軌道上の滞在環境の監査です）、<a href="space-debris-audit-map.html">組み合わせ問題LY：切り分けマップ第158問 スペースデブリと衝突回避の監査——軌道が速度を決め、破片が衛星を脅かす：切り分けマップ→軌道速度と周期の監査→衝突エネルギーと破壊の監査→接近と衝突確率の監査→回避マヌーバと廃棄の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LY とは違い、LY は軌道上のデブリ環境と衝突リスク管理で、本問はステーション内部の微小重力の質と運用（ランデブー・人工重力）の監査です。軌道速度の式は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で軌道と自由落下を監査します。②で潮汐力と微小重力の質を監査します。③でランデブーとドッキングを監査します。④で人工重力を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①軌道と自由落下の監査</td><td>v=√(GMe/r)・g=GMe/r²</td><td>重力は残る</td><td><strong>7672.3180</strong></td></tr>
+<tr><td>②潮汐力と微小重力の質の監査</td><td>Δa=2μΔr/r³・CW方程式</td><td>質は場所で決まる</td><td><strong>13.0755</strong></td></tr>
+<tr><td>③ランデブーとドッキングの監査</td><td>Δn·T・vis-viva</td><td>下の軌道が速い</td><td><strong>0.7990</strong></td></tr>
+<tr><td>④人工重力の監査</td><td>ω=√(g0/R)・2ωv</td><td>回転が重力を作る</td><td><strong>4.2319</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>1/r²・直線・Δr・1/√R</td><td>4つの図</td><td><strong>8.6936</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>88.5339</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測からr・Δr・Rへ</td><td>往復の一致</td><td><strong>400.0000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>高度・軌道・半径の変化</td><td>答えの移動</td><td><strong>223.8585</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-spaceStationMicrogravityAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。軌道速度7672.3180m/s、潮汐13.0755μg0、位相利得0.7990°/周、人工重力4.2319rpm、重力8.6936m/s²、罠88.5339%、逆算400.0000km、変化223.8585mと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-spaceStationMicrogravityAuditMap-map">{"type":"spaceStationMicrogravityAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"altM":400000,"chaserAltM":390000,"stationHalfM":50,"moduleM":10,"mAstroKg":70,"impulseNs":140,"phaseGapDeg":30,"ringRM":50,"heightM":1.8,"walkMs":1.5,"climbMs":0.5,"dropM":1.8,"comfortRpm":2,"siderealS":86164,"pushN":100,"pushMassKg":1000,"pushTimeS":10,"alt800M":800000,"phase":"map"}</script>
+
+<p>切り分けマップの監査をします。決め手は「軌道と自由落下」「潮汐力と微小重力の質」「ランデブーとドッキング」「人工重力」で切ることです。第56問の軌道乗り換えと第77問の円運動は、どちらも本問の橋渡し量 v と T につながります。図では、8つのスライスと橋渡し量、軌道速度・重力・潮汐・人工重力の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>r = 6771000.0000 m、v = 7672.3180 m/sです。次の①では、軌道と自由落下を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①v 7672.3180 m/s、②潮汐 13.0755 μg0、③利得 0.7990 °/周、④rpm 4.2319、⑤g 8.6936 m/s²、⑥罠 88.5339 %、⑦逆算 400.0000 km、⑧変化 223.8585 mと橋渡し量「r・v・T・n・g(h)・Δa・Δφ・Δv・ω・rpm・a_Cor・偏向距離」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 軌道と自由落下の監査：重力は消えていない</h2>
+<p>軌道と自由落下を監査します。高度 400.0000 km の円軌道は軌道半径 r = 6771000.0000 m、円軌道速度 v = √(GMe/r) = <strong>7672.3180 m/s</strong>、周期 T = 2π√(r³/GMe) = <strong>5545.0579 s</strong>（92.4176分）、平均運動 n = 1.1331×10⁻³ rad/s、1 日に 15.5814 周します。この高度の重力は g = GMe/r² = <strong>8.6936 m/s²</strong> で、地表 g0 = 9.8195 m/s² の <strong>88.5339%</strong> です。重力は消えていません。ステーションも飛行士も同じ加速度 g で地球へ落下し続けているため、床からの垂直抗力は 0 になり、無重力（微小重力）として感じられます。仮にステーションを静止保持して体重計に乗れば、70.0000 kg の飛行士には 608.5530 N（地上の 687.3672 N の 88.5339%）がかかります。無重力でも慣性は不変で、100.0000 N で 1000.0000 kg を押せば加速度は 0.1000 m/s²、10.0000 s で 1.0000 m/s・5.0000 m 進みます。壁を 140.0000 N·s で蹴れば 2.0000 m/s で漂い、10.0000 m のモジュールを 5.0000 s で横断します。決め手は、重力そのものと垂直抗力を切り分けることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>v・T・n</td><td>7672.3180 m/s・5545.0579 s・1.1331×10⁻³ rad/s</td><td>v=√(GMe/r)</td></tr>
+<tr><td>g(400 km)</td><td>8.6936 m/s²（88.5339%）</td><td>重力は残る</td></tr>
+<tr><td>静止保持の力</td><td>608.5530 N（地上 687.3672 N）</td><td>70.0000 kg</td></tr>
+<tr><td>慣性・蹴り出し</td><td>0.1000 m/s²・2.0000 m/s</td><td>慣性は不変</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-spaceStationMicrogravityAuditMap-orbit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="軌道と自由落下の監査。400km軌道でv=7672.3180m/s、周期5545.0579s、g=8.6936m/s²、地表の88.5339%、重力と静止保持の棒。"></svg>
+<script type="application/json" id="scene-spaceStationMicrogravityAuditMap-orbit">{"type":"spaceStationMicrogravityAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"altM":400000,"chaserAltM":390000,"stationHalfM":50,"moduleM":10,"mAstroKg":70,"impulseNs":140,"phaseGapDeg":30,"ringRM":50,"heightM":1.8,"walkMs":1.5,"climbMs":0.5,"dropM":1.8,"comfortRpm":2,"siderealS":86164,"pushN":100,"pushMassKg":1000,"pushTimeS":10,"alt800M":800000,"phase":"orbit"}</script>
+
+<p>軌道と自由落下の監査をします。決め手は「重力は残り、垂直抗力が消える」です。ケプラーの往復（T から r が戻ること）、速度矢印が半径に垂直であること、ステーションと飛行士の g 矢印が等しいこと、g·r = v² の関係が監査点です。監査の手順は「7672.3180 m/sを言ったか」「8.6936 m/s²が地表の 88.5339%であることを言ったか」「垂直抗力0の理由を言ったか」です。次の②では、重心からずれた場所で微小重力がどう崩れるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v = 7672.3180 m/s、T = 5545.0579 s、g = 8.6936 m/s²、n = 1.1331×10⁻³ rad/sです。次の②では、潮汐力と微小重力の質を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① v = 7672.3180 m/s・T = 5545.0579 s（92.4176分）・1日 15.5814 周、g = 8.6936 m/s²（地表の 88.5339%）で重力は消えておらず、静止保持すれば 608.5530 N、自由落下で垂直抗力0、慣性は 0.1000 m/s²・蹴り出し 2.0000 m/sであることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 潮汐力と微小重力の質の監査：質は場所で決まる</h2>
+<p>潮汐力と微小重力の質を監査します。重心から動径方向に Δr ずれた場所では、重力の差による潮汐加速度 Δa = 2μΔr/r³（= 2gΔr/r）が残ります。Δr = 1.0000 m で 2.5679×10⁻⁶ m/s²（0.2615 μg0）、10.0000 m で 2.5679×10⁻⁵ m/s²（2.6151 μg0）、50.0000 m で 1.2839×10⁻⁴ m/s²（<strong>13.0755 μg0</strong>）、100.0000 m で 2.5679×10⁻⁴ m/s²（26.1509 μg0）と、Δr に比例します。1.0000 μg0 になる距離は重心から <strong>3.8240 m</strong> だけです。微小重力の質は場所で決まります。動径方向にずれて静止放出された物体は、CW 方程式に従って平均 0.0680 m/s（Δr = 10.0000 m）で後方へずれ、1 周で <strong>376.9911 m</strong>（= 12πΔr）後方へ移り、動径方向には最大 70.0000 m（7Δr）まで振れます。Δr = 50.0000 m では平均 0.3399 m/s、1 周で 1884.9556 m です。沿軌道方向だけのずれはその場に留まるのと対比すると、動径ずれは放っておけないことが分かります。決め手は、潮汐は Δr に比例することと、動径ずれが後方ドリフトに変わることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>潮汐（1・10・50 m）</td><td>0.2615・2.6151・13.0755 μg0</td><td>Δa=2gΔr/r</td></tr>
+<tr><td>1 μg0の距離</td><td>3.8240 m</td><td>重心の近くだけ</td></tr>
+<tr><td>CWドリフト（10 m）</td><td>0.0680 m/s・1周 376.9911 m</td><td>6nΔr・12πΔr</td></tr>
+<tr><td>CW最大動径（10 m）</td><td>70.0000 m</td><td>7Δr</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-spaceStationMicrogravityAuditMap-tidal" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="潮汐力と微小重力の質の監査。CWドリフト軌跡（10m外側、1周で後方376.9911m、最大70.0000m）と潮汐の対数棒（50mで13.0755μg0）。"></svg>
+<script type="application/json" id="scene-spaceStationMicrogravityAuditMap-tidal">{"type":"spaceStationMicrogravityAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"altM":400000,"chaserAltM":390000,"stationHalfM":50,"moduleM":10,"mAstroKg":70,"impulseNs":140,"phaseGapDeg":30,"ringRM":50,"heightM":1.8,"walkMs":1.5,"climbMs":0.5,"dropM":1.8,"comfortRpm":2,"siderealS":86164,"pushN":100,"pushMassKg":1000,"pushTimeS":10,"alt800M":800000,"phase":"tidal"}</script>
+
+<p>潮汐力と微小重力の質の監査をします。決め手は「潮汐は Δr に比例し、動径ずれは後方ドリフトになる」です。Δa = 2gΔr/r の別経路、1 μg0 距離の往復、CW 軌跡の出発点と 1 周後の点（376.9911 m 後方）、最大動径 70.0000 m が監査点です。監査の手順は「13.0755 μg0を言ったか」「3.8240 mを言ったか」「376.9911 m後方へずれることを言ったか」です。次の③では、この軌道力学を使ってチェイサーがどう詰めるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>潮汐 13.0755 μg0（50 m端）、n = 1.1331×10⁻³ rad/s、CWドリフト 0.0680 m/sです。次の③では、ランデブーとドッキングを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 潮汐は Δr = 10.0000 m で 2.6151 μg0・50.0000 m で 13.0755 μg0、1 μg0 の距離は 3.8240 m、CWドリフトは Δr = 10.0000 m で 0.0680 m/s・1周 376.9911 m後方・最大動径 70.0000 mであることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ ランデブーとドッキングの監査：下の軌道が速い</h2>
+<p>ランデブーとドッキングを監査します。チェイサーは高度 390.0000 km の円軌道で v = 7677.9898 m/s、T = 5532.7783 s と、ステーションより速く回ります。平均運動の差 Δn = 2.5149×10⁻⁶ rad/s から、位相利得はステーション 1 周あたり <strong>0.7990°</strong> です。近似式 3πΔr/r では 0.7975° で、厳密値との差は 0.1846% です。30.0000° を詰めるには 208201.5701 s = <strong>2.4097日</strong>（37.5472 周）かかります。接近後はホーマン遷移で 390.0000 km から 400.0000 km へ上がり、Δv1 = 2.8365 m/s、Δv2 = 2.8354 m/s、合計 <strong>5.6719 m/s</strong>、遷移時間 2769.4585 s です。位相利得は下がるほど大きく、Δr = 1.0000 km で 0.0798°/周・24.1375日、5.0000 km で 0.3991°/周・4.8239日、20.0000 km で 1.6009°/周・1.2026日、50.0000 km で 4.0247°/周・0.4784日です。加速して追いつこうとすると軌道が 17650.4676 m 上がり（+10.0000 m/s）、1 周あたり 1.4077° 余分に遅れます。決め手は、下の軌道が速いことと、利得は Δn·T で決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>チェイサー v・T</td><td>7677.9898 m/s・5532.7783 s</td><td>390.0000 km</td></tr>
+<tr><td>位相利得・日数</td><td>0.7990°/周・2.4097日</td><td>Δn·T</td></tr>
+<tr><td>ホーマン上昇</td><td>Δv 5.6719 m/s・2769.4585 s</td><td>vis-viva</td></tr>
+<tr><td>加速の罠</td><td>+17650.4676 m・1.4077°/周遅れる</td><td>高くなると遅い</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-spaceStationMicrogravityAuditMap-rendezvous" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ランデブーとドッキングの監査。位相差30.0000°、位相利得0.7990°/周、2.4097日、ホーマンΔv5.6719m/s、30°詰める日数の対数棒。"></svg>
+<script type="application/json" id="scene-spaceStationMicrogravityAuditMap-rendezvous">{"type":"spaceStationMicrogravityAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"altM":400000,"chaserAltM":390000,"stationHalfM":50,"moduleM":10,"mAstroKg":70,"impulseNs":140,"phaseGapDeg":30,"ringRM":50,"heightM":1.8,"walkMs":1.5,"climbMs":0.5,"dropM":1.8,"comfortRpm":2,"siderealS":86164,"pushN":100,"pushMassKg":1000,"pushTimeS":10,"alt800M":800000,"phase":"rendezvous"}</script>
+
+<p>ランデブーとドッキングの監査をします。決め手は「下の軌道が速く、加速すると遅れる」です。Δn·T の往復（詰める時間で 30.0000° に戻ること）、近似 3πΔr/r との差 0.1846%、vis-viva による Δv1・Δv2 の往復、日数の単調性が監査点です。監査の手順は「0.7990°/周を言ったか」「2.4097日を言ったか」「加速で 1.4077°/周遅れることを言ったか」です。次の④では、微小重力そのものを回転で置き換える人工重力を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>位相利得 0.7990°/周、ホーマンΔv 5.6719 m/s、詰める日数 2.4097日です。次の④では、人工重力を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ チェイサーは v = 7677.9898 m/s、位相利得 0.7990°/周（近似 0.7975°、差 0.1846%）、30.0000° に 2.4097日（37.5472 周）、ホーマンは Δv1 = 2.8365・Δv2 = 2.8354・合計 5.6719 m/s、加速すると 1.4077°/周遅れることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 人工重力の監査：回転が重力を作る</h2>
+<p>人工重力を監査します。目標重力を地表の g0 とすると、半径 R のリングに必要な角速度は ω = √(g0/R) です。R = 10.0000 m で ω = 0.9909 rad/s・9.4627 rpm・周期 6.3407 s・周速 9.9094 m/s、R = 25.0000 m で 0.6267 rad/s・5.9848 rpm、R = 50.0000 m で <strong>0.4432 rad/s・4.2319 rpm</strong>・周期 14.1781 s・周速 22.1580 m/s、R = 100.0000 m で 0.3134 rad/s・2.9924 rpm、R = 200.0000 m で 0.2216 rad/s・2.1159 rpm です。快適基準 2.0000 rpm 以下（モデル基準）で 1g0 を得るには R = <strong>223.8585 m</strong> が必要で、1.0000 rpm では 895.4339 m、4.0000 rpm では 55.9646 m です。重力は一様ではなく、身長 1.8000 m の頭部では R = 50.0000 m で 9.4660 m/s²（足の 96.4000%）、R = 10.0000 m で 8.0520 m/s²（82.0000%）まで下がります。R = 50.0000 m で 1.5000 m/s 歩くと、回転方向では 11.1940 m/s²（13.9974% 増）、逆方向では 8.5351 m/s²（-13.0809%）に変わり、0.5000 m/s の昇降では横向きコリオリ加速度 0.4432 m/s²（1.0000 m/s で 0.8863 m/s²）が働きます。1.8000 m から落とした球は、コリオリモデルで落下時間 0.6055 s・反回転方向への偏向 <strong>0.3220 m</strong>、慣性系の直線運動による厳密値では 0.6224 s・0.3346 m です（差 3.9223%）。決め手は、ω は半径で決まり、回転系ではコリオリ力が現れることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>R=50 mのω・rpm</td><td>0.4432 rad/s・4.2319 rpm</td><td>ω=√(g0/R)</td></tr>
+<tr><td>2 rpmの半径</td><td>223.8585 m</td><td>快適基準（モデル基準）</td></tr>
+<tr><td>頭部重力（R=50・10 m）</td><td>9.4660・8.0520 m/s²</td><td>一様ではない</td></tr>
+<tr><td>落球偏向</td><td>0.3220 m（厳密 0.3346 m）</td><td>コリオリモデル</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-spaceStationMicrogravityAuditMap-artificial" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="人工重力の監査。リングR=50.0000m、接触点からの垂直抗力と有効重力、落球の偏向0.3220m、rpmの棒と快適基準2.0000rpm。"></svg>
+<script type="application/json" id="scene-spaceStationMicrogravityAuditMap-artificial">{"type":"spaceStationMicrogravityAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"altM":400000,"chaserAltM":390000,"stationHalfM":50,"moduleM":10,"mAstroKg":70,"impulseNs":140,"phaseGapDeg":30,"ringRM":50,"heightM":1.8,"walkMs":1.5,"climbMs":0.5,"dropM":1.8,"comfortRpm":2,"siderealS":86164,"pushN":100,"pushMassKg":1000,"pushTimeS":10,"alt800M":800000,"phase":"artificial"}</script>
+
+<p>人工重力の監査をします。決め手は「ω²R = g0、回転系ではコリオリ力が現れる」です。2 rpm 半径の往復、頭部重力の比（R = 50.0000 m で 96.4000%）、歩行の (ωR ± u)²/R の経路、落球の慣性系厳密値（床半径に届くこと）とコリオリモデルとの差 3.9223% が監査点です。監査の手順は「4.2319 rpmを言ったか」「223.8585 mを言ったか」「偏向 0.3220 mを言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>ω = 0.4432 rad/s、4.2319 rpm、偏向 0.3220 m、2 rpm半径 223.8585 mです。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ R = 50.0000 m で ω = 0.4432 rad/s・4.2319 rpm・周速 22.1580 m/s、2 rpm には R = 223.8585 m、頭部は 9.4660 m/s²（96.4000%）、歩行は 11.1940・8.5351 m/s²、落球偏向は 0.3220 m（厳密 0.3346 m）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の g-高度図は 1/r² 型で、高度 0.0000 km で 9.8195 m/s²、200.0000 km で 9.2309 m/s²、400.0000 km で 8.6936 m/s²、800.0000 km で 7.7508 m/s²、2000.0000 km で 5.6879 m/s² です（10000.0000 km で 1.4872 m/s²、35786.0000 km で 0.2243 m/s²）。400 km の点は地表の 88.5339% の高さにあり、重力が残ることが図でも見えます。B の潮汐 Δa-Δr 図は直線で、Δr = 0.0000 m で 0.0000 μg0、10.0000 m で 2.6151 μg0、20.0000 m で 5.2302 μg0、30.0000 m で 7.8453 μg0、40.0000 m で 10.4604 μg0、50.0000 m で 13.0755 μg0、1.0000 μg0 の線との交点は 3.8240 m です。C の位相利得-Δr 図は Δr = 1.0000 km で 0.0798°/周、5.0000 km で 0.3991°/周、10.0000 km で 0.7990°/周、20.0000 km で 1.6009°/周、50.0000 km で 4.0247°/周と増えます。D の rpm-R 図は 1/√R 型で、R = 10.0000 m で 9.4627 rpm、50.0000 m で 4.2319 rpm、200.0000 m で 2.1159 rpm、快適基準 2.0000 rpm の線との交点は R = 223.8585 m です。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:g-高度図</td><td>400 kmで8.6936 m/s²</td><td>1/r²型</td></tr>
+<tr><td>B:潮汐Δa-Δr図</td><td>3.8240 mで1.0000 μg0</td><td>直線</td></tr>
+<tr><td>C:位相利得-Δr図</td><td>10 kmで0.7990°/周</td><td>Δrにほぼ比例</td></tr>
+<tr><td>D:rpm-R図</td><td>223.8585 mで2.0000 rpm</td><td>1/√R型</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-spaceStationMicrogravityAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。g-高度図と400kmの点、潮汐Δa-Δr直線と1μg0の交点3.8240m、位相利得-Δr図、rpm-R図と223.8585mの交点。"></svg>
+<script type="application/json" id="scene-spaceStationMicrogravityAuditMap-graph">{"type":"spaceStationMicrogravityAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"altM":400000,"chaserAltM":390000,"stationHalfM":50,"moduleM":10,"mAstroKg":70,"impulseNs":140,"phaseGapDeg":30,"ringRM":50,"heightM":1.8,"walkMs":1.5,"climbMs":0.5,"dropM":1.8,"comfortRpm":2,"siderealS":86164,"pushN":100,"pushMassKg":1000,"pushTimeS":10,"alt800M":800000,"phase":"graph"}</script>
+
+<p>グラフの監査をします。決め手は「4つの形が4つの切り分けを語る」です。g の単調減少と 400 km の点、潮汐直線の傾きと 1 μg0 の交点、利得の単調増加、rpm の交点で 2.0000 rpm に戻る往復が監査点です。監査の手順は「88.5339%の高さを言ったか」「3.8240 mの交点を言ったか」「曲線の端点がパネル内であることを言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>g 8.6936 m/s²、交点 3.8240 m、利得 0.7990°/周、交点 223.8585 mです。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は 400 km で 8.6936 m/s²、B は 3.8240 m で 1.0000 μg0 の交点、C は 10 km で 0.7990°/周、D は 223.8585 m で 2.0000 rpm の交点であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①「宇宙には重力がない」：g = 0.0000 m/s² と考えると結論が変わります（正しくは 8.6936 m/s²、地表の 88.5339% が残ります。無重力は自由落下で垂直抗力が 0 になる現象です）。②追いつくために加速する：+10.0000 m/s で軌道が 17650.4676 m 上がり、-1.4077°/周（1.4077°/周余分に遅れる、1.7618 倍の逆向き）です（正しくは 10.0000 km 下がって 0.7990°/周詰めます）。③潮汐を地表定数（g0、Re）で計算する：3.0826×10⁻⁵ m/s² と <strong>1.2004 倍</strong>の過大評価です（正しくは軌道上の値で 2.5679×10⁻⁵ m/s² です）。④位相利得で 3/2 を落とす（Δn/n = Δr/r とする）：0.5317°/周・3.6213日と、時間で <strong>1.5028 倍</strong>の誤差です（正しくは 0.7990°/周・2.4097日です）。⑤ω を直径で計算する：0.3134 rad/s と <strong>1.4142 倍</strong>のずれで、周縁重力は 4.9098 m/s²（半分）にしかなりません（正しくは半径で 0.4432 rad/s です）。⑥落球が真下に落ちる：偏向 0.0000 m と考えると外れます（正しくは反回転方向へ 0.3220 m、厳密値 0.3346 m との比は 1.0392 倍です）。⑦無重力＝質量なし：100.0000 N で 1000.0000 kg が即座に（0.0000 s で）1.0000 m/s に達すると考えると外れます（正しくは a = 0.1000 m/s² で、1.0000 m/s には 10.0000 s かかります。慣性は不変です）。⑧リング内の重力が一様：頭も足も 9.8195 m/s² と考えると <strong>1.0373 倍</strong>の過大評価です（正しくは R = 50.0000 m で頭は 9.4660 m/s²、R = 10.0000 m で 8.0520 m/s² です）。①は無重力の結論そのものが変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①重力なし・②加速</td><td>0.0000 対 8.6936 m/s²・-1.4077 対 0.7990°/周</td><td>88.5339%・1.7618倍</td></tr>
+<tr><td>③潮汐地表定数・④3/2落とし</td><td>3.0826×10⁻⁵ 対 2.5679×10⁻⁵・0.5317 対 0.7990°/周</td><td>1.2004倍・1.5028倍</td></tr>
+<tr><td>⑤ω直径・⑥落球真下</td><td>0.3134 対 0.4432 rad/s・0.0000 対 0.3220 m</td><td>1.4142倍・1.0392倍</td></tr>
+<tr><td>⑦質量なし・⑧一様</td><td>0.0000 対 10.0000 s・9.8195 対 9.4660 m/s²</td><td>10.0000s・1.0373倍</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-spaceStationMicrogravityAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。0.0000対8.6936m/s²、-1.4077対0.7990°/周など8組と倍率。"></svg>
+<script type="application/json" id="scene-spaceStationMicrogravityAuditMap-trap">{"type":"spaceStationMicrogravityAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"altM":400000,"chaserAltM":390000,"stationHalfM":50,"moduleM":10,"mAstroKg":70,"impulseNs":140,"phaseGapDeg":30,"ringRM":50,"heightM":1.8,"walkMs":1.5,"climbMs":0.5,"dropM":1.8,"comfortRpm":2,"siderealS":86164,"pushN":100,"pushMassKg":1000,"pushTimeS":10,"alt800M":800000,"phase":"trap"}</script>
+
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。自由落下、下の軌道、軌道上の潮汐、3/2 の係数、半径、コリオリ力、慣性、頭足差が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「①で無重力の結論が変わることを言ったか」です。次の⑦では、観測から軌道半径と半径へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>T = 5545.0579 s、Δa = 2.5679×10⁻⁵ m/s²、利得 0.7990°/周、偏向 0.3220 mです。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①0.0000 対 8.6936 m/s²（88.5339 %）、②-1.4077 対 0.7990°/周（1.7618 倍）、③3.0826×10⁻⁵ 対 2.5679×10⁻⁵ m/s²（1.2004 倍）、④0.5317 対 0.7990°/周（1.5028 倍）、⑤0.3134 対 0.4432 rad/s（1.4142 倍）、⑥0.0000 対 0.3220 m（1.0392 倍）、⑦0.0000 対 10.0000 s、⑧9.8195 対 9.4660 m/s²（1.0373 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から軌道半径・高度差・半径へ戻る</h2>
+<p>逆算を監査します。周期 T = 5545.0579 s からは r = (GMe(T/2π)²)⅓ = <strong>6771000.0000 m</strong> が戻り、高度 400.0000 km の往復が一致します。潮汐 Δa = 2.5679×10⁻⁵ m/s²（Δr = 10.0000 m）からは r = (2μΔr/Δa)⅓ = 6771000.0000 m が戻り、同じ高度 400.0000 km になります。位相利得 0.7990°/周 からは、厳密反転で Δr = <strong>10000.0000 m</strong> が戻ります。近似式 3πΔr/r で逆算すると 10018.4929 m と 0.1849% 過大になります。落球偏向 0.3220 m からは ω = 0.4432 rad/s を経て R = <strong>50.0000 m</strong> が戻ります。感度は、T が +1.0000% ずれると r は <strong>1.0067 倍</strong>、Δa が +1.0000% ずれると r は <strong>0.9967 倍</strong>、位相利得が +1.0000% ずれると Δr は 1.0100 倍、偏向が +1.0000% ずれると ω は 1.0100 倍・R は 0.9803 倍です。潮汐からの逆算は誤差に弱く、周期からの逆算の方が安定します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Tからの高度</td><td>400.0000 km</td><td>ケプラーの往復</td></tr>
+<tr><td>Δaからの高度</td><td>400.0000 km</td><td>潮汐の往復</td></tr>
+<tr><td>利得からのΔr</td><td>10000.0000 m（近似 10018.4929 m）</td><td>厳密反転</td></tr>
+<tr><td>偏向からのR</td><td>50.0000 m</td><td>ω経由の往復</td></tr>
+<tr><td>感度</td><td>1.0067倍・0.9967倍</td><td>T+1%・Δa+1%</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-spaceStationMicrogravityAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Tから高度400.0000km、Δaから高度400.0000km、利得からΔr=10000.0000m、偏向からR=50.0000m、逆算値の棒。"></svg>
+<script type="application/json" id="scene-spaceStationMicrogravityAuditMap-inverse">{"type":"spaceStationMicrogravityAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"altM":400000,"chaserAltM":390000,"stationHalfM":50,"moduleM":10,"mAstroKg":70,"impulseNs":140,"phaseGapDeg":30,"ringRM":50,"heightM":1.8,"walkMs":1.5,"climbMs":0.5,"dropM":1.8,"comfortRpm":2,"siderealS":86164,"pushN":100,"pushMassKg":1000,"pushTimeS":10,"alt800M":800000,"phase":"inverse"}</script>
+
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。高度の往復（2経路）、Δr の厳密反転の往復、半径の往復、近似式の 0.1849% 過大が監査点です。監査の手順は「4つの経路で元の値が戻ることを言ったか」「感度の 1.0067 倍と 0.9967 倍を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>高度 400.0000 km、Δr = 10000.0000 m、R = 50.0000 mです。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ T から高度 400.0000 km、Δa から高度 400.0000 km、利得から Δr = 10000.0000 m（近似 10018.4929 m、0.1849% 過大）、偏向から R = 50.0000 m が戻り、感度は T+1% で 1.0067 倍・Δa+1% で 0.9967 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：高度と軌道と半径が答えを動かす</h2>
+<p>変化と極限を監査します。変化Aは高度 800.0000 km です。g = 7.7508 m/s²、潮汐は 10.0000 m で 2.2014 μg0、周期は 6043.6103 s です。重力はさらに弱まりますが、400 km と同じく消えてはいません。変化Bは静止軌道（周期 86164.0000 s）です。r = 42163111.8255 m、高度 35792.1118 km、g = 0.2242 m/s²、潮汐は 10.0000 m で <strong>0.0108 μg0</strong>、速度 3074.5862 m/s です。微小重力の質は桁違いに良くなりますが、往復のコストが大きいという結論変化です（コストの大小は定性的な注記です）。変化Cはステーションの動径広がりを 2 倍（100.0000 m）にすることです。潮汐は比例して 26.1509 μg0 になります。極限では、Δr → 0 で位相利得は 0 へ、ランデブー時間は ∞ へ向かい（Δr = 1.0000 km で 24.1375日）、R → ∞ で ω → 0・頭足差 → 0・コリオリ力 → 0 となり、R = 10.0000 m では 9.4627 rpm と快適基準 2.0000 rpm を大きく超えます。落球偏向のモデル差は半径が小さいほど大きく、R = 10.0000 m で厳密 0.8862 m 対近似 0.7200 m、R = 100.0000 m で厳密 0.2321 m 対近似 0.2277 m です。ωt が小さいほど近似が良くなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:高度800.0000 km</td><td>g 7.7508 m/s²・潮汐 2.2014 μg0</td><td>重力は残る</td></tr>
+<tr><td>B:静止軌道</td><td>潮汐 0.0108 μg0・g 0.2242 m/s²</td><td>質は桁違い</td></tr>
+<tr><td>C:広がり2倍</td><td>潮汐 26.1509 μg0</td><td>比例</td></tr>
+<tr><td>極限</td><td>Δr=1 kmで24.1375日・R=10 mで9.4627 rpm</td><td>基準超過</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-spaceStationMicrogravityAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。800kmでg=7.7508m/s²、静止軌道の潮汐0.0108μg0、R=10mで9.4627rpm。"></svg>
+<script type="application/json" id="scene-spaceStationMicrogravityAuditMap-limit">{"type":"spaceStationMicrogravityAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"altM":400000,"chaserAltM":390000,"stationHalfM":50,"moduleM":10,"mAstroKg":70,"impulseNs":140,"phaseGapDeg":30,"ringRM":50,"heightM":1.8,"walkMs":1.5,"climbMs":0.5,"dropM":1.8,"comfortRpm":2,"siderealS":86164,"pushN":100,"pushMassKg":1000,"pushTimeS":10,"alt800M":800000,"phase":"limit"}</script>
+
+<p>変化と極限の監査をします。決め手は「高度・軌道・半径の3つの変化を分ける」です。g と潮汐の大小の経路、静止軌道の周期の往復（86164.0000 s）、広がり 2 倍の比例、モデル差の半径依存が監査点です。監査の手順は「7.7508 m/s²を言ったか」「0.0108 μg0と質の結論変化を言ったか」「9.4627 rpmの基準超過を言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>静止軌道では潮汐 0.0108 μg0 と微小重力の質が桁違いに良くなり、リングは半径 223.8585 m 以上で快適基準を満たします。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 800 km では g = 7.7508 m/s²・潮汐 2.2014 μg0・T = 6043.6103 s、静止軌道では高度 35792.1118 km・潮汐 0.0108 μg0（結論変化）、広がり2倍では潮汐 26.1509 μg0、R = 10.0000 m では 9.4627 rpm で基準超過、落球は R = 10.0000 m で厳密 0.8862 m 対近似 0.7200 mであることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：宇宙ステーションと微小重力を監査しました。①軌道と自由落下では、v = 7672.3180 m/s と g = 8.6936 m/s²（88.5339%）を見ました。②潮汐力と微小重力の質では、50 m端の 13.0755 μg0 と CWドリフト 376.9911 m を見ました。③ランデブーとドッキングでは、位相利得 0.7990°/周 とホーマンΔv 5.6719 m/s を見ました。④人工重力では、R = 50.0000 m の 4.2319 rpm と落球偏向 0.3220 m を見ました。⑤グラフでは、1/r²・直線・Δr・1/√R の4つの形を見ました。⑥罠では、重力なし・加速・潮汐地表定数・3/2落とし・ω直径・落球真下・質量なし・リング内一様の8つの取り違えを数値で見ました。⑦逆算では、高度 400.0000 km と Δr = 10000.0000 m の往復を見ました。⑧変化と極限では、静止軌道の質の結論変化と快適基準の半径 223.8585 m を見ました。落下し続ける実験室が重力を消す、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="orbit-transfer-map.html">組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定</a>（第56問とは違い、第56問は軌道乗り換えの監査で、本問は滞在環境の監査です）、<a href="circular-motion-audit-map.html">組み合わせ問題IV：切り分けマップ第77問 円運動の監査——向心力は力の名前ではなく合力の役割名：切り分けマップ→向心加速度の監査→周期の監査→円錐振り子の監査→鉛直円運動の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第77問とは違い、第77問は向心力の役割名の監査で、本問は自由落下と人工重力の監査です）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第74問とは違い、第74問は運動量保存の監査で、本問は蹴り出しと慣性の監査です）、<a href="rocket-gravity-assist-audit-map.html">組み合わせ問題LX：切り分けマップ第157問 ロケット推進と重力アシストの監査——質量比が速度を決め、惑星が進路を曲げる：切り分けマップ→ロケット方程式の監査→段構成とΔv予算の監査→惑星間遷移（ホーマン）の監査→重力アシストの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LX とは違い、LX は推進と惑星間遷移で、本問は滞在環境の監査です）、<a href="space-debris-audit-map.html">組み合わせ問題LY：切り分けマップ第158問 スペースデブリと衝突回避の監査——軌道が速度を決め、破片が衛星を脅かす：切り分けマップ→軌道速度と周期の監査→衝突エネルギーと破壊の監査→接近と衝突確率の監査→回避マヌーバと廃棄の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LY とは違い、LY はデブリ環境と衝突リスク管理で、本問は微小重力の質と運用の監査です）</p>
+<p>前問：<a href="space-debris-audit-map.html">組み合わせ問題LY：切り分けマップ第158問 スペースデブリと衝突回避の監査——軌道が速度を決め、破片が衛星を脅かす：切り分けマップ→軌道速度と周期の監査→衝突エネルギーと破壊の監査→接近と衝突確率の監査→回避マヌーバと廃棄の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSpaceStationMicrogravityAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
