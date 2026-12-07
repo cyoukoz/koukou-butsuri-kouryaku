@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LY：切り分けマップ第158問 スペースデブリと衝突回避の監査——軌道が速度を決め、破片が衛星を脅かす：切り分けマップ→軌道速度と周期の監査→衝突エネルギーと破壊の監査→接近と衝突確率の監査→回避マヌーバと廃棄の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LY：切り分けマップ第158問 スペースデブリと衝突回避の監査——軌道が速度を決め、破片が衛星を脅かす：切り分けマップ→軌道速度と周期の監査→衝突エネルギーと破壊の監査→接近と衝突確率の監査→回避マヌーバと廃棄の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>スペースデブリと衝突回避を監査します。設定は、G = 6.6740×10⁻¹¹（SI）、地球質量 5.9720×10²⁴ kg、地球半径 6.3710×10⁶ m、1年 = 365.2500日、衛星は高度 800.0000 km の円軌道（軌道半径 7171000.0000 m）で質量 1000.0000 kg・衝突断面積 10.0000 m²・硬体半径 5.0000 m、デブリは密度 2700.0000 kg/m³ のアルミニウム球、相対速度モデルは正面衝突（逆行）2v・90°交差 √2v・同方向の緩い接近 500.0000 m/s、壊滅的破壊の判定基準は衝突エネルギー/標的質量 &gt; 40.0000 J/g（モデル基準）、接近確率モデルは Pc = (r_hb²/2σ²)·exp(−d²/2σ²)（位置不確かさ σ = 100.0000 m、回避判定 Pc &gt; 1.0000×10⁻⁴）、デブリ環境モデルは高度 700–900 km 殻に直径 10 cm 超のデブリ 34000.0000個、大気寿命モデルはスケールハイト 50.0000 km・800 km 寿命 100.0000年を錨とする指数モデル、TNT 換算は 1 g TNT = 4184.0000 J です（与件はすべてモデル値）。求めるものは、(1) 軌道速度と周期、(2) 衝突エネルギーと破壊、(3) 接近と衝突確率、(4) 回避マヌーバと廃棄、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、800 km 軌道の速度は <strong>7455.2659 m/s</strong> で正面衝突の相対速度は <strong>14910.5319 m/s</strong>、直径 1 cm のデブリの正面衝突エネルギーは <strong>157151.5472 J</strong>（TNT 37.5601 g）、壊滅的破壊の閾値は正面で直径 <strong>6.3374 cm</strong>、回避判定の境界は最接近距離 <strong>224.7545 m</strong>、沿軌道 1 km ずらす回避マヌーバは 24 時間前なら <strong>0.0039 m/s</strong>、廃棄（近地点 200 km へのホーマン）は <strong>164.5715 m/s</strong> です。核心は、<strong>軌道が速度を決め、破片が衛星を脅かす</strong>という切り分けです。LV（小惑星と衝突防御）とは違い、LV は自然の小惑星の地球衝突で、本問は人工デブリと人工衛星の衝突・回避の監査です。LX（ロケット推進と重力アシスト）とは違い、LX は推進と軌道遷移で、本問は軌道上の破片環境と衝突リスク管理の監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「衝突エネルギーは直径に比例する」と思うこと</strong>です。質量は直径の3乗に比例するので、1 cm から 10 cm でエネルギーは 10 倍ではなく <strong>1000 倍</strong>の 1.5715×10⁸ J になります。2つ目は、<strong>「衝突確率は距離に比例して減る」と思うこと</strong>です。Pc はガウス型で、Pc(200 m) は Pc(100 m) の半分ではなく <strong>0.2231 倍</strong>まで落ちます。3つ目は、<strong>「廃棄には軌道速度を全部消す必要がある」と思うこと</strong>です。近地点を 200 km まで下げるホーマン遷移なら <strong>164.5715 m/s</strong>（全停止 7455.2659 m/s の 45.3011 分の1）で済みます。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、円軌道速度 v = √(GMe/r)、周期 T = 2π√(r³/GMe)、デブリ質量 m = ρ·(4π/3)(d/2)³、衝突エネルギー KE = ½·m·v_rel²、壊滅的破壊の基準 40.0000 J/g（モデル基準）、接近確率 Pc = (r_hb²/2σ²)·exp(−d²/2σ²)（モデル式）と回避判定 Pc &gt; 1.0000×10⁻⁴（モデル基準）、沿軌道ドリフト Δs = 3Δvτ と Δa = 2aΔv/v（円軌道近似のモデル式）、衝突率 = n·v_rel·A と殻体積 V = 4πr²Δr（近似）、vis-viva、寿命はスケールハイト 50.0000 km・800 km で 100.0000年を錨とする指数モデル（実大気は太陽活動で変わります）です。導出定数は GMe = 3.9857×10¹⁴、g0 = 9.8195 m/s² です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>800 km軌道 v・T</td><td>7455.2659 m/s・6043.6103 s</td><td>軌道が速度を決める</td></tr>
+<tr><td>正面相対速度</td><td>14910.5319 m/s</td><td>2v</td></tr>
+<tr><td>1 cm正面KE・閾値直径</td><td>157151.5472 J・6.3374 cm</td><td>KEはd³</td></tr>
+<tr><td>回避境界</td><td>224.7545 m</td><td>Pc=1.0000×10⁻⁴</td></tr>
+<tr><td>回避Δv・廃棄Δv</td><td>0.0039・164.5715 m/s</td><td>3Δvτ・ホーマン</td></tr>
+<tr><td>衝突率・寿命</td><td>8.7531×10⁻⁴ /年・100.0000年</td><td>800 kmの環境</td></tr>
+</table>
+<p>土台になっている問題：<a href="orbit-transfer-map.html">組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定</a>（第56問とは違い、第56問は地球周回軌道の乗り換えの監査で、本問は衝突リスクと回避・廃棄までを監査します。vis-viva の式は共通です）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第74問とは違い、第74問は運動量保存と系の選び方の監査で、本問は衝突エネルギーの監査です）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO とは違い、KO は測位と時刻の監査で、本問は軌道上の破片環境と衝突リスク管理の監査です。軌道速度の式は共通です）、<a href="asteroid-impact-audit-map.html">組み合わせ問題LV：切り分けマップ第155問 小惑星と衝突防御の監査——軌道が接近を決め、運動量が進路を変える：切り分けマップ→軌道と接近の監査→大気突入と空中爆発の監査→衝突エネルギーとクレーターの監査→防御と軌道変更の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LV とは違い、LV は自然の小惑星の地球衝突で、本問は人工デブリと人工衛星の衝突・回避の監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で軌道速度と周期を監査します。②で衝突エネルギーと破壊を監査します。③で接近と衝突確率を監査します。④で回避マヌーバと廃棄を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①軌道速度と周期の監査</td><td>v=√(GMe/r)・T=2π√(r³/GMe)</td><td>軌道が速度を決める</td><td><strong>7455.2659</strong></td></tr>
+<tr><td>②衝突エネルギーと破壊の監査</td><td>KE=½mv_rel²・m∝d³</td><td>破片が衛星を脅かす</td><td><strong>157151.5472</strong></td></tr>
+<tr><td>③接近と衝突確率の監査</td><td>Pcはガウス型</td><td>境界が回避を決める</td><td><strong>224.7545</strong></td></tr>
+<tr><td>④回避マヌーバと廃棄の監査</td><td>Δs=3Δvτ・vis-viva</td><td>早い回避は安い</td><td><strong>164.5715</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>d³・ガウス型・1/τ・指数型</td><td>4つの図</td><td><strong>224.7545</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>4.0000</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測からr・d・τへ</td><td>境界の判定</td><td><strong>310.7511</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>幾何・高度・σの変化</td><td>答えの移動</td><td><strong>60.9438</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-spaceDebrisAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。軌道速度7455.2659m/s、衝突エネルギー157151.5472J、衝突確率1.2500×10⁻³、回避Δv0.0039m/s、境界224.7545m、罠4.0000倍、逆算310.7511m、変化60.9438cmと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-spaceDebrisAuditMap-map">{"type":"spaceDebrisAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"yearS":31557600,"altM":800000,"altLowM":400000,"mSatKg":1000,"areaM2":10,"rhbM":5,"rhoDebris":2700,"vCo":500,"eCatJg":40,"sigmaM":100,"sigmaVaryM":30,"pcThresh":0.0001,"nDebris":34000,"shellM":200000,"scaleHm":50000,"life800Yr":100,"tntJg":4184,"perigeeM":200000,"dsM":1000,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「軌道速度と周期」「衝突エネルギーと破壊」「接近と衝突確率」「回避マヌーバと廃棄」で切ることです。第56問の軌道乗り換えと KO の衛星軌道は、どちらも本問の橋渡し量 v と T につながります。図では、8つのスライスと橋渡し量、軌道速度・正面相対速度・回避境界・廃棄Δvの棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>r = 7171000.0000 m、v = 7455.2659 m/sです。次の①では、軌道速度と周期を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①v 7455.2659 m/s、②KE 157151.5472 J、③Pc 1.2500×10⁻³、④Δv 0.0039 m/s、⑤境界 224.7545 m、⑥罠 4.0000 倍、⑦逆算 310.7511 m、⑧変化 60.9438 cmと橋渡し量「r・v・T・v_rel・m(d)・KE・E/M・Pc・d_miss・σ・Δv・Δa・n・衝突率・寿命」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 軌道速度と周期の監査：軌道が速度を決める</h2>
+<p>軌道速度と周期を監査します。高度 800.0000 km の円軌道は軌道半径 r = 7171000.0000 m、円軌道速度 v = √(GMe/r) = <strong>7455.2659 m/s</strong>、周期 T = 2π√(r³/GMe) = <strong>6043.6103 s</strong>（100.7268分）、脱出速度 √2v = 10543.3382 m/s、比エネルギー −2.7790×10⁷ J/kg です。高度 400.0000 km では v = 7672.3180 m/s、T = 5545.0579 s（92.4176分）、脱出速度 10850.2961 m/s です。相対速度は幾何で決まります。逆行デブリとの正面衝突では v_rel = 2v = <strong>14910.5319 m/s</strong>、90°交差では √2v = <strong>10543.3382 m/s</strong>（脱出速度と数値が一致するのは √2v という形が同じためで、意味は別です）、同方向の緩い接近はモデル値 500.0000 m/s です。地表の脱出速度 11185.7265 m/s に対して、800 km では 10543.3382 m/s まで下がります。決め手は、速度は軌道半径だけで決まることと、相対速度は幾何（2v・√2v・500.0000 m/s）で切り分けることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>800 km v・T</td><td>7455.2659 m/s・6043.6103 s</td><td>v=√(GMe/r)</td></tr>
+<tr><td>400 km v・T</td><td>7672.3180 m/s・5545.0579 s</td><td>低高度ほど速い</td></tr>
+<tr><td>正面・90°交差</td><td>14910.5319・10543.3382 m/s</td><td>2v・√2v</td></tr>
+<tr><td>脱出速度（800 km・地表）</td><td>10543.3382・11185.7265 m/s</td><td>高度で下がる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-spaceDebrisAuditMap-orbit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="軌道速度と周期の監査。800km軌道でv=7455.2659m/s、周期6043.6103s、正面相対速度14910.5319m/s、速度の棒。"></svg>
+<script type="application/json" id="scene-spaceDebrisAuditMap-orbit">{"type":"spaceDebrisAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"yearS":31557600,"altM":800000,"altLowM":400000,"mSatKg":1000,"areaM2":10,"rhbM":5,"rhoDebris":2700,"vCo":500,"eCatJg":40,"sigmaM":100,"sigmaVaryM":30,"pcThresh":0.0001,"nDebris":34000,"shellM":200000,"scaleHm":50000,"life800Yr":100,"tntJg":4184,"perigeeM":200000,"dsM":1000,"phase":"orbit"}</script>
+<p>軌道速度と周期の監査をします。決め手は「v は r だけで決まり、v_rel は幾何で決まる」です。ケプラーの往復（T から r が戻ること）、速度矢印が半径に垂直であること、90°交差の √2v と脱出速度の数値一致が偶然であることが監査点です。監査の手順は「7455.2659 m/sを言ったか」「6043.6103 sを言ったか」「14910.5319 m/sが2vであることを言ったか」です。次の②では、この相対速度で衝突エネルギーを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>v = 7455.2659 m/s、正面 v_rel = 14910.5319 m/s、90°交差 10543.3382 m/sです。次の②では、衝突エネルギーと破壊を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 800 km で v = 7455.2659 m/s・T = 6043.6103 s（100.7268分）、400 km で v = 7672.3180 m/s・T = 5545.0579 s、正面 v_rel = 14910.5319 m/s・90°交差 10543.3382 m/s、脱出速度は 800 km で 10543.3382 m/s（地表 11185.7265 m/s）であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 衝突エネルギーと破壊の監査：破片が衛星を脅かす</h2>
+<p>衝突エネルギーと破壊を監査します。アルミニウム球（ρ = 2700.0000 kg/m³）の質量は直径 1 mm で 1.4137×10⁻⁶ kg、1 cm で 1.4137×10⁻³ kg（1.4137 g）、10 cm で 1.4137 kg、1 m で 1413.7167 kg と、直径の3乗に比例します。正面衝突（v_rel = 14910.5319 m/s）の運動エネルギーは 1 mm で <strong>157.1515 J</strong>、1 cm で <strong>157151.5472 J</strong>（TNT 37.5601 g）、10 cm で <strong>1.5715×10⁸ J</strong>（TNT 37560.1212 g = 37.5601 kg）、1 m で 1.5715×10¹¹ J です。90°交差では v_rel² が半分になるためエネルギーはちょうど半分で、1 cm で 78575.7736 J です。同方向 500.0000 m/s では 1 cm で 176.7146 J、10 cm で 1.7671×10⁵ J です。1 cm 正面の衝突体単位質量あたりは 111161.9802 J/g です。壊滅的破壊の基準 40.0000 J/g（モデル基準）では、標的 1000.0000 kg の閾値エネルギーは 4.0000×10⁷ J で、正面では衝突体質量 0.3598 kg（直径 <strong>6.3374 cm</strong>）、90°交差では 0.7197 kg（7.9847 cm）、同方向 500.0000 m/s では 320.0000 kg（60.9438 cm）で到達します。10 cm 正面は標的あたり 157.1515 J/g と基準の <strong>3.9288 倍</strong>で壊滅的、1 cm 正面は 0.1572 J/g で壊滅的ではありませんが貫通損傷の監査対象です。決め手は、KE は d³ に比例することと、閾値の往復（閾値質量からエネルギーが戻ること）です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>1 cm正面KE・TNT</td><td>157151.5472 J・37.5601 g</td><td>½mv_rel²</td></tr>
+<tr><td>10 cm正面KE・TNT</td><td>1.5715×10⁸ J・37.5601 kg</td><td>d³で1000倍</td></tr>
+<tr><td>閾値直径（正面・90°・同方向）</td><td>6.3374・7.9847・60.9438 cm</td><td>40.0000 J/g</td></tr>
+<tr><td>10 cm正面の判定</td><td>157.1515 J/g（3.9288倍）</td><td>壊滅的</td></tr>
+</table>
+<svg class="fig" data-scene="scene-spaceDebrisAuditMap-collision" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="衝突エネルギーと破壊の監査。1cm正面157151.5472J、10cm正面1.5715×10⁸J、壊滅的閾値4.0000×10⁷J、標的あたり157.1515J/g。"></svg>
+<script type="application/json" id="scene-spaceDebrisAuditMap-collision">{"type":"spaceDebrisAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"yearS":31557600,"altM":800000,"altLowM":400000,"mSatKg":1000,"areaM2":10,"rhbM":5,"rhoDebris":2700,"vCo":500,"eCatJg":40,"sigmaM":100,"sigmaVaryM":30,"pcThresh":0.0001,"nDebris":34000,"shellM":200000,"scaleHm":50000,"life800Yr":100,"tntJg":4184,"perigeeM":200000,"dsM":1000,"phase":"collision"}</script>
+<p>衝突エネルギーと破壊の監査をします。決め手は「KE は d³、判定は J/g」です。質量の d³ 比例、90°交差が正面の半分であること、閾値直径の往復、10 cm 正面が基準の 3.9288 倍であることが監査点です。監査の手順は「157151.5472 Jを言ったか」「6.3374 cmを言ったか」「157.1515 J/gが基準を超えることを言ったか」です。次の③では、そもそも衝突が起きる確率を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>閾値エネルギー 4.0000×10⁷ J、閾値直径 6.3374 cm、10 cm正面 157.1515 J/gです。次の③では、接近と衝突確率を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 質量は 1 cm で 1.4137×10⁻³ kg、正面KEは 1 cm で 157151.5472 J（TNT 37.5601 g）・10 cm で 1.5715×10⁸ J、閾値直径は正面 6.3374 cm・90°交差 7.9847 cm・同方向 60.9438 cm、10 cm正面は 157.1515 J/g（基準の 3.9288 倍で壊滅的）であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 接近と衝突確率の監査：境界が回避を決める</h2>
+<p>接近と衝突確率を監査します。相対運動に垂直な B 平面で、位置不確かさ σ = 100.0000 m の2次元ガウス分布と硬体半径 5.0000 m から、衝突確率は Pc = (r_hb²/2σ²)·exp(−d²/2σ²)（モデル式）です。最接近距離 d に対して Pc は、d = 0 m で 1.2500×10⁻³、50 m で 1.1031×10⁻³、100 m で 7.5816×10⁻⁴、150 m で 4.0582×10⁻⁴、200 m で 1.6917×10⁻⁴、250 m で 5.4921×10⁻⁵、300 m で 1.3886×10⁻⁵、400 m で 4.1933×10⁻⁷、500 m で 4.6583×10⁻⁹、600 m で 1.9037×10⁻¹¹ です。回避判定 Pc &gt; 1.0000×10⁻⁴（モデル基準）の境界は <strong>224.7545 m</strong> で、この距離で Pc = 1.0000×10⁻⁴ に戻ります。Pc は距離に線形ではなく、Pc(200 m)/Pc(100 m) = <strong>0.2231</strong>（線形なら 0.5000）、Pc(300 m)/Pc(0 m) = 1.1109×10⁻² まで落ちます。環境全体では、高度 700–900 km 殻の体積 V = 4πr²Δr = 1.2924×10²⁰ m³、直径 10 cm 超デブリ 34000.0000個の数密度 n = 2.6308×10⁻¹⁶ /m³、フラックス 8.7531×10⁻⁵ /m²/年、衛星（A = 10.0000 m²、90°交差の相対速度）への衝突率は <strong>8.7531×10⁻⁴ /年</strong>、平均間隔 1142.4528年です（10 cm 超のみのモデル値です）。決め手は、Pc のガウス型の減り方と、境界で Pc が判定値に戻る往復です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Pc(0・100・300 m)</td><td>1.2500×10⁻³・7.5816×10⁻⁴・1.3886×10⁻⁵</td><td>ガウス型</td></tr>
+<tr><td>回避境界</td><td>224.7545 m</td><td>Pc=1.0000×10⁻⁴</td></tr>
+<tr><td>Pc比</td><td>0.2231・1.1109×10⁻²</td><td>線形ではない</td></tr>
+<tr><td>衝突率・平均間隔</td><td>8.7531×10⁻⁴ /年・1142.4528年</td><td>n·v_rel·A</td></tr>
+</table>
+<svg class="fig" data-scene="scene-spaceDebrisAuditMap-conjunction" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="接近と衝突確率の監査。B平面のガウス等高線と硬体円、境界224.7545mでPc=1.0000×10⁻⁴、Pcの棒。"></svg>
+<script type="application/json" id="scene-spaceDebrisAuditMap-conjunction">{"type":"spaceDebrisAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"yearS":31557600,"altM":800000,"altLowM":400000,"mSatKg":1000,"areaM2":10,"rhbM":5,"rhoDebris":2700,"vCo":500,"eCatJg":40,"sigmaM":100,"sigmaVaryM":30,"pcThresh":0.0001,"nDebris":34000,"shellM":200000,"scaleHm":50000,"life800Yr":100,"tntJg":4184,"perigeeM":200000,"dsM":1000,"phase":"conjunction"}</script>
+<p>接近と衝突確率の監査をします。決め手は「Pc はガウス型、境界が回避を決める」です。境界 224.7545 m で Pc = 1.0000×10⁻⁴ に戻る往復、Pc 比 0.2231 が exp(−1.5000) と一致すること、衝突率の経路（n·v_rel·A）が監査点です。監査の手順は「224.7545 mを言ったか」「0.2231倍を言ったか」「8.7531×10⁻⁴ /年を言ったか」です。次の④では、境界の内側に入ったときの回避と、役目を終えた衛星の廃棄を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>回避境界 224.7545 m、衝突率 8.7531×10⁻⁴ /年、σ = 100.0000 mです。次の④では、回避マヌーバと廃棄を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Pc は d = 100 m で 7.5816×10⁻⁴・300 m で 1.3886×10⁻⁵、回避境界は 224.7545 m（Pc = 1.0000×10⁻⁴）、Pc(200)/Pc(100) = 0.2231、衝突率は 8.7531×10⁻⁴ /年・平均間隔 1142.4528年であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 回避マヌーバと廃棄の監査：早い回避は安い</h2>
+<p>回避マヌーバと廃棄を監査します。沿軌道方向に Δs = 1000.0000 m ずらす回避では、小さな Δv による沿軌道ドリフトが Δs = 3Δvτ（円軌道近似のモデル式）で効きます。接近までの時間 τ に対して必要な Δv は、24 時間前で <strong>0.0039 m/s</strong>（Δa = 2aΔv/v = 7.4218 m）、6 時間前で 0.0154 m/s（Δa = 29.6874 m）、1 時間前で 0.0926 m/s（Δa = 178.1242 m）、0.5 時間前で 0.1852 m/s です。早いほど小さい Δv で済み、直前の回避は不可能に近づきます。役目を終えた衛星の廃棄は、800 km 円軌道から近地点 200.0000 km へのホーマン遷移で、遠地点速度 v_ap = 7290.6945 m/s（vis-viva）、必要な Δv は <strong>164.5715 m/s</strong> です。近地点速度は 7956.4100 m/s と 200 km 円軌道速度 7788.2031 m/s より速く、大気で減速して落下します。400 km からなら Δv = 57.7221 m/s です。寿命モデル（スケールハイト 50.0000 km、800 km で 100.0000年）では、400 km の寿命は 0.0335年（12.2528日）、600 km で 1.8316年、1000 km で 5459.8150年、1200 km で 298095.7987年です。800 km のデブリが長く残るのは、大気密度が 400 km の 2980.9580 分の1しかないためです。決め手は、Δs = 3Δvτ の3倍と、廃棄は速度を全部消すのではなく近地点を下げるだけであることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>回避Δv（24・6・1時間前）</td><td>0.0039・0.0154・0.0926 m/s</td><td>Δs=3Δvτ</td></tr>
+<tr><td>Δa（24・1時間前）</td><td>7.4218・178.1242 m</td><td>Δa=2aΔv/v</td></tr>
+<tr><td>廃棄Δv（800・400 km）</td><td>164.5715・57.7221 m/s</td><td>ホーマン</td></tr>
+<tr><td>寿命（400・800・1200 km）</td><td>0.0335・100.0000・298095.7987年</td><td>指数モデル</td></tr>
+</table>
+<svg class="fig" data-scene="scene-spaceDebrisAuditMap-maneuver" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回避マヌーバと廃棄の監査。24時間前Δv=0.0039m/s、廃棄ホーマンΔv=164.5715m/s、近地点200.0000km。"></svg>
+<script type="application/json" id="scene-spaceDebrisAuditMap-maneuver">{"type":"spaceDebrisAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"yearS":31557600,"altM":800000,"altLowM":400000,"mSatKg":1000,"areaM2":10,"rhbM":5,"rhoDebris":2700,"vCo":500,"eCatJg":40,"sigmaM":100,"sigmaVaryM":30,"pcThresh":0.0001,"nDebris":34000,"shellM":200000,"scaleHm":50000,"life800Yr":100,"tntJg":4184,"perigeeM":200000,"dsM":1000,"phase":"maneuver"}</script>
+<p>回避マヌーバと廃棄の監査をします。決め手は「ドリフトは3倍、廃棄は近地点を下げるだけ」です。Δs = 3Δvτ の往復、vis-viva による v_ap の往復、近地点速度が 200 km 円軌道速度より速いこと、寿命の指数経路が監査点です。監査の手順は「0.0039 m/sを言ったか」「164.5715 m/sを言ったか」「寿命 0.0335年と 100.0000年の差を言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>回避Δv 0.0039 m/s、廃棄Δv 164.5715 m/s、寿命 100.0000年です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 沿軌道 1 km の回避は 24 時間前で Δv = 0.0039 m/s（Δa = 7.4218 m）・1 時間前で 0.0926 m/s、廃棄は v_ap = 7290.6945 m/s で Δv = 164.5715 m/s（400 km からは 57.7221 m/s）、寿命は 400 km で 0.0335年・800 km で 100.0000年であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の KE-d 図は両対数で傾き3の直線です。1 mm で 1.5715×10² J、3 mm で 4.2431×10³ J、1 cm で 1.5715×10⁵ J、3 cm で 4.2431×10⁶ J、10 cm で 1.5715×10⁸ J、30 cm で 4.2431×10⁹ J、1 m で 1.5715×10¹¹ J で、壊滅的閾値 4.0000×10⁷ J の線を 1 cm の点は下、10 cm の点は上にあります。B の Pc-d 図はガウス型で、d = 0 m で 1.2500×10⁻³、100 m で 7.5816×10⁻⁴、224.7545 m で 1.0000×10⁻⁴（閾値線との交点）、300 m で 1.3886×10⁻⁵、600 m で 1.9037×10⁻¹¹ です。C の Δv-τ 図は 1/τ 型で、0.5 時間で 0.1852 m/s、1 時間で 0.0926 m/s、2 時間で 0.0463 m/s、6 時間で 0.0154 m/s、12 時間で 0.0077 m/s、24 時間で 0.0039 m/s、48 時間で 0.0019 m/s です。D の寿命-高度図は指数型で、400 km で 0.0335年、600 km で 1.8316年、800 km で 100.0000年、1000 km で 5459.8150年、1200 km で 298095.7987年です。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:KE-d図</td><td>10 cmで1.5715×10⁸ J</td><td>両対数・傾き3</td></tr>
+<tr><td>B:Pc-d図</td><td>224.7545 mで1.0000×10⁻⁴</td><td>ガウス型</td></tr>
+<tr><td>C:Δv-τ図</td><td>24時間で0.0039 m/s</td><td>1/τ型</td></tr>
+<tr><td>D:寿命-高度図</td><td>800 kmで100.0000年</td><td>指数型</td></tr>
+</table>
+<svg class="fig" data-scene="scene-spaceDebrisAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。KE-d両対数と閾値線、Pc-d図と境界224.7545m、Δv-τ図、寿命-高度図。"></svg>
+<script type="application/json" id="scene-spaceDebrisAuditMap-graph">{"type":"spaceDebrisAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"yearS":31557600,"altM":800000,"altLowM":400000,"mSatKg":1000,"areaM2":10,"rhbM":5,"rhoDebris":2700,"vCo":500,"eCatJg":40,"sigmaM":100,"sigmaVaryM":30,"pcThresh":0.0001,"nDebris":34000,"shellM":200000,"scaleHm":50000,"life800Yr":100,"tntJg":4184,"perigeeM":200000,"dsM":1000,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「4つの形が4つの切り分けを語る」です。KE の傾き3、Pc の交点が境界にあること、Δv の点が Δs = 3Δvτ を満たすこと、寿命の単調性が監査点です。監査の手順は「傾き3を言ったか」「224.7545 mの交点を言ったか」「曲線の端点がパネル内であることを言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>傾き3、境界 224.7545 m、Δv 0.0039 m/sです。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は両対数で傾き3（10 cm で 1.5715×10⁸ J）、B は 224.7545 m で 1.0000×10⁻⁴ の交点、C は 24 時間で 0.0039 m/s、D は 800 km で 100.0000年であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①相対速度を軌道速度 v のまま使う：1 cm の KE は 39287.8868 J と <strong>4.0000 倍</strong>の過小評価です（正しくは正面 2v で 157151.5472 J。速度2倍はエネルギー4倍です）。②KE が直径に比例すると考える：1 cm から 10 cm で 1.5715×10⁶ J と <strong>100.0000 倍</strong>の過小評価です（正しくは質量が d³ で 1000 倍、1.5715×10⁸ J です）。③Pc が距離に線形に減ると考える：Pc(200 m) = Pc(100 m)/2 = 3.7908×10⁻⁴ と <strong>2.2408 倍</strong>の過大評価です（正しくはガウス型で 1.6917×10⁻⁴、Pc(100 m) の 0.2231 倍です）。④1 km ずらす Δv を Δs/τ で計算する：24 時間で 0.0116 m/s と <strong>3.0000 倍</strong>の過大評価です（正しくは沿軌道ドリフト 3Δvτ で 0.0039 m/s です）。⑤廃棄には軌道速度を全部消す必要があるとする：7455.2659 m/s と <strong>45.3011 倍</strong>の過大評価です（正しくは近地点を下げるホーマンで 164.5715 m/s です）。⑥800 km でも脱出速度は 11.2 km/s とする：地表の 11185.7265 m/s と <strong>1.0609 倍</strong>の過大評価です（正しくは 800 km で 10543.3382 m/s です）。⑦寿命は高度によらないとする：400 km も 100.0000年と <strong>2980.9580 倍</strong>の過大評価です（正しくは密度比 2980.9580 で 0.0335年、12.2528日です。800 km のデブリが長く残る理由です）。⑧衝突率に相対速度 v を使う：6.1894×10⁻⁴ /年と 0.7071 倍の過小評価（<strong>1.4142 倍</strong>のずれ）です（正しくは交差幾何で √2v = 10543.3382 m/s を使い 8.7531×10⁻⁴ /年です）。⑦は環境の結論が変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①相対速度v・②直径比例</td><td>39287.8868 対 157151.5472 J・1.5715×10⁶ 対 1.5715×10⁸ J</td><td>4.0000倍・100.0000倍</td></tr>
+<tr><td>③Pc線形・④Δs/τ</td><td>3.7908×10⁻⁴ 対 1.6917×10⁻⁴・0.0116 対 0.0039 m/s</td><td>2.2408倍・3.0000倍</td></tr>
+<tr><td>⑤全停止・⑥脱出11.2km/s</td><td>7455.2659 対 164.5715・11185.7265 対 10543.3382 m/s</td><td>45.3011倍・1.0609倍</td></tr>
+<tr><td>⑦寿命一定・⑧相対速度v</td><td>100.0000 対 0.0335年・6.1894×10⁻⁴ 対 8.7531×10⁻⁴ /年</td><td>2980.9580倍・1.4142倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-spaceDebrisAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。39287.8868対157151.5472J、7455.2659対164.5715m/sなど8組と倍率。"></svg>
+<script type="application/json" id="scene-spaceDebrisAuditMap-trap">{"type":"spaceDebrisAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"yearS":31557600,"altM":800000,"altLowM":400000,"mSatKg":1000,"areaM2":10,"rhbM":5,"rhoDebris":2700,"vCo":500,"eCatJg":40,"sigmaM":100,"sigmaVaryM":30,"pcThresh":0.0001,"nDebris":34000,"shellM":200000,"scaleHm":50000,"life800Yr":100,"tntJg":4184,"perigeeM":200000,"dsM":1000,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。2v、d³、ガウス型、3Δvτ、ホーマン、高度依存の脱出速度、密度比、√2v が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「⑦で環境の結論が変わることを言ったか」です。次の⑦では、観測から軌道半径と距離へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>T = 6043.6103 s、Pc = 1.0000×10⁻⁵、KE = 157151.5472 Jです。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①39287.8868 対 157151.5472 J（4.0000 倍）、②1.5715×10⁶ 対 1.5715×10⁸ J（100.0000 倍）、③3.7908×10⁻⁴ 対 1.6917×10⁻⁴（2.2408 倍）、④0.0116 対 0.0039 m/s（3.0000 倍）、⑤7455.2659 対 164.5715 m/s（45.3011 倍）、⑥11185.7265 対 10543.3382 m/s（1.0609 倍）、⑦100.0000 対 0.0335年（2980.9580 倍）、⑧6.1894×10⁻⁴ 対 8.7531×10⁻⁴ /年（1.4142 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から軌道半径・距離・直径へ戻る</h2>
+<p>逆算を監査します。周期 T = 6043.6103 s からは r = (GMe(T/2π)²)⅓ = <strong>7171000.0000 m</strong> が戻り、高度 800.0000 km の往復が一致します。Pc = 1.0000×10⁻⁵ からは最接近距離 <strong>310.7511 m</strong>（σ = 100.0000 m）が戻り、Pc = 1.0000×10⁻⁴ からは境界 224.7545 m が戻ります。Δv = 0.0100 m/s で 1 km ずらすには τ = <strong>9.2593 時間</strong>、Δv = 0.1000 m/s なら 55.5556分が必要です。壊滅的閾値 4.0000×10⁷ J・正面からは衝突体質量 0.3598 kg を経て直径 6.3374 cm が戻ります。KE = 157151.5472 J・正面からは質量 1.4137×10⁻³ kg を経て直径 <strong>1.0000 cm</strong> が戻ります。感度は、σ が +1.0000% ずれると回避境界は <strong>1.0060 倍</strong>、Δv が +1.0000% ずれると必要時間は <strong>0.9901 倍</strong>、KE が +1.0000% ずれると直径は 1.0033 倍です。直径の感度が小さいのは d³ のためで、エネルギーの誤差は直径には効きにくくなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Tからの高度</td><td>800.0000 km</td><td>ケプラーの往復</td></tr>
+<tr><td>Pcからのd</td><td>310.7511 m</td><td>Pc=1.0000×10⁻⁵</td></tr>
+<tr><td>Δvからのτ</td><td>9.2593時間</td><td>Δv=0.0100 m/s</td></tr>
+<tr><td>KEからのd</td><td>1.0000 cm</td><td>質量経由の往復</td></tr>
+<tr><td>感度</td><td>1.0060倍・0.9901倍</td><td>σ+1%・Δv+1%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-spaceDebrisAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Tから高度800.0000km、Pcからd=310.7511m、Δvからτ=9.2593時間、KEからd=1.0000cm、逆算値の棒。"></svg>
+<script type="application/json" id="scene-spaceDebrisAuditMap-inverse">{"type":"spaceDebrisAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"yearS":31557600,"altM":800000,"altLowM":400000,"mSatKg":1000,"areaM2":10,"rhbM":5,"rhoDebris":2700,"vCo":500,"eCatJg":40,"sigmaM":100,"sigmaVaryM":30,"pcThresh":0.0001,"nDebris":34000,"shellM":200000,"scaleHm":50000,"life800Yr":100,"tntJg":4184,"perigeeM":200000,"dsM":1000,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。高度の往復、距離の往復、時間の往復、直径の往復、閾値直径の往復が監査点です。監査の手順は「5つの経路で元の値が戻ることを言ったか」「感度の 1.0060 倍と 0.9901 倍を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>高度 800.0000 km、d = 310.7511 m、τ = 9.2593 時間です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ T から高度 800.0000 km、Pc = 1.0000×10⁻⁵ から d = 310.7511 m、Δv = 0.0100 m/s から τ = 9.2593 時間、KE から d = 1.0000 cm、閾値から 6.3374 cm が戻り、感度は σ+1% で 1.0060 倍・Δv+1% で 0.9901 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：幾何と高度と精度が答えを動かす</h2>
+<p>変化と極限を監査します。変化Aは同方向の緩い接近（500.0000 m/s）です。10 cm でも標的あたり 0.1767 J/g と壊滅的基準 40.0000 J/g に届かず、閾値直径は <strong>60.9438 cm</strong> です。正面の 6.3374 cm と対比すると、同方向接近は大物だけが壊滅的という結論変化です。変化Bは高度 400.0000 km（ISS型）です。v = 7672.3180 m/s、1 cm 正面KEは <strong>166435.3485 J</strong> と 800 km より少し大きく、衝突率は 1.0104×10⁻³ /年、廃棄Δvは 57.7221 m/s、寿命は 0.0335年です。低高度は衝突エネルギーが少し大きい反面、寿命が短く環境は自己浄化するという結論変化です。変化Cは追跡精度 σ = 30.0000 m です。Pc(0 m) = 1.3889×10⁻²、Pc(50 m) = 3.4632×10⁻³、Pc(100 m) = 5.3693×10⁻⁵ と、回避境界は <strong>94.2370 m</strong> まで縮みます。Pc(0 m) 自体は上がりますが、精度が上がると不要な回避が減るという結論変化です。極限では、d → ∞ で Pc はガウス型に速く 0 へ、τ → 0 で Δv は ∞ へ（直前回避は不可能）、直径 → 0 で KE は d³ で 0 へ、高度 → ∞ で寿命は指数的に伸び、1200 km で 298095.7987年と事実上永久です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:同方向500.0000 m/s</td><td>閾値直径 60.9438 cm</td><td>大物だけ壊滅的</td></tr>
+<tr><td>B:高度400.0000 km</td><td>KE 166435.3485 J・寿命 0.0335年</td><td>自己浄化</td></tr>
+<tr><td>C:σ=30.0000 m</td><td>境界 94.2370 m</td><td>不要な回避が減る</td></tr>
+<tr><td>極限</td><td>Pc→0・Δv→∞・寿命298095.7987年</td><td>1200 km</td></tr>
+</table>
+<svg class="fig" data-scene="scene-spaceDebrisAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。同方向は閾値直径60.9438cm、400kmでKE166435.3485J、σ=30mで境界94.2370m。"></svg>
+<script type="application/json" id="scene-spaceDebrisAuditMap-limit">{"type":"spaceDebrisAuditMap","G":6.674e-11,"MearthKg":5.972e+24,"RearthM":6371000,"yearS":31557600,"altM":800000,"altLowM":400000,"mSatKg":1000,"areaM2":10,"rhbM":5,"rhoDebris":2700,"vCo":500,"eCatJg":40,"sigmaM":100,"sigmaVaryM":30,"pcThresh":0.0001,"nDebris":34000,"shellM":200000,"scaleHm":50000,"life800Yr":100,"tntJg":4184,"perigeeM":200000,"dsM":1000,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「幾何・高度・σ の3つの変化を分ける」です。基準 40.0000 J/g との大小の経路、寿命と衝突エネルギーの大小の経路、境界の往復（σ = 30.0000 m で Pc = 1.0000×10⁻⁴）が監査点です。監査の手順は「60.9438 cmを言ったか」「166435.3485 Jと自己浄化を言ったか」「94.2370 mを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>同方向接近は直径 60.9438 cm 超だけが壊滅的で、低高度は自己浄化し、σ = 30.0000 m で回避境界は 94.2370 m まで縮みます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 同方向では 10 cm でも 0.1767 J/g・閾値直径 60.9438 cm（結論変化）、400 km では KE 166435.3485 J・衝突率 1.0104×10⁻³ /年・寿命 0.0335年（自己浄化）、σ = 30.0000 m では Pc(100 m) = 5.3693×10⁻⁵・境界 94.2370 m であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：スペースデブリと衝突回避を監査しました。①軌道速度と周期では、v = 7455.2659 m/s と正面相対速度 14910.5319 m/s を見ました。②衝突エネルギーと破壊では、1 cm 正面 157151.5472 J と閾値直径 6.3374 cm を見ました。③接近と衝突確率では、回避境界 224.7545 m と衝突率 8.7531×10⁻⁴ /年を見ました。④回避マヌーバと廃棄では、24 時間前 0.0039 m/s と廃棄 164.5715 m/s を見ました。⑤グラフでは、d³・ガウス型・1/τ・指数型の4つの形を見ました。⑥罠では、相対速度v・直径比例・Pc線形・Δs/τ・全停止・脱出11.2km/s・寿命一定・相対速度vの8つの取り違えを数値で見ました。⑦逆算では、高度 800.0000 km と d = 310.7511 m の往復を見ました。⑧変化と極限では、同方向の結論変化と低高度の自己浄化、σ = 30.0000 m の境界 94.2370 m を見ました。軌道が速度を決め、破片が衛星を脅かす、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="orbit-transfer-map.html">組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定</a>（第56問とは違い、第56問は地球周回軌道の乗り換えの監査で、本問は衝突リスクと回避・廃棄の監査です）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第74問とは違い、第74問は運動量保存と系の選び方の監査で、本問は衝突エネルギーの監査です）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO とは違い、KO は測位と時刻の監査で、本問は破片環境と衝突リスク管理の監査です）、<a href="asteroid-impact-audit-map.html">組み合わせ問題LV：切り分けマップ第155問 小惑星と衝突防御の監査——軌道が接近を決め、運動量が進路を変える：切り分けマップ→軌道と接近の監査→大気突入と空中爆発の監査→衝突エネルギーとクレーターの監査→防御と軌道変更の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LV とは違い、LV は自然の小惑星の地球衝突で、本問は人工デブリと人工衛星の衝突・回避の監査です）</p>
+<p>前問：<a href="rocket-gravity-assist-audit-map.html">組み合わせ問題LX：切り分けマップ第157問 ロケット推進と重力アシストの監査——質量比が速度を決め、惑星が進路を曲げる：切り分けマップ→ロケット方程式の監査→段構成とΔv予算の監査→惑星間遷移（ホーマン）の監査→重力アシストの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSpaceDebrisAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
