@@ -88,7 +88,7 @@ th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size
 <tr><td>厳密MUF(2000)</td><td>25.4257 MHz（鏡面比1.0055）</td><td>ブーゲ不変量・黄金分割200回</td></tr>
 <tr><td>反射高度（14・21 MHz）</td><td>213.4155 km・236.5577 km</td><td>厳密な反射条件・二分法100回</td></tr>
 </table>
-<svg class="fig" data-scene="scene-ionosphereAuditMap-muf" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="臨界周波数とMUFの監査。球面幾何でΔ11.8074°・i69.1993°・L1065.3358km、MUF25.2860MHz、鏡面と厳密25.4257MHzと上限30.2838MHzの棒。"></svg>
+<svg class="fig" data-scene="scene-ionosphereAuditMap-muf" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="臨界周波数とMUFの監査。球面幾何でΔ11.8074°・i69.1993°・ψ8.9932°・L1065.3358km、MUF25.2860MHz、鏡面と厳密25.4257MHzと上限30.2838MHzの棒。"></svg>
 <script type="application/json" id="scene-ionosphereAuditMap-muf">{"type":"ionosphereAuditMap","phase":"muf","cLight":300000000,"eCh":1.602e-19,"me":9.11e-31,"eps0":8.85e-12,"REkm":6371,"hmKm":300,"ymKm":100,"Nmax":1000000000000,"hmEKm":110,"NmaxE":100000000000,"tecTECU":50,"BparT":0.00003,"fL1MHz":1575.42,"groundKm":100,"absorbA0":20,"absorbRefMHz":7,"fLMHz":1,"absorbLimitDb":30}</script>
 <p>臨界周波数とMUFの監査をします。決め手は「sec i を落とさない」です。鏡面モデルと厳密MUFの 0.1〜1.1 %の差をモデル近似として言い、反射高度 213.4155 km・見かけ高度 281.4036 km・ピーク高度 300.0000 km の3つを区別することが監査点です。監査の手順は「i + Δ + ψ = 90° を再現したか」「MUF = fo·sec i を確かめたか」「厳密との比を言ったか」です。次の③では、跳躍距離と伝搬路を監査します。</p>
 <div class="bridge"><strong>橋渡し量（②→③）：</strong>MUF(2000) = 25.2860 MHz、i = 69.1993°、Dmax = 3835.8259 km です。次の③では、この MUF(D) を逆に解いて跳躍距離を監査します。</div>
