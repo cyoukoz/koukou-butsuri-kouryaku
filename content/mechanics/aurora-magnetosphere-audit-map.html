@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LH：切り分けマップ第141問 オーロラと磁気圏・電離層の監査——太陽風が磁場に捕まり、粒子が磁力線に沿って落ちて大気を光らせる：切り分けマップ→太陽風と磁気圏の監査→螺旋運動の監査→磁気ミラーとロスコーンの監査→降下粒子と発光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LH：切り分けマップ第141問 オーロラと磁気圏・電離層の監査——太陽風が磁場に捕まり、粒子が磁力線に沿って落ちて大気を光らせる：切り分けマップ→太陽風と磁気圏の監査→螺旋運動の監査→磁気ミラーとロスコーンの監査→降下粒子と発光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>オーロラと磁気圏・電離層を監査します。設定は、真空の透磁率 μ0 = 4π×10⁻⁷ H/m、地球の双極子モーメント M = 7.9400×10²² A·m²、地球半径 RE = 6.3710×10⁶ m です。赤道で r = L·RE（L = 6.0000、モデル値）を通る磁力線を代表に取ります。太陽風は数密度 n = 5.0000×10⁶ m⁻³、速さ vsw = 4.0000×10⁵ m/s（モデル値）です。粒子は電子（me = 9.1100×10⁻³¹ kg）と陽子（mp = 1.6700×10⁻²⁷ kg）で、電気素量 e = 1.6020×10⁻¹⁹ C、光速 c = 3.0000×10⁸ m/s、プランク定数 h = 6.6260×10⁻³⁴ J·s です。粒子エネルギーは電子・陽子とも E = 10.0000 keV で、赤道ピッチ角の代表例は α = 10.0000°（捕捉）と α = 2.0000°（降下）です。降下電子の数フラックスは Φn = 1.0000×10¹³ m⁻²s⁻¹（モデル値）、イオン対生成エネルギーは W = 35.0000 eV（モデル値）、発光層の厚さは Δh = 10000.0000 m（モデル値）です。大気は全柱密度 Σ0 = 1.0000×10⁴ kg/m²、スケールハイト H = 7000.0000 m（モデル値）で、緑色光 557.7000 nm への変換効率は η = 1.0000 %（モデル値）、赤色光は 630.0000 nm です。求めるものは、(1) 太陽風と磁気圏、(2) 螺旋運動、(3) 磁気ミラーとロスコーン、(4) 降下粒子と発光、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、磁気圏境界面は <strong>Rmp = 10.1953 RE</strong>、L = 6 の赤道磁場は <strong>Beq = 142.1490 nT</strong>、ミラー比は <strong>Rm = 404.0990</strong> でロスコーン角は <strong>αLC = 2.8514°</strong>、10 keV 電子の停止高度は <strong>hstop = 106.2196 km</strong>、緑色発光は <strong>44.9459 kR</strong> です。核心は、<strong>太陽風が磁場に捕まり、粒子が磁力線に沿って落ちて大気を光らせる</strong>という切り分けです。HX（磁場中のらせん運動）とは違い、HX は一様磁場のらせんで、本問は双極子磁場で B が 404.0990 倍に強まりミラー反射が起きる監査です。KU（地磁気と磁気探査）とは違い、KU は地表の双極子場で地下を見る監査で、本問は同じ双極子を宇宙空間へ伸ばし粒子の捕捉と降下を見る監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「粒子は磁力線に沿って直進する」と思うこと</strong>です。粒子は螺旋を描き、電子は降下 0.7965 s の間に 3168.9084 回回ります。2つ目は、<strong>「捕捉された粒子は全部降下する」と思うこと</strong>です。等方分布で片側ロスコーンに入るのは 0.0619 % だけで、ほとんどは捕捉されます。3つ目は、<strong>「光子のエネルギーが電子のエネルギーだ」と思うこと</strong>です。緑色光子は 2.2249 eV で、電子の 10000.0000 eV とは 4494.5940 倍違います。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→太陽風と磁気圏の監査→螺旋運動の監査→磁気ミラーとロスコーンの監査→降下粒子と発光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「太陽風と磁気圏の切り分け（動圧と磁気圧の釣合い、境界面で2倍になる磁場）」「螺旋運動の切り分け（速度の平行・垂直分解、場所の磁場で決まる半径と周期）」「磁気ミラーとロスコーンの切り分け（磁気モーメント保存、ミラー比と捕捉の割合）」「降下粒子と発光の切り分け（エネルギーフラックス、柱密度で決まる停止高度）」です。橋渡し量は、Psw・Rmp・Beq・rL・Tgyro・α・Rm・αLC・τb・ΦE・hstop です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、B0 = (μ0/4π)M/RE³（計算する）、双極子磁力線 r = L·RE·cos²λ と磁場比 B(λ)/Beq = √(1 + 3sin²λ)/cos⁶λ（λ は磁気緯度）、境界面の磁場 Bmp = 2·B0(RE/Rmp)³（境界面電流で2倍になるモデル）と圧力釣合い Bmp²/(2μ0) = Psw、ミラー点は B(λm) = Beq/sin²α の解を区間 [0, λfoot] の二分法100回で求めること、バウンス周期は置換 λ = λm − y² の Simpson 法 N = 2000（y = 0 の端点は極限式）、降下時間・磁力線長は λ ∈ [0, λfoot] の Simpson 法 N = 2000、電子飛程の経験式 Σstop = 4.5700×10⁻⁵·EkeV^1.7500 kg/m²（モデル）、大気 Σ(h) = Σ0·exp(−h/H)（モデル）、1 Rayleigh = 1.0000×10¹⁰ photons·m⁻²s⁻¹（定義）です。表示は原則として小数4桁とし、小さい量は仮数4桁の ×10ⁿ 形で表示します。判定はすべて厳密な値から行い、丸めた表示からは判定しません。図の棒の長さは物理量×縮尺で決め、磁力線は r = L·RE·cos²λ から描き、螺旋の速度分解は v⊥ が B 方向に垂直になるように描きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>Rmp</td><td>10.1953 RE（64954.4804 km）</td><td>Bmp²/(2μ0) = Psw</td></tr>
+<tr><td>Beq・Bfoot</td><td>142.1490 nT・57442.2853 nT</td><td>B0/L³・B0·√(4 − 3/L)</td></tr>
+<tr><td>Rm・αLC</td><td>404.0990・2.8514°</td><td>Bfoot/Beq・sin²αLC = 1/Rm</td></tr>
+<tr><td>rL（電子、赤道、α = 90°）</td><td>2372.4605 m</td><td>m·v·sinα/(eB)</td></tr>
+<tr><td>τb（電子、α = 10°）</td><td>3.1014 s</td><td>置換 Simpson 法 N = 2000</td></tr>
+<tr><td>hstop（10 keV）・発光</td><td>106.2196 km・44.9459 kR</td><td>H·ln(Σ0/Σstop)・η·ΦE/Eph</td></tr>
+</table>
+<p>土台になっている問題：<a href="helix-motion-map.html">組み合わせ問題HX：切り分けマップ第53問 磁場中のらせん運動：速度の分解→半径の監査→周期の独立性→ピッチと幾何の監査→エネルギーの監査→角度を変えたら→極限と罠の監査→逆算測定</a>（HX は一様磁場のらせんで、本問は双極子磁場で B が 404.0990 倍に強まりミラー反射が起きる監査です。速度の分解と半径・周期の数え方は HX から引き継ぎます）、<a href="geomagnetism-audit-map.html">組み合わせ問題KU：切り分けマップ第128問 地磁気と磁気探査の監査——双極子の場が方位を決め、異常の幅が地下を決める：切り分けマップ→双極子場と方位の監査→異常と地下モデルの監査→時間変化と補正の監査→キュリー深度と古地磁気の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KU は地表の双極子場で地下を見る監査で、本問は同じ双極子を宇宙空間へ伸ばし粒子の捕捉と降下を見る監査です。双極子モーメント M = 7.9400×10²² A·m² と B0 = 30704.1930 nT は KU と同一です）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で太陽風と磁気圏を監査します。②で螺旋運動を監査します。③で磁気ミラーとロスコーンを監査します。④で降下粒子と発光を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①太陽風と磁気圏の監査</td><td>Bmp²/(2μ0) = Psw</td><td>境界面の距離</td><td><strong>10.1953 RE</strong></td></tr>
+<tr><td>②螺旋運動の監査</td><td>v の平行・垂直分解</td><td>半径と周期</td><td><strong>2372.4605 m</strong></td></tr>
+<tr><td>③磁気ミラーとロスコーンの監査</td><td>sin²α ∝ B（μ 保存）</td><td>ミラー点と捕捉</td><td><strong>2.8514°</strong></td></tr>
+<tr><td>④降下粒子と発光の監査</td><td>Σ(hstop) = Σstop</td><td>停止高度と発光</td><td><strong>44.9459 kR</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>B比・rL・hstop・Rmp</td><td>曲線の束を読む</td><td><strong>404.0990 倍</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>0.8909 倍</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から粒子と太陽風へ戻る</td><td>エネルギー・ミラー比の逆算</td><td><strong>16.6150 keV</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>L・相対論・二経路</td><td>ドリフトと極限</td><td><strong>12.0842 h</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-auroraAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Rmp10.1953RE、rL2372.4605m、αLC2.8514°、44.9459kR、Rm404.0990倍、罠0.8909倍、逆算16.6150keV、変化12.0842hとRmpの棒。"></svg>
+<script type="application/json" id="scene-auroraAuditMap-map">{"type":"auroraAuditMap","phase":"map","mu0":1.2566370614359173e-06,"M":7.94e22,"RE":6371000,"eCh":1.602e-19,"me":9.11e-31,"mp":1.67e-27,"cLight":300000000,"hPlanck":6.626e-34,"Lval":6,"nSw":5000000,"vSw":400000,"EkeV":10,"alphaT":10,"alphaP":2,"Phin":10000000000000,"Wpair":35,"dhLayer":10000,"Sig0":10000,"Hscale":7000,"etaGreen":0.01,"lamGreen":557.7,"lamRed":630,"p0":100000,"rho0":1.2,"gGrav":10}</script>
+<p>切り分けマップの監査をします。決め手は「圧力釣合い」「速度の分解」「磁気モーメント保存」「柱密度」で切ることです。HX のらせんと KU の双極子は、どちらもオーロラの監査へつながる橋渡し量です。図では、8つのスライスと橋渡し量、Rmp の棒（同じ縮尺）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>Psw = 1.3360 nPa と Rmp = 10.1953 RE です。次の①では、太陽風と磁気圏を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①Rmp 10.1953 RE、②rL 2372.4605 m、③αLC 2.8514°、④44.9459 kR、⑤Rm 404.0990 倍、⑥罠 0.8909 倍、⑦逆算 16.6150 keV、⑧変化 12.0842 h と橋渡し量「Psw・Rmp・Beq・rL・Tgyro・α・Rm・αLC・τb・ΦE・hstop」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 太陽風と磁気圏の監査：圧力釣合いが境界面の距離を決める</h2>
+<p>太陽風と磁気圏を監査します。双極子の基準磁場は B0 = (μ0/4π)M/RE³ = <strong>30704.1930 nT</strong>（KU と同一）です。L = 6.0000 の磁力線では、赤道磁場は Beq = B0/L³ = <strong>142.1490 nT</strong>、足元（地表）の磁場は Bfoot = B0·√(4 − 3/L) = <strong>57442.2853 nT</strong> です。ミラー比は Rm = Bfoot/Beq = <strong>404.0990</strong>、ロスコーン角は sin²αLC = 1/Rm から αLC = <strong>2.8514°</strong>、足元の磁気緯度は λfoot = <strong>65.9052°</strong> です。太陽風の動圧は Psw = n·mp·vsw² = <strong>1.3360 nPa</strong> です。境界面では境界面電流で磁場が2倍になるモデル Bmp = 2·B0(RE/Rmp)³ を使い、圧力釣合い Bmp²/(2μ0) = Psw から Rmp = <strong>10.1953 RE</strong>（64954.4804 km）が決まります。境界面の磁場は Bmp = <strong>57.9460 nT</strong> で、Bmp²/(2μ0) = 1.3360 nPa を再現します。境界面の2倍を落とすと Rmp = <strong>8.0920 RE</strong> になり、これは Psw×4 の値と偶然一致します。2倍の有無で Rmp は 1.2599 倍ずれます。Psw×4 では Rmp = 8.0920 RE、Psw×16（嵐）では <strong>6.4227 RE</strong> です。静止軌道 6.6000 RE の内側に入るには Psw が <strong>13.5877 倍</strong>必要です。Psw×2 でも Rmp は 0.8909 倍にしか縮みません（R ∝ P^(−1/6)）。図では、地球と双極子磁力線（L = 6 を強調）、太陽風の矢印、境界面と嵐の境界面、圧力釣合いの棒が見えます。次の②では、螺旋運動を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>B0・Beq・Bfoot</td><td>30704.1930 nT・142.1490 nT・57442.2853 nT</td><td>(μ0/4π)M/RE³・B0/L³・B0·√(4 − 3/L)</td></tr>
+<tr><td>Rm・αLC・λfoot</td><td>404.0990・2.8514°・65.9052°</td><td>Bfoot/Beq・sin²αLC = 1/Rm・cos²λfoot = 1/L</td></tr>
+<tr><td>Psw・Rmp・Bmp</td><td>1.3360 nPa・10.1953 RE・57.9460 nT</td><td>n·mp·vsw²・圧力釣合い・2·B0/Rmp³</td></tr>
+<tr><td>2倍なし・P×4・P×16</td><td>8.0920 RE・8.0920 RE・6.4227 RE</td><td>2倍の有無で1.2599倍、R ∝ P^(−1/6)</td></tr>
+<tr><td>静止軌道の条件</td><td>Psw が13.5877倍で6.6000 RE</td><td>Rmp = 6.6000 RE の逆算</td></tr>
+</table>
+<svg class="fig" data-scene="scene-auroraAuditMap-magnetosphere" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="太陽風と磁気圏の監査。双極子磁力線とL=6、Rmp=10.1953RE、Psw=1.3360nPa、Bmp=57.9460nT、嵐6.4227RE、λfoot=65.9052°、圧力釣合いの棒。"></svg>
+<script type="application/json" id="scene-auroraAuditMap-magnetosphere">{"type":"auroraAuditMap","phase":"magnetosphere","mu0":1.2566370614359173e-06,"M":7.94e22,"RE":6371000,"eCh":1.602e-19,"me":9.11e-31,"mp":1.67e-27,"cLight":300000000,"hPlanck":6.626e-34,"Lval":6,"nSw":5000000,"vSw":400000,"EkeV":10,"alphaT":10,"alphaP":2,"Phin":10000000000000,"Wpair":35,"dhLayer":10000,"Sig0":10000,"Hscale":7000,"etaGreen":0.01,"lamGreen":557.7,"lamRed":630,"p0":100000,"rho0":1.2,"gGrav":10}</script>
+<p>太陽風と磁気圏の監査をします。決め手は「動圧と磁気圧を釣り合わせ、境界面の2倍を落とさない」です。Rmp の P^(−1/6) の鈍さと、2倍なしが P×4 と一致する偶然が監査点です。監査の手順は「圧力釣合いを再現したか」「2倍の有無を言ったか」「静止軌道の条件を出したか」です。次の②では、螺旋運動を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Rmp = 10.1953 RE、Beq = 142.1490 nT、Rm = 404.0990 です。次の②では、この磁場の中の螺旋運動を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① B0 = 30704.1930 nT、Beq = 142.1490 nT、Bfoot = 57442.2853 nT、Rm = 404.0990、αLC = 2.8514°、λfoot = 65.9052°、Psw = 1.3360 nPa、Rmp = 10.1953 RE、Bmp = 57.9460 nT、2倍なしと P×4 は 8.0920 RE、P×16 は 6.4227 RE、静止軌道には13.5877倍、P×2 で0.8909倍であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 螺旋運動の監査：半径と周期は場所の磁場で決まる</h2>
+<p>螺旋運動を監査します。10 keV 電子の速さは ve = √(2E/me) = <strong>59304420.3246 m/s</strong>、陽子は vp = <strong>1385121.9709 m/s</strong> で、比は 42.8153 = √(mp/me) です。ラーマー半径 rL = m·v·sinα/(eB) は赤道（α = 90°）で電子 <strong>2372.4605 m</strong>、陽子 <strong>101577.6220 m</strong>（RE の 0.0159 倍）です。α = 10.0000° では電子 411.9734 m・陽子 17638.7690 m、α = 2.0000° では電子 82.7977 m・陽子 3545.0079 m です。ジャイロ周期 Tgyro = 2πm/(eB) は赤道で電子 <strong>0.0002513575 s</strong>（f = 3978.3978 Hz）、陽子 0.4608 s（2.1703 Hz）です。足元では B が 404.0990 倍なので周期は 1/404.0990 になり、電子 0.0000006220 s、陽子 0.0011 s です。足元の rL（α = 90° 換算）は電子 5.8710 m、陽子 251.3682 m です。B0 をそのまま使う誤りでは電子 10.9836 m になり、赤道の 2372.4605 m と 216.0000 倍違います。使う B は場所の B です。α = 10.0000° のエネルギー配分は E⊥ = <strong>301.5369 eV</strong>、E∥ = <strong>9698.4631 eV</strong>（sin²α : cos²α）で、磁場は仕事をせず合計は 10000.0000 eV のままです。相対論監査では、mec² = 511.7978 keV、γ = 1.0195、相対論的な速さは 58451324.4642 m/s で、非相対論の ve は 1.4595 % 過大です（結論は変わらない範囲です）。図では、磁力線に沿う螺旋（半径は模式と明記し数値ラベルで示します）、v の分解（v⊥ は B に垂直）、エネルギー配分と rL の棒が見えます。次の③では、磁気ミラーとロスコーンを監査します。</p>
+<table>
+<tr><th>粒子・α</th><th>90.0000°</th><th>10.0000°</th><th>2.0000°</th></tr>
+<tr><th>rL 電子（赤道, m）</th><td>2372.4605</td><td>411.9734</td><td>82.7977</td></tr>
+<tr><th>rL 陽子（赤道, m）</th><td>101577.6220</td><td>17638.7690</td><td>3545.0079</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ve・vp・比</td><td>59304420.3246 m/s・1385121.9709 m/s・42.8153</td><td>√(2E/m)・√(mp/me)</td></tr>
+<tr><td>Tgyro（赤道）</td><td>電子0.0002513575 s・陽子0.4608 s</td><td>2πm/(eBeq)（f は3978.3978・2.1703 Hz）</td></tr>
+<tr><td>Tgyro・rL（足元）</td><td>電子0.0000006220 s・5.8710 m、陽子0.0011 s・251.3682 m</td><td>B が404.0990倍、周期は1/404.0990</td></tr>
+<tr><td>E⊥・E∥（α = 10°）</td><td>301.5369 eV・9698.4631 eV</td><td>sin²α : cos²α（合計10000.0000 eV）</td></tr>
+<tr><td>相対論監査</td><td>γ = 1.0195・58451324.4642 m/s・1.4595 %過大</td><td>mec² = 511.7978 keV</td></tr>
+</table>
+<svg class="fig" data-scene="scene-auroraAuditMap-helix" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="螺旋運動の監査。磁力線に沿う螺旋とvの分解（v⊥はBに垂直）、赤道rL2372.4605mと足元5.8710m、E⊥301.5369eVとE∥9698.4631eV、rLの棒、Tgyro。"></svg>
+<script type="application/json" id="scene-auroraAuditMap-helix">{"type":"auroraAuditMap","phase":"helix","mu0":1.2566370614359173e-06,"M":7.94e22,"RE":6371000,"eCh":1.602e-19,"me":9.11e-31,"mp":1.67e-27,"cLight":300000000,"hPlanck":6.626e-34,"Lval":6,"nSw":5000000,"vSw":400000,"EkeV":10,"alphaT":10,"alphaP":2,"Phin":10000000000000,"Wpair":35,"dhLayer":10000,"Sig0":10000,"Hscale":7000,"etaGreen":0.01,"lamGreen":557.7,"lamRed":630,"p0":100000,"rho0":1.2,"gGrav":10}</script>
+<p>螺旋運動の監査をします。決め手は「速度を B に平行・垂直に分け、場所の B で半径と周期を出す」です。v⊥ が B に垂直であること、エネルギー配分の和が変わらないこと、相対論補正の小ささが監査点です。監査の手順は「分解を分けたか」「場所の B を使ったか」「磁場が仕事をしないことを言ったか」です。次の③では、磁気ミラーとロスコーンを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>rL = 2372.4605 m、Tgyro = 0.0002513575 s、α = 10.0000° です。次の③では、強まる磁場での反射を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② ve = 59304420.3246 m/s、vp = 1385121.9709 m/s、比42.8153、rL は電子2372.4605・411.9734・82.7977 m、陽子101577.6220・17638.7690・3545.0079 m、Tgyro は電子0.0002513575 s・陽子0.4608 s、足元は0.0000006220 s・5.8710 m、B0誤用は10.9836 m、E⊥ = 301.5369 eV・E∥ = 9698.4631 eV、相対論は1.4595 %過大であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 磁気ミラーとロスコーンの監査：ほとんどは捕捉され、ごく一部が降下する</h2>
+<p>磁気ミラーとロスコーンを監査します。磁気モーメント μ = m·v⊥²/(2B) の保存から sin²α ∝ B で、ミラー磁場は Bm = Beq/sin²α です。α = 10.0000° では Bm = <strong>4714.1509 nT</strong>（Beq の 33.1634 倍）で Bfoot より小さいため、ミラー点は λm = <strong>52.4528°</strong>、高度 hm = <strong>7825.6028 km</strong>（r = 2.2283 RE）です。赤道からミラー点までの磁力線長は 38127.7916 km です。バウンス周期（置換 Simpson 法 N = 2000）は電子 τb = <strong>3.1014 s</strong>、陽子 132.7865 s です。電子の τb/Tgyro = <strong>12338.5196</strong> で、1回の往復に1万回以上回ります（μ 保存の前提が成り立つ目安です）。α = 2.0000° では Bm = <strong>116709.3387 nT</strong>（Beq の 821.0350 倍、Bfoot の 2.0318 倍）で Bfoot を超えるためミラーせず降下します。足元のピッチ角は 44.5521°、足元の rL（電子）は 4.1188 m です。赤道から足元までの降下時間は電子 0.7965 s、陽子 34.1036 s で、磁力線長は <strong>46313.2835 km</strong>（直線 31855.0000 km の 1.4539 倍）です。ロスコーンは、等方分布で片側に入る割合が <strong>0.0619 %</strong>、両側で 0.1238 % です。ほとんどは捕捉され、降下するのはごく一部です（散乱で補給される、というモデルの範囲を明記します）。α = 90.0000° の極限ではミラー点は赤道そのもの（高度 31855.0000 km = (L − 1)RE）で、α → 0 では Bm → ∞ で必ず降下します。図では、B(λ)/Beq 曲線とミラー点、ロスコーン、降下する α = 2.0000°、sin²α と τb の棒が見えます。次の④では、降下粒子と発光を監査します。</p>
+<table>
+<tr><th>量</th><th>α = 10.0000°（捕捉）</th><th>α = 2.0000°（降下）</th></tr>
+<tr><th>Bm</th><td>4714.1509 nT（33.1634倍）</td><td>116709.3387 nT（821.0350倍）</td></tr>
+<tr><th>結果</th><td>λm = 52.4528°・hm = 7825.6028 kmで反射</td><td>Bfootの2.0318倍で降下</td></tr>
+<tr><th>時間</th><td>τb 電子3.1014 s・陽子132.7865 s</td><td>降下 電子0.7965 s・陽子34.1036 s</td></tr>
+<tr><th>長さ</th><td>赤道→ミラー点38127.7916 km</td><td>赤道→足元46313.2835 km</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>τb/Tgyro（電子）</td><td>12338.5196</td><td>往復に1万回以上回る（μ保存の目安）</td></tr>
+<tr><td>足元の α・rL（α = 2°）</td><td>44.5521°・4.1188 m</td><td>sin²α ∝ B（v⊥ も増える）</td></tr>
+<tr><td>ロスコーン割合</td><td>片側0.0619 %・両側0.1238 %</td><td>(1 − cosαLC)/2（等方分布）</td></tr>
+<tr><td>磁力線長と直線</td><td>46313.2835 km・31855.0000 km・1.4539倍</td><td>Simpson 法 N = 2000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-auroraAuditMap-mirror" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁気ミラーとロスコーンの監査。B比曲線とミラー点33.1634倍・52.4528°、足元404.0990倍、α=2°は821.0350倍で降下、sin²αとτbの棒、hm7825.6028km。"></svg>
+<script type="application/json" id="scene-auroraAuditMap-mirror">{"type":"auroraAuditMap","phase":"mirror","mu0":1.2566370614359173e-06,"M":7.94e22,"RE":6371000,"eCh":1.602e-19,"me":9.11e-31,"mp":1.67e-27,"cLight":300000000,"hPlanck":6.626e-34,"Lval":6,"nSw":5000000,"vSw":400000,"EkeV":10,"alphaT":10,"alphaP":2,"Phin":10000000000000,"Wpair":35,"dhLayer":10000,"Sig0":10000,"Hscale":7000,"etaGreen":0.01,"lamGreen":557.7,"lamRed":630,"p0":100000,"rho0":1.2,"gGrav":10}</script>
+<p>磁気ミラーとロスコーンの監査をします。決め手は「Bm と Bfoot を比べ、捕捉と降下を分ける」です。ミラー点の二分法、τb/Tgyro の大きさ、ロスコーン割合の小ささが監査点です。監査の手順は「Bm を出したか」「磁力線長と直線を区別したか」「散乱で補給される範囲を明記したか」です。次の④では、降下粒子と発光を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Rm = 404.0990、αLC = 2.8514°、τb = 3.1014 s です。次の④では、降下した粒子が大気を光らせる過程を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ α = 10.0000° で Bm = 4714.1509 nT（33.1634倍）、λm = 52.4528°、hm = 7825.6028 km、磁力線長38127.7916 km、τb は電子3.1014 s・陽子132.7865 s、τb/Tgyro = 12338.5196、α = 2.0000° で Bm = 116709.3387 nT（821.0350倍）で降下、足元44.5521°・4.1188 m、降下時間0.7965 s、磁力線長46313.2835 km、ロスコーン片側0.0619 %であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 降下粒子と発光の監査：柱密度が止まる高さを決める</h2>
+<p>降下粒子と発光を監査します。エネルギーフラックスは ΦE = Φn·E = <strong>16.0200 mW/m²</strong>、電流密度は j = e·Φn = <strong>1.6020 μA/m²</strong> です。電子1個で作るイオン対は 10000.0000/35.0000 = <strong>285.7143 対</strong>で、柱イオン化率は 2.8571×10¹⁵ m⁻²s⁻¹、Δh = 10000.0000 m 層内の体積率は 2.8571×10¹¹ m⁻³s⁻¹ です。停止高度は柱密度で決まります。Σstop は 1 keV で 4.5700×10⁻⁵、10 keV で 0.0026、100 keV で 0.1445 kg/m² で、hstop = H·ln(Σ0/Σstop) から 1 keV → <strong>134.4263 km</strong>、10 keV → <strong>106.2196 km</strong>、100 keV → <strong>78.0129 km</strong> です。エネルギーが高いほど深く入りますが、h ∝ −lnE の対数で、E×100 でも 56.4133 km しか下がりません。光子エネルギーは 557.7000 nm → <strong>2.2249 eV</strong>、630.0000 nm → <strong>1.9696 eV</strong>（比 0.8852）です。電子の 10000.0000 eV とは 4494.5940 倍違い、光子エネルギーは電子エネルギーの目盛りではありません。緑色光子フラックスは η·ΦE/Eph = 4.4946×10¹⁴ m⁻²s⁻¹ = <strong>44.9459 kR</strong>（η = 1.0000 % モデル）です。二経路監査（スケールハイト）では、与件 H = 7000.0000 m 経路で hstop = 106.2196 km、地表値 H2 = p0/(ρ0g) = 8333.3333 m（p0 = 1.0000×10⁵ Pa、ρ0 = 1.2000 kg/m³、g = 10.0000 m/s²、モデル）経路では 126.4519 km です。比 1.1905 の差は等温近似と有効スケールハイトの差で、モデル近似の範囲と明記し、3桁一致とは言いません。図では、大気層と停止高度、降下電子の矢印、光子エネルギーと発光の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>E（keV）</th><th>1.0000</th><th>10.0000</th><th>100.0000</th></tr>
+<tr><th>Σstop（kg/m²）</th><td>4.5700×10⁻⁵</td><td>0.0026</td><td>0.1445</td></tr>
+<tr><th>hstop（km）</th><td>134.4263</td><td>106.2196</td><td>78.0129</td></tr>
+</table>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΦE・j</td><td>16.0200 mW/m²・1.6020 μA/m²</td><td>Φn·E・e·Φn</td></tr>
+<tr><td>イオン対</td><td>285.7143対/電子・2.8571×10¹⁵ m⁻²s⁻¹・2.8571×10¹¹ m⁻³s⁻¹</td><td>E/W・Φn·E/W・Δh で割る</td></tr>
+<tr><td>光子</td><td>緑2.2249 eV・赤1.9696 eV・比0.8852</td><td>Eph = hc/λ</td></tr>
+<tr><td>緑色発光</td><td>4.4946×10¹⁴ m⁻²s⁻¹・44.9459 kR</td><td>η·ΦE/Eph（η = 1.0000 %モデル）</td></tr>
+<tr><td>二経路</td><td>106.2196 km対126.4519 km（比1.1905はモデル近似）</td><td>H = 7000.0000 m対H2 = 8333.3333 m</td></tr>
+</table>
+<svg class="fig" data-scene="scene-auroraAuditMap-precipitation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="降下粒子と発光の監査。停止高度134.4263・106.2196・78.0129km、ΦE=16.0200mW/m²、緑2.2249eV・赤1.9696eV、44.9459kR、イオン化率。"></svg>
+<script type="application/json" id="scene-auroraAuditMap-precipitation">{"type":"auroraAuditMap","phase":"precipitation","mu0":1.2566370614359173e-06,"M":7.94e22,"RE":6371000,"eCh":1.602e-19,"me":9.11e-31,"mp":1.67e-27,"cLight":300000000,"hPlanck":6.626e-34,"Lval":6,"nSw":5000000,"vSw":400000,"EkeV":10,"alphaT":10,"alphaP":2,"Phin":10000000000000,"Wpair":35,"dhLayer":10000,"Sig0":10000,"Hscale":7000,"etaGreen":0.01,"lamGreen":557.7,"lamRed":630,"p0":100000,"rho0":1.2,"gGrav":10}</script>
+<p>降下粒子と発光の監査をします。決め手は「停止高度を柱密度で読み、光子と電子のエネルギーを分ける」です。対数で緩やかな hstop、二経路の比がモデル近似であることが監査点です。監査の手順は「Σstop を使ったか」「Eph と電子エネルギーを区別したか」「二経路の差を明記したか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>ΦE = 16.0200 mW/m² と hstop = 106.2196 km です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ ΦE = 16.0200 mW/m²、j = 1.6020 μA/m²、イオン対285.7143対・2.8571×10¹⁵ m⁻²s⁻¹・2.8571×10¹¹ m⁻³s⁻¹、hstop は134.4263・106.2196・78.0129 km（E×100 で56.4133 km）、光子は緑2.2249 eV・赤1.9696 eV、緑色発光44.9459 kR、二経路106.2196対126.4519 km（比1.1905はモデル近似）であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：対数軸が要る磁場比、√E の半径、対数の停止高度、−1/6 の境界面</h2>
+<p>グラフを監査します。B(λ)/Beq グラフでは、λ = 0 で 1 倍、λm = 52.4528° で 33.1634 倍、λfoot = 65.9052° で 404.0990 倍です。対数軸が要る急峻さです。注記点は (52.4528°, 33.1634 倍) と (65.9052°, 404.0990 倍) です。rL（赤道、α = 90°）対 E グラフでは、電子は 1 keV で 750.2379 m、10 keV で 2372.4605 m、100 keV で 7502.3789 m と √E に比例し、陽子は 42.8153 倍です（相対論補正は⑧で監査します）。hstop 対 E グラフでは 134.4263・106.2196・78.0129 km と対数で緩やかに下がります。Rmp 対 Psw グラフでは、×1 → 10.1953、×4 → 8.0920、×16 → 6.4227 RE で、傾きは −1/6 です。静止軌道 6.6000 RE の線が嵐の点のすぐ上にあります。図では、4つのパネルが見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>グラフ</th><th>注記点</th><th>読み</th></tr>
+<tr><td>B(λ)/Beq</td><td>(52.4528°, 33.1634倍)・(65.9052°, 404.0990倍)</td><td>対数軸が要る急峻さ</td></tr>
+<tr><td>rL(E)</td><td>750.2379・2372.4605・7502.3789 m</td><td>√E 比例、陽子は42.8153倍</td></tr>
+<tr><td>hstop(E)</td><td>134.4263・106.2196・78.0129 km</td><td>対数で緩やか（E×100 で56.4133 km）</td></tr>
+<tr><td>Rmp(Psw)</td><td>10.1953・8.0920・6.4227 RE</td><td>傾き−1/6、静止軌道6.6000 RE</td></tr>
+</table>
+<svg class="fig" data-scene="scene-auroraAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。B比は33.1634倍と404.0990倍、rLは750.2379・2372.4605・7502.3789m、hstopは134.4263・106.2196・78.0129km、Rmpは10.1953・8.0920・6.4227RE。"></svg>
+<script type="application/json" id="scene-auroraAuditMap-graph">{"type":"auroraAuditMap","phase":"graph","mu0":1.2566370614359173e-06,"M":7.94e22,"RE":6371000,"eCh":1.602e-19,"me":9.11e-31,"mp":1.67e-27,"cLight":300000000,"hPlanck":6.626e-34,"Lval":6,"nSw":5000000,"vSw":400000,"EkeV":10,"alphaT":10,"alphaP":2,"Phin":10000000000000,"Wpair":35,"dhLayer":10000,"Sig0":10000,"Hscale":7000,"etaGreen":0.01,"lamGreen":557.7,"lamRed":630,"p0":100000,"rho0":1.2,"gGrav":10}</script>
+<p>グラフの監査をします。決め手は「注記点を曲線上で確かめ、傾きを読む」です。対数軸の必要性、√E と −lnE と −1/6 の傾きが監査点です。監査の手順は「点を曲線上で確かめたか」「軸の対数を言ったか」「傾きと物理を結んだか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>404.0990 倍と傾き −1/6 です。次の⑥では、取り違えを数値で監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ B比で注記点33.1634倍・404.0990倍、rL(E) で750.2379・2372.4605・7502.3789 m（√E比例）、hstop(E) で134.4263・106.2196・78.0129 km、Rmp(Psw) で10.1953・8.0920・6.4227 RE（傾き−1/6）・静止軌道6.6000 RE であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①粒子は磁力線に沿って直進すること：正しくは螺旋で、赤道→足元は磁力線長 46313.2835 km で直線 31855.0000 km の 1.4539 倍です。電子は降下 0.7965 s の間に Tgyro = 0.0002513575 s で 3168.9084 回回ります。罠②rL は B0 で計算すること：誤りは 10.9836 m、正しくは赤道で 2372.4605 m（216.0000 倍）です。場所の B = Beq = 142.1490 nT を使います。罠③ロスコーンは sin²αLC = Bfoot/Beq だとすること：誤りは 404.0990（1より大きく不可能）、正しくは 1/Rm = 2.4746×10⁻³、αLC = 2.8514° です。罠④捕捉粒子は全部降下すること：正しくは等方分布の 0.0619 %（片側）だけです。α = 10.0000° は高度 7825.6028 km で反射し、τb = 3.1014 s で往復します。罠⑤rL は一定だとすること：正しくは B が 404.0990 倍になるので α = 90.0000° 換算で 2372.4605 → 5.8710 m です。降下電子（α = 2.0000°）でも 82.7977 → 4.1188 m で、v⊥ も増えるので単純な 1/404.0990 ではありません。罠⑥光子のエネルギーが電子のエネルギーだとすること：誤りは 2.2249 eV、正しくは 10000.0000 eV（4494.5940 倍）です。1個の電子は最大 4494.5940 個分の光子エネルギーを運びます。罠⑦停止高度は rL で決まること：正しくは柱密度で決まり 10 keV で 106.2196 km です。rL = 2372.4605 m（2.3725 km）とは無関係で、E×100 でも 78.0129 km までしか下がりません。罠⑧太陽風圧2倍で磁気圏は半分になること：正しくは 0.8909 倍（R ∝ P^(−1/6)）です。16倍でも 6.4227 RE（0.6300 倍）です。図では、誤り（上）と正しい値（下）の棒が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①直進する</td><td>31855.0000 km</td><td>46313.2835 km（3168.9084回回る）</td></tr>
+<tr><td>②B0で計算</td><td>10.9836 m</td><td>2372.4605 m</td></tr>
+<tr><td>③ロスコーン逆</td><td>404.0990</td><td>2.4746×10⁻³（αLC = 2.8514°）</td></tr>
+<tr><td>④全部降下</td><td>100.0000 %</td><td>0.0619 %</td></tr>
+<tr><td>⑤rL一定</td><td>2372.4605 m</td><td>5.8710 m（足元）</td></tr>
+<tr><td>⑥光子=電子</td><td>2.2249 eV</td><td>10000.0000 eV</td></tr>
+<tr><td>⑦rLで停止</td><td>2.3725 km</td><td>106.2196 km</td></tr>
+<tr><td>⑧圧2倍で半分</td><td>0.5000 倍</td><td>0.8909 倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-auroraAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。31855.0000対46313.2835km、10.9836対2372.4605m、404.0990対2.4746×10⁻³、100.0000対0.0619%、2372.4605対5.8710m、2.2249対10000.0000eV、2.3725対106.2196km、0.5000対0.8909倍。"></svg>
+<script type="application/json" id="scene-auroraAuditMap-trap">{"type":"auroraAuditMap","phase":"trap","mu0":1.2566370614359173e-06,"M":7.94e22,"RE":6371000,"eCh":1.602e-19,"me":9.11e-31,"mp":1.67e-27,"cLight":300000000,"hPlanck":6.626e-34,"Lval":6,"nSw":5000000,"vSw":400000,"EkeV":10,"alphaT":10,"alphaP":2,"Phin":10000000000000,"Wpair":35,"dhLayer":10000,"Sig0":10000,"Hscale":7000,"etaGreen":0.01,"lamGreen":557.7,"lamRed":630,"p0":100000,"rho0":1.2,"gGrav":10}</script>
+<p>罠の監査をします。決め手は「誤った経路を数値で示し、正しい経路と比べる」です。螺旋の回転数、場所の B、ロスコーンの向き、捕捉の割合、rL の変化、光子と電子の区別、柱密度、−1/6 の鈍さが監査点です。監査の手順は「場所の量を使ったか」「厳密値で判定したか」「モデル近似を明記したか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>正しい rL = 2372.4605 m と hstop = 106.2196 km です。次の⑦では、観測値から粒子と太陽風へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①で31855.0000対46313.2835 km、罠②で10.9836対2372.4605 m、罠③で404.0990対2.4746×10⁻³、罠④で100.0000対0.0619 %、罠⑤で2372.4605対5.8710 m、罠⑥で2.2249対10000.0000 eV、罠⑦で2.3725対106.2196 km、罠⑧で0.5000対0.8909倍であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測からエネルギー・ミラー比・太陽風へ戻る</h2>
+<p>逆算測定をします。半径の逆算では、赤道で rL = 2372.4605 m（電子、α = 90.0000°）から v⊥ = <strong>59304420.3246 m/s</strong>、E⊥ = <strong>10.0000 keV</strong> が戻ります。ロスコーンの逆算では、αLC = 2.8514° から Rm = <strong>404.0990</strong>（Bfoot/Beq）が戻り、λm = 52.4528°（Bm = 4714.1509 nT）から α = <strong>10.0000°</strong> が戻ります。発光ピークの逆算では、ピーク 106.2196 km から Σ = 0.0026 kg/m²、E = <strong>10.0000 keV</strong> が戻ります。ピークが 100.0000 km なら E = <strong>16.6150 keV</strong> です。境界面の逆算では、Rmp = 10.1953 RE から Psw = <strong>1.3360 nPa</strong> が戻ります。Rmp = 6.4227 RE なら Psw は 16.0000 倍の <strong>21.3760 nPa</strong> です。フラックスの逆算では、ΦE = 16.0200 mW/m² と E = 10.0000 keV から Φn = <strong>1.0000×10¹³ m⁻²s⁻¹</strong>、j = 1.6020 μA/m² が戻ります。5経路が往復で元の観測値に戻ることが監査点です。図では、4経路の逆算の箱と逆算値の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>観測値</th><th>逆算</th><th>条件</th></tr>
+<tr><td>rL = 2372.4605 m（電子、赤道）</td><td>v⊥ = 59304420.3246 m/s・E⊥ = 10.0000 keV</td><td>α = 90.0000°・B = Beq</td></tr>
+<tr><td>αLC = 2.8514°・λm = 52.4528°</td><td>Rm = 404.0990・α = 10.0000°</td><td>sin²αLC = 1/Rm・Bm = 4714.1509 nT</td></tr>
+<tr><td>発光ピーク106.2196 km（100.0000 km）</td><td>E = 10.0000 keV（16.6150 keV）</td><td>Σ = Σ0·exp(−h/H) から E</td></tr>
+<tr><td>Rmp = 10.1953 RE（6.4227 RE）</td><td>Psw = 1.3360 nPa（21.3760 nPa）</td><td>圧力釣合いの逆算</td></tr>
+<tr><td>ΦE = 16.0200 mW/m²・E = 10.0000 keV</td><td>Φn = 1.0000×10¹³ m⁻²s⁻¹・j = 1.6020 μA/m²</td><td>Φn = ΦE/E</td></tr>
+</table>
+<svg class="fig" data-scene="scene-auroraAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。rL2372.4605mからE⊥10.0000keV、αLC2.8514°からRm404.0990、ピーク106.2196kmからE10.0000keV、Rmp10.1953REからPsw1.3360nPa、逆算値の棒。"></svg>
+<script type="application/json" id="scene-auroraAuditMap-inverse">{"type":"auroraAuditMap","phase":"inverse","mu0":1.2566370614359173e-06,"M":7.94e22,"RE":6371000,"eCh":1.602e-19,"me":9.11e-31,"mp":1.67e-27,"cLight":300000000,"hPlanck":6.626e-34,"Lval":6,"nSw":5000000,"vSw":400000,"EkeV":10,"alphaT":10,"alphaP":2,"Phin":10000000000000,"Wpair":35,"dhLayer":10000,"Sig0":10000,"Hscale":7000,"etaGreen":0.01,"lamGreen":557.7,"lamRed":630,"p0":100000,"rho0":1.2,"gGrav":10}</script>
+<p>逆算測定の監査をします。決め手は「観測値を厳密値のまま戻し、往復で確かめる」です。E⊥ の逆算で rL に戻ること、α の逆算で λm に戻ること、Psw の逆算で Rmp に戻ることが監査点です。監査の手順は「逆算を往復したか」「条件を言ったか」「表示値ではなく厳密値を使ったか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>E⊥ = 10.0000 keV、Rm = 404.0990、Psw = 1.3360 nPa です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ rL = 2372.4605 m から E⊥ = 10.0000 keV、αLC = 2.8514° から Rm = 404.0990、λm = 52.4528° から α = 10.0000°、ピーク106.2196 km から E = 10.0000 keV（100.0000 km なら16.6150 keV）、Rmp = 10.1953 RE から Psw = 1.3360 nPa（6.4227 RE なら21.3760 nPa）、ΦE から Φn = 1.0000×10¹³ m⁻²s⁻¹ であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：外側ほどロスコーンは狭く、相対論で非相対論は破れる</h2>
+<p>変化と極限を監査します。L の変化では、L = 4 で Beq = 479.7530 nT、Rm = 115.3776、αLC = <strong>5.3418°</strong>、L = 8 で Beq = 59.9691 nT、Rm = 974.8190、αLC = <strong>1.8354°</strong> です。外側ほどロスコーンは狭くなります。エネルギーの変化では、E = 100 keV 電子で γ = 1.1954、vrel = 164368417.5226 m/s、rL は相対論 7860.3124 m 対非相対論 7502.3789 m（−4.5537 %）です。E = 511 keV では γ = 1.9984、rL は相対論 20765.4918 m 対非相対論 16959.3594 m（−18.3291 %）で、非相対論は破れます。hstop(511 keV) = 58.0307 km ですが、これは経験式の外挿で、相対論的飛程では式自体が変わります（モデルの限界）。B0×2 では Rmp = <strong>12.8453 RE</strong>（1.2599 倍 = B0^(1/3)）になり、rL は半分になりますが、Rm・αLC は比で決まるため不変です。勾配ドリフト（α = 90.0000°、赤道）は vd = (E⊥/(eBeq))·(3/(L·RE)) = <strong>5521.0091 m/s</strong> です。電子・陽子とも同じ大きさで（E⊥ と電荷の大きさで決まり質量によらず）、向きは電荷の符号で逆になります。1周は 12.0842 h です。極限では、α → 90.0000° でミラー高度は 31855.0000 km（赤道）、α → 0 で Bm → ∞ となり降下時間は磁力線長/v に近づきます。L → 1 では Rm → 1、αLC → 90.0000° で捕捉が消えます。<strong>太陽風が磁場に捕まり、粒子が磁力線に沿って落ちて大気を光らせる</strong>ことがこの監査の結論です。図では、L の棒、相対論と非相対論の棒、二経路の棒が見えます。これで監査は閉じます。Psw・Rmp・Beq・rL・Tgyro・α・Rm・αLC・τb・ΦE・hstop という橋渡し量がすべての数値を決めています。</p>
+<table>
+<tr><th>L</th><th>Beq（nT）</th><th>Rm</th><th>αLC</th></tr>
+<tr><td>4.0000</td><td>479.7530</td><td>115.3776</td><td>5.3418°</td></tr>
+<tr><td>6.0000</td><td>142.1490</td><td>404.0990</td><td>2.8514°</td></tr>
+<tr><td>8.0000</td><td>59.9691</td><td>974.8190</td><td>1.8354°</td></tr>
+</table>
+<table>
+<tr><th>E（keV）</th><th>γ</th><th>rL相対論（m）</th><th>rL非相対論（m）</th><th>誤差</th></tr>
+<tr><td>100.0000</td><td>1.1954</td><td>7860.3124</td><td>7502.3789</td><td>−4.5537 %</td></tr>
+<tr><td>511.0000</td><td>1.9984</td><td>20765.4918</td><td>16959.3594</td><td>−18.3291 %</td></tr>
+</table>
+<table>
+<tr><th>変化</th><th>値</th><th>読み</th></tr>
+<tr><td>B0×2</td><td>Rmp = 12.8453 RE（1.2599倍）</td><td>rL は半分、Rm・αLC は不変</td></tr>
+<tr><td>勾配ドリフト</td><td>vd = 5521.0091 m/s・1周12.0842 h</td><td>質量によらず、向きは符号で逆</td></tr>
+<tr><td>二経路</td><td>106.2196 km対126.4519 km</td><td>比1.1905はモデル近似</td></tr>
+<tr><td>極限</td><td>α → 90°で31855.0000 km・L → 1でαLC → 90°</td><td>捕捉が消える極限</td></tr>
+</table>
+<svg class="fig" data-scene="scene-auroraAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。L=4・6・8のαLC5.3418・2.8514・1.8354°とRm、100・511keVの相対論rL7860.3124・20765.4918m、二経路106.2196対126.4519km、ドリフト12.0842h。"></svg>
+<script type="application/json" id="scene-auroraAuditMap-limit">{"type":"auroraAuditMap","phase":"limit","mu0":1.2566370614359173e-06,"M":7.94e22,"RE":6371000,"eCh":1.602e-19,"me":9.11e-31,"mp":1.67e-27,"cLight":300000000,"hPlanck":6.626e-34,"Lval":6,"nSw":5000000,"vSw":400000,"EkeV":10,"alphaT":10,"alphaP":2,"Phin":10000000000000,"Wpair":35,"dhLayer":10000,"Sig0":10000,"Hscale":7000,"etaGreen":0.01,"lamGreen":557.7,"lamRed":630,"p0":100000,"rho0":1.2,"gGrav":10}</script>
+<p>変化と極限の監査をします。L の変化では Rm が L³ の速さで大きくなりロスコーンが狭くなることが要点です。エネルギーの変化では相対論補正が rL を大きくし、511 keV で非相対論が破れることが要点です。極限では、α → 90.0000° でミラーが赤道に戻ること、L → 1 で捕捉が消えること、511 keV の hstop が経験式の外挿であることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>L = 4 で αLC = 5.3418°、L = 8 で 1.8354°、511 keV で相対論 rL = 20765.4918 m、ドリフト1周 12.0842 h、二経路は 106.2196 対 126.4519 km です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ L = 4 で αLC = 5.3418°、L = 8 で 1.8354°、100 keV で相対論7860.3124対7502.3789 m（−4.5537 %）、511 keV で20765.4918対16959.3594 m（−18.3291 %）・hstop = 58.0307 km は外挿、B0×2 で Rmp = 12.8453 RE、ドリフト vd = 5521.0091 m/s・1周12.0842 h、L → 1 で捕捉が消えることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：オーロラと磁気圏・電離層を監査しました。①太陽風と磁気圏の監査では、Rmp = 10.1953 RE と圧力釣合いを見ました。②螺旋運動の監査では、rL = 2372.4605 m と Tgyro = 0.0002513575 s を見ました。③磁気ミラーとロスコーンの監査では、Rm = 404.0990、αLC = 2.8514°、τb = 3.1014 s を見ました。④降下粒子と発光の監査では、hstop = 106.2196 km と 44.9459 kR を見ました。⑤グラフの監査では、B比・rL(E)・hstop(E)・Rmp(Psw) の曲線の読み方を見ました。⑥罠の監査では、直進・B0で計算・ロスコーン逆・全部降下・rL一定・光子=電子・rLで停止・圧2倍で半分の8つを見ました。⑦逆算測定では、rL・αLC・発光ピーク・Rmp からの逆算を見ました。⑧変化と極限の監査では、L の変化、相対論補正、勾配ドリフト、二経路監査を見ました。主シナリオの Rmp は 10.1953 RE、αLC は 2.8514°、hstop は 106.2196 km です。太陽風と磁気圏・螺旋運動・磁気ミラーとロスコーン・降下粒子と発光で切り分け、橋渡し量「Psw・Rmp・Beq・rL・Tgyro・α・Rm・αLC・τb・ΦE・hstop」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="helix-motion-map.html">組み合わせ問題HX：切り分けマップ第53問 磁場中のらせん運動：速度の分解→半径の監査→周期の独立性→ピッチと幾何の監査→エネルギーの監査→角度を変えたら→極限と罠の監査→逆算測定</a>（HX は一様磁場のらせんで、本問は双極子磁場で B が 404.0990 倍に強まりミラー反射が起きる監査です。HX の半径と周期の読み方は本問の rL = 2372.4605 m の読み方につながります）、<a href="geomagnetism-audit-map.html">組み合わせ問題KU：切り分けマップ第128問 地磁気と磁気探査の監査——双極子の場が方位を決め、異常の幅が地下を決める：切り分けマップ→双極子場と方位の監査→異常と地下モデルの監査→時間変化と補正の監査→キュリー深度と古地磁気の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KU は地表の双極子場で地下を見る監査で、本問は同じ双極子を宇宙空間へ伸ばし粒子の捕捉と降下を見る監査です。KU の B0 = 30704.1930 nT は本問の Beq = 142.1490 nT の出発点です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAuroraAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
