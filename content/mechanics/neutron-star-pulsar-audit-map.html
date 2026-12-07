@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LR：切り分けマップ第151問 中性子星とパルサーの監査——密度が重力を決め、回転の衰えが磁場を測る：切り分けマップ→密度と重力の監査→回転と光円筒の監査→スピンダウンと磁場の監査→連星と重力波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LR：切り分けマップ第151問 中性子星とパルサーの監査——密度が重力を決め、回転の衰えが磁場を測る：切り分けマップ→密度と重力の監査→回転と光円筒の監査→スピンダウンと磁場の監査→連星と重力波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>中性子星とパルサーを監査します。設定は、G = 6.674×10⁻¹¹（SI）、c = 3.0000×10⁸ m/s、太陽質量 1.989×10³⁰ kg、太陽半径 6.9600×10⁸ m、1 pc = 3.086×10¹⁶ m、1年 = 3.15576×10⁷ s、地球の重力 9.8000 m/s²、中性子星 M = 1.4000 Msun・R = 12000.0000 m、核子 mn = 1.6700×10⁻²⁷ kg・r0 = 1.2000×10⁻¹⁵ m、超新星の運動エネルギー 1.0000×10⁴⁴ J、カニ星雲パルサー P = 0.0330 s・Pdot = 4.2000×10⁻¹³・真の年齢 971.0000年・制動指数 n = 2.5100・星雲光度 5.0000×10³¹ W・距離 2000.0000 pc、Vela P = 0.0893 s・Pdot = 1.2500×10⁻¹³、ミリ秒パルサー P = 0.0015 s・Pdot = 1.0000×10⁻²⁰、マグネター P = 7.5000 s・Pdot = 1.0000×10⁻¹¹、連星 m1 = 1.4400 Msun・m2 = 1.3900 Msun・Pb = 7.7520 h（27907.2000 s）・e = 0.6170・Pbdot観測 = -2.4230×10⁻¹²・距離 6400.0000 pc、Fe Kα線の静止エネルギー 6.4000 keV です（与件はすべてモデル値）。求めるものは、(1) 密度と重力、(2) 回転と光円筒、(3) スピンダウンと磁場、(4) 連星と重力波、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、平均密度は <strong>3.8471×10¹⁷ kg/m3</strong> で核子密度の <strong>1.6674 倍</strong>、重力赤方偏移は <strong>z = 0.2348</strong>、崩壊周期は <strong>0.6059 ms</strong>、カニ星雲パルサーの磁場は <strong>3.7673×10¹² G</strong>、連星の周期減少の予測は観測の <strong>0.9883 倍</strong>（c の丸め補正で <strong>0.9917 倍</strong>）です。核心は、<strong>密度が重力を決め、回転の衰えが磁場を測る</strong>という切り分けです。LM（恒星）とは違い、LM は質量が光度と寿命と最期を決める監査で、本問は恒星の最期の1つである中性子星の密度が重力と赤方偏移を決める監査です。LQ（重力波とブラックホール合体）とは違い、LQ は波形が質量と距離を測る監査で、本問は連星の軌道の衰えが重力波放射を監査し、ひずみ <strong>4.5233×10⁻²³</strong> は直接検出できない監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「中性子星の密度は核子密度ちょうどだ」と思うこと</strong>です。平均密度は核子密度の 1.6674 倍で、中心はさらに濃くなります。2つ目は、<strong>「赤方偏移は vesc/c = 0.5866 だ」と思うこと</strong>です。厳密な z は 0.2348 で、0.5866 は 2.4984 倍の過大評価です。3つ目は、<strong>「特性年齢 τc が真の年齢だ」と思うこと</strong>です。カニ星雲パルサーでは τc = 1244.8892年に対し真の年齢は 971.0000年で、初期周期は 0 ではなく 18.3171 ms です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、ρ = 3M/(4πR³)、g = GM/R²、vesc = √(2GM/R)、rs = 2GM/c²、z = (1-rs/R)^-1/2-1、Ebind = (3/5)GM²/R（均一球モデル）、tdyn = √(3π/(32Gρ))、I = (2/5)MR²（均一球モデル）、Ω = 2π/P、RLC = c/Ω、Pmin = 2π√(R³/GM)、Edot = 4π²I Pdot/P³、B = 3.2×10¹⁹√(P Pdot) G（モデル式、1 G = 1.0000×10⁻⁴ T）、τc = P/(2Pdot)、P0 = P[1-(n-1)t/(2τc)]^{1/(n-1)}、a³ = GM(Pb/2π)²（LL のケプラー式）、Mc = Mη^3/5・fGW = 2/Pb・t = (5/256)c⁵/(GMc)^5/3(πf)^-8/3・h = 4(GMc)^5/3(πf)^2/3/(c⁴D)（LQ の式そのまま）、F(e) = (1+73/24 e²+37/96 e⁴)/(1-e²)^7/2、Pbdot = -3Pb F(e)/(8tcirc)、tecc = tcirc(1-e²)^7/2/(1+0.27e¹⁰)（モデル近似）です。LM の密度 3.8490×10¹⁷ kg/m3 は LM の定数（太陽質量 1.9900×10³⁰ kg）での値で、本問の 3.8471×10¹⁷ kg/m3 との比 1.0005 は定数丸めの違いであり、密度が一致するとは言いません。式 ρ = 3M/(4πR³) は共通で、β = vesc/c = 0.5866 の表示は LM と一致します。本問の Pbdot 予測は銀河系加速度補正を省略したモデルで、残差 0.8251% はその補正とモデル丸めによります。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ρ・z</td><td>3.8471×10¹⁷ kg/m3・0.2348</td><td>密度が重力を決める</td></tr>
+<tr><td>Pmin・RLC/R（カニ）</td><td>0.6059 ms・131.3028</td><td>回転の限界と光円筒</td></tr>
+<tr><td>Edot・B（カニ）</td><td>7.4004×10³¹ W・3.7673×10¹² G</td><td>衰えが磁場を測る</td></tr>
+<tr><td>Mc・Pbdot予測/観測</td><td>1.2316 Msun・0.9883</td><td>LQ の式・F(e) 補正</td></tr>
+<tr><td>h（6.4kpc）・ΔL</td><td>4.5233×10⁻²³・1.8093×10⁻¹⁹ m</td><td>直接検出できない小ささ</td></tr>
+<tr><td>τc・P0（カニ）</td><td>1244.8892年・18.3171 ms</td><td>真の年齢 971.0000年との差</td></tr>
+</table>
+<p>土台になっている問題：<a href="gravitational-wave-merger-audit-map.html">組み合わせ問題LQ：切り分けマップ第150問 重力波とブラックホール合体の監査——うなりが質量を測り、ひずみが距離を測る：切り分けマップ→うなりと質量の監査→ISCOと合体の監査→ひずみと距離の監査→リングダウンとエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LQ とは違い、LQ は波形から質量と距離を測る監査で、本問は軌道の衰えから重力波放射を監査する監査です。Mc・fGW = 2/Pb・tOf・hOf の式は LQ の式そのまま使います）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は質量が光度と寿命と最期を決める監査で、本問は最期の1つである中性子星の密度が重力を決める監査です。LM の密度 3.8490×10¹⁷ kg/m3 は LM の定数での値で、本問の 3.8471×10¹⁷ kg/m3 と比 1.0005 の定数丸めの違いであり、β = 0.5866 の表示は一致します）、<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は惑星の軌道の形が周期を決める監査で、本問はケプラー式 a³ = GM(Pb/2π)² で連星の軌道半径を出す監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で密度と重力を監査します。②で回転と光円筒を監査します。③でスピンダウンと磁場を監査します。④で連星と重力波を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①密度と重力の監査</td><td>ρ=3M/(4πR³)・z=(1-rs/R)^-1/2-1</td><td>密度が重力を決める</td><td><strong>3.8471×10¹⁷</strong></td></tr>
+<tr><td>②回転と光円筒の監査</td><td>Pmin=2π√(R³/GM)・RLC=c/Ω</td><td>回転の限界</td><td><strong>0.6059</strong></td></tr>
+<tr><td>③スピンダウンと磁場の監査</td><td>B=3.2×10¹⁹√(P Pdot)</td><td>衰えが磁場を測る</td><td><strong>7.4004×10³¹</strong></td></tr>
+<tr><td>④連星と重力波の監査</td><td>Pbdot=-3Pb F(e)/(8t)</td><td>軌道の衰えが証拠</td><td><strong>1.2316</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>P-Pdot図の3直線</td><td>傾き-1・+3・+1</td><td><strong>11.8428</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>30397.3683</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から量へ</td><td>M・B・eの逆算</td><td><strong>1.4000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>M・R・eの変化</td><td>答えの移動</td><td><strong>2.0000</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronStarPulsarAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。密度3.8471×10¹⁷kg/m3、Pmin0.6059ms、Edot7.4004×10³¹W、Mc1.2316Msun、グラフ11.8428、罠30397.3683、逆算1.4000Msun、変化2.0000と密度のはしごの対数棒。"></svg>
+<script type="application/json" id="scene-neutronStarPulsarAuditMap-map">{"type":"neutronStarPulsarAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"RsunM":696000000,"pcM":3.086e+16,"yrS":31557600,"gE":9.8,"nsMMsun":1.4,"nsRM":12000,"mnKg":1.67e-27,"r0M":1.2e-15,"ekinJ":1e+44,"lmMsunKg":1.99e+30,"feKaKev":6.4,"crabP":0.033,"crabPdot":4.2e-13,"crabAgeYr":971,"crabN":2.51,"lnebW":5e+31,"crabDistPc":2000,"velaP":0.0893,"velaPdot":1.25e-13,"mspP":0.0015,"mspPdot":1e-20,"magP":7.5,"magPdot":1e-11,"m1Msun":1.44,"m2Msun":1.39,"pbH":7.752,"ecc":0.617,"pbdotObs":-2.423e-12,"binDistPc":6400,"larmM":4000,"cExact":299792458,"vMMsun":2,"vRM":10000,"tovMMsun":2.2,"eVary":0.9,"pbVaryH":1,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「密度」「周期」「衰え」「軌道」で切ることです。LM の最期の監査と LQ の波形の監査は、どちらも本問の橋渡し量 ρ と Mc につながります。図では、8つのスライスと橋渡し量、密度のはしごの対数棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>密度 3.8471×10¹⁷ kg/m3 と z = 0.2348 です。次の①では、密度と重力を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①密度 3.8471×10¹⁷ kg/m3、②Pmin 0.6059 ms、③Edot 7.4004×10³¹ W、④Mc 1.2316 Msun、⑤グラフ 11.8428、⑥罠 30397.3683、⑦逆算 1.4000 Msun、⑧変化 2.0000 と橋渡し量「M・R・ρ・z・P・Pdot・B・Edot・Pb・Mc」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 密度と重力の監査：密度が重力と赤方偏移を決める</h2>
+<p>密度と重力を監査します。平均密度は ρ = 3M/(4πR³) = <strong>3.8471×10¹⁷ kg/m3</strong> で、核子密度 2.3072×10¹⁷ kg/m3 の <strong>1.6674 倍</strong>、太陽の平均密度 1408.3755 kg/m3 の <strong>2.7316×10¹⁴ 倍</strong>です。表面重力は g = GM/R² = <strong>1.2906×10¹² m/s2</strong> で地球の <strong>1.3169×10¹¹ 倍</strong>、太陽の表面重力 274.0328 m/s2 の <strong>4.7096×10⁹ 倍</strong>です。脱出速度は vesc = √(2GM/R) = <strong>1.7599×10⁸ m/s</strong> で <strong>0.5866c</strong>（厳密値 0.5866480489、表示は LM と一致）です。シュヴァルツシルト半径は rs = 2GM/c² = <strong>4129.8712 m</strong> で R/rs = <strong>2.9057</strong>、太陽の rs は 2949.9080 m です。重力赤方偏移は z = (1-rs/R)^-1/2-1 = <strong>0.2348</strong> で、ニュートン近似 GM/(Rc²) = 0.1721 より大きく、Fe Kα線は 6.4000 keV から <strong>5.1830 keV</strong> に見えます。Buchdahl 限界 9rs/8 = 4646.1051 m に対し R は <strong>2.5828 倍</strong>で、まだ限界から離れています。力学時間は tdyn = <strong>1.0710×10⁻⁴ s</strong> です。結合エネルギーは Ebind = (3/5)GM²/R = <strong>2.5875×10⁴⁶ J</strong> で Mc² の <strong>0.1032</strong>、超新星の運動エネルギー 1.0000×10⁴⁴ J の <strong>258.7509 倍</strong>であり、差の分率 <strong>0.9961</strong> はニュートリノとして逃げます。LM の密度 3.8490×10¹⁷ kg/m3 は LM の定数での値で、本問との比 1.0005 は定数丸めの違いです（式は共通、密度が一致するとは言いません）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ρ（NS・核子・太陽）</td><td>3.8471×10¹⁷・2.3072×10¹⁷ kg/m3・1408.3755 kg/m3</td><td>比1.6674・2.7316×10¹⁴</td></tr>
+<tr><td>g・vesc・rs</td><td>1.2906×10¹² m/s2・0.5866c・4129.8712 m</td><td>R/rs=2.9057</td></tr>
+<tr><td>z・Fe Kα観測</td><td>0.2348・5.1830 keV</td><td>Newton近似0.1721</td></tr>
+<tr><td>Ebind・tdyn</td><td>2.5875×10⁴⁶ J・1.0710×10⁻⁴ s</td><td>分率0.1032・ν分率0.9961</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronStarPulsarAuditMap-density" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="密度と重力の監査。密度は3.8471×10¹⁷と2.3072×10¹⁷kg/m3、gは1.2906×10¹²m/s2、zは0.2348、FeKαは5.1830keV、星の模式図。"></svg>
+<script type="application/json" id="scene-neutronStarPulsarAuditMap-density">{"type":"neutronStarPulsarAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"RsunM":696000000,"pcM":3.086e+16,"yrS":31557600,"gE":9.8,"nsMMsun":1.4,"nsRM":12000,"mnKg":1.67e-27,"r0M":1.2e-15,"ekinJ":1e+44,"lmMsunKg":1.99e+30,"feKaKev":6.4,"crabP":0.033,"crabPdot":4.2e-13,"crabAgeYr":971,"crabN":2.51,"lnebW":5e+31,"crabDistPc":2000,"velaP":0.0893,"velaPdot":1.25e-13,"mspP":0.0015,"mspPdot":1e-20,"magP":7.5,"magPdot":1e-11,"m1Msun":1.44,"m2Msun":1.39,"pbH":7.752,"ecc":0.617,"pbdotObs":-2.423e-12,"binDistPc":6400,"larmM":4000,"cExact":299792458,"vMMsun":2,"vRM":10000,"tovMMsun":2.2,"eVary":0.9,"pbVaryH":1,"phase":"density"}</script>
+<p>密度と重力の監査をします。決め手は「ρ が rs/R を決め、rs/R が z を決める」です。ρ の比の経路、z = 1/√(1-β²)-1 の経路、g = vesc²/(2R) の経路、Fe Kα の往復が監査点です。監査の手順は「1.6674 倍を言ったか」「0.2348 と 0.5866 を分けたか」「LM の密度は定数丸めの違い（比 1.0005）であることを言ったか」です。次の②では、回転の限界を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>ρ = 3.8471×10¹⁷ kg/m3、z = 0.2348、Ebind = 2.5875×10⁴⁶ J です。次の②では、回転と光円筒を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① ρ は 3.8471×10¹⁷・2.3072×10¹⁷ kg/m3（比 1.6674）、g = 1.2906×10¹² m/s2、vesc = 0.5866c、rs = 4129.8712 m（R/rs = 2.9057）、z = 0.2348（Fe Kα は 5.1830 keV）、Ebind = 2.5875×10⁴⁶ J（分率 0.1032・ν分率 0.9961）で、LM の密度との比 1.0005 は定数丸めの違いであることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>② 回転と光円筒の監査：崩壊周期は 0.6059 ms</h2>
+<p>回転と光円筒を監査します。慣性モーメントは I = (2/5)MR² = <strong>1.6039×10³⁸ kg m2</strong>（均一球モデル）です。カニ星雲パルサーは f = <strong>30.3030 Hz</strong>・Ω = <strong>190.3996 rad/s</strong>・赤道速度 <strong>2.2848×10⁶ m/s</strong>（<strong>0.0076c</strong>）・光円筒 RLC = c/Ω = <strong>1.5756×10⁶ m</strong>（<strong>131.3028R</strong>）・回転エネルギー <strong>2.9073×10⁴² J</strong>（Ebind の <strong>1.1236×10⁻⁴</strong>）です。ミリ秒パルサーは f = <strong>666.6667 Hz</strong>・Ω = <strong>4188.7902 rad/s</strong>・赤道速度 <strong>5.0265×10⁷ m/s</strong>（<strong>0.1676c</strong>）・光円筒 <strong>7.1620×10⁴ m</strong>（<strong>5.9683R</strong>）・回転エネルギー <strong>1.4071×10⁴⁵ J</strong> です。重力と遠心力が釣り合う崩壊周期は Pmin = 2π√(R³/GM) = <strong>0.6059 ms</strong> で、その赤道速度は <strong>0.4148c</strong> です。カニ星雲パルサーの周期は Pmin の <strong>54.4674 倍</strong>、ミリ秒パルサーは <strong>2.4758 倍</strong>で、どちらも崩壊周期より長く回転しています。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>I</td><td>1.6039×10³⁸ kg m2</td><td>(2/5)MR²（モデル）</td></tr>
+<tr><td>カニ（f・veq・RLC）</td><td>30.3030 Hz・0.0076c・131.3028R</td><td>Erot=2.9073×10⁴² J</td></tr>
+<tr><td>MSP（f・veq・RLC）</td><td>666.6667 Hz・0.1676c・5.9683R</td><td>Erot=1.4071×10⁴⁵ J</td></tr>
+<tr><td>Pmin・崩壊速度</td><td>0.6059 ms・0.4148c</td><td>P/Pmin=54.4674・2.4758</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronStarPulsarAuditMap-rotation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回転と光円筒の監査。fは30.3030と666.6667Hz、v/cは0.0076と0.1676、RLC/Rは131.3028と5.9683、Pminは0.6059ms、回転の模式図。"></svg>
+<script type="application/json" id="scene-neutronStarPulsarAuditMap-rotation">{"type":"neutronStarPulsarAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"RsunM":696000000,"pcM":3.086e+16,"yrS":31557600,"gE":9.8,"nsMMsun":1.4,"nsRM":12000,"mnKg":1.67e-27,"r0M":1.2e-15,"ekinJ":1e+44,"lmMsunKg":1.99e+30,"feKaKev":6.4,"crabP":0.033,"crabPdot":4.2e-13,"crabAgeYr":971,"crabN":2.51,"lnebW":5e+31,"crabDistPc":2000,"velaP":0.0893,"velaPdot":1.25e-13,"mspP":0.0015,"mspPdot":1e-20,"magP":7.5,"magPdot":1e-11,"m1Msun":1.44,"m2Msun":1.39,"pbH":7.752,"ecc":0.617,"pbdotObs":-2.423e-12,"binDistPc":6400,"larmM":4000,"cExact":299792458,"vMMsun":2,"vRM":10000,"tovMMsun":2.2,"eVary":0.9,"pbVaryH":1,"phase":"rotation"}</script>
+<p>回転と光円筒の監査をします。決め手は「Pmin は重力と遠心力の釣り合いで決まり、veq = c ではない」です。RLC·Ω = c の往復、崩壊速度 = vesc/√2 の経路、P/Pmin の比が監査点です。監査の手順は「131.3028R と 5.9683R を分けたか」「0.4148c を言ったか」「ミリ秒パルサーが Pmin の 2.4758 倍であることを言ったか」です。次の③では、回転の衰えを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>I = 1.6039×10³⁸ kg m2、Pmin = 0.6059 ms、カニの RLC = 131.3028R です。次の③では、スピンダウンと磁場を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② I = 1.6039×10³⁸ kg m2、カニは 30.3030 Hz・0.0076c・131.3028R・2.9073×10⁴² J、MSP は 666.6667 Hz・0.1676c・5.9683R・1.4071×10⁴⁵ J、Pmin = 0.6059 ms で崩壊速度は 0.4148c、P/Pmin は 54.4674・2.4758 であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>③ スピンダウンと磁場の監査：衰えが磁場を測る</h2>
+<p>スピンダウンと磁場を監査します。回転エネルギーの損失率は Edot = 4π²I Pdot/P³、磁場は B = 3.2×10¹⁹√(P Pdot) G（モデル式）、特性年齢は τc = P/(2Pdot) です。カニ星雲パルサーは Edot = <strong>7.4004×10³¹ W</strong>・B = <strong>3.7673×10¹² G</strong>（<strong>3.7673×10⁸ T</strong>）・τc = <strong>1244.8892年</strong>です。τc は真の年齢 971.0000年 の <strong>1.2821 倍</strong>で、制動指数 n = 2.5100 では初期周期 P0 = <strong>18.3171 ms</strong>、n = 3 では 15.4788 ms です。Edot は星雲光度 5.0000×10³¹ W の <strong>1.4801 倍</strong>で、星雲は Edot の <strong>0.6756</strong> を放射し、2000.0000 pc でのフラックスは <strong>1.5459×10⁻⁹ W/m2</strong> です。Vela は Edot = <strong>1.1115×10³⁰ W</strong>・B = <strong>3.3809×10¹² G</strong>・τc = <strong>11318.9850年</strong>、ミリ秒パルサーは Edot = <strong>1.8762×10²⁸ W</strong>・B = <strong>1.2394×10⁸ G</strong>（<strong>1.2394×10⁴ T</strong>）・τc = <strong>2.3766×10⁹年</strong>、マグネターは Edot = <strong>1.5009×10²⁶ W</strong>・B = <strong>2.7713×10¹⁴ G</strong>（<strong>2.7713×10¹⁰ T</strong>）・τc = <strong>11883.0329年</strong>です。カニとミリ秒パルサーの Edot 比は <strong>3944.4027 倍</strong>です。マグネターと Vela は τc の比が <strong>1.0498 倍</strong>しかないのに B の比は <strong>81.9690 倍</strong>で、τc だけでは B は決まりません（P と Pdot の両方が要ります）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>カニ（Edot・B・τc）</td><td>7.4004×10³¹ W・3.7673×10¹² G・1244.8892年</td><td>P0=18.3171 ms（n=2.51）</td></tr>
+<tr><td>Vela（Edot・B・τc）</td><td>1.1115×10³⁰ W・3.3809×10¹² G・11318.9850年</td><td>τ比1.0498・B比81.9690</td></tr>
+<tr><td>MSP（Edot・B・τc）</td><td>1.8762×10²⁸ W・1.2394×10⁸ G・2.3766×10⁹年</td><td>Edot比3944.4027</td></tr>
+<tr><td>マグネター（Edot・B・τc）</td><td>1.5009×10²⁶ W・2.7713×10¹⁴ G・11883.0329年</td><td>最強のB</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronStarPulsarAuditMap-spindown" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="スピンダウンと磁場の監査。Edotは7.4004×10³¹・1.1115×10³⁰・1.8762×10²⁸・1.5009×10²⁶W、Bは3.7673×10¹²・3.3809×10¹²・1.2394×10⁸・2.7713×10¹⁴G、P0は18.3171ms。"></svg>
+<script type="application/json" id="scene-neutronStarPulsarAuditMap-spindown">{"type":"neutronStarPulsarAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"RsunM":696000000,"pcM":3.086e+16,"yrS":31557600,"gE":9.8,"nsMMsun":1.4,"nsRM":12000,"mnKg":1.67e-27,"r0M":1.2e-15,"ekinJ":1e+44,"lmMsunKg":1.99e+30,"feKaKev":6.4,"crabP":0.033,"crabPdot":4.2e-13,"crabAgeYr":971,"crabN":2.51,"lnebW":5e+31,"crabDistPc":2000,"velaP":0.0893,"velaPdot":1.25e-13,"mspP":0.0015,"mspPdot":1e-20,"magP":7.5,"magPdot":1e-11,"m1Msun":1.44,"m2Msun":1.39,"pbH":7.752,"ecc":0.617,"pbdotObs":-2.423e-12,"binDistPc":6400,"larmM":4000,"cExact":299792458,"vMMsun":2,"vRM":10000,"tovMMsun":2.2,"eVary":0.9,"pbVaryH":1,"phase":"spindown"}</script>
+<p>スピンダウンと磁場の監査をします。決め手は「P と Pdot の組が Edot と B と τc を決める」です。Edot 式の経路、B 式の経路、P0 から年齢への往復、星雲効率の往復が監査点です。監査の手順は「τc = 1244.8892年 と真の年齢 971.0000年 を分けたか」「P0 = 18.3171 ms を言ったか」「τc だけでは B が決まらないことを言ったか」です。次の④では、連星の軌道の衰えを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>カニの B = 3.7673×10¹² G、τc = 1244.8892年、P0 = 18.3171 ms です。次の④では、連星と重力波を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ カニは Edot = 7.4004×10³¹ W・B = 3.7673×10¹² G・τc = 1244.8892年（年齢比 1.2821・P0 = 18.3171 ms・星雲効率 0.6756）、Vela は 1.1115×10³⁰ W・3.3809×10¹² G・11318.9850年、MSP は 1.8762×10²⁸ W・1.2394×10⁸ G・2.3766×10⁹年、マグネターは 1.5009×10²⁶ W・2.7713×10¹⁴ G・11883.0329年であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ 連星と重力波の監査：軌道の衰えが重力波の証拠</h2>
+<p>連星と重力波を監査します。全質量は Mt = <strong>2.8300 Msun</strong>、η = <strong>0.2499</strong>、チャープ質量は Mc = Mη^3/5 = <strong>1.2316 Msun</strong>（LQ の式）です。LL のケプラー式 a³ = GM(Pb/2π)² から軌道半径は a = <strong>1.9497×10⁹ m</strong>（<strong>2.8012 Rsun</strong>）、近星点は <strong>7.4672×10⁸ m</strong>、遠星点は <strong>3.1526×10⁹ m</strong>です。重力波の周波数は fGW = 2/Pb = <strong>7.1666×10⁻⁵ Hz</strong>（LQ の f = 2forb）です。LQ の tOf 式で円軌道の合体時間は tcirc = <strong>1.6400×10⁹年</strong>、離心率補正は F(e) = <strong>11.8428</strong> です。周期変化は円軌道では <strong>-2.0221×10⁻¹³</strong>、F(e) 補正した予測は <strong>-2.3947×10⁻¹²</strong> で、観測 -2.4230×10⁻¹² の <strong>0.9883 倍</strong>です。c の丸め（3.0000/2.99792458）⁵ = 1.0035 倍を補正すると <strong>0.9917 倍</strong>となり、残差 <strong>0.8251%</strong> は銀河系加速度補正（本モデルでは省略）とモデル丸めによります。離心軌道の合体時間は係数 <strong>0.1865</strong> 倍の <strong>3.0591×10⁸年</strong>です。LQ の hOf 式で 6400.0000 pc でのひずみは <strong>4.5233×10⁻²³</strong>、4000.0000 m の腕の伸びは <strong>1.8093×10⁻¹⁹ m</strong> で、LQ の合体ひずみ 1.4682×10⁻²¹ よりずっと小さく直接検出できません。近星点速度は <strong>9.0194×10⁵ m/s</strong>（<strong>0.0030c</strong>）です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Mt・η・Mc</td><td>2.8300・0.2499・1.2316 Msun</td><td>Mc=Mη^3/5（LQ式）</td></tr>
+<tr><td>a・近星点・遠星点</td><td>1.9497×10⁹・7.4672×10⁸・3.1526×10⁹ m</td><td>ケプラー式（LL式）</td></tr>
+<tr><td>Pbdot（円・予測・観測）</td><td>-2.0221×10⁻¹³・-2.3947×10⁻¹²・-2.4230×10⁻¹²</td><td>F(e)=11.8428・比0.9883</td></tr>
+<tr><td>h・ΔL・合体時間</td><td>4.5233×10⁻²³・1.8093×10⁻¹⁹ m・3.0591×10⁸年</td><td>hOf（LQ式）・係数0.1865</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronStarPulsarAuditMap-binary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="連星と重力波の監査。aは1.9497×10⁹m、Mcは1.2316Msun、F(e)は11.8428、Pbdotは-2.0221×10⁻¹³・-2.3947×10⁻¹²・-2.4230×10⁻¹²、楕円軌道の模式図。"></svg>
+<script type="application/json" id="scene-neutronStarPulsarAuditMap-binary">{"type":"neutronStarPulsarAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"RsunM":696000000,"pcM":3.086e+16,"yrS":31557600,"gE":9.8,"nsMMsun":1.4,"nsRM":12000,"mnKg":1.67e-27,"r0M":1.2e-15,"ekinJ":1e+44,"lmMsunKg":1.99e+30,"feKaKev":6.4,"crabP":0.033,"crabPdot":4.2e-13,"crabAgeYr":971,"crabN":2.51,"lnebW":5e+31,"crabDistPc":2000,"velaP":0.0893,"velaPdot":1.25e-13,"mspP":0.0015,"mspPdot":1e-20,"magP":7.5,"magPdot":1e-11,"m1Msun":1.44,"m2Msun":1.39,"pbH":7.752,"ecc":0.617,"pbdotObs":-2.423e-12,"binDistPc":6400,"larmM":4000,"cExact":299792458,"vMMsun":2,"vRM":10000,"tovMMsun":2.2,"eVary":0.9,"pbVaryH":1,"phase":"binary"}</script>
+<p>連星と重力波の監査をします。決め手は「F(e) 補正が予測を観測に近づける」です。ケプラー往復、η = (Mc/M)^5/3 の往復、Pbdot = -3Pb F(e)/(8t) の経路、c の丸め補正の経路が監査点です。監査の手順は「11.8428 倍を言ったか」「0.9883 倍と 0.9917 倍を分けたか」「銀河系加速度補正を省略したモデルであることを言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Mc = 1.2316 Msun、F(e) = 11.8428、予測/観測 = 0.9883 です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Mt = 2.8300 Msun・η = 0.2499・Mc = 1.2316 Msun、a = 1.9497×10⁹ m（2.8012 Rsun）、F(e) = 11.8428、Pbdot は円軌道 -2.0221×10⁻¹³・予測 -2.3947×10⁻¹²・観測 -2.4230×10⁻¹²（比 0.9883・c補正 0.9917・残差 0.8251%）、h = 4.5233×10⁻²³、合体時間は 3.0591×10⁸年であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。P-Pdot 図（両対数）では、B 一定の直線は傾き <strong>-1</strong>（B = 1.0000×10¹² G で Pdot = 9.7656×10⁻¹⁶/P）、Edot 一定の直線は傾き <strong>+3</strong>（Edot = 1.0000×10²⁸ W で Pdot = 1.5793×10⁻¹²P³）、τ 一定の直線は傾き <strong>+1</strong>（τ = 1.0000×10⁶年で Pdot = 1.5844×10⁻¹⁴P）です。4つの点はカニ（P = 0.0330 s・Pdot = 4.2000×10⁻¹³）・Vela（0.0893 s・1.2500×10⁻¹³）・ミリ秒パルサー（0.0015 s・1.0000×10⁻²⁰）・マグネター（7.5000 s・1.0000×10⁻¹¹）です。z 対 R/rs の曲線は R/rs = 2.9057 で z = <strong>0.2348</strong>、Buchdahl 限界 R/rs = 1.1250 で z = <strong>2.0000</strong> です。F(e) 対 e の曲線は e = 0.6170 で <strong>11.8428</strong>、e = 0.9000 で <strong>1243.1135</strong> と急増します。ρ 対 R の両対数は傾き <strong>-3</strong> の直線で、R = 10000.0000 m で <strong>6.6477×10¹⁷ kg/m3</strong>、R = 12000.0000 m で <strong>3.8471×10¹⁷ kg/m3</strong> です。曲線の端点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>P-Pdot図の3直線</td><td>傾き-1・+3・+1</td><td>B・Edot・τ一定</td></tr>
+<tr><td>zの点</td><td>0.2348（R/rs=2.9057）・2.0000（1.1250）</td><td>Buchdahl限界</td></tr>
+<tr><td>F(e)の点</td><td>11.8428（e=0.6170）・1243.1135（e=0.9000）</td><td>急増する曲線</td></tr>
+<tr><td>ρの点</td><td>6.6477×10¹⁷・3.8471×10¹⁷ kg/m3</td><td>傾き-3</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronStarPulsarAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。P-Pdot図の傾き-1・+3・+1と4点、zは0.2348と2.0000、F(e)は11.8428と1243.1135、ρは6.6477×10¹⁷と3.8471×10¹⁷kg/m3。"></svg>
+<script type="application/json" id="scene-neutronStarPulsarAuditMap-graph">{"type":"neutronStarPulsarAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"RsunM":696000000,"pcM":3.086e+16,"yrS":31557600,"gE":9.8,"nsMMsun":1.4,"nsRM":12000,"mnKg":1.67e-27,"r0M":1.2e-15,"ekinJ":1e+44,"lmMsunKg":1.99e+30,"feKaKev":6.4,"crabP":0.033,"crabPdot":4.2e-13,"crabAgeYr":971,"crabN":2.51,"lnebW":5e+31,"crabDistPc":2000,"velaP":0.0893,"velaPdot":1.25e-13,"mspP":0.0015,"mspPdot":1e-20,"magP":7.5,"magPdot":1e-11,"m1Msun":1.44,"m2Msun":1.39,"pbH":7.752,"ecc":0.617,"pbdotObs":-2.423e-12,"binDistPc":6400,"larmM":4000,"cExact":299792458,"vMMsun":2,"vRM":10000,"tovMMsun":2.2,"eVary":0.9,"pbVaryH":1,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「3つの傾き -1・+3・+1 と、曲線の端点」です。両対数の傾きの再現、z 曲線の Buchdahl 端点、F(e) の急増、ρ の傾き -3 が監査点です。監査の手順は「3つの傾きを分けたか」「4つの点の位置を分けたか」「z = 2.0000 の端点を言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>傾き -1・+3・+1、F(e) = 11.8428、z = 0.2348 です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ P-Pdot 図は B 線の傾き -1・Edot 線の傾き +3・τ 線の傾き +1 で4点（カニ・Vela・MSP・マグネター）が乗り、z は R/rs = 2.9057 で 0.2348・Buchdahl 限界で 2.0000、F(e) は 11.8428・1243.1135、ρ は傾き -3 で 6.6477×10¹⁷・3.8471×10¹⁷ kg/m3 であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①ρ = 核子密度：誤り 2.3072×10¹⁷ kg/m3、正しくは 3.8471×10¹⁷ kg/m3 で 1.6674 倍の違いです。②z = vesc/c：誤り 0.5866、正しくは 0.2348 で 2.4984 倍の過大評価です（ニュートン近似 0.1721 は 0.7328 倍の過小評価）。③RLC = R（表面が光速）：誤り 12000.0000 m、正しくはカニで 1.5756×10⁶ m（131.3028R）です。④τc = 真の年齢：誤り 1244.8892年、正しくは 971.0000年 で、初期周期は 0 ではなく 18.3171 ms です。⑤B は P だけで決まる：P だけの比は 4.6904、正しい比は 30397.3683 です。⑥fGW = forb（2倍を忘れる）：h は 2.8495×10⁻²³ と 1.5874 倍小さく、合体時間は 1.0413×10¹⁰年 と 6.3496 倍長くなります（正しくは h = 4.5233×10⁻²³）。⑦円軌道の Peters 式（F = 1）：誤り -2.0221×10⁻¹³、正しくは -2.3947×10⁻¹² で 11.8428 倍の違いです。⑧崩壊は veq = c：誤り 0.2513 ms、正しくは 0.6059 ms で 2.4107 倍の違いです（重力と遠心力の釣り合いでは veq = 0.4148c）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①ρ=核子・②z=vesc/c</td><td>2.3072×10¹⁷対3.8471×10¹⁷・0.5866対0.2348</td><td>1.6674倍・2.4984倍</td></tr>
+<tr><td>③RLC=R・④τc=年齢</td><td>12000.0000対1.5756×10⁶ m・1244.8892対971.0000年</td><td>131.3028R・P0=18.3171 ms</td></tr>
+<tr><td>⑤B∝√P・⑥fGW=forb</td><td>4.6904対30397.3683・2.8495×10⁻²³対4.5233×10⁻²³</td><td>Pdotも要る・1.5874倍</td></tr>
+<tr><td>⑦円軌道・⑧veq=c</td><td>-2.0221×10⁻¹³対-2.3947×10⁻¹²・0.2513対0.6059 ms</td><td>11.8428倍・2.4107倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronStarPulsarAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。2.3072×10¹⁷対3.8471×10¹⁷、0.5866対0.2348、12000.0000対1.5756×10⁶m、1244.8892対971.0000年、4.6904対30397.3683、2.8495×10⁻²³対4.5233×10⁻²³、-2.0221×10⁻¹³対-2.3947×10⁻¹²、0.2513対0.6059ms。"></svg>
+<script type="application/json" id="scene-neutronStarPulsarAuditMap-trap">{"type":"neutronStarPulsarAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"RsunM":696000000,"pcM":3.086e+16,"yrS":31557600,"gE":9.8,"nsMMsun":1.4,"nsRM":12000,"mnKg":1.67e-27,"r0M":1.2e-15,"ekinJ":1e+44,"lmMsunKg":1.99e+30,"feKaKev":6.4,"crabP":0.033,"crabPdot":4.2e-13,"crabAgeYr":971,"crabN":2.51,"lnebW":5e+31,"crabDistPc":2000,"velaP":0.0893,"velaPdot":1.25e-13,"mspP":0.0015,"mspPdot":1e-20,"magP":7.5,"magPdot":1e-11,"m1Msun":1.44,"m2Msun":1.39,"pbH":7.752,"ecc":0.617,"pbdotObs":-2.423e-12,"binDistPc":6400,"larmM":4000,"cExact":299792458,"vMMsun":2,"vRM":10000,"tovMMsun":2.2,"eVary":0.9,"pbVaryH":1,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。ρ と核子密度、z と vesc/c、P と Pdot、fGW と forb、F(e) と 1 が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「1.6674 倍と 11.8428 倍の比を言ったか」です。次の⑦では、観測から量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>z = 0.2348、B = 3.7673×10¹² G、F(e) = 11.8428 です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①2.3072×10¹⁷ 対 3.8471×10¹⁷ kg/m3、②0.5866 対 0.2348、③12000.0000 対 1.5756×10⁶ m、④1244.8892 対 971.0000年、⑤4.6904 対 30397.3683、⑥2.8495×10⁻²³ 対 4.5233×10⁻²³、⑦-2.0221×10⁻¹³ 対 -2.3947×10⁻¹²、⑧0.2513 対 0.6059 ms であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から質量と磁場へ戻る</h2>
+<p>逆算を監査します。z = 0.2348 からは（R = 12000.0000 m を与件として）M = <strong>1.4000 Msun</strong> が戻り、逆にこの M から z が戻ります。感度は、z が +0.0010 ずれると M は <strong>+0.3083%</strong> ずれます。(P, Pdot) からは B = <strong>3.7673×10¹² G</strong> が戻り、Pdot が +1.0000% ずれると B は <strong>1.0050 倍</strong>になります（B ∝ √Pdot）。Pbdot観測 -2.4230×10⁻¹² からは F = <strong>11.9827</strong> が要り、e = <strong>0.6183</strong> が戻ります。与件の e = 0.6170 との差は、銀河系加速度補正を省略したモデルの感度として監査します。Edot と星雲光度からは効率 <strong>0.6756</strong>（星雲は Edot の 0.6756 を放射）が戻ります。a = 1.9497×10⁹ m からは Pb = <strong>7.7520 h</strong> が戻ります（LL のケプラー式の往復）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>zからのM</td><td>1.4000 Msun</td><td>感度+0.3083%（往復）</td></tr>
+<tr><td>(P,Pdot)からのB</td><td>3.7673×10¹² G</td><td>Pdot+1%で1.0050倍</td></tr>
+<tr><td>Pbdotからのe</td><td>0.6183（F=11.9827）</td><td>与件0.6170との差</td></tr>
+<tr><td>効率・Pb</td><td>0.6756・7.7520 h</td><td>星雲放射・ケプラー往復</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronStarPulsarAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。zからM1.4000Msun、PとPdotからB3.7673×10¹²G、Pbdotからe0.6183、効率0.6756、逆算値の棒。"></svg>
+<script type="application/json" id="scene-neutronStarPulsarAuditMap-inverse">{"type":"neutronStarPulsarAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"RsunM":696000000,"pcM":3.086e+16,"yrS":31557600,"gE":9.8,"nsMMsun":1.4,"nsRM":12000,"mnKg":1.67e-27,"r0M":1.2e-15,"ekinJ":1e+44,"lmMsunKg":1.99e+30,"feKaKev":6.4,"crabP":0.033,"crabPdot":4.2e-13,"crabAgeYr":971,"crabN":2.51,"lnebW":5e+31,"crabDistPc":2000,"velaP":0.0893,"velaPdot":1.25e-13,"mspP":0.0015,"mspPdot":1e-20,"magP":7.5,"magPdot":1e-11,"m1Msun":1.44,"m2Msun":1.39,"pbH":7.752,"ecc":0.617,"pbdotObs":-2.423e-12,"binDistPc":6400,"larmM":4000,"cExact":299792458,"vMMsun":2,"vRM":10000,"tovMMsun":2.2,"eVary":0.9,"pbVaryH":1,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。M の往復、B の往復、F(e) の往復、Pb の往復、感度の往復が監査点です。監査の手順は「e = 0.6183 と与件 0.6170 の差の理由を言ったか」「感度の +0.3083% と 1.0050 倍を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>M = 1.4000 Msun、B = 3.7673×10¹² G、e = 0.6183 です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ z から M = 1.4000 Msun（感度 +0.3083%）、(P, Pdot) から B = 3.7673×10¹² G（Pdot +1% で 1.0050 倍）、Pbdot から F = 11.9827・e = 0.6183（与件 0.6170 との差は補正省略の感度）、効率 0.6756、a から Pb = 7.7520 h が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：重いほど赤方偏移は大きい</h2>
+<p>変化と極限を監査します。M = 2.0000 Msun では ρ = <strong>5.4958×10¹⁷ kg/m3</strong>・z = <strong>0.4026</strong>・R/rs = <strong>2.0340</strong>・Pmin = <strong>0.5069 ms</strong>・Fe Kα は <strong>4.5631 keV</strong> です。R = 10000.0000 m では ρ = <strong>6.6477×10¹⁷ kg/m3</strong>・z = <strong>0.3052</strong>・R/rs = <strong>2.4214</strong>・Pmin = <strong>0.4609 ms</strong>・Fe Kα は <strong>4.9035 keV</strong> です。TOV モデル M = 2.2000 Msun では ρ = <strong>6.0454×10¹⁷ kg/m3</strong>・z = <strong>0.4757</strong>・R/rs = <strong>1.8491</strong>・Pmin = <strong>0.4833 ms</strong>・Fe Kα は <strong>4.3368 keV</strong> です。Buchdahl 極限 R → 9rs/8 では z は <strong>2.0000</strong> に近づきます（zmax = 2.0000 ちょうど）。e = 0.9000 では F = <strong>1243.1135</strong>・合体時間の係数は <strong>0.0027</strong>・合体時間は <strong>4.4814×10⁶年</strong>です。Pb = 1.0000 h の円軌道では合体時間は <strong>6.9675×10⁶年</strong>・Pbdot = <strong>-6.1398×10⁻¹²</strong>・10.0000 kpc での h は <strong>1.1339×10⁻²²</strong> です。ミリ秒パルサーの P → Pmin の極限では赤道速度は <strong>0.4148c</strong> に近づきます。z の順序は基準 0.2348 &lt; R = 10 km の 0.3052 &lt; M = 2.0 の 0.4026 &lt; TOV の 0.4757 &lt; Buchdahl 極限 2.0000 です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>M=2.0（ρ・z・Pmin）</td><td>5.4958×10¹⁷ kg/m3・0.4026・0.5069 ms</td><td>Fe Kα 4.5631 keV</td></tr>
+<tr><td>R=10km（ρ・z・Pmin）</td><td>6.6477×10¹⁷ kg/m3・0.3052・0.4609 ms</td><td>Fe Kα 4.9035 keV</td></tr>
+<tr><td>TOV2.2（ρ・z・Pmin）</td><td>6.0454×10¹⁷ kg/m3・0.4757・0.4833 ms</td><td>Fe Kα 4.3368 keV</td></tr>
+<tr><td>e=0.9・Pb=1h</td><td>F=1243.1135・4.4814×10⁶年・h=1.1339×10⁻²²</td><td>係数0.0027・Pbdot -6.1398×10⁻¹²</td></tr>
+<tr><td>極限（Buchdahl・P→Pmin）</td><td>zmax=2.0000・veq→0.4148c</td><td>静的球の上限</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronStarPulsarAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。M=2.0はz0.4026、R=10kmはz0.3052、TOVはz0.4757、F(0.9)は1243.1135、h(Pb1h)は1.1339×10⁻²²、Buchdahl極限zは2.0000。"></svg>
+<script type="application/json" id="scene-neutronStarPulsarAuditMap-limit">{"type":"neutronStarPulsarAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"RsunM":696000000,"pcM":3.086e+16,"yrS":31557600,"gE":9.8,"nsMMsun":1.4,"nsRM":12000,"mnKg":1.67e-27,"r0M":1.2e-15,"ekinJ":1e+44,"lmMsunKg":1.99e+30,"feKaKev":6.4,"crabP":0.033,"crabPdot":4.2e-13,"crabAgeYr":971,"crabN":2.51,"lnebW":5e+31,"crabDistPc":2000,"velaP":0.0893,"velaPdot":1.25e-13,"mspP":0.0015,"mspPdot":1e-20,"magP":7.5,"magPdot":1e-11,"m1Msun":1.44,"m2Msun":1.39,"pbH":7.752,"ecc":0.617,"pbdotObs":-2.423e-12,"binDistPc":6400,"larmM":4000,"cExact":299792458,"vMMsun":2,"vRM":10000,"tovMMsun":2.2,"eVary":0.9,"pbVaryH":1,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「M・R・e・Pb の4つの変化を分ける」です。ρ ∝ M/R³ の比例、z の順序、Buchdahl 極限 z = 2.0000、F(e) の急増が監査点です。監査の手順は「z の順序を言ったか」「TOV の 0.4757 を言ったか」「P → Pmin で 0.4148c に近づくことを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>M = 2.2000 Msun では z = 0.4757、e = 0.9000 では合体時間は 4.4814×10⁶年、Buchdahl 極限では z = 2.0000 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ M = 2.0000 Msun では ρ = 5.4958×10¹⁷ kg/m3・z = 0.4026・Pmin = 0.5069 ms、R = 10000.0000 m では ρ = 6.6477×10¹⁷ kg/m3・z = 0.3052・Pmin = 0.4609 ms、TOV 2.2000 Msun では ρ = 6.0454×10¹⁷ kg/m3・z = 0.4757・Pmin = 0.4833 ms、e = 0.9000 では F = 1243.1135・4.4814×10⁶年、Pb = 1.0000 h では h = 1.1339×10⁻²²、Buchdahl 極限では z = 2.0000 であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：中性子星とパルサーを監査しました。①密度と重力では、ρ = 3.8471×10¹⁷ kg/m3 と z = 0.2348 を見ました。②回転と光円筒では、Pmin = 0.6059 ms と RLC = 131.3028R を見ました。③スピンダウンと磁場では、B = 3.7673×10¹² G と τc = 1244.8892年 を見ました。④連星と重力波では、F(e) = 11.8428 と予測/観測 = 0.9883 を見ました。⑤グラフでは、傾き -1・+3・+1 の直線を見ました。⑥罠では、ρ・z・B・e の8つの取り違えを数値で見ました。⑦逆算では、M・B・e の往復と感度を見ました。⑧変化と極限では、TOV の z = 0.4757 と Buchdahl 極限 2.0000 を見ました。密度が重力を決め、回転の衰えが磁場を測る、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="gravitational-wave-merger-audit-map.html">組み合わせ問題LQ：切り分けマップ第150問 重力波とブラックホール合体の監査——うなりが質量を測り、ひずみが距離を測る：切り分けマップ→うなりと質量の監査→ISCOと合体の監査→ひずみと距離の監査→リングダウンとエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LQ とは違い、LQ は波形から質量と距離を測る監査で、本問は軌道の衰えから重力波放射を監査する監査です。Mc・fGW = 2/Pb・tOf・hOf は LQ の式そのままです）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は質量が光度と寿命と最期を決める監査で、本問は中性子星の密度が重力を決める監査です。LM の密度 3.8490×10¹⁷ kg/m3 との比 1.0005 は定数丸めの違いで、β = 0.5866 の表示は一致します）、<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は惑星の軌道の形が周期を決める監査で、本問はケプラー式で連星の軌道半径を出す監査です）</p>
+<p>前問：<a href="gravitational-wave-merger-audit-map.html">組み合わせ問題LQ：切り分けマップ第150問 重力波とブラックホール合体の監査——うなりが質量を測り、ひずみが距離を測る：切り分けマップ→うなりと質量の監査→ISCOと合体の監査→ひずみと距離の監査→リングダウンとエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboNeutronStarPulsarAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
