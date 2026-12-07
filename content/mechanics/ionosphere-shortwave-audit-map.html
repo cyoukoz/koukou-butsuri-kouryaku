@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LI：切り分けマップ第142問 電離層と短波伝搬の監査——電子の雲が電波を曲げ、周波数の窓が遠くまで届く：切り分けマップ→プラズマ周波数と屈折率の監査→臨界周波数とMUFの監査→跳躍距離と伝搬路の監査→吸収と遅延の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LI：切り分けマップ第142問 電離層と短波伝搬の監査——電子の雲が電波を曲げ、周波数の窓が遠くまで届く：切り分けマップ→プラズマ周波数と屈折率の監査→臨界周波数とMUFの監査→跳躍距離と伝搬路の監査→吸収と遅延の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>電離層と短波伝搬を監査します。設定は、光速 c = 3.0000×10⁸ m/s、電気素量 e = 1.6020×10⁻¹⁹ C、電子質量 me = 9.1100×10⁻³¹ kg、真空の誘電率 ε0 = 8.8500×10⁻¹² F/m、地球半径 RE = 6371.0000 km です。F2層はピーク高度 hm = 300.0000 km、半厚 ym = 100.0000 km、ピーク電子密度 Nmax = 1.0000×10¹² m⁻³（昼、モデル値）で、密度分布は放物線層 N(h) = Nmax(1 − ((h − hm)/ym)²)（|h − hm| ≤ ym）とします。E層は hmE = 110.0000 km、NmaxE = 1.0000×10¹¹ m⁻³（モデル値）です。代表周波数は 7・14・21・28 MHz、代表距離は D = 2000.0000 km と 8000.0000 km です。鉛直TECは 50.0000 TECU（1 TECU = 1.0000×10¹⁶ m⁻²、モデル値）、ファラデー回転の磁場成分は B∥ = 3.0000×10⁻⁵ T（モデル値）、地上波の到達距離は 100.0000 km（モデル値）です。求めるものは、(1) プラズマ周波数と屈折率、(2) 臨界周波数とMUF、(3) 跳躍距離と伝搬路、(4) 吸収と遅延、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、F2層の臨界周波数は <strong>foF2 = 8.9795 MHz</strong>、D = 2000.0000 km の最高使用周波数は <strong>MUF = 25.2860 MHz</strong>、14 MHz の跳躍距離は <strong>744.1055 km</strong>、D = 2000.0000 km の使用可能窓は <strong>5.5320〜25.2860 MHz</strong> です。核心は、<strong>電子の雲が電波を曲げ、周波数の窓が遠くまで届く</strong>という切り分けです。LH（オーロラと磁気圏・電離層）とは違い、LH は粒子が電離層に落ちて光る監査で、本問はその電離層が電波を曲げて返す監査です。KN（電波伝搬とフェージング）とは違い、KN は自由空間と地面反射の監査で、本問はプラズマの屈折が作る跳躍伝搬の監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「foF2 より高い周波数は反射しない」と思うこと</strong>です。垂直入射ではそうですが、斜入射では sec i 倍まで反射し、14 MHz は D ≥ 744.1055 km で反射します。2つ目は、<strong>「跳躍距離の内側では電波が消える」と思うこと</strong>です。電波は跳び越えて先に届き、届かないのは地上波 100.0000 km から跳躍距離までの不感地帯です。3つ目は、<strong>「周波数は高いほど常に良い」と思うこと</strong>です。MUF を超えると電波は宇宙へ抜け、低い側は吸収で使えなくなります。使えるのは LUF〜MUF の窓の中だけです。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→プラズマ周波数と屈折率の監査→臨界周波数とMUFの監査→跳躍距離と伝搬路の監査→吸収と遅延の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「プラズマ周波数と屈折率の切り分け（電子密度が fp を決め、n² = 1 − (fp/f)² が曲げ方を決める）」「臨界周波数とMUFの切り分け（垂直は fo まで、斜入射は sec i 倍まで）」「跳躍距離と伝搬路の切り分け（MUF(D) = f の解が跳躍距離で、E層の遮蔽と多跳躍が路を決める）」「吸収と遅延の切り分け（吸収は 1/(f + fL)²、TEC遅延とファラデー回転は 1/f²）」です。橋渡し量は、N・fp・n・foF2・MUF・i・Dskip・TEC・Δρ です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、プラズマ周波数 fp = (1/2π)√(Ne²/(ε0·me))（係数は定数から計算します）、屈折率 n² = 1 − (fp/f)²（衝突なし・磁場なしの常波近似と明記します）、位相速度 vp = c/n と群速度 vg = c·n、垂直反射高度 htrue = hm − ym√(1 − (f/fo)²)、見かけ高度（群路）h′ = (hm − ym) + (ym/2)(f/fo)ln((1 + f/fo)/(1 − f/fo))（放物線層の解析式）、斜入射の鏡面幾何（中心角 ψ = D/(2RE)、仰角 tanΔ = (cosψ − RE/(RE + h))/sinψ、入射角 i = 90° − Δ − ψ、MUF = fo·sec i、1脚の斜距離 L = √(RE² + (RE + h)² − 2RE(RE + h)cosψ)）、最大跳躍（cosψmax = RE/(RE + h)、Dmax = 2RE·ψmax、sin imax = RE/(RE + h)）、跳躍距離は MUF(D) = f を D について二分法100回で解くこと（f ≤ fo なら Dskip = 0）、E層遮蔽のブーゲ不変量（sin icross = RE·cosΔ/(RE + h)、f &lt; foE·sec icross ならE層で反射します）、放物線層の厳密MUF（MUFexact = max_h fp(h)/√(1 − (RE·cosΔ/(RE + h))²)、h の最大化は黄金分割200回、反射高度は二分法100回）、D層吸収 A(f) = 20.0000×((7 + 1)/(f + 1))² dB（f は MHz、fL = 1.0000 MHz、モデル）、使用可能の下限は吸収 30.0000 dB（モデル）、TEC遅延 Δρ = (e²/(8π²ε0·me))·TEC/f²（係数は定数から計算します）、ファラデー回転 Ω = (e³/(8π²ε0·me²c))·B∥·TEC/f²（係数は定数から計算します）です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません（E層の着地点も、丸めた仰角ではなく厳密な仰角から計算します）。図の棒の長さは物理量×縮尺で決め、②の幾何図は仰角Δ・入射角i・中心角ψの関係を厳密に描き、層の厚さだけを誇張した模式図です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>foF2・foE</td><td>8.9795 MHz・2.8396 MHz</td><td>(1/2π)√(Ne²/(ε0·me))</td></tr>
+<tr><td>n（14 MHz、ピーク密度）</td><td>0.7672</td><td>√(1 − (fp/f)²)</td></tr>
+<tr><td>MUF（D = 2000 km）</td><td>25.2860 MHz</td><td>foF2·sec i</td></tr>
+<tr><td>Dskip（14 MHz）</td><td>744.1055 km</td><td>MUF(D) = f の解</td></tr>
+<tr><td>LUF・使用可能窓</td><td>5.5320 MHz・5.5320〜25.2860 MHz</td><td>A(f) = 30 dB・LUF〜MUF</td></tr>
+<tr><td>TEC遅延（GPS L1）</td><td>8.1218 m</td><td>(e²/(8π²ε0·me))·TEC/f²</td></tr>
+</table>
+<p>土台になっている問題：<a href="aurora-magnetosphere-audit-map.html">組み合わせ問題LH：切り分けマップ第141問 オーロラと磁気圏・電離層の監査——太陽風が磁場に捕まり、粒子が磁力線に沿って落ちて大気を光らせる：切り分けマップ→太陽風と磁気圏の監査→螺旋運動の監査→磁気ミラーとロスコーンの監査→降下粒子と発光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LH とは違い、LH は粒子が電離層に落ちて光る監査で、本問はその電離層が電波を曲げて返す監査です。LH の降下粒子が作る電離が、本問の電子密度 N の出発点です）、<a href="radio-propagation-audit-map.html">組み合わせ問題KN：切り分けマップ第121問 電波伝搬とフェージングの監査——自由空間は理想、地面と多重路が現実を決める：切り分けマップ→地面反射の監査→フレネルゾーンと見通しの監査→回折と多重路の監査→フェージングとダイバーシティの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KN とは違い、KN は自由空間と地面反射の監査で、本問はプラズマの屈折が作る跳躍伝搬の監査です。f ≫ fp で n → 1 となり、本問は KN の自由空間に接続します）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO は大気による遅延をこの監査では扱わないと明記しています。その除外した項を本問のTECモデルで計算すると、KO の L1 周波数 1575.4200 MHz で遅延は 8.1218 m になります。④と⑦で使います）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でプラズマ周波数と屈折率を監査します。②で臨界周波数とMUFを監査します。③で跳躍距離と伝搬路を監査します。④で吸収と遅延を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①プラズマ周波数と屈折率の監査</td><td>n² = 1 − (fp/f)²</td><td>曲げ方と反射高度</td><td><strong>8.9795 MHz</strong></td></tr>
+<tr><td>②臨界周波数とMUFの監査</td><td>MUF = fo·sec i</td><td>距離ごとの上限</td><td><strong>25.2860 MHz</strong></td></tr>
+<tr><td>③跳躍距離と伝搬路の監査</td><td>MUF(D) = f</td><td>不感地帯と遮蔽</td><td><strong>744.1055 km</strong></td></tr>
+<tr><td>④吸収と遅延の監査</td><td>A(f)・Δρ ∝ 1/f²</td><td>窓の下限と遅延</td><td><strong>5.5320 MHz</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>n(f)・MUF(D)・A(f)・h′(f)</td><td>曲線の束を読む</td><td><strong>30.2838 MHz</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>2.8160 倍</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から密度とTECへ戻る</td><td>密度・fo・TECの逆算</td><td><strong>N×1.0046</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>太陽活動・夜間・hm変化</td><td>窓の移動と極限</td><td><strong>13.8497 MHz</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionosphereAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。foF2 8.9795MHz、MUF 25.2860MHz、Dskip 744.1055km、LUF 5.5320MHz、MUF上限30.2838MHz、罠2.8160倍、逆算N×1.0046、夜間MUF13.8497MHzと周波数の上限の棒。"></svg>
+<script type="application/json" id="scene-ionosphereAuditMap-map">{"type":"ionosphereAuditMap","phase":"map","cLight":300000000,"eCh":1.602e-19,"me":9.11e-31,"eps0":8.85e-12,"REkm":6371,"hmKm":300,"ymKm":100,"Nmax":1000000000000,"hmEKm":110,"NmaxE":100000000000,"tecTECU":50,"BparT":0.00003,"fL1MHz":1575.42,"groundKm":100,"absorbA0":20,"absorbRefMHz":7,"fLMHz":1,"absorbLimitDb":30}</script>
+<p>切り分けマップの監査をします。決め手は「プラズマ周波数」「sec i」「跳躍距離」「周波数の窓」で切ることです。LH の電離層と KN の自由空間伝搬は、どちらも短波伝搬の監査へつながる橋渡し量です。図では、8つのスライスと橋渡し量、周波数の上限の棒（同じ縮尺）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>foF2 = 8.9795 MHz と MUF(2000) = 25.2860 MHz です。次の①では、プラズマ周波数と屈折率を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①foF2 8.9795 MHz、②MUF 25.2860 MHz、③Dskip 744.1055 km、④LUF 5.5320 MHz、⑤MUF上限 30.2838 MHz、⑥罠 2.8160 倍、⑦逆算 N×1.0046、⑧夜間MUF 13.8497 MHz と橋渡し量「N・fp・n・foF2・MUF・i・Dskip・TEC・Δρ」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① プラズマ周波数と屈折率の監査：電子密度が曲げ方を決める</h2>
+<p>プラズマ周波数と屈折率を監査します。プラズマ周波数は fp = (1/2π)√(Ne²/(ε0·me)) で、係数は定数から計算して <strong>8.9795 Hz/√(m⁻³)</strong> です。ピーク密度 Nmax = 1.0000×10¹² m⁻³ では臨界周波数は foF2 = <strong>8.9795 MHz</strong>、E層では foE = <strong>2.8396 MHz</strong> です。プラズマ振動の周期はピーク密度で <strong>111.3649 ns</strong> です。屈折率は衝突なし・磁場なしの常波近似で n² = 1 − (fp/f)² です。ピーク密度では f = 14 MHz で n² = 0.5886、n = <strong>0.7672</strong>、位相速度 vp = c/n = <strong>3.9103×10⁸ m/s</strong>（c を超えます）、群速度 vg = c·n = <strong>2.3016×10⁸ m/s</strong> で、vp·vg = c² です。エネルギーは群速度で運ばれるので、vp &gt; c は相対論違反ではありません。f = 21 MHz では n = 0.9040、vp = 3.3187×10⁸ m/s、vg = 2.7119×10⁸ m/s、f = 28 MHz では n = 0.9472、vp = 3.1673×10⁸ m/s、vg = 2.8415×10⁸ m/s です。垂直入射では、f = 7 MHz（&lt; foF2）の反射は fp(h) = f の高度 htrue = <strong>237.3665 km</strong> で起こります。群路から読む見かけ高度は h′ = <strong>281.4036 km</strong> で、差 44.0371 km は群遅延です。往復の群時間 2h′/c = 1.8760 ms に対し、鏡面の 2htrue/c = 1.5824 ms で、差は 293.5805 μs です。h′ は f = 5 MHz で 234.9807 km（htrue 216.9370 km）、f = 8 MHz で 327.0774 km（254.5838 km）、f = 8.5 MHz で 370.2015 km（267.7594 km）となり、f → fo で対数発散します。これがイオングラムの曲がりです。図では、放物線層の密度分布と f = 7 MHz の反射点、屈折率と位相・群速度の棒が見えます。次の②では、臨界周波数とMUFを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>fp係数・foF2・foE</td><td>8.9795 Hz/√(m⁻³)・8.9795 MHz・2.8396 MHz</td><td>(1/2π)√(Ne²/(ε0·me))</td></tr>
+<tr><td>n（14・21・28 MHz）</td><td>0.7672・0.9040・0.9472</td><td>√(1 − (fp/f)²)、ピーク密度</td></tr>
+<tr><td>vp・vg（14 MHz）</td><td>3.9103×10⁸・2.3016×10⁸ m/s</td><td>c/n・c·n、vp·vg = c²</td></tr>
+<tr><td>htrue・h′（f = 7 MHz）</td><td>237.3665 km・281.4036 km</td><td>fp(h) = f・群路の解析式</td></tr>
+<tr><td>往復群時間・鏡面時間</td><td>1.8760 ms・1.5824 ms（差293.5805 μs）</td><td>2h′/c・2htrue/c</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionosphereAuditMap-plasma" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="プラズマ周波数と屈折率の監査。放物線層とf=7MHz反射237.3665km、見かけ高度281.4036km、nは0.7672・0.9040・0.9472、vp3.9103とvg2.3016（×10⁸m/s）の棒。"></svg>
+<script type="application/json" id="scene-ionosphereAuditMap-plasma">{"type":"ionosphereAuditMap","phase":"plasma","cLight":300000000,"eCh":1.602e-19,"me":9.11e-31,"eps0":8.85e-12,"REkm":6371,"hmKm":300,"ymKm":100,"Nmax":1000000000000,"hmEKm":110,"NmaxE":100000000000,"tecTECU":50,"BparT":0.00003,"fL1MHz":1575.42,"groundKm":100,"absorbA0":20,"absorbRefMHz":7,"fLMHz":1,"absorbLimitDb":30}</script>
+<p>プラズマ周波数と屈折率の監査をします。決め手は「fp は密度の平方根で決まり、反射は fp = f の場所で起こる」です。vp &gt; c と情報速度の区別、htrue と h′ の区別が監査点です。監査の手順は「n² + (fp/f)² = 1 を再現したか」「vp·vg = c² を確かめたか」「h′ の発散を言ったか」です。次の②では、臨界周波数とMUFを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>foF2 = 8.9795 MHz、n(14 MHz) = 0.7672、h′ = 281.4036 km です。次の②では、この foF2 が斜入射でどこまで伸びるかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① fp係数 8.9795 Hz/√(m⁻³)、foF2 = 8.9795 MHz、foE = 2.8396 MHz、周期 111.3649 ns、n は 14 MHz で 0.7672・21 MHz で 0.9040・28 MHz で 0.9472、vp = 3.9103×10⁸ m/s・vg = 2.3016×10⁸ m/s で vp·vg = c²、f = 7 MHz で htrue = 237.3665 km・h′ = 281.4036 km（差44.0371 km）、往復群時間 1.8760 ms であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 臨界周波数とMUFの監査：斜めなら sec i 倍まで反射する</h2>
+<p>臨界周波数とMUFを監査します。斜入射の鏡面幾何では、中心角 ψ = D/(2RE)、仰角 tanΔ = (cosψ − RE/(RE + h))/sinψ、入射角 i = 90° − Δ − ψ、MUF = fo·sec i です。D = 2000.0000 km・F2層では ψ = 8.9932°、Δ = <strong>11.8074°</strong>、i = <strong>69.1993°</strong>、sec i = 2.8160、MUF = <strong>25.2860 MHz</strong> です。1脚の斜距離は L = 1065.3358 km、往復経路は 2130.6716 km、時間は 7.1022 ms です。MUF(D) は D = 500 km で 11.6108 MHz、1000 km で 16.6602 MHz、1500 km で 21.4925 MHz、2000 km で 25.2860 MHz、2500 km で 27.8977 MHz、3000 km で 29.4520 MHz、3500 km で 30.1650 MHz です。最大跳躍は F2層で Dmax = <strong>3835.8259 km</strong>、imax = 72.7518°、MUFmax = <strong>30.2838 MHz</strong>、E層で Dmax = 2350.9539 km、imax = 79.4287°、MUFmax = 15.4779 MHz です。放物線層の厳密MUF（ブーゲ不変量）は D = 1000 km で 16.6714 MHz（鏡面 16.6602 MHz、比 1.0007）、2000 km で 25.4257 MHz（25.2860 MHz、比 1.0055）、3000 km で 29.7818 MHz（29.4520 MHz、比 1.0112）です。鏡面モデルは 0.1〜1.1 %低く出します。これはモデル近似の範囲であり、3桁一致とは言いません。厳密な反射高度は D = 2000 km・f = 14 MHz で <strong>213.4155 km</strong>、f = 21 MHz で 236.5577 km で、鏡面モデルの 300.0000 km ではありません。反射点のプラズマ周波数は厳密には 4.4925 MHz（密度はピークの 0.2503 倍）で、鏡面近似の 14·cos i = 4.9716 MHz（0.3065 倍）とは違います。28 MHz は D = 2000 km では MUF 25.2860 MHz を超えて宇宙へ抜け、2525.2635 km ≤ D ≤ 3835.8259 km なら反射します。図では、球面幾何の角度（Δ・i・ψ の関係は厳密で、層の厚さだけ誇張）と周波数の上限の棒が見えます。次の③では、跳躍距離と伝搬路を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ψ・Δ・i（D = 2000 km）</td><td>8.9932°・11.8074°・69.1993°</td><td>D/(2RE)・仰角式・90° − Δ − ψ</td></tr>
+<tr><td>MUF(2000)・L・往復時間</td><td>25.2860 MHz・1065.3358 km・7.1022 ms</td><td>fo·sec i・斜距離・2L/c</td></tr>
+<tr><td>Dmax・MUFmax（F2）</td><td>3835.8259 km・30.2838 MHz</td><td>cosψmax = RE/(RE + h)</td></tr>
+<tr><td>厳密MUF(2000)</td><td>25.4257 MHz（鏡面比1.0055）</td><td>ブーゲ不変量・黄金分割200回</td></tr>
+<tr><td>反射高度（14・21 MHz）</td><td>213.4155 km・236.5577 km</td><td>厳密な反射条件・二分法100回</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionosphereAuditMap-muf" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="臨界周波数とMUFの監査。球面幾何でΔ11.8074°・i69.1993°・L1065.3358km、MUF25.2860MHz、鏡面と厳密25.4257MHzと上限30.2838MHzの棒。"></svg>
+<script type="application/json" id="scene-ionosphereAuditMap-muf">{"type":"ionosphereAuditMap","phase":"muf","cLight":300000000,"eCh":1.602e-19,"me":9.11e-31,"eps0":8.85e-12,"REkm":6371,"hmKm":300,"ymKm":100,"Nmax":1000000000000,"hmEKm":110,"NmaxE":100000000000,"tecTECU":50,"BparT":0.00003,"fL1MHz":1575.42,"groundKm":100,"absorbA0":20,"absorbRefMHz":7,"fLMHz":1,"absorbLimitDb":30}</script>
+<p>臨界周波数とMUFの監査をします。決め手は「sec i を落とさない」です。鏡面モデルと厳密MUFの 0.1〜1.1 %の差をモデル近似として言い、反射高度 213.4155 km・見かけ高度 281.4036 km・ピーク高度 300.0000 km の3つを区別することが監査点です。監査の手順は「i + Δ + ψ = 90° を再現したか」「MUF = fo·sec i を確かめたか」「厳密との比を言ったか」です。次の③では、跳躍距離と伝搬路を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>MUF(2000) = 25.2860 MHz、i = 69.1993°、Dmax = 3835.8259 km です。次の③では、この MUF(D) を逆に解いて跳躍距離を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② D = 2000 km で ψ = 8.9932°・Δ = 11.8074°・i = 69.1993°・sec i = 2.8160・MUF = 25.2860 MHz、L = 1065.3358 km・往復 7.1022 ms、Dmax = 3835.8259 km・MUFmax = 30.2838 MHz、厳密MUFは 25.4257 MHz（比1.0055、モデル近似）、反射高度は 213.4155 km（密度比0.2503、鏡面近似0.3065とは別）、28 MHz は 2525.2635 km 以遠で反射することを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 跳躍距離と伝搬路の監査：内側は不感地帯、先に届く</h2>
+<p>跳躍距離と伝搬路を監査します。跳躍距離 Dskip は MUF(D) = f の解です（D について二分法100回）。F2層では f = 14 MHz で Dskip = <strong>744.1055 km</strong>（必要な入射角 50.1043°）、f = 21 MHz で 1444.4370 km（64.6850°）、f = 28 MHz で 2525.2635 km（71.2950°）です。f = 7 MHz は foF2 より低いので Dskip = 0 で、真上反射（NVIS）で近距離を覆います。不感地帯は地上波 100.0000 km（モデル）から Dskip までの間で、f = 14 MHz では 100〜744.1055 km は届きません。電波が消えるのではなく、跳び越えて先に届きます。E層遮蔽はブーゲ不変量で監査します。F2へ向かう光線がE層を横切る入射角は sin icross = RE·cosΔ/(RE + h) です。D = 2000 km の光線（Δ = 11.8074°）は icross = 74.2019°、foE·sec icross = 10.4301 MHz &lt; 14 MHz でE層を通過します。D = 3000 km（Δ = 4.2615°）は icross = 78.6111°、foE·sec icross = 14.3800 MHz &gt; 14 MHz でE層に遮蔽され、E反射で 1585.0599 km に落ちます（厳密な Δ から計算した値です）。遮蔽の境界は Δ = 5.0478°（必要な icross は 78.2977°、E着地点 1479.8867 km）です。f = 21 MHz は必要な icross = 82.2288° が幾何上限 79.4287° を超えるので、決して遮蔽されません。多跳躍では、8000.0000 km は F2層で3跳躍が必要です。2跳躍の上限 7671.6518 km では届きません。跳躍ごとに地面反射の損失が加わります（モデル注記）。図では、距離軸上の不感地帯と到達域、E層遮蔽と多跳躍の棒が見えます。次の④では、吸収と遅延を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Dskip（14・21・28 MHz）</td><td>744.1055・1444.4370・2525.2635 km</td><td>MUF(D) = f・二分法100回</td></tr>
+<tr><td>不感地帯（14 MHz）</td><td>100〜744.1055 km</td><td>地上波（モデル）〜Dskip</td></tr>
+<tr><td>E層横切（D = 2000 km）</td><td>icross 74.2019°・10.4301 MHz（通過）</td><td>sin icross = RE·cosΔ/(RE + h)</td></tr>
+<tr><td>E層遮蔽（D = 3000 km）</td><td>14.3800 MHz（遮蔽）・着地点1585.0599 km</td><td>厳密な Δ から計算</td></tr>
+<tr><td>8000 km の跳躍数</td><td>3跳躍（2跳躍上限7671.6518 km）</td><td>ceil(8000/Dmax)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionosphereAuditMap-skip" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="跳躍距離と伝搬路の監査。Dskipは744.1055・1444.4370・2525.2635km、Dmax3835.8259km、E層遮蔽10.4301対14MHz対14.3800MHz、2跳躍上限7671.6518km対8000kmの棒。"></svg>
+<script type="application/json" id="scene-ionosphereAuditMap-skip">{"type":"ionosphereAuditMap","phase":"skip","cLight":300000000,"eCh":1.602e-19,"me":9.11e-31,"eps0":8.85e-12,"REkm":6371,"hmKm":300,"ymKm":100,"Nmax":1000000000000,"hmEKm":110,"NmaxE":100000000000,"tecTECU":50,"BparT":0.00003,"fL1MHz":1575.42,"groundKm":100,"absorbA0":20,"absorbRefMHz":7,"fLMHz":1,"absorbLimitDb":30}</script>
+<p>跳躍距離と伝搬路の監査をします。決め手は「MUF(D) = f を D について解く」です。不感地帯の内側と先の到達域の区別、E層遮蔽の境界 Δ = 5.0478° が監査点です。監査の手順は「MUF(Dskip) = f を再現したか」「遮蔽の向き（通過と遮蔽）を言ったか」「2跳躍上限と比べたか」です。次の④では、吸収と遅延を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Dskip(14 MHz) = 744.1055 km、遮蔽境界 Δ = 5.0478°、3跳躍で 8000.0000 km です。次の④では、この路を通る電波の吸収と遅延を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Dskip は 14 MHz で 744.1055 km・21 MHz で 1444.4370 km・28 MHz で 2525.2635 km、f = 7 MHz は Dskip = 0（NVIS）、不感地帯は 100〜744.1055 km、D = 2000 km はE層を通過（10.4301 MHz）・D = 3000 km は遮蔽（14.3800 MHz、着地点1585.0599 km）、境界は Δ = 5.0478°、21 MHz は決して遮蔽されず、8000 km は3跳躍であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 吸収と遅延の監査：窓は LUF から MUF まで</h2>
+<p>吸収と遅延を監査します。D層吸収のモデルは A(f) = 20.0000×((7 + 1)/(f + 1))² dB です。吸収は 3.5 MHz で 63.2099 dB、7 MHz で 20.0000 dB、14 MHz で 5.6889 dB、21 MHz で 2.6446 dB、28 MHz で 1.5220 dB です。7 MHz から 14 MHz で吸収は 3.5156 倍下がります。20 dB は電力 100.0000 倍です。使用可能の下限を吸収 30.0000 dB（モデル）とすると、LUF = <strong>5.5320 MHz</strong> です。D = 2000 km の使用可能窓は <strong>5.5320〜25.2860 MHz</strong> で、14・21 MHz は入り、28 MHz は上抜け、3.5 MHz は吸収で不可です。TEC遅延は Δρ = (e²/(8π²ε0·me))·TEC/f² で、係数は定数から計算して 40.3156 です。TEC = 50.0000 TECU（鉛直）では、f = 14 MHz で Δρ = <strong>102846.0405 m</strong>、Δt = 342.8201 μs、f = 21 MHz で 45709.3513 m、152.3645 μs です。GPS L1（1575.4200 MHz）では Δρ = <strong>8.1218 m</strong>、Δt = 27.0726 ns です。これは <a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a> が扱わないと明記した大気遅延の項を、本問のモデルで計算した値です。ファラデー回転は Ω = (e³/(8π²ε0·me²c))·B∥·TEC/f²（係数 23631.7848）で、14 MHz で 1808.5550 rad = 287.8405 回転、21 MHz で 803.8022 rad = 127.9291 回転、GPS L1 で 8.1831° です。偏波面が回り切ることがフェージングの原因になります。図では、周波数の窓、吸収・TEC遅延・ファラデー回転の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A(f)（3.5・7・14・21・28 MHz）</td><td>63.2099・20.0000・5.6889・2.6446・1.5220 dB</td><td>20((7 + 1)/(f + 1))²（モデル）</td></tr>
+<tr><td>LUF・窓（D = 2000 km）</td><td>5.5320 MHz・5.5320〜25.2860 MHz</td><td>A = 30 dB・LUF〜MUF</td></tr>
+<tr><td>Δρ・Δt（14 MHz）</td><td>102846.0405 m・342.8201 μs</td><td>40.3156·TEC/f²・Δρ/c</td></tr>
+<tr><td>Δρ・Δt（GPS L1）</td><td>8.1218 m・27.0726 ns</td><td>KO の L1・本問のモデル値</td></tr>
+<tr><td>ファラデー回転（14 MHz）</td><td>1808.5550 rad = 287.8405 回転</td><td>23631.7848·B∥·TEC/f²</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionosphereAuditMap-absorption" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="吸収と遅延の監査。窓はLUF5.5320からMUF25.2860MHz、吸収63.2099から1.5220dB、TEC遅延の棒、ファラデー回転287.8405回転、GPS L1で8.1218m。"></svg>
+<script type="application/json" id="scene-ionosphereAuditMap-absorption">{"type":"ionosphereAuditMap","phase":"absorption","cLight":300000000,"eCh":1.602e-19,"me":9.11e-31,"eps0":8.85e-12,"REkm":6371,"hmKm":300,"ymKm":100,"Nmax":1000000000000,"hmEKm":110,"NmaxE":100000000000,"tecTECU":50,"BparT":0.00003,"fL1MHz":1575.42,"groundKm":100,"absorbA0":20,"absorbRefMHz":7,"fLMHz":1,"absorbLimitDb":30}</script>
+<p>吸収と遅延の監査をします。決め手は「吸収は 1/(f + fL)²、遅延は 1/f²」です。窓の両端（吸収の下限とMUFの上限）の区別、GPS L1 の 8.1218 m が KO の除外項であることが監査点です。監査の手順は「A(LUF) = 30 dB を再現したか」「Δρ の比が周波数の比の2乗か」「ファラデー回転の単位を言ったか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>LUF = 5.5320 MHz、Δρ(14 MHz) = 102846.0405 m、Δρ(L1) = 8.1218 m です。次の⑤では、これらの曲線の形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 吸収は 3.5 MHz で 63.2099 dB・14 MHz で 5.6889 dB・28 MHz で 1.5220 dB、7→14 MHz で 3.5156 倍減、LUF = 5.5320 MHz・窓は 5.5320〜25.2860 MHz、TEC遅延は 14 MHz で 102846.0405 m・GPS L1 で 8.1218 m（KO の除外項を本問のモデルで計算）、ファラデー回転は 14 MHz で 287.8405 回転であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：0から1への屈折率、頭打ちのMUF、対数の吸収、発散する見かけ高度</h2>
+<p>グラフを監査します。n(f) は f = foF2 = 8.9795 MHz で 0、14 MHz で 0.7672、21 MHz で 0.9040、28 MHz で 0.9472 となり、f → ∞ で 1 に近づきます。n = 0 の点が反射の境目で、曲線の立ち上がりの急さが群遅延の大きさを表します。MUF(D) は D = 500 km で 11.6108 MHz、2000 km で 25.2860 MHz、3500 km で 30.1650 MHz と増え、上限 30.2838 MHz に頭打ちします。距離を伸ばしても上限を超えないことが、最大跳躍の意味です。A(f) は対数軸で 3.5 MHz の 63.2099 dB から 14 MHz の 5.6889 dB、28 MHz の 1.5220 dB へ、1/(f + 1)² で下がります。h′(f) は f = 5 MHz で 234.9807 km、7 MHz で 281.4036 km、8.5 MHz で 370.2015 km と増え、f → fo で発散します。破線の htrue は 216.9370 km から 267.7594 km までしか増えず、h′ との開きが群遅延の発散そのものです。図では、n(f)・MUF(D)・A(f)・h′(f) の4パネルと注記点が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>曲線</th><th>注記点</th><th>読み方</th></tr>
+<tr><td>n(f)</td><td>0.7672・0.9040・0.9472</td><td>f = fo で0、f → ∞ で1</td></tr>
+<tr><td>MUF(D)</td><td>11.6108・25.2860・30.1650 MHz</td><td>上限30.2838 MHzに頭打ち</td></tr>
+<tr><td>A(f)</td><td>63.2099・5.6889・1.5220 dB</td><td>1/(f + 1)²、対数軸</td></tr>
+<tr><td>h′(f)</td><td>234.9807・281.4036・370.2015 km</td><td>f → fo で発散、破線はhtrue</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionosphereAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。nは0.7672・0.9040・0.9472、MUFは11.6108・25.2860・30.1650MHz、Aは63.2099・5.6889・1.5220dB、h′は234.9807・281.4036・370.2015km。"></svg>
+<script type="application/json" id="scene-ionosphereAuditMap-graph">{"type":"ionosphereAuditMap","phase":"graph","cLight":300000000,"eCh":1.602e-19,"me":9.11e-31,"eps0":8.85e-12,"REkm":6371,"hmKm":300,"ymKm":100,"Nmax":1000000000000,"hmEKm":110,"NmaxE":100000000000,"tecTECU":50,"BparT":0.00003,"fL1MHz":1575.42,"groundKm":100,"absorbA0":20,"absorbRefMHz":7,"fLMHz":1,"absorbLimitDb":30}</script>
+<p>グラフの監査をします。決め手は「注記点が曲線の上にあるか」です。n の0点、MUF の頭打ち、A の対数軸、h′ の発散が監査点です。監査の手順は「単調性を確認したか」「注記点の投影が式と合うか」「上限と発散を言ったか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>n(14 MHz) = 0.7672、MUF上限 30.2838 MHz、h′(8.5 MHz) = 370.2015 km です。次の⑥では、これらを取り違える罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ n(f) は f = fo で 0・28 MHz で 0.9472・f → ∞ で 1、MUF(D) は 11.6108 から 30.1650 MHz へ増えて上限 30.2838 MHz に頭打ち、A(f) は 63.2099 から 1.5220 dB へ 1/(f + 1)² で減り、h′(f) は 234.9807 から 370.2015 km へ増えて f → fo で発散することを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①「vp &gt; c だから相対論違反」は誤りです。情報は vg = c·n = 2.3016×10⁸ m/s で運ばれ、vp·vg = c² です。vp = 3.9103×10⁸ m/s は位相の速さです。罠②「f &gt; foF2 は反射しない」は誤りです。斜入射は sec i 倍まで反射し、14 MHz は D ≥ 744.1055 km で反射します。罠③「MUF = fo」は誤りです。sec i を落とすと 25.2860 MHz を 8.9795 MHz と誤り、2.8160 倍ずれます。罠④「跳躍距離の内側は電波が消える」は誤りです。電波は跳び越えて 3835.8259 km まで届き、不感地帯は 100〜744.1055 km です。罠⑤「吸収は周波数が高いほど大きい」は誤りです。吸収は 1/(f + fL)² で下がり、7 MHz から 14 MHz で 3.5156 倍減ります。周波数に比例すると誤ると 28 MHz で 80.0000 dB となりますが、正しくは 1.5220 dB です。罠⑥「周波数は高いほど常に良い」は誤りです。MUF を超えると宇宙へ抜けます。窓は LUF〜MUF です。罠⑦「反射は高度 300 km の鏡」は誤りです。反射は屈折の積み重ねで、反射高度は 213.4155 km、見かけ高度は 281.4036 km、ピーク高度は 300.0000 km と3つとも違います。罠⑧「夜も昼と同じ」は誤りです。夜間は MUF(2000) が 13.8497 MHz まで下がり、14 MHz は 2000 km で閉じます（⑧で監査します）。図では、誤り（上）と正しい値（下）の棒8組が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①vpで情報</td><td>3.9103×10⁸ m/s</td><td>vg = 2.3016×10⁸ m/s</td></tr>
+<tr><td>②f &gt; foは無反射</td><td>上限8.9795 MHz</td><td>14.0000 MHzが反射</td></tr>
+<tr><td>③MUF = fo</td><td>8.9795 MHz</td><td>25.2860 MHz（2.8160倍）</td></tr>
+<tr><td>④内側は消える</td><td>到達100.0000 km</td><td>3835.8259 kmまで届く</td></tr>
+<tr><td>⑤吸収は増える</td><td>80.0000 dB</td><td>1.5220 dB</td></tr>
+<tr><td>⑥高いほど良い</td><td>28.0000 MHz</td><td>MUF 25.2860 MHzが上限</td></tr>
+<tr><td>⑦300 kmの鏡</td><td>300.0000 km</td><td>反射213.4155 km</td></tr>
+<tr><td>⑧夜も同じ</td><td>25.2860 MHz</td><td>夜間13.8497 MHz</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionosphereAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。3.9103対2.3016（×10⁸m/s）、8.9795対14.0000MHz、8.9795対25.2860MHz、100.0000対3835.8259km、80.0000対1.5220dB、28.0000対25.2860MHz、300.0000対213.4155km、25.2860対13.8497MHz。"></svg>
+<script type="application/json" id="scene-ionosphereAuditMap-trap">{"type":"ionosphereAuditMap","phase":"trap","cLight":300000000,"eCh":1.602e-19,"me":9.11e-31,"eps0":8.85e-12,"REkm":6371,"hmKm":300,"ymKm":100,"Nmax":1000000000000,"hmEKm":110,"NmaxE":100000000000,"tecTECU":50,"BparT":0.00003,"fL1MHz":1575.42,"groundKm":100,"absorbA0":20,"absorbRefMHz":7,"fLMHz":1,"absorbLimitDb":30}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」です。位相と群の区別、sec i の有無、窓の両端、3つの高度の区別が監査点です。監査の手順は「誤りの数値を出したか」「正しい値と比べたか」「単位を言ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>sec i = 2.8160 倍、反射高度 213.4155 km、夜間MUF 13.8497 MHz です。次の⑦では、観測から密度とTECへ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①vp 3.9103 対 vg 2.3016（×10⁸ m/s）、②8.9795 対 14.0000 MHz、③8.9795 対 25.2860 MHz、④100.0000 対 3835.8259 km、⑤80.0000 対 1.5220 dB、⑥28.0000 対 25.2860 MHz、⑦300.0000 対 213.4155 km、⑧25.2860 対 13.8497 MHz であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から電子密度とTECへ戻る</h2>
+<p>逆算測定をします。イオングラムで foF2 = 9.0000 MHz が測れたら、Nmax = (f/coef)² から <strong>1.0046×10¹² m⁻³</strong>（モデル値の 1.0046 倍）が戻ります。MUF(2000) = 25.2860 MHz と幾何（i = 69.1993°）からは fo = MUF·cos i = <strong>8.9795 MHz</strong> が戻ります。Dskip = 744.1055 km（f = 14 MHz）からは、その距離の入射角を通して fo = <strong>8.9795 MHz</strong> が戻ります。これは二分法の逆です。GPSの Δρ = 8.1218 m（<a href="satellite-positioning-audit-map.html">KO</a> の L1）からは TEC = <strong>50.0000 TECU</strong> が戻ります。ファラデー回転 287.8405 回転（14 MHz）からも、TEC·B∥ を経て TEC = 50.0000 TECU が戻り、2つの経路が一致します。図では、観測→逆算の箱4組と逆算値の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>観測</th><th>逆算</th><th>往復の確認</th></tr>
+<tr><td>foF2 = 9.0000 MHz</td><td>Nmax = 1.0046×10¹² m⁻³</td><td>fo(1.0046×10¹²) = 9.0000 MHz</td></tr>
+<tr><td>MUF(2000) = 25.2860 MHz</td><td>foF2 = 8.9795 MHz</td><td>8.9795·sec i = 25.2860 MHz</td></tr>
+<tr><td>Dskip = 744.1055 km</td><td>foF2 = 8.9795 MHz</td><td>MUF(744.1055) = 14.0000 MHz</td></tr>
+<tr><td>Δρ = 8.1218 m（L1）</td><td>TEC = 50.0000 TECU</td><td>40.3156·TEC/f² = 8.1218 m</td></tr>
+<tr><td>回転287.8405回転</td><td>TEC = 50.0000 TECU</td><td>GPS経路と一致</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionosphereAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。foF2 9.0000MHzからN1.0046×10¹²m⁻³、MUF25.2860MHzとDskip744.1055kmからfoF2 8.9795MHz、Δρ8.1218mからTEC50.0000TECU、逆算値の棒。"></svg>
+<script type="application/json" id="scene-ionosphereAuditMap-inverse">{"type":"ionosphereAuditMap","phase":"inverse","cLight":300000000,"eCh":1.602e-19,"me":9.11e-31,"eps0":8.85e-12,"REkm":6371,"hmKm":300,"ymKm":100,"Nmax":1000000000000,"hmEKm":110,"NmaxE":100000000000,"tecTECU":50,"BparT":0.00003,"fL1MHz":1575.42,"groundKm":100,"absorbA0":20,"absorbRefMHz":7,"fLMHz":1,"absorbLimitDb":30}</script>
+<p>逆算測定をします。決め手は「往復で元の値に戻るか」です。イオングラム・MUF・跳躍距離の3経路が同じ foF2 を返し、GPSとファラデー回転の2経路が同じTECを返すことが監査点です。監査の手順は「逆算値を順方向に代入したか」「2経路の一致を言ったか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>Nmax = 1.0046×10¹² m⁻³、foF2 = 8.9795 MHz、TEC = 50.0000 TECU です。次の⑧では、この密度が変わると窓がどう動くかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ foF2 = 9.0000 MHz から Nmax = 1.0046×10¹² m⁻³（比1.0046）、MUF(2000) = 25.2860 MHz から foF2 = 8.9795 MHz、Dskip = 744.1055 km から foF2 = 8.9795 MHz、Δρ = 8.1218 m から TEC = 50.0000 TECU、ファラデー回転 287.8405 回転からも TEC = 50.0000 TECU が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：太陽と夜が窓を動かす</h2>
+<p>変化と極限を監査します。太陽活動極大（Nmax×4）では fo = <strong>17.9590 MHz</strong>（√4 = 2 倍）、MUF(2000) = 50.5719 MHz、MUFmax = 60.5676 MHz となり、28 MHz が開きます。夜間（Nmax = 3.0000×10¹¹ m⁻³）では fo = 4.9183 MHz、MUF(2000) = <strong>13.8497 MHz</strong>、MUFmax = 16.5871 MHz です。14 MHz は 2000 km で閉じ、2043.6441 km ≤ D ≤ 3835.8259 km でのみ反射します。7 MHz の Dskip は 623.3428 km です。D層吸収は夜間に消える（モデル）ので、下限は吸収でなく跳躍で決まります。磁気嵐（Nmax = 5.0000×10¹¹ m⁻³）では fo = 6.3495 MHz、MUF(2000) = 17.8799 MHz、MUFmax = 21.4139 MHz です。hm = 400.0000 km では Dmax = 4401.6726 km に伸びますが、MUFmax = 26.5182 MHz に下がり、MUF(2000) = 20.7406 MHz です。高い層は遠くへ届きますが、上限は下がります。極限では、f → fp⁺ で n → 0・vg → 0 となり、反射と群遅延の発散が起こります。f ≫ fp では n → 1 となり、KN の自由空間に接続します。N → 0 では電離層は消えます。B → 0 では常波と異常波は一致します（本問は常波近似です）。図では、太陽活動・夜間・磁気嵐・hm変化の棒が見えます。</p>
+<table>
+<tr><th>変化</th><th>値</th><th>意味</th></tr>
+<tr><td>太陽極大（N×4）</td><td>fo 17.9590・MUF(2000) 50.5719 MHz</td><td>28 MHzが開く</td></tr>
+<tr><td>夜間（N = 3×10¹¹）</td><td>fo 4.9183・MUF(2000) 13.8497 MHz</td><td>14 MHzは2043.6441 km以遠</td></tr>
+<tr><td>磁気嵐（N = 5×10¹¹）</td><td>fo 6.3495・MUF(2000) 17.8799 MHz</td><td>窓が下がる</td></tr>
+<tr><td>hm = 400 km</td><td>Dmax 4401.6726 km・MUFmax 26.5182 MHz</td><td>遠くへ届くが上限は下がる</td></tr>
+<tr><td>極限</td><td>n → 0（f → fp）・n → 1（f ≫ fp）</td><td>反射と自由空間の接続</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionosphereAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。foは17.9590・4.9183・6.3495MHz、MUF(2000)は50.5719・13.8497・17.8799・20.7406MHz、Dmax3835.8259対4401.6726km、夜間Dskip623.3428と2043.6441km。"></svg>
+<script type="application/json" id="scene-ionosphereAuditMap-limit">{"type":"ionosphereAuditMap","phase":"limit","cLight":300000000,"eCh":1.602e-19,"me":9.11e-31,"eps0":8.85e-12,"REkm":6371,"hmKm":300,"ymKm":100,"Nmax":1000000000000,"hmEKm":110,"NmaxE":100000000000,"tecTECU":50,"BparT":0.00003,"fL1MHz":1575.42,"groundKm":100,"absorbA0":20,"absorbRefMHz":7,"fLMHz":1,"absorbLimitDb":30}</script>
+<p>変化と極限の監査をします。密度の変化では fo が √N で動き、窓全体が上下することが要点です。hm の変化では Dmax と MUFmax が逆向きに動くことが要点です。極限では、f → fp で反射が起こり、f ≫ fp で自由空間に戻ることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>太陽極大で MUF(2000) = 50.5719 MHz、夜間で 13.8497 MHz、hm = 400 km で Dmax = 4401.6726 km・MUFmax = 26.5182 MHz です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 太陽極大で fo = 17.9590 MHz・MUF(2000) = 50.5719 MHz、夜間で fo = 4.9183 MHz・MUF(2000) = 13.8497 MHz・14 MHz は 2043.6441 km 以遠・7 MHz の Dskip = 623.3428 km、磁気嵐で MUF(2000) = 17.8799 MHz、hm = 400 km で Dmax = 4401.6726 km・MUFmax = 26.5182 MHz、f → fp で n → 0・f ≫ fp で n → 1 であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：電離層と短波伝搬を監査しました。①プラズマ周波数と屈折率の監査では、foF2 = 8.9795 MHz と n = 0.7672 を見ました。②臨界周波数とMUFの監査では、MUF(2000) = 25.2860 MHz と厳密MUF 25.4257 MHz を見ました。③跳躍距離と伝搬路の監査では、Dskip = 744.1055 km とE層遮蔽を見ました。④吸収と遅延の監査では、窓 5.5320〜25.2860 MHz と Δρ(L1) = 8.1218 m を見ました。⑤グラフの監査では、n(f)・MUF(D)・A(f)・h′(f) の曲線の読み方を見ました。⑥罠の監査では、vpで情報・f &gt; foは無反射・MUF = fo・内側は消える・吸収は増える・高いほど良い・300 kmの鏡・夜も同じの8つを見ました。⑦逆算測定では、イオングラム・MUF・跳躍距離・GPS・ファラデー回転からの逆算を見ました。⑧変化と極限の監査では、太陽活動・夜間・磁気嵐・hm変化と極限を見ました。主シナリオの foF2 は 8.9795 MHz、MUF(2000) は 25.2860 MHz、Dskip(14 MHz) は 744.1055 km です。プラズマ周波数と屈折率・臨界周波数とMUF・跳躍距離と伝搬路・吸収と遅延で切り分け、橋渡し量「N・fp・n・foF2・MUF・i・Dskip・TEC・Δρ」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="aurora-magnetosphere-audit-map.html">組み合わせ問題LH：切り分けマップ第141問 オーロラと磁気圏・電離層の監査——太陽風が磁場に捕まり、粒子が磁力線に沿って落ちて大気を光らせる：切り分けマップ→太陽風と磁気圏の監査→螺旋運動の監査→磁気ミラーとロスコーンの監査→降下粒子と発光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LH とは違い、LH は粒子が電離層に落ちて光る監査で、本問はその電離層が電波を曲げて返す監査です。LH の電離層の読み方は本問の電子密度 N の読み方につながります）、<a href="radio-propagation-audit-map.html">組み合わせ問題KN：切り分けマップ第121問 電波伝搬とフェージングの監査——自由空間は理想、地面と多重路が現実を決める：切り分けマップ→地面反射の監査→フレネルゾーンと見通しの監査→回折と多重路の監査→フェージングとダイバーシティの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KN とは違い、KN は自由空間と地面反射の監査で、本問はプラズマの屈折が作る跳躍伝搬の監査です。KN の自由空間は本問の f ≫ fp の極限です）、<a href="satellite-positioning-audit-map.html">組み合わせ問題KO：切り分けマップ第122問 衛星測位と時刻の監査——距離は光の時間、位置は球の交わり：切り分けマップ→片道測距の監査→球の交わりと未知数の監査→時計誤差の監査→軌道とドップラーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KO が扱わないと明記した大気遅延を本問のモデルで計算すると、L1 で 8.1218 m です）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboIonosphereAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
