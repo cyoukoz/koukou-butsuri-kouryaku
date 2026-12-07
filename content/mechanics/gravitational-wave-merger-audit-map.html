@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LQ：切り分けマップ第150問 重力波とブラックホール合体の監査——うなりが質量を測り、ひずみが距離を測る：切り分けマップ→うなりと質量の監査→ISCOと合体の監査→ひずみと距離の監査→リングダウンとエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LQ：切り分けマップ第150問 重力波とブラックホール合体の監査——うなりが質量を測り、ひずみが距離を測る：切り分けマップ→うなりと質量の監査→ISCOと合体の監査→ひずみと距離の監査→リングダウンとエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>重力波とブラックホール合体を監査します。設定は、G = 6.674×10⁻¹¹（SI）、c = 3.0000×10⁸ m/s、太陽質量 1.989×10³⁰ kg、1 Mpc = 3.086×10²² m、2つのブラックホール m1 = m2 = 30.0000 Msun、距離 D = 400.0000 Mpc、干渉計の腕 L = 4000.0000 m、合体後の質量 Mf = 57.0000 Msun・スピン a = 0.7000、放射された質量 3.0000 Msun、合体ピークの周波数 150.0000 Hz（モデル値）です（与件はすべてモデル値）。求めるものは、(1) うなりと質量、(2) ISCOと合体、(3) ひずみと距離、(4) リングダウンとエネルギー、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、うなりの上がり方から測れるチャープ質量は <strong>26.1165 Msun</strong>、安定円軌道の終わり ISCO は <strong>73.4201 Hz</strong>、100.0000 Hz のひずみは <strong>1.4682×10⁻²¹</strong> で距離 <strong>400.0000 Mpc</strong> が戻り、放射エネルギーは <strong>5.3703×10⁴⁷ J</strong>、合体後の振動は <strong>303.8077 Hz</strong> です。核心は、<strong>うなりが質量を測り、ひずみが距離を測る</strong>という切り分けです。LP（暗黒物質と構造形成）とは違い、LP は見えない質量が銀河を回す監査で、本問は重力波の波形そのものから質量と距離を測る監査です。LN（銀河と宇宙膨張）とは違い、LN は距離のはしごで膨張を測る監査で、本問はひずみの大きさで距離を測る監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「重力波の周波数は軌道周波数だ」と思うこと</strong>です。重力波は軌道の2倍の周波数で出るので、ISCO の重力波は 73.4201 Hz で、軌道周波数 36.7100 Hz ではありません。2つ目は、<strong>「うなりの上がり方は全質量 M で決まる」と思うこと</strong>です。fdot を決めるのはチャープ質量 Mc = 26.1165 Msun で、M = 60.0000 Msun を使うと fdot は 4.0000 倍に過大評価されます。3つ目は、<strong>「ひずみは距離の2乗で弱まる」と思うこと</strong>です。フラックスは 1/D² ですが、ひずみは 1/D で、D が2倍でもひずみは半分です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、f = 2forb、η = m1m2/M²、Mc = Mη^3/5、fdot = (96/5)π^8/3(GMc/c³)^5/3 f^11/3、合体までの時間 t = (5/256)c⁵/(GMc)^5/3(πf)^-8/3、(πf)² = GM/a³、rISCO = 6GM/c²、fISCO = c³/(π6^3/2GM)、軌道エネルギー E = -½μ(GM)^2/3(πf)^2/3、光度 P = -dE/dt（四重極放射の先行項）、ひずみ h = 4(GMc)^5/3(πf)^2/3/(c⁴D)、ΔL = hL、λ = c/f、放射エネルギー E = Mrad c²、Berti の準固有振動フィット式 fQNM = (c³/(2πGMf))[f1 + f2(1-a)^f3]（f1 = 1.5251・f2 = -1.1568・f3 = 0.1292）と Q = q1 + q2(1-a)^q3（q1 = 0.7000・q2 = 1.4187・q3 = -0.4990）、τ = Q/(πfQNM)、地平面の面積 A = 4πr+²・r+ = (GM/c²)(1+√(1-a²)) です。ISCO より内側（f &gt; 73.4201 Hz）のケプラー式と四重極式の値は形式的な外挿であり、合体ピーク 150.0000 Hz はモデル値（与件）です。LM の rs = 2GM/c² は本問の rs の式と同じで、本問の数値は本問の与件の定数で計算します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Mc・fdot(100Hz)</td><td>26.1165 Msun・2861.9037 Hz/s</td><td>うなりが測る質量</td></tr>
+<tr><td>fISCO・rISCO</td><td>73.4201 Hz・530.9834 km</td><td>安定軌道の終わり</td></tr>
+<tr><td>h(100Hz)・ΔL</td><td>1.4682×10⁻²¹・5.8727×10⁻¹⁸ m</td><td>ひずみが測る距離</td></tr>
+<tr><td>E放射・fQNM</td><td>5.3703×10⁴⁷ J・303.8077 Hz</td><td>3.0000 Msun c²・Berti式</td></tr>
+<tr><td>t(30Hz→合体)・周期数</td><td>0.3249 s・12.0855</td><td>f^-8/3・積分</td></tr>
+<tr><td>面積比</td><td>1.3259</td><td>地平面は増える</td></tr>
+</table>
+<p>土台になっている問題：<a href="dark-matter-structure-audit-map.html">組み合わせ問題LP：切り分けマップ第149問 暗黒物質と構造形成の監査——見えない質量が銀河を回し、ゆらぎを育てる：切り分けマップ→回転曲線の監査→銀河団と重力レンズの監査→物質量の監査→構造形成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LP とは違い、LP は見えない質量が銀河を回しゆらぎを育てる監査で、本問は重力波の波形から質量と距離を測る監査です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は恒星の進化と最期の監査で、本問はブラックホール合体後の地平面の監査です。LM の rs = 2GM/c² は本問の rs の式と同じです）、<a href="galaxy-expansion-audit-map.html">組み合わせ問題LN：切り分けマップ第147問 銀河と宇宙膨張の監査——距離のはしごが膨張を測り、赤方偏移が過去を測る：切り分けマップ→距離のはしごの監査→標準光源の監査→超新星とハッブル則の監査→赤方偏移の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LN とは違い、LN は距離のはしごで膨張を測る監査で、本問はひずみで距離を測る監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でうなりと質量を監査します。②でISCOと合体を監査します。③でひずみと距離を監査します。④でリングダウンとエネルギーを監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①うなりと質量の監査</td><td>fdot∝Mc^5/3 f^11/3</td><td>上がり方が質量</td><td><strong>26.1165</strong></td></tr>
+<tr><td>②ISCOと合体の監査</td><td>rISCO=6GM/c²</td><td>安定軌道の終わり</td><td><strong>73.4201</strong></td></tr>
+<tr><td>③ひずみと距離の監査</td><td>h∝1/D</td><td>大きさが距離</td><td><strong>1.4682×10⁻²¹</strong></td></tr>
+<tr><td>④リングダウンとエネルギーの監査</td><td>Berti式</td><td>最終質量とスピン</td><td><strong>303.8077</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>曲線の束</td><td>傾き11/3・2/3・10/3</td><td><strong>82.6460</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>11447.6148</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>波形から量へ</td><td>Mc・D・M・Mfの逆算</td><td><strong>400.0000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>質量・距離・スピン</td><td>答えの移動</td><td><strong>110.1301</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravitationalWaveMergerAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。うなり26.1165Msun、ISCO73.4201Hz、ひずみ1.4682×10⁻²¹、リングダウン303.8077Hz、グラフ82.6460、罠11447.6148Hz/s、逆算400.0000Mpc、変化110.1301Hzと周波数のはしごの対数棒。"></svg>
+<script type="application/json" id="scene-gravitationalWaveMergerAuditMap-map">{"type":"gravitationalWaveMergerAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"MpcM":3.086e+22,"m1Msun":30,"m2Msun":30,"DMpc":400,"Larm":4000,"MfMsun":57,"spinA":0.7,"MradMsun":3,"fPeak":150,"bertiF1":1.5251,"bertiF2":-1.1568,"bertiF3":0.1292,"bertiQ1":0.7,"bertiQ2":1.4187,"bertiQ3":-0.499,"m1vMsun":20,"m2vMsun":20,"m1uMsun":36,"m2uMsun":29,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「周波数」「質量」「ひずみ」「距離」で切ることです。LP の質量の監査と LN の距離の監査は、どちらも本問の橋渡し量 Mc と D につながります。図では、8つのスライスと橋渡し量、周波数のはしごの対数棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>チャープ質量 26.1165 Msun と fdot(100Hz) = 2861.9037 Hz/s です。次の①では、うなりと質量を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①うなり 26.1165 Msun、②ISCO 73.4201 Hz、③ひずみ 1.4682×10⁻²¹、④リングダウン 303.8077 Hz、⑤グラフ 82.6460、⑥罠 11447.6148 Hz/s、⑦逆算 400.0000 Mpc、⑧変化 110.1301 Hz と橋渡し量「Mc・f・fdot・h・D・Mf・E」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① うなりと質量の監査：上がり方がチャープ質量を測る</h2>
+<p>うなりと質量を監査します。重力波の周波数は軌道周波数の2倍 f = 2forb で、その上がり方は fdot = (96/5)π^8/3(GMc/c³)^5/3 f^11/3 です。m1 = m2 = 30.0000 Msun では η = 0.2500、全質量 M = 60.0000 Msun、換算質量 μ = 15.0000 Msun、チャープ質量 Mc = Mη^3/5 = <strong>26.1165 Msun</strong> です。fdot は 30.0000 Hz で <strong>34.6284 Hz/s</strong>、50.0000 Hz で <strong>225.3608 Hz/s</strong>、100.0000 Hz で <strong>2861.9037 Hz/s</strong> で、比は <strong>82.6460 倍</strong>（(100.0000/30.0000)^11/3）です。合体までの残り時間は t ∝ f^-8/3 で、30.0000 Hz から <strong>0.3249 s</strong>、50.0000 Hz から <strong>0.0832 s</strong>、100.0000 Hz から <strong>0.0131 s</strong>、比は <strong>3.9048 倍</strong>です。30.0000 Hz から ISCO までの重力波の周期数は <strong>12.0855</strong>（100.0000 Hz までは形式的に <strong>13.4976</strong>）です。分離は (πf)² = GM/a³ から、30.0000 Hz で <strong>964.2952 km</strong>・相対速度 <strong>0.3029c</strong>（90882.6791 km/s）、100.0000 Hz で <strong>432.1397 km</strong>・<strong>0.4525c</strong>（135760.6899 km/s）です。ただし 100.0000 Hz の分離は ISCO（530.9834 km）より内側で、ケプラー式の形式的な外挿です。30.0000 Hz の軌道周期は 2/30.0000 = 0.0667 s です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>η・Mc・M・μ</td><td>0.2500・26.1165・60.0000・15.0000 Msun</td><td>Mc=Mη^3/5</td></tr>
+<tr><td>fdot（30・50・100Hz）</td><td>34.6284・225.3608・2861.9037 Hz/s</td><td>比82.6460・f^11/3</td></tr>
+<tr><td>t（30・50・100Hz）</td><td>0.3249・0.0832・0.0131 s</td><td>比3.9048・f^-8/3</td></tr>
+<tr><td>周期数・分離・速度</td><td>12.0855・964.2952 km・0.3029c</td><td>30Hz→ISCO</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravitationalWaveMergerAuditMap-chirp" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="うなりと質量の監査。fdotは34.6284・225.3608・2861.9037Hz/s、残り時間は0.3249・0.0832・0.0131s、分離は964.2952と432.1397km、速度は0.3029と0.4525c、周期数は12.0855。"></svg>
+<script type="application/json" id="scene-gravitationalWaveMergerAuditMap-chirp">{"type":"gravitationalWaveMergerAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"MpcM":3.086e+22,"m1Msun":30,"m2Msun":30,"DMpc":400,"Larm":4000,"MfMsun":57,"spinA":0.7,"MradMsun":3,"fPeak":150,"bertiF1":1.5251,"bertiF2":-1.1568,"bertiF3":0.1292,"bertiQ1":0.7,"bertiQ2":1.4187,"bertiQ3":-0.499,"m1vMsun":20,"m2vMsun":20,"m1uMsun":36,"m2uMsun":29,"phase":"chirp"}</script>
+<p>うなりと質量の監査をします。決め手は「fdot は Mc だけで決まる」です。fdot の比の経路、t の比の経路、周期数の積分の経路、(πf)² = GM/a³ の往復が監査点です。監査の手順は「Mc = 26.1165 Msun を再現したか」「f = 2forb を言ったか」「100.0000 Hz の分離が形式的外挿であることを言ったか」です。次の②では、安定軌道の終わりを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Mc = 26.1165 Msun、fdot(100Hz) = 2861.9037 Hz/s、周期数 12.0855 です。次の②では、ISCOと合体を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① η = 0.2500・Mc = 26.1165 Msun・M = 60.0000 Msun、fdot は 34.6284・225.3608・2861.9037 Hz/s（比 82.6460）、残り時間は 0.3249・0.0832・0.0131 s（比 3.9048）、周期数は 12.0855、分離と速度は 964.2952 km・0.3029c と 432.1397 km・0.4525c（後者は形式的外挿）であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>② ISCOと合体の監査：安定軌道は 73.4201 Hz で終わる</h2>
+<p>ISCOと合体を監査します。安定な円軌道は rISCO = 6GM/c² = <strong>530.9834 km</strong> で終わり、重力波の周波数は fISCO = <strong>73.4201 Hz</strong>、相対速度は c/√6 = <strong>0.4082c</strong> です。シュヴァルツシルト半径は rs = 2GM/c² = <strong>176.9945 km</strong> で rISCO の 3.0000 分の1、各ブラックホールでは <strong>88.4972 km</strong> です（LM の rs の式と同じ）。ISCO までの残り時間は <strong>0.0299 s</strong> です。軌道エネルギーは ISCO で -<strong>2.2376×10⁴⁷ J</strong>（μc²/12 = 1.2500 Msun 分）で、無限遠から ISCO までに放射されるのは <strong>1.2500 Msun</strong> 分、30.0000 Hz から ISCO までは <strong>1.0055×10⁴⁷ J</strong>（0.5617 Msun 分）です。全放射 3.0000 Msun 分の残り <strong>1.7500 Msun</strong> 分は合体とリングダウンで出ます。四重極の光度は 30.0000 Hz で <strong>9.4815×10⁴⁶ W</strong>、ISCO で <strong>1.8729×10⁴⁸ W</strong>、100.0000 Hz の形式的外挿では <strong>5.2458×10⁴⁸ W</strong> です。信号は ISCO で終わらず、プランジと合体を経てピーク 150.0000 Hz（モデル値）まで続きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>rISCO・rs・rs(30)</td><td>530.9834・176.9945・88.4972 km</td><td>rISCO=3rs（LM式）</td></tr>
+<tr><td>fISCO・vISCO・tISCO</td><td>73.4201 Hz・0.4082c・0.0299 s</td><td>c/√6</td></tr>
+<tr><td>放射配分</td><td>1.2500・0.5617・1.7500 Msun</td><td>∞→ISCO・30→ISCO・合体後</td></tr>
+<tr><td>P（30Hz・ISCO・100Hz）</td><td>9.4815×10⁴⁶・1.8729×10⁴⁸・5.2458×10⁴⁸ W</td><td>四重極（100Hzは外挿）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravitationalWaveMergerAuditMap-isco" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ISCOと合体の監査。半径は88.4972・176.9945・530.9834・964.2952km、放射配分は1.2500・0.5617・1.7500Msun、P(100Hz)は5.2458×10⁴⁸W、軌道の模式図。"></svg>
+<script type="application/json" id="scene-gravitationalWaveMergerAuditMap-isco">{"type":"gravitationalWaveMergerAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"MpcM":3.086e+22,"m1Msun":30,"m2Msun":30,"DMpc":400,"Larm":4000,"MfMsun":57,"spinA":0.7,"MradMsun":3,"fPeak":150,"bertiF1":1.5251,"bertiF2":-1.1568,"bertiF3":0.1292,"bertiQ1":0.7,"bertiQ2":1.4187,"bertiQ3":-0.499,"m1vMsun":20,"m2vMsun":20,"m1uMsun":36,"m2uMsun":29,"phase":"isco"}</script>
+<p>ISCOと合体の監査をします。決め手は「ISCO は軌道の終わりで、信号の終わりではない」です。rISCO = 3rs の比、(πfISCO)²rISCO³ = GM の往復、|EISCO| = μc²/12 の経路、四重極式の2経路が監査点です。監査の手順は「73.4201 Hz と 150.0000 Hz を分けたか」「1.2500 + 1.7500 = 3.0000 Msun を言ったか」「100.0000 Hz の光度が外挿であることを言ったか」です。次の③では、ひずみの大きさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>fISCO = 73.4201 Hz、rISCO = 530.9834 km、放射配分 1.2500 + 1.7500 Msun です。次の③では、ひずみと距離を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② rISCO = 530.9834 km・rs = 176.9945 km・rs(30) = 88.4972 km、fISCO = 73.4201 Hz・vISCO = 0.4082c、放射配分は 1.2500・0.5617・1.7500 Msun、光度は 9.4815×10⁴⁶・1.8729×10⁴⁸・5.2458×10⁴⁸ W で、信号はピーク 150.0000 Hz まで続くことを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>③ ひずみと距離の監査：大きさが距離を測る</h2>
+<p>ひずみと距離を監査します。ひずみは h = 4(GMc)^5/3(πf)^2/3/(c⁴D) で、D = 400.0000 Mpc では 30.0000 Hz で <strong>6.5795×10⁻²²</strong>、ISCO で <strong>1.1949×10⁻²¹</strong>、100.0000 Hz で <strong>1.4682×10⁻²¹</strong>、150.0000 Hz で <strong>1.9239×10⁻²¹</strong> です。比 h(150Hz)/h(30Hz) は <strong>2.9240 倍</strong>（5^2/3）で、h ∝ f^2/3 です。腕 L = 4000.0000 m の伸び ΔL = hL は 30.0000 Hz で <strong>2.6318×10⁻¹⁸ m</strong>、100.0000 Hz で <strong>5.8727×10⁻¹⁸ m</strong>、150.0000 Hz で <strong>7.6954×10⁻¹⁸ m</strong> です。波長は λ = c/f で 100.0000 Hz では <strong>3000.0000 km</strong>、30.0000 Hz では <strong>10000.0000 km</strong>、腕は波長の <strong>1.3333×10⁻³</strong> です。h は 1/D で弱まるので、D = 200.0000 Mpc では <strong>2.9364×10⁻²¹</strong>、800.0000 Mpc では <strong>7.3409×10⁻²²</strong> です。①で Mc が測れているので、h の大きさから D が測れます（標準サイレン）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>h（30・ISCO・100・150Hz）</td><td>6.5795×10⁻²²・1.1949×10⁻²¹・1.4682×10⁻²¹・1.9239×10⁻²¹</td><td>h∝f^2/3・比2.9240</td></tr>
+<tr><td>ΔL（30・100・150Hz）</td><td>2.6318×10⁻¹⁸・5.8727×10⁻¹⁸・7.6954×10⁻¹⁸ m</td><td>ΔL=hL</td></tr>
+<tr><td>λ（100・30Hz）・L/λ</td><td>3000.0000・10000.0000 km・1.3333×10⁻³</td><td>λf=c</td></tr>
+<tr><td>h（D200・800Mpc）</td><td>2.9364×10⁻²¹・7.3409×10⁻²²</td><td>h∝1/D</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravitationalWaveMergerAuditMap-strain" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ひずみと距離の監査。hは6.5795×10⁻²²・1.1949×10⁻²¹・1.4682×10⁻²¹・1.9239×10⁻²¹、ΔLは2.6318×10⁻¹⁸・5.8727×10⁻¹⁸・7.6954×10⁻¹⁸m、λは3000.0000km、干渉計の模式図。"></svg>
+<script type="application/json" id="scene-gravitationalWaveMergerAuditMap-strain">{"type":"gravitationalWaveMergerAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"MpcM":3.086e+22,"m1Msun":30,"m2Msun":30,"DMpc":400,"Larm":4000,"MfMsun":57,"spinA":0.7,"MradMsun":3,"fPeak":150,"bertiF1":1.5251,"bertiF2":-1.1568,"bertiF3":0.1292,"bertiQ1":0.7,"bertiQ2":1.4187,"bertiQ3":-0.499,"m1vMsun":20,"m2vMsun":20,"m1uMsun":36,"m2uMsun":29,"phase":"strain"}</script>
+<p>ひずみと距離の監査をします。決め手は「h は 1/D で、Mc が既知なら D が測れる」です。h の比の経路、ΔL = hL の往復、λf = c の往復、D の逆比例が監査点です。監査の手順は「1.4682×10⁻²¹ と 5.8727×10⁻¹⁸ m を分けたか」「1/D と 1/D² を分けたか」「腕が波長よりずっと短いことを言ったか」です。次の④では、合体後の振動を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>h(100Hz) = 1.4682×10⁻²¹、ΔL = 5.8727×10⁻¹⁸ m、D = 400.0000 Mpc です。次の④では、リングダウンとエネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ h は 6.5795×10⁻²²・1.1949×10⁻²¹・1.4682×10⁻²¹・1.9239×10⁻²¹（比 2.9240）、ΔL は 2.6318×10⁻¹⁸・5.8727×10⁻¹⁸・7.6954×10⁻¹⁸ m、λ は 3000.0000・10000.0000 km で L/λ = 1.3333×10⁻³、D = 200.0000・800.0000 Mpc で h は 2.9364×10⁻²¹・7.3409×10⁻²² であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ リングダウンとエネルギーの監査：最終質量とスピンが音色を決める</h2>
+<p>リングダウンとエネルギーを監査します。合体後のブラックホールは Mf = 57.0000 Msun・スピン a = 0.7000 で、Berti のフィット式から準固有振動の周波数は <strong>303.8077 Hz</strong>、Q 値は <strong>3.2871</strong>、減衰時間は τ = Q/(πfQNM) = <strong>3.4440 ms</strong>（Q/π = 1.0463 周期で振幅が 1/e になる）です。放射エネルギーは 3.0000 Msun c² = <strong>5.3703×10⁴⁷ J</strong> で、全質量の <strong>0.0500</strong> です。質量収支は 57.0000 + 3.0000 = 60.0000 Msun です。最終ブラックホールの rs は <strong>168.1448 km</strong>、回転する地平面の半径 r+ は <strong>144.1121 km</strong> です。地平面の面積は初期（30.0000 Msun が2つ、スピン0のモデル）の <strong>196833.6348 km²</strong> から最終の <strong>260981.9951 km²</strong> へ <strong>1.3259 倍</strong>に増えます。質量は減っても面積は増えます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>fQNM・Q・τ</td><td>303.8077 Hz・3.2871・3.4440 ms</td><td>Berti式・Q/π=1.0463</td></tr>
+<tr><td>E放射・分率</td><td>5.3703×10⁴⁷ J・0.0500</td><td>3.0000 Msun c²</td></tr>
+<tr><td>rs最終・r+</td><td>168.1448・144.1121 km</td><td>スピン0.7000</td></tr>
+<tr><td>面積（初期・最終・比）</td><td>196833.6348・260981.9951 km²・1.3259</td><td>A=4πr+²</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravitationalWaveMergerAuditMap-ringdown" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="リングダウンとエネルギーの監査。質量は30.0000・30.0000・57.0000・3.0000Msun、fQNM303.8077Hz・Q3.2871・τ3.4440ms、面積は196833.6348と260981.9951km2、E放射5.3703×10⁴⁷J。"></svg>
+<script type="application/json" id="scene-gravitationalWaveMergerAuditMap-ringdown">{"type":"gravitationalWaveMergerAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"MpcM":3.086e+22,"m1Msun":30,"m2Msun":30,"DMpc":400,"Larm":4000,"MfMsun":57,"spinA":0.7,"MradMsun":3,"fPeak":150,"bertiF1":1.5251,"bertiF2":-1.1568,"bertiF3":0.1292,"bertiQ1":0.7,"bertiQ2":1.4187,"bertiQ3":-0.499,"m1vMsun":20,"m2vMsun":20,"m1uMsun":36,"m2uMsun":29,"phase":"ringdown"}</script>
+<p>リングダウンとエネルギーの監査をします。決め手は「振動の周波数は Mf と a だけで決まる」です。τ = Q/(πf) の往復、質量収支の往復、r+ の経路、面積比の経路が監査点です。監査の手順は「303.8077 Hz が Berti 式の値であることを言ったか」「0.0500 の分率を言ったか」「面積比 1.3259 &gt; 1 を言ったか」です。次の⑤では、4つの曲線を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>fQNM = 303.8077 Hz、E放射 = 5.3703×10⁴⁷ J、面積比 1.3259 です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ fQNM = 303.8077 Hz・Q = 3.2871・τ = 3.4440 ms（Q/π = 1.0463 周期）、E放射 = 5.3703×10⁴⁷ J で分率 0.0500、rs最終 = 168.1448 km・r+ = 144.1121 km、面積は 196833.6348 から 260981.9951 km² へ 1.3259 倍であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの曲線</h2>
+<p>グラフを監査します。fdot 対 f の両対数は傾き 11/3 の直線で、点は 30.0000 Hz で <strong>34.6284 Hz/s</strong>、50.0000 Hz で <strong>225.3608 Hz/s</strong>、100.0000 Hz で <strong>2861.9037 Hz/s</strong> です。h 対 f の両対数は傾き 2/3 の直線で、点は <strong>6.5795×10⁻²²</strong>・<strong>1.4682×10⁻²¹</strong>・<strong>1.9239×10⁻²¹</strong> です。うなり f(t) は 30.0000 Hz から ISCO の <strong>73.4201 Hz</strong> まで急に立ち上がり、破線は ISCO 内側の形式的外挿でピーク <strong>150.0000 Hz</strong> へ続きます。光度 P 対 f の両対数は傾き 10/3 の直線で、点は <strong>9.4815×10⁴⁶ W</strong>・<strong>1.8729×10⁴⁸ W</strong>・<strong>5.2458×10⁴⁸ W</strong> です。曲線の端点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>fdotの点</td><td>34.6284・225.3608・2861.9037 Hz/s</td><td>傾き11/3</td></tr>
+<tr><td>hの点</td><td>6.5795×10⁻²²・1.4682×10⁻²¹・1.9239×10⁻²¹</td><td>傾き2/3</td></tr>
+<tr><td>うなりの点</td><td>30.0000・73.4201・150.0000 Hz</td><td>破線は外挿</td></tr>
+<tr><td>Pの点</td><td>9.4815×10⁴⁶・1.8729×10⁴⁸・5.2458×10⁴⁸ W</td><td>傾き10/3</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravitationalWaveMergerAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。fdotは34.6284・225.3608・2861.9037Hz/s、hは6.5795×10⁻²²・1.4682×10⁻²¹・1.9239×10⁻²¹、うなりは30.0000・73.4201・150.0000Hz、Pは9.4815×10⁴⁶・1.8729×10⁴⁸・5.2458×10⁴⁸W。"></svg>
+<script type="application/json" id="scene-gravitationalWaveMergerAuditMap-graph">{"type":"gravitationalWaveMergerAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"MpcM":3.086e+22,"m1Msun":30,"m2Msun":30,"DMpc":400,"Larm":4000,"MfMsun":57,"spinA":0.7,"MradMsun":3,"fPeak":150,"bertiF1":1.5251,"bertiF2":-1.1568,"bertiF3":0.1292,"bertiQ1":0.7,"bertiQ2":1.4187,"bertiQ3":-0.499,"m1vMsun":20,"m2vMsun":20,"m1uMsun":36,"m2uMsun":29,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「傾き 11/3・2/3・10/3 と、破線の外挿」です。両対数の傾きの再現、うなり曲線の端点、破線が ISCO の点から続くことが監査点です。監査の手順は「3つの傾きを分けたか」「破線が外挿であることを言ったか」「点の値を分けたか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>傾き 11/3・2/3・10/3、ISCO の点 73.4201 Hz です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ fdot 対 f は傾き 11/3 で 34.6284・225.3608・2861.9037 Hz/s、h 対 f は傾き 2/3 で 6.5795×10⁻²²・1.4682×10⁻²¹・1.9239×10⁻²¹、うなりは 30.0000・73.4201・150.0000 Hz（破線は外挿）、P 対 f は傾き 10/3 で 9.4815×10⁴⁶・1.8729×10⁴⁸・5.2458×10⁴⁸ W であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①fGW = forb：誤り 36.7100 Hz、正しくは 73.4201 Hz です。②fdot に全質量 M を使う：誤り 11447.6148 Hz/s（4.0000 倍）、正しくは Mc で 2861.9037 Hz/s です。③fISCO に Mc を使う：誤り 168.6750 Hz、正しくは M で 73.4201 Hz です。④rISCO = rs：誤り 176.9945 km、正しくは 530.9834 km です。⑤h ∝ 1/D²：D = 800.0000 Mpc で誤り 3.6705×10⁻²²、正しくは 1/D で 7.3409×10⁻²² です。⑥h ∝ f：150.0000 Hz で誤り 3.2898×10⁻²¹、正しくは f^2/3 で 1.9239×10⁻²¹ です。⑦放射エネルギーは Mf c²：誤り 1.0204×10⁴⁹ J、正しくは 3.0000 Msun c² = 5.3703×10⁴⁷ J です（19.0000 倍の違い）。⑧t ∝ 1/f：50.0000 Hz で誤り 0.1949 s、正しくは f^-8/3 で 0.0832 s です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①fGW=forb・②Mでfdot</td><td>36.7100対73.4201 Hz・11447.6148対2861.9037 Hz/s</td><td>f=2forb・Mcで決まる</td></tr>
+<tr><td>③McでISCO・④rISCO=rs</td><td>168.6750対73.4201 Hz・176.9945対530.9834 km</td><td>Mで決まる・3rs</td></tr>
+<tr><td>⑤h∝1/D²・⑥h∝f</td><td>3.6705×10⁻²²対7.3409×10⁻²²・3.2898×10⁻²¹対1.9239×10⁻²¹</td><td>1/D・f^2/3</td></tr>
+<tr><td>⑦E=Mfc²・⑧t∝1/f</td><td>1.0204×10⁴⁹対5.3703×10⁴⁷ J・0.1949対0.0832 s</td><td>3Msun分・f^-8/3</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravitationalWaveMergerAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。36.7100対73.4201Hz、11447.6148対2861.9037Hz/s、168.6750対73.4201Hz、176.9945対530.9834km、3.6705×10⁻²²対7.3409×10⁻²²、3.2898×10⁻²¹対1.9239×10⁻²¹、1.0204×10⁴⁹対5.3703×10⁴⁷J、0.1949対0.0832s。"></svg>
+<script type="application/json" id="scene-gravitationalWaveMergerAuditMap-trap">{"type":"gravitationalWaveMergerAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"MpcM":3.086e+22,"m1Msun":30,"m2Msun":30,"DMpc":400,"Larm":4000,"MfMsun":57,"spinA":0.7,"MradMsun":3,"fPeak":150,"bertiF1":1.5251,"bertiF2":-1.1568,"bertiF3":0.1292,"bertiQ1":0.7,"bertiQ2":1.4187,"bertiQ3":-0.499,"m1vMsun":20,"m2vMsun":20,"m1uMsun":36,"m2uMsun":29,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。f と forb、Mc と M、1/D と 1/D²、指数 11/3・2/3・-8/3 が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「4.0000 倍と 19.0000 倍の比を言ったか」です。次の⑦では、波形から量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Mc = 26.1165 Msun、fISCO = 73.4201 Hz、h(100Hz) = 1.4682×10⁻²¹ です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①36.7100 対 73.4201 Hz、②11447.6148 対 2861.9037 Hz/s、③168.6750 対 73.4201 Hz、④176.9945 対 530.9834 km、⑤3.6705×10⁻²² 対 7.3409×10⁻²²、⑥3.2898×10⁻²¹ 対 1.9239×10⁻²¹、⑦1.0204×10⁴⁹ 対 5.3703×10⁴⁷ J、⑧0.1949 対 0.0832 s であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：波形から質量と距離へ戻る</h2>
+<p>逆算を監査します。100.0000 Hz の fdot = 2861.9037 Hz/s からは Mc = <strong>26.1165 Msun</strong> が戻り、逆にこの Mc から fdot が戻ります。h = 1.4682×10⁻²¹ からは D = <strong>400.0000 Mpc</strong> が戻ります。fISCO = 73.4201 Hz からは M = <strong>60.0000 Msun</strong> が戻り、η = (Mc/M)^5/3 = <strong>0.2500</strong> から等質量の 30.0000 + 30.0000 Msun が戻ります。fQNM = 303.8077 Hz（a = 0.7000 のモデル）からは Mf = <strong>57.0000 Msun</strong> が戻ります。感度も監査します。h が 10.0000% 大きく測れると D は <strong>363.6364 Mpc</strong>（1/1.1000）、fdot が 10.0000% 大きく測れると Mc は <strong>1.0589 倍</strong>の <strong>27.6535 Msun</strong> です（Mc ∝ fdot^3/5）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>fdotからのMc</td><td>26.1165 Msun</td><td>Mc∝fdot^3/5（往復）</td></tr>
+<tr><td>hからのD</td><td>400.0000 Mpc</td><td>D∝1/h（往復）</td></tr>
+<tr><td>fISCOからのM・η</td><td>60.0000 Msun・0.2500</td><td>30+30Msunが戻る</td></tr>
+<tr><td>fQNMからのMf</td><td>57.0000 Msun</td><td>Berti式の逆算</td></tr>
+<tr><td>感度（h・fdot +10%）</td><td>363.6364 Mpc・27.6535 Msun</td><td>1.0589倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravitationalWaveMergerAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。fdotからMc26.1165Msun、hからD400.0000Mpc、fISCOからM60.0000Msun、fQNMからMf57.0000Msun、逆算値の棒。"></svg>
+<script type="application/json" id="scene-gravitationalWaveMergerAuditMap-inverse">{"type":"gravitationalWaveMergerAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"MpcM":3.086e+22,"m1Msun":30,"m2Msun":30,"DMpc":400,"Larm":4000,"MfMsun":57,"spinA":0.7,"MradMsun":3,"fPeak":150,"bertiF1":1.5251,"bertiF2":-1.1568,"bertiF3":0.1292,"bertiQ1":0.7,"bertiQ2":1.4187,"bertiQ3":-0.499,"m1vMsun":20,"m2vMsun":20,"m1uMsun":36,"m2uMsun":29,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。Mc の往復、D の往復、M と η の往復、Mf の往復、感度の往復が監査点です。監査の手順は「η = 0.2500 から等質量を戻したか」「感度の 363.6364 Mpc と 27.6535 Msun を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>Mc = 26.1165 Msun、D = 400.0000 Mpc、Mf = 57.0000 Msun です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ fdot から Mc = 26.1165 Msun、h から D = 400.0000 Mpc、fISCO から M = 60.0000 Msun と η = 0.2500（30+30 Msun）、fQNM から Mf = 57.0000 Msun が戻り、感度は D = 363.6364 Mpc・Mc = 27.6535 Msun（1.0589 倍）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：軽い合体は長くうなる</h2>
+<p>変化と極限を監査します。20.0000 + 20.0000 Msun では Mc = <strong>17.4110 Msun</strong>、fISCO = <strong>110.1301 Hz</strong>（60.0000/40.0000 倍）、t(30Hz) = <strong>0.6386 s</strong>、fdot は 30.0000 Hz で <strong>17.6176 Hz/s</strong>・100.0000 Hz で <strong>1456.0275 Hz/s</strong>、h(100Hz) = <strong>7.4695×10⁻²²</strong>、30.0000 Hz から ISCO までの周期数は <strong>27.1425</strong> です。軽いほど長くうなります。36.0000 + 29.0000 Msun では η = <strong>0.2471</strong>（等質量の 0.2500 より小さい）、Mc = <strong>28.0956 Msun</strong>、fISCO = <strong>67.7724 Hz</strong>、t(30Hz) = <strong>0.2876 s</strong>、h(100Hz) = <strong>1.6582×10⁻²¹</strong> です。距離を変えると h(100Hz) は D = 200.0000 Mpc で <strong>2.9364×10⁻²¹</strong>、800.0000 Mpc で <strong>7.3409×10⁻²²</strong> です。スピンを変えると fQNM は a = 0.0000 で <strong>209.1654 Hz</strong>、a = 0.9000 で <strong>378.2191 Hz</strong>（Q = 5.1760・τ = 4.3561 ms）です。極限では、f → 0 で t → ∞・h → 0、η → 0 で Mc → 0（η = 0.0100 で Mc = 3.7857 Msun）となりうなりは遅くなり、a → 1 で fQNM は Berti 式の最大へ近づきます。ISCO で v/c = 0.4082 は小さくないので、ニュートン式は先行項のモデルであり、相対論的補正が効く領域であることも監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>20+20（Mc・fISCO・t・周期数）</td><td>17.4110 Msun・110.1301 Hz・0.6386 s・27.1425</td><td>軽いほど長くうなる</td></tr>
+<tr><td>36+29（η・Mc・fISCO）</td><td>0.2471・28.0956 Msun・67.7724 Hz</td><td>ηは等質量で最大</td></tr>
+<tr><td>h（D200・800Mpc）</td><td>2.9364×10⁻²¹・7.3409×10⁻²²</td><td>h∝1/D</td></tr>
+<tr><td>fQNM（a=0・0.9）</td><td>209.1654・378.2191 Hz</td><td>Q=5.1760・τ=4.3561 ms</td></tr>
+<tr><td>極限（η=0.0100・v/c）</td><td>Mc=3.7857 Msun・0.4082</td><td>先行項のモデル</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gravitationalWaveMergerAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。20+20はMc17.4110Msun・fISCO110.1301Hz・t0.6386s・周期数27.1425、36+29はMc28.0956Msun・fISCO67.7724Hz、hは2.9364×10⁻²¹・1.4682×10⁻²¹・7.3409×10⁻²²、fQNMは209.1654・303.8077・378.2191Hz。"></svg>
+<script type="application/json" id="scene-gravitationalWaveMergerAuditMap-limit">{"type":"gravitationalWaveMergerAuditMap","G":6.674e-11,"cL":300000000,"MsunKg":1.989e+30,"MpcM":3.086e+22,"m1Msun":30,"m2Msun":30,"DMpc":400,"Larm":4000,"MfMsun":57,"spinA":0.7,"MradMsun":3,"fPeak":150,"bertiF1":1.5251,"bertiF2":-1.1568,"bertiF3":0.1292,"bertiQ1":0.7,"bertiQ2":1.4187,"bertiQ3":-0.499,"m1vMsun":20,"m2vMsun":20,"m1uMsun":36,"m2uMsun":29,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「質量・距離・スピンの3つの変化を分ける」です。fISCO ∝ 1/M の比例、t ∝ Mc^-5/3 の比例、h ∝ 1/D の比例、スピンで fQNM が上がることが監査点です。監査の手順は「27.1425 周期を言ったか」「η = 0.2471 &lt; 0.2500 を言ったか」「v/c = 0.4082 の注意を言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>20+20 Msun では fISCO = 110.1301 Hz・周期数 27.1425、スピンで fQNM は 209.1654 から 378.2191 Hz へ上がり、η → 0 でうなりは遅くなります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 20+20 Msun では Mc = 17.4110 Msun・fISCO = 110.1301 Hz・t = 0.6386 s・周期数 27.1425・h = 7.4695×10⁻²²、36+29 Msun では η = 0.2471・Mc = 28.0956 Msun・fISCO = 67.7724 Hz、h は D = 200.0000・800.0000 Mpc で 2.9364×10⁻²¹・7.3409×10⁻²²、fQNM は a = 0.0000・0.9000 で 209.1654・378.2191 Hz であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：重力波とブラックホール合体を監査しました。①うなりと質量では、Mc = 26.1165 Msun と fdot の比 82.6460 を見ました。②ISCOと合体では、73.4201 Hz で安定軌道が終わり、放射配分 1.2500 + 1.7500 Msun を見ました。③ひずみと距離では、h = 1.4682×10⁻²¹ と ΔL = 5.8727×10⁻¹⁸ m、1/D の弱まり方を見ました。④リングダウンとエネルギーでは、303.8077 Hz の振動と面積比 1.3259 を見ました。⑤グラフでは、傾き 11/3・2/3・10/3 の曲線を見ました。⑥罠では、Mc と M・f と forb の8つの取り違えを数値で見ました。⑦逆算では、Mc・D・M・Mf の往復と感度を見ました。⑧変化と極限では、軽い合体の 27.1425 周期とスピンの効果を見ました。うなりが質量を測り、ひずみが距離を測る、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="dark-matter-structure-audit-map.html">組み合わせ問題LP：切り分けマップ第149問 暗黒物質と構造形成の監査——見えない質量が銀河を回し、ゆらぎを育てる：切り分けマップ→回転曲線の監査→銀河団と重力レンズの監査→物質量の監査→構造形成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LP とは違い、LP は見えない質量が銀河を回す監査で、本問は重力波の波形から質量と距離を測る監査です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は恒星の最期の監査で、本問は合体後の地平面の監査です。LM の rs = 2GM/c² は本問の式と同じです）、<a href="galaxy-expansion-audit-map.html">組み合わせ問題LN：切り分けマップ第147問 銀河と宇宙膨張の監査——距離のはしごが膨張を測り、赤方偏移が過去を測る：切り分けマップ→距離のはしごの監査→標準光源の監査→超新星とハッブル則の監査→赤方偏移の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LN とは違い、LN は距離のはしごで膨張を測る監査で、本問はひずみで距離を測る監査です）</p>
+<p>前問：<a href="dark-matter-structure-audit-map.html">組み合わせ問題LP：切り分けマップ第149問 暗黒物質と構造形成の監査——見えない質量が銀河を回し、ゆらぎを育てる：切り分けマップ→回転曲線の監査→銀河団と重力レンズの監査→物質量の監査→構造形成の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGravitationalWaveMergerAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
