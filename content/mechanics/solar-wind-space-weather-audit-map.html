@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LJ：切り分けマップ第143問 太陽と太陽風・宇宙天気の監査——光は8分で届き、嵐は数日遅れてやってくる：切り分けマップ→太陽放射と黒点の監査→太陽風とパーカー螺旋の監査→フレア・CMEと到達時刻の監査→磁気嵐と磁気圏の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LJ：切り分けマップ第143問 太陽と太陽風・宇宙天気の監査——光は8分で届き、嵐は数日遅れてやってくる：切り分けマップ→太陽放射と黒点の監査→太陽風とパーカー螺旋の監査→フレア・CMEと到達時刻の監査→磁気嵐と磁気圏の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>太陽と太陽風・宇宙天気を監査します。設定は、シュテファン・ボルツマン定数 σ = 5.6700×10⁻⁸ W/(m²·K⁴)、太陽表面温度 Ts = 5800.0000 K、太陽半径 Rs = 6.9600×10⁸ m、1 AU = 1.4960×10¹¹ m、光速 c = 3.0000×10⁸ m/s、ウィーン定数 b = 2.8980×10⁻³ m·K、黒点温度 Tspot = 3800.0000 K、地球アルベド A = 0.3000（モデル値）です。陽子質量 mp = 1.6700×10⁻²⁷ kg、電気素量 e = 1.6020×10⁻¹⁹ C、真空の透磁率 μ0 = 4π×10⁻⁷ H/m、地球半径 RE = 6.3710×10⁶ m、赤道表面磁場 B0 = 3.0000×10⁻⁵ T、太陽自転（会合）周期 Trot = 27.0000 日（モデル値）です。太陽風は遅い風 400.0000 km/s・速い風 800.0000 km/s、1 AU での密度 n = 5.0000 cm⁻³（モデル値）、磁場 B = 5.0000 nT（モデル値）です。CME は質量 m = 1.0000×10¹² kg（モデル値）、代表速度 500・1000・2000 km/s、半径 0.2500 AU（モデル値）です。フレアは GOES 級 M1 = 1.0000×10⁻⁵・X1 = 1.0000×10⁻⁴・X10 = 1.0000×10⁻³ W/m²（地球でのピークX線フラックス）、継続時間 1000.0000 s の矩形パルス（モデル値）です。SEP 陽子は 10・100・1000 MeV、mpc² = 938.2720 MeV、磁気圏圧縮係数 f = 2.0000（モデル値）、静止軌道は 6.6000 RE です。求めるものは、(1) 太陽放射と黒点、(2) 太陽風とパーカー螺旋、(3) フレア・CMEと到達時刻、(4) 磁気嵐と磁気圏、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、太陽定数は <strong>S = 1388.8340 W/m²</strong>、光の到達は <strong>498.6667 s = 8.3111 分</strong>、遅い風のパーカー角は <strong>ψ = 45.2094°</strong>、CME（1000 km/s）の到達は <strong>41.5556 h</strong>、通常の磁気圏境界面は <strong>Rmp = 10.1168 RE</strong> です。核心は、<strong>光は8分で届き、嵐は数日遅れてやってくる</strong>という切り分けです。LH（オーロラと磁気圏・電離層）とは違い、LH は地球側で粒子が落ちて光る監査で、本問はその粒子と嵐の出どころである太陽側の監査です。LI（電離層と短波伝搬）とは違い、LI は電離層が電波を曲げて返す監査で、本問はその電離層を荒らす太陽活動そのものの監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「フレアの光とCMEは同時に届く」と思うこと</strong>です。光は 8.3111 分、CME（1000 km/s）は 41.5556 h で、到達は 300.0000 倍違います。電波障害は先、磁気嵐は後です。2つ目は、<strong>「黒点は真っ黒で冷たい」と思うこと</strong>です。黒点は 3800.0000 K で表面の 18.4256 % 光ります。単独なら明るい星の表面級です。3つ目は、<strong>「磁気嵐で磁気圏は地表まで押し潰される」と思うこと</strong>です。境界面は圧力の −1/6 乗でしか縮まず、圧力 16.0000 倍でも 0.6300 倍です。地表までには 1.4324×10⁶ nPa が必要で現実的ではありません。そこで、解く前にまず<strong>切り分けマップ</strong>を作ります。今回は<strong>切り分けマップ→太陽放射と黒点の監査→太陽風とパーカー螺旋の監査→フレア・CMEと到達時刻の監査→磁気嵐と磁気圏の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</strong>で、切り分け軸は「太陽放射と黒点の切り分け（σTs⁴ が光度を決め、希釈率 (Rs/AU)² が太陽定数を決める）」「太陽風とパーカー螺旋の切り分け（動圧と到達時間、tanψ = Ωr/v は速い風ほど小さい）」「フレア・CMEと到達時刻の切り分け（光→SEP→CME の順序と、級はピークフラックスでエネルギーは継続時間次第）」「磁気嵐と磁気圏の切り分け（境界面は P^(−1/6)、CME の大半は地球を外れる）」です。橋渡し量は、L・S・Ts・v・Pdyn・ψ・E・t到達・Rmp・Uring です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、表面フラックス F = σTs⁴、光度 L = 4πRs²F、太陽定数 S = L/(4π·AU²) = F(Rs/AU)²、ピーク波長 λmax = b/T、有効温度 Teq = [S(1 − A)/(4σ)]^¼（A = 0.3000 はモデル。Teq = 255.8741 K は本問の S と A から再計算した値です。KZ が述べる Te = 254.5823 K は KZ の与件 S0 = 1361.0000 W/m² からの値で、本問の S = 1388.8340 W/m² との違いで 1.2918 K 違います。①で区別して書きます）、動圧 Pdyn = n·mp·v²（n は m⁻³ に換算）、到達時間 t = AU/v、パーカー螺旋 tanψ = Ω·AU/v（Ω = 2π/Trot）、螺旋長 Lsp = (AU/2)[√(1 + a²) + asinh(a)/a]（a = Ω·AU/v）、アルフベン速度 vA = B/√(μ0·n·mp)、密度は 1/r² で薄まること、フレアX線光度 LX = 4π·AU²·Fpeak、エネルギー EX = LX×1000 s（矩形パルスモデルと明記します）、CME 運動エネルギー ½mv²、SEP は γ = 1 + E/(mpc²)・β = √(1 − 1/γ²)（直線 AU/(βc) が下限、螺旋沿いは Lsp(400)/(βc)。非相対論 βNR = √(2E/mpc²) は罠用です）、境界面 Rmp/RE = [B0²f²/(2μ0·Pdyn)]^(1/6)（f = 2.0000 はモデル）、双極子エネルギー Udip = 2πB0²RE³/(3μ0)、環電流エネルギー Uring = (3/2)(|ΔB|/B0)Udip（DPS関係）、横切り割合 (Rmp·RE/(0.2500·AU))² です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。図の棒の長さは物理量×縮尺で決め、①の太陽・地球と④の境界面の弧は半径だけを模式化した図で、角度と距離の比は厳密に描きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式</th></tr>
+<tr><td>S・λmax</td><td>1388.8340 W/m²・499.6552 nm</td><td>F(Rs/AU)²・b/Ts</td></tr>
+<tr><td>光の到達・Teq</td><td>8.3111 分・255.8741 K</td><td>AU/c・[S(1 − A)/(4σ)]^¼</td></tr>
+<tr><td>Pdyn（遅い風）・ψ</td><td>1.3360 nPa・45.2094°</td><td>n·mp·v²・tanψ = Ω·AU/v</td></tr>
+<tr><td>CME到達（1000 km/s）</td><td>41.5556 h</td><td>AU/v</td></tr>
+<tr><td>Rmp（通常・シース）</td><td>10.1168 RE・6.3732 RE</td><td>[B0²f²/(2μ0·Pdyn)]^(1/6)</td></tr>
+<tr><td>Uring（ΔB = −200 nT）</td><td>3.8789×10¹⁵ J</td><td>(3/2)(|ΔB|/B0)Udip</td></tr>
+</table>
+<p>土台になっている問題：<a href="aurora-magnetosphere-audit-map.html">組み合わせ問題LH：切り分けマップ第141問 オーロラと磁気圏・電離層の監査——太陽風が磁場に捕まり、粒子が磁力線に沿って落ちて大気を光らせる：切り分けマップ→太陽風と磁気圏の監査→螺旋運動の監査→磁気ミラーとロスコーンの監査→降下粒子と発光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LH とは違い、LH は地球側で粒子が落ちて光る監査で、本問はその粒子と嵐の出どころである太陽側の監査です。LH の太陽風 n = 5.0000×10⁶ m⁻³・v = 4.0000×10⁵ m/s は本問の遅い風と同じで、動圧 1.3360 nPa が一致します。境界面は LH の 10.1953 RE に対し本問は 10.1168 RE で、違いは B0 の与件（LH は双極子モーメントから 30704.1930 nT、本問はモデル 3.0000×10⁻⁵ T）によるもので、④で B0^(1/3) の比として確かめます）、<a href="ionosphere-shortwave-audit-map.html">組み合わせ問題LI：切り分けマップ第142問 電離層と短波伝搬の監査——電子の雲が電波を曲げ、周波数の窓が遠くまで届く：切り分けマップ→プラズマ周波数と屈折率の監査→臨界周波数とMUFの監査→跳躍距離と伝搬路の監査→吸収と遅延の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LI とは違い、LI は電離層が電波を曲げて返す監査で、本問はその電離層を荒らす太陽活動そのものの監査です。LI の磁気嵐（Nmax = 5.0000×10¹¹ m⁻³ で MUF が 17.8799 MHz に下がる）の原因側が、本問の CME と磁気嵐です）、<a href="radiative-balance-audit-map.html">組み合わせ問題KZ：切り分けマップ第133問 大気放射収支と温室効果の監査——入射と放射のつり合いが有効温度を決め、大気の放射率が地表温度を語る：切り分けマップ→放射収支と有効温度の監査→大気層モデルの監査→気温減率と放射対流の監査→スペクトルと吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KZ は太陽定数 S0 = 1361.0000 W/m² を与件として Te = 254.5823 K を述べます。本問は S を太陽表面から再計算して 1388.8340 W/m² を得るので、Teq = 255.8741 K は KZ の値と 1.2918 K 違います。これは与件 S の違いによるもので、①で (S/S0)^¼ の比として確かめます）。</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で太陽放射と黒点を監査します。②で太陽風とパーカー螺旋を監査します。③でフレア・CMEと到達時刻を監査します。④で磁気嵐と磁気圏を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①太陽放射と黒点の監査</td><td>S = F(Rs/AU)²</td><td>光度と希釈</td><td><strong>1388.8340 W/m²</strong></td></tr>
+<tr><td>②太陽風とパーカー螺旋の監査</td><td>tanψ = Ω·AU/v</td><td>動圧と螺旋</td><td><strong>45.2094°</strong></td></tr>
+<tr><td>③フレア・CMEと到達時刻の監査</td><td>t = AU/v・AU/(βc)</td><td>到達の順序</td><td><strong>41.5556 h</strong></td></tr>
+<tr><td>④磁気嵐と磁気圏の監査</td><td>Rmp ∝ Pdyn^(−1/6)</td><td>境界面と環電流</td><td><strong>10.1168 RE</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>Rmp(P)・t(v)・ψ(v)・SEP(E)</td><td>曲線の束を読む</td><td><strong>6.4442 RE</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>46200.2907 倍</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から太陽と風へ戻る</td><td>Ts・v・Pdynの逆算</td><td><strong>1000.0000 km/s</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>Ts+10%・風速変化</td><td>Sと到達の移動</td><td><strong>2033.3918 W/m²</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarWindAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。S1388.8340W/m²、ψ45.2094°、CME41.5556h、Rmp10.1168RE、Rmp(20nPa)6.4442RE、罠46200.2907倍、逆算1000.0000km/s、S+10%で2033.3918W/m²と動圧の棒。"></svg>
+<script type="application/json" id="scene-solarWindAuditMap-map">{"type":"solarWindAuditMap","phase":"map","sigma":5.67e-08,"Tsun":5800,"RsunM":696000000.0,"AUm":149600000000.0,"cLight":300000000.0,"bWien":0.002898,"Tspot":3800,"albedo":0.3,"mpKg":1.67e-27,"eCh":1.602e-19,"mu0":1.2566370614359173e-06,"REm":6371000.0,"B0T":3e-05,"TrotDays":27,"vSlowKms":400,"vFastKms":800,"nCm3":5,"BswNT":5,"mCmeKg":1000000000000.0,"RcmeAU":0.25,"flareDurS":1000,"mpc2MeV":938.272,"fComp":2,"geoRE":6.6}</script>
+<p>切り分けマップの監査をします。決め手は「放射」「風」「到達時刻」「磁気圏」で切ることです。LH の地球側の粒子降下と LI の電波伝搬は、どちらも太陽側の活動から始まる橋渡し量です。図では、8つのスライスと橋渡し量、動圧の棒（同じ縮尺）が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>S = 1388.8340 W/m² と Rmp = 10.1168 RE です。次の①では、太陽放射と黒点を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①S 1388.8340 W/m²、②ψ 45.2094°、③CME到達 41.5556 h、④Rmp 10.1168 RE、⑤Rmp(20 nPa) 6.4442 RE、⑥罠 46200.2907 倍、⑦逆算 1000.0000 km/s、⑧S(Ts+10%) 2033.3918 W/m² と橋渡し量「L・S・Ts・v・Pdyn・ψ・E・t到達・Rmp・Uring」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 太陽放射と黒点の監査：希釈率が太陽定数を決める</h2>
+<p>太陽放射と黒点を監査します。表面フラックスは F = σTs⁴ = <strong>6.4165×10⁷ W/m²</strong>（64164532.3200 W/m²）、光度は L = 4πRs²F = <strong>3.9059×10²⁶ W</strong> です。太陽定数は S = L/(4π·AU²) = F(Rs/AU)² = <strong>1388.8340 W/m²</strong> で、希釈率 (Rs/AU)² = <strong>2.1645×10⁻⁵</strong> です。F と S の比は 46200.2907 倍で、この希釈を落とすことが罠③になります。ピーク波長は λmax = b/Ts = <strong>499.6552 nm</strong>（緑付近）です。黒点（3800.0000 K）のピークは 762.6316 nm、表面フラックスは 1.1823×10⁷ W/m² で、光球との比は (3800/5800)⁴ = <strong>0.1843</strong>、つまり <strong>18.4256 %</strong> 光ります。黒点は真っ黒ではありません。光の到達は AU/c = <strong>498.6667 s = 8.3111 分</strong>です。有効温度は Teq = [S(1 − A)/(4σ)]^¼ で、A = 0.3000（モデル）では <strong>255.8741 K</strong>、A = 0 では 279.7382 K です。これは本問の S = 1388.8340 W/m² からの再計算値です。<a href="radiative-balance-audit-map.html">組み合わせ問題KZ：切り分けマップ第133問 大気放射収支と温室効果の監査——入射と放射のつり合いが有効温度を決め、大気の放射率が地表温度を語る：切り分けマップ→放射収支と有効温度の監査→大気層モデルの監査→気温減率と放射対流の監査→スペクトルと吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a> は与件 S0 = 1361.0000 W/m²・α = 0.3000 から Te = 254.5823 K を述べます。本問の値との差 1.2918 K は、S の比 (1388.8340/1361.0000)^¼ = 1.0051 倍で説明できる与件の違いであり、KZ の stated 値と本問の再計算値を同じものとして主張しません。黒点が円盤の 1.0000 % を覆うと、S は比 0.9918（1377.5046 W/m²、−0.8157 %）にしか下がりません。図では、太陽から地球への光（半径は模式）、ピーク波長・フラックス比・有効温度の棒が見えます。次の②では、太陽風とパーカー螺旋を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>F・L・S</td><td>6.4165×10⁷ W/m²・3.9059×10²⁶ W・1388.8340 W/m²</td><td>σTs⁴・4πRs²F・F(Rs/AU)²</td></tr>
+<tr><td>希釈率・F/S</td><td>2.1645×10⁻⁵・46200.2907 倍</td><td>(Rs/AU)²・逆数</td></tr>
+<tr><td>λmax（太陽・黒点）</td><td>499.6552 nm・762.6316 nm</td><td>b/T</td></tr>
+<tr><td>黒点フラックス比</td><td>0.1843（18.4256 %）・1.1823×10⁷ W/m²</td><td>(3800/5800)⁴・σTspot⁴</td></tr>
+<tr><td>Teq（本問・KZ）</td><td>255.8741 K・254.5823 K（差1.2918 K）</td><td>S=1388.8340再計算・KZ与件S0=1361.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarWindAuditMap-radiation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="太陽放射と黒点の監査。光498.6667s=8.3111分、λmax499.6552対762.6316nm、フラックス比1.0000対0.1843、Teq255.8741対279.7382K、希釈率2.1645×10⁻⁵。"></svg>
+<script type="application/json" id="scene-solarWindAuditMap-radiation">{"type":"solarWindAuditMap","phase":"radiation","sigma":5.67e-08,"Tsun":5800,"RsunM":696000000.0,"AUm":149600000000.0,"cLight":300000000.0,"bWien":0.002898,"Tspot":3800,"albedo":0.3,"mpKg":1.67e-27,"eCh":1.602e-19,"mu0":1.2566370614359173e-06,"REm":6371000.0,"B0T":3e-05,"TrotDays":27,"vSlowKms":400,"vFastKms":800,"nCm3":5,"BswNT":5,"mCmeKg":1000000000000.0,"RcmeAU":0.25,"flareDurS":1000,"mpc2MeV":938.272,"fComp":2,"geoRE":6.6}</script>
+<p>太陽放射と黒点の監査をします。決め手は「希釈率を掛けてから地球の量にする」です。F と S の区別、黒点が 18.4256 % 光ること、Teq の本問再計算値と KZ の stated 値の区別が監査点です。監査の手順は「S = F(Rs/AU)² の2経路を再現したか」「黒点比が温度比の4乗か」「KZ との差を与件 S の違いで説明したか」です。次の②では、太陽風とパーカー螺旋を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>S = 1388.8340 W/m²、光の到達 8.3111 分、黒点比 0.1843 です。次の②では、光とは別の橋である太陽風を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① F = 6.4165×10⁷ W/m²・L = 3.9059×10²⁶ W・S = 1388.8340 W/m²、希釈率 2.1645×10⁻⁵・F/S = 46200.2907 倍、λmax = 499.6552 nm・黒点 762.6316 nm、黒点は 18.4256 % 光る、光の到達 498.6667 s = 8.3111 分、Teq = 255.8741 K（本問の再計算。KZ の 254.5823 K は与件 S0 = 1361.0000 W/m² からの値で差は 1.2918 K）、黒点 1.0000 % 被覆で S は比 0.9918 であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 太陽風とパーカー螺旋の監査：速い風ほど巻きが緩い</h2>
+<p>太陽風とパーカー螺旋を監査します。動圧は Pdyn = n·mp·v² です。遅い風（400.0000 km/s・n = 5.0000 cm⁻³）では Pdyn = <strong>1.3360 nPa</strong>、到達は AU/v = <strong>103.8889 h = 4.3287 日</strong>、陽子エネルギーは ½mpv²/e = 833.9576 eV です。速い風（800.0000 km/s）では Pdyn = <strong>5.3440 nPa</strong>（4倍）、到達は 51.9444 h = 2.1644 日、陽子エネルギーは 3335.8302 eV です。太陽の自転（Ω = 2π/27.0000 日）と風の組み合わせで磁力線はパーカー螺旋になり、地球での螺旋角は tanψ = Ω·AU/v です。遅い風では tanψ = 1.0073・ψ = <strong>45.2094°</strong>、速い風では tanψ = 0.5037・ψ = <strong>26.7329°</strong> で、速い風ほど巻きが緩くなります。螺旋長は Lsp = (AU/2)[√(1 + a²) + asinh(a)/a]（a = Ω·AU/v）で、400 km/s で <strong>1.1498 AU</strong>（1.7200×10¹¹ m）、800 km/s で 1.0408 AU（1.5570×10¹¹ m）です。磁力線は直線ではありません。アルフベン速度は vA = B/√(μ0·n·mp) = <strong>48.8115 km/s</strong> で、マッハ数 v/vA は遅い風 8.1948・速い風 16.3896 です。風は超音速・超アルフベンで、情報は風より速く太陽へ戻れません。密度は 1/r² で薄まり、0.5000 AU で 20.0000 cm⁻³、2.0000 AU で 1.2500 cm⁻³ です。図では、2本の螺旋と地球での角度 ψ（角度は厳密）、動圧と到達時間の棒が見えます。次の③では、フレア・CMEと到達時刻を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Pdyn（遅い・速い）</td><td>1.3360 nPa・5.3440 nPa</td><td>n·mp·v²</td></tr>
+<tr><td>到達（遅い・速い）</td><td>103.8889 h・51.9444 h</td><td>AU/v</td></tr>
+<tr><td>ψ（遅い・速い）</td><td>45.2094°・26.7329°</td><td>tanψ = Ω·AU/v</td></tr>
+<tr><td>螺旋長（400・800）</td><td>1.1498 AU・1.0408 AU</td><td>(AU/2)[√(1 + a²) + asinh(a)/a]</td></tr>
+<tr><td>vA・マッハ数</td><td>48.8115 km/s・8.1948・16.3896</td><td>B/√(μ0·n·mp)・v/vA</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarWindAuditMap-wind" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="太陽風とパーカー螺旋の監査。ψ400=45.2094°・ψ800=26.7329°、螺旋長1.1498AU対1.0408AU、Pdyn1.3360対5.3440nPa、到達103.8889対51.9444h。"></svg>
+<script type="application/json" id="scene-solarWindAuditMap-wind">{"type":"solarWindAuditMap","phase":"wind","sigma":5.67e-08,"Tsun":5800,"RsunM":696000000.0,"AUm":149600000000.0,"cLight":300000000.0,"bWien":0.002898,"Tspot":3800,"albedo":0.3,"mpKg":1.67e-27,"eCh":1.602e-19,"mu0":1.2566370614359173e-06,"REm":6371000.0,"B0T":3e-05,"TrotDays":27,"vSlowKms":400,"vFastKms":800,"nCm3":5,"BswNT":5,"mCmeKg":1000000000000.0,"RcmeAU":0.25,"flareDurS":1000,"mpc2MeV":938.272,"fComp":2,"geoRE":6.6}</script>
+<p>太陽風とパーカー螺旋の監査をします。決め手は「tanψ = Ωr/v の分母の v を落とさない」です。速い風ほど ψ が小さいこと、螺旋長が直線より長いこと、vA との比が 1 を超えることが監査点です。監査の手順は「Pdyn の比が速度比の2乗か」「ψ の向きを言ったか」「螺旋長を数値積分でも確かめたか」です。次の③では、フレア・CMEと到達時刻を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Pdyn = 1.3360 nPa、ψ = 45.2094°、螺旋長 1.1498 AU です。次の③では、この螺旋と直線の両方で到達時刻を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 遅い風で Pdyn = 1.3360 nPa・到達 103.8889 h・ψ = 45.2094°・陽子 833.9576 eV、速い風で Pdyn = 5.3440 nPa・到達 51.9444 h・ψ = 26.7329°・陽子 3335.8302 eV、螺旋長は 1.1498 AU 対 1.0408 AU、vA = 48.8115 km/s・マッハ数 8.1948 対 16.3896、密度は 0.5000 AU で 20.0000 cm⁻³ であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ フレア・CMEと到達時刻の監査：光→SEP→CMEの順に届く</h2>
+<p>フレア・CMEと到達時刻を監査します。フレアX線光度は LX = 4π·AU²·Fpeak で、M1 = <strong>2.8124×10¹⁸ W</strong>、X1 = 2.8124×10¹⁹ W、X10 = 2.8124×10²⁰ W です。継続時間 1000.0000 s の矩形パルスモデルでは、エネルギーは EX = LX×1000 s で、X1 = <strong>2.8124×10²² J</strong>、X10 = 2.8124×10²³ J です。X1 の EX は光度 L の 7.2003×10⁻⁵ 倍です（1秒分の光度との比として明記します）。級はピークフラックスであり、エネルギーは継続時間次第です。X10 でも 100.0000 s なら EX = 2.8124×10²² J で X1 の 1000.0000 s と同じになります。CME（m = 1.0000×10¹² kg）の運動エネルギーは ½mv² で、500 km/s で 1.2500×10²³ J、1000 km/s で <strong>5.0000×10²³ J</strong>、2000 km/s で 2.0000×10²⁴ J、到達は 83.1111・<strong>41.5556</strong>・20.7778 h です。SEP 陽子は相対論で計算します。100 MeV では γ = 1.1066・β = <strong>0.4282</strong>、直線到達は <strong>19.4096 分</strong>、螺旋沿い（1.1498 AU）では 22.3163 分です。10 MeV では β = 0.1448・57.3797 分、1000 MeV では β = 0.8750・9.4981 分です。到達順序は、光 8.3111 分 → SEP 1000 MeV 9.4981 分 → SEP 100 MeV 19.4096 分 → SEP 10 MeV 57.3797 分 → CME（1000 km/s）41.5556 h → 遅い太陽風 103.8889 h です。電波障害（フレアの光）は先、放射線（SEP）は数十分後、磁気嵐（CME）は数日後です。非相対論 βNR = √(2E/mpc²) は 100 MeV で β = 0.4617・18.0015 分と到達を 7.2548 % 短く誤り、1000 MeV では β = 1.4600 &gt; 1 で破綻します。図では、光とSEPの到達、CMEの到達、エネルギーの棒が見えます。次の④では、磁気嵐と磁気圏を監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>LX（M1・X1・X10）</td><td>2.8124×10¹⁸・2.8124×10¹⁹・2.8124×10²⁰ W</td><td>4π·AU²·Fpeak</td></tr>
+<tr><td>EX（X1・X10、1000 s）</td><td>2.8124×10²² J・2.8124×10²³ J</td><td>LX×1000 s（矩形パルスモデル）</td></tr>
+<tr><td>CME KE・到達（1000 km/s）</td><td>5.0000×10²³ J・41.5556 h</td><td>½mv²・AU/v</td></tr>
+<tr><td>SEP 100 MeV</td><td>β = 0.4282・19.4096 分（螺旋22.3163 分）</td><td>γ = 1 + E/mpc²・AU/(βc)</td></tr>
+<tr><td>非相対論の誤差</td><td>100 MeVで7.2548 %・1000 MeVでβ = 1.4600</td><td>βNR = √(2E/mpc²)（罠用）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarWindAuditMap-flare" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="フレア・CMEと到達時刻の監査。光8.3111分、SEP1000MeV9.4981分、100MeV19.4096分・螺旋22.3163分、10MeV57.3797分、CME20.7778・41.5556・83.1111h、EXとKEの棒。"></svg>
+<script type="application/json" id="scene-solarWindAuditMap-flare">{"type":"solarWindAuditMap","phase":"flare","sigma":5.67e-08,"Tsun":5800,"RsunM":696000000.0,"AUm":149600000000.0,"cLight":300000000.0,"bWien":0.002898,"Tspot":3800,"albedo":0.3,"mpKg":1.67e-27,"eCh":1.602e-19,"mu0":1.2566370614359173e-06,"REm":6371000.0,"B0T":3e-05,"TrotDays":27,"vSlowKms":400,"vFastKms":800,"nCm3":5,"BswNT":5,"mCmeKg":1000000000000.0,"RcmeAU":0.25,"flareDurS":1000,"mpc2MeV":938.272,"fComp":2,"geoRE":6.6}</script>
+<p>フレア・CMEと到達時刻の監査をします。決め手は「光・SEP・CME で速度の式が違う」です。SEP は相対論で計算し直線が下限であること、級とエネルギーの区別、到達順序が監査点です。監査の手順は「β²γ² = γ² − 1 を再現したか」「螺旋沿いの比が螺旋長比か」「EX の矩形パルスモデルを明記したか」です。次の④では、磁気嵐と磁気圏を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>CME到達 41.5556 h、KE = 5.0000×10²³ J、SEP 100 MeV は 19.4096 分です。次の④では、届いた CME が磁気圏をどう押すかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ LX は M1 で 2.8124×10¹⁸ W・X1 で 2.8124×10¹⁹ W、EX（1000 s矩形）は X1 で 2.8124×10²² J・X10 で 2.8124×10²³ J、CME は 1000 km/s で KE = 5.0000×10²³ J・到達 41.5556 h、SEP は 100 MeV で β = 0.4282・19.4096 分（螺旋22.3163 分）・1000 MeV で 9.4981 分、非相対論は 100 MeV で 7.2548 % 誤り 1000 MeV で β = 1.4600 と破綻し、到達順序は光→SEP→CME→遅い風であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 磁気嵐と磁気圏の監査：P^(−1/6)でしか縮まない</h2>
+<p>磁気嵐と磁気圏を監査します。境界面は圧力釣合いから Rmp/RE = [B0²f²/(2μ0·Pdyn)]^(1/6) です（f = 2.0000 はモデル）。通常（Pdyn = 1.3360 nPa）では Rmp = <strong>10.1168 RE</strong>、速い風（5.3440 nPa）では 8.0297 RE、シース（n = 20.0000 cm⁻³・800.0000 km/s、21.3760 nPa）では <strong>6.3732 RE</strong> です。圧力が 16.0000 倍でも Rmp は比 0.6300 にしか縮みません。静止軌道 6.6000 RE まで押し込むには 17.3300 nPa（通常の 12.9716 倍）が必要で、シースの 21.3760 nPa はそれを超えます。静止衛星が磁気圏の外に出ることがあります。地表（1.0000 RE）までには 1.4324×10⁶ nPa が必要で現実的ではありません。<a href="aurora-magnetosphere-audit-map.html">LH</a> の境界面 10.1953 RE との違いは B0 の与件によるもので、B0 比 (30704.1930/30000.0000)^(1/3) = 1.0078 倍を本問の 10.1168 RE に掛けると 10.1953 RE に戻ります。双極子エネルギーは Udip = 2πB0²RE³/(3μ0) = <strong>3.8789×10¹⁷ J</strong>、環電流エネルギーは DPS 関係 Uring = (3/2)(|ΔB|/B0)Udip で、ΔB = −50 nT で 9.6974×10¹⁴ J、−200 nT で <strong>3.8789×10¹⁵ J</strong>、−500 nT で 9.6974×10¹⁵ J です。CME（半径 0.2500 AU のモデル）が地球を横切る割合は (Rmp·RE/(0.2500·AU))² = <strong>2.9700×10⁻⁶</strong> で、横切り運動エネルギーは 1.4850×10¹⁸ J です。Uring（−200 nT）は横切りKEの <strong>0.2612 %</strong>、CME 全KEの 7.7579×10⁻⁹ 倍です。エネルギーの大半は地球を外れます。図では、境界面の弧と静止軌道（半径は RE×縮尺）、Rmp と Uring の棒が見えます。次の⑤では、グラフを監査します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Rmp（通常・速い・シース）</td><td>10.1168・8.0297・6.3732 RE</td><td>[B0²f²/(2μ0·Pdyn)]^(1/6)</td></tr>
+<tr><td>静止軌道までの圧力</td><td>17.3300 nPa（12.9716 倍）</td><td>P = B0²f²/(2μ0·R⁶)、R = 6.6000</td></tr>
+<tr><td>地表までの圧力</td><td>1.4324×10⁶ nPa</td><td>同式、R = 1.0000（罠用）</td></tr>
+<tr><td>Uring（−50・−200・−500 nT）</td><td>9.6974×10¹⁴・3.8789×10¹⁵・9.6974×10¹⁵ J</td><td>(3/2)(|ΔB|/B0)Udip</td></tr>
+<tr><td>横切り割合・環電流の割合</td><td>2.9700×10⁻⁶・横切りKEの0.2612 %</td><td>(Rmp·RE/(0.2500·AU))²</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarWindAuditMap-storm" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁気嵐と磁気圏の監査。境界面10.1168・8.0297・6.3732RE、静止軌道6.6000RE、Uring9.6974×10¹⁴・3.8789×10¹⁵・9.6974×10¹⁵J、横切り割合2.9700×10⁻⁶。"></svg>
+<script type="application/json" id="scene-solarWindAuditMap-storm">{"type":"solarWindAuditMap","phase":"storm","sigma":5.67e-08,"Tsun":5800,"RsunM":696000000.0,"AUm":149600000000.0,"cLight":300000000.0,"bWien":0.002898,"Tspot":3800,"albedo":0.3,"mpKg":1.67e-27,"eCh":1.602e-19,"mu0":1.2566370614359173e-06,"REm":6371000.0,"B0T":3e-05,"TrotDays":27,"vSlowKms":400,"vFastKms":800,"nCm3":5,"BswNT":5,"mCmeKg":1000000000000.0,"RcmeAU":0.25,"flareDurS":1000,"mpc2MeV":938.272,"fComp":2,"geoRE":6.6}</script>
+<p>磁気嵐と磁気圏の監査をします。決め手は「−1/6 乗の鈍さと横切り割合の小ささ」です。圧力釣合い Bmp²/(2μ0) = Pdyn の往復、静止軌道の条件、エネルギーの大半が外れることが監査点です。監査の手順は「Rmp から圧力釣合いを再現したか」「LH との差を B0 の比で説明したか」「横切り割合を言ったか」です。次の⑤では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Rmp = 10.1168 RE、シースで 6.3732 RE、Uring = 3.8789×10¹⁵ J です。次の⑤では、これらの曲線の形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Rmp は通常 10.1168 RE・速い風 8.0297 RE・シース 6.3732 RE、圧力 16.0000 倍で比 0.6300、静止軌道には 17.3300 nPa（12.9716 倍）・地表には 1.4324×10⁶ nPa、LH の 10.1953 RE との差は B0 比 1.0078 倍、Udip = 3.8789×10¹⁷ J・Uring（−200 nT）= 3.8789×10¹⁵ J、横切り割合 2.9700×10⁻⁶・環電流は横切りKEの 0.2612 % であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：緩やかな境界面、1/vの到達、開く螺旋、飽和するSEP</h2>
+<p>グラフを監査します。Rmp(Pdyn) は P = 0.5000 nPa で 11.9174 RE、1.0000 で 10.6172 RE、2.0000 で 9.4589 RE、5.0000 で 8.1192 RE、10.0000 で 7.2334 RE、20.0000 で <strong>6.4442 RE</strong>、50.0000 で 5.5316 RE です。−1/6 乗の緩やかさで、静止軌道 6.6000 RE の線を横切るのは 17.3300 nPa です。到達時間 t(v) は 1/v で、200 km/s で 207.7778 h、400 km/s で 103.8889 h、600 km/s で 69.2593 h、800 km/s で 51.9444 h、1200 km/s で 34.6296 h です。速さを2倍にしても到達は半分にしかなりません。パーカー角 ψ(v) は 200 km/s で 63.6021°、400 km/s で 45.2094°、600 km/s で 33.8836°、800 km/s で 26.7329°、1200 km/s で 18.5609° と、速いほど小さくなります。SEP 到達はエネルギーに対して 10 MeV で 57.3797 分、100 MeV で 19.4096 分、1000 MeV で 9.4981 分と下がり、光の 8.3111 分に近づきますが超えません。破線の非相対論曲線は E = 469.1360 MeV で βNR = 1.0000 となり、そこで破綻します。図では、Rmp(Pdyn)・t(v)・ψ(v)・SEP到達(E) の4パネルと注記点が見えます。次の⑥では、罠を監査します。</p>
+<table>
+<tr><th>曲線</th><th>注記点</th><th>読み方</th></tr>
+<tr><td>Rmp(Pdyn)</td><td>10.6172・8.1192・6.4442 RE</td><td>P^(−1/6)、6.6000 REの線</td></tr>
+<tr><td>t(v)</td><td>103.8889・51.9444・34.6296 h</td><td>1/v、2倍速で半分</td></tr>
+<tr><td>ψ(v)</td><td>63.6021・45.2094・26.7329°</td><td>tanψ = Ωr/v、速いほど小さい</td></tr>
+<tr><td>SEP到達(E)</td><td>57.3797・19.4096・9.4981 分</td><td>光8.3111分が下限、破線は非相対論</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarWindAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Rmpは10.6172・8.1192・6.4442RE、tは103.8889・51.9444・34.6296h、ψは63.6021・45.2094・26.7329°、SEPは57.3797・19.4096・9.4981分。"></svg>
+<script type="application/json" id="scene-solarWindAuditMap-graph">{"type":"solarWindAuditMap","phase":"graph","sigma":5.67e-08,"Tsun":5800,"RsunM":696000000.0,"AUm":149600000000.0,"cLight":300000000.0,"bWien":0.002898,"Tspot":3800,"albedo":0.3,"mpKg":1.67e-27,"eCh":1.602e-19,"mu0":1.2566370614359173e-06,"REm":6371000.0,"B0T":3e-05,"TrotDays":27,"vSlowKms":400,"vFastKms":800,"nCm3":5,"BswNT":5,"mCmeKg":1000000000000.0,"RcmeAU":0.25,"flareDurS":1000,"mpc2MeV":938.272,"fComp":2,"geoRE":6.6}</script>
+<p>グラフの監査をします。決め手は「注記点が曲線の上にあるか」です。Rmp の緩やかさ、t の 1/v、ψ の向き、SEP の下限と非相対論の破綻が監査点です。監査の手順は「単調性を確認したか」「注記点の投影が式と合うか」「静止軌道の線との交点を言ったか」です。次の⑥では、罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Rmp(20 nPa) = 6.4442 RE、t(1200 km/s) = 34.6296 h、ψ(200 km/s) = 63.6021° です。次の⑥では、これらを取り違える罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Rmp(Pdyn) は 11.9174 から 5.5316 RE へ P^(−1/6) で減り 6.6000 RE の線を 17.3300 nPa で横切り、t(v) は 207.7778 から 34.6296 h へ 1/v で減り、ψ(v) は 63.6021° から 18.5609° へ減り、SEP到達は 57.3797 から 9.4981 分へ光の 8.3111 分に近づき、非相対論は 469.1360 MeV で破綻することを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。罠①「フレアの光とCMEは同時に届く」は誤りです。光は 8.3111 分（0.1385 h）、CME（1000 km/s）は 41.5556 h で、300.0000 倍違います。罠②「黒点は真っ黒で冷たい」は誤りです。3800.0000 K で表面の 18.4256 % 光ります（比 0.1843）。罠③「太陽定数は太陽表面のフラックス」は誤りです。希釈率 2.1645×10⁻⁵ を落とすと 46200.2907 倍誤ります。F = 6.4165×10⁷ W/m² と S = 1388.8340 W/m² を混同してはいけません。罠④「速い風ほどパーカー角は大きい」は誤りです。tanψ = Ωr/v で逆になり、400 km/s で 45.2094°、800 km/s で 26.7329° です。罠⑤「磁気嵐で磁気圏は地表まで押し潰される」は誤りです。P^(−1/6) で圧力 16.0000 倍でも 0.6300 倍（6.3732 RE）、地表には 1.4324×10⁶ nPa が必要です。罠⑥「X10フレアのエネルギーはX1の10倍と決まる」は誤りです。級はピークフラックスで、エネルギーは継続時間次第です。矩形 1000.0000 s モデルでのみ 10.0000 倍で、X10 の 100.0000 s は X1 の 1000.0000 s と同じ 2.8124×10²² J です。罠⑦「SEP陽子は光速で届く」は誤りです。100 MeV は β = 0.4282・19.4096 分で、非相対論計算は 1000 MeV で β = 1.4600 &gt; 1 に破綻します。罠⑧「CMEの運動エネルギーが全部環電流になる」は誤りです。横切り割合は 2.9700×10⁻⁶ で、環電流は横切りKEの 0.2612 % です。図では、誤り（上）と正しい値（下）の棒8組が見えます。次の⑦では、逆算します。</p>
+<table>
+<tr><th>罠</th><th>誤り</th><th>正しい値</th></tr>
+<tr><td>①同時到達</td><td>0.1385 h</td><td>CME 41.5556 h</td></tr>
+<tr><td>②黒点は黒い</td><td>0.0000</td><td>比0.1843（18.4256 %）</td></tr>
+<tr><td>③FとS混同</td><td>6.4165×10⁷ W/m²</td><td>S = 1388.8340 W/m²</td></tr>
+<tr><td>④速いほどψ大</td><td>45.2094°</td><td>800 km/sで26.7329°</td></tr>
+<tr><td>⑤地表まで潰れる</td><td>1.0000 RE</td><td>シースで6.3732 RE</td></tr>
+<tr><td>⑥級=エネルギー</td><td>2.8124×10²³ J</td><td>100 sなら2.8124×10²² J</td></tr>
+<tr><td>⑦SEPは光速</td><td>8.3111 分</td><td>100 MeVで19.4096 分</td></tr>
+<tr><td>⑧全部環電流</td><td>5.0000×10²³ J</td><td>Uring = 3.8789×10¹⁵ J</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarWindAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。0.1385対41.5556h、0.0000対0.1843、6.4165×10⁷対1388.8340W/m²、45.2094対26.7329°、1.0000対6.3732RE、2.8124×10²³対2.8124×10²²J、8.3111対19.4096分、5.0000×10²³対3.8789×10¹⁵J。"></svg>
+<script type="application/json" id="scene-solarWindAuditMap-trap">{"type":"solarWindAuditMap","phase":"trap","sigma":5.67e-08,"Tsun":5800,"RsunM":696000000.0,"AUm":149600000000.0,"cLight":300000000.0,"bWien":0.002898,"Tspot":3800,"albedo":0.3,"mpKg":1.67e-27,"eCh":1.602e-19,"mu0":1.2566370614359173e-06,"REm":6371000.0,"B0T":3e-05,"TrotDays":27,"vSlowKms":400,"vFastKms":800,"nCm3":5,"BswNT":5,"mCmeKg":1000000000000.0,"RcmeAU":0.25,"flareDurS":1000,"mpc2MeV":938.272,"fComp":2,"geoRE":6.6}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」です。到達時刻の分離、希釈率、ψ の向き、−1/6 乗、級とエネルギーの区別、横切り割合が監査点です。監査の手順は「誤りの数値を出したか」「正しい値と比べたか」「単位を言ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>F/S = 46200.2907 倍、Rmp比 0.6300、横切り割合 2.9700×10⁻⁶ です。次の⑦では、観測から太陽と風へ戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①0.1385 対 41.5556 h、②0.0000 対 0.1843、③6.4165×10⁷ 対 1388.8340 W/m²、④45.2094 対 26.7329°、⑤1.0000 対 6.3732 RE、⑥2.8124×10²³ 対 2.8124×10²² J、⑦8.3111 対 19.4096 分、⑧5.0000×10²³ 対 3.8789×10¹⁵ J であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から太陽と風へ戻る</h2>
+<p>逆算測定をします。太陽定数 S = 1388.8340 W/m² からは、Ts = [S/(σ(Rs/AU)²)]^¼ で <strong>5800.0000 K</strong> が戻ります。ピーク波長 λmax = 499.6552 nm からも Ts = b/λmax = 5800.0000 K が戻り、2つの経路が一致します。CME 到達 41.5556 h からは v = AU/t = <strong>1000.0000 km/s</strong> が戻ります。境界面 Rmp = 6.3732 RE からは Pdyn = B0²f²/(2μ0·Rmp⁶) = <strong>21.3760 nPa</strong> が戻ります。地磁気擾乱 ΔB = −200.0000 nT からは Uring = <strong>3.8789×10¹⁵ J</strong> が得られ、逆に Uring から ΔB = −200.0000 nT が戻ります。パーカー角 ψ = 45.2094° からは v = Ω·AU/tanψ = <strong>400.0000 km/s</strong> が戻ります。螺旋角が風速計になります。図では、観測→逆算の箱4組と逆算値の棒が見えます。次の⑧では、変化と極限を監査します。</p>
+<table>
+<tr><th>観測</th><th>逆算</th><th>往復の確認</th></tr>
+<tr><td>S = 1388.8340 W/m²</td><td>Ts = 5800.0000 K</td><td>σTs⁴(Rs/AU)² = 1388.8340 W/m²</td></tr>
+<tr><td>λmax = 499.6552 nm</td><td>Ts = 5800.0000 K</td><td>b/Ts = 499.6552 nm</td></tr>
+<tr><td>CME到達 41.5556 h</td><td>v = 1000.0000 km/s</td><td>AU/v = 41.5556 h</td></tr>
+<tr><td>Rmp = 6.3732 RE</td><td>Pdyn = 21.3760 nPa</td><td>Rmp(21.3760) = 6.3732 RE</td></tr>
+<tr><td>ψ = 45.2094°</td><td>v = 400.0000 km/s</td><td>tanψ = Ω·AU/v</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarWindAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。S1388.8340W/m²からTs5800.0000K、t41.5556hからv1000.0000km/s、Rmp6.3732REからP21.3760nPa、ψ45.2094°からv400.0000km/s、逆算値の棒。"></svg>
+<script type="application/json" id="scene-solarWindAuditMap-inverse">{"type":"solarWindAuditMap","phase":"inverse","sigma":5.67e-08,"Tsun":5800,"RsunM":696000000.0,"AUm":149600000000.0,"cLight":300000000.0,"bWien":0.002898,"Tspot":3800,"albedo":0.3,"mpKg":1.67e-27,"eCh":1.602e-19,"mu0":1.2566370614359173e-06,"REm":6371000.0,"B0T":3e-05,"TrotDays":27,"vSlowKms":400,"vFastKms":800,"nCm3":5,"BswNT":5,"mCmeKg":1000000000000.0,"RcmeAU":0.25,"flareDurS":1000,"mpc2MeV":938.272,"fComp":2,"geoRE":6.6}</script>
+<p>逆算測定をします。決め手は「往復で元の値に戻るか」です。S と λmax の2経路が同じ Ts を返し、到達時間・境界面・螺旋角がそれぞれ v と Pdyn を返すことが監査点です。監査の手順は「逆算値を順方向に代入したか」「2経路の一致を言ったか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>Ts = 5800.0000 K、v = 1000.0000 km/s、Pdyn = 21.3760 nPa です。次の⑧では、太陽と風が変わると到達と嵐がどう動くかを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ S = 1388.8340 W/m² から Ts = 5800.0000 K、λmax = 499.6552 nm からも Ts = 5800.0000 K、CME到達 41.5556 h から v = 1000.0000 km/s、Rmp = 6.3732 RE から Pdyn = 21.3760 nPa、ΔB = −200.0000 nT と Uring = 3.8789×10¹⁵ J の往復、ψ = 45.2094° から v = 400.0000 km/s が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：太陽と風が嵐を決める</h2>
+<p>変化と極限を監査します。Ts が 10.0000 % 上がると、L と S は 1.4641 倍になり、S = <strong>2033.3918 W/m²</strong>、λmax = 454.2320 nm、Teq = 281.4615 K（+25.5874 K）です。風速を2倍にすると（n 一定）、Pdyn は4倍、Rmp は比 0.7937（10.1168 RE から 8.0297 RE）、到達は半分、ψ は 45.2094° から 26.7329° へ下がります。CME が 2000.0000 km/s なら到達は 20.7778 h、KE は4倍の 2.0000×10²⁴ J です。200.0000 km/s の風では到達 207.7778 h = 8.6574 日、ψ = 63.6021° です。黒点が円盤の 1.0000 % を覆っても S は比 0.9918（−0.8157 %）にしか下がりません。太陽極小・極大の議論は黒点数と風・CME頻度の定性注記に留め、未計算の数字を結論にしません。極限では、v → c で到達は 8.3111 分が下限です。SEP の 1000 MeV（9.4981 分）がその下限に近づきます。Pdyn → 0 で Rmp → ∞ となり、双極子だけでは境界が決まりません。n → 0 で風は消えますが光は変わりません。放射と風は別の橋です。図では、S・Teq・到達・ψ の変化の棒が見えます。</p>
+<table>
+<tr><th>変化</th><th>値</th><th>意味</th></tr>
+<tr><td>Ts+10.0000 %</td><td>S 2033.3918 W/m²・Teq 281.4615 K</td><td>L・Sは1.4641倍</td></tr>
+<tr><td>風速2倍（n一定）</td><td>Rmp比0.7937・ψ 26.7329°</td><td>Pdyn4倍・到達半分</td></tr>
+<tr><td>CME 2000 km/s</td><td>到達20.7778 h・KE 2.0000×10²⁴ J</td><td>KEは4倍</td></tr>
+<tr><td>200 km/sの風</td><td>到達207.7778 h・ψ 63.6021°</td><td>巻きが強い</td></tr>
+<tr><td>極限</td><td>v → cで8.3111 分・Pdyn → 0でRmp → ∞</td><td>放射と風は別の橋</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solarWindAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。S1388.8340対2033.3918W/m²、Teq255.8741対281.4615K、到達207.7778・103.8889・51.9444h、ψ63.6021・45.2094・26.7329°、黒点比0.9918。"></svg>
+<script type="application/json" id="scene-solarWindAuditMap-limit">{"type":"solarWindAuditMap","phase":"limit","sigma":5.67e-08,"Tsun":5800,"RsunM":696000000.0,"AUm":149600000000.0,"cLight":300000000.0,"bWien":0.002898,"Tspot":3800,"albedo":0.3,"mpKg":1.67e-27,"eCh":1.602e-19,"mu0":1.2566370614359173e-06,"REm":6371000.0,"B0T":3e-05,"TrotDays":27,"vSlowKms":400,"vFastKms":800,"nCm3":5,"BswNT":5,"mCmeKg":1000000000000.0,"RcmeAU":0.25,"flareDurS":1000,"mpc2MeV":938.272,"fComp":2,"geoRE":6.6}</script>
+<p>変化と極限の監査をします。Ts の変化では S が Ts⁴ で動き、Teq は Ts に比例することが要点です。風速の変化では到達・ψ・Rmp が連動することが要点です。極限では、光の 8.3111 分がすべての到達の下限であり、風が消えても光は残ることが要点です。変化と極限の監査では、切り分けマップのどのスライスが効いているかを確認することが手順です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>Ts+10.0000 % で S = 2033.3918 W/m²・Teq = 281.4615 K、風速2倍で Rmp 比 0.7937、200 km/s で到達 207.7778 h・ψ = 63.6021° です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Ts+10.0000 % で S = 2033.3918 W/m²（1.4641 倍）・λmax = 454.2320 nm・Teq = 281.4615 K（+25.5874 K）、風速2倍で Rmp 比 0.7937・ψ は 45.2094° から 26.7329°、CME 2000 km/s で到達 20.7778 h、200 km/s で到達 207.7778 h・ψ = 63.6021°、黒点 1.0000 % 被覆で S は比 0.9918、v → c で 8.3111 分が下限・Pdyn → 0 で Rmp → ∞ であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：太陽と太陽風・宇宙天気を監査しました。①太陽放射と黒点の監査では、S = 1388.8340 W/m² と黒点比 0.1843、Teq の KZ との区別を見ました。②太陽風とパーカー螺旋の監査では、Pdyn = 1.3360 nPa と ψ = 45.2094°、螺旋長 1.1498 AU を見ました。③フレア・CMEと到達時刻の監査では、光 8.3111 分・SEP 19.4096 分・CME 41.5556 h の順序を見ました。④磁気嵐と磁気圏の監査では、Rmp = 10.1168 RE と横切り割合 2.9700×10⁻⁶ を見ました。⑤グラフの監査では、Rmp(Pdyn)・t(v)・ψ(v)・SEP到達(E) の曲線の読み方を見ました。⑥罠の監査では、同時到達・黒点は黒い・FとS混同・速いほどψ大・地表まで潰れる・級=エネルギー・SEPは光速・全部環電流の8つを見ました。⑦逆算測定では、S・λmax・到達・境界面・螺旋角からの逆算を見ました。⑧変化と極限の監査では、Ts+10%・風速変化と極限を見ました。主シナリオの S は 1388.8340 W/m²、ψ は 45.2094°、Rmp は 10.1168 RE です。太陽放射と黒点・太陽風とパーカー螺旋・フレア・CMEと到達時刻・磁気嵐と磁気圏で切り分け、橋渡し量「L・S・Ts・v・Pdyn・ψ・E・t到達・Rmp・Uring」でつなぐことが、この問題の要点です。</p>
+<p>土台で確かめる：<a href="aurora-magnetosphere-audit-map.html">組み合わせ問題LH：切り分けマップ第141問 オーロラと磁気圏・電離層の監査——太陽風が磁場に捕まり、粒子が磁力線に沿って落ちて大気を光らせる：切り分けマップ→太陽風と磁気圏の監査→螺旋運動の監査→磁気ミラーとロスコーンの監査→降下粒子と発光の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LH とは違い、LH は地球側で粒子が落ちて光る監査で、本問はその粒子と嵐の出どころである太陽側の監査です。LH の動圧 1.3360 nPa は本問の遅い風と一致し、境界面の差は B0 の与件で説明できます）、<a href="ionosphere-shortwave-audit-map.html">組み合わせ問題LI：切り分けマップ第142問 電離層と短波伝搬の監査——電子の雲が電波を曲げ、周波数の窓が遠くまで届く：切り分けマップ→プラズマ周波数と屈折率の監査→臨界周波数とMUFの監査→跳躍距離と伝搬路の監査→吸収と遅延の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LI とは違い、LI は電離層が電波を曲げて返す監査で、本問はその電離層を荒らす太陽活動そのものの監査です。フレアの光が作る電波障害と、CME が作る磁気嵐は、到達時刻で切り分けられます）、<a href="radiative-balance-audit-map.html">組み合わせ問題KZ：切り分けマップ第133問 大気放射収支と温室効果の監査——入射と放射のつり合いが有効温度を決め、大気の放射率が地表温度を語る：切り分けマップ→放射収支と有効温度の監査→大気層モデルの監査→気温減率と放射対流の監査→スペクトルと吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KZ の Te = 254.5823 K は与件 S0 = 1361.0000 W/m² からの値で、本問の再計算 Teq = 255.8741 K との差 1.2918 K は S の違いによるものです）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSolarWindAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
