@@ -34344,6 +34344,11 @@ function ionosphereAuditMapDerived(data) {
     horizonDir: mHorizonDir, rayDir: mRayDir,
     deltaArc: arcBetween(mTX.x, mTX.y, 34, mHorizonDir, mRayDir, 12),
     iArc: arcBetween(mRefl.x, mRefl.y, 30, { x: 0, y: 1 }, { x: mTX.x - mRefl.x, y: mTX.y - mRefl.y }, 12),
+    radiusTX: seg(mTX.x, mTX.y, mTX.x + 26 * Math.sin(vals.psi2000 * deg), mTX.y + 26 * Math.cos(vals.psi2000 * deg)),
+    radiusRX: seg(mRX.x, mRX.y, mRX.x - 26 * Math.sin(vals.psi2000 * deg), mRX.y + 26 * Math.cos(vals.psi2000 * deg)),
+    psiArc: arcBetween(mRX.x, mRX.y, 24, { x: 0, y: 1 }, { x: -Math.sin(vals.psi2000 * deg), y: Math.cos(vals.psi2000 * deg) }, 12),
+    centerAxis: seg(mCx, 194, mCx, 212),
+    leadPsi: seg(323, 224, 330, 227.5),
     leadI: seg(185, 156, 152, 134), leadMUF: seg(mRefl.x, mRefl.y, 236, 134),
     bars: [
       Object.assign(barH(150, 246, vals.foF2, 4.5, 7), { label: 'foF2' }),
@@ -93627,7 +93632,7 @@ if (scene.type === 'projectileRangeMap') {
       if (!(r.wrong.endX <= 400 && r.right.endX <= 400)) return ['罠の棒が枠外です'];
     }
     const allPts = [...d.plasmaG.plPts, ...d.mufG.groundPts, ...d.mufG.bandOuter, ...d.mufG.bandInner,
-      ...d.mufG.deltaArc, ...d.mufG.iArc, ...d.graphG.gnPts, ...d.graphG.gmPts, ...d.graphG.gaPts,
+      ...d.mufG.deltaArc, ...d.mufG.iArc, ...d.mufG.psiArc, ...d.graphG.gnPts, ...d.graphG.gmPts, ...d.graphG.gaPts,
       ...d.graphG.ghPts, ...d.graphG.ghTruePts];
     if (!allPts.every((p) => inView(p.x, p.y))) return ['曲線の点が枠外です'];
     for (const bx of [...d.mapG.boxes, ...d.inverseG.boxes]) {
@@ -93647,6 +93652,8 @@ if (scene.type === 'projectileRangeMap') {
       if (!near(angBetween(g.horizonDir, g.rayDir), v.Delta2000, 1e-9)) return ['図のΔが一致しません'];
       if (!near(angBetween({ x: 0, y: 1 }, { x: g.TX.x - g.refl.x, y: g.TX.y - g.refl.y }), v.i2000, 1e-9)) return ['図のiが一致しません'];
       if (!near(Math.asin((g.cx - g.TX.x) / g.Rpx) / degA, v.psi2000, 1e-9)) return ['図のψが一致しません'];
+      if (!near(angBetween({ x: 0, y: 1 }, { x: g.radiusRX.x2 - g.radiusRX.x1, y: g.radiusRX.y2 - g.radiusRX.y1 }), v.psi2000, 1e-9)) return ['図のψ弧が一致しません'];
+      if (!near(angBetween({ x: g.radiusTX.x2 - g.radiusTX.x1, y: g.radiusTX.y2 - g.radiusTX.y1 }, { x: g.radiusRX.x2 - g.radiusRX.x1, y: g.radiusRX.y2 - g.radiusRX.y1 }), 2 * v.psi2000, 1e-9)) return ['半径のなす角2ψが一致しません'];
       if (!near(Math.hypot(g.TX.x - g.cx, g.TX.y - g.cy), g.Rpx, 1e-9)) return ['送信点が地球表面上にありません'];
       if (!near(Math.hypot(g.refl.x - g.cx, g.refl.y - g.cy), g.layerR, 1e-9)) return ['反射点がF2層上にありません'];
       if (!near(Math.hypot(g.rayUp.x2 - g.rayUp.x1, g.rayUp.y2 - g.rayUp.y1), Math.hypot(g.refl.x - g.TX.x, g.refl.y - g.TX.y), 1e-12)) return ['光線が一致しません'];
@@ -125833,9 +125840,14 @@ function drawBase(svg, scene) {
       segL(g.rayDown, { stroke: '#36c', 'stroke-width': 2 });
       pathOf(g.deltaArc, '#b00', { 'stroke-width': 1.5 });
       pathOf(g.iArc, '#b00', { 'stroke-width': 1.5 });
+      segL(g.centerAxis, { stroke: '#888', 'stroke-width': 1.2, 'stroke-dasharray': '5 3' });
+      segL(g.radiusTX, { stroke: '#888', 'stroke-width': 1.2 });
+      segL(g.radiusRX, { stroke: '#888', 'stroke-width': 1.2 });
+      pathOf(g.psiArc, '#b00', { 'stroke-width': 1.5 });
       dot(g.TX.x, g.TX.y, '#36c'); dot(g.RX.x, g.RX.y, '#36c'); dot(g.refl.x, g.refl.y);
       segL(g.leadI, { stroke: '#888', 'stroke-width': 1 });
       segL(g.leadMUF, { stroke: '#888', 'stroke-width': 1 });
+      segL(g.leadPsi, { stroke: '#888', 'stroke-width': 1 });
       txtS(18, 120, 'F2層hm=' + f4(d.hmKm) + 'km', 8.5, '#555');
       txtS(112, 128, 'i=' + f4(v.i2000) + '°', 8.5, '#b00');
       txtS(238, 128, 'MUF=' + f4(v.MUF2000) + 'MHz', 8.5, '#b00');
@@ -125843,7 +125855,8 @@ function drawBase(svg, scene) {
       txtS(262, 160, 'L=' + f4(v.L2000) + 'km', 8.5, '#36c');
       txtS(96, 214, 'Δ=' + f4(v.Delta2000) + '°', 8.5, '#b00');
       txtS(56, 222, '送信', 8.5, '#36c');
-      txtS(316, 222, '受信', 8.5, '#36c');
+      txtS(332, 222, '受信', 8.5, '#36c');
+      txtEndS(392, 236, 'ψ=' + f4(v.psi2000) + '° 中心角', 8.5, '#b00');
       txtMidS(200, 222, 'D=2000.0000km', 8.5, '#555');
       txtS(18, 238, '周波数の上限（MHz・同じ縮尺）', 9.5);
       const mfills = ['#ffd9d9', '#ffe9b3', '#d9f2d9', '#cde8ff'];
