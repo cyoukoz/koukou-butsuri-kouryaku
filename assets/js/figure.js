@@ -37567,10 +37567,10 @@ function neutronStarPulsarAuditMapDerived(data) {
       Object.assign(barH(150, 164, vals.zNewton, 300, 8), { label: 'zNewton' }),
       Object.assign(barH(150, 178, beta, 300, 8), { label: 'vesc/c' }),
     ],
-    nsCirc: { cx: 110, cy: 240, r: 30 },
-    buchCirc: { cx: 110, cy: 240, r: 30 / vals.ROverBuch },
-    rsCirc: { cx: 110, cy: 240, r: 30 / vals.ROverRs },
-    photon: seg(140, 240, 175, 240),
+    nsCirc: { cx: 110, cy: 244, r: 26 },
+    buchCirc: { cx: 110, cy: 244, r: 26 / vals.ROverBuch },
+    rsCirc: { cx: 110, cy: 244, r: 26 / vals.ROverRs },
+    photon: seg(136, 244, 175, 244),
     feBar: Object.assign(barH(150, 206, vals.feKaObs, 16, 8), { label: 'FeKα観測' }),
   };
   // ②回転と光円筒：周波数・赤道速度・光円筒・周期の棒と模式図。
@@ -37595,7 +37595,7 @@ function neutronStarPulsarAuditMapDerived(data) {
     ],
     nsCirc: { cx: 110, cy: 262, r: 20 },
     lcCirc: { cx: 110, cy: 262, r: 34 },
-    axis: seg(110, 222, 110, 296),
+    axis: seg(110, 206, 110, 296),
     veqArrow: seg(110, 242, 146, 242),
   };
   // ③スピンダウンと磁場：Edot・B・τ・初期周期の棒。
@@ -98021,6 +98021,8 @@ if (scene.type === 'projectileRangeMap') {
     }
     if (!near(d.densityG.nsCirc.r / d.densityG.rsCirc.r, v.ROverRs, 1e-9)) return ['①模式図のR/rsが一致しません'];
     if (!near(Math.hypot(d.densityG.photon.x1 - d.densityG.nsCirc.cx, d.densityG.photon.y1 - d.densityG.nsCirc.cy), d.densityG.nsCirc.r, 1e-9)) return ['①光子矢印が表面から出ていません'];
+    if (!(d.densityG.nsCirc.cy - d.densityG.nsCirc.r > d.densityG.feBar.y + d.densityG.feBar.h + 2)) return ['①星の円がFeKαラベルに重なります'];
+    if (!(d.densityG.nsCirc.cy + d.densityG.nsCirc.r < 272)) return ['①星の円が下部注釈に重なります'];
     // ②回転と光円筒：I・Ω・RLC・Pmin。
     if (!nearSci(v.I, 1.6039e38) || !rel(v.I, 0.4 * MA * RA * RA)) return ['②慣性モーメントが一致しません'];
     if (!near4(v.crabF, 30.3030) || !near4(v.crabOm, 190.3996) || !nearSci(v.crabVeq, 2.2848e6) || !near4(v.crabVeqC, 0.0076)) return ['②カニ回転表示値が一致しません'];
@@ -98040,6 +98042,7 @@ if (scene.type === 'projectileRangeMap') {
     }
     if (!near(Math.hypot(d.rotationG.veqArrow.x1 - d.rotationG.nsCirc.cx, d.rotationG.veqArrow.y1 - d.rotationG.nsCirc.cy), d.rotationG.nsCirc.r, 1e-9)) return ['②速度矢印が表面から出ていません'];
     if (!(Math.hypot(d.rotationG.veqArrow.x2 - d.rotationG.nsCirc.cx, d.rotationG.veqArrow.y2 - d.rotationG.nsCirc.cy) > d.rotationG.nsCirc.r)) return ['②速度矢印の先端が星の外にありません'];
+    if (!(d.rotationG.axis.x1 === d.rotationG.nsCirc.cx && d.rotationG.axis.y1 <= 214 && d.rotationG.axis.y2 >= d.rotationG.lcCirc.cy + d.rotationG.lcCirc.r)) return ['②回転軸が星の中心を通り模式図を貫いていません'];
     // ③スピンダウンと磁場：Edot・B・τ・P0。
     if (!nearSci(v.crabEdot, 7.4004e31) || !nearSci(v.crabB, 3.7673e12) || !nearSci(v.crabBT, 3.7673e8) || !near4(v.crabTau, 1244.8892)) return ['③カニ表示値が一致しません'];
     if (!nearSci(v.velaEdot, 1.1115e30) || !nearSci(v.velaB, 3.3809e12) || !near4(v.velaTau, 11318.9850)) return ['③Vela表示値が一致しません'];
@@ -133796,9 +133799,9 @@ function drawBase(svg, scene) {
       circ(g.buchCirc, 'none', { 'stroke-dasharray': '4 3', stroke: '#888' });
       circ(g.rsCirc, 'none', { 'stroke-dasharray': '2 3', stroke: '#b00' });
       segL(g.photon, { stroke: '#b00', 'marker-end': 'url(#fig-arrow)' });
-      txtMidS(110, 243, 'NS', 8.5);
-      txtS(180, 244, '光子', 8.5, '#b00');
-      txtS(180, 258, f4(v.feKaObs) + 'keV', 8.5, '#b00');
+      txtMidS(110, 247, 'NS', 8.5);
+      txtS(180, 248, '光子', 8.5, '#b00');
+      txtS(180, 262, f4(v.feKaObs) + 'keV', 8.5, '#b00');
       txtS(18, 282, 'Ebind=' + sci4(v.ebind) + 'J・分率' + f4(v.ebindFrac), 9, '#b00');
       txtS(18, 296, 'tdyn=' + sci4(v.tdyn) + 's・ν分率' + f4(v.nuFrac), 9, '#555');
     } else if (scene.phase === 'rotation') {
@@ -133817,7 +133820,7 @@ function drawBase(svg, scene) {
       circ(g.nsCirc, '#ffe9b3');
       segL(g.veqArrow, { stroke: '#b00', 'marker-end': 'url(#fig-arrow)' });
       txtMidS(94, 266, 'NS', 8.5);
-      txtS(116, 252, '回転軸', 8.5, '#555');
+      txtEndS(104, 214, '回転軸', 8.5, '#555');
       txtS(150, 246, 'veq', 8.5, '#b00');
       txtS(150, 282, '光円筒（模式）', 8.5, '#555');
       txtS(150, 296, 'I=' + sci4(v.I) + 'kgm2', 8.5, '#b00');
