@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MB：切り分けマップ第161問 陽子衝突と検出器の監査——衝突が粒子を生み、検出器が正体を暴く：切り分けマップ→衝突エネルギーの監査→磁気スペクトロメータの監査→エネルギー測定と不変質量の監査→ルミノシティと事象数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MB：切り分けマップ第161問 陽子衝突と検出器の監査——衝突が粒子を生み、検出器が正体を暴く：切り分けマップ→衝突エネルギーの監査→磁気スペクトロメータの監査→エネルギー測定と不変質量の監査→ルミノシティと事象数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>陽子衝突と検出器を監査します。設定は、定数（モデル値）e = 1.602×10⁻¹⁹ C、mp = 1.673×10⁻²⁷ kg、c = 3.000×10⁸ m/s、陽子ビーム2本の正面衝突（各ビーム全エネルギー E = 3500.0000 GeV、モデル値）、飛跡検出器はソレノイド磁場 B = 2.0000 T・弦の長さ L = 1.0000 m・サジッタ分解能 σs = 10.0000 μm（モデル値）、カロリメータは確率項のみ σE/E = 10.0000%/√E[GeV]（モデル値）、不変質量は2光子崩壊 E1 = E2 = 62.5000 GeV（モデル値）、ルミノシティ ℒ = 1.0000×10³⁴ cm⁻²s⁻¹・バンチ交差頻度 f = 40.0000 MHz・非弾性断面積 σinel = 80.0000 mb・ヒッグス生成断面積 σH = 50.0000 pb・年間実働時間 1.0000×10⁷ s（モデル値）、トリガーは L1 100.0000 kHz・HLT 1.0000 kHz・1事象 1.0000 MB（モデル値）です。求めるものは、(1) 衝突エネルギー、(2) 磁気スペクトロメータ、(3) エネルギー測定と不変質量、(4) ルミノシティと事象数、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、衝突エネルギーは不変量から √s = <strong>7000.0000 GeV</strong> で、重心で使える運動エネルギーは <strong>6998.1202 GeV</strong> と全運動エネルギーが使えます。同じ √s を固定標的で得るには <strong>26.0669 PeV</strong>（ビームの 7447.6985 倍）が必要で、3.5 TeV を固定標的に当てると √s = 81.1232 GeV しか得られません。飛跡の運動量分解能は p = 100.0000 GeV/c で <strong>1.3333%</strong>、p = 1000.0000 GeV/c では 13.3333% と p に比例して悪くなり、カロリメータは E = 100.0000 GeV で 1.0000% と 1/√E で良くなります。2つが交わるのは <strong>82.5482 GeV</strong> です。不変質量は開き角 180° で <strong>125.0000 GeV/c²</strong>、90° では 88.3883 GeV/c² で、質量分解能は γγ で σM = 1.1180 GeV、μμ で 0.7366 GeV と測る側で違います。ルミノシティでは交差ごとの平均衝突数 μ = <strong>20.0000</strong>、ヒッグス生成率は 0.5000 /s、年間 5.0000×10⁶ 個です。核心は、<strong>衝突が粒子を生み、検出器が正体を暴く</strong>という切り分けです。MA（サイクロトロンと粒子加速器）とは違い、MAは粒子を加速する側（回す磁場と押す電場）の監査で、本問は加速した粒子同士を衝突させ、検出器で測る側の監査です。KC（対生成と消滅）とは違い、KCは光子1個が対になる閾値の監査で、本問は衝突で生まれた粒子の不変質量を検出器分解能込みで測る監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「固定標的でも √s は同じ」と思うこと</strong>です。3.5 TeV を固定標的に当てると √s = 81.1232 GeV で、重心で使えるのは運動エネルギーの 2.2647% だけです。2つ目は、<strong>「分解能は一定」と思うこと</strong>です。飛跡は p = 1000.0000 GeV/c で 13.3333% まで悪くなり、カロリメータは E = 100.0000 GeV で 1.0000% まで良くなります。3つ目は、<strong>「不変質量はエネルギーの和」と思うこと</strong>です。開き角 90° では 88.3883 GeV/c² で、125.0000 GeV/c² になるのは 180° のときだけです。</p>
+
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。導出定数は mpc² = 939.8876 MeV = 0.9399 GeV（表示は 0.9399 GeV、計算は 939.8876 MeV から）です。モデル式と明記するものは、不変量 s = 2mp²c⁴+2E1E2+2p1p2c²（正面衝突では √s = 2E が厳密に成り立つ）、固定標的では s = 2mp²c⁴+2Elab·mpc²、運動量 p[GeV/c] = 0.3000·B·R（0.3000 はモデル定数 ec）、サジッタ近似 s ≈ L²/(8R)（厳密式 s = R−√(R²−(L/2)²) との差を低運動量で監査する）、σp/p = σs/s = 8σs·p/(0.3000·B·L²)、カロリメータは確率項のみ σE/E = 10.0000%/√E[GeV]（定数項・ノイズ項はモデルで無視）、不変質量 M²c⁴ = 2E1E2(1−cosθ)（角度測定誤差はモデルで無視）、質量分解能 σM/M = ½√2·σE/E（E1 = E2・θ固定。μμは超相対論近似で σp/p を使うモデル）、μ = ℒσinel/f、事象数 N = ℒσT、1 b = 1.0000×10⁻²⁴ cm²、データ量は10進（1 MB = 10⁶ B）モデルです。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>√s・重心KE</td><td>7000.0000 GeV・6998.1202 GeV</td><td>不変量から</td></tr>
+<tr><td>固定標的換算</td><td>26.0669 PeV（7447.6985 倍）</td><td>s=2m²+2Elab·m</td></tr>
+<tr><td>σp/p（100 GeV/c）</td><td>1.3333%</td><td>pに比例</td></tr>
+<tr><td>交差点</td><td>82.5482 GeV（1.1006%）</td><td>飛跡とカロリ</td></tr>
+<tr><td>M・σM</td><td>125.0000 GeV/c²・1.1180 GeV（γγ）</td><td>角度が効く</td></tr>
+<tr><td>μ・NH</td><td>20.0000・5.0000×10⁶ /年</td><td>μ=ℒσ/f</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="cyclotron-accelerator-audit-map.html">組み合わせ問題MA：切り分けマップ第160問 サイクロトロンと粒子加速器の監査——回す磁場と押す電場を切り分ける：切り分けマップ→円運動と周波数の監査→加速回数と経路の監査→位相ずれと相対論の限界の監査→磁石の設計とシンクロトロンの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MAとは違い、MAは粒子を加速する側（回す磁場と押す電場）の監査で、本問は加速した粒子同士を衝突させ、検出器で測る側の監査です）、<a href="helix-motion-map.html">組み合わせ問題HX：切り分けマップ第53問 磁場中のらせん運動：速度の分解→半径の監査→周期の独立性→ピッチと幾何の監査→エネルギーの監査→角度を変えたら→極限と罠の監査→逆算測定</a>（第53問とは違い、第53問は一様磁場中のらせん運動と半径・周期の監査で、本問は曲率半径から運動量を逆算する磁気スペクトロメータの監査です。半径が運動量で決まる点は共通です）、<a href="circular-motion-audit-map.html">組み合わせ問題IV：切り分けマップ第77問 円運動の監査——向心力は力の名前ではなく合力の役割名：切り分けマップ→向心加速度の監査→周期の監査→円錐振り子の監査→鉛直円運動の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第77問とは違い、第77問は向心力の役割名の監査で、本問はローレンツ力が向心力になる円運動を測定に使う監査です）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第74問とは違い、第74問は運動量保存と系の選び方の監査で、本問は相対論的な衝突の不変量と重心で使えるエネルギーの監査です。衝突の切り分けは共通です）、<a href="pair-production-audit-map.html">組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KCとは違い、KCは光子1個が対になる閾値の監査で、本問は衝突で生まれた粒子の不変質量を検出器分解能込みで測る監査です。光子のエネルギーを測る点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で衝突エネルギーを監査します。②で磁気スペクトロメータを監査します。③でエネルギー測定と不変質量を監査します。④でルミノシティと事象数を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①衝突エネルギーの監査</td><td>s=2m²+2E²+2(pc)²</td><td>√s=2E・固定標的との差</td><td><strong>7000.0000</strong></td></tr>
+<tr><td>②磁気スペクトロメータの監査</td><td>p=0.3000BR・s≈L²/(8R)</td><td>σp/pはpに比例</td><td><strong>1.3333</strong></td></tr>
+<tr><td>③エネルギー測定と不変質量の監査</td><td>σE/E=10%/√E・M²c⁴=2E1E2(1−cosθ)</td><td>交差点と角度の効き</td><td><strong>125.0000</strong></td></tr>
+<tr><td>④ルミノシティと事象数の監査</td><td>μ=ℒσ/f・N=ℒσT</td><td>パイルアップとトリガー</td><td><strong>20.0000</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>交差・M(θ)・s(p)・μ(ℒ)</td><td>4つの図</td><td><strong>82.5482</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>7447.6985</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測からp・E・ℒ・aへ</td><td>往復の一致</td><td><strong>100.0000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>E・B・L・ℒの変化</td><td>答えの移動</td><td><strong>14000.0000</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-colliderDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。衝突エネルギー7000.0000GeV、飛跡1.3333%、不変質量125.0000GeV/c²、μ20.0000、交差点82.5482GeV、罠7447.6985倍、逆算100.0000GeV/c、変化14000.0000GeVと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-colliderDetectorAuditMap-map">{"type":"colliderDetectorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"cMs":300000000,"EbeamGeV":3500,"BT":2,"Lm":1,"sigSm":0.00001,"kP":0.3,"aCalPct":10,"EgGeV":62.5,"Lum":1e34,"fHz":40000000,"sigInelMb":80,"sigHpb":50,"TliveS":10000000,"bunchN":100000000000,"nBunch":2808,"phase":"map"}</script>
+
+<p>切り分けマップの監査をします。決め手は「衝突エネルギー」「磁気スペクトロメータ」「エネルギー測定と不変質量」「ルミノシティと事象数」で切ることです。第53問の半径と運動量の関係、第74問の衝突の切り分けは、どちらも本問の橋渡し量 √s と R につながります。図では、8つのスライスと橋渡し量、衝突エネルギー・不変質量・μ・分解能の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>√s = 7000.0000 GeV、E = 3500.0000 GeV、B = 2.0000 Tです。次の①では、衝突エネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①√s 7000.0000 GeV、②σp/p 1.3333 %、③M 125.0000 GeV/c²、④μ 20.0000、⑤交差点 82.5482 GeV、⑥罠 7447.6985 倍、⑦逆算 100.0000 GeV/c、⑧変化 14000.0000 GeVと橋渡し量「√s・p・R・s・σp/p・σE/E・M・ℒ・μ・N」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 衝突エネルギーの監査：不変量が使えるエネルギーを決める</h2>
+<p>衝突エネルギーを監査します。各ビームは全エネルギー E = 3500.0000 GeV、pc = √(E²−(mpc²)²) = <strong>3499.9999 GeV</strong>、運動エネルギー KE = <strong>3499.0601 GeV</strong>、γ = <strong>3723.8494</strong>、β = 0.9999999639（1−β = 3.6057×10⁻⁸）です。衝突の不変量は s = 2mp²c⁴+2E1E2+2p1p2c²（モデル式）で、正面衝突では s = <strong>49000000.0000 GeV²</strong>、√s = <strong>7000.0000 GeV</strong> と 2E に厳密に一致します。重心で使える運動エネルギーは √s−2mpc² = <strong>6998.1202 GeV</strong> で、2ビームの全運動エネルギー 6998.1202 GeV がそのまま使えます。固定標的では s = 2mp²c⁴+2Elab·mpc² なので、同じ √s には Elab = <strong>26066944.6668 GeV = 26.0669 PeV</strong>（ビームの 7447.6985 倍）が必要です。3.5 TeV を固定標的に当てると √s = <strong>81.1232 GeV</strong>、重心で使えるのは 79.2435 GeV と運動エネルギーの <strong>2.2647%</strong> だけです。残りは重心そのものの運動に消えます。決め手は、使えるエネルギーを決めるのは実験室系のエネルギーではなく不変量 √s であることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>pc・KE・γ</td><td>3499.9999 GeV・3499.0601 GeV・3723.8494</td><td>pc=√(E²−m²c⁴)</td></tr>
+<tr><td>s・√s・重心KE</td><td>49000000.0000 GeV²・7000.0000 GeV・6998.1202 GeV</td><td>全KEが使える</td></tr>
+<tr><td>固定標的換算</td><td>26.0669 PeV（7447.6985 倍）</td><td>s=2m²+2Elab·m</td></tr>
+<tr><td>固定標的の√s</td><td>81.1232 GeV（使えるのは2.2647%）</td><td>残りは重心運動</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-colliderDetectorAuditMap-collision" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="衝突エネルギーの監査。2ビームの正面衝突と生成粒子の放射、√s=7000.0000GeV、正面と固定標的の棒（固定標的は81.1232GeV）。"></svg>
+<script type="application/json" id="scene-colliderDetectorAuditMap-collision">{"type":"colliderDetectorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"cMs":300000000,"EbeamGeV":3500,"BT":2,"Lm":1,"sigSm":0.00001,"kP":0.3,"aCalPct":10,"EgGeV":62.5,"Lum":1e34,"fHz":40000000,"sigInelMb":80,"sigHpb":50,"TliveS":10000000,"bunchN":100000000000,"nBunch":2808,"phase":"collision"}</script>
+
+<p>衝突エネルギーの監査をします。決め手は「不変量から √s を出し、固定標的換算で往復する」です。√s = 2E の往復、固定標的換算 Elab を s の式に戻す往復、重心KEが全KEに一致すること、β の往復（β² = 1−1/γ²）が監査点です。監査の手順は「7000.0000 GeVを言ったか」「26.0669 PeVと 7447.6985 倍を言ったか」「2.2647% を言ったか」です。次の②では、衝突で生まれた荷電粒子の運動量をどう測るかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>√s = 7000.0000 GeV、pc = 3499.9999 GeV、γ = 3723.8494です。次の②では、磁気スペクトロメータを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① pc = 3499.9999 GeV・KE = 3499.0601 GeV・γ = 3723.8494・1−β = 3.6057×10⁻⁸、s = 49000000.0000 GeV²・√s = 7000.0000 GeV・重心KE = 6998.1202 GeV、固定標的換算は 26.0669 PeV（7447.6985 倍）、固定標的では √s = 81.1232 GeV・使えるのは 2.2647% であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 磁気スペクトロメータの監査：曲がり具合が運動量を語る</h2>
+<p>磁気スペクトロメータを監査します。荷電粒子は磁場中で曲率半径 R の円弧を描き、運動量は p[GeV/c] = 0.3000·B·R（モデル定数 0.3000）で決まります。弦の長さ L = 1.0000 m に対するサジッタ（弦と弧の最大のずれ）は近似式 s ≈ L²/(8R)（モデル式）で、位置分解能 σs = 10.0000 μm から運動量分解能は σp/p = σs/s = 8σs·p/(0.3000·B·L²) と p に比例します。p = 10.0000 GeV/c では R = 16.6667 m・s = 7.5000 mm・σp/p = 0.1333%、p = 62.5000 GeV/c では R = 104.1667 m・s = 1.2000 mm・0.8333%、p = 100.0000 GeV/c では R = 166.6667 m・s = 0.7500 mm・<strong>1.3333%</strong>、p = 750.0000 GeV/c では s = 0.1000 mm・10.0000%、p = 1000.0000 GeV/c では s = 0.0750 mm・<strong>13.3333%</strong> です。サジッタ近似の監査では、厳密式 s = R−√(R²−(L/2)²) との差は p = 10.0000 GeV/c で 0.0225%（厳密 7.5017 mm）と表示に影響しませんが、p = 1.0000 GeV/c で <strong>2.3030%</strong>（厳密 76.7680 mm 対 近似 75.0000 mm）、p = 0.5000 GeV/c で 10.0000%（166.6667 mm 対 150.0000 mm）まで育ちます。p = 0.3000 GeV/c では R = 0.5000 m = L/2 で厳密には s = R = 500.0000 mm と飛跡が半円を描く限界になり、これ未満の荷電粒子は外層 r = 1.0000 m に届かず内側で巻きます。決め手は、曲がり具合（サジッタ）が運動量を語り、分解能は p に比例して悪くなることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>R（10・100 GeV/c）</td><td>16.6667・166.6667 m</td><td>p=0.3000BR</td></tr>
+<tr><td>s（10・100・1000）</td><td>7.5000・0.7500・0.0750 mm</td><td>s≈L²/(8R)</td></tr>
+<tr><td>σp/p（10・100・1000）</td><td>0.1333・1.3333・13.3333%</td><td>pに比例</td></tr>
+<tr><td>近似の差（p=1）</td><td>2.3030%（76.7680 対 75.0000 mm）</td><td>厳密式との差</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-colliderDetectorAuditMap-tracker" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁気スペクトロメータの監査。弦と円弧（サジッタ拡大表示）、曲率中心、R=16.6667m、s=7.5000mm、σp/pの棒（p=1000で13.3333%）。"></svg>
+<script type="application/json" id="scene-colliderDetectorAuditMap-tracker">{"type":"colliderDetectorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"cMs":300000000,"EbeamGeV":3500,"BT":2,"Lm":1,"sigSm":0.00001,"kP":0.3,"aCalPct":10,"EgGeV":62.5,"Lum":1e34,"fHz":40000000,"sigInelMb":80,"sigHpb":50,"TliveS":10000000,"bunchN":100000000000,"nBunch":2808,"phase":"tracker"}</script>
+
+<p>磁気スペクトロメータの監査をします。決め手は「R の往復とサジッタ近似の差の大小」です。p = 0.3000·B·R の往復、σp/p が p に比例すること（100 倍の p で 100 倍）、近似の差が低運動量で育つこと、p = 0.3000 GeV/c が外層到達の限界であることが監査点です。監査の手順は「1.3333% を言ったか」「2.3030% を言ったか」「0.3000 GeV/c の限界を言ったか」です。次の③では、光子のように飛跡を残さない粒子の測り方を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>R = 166.6667 m、s = 0.7500 mm、σp/p = 1.3333%（100 GeV/c）です。次の③では、エネルギー測定と不変質量を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② R は p = 10.0000 GeV/c で 16.6667 m・100.0000 GeV/c で 166.6667 m、s は 7.5000・0.7500・0.0750 mm、σp/p は 0.1333・1.3333・13.3333%、近似の差は p = 1.0000 GeV/c で 2.3030%（厳密 76.7680 mm 対 近似 75.0000 mm）、外層到達の限界は p = 0.3000 GeV/c であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ エネルギー測定と不変質量の監査：測る側が幅を決める</h2>
+<p>エネルギー測定と不変質量を監査します。カロリメータの分解能は確率項のみ σE/E = 10.0000%/√E[GeV]（モデル式）で、E = 25.0000 GeV で 2.0000%（σE = 0.5000 GeV）、62.5000 GeV で 1.2649%（0.7906 GeV）、100.0000 GeV で <strong>1.0000%</strong>（1.0000 GeV）、625.0000 GeV で 0.4000%（2.5000 GeV）、1000.0000 GeV で 0.3162%（3.1623 GeV）と 1/√E で良くなります。飛跡の σp/p[%] = 0.0133333×p[GeV/c] と交わるのは <strong>82.5482 GeV</strong>（分解能 1.1006%）で、これ以下は飛跡、以上はカロリメータが勝ちます。不変質量は M²c⁴ = 2E1E2(1−cosθ)（モデル式、角度誤差はモデルで無視）で、E1 = E2 = 62.5000 GeV では θ = 180° で <strong>125.0000 GeV/c²</strong>、120° で 108.2532 GeV/c²、90° で <strong>88.3883 GeV/c²</strong>、60° で 62.5000 GeV/c² です。質量分解能は σM/M = ½√2·σE/E（モデル式）で、γγ では 0.8944%・σM = <strong>1.1180 GeV</strong>、μμ（飛跡、p = 62.5000 GeV/c ×2、超相対論近似のモデル）では 0.5893%・σM = <strong>0.7366 GeV</strong> です。同じ 125.0000 GeV でも測る側で幅が違います。決め手は、質量はエネルギーの和ではなく角度込みの不変量であり、幅は測る側の分解能で決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>σE/E（25・100・1000）</td><td>2.0000・1.0000・0.3162%</td><td>1/√Eで良くなる</td></tr>
+<tr><td>交差点</td><td>82.5482 GeV（1.1006%）</td><td>飛跡とカロリ</td></tr>
+<tr><td>M（180・90°）</td><td>125.0000・88.3883 GeV/c²</td><td>M²c⁴=2E1E2(1−cosθ)</td></tr>
+<tr><td>σM（γγ・μμ）</td><td>1.1180・0.7366 GeV</td><td>測る側で幅が違う</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-colliderDetectorAuditMap-mass" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギー測定と不変質量の監査。2光子崩壊（θ=90°）、M(180°)=125.0000、M(90°)=88.3883、σM(γγ)=1.1180GeV、開き角と不変質量の棒。"></svg>
+<script type="application/json" id="scene-colliderDetectorAuditMap-mass">{"type":"colliderDetectorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"cMs":300000000,"EbeamGeV":3500,"BT":2,"Lm":1,"sigSm":0.00001,"kP":0.3,"aCalPct":10,"EgGeV":62.5,"Lum":1e34,"fHz":40000000,"sigInelMb":80,"sigHpb":50,"TliveS":10000000,"bunchN":100000000000,"nBunch":2808,"phase":"mass"}</script>
+
+<p>エネルギー測定と不変質量の監査をします。決め手は「交差点の往復と M² の往復」です。交差点で σp/p = σE/E になる往復、交差点の前後で大小が入れ替わること、M(180°) = E1+E2 の往復、σM の比が分解能の比に一致することが監査点です。監査の手順は「82.5482 GeVを言ったか」「88.3883 GeV/c²を言ったか」「1.1180 GeVと 0.7366 GeVを言ったか」です。次の④では、衝突の頻度と事象数を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>交差点 82.5482 GeV、M = 125.0000 GeV/c²、σM = 1.1180 GeVです。次の④では、ルミノシティと事象数を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ σE/E は E = 100.0000 GeV で 1.0000%・1000.0000 GeV で 0.3162%、交差点は 82.5482 GeV（1.1006%）、M は θ = 180° で 125.0000 GeV/c²・90° で 88.3883 GeV/c²、σM は γγ で 1.1180 GeV・μμ で 0.7366 GeVであることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ ルミノシティと事象数の監査：頻度が統計を決める</h2>
+<p>ルミノシティと事象数を監査します。非弾性断面積は σinel = 80.0000 mb = 8.0000×10⁻²⁶ cm²（1 b = 1.0000×10⁻²⁴ cm²）で、衝突率は ℒσinel = 8.0000×10⁸ /s です。バンチ交差頻度 f = 40.0000 MHz で割ると、交差ごとの平均衝突数（パイルアップ）は μ = ℒσinel/f = <strong>20.0000</strong> です。ヒッグス生成断面積 σH = 50.0000 pb = 5.0000×10⁻³⁵ cm² では生成率は ℒσH = <strong>0.5000 /s</strong>、積分ルミノシティ ∫ℒdt = 1.0000×10⁴¹ cm⁻² = <strong>100.0000 fb⁻¹/年</strong>、年間生成数は NH = <strong>5.0000×10⁶ /年</strong> です。トリガーは 40.0000 MHz の交差を L1 で 100.0000 kHz（400.0000 分の1）、HLT で 1.0000 kHz（合計 40000.0000 分の1）に間引き、記録データは 1.0000 MB × 1.0000 kHz = <strong>1.0000 GB/s</strong>（10進モデル）です。決め手は、事象数は ℒσT で決まり、μ は交差ごとに割って数えることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ℒσinel・μ</td><td>8.0000×10⁸ /s・20.0000</td><td>μ=ℒσ/f</td></tr>
+<tr><td>H生成率・NH</td><td>0.5000 /s・5.0000×10⁶ /年</td><td>N=ℒσT</td></tr>
+<tr><td>∫ℒdt</td><td>100.0000 fb⁻¹/年</td><td>ℒ×1.0000×10⁷ s</td></tr>
+<tr><td>トリガー・記録</td><td>40000.0000 分の1・1.0000 GB/s</td><td>40 MHz→1 kHz</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-colliderDetectorAuditMap-luminosity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ルミノシティと事象数の監査。バンチ交差とμ=20.0000、ℒ=1.0000×10³⁴cm⁻²s⁻¹、トリガーの間引き（対数棒）、記録1.0000GB/s。"></svg>
+<script type="application/json" id="scene-colliderDetectorAuditMap-luminosity">{"type":"colliderDetectorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"cMs":300000000,"EbeamGeV":3500,"BT":2,"Lm":1,"sigSm":0.00001,"kP":0.3,"aCalPct":10,"EgGeV":62.5,"Lum":1e34,"fHz":40000000,"sigInelMb":80,"sigHpb":50,"TliveS":10000000,"bunchN":100000000000,"nBunch":2808,"phase":"luminosity"}</script>
+
+<p>ルミノシティと事象数の監査をします。決め手は「μ の往復と事象数の往復」です。μ×f = ℒσinel の往復、pb から cm² への換算、NH = 生成率×実働時間の往復、トリガーの間引き比が監査点です。監査の手順は「μ = 20.0000 を言ったか」「0.5000 /sと 5.0000×10⁶ /年を言ったか」「40000.0000 分の1を言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>μ = 20.0000、H生成率 0.5000 /s、∫ℒdt = 100.0000 fb⁻¹/年です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ ℒσinel = 8.0000×10⁸ /s・μ = 20.0000、H生成率は 0.5000 /s・NH = 5.0000×10⁶ /年、∫ℒdt = 100.0000 fb⁻¹/年、トリガーは 40000.0000 分の1・記録 1.0000 GB/sであることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の分解能の図は飛跡の直線（p に比例）とカロリメータの曲線（1/√p）が <strong>82.5482 GeV</strong> で交わり、左では飛跡、右ではカロリメータが下（良い分解能）にあります。B の M-θ 図は θ = 90° で 88.3883 GeV/c²、180° で 125.0000 GeV/c² と、角度とともに育ちます。C の s-p 図は p = 10.0000 GeV/c で s = 7.5000 mm、p = 100.0000 GeV/c で 0.7500 mm と、1/p 型に落ちます。D の μ-ℒ 図は ℒ = 1.0000×10³⁴ cm⁻²s⁻¹ で μ = 20.0000、10倍の ℒ で μ = 200.0000 と直線です。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:分解能の交差</td><td>82.5482 GeVで交わる</td><td>直線と1/√p曲線</td></tr>
+<tr><td>B:M-θ図</td><td>90°で88.3883・180°で125.0000</td><td>角度で育つ</td></tr>
+<tr><td>C:s-p図</td><td>10 GeV/cで7.5000 mm</td><td>1/p型</td></tr>
+<tr><td>D:μ-ℒ図</td><td>ℒ10倍でμ=200.0000</td><td>直線</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-colliderDetectorAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。分解能の交差82.5482GeV、M-θ図と88.3883・125.0000、s-p図と7.5000mm、μ-ℒ図と20.0000・200.0000。"></svg>
+<script type="application/json" id="scene-colliderDetectorAuditMap-graph">{"type":"colliderDetectorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"cMs":300000000,"EbeamGeV":3500,"BT":2,"Lm":1,"sigSm":0.00001,"kP":0.3,"aCalPct":10,"EgGeV":62.5,"Lum":1e34,"fHz":40000000,"sigInelMb":80,"sigHpb":50,"TliveS":10000000,"bunchN":100000000000,"nBunch":2808,"phase":"graph"}</script>
+
+<p>グラフの監査をします。決め手は「4つの形が4つの切り分けを語る」です。交差点で2曲線が一致する往復、M の端点の往復、s の 1/p 型の端点、μ の直線の端点が監査点です。監査の手順は「交差点 82.5482 GeVを言ったか」「1/p 型を言ったか」「曲線の端点がパネル内であることを言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>交差点 82.5482 GeV、M = 88.3883 GeV/c²、s = 7.5000 mm、μ = 200.0000です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は 82.5482 GeV で交わり左は飛跡・右はカロリメータが勝つ、B は 90° で 88.3883 GeV/c²・180° で 125.0000 GeV/c²、C は p = 10.0000 GeV/c で 7.5000 mm の 1/p 型、D は ℒ 10倍で μ = 200.0000 であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①固定標的でも √s = 7000.0000 GeV：3.5 TeV 固定標的では √s = 81.1232 GeV と <strong>86.2885 倍</strong>の誤りです（正しくは同じ √s には 26.0669 PeV、7447.6985 倍が必要です。重心で使えるのは運動エネルギーの 2.2647% だけです）。②サジッタを L²/(2R) で出す：s = 30.0000 mm から p = 2.5000 GeV/c と <strong>4.0000 倍</strong>の誤りです（正しくは L²/(8R) で s = 7.5000 mm、p = 10.0000 GeV/c です）。③σp/p は一定（0.1333%）：p = 1000.0000 GeV/c でも 0.1333% と <strong>100.0000 倍</strong>の誤りです（正しくは 13.3333%。飛跡の分解能は p に比例して悪くなります）。④σE/E は一定（10.0000%）：E = 100.0000 GeV で 10.0000% と <strong>10.0000 倍</strong>の誤りです（正しくは 1.0000%。カロリメータは 1/√E で良くなります）。⑤不変質量は E1+E2：θ = 90° でも 125.0000 GeV/c² と <strong>1.4142 倍</strong>の誤りです（正しくは 88.3883 GeV/c²。180° で偶然一致するだけです）。⑥pb を換算せず生成率 = ℒσ：5.0000×10³⁵ /s と <strong>1.0000×10³⁶ 倍</strong>の誤りです（正しくは 0.5000 /s。1 pb = 1.0000×10⁻³⁶ cm² の換算が必要です）。⑦μ = ℒσ（f で割らない）：8.0000×10⁸ と <strong>4.0000×10⁷ 倍</strong>の誤りです（正しくは μ = 20.0000。μ は交差ごとの平均衝突数です）。⑧光子も飛跡で運動量を測る：γγ の σM を 0.7366 GeV と <strong>1.5179 倍</strong>の誤りです（正しくは光子は電荷0で磁場で曲がらず飛跡も残さないため、γ のエネルギーはカロリメータで測り σM = 1.1180 GeV です。荷電粒子の運動量は飛跡で、μμ では 0.7366 GeV です。測る側を取り違えると分解能の監査が崩れます）。①は √s の結論そのものが変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①固定標的√s・②サジッタ式</td><td>7000.0000 対 81.1232 GeV・2.5000 対 10.0000 GeV/c</td><td>86.2885倍・4.0000倍</td></tr>
+<tr><td>③飛跡分解能・④カロリ分解能</td><td>0.1333 対 13.3333%・10.0000 対 1.0000%</td><td>100.0000倍・10.0000倍</td></tr>
+<tr><td>⑤不変質量・⑥pb換算</td><td>125.0000 対 88.3883 GeV/c²・5.0000×10³⁵ 対 0.5000 /s</td><td>1.4142倍・1.0000×10³⁶倍</td></tr>
+<tr><td>⑦μの定義・⑧光子の飛跡</td><td>8.0000×10⁸ 対 20.0000・0.7366 対 1.1180 GeV</td><td>4.0000×10⁷倍・1.5179倍</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-colliderDetectorAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。7000.0000対81.1232GeV、2.5000対10.0000GeV/cなど8組と倍率（⑥⑦は対数棒）。"></svg>
+<script type="application/json" id="scene-colliderDetectorAuditMap-trap">{"type":"colliderDetectorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"cMs":300000000,"EbeamGeV":3500,"BT":2,"Lm":1,"sigSm":0.00001,"kP":0.3,"aCalPct":10,"EgGeV":62.5,"Lum":1e34,"fHz":40000000,"sigInelMb":80,"sigHpb":50,"TliveS":10000000,"bunchN":100000000000,"nBunch":2808,"phase":"trap"}</script>
+
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。不変量、サジッタの係数8、p比例と 1/√E、角度、単位換算、μ の定義、測る側の区別が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「①で √s の結論が変わることを言ったか」です。次の⑦では、観測から装置の量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>√s = 81.1232 GeV、p = 10.0000 GeV/c、σM = 1.1180 GeV、μ = 20.0000です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①7000.0000 対 81.1232 GeV（86.2885 倍）、②2.5000 対 10.0000 GeV/c（4.0000 倍）、③0.1333 対 13.3333%（100.0000 倍）、④10.0000 対 1.0000%（10.0000 倍）、⑤125.0000 対 88.3883 GeV/c²（1.4142 倍）、⑥5.0000×10³⁵ 対 0.5000 /s（1.0000×10³⁶ 倍）、⑦8.0000×10⁸ 対 20.0000（4.0000×10⁷ 倍）、⑧0.7366 対 1.1180 GeV（1.5179 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から運動量・エネルギー・装置へ戻る</h2>
+<p>逆算を監査します。サジッタ s = 0.7500 mm からは R = L²/(8s) = <strong>166.6667 m</strong> を経て p = 0.3000·B·R = <strong>100.0000 GeV/c</strong> が戻ります。不変質量 Mγγ = 125.0000 GeV/c² と開き角 θ = 120° からは、E1 = E2 の仮定（モデルとして明記）のもとで E = M/√(2(1−cosθ)) = <strong>72.1688 GeV</strong> が戻ります。生成率 0.5000 /s と σH = 50.0000 pb からは ℒ = <strong>1.0000×10³⁴ cm⁻²s⁻¹</strong> が戻ります。σM = 1.1180 GeV からは σE/E = 1.2649% を経て a = <strong>10.0000 %/√GeV</strong> が戻ります。√s = 7000.0000 GeV からは正面衝突として Ebeam = <strong>3500.0000 GeV</strong> が戻ります。感度は、s が +1.0000% ずれると p は <strong>0.9901 倍</strong>（p ∝ 1/s のため）です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>sからのp</td><td>100.0000 GeV/c（R=166.6667 m）</td><td>R=L²/(8s)</td></tr>
+<tr><td>MとθからのE</td><td>72.1688 GeV（E1=E2の仮定）</td><td>E=M/√(2(1−cosθ))</td></tr>
+<tr><td>生成率からのℒ</td><td>1.0000×10³⁴ cm⁻²s⁻¹</td><td>ℒ=率/σH</td></tr>
+<tr><td>σMからのa</td><td>10.0000 %/√GeV</td><td>σE/E=1.2649%</td></tr>
+<tr><td>√sからのEbeam</td><td>3500.0000 GeV</td><td>正面衝突</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-colliderDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。s=0.7500mmからp=100.0000GeV/c、MとθからE=72.1688GeV、生成率からℒ、σMからa=10.0000、√sからEbeam=3500.0000GeV、逆算値の棒。"></svg>
+<script type="application/json" id="scene-colliderDetectorAuditMap-inverse">{"type":"colliderDetectorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"cMs":300000000,"EbeamGeV":3500,"BT":2,"Lm":1,"sigSm":0.00001,"kP":0.3,"aCalPct":10,"EgGeV":62.5,"Lum":1e34,"fHz":40000000,"sigInelMb":80,"sigHpb":50,"TliveS":10000000,"bunchN":100000000000,"nBunch":2808,"phase":"inverse"}</script>
+
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。運動量の往復、エネルギーの往復、ルミノシティの往復、a の往復、感度 0.9901 倍が監査点です。監査の手順は「5つの経路で元の値が戻ることを言ったか」「E1 = E2 の仮定を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>p = 100.0000 GeV/c、E = 72.1688 GeV、ℒ = 1.0000×10³⁴ cm⁻²s⁻¹です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ s = 0.7500 mm から R = 166.6667 m を経て p = 100.0000 GeV/c、M と θ = 120° から E = 72.1688 GeV（E1 = E2 の仮定）、生成率から ℒ = 1.0000×10³⁴ cm⁻²s⁻¹、σM から a = 10.0000 %/√GeV、√s から Ebeam = 3500.0000 GeV が戻り、感度は 0.9901 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：ビームと磁場と長さと頻度が答えを動かす</h2>
+<p>変化と極限を監査します。変化Aはビームエネルギー Ebeam = 7000.0000 GeV です。√s = <strong>14000.0000 GeV</strong>、固定標的換算は s が4倍になるため <strong>104.2678 PeV</strong>（4.0000 倍）です。変化Bは磁場 B = 4.0000 T です。σp/p(100 GeV/c) = <strong>0.6667%</strong>、交差点は <strong>131.0371 GeV</strong> へ移ります。B が +1.0000% 増えると σp/p は −0.9901%（0.990099 倍）、交差点は 1.006656 倍です。変化Cは弦の長さ L = 2.0000 m です。σp/p は L² で効いて σp/p(100 GeV/c) = <strong>0.3333%</strong>、交差点は <strong>208.0084 GeV</strong>、σp/p = 10.0000% になるのは 3000.0000 GeV/c です。変化Dはルミノシティ ℒ = 1.0000×10³⁵ cm⁻²s⁻¹ です。μ = <strong>200.0000</strong>、H生成率は 5.0000 /s と事象数は10倍になりますが、パイルアップが測定を邪魔します。E1 が +1.0000% 増えると M は 1.004988 倍（√1.01）、ℒ が +1.0000% 増えると μ と NH は 1.010000 倍です。極限では、p → ∞ で s → 0 となり飛跡は直線と区別できず σp/p → ∞、E → 小で σE/E → ∞（モデルでは定数項・ノイズ項を無視）です。ビームのエネルギーでは、陽子1個の運動エネルギーは 5.6055×10⁻⁷ J、1バンチ（1.0000×10¹¹ 個、モデル値）は 0.0561 MJ、2808 バンチ（モデル値）で <strong>157.4446 MJ</strong> です。陽子の静止系では交差間隔 25 ns が 0.0067 ns に見えます（γ = 3723.8494）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:Ebeam=7000.0000 GeV</td><td>√s=14000.0000 GeV・換算104.2678 PeV</td><td>sが4倍</td></tr>
+<tr><td>B:B=4.0000 T</td><td>σp/p=0.6667%・交差点131.0371 GeV</td><td>1/Bで効く</td></tr>
+<tr><td>C:L=2.0000 m</td><td>σp/p=0.3333%・交差点208.0084 GeV</td><td>L²で効く</td></tr>
+<tr><td>D:ℒ=1.0000×10³⁵</td><td>μ=200.0000・H生成率5.0000 /s</td><td>パイルアップ</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-colliderDetectorAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。√s=14000.0000GeV、換算104.2678PeV、B=4Tでσp/p=0.6667%、L=2mで交差点208.0084GeV、μ=200.0000、蓄積157.4446MJ。"></svg>
+<script type="application/json" id="scene-colliderDetectorAuditMap-limit">{"type":"colliderDetectorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"cMs":300000000,"EbeamGeV":3500,"BT":2,"Lm":1,"sigSm":0.00001,"kP":0.3,"aCalPct":10,"EgGeV":62.5,"Lum":1e34,"fHz":40000000,"sigInelMb":80,"sigHpb":50,"TliveS":10000000,"bunchN":100000000000,"nBunch":2808,"phase":"limit"}</script>
+
+<p>変化と極限の監査をします。決め手は「E・B・L・ℒの4つの変化を分ける」です。s が4倍で換算も4倍になる往復、交差点の往復（B と L の両方）、L² の効き方、μ の比例が監査点です。監査の手順は「14000.0000 GeVを言ったか」「208.0084 GeVと L² を言ったか」「157.4446 MJを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>衝突の不変量が使えるエネルギーを決め、飛跡とカロリメータの分解能の交差が測る側を分け、ルミノシティが統計とパイルアップの両方を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Ebeam = 7000.0000 GeV では √s = 14000.0000 GeV・換算 104.2678 PeV（4.0000 倍）、B = 4.0000 T では σp/p = 0.6667%・交差点 131.0371 GeV、L = 2.0000 m では σp/p = 0.3333%・交差点 208.0084 GeV・σp/p = 10.0000% は 3000.0000 GeV/c、ℒ = 1.0000×10³⁵ では μ = 200.0000・H生成率 5.0000 /s、蓄積エネルギーは 157.4446 MJであることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：陽子衝突と検出器を監査しました。①衝突エネルギーでは、√s = 7000.0000 GeV と固定標的換算 26.0669 PeV を見ました。②磁気スペクトロメータでは、σp/p の p 比例とサジッタ近似の差 2.3030% を見ました。③エネルギー測定と不変質量では、交差点 82.5482 GeV と角度の効きを見ました。④ルミノシティと事象数では、μ = 20.0000 とトリガーの間引きを見ました。⑤グラフでは、交差・M(θ)・s(p)・μ(ℒ) の4つの形を見ました。⑥罠では、固定標的√s・サジッタ式・飛跡分解能・カロリ分解能・不変質量・pb換算・μの定義・光子の飛跡の8つの取り違えを数値で見ました。⑦逆算では、p = 100.0000 GeV/c と E = 72.1688 GeV の往復を見ました。⑧変化と極限では、L² の効き方と蓄積エネルギー 157.4446 MJ を見ました。衝突が粒子を生み、検出器が正体を暴く、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="cyclotron-accelerator-audit-map.html">組み合わせ問題MA：切り分けマップ第160問 サイクロトロンと粒子加速器の監査——回す磁場と押す電場を切り分ける：切り分けマップ→円運動と周波数の監査→加速回数と経路の監査→位相ずれと相対論の限界の監査→磁石の設計とシンクロトロンの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MAとは違い、MAは粒子を加速する側（回す磁場と押す電場）の監査で、本問は加速した粒子同士を衝突させ、検出器で測る側の監査です）、<a href="helix-motion-map.html">組み合わせ問題HX：切り分けマップ第53問 磁場中のらせん運動：速度の分解→半径の監査→周期の独立性→ピッチと幾何の監査→エネルギーの監査→角度を変えたら→極限と罠の監査→逆算測定</a>（第53問とは違い、第53問は一様磁場中のらせん運動と半径・周期の監査で、本問は曲率半径から運動量を逆算する磁気スペクトロメータの監査です。半径が運動量で決まる点は共通です）、<a href="circular-motion-audit-map.html">組み合わせ問題IV：切り分けマップ第77問 円運動の監査——向心力は力の名前ではなく合力の役割名：切り分けマップ→向心加速度の監査→周期の監査→円錐振り子の監査→鉛直円運動の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第77問とは違い、第77問は向心力の役割名の監査で、本問はローレンツ力が向心力になる円運動を測定に使う監査です）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第74問とは違い、第74問は運動量保存と系の選び方の監査で、本問は相対論的な衝突の不変量と重心で使えるエネルギーの監査です。衝突の切り分けは共通です）、<a href="pair-production-audit-map.html">組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KCとは違い、KCは光子1個が対になる閾値の監査で、本問は衝突で生まれた粒子の不変質量を検出器分解能込みで測る監査です。光子のエネルギーを測る点は共通です）</p>
+<p>前問：<a href="cyclotron-accelerator-audit-map.html">組み合わせ問題MA：切り分けマップ第160問 サイクロトロンと粒子加速器の監査——回す磁場と押す電場を切り分ける：切り分けマップ→円運動と周波数の監査→加速回数と経路の監査→位相ずれと相対論の限界の監査→磁石の設計とシンクロトロンの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboColliderDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
