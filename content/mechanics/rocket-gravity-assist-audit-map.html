@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LX：切り分けマップ第157問 ロケット推進と重力アシストの監査——質量比が速度を決め、惑星が進路を曲げる：切り分けマップ→ロケット方程式の監査→段構成とΔv予算の監査→惑星間遷移（ホーマン）の監査→重力アシストの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LX：切り分けマップ第157問 ロケット推進と重力アシストの監査——質量比が速度を決め、惑星が進路を曲げる：切り分けマップ→ロケット方程式の監査→段構成とΔv予算の監査→惑星間遷移（ホーマン）の監査→重力アシストの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>ロケット推進と重力アシストを監査します。設定は、G = 6.6740×10⁻¹¹（SI）、太陽質量 1.9890×10³⁰ kg、地球質量 5.9720×10²⁴ kg、地球半径 6.3710×10⁶ m、1 AU = 1.4960×10¹¹ m、1年 = 365.2500日、光速 c = 2.9980×10⁸ m/s、木星は軌道長半径 5.2000 AU の円軌道モデルで質量 1.8980×10²⁷ kg・半径 6.9911×10⁷ m、化学推進の排気速度 u = 3000.0000 m/s、構造係数 ε = 0.1000（段の構造質量/段湿質量）、ロケット全質量 100000.0000 kg・ペイロード 1000.0000 kg、第1段の燃焼時間 180.0000 s、LEO 高度 400.0000 km、Δv 損失（重力・空気抵抗・操舵の合計）1500.0000 m/s、探査機の木星到着時質量 1000.0000 kg、フライバイ近木点 6.0000 Rj、電気推進は排気速度 30000.0000 m/s・推力 0.1000 N です（与件はすべてモデル値。大気・放射線帯の詳細はモデル外です）。求めるものは、(1) ロケット方程式、(2) 段構成とΔv予算、(3) 惑星間遷移（ホーマン）、(4) 重力アシスト、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、2段式のΔvは <strong>9964.3872 m/s</strong> で予算を <strong>792.0693 m/s</strong> 上回り、ホーマン遷移の C3 は <strong>77.3004 km²/s²</strong>、重力アシストの転向角は <strong>129.5361°</strong> で太陽中心速度は <strong>17214.9224 m/s</strong>、新軌道は長半径 <strong>19.7491 AU</strong> の束縛軌道です。核心は、<strong>質量比が速度を決め、惑星が進路を曲げる</strong>という切り分けです。LW（彗星と尾）とは違い、LW は彗星の活動・尾の監査で、本問は人工探査機の推進・軌道遷移・重力アシストの監査です。第56問（人工衛星の軌道乗り換え）とは違い、第56問は地球周回軌道の乗り換えが中心で、本問はロケット方程式・段構成・惑星間遷移・重力アシストまでをΔv予算でつなぐ監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「段を分けても総質量比は同じだからΔvも同じ」と思うこと</strong>です。構造を捨てることでΔvは 6649.2222 m/s から <strong>9964.3872 m/s</strong> へ <strong>3315.1651 m/s</strong> 増えます。2つ目は、<strong>「重力アシストの利得は常に 2v∞」と思うこと</strong>です。実際の速さの利得は <strong>9795.6353 m/s</strong> で、2v∞ = 11287.4316 m/s とは別物です。3つ目は、<strong>「δ = 180° の完全反転で太陽系を脱出できる」と思うこと</strong>です。近木点 6.0000 Rj では δ = 129.5361° で束縛軌道にとどまり、脱出には近木点 0.8538 Rj 未満（木星内部）が必要で不可能です。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、Δv = u·ln(m0/mf)、比推力 Isp = u/g0（g0 = 9.8195 m/s²）、LEO の円軌道速度と周期、Δv予算 = 軌道速度 + 損失 1500.0000 m/s（損失はモデル値）、vis-viva、ホーマン遷移（地球・木星とも円軌道モデル）、C3 = v∞²、双曲線離心率 e = 1 + r_p·v∞²/GMj、転向角 δ = 2·asin(1/e)、太陽中心速度 = 木星速度 + v∞ベクトル、電気推進の推力 F = ṁ·u です。導出定数は GM = 1.3275×10²⁰、地球の円軌道速度 29788.2298 m/s、木星の円軌道速度 13063.0029 m/s です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δv（比10）・Isp</td><td>6907.7553 m/s・305.5135 s</td><td>質量比が速度を決める</td></tr>
+<tr><td>予算・必要比</td><td>9172.3180 m/s・21.2730</td><td>損失1500.0000込み</td></tr>
+<tr><td>1段式・2段式</td><td>6649.2222・9964.3872 m/s</td><td>差 3315.1651 m/s</td></tr>
+<tr><td>C3・遷移時間</td><td>77.3004 km²/s²・2.7291 年</td><td>ホーマン遷移</td></tr>
+<tr><td>δ・太陽中心速度</td><td>129.5361°・17214.9224 m/s</td><td>惑星が進路を曲げる</td></tr>
+<tr><td>a_new・周期</td><td>19.7491 AU・87.7651 年</td><td>束縛軌道</td></tr>
+</table>
+<p>土台になっている問題：<a href="orbit-transfer-map.html">組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定</a>（第56問とは違い、第56問は地球周回軌道の乗り換えの監査で、本問は惑星間遷移までをΔv予算でつなぐ監査です。vis-viva の式は共通です）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第74問とは違い、第74問は運動量保存と系の選び方の監査で、本問は運動量保存をロケット方程式と木星の反動に使う監査です）、<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は惑星の軌道と温度の監査で、本問は探査機の軌道遷移と重力アシストの監査です。P = a^1.5 と vis-viva は共通です）、<a href="comet-tail-audit-map.html">組み合わせ問題LW：切り分けマップ第156問 彗星と尾の監査——軌道が活動を決め、光が塵を運ぶ：切り分けマップ→軌道とケプラーの監査→昇華と活動の監査→尾と放射圧の監査→明るさと流星群の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LW とは違い、LW は彗星の活動・尾の監査で、本問は人工探査機の推進・軌道遷移・重力アシストの監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でロケット方程式を監査します。②で段構成とΔv予算を監査します。③で惑星間遷移（ホーマン）を監査します。④で重力アシストを監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①ロケット方程式の監査</td><td>Δv=u·ln(m0/mf)</td><td>質量比が速度を決める</td><td><strong>6907.7553</strong></td></tr>
+<tr><td>②段構成とΔv予算の監査</td><td>予算=軌道速度+損失</td><td>構造を捨てることが効く</td><td><strong>9964.3872</strong></td></tr>
+<tr><td>③惑星間遷移の監査</td><td>vis-viva・C3=v∞²</td><td>楕円が惑星間をつなぐ</td><td><strong>77.3004</strong></td></tr>
+<tr><td>④重力アシストの監査</td><td>δ=2asin(1/e)・ベクトル和</td><td>惑星が進路を曲げる</td><td><strong>17214.9224</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>対数・転向角・脱出線</td><td>4つの図</td><td><strong>21.2730</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>3.9087</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測からmf・r_pへ</td><td>1段不可能の判定</td><td><strong>3610.0000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>u・向き・r_pの変化</td><td>答えの移動</td><td><strong>9973.8333</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-rocketGravityAssistAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Δv6907.7553m/s、合計9964.3872m/s、C377.3004km²/s²、太陽中心速度17214.9224m/s、必要比21.2730、罠3.9087倍、逆算3610.0000kg、変化9973.8333m/sと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-rocketGravityAssistAuditMap-map">{"type":"rocketGravityAssistAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"MjKg":1.898e+27,"RjM":69911000,"uChem":3000,"epsStruct":0.1,"mTotalKg":100000,"mPayloadKg":1000,"mStage1WetKg":90000,"mStage2WetKg":9000,"burnTimeS":180,"leoAltM":400000,"dvLoss":1500,"aJAU":5.2,"mScKg":1000,"rpRJ":6,"uIon":30000,"fIon":0.1,"uVaryA":4500,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「ロケット方程式」「段構成とΔv予算」「惑星間遷移」「重力アシスト」で切ることです。第56問の軌道乗り換えと第74問の運動量保存は、どちらも本問の橋渡し量 Δv と v∞ につながります。図では、8つのスライスと橋渡し量、Δv合計・転向角・太陽中心速度・新軌道の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>u = 3000.0000 m/s、質量比10でΔv = 6907.7553 m/sです。次の①では、ロケット方程式を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①Δv 6907.7553 m/s、②合計 9964.3872 m/s、③C3 77.3004 km²/s²、④太陽中心速度 17214.9224 m/s、⑤必要比 21.2730、⑥罠 3.9087 倍、⑦逆算 3610.0000 kg、⑧変化 9973.8333 m/sと橋渡し量「u・質量比・Δv・v_LEO・損失・予算・C3・v∞・δ・r_p・v_helio・a_new・ΔE」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+
+<div class="step" id="step1">
+<h2>① ロケット方程式の監査：質量比が速度を決める</h2>
+<p>ロケット方程式を監査します。Δv = u·ln(m0/mf) で、質量比10では Δv = <strong>6907.7553 m/s</strong>、比推力は Isp = u/g0 = <strong>305.5135 s</strong> です。1段式は推進剤 89100.0000 kg・構造 9900.0000 kg・ペイロード 1000.0000 kg で、Δv = 3000·ln(100000/10900) = <strong>6649.2222 m/s</strong> です。2段式は第1段（推進剤 81000.0000 kg・構造 9000.0000 kg）と第2段（推進剤 8100.0000 kg・構造 900.0000 kg）で、各段の質量比は 10000/1900 = <strong>5.2632</strong>、各段のΔvは <strong>4982.1936 m/s</strong>、合計 <strong>9964.3872 m/s</strong> です。1段式との差は <strong>3315.1651 m/s</strong> で、構造を捨てることが効きます。合計Δvの等価1段比は exp(9964.3872/3000) = <strong>27.7008</strong> で、最終質量 3610.0000 kg が必要となり、構造+ペイロード 10900.0000 kg を下回るため1段式では不可能です。第1段は推進剤 81000.0000 kg を 180.0000 s で燃焼し、質量流量 450.0000 kg/s、推力 <strong>1350000.0000 N</strong>、初期加速度 13.5000 m/s²、推力重量比 <strong>1.3748</strong>、ジェット出力 2.0250×10⁹ W です。決め手は、Δvは質量比の対数で決まることと、質量の積み上げ（推進剤+構造+ペイロード = 100000.0000 kg）の往復が一致することです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δv（比10）・Isp</td><td>6907.7553 m/s・305.5135 s</td><td>Δv=u·ln(比)</td></tr>
+<tr><td>1段式Δv</td><td>6649.2222 m/s</td><td>ln(100000/10900)</td></tr>
+<tr><td>各段Δv・合計</td><td>4982.1936・9964.3872 m/s</td><td>比 5.2632</td></tr>
+<tr><td>推力・推力重量比</td><td>1350000.0000 N・1.3748</td><td>F=ṁ·u</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rocketGravityAssistAuditMap-rocket" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ロケット方程式の監査。1段式の内訳は推進剤89100.0000kg・構造9900.0000kg、2段式の合計Δvは9964.3872m/sで1段式6649.2222m/sを上回る。"></svg>
+<script type="application/json" id="scene-rocketGravityAssistAuditMap-rocket">{"type":"rocketGravityAssistAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"MjKg":1.898e+27,"RjM":69911000,"uChem":3000,"epsStruct":0.1,"mTotalKg":100000,"mPayloadKg":1000,"mStage1WetKg":90000,"mStage2WetKg":9000,"burnTimeS":180,"leoAltM":400000,"dvLoss":1500,"aJAU":5.2,"mScKg":1000,"rpRJ":6,"uIon":30000,"fIon":0.1,"uVaryA":4500,"phase":"rocket"}</script>
+<p>ロケット方程式の監査をします。決め手は「Δvは対数、構造を捨てることが効く」です。質量の積み上げの往復、等価1段比からの最終質量の往復、推力の経路が監査点です。監査の手順は「6907.7553 m/sを言ったか」「9964.3872 m/sと6649.2222 m/sの差3315.1651 m/sを言ったか」「推力重量比1.3748を言ったか」です。次の②では、このΔvがLEO到達の予算に届くかどうかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>1段式 6649.2222 m/s、2段式 9964.3872 m/s、等価1段比 27.7008です。次の②では、段構成とΔv予算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 質量比10でΔv = 6907.7553 m/s・Isp = 305.5135 s、1段式 6649.2222 m/s、2段式は各段 4982.1936 m/sで合計 9964.3872 m/s（差 3315.1651 m/s）、推力 1350000.0000 N・推力重量比 1.3748であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>② 段構成とΔv予算の監査：予算が段構成を決める</h2>
+<p>段構成とΔv予算を監査します。高度 400.0000 km のLEOは軌道半径 6771000.0000 m、円軌道速度 v_LEO = <strong>7672.3180 m/s</strong>、周期 5545.0579 s（92.4176分）、脱出速度 10850.2961 m/s、比エネルギー −2.9432×10⁷ J/kg です。Δv予算は軌道速度に損失 1500.0000 m/s（モデル値）を加えた <strong>9172.3180 m/s</strong> で、必要質量比は exp(9172.3180/3000) = <strong>21.2730</strong> です。損失を忘れると 12.9027 と過小評価します。1段式 6649.2222 m/s は予算に <strong>2523.0958 m/s</strong> 不足し、2段式 9964.3872 m/s は <strong>792.0693 m/s</strong> 超過します。段を分けることで構造を捨て、同じ全質量でもΔvが増えることが、予算到達の分かれ目です。決め手は、予算は軌道速度だけでなく損失込みで決まることと、必要比の往復（3000·ln(21.2730) = 9172.3180 m/s）が一致することです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>v_LEO・周期</td><td>7672.3180 m/s・5545.0579 s</td><td>円軌道</td></tr>
+<tr><td>予算・必要比</td><td>9172.3180 m/s・21.2730</td><td>損失1500.0000込み</td></tr>
+<tr><td>1段式の不足</td><td>2523.0958 m/s</td><td>6649.2222対予算</td></tr>
+<tr><td>2段式の超過</td><td>792.0693 m/s</td><td>9964.3872対予算</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rocketGravityAssistAuditMap-staging" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="段構成とΔv予算の監査。LEO速度7672.3180m/sに損失1500.0000m/sを加えた予算9172.3180m/s、2段式9964.3872m/sが超過する。"></svg>
+<script type="application/json" id="scene-rocketGravityAssistAuditMap-staging">{"type":"rocketGravityAssistAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"MjKg":1.898e+27,"RjM":69911000,"uChem":3000,"epsStruct":0.1,"mTotalKg":100000,"mPayloadKg":1000,"mStage1WetKg":90000,"mStage2WetKg":9000,"burnTimeS":180,"leoAltM":400000,"dvLoss":1500,"aJAU":5.2,"mScKg":1000,"rpRJ":6,"uIon":30000,"fIon":0.1,"uVaryA":4500,"phase":"staging"}</script>
+<p>段構成とΔv予算の監査をします。決め手は「予算は損失込み、段分けが到達を決める」です。LEO周期のケプラーの往復、必要比の往復、予算線に対する1段・2段の大小が監査点です。監査の手順は「9172.3180 m/sを言ったか」「21.2730を言ったか」「不足2523.0958 m/sと超過792.0693 m/sを言ったか」です。次の③では、LEOから木星へ向かう惑星間遷移を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>予算 9172.3180 m/s、必要比 21.2730、v_LEO = 7672.3180 m/sです。次の③では、惑星間遷移（ホーマン）を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② v_LEO = 7672.3180 m/s・周期 5545.0579 s、予算 9172.3180 m/s・必要比 21.2730、1段式は 2523.0958 m/s不足・2段式は 792.0693 m/s超過であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>③ 惑星間遷移（ホーマン）の監査：楕円が惑星間をつなぐ</h2>
+<p>惑星間遷移を監査します。地球（1.0000 AU）から木星（5.2000 AU）へのホーマン遷移楕円は長半径 a_t = <strong>3.1000 AU</strong>、遷移時間は半周期で <strong>2.7291 年</strong>（996.7879日）です。出発点での太陽中心速度は vis-viva で <strong>38580.2929 m/s</strong>、地球に対する双曲線余剰は v∞ = <strong>8792.0631 m/s</strong>、C3 = <strong>77.3004 km²/s²</strong> です。LEOからの出発燃焼は √(v∞²+v_esc²)−v_LEO = <strong>6292.9711 m/s</strong> で、地表からの合計は 15465.2891 m/s（等価質量比 173.3125）です。到着点での太陽中心速度は vis-viva で <strong>7419.2871 m/s</strong> と木星の円軌道速度 13063.0029 m/s より遅く、木星が探査機を追い越す側で v∞ = <strong>5643.7158 m/s</strong> です。この追い越しの幾何が、次の重力アシストで加速できる理由です。決め手は、両端の速度が vis-viva で決まることと、C3 の往復（√(77.3004×10⁶) = 8792.0631 m/s）が一致することです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>a_t・遷移時間</td><td>3.1000 AU・2.7291 年</td><td>半周期</td></tr>
+<tr><td>出発速度・C3</td><td>38580.2929 m/s・77.3004 km²/s²</td><td>vis-viva</td></tr>
+<tr><td>出発燃焼・地表合計</td><td>6292.9711・15465.2891 m/s</td><td>等価比 173.3125</td></tr>
+<tr><td>到着速度・v∞</td><td>7419.2871・5643.7158 m/s</td><td>木星が追い越す</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rocketGravityAssistAuditMap-hohmann" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="惑星間遷移の監査。遷移楕円はa=3.1000AU、出発38580.2929m/s、C377.3004km²/s²、到着7419.2871m/sで木星が追い越す。"></svg>
+<script type="application/json" id="scene-rocketGravityAssistAuditMap-hohmann">{"type":"rocketGravityAssistAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"MjKg":1.898e+27,"RjM":69911000,"uChem":3000,"epsStruct":0.1,"mTotalKg":100000,"mPayloadKg":1000,"mStage1WetKg":90000,"mStage2WetKg":9000,"burnTimeS":180,"leoAltM":400000,"dvLoss":1500,"aJAU":5.2,"mScKg":1000,"rpRJ":6,"uIon":30000,"fIon":0.1,"uVaryA":4500,"phase":"hohmann"}</script>
+<p>惑星間遷移の監査をします。決め手は「両端は vis-viva、到着では木星が追い越す」です。遷移時間のケプラーの往復、出発燃焼のエネルギー経路、到着速度と木星速度の大小が監査点です。監査の手順は「3.1000 AUを言ったか」「77.3004 km²/s²を言ったか」「5643.7158 m/sが追い越し側であることを言ったか」です。次の④では、この v∞ を木星が曲げる重力アシストを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>C3 = 77.3004 km²/s²、到着 v∞ = 5643.7158 m/s、到着速度 7419.2871 m/sです。次の④では、重力アシストを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ a_t = 3.1000 AU・遷移 2.7291 年、出発 38580.2929 m/s・C3 = 77.3004 km²/s²、出発燃焼 6292.9711 m/s、到着 7419.2871 m/s・v∞ = 5643.7158 m/s（木星が追い越す）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ 重力アシストの監査：惑星が進路を曲げる</h2>
+<p>重力アシストを監査します。近木点 r_p = 6.0000 Rj = 4.1947×10⁸ m では、双曲線離心率は e = 1 + r_p·v∞²/GMj = <strong>1.1055</strong>、転向角は δ = 2·asin(1/e) = <strong>129.5361°</strong> です。近木点速度は 25215.5093 m/s（6 Rj での脱出速度 24575.8089 m/s、木星表面の脱出速度 60198.1917 m/s）です。木星系では |v∞| は入射・出射で保存され、太陽中心速度は木星速度と v∞ ベクトルの和で、接線成分 16655.5911 m/s・動径成分 4352.5669 m/s から <strong>17214.9224 m/s</strong> となります。速さの利得は <strong>9795.6353 m/s</strong>（ロケット換算の等価質量比 26.1857）です。新軌道は vis-viva から a_new = <strong>19.7491 AU</strong>、周期 87.7651 年で、木星位置での太陽脱出速度 18473.8759 m/s に届かず束縛軌道です。探査機の運動エネルギー増加 ΔE = 1.2065×10¹¹ J は木星の公転エネルギーから来て、木星の速度変化は ΔVj = 5.3796×10⁻²¹ m/s（|Δv∞ベクトル| = 10210.4921 m/s、木星公転エネルギーに対する割合 7.4506×10⁻²⁵）です。太陽系脱出には δ &gt; 160.2687° が必要で、必要近木点は 0.8538 Rj と木星内部のため、この v∞ では木星アシスト単独では脱出できません。電気推進（u = 30000.0000 m/s・推力 0.1000 N）は Isp = 3055.1354 s ですが、質量流量 3.3333×10⁻⁶ kg/s では推進剤 8100.0000 kg の燃焼に 77.0021 年かかり、1年では 3155.7600 m/s（電力 1500.0000 W）です。決め手は、木星系での速さ保存とベクトル和、そして脱出閾値の判定です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>e・δ</td><td>1.1055・129.5361°</td><td>δ=2asin(1/e)</td></tr>
+<tr><td>太陽中心速度・利得</td><td>17214.9224・9795.6353 m/s</td><td>ベクトル和</td></tr>
+<tr><td>a_new・周期</td><td>19.7491 AU・87.7651 年</td><td>vis-viva</td></tr>
+<tr><td>脱出閾値</td><td>δ&gt;160.2687°・r_p&lt;0.8538 Rj</td><td>脱出は不可能</td></tr>
+<tr><td>ΔE・ΔVj</td><td>1.2065×10¹¹ J・5.3796×10⁻²¹ m/s</td><td>木星が支払う</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rocketGravityAssistAuditMap-assist" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="重力アシストの監査。δ=129.5361°、太陽中心速度17214.9224m/s、a_new=19.7491AUの束縛軌道、ΔVj=5.3796×10⁻²¹m/s。"></svg>
+<script type="application/json" id="scene-rocketGravityAssistAuditMap-assist">{"type":"rocketGravityAssistAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"MjKg":1.898e+27,"RjM":69911000,"uChem":3000,"epsStruct":0.1,"mTotalKg":100000,"mPayloadKg":1000,"mStage1WetKg":90000,"mStage2WetKg":9000,"burnTimeS":180,"leoAltM":400000,"dvLoss":1500,"aJAU":5.2,"mScKg":1000,"rpRJ":6,"uIon":30000,"fIon":0.1,"uVaryA":4500,"phase":"assist"}</script>
+<p>重力アシストの監査をします。決め手は「木星系では速さ保存、太陽中心ではベクトル和」です。|v∞入射| = |v∞出射| の経路、δ = 2asin(1/e) の経路、vis-viva による a_new の往復、脱出閾値との大小が監査点です。監査の手順は「129.5361°を言ったか」「17214.9224 m/sを言ったか」「束縛軌道であることを言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>δ = 129.5361°、太陽中心速度 17214.9224 m/s、a_new = 19.7491 AUです。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ e = 1.1055・δ = 129.5361°、太陽中心速度 17214.9224 m/s（利得 9795.6353 m/s）、a_new = 19.7491 AU・周期 87.7651 年の束縛軌道、脱出には r_p &lt; 0.8538 Rj が必要で不可能、ΔVj = 5.3796×10⁻²¹ m/sであることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の Δv-質量比図は対数曲線で、比2で 2079.4415 m/s、段比 5.2632（正確値 10000/1900）で 4982.1936 m/s、比10で 6907.7553 m/s、必要比 21.2730 で予算 9172.3180 m/s、比30で 10203.5921 m/s です。1段式の点（比 9.1743）は予算線の下、2段式の等価点（比 27.7008）は予算線の上にあります。B の δ-r_p 図は、1 Rj で 158.6692°、6 Rj で 129.5361°、20 Rj で 95.4416° で、脱出閾値 160.2687° の線より下にあります。C の v_helio-δ 図は、δ = 0° で 7419.2871 m/s、90° で 14230.0237 m/s、129.5361° で 17214.9224 m/s、180° で 18706.7187 m/s で、脱出速度 18473.8759 m/s の線を越えるのは大きな δ の側だけです。D の棒図は 1段式 6649.2222 m/s と 2段式 9964.3872 m/s を予算線 9172.3180 m/s と比べます。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:Δv-質量比図</td><td>比21.2730で9172.3180 m/s</td><td>対数曲線</td></tr>
+<tr><td>B:δ-r_p図</td><td>6Rjで129.5361°</td><td>脱出線160.2687°</td></tr>
+<tr><td>C:v_helio-δ図</td><td>180°で18706.7187 m/s</td><td>脱出線18473.8759</td></tr>
+<tr><td>D:Δvの棒</td><td>9964.3872対6649.2222 m/s</td><td>予算線9172.3180</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rocketGravityAssistAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Δv-質量比の対数曲線と予算線、δ-r_p図と脱出閾値線、v_helio-δ図と脱出速度線、1段・2段のΔvの棒。"></svg>
+<script type="application/json" id="scene-rocketGravityAssistAuditMap-graph">{"type":"rocketGravityAssistAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"MjKg":1.898e+27,"RjM":69911000,"uChem":3000,"epsStruct":0.1,"mTotalKg":100000,"mPayloadKg":1000,"mStage1WetKg":90000,"mStage2WetKg":9000,"burnTimeS":180,"leoAltM":400000,"dvLoss":1500,"aJAU":5.2,"mScKg":1000,"rpRJ":6,"uIon":30000,"fIon":0.1,"uVaryA":4500,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「曲線と線が判定を語る」です。必要比の点が予算線にあること、1 Rj の点が脱出閾値より下にあること、v_helio の端点が脱出線を挟むことが監査点です。監査の手順は「21.2730の点を言ったか」「6 Rj の点を言ったか」「曲線の端点がパネル内であることを言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>必要比 21.2730、δ = 129.5361°、脱出閾値 160.2687°です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は対数曲線で必要比 21.2730 が予算線、B は 6 Rj で 129.5361°・1 Rj でも脱出閾値 160.2687° 未満、C は 180° で 18706.7187 m/s、D は 2段式が予算線を越えることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①Δvを線形近似 u(m0−mf)/mf で計算する：比10で 27000.0000 m/s と <strong>3.9087 倍</strong>の過大評価です（正しくは対数で 6907.7553 m/s）。②構造質量を忘れて mf = ペイロードのみにする：13815.5106 m/s と <strong>2.0778 倍</strong>の過大評価です（正しくは 6649.2222 m/s で予算に届きません）。③Δv予算を軌道速度だけにする：必要比 12.9027 と <strong>1.6487 倍</strong>の過小評価です（正しくは損失込みで 21.2730）。④段を分けてもΔvは同じとする：6649.2222 m/s に対して正しくは 9964.3872 m/s で <strong>1.4986 倍</strong>です（構造を捨てることが効きます）。⑤木星到着速度を出発速度のまま使う：v∞ = 25517.2900 m/s と <strong>4.5214 倍</strong>の過大評価です（正しくは vis-viva で 7419.2871 m/s、v∞ = 5643.7158 m/s）。⑥重力アシストの利得は常に 2v∞ とする：11287.4316 m/s と <strong>1.1523 倍</strong>の過大評価です（正しくは 9795.6353 m/s。ベクトル変化 10210.4921 m/s とも別物です）。⑦δ = 180° で太陽系を脱出するとする：18706.7187 m/s に対して正しくは 17214.9224 m/s で <strong>1.0867 倍</strong>の差ですが、結論は束縛軌道（a = 19.7491 AU）に変わります。⑧電気推進は Isp 10倍だからΔvも即座に10倍とする：49821.9362 m/s に対して1年では 3155.7600 m/s で <strong>15.7876 倍</strong>のずれです（推力と時間の監査が要ります）。⑦は結論が変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①線形近似・②構造忘れ</td><td>27000.0000 対 6907.7553・13815.5106 対 6649.2222 m/s</td><td>3.9087倍・2.0778倍</td></tr>
+<tr><td>③損失忘れ・④段分け無効</td><td>12.9027 対 21.2730・6649.2222 対 9964.3872 m/s</td><td>1.6487倍・1.4986倍</td></tr>
+<tr><td>⑤到着速度据置・⑥利得2v∞</td><td>25517.2900 対 5643.7158・11287.4316 対 9795.6353 m/s</td><td>4.5214倍・1.1523倍</td></tr>
+<tr><td>⑦δ180°脱出・⑧電気推進即時</td><td>18706.7187 対 17214.9224・49821.9362 対 3155.7600 m/s</td><td>1.0867倍・15.7876倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rocketGravityAssistAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。27000.0000対6907.7553m/s、25517.2900対5643.7158m/sなど8組と倍率。"></svg>
+<script type="application/json" id="scene-rocketGravityAssistAuditMap-trap">{"type":"rocketGravityAssistAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"MjKg":1.898e+27,"RjM":69911000,"uChem":3000,"epsStruct":0.1,"mTotalKg":100000,"mPayloadKg":1000,"mStage1WetKg":90000,"mStage2WetKg":9000,"burnTimeS":180,"leoAltM":400000,"dvLoss":1500,"aJAU":5.2,"mScKg":1000,"rpRJ":6,"uIon":30000,"fIon":0.1,"uVaryA":4500,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。対数、構造質量、損失、段分け、vis-viva、ベクトル和、近木点、推力と時間が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「⑦で結論が束縛軌道に変わることを言ったか」です。次の⑦では、観測から質量比と近木点へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Δv = 9964.3872 m/s、δ = 129.5361°、C3 = 77.3004 km²/s²です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①27000.0000 対 6907.7553 m/s（3.9087 倍）、②13815.5106 対 6649.2222 m/s（2.0778 倍）、③12.9027 対 21.2730（1.6487 倍）、④6649.2222 対 9964.3872 m/s（1.4986 倍）、⑤25517.2900 対 5643.7158 m/s（4.5214 倍）、⑥11287.4316 対 9795.6353 m/s（1.1523 倍）、⑦18706.7187 対 17214.9224 m/s（1.0867 倍・束縛）、⑧49821.9362 対 3155.7600 m/s（15.7876 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から質量比・近木点・燃焼へ戻る</h2>
+<p>逆算を監査します。Δv = 9964.3872 m/s からは等価1段比 27.7008 が戻り、最終質量 mf = <strong>3610.0000 kg</strong> が戻ります。構造+ペイロード 10900.0000 kg 未満であるため、1段式では不可能という判定になります。δ = 129.5361° からは e = 1/sin(δ/2) = 1.1055 を経て近木点 <strong>6.0000 Rj</strong> が戻ります。新軌道 a_new = 19.7491 AU からは vis-viva で太陽中心速度 <strong>17214.9224 m/s</strong> が戻り、δ = 129.5361° の往復が一致します。C3 = 77.3004 km²/s² からは v∞ = 8792.0631 m/s を経て LEO 出発燃焼 <strong>6292.9711 m/s</strong> が戻ります。各段Δv = 4982.1936 m/s からは比 5.2632 を経て段質量（10000.0000/1900.0000 kg）の往復が一致します。感度は、Δv が +1.0000% ずれると等価比は <strong>1.0338 倍</strong>、δ が +1.0000° ずれると近木点は <strong>0.9575 倍</strong>、C3 が +1.0000% ずれると出発燃焼は 1.0044 倍です。δ の誤差は近木点に効くので、転向角の測定精度が近木点の精度を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δvからのmf</td><td>3610.0000 kg</td><td>1段不可能の判定</td></tr>
+<tr><td>δからのr_p</td><td>6.0000 Rj</td><td>e経由の往復</td></tr>
+<tr><td>a_newからのv</td><td>17214.9224 m/s</td><td>vis-vivaの往復</td></tr>
+<tr><td>C3からの燃焼</td><td>6292.9711 m/s</td><td>v∞経由の往復</td></tr>
+<tr><td>感度</td><td>1.0338倍・0.9575倍</td><td>Δv+1%・δ+1°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rocketGravityAssistAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Δvからmf3610.0000kg、δからr_p6.0000Rj、a_newからv17214.9224m/s、C3から燃焼6292.9711m/s、逆算値の棒。"></svg>
+<script type="application/json" id="scene-rocketGravityAssistAuditMap-inverse">{"type":"rocketGravityAssistAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"MjKg":1.898e+27,"RjM":69911000,"uChem":3000,"epsStruct":0.1,"mTotalKg":100000,"mPayloadKg":1000,"mStage1WetKg":90000,"mStage2WetKg":9000,"burnTimeS":180,"leoAltM":400000,"dvLoss":1500,"aJAU":5.2,"mScKg":1000,"rpRJ":6,"uIon":30000,"fIon":0.1,"uVaryA":4500,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。mf の往復、r_p の往復、v の往復、燃焼の往復、段質量の往復が監査点です。監査の手順は「5つの経路で元の値が戻ることを言ったか」「感度の 1.0338 倍と 0.9575 倍を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>mf = 3610.0000 kg、r_p = 6.0000 Rj、燃焼 6292.9711 m/sです。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Δv から mf = 3610.0000 kg、δ から r_p = 6.0000 Rj、a_new から v = 17214.9224 m/s、C3 から燃焼 6292.9711 m/s、各段Δv から比 5.2632 が戻り、感度は Δv+1% で 1.0338 倍・δ+1° で 0.9575 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：推進剤と向きと近木点が答えを動かす</h2>
+<p>変化と極限を監査します。変化Aは高性能化学推進 u = 4500.0000 m/s です。比10で 10361.6329 m/s、1段式は <strong>9973.8333 m/s</strong> と予算 9172.3180 m/s を <strong>801.5153 m/s</strong> 上回り、1段式が可能になる結論変化です。2段式は 14946.5809 m/s、必要比は 7.6775 です。変化Bは追い越し側（減速アシスト）です。v∞ が接線+方向（太陽中心 18706.7187 m/s）で前方通過し δ = 129.5361° 転向すると、接線成分 9470.4148 m/s・動径成分 4352.5669 m/s から <strong>10422.7441 m/s</strong> へ <strong>8283.9747 m/s</strong> 減速し、a = 3.8140 AU、周期 7.4487 年、e = 0.5324、近日点 1.7836 AU と内側へ落ちます（太陽探査の減速アシストです）。変化Cは近木点距離です。20 Rj では δ = 95.4416°、太陽中心速度 14713.1275 m/s、利得 7293.8403 m/s、a = 7.1096 AU、周期 18.9570 年です。1 Rj（表面すれすれの理論値）では δ = 158.6692°、18434.7640 m/s、a = 614.6852 AU と束縛のままで、脱出速度に 39.1119 m/s 届きません。極限 δ → 180°（r_p → 0）では 18706.7187 m/s、太陽に対する双曲線余剰は 2942.3180 m/s です。光子推進（u = c）では Δv = 9964.3872 m/s に必要な比は 1.00003324（推進剤分率 3.3236×10⁻⁵）ですが、推力あたり電力 Fc/2 が巨大で実用になりません。質量比を無限にしてもΔvは対数でしか伸びません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:u=4500</td><td>1段式 9973.8333 m/s</td><td>予算超過・結論変化</td></tr>
+<tr><td>B:減速アシスト</td><td>10422.7441 m/s・a=3.8140 AU</td><td>8283.9747 m/s減速</td></tr>
+<tr><td>C:r_p=20Rj・1Rj</td><td>14713.1275・18434.7640 m/s</td><td>1Rjでも束縛</td></tr>
+<tr><td>極限δ→180°</td><td>18706.7187 m/s・余剰 2942.3180 m/s</td><td>r_p→0の理論上限</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rocketGravityAssistAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。u=4500で1段式9973.8333m/sが予算を超え、減速アシストで10422.7441m/s、1Rjでも18434.7640m/sで束縛のまま。"></svg>
+<script type="application/json" id="scene-rocketGravityAssistAuditMap-limit">{"type":"rocketGravityAssistAuditMap","G":6.674e-11,"MsunKg":1.989e+30,"MearthKg":5.972e+24,"RearthM":6371000,"auM":149600000000,"yearS":31557600,"cL":299800000,"MjKg":1.898e+27,"RjM":69911000,"uChem":3000,"epsStruct":0.1,"mTotalKg":100000,"mPayloadKg":1000,"mStage1WetKg":90000,"mStage2WetKg":9000,"burnTimeS":180,"leoAltM":400000,"dvLoss":1500,"aJAU":5.2,"mScKg":1000,"rpRJ":6,"uIon":30000,"fIon":0.1,"uVaryA":4500,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「u・向き・r_p の3つの変化を分ける」です。予算との大小の経路、減速のベクトル経路、近木点と脱出閾値の大小、光子推進の比の経路が監査点です。監査の手順は「801.5153 m/sの超過を言ったか」「8283.9747 m/sの減速を言ったか」「1 Rj でも束縛であることを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>u = 4500.0000 m/s で1段式が可能になり、減速アシストで 10422.7441 m/s、1 Rj でも脱出速度に 39.1119 m/s 届かず束縛軌道です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ u = 4500.0000 m/s で1段式 9973.8333 m/s（予算を 801.5153 m/s超過・結論変化）、減速アシストで 10422.7441 m/s（8283.9747 m/s減速・a = 3.8140 AU）、1 Rj で 18434.7640 m/s（脱出に 39.1119 m/s届かず束縛）、極限 18706.7187 m/sであることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：ロケット推進と重力アシストを監査しました。①ロケット方程式では、質量比10で 6907.7553 m/s と2段式 9964.3872 m/s を見ました。②段構成とΔv予算では、予算 9172.3180 m/s と必要比 21.2730 を見ました。③惑星間遷移では、C3 = 77.3004 km²/s² と到着 v∞ = 5643.7158 m/s を見ました。④重力アシストでは、δ = 129.5361° と太陽中心速度 17214.9224 m/s、束縛軌道 a = 19.7491 AU を見ました。⑤グラフでは、対数曲線と脱出線を見ました。⑥罠では、線形近似・構造忘れ・損失忘れ・段分け無効・到着速度据置・利得2v∞・δ180°脱出・電気推進即時の8つの取り違えを数値で見ました。⑦逆算では、mf = 3610.0000 kg と r_p = 6.0000 Rj の往復を見ました。⑧変化と極限では、u = 4500.0000 m/s の結論変化と減速アシストを見ました。質量比が速度を決め、惑星が進路を曲げる、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="orbit-transfer-map.html">組み合わせ問題IA：切り分けマップ第56問 人工衛星の軌道乗り換え：円軌道の監査→噴射1の監査→楕円航行の監査→噴射2の監査→エネルギーの監査→時間の監査→罠と変奏の監査→逆算測定</a>（第56問とは違い、第56問は地球周回軌道の乗り換えの監査で、本問は惑星間遷移の監査です）、<a href="momentum-impulse-audit-map.html">組み合わせ問題IS：切り分けマップ第74問 運動量と力積の監査——保存するかどうかは系の選び方で決まる：切り分けマップ→力積の監査→F-t面積の監査→衝突の監査→系の切り分けの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第74問とは違い、第74問は運動量保存と系の選び方の監査で、本問はロケット方程式と木星の反動の監査です）、<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は惑星の軌道と温度の監査で、本問は探査機の軌道遷移の監査です）</p>
+<p>前問：<a href="comet-tail-audit-map.html">組み合わせ問題LW：切り分けマップ第156問 彗星と尾の監査——軌道が活動を決め、光が塵を運ぶ：切り分けマップ→軌道とケプラーの監査→昇華と活動の監査→尾と放射圧の監査→明るさと流星群の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRocketGravityAssistAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
