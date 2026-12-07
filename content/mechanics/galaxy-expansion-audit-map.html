@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題LN：切り分けマップ第147問 銀河と宇宙膨張の監査——距離のはしごが膨張を測り、赤方偏移が過去を測る：切り分けマップ→距離のはしごの監査→標準光源の監査→超新星とハッブル則の監査→赤方偏移の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題LN：切り分けマップ第147問 銀河と宇宙膨張の監査——距離のはしごが膨張を測り、赤方偏移が過去を測る：切り分けマップ→距離のはしごの監査→標準光源の監査→超新星とハッブル則の監査→赤方偏移の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+<p>銀河と宇宙膨張を監査します。設定は、ハッブル定数 H0 = 70.0000 km/s/Mpc、光速 c = 299792.4580 km/s、1 pc = 3.2616 光年、1 pc = 206264.8060 AU、1 pc = 3.0857×10¹⁶ m（厳密値 3.0856775814913673×10¹⁶ m）、宇宙背景放射の現在温度 T0 = 2.7250 K、セファイドの周期―光度関係 M = −2.7600·log10(P) − 1.4000（P は日、与件の関係式）、Ia型超新星の絶対等級 M = −19.3000（標準光源）、銀河の回転速度 220.0000 km/s（平坦）、G = 6.6743×10⁻¹¹、太陽質量 Msun = 1.9885×10³⁰ kg、Hα 線 656.3000 nm、アンドロメダ銀河は距離 0.7800 Mpc・観測速度 −110.0000 km/s（接近）、球状星団の年齢 12.0000 Gyr（モデル値）、ΛCDM の宇宙年齢 13.8000 Gyr（モデル値）、1年 = 31557600 秒（365.2500日）です。求めるものは、(1) 距離のはしご（年周視差）、(2) 標準光源（セファイドと距離指数）、(3) 超新星とハッブル則、(4) 赤方偏移の監査、(5) グラフの形（回転曲線と暗黒物質を含む）、(6) 罠8つ、(7) 測定からの逆算（CMB温度の逆算を含む）、(8) 変化と極限（ハッブル時間と宇宙年齢を含む）、です。答えの一部は先に言っておくと、セファイド（P = 10.0000 日・m = 25.0000）までの距離は <strong>6.7920 Mpc</strong>、100.0000 Mpc の銀河は <strong>7000.0000 km/s</strong> で後退し z = <strong>0.0233</strong>、z = 1.0000 では光が出たときの宇宙は現在の <strong>0.5000 倍</strong> の大きさで CMB 温度は <strong>5.4500 K</strong>、回転曲線が平坦なことから 25.0000 kpc 以内の質量は <strong>2.8133×10¹¹ Msun</strong>、ハッブル時間 1/H0 は <strong>13.9685 Gyr</strong> です。核心は、<strong>距離のはしごが膨張を測り、赤方偏移が過去を測る</strong>という切り分けです。LM（恒星）とは違い、LM は恒星1個ずつの光度・寿命・距離の監査で、本問はその距離の物差しを銀河と宇宙全体へ伸ばす監査です。LL（惑星とケプラーの法則）とは違い、LL は太陽を回る惑星の軌道の監査で、本問は銀河の回転と宇宙の膨張の監査です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「z·c が後退速度だ」と思うこと</strong>です。z = 2.0000 では z·c = 599584.9160 km/s で光速を超えますが、相対論的 β = 0.8000 で速度は 239833.9664 km/s です。2つ目は、<strong>「宇宙は爆発で、私たちが中心だ」と思うこと</strong>です。100.0000 Mpc 離れた銀河 B から見ても、私たちは 7000.0000 km/s で後退して見えます。中心はありません。3つ目は、<strong>「アンドロメダが近づくのは膨張と矛盾する」と思うこと</strong>です。0.7800 Mpc でのハッブル流は +54.6000 km/s しかなく、固有速度 −164.6000 km/s が勝って観測は −110.0000 km/s になります。重力で束縛された近傍では膨張より固有運動が勝ちます。</p>
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、d[pc] = 1/p[″]、1 pc = 206264.8060 AU（1″ の tan の逆数 206264.8062 と丸めの範囲で一致）、セファイド M = −2.7600·log10(P) − 1.4000、距離指数 μ = 5·log10(d/10 pc)、m = M + μ、1等級 = 2.5119 倍（10倍遠いと +5.0000 等級でフラックス100分の1）、Ia型超新星は M = −19.3000 の標準光源、v = H0·d、1 + z = λobs/λemit = a_now/a_emit、β = ((1+z)²−1)/((1+z)²+1)、a_emit = 1/(1+z)、囲まれた質量 M(&lt;r) = v²r/G、CMB 温度 T(z) = T0(1+z)、ハッブル時間 tH = 1/H0、ハッブル距離 DH = c/H0、物質のみモデル（モデルと明記）の共動距離 Dc = (2c/H0)(1−1/√(1+z)) と見返し時間 tL = (2/(3H0))(1−(1+z)^−1.5) です。物質のみモデルの年齢 2/(3H0) = 9.3123 Gyr は球状星団の年齢 12.0000 Gyr より短いので、このモデルだけでは足りず Λ が要る、という監査をします。LM のシリウス視差 378.7879 mas（d = 2.6400 pc）とセファイド逆算 6792036.3262 pc は本問の再計算と一致します（実ファイルの数値を確認済み）。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。z は厳密値（7000.0000/c = 0.02334949…）で計算し、表示は 0.0233 とします。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>セファイド距離（P=10日・m=25）</td><td>6792036.3262 pc = 6.7920 Mpc</td><td>μ=29.1600（LM逆算と一致）</td></tr>
+<tr><td>100Mpcの後退速度とz</td><td>7000.0000 km/s・z=0.0233</td><td>v=H0·d・z=v/c（近似）</td></tr>
+<tr><td>z=1のβと速度</td><td>0.6000・179875.4748 km/s</td><td>β=((1+z)²−1)/((1+z)²+1)</td></tr>
+<tr><td>25kpc以内の質量</td><td>2.8133×10¹¹ Msun</td><td>M=v²r/G（平坦な回転）</td></tr>
+<tr><td>CMB温度（z=1100）</td><td>3000.2250 K</td><td>T0(1+z)（再結合の監査）</td></tr>
+<tr><td>ハッブル時間・距離</td><td>13.9685 Gyr・4282.7494 Mpc</td><td>1/H0・c/H0</td></tr>
+</table>
+<p>土台になっている問題：<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は恒星の光度と寿命の監査で、本問は LM の距離と等級の物差しを銀河まで伸ばす監査です。LM のシリウス視差 378.7879 mas とセファイド逆算 6.7920 Mpc は本問の再計算と一致します）、<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は惑星の軌道と温度の監査で、本問は銀河の回転曲線と膨張の監査です。LL の円軌道速度 √(GM/a) が距離とともに落ちる形が、⑤で回転曲線のケプラー落下との対照になります）、<a href="doppler-audit-map.html">組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IP とは違い、IP は媒質に対する運動の音ドップラーの監査で、本問の赤方偏移は空間そのものの伸びによるもので、音源・観測者・媒質の切り分けとは別物です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で距離のはしごを監査します。②で標準光源を監査します。③で超新星とハッブル則を監査します。④で赤方偏移を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①距離のはしごの監査</td><td>d=1/p</td><td>視差の届く範囲</td><td><strong>1000.0000 pc</strong></td></tr>
+<tr><td>②標準光源の監査</td><td>μ=5·log10(d/10pc)</td><td>セファイドと等級</td><td><strong>6.7920 Mpc</strong></td></tr>
+<tr><td>③超新星とハッブル則の監査</td><td>v=H0·d</td><td>膨張の直線</td><td><strong>7000.0000 km/s</strong></td></tr>
+<tr><td>④赤方偏移の監査</td><td>1+z=a_now/a_emit</td><td>空間の伸びとβ</td><td><strong>0.6000</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>v-d・m-logd・回転・β-z</td><td>曲線の束を読む</td><td><strong>220.0000 km/s</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>599584.9160 km/s</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測から宇宙へ戻る</td><td>d・z・T・Mの逆算</td><td><strong>3000.2250 K</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>H0の変化とz→∞</td><td>答えの移動</td><td><strong>13.9685 Gyr</strong></td></tr>
+</table>
+<svg class="fig" data-scene="scene-galaxyExpansionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。視差1000.0000pc、セファイド6.7920Mpc、ハッブル則7000.0000、赤方偏移0.6000、回転曲線220.0000、罠599584.9160、逆算3000.2250K、ハッブル時間13.9685と距離のはしごの対数棒。"></svg>
+<script type="application/json" id="scene-galaxyExpansionAuditMap-map">{"type":"galaxyExpansionAuditMap","H0":70,"cKms":299792.458,"pcLy":3.2616,"T0cmb":2.725,"cepSlope":-2.76,"cepConst":-1.4,"snM":-19.3,"vRot":220,"G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"secYr":31557600,"lamHa":656.3,"pcAU":206264.806,"siriusDPc":2.64,"cepInvP":10,"cepInvM":25,"cep30M":22,"androDMpc":0.78,"androVobs":-110,"globAge":12,"lcdmAge":13.8,"phase":"map"}</script>
+<p>切り分けマップの監査をします。決め手は「距離」「明るさ」「赤方偏移」「時間」で切ることです。LM の恒星の距離と LL のケプラー速度は、どちらも本問の橋渡し量 d と v につながります。図では、8つのスライスと橋渡し量、距離のはしごの対数棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>視差の届く目安 1000.0000 pc とセファイド距離 6.7920 Mpc です。次の①では、距離のはしごの最初の段を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①視差 1000.0000 pc、②セファイド 6.7920 Mpc、③ハッブル則 7000.0000 km/s、④赤方偏移 β 0.6000、⑤回転曲線 220.0000 km/s、⑥罠 599584.9160 km/s、⑦逆算 3000.2250 K、⑧ハッブル時間 13.9685 Gyr と橋渡し量「d・m−M・z・a・H0・T(z)」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 距離のはしごの監査：視差は近傍の物差し</h2>
+<p>年周視差を監査します。地球の公転の両端（基線 1 AU の2倍の直径ではなく、視差 p は基線 1 AU に対する角度）から、d[pc] = 1/p[″] です。p = 1.0000″ で d = <strong>1.0000 pc = 3.2616 光年</strong>、p = 0.1000″ で <strong>10.0000 pc = 32.6160 光年</strong>、p = 0.0100″ で <strong>100.0000 pc = 326.1600 光年</strong>、p = 0.0010″ で <strong>1000.0000 pc = 3261.6000 光年</strong>、p = 0.0001″ で <strong>10000.0000 pc = 32616.0000 光年</strong> です。1 pc の定義は、1 AU が 1″ に見える距離で、1/tan(1″) = <strong>206264.8062 AU</strong> となり、与件 206264.8060 AU と丸めの範囲で一致します。シリウス（LM の d = 2.6400 pc）では p = 1000/2.6400 = <strong>378.7879 mas</strong> で、LM の値と一致します。視差が届くのは約 10000.0000 pc までで、銀河の距離（Mpc の桁）には桁が足りません。だから次の②で標準光源が要ります。図の三角形は模式で、角度は誇張しています。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>p=1.0000″・0.1000″</td><td>1.0000 pc・10.0000 pc</td><td>d=1/p（3.2616・32.6160光年）</td></tr>
+<tr><td>p=0.0100″・0.0010″</td><td>100.0000 pc・1000.0000 pc</td><td>326.1600・3261.6000光年</td></tr>
+<tr><td>p=0.0001″</td><td>10000.0000 pc</td><td>32616.0000光年（視差の限界の目安）</td></tr>
+<tr><td>シリウス視差</td><td>378.7879 mas</td><td>1000/2.6400（LM引用と一致）</td></tr>
+<tr><td>1pcの定義</td><td>206264.8062 AU</td><td>1/tan(1″)（与件206264.8060と一致）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-galaxyExpansionAuditMap-parallax" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="距離のはしごの監査。地球1月・7月と星の三角形（模式）と、p=1.0000″で3.2616光年、0.1000″で32.6160光年、0.0100″で326.1600光年、0.0010″で3261.6000光年、0.0001″で32616.0000光年の対数棒。"></svg>
+<script type="application/json" id="scene-galaxyExpansionAuditMap-parallax">{"type":"galaxyExpansionAuditMap","H0":70,"cKms":299792.458,"pcLy":3.2616,"T0cmb":2.725,"cepSlope":-2.76,"cepConst":-1.4,"snM":-19.3,"vRot":220,"G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"secYr":31557600,"lamHa":656.3,"pcAU":206264.806,"siriusDPc":2.64,"cepInvP":10,"cepInvM":25,"cep30M":22,"androDMpc":0.78,"androVobs":-110,"globAge":12,"lcdmAge":13.8,"phase":"parallax"}</script>
+<p>距離のはしごの監査をします。決め手は「p と d は逆数で、p·d = 1.0000」です。LM 引用との一致、1 pc の定義の往復、対数棒の単調性が監査点です。監査の手順は「d = 1/p の別経路を再現したか」「206264.8062 AU の定義を言ったか」「視差の届く範囲と Mpc の桁の差を言ったか」です。次の②では、明るさで距離を測る物差しを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>シリウス p = 378.7879 mas、視差の目安 10000.0000 pc です。次の②では、セファイドと距離指数で銀河までの距離を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① d = 1/p で 1.0000 pc・10.0000 pc・100.0000 pc・1000.0000 pc・10000.0000 pc（光年では 3.2616・32.6160・326.1600・3261.6000・32616.0000）、1 pc = 206264.8062 AU（tan1″ の逆数）、シリウス p = 378.7879 mas（LM 引用と一致）、視差は約 10000.0000 pc までで銀河には届かないことを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>② 標準光源の監査：周期が明るさを決める</h2>
+<p>セファイドと距離指数を監査します。周期―光度関係 M = −2.7600·log10(P) − 1.4000 から、P = 3.0000 日で M = <strong>−2.7169</strong>、P = 10.0000 日で <strong>−4.1600</strong>、P = 30.0000 日で <strong>−5.4769</strong>、P = 50.0000 日で <strong>−6.0892</strong> です。周期が長いほど明るい（M が小さい）のが監査点です。距離指数 μ = 5·log10(d/10 pc) は、d = 10.0000 pc で <strong>0.0000</strong>、100.0000 pc で <strong>5.0000</strong>、1000.0000 pc で <strong>10.0000</strong>、1.0000 Mpc で <strong>25.0000</strong>、10.0000 Mpc で <strong>30.0000</strong> です。10倍遠いと +5.0000 等級で、フラックスは100分の1です。1等級は <strong>2.5119 倍</strong> です。フラックス比の経路 −2.5·log10(F1/F2) でも同じ μ になることを検算します。セファイド P = 10.0000 日・m = 25.0000 では μ = 25.0000 − (−4.1600) = 29.1600 で、d = <strong>6792036.3262 pc = 6.7920 Mpc</strong> です。LM の逆算と同じ値です。P = 30.0000 日・m = 22.0000 では d = <strong>3128750.5042 pc = 3.1288 Mpc</strong> です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>セファイドM（P=3・10日）</td><td>−2.7169・−4.1600</td><td>−2.7600·log10(P)−1.4000</td></tr>
+<tr><td>セファイドM（P=30・50日）</td><td>−5.4769・−6.0892</td><td>長い周期ほど明るい</td></tr>
+<tr><td>距離指数μ（10pc・1Mpc・10Mpc）</td><td>0.0000・25.0000・30.0000</td><td>5·log10(d/10pc)</td></tr>
+<tr><td>1等級・10倍距離</td><td>2.5119倍・+5.0000等級</td><td>フラックス100分の1</td></tr>
+<tr><td>セファイド距離（P=10日・m=25）</td><td>6792036.3262 pc = 6.7920 Mpc</td><td>μ=29.1600（LM逆算と一致）</td></tr>
+<tr><td>セファイド距離（P=30日・m=22）</td><td>3128750.5042 pc = 3.1288 Mpc</td><td>μ=27.4769</td></tr>
+</table>
+<svg class="fig" data-scene="scene-galaxyExpansionAuditMap-cepheid" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="標準光源の監査。周期―光度直線上の点はP=3日で−2.7169、10日で−4.1600、30日で−5.4769、50日で−6.0892。距離指数は10pcで0.0000、100pcで5.0000、1000pcで10.0000、1Mpcで25.0000、10Mpcで30.0000。"></svg>
+<script type="application/json" id="scene-galaxyExpansionAuditMap-cepheid">{"type":"galaxyExpansionAuditMap","H0":70,"cKms":299792.458,"pcLy":3.2616,"T0cmb":2.725,"cepSlope":-2.76,"cepConst":-1.4,"snM":-19.3,"vRot":220,"G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"secYr":31557600,"lamHa":656.3,"pcAU":206264.806,"siriusDPc":2.64,"cepInvP":10,"cepInvM":25,"cep30M":22,"androDMpc":0.78,"androVobs":-110,"globAge":12,"lcdmAge":13.8,"phase":"cepheid"}</script>
+<p>標準光源の監査をします。決め手は「周期で M が決まり、m − M で距離が決まる」です。周期―光度直線の傾きが負であること、μ のフラックス経路との一致、LM 逆算との一致が監査点です。監査の手順は「−2.5·log10 のフラックス経路を再現したか」「10倍で +5.0000 等級を言ったか」「μ の往復で元の距離に戻るか」です。次の③では、もっと遠くまで届く標準光源と膨張の直線を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>セファイド距離 6.7920 Mpc、μ(10 Mpc) = 30.0000 です。次の③では、Ia型超新星とハッブル則を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② セファイド M は P = 3.0000 日で −2.7169・10.0000 日で −4.1600・30.0000 日で −5.4769・50.0000 日で −6.0892（長い周期ほど明るい）、μ は 10.0000 pc で 0.0000・1.0000 Mpc で 25.0000・10.0000 Mpc で 30.0000、1等級 = 2.5119 倍、セファイド距離は 6792036.3262 pc = 6.7920 Mpc（LM 逆算と一致）と 3.1288 Mpc であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>③ 超新星とハッブル則の監査：原点を通る直線</h2>
+<p>Ia型超新星（M = −19.3000）とハッブル則 v = H0·d を監査します。d = 10.0000 Mpc では μ = 30.0000 で m = <strong>10.7000</strong>、v = <strong>700.0000 km/s</strong>、z ≈ v/c = <strong>0.0023</strong> です。d = 100.0000 Mpc では m = <strong>15.7000</strong>、v = <strong>7000.0000 km/s</strong>、z = <strong>0.0233</strong> です。d = 1000.0000 Mpc では m = <strong>20.7000</strong>、v = <strong>70000.0000 km/s</strong>、z = <strong>0.2335</strong> です。z ≈ v/c は小さい z での近似で、1000.0000 Mpc では相対論的 β = 0.2068 との差が 11.4223% まで開きます（④で監査します）。v-d 図の直線は原点を通り、傾きが H0 = 70.0000 km/s/Mpc です。距離が10倍で v も10倍、m は +5.0000 等級です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>10Mpc：m・v・z</td><td>10.7000・700.0000 km/s・0.0023</td><td>μ=30.0000・v=H0·d</td></tr>
+<tr><td>100Mpc：m・v・z</td><td>15.7000・7000.0000 km/s・0.0233</td><td>μ=35.0000</td></tr>
+<tr><td>1000Mpc：m・v・z</td><td>20.7000・70000.0000 km/s・0.2335</td><td>μ=40.0000（近似の破れは④）</td></tr>
+<tr><td>直線の傾き</td><td>70.0000 km/s/Mpc</td><td>原点を通るv=H0·d</td></tr>
+</table>
+<svg class="fig" data-scene="scene-galaxyExpansionAuditMap-hubble" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="超新星とハッブル則の監査。v-d直線は原点を通り傾き70.0000、点は700.0000・7000.0000・70000.0000km/s。超新星の等級は10Mpcで10.7000、100Mpcで15.7000、1000Mpcで20.7000。"></svg>
+<script type="application/json" id="scene-galaxyExpansionAuditMap-hubble">{"type":"galaxyExpansionAuditMap","H0":70,"cKms":299792.458,"pcLy":3.2616,"T0cmb":2.725,"cepSlope":-2.76,"cepConst":-1.4,"snM":-19.3,"vRot":220,"G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"secYr":31557600,"lamHa":656.3,"pcAU":206264.806,"siriusDPc":2.64,"cepInvP":10,"cepInvM":25,"cep30M":22,"androDMpc":0.78,"androVobs":-110,"globAge":12,"lcdmAge":13.8,"phase":"hubble"}</script>
+<p>超新星とハッブル則の監査をします。決め手は「直線は原点を通り、傾きが H0」です。m の +5.0000 等級刻み、v の10倍刻み、z ≈ v/c が近似であることの明記が監査点です。監査の手順は「μ のフラックス経路を再現したか」「v/d = 70.0000 を確かめたか」「1000.0000 Mpc で近似が破れる予告を言ったか」です。次の④では、z そのものを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>100.0000 Mpc で v = 7000.0000 km/s・z = 0.0233、1000.0000 Mpc で z = 0.2335 です。次の④では、赤方偏移と相対論的 β を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 超新星 m は 10.0000 Mpc で 10.7000・100.0000 Mpc で 15.7000・1000.0000 Mpc で 20.7000、v は 700.0000・7000.0000・70000.0000 km/s、z は 0.0023・0.0233・0.2335（z ≈ v/c は近似）、v-d 直線は原点を通り傾き 70.0000 km/s/Mpc であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ 赤方偏移の監査：zは空間の伸び、vはβc</h2>
+<p>赤方偏移を監査します。1 + z = λobs/λemit = a_now/a_emit で、z は光が出てから宇宙が何倍に伸びたかを測ります。Hα 656.3000 nm は、100.0000 Mpc（厳密な z = 7000.0000/c）で <strong>671.6243 nm</strong>、z = 1.0000 で <strong>1312.6000 nm</strong>、z = 2.0000 で <strong>1968.9000 nm</strong> になります。相対論的 β = ((1+z)²−1)/((1+z)²+1) は、z = 0.5000 で <strong>0.3846（115304.7915 km/s）</strong>、z = 1.0000 で <strong>0.6000（179875.4748 km/s）</strong>、z = 2.0000 で <strong>0.8000（239833.9664 km/s）</strong>、z = 3.0000 で <strong>0.8824（264522.7571 km/s）</strong> です。素朴な z·c は z = 1.0000 で光速そのもの 299792.4580 km/s、z = 2.0000 で 599584.9160 km/s となり破綻します。小さい z では β ≈ z で、100.0000 Mpc では βc = <strong>6918.2986 km/s</strong> と 7000.0000 km/s の差は 81.7014 km/s（<strong>1.1672%</strong>）です。a_emit = 1/(1+z) は z = 1.0000 で <strong>0.5000</strong>、z = 2.0000 で <strong>0.3333</strong> です。IP の音ドップラーは媒質に対する運動の監査で、空間の伸びによる赤方偏移とは別物です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Hα波長（100Mpc・z=1・z=2）</td><td>671.6243・1312.6000・1968.9000 nm</td><td>656.3000(1+z)</td></tr>
+<tr><td>β（z=0.5・1・2・3）</td><td>0.3846・0.6000・0.8000・0.8824</td><td>((1+z)²−1)/((1+z)²+1)</td></tr>
+<tr><td>βc（z=1・z=2）</td><td>179875.4748・239833.9664 km/s</td><td>zcは299792.4580・599584.9160で破綻</td></tr>
+<tr><td>100Mpcの小さいz監査</td><td>6918.2986対7000.0000（差1.1672%）</td><td>β≈zの近似の誤差</td></tr>
+<tr><td>a_emit（z=1・z=2）</td><td>0.5000・0.3333</td><td>1/(1+z)（過去の宇宙の大きさ）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-galaxyExpansionAuditMap-redshift" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="赤方偏移の監査。Hα波長は静止656.3000、100Mpcで671.6243、z=1で1312.6000、z=2で1968.9000nm。βはz=0.5で0.3846、z=1で0.6000、z=2で0.8000、z=3で0.8824。"></svg>
+<script type="application/json" id="scene-galaxyExpansionAuditMap-redshift">{"type":"galaxyExpansionAuditMap","H0":70,"cKms":299792.458,"pcLy":3.2616,"T0cmb":2.725,"cepSlope":-2.76,"cepConst":-1.4,"snM":-19.3,"vRot":220,"G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"secYr":31557600,"lamHa":656.3,"pcAU":206264.806,"siriusDPc":2.64,"cepInvP":10,"cepInvM":25,"cep30M":22,"androDMpc":0.78,"androVobs":-110,"globAge":12,"lcdmAge":13.8,"phase":"redshift"}</script>
+<p>赤方偏移の監査をします。決め手は「z は空間の伸び、速度に直すなら βc」です。β の別経路 1−2/((1+z)²+1) との一致、λ/(656.3000) − 1 = z の往復、a(1+z) = 1.0000 が監査点です。監査の手順は「β の別経路を再現したか」「z·c の破綻を数値で言ったか」「IP の音ドップラーとの違いを言ったか」です。次の⑤では、4つの曲線を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>β(z=1) = 0.6000、a_emit = 0.5000、100.0000 Mpc の差 1.1672% です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Hα は 100.0000 Mpc で 671.6243 nm・z = 1.0000 で 1312.6000 nm・z = 2.0000 で 1968.9000 nm、β は 0.3846・0.6000・0.8000・0.8824（βc は 115304.7915・179875.4748・239833.9664・264522.7571 km/s）、z·c は z = 1.0000 で光速に達し破綻する、小さい z の差は 1.1672%、a_emit は 0.5000・0.3333 であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの曲線と暗黒物質</h2>
+<p>グラフを監査します。v-d 直線は原点を通る傾き 70.0000 の直線です。m-logd は傾き 5.0000 の直線で、m = 5.7000 + 5.0000·log10(d/Mpc) です（10.0000 Mpc で 10.7000、1000.0000 Mpc で 20.7000）。回転曲線は、観測が 220.0000 km/s で平坦なのに対し、質量が内側に集中していればケプラー落下 v ∝ 1/√r で、16.0000 kpc で <strong>155.5635 km/s</strong>、25.0000 kpc で <strong>124.4508 km/s</strong> まで落ちるはずです。LL の惑星の円軌道速度が距離とともに落ちる形と同じ切り分けです。平坦な回転からは M(&lt;r) = v²r/G で、8.0000 kpc 以内 <strong>9.0025×10¹⁰ Msun</strong>、16.0000 kpc 以内 <strong>1.8005×10¹¹ Msun</strong>、25.0000 kpc 以内 <strong>2.8133×10¹¹ Msun</strong> となり、質量は r に比例して増え続けます（比 <strong>3.1250</strong> 倍）。光る物質だけでは足りず、暗黒物質の監査になります。β-z 曲線は z = 1.0000 で 0.6000、z = 2.0000 で 0.8000 と 1.0000 に漸近し、素朴な z の直線（破線）は z = 1.0000 でパネルを出ます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>v-d直線・m-logd直線</td><td>傾き70.0000・傾き5.0000</td><td>原点通過・m=5.7000+5logd</td></tr>
+<tr><td>ケプラー落下（16・25kpc）</td><td>155.5635・124.4508 km/s</td><td>220√(8/r)（LLの速度の落ち方）</td></tr>
+<tr><td>M(<r)（8・16・25kpc）</td><td>9.0025×10¹⁰・1.8005×10¹¹・2.8133×10¹¹ Msun</td><td>v²r/G（比3.1250倍）</td></tr>
+<tr><td>β-z曲線（z=1・2）</td><td>0.6000・0.8000</td><td>1.0000に漸近（zの直線は破綻）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-galaxyExpansionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。v-d直線は700.0000・7000.0000・70000.0000、m-logdは10.7000・15.7000・20.7000、回転曲線は平坦220.0000対ケプラー155.5635・124.4508、β-z曲線は0.6000・0.8000。"></svg>
+<script type="application/json" id="scene-galaxyExpansionAuditMap-graph">{"type":"galaxyExpansionAuditMap","H0":70,"cKms":299792.458,"pcLy":3.2616,"T0cmb":2.725,"cepSlope":-2.76,"cepConst":-1.4,"snM":-19.3,"vRot":220,"G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"secYr":31557600,"lamHa":656.3,"pcAU":206264.806,"siriusDPc":2.64,"cepInvP":10,"cepInvM":25,"cep30M":22,"androDMpc":0.78,"androVobs":-110,"globAge":12,"lcdmAge":13.8,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「直線の傾きと、平坦か落下か」です。ケプラー落下で v²r が一定になること、囲まれた質量の kpc 単位 G の経路との一致、曲線の端点がパネル内にあることが監査点です。監査の手順は「m = 5.7000 + 5.0000·logd を再現したか」「M ∝ r を言ったか」「β-z 曲線の漸近を言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>M(&lt;25 kpc) = 2.8133×10¹¹ Msun、質量比 3.1250 倍、β(z=2) = 0.8000 です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ v-d 直線は原点を通り傾き 70.0000、m-logd は m = 5.7000 + 5.0000·logd、回転は平坦 220.0000 km/s 対ケプラー落下 155.5635・124.4508 km/s、M(&lt;r) は 9.0025×10¹⁰・1.8005×10¹¹・2.8133×10¹¹ Msun で比 3.1250 倍（暗黒物質の監査）、β-z 曲線は 0.6000・0.8000 で 1.0000 に漸近することを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①z·c を速度にする（z = 2.0000）：誤り 599584.9160 km/s、正しくは βc = 239833.9664 km/s です。②z·c（z = 1.0000）：誤り 299792.4580 km/s（光速そのもの）、正しくは 179875.4748 km/s です。③アンドロメダの接近は膨張と矛盾する：ハッブル流だけなら +54.6000 km/s ですが、固有速度 −164.6000 km/s が勝ち観測は −110.0000 km/s です。束縛系では矛盾しません。④距離指数を 2.5·log で計算する：100.0000 Mpc で誤り μ = 17.5000（m = −1.8000）、正しくは μ = 35.0000（m = 15.7000）です。⑤膨張の中心は私たち：誤り 0.0000（中心だけが後退を見る主張）、正しくは B から見た私たちの後退も 7000.0000 km/s です。⑥後退は光速を超えられない：固有距離の増加率は 5000.0000 Mpc で 350000.0000 km/s = 1.1675c になり得ます。信号が光速を超えるのではありません。⑦μ の符号を取り違える：誤り d = 1.0000×10⁻⁶ pc、正しくは 1.0000×10⁸ pc です。⑧見返し時間は Dc/c だ：z = 1.0000 で誤り 8.1826 Gyr、正しくは物質のみモデルで 6.0199 Gyr です。光が進む間に空間が伸びるので、見返し時間は Dc/c より短くなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①zc（z=2）・②zc（z=1）</td><td>599584.9160対239833.9664・299792.4580対179875.4748 km/s</td><td>vはβc</td></tr>
+<tr><td>③アンドロメダ・④2.5log</td><td>54.6000対−110.0000 km/s・17.5000対35.0000</td><td>固有速度−164.6000・μは5log</td></tr>
+<tr><td>⑤中心・⑥光速上限</td><td>0.0000対7000.0000・299792.4580対350000.0000 km/s</td><td>中心なし・1.1675cの増加率</td></tr>
+<tr><td>⑦μの符号・⑧Dc/c</td><td>1.0000×10⁻⁶対1.0000×10⁸ pc・8.1826対6.0199 Gyr</td><td>符号・見返しはDc/cより短い</td></tr>
+</table>
+<svg class="fig" data-scene="scene-galaxyExpansionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。599584.9160対239833.9664km/s、299792.4580対179875.4748km/s、54.6000対−110.0000km/s、17.5000対35.0000、0.0000対7000.0000km/s、299792.4580対350000.0000km/s、1.0000×10⁻⁶対1.0000×10⁸pc、8.1826対6.0199Gyr。"></svg>
+<script type="application/json" id="scene-galaxyExpansionAuditMap-trap">{"type":"galaxyExpansionAuditMap","H0":70,"cKms":299792.458,"pcLy":3.2616,"T0cmb":2.725,"cepSlope":-2.76,"cepConst":-1.4,"snM":-19.3,"vRot":220,"G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"secYr":31557600,"lamHa":656.3,"pcAU":206264.806,"siriusDPc":2.64,"cepInvP":10,"cepInvM":25,"cep30M":22,"androDMpc":0.78,"androVobs":-110,"globAge":12,"lcdmAge":13.8,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。z は空間の伸びで速度は βc、μ は 5·log10、見返し時間と Dc/c は別物、が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「アンドロメダの固有速度 −164.6000 km/s を言ったか」「超光速の増加率と信号の違いを言ったか」です。次の⑦では、観測から宇宙へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>βc(z=2) = 239833.9664 km/s、固有速度 −164.6000 km/s、見返し 6.0199 Gyr です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①599584.9160 対 239833.9664 km/s、②299792.4580 対 179875.4748 km/s、③54.6000 対 −110.0000 km/s、④17.5000 対 35.0000、⑤0.0000 対 7000.0000 km/s、⑥299792.4580 対 350000.0000 km/s、⑦1.0000×10⁻⁶ 対 1.0000×10⁸ pc、⑧8.1826 対 6.0199 Gyr であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から宇宙へ戻る</h2>
+<p>逆算を監査します。v = 7000.0000 km/s から d = v/H0 = <strong>100.0000 Mpc</strong>、逆に H0 = 7000.0000/100.0000 = <strong>70.0000 km/s/Mpc</strong> が戻ります。m = 15.7000・M = −19.3000 から μ = 35.0000 で d = <strong>100.0000 Mpc</strong> が戻ります。λobs = 1312.6000 nm から z = 1312.6000/656.3000 − 1 = <strong>1.0000</strong>、a_emit = <strong>0.5000</strong> が戻ります。セファイド P = 10.0000 日・m = 25.0000 から d = <strong>6.7920 Mpc</strong> が戻ります。CMB 温度 T(z) = 2.7250(1+z) は z = 1.0000 で <strong>5.4500 K</strong>、z = 2.0000 で <strong>8.1750 K</strong>、z = 1100.0000 で <strong>3000.2250 K</strong> です。逆に T = 3000.2250 K から z = <strong>1100.0000</strong> が戻り、再結合（約3000 K）の監査になります。回転 v = 220.0000 km/s・r = 25.0000 kpc から M = <strong>2.8133×10¹¹ Msun</strong> が戻ります。視差 378.7879 mas から d = <strong>2.6400 pc</strong> が戻ります（LM 往復）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>v・mからの距離</td><td>100.0000 Mpc・100.0000 Mpc</td><td>d=v/H0・μ=35.0000</td></tr>
+<tr><td>λからのz・a</td><td>1.0000・0.5000</td><td>1312.6000/656.3000−1</td></tr>
+<tr><td>CMB温度（z=1・2・1100）</td><td>5.4500・8.1750・3000.2250 K</td><td>2.7250(1+z)</td></tr>
+<tr><td>Tからのz・視差からのd</td><td>1100.0000・2.6400 pc</td><td>3000.2250/2.7250−1・1000/378.7879</td></tr>
+<tr><td>回転からの質量</td><td>2.8133×10¹¹ Msun</td><td>v²r/G（25.0000kpc）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-galaxyExpansionAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。v7000.0000km/sからd100.0000Mpc、m15.7000からd100.0000Mpc、λ1312.6000nmからz1.0000・a0.5000、T3000.2250Kからz1100.0000、逆算値の棒。"></svg>
+<script type="application/json" id="scene-galaxyExpansionAuditMap-inverse">{"type":"galaxyExpansionAuditMap","H0":70,"cKms":299792.458,"pcLy":3.2616,"T0cmb":2.725,"cepSlope":-2.76,"cepConst":-1.4,"snM":-19.3,"vRot":220,"G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"secYr":31557600,"lamHa":656.3,"pcAU":206264.806,"siriusDPc":2.64,"cepInvP":10,"cepInvM":25,"cep30M":22,"androDMpc":0.78,"androVobs":-110,"globAge":12,"lcdmAge":13.8,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。H0 の往復、z の往復、T(z) の往復、LM 視差の往復が監査点です。監査の手順は「d = v/H0 と H0 = v/d の両方を言ったか」「T = 3000.2250 K から z = 1100.0000 を戻したか」「質量の往復を言ったか」です。次の⑧では、H0 が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>d = 100.0000 Mpc、z = 1100.0000、M = 2.8133×10¹¹ Msun です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ v = 7000.0000 km/s から d = 100.0000 Mpc・H0 = 70.0000 km/s/Mpc、m = 15.7000 から d = 100.0000 Mpc、λ = 1312.6000 nm から z = 1.0000・a = 0.5000、セファイドから d = 6.7920 Mpc、CMB 温度は 5.4500・8.1750・3000.2250 K で T から z = 1100.0000、回転から M = 2.8133×10¹¹ Msun、視差 378.7879 mas から d = 2.6400 pc が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：H0が答えを動かす</h2>
+<p>変化と極限を監査します。ハッブル時間 tH = 1/H0 = <strong>13.9685 Gyr</strong>、ハッブル距離 DH = c/H0 = <strong>4282.7494 Mpc</strong> です。物質のみモデルの年齢 2/(3H0) = <strong>9.3123 Gyr</strong> は球状星団の年齢 12.0000 Gyr より <strong>2.6877 Gyr</strong> 短く、このモデルだけでは足りません。ΛCDM の年齢 13.8000 Gyr（モデル値）は球状星団より長くなります。H0 の感度は、H0 = 67.4000 で tH = <strong>14.5073 Gyr</strong>・DH = <strong>4447.9593 Mpc</strong>、H0 = 73.0000 で tH = <strong>13.3944 Gyr</strong>・DH = <strong>4106.7460 Mpc</strong> です。H0 を2倍にすると tH = <strong>6.9842 Gyr</strong>・DH = <strong>2141.3747 Mpc</strong> と半分になります。物質のみモデルの見返し時間は z = 0.5000 で <strong>4.2433 Gyr</strong>、z = 1.0000 で <strong>6.0199 Gyr</strong>、z = 2.0000 で <strong>7.5202 Gyr</strong>、z = 1100.0000 で <strong>9.3121 Gyr</strong> です。共動距離は z = 1.0000 で <strong>2508.7765 Mpc</strong> です。極限 z → ∞ では β → 1.0000（z = 10.0000 で <strong>0.9836</strong>、z = 100.0000 で <strong>0.9998</strong>）、a → 0.0000（z = 1100.0000 で <strong>0.0009</strong>）、T → ∞ です。距離が10倍になると m は +5.0000 等級、v は10.0000倍です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>tH・DH（H0=70）</td><td>13.9685 Gyr・4282.7494 Mpc</td><td>1/H0・c/H0</td></tr>
+<tr><td>物質のみ年齢・球状星団との差</td><td>9.3123 Gyr・−2.6877 Gyr</td><td>2/(3H0)（Λが要る）</td></tr>
+<tr><td>H0感度（67.4・73.0）</td><td>14.5073・13.3944 Gyr</td><td>DHは4447.9593・4106.7460 Mpc</td></tr>
+<tr><td>見返し（z=0.5・1・2・1100）</td><td>4.2433・6.0199・7.5202・9.3121 Gyr</td><td>物質のみモデル</td></tr>
+<tr><td>βの極限（z=10・100）</td><td>0.9836・0.9998</td><td>z→∞で1.0000・a→0.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-galaxyExpansionAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。tHはH0=67.4で14.5073、73.0で13.3944Gyr、DHは4447.9593・4106.7460Mpc、年齢は物質のみ9.3123・球状星団12.0000・ΛCDM13.8000Gyr、見返しは6.0199・7.5202Gyr、βは0.9836・0.9998。"></svg>
+<script type="application/json" id="scene-galaxyExpansionAuditMap-limit">{"type":"galaxyExpansionAuditMap","H0":70,"cKms":299792.458,"pcLy":3.2616,"T0cmb":2.725,"cepSlope":-2.76,"cepConst":-1.4,"snM":-19.3,"vRot":220,"G":6.6743e-11,"MsunKg":1.98847e+30,"pcM":3.085677581491367e+16,"secYr":31557600,"lamHa":656.3,"pcAU":206264.806,"siriusDPc":2.64,"cepInvP":10,"cepInvM":25,"cep30M":22,"androDMpc":0.78,"androVobs":-110,"globAge":12,"lcdmAge":13.8,"phase":"limit"}</script>
+<p>変化と極限の監査をします。決め手は「tH は H0 の逆数で動き、物質のみ年齢は球状星団より短い」です。ハッブル時間の DH/c 経路との一致、年齢の大小（物質のみ &lt; 球状星団 &lt; ΛCDM）、見返し &lt; Dc/c が監査点です。監査の手順は「tH の別経路を再現したか」「H0×2 で半分になることを言ったか」「β → 1.0000 の極限を言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>tH = 13.9685 Gyr、物質のみ年齢 9.3123 Gyr は球状星団 12.0000 Gyr より短く Λ が要り、z → ∞ で β → 1.0000・a → 0.0000 です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ tH = 13.9685 Gyr・DH = 4282.7494 Mpc、物質のみ年齢 9.3123 Gyr は球状星団 12.0000 Gyr より 2.6877 Gyr 短い（Λ が要る）、H0 = 67.4000 で 14.5073 Gyr・73.0000 で 13.3944 Gyr、H0×2 で tH = 6.9842 Gyr、見返しは 4.2433・6.0199・7.5202・9.3121 Gyr、β は z = 10.0000 で 0.9836・z = 100.0000 で 0.9998 と 1.0000 に漸近し a → 0.0000、d×10 で m は +5.0000 等級であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：銀河と宇宙膨張を監査しました。①距離のはしごでは、視差 d = 1/p と LM 引用との一致、視差の届く範囲を見ました。②標準光源では、セファイドの周期―光度関係と距離指数、LM 逆算との一致を見ました。③超新星とハッブル則では、原点を通る直線と傾き H0 を見ました。④赤方偏移では、z が空間の伸びであることと βc、小さい z の差 1.1672% を見ました。⑤グラフでは、4つの曲線と平坦な回転曲線から暗黒物質の監査を見ました。⑥罠では、z·c・中心・2.5log・Dc/c などの8つの取り違えを数値で見ました。⑦逆算では、d・H0・z・T・M の往復と CMB 温度の逆算を見ました。⑧変化と極限では、ハッブル時間 13.9685 Gyr と物質のみ年齢 9.3123 Gyr の不足、β → 1.0000 の極限を見ました。距離のはしごが膨張を測り、赤方偏移が過去を測る、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LM とは違い、LM は恒星そのものの光度と寿命の監査で、本問は LM の距離の物差しを銀河と宇宙へ伸ばす監査です。LM のシリウス視差 378.7879 mas とセファイド逆算 6792036.3262 pc は本問の再計算と一致します）、<a href="planet-kepler-audit-map.html">組み合わせ問題LL：切り分けマップ第145問 惑星とケプラーの法則の監査——軌道の形が周期を決め、距離が温度と見え方を決める：切り分けマップ→ケプラーの法則と軌道の監査→惑星の視運動と会合周期の監査→惑星の大きさと重力の監査→惑星大気と温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LL とは違い、LL は惑星の軌道と温度の監査で、本問は銀河の回転と膨張の監査です。LL の円軌道速度が距離とともに落ちる形は、⑤のケプラー落下 155.5635・124.4508 km/s と同じ切り分けです）、<a href="doppler-audit-map.html">組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IP とは違い、IP は媒質に対する運動の音ドップラーの監査で、本問の赤方偏移は空間の伸びによるもので、z·c ではなく βc で速度に直します）</p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGalaxyExpansionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
