@@ -35960,7 +35960,7 @@ function stellarAuditMapDerived(data) {
   const mlYOf = (logL) => 196 - (logL + 3) / 8.5 * 152;
   const mlLine = [];
   for (let k = 0; k <= 20; k++) {
-    const M = 0.1 * Math.pow(316, k / 20);
+    const M = Math.pow(10, -3 / 3.5) * Math.pow(31.6 / Math.pow(10, -3 / 3.5), k / 20);
     mlLine.push({ M, x: mlXOf(M), y: mlYOf(3.5 * Math.log10(M)) });
   }
   const mlPts = rows.map((r) => ({ name: r.name, x: mlXOf(r.M), y: mlYOf(r.logL), M: r.M, logL: r.logL, dev: r.logL - 3.5 * Math.log10(r.M) }));
@@ -36048,8 +36048,8 @@ function stellarAuditMapDerived(data) {
     return pts;
   };
   const crossOf = (x, y) => [seg(x - 3, y - 3, x + 3, y + 3), seg(x - 3, y + 3, x + 3, y - 3)];
-  const mlCurve = curvePts(mlPxOf, mlPyOf, (M) => 3.5 * Math.log10(M), 0.1, 31.6, 20);
-  const tauCurve = curvePts(tauPxOf, tauPyOf, (M) => tauOf(M), 0.08, 31.6, 24);
+  const mlCurve = curvePts(mlPxOf, mlPyOf, (M) => 3.5 * Math.log10(M), Math.pow(10, -3 / 3.5), 31.6, 20);
+  const tauCurve = curvePts(tauPxOf, tauPyOf, (M) => tauOf(M), 0.1, 31.6, 24);
   const muCurve = curvePts(muPxOf, muPyOf, (d) => muOf(d), 0.5, 300, 24);
   const graphG = {
     hrPxOf, hrPyOf, mlPxOf, mlPyOf, tauPxOf, tauPyOf, muPxOf, muPyOf,
@@ -36077,7 +36077,7 @@ function stellarAuditMapDerived(data) {
     tauCross: [cyg, sirA, vega, betel].map((r) => crossOf(tauPxOf(r.M), tauPyOf(r.tauYr))),
     muCross: [prox, cyg, betel].map((r) => crossOf(muPxOf(r.d), muPyOf(r.mu))),
     leadHrBetel: seg(hrPxOf(betel.T), hrPyOf(betel.logL), 188, 48),
-    leadHrSirB: seg(hrPxOf(sirB.T), hrPyOf(sirB.logL), 56, 110),
+    leadHrSirB: seg(hrPxOf(sirB.T), hrPyOf(sirB.logL), 68, 108),
     leadMlSun: seg(mlPxOf(sun.M), mlPyOf(sun.logL), 292, 104), leadMlSirB: seg(mlPxOf(sirB.M), mlPyOf(sirB.logL), 294, 104),
     leadTauSun: seg(tauPxOf(sun.M), tauPyOf(sun.tauYr), 104, 242), leadTauThresh: seg(tauPxOf(mThresh), tauPyOf(univYr), 96, 242),
     leadMuRigel: seg(muPxOf(rigel.d), muPyOf(rigel.mu), 380, 198), leadMuSir: seg(muPxOf(sirA.d), muPyOf(sirA.mu), 268, 254), leadTauRigel: seg(tauPxOf(rigel.M), tauPyOf(rigel.tauYr), 176, 244),
@@ -96057,6 +96057,10 @@ if (scene.type === 'projectileRangeMap') {
     if (!(gg.hrBetel.x > gg.hrSun.x && gg.hrSirB.x < gg.hrSun.x)) return ['⑤HRパネルの左右が一致しません'];
     for (const p of gg.mlCurve) { if (!near(p.y, gg.mlPyOf(3.5 * Math.log10(p.a)), 1e-9)) return ['⑤質量光度曲線が一致しません']; }
     for (let i = 1; i < gg.tauCurve.length; i++) { if (!(gg.tauCurve[i].v < gg.tauCurve[i - 1].v)) return ['⑤寿命曲線の単調性が一致しません']; }
+    for (const p of gg.mlCurve) { if (!(p.y <= 118 + 1e-9 && p.x >= 224 - 1e-9)) return ['⑤質量光度曲線がパネル外です']; }
+    for (const p of gg.tauCurve) { if (!(p.x >= 52 - 1e-9 && p.y <= 268 + 1e-9)) return ['⑤寿命曲線がパネル外です']; }
+    for (const p of d.masslifeG.line) { if (!(p.y <= 196 + 1e-9)) return ['②M^3.5直線が軸外です']; }
+    if (!(d.trapG.rows[5].wrong.val === 0)) return ['⑥罠⑥の誤り値が0ではありません'];
     for (let i = 1; i < gg.muCurve.length; i++) { if (!(gg.muCurve[i].v > gg.muCurve[i - 1].v)) return ['⑤距離指数曲線の単調性が一致しません']; }
     if (!near(gg.tauThresh.y, gg.univY, 1e-12) || !near(gg.tauThresh.v, v.mThresh, 1e-12)) return ['⑤寿命の交点が一致しません'];
     if (!near(gg.muRigel.y, gg.muPyOf(d.byName['リゲル'].mu), 1e-12)) return ['⑤μ注記点の投影が一致しません'];
@@ -123499,6 +123503,7 @@ function drawBase(svg, scene) {
     const segL = (s, attrs) => line(s.x1, s.y1, s.x2, s.y2, attrs);
     const f4 = (x) => (Math.abs(x) < 5e-5 ? 0 : x).toFixed(4);
     const sci4 = (x) => {
+      if (x === 0) return '0.0000';
       const e = Math.floor(Math.log10(Math.abs(x)));
       const m = x / Math.pow(10, e);
       const sup = String(e).split('').map((ch) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(ch)]).join('');
@@ -130727,6 +130732,7 @@ function drawBase(svg, scene) {
     const segL = (s, attrs) => line(s.x1, s.y1, s.x2, s.y2, attrs);
     const f4 = (x) => (Math.abs(x) < 5e-5 ? 0 : x).toFixed(4);
     const sci4 = (x) => {
+      if (x === 0) return '0.0000';
       const e = Math.floor(Math.log10(Math.abs(x)));
       const m = x / Math.pow(10, e);
       const sup = String(e).split('').map((ch) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(ch)]).join('');
@@ -130872,7 +130878,7 @@ function drawBase(svg, scene) {
       pathOf(g.muCurve, '#333', { 'stroke-width': 1.5 });
       line(52, g.univY, 190, g.univY, { stroke: '#b00', 'stroke-width': 1.2, 'stroke-dasharray': '5 3' });
       for (const c of [...g.hrCross, ...g.mlCross, ...g.tauCross, ...g.muCross]) for (const s of c) segL(s, { stroke: '#999', 'stroke-width': 1.2 });
-      segL(g.leadHrBetel, { stroke: '#999', 'stroke-width': 1 });
+      segL(g.leadHrBetel, { stroke: '#999', 'stroke-width': 1 }); segL(g.leadHrSirB, { stroke: '#999', 'stroke-width': 1 });
       segL(g.leadMlSun, { stroke: '#999', 'stroke-width': 1 });
       segL(g.leadMlSirB, { stroke: '#999', 'stroke-width': 1 });
       segL(g.leadTauSun, { stroke: '#999', 'stroke-width': 1 });
@@ -130885,9 +130891,9 @@ function drawBase(svg, scene) {
       dot(g.muSir.x, g.muSir.y); dot(g.muVega.x, g.muVega.y); dot(g.muRigel.x, g.muRigel.y);
       txtEndS(190, 40, 'ベテルギウス' + f4(g.hrBetel.v), 8.5, '#b00');
       txtEndS(136, 96, '太陽' + f4(g.hrSun.v), 8.5, '#b00');
-      txtS(58, 112, 'シリウスB' + f4(g.hrSirB.v), 8.5, '#b00');
+      txtS(70, 112, 'シリウスB' + f4(g.hrSirB.v), 8.5, '#b00');
       txtEndS(392, 40, 'リゲル' + f4(g.mlRigel.v), 8.5, '#b00');
-      txtMidS(300, 114, '太陽・シリウスB', 8.5, '#b00');
+      txtS(296, 114, '太陽・シリウスB', 8.5, '#b00');
       txtS(60, 200, 'プロキシマ' + sci4(g.tauProx.v), 8.5, '#b00');
       txtMidS(92, 250, '交点' + f4(g.tauThresh.v), 8.5, '#b00');
       txtS(150, 238, 'リゲル', 8.5, '#b00');
