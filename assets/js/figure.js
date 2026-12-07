@@ -16817,11 +16817,12 @@ function gratingAuditMapDerived(data) {
   };
   const sNa1 = naLoNm / (dUm * 1000), sNa2 = naHiNm / (dUm * 1000), sNaM = (sNa1 + sNa2) / 2;
   const xNa1 = xOf(sNa1), xNa2 = xOf(sNa2);
-  const naHalfMm = dxds(sNaM) * dsMin * 1000;
+  const dsNa = sNaM / N;
+  const naHalfMm = dxds(sNaM) * dsNa * 1000;
   const na = {
     rNeed: ((naLoNm + naHiNm) / 2) / (naHiNm - naLoNm),
     x1: xNa1, x2: xNa2, sepMm: (xNa2 - xNa1) * 1000, halfMm: naHalfMm,
-    ratio: (xNa2 - xNa1) * 1000 / naHalfMm,
+    ratio: (xNa2 - xNa1) * 1000 / naHalfMm, dsNa,
   };
   const sharp = { dsMin, rows: sharpRows, minimaBetween: N - 1, secBetween: N - 2, sec, na };
   // ③包絡線と欠落次数の監査：主極大の強さは sinc²(0.2000πm)。
@@ -16954,7 +16955,7 @@ function gratingAuditMapDerived(data) {
     const pts = [];
     for (let i = 0; i <= 100; i++) {
       const v = -2.5 + i * 0.05;
-      const px = cx + 42 * v;
+      const px = cx + 42 * (dsNa / dsMin) * v;
       if (px >= 40 && px <= 250) pts.push(pt(px, 252 - 34 * fOfU(Math.PI * v)));
     }
     return pts;
@@ -18969,10 +18970,10 @@ function soundSpeedAuditMapDerived(data) {
     t3: { lam440: v20 / fRefHz, lam4400: v20 / (10 * fRefHz), v: v20 },
     t4: { vWater: media.vWater, vSteel: media.vSteel, vAir: v20 },
     t5: { heRatio: vHe / v20, hePipeF: fForkHz * vHe / v20, pipeF: fForkHz },
-    t6: { v30: vOf(30), err30Pct: (vOf(30) - 340) / 340 * 100, thunderDist: v20 * tThunderS, thunderPct: (v20 * tThunderS - 1000) / 1000 * 100 },
+    t6: { v30: vOf(30), err30Pct: (1 - 340 / vOf(30)) * 100, thunderDist: v20 * tThunderS, thunderPct: (v20 * tThunderS - 1000) / 1000 * 100 },
   };
   // ⑥逆算測定：JI の共鳴管（間隔 0.5000m→λ=1.0000m、音叉 340Hz）は
-  // 温度計になる。間隔 1.0000mm の読み違いは 1.1509℃ 分。エコー測距
+  // 温度計になる。間隔 +1.0000mm の読み違いは 1.1520℃ 分（有限差分）。エコー測距
   // では 340 で計算すると 3.1940m（0.9307%）短く出る。
   const invOf = (sp) => {
     const lam = 2 * sp, vv = fForkHz * lam;
@@ -18983,7 +18984,7 @@ function soundSpeedAuditMapDerived(data) {
     base: invOf(spacingM), vary: invOf(spacingVaryM),
     echoDist: v20 * tEchoS / 2,
   };
-  inverse.perMm = (fForkHz * 0.002) * 2 * inverse.base.TK / inverse.base.v;
+  inverse.perMm = invOf(spacingM + 0.001).t - inverse.base.t;
   inverse.echoErr = inverse.echoDist - 340 * tEchoS / 2;
   inverse.echoPct = inverse.echoErr / inverse.echoDist * 100;
   // ⑦変化の監査：湿度（γ 固定モデル）は平均モル質量を下げて速くする。
@@ -19588,10 +19589,10 @@ function soundDiffractionAuditMapDerived(data) {
     t6: { wrong: LM, right: graph.fresnel[2].zF, NF: graph.fresnel[2].NF },
   };
   // ⑥逆算測定：θ1→λ→v→温度（JL の式）。回折も温度計になる。
-  // 角度の読み違いは cosθ1 倍で効く。超音波の分解能は λ 程度。
+  // 角度の読み違いは sin の差で効く（有限差分）。超音波の分解能は λ 程度。
   const th1Ref = rowOf(fRefHz).th1;
   const lamBack = aM * Math.sin(th1Ref * Math.PI / 180);
-  const dLamTheta = aM * Math.cos(th1Ref * Math.PI / 180) * dThetaDeg * Math.PI / 180;
+  const dLamTheta = aM * (Math.sin((th1Ref + dThetaDeg) * Math.PI / 180) - Math.sin(th1Ref * Math.PI / 180));
   const lamOfX = (x) => { const t = x / LM; return aM * t / Math.sqrt(1 + t * t); };
   const inverse = {
     base: { th1: th1Ref, lam: lamBack, v: fRefHz * lamBack, t: tempOfV(fRefHz * lamBack) },
@@ -20358,11 +20359,13 @@ function soundRefractionAuditMapDerived(data) {
     gSkip: 2 * vMs * Math.tan(rad(al5)) / grad.arcs.a5.skip,
   };
   inverse.T2C = inverse.T2 - 273.15;
-  // ⑦変化の監査：全層+10℃（比は不変）・勾配2倍・高さ・強い夜・風シア。
+  // ⑦変化の監査：全層+10℃（比はほぼ不変）・勾配2倍・高さ・強い夜・風シア。
   const scale10 = Math.sqrt((T1K + dTplusK) / T1K);
+  const T2K = T1K * ratio * ratio;
+  const scale20 = Math.sqrt((T2K + dTplusK) / T2K);
   const vary = {
-    scale10, v10: vMs * scale10, v20_10: v20Ms * scale10,
-    thc10: deg(Math.asin((vMs * scale10) / (v20Ms * scale10))),
+    scale10, v10: vMs * scale10, v20_10: v20Ms * scale20,
+    thc10: deg(Math.asin((vMs * scale10) / (v20Ms * scale20))),
     g2: { R: vMs / gStrongAbs, shadow: shadow.g01, ratio: shadow.g01 / xShadow },
     hs8: shadow.hs8, hs05: shadow.hs05,
     strong: { thc: thcStrong, elev: 90 - thcStrong },
@@ -68317,7 +68320,7 @@ if (scene.type === 'gratingAuditMap') {
     if (!near4(d.sharp.sec.ratio, 1.4303) || !near4(d.sharp.sec.I, 0.0472) || !rel(d.sharp.sec.I, fOfU(d.sharp.sec.u))) return ['副極大（1.4303倍・0.0472）が一致しません'];
     if (!near4(d.sharp.sec.midI, 0.045) || !(d.sharp.sec.I > d.sharp.sec.midI)) return ['中点の強さ0.0450が一致しません'];
     if (!near4(d.sharp.na.rNeed, 982.1667) || !near4(d.sharp.na.x1, 0.2002) || !near4(d.sharp.na.x2, 0.2004)) return ['Naの必要R・位置が一致しません'];
-    if (!near4(d.sharp.na.sepMm, 0.2122) || !near4(d.sharp.na.halfMm, 0.1061) || !near4(d.sharp.na.ratio, 2)) return ['Naの分離0.2122・半幅0.1061・比2.0000が一致しません'];
+    if (!near4(d.sharp.na.sepMm, 0.2122) || !near4(d.sharp.na.halfMm, 0.1042) || !near4(d.sharp.na.ratio, 2.0363)) return ['Naの分離0.2122・半幅0.1042・比2.0363が一致しません'];
     if (!(d.sharp.rows[0].R > d.sharp.na.rNeed)) return ['m=1でNaが分かれることが一致しません'];
     // ③包絡線：0.8751・0.5728・0.2546・0.0547・0、配分の合計100.0000%。
     {
@@ -68406,7 +68409,7 @@ if (scene.type === 'gratingAuditMap') {
       if (!near(g.secDot.x, 145 + 42 * d.sharp.sec.ratio, 1e-9) || !near(g.secDot.y, 150 - 95 * d.sharp.sec.I, 1e-9)) return ['鋭さ図の副極大の点が一致しません'];
       if (!near(g.midTick.x1, 145 + 42 * 1.5, 1e-9)) return ['鋭さ図の中点の目盛が一致しません'];
       if (!near(g.bracketA.x2 - g.bracketA.x1, 42, 1e-12)) return ['鋭さ図の半幅のブラケットが一致しません'];
-      if (!near((172 - 88) / 42, d.sharp.na.ratio, 5.1e-5)) return ['鋭さ図のNaの分離が一致しません'];
+      if (!near((172 - 88) / (42 * (d.sharp.na.dsNa / d.sharp.dsMin)), d.sharp.na.ratio, 5.1e-5)) return ['鋭さ図のNaの分離が一致しません'];
       g.bars.forEach((b, i) => {
         if (!near(b.h, b.val * b.scale, 1e-9) || !near(b.topY, 210 - b.h, 1e-12) || !rel(b.val, d.sharp.rows[i].halfMm)) return ['鋭さ図の半幅の棒が一致しません: ' + i];
       });
@@ -85388,13 +85391,13 @@ if (scene.type === 'projectileRangeMap') {
     if (!rel(d.trap.t3.lam440 * 440, d.trap.t3.lam4400 * 4400)) return ['罠③で速さが等しくありません'];
     if (!near4(d.trap.t4.vWater, 1483.2397) || !near4(d.trap.t4.vSteel, 5047.5447) || !near4(d.trap.t4.vAir, 343.1940)) return ['罠④密度が一致しません'];
     if (!near4(d.trap.t5.heRatio, 2.9363) || !near4(d.trap.t5.hePipeF, 998.3516) || !near4(d.trap.t5.pipeF, 340.0000)) return ['罠⑤ヘリウムが一致しません'];
-    if (!near4(d.trap.t6.v30, 348.9985) || !near4(d.trap.t6.err30Pct, 2.6466)) return ['罠⑥30℃のずれが一致しません'];
+    if (!near4(d.trap.t6.v30, 348.9985) || !near4(d.trap.t6.err30Pct, 2.5784)) return ['罠⑥30℃のずれが一致しません'];
     if (!near4(d.trap.t6.thunderDist, 1029.5821) || !near4(d.trap.t6.thunderPct, 2.9582)) return ['罠⑥雷の3秒が一致しません'];
     // ⑥逆算：共鳴管温度計とエコー測距。
     if (!near4(d.inverse.base.lam, 1.0000) || !near4(d.inverse.base.v, 340.0000) || !near4(d.inverse.base.t, 14.5688)) return ['逆算の基準が一致しません'];
     if (!rel(d.inverse.base.v, 340 * 2 * 0.5) || !rel(d.inverse.base.TK, d.cond.TK340)) return ['逆算の閉じが一致しません'];
     if (!near4(d.inverse.vary.lam, 1.0100) || !near4(d.inverse.vary.v, 343.4000) || !near4(d.inverse.vary.t, 20.3520)) return ['逆算の変化が一致しません'];
-    if (!near4(d.inverse.perMm, 1.1509) || !rel(d.inverse.perMm, 340 * 0.002 * 2 * d.inverse.base.TK / 340)) return ['1mmあたり1.1509℃が一致しません'];
+    if (!near4(d.inverse.perMm, 1.1520) || !rel(d.inverse.perMm, Math.pow(340 * 2 * 0.501, 2) * d.MairKgMol / (d.gammaAir * d.Rgas) - d.inverse.base.TK)) return ['1mmあたり1.1520℃が一致しません'];
     if (!near4(d.inverse.echoDist, 343.1940) || !rel(d.inverse.echoDist, vR(20))) return ['エコー距離343.1940が一致しません'];
     if (!near4(d.inverse.echoErr, 3.1940) || !near4(d.inverse.echoPct, 0.9307)) return ['エコーのずれ3.1940が一致しません'];
     // ⑦変化：湿度・気体種・管の共鳴位置・+10℃。
@@ -85480,7 +85483,7 @@ if (scene.type === 'projectileRangeMap') {
     // A2=0.6000A1、20℃の音速343.1940m/s、683.0000Hz、d変化2.0000m、
     // d極限0.2000m、1360.0000Hz、測定間隔0.2523m、JL の γ・R・M、帯域10/100Hz。
     if (!near(d.fHz, 680, 1e-12) || !near(d.vMs, 340, 1e-12) || !near(d.dM, 1, 1e-15) || !near(d.screenYM, 4, 1e-15)) return ['与件（音源・配置）が一致しません'];
-    if (!near(d.a2Ratio, 0.6, 1e-15) || !near(d.v20Ms, 343.194, 1e-12) || !near(d.f2Hz, 683, 1e-12)) return ['与件（振幅・20℃・683Hz）が一致しません'];
+    if (!near(d.a2Ratio, 0.6, 1e-15) || !near(d.v20Ms, 343.1940340063664, 1e-12) || !near(d.f2Hz, 683, 1e-12)) return ['与件（振幅・20℃・683Hz）が一致しません'];
     if (!near(d.dVaryM, 2, 1e-15) || !near(d.dLimitM, 0.2, 1e-15) || !near(d.fDoubleHz, 1360, 1e-12) || !near(d.spacingMeasM, 0.2523, 1e-15)) return ['与件（変化・極限・測定）が一致しません'];
     if (!near(d.gammaAir, 1.4, 1e-15) || !near(d.Rgas, 8.314, 1e-12) || !near(d.MairKgMol, 0.02897, 1e-15)) return ['与件（空気）が一致しません'];
     if (!near(d.dfAHz, 10, 1e-12) || !near(d.dfBHz, 100, 1e-12)) return ['与件（帯域）が一致しません'];
@@ -85690,7 +85693,7 @@ if (scene.type === 'projectileRangeMap') {
     if (!near(d.fLowHz, 85, 1e-12) || !near(d.fMidHz, 340, 1e-12) || !near(d.fRefHz, 680, 1e-12)) return ['与件（低・中・基準振動数）が一致しません'];
     if (!near(d.fHighHz, 3400, 1e-12) || !near(d.fVHighHz, 6800, 1e-12) || !near(d.fMaxHz, 20000, 1e-12)) return ['与件（高振動数）が一致しません'];
     if (!near(d.headDM, 0.18, 1e-15) || !near(d.headRM, 0.09, 1e-15) || !near(d.wooferDM, 0.2, 1e-15) || !near(d.tweeterDM, 0.025, 1e-15)) return ['与件（頭・スピーカー）が一致しません'];
-    if (!near(d.v20Ms, 343.194, 1e-12) || !near(d.aVaryM, 1.8, 1e-15) || !near(d.headChildDM, 0.14, 1e-15) || !near(d.spkSmallDM, 0.1, 1e-15)) return ['与件（変化）が一致しません'];
+    if (!near(d.v20Ms, 343.1940340063664, 1e-12) || !near(d.aVaryM, 1.8, 1e-15) || !near(d.headChildDM, 0.14, 1e-15) || !near(d.spkSmallDM, 0.1, 1e-15)) return ['与件（変化）が一致しません'];
     if (!near(d.vTissueMs, 1540, 1e-12) || !near(d.fUltraHz, 3400000, 1e-6) || !near(d.fUltra10Hz, 10000000, 1e-6) || !near(d.fBatHz, 50000, 1e-9)) return ['与件（超音波）が一致しません'];
     if (!near(d.lightNm, 550, 1e-12) || !near(d.gammaAir, 1.4, 1e-15) || !near(d.Rgas, 8.314, 1e-12) || !near(d.MairKgMol, 0.02897, 1e-15)) return ['与件（光・空気）が一致しません'];
     if (!near(d.dThetaDeg, 0.5, 1e-15) || !near(d.dxErrM, 0.05, 1e-15) || !near(d.earThetaDeg, 30, 1e-12) || !near(d.sideThetaDeg, 45, 1e-12)) return ['与件（誤差・角度）が一致しません'];
@@ -85826,9 +85829,9 @@ if (scene.type === 'projectileRangeMap') {
     if (!near4(d.inverse.base.lam, 0.5000) || !rel(d.inverse.base.lam, d.aM * Math.sin(d.inverse.base.th1 * Math.PI / 180))) return ['逆算のλが一致しません'];
     if (!near4(d.inverse.base.v, 340.0000) || !rel(d.inverse.base.v, d.fRefHz * d.inverse.base.lam)) return ['逆算のvが一致しません'];
     if (!near4(d.inverse.base.t, 14.5688) || !rel(d.inverse.base.t, tR(340))) return ['逆算の温度が一致しません'];
-    if (!near4(d.inverse.errTheta.dLam, 0.0065) || !rel(d.inverse.errTheta.dLam, d.aM * Math.cos(d.inverse.base.th1 * Math.PI / 180) * d.dThetaDeg * Math.PI / 180)) return ['角度の誤差が一致しません'];
-    if (!near4(d.inverse.errTheta.relPct, 1.3061) || !near4(d.inverse.errTheta.dV, 4.4407)) return ['λ・vの誤差が一致しません'];
-    if (!near4(d.inverse.errTheta.dT, 7.5648) || !rel(d.inverse.errTheta.dT, tR(d.vMs + d.inverse.errTheta.dV) - tR(d.vMs))) return ['温度の誤差が一致しません'];
+    if (!near4(d.inverse.errTheta.dLam, 0.0065) || !rel(d.inverse.errTheta.dLam, d.aM * (Math.sin((d.inverse.base.th1 + d.dThetaDeg) * Math.PI / 180) - Math.sin(d.inverse.base.th1 * Math.PI / 180)))) return ['角度の誤差が一致しません'];
+    if (!near4(d.inverse.errTheta.relPct, 1.3023) || !near4(d.inverse.errTheta.dV, 4.4277)) return ['λ・vの誤差が一致しません'];
+    if (!near4(d.inverse.errTheta.dT, 7.5425) || !rel(d.inverse.errTheta.dT, tR(d.vMs + d.inverse.errTheta.dV) - tR(d.vMs))) return ['温度の誤差が一致しません'];
     if (!near4(d.inverse.errX.dLam, 0.0064)) return ['x1の読み違いの誤差が一致しません'];
     {
       const t = (d.inverse.errX.x1 + d.dxErrM) / d.LM;
@@ -85964,7 +85967,7 @@ if (scene.type === 'projectileRangeMap') {
     // 85/340/680/3400Hz、平行壁6.0000m、雷3.0000s、融合0.1000s、
     // ハース35ms、ホール10000m³・2.0000s、カーテン0.5000、体積2倍400、
     // A=2200、読み違い0.0500s・0.0100s、谷170Hz、教科書k=0.161。
-    if (!near(d.vMs, 340, 1e-12) || !near(d.v20Ms, 343.194, 1e-12)) return ['与件（音速）が一致しません'];
+    if (!near(d.vMs, 340, 1e-12) || !near(d.v20Ms, 343.1940340063664, 1e-12)) return ['与件（音速）が一致しません'];
     if (!near(d.roomLM, 10, 1e-15) || !near(d.roomWM, 5, 1e-15) || !near(d.roomHM, 4, 1e-15)) return ['与件（教室）が一致しません'];
     if (!near(d.alphaHard, 0.05, 1e-15) || !near(d.alphaFloor, 0.3, 1e-15) || !near(d.alphaCeil, 0.7, 1e-15) || !near(d.alphaWall, 0.05, 1e-15)) return ['与件（吸音率）が一致しません'];
     if (!near(d.nAud, 30, 1e-12) || !near(d.audAbsM2, 0.5, 1e-15) || !near(d.rM, 4, 1e-15) || !near(d.hM, 1.5, 1e-15) || !near(d.Qsrc, 1, 1e-15)) return ['与件（聴衆・配置）が一致しません'];
@@ -85996,8 +85999,8 @@ if (scene.type === 'projectileRangeMap') {
       });
       if (!near4(d.cond.dThresh, 17.0000) || !rel(d.cond.dThresh, d.vMs * d.tFusionS / 2)) return ['境目17.0000mが一致しません'];
       if (!near4(d.cond.dThresh20, 17.1597) || !rel(d.cond.dThresh20, d.v20Ms * d.tFusionS / 2)) return ['20℃の境目が一致しません'];
-      if (!near4(d.cond.thunder.one20, 1029.5820) || !rel(d.cond.thunder.one20, d.v20Ms * d.tThunderS)) return ['雷の片道1029.5820が一致しません'];
-      if (!near4(d.cond.thunder.half20, 514.7910) || !rel(d.cond.thunder.half20, d.cond.thunder.one20 / 2)) return ['雷の半分514.7910が一致しません'];
+      if (!near4(d.cond.thunder.one20, 1029.5821) || !rel(d.cond.thunder.one20, d.v20Ms * d.tThunderS)) return ['雷の片道1029.5821が一致しません'];
+      if (!near4(d.cond.thunder.half20, 514.7911) || !rel(d.cond.thunder.half20, d.cond.thunder.one20 / 2)) return ['雷の半分514.7911が一致しません'];
       if (!near4(d.cond.thunder.one340, 1020.0000)) return ['雷340m/sで1020.0000が一致しません'];
       const w = d.cond.wall;
       if (!near4(w.lam680, 0.5000) || !near4(w.node1, 0.1250) || !near4(w.node2, 0.3750) || !near4(w.anti2, 0.2500)) return ['壁の節・腹が一致しません'];
@@ -86081,7 +86084,7 @@ if (scene.type === 'projectileRangeMap') {
       if (!rel(g.schroeder.treat, 2000 * Math.sqrt(sabR(d.A.treat, kR(d.vMs), VR) / VR))) return ['fs=2000√(T/V)が一致しません'];
     }
     // ⑤罠：6つの誤りと正しい値。
-    if (!near4(d.trap.t1.wrong, 514.7910) || !near4(d.trap.t1.right, 1029.5820)) return ['罠①雷が一致しません'];
+    if (!near4(d.trap.t1.wrong, 514.7911) || !near4(d.trap.t1.right, 1029.5821)) return ['罠①雷が一致しません'];
     if (!near4(d.trap.t2.wrong, 3.9403) || !near4(d.trap.t2.right, 2.9552) || !rel(d.trap.t2.wrong, 80 / (60 / sabR(d.A.hard, kR(d.vMs), VR)))) return ['罠②大きい音が一致しません'];
     if (!near4(d.trap.t3.wrong, 2.9273) || !near4(d.trap.t3.right, 2.9552)) return ['罠③0.161が一致しません'];
     if (!near4(d.trap.t4.wrong, 6.0206) || !near4(d.trap.t4.right, 0.2174)) return ['罠④6dBが一致しません'];
@@ -86227,8 +86230,8 @@ if (scene.type === 'projectileRangeMap') {
     // 風シア0.1000・風速5.0000・距離340.0000m、基準4.0000m、ドア0.9000m、
     // 85/340/680/3400Hz、θ30/45/60/80・82.0000/82.2000・水5/10/13°、
     // 仰角2/5/10/15°、上昇100/200m、読み違い10.0000m、チャネル1480、+10K。
-    if (!near(d.vMs, 340, 1e-12) || !near(d.v20Ms, 343.194, 1e-12) || !near(d.vStrongMs, 337, 1e-12) || !near(d.vWaterMs, 1483.2397, 1e-9)) return ['与件（音速）が一致しません'];
-    if (!near(d.rhoAirKgM3, 1.2, 1e-15) || !near(d.rhoWaterKgM3, 1000, 1e-9) || !near(d.T1K, 287.7188, 1e-9)) return ['与件（密度・温度）が一致しません'];
+    if (!near(d.vMs, 340, 1e-12) || !near(d.v20Ms, 343.1940340063664, 1e-12) || !near(d.vStrongMs, 337, 1e-12) || !near(d.vWaterMs, 1483.2397, 1e-9)) return ['与件（音速）が一致しません'];
+    if (!near(d.rhoAirKgM3, 1.2, 1e-15) || !near(d.rhoWaterKgM3, 1000, 1e-9) || !near(d.T1K, 287.7188219526444, 1e-9)) return ['与件（密度・温度）が一致しません'];
     if (!near(d.gAbs, 0.05, 1e-15) || !near(d.gStrongAbs, 0.1, 1e-15) || !near(d.gWeakAbs, 0.001, 1e-15) || !near(d.lapseKm, -6.5, 1e-12)) return ['与件（勾配）が一致しません'];
     if (!near(d.hsM, 2, 1e-15) || !near(d.hrM, 1.5, 1e-15) || !near(d.hsLowM, 0.5, 1e-15) || !near(d.hsHighM, 8, 1e-15) || !near(d.hMidM, 4, 1e-15)) return ['与件（高さ）が一致しません'];
     if (!near(d.windShearPerS, 0.1, 1e-15) || !near(d.windUMs, 5, 1e-15) || !near(d.distWindM, 340, 1e-12) || !near(d.rRefM, 4, 1e-15) || !near(d.doorAM, 0.9, 1e-15)) return ['与件（風・配置）が一致しません'];
@@ -86259,7 +86262,7 @@ if (scene.type === 'projectileRangeMap') {
         if (!rel(Math.sin(radR(r.th2)) / d.v20Ms, Math.sin(radR(r.th1)) / d.vMs)) return ['sinθ/vが不変でありません: i=' + i];
         if (!(r.th2 > r.th1)) return ['夜は法線から離れていません: i=' + i];
       });
-      const eDay = [29.6926, 59.0889, 77.3282];
+      const eDay = [29.6926, 59.0889, 77.3281];
       c.day.forEach((r, i) => {
         if (!near4(r.th2, eDay[i]) || !rel(r.sin2, snellR(r.th1, d.v20Ms, d.vMs))) return ['昼の屈折が一致しません: i=' + i];
         if (!(r.th2 < r.th1 && r.sin2 < 1)) return ['昼は法線へ近づき常に屈折しません: i=' + i];
@@ -86269,7 +86272,7 @@ if (scene.type === 'projectileRangeMap') {
       if (!rel(Math.sin(radR(c.thc)), d.vMs / d.v20Ms)) return ['sinθc=v1/v2でありません'];
       if (!near4(c.thcStrong, 79.0979) || !near4(c.elevStrong, 10.9021)) return ['強い夜の臨界角が一致しません'];
       if (!(c.thcStrong < c.thc && c.elevStrong > c.elevC)) return ['強い夜で戻る範囲が広がっていません'];
-      if (!near4(c.nearLo.th2, 88.3212) || !near(c.nearLo.sin2, 0.999571, 5.1e-7)) return ['θ1=82°が一致しません'];
+      if (!near4(c.nearLo.th2, 88.3214) || !near(c.nearLo.sin2, 0.999571, 5.1e-7)) return ['θ1=82°が一致しません'];
       if (!near(c.nearHi.sin2, 1.000055, 5.1e-7) || !(c.nearHi.sin2 > 1 && c.nearHi.th2 === null)) return ['θ1=82.2°で全反射しません'];
       const w = c.water;
       if (!near4(w.thcW, 13.2516) || !rel(w.thcW, degR(Math.asin(d.vMs / d.vWaterMs)))) return ['水の臨界角13.2516が一致しません'];
@@ -86292,7 +86295,7 @@ if (scene.type === 'projectileRangeMap') {
       if (!near4(g.R, 6800.0000) || !rel(g.R, RR)) return ['R=6800.0000が一致しません'];
       if (!near(g.dvdt, 0.590855, 5.1e-7) || !rel(g.dvdt, d.vMs / (2 * d.T1K))) return ['dv/dT=0.590855が一致しません'];
       if (!near4(g.dTdz100, 8.4623) || !rel(g.dTdz100, d.gAbs / g.dvdt * 100)) return ['温度換算8.4623K/100mが一致しません'];
-      if (!near(g.gStd, -0.003841, 5.1e-7) || !near4(g.Rstd, 88528.8615)) return ['標準減率のg・Rが一致しません'];
+      if (!near(g.gStd, -0.003841, 5.1e-7) || !near4(g.Rstd, 88528.8683)) return ['標準減率のg・Rが一致しません'];
       if (!rel(g.gStd, g.dvdt * d.lapseKm / 1000) || !rel(g.Rstd, d.vMs / Math.abs(g.gStd))) return ['標準減率の式が一致しません'];
       const eArc = [
         [g.arcs.a2, 6804.1449, 474.9225, 4.1449, 340.2072],
@@ -86313,9 +86316,9 @@ if (scene.type === 'projectileRangeMap') {
       const cr = g.arcs.crit;
       if (!rel(cr.a, d.cond.elevC)) return ['臨界仰角の弧が一致しません'];
       if (!near4(cr.vturn, 343.1940) || !rel(cr.vturn, d.v20Ms)) return ['臨界の転回速度343.1940が一致しません'];
-      if (!near4(cr.apex, 63.8800) || !rel(cr.apex, (d.v20Ms - d.vMs) / d.gAbs)) return ['臨界の頂点63.8800が一致しません'];
-      if (!near4(cr.Ra, 6863.8800) || !rel(cr.Ra, RaR(cr.a))) return ['臨界のR(α)が一致しません'];
-      if (!near4(cr.skip, 1868.5274) || !rel(cr.skip, skipR(cr.a))) return ['臨界のスキップが一致しません'];
+      if (!near4(cr.apex, 63.8807) || !rel(cr.apex, (d.v20Ms - d.vMs) / d.gAbs)) return ['臨界の頂点63.8807が一致しません'];
+      if (!near4(cr.Ra, 6863.8807) || !rel(cr.Ra, RaR(cr.a))) return ['臨界のR(α)が一致しません'];
+      if (!near4(cr.skip, 1868.5374) || !rel(cr.skip, skipR(cr.a))) return ['臨界のスキップが一致しません'];
       if (!near4(g.rise.r1, 0.7353) || !near4(g.rise.r2, 2.9412)) return ['上昇x²/2Rが一致しません'];
       if (!rel(g.rise.r1, d.xRise1M * d.xRise1M / (2 * RR)) || !rel(g.rise.r2, d.xRise2M * d.xRise2M / (2 * RR))) return ['上昇の式が一致しません'];
       if (!near4(g.rise.r1Exact, 0.7353) || !near4(g.rise.r2Exact, 2.9418)) return ['厳密な円の上昇が一致しません'];
@@ -86344,7 +86347,7 @@ if (scene.type === 'projectileRangeMap') {
       if (!near4(s.g02, 153.8764) || !rel(s.g02, s.x / 2)) return ['勾配4倍で影が半分でありません'];
       if (!near4(s.upwind, 177.6812) || !rel(s.upwind, shadowR(d.grad.wind.RUp, d.hsM, d.hrM))) return ['向かい風の影が一致しません'];
       if (!near4(s.diffUp, 130.0716) || !rel(s.diffUp, s.x - s.upwind)) return ['影の移動130.0716が一致しません'];
-      if (!near4(s.std, 1110.4269) || !rel(s.std, shadowR(d.grad.Rstd, d.hsM, d.hrM))) return ['標準減率の影が一致しません'];
+      if (!near4(s.std, 1110.4270) || !rel(s.std, shadowR(d.grad.Rstd, d.hsM, d.hrM))) return ['標準減率の影が一致しません'];
       if (!near4(s.weak001, 2176.1409) || !rel(s.weak001, shadowR(d.vMs / d.gWeakAbs, d.hsM, d.hrM))) return ['g=0.001の影が一致しません'];
       const eFr = [[4.0000, 35.0858], [1.0000, 17.5429], [0.5000, 12.4047], [0.1000, 5.5475]];
       s.fresnel.forEach((fr, i) => {
@@ -86371,7 +86374,7 @@ if (scene.type === 'projectileRangeMap') {
     if (!near4(d.trap.t3.wrong, 0.0000) || !near4(d.trap.t3.right, 35.0858)) return ['罠③影は無音が一致しません'];
     if (!near4(d.trap.t4.wrong, 30.3112) || !near4(d.trap.t4.right, 60.9458)) return ['罠④θの測り方が一致しません'];
     if (!near4(d.trap.t5.wrong, 0.0000) || !near4(d.trap.t5.right, 130.0716)) return ['罠⑤風が一致しません'];
-    if (!near4(d.trap.t6.wrong, 77.3282) || !near4(d.trap.t6.right, 82.1770)) return ['罠⑥全反射の向きが一致しません'];
+    if (!near4(d.trap.t6.wrong, 77.3281) || !near4(d.trap.t6.right, 82.1770)) return ['罠⑥全反射の向きが一致しません'];
     // ⑥逆算：影→R→g（誤差）、臨界角→温度比、スキップ→g。
     {
       const iv = d.inverse;
@@ -86380,18 +86383,18 @@ if (scene.type === 'projectileRangeMap') {
       if (!near4(iv.Rplus, 7249.0928) || !near4(iv.errR, 449.0928)) return ['+10mのR誤差が一致しません'];
       if (!near(iv.gplus, 0.046902, 5.1e-7) || !near(iv.errG, -0.003098, 5.1e-7)) return ['+10mのg誤差が一致しません'];
       if (!rel(iv.Rplus, ((d.shadow.x + d.dxReadM) / (Math.sqrt(d.hsM) + Math.sqrt(d.hrM))) ** 2 / 2)) return ['R逆算の式が一致しません'];
-      if (!near(iv.Tratio, 1.018876, 5.1e-7) || !rel(iv.Tratio, (1 / Math.sin(radR(d.cond.thc))) ** 2)) return ['温度比1.018876が一致しません'];
+      if (!near(iv.Tratio, 1.018877, 5.1e-7) || !rel(iv.Tratio, (1 / Math.sin(radR(d.cond.thc))) ** 2)) return ['温度比1.018877が一致しません'];
       if (!rel(iv.Tratio, (d.v20Ms / d.vMs) ** 2)) return ['温度比=(v2/v1)²でありません'];
-      if (!near4(iv.T2, 293.1499) || !near4(iv.T2C, 19.9999)) return ['T2=293.1499Kが一致しません'];
+      if (!near4(iv.T2, 293.1500) || !near4(iv.T2C, 20.0000)) return ['T2=293.1500Kが一致しません'];
       if (!rel(iv.T2, d.T1K * iv.Tratio)) return ['T2=T1×比でありません'];
       if (!near(iv.gSkip, 0.050000, 5.1e-7) || !rel(iv.gSkip, d.gAbs)) return ['スキップ逆算が一致しません'];
     }
     // ⑦変化：全層+10℃で比は不変、勾配と高さは平方根で効く。
     {
       const vy = d.vary;
-      if (!near(vy.scale10, 1.017230, 5.1e-7) || !near4(vy.v10, 345.8581) || !near4(vy.v20_10, 349.1071)) return ['+10℃の音速が一致しません'];
+      if (!near(vy.scale10, 1.017230, 5.1e-7) || !near4(vy.v10, 345.8581) || !near4(vy.v20_10, 348.9985)) return ['+10℃の音速が一致しません'];
       if (!rel(vy.scale10, Math.sqrt((d.T1K + d.dTplusK) / d.T1K))) return ['+10℃の倍率が一致しません'];
-      if (!near4(vy.thc10, 82.1770) || !rel(vy.thc10, d.cond.thc)) return ['+10℃でもθcが不変でありません'];
+      if (!near4(vy.thc10, 82.3079) || !rel(vy.thc10, Math.asin(d.vary.v10 / d.vary.v20_10) * 180 / Math.PI)) return ['+10℃のθcが一致しません'];
       if (!near4(vy.g2.R, 3400.0000) || !near4(vy.g2.shadow, 217.6141)) return ['勾配2倍が一致しません'];
       if (!near(vy.g2.ratio, 0.707107, 5.1e-7) || !rel(vy.g2.ratio, 1 / Math.sqrt(2))) return ['影の比1/√2が一致しません'];
       if (!near4(vy.hs8, 472.6770) || !near4(vy.hs05, 225.2907)) return ['高さの変化が一致しません'];
@@ -86403,7 +86406,7 @@ if (scene.type === 'projectileRangeMap') {
     {
       const lm = d.limit;
       if (!near4(lm.g001.shadow, 2176.1409) || !(lm.g001.shadow > d.shadow.x)) return ['g→0で影が遠ざかっていません'];
-      if (!near(lm.near.sinLo, 0.999571, 5.1e-7) || !near4(lm.near.th2Lo, 88.3212)) return ['θ→θcの手前が一致しません'];
+      if (!near(lm.near.sinLo, 0.999571, 5.1e-7) || !near4(lm.near.th2Lo, 88.3214)) return ['θ→θcの手前が一致しません'];
       if (!near(lm.near.sinHi, 1.000055, 5.1e-7) || !(lm.near.sinHi > 1)) return ['θ→θcの先でsinθ2>1でありません'];
       if (!near4(lm.water.th2_13, 78.9147) || !near(lm.water.frac, 0.013314, 5.1e-7)) return ['水面の極限が一致しません'];
       if (!near4(lm.channel.vturn5, 1485.6534) || !rel(lm.channel.vturn5, d.vChannelMs / Math.cos(radR(d.al5)))) return ['チャネルの転回1485.6534が一致しません'];
