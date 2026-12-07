@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MA：切り分けマップ第160問 サイクロトロンと粒子加速器の監査——回す磁場と押す電場を切り分ける：切り分けマップ→円運動と周波数の監査→加速回数と経路の監査→位相ずれと相対論の限界の監査→磁石の設計とシンクロトロンの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MA：切り分けマップ第160問 サイクロトロンと粒子加速器の監査——回す磁場と押す電場を切り分ける：切り分けマップ→円運動と周波数の監査→加速回数と経路の監査→位相ずれと相対論の限界の監査→磁石の設計とシンクロトロンの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>サイクロトロンと粒子加速器を監査します。設定は、定数（モデル値）e = 1.602×10⁻¹⁹ C、mp = 1.673×10⁻²⁷ kg、me = 9.109×10⁻³¹ kg、c = 3.000×10⁸ m/s、一様磁場 B0 = 1.5000 T（基準）、D電極半径（取り出し半径）R = 0.5000 m、すき間電圧振幅 V0 = 50.0000 kV（1周2回通過、波頭で1回あたり eV0 の利得）、粒子は陽子（q = +e）、等時性版では B(r) = B0γ(r) と半径方向に磁場を強める（モデル式）、シンクロトロン比較はリング半径 10.0000 m（モデル値）・入射はサイクロトロン取り出し 26.5562 MeV・目標 1000.0000 MeV、電子比較は同じ B0・R・V0 で電子を加速する思考実験（モデル値）です。求めるものは、(1) 円運動と周波数、(2) 加速回数と経路、(3) 位相ずれと相対論の限界、(4) 磁石の設計とシンクロトロン、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、基本周波数は <strong>22.8601 MHz</strong>・周期は <strong>43.7444 ns</strong> で、非相対論では速さによらず、取り出しエネルギーは相対論で <strong>26.5562 MeV</strong>（非相対論 26.9314 MeV は 1.4127% 過大評価）です。等時性なら <strong>266 周</strong>・経路 <strong>557.5480 m</strong>・時間 11.6360 μs で取り出せますが、位相ずれを放置すると <strong>5.4697 MeV</strong>・半径 0.2257 m・約70周で失速します。等時性磁場は取り出しで <strong>1.5424 T</strong>（+2.8255%）、シンクロサイクロトロンの掃引は 22.8601→<strong>22.2319 MHz</strong>、シンクロトロン（半径 10.0000 m）は入射 0.0750 T から 1000.0000 MeV で <strong>0.5657 T</strong>（ランプ比 7.5422）です。核心は、<strong>回す磁場と押す電場を切り分ける</strong>という切り分けです。Z（サイクロトロン）とは違い、Zは非相対論で取り出しまで届く入門（B=1.0 T・10 kV・12 MeV）で、本問は相対論的位相ずれが加速を止める限界と、等時性サイクロトロン／シンクロサイクロトロン／シンクロトロンの切り分けの監査です。LZ（宇宙ステーションと微小重力）とは違い、LZは軌道上の滞在環境で、本問は地上の加速器の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「速くなれば周波数も上がる」と思うこと</strong>です。非相対論では f0 = <strong>22.8601 MHz</strong> のまま変わらず、速さ2倍では半径が2倍になります。2つ目は、<strong>「電圧を上げれば取り出しエネルギーも上がる」と思うこと</strong>です。取り出しは BR で決まり 26.5562 MeV のままで、電圧2倍で変わるのは周回数 266→133 周と失速限界 5.4697→7.7353 MeV です。3つ目は、<strong>「位相ずれは最後の1周分だけ見ればよい」と思うこと</strong>です。1周のずれは取り出し付近で 0.1775 rad でも、累積は <strong>23.5726 rad</strong>（3.7517 周分）になり、位相が何周も回ってしまいます。</p>
+
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。導出定数は mpc² = 939.8876 MeV（1.505700×10⁻¹⁰ J）、mec² = 0.5117 MeV です。モデル式と明記するものは、f0 = eB/(2πmp)、p = eBR、KE = √((pc)²+(mpc²)²)−mpc²（非相対論 KE = p²/(2mp) と比較する）、1周の利得 G = 2eV0、位相モデル（RF位相 φ は波頭を 0 とし、1周の利得は G cosφ、1周の位相ずれは 2π(γ−1)、連続近似で sinφ = πKE²/(mpc²G)）、失速周回数と時間は数値積分モデル（周回数は ∫dKE/(G cosφ)、時間は各周の周期 γT0 を重み付けした ∫γT0 dKE/(G cosφ)、積分上限は 0.999·KE_max、中点則。周回数 約69.9792 周・時間 約3.0717 μs）、等時性磁場 B(r) = B0γ(r)、シンクロトロンは Bρ = p/e で半径一定、電子比較は同じ B0・R・V0 の思考実験です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>f0・T0</td><td>22.8601 MHz・43.7444 ns</td><td>速さによらない</td></tr>
+<tr><td>取り出しKE</td><td>26.5562 MeV（非相対論 26.9314 MeV）</td><td>BRで決まる</td></tr>
+<tr><td>等時性の周回数・経路</td><td>266 周・557.5480 m</td><td>G=0.1000 MeV/周</td></tr>
+<tr><td>失速</td><td>5.4697 MeV・0.2257 m・約70周</td><td>sinφ=πKE²/(mpc²G)</td></tr>
+<tr><td>等時性磁場・掃引終端</td><td>1.5424 T・22.2319 MHz</td><td>B0γ・f0/γ</td></tr>
+<tr><td>シンクロトロン1000 MeV</td><td>0.5657 T・4.1768 MHz</td><td>Bρランプ</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="helix-motion-map.html">組み合わせ問題HX：切り分けマップ第53問 磁場中のらせん運動：速度の分解→半径の監査→周期の独立性→ピッチと幾何の監査→エネルギーの監査→角度を変えたら→極限と罠の監査→逆算測定</a>（第53問とは違い、第53問は一様磁場中のらせん運動と周期の独立性の監査で、本問は加速を繰り返すサイクロトロンの監査です。周期の独立性は共通です）、<a href="circular-motion-audit-map.html">組み合わせ問題IV：切り分けマップ第77問 円運動の監査——向心力は力の名前ではなく合力の役割名：切り分けマップ→向心加速度の監査→周期の監査→円錐振り子の監査→鉛直円運動の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第77問とは違い、第77問は向心力の役割名の監査で、本問はローレンツ力が向心力になる円運動と加速の監査です）、<a href="rlc-resonance-map.html">組み合わせ問題HW：切り分けマップ第52問 RLC直列共鳴：リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算測定</a>（第52問とは違い、第52問は電気回路の共鳴の監査で、本問は粒子の周回とRF電場の同期（共鳴）の監査です。位相の考え方は共通です）、<a href="cyclotron.html">組み合わせ問題Z：サイクロトロン</a>（Zとは違い、Zは非相対論で取り出しまで届く入門（B=1.0 T・10 kV・12 MeV）で、本問は相対論的位相ずれが加速を止める限界と、等時性サイクロトロン／シンクロサイクロトロン／シンクロトロンの切り分けの監査です）、<a href="space-station-microgravity-audit-map.html">組み合わせ問題LZ：切り分けマップ第159問 宇宙ステーションと微小重力の監査——落下し続ける実験室が重力を消す：切り分けマップ→軌道と自由落下の監査→潮汐力と微小重力の質の監査→ランデブーとドッキングの監査→人工重力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LZとは違い、LZは軌道上の滞在環境の監査で、本問は地上の加速器の監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で円運動と周波数を監査します。②で加速回数と経路を監査します。③で位相ずれと相対論の限界を監査します。④で磁石の設計とシンクロトロンを監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①円運動と周波数の監査</td><td>f0=eB/(2πmp)・p=eBR</td><td>周波数は速さによらない</td><td><strong>22.8601</strong></td></tr>
+<tr><td>②加速回数と経路の監査</td><td>G=2eV0・r(KE)</td><td>266周で取り出し</td><td><strong>557.5480</strong></td></tr>
+<tr><td>③位相ずれと相対論の限界の監査</td><td>sinφ=πKE²/(mpc²G)</td><td>5.4697 MeVで失速</td><td><strong>5.4697</strong></td></tr>
+<tr><td>④磁石の設計とシンクロトロンの監査</td><td>B(r)=B0γ(r)・Bρ=p/e</td><td>整形か掃引かランプか</td><td><strong>1.5424</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>√n・KE(r)・φ(KE)・f(KE)</td><td>4つの図</td><td><strong>26.5562</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>1.4127</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>観測からB・V0・KEへ</td><td>往復の一致</td><td><strong>1.5000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>B・R・V0・γの変化</td><td>答えの移動</td><td><strong>102.1722</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-cyclotronAcceleratorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。基本周波数22.8601MHz、経路557.5480m、失速5.4697MeV、等時性磁場1.5424T、取り出し26.5562MeV、罠1.4127%、逆算1.5000T、変化102.1722MeVと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-cyclotronAcceleratorAuditMap-map">{"type":"cyclotronAcceleratorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"meKg":9.109e-31,"cMs":300000000,"B0T":1.5,"Rm":0.5,"V0V":50000,"RringM":10,"KEtargetMeV":1000,"phase":"map"}</script>
+
+<p>切り分けマップの監査をします。決め手は「円運動と周波数」「加速回数と経路」「位相ずれと相対論の限界」「磁石の設計とシンクロトロン」で切ることです。第53問の周期の独立性と第52問の共鳴の位相は、どちらも本問の橋渡し量 f0 と φ につながります。図では、8つのスライスと橋渡し量、周波数・取り出し・失速・等時性磁場の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>f0 = 22.8601 MHz、B0 = 1.5000 T、R = 0.5000 mです。次の①では、円運動と周波数を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①f0 22.8601 MHz、②経路 557.5480 m、③失速 5.4697 MeV、④磁場 1.5424 T、⑤取り出し 26.5562 MeV、⑥罠 1.4127 %、⑦逆算 1.5000 T、⑧変化 102.1722 MeVと橋渡し量「f0・T0・p・r・KE・γ・φ・B(r)・Bρ・N」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 円運動と周波数の監査：回す磁場は速さを選ばない</h2>
+<p>円運動と周波数を監査します。ローレンツ力 evB が向心力 mv²/r になることから、半径は r = mv/(eB)、角周波数は ω = eB/m と速さによらなくなります。基本周波数は f0 = eB0/(2πmp) = <strong>22.8601 MHz</strong>（2.286009×10⁷ Hz）、周期 T0 = <strong>43.7444 ns</strong>、半周（D電極内の滞在時間）は 21.8722 ns です。取り出し（r = R）では運動量 p = eB0R = 1.201500×10⁻¹⁹ kg·m/s、pc = <strong>225.0000 MeV</strong>、磁気剛性 Bρ = <strong>0.7500 T·m</strong> です。取り出しエネルギーは相対論で KE = √((pc)²+(mpc²)²)−mpc² = <strong>26.5562 MeV</strong>（4.254310×10⁻¹² J）、非相対論では p²/(2mp) = 26.9314 MeV（4.314412×10⁻¹² J）と <strong>1.4127%</strong> 過大評価します。取り出しでは γ = 1.028255、β = 0.2328、v = 6.984368×10⁷ m/s で、非相対論の p/mp = 7.181710×10⁷ m/s は過大です。速さを2倍にしても f0 は 22.8601 MHz のままで、半径が2倍になります。決め手は、回す磁場が決めるのは周波数と運動量（BR）であり、速さそのものではないことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>f0・T0・半周</td><td>22.8601 MHz・43.7444 ns・21.8722 ns</td><td>f0=eB/(2πmp)</td></tr>
+<tr><td>p・pc・Bρ</td><td>1.201500×10⁻¹⁹ kg·m/s・225.0000 MeV・0.7500 T·m</td><td>p=eBR</td></tr>
+<tr><td>取り出しKE</td><td>26.5562 MeV（非相対論 26.9314 MeV）</td><td>1.4127%過大</td></tr>
+<tr><td>γ・β・v</td><td>1.028255・0.2328・6.984368×10⁷ m/s</td><td>相対論</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-cyclotronAcceleratorAuditMap-orbit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="円運動と周波数の監査。D電極と2つの円軌道（速さ2倍で半径2倍、周波数は22.8601MHzのまま）、速度と向心力の矢印、取り出し26.5562MeVと非相対論26.9314MeVの棒。"></svg>
+<script type="application/json" id="scene-cyclotronAcceleratorAuditMap-orbit">{"type":"cyclotronAcceleratorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"meKg":9.109e-31,"cMs":300000000,"B0T":1.5,"Rm":0.5,"V0V":50000,"RringM":10,"KEtargetMeV":1000,"phase":"orbit"}</script>
+
+<p>円運動と周波数の監査をします。決め手は「周波数は速さによらず、取り出しは BR で決まる」です。周期の往復（f0·T0 = 1）、速度が半径に垂直であること、向心加速度 v²/r の経路、非相対論が相対論より上にあることが監査点です。監査の手順は「22.8601 MHzを言ったか」「26.5562 MeVと 1.4127% を言ったか」「速さ2倍で半径2倍を言ったか」です。次の②では、すき間を何回通れば取り出しに届くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>f0 = 22.8601 MHz、T0 = 43.7444 ns、pc = 225.0000 MeV、KE = 26.5562 MeVです。次の②では、加速回数と経路を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① f0 = 22.8601 MHz・T0 = 43.7444 ns・半周 21.8722 ns、pc = 225.0000 MeV・Bρ = 0.7500 T·m、取り出しは相対論 26.5562 MeV（非相対論 26.9314 MeV、1.4127% 過大）、γ = 1.028255・v = 6.984368×10⁷ m/sであることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 加速回数と経路の監査：押す電場は回数を数える</h2>
+<p>加速回数と経路を監査します。粒子は1周にすき間を2回通過し、波頭では1回あたり eV0 = 50.0000 keV を得るので、1周の利得は G = 2eV0 = <strong>0.1000 MeV/周</strong> です。等時性（周波数が保たれる）なら、取り出しまでの周回数は 26.5562/0.1000 = 265.5624 周、すなわち <strong>266 周</strong> です。265 周では KE = 26.5000 MeV・r = 0.499463 m、266 周では KE = 26.6000 MeV・r = 0.500418 m と、取り出し半径 0.5000 m を挟みます。最終周のターン間隔は 0.000955 m しかなく、取り出しの難しさが数値で見えます。半径は √n 型に育ち、r(10) = 0.0964 m、r(50) = 0.2157 m、r(100) = 0.3055 m、r(150) = 0.3746 m、r(200) = 0.4332 m、r(250) = 0.4849 m です（r_n は KE_n = nG から相対論で計算するモデル）。経路長は Σ2πr_n = <strong>557.5480 m</strong>、時間は 266·T0 = <strong>11.6360 μs</strong> です。決め手は、押す電場が決めるのは1周あたりの利得と回数であり、取り出しエネルギーそのものではないことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>G・周回数</td><td>0.1000 MeV/周・265.5624→266 周</td><td>G=2eV0</td></tr>
+<tr><td>r(265)・r(266)</td><td>0.499463・0.500418 m</td><td>間隔 0.000955 m</td></tr>
+<tr><td>経路・時間</td><td>557.5480 m・11.6360 μs</td><td>Σ2πr_n・266T0</td></tr>
+<tr><td>r(100)・r(200)</td><td>0.3055・0.4332 m</td><td>√n型</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-cyclotronAcceleratorAuditMap-turns" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="加速回数と経路の監査。中心から266周の螺旋、取り出し円R=0.5000m、失速円r=0.2257m、半径の棒、経路557.5480m。"></svg>
+<script type="application/json" id="scene-cyclotronAcceleratorAuditMap-turns">{"type":"cyclotronAcceleratorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"meKg":9.109e-31,"cMs":300000000,"B0T":1.5,"Rm":0.5,"V0V":50000,"RringM":10,"KEtargetMeV":1000,"phase":"turns"}</script>
+
+<p>加速回数と経路の監査をします。決め手は「利得は1周2回で数え、半径は KE から戻る」です。周回数の往復（265.5624×0.1000 = 26.5562 MeV）、半径から KE への往復、取り出し半径の挟み込み、経路長の別経路の和が監査点です。監査の手順は「266 周を言ったか」「557.5480 mを言ったか」「間隔 0.000955 mを言ったか」です。次の③では、この等時性の前提が相対論でどう崩れるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>G = 0.1000 MeV/周、N = 266 周、経路 557.5480 m、r(100) = 0.3055 mです。次の③では、位相ずれと相対論の限界を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② G = 0.1000 MeV/周、周回数は 265.5624→266 周、r(265) = 0.499463 m・r(266) = 0.500418 m（間隔 0.000955 m）、経路 557.5480 m・時間 11.6360 μs、r(50) = 0.2157 m・r(100) = 0.3055 m・r(200) = 0.4332 mであることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 位相ずれと相対論の限界の監査：同期が崩れると失速する</h2>
+<p>位相ずれと相対論の限界を監査します。相対論では周回周波数が f = f0/γ と下がり、固定した RF に対して位相がずれます。位相モデル（モデル式）では、RF位相 φ は波頭を 0 とし、1周の利得は G cosφ、1周の位相ずれは 2π(γ−1)、連続近似で sinφ = πKE²/(mpc²G) です。KE = 1.0000 MeV で φ = 1.9155°、2.0000 MeV で 7.6835°、3.0000 MeV で 17.5073°、4.0000 MeV で 32.3306°、4.5994 MeV で 45.0000°、5.0000 MeV で 56.6815° と育ち、φ = 90.0000° で利得が 0 になって失速します。失速エネルギーは KE_max = √(mpc²G/π) = <strong>5.4697 MeV</strong>、半径 <strong>0.2257 m</strong>、到達周回数は数値積分モデルで約69.9792 周（約70周）、時間は各周の周期 γT0 を重み付けした数値積分モデルで約3.0717 μs です。取り出し付近の1周のずれは 2π(γ−1) = 0.1775 rad（10.1717°/周）でも、利得一定と仮定した累積ずれは <strong>23.5726 rad</strong>（3.7517 周分）になり、位相が何周も回ってしまいます。周波数は KE = 5.0000 MeV で 22.7391 MHz、10.0000 MeV で 22.6194 MHz、15.0000 MeV で 22.5010 MHz、20.0000 MeV で 22.3838 MHz、取り出しで <strong>22.2319 MHz</strong>（低下 0.6282 MHz、2.7478%）まで下がり、シンクロサイクロトロンはこの範囲を掃引します。決め手は、ずれは累積で効き、同期の維持が加速の前提であることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>φ（1・3・5 MeV）</td><td>1.9155・17.5073・56.6815°</td><td>sinφ=πKE²/(mpc²G)</td></tr>
+<tr><td>失速</td><td>5.4697 MeV・0.2257 m・約70周</td><td>数値積分モデル</td></tr>
+<tr><td>累積ずれ</td><td>23.5726 rad（3.7517 周分）</td><td>1周分は 0.1775 rad</td></tr>
+<tr><td>掃引範囲</td><td>22.8601→22.2319 MHz</td><td>低下 2.7478%</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-cyclotronAcceleratorAuditMap-slip" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="位相ずれと相対論の限界の監査。φ-KE曲線と失速点5.4697MeV、f-KE曲線と掃引帯、取り出し22.2319MHz、位相の棒。"></svg>
+<script type="application/json" id="scene-cyclotronAcceleratorAuditMap-slip">{"type":"cyclotronAcceleratorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"meKg":9.109e-31,"cMs":300000000,"B0T":1.5,"Rm":0.5,"V0V":50000,"RringM":10,"KEtargetMeV":1000,"phase":"slip"}</script>
+
+<p>位相ずれと相対論の限界の監査をします。決め手は「sinφ の往復と累積の大小」です。φ 表の sin への往復、失速が取り出し（266 周）より前であること、数値積分の別分割での一致、周波数の単調減少が監査点です。監査の手順は「5.4697 MeVを言ったか」「23.5726 radを言ったか」「22.2319 MHzを言ったか」です。次の④では、失速を避ける3つの設計（等時性・掃引・シンクロトロン）を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>KE_max = 5.4697 MeV、φ(5 MeV) = 56.6815°、f_end = 22.2319 MHz、γ = 1.028255です。次の④では、磁石の設計とシンクロトロンを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ φ は KE = 3.0000 MeV で 17.5073°・5.0000 MeV で 56.6815°、失速は 5.4697 MeV・0.2257 m・約69.9792 周・約3.0717 μs（数値積分モデル）、累積ずれ 23.5726 rad（3.7517 周分）、掃引は 22.8601→22.2319 MHz（2.7478% 低下）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 磁石の設計とシンクロトロンの監査：整形か掃引かランプか</h2>
+<p>磁石の設計とシンクロトロンを監査します。等時性サイクロトロンは B(r) = B0γ(r)（モデル式）と半径方向に磁場を強めて周波数を保ちます。r = 0.1000 m で B = 1.5017 T（KE = 1.0766 MeV）、0.2000 m で 1.5069 T（4.2992 MeV）、0.3000 m で 1.5154 T（9.6458 MeV）、0.4000 m で 1.5273 T（17.0809 MeV）、0.5000 m で <strong>1.5424 T</strong>（26.5562 MeV）と、+2.8255% の整形で足ります（非相対論 KE(r) は 1.0773・4.3090・9.6953・17.2361・26.9314 MeV と過大です）。電子は同じ装置では成立しません。電子の基本周波数は 41.9859 GHz、失速は KE_max,e = <strong>0.1276 MeV</strong>・半径 0.000852 m と中心付近で止まります。仮に R まで届けば pc = 225.0000 MeV で KE = 224.4888 MeV・γ = 439.6762 ですが、届かないことが監査の結論です。シンクロトロン（リング半径 10.0000 m、モデル値）は半径を固定して Bρ をランプします。入射 26.5562 MeV では Bρ = 0.7500 T·m・B = 0.0750 T・周回周波数 1.1116 MHz、1000.0000 MeV では pc = 1696.9901 MeV・Bρ = 5.6566 T·m・B = <strong>0.5657 T</strong>（ランプ比 7.5422）・γ = 2.0640・β = 0.8748・周回周波数 4.1768 MHz（入射比 3.7575 倍。低エネルギーでは RF も掃引が要ります）です。B = 1.5000 T 固定なら 1000.0000 MeV には R = 3.7711 m が必要で、半径一定・B一定の両立はしません。決め手は、同期の保ち方で3方式を切り分けることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>B(r)（0.3・0.5 m）</td><td>1.5154・1.5424 T</td><td>B(r)=B0γ(r)</td></tr>
+<tr><td>電子の失速</td><td>0.1276 MeV・0.000852 m</td><td>中心付近で失速</td></tr>
+<tr><td>シンクロトロンB</td><td>0.0750→0.5657 T</td><td>ランプ比 7.5422</td></tr>
+<tr><td>周回周波数</td><td>1.1116→4.1768 MHz</td><td>3.7575 倍</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-cyclotronAcceleratorAuditMap-magnet" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁石の設計とシンクロトロンの監査。B(r)曲線とB(R)=1.5424T、B0=1.5000Tの線、シンクロトロンのBと周回周波数の棒、リングR=10m。"></svg>
+<script type="application/json" id="scene-cyclotronAcceleratorAuditMap-magnet">{"type":"cyclotronAcceleratorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"meKg":9.109e-31,"cMs":300000000,"B0T":1.5,"Rm":0.5,"V0V":50000,"RringM":10,"KEtargetMeV":1000,"phase":"magnet"}</script>
+
+<p>磁石の設計とシンクロトロンの監査をします。決め手は「B = B0γ の往復と Bρ の往復」です。等時性磁場が B0 より大きいこと、電子の失速が陽子の10分の1未満であること、Bρ = pc×10⁶/c の経路、半径一定・B一定の両立不可が監査点です。監査の手順は「1.5424 Tを言ったか」「0.1276 MeVを言ったか」「ランプ比 7.5422 を言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>B(R) = 1.5424 T、Bρ = 5.6566 T·m、電子失速 0.1276 MeV、周回周波数 4.1768 MHzです。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ B(r) は r = 0.3000 m で 1.5154 T・0.5000 m で 1.5424 T（+2.8255%）、電子は 0.1276 MeV・0.000852 m で失速（仮の取り出し 224.4888 MeV には届かない）、シンクロトロンは B 0.0750→0.5657 T（ランプ比 7.5422）・周回周波数 1.1116→4.1768 MHzであることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の r-n 図は √n 型で、n = 50 で r = 0.2157 m、100 で 0.3055 m、200 で 0.4332 m、266 で 0.5004 m と、初め速く育って後で鈍ります。B の KE-r 図は相対論と非相対論の2曲線で、r = 0.5000 m で相対論 26.5562 MeV に対して非相対論 26.9314 MeV と、非相対論が上にあります。C の φ-KE 図は KE = 3.0000 MeV で 17.5073°、失速点 5.4697 MeV で 90.0000° に達します。D の f-KE 図は KE = 0.0000 MeV で 22.8601 MHz、取り出し 26.5562 MeV で 22.2319 MHz と下がります。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:r-n図</td><td>100周で0.3055 m</td><td>√n型</td></tr>
+<tr><td>B:KE-r図</td><td>相対論26.5562・非相対論26.9314 MeV</td><td>非相対論が上</td></tr>
+<tr><td>C:φ-KE図</td><td>5.4697 MeVで90.0000°</td><td>失速点</td></tr>
+<tr><td>D:f-KE図</td><td>22.8601→22.2319 MHz</td><td>掃引範囲</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-cyclotronAcceleratorAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。r-n図（√n型）と100周の点、KE-r図の相対論と非相対論、φ-KE図と失速点、f-KE図と取り出し22.2319MHz。"></svg>
+<script type="application/json" id="scene-cyclotronAcceleratorAuditMap-graph">{"type":"cyclotronAcceleratorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"meKg":9.109e-31,"cMs":300000000,"B0T":1.5,"Rm":0.5,"V0V":50000,"RringM":10,"KEtargetMeV":1000,"phase":"graph"}</script>
+
+<p>グラフの監査をします。決め手は「4つの形が4つの切り分けを語る」です。r の単調増加と鈍化、非相対論が上にあること、失速点で 90.0000° に戻る往復、f の端点の往復が監査点です。監査の手順は「√n 型を言ったか」「非相対論が上にあることを言ったか」「曲線の端点がパネル内であることを言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>r(100) = 0.3055 m、KE = 26.5562 MeV、失速 5.4697 MeV、f_end = 22.2319 MHzです。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は 100 周で 0.3055 m、B は相対論 26.5562 MeV に対して非相対論 26.9314 MeV が上、C は 5.4697 MeV で 90.0000° の失速点、D は 22.8601→22.2319 MHz であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①速さ2倍で周波数2倍：f = 45.7202 MHz とすると <strong>2.0000 倍</strong>の誤りです（正しくは非相対論では f0 = 22.8601 MHz のままで、半径が2倍になります。周期の独立性です）。②非相対論 KE で取り出しを出す：26.9314 MeV と <strong>1.0141 倍</strong>（1.4127% 過大）です（正しくは相対論 26.5562 MeV。v も 7.181710×10⁷ に対して 6.984368×10⁷ m/s です）。③1周の利得を eV0 と数える：N = 532 周（531.1248 周）と <strong>2.0000 倍</strong>です（正しくは2回通過で G = 0.1000 MeV/周、N = 266 周です）。④位相ずれ無視で R まで加速できる：26.5562 MeV 取り出しと考えると結論が変わります（正しくは 5.4697 MeV・r = 0.2257 m で失速し、等時性化か掃引が要ります。比は <strong>4.8552 倍</strong>です）。⑤ずれを最終周の1周分だけで評価する：0.1775 rad と <strong>132.7812 倍</strong>の過小評価です（正しくは累積 23.5726 rad、3.7517 周分です。累積が効きます）。⑥電子も同じ装置で加速できる：陽子並みの 26.5562 MeV と考えると <strong>208.0732 倍</strong>の誤りです（正しくは失速 0.1276 MeV・r = 0.000852 m。電子は相対論化が早すぎてサイクロトロンに向きません）。⑦半径に直径を使う：R = 1.0000 m で KE = 107.7256 MeV（非相対論）と <strong>4.0565 倍</strong>です（正しくは R = 0.5000 m で 26.5562 MeV。非相対論では4倍の誤りです）。⑧電圧2倍で取り出しエネルギー2倍：53.1125 MeV と <strong>2.0000 倍</strong>です（正しくは取り出しは BR で決まり 26.5562 MeV のまま。変わるのは周回数 266→133 周（132.7812 周）と失速限界 5.4697→7.7353 MeV、√2 倍です）。④は取り出し可否の結論そのものが変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①速さ2倍・②非相対論</td><td>45.7202 対 22.8601 MHz・26.9314 対 26.5562 MeV</td><td>2.0000倍・1.0141倍</td></tr>
+<tr><td>③利得eV0・④ずれ無視</td><td>532 対 266 周・26.5562 対 5.4697 MeV</td><td>2.0000倍・4.8552倍</td></tr>
+<tr><td>⑤1周分・⑥電子</td><td>0.1775 対 23.5726 rad・26.5562 対 0.1276 MeV</td><td>132.7812倍・208.0732倍</td></tr>
+<tr><td>⑦直径・⑧電圧2倍</td><td>107.7256 対 26.5562・53.1125 対 26.5562 MeV</td><td>4.0565倍・2.0000倍</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-cyclotronAcceleratorAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。45.7202対22.8601MHz、26.5562対5.4697MeVなど8組と倍率。"></svg>
+<script type="application/json" id="scene-cyclotronAcceleratorAuditMap-trap">{"type":"cyclotronAcceleratorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"meKg":9.109e-31,"cMs":300000000,"B0T":1.5,"Rm":0.5,"V0V":50000,"RringM":10,"KEtargetMeV":1000,"phase":"trap"}</script>
+
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。周期の独立性、相対論、2回通過、累積、電子の静止エネルギー、半径、BR が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「④で取り出しの結論が変わることを言ったか」です。次の⑦では、観測から磁場と電圧へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>f0 = 22.8601 MHz、KE = 26.5562 MeV、失速 5.4697 MeV、f_end = 22.2319 MHzです。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①45.7202 対 22.8601 MHz（2.0000 倍）、②26.9314 対 26.5562 MeV（1.0141 倍）、③532 対 266 周（2.0000 倍）、④26.5562 対 5.4697 MeV（4.8552 倍）、⑤0.1775 対 23.5726 rad（132.7812 倍）、⑥26.5562 対 0.1276 MeV（208.0732 倍）、⑦107.7256 対 26.5562 MeV（4.0565 倍）、⑧53.1125 対 26.5562 MeV（2.0000 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測から磁場・電圧・エネルギーへ戻る</h2>
+<p>逆算を監査します。基本周波数 f0 = 22.8601 MHz からは B = 2πmpf0/e = <strong>1.5000 T</strong> が戻ります。取り出し KE = 26.5562 MeV と R = 0.5000 m からは pc = √(KE²+2·KE·mpc²) = 225.0000 MeV を経て B = pc/(ecR) = <strong>1.5000 T</strong> が戻ります（非相対論で逆算すると B がずれることに注意します）。失速 KE = 5.4697 MeV からは G = πKE²/mpc² = 0.1000 MeV/周 を経て V0 = <strong>50000.0000 V</strong> が戻ります。掃引終端 f = 22.2319 MHz からは γ = f0/f = 1.028255 を経て KE = <strong>26.5562 MeV</strong> が戻ります。感度は、f0 が +1.0000% ずれると B は <strong>1.0100 倍</strong>、失速 KE が +1.0000% ずれると G は <strong>1.0201 倍</strong>（KE² に比例するため）です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>f0からのB</td><td>1.5000 T</td><td>B=2πmpf0/e</td></tr>
+<tr><td>KEとRからのB</td><td>1.5000 T（pc=225.0000 MeV）</td><td>B=pc/(ecR)</td></tr>
+<tr><td>失速からのV0</td><td>50000.0000 V（G=0.1000 MeV/周）</td><td>G=πKE²/mpc²</td></tr>
+<tr><td>掃引終端からのKE</td><td>26.5562 MeV（γ=1.028255）</td><td>γ=f0/f</td></tr>
+<tr><td>感度</td><td>1.0100倍・1.0201倍</td><td>f0+1%・失速KE+1%</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-cyclotronAcceleratorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。f0からB=1.5000T、KEとRからB=1.5000T、失速からV0=50000.0000V、掃引終端からKE=26.5562MeV、逆算値の棒。"></svg>
+<script type="application/json" id="scene-cyclotronAcceleratorAuditMap-inverse">{"type":"cyclotronAcceleratorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"meKg":9.109e-31,"cMs":300000000,"B0T":1.5,"Rm":0.5,"V0V":50000,"RringM":10,"KEtargetMeV":1000,"phase":"inverse"}</script>
+
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。磁場の往復（2経路）、電圧の往復、エネルギーの往復、感度の 1.0100 倍と 1.0201 倍が監査点です。監査の手順は「4つの経路で元の値が戻ることを言ったか」「感度を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>B = 1.5000 T、V0 = 50000.0000 V、KE = 26.5562 MeVです。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ f0 から B = 1.5000 T、KE と R から pc = 225.0000 MeV を経て B = 1.5000 T、失速から G = 0.1000 MeV/周 を経て V0 = 50000.0000 V、掃引終端から γ = 1.028255 を経て KE = 26.5562 MeV が戻り、感度は 1.0100 倍・1.0201 倍であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：磁場と半径と電圧が答えを動かす</h2>
+<p>変化と極限を監査します。変化Aは B = 3.0000 T（R = 0.5000 m）です。f0 = 45.7202 MHz、KE は非相対論 107.7256 MeV に対して相対論 <strong>102.1722 MeV</strong>、γ = 1.1087、β = 0.4318 で、(BR)² 則は相対論で崩れます。R = 1.0000 m（B = 1.5000 T）でも KE は同じ 102.1722 MeV で、BR の積で決まることが分かります。変化Bは B = 3.0000 T・R = 1.0000 m で、KE は相対論 <strong>361.4151 MeV</strong>（非相対論 430.9026 MeV）、γ = 1.3845、β = 0.6916 です。変化Cは電圧で失速を回避することです。KE_max = 26.5562 MeV には G = 2.3573 MeV/周、すなわち V0 = <strong>1178629.0806 V</strong> が必要で非現実的です。だから磁場整形か掃引を選びます。極限では、KE → mpc²（γ = 2）で f = 11.4300 MHz（半分）、β = 0.8660、必要半径は B0 固定で 3.6176 m です。電子極限では mec² が小さいため γ がすぐ育ち、サイクロトロン方式は成立しません（リニアック／シンクロトロンの領域です）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:B=3.0000 T</td><td>102.1722 MeV（非相対論 107.7256 MeV）</td><td>(BR)²則が崩れる</td></tr>
+<tr><td>B:B=3 T・R=1 m</td><td>361.4151 MeV（非相対論 430.9026 MeV）</td><td>γ=1.3845</td></tr>
+<tr><td>C:電圧の壁</td><td>V0=1178629.0806 V</td><td>非現実的</td></tr>
+<tr><td>極限γ=2</td><td>f=11.4300 MHz・半径 3.6176 m</td><td>半分・β=0.8660</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-cyclotronAcceleratorAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。B=3Tで102.1722MeV、B=3T・R=1mで361.4151MeV、必要なV0=1178629.0806V、γ=2でf=11.4300MHz。"></svg>
+<script type="application/json" id="scene-cyclotronAcceleratorAuditMap-limit">{"type":"cyclotronAcceleratorAuditMap","eC":1.602e-19,"mpKg":1.673e-27,"meKg":9.109e-31,"cMs":300000000,"B0T":1.5,"Rm":0.5,"V0V":50000,"RringM":10,"KEtargetMeV":1000,"phase":"limit"}</script>
+
+<p>変化と極限の監査をします。決め手は「B・R・V0・γの4つの変化を分ける」です。BR の積で決まる経路、相対論が下にあること、電圧の壁の往復、γ = 2 で周波数が半分になる往復が監査点です。監査の手順は「102.1722 MeVを言ったか」「1178629.0806 Vと非現実性を言ったか」「11.4300 MHzを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>取り出しは BR で決まり、失速は電圧では回避できず、磁場整形（等時性）か周波数掃引（シンクロサイクロトロン）か Bρ ランプ（シンクロトロン）で同期を保ちます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ B = 3.0000 T では KE = 102.1722 MeV（非相対論 107.7256 MeV）、B = 3.0000 T・R = 1.0000 m では 361.4151 MeV（非相対論 430.9026 MeV）、電圧の壁は V0 = 1178629.0806 V で非現実的、γ = 2 では f = 11.4300 MHz・半径 3.6176 mであることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：サイクロトロンと粒子加速器を監査しました。①円運動と周波数では、f0 = 22.8601 MHz と取り出し 26.5562 MeV を見ました。②加速回数と経路では、266 周と経路 557.5480 m を見ました。③位相ずれと相対論の限界では、失速 5.4697 MeV と累積 23.5726 rad を見ました。④磁石の設計とシンクロトロンでは、等時性磁場 1.5424 T とランプ比 7.5422 を見ました。⑤グラフでは、√n・KE(r)・φ(KE)・f(KE) の4つの形を見ました。⑥罠では、速さ2倍・非相対論KE・利得eV0・位相ずれ無視・1周分だけ・電子も同じ・直径・電圧2倍の8つの取り違えを数値で見ました。⑦逆算では、B = 1.5000 T と V0 = 50000.0000 V の往復を見ました。⑧変化と極限では、(BR)² 則の崩れと電圧の壁 1178629.0806 V を見ました。回す磁場と押す電場を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="helix-motion-map.html">組み合わせ問題HX：切り分けマップ第53問 磁場中のらせん運動：速度の分解→半径の監査→周期の独立性→ピッチと幾何の監査→エネルギーの監査→角度を変えたら→極限と罠の監査→逆算測定</a>（第53問とは違い、第53問は一様磁場中のらせん運動と周期の独立性の監査で、本問は加速を繰り返すサイクロトロンの監査です。周期の独立性は共通です）、<a href="circular-motion-audit-map.html">組み合わせ問題IV：切り分けマップ第77問 円運動の監査——向心力は力の名前ではなく合力の役割名：切り分けマップ→向心加速度の監査→周期の監査→円錐振り子の監査→鉛直円運動の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第77問とは違い、第77問は向心力の役割名の監査で、本問はローレンツ力が向心力になる円運動と加速の監査です）、<a href="rlc-resonance-map.html">組み合わせ問題HW：切り分けマップ第52問 RLC直列共鳴：リアクタンスの切り分け→位相図の監査→共鳴と電圧拡大→対称性の監査→電力とエネルギーの監査→帯域幅と半値幅→極限と罠の監査→逆算測定</a>（第52問とは違い、第52問は電気回路の共鳴の監査で、本問は粒子の周回とRF電場の同期（共鳴）の監査です。位相の考え方は共通です）、<a href="cyclotron.html">組み合わせ問題Z：サイクロトロン</a>（Zとは違い、Zは非相対論で取り出しまで届く入門（B=1.0 T・10 kV・12 MeV）で、本問は相対論的位相ずれが加速を止める限界と、等時性サイクロトロン／シンクロサイクロトロン／シンクロトロンの切り分けの監査です）、<a href="space-station-microgravity-audit-map.html">組み合わせ問題LZ：切り分けマップ第159問 宇宙ステーションと微小重力の監査——落下し続ける実験室が重力を消す：切り分けマップ→軌道と自由落下の監査→潮汐力と微小重力の質の監査→ランデブーとドッキングの監査→人工重力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LZとは違い、LZは軌道上の滞在環境の監査で、本問は地上の加速器の監査です）</p>
+<p>前問：<a href="space-station-microgravity-audit-map.html">組み合わせ問題LZ：切り分けマップ第159問 宇宙ステーションと微小重力の監査——落下し続ける実験室が重力を消す：切り分けマップ→軌道と自由落下の監査→潮汐力と微小重力の質の監査→ランデブーとドッキングの監査→人工重力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCyclotronAcceleratorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
