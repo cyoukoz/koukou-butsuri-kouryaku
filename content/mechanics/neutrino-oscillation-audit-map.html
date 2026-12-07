@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MC：切り分けマップ第162問 ニュートリノ振動と検出の監査——姿を変えて飛び、ほとんど素通りする：切り分けマップ→生成とフラックスの監査→振動（L/E）の監査→太陽ニュートリノと物質効果の監査→検出（逆β崩壊とチェレンコフ）の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MC：切り分けマップ第162問 ニュートリノ振動と検出の監査——姿を変えて飛び、ほとんど素通りする：切り分けマップ→生成とフラックスの監査→振動（L/E）の監査→太陽ニュートリノと物質効果の監査→検出（逆β崩壊とチェレンコフ）の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>ニュートリノ振動と検出を監査します。設定は、振動（モデル値）位相定数 1.2669（arg = 1.2669·Δm²[eV²]·L[km]/E[GeV]、モデル定数）、Δm²_atm = 2.5000×10⁻³ eV²、Δm²_sol = 7.5000×10⁻⁵ eV²、sin²2θ_atm = 1.0000（最大混合モデル）、sin²θ12 = 0.3100（モデル値。sin²2θ12 = 0.8556 と cos2θ12 = 0.3800 はここから導出します）、sin²2θ13 = 0.0850（モデル値）、加速器 L = 295.0000 km・E = 0.6000 GeV（近検出器 L = 0.2800 km）、大気 下向き L = 100.0000 km・上向き L = 10000.0000 km・E = 1.0000 GeV、太陽 1AU = 1.4960×10¹³ cm・ppフラックス Φ = 6.0000×10¹⁰ cm⁻²s⁻¹・平均エネルギー 0.2650 MeV・太陽光度 3.8280×10²⁶ W・4p→He 26.7300 MeV、原子炉 熱出力 3.0000 GW・核分裂あたり 200.0000 MeV・νe 6.0000 個、KamLAND型 L = 180.0000 km・短基線 L = 1.6000 km・E = 4.0000 MeV、検出 mp = 938.2720 MeV/c²・mn = 939.5650 MeV/c²・me = 0.5110 MeV/c²・水の屈折率 n = 1.3300・地球直径 12742.0000 km（いずれもモデル値）です。求めるものは、(1) 生成とフラックス、(2) 振動（L/E）、(3) 太陽ニュートリノと物質効果、(4) 検出（逆β崩壊とチェレンコフ）、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、加速器 L = 295.0000 km では E = 0.6000 GeV で P = <strong>0.9998</strong> とほぼ最大で、振動長 Losc = 595.1395 km の半分 297.5698 km が第1最大です。同じ L でも E = 1.2000 GeV では P = 0.4932 で、効くのは L ではなく L/E です。原子炉 KamLAND型では Pee = <strong>0.2974</strong> の窪みが Δm²_sol の証拠になり、太陽では真空平均 0.5722 と物質効果で決まる高エネルギー側 0.3100 が「1/3」ではないことを示します。検出では逆β崩壊のしきい値は反跳込み <strong>1.8057 MeV</strong>、平均自由行程は λ = <strong>23.0592 光年</strong> で地球は透明ですが、E ≥ 34998.5395 GeV では地球が不透明になります。核心は、<strong>姿を変えて飛び、ほとんど素通りする</strong>という切り分けです。MB（陽子衝突と検出器）とは違い、MBは衝突で生まれた荷電粒子・光子を検出器で測る側の監査で、本問は電荷を持たずほとんど相互作用しないニュートリノが飛行中にフレーバーを変えることと、その検出の監査です。半減期（IF）とは違い、IFは崩壊の時間変化の監査で、本問は崩壊で生まれたνが飛行中に姿を変える監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「PはLだけで決まる」と思うこと</strong>です。L = 295.0000 km でも E = 1.2000 GeV では P = 0.4932、E = 0.6000 GeV では 0.9998 です。2つ目は、<strong>「太陽νが1/3になるのは3フレーバー等分だから」と思うこと</strong>です。真空平均は 0.5722、高エネルギーは物質効果で 0.3100 で、等分の説明は偶然近く見えるだけです。3つ目は、<strong>「逆β崩壊のしきい値は mn−mp = 1.2930 MeV」と思うこと</strong>です。正しくは反跳込み 1.8057 MeV で、1.5000 MeV のνは反応しません。</p>
+
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、位相 arg = 1.2669·Δm²·L/E（1.2669 はモデル定数）、2フレーバー近似 P(νμ→ντ) = sin²2θ·sin²(arg)・P(νe→νe) = 1−sin²2θ·sin²(arg)、振動長 Losc = πE/(1.2669·Δm²)、MSW共鳴 Eres = Δm²cos2θ12/(2V)・V = √2·GF·ne·(ħc)³（GF = 1.1664×10⁻⁵ GeV⁻²、ħc = 1.973270×10⁻¹⁴ GeV·cm、Ye = 0.5000、原子質量単位 1.6605×10⁻²⁴ g）、断熱極限で高エネルギー太陽νの Pee → sin²θ12、逆β崩壊 σ = 9.5200×10⁻⁴⁴·Ee[MeV]·pe[MeV/c] cm²、しきい値 Eth = ((mn+me)²−mp²)/(2mp)、事象数 N = Φ·Np·σ（標的は水の自由陽子だけ）、チェレンコフ cosθ = 1/(nβ)・βth = 1/n、高エネルギー断面積 σ = 6.7700×10⁻³⁹·E[GeV] cm²/核子、1光年 = 9.4607×10¹² km、1 MeV = 1.6020×10⁻¹³ J です。sin²2θ12 = 0.8556 と cos2θ12 = 0.3800 は sin²θ12 = 0.3100 から導出し、与件として二重に置きません。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>P（295 km・0.6000 GeV）</td><td>0.9998（第1最大297.5698 km）</td><td>L/Eが効く</td></tr>
+<tr><td>Pee（KamLAND 180 km）</td><td>0.2974（最小0.1444）</td><td>Δm²_solの窪み</td></tr>
+<tr><td>太陽Pee</td><td>真空平均0.5722・高E0.3100</td><td>MSW共鳴2.4893 MeV</td></tr>
+<tr><td>フラックス比</td><td>12656.2500倍</td><td>1/L²</td></tr>
+<tr><td>Eth・λ</td><td>1.8057 MeV・23.0592光年</td><td>反跳込み・地球は透明</td></tr>
+<tr><td>事象数・不透明化</td><td>6.9163/日・34998.5395 GeV</td><td>N=Φ·Np·σ・σ∝E</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="collider-detector-audit-map.html">組み合わせ問題MB：切り分けマップ第161問 陽子衝突と検出器の監査——衝突が粒子を生み、検出器が正体を暴く：切り分けマップ→衝突エネルギーの監査→磁気スペクトロメータの監査→エネルギー測定と不変質量の監査→ルミノシティと事象数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MBとは違い、MBは衝突で生まれた荷電粒子・光子を検出器で測る側の監査で、本問は電荷を持たずほとんど相互作用しないニュートリノが飛行中にフレーバーを変えることと、その検出の監査です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LMとは違い、LMは核融合の発生側（光度と寿命）の監査で、本問は核融合で生まれたνが地球まで飛ぶ間の監査です。太陽光度との2経路の一致が橋渡しになります）、<a href="half-life-audit-map.html">組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定</a>（IFとは違い、IFは崩壊の時間変化の監査で、本問はβ崩壊で生まれたνeが飛行中に姿を変える監査です）、<a href="pair-production-audit-map.html">組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KCとは違い、KCは光子1個が対になる閾値の監査で、本問は逆β崩壊で生まれた陽電子の消滅γを検出の目印にする監査です）、<a href="xray-attenuation-audit-map.html">組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KDとは違い、KDはX線の減衰と半価層の監査で、本問は平均自由行程λの概念をνの透明さと高Eの不透明化に使う監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で生成とフラックスを監査します。②で振動（L/E）を監査します。③で太陽ニュートリノと物質効果を監査します。④で検出（逆β崩壊とチェレンコフ）を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①生成とフラックスの監査</td><td>Φ∝1/L²・太陽2経路</td><td>12656.2500倍と約2%の一致</td><td><strong>12656.2500</strong></td></tr>
+<tr><td>②振動（L/E）の監査</td><td>arg=1.2669·Δm²·L/E</td><td>第1最大はLosc/2</td><td><strong>0.9998</strong></td></tr>
+<tr><td>③太陽と物質効果の監査</td><td>Eres=Δm²cos2θ12/(2V)</td><td>0.5722と0.3100の切り分け</td><td><strong>0.3100</strong></td></tr>
+<tr><td>④検出の監査</td><td>Eth・N=Φ·Np·σ・cosθ=1/(nβ)</td><td>λ=23.0592光年</td><td><strong>23.0592</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>P(E)・Pee(L)・λ(E)・Pee(E)</td><td>4つの図</td><td><strong>297.5698</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>9.0000</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>Lmax・Lmin・事象数・θから</td><td>Δm²の往復</td><td><strong>2.5000×10⁻³</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>L/E・平均化・σ∝E</td><td>答えの移動</td><td><strong>34998.5395</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-neutrinoOscillationAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。フラックス比12656.2500倍、P0.9998、太陽Pee0.3100、λ23.0592光年、第1最大297.5698km、罠9.0000倍、逆算Δm²2.5000×10⁻³eV²、不透明化34998.5395GeVと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-neutrinoOscillationAuditMap-map">{"type":"neutrinoOscillationAuditMap","phaseConst":1.2669,"dm2Atm":0.0025,"dm2Sol":0.000075,"sin2_2thAtm":1,"sin2th12":0.31,"sin2_2th13":0.085,"LaccKm":295,"EaccGeV":0.6,"LnearKm":0.28,"LatmDownKm":100,"LatmUpKm":10000,"EatmGeV":1,"AUcm":1.496e13,"PhiSun":6e10,"EppAvgMeV":0.265,"LsunW":3.828e26,"E4pMeV":26.73,"GF":1.1664e-5,"hbarcGeVcm":1.97327e-14,"amuG":1.6605e-24,"Ye":0.5,"rhoCore150":150,"rhoCore100":100,"PreactorGW":3,"EfissMeV":200,"nuPerFiss":6,"LKamKm":180,"LshortKm":1.6,"EreactMeV":4,"mpMeV":938.272,"mnMeV":939.565,"meMeV":0.511,"sigIBDcoef":9.52e-44,"rhoWater":1,"H2OgMol":18,"Avog":6.022e23,"massShortT":1,"massKamKt":1,"nWater":1.33,"EarthDiamKm":12742,"rhoEarth":5.5,"sigHcoef":6.77e-39,"lyKm":9.4607e12,"MeVJ":1.602e-13,"phase":"map"}</script>
+
+<p>切り分けマップの監査をします。決め手は「生成とフラックス」「振動（L/E）」「太陽と物質効果」「検出」で切ることです。LMの核融合の発生側、IFのβ崩壊、KDの平均自由行程は、どちらも本問の橋渡し量 Φ と λ につながります。図では、8つのスライスと橋渡し量、P・Pee・Eres・Ethの棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>P = 0.9998、λ = 23.0592 光年、Eres = 2.4893 MeVです。次の①では、生成とフラックスを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①比 12656.2500 倍、②P 0.9998、③太陽Pee 0.3100、④λ 23.0592 光年、⑤第1最大 297.5698 km、⑥罠 9.0000 倍、⑦逆算 Δm² 2.5000×10⁻³ eV²、⑧不透明化 34998.5395 GeVと橋渡し量「Φ・L/E・P・Δm²・σ・λ・N」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 生成とフラックスの監査：1/L²と太陽の2経路</h2>
+<p>生成とフラックスを監査します。太陽の全放出は N = 4π(1AU)²Φ = <strong>1.6874×10³⁸ /s</strong> で、ppν光度は N×0.2650 MeV = <strong>7.1636×10²⁴ W</strong>、太陽光度の <strong>1.8714%</strong> です。融合側からは 4p→He の 26.7300 MeV のうちνが運ぶのは 2×0.2650 = 0.5300 MeV で <strong>1.9828%</strong> と、2経路が約2%で合います（差は pp 以外の分岐・平均エネルギーのモデル値によるものです）。原子炉は熱出力 3.0000 GW から核分裂率 <strong>9.3633×10¹⁹ /s</strong>、ν放出 <strong>5.6180×10²⁰ /s</strong> です。フラックスは Φ(1.6000 km) = <strong>1.7463×10⁹ cm⁻²s⁻¹</strong>、Φ(180.0000 km) = <strong>1.3798×10⁵ cm⁻²s⁻¹</strong> で、比は (180/1.6)² = <strong>12656.2500 倍</strong>（1/L の 112.5000 倍ではありません）。決め手は、フラックスは球面に広がるため 1/L² で減ることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>太陽全放出・ppν光度</td><td>1.6874×10³⁸ /s・7.1636×10²⁴ W（1.8714%）</td><td>4π(1AU)²Φ</td></tr>
+<tr><td>融合側</td><td>0.5300 MeV / 26.7300 MeV = 1.9828%</td><td>2経路が約2%</td></tr>
+<tr><td>核分裂率・ν放出</td><td>9.3633×10¹⁹ /s・5.6180×10²⁰ /s</td><td>3.0000 GW / 200.0000 MeV</td></tr>
+<tr><td>Φ（1.6・180 km）</td><td>1.7463×10⁹・1.3798×10⁵ cm⁻²s⁻¹（12656.2500倍）</td><td>1/L²</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-neutrinoOscillationAuditMap-flux" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="生成とフラックスの監査。太陽から地球・原子炉から検出器へのν、Φ太陽6.0000×10¹⁰、Φ(1.6km)1.7463×10⁹、比12656.2500倍、フラックスの対数棒。"></svg>
+<script type="application/json" id="scene-neutrinoOscillationAuditMap-flux">{"type":"neutrinoOscillationAuditMap","phaseConst":1.2669,"dm2Atm":0.0025,"dm2Sol":0.000075,"sin2_2thAtm":1,"sin2th12":0.31,"sin2_2th13":0.085,"LaccKm":295,"EaccGeV":0.6,"LnearKm":0.28,"LatmDownKm":100,"LatmUpKm":10000,"EatmGeV":1,"AUcm":1.496e13,"PhiSun":6e10,"EppAvgMeV":0.265,"LsunW":3.828e26,"E4pMeV":26.73,"GF":1.1664e-5,"hbarcGeVcm":1.97327e-14,"amuG":1.6605e-24,"Ye":0.5,"rhoCore150":150,"rhoCore100":100,"PreactorGW":3,"EfissMeV":200,"nuPerFiss":6,"LKamKm":180,"LshortKm":1.6,"EreactMeV":4,"mpMeV":938.272,"mnMeV":939.565,"meMeV":0.511,"sigIBDcoef":9.52e-44,"rhoWater":1,"H2OgMol":18,"Avog":6.022e23,"massShortT":1,"massKamKt":1,"nWater":1.33,"EarthDiamKm":12742,"rhoEarth":5.5,"sigHcoef":6.77e-39,"lyKm":9.4607e12,"MeVJ":1.602e-13,"phase":"flux"}</script>
+
+<p>生成とフラックスの監査をします。決め手は「太陽の2経路の一致と 1/L² の往復」です。全放出の往復、2経路が約2%で合うこと（差の理由の明記）、Φ の比が (180/1.6)² に一致することが監査点です。監査の手順は「1.8714% と 1.9828% を言ったか」「12656.2500 倍を言ったか」「112.5000 倍ではないことを言ったか」です。次の②では、飛ぶ間に姿がどう変わるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>Φ(1.6000 km) = 1.7463×10⁹ cm⁻²s⁻¹、比 12656.2500 倍、太陽ν光度 1.8714%です。次の②では、振動（L/E）を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 太陽全放出 1.6874×10³⁸ /s・ppν光度 7.1636×10²⁴ W（1.8714%）、融合側 1.9828% と2経路が約2%で合い、核分裂率 9.3633×10¹⁹ /s・ν放出 5.6180×10²⁰ /s、Φ は 1.6000 km で 1.7463×10⁹・180.0000 km で 1.3798×10⁵ cm⁻²s⁻¹（比 12656.2500 倍、1/L の 112.5000 倍ではない）であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 振動（L/E）の監査：第1最大はLosc/2</h2>
+<p>振動を監査します。位相は arg = 1.2669·Δm²·L/E（モデル定数 1.2669）、出現確率は P = sin²2θ·sin²(arg)、生存確率は Pee = 1−sin²2θ·sin²(arg)（2フレーバー近似のモデル式）です。加速器 L = 295.0000 km では、E = 0.6000 GeV で arg = <strong>1.5572</strong>・P = <strong>0.9998</strong>、E = 1.0000 GeV で arg = 0.9343・P = 0.6467、E = 1.2000 GeV で arg = 0.7786・P = <strong>0.4932</strong>、E = 0.3000 GeV で arg = 3.1145・P = 0.0007 です。振動長は Losc(E = 0.6000) = <strong>595.1395 km</strong> で、第1最大はその半分 <strong>297.5698 km</strong>（295.0000 km はほぼ最大に置かれています）。Losc(E = 1.0000) = 991.8992 km です。近検出器 L = 0.2800 km では arg = 0.0015・P = 0.0000 と、発生点ではまだ変わっていません。大気 E = 1.0000 GeV では、下向き L = 100.0000 km で arg = 0.3167・P = <strong>0.0970</strong>、上向き L = 10000.0000 km では arg = 31.6725 で単一エネルギーでは P = 0.0644 ですが、速い振動はエネルギー・基線の広がりで平均化され観測量は <strong>0.5000</strong>（= ½sin²2θ）です。この上下非対称が振動の証拠になります。原子炉 KamLAND型 E = 4.0000 MeV では Losc = <strong>132.2532 km</strong>、第1最小 66.1266 km で Pee = <strong>0.1444</strong>（= 1−0.8556）、L = 132.2532 km で Pee = 1.0000 に戻り、L = 180.0000 km では arg = 4.2758・sin² = 0.8212・Pee = <strong>0.2974</strong> です。短基線 θ13（L = 1.6000 km、Δm²_atm）では arg = 1.2669・sin² = 0.9105・消失 0.0774・Pee = <strong>0.9226</strong> です。決め手は、効くのは L ではなく L/E であり、第1最大は Losc ではなく Losc/2 であることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>P（0.6000・1.2000 GeV）</td><td>0.9998・0.4932</td><td>L/Eが効く</td></tr>
+<tr><td>Losc・第1最大</td><td>595.1395・297.5698 km</td><td>Losc=πE/(1.2669Δm²)</td></tr>
+<tr><td>大気（下・上）</td><td>0.0970・0.5000（平均化）</td><td>上下非対称</td></tr>
+<tr><td>KamLAND Pee</td><td>最小0.1444・180 kmで0.2974</td><td>Losc=132.2532 km</td></tr>
+<tr><td>短基線θ13</td><td>消失0.0774・Pee0.9226</td><td>Δm²_atm</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-neutrinoOscillationAuditMap-oscillation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="振動（L/E）の監査。P-L曲線と第1最大297.5698km、P=0.9998、Losc=595.1395km、E依存の棒（E=1.2000GeVで0.4932）。"></svg>
+<script type="application/json" id="scene-neutrinoOscillationAuditMap-oscillation">{"type":"neutrinoOscillationAuditMap","phaseConst":1.2669,"dm2Atm":0.0025,"dm2Sol":0.000075,"sin2_2thAtm":1,"sin2th12":0.31,"sin2_2th13":0.085,"LaccKm":295,"EaccGeV":0.6,"LnearKm":0.28,"LatmDownKm":100,"LatmUpKm":10000,"EatmGeV":1,"AUcm":1.496e13,"PhiSun":6e10,"EppAvgMeV":0.265,"LsunW":3.828e26,"E4pMeV":26.73,"GF":1.1664e-5,"hbarcGeVcm":1.97327e-14,"amuG":1.6605e-24,"Ye":0.5,"rhoCore150":150,"rhoCore100":100,"PreactorGW":3,"EfissMeV":200,"nuPerFiss":6,"LKamKm":180,"LshortKm":1.6,"EreactMeV":4,"mpMeV":938.272,"mnMeV":939.565,"meMeV":0.511,"sigIBDcoef":9.52e-44,"rhoWater":1,"H2OgMol":18,"Avog":6.022e23,"massShortT":1,"massKamKt":1,"nWater":1.33,"EarthDiamKm":12742,"rhoEarth":5.5,"sigHcoef":6.77e-39,"lyKm":9.4607e12,"MeVJ":1.602e-13,"phase":"oscillation"}</script>
+
+<p>振動の監査をします。決め手は「Losc の往復と平均化の区別」です。Lmax で P = 1・Losc で P = 0 になる往復、近検出器で P = 0.0000 であること、大気上向きの単一エネルギー値 0.0644 と平均化された観測量 0.5000 の区別、KamLAND の窪み 0.2974 が監査点です。監査の手順は「297.5698 kmを言ったか」「0.4932 を言ったか」「0.5000 の平均化を言ったか」です。次の③では、太陽の中で物質がどう効くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>P = 0.9998、Losc = 595.1395 km、Pee = 0.2974です。次の③では、太陽ニュートリノと物質効果を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 加速器は E = 0.6000 GeV で arg = 1.5572・P = 0.9998、E = 1.2000 GeV で P = 0.4932、Losc = 595.1395 km・第1最大 297.5698 km、近検出器 P = 0.0000、大気は下向き 0.0970・上向き平均化 0.5000、KamLAND は Losc = 132.2532 km・最小 0.1444・180.0000 km で 0.2974、短基線θ13は Pee = 0.9226 であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 太陽ニュートリノと物質効果の監査：1/3ではない</h2>
+<p>太陽ニュートリノと物質効果を監査します。真空平均は Pee = 1−½×0.8556 = <strong>0.5722</strong> です。物質効果（MSW）では、コア密度 ρ = 150.0000 g/cm³ で電子密度 ne = <strong>4.5167×10²⁵ /cm³</strong>、ポテンシャル V = <strong>5.7246×10⁻¹² eV</strong>、共鳴エネルギー Eres = Δm²cos2θ12/(2V) = <strong>2.4893 MeV</strong> です。ρ = 100.0000 g/cm³ では Eres = <strong>3.7339 MeV</strong> と、密度が高いほど Eres は下がります（Eres ∝ 1/ρ）。ppν（≤0.4200 MeV、平均 0.2650 MeV）は共鳴より低く真空的 <strong>0.5722</strong>、⁸Bν（8 MeV級）は共鳴より高く断熱極限（モデルとして明記）で Pee → sin²θ12 = <strong>0.3100</strong> です。「1/3」ではありません。等分の説明は偶然近く見えるだけです。決め手は、太陽νの姿はエネルギーと物質で決まり、3フレーバー等分ではないことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Pee真空平均・高E</td><td>0.5722・0.3100</td><td>1−½sin²2θ12・sin²θ12</td></tr>
+<tr><td>ne・V（ρ=150）</td><td>4.5167×10²⁵ /cm³・5.7246×10⁻¹² eV</td><td>V=√2·GF·ne·(ħc)³</td></tr>
+<tr><td>Eres（150・100）</td><td>2.4893・3.7339 MeV</td><td>Eres∝1/ρ</td></tr>
+<tr><td>ppν・⁸Bν</td><td>0.5722・0.3100</td><td>共鳴の前後</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-neutrinoOscillationAuditMap-solar" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="太陽ニュートリノと物質効果の監査。太陽と共鳴層、Pee真空平均0.5722・高E0.3100、Eres2.4893MeV、PeeとEresの棒。"></svg>
+<script type="application/json" id="scene-neutrinoOscillationAuditMap-solar">{"type":"neutrinoOscillationAuditMap","phaseConst":1.2669,"dm2Atm":0.0025,"dm2Sol":0.000075,"sin2_2thAtm":1,"sin2th12":0.31,"sin2_2th13":0.085,"LaccKm":295,"EaccGeV":0.6,"LnearKm":0.28,"LatmDownKm":100,"LatmUpKm":10000,"EatmGeV":1,"AUcm":1.496e13,"PhiSun":6e10,"EppAvgMeV":0.265,"LsunW":3.828e26,"E4pMeV":26.73,"GF":1.1664e-5,"hbarcGeVcm":1.97327e-14,"amuG":1.6605e-24,"Ye":0.5,"rhoCore150":150,"rhoCore100":100,"PreactorGW":3,"EfissMeV":200,"nuPerFiss":6,"LKamKm":180,"LshortKm":1.6,"EreactMeV":4,"mpMeV":938.272,"mnMeV":939.565,"meMeV":0.511,"sigIBDcoef":9.52e-44,"rhoWater":1,"H2OgMol":18,"Avog":6.022e23,"massShortT":1,"massKamKt":1,"nWater":1.33,"EarthDiamKm":12742,"rhoEarth":5.5,"sigHcoef":6.77e-39,"lyKm":9.4607e12,"MeVJ":1.602e-13,"phase":"solar"}</script>
+
+<p>太陽と物質効果の監査をします。決め手は「共鳴の往復と ppν・⁸Bν の前後」です。Eres の往復、Eres ∝ 1/ρ（比 1.5000 倍）、ppν が共鳴より低く⁸Bν が高いこと、断熱極限がモデルであることの明記が監査点です。監査の手順は「2.4893 MeVを言ったか」「0.5722 と 0.3100 を言ったか」「1/3ではないことを言ったか」です。次の④では、ほとんど素通りするνをどう捕まえるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Pee = 0.5722・0.3100、Eres = 2.4893 MeV、V = 5.7246×10⁻¹² eVです。次の④では、検出を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Pee真空平均 0.5722・高E 0.3100、ρ = 150.0000 g/cm³ で ne = 4.5167×10²⁵ /cm³・V = 5.7246×10⁻¹² eV・Eres = 2.4893 MeV、ρ = 100.0000 g/cm³ で Eres = 3.7339 MeV、ppν は 0.5722・⁸Bν は 0.3100 で「1/3」ではないことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 検出（逆β崩壊とチェレンコフ）の監査：地球は透明、光るのは二次粒子</h2>
+<p>検出を監査します。逆β崩壊（νe + p → e⁺ + n）のしきい値は Eth = ((mn+me)²−mp²)/(2mp) = <strong>1.8057 MeV</strong>（mn−mp = 1.2930 MeV ではありません）で、1.5000 MeV のνは反応せず、ppν（≤0.4200 MeV）はそもそも届きません。E = 4.0000 MeV では Ee = <strong>2.7070 MeV</strong>、pe = <strong>2.6583 MeV/c</strong>、σ = 9.5200×10⁻⁴⁴·Ee·pe = <strong>6.8507×10⁻⁴³ cm²</strong>（モデル式）です。水中自由陽子密度は np = <strong>6.6911×10²² /cm³</strong>（標的は分子あたり2個の自由陽子だけ。全核子18個で数えると 9.0000 倍の過大評価です）、平均自由行程は λ = <strong>2.1816×10¹⁹ cm = 23.0592 光年</strong> です。40 m 検出器での相互作用確率は 1.8335×10⁻¹⁶、地球貫通でも <strong>5.8408×10⁻¹¹</strong> と地球は透明です。事象数は N = Φ·Np·σ で、短基線 1.0000 t（L = 1.6000 km）では <strong>6.9163 /日</strong>、KamLAND型 1.0000 kt（L = 180.0000 km、単一炉モデル）では <strong>0.5465 /日</strong> と、質量に比例し Φ に比例します。チェレンコフは ν 自体は中性で光らず、荷電二次粒子が光ります。しきい値は βth = 1/n = <strong>0.7519</strong>（γth = 1.5168、電子 KE しきい値 <strong>0.2641 MeV</strong>）で、β = 0.9900 では θ = <strong>40.5821°</strong>（KE = 3.1114 MeV）、β = 0.9000 では θ = 33.3402°（KE = 0.6613 MeV）、β = 0.5000 では 1/(nβ) = 1.5038 &gt; 1 で放射なしです。高エネルギーでは σ = 6.7700×10⁻³⁹·E（モデル式）で λ が縮み、E = 1000.0000 GeV で λ = 4.4595×10⁵ km、100000.0000 GeV で 4.4595×10³ km、λ が地球直径 12742.0000 km になるのは <strong>34998.5395 GeV</strong>（約35 TeV）で、それ以上は地球の裏側から来るνが吸収されます。決め手は、標的としきい値と「光るのは二次粒子」の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Eth・σ（4 MeV）</td><td>1.8057 MeV・6.8507×10⁻⁴³ cm²</td><td>反跳込み・Ee=2.7070 MeV</td></tr>
+<tr><td>λ・地球貫通</td><td>23.0592光年・5.8408×10⁻¹¹</td><td>λ=1/(np·σ)</td></tr>
+<tr><td>事象数（1t・1kt）</td><td>6.9163・0.5465 /日</td><td>N=Φ·Np·σ</td></tr>
+<tr><td>チェレンコフ</td><td>βth0.7519・θ40.5821°（β=0.9900）</td><td>cosθ=1/(nβ)</td></tr>
+<tr><td>不透明化</td><td>34998.5395 GeV</td><td>λ=12742.0000 km</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-neutrinoOscillationAuditMap-detection" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="検出の監査。チェレンコフ円錐とリング（θ=40.5821°）、Eth=1.8057MeV、λ=23.0592光年、事象数としきい値の棒。"></svg>
+<script type="application/json" id="scene-neutrinoOscillationAuditMap-detection">{"type":"neutrinoOscillationAuditMap","phaseConst":1.2669,"dm2Atm":0.0025,"dm2Sol":0.000075,"sin2_2thAtm":1,"sin2th12":0.31,"sin2_2th13":0.085,"LaccKm":295,"EaccGeV":0.6,"LnearKm":0.28,"LatmDownKm":100,"LatmUpKm":10000,"EatmGeV":1,"AUcm":1.496e13,"PhiSun":6e10,"EppAvgMeV":0.265,"LsunW":3.828e26,"E4pMeV":26.73,"GF":1.1664e-5,"hbarcGeVcm":1.97327e-14,"amuG":1.6605e-24,"Ye":0.5,"rhoCore150":150,"rhoCore100":100,"PreactorGW":3,"EfissMeV":200,"nuPerFiss":6,"LKamKm":180,"LshortKm":1.6,"EreactMeV":4,"mpMeV":938.272,"mnMeV":939.565,"meMeV":0.511,"sigIBDcoef":9.52e-44,"rhoWater":1,"H2OgMol":18,"Avog":6.022e23,"massShortT":1,"massKamKt":1,"nWater":1.33,"EarthDiamKm":12742,"rhoEarth":5.5,"sigHcoef":6.77e-39,"lyKm":9.4607e12,"MeVJ":1.602e-13,"phase":"detection"}</script>
+
+<p>検出の監査をします。決め手は「しきい値・標的・事象数の往復とチェレンコフ角の往復」です。Eth の往復、λ の往復、事象数が Φ と質量に比例すること、cosθ = 1/(nβ) の往復、不透明化の往復が監査点です。監査の手順は「1.8057 MeVを言ったか」「23.0592 光年を言ったか」「νは光らないことを言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Eth = 1.8057 MeV、λ = 23.0592 光年、事象数 6.9163 /日です。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Eth = 1.8057 MeV（mn−mp = 1.2930 MeV ではない）、Ee = 2.7070 MeV・pe = 2.6583 MeV/c・σ = 6.8507×10⁻⁴³ cm²、λ = 23.0592 光年・地球貫通 5.8408×10⁻¹¹、事象数は 1.0000 t で 6.9163 /日・1.0000 kt で 0.5465 /日、チェレンコフは βth = 0.7519・β = 0.9900 で θ = 40.5821°、不透明化は 34998.5395 GeV であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の P-E 図（L = 295.0000 km）は E = 0.3000 GeV で P = 0.0007 の谷、最大で P = 1.0000、E = 1.2000 GeV で P = 0.4932 と、E が下がると位相が速く回ります。B の Pee-L 図は L = 66.1266 km で最小 0.1444、L = 132.2532 km で 1.0000 に戻り、L = 180.0000 km で 0.2974 の窪みです。C の λ-E 図（対数軸）は直線で落ち、地球直径の線と交わるのは 34998.5395 GeV、E = 1000.0000 GeV では λ = 4.4595×10⁵ km です。D の太陽 Pee-E 図は階段モデル（真空平均と断熱極限の2値、共鳴 Eres = 2.4893 MeV で切り替わるモデルとして明記）で、ppν側 0.5722・⁸Bν側 0.3100 です。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:P-E図</td><td>0.3000 GeVで0.0007・最大1.0000</td><td>位相が速く回る</td></tr>
+<tr><td>B:Pee-L図</td><td>最小0.1444・180 kmで0.2974</td><td>窪みと回復</td></tr>
+<tr><td>C:λ-E図</td><td>34998.5395 GeVで地球直径</td><td>対数の直線</td></tr>
+<tr><td>D:太陽Pee-E図</td><td>0.5722→0.3100（階段モデル）</td><td>Eres=2.4893 MeV</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-neutrinoOscillationAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。P-E図と最大1.0000・0.4932・0.0007、Pee-L図と0.1444・0.2974、λ-E図と34998.5395GeV、太陽Pee-E図と0.5722・0.3100。"></svg>
+<script type="application/json" id="scene-neutrinoOscillationAuditMap-graph">{"type":"neutrinoOscillationAuditMap","phaseConst":1.2669,"dm2Atm":0.0025,"dm2Sol":0.000075,"sin2_2thAtm":1,"sin2th12":0.31,"sin2_2th13":0.085,"LaccKm":295,"EaccGeV":0.6,"LnearKm":0.28,"LatmDownKm":100,"LatmUpKm":10000,"EatmGeV":1,"AUcm":1.496e13,"PhiSun":6e10,"EppAvgMeV":0.265,"LsunW":3.828e26,"E4pMeV":26.73,"GF":1.1664e-5,"hbarcGeVcm":1.97327e-14,"amuG":1.6605e-24,"Ye":0.5,"rhoCore150":150,"rhoCore100":100,"PreactorGW":3,"EfissMeV":200,"nuPerFiss":6,"LKamKm":180,"LshortKm":1.6,"EreactMeV":4,"mpMeV":938.272,"mnMeV":939.565,"meMeV":0.511,"sigIBDcoef":9.52e-44,"rhoWater":1,"H2OgMol":18,"Avog":6.022e23,"massShortT":1,"massKamKt":1,"nWater":1.33,"EarthDiamKm":12742,"rhoEarth":5.5,"sigHcoef":6.77e-39,"lyKm":9.4607e12,"MeVJ":1.602e-13,"phase":"graph"}</script>
+
+<p>グラフの監査をします。決め手は「4つの形が4つの切り分けを語る」です。A の谷と最大の往復、B の最小と回復の往復、C の交差点が地球直径線の上にあること、D の階段が2値と共鳴で決まることが監査点です。監査の手順は「0.0007 の谷を言ったか」「34998.5395 GeVを言ったか」「曲線の端点がパネル内であることを言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>P = 0.4932、Pee = 0.1444、λ の交差 34998.5395 GeVです。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は E = 0.3000 GeV で 0.0007 の谷・最大 1.0000・E = 1.2000 GeV で 0.4932、B は最小 0.1444・180.0000 km で 0.2974、C は 34998.5395 GeV で地球直径と交わり、D は 0.5722 から 0.3100 への階段モデル（Eres = 2.4893 MeV）であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①PはLだけで決まる：L = 295.0000 km でも E = 1.2000 GeV では P = 0.4932 で、E = 0.6000 GeV の 0.9998 と <strong>2.0271 倍</strong>の誤りです（効くのは L/E です）。②第1最大は Losc：Losc = 595.1395 km では arg = π で P = 0.0000 と <strong>2.0000 倍</strong>の誤りです（正しくは Losc/2 = 297.5698 km です）。③原子炉に Δm²_atm を使う：arg = 142.5262 で速く平均化され Pee ≈ 0.9575（θ13平均）となり、KamLANDの窪み 0.2974 が消える <strong>3.2197 倍</strong>の誤りです（Δm²の取り違えです）。④太陽νが1/3になるのは3フレーバー等分だから：真空平均は 0.5722 で 1/3 = 0.3333 と <strong>1.7166 倍</strong>の誤りです（高エネルギーは物質効果で 0.3100。等分の説明は偶然近く見えるだけです）。⑤フラックスは1/Lで減る：1.6000→180.0000 km で 112.5000 分の1と <strong>112.5000 倍</strong>の誤りです（実際は 12656.2500 分の1、1/L² です）。⑥逆β崩壊のしきい値は mn−mp = 1.2930 MeV：正しくは反跳込み 1.8057 MeV と <strong>1.3965 倍</strong>の誤りです（1.5000 MeV のνは反応せず、ppνはそもそも届きません）。⑦標的は水の全核子：自由陽子は分子あたり2個、全核子18個で数えると事象数は 62.2471 /日と <strong>9.0000 倍</strong>の過大評価です（正しくは 6.9163 /日。逆β崩壊の標的は自由陽子だけです）。⑧ニュートリノがチェレンコフ光を出す：νは中性で光らず、光るのは荷電二次粒子で、β = 0.5000 では 1/(nβ) = 1.5038 &gt; 1 と放射なしです。しきい値 βth = 0.7519 との比は <strong>2.0000 倍</strong>です。③は窪みの結論そのものが変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①Lだけ・②第1最大</td><td>0.9998 対 0.4932・595.1395 対 297.5698 km</td><td>2.0271倍・2.0000倍</td></tr>
+<tr><td>③Δm²取違・④1/3等分</td><td>0.9575 対 0.2974・0.3333 対 0.5722</td><td>3.2197倍・1.7166倍</td></tr>
+<tr><td>⑤1/L・⑥しきい値</td><td>112.5000 対 12656.2500倍・1.2930 対 1.8057 MeV</td><td>112.5000倍・1.3965倍</td></tr>
+<tr><td>⑦全核子・⑧νが光る</td><td>62.2471 対 6.9163 /日・1.5038 対 0.7519</td><td>9.0000倍・2.0000倍</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-neutrinoOscillationAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。0.9998対0.4932、595.1395対297.5698kmなど8組と倍率（⑤は対数棒）。"></svg>
+<script type="application/json" id="scene-neutrinoOscillationAuditMap-trap">{"type":"neutrinoOscillationAuditMap","phaseConst":1.2669,"dm2Atm":0.0025,"dm2Sol":0.000075,"sin2_2thAtm":1,"sin2th12":0.31,"sin2_2th13":0.085,"LaccKm":295,"EaccGeV":0.6,"LnearKm":0.28,"LatmDownKm":100,"LatmUpKm":10000,"EatmGeV":1,"AUcm":1.496e13,"PhiSun":6e10,"EppAvgMeV":0.265,"LsunW":3.828e26,"E4pMeV":26.73,"GF":1.1664e-5,"hbarcGeVcm":1.97327e-14,"amuG":1.6605e-24,"Ye":0.5,"rhoCore150":150,"rhoCore100":100,"PreactorGW":3,"EfissMeV":200,"nuPerFiss":6,"LKamKm":180,"LshortKm":1.6,"EreactMeV":4,"mpMeV":938.272,"mnMeV":939.565,"meMeV":0.511,"sigIBDcoef":9.52e-44,"rhoWater":1,"H2OgMol":18,"Avog":6.022e23,"massShortT":1,"massKamKt":1,"nWater":1.33,"EarthDiamKm":12742,"rhoEarth":5.5,"sigHcoef":6.77e-39,"lyKm":9.4607e12,"MeVJ":1.602e-13,"phase":"trap"}</script>
+
+<p>罠の監査をします。決め手は「L/Eと厳密値に立ち返る」ことです。L/E、Losc/2、Δm²の区別、物質効果、1/L²、反跳、自由陽子、二次粒子の区別が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「③で窪みの結論が変わることを言ったか」です。次の⑦では、観測からΔm²と装置の量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>P = 0.4932、Lmax = 297.5698 km、Pee = 0.2974です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①0.9998 対 0.4932（2.0271 倍）、②595.1395 対 297.5698 km（2.0000 倍）、③0.9575 対 0.2974（3.2197 倍）、④0.3333 対 0.5722（1.7166 倍）、⑤112.5000 対 12656.2500倍（112.5000 倍）、⑥1.2930 対 1.8057 MeV（1.3965 倍）、⑦62.2471 対 6.9163 /日（9.0000 倍）、⑧1.5038 対 0.7519（2.0000 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測からΔm²と熱出力へ戻る</h2>
+<p>逆算を監査します。第1最大 L = 297.5698 km（E = 0.6000 GeV）からは Δm² = (π/2)·E/(1.2669·L) = <strong>2.5000×10⁻³ eV²</strong> が戻ります。KamLAND第1最小 66.1266 km（E = 4.0000 MeV）からは Δm²_sol = <strong>7.5000×10⁻⁵ eV²</strong> が戻ります。Pee最小値 0.1444 からは sin²2θ12 = <strong>0.8556</strong> を経て sin²θ12 = <strong>0.3100</strong> が戻ります（θ12 &lt; 45° の枝をモデルとして明記します）。事象数 6.9163 /日（1.0000 t、L = 1.6000 km）からは Φ = 1.7463×10⁹ cm⁻²s⁻¹ を経て原子炉熱出力 <strong>3.0000 GW</strong> が戻ります。チェレンコフ角 40.5821° からは β = <strong>0.9900</strong> を経て電子 KE = <strong>3.1114 MeV</strong> が戻り、νエネルギー側へつながります（弾性散乱の運動学はモデル近似として明記します）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>LmaxからのΔm²</td><td>2.5000×10⁻³ eV²</td><td>(π/2)E/(1.2669L)</td></tr>
+<tr><td>LminからのΔm²_sol</td><td>7.5000×10⁻⁵ eV²</td><td>KamLANDの窪み</td></tr>
+<tr><td>Pee最小からの混合</td><td>sin²θ12=0.3100（θ12&lt;45°の枝）</td><td>sin²2θ12=0.8556</td></tr>
+<tr><td>事象数からの熱出力</td><td>3.0000 GW</td><td>Φ→放出率→熱出力</td></tr>
+<tr><td>θからのKE</td><td>3.1114 MeV（β=0.9900）</td><td>β=1/(n·cosθ)</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-neutrinoOscillationAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。LmaxからΔm²2.5000×10⁻³eV²、Lminから7.5000×10⁻⁵eV²、Pee最小からsin²θ12=0.3100、事象数から熱出力3.0000GW、θからKE3.1114MeV、逆算値の棒。"></svg>
+<script type="application/json" id="scene-neutrinoOscillationAuditMap-inverse">{"type":"neutrinoOscillationAuditMap","phaseConst":1.2669,"dm2Atm":0.0025,"dm2Sol":0.000075,"sin2_2thAtm":1,"sin2th12":0.31,"sin2_2th13":0.085,"LaccKm":295,"EaccGeV":0.6,"LnearKm":0.28,"LatmDownKm":100,"LatmUpKm":10000,"EatmGeV":1,"AUcm":1.496e13,"PhiSun":6e10,"EppAvgMeV":0.265,"LsunW":3.828e26,"E4pMeV":26.73,"GF":1.1664e-5,"hbarcGeVcm":1.97327e-14,"amuG":1.6605e-24,"Ye":0.5,"rhoCore150":150,"rhoCore100":100,"PreactorGW":3,"EfissMeV":200,"nuPerFiss":6,"LKamKm":180,"LshortKm":1.6,"EreactMeV":4,"mpMeV":938.272,"mnMeV":939.565,"meMeV":0.511,"sigIBDcoef":9.52e-44,"rhoWater":1,"H2OgMol":18,"Avog":6.022e23,"massShortT":1,"massKamKt":1,"nWater":1.33,"EarthDiamKm":12742,"rhoEarth":5.5,"sigHcoef":6.77e-39,"lyKm":9.4607e12,"MeVJ":1.602e-13,"phase":"inverse"}</script>
+
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。Δm²の往復、混合角の往復（枝の明記）、熱出力の往復、チェレンコフの往復が監査点です。監査の手順は「5つの経路で元の値が戻ることを言ったか」「θ12 &lt; 45° の枝を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>Δm² = 2.5000×10⁻³ eV²、sin²θ12 = 0.3100、熱出力 3.0000 GWです。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Lmax = 297.5698 km から Δm² = 2.5000×10⁻³ eV²、Lmin = 66.1266 km から Δm²_sol = 7.5000×10⁻⁵ eV²、Pee最小 0.1444 から sin²θ12 = 0.3100（θ12 &lt; 45° の枝）、事象数 6.9163 /日 から熱出力 3.0000 GW、θ = 40.5821° から β = 0.9900・KE = 3.1114 MeV が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：L/E・平均化・不透明化が答えを動かす</h2>
+<p>変化と極限を監査します。変化Aは L と E を両方2倍です。arg は不変で、295.0000 km/0.6000 GeV と 590.0000 km/1.2000 GeV は同じ P = <strong>0.9998</strong> です（L/E スケーリング）。変化Bは振動最大点での感度です。E +1.0000% で P = <strong>0.9992</strong>、E −1.0000% で P = 1.0000 表示（厳密には 0.999995、極値なので1次感度0）、L +1.0000% でも P = 1.0000 表示と、最大点は基線・エネルギーのずれに鈍いです。変化Cは速い振動の平均化です。E → 小（arg 大）では P → ½sin²2θ で、大気上向き <strong>0.5000</strong>、太陽真空平均 Pee <strong>0.5722</strong> です。変化Dは高Eの不透明化です。σ ∝ E で λ が縮み、<strong>34998.5395 GeV</strong> 以上で地球が不透明になります。低エネルギーでは λ = 23.0592 光年で、何光年もの鉛でも止まりません（λ 比較として明記します）。極限では、Δm² → 0 で arg → 0・P → 0（振動の観測自体が「νに質量差がある」証拠で、質量ゼロでは振動しません）、L → 0 で P → 0（近検出器 L = 0.2800 km で P = 0.0000、発生点のフレーバーが測れます）、密度 → 0（真空）では MSW共鳴が消え太陽 Pee は全エネルギーで 0.5722、検出器質量×1000（1.0000 t → 1.0000 kt）では事象数は×1000（6916.3433 /日）で、フラックス×1/12656.2500（1.6000→180.0000 km）を質量で補う設計です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:LとEを両方2倍</td><td>P=0.9998（不変）</td><td>L/Eスケーリング</td></tr>
+<tr><td>B:最大点の感度</td><td>E+1%で0.9992・E−1%で1.0000表示</td><td>極値で鈍い</td></tr>
+<tr><td>C:平均化</td><td>大気0.5000・太陽0.5722</td><td>P→½sin²2θ</td></tr>
+<tr><td>D:不透明化</td><td>34998.5395 GeV以上</td><td>σ∝Eでλが縮む</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-neutrinoOscillationAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。L/EスケーリングでP0.9998不変、最大点の感度、平均化0.5000・0.5722、不透明化34998.5395GeV、λの対数棒。"></svg>
+<script type="application/json" id="scene-neutrinoOscillationAuditMap-limit">{"type":"neutrinoOscillationAuditMap","phaseConst":1.2669,"dm2Atm":0.0025,"dm2Sol":0.000075,"sin2_2thAtm":1,"sin2th12":0.31,"sin2_2th13":0.085,"LaccKm":295,"EaccGeV":0.6,"LnearKm":0.28,"LatmDownKm":100,"LatmUpKm":10000,"EatmGeV":1,"AUcm":1.496e13,"PhiSun":6e10,"EppAvgMeV":0.265,"LsunW":3.828e26,"E4pMeV":26.73,"GF":1.1664e-5,"hbarcGeVcm":1.97327e-14,"amuG":1.6605e-24,"Ye":0.5,"rhoCore150":150,"rhoCore100":100,"PreactorGW":3,"EfissMeV":200,"nuPerFiss":6,"LKamKm":180,"LshortKm":1.6,"EreactMeV":4,"mpMeV":938.272,"mnMeV":939.565,"meMeV":0.511,"sigIBDcoef":9.52e-44,"rhoWater":1,"H2OgMol":18,"Avog":6.022e23,"massShortT":1,"massKamKt":1,"nWater":1.33,"EarthDiamKm":12742,"rhoEarth":5.5,"sigHcoef":6.77e-39,"lyKm":9.4607e12,"MeVJ":1.602e-13,"phase":"limit"}</script>
+
+<p>変化と極限の監査をします。決め手は「L/E・感度・平均化・不透明化の4つの変化を分ける」です。arg の不変の往復、最大点の感度（厳密値 0.999995 の明記）、平均化の往復、λ が地球直径に一致する往復、質量とフラックスの補償が監査点です。監査の手順は「0.9998 の不変を言ったか」「34998.5395 GeVを言ったか」「Δm² → 0 の意味を言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>L/Eが振動を決め、物質効果が太陽νの姿を分け、標的としきい値が検出を決め、高Eでは地球が壁になります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ LとEを両方2倍では P = 0.9998 不変、最大点では E +1.0000% で 0.9992・E −1.0000% で 1.0000 表示（厳密には 0.999995）、平均化では大気 0.5000・太陽 0.5722、E ≥ 34998.5395 GeV で地球が不透明、Δm² → 0・L → 0 では P → 0、質量×1000で事象数 6916.3433 /日 であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：ニュートリノ振動と検出を監査しました。①生成とフラックスでは、太陽の2経路の一致（1.8714% と 1.9828%）と 1/L² の 12656.2500 倍を見ました。②振動（L/E）では、第1最大 297.5698 km と大気の上下非対称、KamLANDの窪み 0.2974 を見ました。③太陽と物質効果では、真空平均 0.5722 と断熱極限 0.3100、共鳴 2.4893 MeV を見ました。④検出では、しきい値 1.8057 MeV と λ = 23.0592 光年、チェレンコフの二次粒子を見ました。⑤グラフでは、P(E)・Pee(L)・λ(E)・太陽Pee(E) の4つの形を見ました。⑥罠では、Lだけ・第1最大・Δm²取違・1/3等分・1/L・しきい値・全核子・νが光るの8つの取り違えを数値で見ました。⑦逆算では、Δm² = 2.5000×10⁻³ eV² と熱出力 3.0000 GW の往復を見ました。⑧変化と極限では、L/E スケーリングと不透明化 34998.5395 GeV を見ました。姿を変えて飛び、ほとんど素通りする、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="collider-detector-audit-map.html">組み合わせ問題MB：切り分けマップ第161問 陽子衝突と検出器の監査——衝突が粒子を生み、検出器が正体を暴く：切り分けマップ→衝突エネルギーの監査→磁気スペクトロメータの監査→エネルギー測定と不変質量の監査→ルミノシティと事象数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MBとは違い、MBは衝突で生まれた荷電粒子・光子を検出器で測る側の監査で、本問は電荷を持たずほとんど相互作用しないニュートリノが飛行中にフレーバーを変えることと、その検出の監査です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LMとは違い、LMは核融合の発生側（光度と寿命）の監査で、本問は核融合で生まれたνが地球まで飛ぶ間の監査です）、<a href="half-life-audit-map.html">組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定</a>（IFとは違い、IFは崩壊の時間変化の監査で、本問はβ崩壊で生まれたνeが飛行中に姿を変える監査です）、<a href="pair-production-audit-map.html">組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KCとは違い、KCは光子1個が対になる閾値の監査で、本問は逆β崩壊で生まれた陽電子の消滅γを検出の目印にする監査です）、<a href="xray-attenuation-audit-map.html">組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KDとは違い、KDはX線の減衰と半価層の監査で、本問は平均自由行程λの概念をνの透明さと高Eの不透明化に使う監査です）</p>
+<p>前問：<a href="collider-detector-audit-map.html">組み合わせ問題MB：切り分けマップ第161問 陽子衝突と検出器の監査——衝突が粒子を生み、検出器が正体を暴く：切り分けマップ→衝突エネルギーの監査→磁気スペクトロメータの監査→エネルギー測定と不変質量の監査→ルミノシティと事象数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboNeutrinoOscillationAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
