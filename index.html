@@ -2430,6 +2430,14 @@
   <p id="progress-combo-chromatography-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題NH：切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第193問。吸光度と透過率の切り分け（c=1.0×10⁻⁴mol/LでA=1.0000・T=10.0000%、l=2cmでもc2倍でも同じAで積ε・l・cだけが効く）と混合物の連立の切り分け（A1=0.5800・A2=0.5600・det=7.4000×10⁷からc1=4.0000×10⁻⁵・c2=6.0000×10⁻⁵mol/Lと戻り、Aは足し算・Tは足し算でない）と迷光の切り分け（s=0.0100で真A=3.0000でも測定1.9629・−34.5690%、上限2.0043に張り付く）と測光誤差の切り分け（ΔT=0.0010で最適A=0.4343・T=0.3679・最小誤差0.2718%を導出し、A=2.0000では2.1715%）を監査し、グラフ（A−cは直線、T%−Aは指数関数、測定Aは飽和、誤差はU字）・罠8つ（T=50%でA=0.5000・c2倍でT半分・lnとlog₁₀・Tは足し算・迷光を無視・最適はA=1・希釈を忘れる・lは無関係）・逆算測定（測定A=0.7500から元のc=7.5000×10⁻⁴mol/L、LOD=3.0000×10⁻⁷mol/L）・変化と極限（l=5cmでA=2.5000と危険域、ε半分でA=0.2500、等吸収点では比によらずA=0.5000）まで進める。NGとは違い、NGはカラム内での保持の差とピーク幅が分離を決める監査で、本問は光の透過率の対数が濃度を決める監査。KDとは違い、KDはX線の減衰と半価層の監査で、本問は可視光の吸収で濃度を読む監査。</p>
+  <p><a href="content/mechanics/beer-lambert-audit-map.html">切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-beer-lambert-audit-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -3458,6 +3466,8 @@
       p.comboPartitionExtractionAuditMapDone ? '進捗：組み合わせ問題NF：切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NF：切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-chromatography-audit-map').textContent =
       p.comboChromatographyAuditMapDone ? '進捗：組み合わせ問題NG：切り分けマップ第192問 クロマトグラフィーの監査——保持係数と理論段数が分離を切り分ける：切り分けマップ→保持係数kの監査→理論段数Nの監査→分離度Rsの監査→流速と段高Hの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NG：切り分けマップ第192問 クロマトグラフィーの監査——保持係数と理論段数が分離を切り分ける：切り分けマップ→保持係数kの監査→理論段数Nの監査→分離度Rsの監査→流速と段高Hの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-beer-lambert-audit-map').textContent =
+      p.comboBeerLambertAuditMapDone ? '進捗：組み合わせ問題NH：切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NH：切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3888,6 +3898,7 @@
     document.getElementById('progress-combo-complex-ion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-partition-extraction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-chromatography-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-beer-lambert-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

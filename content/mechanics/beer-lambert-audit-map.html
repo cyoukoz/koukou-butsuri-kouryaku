@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NH：切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NH：切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>紫外・可視吸光光度法（UV-Vis）の吸光度とランベルト・ベールの法則を監査します。設定はモデル値として明記します。モル吸光係数ε=1.00×10⁴ L/(mol・cm)、光路長l=1.00 cmです。求めるものは、(1) 吸光度Aと透過率T、(2) 混合物の連立、(3) 迷光、(4) 測光誤差と最適A、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、c=1.0×10⁻⁴ mol/Lで吸光度は<strong>A=1.0000</strong>・透過率は<strong>T=10.0000%</strong>、混合物では<strong>A1=0.5800・A2=0.5600</strong>から濃度がちょうど戻り、迷光があると真のA=3.0000でも測定値は<strong>1.9629</strong>に張り付き、測光誤差が最小になるのは<strong>A=0.4343</strong>です。核心は、<strong>透過率の対数が濃度を切り分ける</strong>という切り分けです。NGとは違い、NGはカラム内での保持の差とピーク幅が分離を決める監査で、本問は光の透過率の対数が濃度を決める監査です。KDとは違い、KDはX線の減衰と半価層の監査で、本問は可視光の吸収で濃度を読む監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「T=50%ならA=0.5000」</strong>という思い込みです。A=−log₁₀0.5=0.3010です。2つ目は、<strong>「濃度を2倍にすれば透過率も半分」</strong>という思い込みです。Tは31.6228%から10.0000%へ、比0.3162で減ります。3つ目は、<strong>「吸光度はいくらでも大きく測れる」</strong>という思い込みです。迷光があると測定Aは上限2.0043に張り付きます。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。吸光度はA=εlc、透過率はT=I/I₀=10⁻ᴬ（百分率はT%=100T）とし、対数は常用対数log₁₀です。モデル式として明記するものは、A=εlc、T=10⁻ᴬ、混合物ではA(λ)=lΣ εᵢ(λ)cᵢ、迷光込みの透過率T′=(10⁻ᴬ+s)/(1+s)（sは入射光に対する迷光の分率）、測光誤差の相対濃度誤差0.4343・ΔT/(T・A)、検出限界LOD=3σA/(εl)、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。例えば最適Aは厳密には1/ln10=0.43429…で表示は0.4343です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>吸光度と透過率</td><td>c=1.0×10⁻⁴ mol/LでA=1.0000・T=10.0000%</td><td>A=εlc・T=10⁻ᴬ</td></tr>
+<tr><td>混合物</td><td>A1=0.5800・A2=0.5600からc1・c2が戻る</td><td>Aは加算的</td></tr>
+<tr><td>迷光</td><td>真A=3.0000でも測定1.9629（上限2.0043）</td><td>飽和する</td></tr>
+<tr><td>測光誤差</td><td>最適A=0.4343で誤差0.2718%</td><td>導出して得る</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="chromatography-audit-map.html">組み合わせ問題NG：切り分けマップ第192問 クロマトグラフィーの監査——保持係数と理論段数が分離を切り分ける：切り分けマップ→保持係数kの監査→理論段数Nの監査→分離度Rsの監査→流速と段高Hの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NGとは違い、NGはカラム内での保持の差とピーク幅が分離を決める監査で、本問は光の透過率の対数が濃度を決める監査です。分析化学の切り分けである点は共通です）、<a href="xray-attenuation-audit-map.html">組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KDとは違い、KDはX線の減衰と半価層の監査で、本問は可視光の吸収で濃度を読む監査です。指数関数的な減衰を対数で直線化する点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で吸光度Aと透過率Tを監査します。③で混合物の連立を監査します。④で迷光を監査します。⑤で測光誤差と最適Aを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。積ε・l・cという1つの橋渡し量が8つの監査をつなぎます。εlc→A、A→T、迷光と誤差がAの測れる範囲を決めると進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②吸光度Aと透過率Tの監査</td><td>A=εlc・T=10⁻ᴬ</td><td>A=1.0000</td><td><strong>1.0000</strong></td></tr>
+<tr><td>③混合物の連立の監査</td><td>A(λ)=lΣεᵢcᵢ</td><td>A1=0.5800</td><td><strong>0.5800</strong></td></tr>
+<tr><td>④迷光の監査</td><td>T′=(10⁻ᴬ+s)/(1+s)</td><td>測定A=1.9629</td><td><strong>1.9629</strong></td></tr>
+<tr><td>⑤測光誤差と最適Aの監査</td><td>0.4343・ΔT/(T・A)</td><td>最小誤差0.2718%</td><td><strong>0.2718%</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>A−cほか</td><td>迷光上限2.0043</td><td><strong>2.0043</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>T=50%の罠0.3010</td><td><strong>0.3010</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>元のc=7.5000×10⁻⁴ mol/L</td><td><strong>7.5000×10⁻⁴</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>l・ε・等吸収点・極限</td><td>l=5 cmでA=2.5000</td><td><strong>2.5000</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-beerLambertAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。A1.0000、混合A10.5800、迷光測定1.9629、最小誤差0.2718%、上限2.0043、罠0.3010、元のc7.5000×10⁻⁴、l=5でA2.5000と橋渡し量の棒（吸光度A・混合A1・迷光上限・最小誤差）。"></svg>
+<script type="application/json" id="scene-beerLambertAuditMap-map">{"type":"beerLambertAuditMap","eps":10000,"l":1,"e11":10000,"e12":3000,"e21":2000,"e22":8000,"c1":0.00004,"c2":0.00006,"s":0.01,"dT":0.001,"sigmaA":0.001,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② 吸光度Aと透過率Tの監査：積ε・l・cだけがAを決める</h2>
+<p>吸光度と透過率を監査します。ε=1.00×10⁴ L/(mol・cm)、l=1.00 cmなので、濃度c=2.5×10⁻⁵・5.0×10⁻⁵・1.0×10⁻⁴・2.0×10⁻⁴・3.0×10⁻⁴ mol/Lに対して吸光度A=εlcは0.2500・0.5000・1.0000・2.0000・3.0000、透過率T%=100×10⁻ᴬは56.2341%・31.6228%・10.0000%・1.0000%・0.1000%です。Aが1増えるごとにTは10分の1になります。光路長をl=2 cmにしてc=5.0×10⁻⁵ mol/LのままにしてもA=1.0000で、濃度を2倍にした場合とまったく同じです。切り分けの核心は、Aを決めるのはε・l・cの積だけであり、どれを2倍にしても同じだということです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>吸光度</td><td>c=2.5×10⁻⁵〜3.0×10⁻⁴ mol/LでA=0.2500・0.5000・1.0000・2.0000・3.0000</td><td>A=εlc</td></tr>
+<tr><td>透過率</td><td>T%=56.2341%・31.6228%・10.0000%・1.0000%・0.1000%</td><td>T=10⁻ᴬ</td></tr>
+<tr><td>lとcの交換</td><td>l=2 cm・c=5.0×10⁻⁵ mol/LでもA=1.0000</td><td>積だけが効く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-beerLambertAuditMap-absorbance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="吸光度Aと透過率Tの監査。Aは0.2500・0.5000・1.0000、T%は56.2341%・31.6228%・10.0000%、l=2でもc2倍でもA1.0000。"></svg>
+<script type="application/json" id="scene-beerLambertAuditMap-absorbance">{"type":"beerLambertAuditMap","eps":10000,"l":1,"e11":10000,"e12":3000,"e21":2000,"e22":8000,"c1":0.00004,"c2":0.00006,"s":0.01,"dT":0.001,"sigmaA":0.001,"phase":"absorbance"}</script>
+<p>吸光度の監査をします。決め手は「積ε・l・cだけがAを決める」ことです。lを2倍にしてもcを2倍にしてもA=1.0000で同じという判定と、Aが1増えるとTが10分の1になる往復が監査点です。監査の手順は「A=εlcと言ったか」「T=10⁻ᴬと言ったか」です。次の③では、2成分の混合物を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>A=1.0000（c=1.0×10⁻⁴ mol/L）、T=10.0000%です。次の③では、混合物の連立を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② c=2.5×10⁻⁵・5.0×10⁻⁵・1.0×10⁻⁴・2.0×10⁻⁴・3.0×10⁻⁴mol/LでA=0.2500・0.5000・1.0000・2.0000・3.0000、T%=56.2341%・31.6228%・10.0000%・1.0000%・0.1000%、l=2cmでもc2倍でもA=1.0000で積ε・l・cだけが効くを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 混合物の連立の監査：Aは足し算・Tは足し算でない</h2>
+<p>混合物の連立を監査します。2成分のモル吸光係数が波長λ1で(10000, 3000)、λ2で(2000, 8000) L/(mol・cm)、濃度がc1=4.0×10⁻⁵ mol/L、c2=6.0×10⁻⁵ mol/L、l=1 cmのとき、吸光度はA1=10000×4.0×10⁻⁵+3000×6.0×10⁻⁵=0.5800、A2=2000×4.0×10⁻⁵+8000×6.0×10⁻⁵=0.5600です。行列式はdet=7.4000×10⁷で、逆行列を掛けるとc1=4.0000×10⁻⁵ mol/L、c2=6.0000×10⁻⁵ mol/Lとちょうど戻ります。透過率はT1=26.3027%、T2=27.5423%です。吸光度は成分ごとに足し算できますが、透過率は足し算できず、掛け算の世界にいます。これが混合物の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>2波長の吸光度</td><td>A1=0.5800・A2=0.5600・det=7.4000×10⁷</td><td>A(λ)=lΣεᵢcᵢ</td></tr>
+<tr><td>逆算した濃度</td><td>c1=4.0000×10⁻⁵ mol/L・c2=6.0000×10⁻⁵ mol/L</td><td>逆行列で戻る</td></tr>
+<tr><td>透過率</td><td>T1=26.3027%・T2=27.5423%</td><td>Tは足し算でない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-beerLambertAuditMap-mixture" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="混合物の連立の監査。A10.5800・A20.5600・det7.4000×10⁷、逆算c14.0000×10⁻⁵・c26.0000×10⁻⁵、T1%26.3027%・T2%27.5423%。"></svg>
+<script type="application/json" id="scene-beerLambertAuditMap-mixture">{"type":"beerLambertAuditMap","eps":10000,"l":1,"e11":10000,"e12":3000,"e21":2000,"e22":8000,"c1":0.00004,"c2":0.00006,"s":0.01,"dT":0.001,"sigmaA":0.001,"phase":"mixture"}</script>
+<p>混合物の監査をします。決め手は「Aは足し算・Tは足し算でない」ことです。A1とA2から逆行列で元の濃度に戻る往復と、detが0でないから解けるという判定が監査点です。監査の手順は「連立はAで立てたか」「Tで足し算していないか」です。次の④では、迷光が測定をどう壊すかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>A1=0.5800、A2=0.5600、逆算c1=4.0000×10⁻⁵ mol/L、c2=6.0000×10⁻⁵ mol/Lです。次の④では、迷光を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ε行列λ1(10000,3000)・λ2(2000,8000)、c1=4.0×10⁻⁵・c2=6.0×10⁻⁵mol/LでA1=0.5800・A2=0.5600・det=7.4000×10⁷、逆行列でc1=4.0000×10⁻⁵・c2=6.0000×10⁻⁵mol/Lと戻り、T1=26.3027%・T2=27.5423%でAは足し算・Tは足し算でないを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 迷光の監査：測定Aは上限に張り付く</h2>
+<p>迷光を監査します。試料を通らない迷光が入射光のs=0.0100倍だけ検出器に届くと、見かけの透過率はT′=(10⁻ᴬ+s)/(1+s)になります。真のA=0.5000では測定A′=0.4908（−1.8399%）、A=1.0000では0.9629（−3.7071%）、A=2.0000では1.7033（−14.8354%）、A=3.0000では1.9629（−34.5690%）です。Aをいくら大きくしても測定A′は上限−log₁₀(s/(1+s))=2.0043を超えられません。濃い試料ほど迷光に弱いことが、迷光の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>測定A′</td><td>真A=0.5000・1.0000・2.0000・3.0000で0.4908・0.9629・1.7033・1.9629</td><td>T′=(10⁻ᴬ+s)/(1+s)</td></tr>
+<tr><td>相対誤差</td><td>−1.8399%・−3.7071%・−14.8354%・−34.5690%</td><td>濃いほど悪い</td></tr>
+<tr><td>上限</td><td>A′→2.0043（A→∞）</td><td>飽和する</td></tr>
+</table>
+<svg class="fig" data-scene="scene-beerLambertAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="迷光の監査。真A0.5000・1.0000・3.0000、測定A0.4908・0.9629・1.9629、誤差−1.8399%・−14.8354%・−34.5690%。"></svg>
+<script type="application/json" id="scene-beerLambertAuditMap-stray">{"type":"beerLambertAuditMap","eps":10000,"l":1,"e11":10000,"e12":3000,"e21":2000,"e22":8000,"c1":0.00004,"c2":0.00006,"s":0.01,"dT":0.001,"sigmaA":0.001,"phase":"stray"}</script>
+<p>迷光の監査をします。決め手は「測定Aは上限に張り付く」ことです。真A=3.0000でも測定は1.9629までしか行かない判定と、上限2.0043の往復が監査点です。監査の手順は「迷光はTに足してから対数を取ったか」です。次の⑤では、測光誤差と最適Aを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>真A=3.0000で測定A′=1.9629、上限は2.0043です。次の⑤では、測光誤差と最適Aを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ s=0.0100で真A=0.5000・1.0000・2.0000・3.0000の測定A′は0.4908・0.9629・1.7033・1.9629、誤差は−1.8399%・−3.7071%・−14.8354%・−34.5690%、A→∞でも上限2.0043に張り付くを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 測光誤差と最適Aの監査：最適点は導出して得る</h2>
+<p>測光誤差と最適Aを監査します。透過率の読み取り誤差がΔT=0.0010（分率）のとき、相対濃度誤差は0.4343・ΔT/(T・A)です。A=0.0500では0.9746%、A=0.5000では0.2747%、A=1.0000では0.4343%、A=2.0000では2.1715%です。分母のT・A=A・10⁻ᴬを最大化すると最適点はA=1/ln10=0.4343（T=0.3679）で、誤差は最小0.2718%になります。薄すぎても濃すぎても誤差が増え、最適点は覚えるものではなく微分して導出するものだということが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>相対濃度誤差</td><td>A=0.0500で0.9746%・A=0.5000で0.2747%・A=1.0000で0.4343%・A=2.0000で2.1715%</td><td>0.4343・ΔT/(T・A)</td></tr>
+<tr><td>最適点</td><td>A=0.4343・T=0.3679・誤差0.2718%</td><td>A=1/ln10を導出</td></tr>
+</table>
+<svg class="fig" data-scene="scene-beerLambertAuditMap-photometric" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="測光誤差と最適Aの監査。誤差はA=0.05で0.9746%・最適で0.2718%・A=0.5で0.2747%、A=1で0.4343%・A=2で2.1715%、最適A0.4343・最適T0.3679。"></svg>
+<script type="application/json" id="scene-beerLambertAuditMap-photometric">{"type":"beerLambertAuditMap","eps":10000,"l":1,"e11":10000,"e12":3000,"e21":2000,"e22":8000,"c1":0.00004,"c2":0.00006,"s":0.01,"dT":0.001,"sigmaA":0.001,"phase":"photometric"}</script>
+<p>測光誤差の監査をします。決め手は「最適点は導出して得る」ことです。A・10⁻ᴬの最大化からA=0.4343が出る往復と、A=1.0000では誤差が0.4343%と最小でない判定が監査点です。監査の手順は「分母はT・Aと言ったか」「最適Aを導出したか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>最適A=0.4343、T=0.3679、最小誤差0.2718%です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ ΔT=0.0010で相対濃度誤差はA=0.0500で0.9746%・A=0.5000で0.2747%・A=1.0000で0.4343%・A=2.0000で2.1715%、分母T・Aの最大化から最適A=1/ln10=0.4343・T=0.3679・最小誤差0.2718%を導出して確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：直線・指数・飽和・最小点</h2>
+<p>グラフを監査します。Aは吸光度A−濃度c図で、c=5.0×10⁻⁵ mol/Lで0.5000、1.5×10⁻⁴ mol/Lで1.5000、3.0×10⁻⁴ mol/Lで3.0000と原点を通る直線です。Bは透過率T%−吸光度A図で、31.6228%、10.0000%、1.0000%と指数関数的に落ちます。Cは迷光込みの測定A−真A図で、0.9629、1.7033、1.9629と上限2.0043へ飽和します。Dは相対濃度誤差%−吸光度A図で、0.9746%、0.2718%、2.1715%と最小点を持つU字です。直線・指数・飽和・最小点という形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: A−c</td><td>0.5000・1.5000・3.0000</td><td>原点を通る直線</td></tr>
+<tr><td>B: T%−A</td><td>31.6228%・10.0000%・1.0000%</td><td>指数関数的</td></tr>
+<tr><td>C: 測定A−真A</td><td>0.9629・1.7033・1.9629（上限2.0043）</td><td>飽和</td></tr>
+<tr><td>D: 誤差%−A</td><td>0.9746%・0.2718%・2.1715%</td><td>最小点を持つU字</td></tr>
+</table>
+<svg class="fig" data-scene="scene-beerLambertAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはA−c（0.5000・1.5000・3.0000）、BはT%−A（31.6228%・10.0000%・1.0000%）、Cは測定A−真A（0.9629・1.7033・1.9629）、Dは誤差%−A（0.9746%・0.2718%・2.1715%）。"></svg>
+<script type="application/json" id="scene-beerLambertAuditMap-graph">{"type":"beerLambertAuditMap","eps":10000,"l":1,"e11":10000,"e12":3000,"e21":2000,"e22":8000,"c1":0.00004,"c2":0.00006,"s":0.01,"dT":0.001,"sigmaA":0.001,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの直線の判定、Bの指数関数の判定、Cの飽和の判定、Dの最小点の判定が監査点です。監査の手順は「A−cは直線でT−Aは指数と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点3.0000、Bの点10.0000%、Cの点1.9629、Dの点0.2718%です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはA0.5000・1.5000・3.0000の直線、BはT%31.6228%・10.0000%・1.0000%の指数関数、Cは測定A0.9629・1.7033・1.9629で上限2.0043へ飽和、Dは誤差0.9746%・0.2718%・2.1715%のU字を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：対数・足し算・迷光の取り違え</h2>
+<p>罠を監査します。罠①はT=50%でA=0.5000とすることです。0.5000ではなく0.3010です。罠②は濃度2倍で透過率が半分になるとすることです。15.8114%ではなく10.0000%です。罠③は自然対数lnと常用対数log₁₀を取り違えることです。2.3026ではなく1.0000で、比は2.3026倍です。罠④は透過率を足し算することです。A=0.5000の層を2枚重ねても63.2456%ではなく10.0000%です。罠⑤は迷光を無視することです。真A=3.0000でも測定は3.0000ではなく1.9629です。罠⑥は最適がA=1とすることです。誤差0.4343%ではなく最小は0.2718%です。罠⑦は希釈倍率を忘れることです。7.5000×10⁻⁵ mol/Lではなく元の濃度は7.5000×10⁻⁴ mol/Lです。罠⑧は光路長lが無関係とすることです。l=2 cmでは0.5000ではなく1.0000です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①T=50%でA</td><td>0.5000（正0.3010）</td><td>A=−log₁₀T</td></tr>
+<tr><td>②c2倍でT半分</td><td>15.8114%（正10.0000%）</td><td>比は0.3162</td></tr>
+<tr><td>③lnとlog₁₀</td><td>2.3026（正1.0000）</td><td>常用対数を使う</td></tr>
+<tr><td>④Tは足し算</td><td>63.2456%（正10.0000%）</td><td>Tは掛け算</td></tr>
+<tr><td>⑤迷光を無視</td><td>3.0000（正1.9629）</td><td>上限に張り付く</td></tr>
+<tr><td>⑥最適はA=1</td><td>0.4343%（正0.2718%）</td><td>最適A=0.4343</td></tr>
+<tr><td>⑦希釈を忘れる</td><td>7.5000×10⁻⁵（正7.5000×10⁻⁴）</td><td>10倍を掛け戻す</td></tr>
+<tr><td>⑧lは無関係</td><td>0.5000（正1.0000）</td><td>積ε・l・c</td></tr>
+</table>
+<svg class="fig" data-scene="scene-beerLambertAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.5000対0.3010、②15.8114%対10.0000%、③2.3026対1.0000、④63.2456%対10.0000%、⑤3.0000対1.9629、⑥0.4343%対0.2718%、⑦7.5000×10⁻⁵対7.5000×10⁻⁴、⑧0.5000対1.0000。"></svg>
+<script type="application/json" id="scene-beerLambertAuditMap-trap">{"type":"beerLambertAuditMap","eps":10000,"l":1,"e11":10000,"e12":3000,"e21":2000,"e22":8000,"c1":0.00004,"c2":0.00006,"s":0.01,"dT":0.001,"sigmaA":0.001,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。対数・足し算・迷光という取り違えの種類の往復が監査点です。監査の手順は「対数は常用対数と言ったか」「足し算できるのはAと言ったか」「迷光の上限を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは0.5000・63.2456%、正しい値は0.3010・10.0000%です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ T=50%でA=0.5000として（正0.3010）、c2倍でT=15.8114%として（正10.0000%）、lnで2.3026として（正1.0000）、Tを足して63.2456%として（正10.0000%）、迷光を無視して3.0000として（正1.9629）、最適A=1で誤差0.4343%として（正0.2718%）、希釈を忘れて7.5000×10⁻⁵として（正7.5000×10⁻⁴）、lは無関係で0.5000として（正1.0000）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：測定Aから濃度と検出限界へ戻る</h2>
+<p>逆算測定を監査します。測定した吸光度A=0.7500、l=1 cm、ε=1.00×10⁴ L/(mol・cm)からは、測定した試料の濃度c=A/(εl)=7.5000×10⁻⁵ mol/Lと逆算できます。試料を10倍に希釈していたなら、元の濃度は7.5000×10⁻⁴ mol/Lです。希釈しなければA=7.5000となり、迷光の上限2.0043をはるかに超えて測れません。ブランクの標準偏差σA=0.0010、検量線の傾きεl=10000.0000 L/molからは、検出限界LOD=3σA/(εl)=3.0000×10⁻⁷ mol/L、定量限界LOQ=1.0000×10⁻⁶ mol/Lです。Aが濃度を、σAと傾きが測れる下限を決めることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>濃度の逆算</td><td>測定c=7.5000×10⁻⁵ mol/L・元のc=7.5000×10⁻⁴ mol/L（10倍希釈）</td><td>c=A/(εl)</td></tr>
+<tr><td>検出・定量限界</td><td>LOD=3.0000×10⁻⁷ mol/L・LOQ=1.0000×10⁻⁶ mol/L</td><td>LOD=3σA/(εl)</td></tr>
+<tr><td>未希釈なら</td><td>A=7.5000（上限2.0043を超える）</td><td>希釈が必要</td></tr>
+</table>
+<svg class="fig" data-scene="scene-beerLambertAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定c7.5000×10⁻⁵・元のc7.5000×10⁻⁴・測定A0.7500、LOD3.0000×10⁻⁷・LOQ1.0000×10⁻⁶・σA0.0010、希釈10.0000倍・傾き10000.0000・未希釈A7.5000。"></svg>
+<script type="application/json" id="scene-beerLambertAuditMap-inverse">{"type":"beerLambertAuditMap","eps":10000,"l":1,"e11":10000,"e12":3000,"e21":2000,"e22":8000,"c1":0.00004,"c2":0.00006,"s":0.01,"dT":0.001,"sigmaA":0.001,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。測定Aから濃度へ戻る往復と、希釈倍率を掛け戻す判定、LODとLOQの往復が監査点です。監査の手順は「c=A/(εl)と言ったか」「希釈倍率を掛け戻したか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算cは7.5000×10⁻⁵ mol/L、元のcは7.5000×10⁻⁴ mol/L、LODは3.0000×10⁻⁷ mol/Lです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定A=0.7500からc=7.5000×10⁻⁵mol/L、10倍希釈なら元のc=7.5000×10⁻⁴mol/L、未希釈ではA=7.5000で上限2.0043を超え、σA=0.0010と傾き10000.0000からLOD=3.0000×10⁻⁷・LOQ=1.0000×10⁻⁶mol/Lを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：長く・外れて・等吸収点</h2>
+<p>変化と極限を監査します。光路長をl=5 cmにするとc=5.0×10⁻⁵ mol/LでもA=2.5000、T=0.3162%となり、迷光込みの測定Aは1.8850（−24.6004%）と危険域に入ります。吸収ピークを外れてεが半分の5000 L/(mol・cm)になるとA=0.2500、T=56.2341%と薄くなります。2成分のεが等しい等吸収点（ε1=ε2=5000 L/(mol・cm)）では、合計濃度1.0×10⁻⁴ mol/Lなら混合比によらずA=0.5000です。A→∞でも迷光がある限り測定Aは上限2.0043で止まり、A→0では測光誤差が発散します。積ε・l・cのどこを動かしても、測れる窓は迷光と測光誤差が決めることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>l=5 cm</td><td>A=2.5000・T=0.3162%・迷光込み測定1.8850（−24.6004%）</td><td>危険域</td></tr>
+<tr><td>ε半分（ピーク外れ）</td><td>A=0.2500・T=56.2341%</td><td>薄くなる</td></tr>
+<tr><td>等吸収点</td><td>比0・0.3・1のいずれでもA=0.5000</td><td>比によらない</td></tr>
+<tr><td>極限</td><td>A→∞で測定A→2.0043・A→0で誤差発散</td><td>測れる窓がある</td></tr>
+</table>
+<svg class="fig" data-scene="scene-beerLambertAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。l=5でA2.5000・T%0.3162%・迷光込み1.8850、ε全開A0.5000・ε半分A0.2500・T%56.2341%、等吸収点は比によらずA0.5000。"></svg>
+<script type="application/json" id="scene-beerLambertAuditMap-vary">{"type":"beerLambertAuditMap","eps":10000,"l":1,"e11":10000,"e12":3000,"e21":2000,"e22":8000,"c1":0.00004,"c2":0.00006,"s":0.01,"dT":0.001,"sigmaA":0.001,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「測れる窓は迷光と測光誤差が決める」ことです。l=5 cmで危険域に入る往復と、等吸収点では比によらない判定が監査点です。監査の手順は「積ε・l・cで見たか」「上限2.0043を見たか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>透過率の対数が濃度を切り分けます。積ε・l・cがAを、Aの対数がTを、迷光と測光誤差が測れる窓を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ l=5cmではA=2.5000・T=0.3162%・迷光込み測定1.8850（−24.6004%）と危険域、ε半分ではA=0.2500・T=56.2341%、等吸収点（ε1=ε2=5000）では合計1.0×10⁻⁴mol/Lなら比によらずA=0.5000、A→∞でも測定Aは上限2.0043で止まるを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：吸光度とランベルト・ベールの法則を監査しました。②吸光度Aと透過率Tでは、積ε・l・cだけがAを決めることを見ました。③混合物の連立では、Aは足し算・Tは足し算でないことを見ました。④迷光では、測定Aは上限に張り付くことを見ました。⑤測光誤差と最適Aでは、最適点は導出して得ることを見ました。⑥グラフでは、直線・指数・飽和・最小点の形を見ました。⑦罠では、対数・足し算・迷光など8つの取り違えを数値で見ました。⑧逆算では、測定Aから濃度と検出限界へ戻る往復を見ました。⑨変化と極限では、測れる窓は迷光と測光誤差が決めることを見ました。透過率の対数が濃度を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="chromatography-audit-map.html">組み合わせ問題NG：切り分けマップ第192問 クロマトグラフィーの監査——保持係数と理論段数が分離を切り分ける：切り分けマップ→保持係数kの監査→理論段数Nの監査→分離度Rsの監査→流速と段高Hの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NGとは違い、NGはカラム内での保持の差とピーク幅が分離を決める監査で、本問は光の透過率の対数が濃度を決める監査です。分析化学の切り分けである点は共通です）、<a href="xray-attenuation-audit-map.html">組み合わせ問題KD：切り分けマップ第111問 X線の減衰の監査——三つの出口が半価層を決める：切り分けマップ→三出口の監査→半価層の監査→スケーリングの監査→吸収端と硬化の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KDとは違い、KDはX線の減衰と半価層の監査で、本問は可視光の吸収で濃度を読む監査です。指数関数的な減衰を対数で直線化する点は共通です）</p>
+<p>前問：<a href="chromatography-audit-map.html">組み合わせ問題NG：切り分けマップ第192問 クロマトグラフィーの監査——保持係数と理論段数が分離を切り分ける：切り分けマップ→保持係数kの監査→理論段数Nの監査→分離度Rsの監査→流速と段高Hの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBeerLambertAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
