@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>ギブス自由エネルギーと化学平衡を監査します。設定は反応A(g)⇌B(g)で、ΔH°=−40.0000 kJ/mol、ΔS°=−100.0000 J/(mol·K)（どちらも温度によらないモデル値）と明記します。定数はR=8.314 J/(mol·K)、F=96485 C/molです。求めるものは、(1) ΔG°と平衡定数K、(2) 反応商QとΔGの符号、(3) エントロピーの総量とファントホッフ・電気化学、(4) 圧力とΔn、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、300KでΔG°=<strong>−10.0000 kJ/mol</strong>・K=<strong>55.1084</strong>、符号が反転する温度は<strong>Teq=400.0000 K</strong>、Q=100ではΔG=<strong>+1.4862 kJ/mol</strong>で逆方向、ΔS全体は<strong>+33.3333 J/(mol·K)</strong>です。核心は、<strong>ΔGが自発性を切り分ける</strong>という切り分けです。MX（第183問）とは違い、MXは相平衡でΔG=0となる境界の監査で、本問は化学平衡でΔGの符号が進む向きを決める監査です。HY（第54問）とは違い、HYは熱機関の効率とQ/Tの監査で、本問はΔS全体=−ΔG/Tで自発性を読む監査です。MH（第167問）とは違い、MHはビットと熱の換算の監査で、本問は反応のΔS°が温度と競合する監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「発熱反応はいつも自発的」</strong>という思い込みです。ΔS°が負なら高温で−TΔS°が勝ち、400.0000Kより上ではΔG°は正です。2つ目は、<strong>「ΔG°&lt;0なら反応が完結する」</strong>という思い込みです。K=55.1084は有限で、300KでもxA=0.017823が残ります。3つ目は、<strong>「系のエントロピーが減れば自発的でない」</strong>という思い込みです。判定は全体で、ΔS全体=+33.3333 J/(mol·K)です。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、ΔG°=ΔH°−TΔS°（ΔH°・ΔS°は温度によらないモデル値）、ΔG°=−RTlnK、ΔG=ΔG°+RTlnQ、ΔS全体=−ΔG/T、ファントホッフの式dlnK/d(1/T)=−ΔH/R、ΔG°=−nFE°、Kp=Kc(RT)^Δn、です。QとKは標準圧力で割った無次元量です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔG°とK（300K）</td><td>ΔG°=−10.0000 kJ/mol・K=55.1084</td><td>ΔH°−TΔS°・−RTlnK</td></tr>
+<tr><td>Teq</td><td>400.0000 K</td><td>ΔH°/ΔS°</td></tr>
+<tr><td>ΔGの符号</td><td>Q&lt;Kで正方向・Q&gt;Kで逆方向</td><td>ΔG°+RTlnQ</td></tr>
+<tr><td>ΔS全体（300K）</td><td>+33.3333 J/(mol·K)</td><td>−ΔG/T</td></tr>
+<tr><td>圧力</td><td>Δn=0ではずれない</td><td>Δn≠0のときだけ</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="phase-diagram-audit-map.html">組み合わせ問題MX：切り分けマップ第183問 相図と三重点の監査——圧力と温度が相を切り分ける：切り分けマップ→三重点と相律の監査→クラペイロンの監査→融解曲線と圧力融解の監査→臨界点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MXとは違い、MXは相平衡でΔG=0となる境界の監査で、本問は化学平衡でΔGの符号が進む向きを決める監査です。相共存も化学平衡も、平衡ではΔG=0という同じ切り分けです）、<a href="carnot-cycle-map.html">組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</a>（HYとは違い、HYは熱機関の効率とQ/Tの監査で、本問はΔS全体=−ΔG/Tで自発性を読む監査です。エントロピーは両問で同じ量として引き継ぎます）、<a href="information-entropy-audit-map.html">組み合わせ問題MH：切り分けマップ第167問 情報とエントロピーの監査——ビットが熱を切り分ける：切り分けマップ→ビットとシャノン情報量の監査→熱力学エントロピーの監査→マクスウェルの悪魔とランダウアーの監査→通信路容量と圧縮の監査→ブラックホールエントロピーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MHとは違い、MHはビットと熱の換算の監査で、本問は反応のΔS°が温度と競合する監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でΔG°とKを監査します。③でQとΔGの符号を監査します。④でエントロピーとファントホッフを監査します。⑤で圧力とΔnを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。ΔGとKの2つの橋渡し量が8つの監査をつなぎます。ΔH°・ΔS°・T→ΔG°→Kと進み、Qが向きへ、Δnが圧力の効果へ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ΔG°とKの監査</td><td>ΔG°=ΔH°−TΔS°・ΔG°=−RTlnK</td><td>K=55.1084（300K）</td><td><strong>55.1084</strong></td></tr>
+<tr><td>③QとΔGの符号の監査</td><td>ΔG=ΔG°+RTlnQ</td><td>Q=10で−4.2569 kJ/mol</td><td><strong>−4.2569</strong></td></tr>
+<tr><td>④エントロピーとファントホッフの監査</td><td>ΔS全体=−ΔG/T</td><td>ΔS全体=+33.3333 J/(mol·K)</td><td><strong>33.3333</strong></td></tr>
+<tr><td>⑤圧力とΔnの監査</td><td>Kp=Kc(RT)^Δn</td><td>ずれ−8.0680 kJ/mol（Δn=−2）</td><td><strong>−8.0680</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>ΔG°−T・lnK−T・ΔG−logQ・xB−T</td><td>Teq=400.0000 K</td><td><strong>400.0000</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>9.2230×10<sup>6</sup>対55.1084</td><td><strong>55.1084</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>K=10から−5.7431 kJ/mol</td><td><strong>−5.7431</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>符号の組み合わせ</td><td>K=22544.6699（ΔS=−50）</td><td><strong>22544.6699</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-gibbsEquilibriumAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。K=55.1084、Q=10で−4.2569kJ/mol、ΔS全体33.3333J/molK、圧力のずれ−8.0680kJ/mol、Teq=400.0000K、罠9.2230×10⁶、逆算−5.7431kJ/mol、変化22544.6699と橋渡し量の棒（ΔG°・K・Teq・xB）。"></svg>
+<script type="application/json" id="scene-gibbsEquilibriumAuditMap-map">{"type":"gibbsEquilibriumAuditMap","R":8.314,"F":96485,"dH":-40000,"dS":-100,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② ΔG°とKの監査：温度が符号を反転させる</h2>
+<p>ΔG°と平衡定数Kを監査します。反応A(g)⇌B(g)でΔH°=−40.0000 kJ/mol、ΔS°=−100.0000 J/(mol·K)（どちらも温度によらないモデル値）と明記します。ΔG°=ΔH°−TΔS°=−40.0000+0.1000T kJ/molなので、200Kで−20.0000、250Kで−15.0000、300Kで−10.0000、350Kで−5.0000、400Kで0、500Kで+10.0000、600Kで+20.0000 kJ/molです。符号が反転する温度はTeq=ΔH°/ΔS°=400.0000 Kです。ΔG°=−RTlnKからlnKは200Kで12.0279、250Kで7.2167、300Kで4.0093、350Kで1.7183、400Kで0、500Kで−2.4056、600Kで−4.0093、Kは167360（167360.3814）、1362.0454、55.1084、5.5749、1、0.0902（0.0902131）、0.0181（0.0181461）です。平衡でのBの割合xB=K/(1+K)は300Kで0.982177、350Kで0.847906、400Kで0.500000、500Kで0.082748です。発熱でもΔS°が負なので、高温ではエントロピーの項−TΔS°が勝ちます。切り分けの核心は、ΔH°と−TΔS°の競合が符号を決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔG°</td><td>200Kで−20.0000・300Kで−10.0000・400Kで0・600Kで+20.0000 kJ/mol</td><td>ΔH°−TΔS°</td></tr>
+<tr><td>lnKとK（300K）</td><td>lnK=4.0093・K=55.1084</td><td>ΔG°=−RTlnK</td></tr>
+<tr><td>Teq</td><td>400.0000 K</td><td>ΔH°/ΔS°</td></tr>
+<tr><td>xB</td><td>300Kで0.982177・400Kで0.500000・500Kで0.082748</td><td>K/(1+K)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gibbsEquilibriumAuditMap-dgk" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ΔG°とKの監査。ΔG°は−20.0000・−10.0000・0・20.0000kJ/mol、lnKは12.0279・4.0093・0・−4.0093、xBは98.2177・50.0000・8.2748%。"></svg>
+<script type="application/json" id="scene-gibbsEquilibriumAuditMap-dgk">{"type":"gibbsEquilibriumAuditMap","R":8.314,"F":96485,"dH":-40000,"dS":-100,"phase":"dgk"}</script>
+<p>ΔG°とKの監査をします。決め手は「ΔH°と−TΔS°の競合」です。400.0000KでΔG°=0・K=1に戻る往復と、300KでK=55.1084の判定が監査点です。監査の手順は「ΔG°=ΔH°−TΔS°と言ったか」「ΔG°=−RTlnKと言ったか」「Teq=ΔH°/ΔS°と言ったか」です。次の③では、平衡からずれた混合物でΔGの符号を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>ΔG°(300K)=−10.0000 kJ/mol、K=55.1084、Teq=400.0000 K、xB=0.982177です。次の③では、QとΔGの符号を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② ΔG°は200Kで−20.0000・250Kで−15.0000・300Kで−10.0000・350Kで−5.0000・400Kで0・500Kで+10.0000・600Kで+20.0000kJ/mol、lnKは12.0279・7.2167・4.0093・1.7183・0・−2.4056・−4.0093、Kは167360.3814・1362.0454・55.1084・5.5749・1・0.0902131・0.0181461、xBは0.982177・0.847906・0.500000・0.082748、Teq=400.0000Kを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ QとΔGの符号の監査：QとKの大小が向きを決める</h2>
+<p>反応商QとΔGの符号を監査します。300KではRT=2494.2000 J/mol、RTln10=5743.1077 J/molです。ΔG=ΔG°+RTlnQ（QはBとAの分圧比、標準圧力で割った無次元量）から、Q=0.01で−21.4862、0.1で−15.7431、1で−10.0000、10で−4.2569、Q=K=55.1084で0、100で+1.4862、1000で+7.2293 kJ/molです。Qが10倍ごとにΔGは5.7431 kJ/molずつ増えます。符号の規則は、Q&lt;KならΔG&lt;0で正方向（A→B）、Q&gt;KならΔG&gt;0で逆方向（B→A）、Q=Kで平衡です。ΔG°はQ=1という特別な混合物での値にすぎず、実際の向きはその場のQで決まります。切り分けの核心は、QとKの大小が向きを決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>RT（300K）</td><td>2494.2000 J/mol・RTln10=5743.1077 J/mol</td><td>R=8.314</td></tr>
+<tr><td>ΔG（300K）</td><td>Q=0.01で−21.4862・1で−10.0000・100で+1.4862 kJ/mol</td><td>ΔG°+RTlnQ</td></tr>
+<tr><td>平衡</td><td>Q=K=55.1084でΔG=0</td><td>符号の境目</td></tr>
+<tr><td>符号の規則</td><td>Q&lt;Kで正方向・Q&gt;Kで逆方向</td><td>ΔGの符号</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gibbsEquilibriumAuditMap-q" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="QとΔGの符号の監査。ΔGは−21.4862・−15.7431・−10.0000・−4.2569・1.4862・7.2293kJ/mol、RTは2.4942・RTln10は5.7431kJ/mol。"></svg>
+<script type="application/json" id="scene-gibbsEquilibriumAuditMap-q">{"type":"gibbsEquilibriumAuditMap","R":8.314,"F":96485,"dH":-40000,"dS":-100,"phase":"q"}</script>
+<p>QとΔGの符号の監査をします。決め手は「QとKの大小」です。Q=K=55.1084でΔG=0に戻る往復と、Q=10ではまだ正方向・Q=100では逆方向という判定が監査点です。監査の手順は「ΔG=ΔG°+RTlnQと言ったか」「Q&lt;Kで正方向と言ったか」です。次の④では、エントロピーの総量と温度依存・電気化学を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>RTln10=5743.1077 J/mol、Q=KでΔG=0、符号の境目はK=55.1084です。次の④では、エントロピーとファントホッフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ RT=2494.2000J/mol・RTln10=5743.1077J/mol、ΔGはQ=0.01で−21.4862・0.1で−15.7431・1で−10.0000・10で−4.2569・Q=K=55.1084で0・100で+1.4862・1000で+7.2293kJ/mol、Q&lt;Kで正方向・Q&gt;Kで逆方向を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ エントロピーとファントホッフの監査：全体で判定する</h2>
+<p>エントロピーの総量、ファントホッフの式、電気化学との接続を監査します。300Kでは周囲のエントロピー変化はΔS周囲=−ΔH/T=+133.3333 J/(mol·K)で、系のΔS°=−100.0000 J/(mol·K)と合わせてΔS全体=+33.3333 J/(mol·K)です。これは−ΔG/T=+33.3333 J/(mol·K)と一致します。系のエントロピーが減っても、発熱で周囲が増えれば全体は増え、自発的です。ただし400Kより上ではエントロピーの項が勝ち、ΔG°は正になります。ファントホッフの式dlnK/d(1/T)=−ΔH/R=4811.1619 Kで、発熱反応では温度が上がるとKは下がります（ルシャトリエの原理）。電気化学ではダニエル電池（n=2、E°=1.1000 V）でΔG°=−nFE°=−212.2670 kJ/mol、298Kでlog10K=37.2084となり、平衡はほぼ完全に右へ寄ります。切り分けの核心は、判定は系ではなく全体のエントロピー、同じこととしてΔGの符号で行うことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔS（300K）</td><td>系−100.0000・周囲+133.3333・全体+33.3333 J/(mol·K)</td><td>ΔS全体=−ΔG/T</td></tr>
+<tr><td>ファントホッフ</td><td>dlnK/d(1/T)=4811.1619 K</td><td>−ΔH/R・発熱でKはT↑で↓</td></tr>
+<tr><td>ダニエル電池</td><td>ΔG°=−212.2670 kJ/mol</td><td>−nFE°（n=2・E°=1.1000V）</td></tr>
+<tr><td>log10K（298K）</td><td>37.2084</td><td>nFE°/(RTln10)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gibbsEquilibriumAuditMap-entropy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エントロピーとファントホッフの監査。ΔSは−100.0000・133.3333・33.3333J/molK、傾き4811.1619K、ダニエルΔG°は−212.2670kJ/mol、log10Kは37.2084。"></svg>
+<script type="application/json" id="scene-gibbsEquilibriumAuditMap-entropy">{"type":"gibbsEquilibriumAuditMap","R":8.314,"F":96485,"dH":-40000,"dS":-100,"phase":"entropy"}</script>
+<p>エントロピーとファントホッフの監査をします。決め手は「全体で判定する」ことです。ΔS全体=33.3333が−ΔG/Tに戻る往復と、発熱反応ではT↑でK↓という判定が監査点です。監査の手順は「ΔS全体=−ΔG/Tと言ったか」「dlnK/d(1/T)=−ΔH/Rと言ったか」「ΔG°=−nFE°と言ったか」です。次の⑤では、圧力の効果をΔnで切り分けます。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>ΔS全体=+33.3333 J/(mol·K)、傾き4811.1619 K、ダニエルのΔG°=−212.2670 kJ/molです。次の⑤では、圧力とΔnを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ ΔS周囲=+133.3333・ΔS全体=+33.3333J/(mol·K)で−ΔG/Tと一致、dlnK/d(1/T)=4811.1619Kで発熱反応はT↑でK↓、ダニエル電池はΔG°=−212.2670kJ/mol・log10K(298K)=37.2084を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 圧力とΔnの監査：モル数が変わるときだけずれる</h2>
+<p>圧力の効果を監査します。アンモニア合成N2+3H2⇌2NH3では気体のモル数変化Δn=−2で、Kp=Kc(RT)^Δn、700KではKp/Kc=3.0309×10<sup>−4</sup>です（R=0.082057 L·atm/(mol·K)）。全分圧を2倍にするとQはQ/4になり、ΔGのずれはRTln(1/4)=−8.0680 kJ/mol（700K）で、正方向へ進みます。モル数が減る向きへ圧力が押す、ルシャトリエの原理そのものです。一方、本問のA(g)⇌B(g)はΔn=0なので、全分圧を2倍にしてもQは変わらず、ΔGのずれは0で平衡は動きません。圧力はいつも平衡をずらすのではなく、Δn≠0のときだけずらします。切り分けの核心は、Δnの符号と大きさが圧力の効果を決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δn</td><td>NH3合成−2・A⇌Bは0</td><td>気体のモル数変化</td></tr>
+<tr><td>Kp/Kc（700K）</td><td>3.0309×10<sup>−4</sup></td><td>Kp=Kc(RT)^Δn</td></tr>
+<tr><td>全分圧2倍</td><td>Q→Q/4・ΔGのずれ−8.0680 kJ/mol（700K）</td><td>RTln(1/4)・正方向</td></tr>
+<tr><td>Δn=0</td><td>ずれ0・平衡は動かない</td><td>Qが不変</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gibbsEquilibriumAuditMap-pressure" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="圧力とΔnの監査。Δnは−2対0、Kp/Kcは3.0309×10⁻⁴、ΔGのずれは−8.0680対0kJ/mol、Qの倍率は0.2500対1.0000。"></svg>
+<script type="application/json" id="scene-gibbsEquilibriumAuditMap-pressure">{"type":"gibbsEquilibriumAuditMap","R":8.314,"F":96485,"dH":-40000,"dS":-100,"phase":"pressure"}</script>
+<p>圧力とΔnの監査をします。決め手は「Δnで切り分ける」ことです。−8.0680 kJ/molがRTln(1/4)に戻る往復と、Δn=0ではずれない判定が監査点です。監査の手順は「Kp=Kc(RT)^Δnと言ったか」「全分圧2倍でQ→Q/4と言ったか」「Δn=0では動かないと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Δn=−2でKp/Kc=3.0309×10<sup>−4</sup>、ずれ−8.0680 kJ/mol、Δn=0ではずれ0です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ N2+3H2⇌2NH3はΔn=−2でKp/Kc=3.0309×10⁻⁴（700K）、全分圧2倍でQ→Q/4・ΔGのずれRTln(1/4)=−8.0680kJ/molで正方向、A⇌BはΔn=0でずれ0を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：直線と曲線の形</h2>
+<p>グラフを監査します。AはΔG°−T図で、点(200K, −20.0000)、(400K, 0)、(600K, +20.0000 kJ/mol)を通る直線です。傾きは−ΔS°=+100.0000 J/(mol·K)で、切片はΔH°=−40.0000 kJ/molです。BはlnK−T図で、(200K, 12.0279)から(600K, −4.0093)へ下がる曲線です。CはΔG−log10Q図（300K）で、(log10Q=−2, −21.4862)から(log10Q=3, +7.2293 kJ/mol)へ上がる直線で、log10Q=1.7412（Q=K）で0を横切ります。傾きはRTln10=5.7431 kJ/molです。DはxB−T図で、300Kで98.2177%（xB=0.982177）、400Kで50.0000%、500Kで8.2748%（xB=0.082748）へ下がります。直線になる図（A・C）と曲線になる図（B・D）の区別が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: ΔG°−T</td><td>−20.0000・0・+20.0000 kJ/mol（直線）</td><td>傾き−ΔS°・切片ΔH°</td></tr>
+<tr><td>B: lnK−T</td><td>12.0279→−4.0093（曲線）</td><td>発熱で単調減少</td></tr>
+<tr><td>C: ΔG−log10Q</td><td>−21.4862→+7.2293 kJ/mol（直線）</td><td>log10Q=1.7412で0</td></tr>
+<tr><td>D: xB−T</td><td>98.2177%→50.0000%→8.2748%</td><td>K/(1+K)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gibbsEquilibriumAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはΔG°−T（−20.0000・0・20.0000）、BはlnK−T（12.0279・−4.0093）、CはΔG−logQ（−21.4862・0・7.2293）、DはxB−T（98.2177・8.2748）。"></svg>
+<script type="application/json" id="scene-gibbsEquilibriumAuditMap-graph">{"type":"gibbsEquilibriumAuditMap","R":8.314,"F":96485,"dH":-40000,"dS":-100,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの直線がΔH°−TΔS°に戻る往復、Cがlog10Q=1.7412で0を横切る判定、Dが400Kで50.0000%になる判定が監査点です。監査の手順は「AとCは直線と言ったか」「BとDは曲線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点−20.0000 kJ/mol、Bの点12.0279、Cの点−21.4862 kJ/mol、Dの点98.2177%です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはΔG°−T直線で−20.0000・0・+20.0000kJ/mol、BはlnK−T曲線で12.0279→−4.0093、CはΔG−log10Q直線で−21.4862→+7.2293kJ/mol・log10Q=1.7412で0、DはxB−Tで98.2177%→50.0000%→8.2748%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：符号・対数・温度の取り違え</h2>
+<p>罠を監査します。罠①はKをΔH°から求めることです。exp(40000/RT)=9.2230×10<sup>6</sup>となりますが、正しくはΔG°からK=55.1084です。罠②はlog10とlnの取り違えです。10<sup>4.0093</sup>（厳密なlnKから10216.4868）ではなく、正しいlog10Kは1.7412です。罠③は摂氏温度T=27をΔG°に入れることです。−37.3000 kJ/molとなりますが、正しくは300Kで−10.0000 kJ/molです。罠④は符号の反転でΔG°=+RTlnKとすることです。K=0.0181461と逆数になり、正しくは55.1084です。罠⑤はΔG°&lt;0なら反応が完結すると思うことです。Kは有限で、300KでもxA=0.017823が残ります（xBは98.2177%）。罠⑥は触媒がΔG°やKを変えると思うことです。触媒は速さだけを変え、ΔG°=−10.0000 kJ/molは不変です。罠⑦はΔS系&lt;0なら自発的でないと思うことです。判定は全体で、ΔS全体=+33.3333 J/(mol·K)です。罠⑧は圧力がいつも平衡をずらすと思うことです。Δn=0ではずれは0です（Δn=−2の−8.0680 kJ/molとは違います）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①ΔHでK</td><td>9.2230×10<sup>6</sup>（正55.1084）</td><td>ΔG°から求める</td></tr>
+<tr><td>②log10とln</td><td>10216.4868（正log10K=1.7412）</td><td>lnK=4.0093</td></tr>
+<tr><td>③摂氏でT</td><td>−37.3000（正−10.0000 kJ/mol）</td><td>Tは絶対温度300K</td></tr>
+<tr><td>④符号反転</td><td>0.0181461（正55.1084）</td><td>逆数になる</td></tr>
+<tr><td>⑤ΔG°&lt;0で完結</td><td>100.0000%（正98.2177%・xA=0.017823）</td><td>Kは有限</td></tr>
+<tr><td>⑥触媒でΔG°</td><td>0.0000（正−10.0000 kJ/mol）</td><td>速さだけ変わる</td></tr>
+<tr><td>⑦ΔS系で判定</td><td>−100.0000（正全体+33.3333 J/(mol·K)）</td><td>全体で判定</td></tr>
+<tr><td>⑧圧力で常時</td><td>−8.0680（正0 kJ/mol・Δn=0）</td><td>Δn≠0のときだけ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gibbsEquilibriumAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①9.2230×10⁶対55.1084、②10216.4868対1.7412、③−37.3000対−10.0000、④0.0181対55.1084、⑤100.0000対98.2177、⑥0.0000対−10.0000、⑦−100.0000対33.3333、⑧−8.0680対0。"></svg>
+<script type="application/json" id="scene-gibbsEquilibriumAuditMap-trap">{"type":"gibbsEquilibriumAuditMap","R":8.314,"F":96485,"dH":-40000,"dS":-100,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。符号・対数・温度の取り違えという3種類の往復が監査点です。監査の手順は「KはΔG°からと言ったか」「Tは絶対温度と言ったか」「判定は全体と言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の倍率は167360.3814・5867.4385・3.7300・3036.9323・1.0181・3.0000です（⑥⑧は0との対です）。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ ΔHでKを9.2230×10⁶として（正55.1084）、log10とlnを取り違えて10216.4868として（正log10K=1.7412）、摂氏27で−37.3000kJ/molとして（正−10.0000）、符号反転でK=0.0181461として（正55.1084）、完結として100.0000%（正98.2177%・xA=0.017823）、触媒でΔG°=0.0000として（正−10.0000）、ΔS系−100.0000で判定して（正全体+33.3333）、圧力で−8.0680kJ/molずれるとして（正0・Δn=0）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：KとTeqから元の量へ戻る</h2>
+<p>逆算測定を監査します。300KでK=10.0000と測れば、ΔG°=−RTlnK=−5.7431 kJ/molと戻ります。ΔH°とΔS°からはTeq=ΔH°/ΔS°=400.0000 Kと戻り、逆にTeqとΔS°からはΔH°=TeqΔS°=−40.0000 kJ/molと戻ります。ダニエル電池ではΔG°=−212.2670 kJ/molからE°=−ΔG°/(nF)=1.1000 Vと戻り、log10K=37.2084（298K）も戻ります。4つの経路が元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。Kが10倍大きいとΔG°は5.7431 kJ/mol小さく（300K）、E°が0.0100 V大きいとΔG°は1.9297 kJ/mol小さくなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>K→ΔG°</td><td>K=10.0000→−5.7431 kJ/mol（300K）</td><td>−RTlnK</td></tr>
+<tr><td>ΔH/ΔS→Teq</td><td>400.0000 K</td><td>ΔH°/ΔS°</td></tr>
+<tr><td>Teq→ΔH°</td><td>−40.0000 kJ/mol</td><td>TeqΔS°</td></tr>
+<tr><td>ΔG°→E°</td><td>1.1000 V・log10K=37.2084</td><td>−ΔG°/(nF)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gibbsEquilibriumAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。K=10から−5.7431kJ/mol、Teqは400.0000K、ΔH°は−40.0000kJ/mol、E°は1.1000Vとlog10Kは37.2084へ戻る。"></svg>
+<script type="application/json" id="scene-gibbsEquilibriumAuditMap-inverse">{"type":"gibbsEquilibriumAuditMap","R":8.314,"F":96485,"dH":-40000,"dS":-100,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。−5.7431 kJ/molと400.0000Kへ戻る往復が監査点です。監査の手順は「ΔG°=−RTlnKと言ったか」「Teq=ΔH°/ΔS°と言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>−5.7431 kJ/mol、400.0000 K、−40.0000 kJ/mol、1.1000 Vです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ K=10.0000からΔG°=−5.7431kJ/mol、ΔH/ΔSからTeq=400.0000K、TeqΔSからΔH°=−40.0000kJ/mol、ΔG°からE°=1.1000V・log10K=37.2084、感度はK10倍でΔG°が5.7431kJ/mol小・E°+0.0100Vで1.9297kJ/mol小を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：符号の組み合わせ</h2>
+<p>変化と極限を監査します。ΔH=−30.0000 kJ/mol、ΔS=−100.0000 J/(mol·K)ではTeq=300.0000 Kで、300KではΔG°=0、K=1.0000です。ΔS=−50.0000 J/(mol·K)（ΔH=−40.0000 kJ/mol）ではTeq=800.0000 K、ΔG°(300K)=−25.0000 kJ/mol、K=22544.6699です。ΔS=+100.0000 J/(mol·K)（ΔH=−40.0000 kJ/mol）ではΔHと−TΔSが同じ向きで常に自発的、ΔG°(300K)=−70.0000 kJ/molです。ΔH=+40.0000 kJ/mol、ΔS=+100.0000 J/(mol·K)ではTeq=400.0000 K、ΔG°(300K)=+10.0000 kJ/mol、K=0.0181461で、400Kより上で自発的になります。極限ではT→0でΔG→ΔH、T→∞では符号は−ΔSで決まります。ΔGとKという橋渡し量と、ΔHとΔSの符号の組み合わせで自発性の姿が決まります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔH=−30kJ</td><td>Teq=300.0000 K・ΔG°(300K)=0・K=1.0000</td><td>ΔS=−100</td></tr>
+<tr><td>ΔS=−50</td><td>Teq=800.0000 K・ΔG°=−25.0000 kJ/mol・K=22544.6699</td><td>ΔH=−40kJ</td></tr>
+<tr><td>ΔS=+100</td><td>常に自発的・ΔG°(300K)=−70.0000 kJ/mol</td><td>ΔH=−40kJ</td></tr>
+<tr><td>ΔH=+40kJ・ΔS=+100</td><td>Teq=400.0000 K・ΔG°=+10.0000 kJ/mol・K=0.0181461</td><td>400Kより上で自発的</td></tr>
+</table>
+<svg class="fig" data-scene="scene-gibbsEquilibriumAuditMap-varylimit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Teqは300.0000・800.0000・400.0000K、ΔG°は0・−25.0000・−70.0000・10.0000kJ/mol、Kは22544.6699対1.0000。"></svg>
+<script type="application/json" id="scene-gibbsEquilibriumAuditMap-varylimit">{"type":"gibbsEquilibriumAuditMap","R":8.314,"F":96485,"dH":-40000,"dS":-100,"phase":"varylimit"}</script>
+<p>変化と極限の監査をします。決め手は「符号の組み合わせ」です。TeqがΔH/ΔSに戻る往復と、T→0でΔG→ΔH・T→∞で−ΔSが決める判定が監査点です。監査の手順は「ΔHとΔSの符号と言ったか」「極限の向きと言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>ΔGが自発性を切り分けます。ΔHと−TΔSの競合が符号を決め、QとKの大小が向きを決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ ΔH=−30kJでTeq=300.0000K・ΔG°(300K)=0・K=1.0000、ΔS=−50でTeq=800.0000K・ΔG°=−25.0000kJ/mol・K=22544.6699、ΔS=+100で常に自発的・ΔG°=−70.0000kJ/mol、ΔH=+40kJ・ΔS=+100でTeq=400.0000K・ΔG°=+10.0000kJ/mol・K=0.0181461で400Kより上で自発的、T→0でΔG→ΔH・T→∞で符号は−ΔSを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：ギブス自由エネルギーと化学平衡を監査しました。②ΔG°とKでは、ΔH°と−TΔS°の競合が符号を決め、Teq=400.0000Kで反転することを見ました。③Qと符号では、QとKの大小が向きを決めることを見ました。④エントロピーでは、判定は全体で行いΔS全体=−ΔG/Tであることを見ました。⑤圧力では、Δn≠0のときだけ平衡がずれることを見ました。⑥グラフでは、直線と曲線の区別を見ました。⑦罠では、符号・対数・温度など8つの取り違えを数値で見ました。⑧逆算では、KとTeqから元の量へ戻る往復を見ました。⑨変化と極限では、ΔHとΔSの符号の組み合わせを見ました。ΔGが自発性を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="phase-diagram-audit-map.html">組み合わせ問題MX：切り分けマップ第183問 相図と三重点の監査——圧力と温度が相を切り分ける：切り分けマップ→三重点と相律の監査→クラペイロンの監査→融解曲線と圧力融解の監査→臨界点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MXとは違い、MXは相平衡でΔG=0となる境界の監査で、本問は化学平衡でΔGの符号が進む向きを決める監査です。相共存も化学平衡も、平衡ではΔG=0という同じ切り分けです）、<a href="carnot-cycle-map.html">組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</a>（HYとは違い、HYは熱機関の効率とQ/Tの監査で、本問はΔS全体=−ΔG/Tで自発性を読む監査です。エントロピーは両問で同じ量として引き継ぎます）、<a href="information-entropy-audit-map.html">組み合わせ問題MH：切り分けマップ第167問 情報とエントロピーの監査——ビットが熱を切り分ける：切り分けマップ→ビットとシャノン情報量の監査→熱力学エントロピーの監査→マクスウェルの悪魔とランダウアーの監査→通信路容量と圧縮の監査→ブラックホールエントロピーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MHとは違い、MHはビットと熱の換算の監査で、本問は反応のΔS°が温度と競合する監査です）</p>
+<p>前問：<a href="phase-diagram-audit-map.html">組み合わせ問題MX：切り分けマップ第183問 相図と三重点の監査——圧力と温度が相を切り分ける：切り分けマップ→三重点と相律の監査→クラペイロンの監査→融解曲線と圧力融解の監査→臨界点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGibbsEquilibriumAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
