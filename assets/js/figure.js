@@ -43216,6 +43216,8 @@ function superconductivityAuditMapDerived(data) {
     gapArrowU: seg(196, 99, 196, 80), gapArrowD: seg(196, 99, 196, 118),
     deltaArrow: seg(188, 99, 188, 80),
     qpArrow: seg(120, 118, 120, 80),
+    fermiLabel: { x: 64, y: 112, fs: 8.5, anchor: 'start' },
+    deltaLabel: { x: 176, y: 94, fs: 8.5, anchor: 'end' },
     pairDots: [{ x: 100, y: 180 }, { x: 140, y: 180 }],
     pairWave: [{ x: 106, y: 180 }, { x: 114, y: 172 }, { x: 122, y: 188 }, { x: 130, y: 172 }, { x: 134, y: 180 }],
     bars: [
@@ -107876,6 +107878,64 @@ if (scene.type === 'projectileRangeMap') {
       if (!near(g.fermiLine.y1, (g.upperBand.y + g.upperBand.h + g.lowerBand.y) / 2, 1e-9)) return ['⑤フェルミ準位がギャップ中央にありません'];
       if (!near(g.qpArrow.y1, g.lowerBand.y, 1e-9) || !near(g.qpArrow.y2, g.upperBand.y + g.upperBand.h, 1e-9)) return ['⑤準粒子矢印が一致しません'];
       if (!near(g.deltaArrow.y1, g.fermiLine.y1, 1e-9) || !near(g.deltaArrow.y2, g.upperBand.y + g.upperBand.h, 1e-9)) return ['⑤Δ矢印が一致しません'];
+      {
+        // ラベル配置の保守検算（MIライブ確認で発見：旧配置では
+        // フェルミ準位ラベルを準粒子矢印の軸・矢じりとフェルミ
+        // 破線が横切り、ΔラベルがΔ矢印の先端に触れた）。
+        // 文字幅はCJK 1.0em・ギリシャ文字0.8em・ASCII 0.62emの
+        // 保守幅、箱は基準線の上0.8em・下0.2em。矢じりは
+        // マーカー（長さ6・半幅3、strokeWidth単位）から
+        // 描画と同じ線幅で広げる。ラベル位置は描画と同じ
+        // g.fermiLabel / g.deltaLabel から取る。
+        const consEm = (ch) => { const cp = ch.codePointAt(0); return (cp >= 0x3000 || (cp >= 0x2460 && cp <= 0x24FF) || cp >= 0xFF00) ? 1.0 : (cp >= 0x0370 && cp <= 0x03FF) ? 0.8 : 0.62; };
+        const labBox = (lb, str) => {
+          const w = [...str].reduce((a, ch) => a + consEm(ch), 0) * lb.fs;
+          const x0 = lb.anchor === 'end' ? lb.x - w : lb.anchor === 'middle' ? lb.x - w / 2 : lb.x;
+          return { x0, x1: x0 + w, y0: lb.y - 0.8 * lb.fs, y1: lb.y + 0.2 * lb.fs };
+        };
+        const ptSeg = (px, py, s) => {
+          const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L2 = dx * dx + dy * dy;
+          const t = L2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - s.x1) * dx + (py - s.y1) * dy) / L2));
+          return Math.hypot(px - (s.x1 + t * dx), py - (s.y1 + t * dy));
+        };
+        const segSeg = (a, b) => {
+          const d = (p, q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+          const A = { x: a.x1, y: a.y1 }, B = { x: a.x2, y: a.y2 }, C = { x: b.x1, y: b.y1 }, D = { x: b.x2, y: b.y2 };
+          const d1 = d(C, D, A), d2 = d(C, D, B), d3 = d(A, B, C), d4 = d(A, B, D);
+          if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return 0;
+          return Math.min(ptSeg(A.x, A.y, b), ptSeg(B.x, B.y, b), ptSeg(C.x, C.y, a), ptSeg(D.x, D.y, a));
+        };
+        const boxSeg = (bx, s) => {
+          const inB = (x, y) => x >= bx.x0 && x <= bx.x1 && y >= bx.y0 && y <= bx.y1;
+          if (inB(s.x1, s.y1) || inB(s.x2, s.y2)) return 0;
+          const edges = [{ x1: bx.x0, y1: bx.y0, x2: bx.x1, y2: bx.y0 }, { x1: bx.x1, y1: bx.y0, x2: bx.x1, y2: bx.y1 }, { x1: bx.x1, y1: bx.y1, x2: bx.x0, y2: bx.y1 }, { x1: bx.x0, y1: bx.y1, x2: bx.x0, y2: bx.y0 }];
+          return Math.min(...edges.map((e) => segSeg(e, s)));
+        };
+        const headBox = (s, sw) => {
+          const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = Math.hypot(dx, dy);
+          const ux = dx / L, uy = dy / L, px = -uy, py = ux, hl = 6 * sw, hw = 3 * sw;
+          const cx = [s.x2 + px * hw, s.x2 - px * hw, s.x2 - ux * hl + px * hw, s.x2 - ux * hl - px * hw];
+          const cy = [s.y2 + py * hw, s.y2 - py * hw, s.y2 - uy * hl + py * hw, s.y2 - uy * hl - py * hw];
+          return { x0: Math.min(...cx), x1: Math.max(...cx), y0: Math.min(...cy), y1: Math.max(...cy) };
+        };
+        const boxBox = (a, b) => {
+          const dx = Math.max(b.x0 - a.x1, a.x0 - b.x1, 0), dy = Math.max(b.y0 - a.y1, a.y0 - b.y1, 0);
+          return Math.hypot(dx, dy);
+        };
+        const fBox = labBox(g.fermiLabel, 'フェルミ準位');
+        const dBox = labBox(g.deltaLabel, 'Δ');
+        if (!(boxSeg(fBox, g.qpArrow) > 0)) return ['⑤フェルミ準位ラベルが準粒子矢印の軸に触れます'];
+        if (!(boxBox(fBox, headBox(g.qpArrow, 2)) > 0)) return ['⑤フェルミ準位ラベルが準粒子矢印の矢じりに触れます'];
+        if (!(boxSeg(fBox, g.fermiLine) > 0)) return ['⑤フェルミ準位ラベルがフェルミ破線に触れます'];
+        if (!(boxSeg(fBox, g.axisY) > 0 && boxSeg(fBox, g.deltaArrow) > 0 && boxSeg(fBox, g.gapArrowU) > 0 && boxSeg(fBox, g.gapArrowD) > 0)) return ['⑤フェルミ準位ラベルが他の線に触れます'];
+        if (!(fBox.y1 < g.lowerBand.y && fBox.x0 >= 0 && fBox.x1 <= 380 && fBox.y0 >= 0 && fBox.y1 <= 320)) return ['⑤フェルミ準位ラベルが帯か枠に触れます'];
+        if (!(boxSeg(dBox, g.deltaArrow) > 0)) return ['⑤ΔラベルがΔ矢印の軸に触れます'];
+        if (!(boxBox(dBox, headBox(g.deltaArrow, 1.5)) > 0)) return ['⑤ΔラベルがΔ矢印の矢じりに触れます'];
+        if (!(boxSeg(dBox, g.gapArrowU) > 0 && boxBox(dBox, headBox(g.gapArrowU, 1.5)) > 0)) return ['⑤Δラベルが2Δ矢印に触れます'];
+        if (!(boxSeg(dBox, g.fermiLine) > 0 && boxSeg(dBox, g.qpArrow) > 0)) return ['⑤Δラベルが他の線に触れます'];
+        if (!(dBox.y0 > g.upperBand.y + g.upperBand.h && dBox.x1 <= 380 && dBox.y1 <= 320)) return ['⑤Δラベルが帯か枠に触れます'];
+        if (!(boxBox(fBox, dBox) > 0)) return ['⑤フェルミ準位とΔのラベルが重なります'];
+      }
       for (const bx of [g.upperBand, g.lowerBand]) if (!inFrame(bx.x + bx.w, bx.y + bx.h)) return ['⑤帯が枠外です'];
       for (const p of g.pairDots) if (!inFrame(p.x - 6, p.y - 6) || !inFrame(p.x + 6, p.y + 6)) return ['⑤クーパー対の点が枠外です'];
       if (!checkBarsH([g.bars[0], g.bars[2], g.bars[4]])) return ['⑤Δの棒が一致しません'];
@@ -148315,10 +148375,10 @@ function drawBase(svg, scene) {
       segL(g.deltaArrow, { stroke: '#333', 'stroke-width': 1.5, 'marker-end': 'url(#fig-arrow)' });
       txtMidS(150, 72, '伝導帯', 9);
       txtMidS(132, 132, '価電子帯', 9);
-      txtS(66, 95, 'フェルミ準位', 8.5, '#555');
+      txtS(g.fermiLabel.x, g.fermiLabel.y, 'フェルミ準位', g.fermiLabel.fs, '#555');
       txtS(126, 110, '準粒子', 8.5, '#36c');
       txtS(202, 102, '2Δ', 8.5, '#b00');
-      txtEndS(180, 90, 'Δ', 8.5, '#333');
+      txtEndS(g.deltaLabel.x, g.deltaLabel.y, 'Δ', g.deltaLabel.fs, '#333');
       txtEndS(54, 56, 'E', 8.5, '#555');
       txtS(18, 168, 'クーパー対', 9.5);
       for (const p of g.pairDots) dot(p.x, p.y, '#36c', 6);
