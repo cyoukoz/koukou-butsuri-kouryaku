@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MH：切り分けマップ第167問 情報とエントロピーの監査——ビットが熱を切り分ける：切り分けマップ→ビットとシャノン情報量の監査→熱力学エントロピーの監査→マクスウェルの悪魔とランダウアーの監査→通信路容量と圧縮の監査→ブラックホールエントロピーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MH：切り分けマップ第167問 情報とエントロピーの監査——ビットが熱を切り分ける：切り分けマップ→ビットとシャノン情報量の監査→熱力学エントロピーの監査→マクスウェルの悪魔とランダウアーの監査→通信路容量と圧縮の監査→ブラックホールエントロピーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>情報とエントロピーを監査します。設定は、コインの表の確率 p = 0.5000/0.7500/0.9000/0.5100、サイコロ（6面）と8記号、4記号の確率（0.5000, 0.2500, 0.1250, 0.1250）、気体1 molの自由膨張（体積2倍）と各1 molの混合、サイコロ2個（W = 36）とコイン100枚（W = 2<sup>100</sup>）、冷蔵庫（Q<sub>c</sub> = 100.0000 J、仕事 W = 25.0000 J、低温側260.0000 K・高温側300.0000 K）、ランダウアー限界の温度 T = 300.0000/310.0000/293.0000/77.0000/4.0000 K、通信路（帯域 B = 1.0000 MHz、SNR = 15.0000 を基準に SNR = 3.0000/1000.0000、B = 3.0000 kHz と20.0000 MHz）、ブラックホール（質量1 kg・1 M☉・10 M☉・10<sup>9</sup> M☉）です。定数は k<sub>B</sub> = 1.380649×10⁻²³ J/K、R = 8.314462618 J/(mol·K)、c = 299792458.0000 m/s、G = 6.67430×10⁻¹¹、ħ = 1.054571817×10⁻³⁴、M☉ = 1.98847×10³⁰ kg を使います。求めるものは、(1) ビットとシャノン情報量、(2) 熱力学エントロピー、(3) マクスウェルの悪魔とランダウアー、(4) 通信路容量と圧縮、(5) ブラックホールエントロピー、(6) グラフの形、(7) 罠8つ、(8) 測定からの逆算、(9) 変化と極限、です。答えの一部は先に言っておくと、p = 0.9000 のコインの情報量は H = <strong>0.4690 bit</strong> で、圧縮はこの下限を下回れません。1 molの気体を体積2倍に自由膨張させると ΔS = <strong>5.7631 J/K</strong> 増え、1 bitの消去には300 Kで <strong>2.8710×10⁻²¹ J</strong> の熱が浴へ出ます。マクスウェルの悪魔は1 bitから同じ kT ln2 の仕事を得ますが、記憶の消去に同じだけ払うので正味は <strong>0.0000 J</strong> です。通信路容量は B = 1.0000 MHz・SNR = 15.0000 で <strong>4.0000 Mbps</strong>、SNRを2倍にしても4.9542 Mbpsにしかなりません。太陽質量のブラックホールのエントロピーは S/k = <strong>1.0490×10⁷⁷</strong> で、質量ではなく地平面の面積で決まります。核心は、<strong>ビットが熱を切り分ける</strong>という切り分けです。MG（量子計算）とは違い、MGは確率振幅の回転で答えを増幅する監査で、本問は情報そのものと熱の換算の監査です。第119問（通信と変調）とは違い、第119問は変調と容量の監査で、本問はその容量の式を情報量と熱で照合する監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「情報の消去は無料」と思うこと</strong>です。1 bitの消去には kT ln2 の熱が要り、300 Kでは2.8710×10⁻²¹ Jです。2つ目は、<strong>「1 bit = 1 J/K」と単位を取り違えること</strong>です。換算は k ln2 = 9.5699×10⁻²⁴ J/K/bit で、シャノンのbitと熱力学のJ/Kはこの定数で結ばれます。3つ目は、<strong>「容量はSNRに比例する」と思うこと</strong>です。C = B log<sub>2</sub>(1+SNR) はSNRに対数で効き、SNRを15.0000から30.0000に2倍しても容量は4.0000から4.9542 Mbpsにしか増えません。帯域Bのほうは線形に効きます。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、シャノン情報量 H = −Σp log<sub>2</sub> p（単位bit）、圧縮の下限（平均符号長 ≥ H）、熱力学エントロピー S = k ln W と自由膨張の ΔS = R ln2（1 mol）、冷蔵庫の ΔS = −Q<sub>c</sub>/T<sub>c</sub> + Q<sub>h</sub>/T<sub>h</sub> と成績係数 COP = Q<sub>c</sub>/W（カルノー上限 T<sub>c</sub>/(T<sub>h</sub>−T<sub>c</sub>)）、ランダウアー限界 E = kT ln2（1 bit消去の最小熱）、通信路容量 C = B log<sub>2</sub>(1+SNR)（上限の式であり、実現できる符号の存在は別問題）、ブラックホールの S/k = 4πGM²/(ħc)・地平面半径 r<sub>s</sub> = 2GM/c²・ホーキング温度 T<sub>H</sub> = ħc³/(8πGMk)・蒸発時間 5120πG²M³/(ħc⁴) です。ブラックホールの値はすべて<strong>モデル計算</strong>であり、実測値ではありません。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。0対正の罠では倍率は無限大になります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>H（p=0.9000）</td><td>0.4690 bit</td><td>−Σp log<sub>2</sub> p・圧縮の下限</td></tr>
+<tr><td>ΔS（体積2倍・1 mol）</td><td>5.7631 J/K</td><td>R ln2</td></tr>
+<tr><td>消去熱（300 K）</td><td>2.8710×10⁻²¹ J/bit</td><td>kT ln2</td></tr>
+<tr><td>容量（1 MHz・SNR15）</td><td>4.0000 Mbps</td><td>B log<sub>2</sub>(1+SNR)</td></tr>
+<tr><td>S/k（1 M☉・モデル）</td><td>1.0490×10⁷⁷</td><td>4πGM²/(ħc)・面積則</td></tr>
+<tr><td>冷蔵庫の全体ΔS</td><td>+0.0321 J/K</td><td>局所−0.3846でも全体は正</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="quantum-computing-audit-map.html">組み合わせ問題MG：切り分けマップ第166問 量子計算と誤り訂正の監査——重ね合わせが計算を切り分ける：切り分けマップ→量子ビットとゲートの監査→グローバー探索の監査→ショアの因数分解の監査→誤り訂正の監査→デコヒーレンスと忠実度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MGとは違い、MGは確率振幅の回転の監査で、本問は情報そのものと熱の換算の監査です）、<a href="quantum-measurement-audit-map.html">組み合わせ問題MF：切り分けマップ第165問 量子と測定の監査——確率の波が測定を切り分ける：切り分けマップ→二重スリットと確率振幅の監査→不確定性原理の監査→物質波と波束の監査→トンネル効果の監査→量子ビットと測定の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MFとは違い、MFは確率そのものの監査で、本問は確率から数える情報量の監査です）、<a href="carnot-cycle-map.html">組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</a>（第54問とは違い、第54問はQ/Tと効率の監査で、本問はそのQ/Tを情報の消去熱として使う監査です）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（第60問とは違い、第60問は分子の速さと圧力の監査で、本問は分子の数え方（場合の数W）の監査です）、<a href="communication-modulation-audit-map.html">組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（第119問とは違い、第119問は変調と容量の監査で、本問はその容量の式を情報量と熱で照合する監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でビットとシャノン情報量を監査します。②で熱力学エントロピーを監査します。③でマクスウェルの悪魔とランダウアーを監査します。④で通信路容量と圧縮を監査します。⑤でブラックホールエントロピーを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①ビットとシャノン情報量の監査</td><td>H=−Σp log<sub>2</sub> p</td><td>H=0.4690 bit（p=0.9000）</td><td><strong>0.4690</strong></td></tr>
+<tr><td>②熱力学エントロピーの監査</td><td>S=k ln W・ΔS=R ln2</td><td>ΔS=5.7631 J/K</td><td><strong>5.7631</strong></td></tr>
+<tr><td>③悪魔とランダウアーの監査</td><td>E=kT ln2</td><td>E=2.8710×10⁻²¹ J（300 K）</td><td><strong>2.8710×10⁻²¹</strong></td></tr>
+<tr><td>④通信路容量と圧縮の監査</td><td>C=B log<sub>2</sub>(1+SNR)</td><td>C=4.0000 Mbps</td><td><strong>4.0000</strong></td></tr>
+<tr><td>⑤ブラックホールエントロピーの監査</td><td>S/k=4πGM²/(ħc)</td><td>S/k=1.0490×10⁷⁷（モデル）</td><td><strong>1.0490×10⁷⁷</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>凹・直線・対数・2乗</td><td>4つの形の区別</td><td><strong>1.0000</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>8組の倍率</td><td><strong>1.6148</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>3.4831 bit・SNR=1023.0000</td><td><strong>3.4831</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>線形・対数・2乗の効き方</td><td>帯域2倍で8.0000 Mbps</td><td><strong>8.0000</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-informationEntropyAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。H=0.4690、ΔS=5.7631、E=2.8710×10⁻²¹、容量4.0000、S/k=1.0490×10⁷⁷、H最大1.0000、罠1.6148倍、逆算3.4831、帯域2倍で8.0000と橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-informationEntropyAuditMap-map">{"type":"informationEntropyAuditMap","kB":1.380649e-23,"c":299792458,"G":6.6743e-11,"hbar":1.054571817e-34,"Msun":1.98847e30,"Rgas":8.314462618,"pBias":0.9,"pMid":0.75,"nSym":8,"nCoin":100,"fridgeQc":100,"fridgeW":25,"fridgeTc":260,"fridgeTh":300,"landT":300,"chanB":1000000,"chanSNR":15,"measE":1e-20,"measC":10,"measH":0.469,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① ビットとシャノン情報量の監査：驚きを数える</h2>
+<p>ビットとシャノン情報量を監査します。情報量 H = −Σp log<sub>2</sub> p は「結果の驚きの平均」です。公平なコイン（p = 0.5000）では H = <strong>1.0000 bit</strong>、p = 0.7500 では <strong>0.8113 bit</strong>、p = 0.9000 では <strong>0.4690 bit</strong> と、偏るほど下がります。サイコロは log<sub>2</sub>6 = <strong>2.5850 bit</strong>、8記号の最大は <strong>3.0000 bit</strong> です。4記号（0.5000, 0.2500, 0.1250, 0.1250）では H = <strong>1.7500 bit</strong> で、ハフマン符号の平均長（符号長1, 2, 3, 3）も1.7500と等号が成立します。これは確率が2の冪のときだけの特別な場合です。p = 0.9000 のコインを単一記号符号で送ると1記号1.0000 bitかかり、冗長は1.0000−0.4690 = <strong>0.5310 bit</strong> です。10記号をまとめて符号化すると平均は ceil(10×0.4690)/10 = 0.5000 bit/記号まで下がり、ブロックを長くするほど H に近づきますが、H を下回ることはありません。最大点 p = 0.5000 では微分が0で平らであり、H(0.5100) = 0.9997 とほとんど変わりません。一方 p = 0.9000 では感度 dH/dp = log<sub>2</sub>((1−p)/p) = <strong>−3.1699</strong> と急です。決め手は、驚きの平均が圧縮の下限になることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>H（公平・0.7500・0.9000）</td><td>1.0000・0.8113・0.4690 bit</td><td>−Σp log<sub>2</sub> p</td></tr>
+<tr><td>H（サイコロ・8記号）</td><td>2.5850・3.0000 bit</td><td>log<sub>2</sub>6・log<sub>2</sub>8</td></tr>
+<tr><td>4記号とハフマン</td><td>H=1.7500・平均長1.7500</td><td>等号成立（2の冪の確率）</td></tr>
+<tr><td>冗長とブロック化</td><td>0.5310・10記号で平均0.5000</td><td>Hに近づくが下回らない</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-informationEntropyAuditMap-shannon" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ビットとシャノン情報量の監査。H(p)の曲線と点（1.0000・0.8113・0.4690）、Hの棒（1.0000・0.8113・0.4690・2.5850・3.0000）、ハフマンの棒（1.7500・1.7500・1.0000・0.4690）。"></svg>
+<script type="application/json" id="scene-informationEntropyAuditMap-shannon">{"type":"informationEntropyAuditMap","kB":1.380649e-23,"c":299792458,"G":6.6743e-11,"hbar":1.054571817e-34,"Msun":1.98847e30,"Rgas":8.314462618,"pBias":0.9,"pMid":0.75,"nSym":8,"nCoin":100,"fridgeQc":100,"fridgeW":25,"fridgeTc":260,"fridgeTh":300,"landT":300,"chanB":1000000,"chanSNR":15,"measE":1e-20,"measC":10,"measH":0.469,"phase":"shannon"}</script>
+
+<p>シャノン情報量の監査をします。決め手は「下限Hと等号の条件」です。公平コインで1.0000になる往復、4記号で平均長がHに等しくなる往復、単一記号符号の1.0000がH=0.4690より長い往復が監査点です。監査の手順は「0.4690を言ったか」「等号は2の冪の確率だけと言ったか」「最大点で平らであることを言ったか」です。次の②では、このbitを熱力学のエントロピーと結びます。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>H = 0.4690 bit、冗長0.5310 bit、H最大1.0000 bitです。次の②では、熱力学エントロピーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① Hは公平コインで1.0000 bit、p=0.7500で0.8113 bit、p=0.9000で0.4690 bit、サイコロで2.5850 bit、8記号最大で3.0000 bit、4記号ではH=1.7500 bitでハフマン平均長1.7500と等号成立、単一記号符号の冗長は0.5310 bit、10記号ブロックで平均0.5000 bit/記号まで下がるがHを下回らない、H(0.5100)=0.9997で最大点は平ら、感度dH/dp=−3.1699（p=0.9000）であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 熱力学エントロピーの監査：場合の数を数える</h2>
+<p>熱力学エントロピーを監査します。S = k ln W は「場合の数の対数」です。1 molの気体を体積2倍に自由膨張させると ΔS = R ln2 = <strong>5.7631 J/K</strong> 増えます。1分子あたりでは k ln2 = <strong>9.5699×10⁻²⁴ J/K</strong> で、これが1 bitの熱力学換算です。サイコロ2個（W = 36）では S/k = ln36 = <strong>3.5835</strong>、bit換算では log<sub>2</sub>36 = <strong>5.1699 bit</strong> です。コイン100枚（W = 2<sup>100</sup>）では S/k = <strong>69.3147</strong> で、ちょうど100.0000 bitです。各1 molの2気体の混合では膨張が2回分となり ΔS = <strong>11.5263 J/K</strong> です。冷蔵庫（Q<sub>c</sub> = 100.0000 J、W = 25.0000 J、Q<sub>h</sub> = 125.0000 J）では、低温側の ΔS = −100.0000/260.0000 = <strong>−0.3846 J/K</strong> と局所では減りますが、高温側は +125.0000/300.0000 = <strong>+0.4167 J/K</strong> で、全体では <strong>+0.0321 J/K</strong> と増えます。成績係数 COP = 100.0000/25.0000 = <strong>4.0000</strong> はカルノー上限260.0000/40.0000 = <strong>6.5000</strong> の内側です。決め手は、局所の減少と全体の増加を分けることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔS（体積2倍・混合）</td><td>5.7631・11.5263 J/K</td><td>R ln2・2R ln2</td></tr>
+<tr><td>S/k（サイコロ2個・コイン100枚）</td><td>3.5835・69.3147</td><td>ln36・100 ln2（5.1699・100.0000 bit）</td></tr>
+<tr><td>冷蔵庫のΔS</td><td>−0.3846・+0.4167・合計+0.0321 J/K</td><td>−Q<sub>c</sub>/T<sub>c</sub>+Q<sub>h</sub>/T<sub>h</sub></td></tr>
+<tr><td>COPと上限</td><td>4.0000・6.5000</td><td>Q<sub>c</sub>/W・T<sub>c</sub>/(T<sub>h</sub>−T<sub>c</sub>)</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-informationEntropyAuditMap-thermo" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="熱力学エントロピーの監査。自由膨張の箱（Vから2V）、ΔSの棒（5.7631・11.5263）、Wの対数棒（3.5835・69.3147・5.1699・100.0000）、冷蔵庫の棒（−0.3846・+0.4167・+0.0321）とCOPの棒（4.0000・6.5000）。"></svg>
+<script type="application/json" id="scene-informationEntropyAuditMap-thermo">{"type":"informationEntropyAuditMap","kB":1.380649e-23,"c":299792458,"G":6.6743e-11,"hbar":1.054571817e-34,"Msun":1.98847e30,"Rgas":8.314462618,"pBias":0.9,"pMid":0.75,"nSym":8,"nCoin":100,"fridgeQc":100,"fridgeW":25,"fridgeTc":260,"fridgeTh":300,"landT":300,"chanB":1000000,"chanSNR":15,"measE":1e-20,"measC":10,"measH":0.469,"phase":"thermo"}</script>
+
+<p>熱力学エントロピーの監査をします。決め手は「S=k ln Wと全体の符号」です。体積2倍で5.7631になる往復、コイン100枚で100.0000 bitになる往復、冷蔵庫で局所−0.3846でも全体+0.0321になる往復が監査点です。監査の手順は「9.5699×10⁻²⁴を言ったか」「全体は正であることを言ったか」「COPが上限の内側であることを言ったか」です。次の③では、情報の消去が熱になることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>k ln2 = 9.5699×10⁻²⁴ J/K、ΔS = 5.7631 J/K、全体ΔS = +0.0321 J/Kです。次の③では、マクスウェルの悪魔とランダウアーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 1 molの体積2倍でΔS=5.7631 J/K、1分子あたりk ln2=9.5699×10⁻²⁴ J/K、サイコロ2個でS/k=3.5835（5.1699 bit）、コイン100枚でS/k=69.3147（100.0000 bit）、混合でΔS=11.5263 J/K、冷蔵庫は低温側−0.3846 J/K・高温側+0.4167 J/K・全体+0.0321 J/K、COP=4.0000はカルノー上限6.5000の内側であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ マクスウェルの悪魔とランダウアーの監査：消去は熱になる</h2>
+<p>マクスウェルの悪魔とランダウアーを監査します。シラード機関では、1分子を仕切りで閉じ込め、左右どちらかを測って1 bitを得て、ピストンを動かして kT ln2 の仕事を取り出します。300 Kではその仕事は <strong>2.8710×10⁻²¹ J</strong> です。しかし悪魔は測った結果を記憶に残しており、次の周回のためにその1 bitを消去しなければなりません。消去には同じ kT ln2 の熱が浴へ出るので、正味は <strong>0.0000 J</strong> で、第2法則は破れません。悪魔が10<sup>6</sup>分子を仕分けても、消去熱は10<sup>6</sup>×2.8710×10⁻²¹ = <strong>2.8710×10⁻¹⁵ J</strong> と分子数に比例して増えます。ランダウアー限界 E = kT ln2 は温度に比例し、310 Kで2.9667×10⁻²¹ J、293 K（室温）で2.8040×10⁻²¹ J、77 Kで7.3688×10⁻²² J、4 Kでも <strong>3.8280×10⁻²³ J</strong> と0にはなりません。0になるのは T = 0 のみで、そこには到達できません。300 Kでは1 Jで <strong>3.4831×10²⁰ bit</strong>、1 Wh（3600.0000 J）で <strong>1.2539×10²⁴ bit</strong> を消去できます。感度 dE/dT = k ln2 = 9.5699×10⁻²⁴ J/K がこの直線の傾きです。決め手は、悪魔の記憶も物理系であることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>E（300/310/293 K）</td><td>2.8710・2.9667・2.8040×10⁻²¹ J</td><td>kT ln2</td></tr>
+<tr><td>E（77/4 K）</td><td>7.3688×10⁻²²・3.8280×10⁻²³ J</td><td>有限温度では0にならない</td></tr>
+<tr><td>シラード機関</td><td>獲得2.8710×10⁻²¹・消去同額・正味0.0000 J</td><td>相殺する</td></tr>
+<tr><td>消せるビット数（300 K）</td><td>3.4831×10²⁰ bit/J・1.2539×10²⁴ bit/Wh</td><td>1/(kT ln2)</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-informationEntropyAuditMap-demon" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="マクスウェルの悪魔の監査。シラード機関の循環の箱（仕切り・測定・ピストン・仕事）、得る仕事と消去コストの対数棒（ともに2.8710×10⁻²¹J）と正味0.0000Jの棒。"></svg>
+<script type="application/json" id="scene-informationEntropyAuditMap-demon">{"type":"informationEntropyAuditMap","kB":1.380649e-23,"c":299792458,"G":6.6743e-11,"hbar":1.054571817e-34,"Msun":1.98847e30,"Rgas":8.314462618,"pBias":0.9,"pMid":0.75,"nSym":8,"nCoin":100,"fridgeQc":100,"fridgeW":25,"fridgeTc":260,"fridgeTh":300,"landT":300,"chanB":1000000,"chanSNR":15,"measE":1e-20,"measC":10,"measH":0.469,"phase":"demon"}</script>
+
+<svg class="fig" data-scene="scene-informationEntropyAuditMap-landauer" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ランダウアー限界の監査。E(T)の直線と点（3.8280×10⁻²³・7.3688×10⁻²²・2.8710×10⁻²¹）、温度別のEの対数棒、消せるビット数の対数棒（3.4831×10²⁰・1.2539×10²⁴）。"></svg>
+<script type="application/json" id="scene-informationEntropyAuditMap-landauer">{"type":"informationEntropyAuditMap","kB":1.380649e-23,"c":299792458,"G":6.6743e-11,"hbar":1.054571817e-34,"Msun":1.98847e30,"Rgas":8.314462618,"pBias":0.9,"pMid":0.75,"nSym":8,"nCoin":100,"fridgeQc":100,"fridgeW":25,"fridgeTc":260,"fridgeTh":300,"landT":300,"chanB":1000000,"chanSNR":15,"measE":1e-20,"measC":10,"measH":0.469,"phase":"landauer"}</script>
+
+<p>悪魔とランダウアーの監査をします。決め手は「獲得と消去の相殺」です。仕事と消去コストの棒が等しい往復、4 Kでも3.8280×10⁻²³ J残る往復、温度2倍でEが2倍になる往復が監査点です。監査の手順は「正味0.0000を言ったか」「0はT=0のみと言ったか」「傾き9.5699×10⁻²⁴を言ったか」です。次の④では、情報が通信路を通る速さの上限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>E = 2.8710×10⁻²¹ J、正味0.0000 J、3.4831×10²⁰ bit/Jです。次の④では、通信路容量と圧縮を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 300 KでE=2.8710×10⁻²¹ J、310 Kで2.9667×10⁻²¹ J、293 Kで2.8040×10⁻²¹ J、77 Kで7.3688×10⁻²² J、4 Kで3.8280×10⁻²³ J、シラード機関は獲得と消去コストが相殺して正味0.0000 J、10⁶分子の消去熱は2.8710×10⁻¹⁵ J、1 Jで3.4831×10²⁰ bit・1 Whで1.2539×10²⁴ bit消去可能、感度dE/dT=9.5699×10⁻²⁴ J/Kであることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 通信路容量と圧縮の監査：帯域は線形、雑音は対数</h2>
+<p>通信路容量と圧縮を監査します。容量 C = B log<sub>2</sub>(1+SNR) は上限の式です。B = 1.0000 MHz・SNR = 15.0000（11.7609 dB）では log<sub>2</sub>16 = 4.0000 bit/s/Hz で C = <strong>4.0000 Mbps</strong> です。SNR = 1000.0000（30.0000 dB）では <strong>9.9672 Mbps</strong>、B = 3.0000 kHz では <strong>0.0299 Mbps</strong>、B = 20.0000 MHz・SNR = 100.0000 では <strong>133.1642 Mbps</strong>、SNR = 3.0000（4.7712 dB）では <strong>2.0000 Mbps</strong> です。SNRを15.0000から30.0000へ2倍しても容量は4.0000から <strong>4.9542 Mbps</strong> にしか増えず、線形なら8.0000 Mbpsになるはずのところが対数の効き方です。一方、帯域を2倍にすると容量は4.0000から <strong>8.0000 Mbps</strong> と正確に2倍になります。SNR = 10<sup>6</sup> でも周波数利用効率は <strong>19.9316 bit/s/Hz</strong> で、対数はゆっくりしか増えません。感度 dC/dSNR はSNR = 15.0000 で <strong>0.0902</strong>（B = 1.0000 MHzあたり）と小さく、雑音を減らす努力は対数でしか報われません。圧縮の側では、①の下限Hが効き、p = 0.9000 の情報源は0.4690 bit/記号未満に圧縮できません。容量の上限Cと圧縮の下限Hは、情報の送れる速さと縮められる限界という別の切り分けです。決め手は、帯域の線形とSNRの対数を分けることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>C（1 MHz・SNR15/1000/3）</td><td>4.0000・9.9672・2.0000 Mbps</td><td>B log<sub>2</sub>(1+SNR)</td></tr>
+<tr><td>C（3 kHz・20 MHz）</td><td>0.0299・133.1642 Mbps</td><td>帯域に比例</td></tr>
+<tr><td>SNR2倍・帯域2倍</td><td>4.9542 Mbps・8.0000 Mbps</td><td>対数・線形</td></tr>
+<tr><td>SNRのdBと感度</td><td>11.7609 dB（15）・dC/dSNR=0.0902</td><td>10 log<sub>10</sub>SNR</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-informationEntropyAuditMap-channel" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="通信路容量と圧縮の監査。C/Bの曲線と点（2.0000・4.0000・4.9542）と線形の誤認線、容量の対数棒（4.0000・9.9672・0.0299・133.1642・2.0000）、SNRのdB棒、圧縮の棒（0.4690・1.0000・1.7500）。"></svg>
+<script type="application/json" id="scene-informationEntropyAuditMap-channel">{"type":"informationEntropyAuditMap","kB":1.380649e-23,"c":299792458,"G":6.6743e-11,"hbar":1.054571817e-34,"Msun":1.98847e30,"Rgas":8.314462618,"pBias":0.9,"pMid":0.75,"nSym":8,"nCoin":100,"fridgeQc":100,"fridgeW":25,"fridgeTc":260,"fridgeTh":300,"landT":300,"chanB":1000000,"chanSNR":15,"measE":1e-20,"measC":10,"measH":0.469,"phase":"channel"}</script>
+
+<p>通信路容量の監査をします。決め手は「線形と対数の往復」です。帯域2倍で8.0000になる往復、SNR2倍で4.9542にとどまる往復、SNR = 10<sup>6</sup> でも19.9316である往復が監査点です。監査の手順は「4.9542を言ったか」「容量は上限の式であることを言ったか」「圧縮の下限Hと分けたか」です。次の⑤では、情報が面積に刻まれる極端な場合を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>C = 4.0000 Mbps、SNR = 15.0000（11.7609 dB）、H = 0.4690 bitです。次の⑤では、ブラックホールエントロピーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 容量は1 MHz・SNR15で4.0000 Mbps、SNR1000で9.9672 Mbps、3 kHzで0.0299 Mbps、20 MHz・SNR100で133.1642 Mbps、SNR3で2.0000 Mbps、SNR2倍で4.9542 Mbps（線形なら8.0000）、帯域2倍で8.0000 Mbps、SNR=10⁶でも19.9316 bit/s/Hz、dBは15で11.7609 dB・1000で30.0000 dB・3で4.7712 dB、感度dC/dSNR=0.0902であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ ブラックホールエントロピーの監査：情報は面積に刻まれる</h2>
+<p>ブラックホールエントロピーを監査します。S/k = 4πGM²/(ħc) はモデル計算です。太陽質量（1 M☉）では S/k = <strong>1.0490×10⁷⁷</strong>、bit換算では <strong>1.5133×10⁷⁷ bit</strong>、地平面半径 r<sub>s</sub> = <strong>2.9533×10³ m</strong>、ホーキング温度 T<sub>H</sub> = <strong>6.1701×10⁻⁸ K</strong> です。10 M☉ では S/k = 1.0490×10⁷⁹、T<sub>H</sub> = 6.1701×10⁻⁹ K、10<sup>9</sup> M☉ では S/k = 1.0490×10⁹⁵、T<sub>H</sub> = 6.1701×10⁻¹⁷ K、1 kgでは S/k = <strong>2.6529×10¹⁶</strong>、T<sub>H</sub> = <strong>1.2269×10²³ K</strong> です。質量を2倍にするとSは4倍、10倍にすると100倍であり、体積則（8倍・1000倍）ではありません。エントロピーは体積ではなく地平面の面積 A = 4πr<sub>s</sub>² に比例し、S∝M²・T<sub>H</sub>∝1/M という2つの効き方が対になっています。蒸発時間は1 M☉ で <strong>2.0957×10⁶⁷ 年</strong>、10 M☉ では質量の3乗で効いて2.0957×10⁷⁰ 年です。1 kgのブラックホールでも S/k = 2.6529×10¹⁶ と、普通の物体の情報量とは桁が違います。決め手は、面積則と体積則を取り違えないことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>S/k（1 M☉・10 M☉・10⁹ M☉）</td><td>1.0490×10⁷⁷・1.0490×10⁷⁹・1.0490×10⁹⁵</td><td>4πGM²/(ħc)・モデル計算</td></tr>
+<tr><td>S/kとT<sub>H</sub>（1 kg）</td><td>2.6529×10¹⁶・1.2269×10²³ K</td><td>小さいほど熱い</td></tr>
+<tr><td>r<sub>s</sub>とT<sub>H</sub>（1 M☉）</td><td>2.9533×10³ m・6.1701×10⁻⁸ K</td><td>2GM/c²・ħc³/(8πGMk)</td></tr>
+<tr><td>蒸発時間（1 M☉）</td><td>2.0957×10⁶⁷ 年</td><td>5120πG²M³/(ħc⁴)</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-informationEntropyAuditMap-blackhole" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ブラックホールエントロピーの監査。地平面の円と半径rs、面積則と体積則の棒（4.0000対8.0000・100.0000対1000.0000）、S/kの対数棒（2.6529×10¹⁶・1.0490×10⁷⁷・1.0490×10⁷⁹・1.0490×10⁹⁵）、ホーキング温度の対数棒。"></svg>
+<script type="application/json" id="scene-informationEntropyAuditMap-blackhole">{"type":"informationEntropyAuditMap","kB":1.380649e-23,"c":299792458,"G":6.6743e-11,"hbar":1.054571817e-34,"Msun":1.98847e30,"Rgas":8.314462618,"pBias":0.9,"pMid":0.75,"nSym":8,"nCoin":100,"fridgeQc":100,"fridgeW":25,"fridgeTc":260,"fridgeTh":300,"landT":300,"chanB":1000000,"chanSNR":15,"measE":1e-20,"measC":10,"measH":0.469,"phase":"blackhole"}</script>
+
+<p>ブラックホールエントロピーの監査をします。決め手は「面積則の往復」です。質量10倍でSが100倍になる往復、T<sub>H</sub> が10分の1になる往復、蒸発時間が質量の3乗で効く往復が監査点です。監査の手順は「1.0490×10⁷⁷を言ったか」「体積則ではないことを言ったか」「モデル計算であることを言ったか」です。次の⑥では、4つのグラフの形をまとめて監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>S/k = 1.0490×10⁷⁷、T<sub>H</sub> = 6.1701×10⁻⁸ K、r<sub>s</sub> = 2.9533×10³ mです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 1 M☉でS/k=1.0490×10⁷⁷（1.5133×10⁷⁷ bit）・rs=2.9533×10³ m・TH=6.1701×10⁻⁸ K、10 M☉でS/k=1.0490×10⁷⁹・TH=6.1701×10⁻⁹ K、10⁹ M☉でS/k=1.0490×10⁹⁵・TH=6.1701×10⁻¹⁷ K、1 kgでS/k=2.6529×10¹⁶・TH=1.2269×10²³ K、質量2倍でSは4倍・10倍で100倍（体積則の8倍・1000倍ではない）、蒸発時間は1 M☉で2.0957×10⁶⁷ 年であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ グラフの監査：凹・直線・対数・2乗</h2>
+<p>グラフを監査します。A図 H(p) は上に凹の山で、p = 0.5000 で1.0000の最大、p = 0.9000 で0.4690です。最大点では平らで、端では急です。B図 E(T) は原点を通る直線で、77 Kで7.3688×10⁻²² J、300 Kで2.8710×10⁻²¹ Jです。傾き k ln2 がそのまま感度です。C図 C/B(SNR) は下に凹の対数曲線で、SNR = 3.0000 で2.0000、15.0000で4.0000、30.0000で4.9542です。増え方はだんだん鈍ります。D図 S/k(M) は両対数で傾き2の直線です。1 kgで2.6529×10¹⁶、1 M☉ で1.0490×10⁷⁷と、質量の2乗で効くことが直線の傾きに現れます。凹の山・直線・対数・2乗という4つの形が、情報量・消去熱・容量・面積則という4つの切り分けに対応します。決め手は、グラフの形から効き方を読むことです。</p>
+<table>
+<tr><th>図</th><th>形</th><th>読み取る点</th></tr>
+<tr><td>A:H(p)</td><td>凹の山</td><td>最大1.0000・0.4690（p=0.9000）</td></tr>
+<tr><td>B:E(T)</td><td>直線</td><td>7.3688×10⁻²²・2.8710×10⁻²¹ J</td></tr>
+<tr><td>C:C/B(SNR)</td><td>対数</td><td>2.0000・4.0000・4.9542</td></tr>
+<tr><td>D:S/k(M)</td><td>両対数で傾き2</td><td>2.6529×10¹⁶・1.0490×10⁷⁷</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-informationEntropyAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。H(p)図と1.0000・0.4690、E(T)図と7.3688×10⁻²²・2.8710×10⁻²¹、C/B図と2.0000・4.0000・4.9542、S/k図と2.6529×10¹⁶・1.0490×10⁷⁷。"></svg>
+<script type="application/json" id="scene-informationEntropyAuditMap-graph">{"type":"informationEntropyAuditMap","kB":1.380649e-23,"c":299792458,"G":6.6743e-11,"hbar":1.054571817e-34,"Msun":1.98847e30,"Rgas":8.314462618,"pBias":0.9,"pMid":0.75,"nSym":8,"nCoin":100,"fridgeQc":100,"fridgeW":25,"fridgeTc":260,"fridgeTh":300,"landT":300,"chanB":1000000,"chanSNR":15,"measE":1e-20,"measC":10,"measH":0.469,"phase":"graph"}</script>
+
+<p>グラフの監査をします。決め手は「形と効き方の対応」です。Aの最大点、Bの直線性、Cの鈍り、Dの傾き2が監査点です。監査の手順は「4つの形を言ったか」「各図の点を言ったか」です。次の⑦では、8つの取り違えを数値で監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>H最大1.0000、E=2.8710×10⁻²¹ J、C/B=4.0000、S/k=1.0490×10⁷⁷です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ A図H(p)はp=0.5000で1.0000の最大・p=0.9000で0.4690、B図E(T)は直線で77 Kで7.3688×10⁻²² J・300 Kで2.8710×10⁻²¹ J、C図C/Bは対数で2.0000・4.0000・4.9542、D図S/kは両対数で傾き2・2.6529×10¹⁶と1.0490×10⁷⁷であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：8つの取り違え</h2>
+<p>罠を監査します。①消去無料の誤認：消去熱0.0000 Jという主張に対し、実際は300 Kで1 bitあたり2.8710×10⁻²¹ Jが出ます。0対正なので倍率は無限大です。②単位の誤認：1 bit = 1.0000 J/Kという換算に対し、正しくは k ln2 = 9.5699×10⁻²⁴ J/K/bit で、1.0449×10²³倍違います。③比例の誤認：SNR2倍で容量8.0000 Mbpsという線形の主張に対し、正しくは4.9542 Mbpsで1.6148倍違います。④圧縮の誤認：例えば0.4000 bit/記号まで圧縮できるという主張に対し、下限はH = 0.4690 bit/記号で1.1725倍違います。⑤体積の誤認：質量10倍でSが1000.0000倍という体積則に対し、面積則では100.0000倍で10.0000倍違います。⑥局所の誤認：冷蔵庫でエントロピーが−0.3846 J/K減るという局所の主張に対し、全体は+0.0321 J/K増え、大きさで12.0000倍違います。⑦悪魔の誤認：悪魔が2.8710×10⁻²¹ Jの正味の仕事を生むという主張に対し、消去コストを引いた正味は0.0000 Jで、倍率は無限大です。⑧低温の誤認：4 Kなら消去は無料（0.0000 J）という主張に対し、実際は3.8280×10⁻²³ J残り、倍率は無限大です。決め手は、単位・対数・面積・全体に立ち返ることです。</p>
+<table>
+<tr><th>罠</th><th>誤り（上）</th><th>正しい値（下）</th><th>倍率</th></tr>
+<tr><td>①消去無料</td><td>0.0000 J</td><td>2.8710×10⁻²¹ J</td><td>∞倍</td></tr>
+<tr><td>②単位</td><td>1.0000 J/K</td><td>9.5699×10⁻²⁴ J/K</td><td>1.0449×10²³倍</td></tr>
+<tr><td>③比例</td><td>8.0000 Mbps</td><td>4.9542 Mbps</td><td>1.6148倍</td></tr>
+<tr><td>④圧縮</td><td>0.4000 bit</td><td>0.4690 bit</td><td>1.1725倍</td></tr>
+<tr><td>⑤体積</td><td>1000.0000倍</td><td>100.0000倍</td><td>10.0000倍</td></tr>
+<tr><td>⑥局所</td><td>−0.3846 J/K</td><td>+0.0321 J/K</td><td>12.0000倍</td></tr>
+<tr><td>⑦悪魔</td><td>2.8710×10⁻²¹ J</td><td>0.0000 J</td><td>∞倍</td></tr>
+<tr><td>⑧低温</td><td>0.0000 J</td><td>3.8280×10⁻²³ J</td><td>∞倍</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-informationEntropyAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。0.0000対2.8710×10⁻²¹J、1.0000対9.5699×10⁻²⁴J/Kなど8組と倍率（①②⑤⑦⑧は対数棒）。"></svg>
+<script type="application/json" id="scene-informationEntropyAuditMap-trap">{"type":"informationEntropyAuditMap","kB":1.380649e-23,"c":299792458,"G":6.6743e-11,"hbar":1.054571817e-34,"Msun":1.98847e30,"Rgas":8.314462618,"pBias":0.9,"pMid":0.75,"nSym":8,"nCoin":100,"fridgeQc":100,"fridgeW":25,"fridgeTc":260,"fridgeTh":300,"landT":300,"chanB":1000000,"chanSNR":15,"measE":1e-20,"measC":10,"measH":0.469,"phase":"trap"}</script>
+
+<p>罠の監査をします。決め手は「単位・対数・面積・全体に立ち返る」ことです。消去熱の有無、換算定数、対数の鈍り、下限H、面積則、全体の符号、正味0、低温の残りが監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「0対正は倍率が無限大であることを言ったか」です。次の⑧では、観測から元の量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>E = 2.8710×10⁻²¹ J、H = 0.4690 bit、全体ΔS = +0.0321 J/Kです。次の⑧では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠①0.0000 J 対 2.8710×10⁻²¹ J（∞倍）、②1.0000 J/K 対 9.5699×10⁻²⁴ J/K（1.0449×10²³倍）、③8.0000 Mbps 対 4.9542 Mbps（1.6148倍）、④0.4000 bit 対 0.4690 bit（1.1725倍）、⑤1000.0000倍 対 100.0000倍（10.0000倍）、⑥−0.3846 J/K 対 +0.0321 J/K（12.0000倍）、⑦2.8710×10⁻²¹ J 対 0.0000 J（∞倍）、⑧0.0000 J 対 3.8280×10⁻²³ J（∞倍）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：観測から元の量へ戻る</h2>
+<p>逆算を監査します。300 Kで消去エネルギー1.0000×10⁻²⁰ Jが測れれば、ビット数は1.0000×10⁻²⁰/2.8710×10⁻²¹ = <strong>3.4831 bit</strong> が戻ります。容量 C = 10.0000 Mbps・帯域 B = 1.0000 MHz からは SNR = 2<sup>10</sup>−1 = <strong>1023.0000</strong> が戻ります。表示値9.9672 Mbpsそのものから逆算すると SNR = 999.9818 となり、表示の丸めの影響が見えます。情報量 H = 0.4690 bit（表示値）からは p = <strong>0.9000</strong> が戻りますが、H(p) = H(1−p) の対称性により p = <strong>0.1000</strong> も同じHを与えるため、表と裏のどちらが0.9000かはHだけでは決まりません。消去熱の厳密値からは T = <strong>300.0000 K</strong> が戻り、表示値2.8710×10⁻²¹ Jからは T = 300.0022 K が戻ります。S/k の表示値1.0490×10⁷⁷ からは M/M☉ = <strong>1.0000</strong> が戻ります。5つの経路（エネルギー・容量・情報量・温度・質量）が元の与件に戻ることが、切り分けが正しい証拠です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>消去エネルギーからの逆算</td><td>3.4831 bit</td><td>1.0000×10⁻²⁰/(kT ln2)</td></tr>
+<tr><td>容量からの逆算</td><td>SNR=1023.0000（表示値では999.9818）</td><td>2<sup>C/B</sup>−1</td></tr>
+<tr><td>Hからの逆算</td><td>p=0.9000（対称解0.1000）</td><td>H(p)=H(1−p)の二重性</td></tr>
+<tr><td>EとS/kからの逆算</td><td>T=300.0000 K・M/M☉=1.0000</td><td>表示値では300.0022 K</td></tr>
+</table>
+
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。エネルギーの往復、容量の往復、Hの往復と対称解、温度と質量の往復が監査点です。監査の手順は「5つの経路で戻ることを言ったか」「対称解と表示の丸めを言ったか」です。次の⑨では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>3.4831 bit、SNR = 1023.0000、p = 0.9000です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 1.0000×10⁻²⁰ Jから3.4831 bit、C=10.0000 Mbps・B=1.0000 MHzからSNR=1023.0000（表示値9.9672からは999.9818）、H=0.4690 bitからp=0.9000（対称解0.1000）、EからT=300.0000 K（表示値からは300.0022 K）、S/k=1.0490×10⁷⁷からM/M☉=1.0000が戻ることを確かめた</label>
+<p class="next"><a href="#step9">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step9">
+<h2>⑨ 変化と極限の監査：線形・対数・2乗の効き方</h2>
+<p>変化と極限を監査します。変化Aは温度と帯域の変化です。温度を300.0000 Kから600.0000 Kへ2倍にすると消去熱は <strong>5.7420×10⁻²¹ J</strong> と正確に2倍になります。帯域を2倍にすると容量は8.0000 Mbpsと2倍になります。どちらも線形の効き方です。変化BはSNRと偏りの変化です。SNRを10倍（15.0000→150.0000）にしても容量は <strong>7.2384 Mbps</strong> で、2倍には届きません。偏りを p = 0.9000 から0.9900へ強めると H は <strong>0.0808 bit</strong> まで下がります。変化Cは数と質量の変化です。コインを200枚にすると S/k = <strong>138.6294</strong> と2倍、体積を4倍にすると ΔS = <strong>11.5263 J/K</strong> と2倍、質量を2倍にするとSは4倍・T<sub>H</sub> は半分になります。極限では、p → 1 で H → 0.0000 と結果が決まれば驚きは消え、T → 0 で E → 0.0000 となりますが到達できず、SNR → ∞ でも容量は対数でしか増えません。情報とエントロピーの切り分けは、線形・対数・2乗という3つの効き方で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:温度2倍・帯域2倍</td><td>E=5.7420×10⁻²¹ J・C=8.0000 Mbps</td><td>線形</td></tr>
+<tr><td>B:SNR10倍・p=0.9900</td><td>C=7.2384 Mbps・H=0.0808 bit</td><td>対数・凹の山</td></tr>
+<tr><td>C:コイン200枚・体積4倍</td><td>S/k=138.6294・ΔS=11.5263 J/K</td><td>ln W・2回の膨張</td></tr>
+<tr><td>極限</td><td>p→1でH→0.0000・T→0でE→0.0000・SNR→∞で対数成長</td><td>3つの効き方</td></tr>
+</table>
+
+<p>変化と極限の監査をします。決め手は「線形・対数・2乗の効き方を分ける」ことです。温度2倍でEが2倍になる往復、SNR10倍で7.2384にとどまる往復、質量2倍でSが4倍になる往復が監査点です。監査の手順は「5.7420×10⁻²¹を言ったか」「7.2384を言ったか」「極限の3つを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑨まで）：</strong>驚きの平均が圧縮を決め、場合の数が熱を決め、消去が悪魔を止め、対数が容量を決め、面積が情報を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 温度2倍でE=5.7420×10⁻²¹ J、帯域2倍でC=8.0000 Mbps、SNR10倍でC=7.2384 Mbps、p=0.9900でH=0.0808 bit、コイン200枚でS/k=138.6294、体積4倍でΔS=11.5263 J/K、極限はp→1でH→0.0000・T→0でE→0.0000（到達不能）・SNR→∞で対数成長であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：情報とエントロピーを監査しました。①ビットとシャノン情報量では、H = 0.4690 bitと圧縮の下限、ハフマンの等号成立を見ました。②熱力学エントロピーでは、ΔS = 5.7631 J/Kと冷蔵庫の全体+0.0321 J/Kを見ました。③悪魔とランダウアーでは、消去熱2.8710×10⁻²¹ Jと正味0.0000 J、4 Kでも残る3.8280×10⁻²³ Jを見ました。④通信路容量と圧縮では、4.0000 MbpsとSNR2倍の4.9542 Mbps、帯域の線形とSNRの対数を見ました。⑤ブラックホールでは、S/k = 1.0490×10⁷⁷の面積則と蒸発時間2.0957×10⁶⁷ 年を見ました。⑥グラフでは、凹・直線・対数・2乗の4つの形を見ました。⑦罠では、消去無料・単位・比例・圧縮・体積・局所・悪魔・低温の8つの取り違えを数値で見ました。⑧逆算では、エネルギー・容量・情報量・温度・質量の5経路で元の量に戻る往復を見ました。⑨変化と極限では、線形・対数・2乗の効き方と3つの極限を見ました。ビットが熱を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="quantum-computing-audit-map.html">組み合わせ問題MG：切り分けマップ第166問 量子計算と誤り訂正の監査——重ね合わせが計算を切り分ける：切り分けマップ→量子ビットとゲートの監査→グローバー探索の監査→ショアの因数分解の監査→誤り訂正の監査→デコヒーレンスと忠実度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MGとは違い、MGは確率振幅の回転の監査で、本問は情報そのものと熱の換算の監査です）、<a href="quantum-measurement-audit-map.html">組み合わせ問題MF：切り分けマップ第165問 量子と測定の監査——確率の波が測定を切り分ける：切り分けマップ→二重スリットと確率振幅の監査→不確定性原理の監査→物質波と波束の監査→トンネル効果の監査→量子ビットと測定の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MFとは違い、MFは確率そのものの監査で、本問は確率から数える情報量の監査です）、<a href="carnot-cycle-map.html">組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</a>（第54問とは違い、第54問はQ/Tと効率の監査で、本問はそのQ/Tを情報の消去熱として使う監査です）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（第60問とは違い、第60問は分子の速さと圧力の監査で、本問は分子の数え方（場合の数W）の監査です）、<a href="communication-modulation-audit-map.html">組み合わせ問題KL：切り分けマップ第119問 通信と変調の監査——情報は帯域と雑音の比で決まる：切り分けマップ→変調の監査→伝搬の監査→雑音とSNRの監査→容量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（第119問とは違い、第119問は変調と容量の監査で、本問はその容量の式を情報量と熱で照合する監査です）</p>
+<p>前問：<a href="quantum-computing-audit-map.html">組み合わせ問題MG：切り分けマップ第166問 量子計算と誤り訂正の監査——重ね合わせが計算を切り分ける：切り分けマップ→量子ビットとゲートの監査→グローバー探索の監査→ショアの因数分解の監査→誤り訂正の監査→デコヒーレンスと忠実度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboInformationEntropyAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
