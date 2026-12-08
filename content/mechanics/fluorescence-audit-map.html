@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NI：切り分けマップ第194問 蛍光の監査——量子収率と寿命が発光を切り分ける：切り分けマップ→量子収率と寿命の監査→濃度と飽和の監査→消光の監査→FRETと異方性の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NI：切り分けマップ第194問 蛍光の監査——量子収率と寿命が発光を切り分ける：切り分けマップ→量子収率と寿命の監査→濃度と飽和の監査→消光の監査→FRETと異方性の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>蛍光の量子収率・寿命・消光・FRET・異方性を監査します。設定はモデル値として明記します。励起波長λex=350 nm、発光波長λem=450 nm、モル吸光係数ε=1.00×10⁴ L/(mol・cm)、光路長l=1.00 cm、基準濃度c=1.00×10⁻⁶ mol/L、量子収率Φ=0.8000、寿命τ0=4.00 nsです。求めるものは、(1) 量子収率と寿命、(2) 濃度と飽和、(3) 消光、(4) FRETと異方性、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、kr=<strong>0.2000 ns⁻¹</strong>・knr=<strong>0.0500 ns⁻¹</strong>、濃度100倍でも蛍光は<strong>39.5382倍</strong>までしか増えず、静的消光ではF0/F=1.5000でも寿命は<strong>4.0000 ns</strong>のままで、FRET効率はr=R0で<strong>0.5000</strong>です。核心は、<strong>量子収率と寿命が発光を切り分ける</strong>という切り分けです。NHとは違い、NHは透過率の対数が濃度を決める監査で、本問は吸収した光子がどれだけ発光に戻るかを決める監査です。KGとは違い、KGはバンドギャップが発光色を決める監査で、本問は分子の励起状態からの発光の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「濃度を上げれば蛍光も比例して増える」</strong>という思い込みです。100倍でも39.5382倍で上限は43.9314倍です。2つ目は、<strong>「量子収率はエネルギーの収率」</strong>という思い込みです。Φ=0.8000は光子数の収率で、エネルギー収率は0.6222です。3つ目は、<strong>「消光すれば寿命も必ず下がる」</strong>という思い込みです。静的消光では寿命は4.0000 nsのままです。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。吸光度はA=εlc、吸収分率は1−10⁻ᴬ、蛍光強度はF∝Φ・I0・(1−10⁻ᴬ)とし、hc=1240 eV・nmを使います。モデル式として明記するものは、kr=Φ/τ0、knr=(1−Φ)/τ0、動的消光のF0/F=τ0/τ=1+KsvQ（Ksv=50.0 L/mol）、FRET効率E=1/(1+(r/R0)⁶)（R0=5.00 nm）、異方性のペラン式r=r0/(1+τ/θ)（r0=0.4000、θ=4.00 ns）、全強度I=I∥+2I⊥、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。例えば吸収分率は厳密には0.022762…で表示は0.0228です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>速度定数</td><td>kr=0.2000 ns⁻¹・knr=0.0500 ns⁻¹</td><td>kr=Φ/τ0・knr=(1−Φ)/τ0</td></tr>
+<tr><td>濃度と飽和</td><td>c×100でF比39.5382・上限43.9314</td><td>F∝Φ・I0・(1−10⁻ᴬ)</td></tr>
+<tr><td>消光</td><td>Q=0.0100でF0/F=1.5000・動的τ=2.6667 ns・静的τ=4.0000 ns</td><td>寿命で切り分ける</td></tr>
+<tr><td>FRET・異方性</td><td>r=R0でE=0.5000・τ=θでr=0.2000</td><td>6乗とτ/θ</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="beer-lambert-audit-map.html">組み合わせ問題NH：切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NHとは違い、NHは透過率の対数が濃度を決める監査で、本問は吸収した光子がどれだけ発光に戻るかを量子収率と寿命で決める監査です。吸光度A=εlcを入口に使う点は共通です）、<a href="led-laser-audit-map.html">組み合わせ問題KG：切り分けマップ第114問 LEDとレーザーの監査——発光はEgが色を決め、レーザーは閾値で顔を変える：切り分けマップ→発光条件の監査→LEDの監査→効率の監査→レーザー閾値の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KGとは違い、KGは半導体のバンドギャップEgが発光色を決める監査で、本問は分子の励起状態からの発光を収率・寿命・消光・FRETで切り分ける監査です。光子のエネルギーをhc/λで読む点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で量子収率と寿命を監査します。③で濃度と飽和を監査します。④で消光を監査します。⑤でFRETと異方性を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。Φとτという2つの橋渡し量が8つの監査をつなぎます。kr・knr→Φ・τ、吸収分率→F、寿命→消光の種類と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②量子収率と寿命の監査</td><td>kr=Φ/τ0・knr=(1−Φ)/τ0</td><td>Φ=0.8000</td><td><strong>0.8000</strong></td></tr>
+<tr><td>③濃度と飽和の監査</td><td>F∝Φ・I0・(1−10⁻ᴬ)</td><td>c×100でF比39.5382</td><td><strong>39.5382</strong></td></tr>
+<tr><td>④消光の監査</td><td>F0/F=τ0/τ=1+KsvQ</td><td>F0/F=1.5000</td><td><strong>1.5000</strong></td></tr>
+<tr><td>⑤FRETと異方性の監査</td><td>E=1/(1+(r/R0)⁶)・r=r0/(1+τ/θ)</td><td>E=0.5000</td><td><strong>0.5000</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>吸収分率−Aほか</td><td>F比上限43.9314</td><td><strong>43.9314</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>エネルギー収率0.6222</td><td><strong>0.6222</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>r=6.0047 nm</td><td><strong>6.0047</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>knr・粘度・極限</td><td>Φ′=0.5714</td><td><strong>0.5714</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-fluorescenceAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Φ0.8000、c×100でF比39.5382、F0/F1.5000、E0.5000、上限43.9314、罠0.6222、r6.0047、Φ′0.5714と橋渡し量の棒（量子収率Φ・F比の上限・寿命τ0・E(r=R0)）。"></svg>
+<script type="application/json" id="scene-fluorescenceAuditMap-map">{"type":"fluorescenceAuditMap","lambdaEx":350,"lambdaEm":450,"eps":10000,"l":1,"c0":0.000001,"phi":0.8,"tau0":4,"hc":1240,"Ksv":50,"R0":5,"r0":0.4,"theta":4,"phase":"map"}</script>
+
+
+<div class="step" id="step1">
+<h2>② 量子収率と寿命の監査：krとknrの競争がΦとτを決める</h2>
+<p>量子収率と寿命を監査します。量子収率Φ=0.8000、寿命τ0=4.00 nsのとき、放射速度定数はkr=Φ/τ0=0.2000 ns⁻¹（=2.0000×10⁸ s⁻¹）、無放射速度定数はknr=(1−Φ)/τ0=0.0500 ns⁻¹です。和は0.2500 ns⁻¹で、1/(kr+knr)=4.0000 ns、kr/(kr+knr)=0.8000と元のτ0とΦにちょうど戻ります。励起光子はEex=1240/350=3.5429 eV、発光光子はEem=1240/450=2.7556 eVで、差0.7873 eVは振動緩和で熱になります。波数では6349.2063 cm⁻¹のストークスシフトです。Φは光子数の収率なので、エネルギー収率はΦ・λex/λem=0.6222と別物です。krとknrの競争がΦとτの両方を決めることが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>速度定数</td><td>kr=0.2000 ns⁻¹・knr=0.0500 ns⁻¹・和0.2500 ns⁻¹</td><td>kr=Φ/τ0・knr=(1−Φ)/τ0</td></tr>
+<tr><td>往復</td><td>1/(kr+knr)=4.0000 ns・kr/(kr+knr)=0.8000</td><td>τ0とΦに戻る</td></tr>
+<tr><td>ストークス損失</td><td>Eex=3.5429 eV・Eem=2.7556 eV・損失0.7873 eV・6349.2063 cm⁻¹</td><td>hc=1240 eV・nm</td></tr>
+<tr><td>エネルギー収率</td><td>0.6222（Φ=0.8000とは別）</td><td>Φ・λex/λem</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fluorescenceAuditMap-yield" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="量子収率と寿命の監査。kr0.2000・knr0.0500・和0.2500、Φ0.8000・1−Φ0.2000・τ04.0000ns、励起3.5429eV・発光2.7556eV・損失0.7873eV。"></svg>
+<script type="application/json" id="scene-fluorescenceAuditMap-yield">{"type":"fluorescenceAuditMap","lambdaEx":350,"lambdaEm":450,"eps":10000,"l":1,"c0":0.000001,"phi":0.8,"tau0":4,"hc":1240,"Ksv":50,"R0":5,"r0":0.4,"theta":4,"phase":"yield"}</script>
+<p>量子収率の監査をします。決め手は「krとknrの競争」です。Φとτ0からkr・knrへ進み、和の逆数と比で元の値に戻る往復と、Φが光子数の収率でエネルギー収率0.6222とは別だという判定が監査点です。監査の手順は「kr=Φ/τ0と言ったか」「損失は熱と言ったか」です。次の③では、濃度を上げると蛍光がどう飽和するかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Φ=0.8000、τ0=4.0000 ns、kr=0.2000 ns⁻¹、knr=0.0500 ns⁻¹です。次の③では、濃度と飽和を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Φ=0.8000・τ0=4.00nsからkr=0.2000・knr=0.0500ns⁻¹、和0.2500ns⁻¹で1/(kr+knr)=4.0000ns・kr/(kr+knr)=0.8000と戻り、Eex=3.5429eV・Eem=2.7556eV・損失0.7873eV・波数シフト6349.2063cm⁻¹、エネルギー収率は0.6222でΦとは別を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 濃度と飽和の監査：F∝cは低Aだけ</h2>
+<p>濃度と飽和を監査します。基準濃度c=1.00×10⁻⁶ mol/LではA=εlc=0.0100、吸収分率1−10⁻ᴬ=0.0228です。低A近似2.303A=0.0230は1.1557%だけ過大評価します。蛍光強度はF∝Φ・I0・(1−10⁻ᴬ)なので、濃度を10倍（A=0.1000、吸収分率0.2057）にしてもF比は10ではなく9.0354、100倍（A=1.0000、吸収分率0.9000）でも100ではなく39.5382、1000倍（A=10.0000）では43.9314で、これは全光子を吸収する上限Fmax/Fbaseそのものです。Fが濃度に比例するのは吸収分率がAに比例する低Aの範囲だけであり、濃くするほど内部フィルターで頭打ちになることが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>基準</td><td>A=0.0100・吸収分率0.0228・近似0.0230（+1.1557%）</td><td>1−10⁻ᴬ</td></tr>
+<tr><td>c×10</td><td>A=0.1000・吸収分率0.2057・F比9.0354</td><td>10ではない</td></tr>
+<tr><td>c×100</td><td>A=1.0000・吸収分率0.9000・F比39.5382</td><td>100ではない</td></tr>
+<tr><td>上限</td><td>c×1000でF比43.9314=Fmax/Fbase</td><td>飽和する</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fluorescenceAuditMap-saturation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="濃度と飽和の監査。Aは0.0100・0.1000・1.0000、吸収分率は0.0228・0.2057・0.9000、F比は9.0354・39.5382・上限43.9314。"></svg>
+<script type="application/json" id="scene-fluorescenceAuditMap-saturation">{"type":"fluorescenceAuditMap","lambdaEx":350,"lambdaEm":450,"eps":10000,"l":1,"c0":0.000001,"phi":0.8,"tau0":4,"hc":1240,"Ksv":50,"R0":5,"r0":0.4,"theta":4,"phase":"saturation"}</script>
+<p>濃度と飽和の監査をします。決め手は「F∝cは低Aだけ」です。c×100でもF比が39.5382にとどまる判定と、上限43.9314への飽和の往復が監査点です。監査の手順は「Fは吸収分率に比例と言ったか」「近似2.303Aの誤差を見たか」です。次の④では、消光剤が蛍光と寿命をどう下げるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>c×100でF比39.5382、上限は43.9314です。次の④では、消光を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 基準c=1.00×10⁻⁶mol/LでA=0.0100・吸収分率0.0228・近似0.0230は+1.1557%、c×10でA=0.1000・吸収分率0.2057・F比9.0354、c×100でA=1.0000・吸収分率0.9000・F比39.5382、c×1000で上限43.9314に飽和しF∝cは低Aだけを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 消光の監査：寿命が静的と動的を切り分ける</h2>
+<p>消光を監査します。スターン・ボルマー定数Ksv=50.0 L/molの動的消光では、消光剤濃度Q=0.0100 mol/LでF0/F=1+KsvQ=1.5000、F/F0=0.6667、寿命もτ=τ0/1.5000=2.6667 nsまで下がります。Q=0.0200 mol/LではF0/F=2.0000・τ=2.0000 ns、Q=0.0400 mol/Lでは3.0000・τ=1.3333 nsです。消光速度定数はkq=Ksv/τ0=1.2500×10¹⁰ L/(mol・s)で、拡散律速の近くにあり、物理的に妥当かどうかを点検する監査点です。一方、静的消光では同じF0/F=1.5000でも寿命は4.0000 nsのままです。強度だけでは区別できず、寿命が静的と動的を切り分けます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>動的消光</td><td>Q=0.0100でF0/F=1.5000・F/F0=0.6667・τ=2.6667 ns</td><td>F0/F=τ0/τ=1+KsvQ</td></tr>
+<tr><td>Qを増やす</td><td>Q=0.0200で2.0000・τ=2.0000 ns、Q=0.0400で3.0000・τ=1.3333 ns</td><td>直線に増える</td></tr>
+<tr><td>kqの点検</td><td>kq=1.2500×10¹⁰ L/(mol・s)</td><td>拡散律速の近く</td></tr>
+<tr><td>静的消光</td><td>F0/F=1.5000でもτ=4.0000 nsのまま</td><td>寿命で切り分ける</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fluorescenceAuditMap-quenching" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="消光の監査。F0/Fは1.5000・2.0000・3.0000、動的τは2.6667ns・2.0000ns・1.3333ns、静的τは4.0000ns、kqは1.2500×10¹⁰。"></svg>
+<script type="application/json" id="scene-fluorescenceAuditMap-quenching">{"type":"fluorescenceAuditMap","lambdaEx":350,"lambdaEm":450,"eps":10000,"l":1,"c0":0.000001,"phi":0.8,"tau0":4,"hc":1240,"Ksv":50,"R0":5,"r0":0.4,"theta":4,"phase":"quenching"}</script>
+<p>消光の監査をします。決め手は「寿命が静的と動的を切り分ける」ことです。F0/Fが同じ1.5000でも動的ではτ=2.6667 ns、静的では4.0000 nsという判定と、kqが拡散律速の近くにある往復が監査点です。監査の手順は「F0/Fとτ0/τを並べたか」「kqの単位を秒に直したか」です。次の⑤では、FRETと異方性を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Q=0.0100 mol/LでF0/F=1.5000、動的τ=2.6667 ns、静的τ=4.0000 nsです。次の⑤では、FRETと異方性を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Ksv=50.0L/molでQ=0.0100mol/LではF0/F=1.5000・F/F0=0.6667・τ=2.6667ns、Q=0.0200で2.0000・2.0000ns、Q=0.0400で3.0000・1.3333ns、kq=1.2500×10¹⁰L/(mol・s)は拡散律速の近く、静的消光ではF0/F=1.5000でもτ=4.0000nsのままを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ FRETと異方性の監査：Eは6乗・rはτ/θで決まる</h2>
+<p>FRETと異方性を監査します。フェルスター半径R0=5.00 nmのとき、効率E=1/(1+(r/R0)⁶)はr=4.00 nmで0.7923（ドナー寿命0.8308 ns）、r=5.00 nmで0.5000（2.0000 ns）、r=6.00 nmで0.2509（2.9965 ns）です。r=7.50 nmでは0.0807、r=10.0 nmでは0.0154まで落ち、距離を2倍にすると6乗でほぼ消えます。蛍光異方性はr0=0.4000、回転相関時間θ=4.00 nsで、ペラン式r=r0/(1+τ/θ)=0.2000です。粘度が2倍でθ=8.00 nsならr=0.2667、θ=2.00 nsなら0.1333です。全強度I=I∥+2I⊥=100と置くとI∥=46.6667、I⊥=26.6667です。Eは距離の6乗、rはτとθの比が決めることが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>FRET効率</td><td>r=4.00・5.00・6.00 nmでE=0.7923・0.5000・0.2509</td><td>E=1/(1+(r/R0)⁶)</td></tr>
+<tr><td>ドナー寿命</td><td>0.8308・2.0000・2.9965 ns（r=7.50でE=0.0807、r=10.0で0.0154）</td><td>τD=τ0(1−E)</td></tr>
+<tr><td>異方性</td><td>τ=θでr=0.2000、θ×2で0.2667、θ/2で0.1333</td><td>r=r0/(1+τ/θ)</td></tr>
+<tr><td>偏光強度</td><td>I∥=46.6667・I⊥=26.6667・I=I∥+2I⊥=100.0000</td><td>2を忘れない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fluorescenceAuditMap-fret" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="FRETと異方性の監査。Eは0.7923・0.5000・0.2509、ドナー寿命は0.8308ns・2.0000ns・2.9965ns、異方性rは0.2000・0.2667・0.1333。"></svg>
+<script type="application/json" id="scene-fluorescenceAuditMap-fret">{"type":"fluorescenceAuditMap","lambdaEx":350,"lambdaEm":450,"eps":10000,"l":1,"c0":0.000001,"phi":0.8,"tau0":4,"hc":1240,"Ksv":50,"R0":5,"r0":0.4,"theta":4,"phase":"fret"}</script>
+<p>FRETと異方性の監査をします。決め手は「Eは6乗・rはτ/θ」です。r=R0でE=0.5000、2倍で0.0154まで落ちる判定と、I=I∥+2I⊥の2を入れてr=0.2000に戻る往復が監査点です。監査の手順は「6乗と言ったか」「全強度の2を入れたか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>r=R0でE=0.5000、異方性r=0.2000です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ R0=5.00nmでr=4.00・5.00・6.00nmのEは0.7923・0.5000・0.2509、ドナー寿命は0.8308・2.0000・2.9965ns、r=7.50nmでE=0.0807・r=10.0nmで0.0154、異方性はτ=θでr=0.2000・θ×2で0.2667・θ/2で0.1333、I∥=46.6667・I⊥=26.6667でI=I∥+2I⊥=100.0000を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：飽和・直線・6乗・静的との分離</h2>
+<p>グラフを監査します。Aは吸収分率−吸光度A図で、A=0.1000で0.2057、A=0.5000で0.6838、A=1.0000で0.9000と1へ飽和します。BはF0/F−Q図で、1.5000、2.0000、3.0000と原点で1を通る直線です。CはFRET効率E−距離r図で、0.7923、0.5000、0.2509と6乗で急落します。Dは寿命τ−Q図で、動的消光は2.6667 ns、2.0000 ns、1.3333 nsと下がり、静的消光は4.0000 nsの水平線のままです。飽和・直線・6乗・水平線という形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 吸収分率−A</td><td>0.2057・0.6838・0.9000</td><td>1へ飽和</td></tr>
+<tr><td>B: F0/F−Q</td><td>1.5000・2.0000・3.0000</td><td>直線</td></tr>
+<tr><td>C: E−r</td><td>0.7923・0.5000・0.2509</td><td>6乗で急落</td></tr>
+<tr><td>D: τ−Q</td><td>2.6667・2.0000・1.3333 ns（静的は4.0000 nsで水平）</td><td>静的と分離</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fluorescenceAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは吸収分率−A（0.2057・0.6838・0.9000）、BはF0/F−Q（1.5000・2.0000・3.0000）、CはE−r（0.7923・0.5000・0.2509）、Dはτ−Q（2.6667・2.0000・1.3333）。"></svg>
+<script type="application/json" id="scene-fluorescenceAuditMap-graph">{"type":"fluorescenceAuditMap","lambdaEx":350,"lambdaEm":450,"eps":10000,"l":1,"c0":0.000001,"phi":0.8,"tau0":4,"hc":1240,"Ksv":50,"R0":5,"r0":0.4,"theta":4,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの飽和の判定、Bの直線の判定、Cの6乗の判定、Dで動的曲線と静的水平線が分かれる判定が監査点です。監査の手順は「吸収分率は飽和でF0/Fは直線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点0.9000、Bの点3.0000、Cの点0.5000、Dの点2.6667 nsです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは吸収分率0.2057・0.6838・0.9000で飽和、BはF0/F1.5000・2.0000・3.0000の直線、CはE0.7923・0.5000・0.2509の6乗、Dはτ2.6667・2.0000・1.3333nsで静的の水平線4.0000nsと分離するを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：比例・収率・単位の取り違え</h2>
+<p>罠を監査します。罠①は濃度100倍でFも100倍とすることです。100.0000ではなく39.5382です。罠②はΦをエネルギー収率とすることです。0.8000ではなく0.6222です。罠③は波長差100 nmをそのまま損失とすることです。100.0000ではなく波数で6349.2063 cm⁻¹です。罠④は静的消光でも寿命が下がるとすることです。2.6667 nsではなく4.0000 nsです。罠⑤はr=2R0でEが半分になるとすることです。0.5000ではなく0.0154です。罠⑥は異方性の分母の2を忘れることです。0.2727ではなく0.2000です。罠⑦はkqでτ0をnsのまま割ることです。12.5000ではなく1.2500×10¹⁰ L/(mol・s)です。罠⑧はknrが増えてもΦは不変とすることです。0.8000ではなく0.5714です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①F∝cのまま</td><td>100.0000（正39.5382）</td><td>飽和する</td></tr>
+<tr><td>②Φはエネルギー収率</td><td>0.8000（正0.6222）</td><td>Φは光子数</td></tr>
+<tr><td>③波長差が損失</td><td>100.0000（正6349.2063 cm⁻¹）</td><td>波数で読む</td></tr>
+<tr><td>④静的もτ低下</td><td>2.6667（正4.0000）</td><td>静的はτ不変</td></tr>
+<tr><td>⑤r=2R0で半分</td><td>0.5000（正0.0154）</td><td>6乗で落ちる</td></tr>
+<tr><td>⑥異方性の2なし</td><td>0.2727（正0.2000）</td><td>I=I∥+2I⊥</td></tr>
+<tr><td>⑦kqの単位</td><td>12.5000（正1.2500×10¹⁰）</td><td>τ0を秒へ</td></tr>
+<tr><td>⑧knr増でΦ不変</td><td>0.8000（正0.5714）</td><td>Φとτは連動</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fluorescenceAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①100.0000対39.5382、②0.8000対0.6222、③100.0000対6349.2063、④2.6667対4.0000、⑤0.5000対0.0154、⑥0.2727対0.2000、⑦12.5000対1.2500×10¹⁰、⑧0.8000対0.5714。"></svg>
+<script type="application/json" id="scene-fluorescenceAuditMap-trap">{"type":"fluorescenceAuditMap","lambdaEx":350,"lambdaEm":450,"eps":10000,"l":1,"c0":0.000001,"phi":0.8,"tau0":4,"hc":1240,"Ksv":50,"R0":5,"r0":0.4,"theta":4,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。比例・収率・単位という取り違えの種類の往復が監査点です。監査の手順は「Fは吸収分率と言ったか」「Φは光子数と言ったか」「τ0を秒に直したか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは100.0000・0.8000、正しい値は39.5382・0.6222です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ c×100でF比100.0000として（正39.5382）、Φをエネルギー収率0.8000として（正0.6222）、波長差100.0000として（正6349.2063cm⁻¹）、静的でもτ=2.6667として（正4.0000）、r=2R0でE=0.5000として（正0.0154）、異方性の2を忘れて0.2727として（正0.2000）、kq=12.5000として（正1.2500×10¹⁰）、knr増でΦ=0.8000として（正0.5714）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：吸収分率・寿命・効率から元の量へ戻る</h2>
+<p>逆算測定を監査します。測定した吸収分率0.2057からはA=−log₁₀(1−0.2057)=0.1000、濃度c=A/(εl)=1.0000×10⁻⁵ mol/Lと逆算できます。測定した寿命τ=2.0000 nsからはQ=(τ0/τ−1)/Ksv=0.0200 mol/Lです。測定したFRET効率E=0.2500からはr=R0(1/E−1)¹ᐟ⁶=6.0047 nmです。標準物質Φstd=0.5000に対して、同じ吸光度・同じ屈折率でF/Fstd=1.6000なら、相対量子収率はΦ=0.5000×1.6000=0.8000と元の値に戻ります。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>濃度の逆算</td><td>吸収分率0.2057→A=0.1000→c=1.0000×10⁻⁵ mol/L</td><td>c=A/(εl)</td></tr>
+<tr><td>Qの逆算</td><td>τ=2.0000 ns→Q=0.0200 mol/L</td><td>Q=(τ0/τ−1)/Ksv</td></tr>
+<tr><td>rの逆算</td><td>E=0.2500→r=6.0047 nm</td><td>r=R0(1/E−1)¹ᐟ⁶</td></tr>
+<tr><td>相対Φ</td><td>Φstd=0.5000・F/Fstd=1.6000→Φ=0.8000</td><td>同じA・同じn</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fluorescenceAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。吸収分率0.2057・逆算A0.1000・逆算c1.0000×10⁻⁵、測定τ2.0000ns・逆算Q0.0200・Ksv50.0000、測定E0.2500・逆算r6.0047nm・相対Φ0.8000。"></svg>
+<script type="application/json" id="scene-fluorescenceAuditMap-inverse">{"type":"fluorescenceAuditMap","lambdaEx":350,"lambdaEm":450,"eps":10000,"l":1,"c0":0.000001,"phi":0.8,"tau0":4,"hc":1240,"Ksv":50,"R0":5,"r0":0.4,"theta":4,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。吸収分率から濃度へ、寿命からQへ、効率からrへ戻る往復と、相対Φが0.8000に戻る判定が監査点です。監査の手順は「対数を取ってAに戻したか」「6乗根を取ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算cは1.0000×10⁻⁵ mol/L、逆算Qは0.0200 mol/L、逆算rは6.0047 nmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 吸収分率0.2057からA=0.1000・c=1.0000×10⁻⁵mol/L、τ=2.0000nsからQ=0.0200mol/L、E=0.2500からr=6.0047nm、Φstd=0.5000とF/Fstd=1.6000から相対Φ=0.8000と戻るを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：knr・粘度・飽和と6乗</h2>
+<p>変化と極限を監査します。加熱でknrだけが3倍（0.1500 ns⁻¹）になりkrが固定なら、Φ′=0.5714、τ′=2.8571 ns、F比は0.7143となり、Φとτは連動して下がります。粘度が2倍でθが2倍になると異方性rは0.2000から0.2667へ上がり、θが半分なら0.1333へ下がります。極限では、A→∞でFは上限43.9314倍に飽和し、c→0ではF∝cに戻ります。動的消光ではQ→∞でFもτも0へ向かい、FRETではr→∞でEがr⁻⁶で0へ向かい、r=10.0 nmでもう0.0154、r=7.50 nmで0.0807です。どの量を動かしても、Φ・τ・吸収分率・6乗という橋渡し量が答えを決めることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>knr×3</td><td>Φ′=0.5714・τ′=2.8571 ns・F比0.7143</td><td>Φとτは連動</td></tr>
+<tr><td>粘度</td><td>θ×2でr=0.2667・θ/2でr=0.1333（基準0.2000）</td><td>r=r0/(1+τ/θ)</td></tr>
+<tr><td>極限</td><td>A→∞でF比上限43.9314・c→0でF∝c・Q→∞でF,τ→0</td><td>飽和と比例</td></tr>
+<tr><td>FRET極限</td><td>r=7.50 nmでE=0.0807・r=10.0 nmで0.0154・r→∞でr⁻⁶</td><td>6乗で消える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fluorescenceAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。knr×3でΦ0.5714・τ2.8571ns・F比0.7143、異方性rは0.2000・0.2667・0.1333、F比上限43.9314・E(r=10nm)0.0154・E(r=7.5nm)0.0807。"></svg>
+<script type="application/json" id="scene-fluorescenceAuditMap-vary">{"type":"fluorescenceAuditMap","lambdaEx":350,"lambdaEm":450,"eps":10000,"l":1,"c0":0.000001,"phi":0.8,"tau0":4,"hc":1240,"Ksv":50,"R0":5,"r0":0.4,"theta":4,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「橋渡し量が答えを決める」ことです。knr×3でΦとτが連動して下がる往復と、Fの上限43.9314、Eの6乗減衰の判定が監査点です。監査の手順は「kr固定と言ったか」「上限と6乗を見たか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>量子収率と寿命が発光を切り分けます。吸収分率がFの大きさを、krとknrの競争がΦとτを、寿命が消光の種類を、6乗がFRETを決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ knr×3ではΦ′=0.5714・τ′=2.8571ns・F比0.7143とΦとτが連動し、粘度でθ×2ならr=0.2667・θ/2なら0.1333、A→∞でF比は上限43.9314に飽和しc→0でF∝c、Q→∞でFとτは0へ、r=7.50nmでE=0.0807・r=10.0nmで0.0154と6乗で消えるを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：蛍光の量子収率・寿命・消光・FRET・異方性を監査しました。②量子収率と寿命では、krとknrの競争がΦとτを決めることを見ました。③濃度と飽和では、F∝cは低Aだけであることを見ました。④消光では、寿命が静的と動的を切り分けることを見ました。⑤FRETと異方性では、Eは6乗・rはτ/θで決まることを見ました。⑥グラフでは、飽和・直線・6乗・静的との分離の形を見ました。⑦罠では、比例・収率・単位など8つの取り違えを数値で見ました。⑧逆算では、吸収分率・寿命・効率から元の量へ戻る往復を見ました。⑨変化と極限では、Φとτの連動と飽和・6乗の極限を見ました。量子収率と寿命が発光を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="beer-lambert-audit-map.html">組み合わせ問題NH：切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NHとは違い、NHは透過率の対数が濃度を決める監査で、本問は吸収した光子がどれだけ発光に戻るかを量子収率と寿命で決める監査です。吸光度A=εlcを入口に使う点は共通です）、<a href="led-laser-audit-map.html">組み合わせ問題KG：切り分けマップ第114問 LEDとレーザーの監査——発光はEgが色を決め、レーザーは閾値で顔を変える：切り分けマップ→発光条件の監査→LEDの監査→効率の監査→レーザー閾値の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KGとは違い、KGは半導体のバンドギャップEgが発光色を決める監査で、本問は分子の励起状態からの発光を収率・寿命・消光・FRETで切り分ける監査です。光子のエネルギーをhc/λで読む点は共通です）</p>
+<p>前問：<a href="beer-lambert-audit-map.html">組み合わせ問題NH：切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboFluorescenceAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
