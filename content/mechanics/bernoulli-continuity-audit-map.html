@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MP：切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MP：切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>ベルヌーイと連続の式を監査します。設定は、g = 10.0 m/s<sup>2</sup>（与件として明記）、水は ρ = 1000 kg/m<sup>3</sup>、空気は ρ = 1.20 kg/m<sup>3</sup>、水銀は ρ = 13600 kg/m<sup>3</sup> です。ベンチュリ管は D<sub>1</sub> = 10.0 cm、D<sub>2</sub> = 5.00 cm、v<sub>1</sub> = 1.00 m/s、水平で、キャビテーションの監査には p<sub>1</sub> = 100000 Pa（絶対圧）と水の蒸気圧 pv = 2300 Pa（与件）を使います。トリチェリのタンクは h<sub>0</sub> = 1.25 m、タンク面積 A<sub>t</sub> = 0.100 m<sup>2</sup>、穴の面積 a = 1.00 cm<sup>2</sup> です。ピトー管は空気 Δp = 540 Pa、水 Δp = 12500 Pa です。翼は面積 S = 20.0 m<sup>2</sup>、上面55.0 m/s、下面50.0 m/s（測定値として与件）で、弦2.00 m、上面の経路2.10 m は等時間通過の罠にだけ使います。求めるものは、(1) 連続の式、(2) ベルヌーイの式、(3) 高さと速さの切り分け、(4) トリチェリと排水、(5) ピトー管と揚力、(6) グラフの形、(7) 罠8つ、(8) 測定からの逆算、(9) 変化と極限、です。答えの一部は先に言っておくと、v<sub>2</sub> = <strong>4.0000 m/s</strong>、Δp = <strong>7500.0000 Pa</strong>、トリチェリの速さは <strong>5.0000 m/s</strong>、揚力は <strong>6300.0000 N</strong> です。核心は、<strong>速さが圧力を切り分ける</strong>という切り分けです。MO（粘性と管流）とは違い、MOは粘性損失が圧力差を食う監査で、本問は損失のない理想流で速さと圧力が釣り合う監査です。MN（表面張力と毛管現象）とは違い、MNは表面の曲がりが生む静的な圧力差の監査で、本問は流れの速さが生む動的な圧力差の監査です。IR（仕事とエネルギー）とは違い、IRは仕事とエネルギーの監査で、本問のベルヌーイの式は単位体積あたりのエネルギー保存を流れに沿って書いたものです。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「面積比は直径比と同じ」と思うこと</strong>です。面積比は直径比の2乗で、2ではなく4.0000です。2つ目は、<strong>「ベルヌーイの式はいつでも使える」と思うこと</strong>です。定常・非圧縮・損失なし・1本の流線上でのみ有効で、粘性管では定数が1000.0000 Pa分落ち、キャビテーションでは式が切れます。3つ目は、<strong>「等時間通過で揚力が決まる」と思うこと</strong>です。等時間通過は誤った前提で、ベルヌーイの式は与えられた速さを圧力に変換するだけです。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、連続の式 A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub> = Q（非圧縮）、ベルヌーイの式 p + (1/2)ρv<sup>2</sup> + ρgh = 一定（1本の流線上で、定常・非圧縮・損失なしが有効条件）、動圧 (1/2)ρv<sup>2</sup>（単位体積あたりの運動エネルギー）、単位質量あたりの形 p/ρ + v<sup>2</sup>/2 + gh = 一定、トリチェリの式 v = √(2gh)、排水 h(t) = h<sub>0</sub>(1−t/t<sub>e</sub>)<sup>2</sup>・t<sub>e</sub> = (A<sub>t</sub>/a)√(2h<sub>0</sub>/g)、ピトー管 Δp = (1/2)ρv<sup>2</sup>、揚力 F = (1/2)ρ(v<sub>上</sub><sup>2</sup>−v<sub>下</sub><sup>2</sup>)S、です。空気の非圧縮の判定基準はマッハ数 v/340 &lt; 0.3000（音速340 m/sを与件とし、基準0.3000も与件）です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>v<sub>2</sub>とQ</td><td>4.0000 m/s・7.8540 L/s</td><td>A<sub>1</sub>v<sub>1</sub>=A<sub>2</sub>v<sub>2</sub></td></tr>
+<tr><td>Δpと動圧</td><td>7500.0000 Pa・500.0000/8000.0000 Pa</td><td>(1/2)ρ(v<sub>2</sub><sup>2</sup>−v<sub>1</sub><sup>2</sup>)</td></tr>
+<tr><td>高さ分</td><td>−20000.0000 Pa（合計−27500.0000）</td><td>−ρgh・別々に払う</td></tr>
+<tr><td>トリチェリ</td><td>5.0000 m/s・500.0000 s</td><td>√(2gh)・放物線の排水</td></tr>
+<tr><td>揚力と上限</td><td>6300.0000 N・v<sub>1c</sub>=3.6092 m/s</td><td>速さから圧力へ・pvが上限</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="viscosity-pipe-flow-audit-map.html">組み合わせ問題MO：切り分けマップ第174問 粘性と管流の監査——圧力差が流量を切り分ける：切り分けマップ→粘性の監査→ポアズイユ流の監査→力の釣り合いとレイノルズ数の監査→管の抵抗の監査→終端速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MOとは違い、MOは粘性損失が圧力差を食う監査で、本問は損失のない理想流で速さと圧力が釣り合う監査です。MOの管ではベルヌーイ定数が1000.0000 Pa分落ちます）、<a href="surface-tension-audit-map.html">組み合わせ問題MN：切り分けマップ第173問 表面張力と毛管現象の監査——表面が曲がりと上昇を切り分ける：切り分けマップ→表面張力の監査→ラプラス圧の監査→毛管上昇の監査→接触角とぬれの監査→毛管長とボンド数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MNとは違い、MNは表面の曲がりが生む静的な圧力差の監査で、本問は流れの速さが生む動的な圧力差の監査です）、<a href="work-energy-audit-map.html">組み合わせ問題IR：切り分けマップ第73問 仕事とエネルギーの監査——仕事は力×距離ではない、向きと経路で決まる：切り分けマップ→仕事の監査→運動エネルギー定理と重力の監査→ばねと摩擦の監査→仕事率の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IRとは違い、IRは仕事とエネルギーの監査で、本問のベルヌーイの式は単位体積あたりのエネルギー保存を流れに沿って書いたものです）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で連続の式を監査します。②でベルヌーイの式を監査します。③で高さと速さの切り分けを監査します。④でトリチェリと排水を監査します。⑤でピトー管と揚力を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。A・v・Q・p・hの5つの橋渡し量が9つの監査をつなぎます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①連続の式の監査</td><td>A<sub>1</sub>v<sub>1</sub>=A<sub>2</sub>v<sub>2</sub></td><td>v<sub>2</sub>=4.0000 m/s</td><td><strong>4.0000</strong></td></tr>
+<tr><td>②ベルヌーイの監査</td><td>Δp=(1/2)ρ(v<sub>2</sub><sup>2</sup>−v<sub>1</sub><sup>2</sup>)</td><td>Δp=7500.0000 Pa</td><td><strong>7500.0000</strong></td></tr>
+<tr><td>③高さと速さの監査</td><td>p+(1/2)ρv<sup>2</sup>+ρgh=一定</td><td>−27500.0000 Pa</td><td><strong>27500.0000</strong></td></tr>
+<tr><td>④トリチェリの監査</td><td>v=√(2gh)</td><td>v=5.0000 m/s</td><td><strong>5.0000</strong></td></tr>
+<tr><td>⑤ピトー管と揚力の監査</td><td>Δp=(1/2)ρv<sup>2</sup></td><td>F=6300.0000 N</td><td><strong>6300.0000</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>放物線と上限</td><td>Δp=7500.0000·v<sub>1</sub><sup>2</sup></td><td><strong>7500.0000</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>8組の倍率</td><td><strong>12.3333</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>v<sub>2</sub>=4.0000 m/s</td><td><strong>4.0000</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>pvと損失が上限</td><td>v<sub>1c</sub>=3.6092 m/s</td><td><strong>3.6092</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-bernoulliContinuityAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。4.0000m/s、7500.0000Pa、−27500.0000Pa、5.0000m/s、6300.0000N、7500.0000、罠12.3333倍、逆算4.0000m/s、3.6092m/sと橋渡し量の棒（Q・Δp・v・F）。"></svg>
+<script type="application/json" id="scene-bernoulliContinuityAuditMap-map">{"type":"bernoulliContinuityAuditMap","g":10.0,"rhoW":1000,"rhoAir":1.2,"rhoHg":13600,"D1":0.1,"D2":0.05,"v1":1.0,"p1":100000,"pv":2300,"h0":1.25,"At":0.1,"aHole":0.0001,"ratioAtA":10,"dpPitotAir":540,"dpPitotW":12500,"Swing":20.0,"vTop":55.0,"vBot":50.0,"chord":2.0,"pathTop":2.1,"soundSpeed":340,"machLim":0.3,"D2small":0.025,"rise":2.0,"moDp":1000,"moVmean":0.125,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① 連続の式の監査：面積が速さを決める</h2>
+<p>連続の式を監査します。非圧縮の流れでは、どの断面でも流量 Q = Av が同じです。ベンチュリ管は D<sub>1</sub> = 10.0 cm、D<sub>2</sub> = 5.00 cm で、断面積は A<sub>1</sub> = 0.0078540 m<sup>2</sup>、A<sub>2</sub> = 0.0019635 m<sup>2</sup>、比は4.0000です。直径比は2ですが、面積比はその2乗で4.0000になることが監査点です。v<sub>1</sub> = 1.00 m/s なら v<sub>2</sub> = 4.0000 m/s、Q = 7.8540 L/s です。細いところで速くなるのは、同じ量が狭い断面を通るためであり、面積が速さを切り分けます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A<sub>1</sub>とA<sub>2</sub></td><td>0.0078540・0.0019635 m<sup>2</sup></td><td>πD<sup>2</sup>/4</td></tr><tr><td>面積比</td><td>4.0000</td><td>直径比2の2乗</td></tr><tr><td>v<sub>2</sub>とQ</td><td>4.0000 m/s・7.8540 L/s</td><td>A<sub>1</sub>v<sub>1</sub>=A<sub>2</sub>v<sub>2</sub></td></tr>
+</table>
+<svg class="fig" data-scene="scene-bernoulliContinuityAuditMap-continuity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="連続の式の監査。面積比4.0000、v1=1.0000m/s、v2=4.0000m/s、Q=7.8540L/s。"></svg>
+<script type="application/json" id="scene-bernoulliContinuityAuditMap-continuity">{"type":"bernoulliContinuityAuditMap","g":10.0,"rhoW":1000,"rhoAir":1.2,"rhoHg":13600,"D1":0.1,"D2":0.05,"v1":1.0,"p1":100000,"pv":2300,"h0":1.25,"At":0.1,"aHole":0.0001,"ratioAtA":10,"dpPitotAir":540,"dpPitotW":12500,"Swing":20.0,"vTop":55.0,"vBot":50.0,"chord":2.0,"pathTop":2.1,"soundSpeed":340,"machLim":0.3,"D2small":0.025,"rise":2.0,"moDp":1000,"moVmean":0.125,"phase":"continuity"}</script>
+<p>連続の式の監査をします。決め手は「面積比は直径比の2乗」です。2ではなく4.0000という往復が監査点です。監査の手順は「A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub>と言ったか」「Q = 7.8540 L/sと言ったか」です。次の②では、この速さの差が圧力にどう変わるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>A<sub>1</sub>/A<sub>2</sub> = 4.0000、v<sub>2</sub> = 4.0000 m/s、Q = 7.8540 L/sです。次の②では、ベルヌーイの式を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① A1=0.0078540m²・A2=0.0019635m²で面積比は直径比の2乗の4.0000、v2=4.0000m/s、Q=7.8540L/sを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② ベルヌーイの監査：速いところは圧力が低い</h2>
+<p>ベルヌーイの式を監査します。水平な管では p + (1/2)ρv<sup>2</sup> が一定です。(1/2)ρv<sup>2</sup> は動圧で、断面①では500.0000 Pa、断面②では8000.0000 Pa です。その差7500.0000 Pa がそのまま Δp = p<sub>1</sub> − p<sub>2</sub> = 7500.0000 Pa になります。単位質量あたりでも、v<sup>2</sup>/2 は0.5000 J/kg と8.0000 J/kg で、差7.5000 J/kg にρをかけると7500.0000 Pa と戻ります。エネルギー保存の2経路が一致することが監査点です。マノメータでは水柱0.7500 m、水銀U字管では (ρ<sub>Hg</sub>−ρ<sub>W</sub>)gh で59.5238 mm です。絶対圧では p<sub>2</sub> = 92500.0000 Pa で、蒸気圧2300 Pa よりずっと上です。v<sub>1</sub> を変えると Δp = 7500.0000·v<sub>1</sub><sup>2</sup> と2乗で効き、0.5000 m/s で1875.0000 Pa、2.0000 m/s で30000.0000 Pa、3.0000 m/s で67500.0000 Pa です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>動圧</td><td>500.0000・8000.0000 Pa</td><td>(1/2)ρv<sup>2</sup></td></tr><tr><td>Δp（2経路）</td><td>7500.0000 Pa＝7500.0000 Pa</td><td>動圧の差・単位質量×ρ</td></tr><tr><td>マノメータ</td><td>水柱0.7500 m・水銀59.5238 mm</td><td>ρgh・(ρ<sub>Hg</sub>−ρ<sub>W</sub>)gh</td></tr><tr><td>v<sub>1</sub>変化</td><td>1875.0000・30000.0000・67500.0000 Pa</td><td>Δp=7500.0000·v<sub>1</sub><sup>2</sup></td></tr>
+</table>
+<svg class="fig" data-scene="scene-bernoulliContinuityAuditMap-bernoulli" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ベルヌーイの監査。Δp=7500.0000Pa、動圧500.0000・8000.0000Pa、水柱0.7500m、水銀59.5238mm。"></svg>
+<script type="application/json" id="scene-bernoulliContinuityAuditMap-bernoulli">{"type":"bernoulliContinuityAuditMap","g":10.0,"rhoW":1000,"rhoAir":1.2,"rhoHg":13600,"D1":0.1,"D2":0.05,"v1":1.0,"p1":100000,"pv":2300,"h0":1.25,"At":0.1,"aHole":0.0001,"ratioAtA":10,"dpPitotAir":540,"dpPitotW":12500,"Swing":20.0,"vTop":55.0,"vBot":50.0,"chord":2.0,"pathTop":2.1,"soundSpeed":340,"machLim":0.3,"D2small":0.025,"rise":2.0,"moDp":1000,"moVmean":0.125,"phase":"bernoulli"}</script>
+<p>ベルヌーイの監査をします。決め手は「動圧の差＝Δpの2経路」です。500.0000と8000.0000の差、単位質量0.5000と8.0000の差という2つの往復が監査点です。監査の手順は「水銀は (ρ<sub>Hg</sub>−ρ<sub>W</sub>) と言ったか」「Δpは v<sub>1</sub><sup>2</sup> に比例と言ったか」です。次の③では、高さが加わると圧力の支払いがどう分かれるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Δp = 7500.0000 Pa、動圧500.0000/8000.0000 Pa、p<sub>2</sub> = 92500.0000 Paです。次の③では、高さと速さの切り分けを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 動圧は500.0000・8000.0000Pa、Δp=7500.0000Paは単位質量0.5000・8.0000J/kgの経路でも一致、水柱0.7500m・水銀59.5238mm、p2=92500.0000Pa、Δp=7500.0000v1²で1875.0000・30000.0000・67500.0000Paを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 高さと速さの切り分けの監査：圧力は2つ分を払う</h2>
+<p>高さと速さの切り分けを監査します。ベルヌーイの式は p + (1/2)ρv<sup>2</sup> + ρgh = 一定で、圧力は速さ分と高さ分を別々に払います。同径の管が2.00 m 上がると速さは変わらず、Δp = −ρgh = −20000.0000 Pa です。ベンチュリ管が2.00 m 上がると、速さ分−7500.0000 Pa と高さ分−20000.0000 Pa が重なり、p<sub>2</sub> − p<sub>1</sub> = −27500.0000 Pa です。合計だけ見ると原因が混ざりますが、切り分けると「速さが7500、高さが20000」と分かります。圧力の支払いを2つの勘定に分けることが、この監査の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>同径・上昇2.00 m</td><td>−20000.0000 Pa</td><td>−ρgh（速さは不変）</td></tr><tr><td>ベンチュリ＋上昇</td><td>−27500.0000 Pa</td><td>−7500.0000−20000.0000</td></tr><tr><td>切り分け</td><td>速さ分7500.0000・高さ分20000.0000 Pa</td><td>別々に払う</td></tr>
+</table>
+<svg class="fig" data-scene="scene-bernoulliContinuityAuditMap-height" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="高さと速さの切り分けの監査。速さ分−7500.0000Pa、高さ分−20000.0000Pa、合計−27500.0000Pa。"></svg>
+<script type="application/json" id="scene-bernoulliContinuityAuditMap-height">{"type":"bernoulliContinuityAuditMap","g":10.0,"rhoW":1000,"rhoAir":1.2,"rhoHg":13600,"D1":0.1,"D2":0.05,"v1":1.0,"p1":100000,"pv":2300,"h0":1.25,"At":0.1,"aHole":0.0001,"ratioAtA":10,"dpPitotAir":540,"dpPitotW":12500,"Swing":20.0,"vTop":55.0,"vBot":50.0,"chord":2.0,"pathTop":2.1,"soundSpeed":340,"machLim":0.3,"D2small":0.025,"rise":2.0,"moDp":1000,"moVmean":0.125,"phase":"height"}</script>
+<p>高さと速さの監査をします。決め手は「勘定を分ける」ことです。−27500.0000 = −7500.0000 − 20000.0000 という往復が監査点です。監査の手順は「同径では速さは変わらないと言ったか」「高さ分は ρgh と言ったか」です。次の④では、高さが速さに変わるトリチェリの流れを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>速さ分7500.0000 Pa、高さ分20000.0000 Pa、合計−27500.0000 Paです。次の④では、トリチェリと排水を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 同径で2.00m上がるとΔp=−20000.0000Pa、ベンチュリ＋上昇では−27500.0000Pa＝速さ分7500.0000＋高さ分20000.0000と切り分けられることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ トリチェリと排水の監査：高さが速さに変わる</h2>
+<p>トリチェリと排水を監査します。水面と穴のあいだにベルヌーイの式を使うと、(1/2)v<sup>2</sup> = gh から v = √(2gh) です。h = 1.25 m では v = 5.0000 m/s、穴の面積1.00 cm<sup>2</sup> で Q = 0.5000 L/s です。水位は h(t) = h<sub>0</sub>(1−t/500.0000)<sup>2</sup> と放物線で下がり、空になるのは500.0000 s です。半分の高さになるのは146.4466 s で、半分の時間250 s ではありません（250 s では h = 0.3125 m）。速さが √h で落ちるため、排水は最初速く、後でゆっくりです。タンクが有限（A<sub>t</sub> = 10a）だと水面も動き、連続の式と合わせて補正係数1.0050、v = 5.0252 m/s になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>vとQ</td><td>5.0000 m/s・0.5000 L/s</td><td>√(2gh)・av</td></tr><tr><td>排水時間</td><td>500.0000 s</td><td>(A<sub>t</sub>/a)√(2h<sub>0</sub>/g)</td></tr><tr><td>半分の高さ</td><td>146.4466 s（250 sでは0.3125 m）</td><td>h(t)=h<sub>0</sub>(1−t/te)<sup>2</sup></td></tr><tr><td>有限タンク</td><td>係数1.0050・5.0252 m/s</td><td>A<sub>t</sub>=10aの補正</td></tr>
+</table>
+<svg class="fig" data-scene="scene-bernoulliContinuityAuditMap-torricelli" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="トリチェリと排水の監査。v=5.0000m/s、Q=0.5000L/s、排水500.0000s、半分は146.4466s。"></svg>
+<script type="application/json" id="scene-bernoulliContinuityAuditMap-torricelli">{"type":"bernoulliContinuityAuditMap","g":10.0,"rhoW":1000,"rhoAir":1.2,"rhoHg":13600,"D1":0.1,"D2":0.05,"v1":1.0,"p1":100000,"pv":2300,"h0":1.25,"At":0.1,"aHole":0.0001,"ratioAtA":10,"dpPitotAir":540,"dpPitotW":12500,"Swing":20.0,"vTop":55.0,"vBot":50.0,"chord":2.0,"pathTop":2.1,"soundSpeed":340,"machLim":0.3,"D2small":0.025,"rise":2.0,"moDp":1000,"moVmean":0.125,"phase":"torricelli"}</script>
+<p>トリチェリの監査をします。決め手は「2は (1/2)v<sup>2</sup> = gh から来る」ことと「半分の高さは半分の時間ではない」ことです。146.4466 s と0.3125 m の往復が監査点です。監査の手順は「√(2gh)と言ったか」「有限タンクでは水面も動くと言ったか」です。次の⑤では、圧力差から速さへ戻るピトー管と揚力を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>v = 5.0000 m/s、t<sub>e</sub> = 500.0000 s、半分は146.4466 sです。次の⑤では、ピトー管と揚力を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ v=√(2gh)=5.0000m/s、Q=0.5000L/s、排水は500.0000s、半分の高さは146.4466sで250sでは0.3125m、有限タンク（At=10a）は係数1.0050で5.0252m/sを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ ピトー管と揚力の監査：圧力差から速さへ戻る</h2>
+<p>ピトー管と揚力を監査します。ピトー管はよどみ点の圧力差 Δp = (1/2)ρv<sup>2</sup> から速さへ戻ります。空気で Δp = 540 Pa なら v = 30.0000 m/s = 108.0000 km/h、マッハ数は0.0882 で与件の基準0.3000より小さく、非圧縮の監査は通ります。水で Δp = 12500 Pa なら v = 5.0000 m/s です。翼では、与えられた測定値として上面55.0 m/s、下面50.0 m/s を使うと Δp = 315.0000 Pa、面積20.0 m<sup>2</sup> で揚力は6300.0000 N（630.0000 kg の重さに相当）です。等時間通過の前提（上面の経路2.10 m ÷ 弦2.00 m）では上面は52.5000 m/s となり、揚力は3075.0000 N（比0.4881）と半分以下になります。等時間通過は誤った前提であり、ベルヌーイの式は与えられた速さを圧力に変換するだけで、なぜ上面が速いか（循環・クッタの条件）は別の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ピトー管・空気</td><td>30.0000 m/s・108.0000 km/h・Mach 0.0882</td><td>√(2Δp/ρ)・基準0.3000未満</td></tr><tr><td>ピトー管・水</td><td>5.0000 m/s</td><td>Δp=12500 Pa</td></tr><tr><td>揚力</td><td>315.0000 Pa・6300.0000 N</td><td>(1/2)ρ(v<sub>上</sub><sup>2</sup>−v<sub>下</sub><sup>2</sup>)·S</td></tr><tr><td>等時間通過</td><td>52.5000 m/s・3075.0000 N（比0.4881）</td><td>前提が誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-bernoulliContinuityAuditMap-pitotlift" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ピトー管と揚力の監査。空気30.0000m/s・Mach0.0882、水5.0000m/s、揚力6300.0000N、等時間通過3075.0000N。"></svg>
+<script type="application/json" id="scene-bernoulliContinuityAuditMap-pitotlift">{"type":"bernoulliContinuityAuditMap","g":10.0,"rhoW":1000,"rhoAir":1.2,"rhoHg":13600,"D1":0.1,"D2":0.05,"v1":1.0,"p1":100000,"pv":2300,"h0":1.25,"At":0.1,"aHole":0.0001,"ratioAtA":10,"dpPitotAir":540,"dpPitotW":12500,"Swing":20.0,"vTop":55.0,"vBot":50.0,"chord":2.0,"pathTop":2.1,"soundSpeed":340,"machLim":0.3,"D2small":0.025,"rise":2.0,"moDp":1000,"moVmean":0.125,"phase":"pitotlift"}</script>
+<p>ピトー管と揚力の監査をします。決め手は「速さは与件、圧力は変換」です。Mach 0.0882 &lt; 0.3000 の判定、3075.0000 N の前提却下という2つの往復が監査点です。監査の手順は「非圧縮の基準と言ったか」「等時間通過は前提が誤りと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>空気30.0000 m/s、Mach 0.0882、揚力6300.0000 Nです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 空気は540Paから30.0000m/s＝108.0000km/h・Mach0.0882で非圧縮が通り、水は12500Paから5.0000m/s、揚力は315.0000Pa・6300.0000N、等時間通過の3075.0000N（比0.4881）は前提が誤りと却下を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ グラフの監査：放物線と上限</h2>
+<p>グラフを監査します。Aは Δp と v<sub>1</sub> のグラフで、Δp = 7500.0000·v<sub>1</sub><sup>2</sup> の放物線です。(1, 7500.0000)、(2, 30000.0000)、(3, 67500.0000) を通ります。Bは排水の h(t) で、(0, 1.2500) から (500.0000, 0.0000) への放物線です。半分の高さ0.6250 m は146.4466 s で、直線なら250 s のはずが左に寄っています。Cは p<sub>2</sub> と v<sub>2</sub> のグラフで、p<sub>2</sub> は下向きの放物線で下がり、v<sub>2</sub> = 14.4370 m/s で蒸気圧2300.0000 Pa に届きます。その先の破線は式が負の絶対圧を予測する領域で、物理的にはキャビテーションが起こり、式は使えません。放物線・放物線・上限つき放物線という3つの形がグラフの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: Δp−v<sub>1</sub></td><td>放物線（7500.0000・30000.0000・67500.0000）</td><td>Δp=7500.0000·v<sub>1</sub><sup>2</sup></td></tr><tr><td>B: h−t</td><td>放物線（1.2500→0.6250→0.0000）</td><td>半分は146.4466 s</td></tr><tr><td>C: p<sub>2</sub>−v<sub>2</sub></td><td>下向き放物線・pv到達14.4370 m/s</td><td>破線は式の破綻</td></tr>
+</table>
+<svg class="fig" data-scene="scene-bernoulliContinuityAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはΔpの放物線（7500.0000・30000.0000・67500.0000）、Bは排水の放物線（1.2500・0.6250・0.0000）、Cはp2の下向き放物線（92500.0000・2300.0000）。"></svg>
+<script type="application/json" id="scene-bernoulliContinuityAuditMap-graph">{"type":"bernoulliContinuityAuditMap","g":10.0,"rhoW":1000,"rhoAir":1.2,"rhoHg":13600,"D1":0.1,"D2":0.05,"v1":1.0,"p1":100000,"pv":2300,"h0":1.25,"At":0.1,"aHole":0.0001,"ratioAtA":10,"dpPitotAir":540,"dpPitotW":12500,"Swing":20.0,"vTop":55.0,"vBot":50.0,"chord":2.0,"pathTop":2.1,"soundSpeed":340,"machLim":0.3,"D2small":0.025,"rise":2.0,"moDp":1000,"moVmean":0.125,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と有効範囲」です。放物線が3点を通る往復、Cの破線が使えない往復が監査点です。監査の手順は「Δpは v<sub>1</sub><sup>2</sup> と言ったか」「pvで式が切れると言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Δp = 7500.0000·v<sub>1</sub><sup>2</sup>、排水の放物線、pv到達14.4370 m/sです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはΔp=7500.0000v1²の放物線（7500.0000・30000.0000・67500.0000）、Bは排水の放物線で半分の高さ0.6250mは146.4466s、Cはp2の下向き放物線で14.4370m/sでpv=2300.0000Paに届き破線は使えないことを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：比・2乗・½・前提の取り違え</h2>
+<p>罠を監査します。罠①は直径比を面積比に使うことで、v<sub>2</sub> = 2.0000 m/s、Δp = 1500.0000 Pa となり、正しい4.0000 m/s・7500.0000 Pa と違います。罠②は Δp = (1/2)ρ(v<sub>2</sub>−v<sub>1</sub>)<sup>2</sup> = 4500.0000 Pa とすることで、2乗の差と差の2乗を取り違えます（正しくは7500.0000 Pa）。罠③は½を落として Δp = ρ(v<sub>2</sub><sup>2</sup>−v<sub>1</sub><sup>2</sup>) = 15000.0000 Pa とすることで、2倍になります。罠④はトリチェリを √(gh) = 3.5355 m/s とすることで、2が抜けます（正しくは5.0000 m/s）。罠⑤は半分の高さを半分の時間250.0000 s とすることで、正しい146.4466 s と違います。罠⑥はMOの粘性管にベルヌーイの式を使うことで Δp = 0 と予測しますが、正しくは損失1000.0000 Pa です。罠⑦は等時間通過で揚力を3075.0000 N とすることで、前提が誤りです（与えられた速さからは6300.0000 N）。罠⑧はゲージ圧−7500 Pa を「負の圧力で不可能」と読むことで、絶対圧では92500.0000 Pa と蒸気圧よりずっと上です。比・2乗・½・前提・基準圧の5つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①直径比を面積比に</td><td>1500.0000 Pa（正7500.0000）</td><td>面積比は直径比の2乗</td></tr><tr><td>②差の2乗</td><td>4500.0000 Pa（正7500.0000）</td><td>2乗の差が正しい</td></tr><tr><td>③½なし</td><td>15000.0000 Pa（正7500.0000）</td><td>動圧は(1/2)ρv<sup>2</sup></td></tr><tr><td>④√(gh)</td><td>3.5355 m/s（正5.0000）</td><td>2は(1/2)v<sup>2</sup>=ghから</td></tr><tr><td>⑤半分の時間</td><td>250.0000 s（正146.4466）</td><td>速さは√hで落ちる</td></tr><tr><td>⑥粘性管にベルヌーイ</td><td>0 Pa（正1000.0000）</td><td>損失が定数を落とす</td></tr><tr><td>⑦等時間通過</td><td>3075.0000 N（正6300.0000）</td><td>前提が誤り</td></tr><tr><td>⑧ゲージ誤読</td><td>−7500.0000 Pa（正92500.0000）</td><td>絶対圧で判定する</td></tr>
+</table>
+<svg class="fig" data-scene="scene-bernoulliContinuityAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①1500.0000対7500.0000、②4500.0000対7500.0000、③15000.0000対7500.0000、④3.5355対5.0000、⑤250.0000対146.4466、⑥0対1000.0000、⑦3075.0000対6300.0000、⑧−7500.0000対92500.0000。"></svg>
+<script type="application/json" id="scene-bernoulliContinuityAuditMap-trap">{"type":"bernoulliContinuityAuditMap","g":10.0,"rhoW":1000,"rhoAir":1.2,"rhoHg":13600,"D1":0.1,"D2":0.05,"v1":1.0,"p1":100000,"pv":2300,"h0":1.25,"At":0.1,"aHole":0.0001,"ratioAtA":10,"dpPitotAir":540,"dpPitotW":12500,"Swing":20.0,"vTop":55.0,"vBot":50.0,"chord":2.0,"pathTop":2.1,"soundSpeed":340,"machLim":0.3,"D2small":0.025,"rise":2.0,"moDp":1000,"moVmean":0.125,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。比・2乗・½・前提・基準圧という5種類の往復が監査点です。監査の手順は「2乗の差と言ったか」「絶対圧で判定と言ったか」「前提が誤りと言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の倍率は5.0000・1.6667・2.0000・1.4142・1.7071・（0対1000.0000）・2.0488・12.3333です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 直径比で1500.0000Pa（正7500.0000）、差の2乗で4500.0000Pa（正7500.0000）、½なしで15000.0000Pa（正7500.0000）、√(gh)で3.5355m/s（正5.0000）、半分の時間250.0000s（正146.4466）、粘性管で0Pa（正1000.0000）、等時間通過3075.0000N（正6300.0000）、ゲージ誤読−7500.0000Pa（正92500.0000）を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：往復で元の量に戻る</h2>
+<p>逆算測定を監査します。Δp = 7500.0000 Pa を測れば、v<sub>2</sub> = √(v<sub>1</sub><sup>2</sup> + 2Δp/ρ) = 4.0000 m/s と戻ります。マノメータの水柱0.7500 m からは Δp = ρgh = 7500.0000 Pa と戻ります。噴出速度5.0000 m/s からは h = v<sup>2</sup>/(2g) = 1.2500 m と戻ります。速さの比4.0000 からは D<sub>2</sub> = D<sub>1</sub>/√4.0000 = 5.0000 cm と戻ります。ピトー管の540 Pa からは30.0000 m/s と戻ります。5つの経路がすべて元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。Δpは v<sub>1</sub><sup>2</sup> に比例するため、速さの2倍で圧力差は4倍になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δp→v<sub>2</sub></td><td>4.0000 m/s</td><td>√(v<sub>1</sub><sup>2</sup>+2Δp/ρ)</td></tr><tr><td>液柱→Δp</td><td>7500.0000 Pa</td><td>ρgh</td></tr><tr><td>v→h</td><td>1.2500 m</td><td>v<sup>2</sup>/(2g)</td></tr><tr><td>比→D<sub>2</sub></td><td>5.0000 cm</td><td>D<sub>1</sub>/√比</td></tr><tr><td>ピトー管→v</td><td>30.0000 m/s</td><td>√(2Δp/ρ)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-bernoulliContinuityAuditMap-reverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。v2は4.0000m/s、Δpは7500.0000Pa、hは1.2500m、D2は5.0000cm、ピトー管は30.0000m/sへ戻る。"></svg>
+<script type="application/json" id="scene-bernoulliContinuityAuditMap-reverse">{"type":"bernoulliContinuityAuditMap","g":10.0,"rhoW":1000,"rhoAir":1.2,"rhoHg":13600,"D1":0.1,"D2":0.05,"v1":1.0,"p1":100000,"pv":2300,"h0":1.25,"At":0.1,"aHole":0.0001,"ratioAtA":10,"dpPitotAir":540,"dpPitotW":12500,"Swing":20.0,"vTop":55.0,"vBot":50.0,"chord":2.0,"pathTop":2.1,"soundSpeed":340,"machLim":0.3,"D2small":0.025,"rise":2.0,"moDp":1000,"moVmean":0.125,"phase":"reverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。5経路の往復が監査点です。監査の手順は「5経路で戻ることを言ったか」「速さ2倍で圧力差4倍と言ったか」です。次の⑨では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>v<sub>2</sub> = 4.0000 m/s、Δp = 7500.0000 Pa、h = 1.2500 mです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δp=7500.0000Paからv2=4.0000m/s、水柱0.7500mからΔp=7500.0000Pa、v=5.0000m/sからh=1.2500m、比4.0000からD2=5.0000cm、ピトー管540Paから30.0000m/sへ戻ることを確かめた</label>
+<p class="next"><a href="#step9">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step9">
+<h2>⑨ 変化と極限の監査：上限と損失が式を決める</h2>
+<p>変化と極限を監査します。変化Aは速さの変化です。v<sub>1</sub> を上げると p<sub>2</sub> は下がり、v<sub>1c</sub> = 3.6092 m/s（v<sub>2c</sub> = 14.4370 m/s）で蒸気圧2300 Pa に届きます。それを超えると式は p<sub>2</sub> &lt; pv、さらには負の絶対圧を予測しますが、実際は蒸気の空洞（キャビテーション）ができて流れが壊れます。変化Bは絞りの変化です。D<sub>2</sub> = 2.50 cm（比16.0000）では、v<sub>1</sub> = 1.0000 m/s で式の Δp = 127500.0000 Pa が p<sub>1</sub> − pv = 97700.0000 Pa を超えて不可能であり、キャビテーションが v<sub>1</sub> を0.8754 m/s（v<sub>2</sub> = 14.0059 m/s）に制限します。極限は A<sub>2</sub> → A<sub>1</sub> で Δp → 0、A<sub>2</sub> → 0 では式の上では v<sub>2</sub> → ∞ ですが、キャビテーションが v<sub>2</sub> ≈ 14.4370 m/s に上限を置きます。h → 0 ではトリチェリの v → 0 ですが、排水時間は500.0000 s と有限です（√h が積分できるため）。ρ → 0（空気）では同じ速さでも Δp は比0.0012 で9.0000 Pa しかありません。最後に損失の監査です。MOの粘性管（r = 1.00 mm、L = 1.00 m、Q = 0.3927 mL/s）では同径でも Δp = 1000.0000 Pa が必要で、損失のないベルヌーイの式は Δp = 0 と予測します。動圧は7.8125 Pa しかなく、損失はその128.0000倍です。ベルヌーイ定数は流れに沿って損失分だけ落ち、粘性の監査が適用可否を決めます。速さと圧力の切り分けは、A・v・Q・p・hという橋渡し量と、キャビテーションと損失という2つの上限で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:速さの変化</td><td>v<sub>1c</sub>=3.6092・v<sub>2c</sub>=14.4370 m/s</td><td>p<sub>2</sub>=pvが上限</td></tr><tr><td>B:絞りの変化</td><td>比16.0000で上限0.8754 m/s</td><td>127500.0000&gt;97700.0000で不可能</td></tr><tr><td>極限</td><td>Δp→0・v<sub>2</sub>≈14.4370 m/s・500.0000 s</td><td>A<sub>2</sub>→A<sub>1</sub>・A<sub>2</sub>→0・h→0</td></tr><tr><td>損失の監査（MO）</td><td>1000.0000 Pa対0・128.0000倍</td><td>定数が損失分落ちる</td></tr>
+</table>
+<p>変化と極限の監査をします。決め手は「上限でモデルが替わる」ことです。キャビテーションで式が切れる往復、粘性損失で定数が落ちる往復が監査点です。監査の手順は「3.6092 m/sと言ったか」「127500.0000 Paは不可能と言ったか」「128.0000倍と言ったか」です。</p>
+<div class="bridge"><strong>答え（⑨まで）：</strong>面積が速さを決め、動圧の差が圧力差を決め、高さと速さは別々に払い、キャビテーションと粘性損失が式の上限を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ キャビテーション上限はv1c=3.6092・v2c=14.4370m/s、比16.0000では127500.0000Paが97700.0000Paを超えて不可能で上限0.8754m/s（14.0059m/s）、A2→A1でΔp→0、h→0でも排水は500.0000sと有限、MO管では損失1000.0000Paが動圧7.8125Paの128.0000倍でベルヌーイの0と違うことを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：ベルヌーイと連続の式を監査しました。①連続の式では、面積比が直径比の2乗で4.0000となり、v<sub>2</sub> = 4.0000 m/s になることを見ました。②ベルヌーイでは、動圧500.0000/8000.0000 Pa の差7500.0000 Pa が2経路で一致することを見ました。③高さと速さでは、圧力の支払いが速さ分7500.0000 Pa と高さ分20000.0000 Pa に分かれることを見ました。④トリチェリでは、v = 5.0000 m/s と放物線の排水、半分の高さは146.4466 s であることを見ました。⑤ピトー管と揚力では、圧力差から速さへ戻る往復と、等時間通過の前提却下を見ました。⑥グラフでは、放物線とキャビテーションの上限を見ました。⑦罠では、比・2乗・½・前提・基準圧の8つの取り違えを数値で見ました。⑧逆算では、5経路で元の量に戻る往復を見ました。⑨変化と極限では、キャビテーションと粘性損失が式の上限を決めることを見ました。速さが圧力を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="viscosity-pipe-flow-audit-map.html">組み合わせ問題MO：切り分けマップ第174問 粘性と管流の監査——圧力差が流量を切り分ける：切り分けマップ→粘性の監査→ポアズイユ流の監査→力の釣り合いとレイノルズ数の監査→管の抵抗の監査→終端速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MOとは違い、MOは粘性損失が圧力差を食う監査で、本問は損失のない理想流で速さと圧力が釣り合う監査です。MOの管ではベルヌーイ定数が1000.0000 Pa分落ちます）、<a href="surface-tension-audit-map.html">組み合わせ問題MN：切り分けマップ第173問 表面張力と毛管現象の監査——表面が曲がりと上昇を切り分ける：切り分けマップ→表面張力の監査→ラプラス圧の監査→毛管上昇の監査→接触角とぬれの監査→毛管長とボンド数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MNとは違い、MNは表面の曲がりが生む静的な圧力差の監査で、本問は流れの速さが生む動的な圧力差の監査です）、<a href="work-energy-audit-map.html">組み合わせ問題IR：切り分けマップ第73問 仕事とエネルギーの監査——仕事は力×距離ではない、向きと経路で決まる：切り分けマップ→仕事の監査→運動エネルギー定理と重力の監査→ばねと摩擦の監査→仕事率の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IRとは違い、IRは仕事とエネルギーの監査で、本問のベルヌーイの式は単位体積あたりのエネルギー保存を流れに沿って書いたものです）</p>
+<p>前問：<a href="viscosity-pipe-flow-audit-map.html">組み合わせ問題MO：切り分けマップ第174問 粘性と管流の監査——圧力差が流量を切り分ける：切り分けマップ→粘性の監査→ポアズイユ流の監査→力の釣り合いとレイノルズ数の監査→管の抵抗の監査→終端速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboBernoulliContinuityAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
