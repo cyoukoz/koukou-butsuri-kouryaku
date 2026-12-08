@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NF：切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NF：切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>分配と溶媒抽出を監査します。設定はモデル値として明記します。分配係数K=Corg/Caq=9.0000、水相体積Vaq=100.0 mL、有機相体積Vorg=50.0 mL/段、初め水相に1.0000 mmolです。弱酸のスライスでは中性HAの分配係数K<sub>HA</sub>=100.0000、pKa=4.0000で、分配比はD=K<sub>HA</sub>/(1+10<sup>pH−pKa</sup>)です。中性不純物Bの分配比はD<sub>B</sub>=0.5000です。求めるものは、(1) Kと体積比、(2) 繰り返し抽出、(3) pHと分配比D、(4) 分離と逆抽出、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、1段の残存率は<strong>q=0.1818</strong>で抽出率は<strong>81.8182%</strong>、同じ溶媒150.0 mLでも3×50.0 mLに分けると抽出率は<strong>99.3989%</strong>まで上がり、pH4で分離係数β=100.0000でも有機相のA純度は<strong>74.6269%</strong>にしかなりません。核心は、<strong>分配係数と体積比が切り分ける</strong>という切り分けです。NEとは違い、NEは配位が遊離イオン濃度を下げて溶解と沈殿を決める監査で、本問は2相間の分配と体積比が物質の行き先を決める監査です。NCとは違い、NCはKaと濃度比が溶液中のpHを決める監査で、本問はpKaとpHが決める中性HAの分率が分配比Dを決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「抽出率はK/(K+1)」</strong>という思い込みです。それは等体積のときだけで、体積比0.5000では81.8182%です。2つ目は、<strong>「溶媒の総量が同じなら分け方によらない」</strong>という思い込みです。1×150.0 mLの93.1034%に対して3×50.0 mLは99.3989%です。3つ目は、<strong>「分離係数βが大きければ純度も高い」</strong>という思い込みです。β=100.0000でも1段の有機相純度は74.6269%です。</p>
+
+<p><strong>モデルの明記：</strong>理想希薄溶液として活量＝濃度とし、値はすべてモデル値です。混合で体積は変わらず、各段で平衡に達し、繰り返し抽出では毎回新しい有機相を使います。モデル式として明記するものは、残存率q=Vaq/(Vaq+K・Vorg)、抽出率=1−q、n段の残存率はq<sup>n</sup>、pHのスライスでは中性HAだけが抽出されD=K<sub>HA</sub>/(1+10<sup>pH−pKa</sup>)、等体積の抽出率はD/(D+1)、分離係数はβ=D<sub>A</sub>/D<sub>B</sub>、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。例えば3段の残存率は厳密には0.0060105…で表示は0.0060、pH8のDは厳密には0.0099990…で表示は0.0100です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>1段の残存率・抽出率</td><td>q=0.1818・81.8182%</td><td>q=Vaq/(Vaq+K・Vorg)</td></tr>
+<tr><td>平衡濃度</td><td>Caq=1.8182 mmol/L・Corg=16.3636 mmol/L</td><td>濃度比9.0000・量比4.5000</td></tr>
+<tr><td>繰り返し抽出</td><td>3×50.0 mLで99.3989%・1×150.0 mLで93.1034%</td><td>残存率はq<sup>n</sup></td></tr>
+<tr><td>分離と純度</td><td>β=100.0000でも有機相A純度74.6269%</td><td>βと純度は別物</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="complex-ion-audit-map.html">組み合わせ問題NE：切り分けマップ第190問 錯イオンと配位平衡の監査——遊離イオン濃度が沈殿を切り分ける：切り分けマップ→段階生成定数βと存在分率αの監査→錯形成による溶解の監査→沈殿防止の監査→選択溶解とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NEとは違い、NEは配位で遊離濃度を下げる監査で、本問は2相間の分配で物質を移す監査です。平衡定数と遊離・中性分率で切り分ける点は共通です）、<a href="acid-base-buffer-audit-map.html">組み合わせ問題NC：切り分けマップ第188問 酸塩基平衡と緩衝液の監査——濃度比がpHを切り分ける：切り分けマップ→Kaと濃度比の監査→緩衝液への添加の監査→緩衝能と希釈の監査→滴定曲線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NCとは違い、NCは平衡定数Kaと濃度比が溶液中のpHを決める監査で、本問はpKaとpHが決める中性HAの分率が分配比Dを決める監査です。pKaと分率で切り分ける点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でKと体積比を監査します。③で繰り返し抽出を監査します。④でpHと分配比Dを監査します。⑤で分離と逆抽出を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。残存率qと分配比Dの2つの橋渡し量が8つの監査をつなぎます。Kと体積比→q、q→繰り返し抽出、pH→D→分離と逆抽出と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②Kと体積比の監査</td><td>q=Vaq/(Vaq+K・Vorg)</td><td>抽出率81.8182%</td><td><strong>81.8182%</strong></td></tr>
+<tr><td>③繰り返し抽出の監査</td><td>残存率はq<sup>n</sup></td><td>3×50.0 mLで99.3989%</td><td><strong>99.3989%</strong></td></tr>
+<tr><td>④pHと分配比Dの監査</td><td>D=K<sub>HA</sub>/(1+10<sup>pH−pKa</sup>)</td><td>pH6でD=0.9901</td><td><strong>0.9901</strong></td></tr>
+<tr><td>⑤分離と逆抽出の監査</td><td>β=D<sub>A</sub>/D<sub>B</sub></td><td>有機相A純度74.6269%</td><td><strong>74.6269%</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>抽出率−Vorgほか</td><td>Vorg=200.0 mLで94.7368%</td><td><strong>94.7368%</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>量比4.5000</td><td><strong>4.5000</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算K=9.0000</td><td><strong>9.0000</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>K×2・Vorg×2・段数</td><td>抽出率90.0000%</td><td><strong>90.0000%</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-partitionExtractionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。1段抽出率81.8182%、3段99.3989%、pH6のD0.9901、有機相純度74.6269%、グラフ94.7368%、量比4.5000、逆算K9.0000、変化90.0000%と橋渡し量の棒（抽出率・β・純度）。"></svg>
+<script type="application/json" id="scene-partitionExtractionAuditMap-map">{"type":"partitionExtractionAuditMap","K":9,"Vaq":100,"Vorg":50,"n0":1,"KHA":100,"pKa":4,"DB":0.5,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② Kと体積比の監査：濃度比と量比は別物</h2>
+<p>Kと体積比を監査します。物質収支とK=Corg/Caq=9.0000から、水相に残る分率q=Vaq/(Vaq+K・Vorg)=100.0/(100.0+9.0000×50.0)=0.1818、抽出率は1−q=81.8182%です。初め1.0000 mmolなら水相に0.1818 mmol、有機相に0.8182 mmolが移り、平衡濃度はCaq=1.8182 mmol/L、Corg=16.3636 mmol/Lで濃度比は9.0000です。ところが量の比（抽出量/残存量）は0.8182/0.1818=4.5000で、濃度比とは体積比0.5000の分だけ違います。抽出率を決めるのはKだけでも体積だけでもなく、K・Vorg/Vaqという積です。切り分けの核心は、濃度比と量比を分けて読むことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>残存率・抽出率</td><td>q=0.1818・81.8182%</td><td>q=Vaq/(Vaq+K・Vorg)</td></tr><tr><td>平衡濃度</td><td>Caq=1.8182・Corg=16.3636 mmol/L・濃度比9.0000</td><td>K=Corg/Caq</td></tr><tr><td>量と量比</td><td>残存0.1818・抽出0.8182 mmol・量比4.5000</td><td>体積比0.5000が効く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-partitionExtractionAuditMap-partition" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Kと体積比の監査。Caq1.8182・Corg16.3636mmol/L・濃度比9.0000、残存率0.1818・抽出分率0.8182・量比4.5000、Vaq100.0000・Vorg50.0000mL・体積比0.5000。"></svg>
+<script type="application/json" id="scene-partitionExtractionAuditMap-partition">{"type":"partitionExtractionAuditMap","K":9,"Vaq":100,"Vorg":50,"n0":1,"KHA":100,"pKa":4,"DB":0.5,"phase":"partition"}</script>
+<p>Kと体積比の監査をします。決め手は「濃度比と量比は別物」です。qの式に体積比が入る往復と、濃度比9.0000に対して量比4.5000という判定が監査点です。監査の手順は「q=Vaq/(Vaq+K・Vorg)と言ったか」「抽出率はKだけでは決まらないと言ったか」です。次の③では、同じ溶媒量の分け方を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>q=0.1818、抽出率81.8182%、量比4.5000です。次の③では、繰り返し抽出を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② q=Vaq/(Vaq+K・Vorg)=0.1818・抽出率81.8182%、Caq=1.8182・Corg=16.3636mmol/Lで濃度比9.0000、残存0.1818・抽出0.8182mmolで量比4.5000、体積比0.5000を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 繰り返し抽出の監査：分割が勝つ</h2>
+<p>繰り返し抽出を監査します。溶媒の総量150.0 mLをどう分けるかで結果が変わります。1×150.0 mLではq=0.0690で抽出率93.1034%、2×75.0 mLでは1段のq=0.1290で残存率q<sup>2</sup>=0.0166、抽出率98.3351%、3×50.0 mLでは残存率q<sup>3</sup>=0.0060（厳密には0.0060105…）で抽出率99.3989%です。毎回新しい有機相と平衡にさせるため、残存率は足し算ではなく掛け算で減ります。同じ総量でも分けて使う方が勝つことが、繰り返し抽出の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>1×150.0 mL</td><td>q=0.0690・抽出率93.1034%</td><td>1段で使い切る</td></tr><tr><td>2×75.0 mL</td><td>q=0.1290・残存率0.0166・抽出率98.3351%</td><td>残存率はq<sup>2</sup></td></tr><tr><td>3×50.0 mL</td><td>残存率0.0060・抽出率99.3989%</td><td>残存率はq<sup>3</sup></td></tr>
+</table>
+<svg class="fig" data-scene="scene-partitionExtractionAuditMap-repeat" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="繰り返し抽出の監査。抽出率は1×150mLで93.1034%・2×75mLで98.3351%・3×50mLで99.3989%、残存率は0.0690・0.0166・0.0060、1段のqは0.1818・0.1290・0.0690。"></svg>
+<script type="application/json" id="scene-partitionExtractionAuditMap-repeat">{"type":"partitionExtractionAuditMap","K":9,"Vaq":100,"Vorg":50,"n0":1,"KHA":100,"pKa":4,"DB":0.5,"phase":"repeat"}</script>
+<p>繰り返し抽出の監査をします。決め手は「分割が勝つ」ことです。残存率がq<sup>n</sup>と掛け算で減る往復と、総量が同じでも分け方で抽出率が変わる判定が監査点です。監査の手順は「残存率は掛け算と言ったか」「毎回新しい有機相と言ったか」です。次の④では、pHが分配比をどう変えるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>3×50.0 mLで残存率0.0060、抽出率99.3989%です。次の④では、pHと分配比Dを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 1×150.0mLはq=0.0690・93.1034%、2×75.0mLはq=0.1290・残存率0.0166・98.3351%、3×50.0mLは残存率0.0060・99.3989%で、同じ総量でも分割が勝つを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ pHと分配比Dの監査：中性HAだけが移る</h2>
+<p>pHと分配比Dを監査します。弱酸HAは中性のときだけ有機相へ移り、K<sub>HA</sub>=100.0000、pKa=4.0000です。分配比D=K<sub>HA</sub>/(1+10<sup>pH−pKa</sup>)は、pH2で99.0099、pH4で50.0000、pH6で0.9901です。等体積の抽出率D/(D+1)はpH2で99.0001%、pH4で98.0392%、pH6で49.7512%です。中性HAの分率はpH2で99.0099%、pH4で50.0000%、pH6で0.9901%と下がりますが、D≈1でも抽出率は約半分あり、「抽出されない」わけではありません。切り分けの核心は、K<sub>HA</sub>そのものではなくpHが決めるDが抽出を決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分配比D</td><td>pH2で99.0099・pH4で50.0000・pH6で0.9901</td><td>D=K<sub>HA</sub>/(1+10<sup>pH−pKa</sup>)</td></tr><tr><td>等体積の抽出率</td><td>99.0001%・98.0392%・49.7512%</td><td>D/(D+1)</td></tr><tr><td>中性HA分率</td><td>99.0099%・50.0000%・0.9901%</td><td>中性だけが移る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-partitionExtractionAuditMap-ph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="pHと分配比Dの監査。DはpH2で99.0099・pH4で50.0000・pH6で0.9901、等体積抽出率は99.0001%・98.0392%・49.7512%、中性HA分率は99.0099%・50.0000%・0.9901%。"></svg>
+<script type="application/json" id="scene-partitionExtractionAuditMap-ph">{"type":"partitionExtractionAuditMap","K":9,"Vaq":100,"Vorg":50,"n0":1,"KHA":100,"pKa":4,"DB":0.5,"phase":"ph"}</script>
+<p>pHと分配比Dの監査をします。決め手は「中性HAだけが移る」ことです。pHがpKaを越えるとDが桁で下がる往復と、D=0.9901でも抽出率49.7512%という判定が監査点です。監査の手順は「DはK<sub>HA</sub>と中性分率の積と言ったか」です。次の⑤では、分離の純度と逆抽出を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>pH4でD=50.0000、等体積抽出率98.0392%です。次の⑤では、分離と逆抽出を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ DはpH2で99.0099・pH4で50.0000・pH6で0.9901、等体積抽出率は99.0001%・98.0392%・49.7512%、中性HA分率は99.0099%・50.0000%・0.9901%を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 分離と逆抽出の監査：βと純度は別物</h2>
+<p>分離と逆抽出を監査します。pH4・等体積で、AはD<sub>A</sub>=50.0000、不純物BはD<sub>B</sub>=0.5000、各1.0000 mmolとします。分離係数β=D<sub>A</sub>/D<sub>B</sub>=100.0000、抽出率はAが98.0392%、Bが33.3333%です。有機相にはAが0.9804 mmol、Bが0.3333 mmol移るのでA純度は74.6269%（B割合25.3731%）にしかならず、水相のB純度は97.1429%です。βが大きいことと1段の純度が高いことは別物です。逆抽出ではpHを上げてDを下げます。等体積で水相へ戻る割合はpH7（D=0.0999）で90.9173%、pH8（D=0.0100、厳密には0.0099990…）で99.0100%です。切り分けの核心は、βではなく各成分の抽出量が純度を決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分離係数と抽出率</td><td>β=100.0000・A98.0392%・B33.3333%</td><td>β=D<sub>A</sub>/D<sub>B</sub></td></tr><tr><td>純度</td><td>有機相A74.6269%・水相B97.1429%</td><td>抽出量で決まる</td></tr><tr><td>逆抽出</td><td>pH7で90.9173%・pH8で99.0100%が水相へ</td><td>Dを下げて戻す</td></tr>
+</table>
+<svg class="fig" data-scene="scene-partitionExtractionAuditMap-separation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="分離と逆抽出の監査。A抽出率98.0392%・B33.3333%・β100.0000、有機相A純度74.6269%・水相B純度97.1429%・有機相B割合25.3731%、逆抽出はpH7で90.9173%・pH8で99.0100%・pH6で50.2488%。"></svg>
+<script type="application/json" id="scene-partitionExtractionAuditMap-separation">{"type":"partitionExtractionAuditMap","K":9,"Vaq":100,"Vorg":50,"n0":1,"KHA":100,"pKa":4,"DB":0.5,"phase":"separation"}</script>
+<p>分離と逆抽出の監査をします。決め手は「βと純度は別物」です。β=100.0000でも有機相純度74.6269%という判定と、pHを上げると逆抽出できる往復が監査点です。監査の手順は「純度は抽出量の比と言ったか」「逆抽出はDを下げると言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>β=100.0000、有機相A純度74.6269%、逆抽出pH8で99.0100%です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ pH4・等体積でβ=100.0000・A抽出率98.0392%・B33.3333%、有機相A純度74.6269%・水相B純度97.1429%、逆抽出はpH7（D=0.0999）で90.9173%・pH8（D=0.0100）で99.0100%が水相へ戻るを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：飽和と折れが分配を読む</h2>
+<p>グラフを監査します。Aは抽出率−Vorg図（K=9.0000、Vaq=100.0 mL）で、Vorg=0.0 mLで0.0000%、25.0 mLで69.2308%、50.0 mLで81.8182%、100.0 mLで90.0000%、200.0 mLで94.7368%と飽和します。Bは残存率−段数図（対数目盛）で、1段0.1818、3段0.0060、5段0.0002と直線的に下がります。CはD−pH図（対数目盛）で、pH2で99.0099、pH4で50.0000、pH6で0.9901とpKa付近で折れて下がります。Dは等体積抽出率−pH図で、pH2で99.0001%、pH4で98.0392%、pH6で49.7512%です。飽和の形と折れの位置そのものが分配を読み取る監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 抽出率−Vorg</td><td>0.0000%・69.2308%・81.8182%・90.0000%・94.7368%</td><td>飽和する</td></tr><tr><td>B: 残存率−段数</td><td>0.1818・0.0060・0.0002</td><td>対数で直線</td></tr><tr><td>C: D−pH</td><td>99.0099・50.0000・0.9901</td><td>pKaで折れる</td></tr><tr><td>D: 抽出率−pH</td><td>99.0001%・98.0392%・49.7512%</td><td>等体積</td></tr>
+</table>
+<svg class="fig" data-scene="scene-partitionExtractionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは抽出率−Vorg（69.2308%・81.8182%・94.7368%）、Bは残存率−段数（0.1818・0.0060・0.0002）、CはD−pH（99.0099・50.0000・0.9901）、Dは抽出率−pH（99.0001%・98.0392%・49.7512%）。"></svg>
+<script type="application/json" id="scene-partitionExtractionAuditMap-graph">{"type":"partitionExtractionAuditMap","K":9,"Vaq":100,"Vorg":50,"n0":1,"KHA":100,"pKa":4,"DB":0.5,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの飽和の判定、Bの対数直線の判定、Cの折れの判定が監査点です。監査の手順は「溶媒を増やしても抽出率は飽和すると言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点94.7368%、Bの点0.0060、Cの点0.9901、Dの点49.7512%です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは抽出率−Vorgで0.0000%・69.2308%・81.8182%・90.0000%・94.7368%と飽和、Bは残存率0.1818・0.0060・0.0002、CはD99.0099・50.0000・0.9901、Dは抽出率99.0001%・98.0392%・49.7512%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：体積比・分率・純度の取り違え</h2>
+<p>罠を監査します。罠①は体積比を無視して抽出率=K/(K+1)とすることです。90.0000%ではなく81.8182%です。罠②はpH6でもK<sub>HA</sub>=100.0000を使うことです。99.0099%ではなくD=0.9901で49.7512%です。罠③は1×150.0 mLと3×50.0 mLが同じとすることです。93.1034%ではなく99.3989%です。罠④はβ=100.0000だから有機相純度は約99%とすることです。正しくは74.6269%です。罠⑤はD=0.9901を「抽出されない」と読むことです。0.0000%ではなく49.7512%です。罠⑥は濃度比を量比とすることです。9.0000ではなく4.5000です。罠⑦はpH6の逆抽出がほぼ完全とすることです。100.0000%ではなく水相へ50.2488%です。罠⑧は3段の残存率を3qとすることです。0.5455ではなくq<sup>3</sup>=0.0060です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①体積比を無視</td><td>90.0000%（正81.8182%）</td><td>体積比0.5000が効く</td></tr><tr><td>②K<sub>HA</sub>をpH6へ</td><td>99.0099%（正49.7512%）</td><td>Dで判定</td></tr><tr><td>③1回=3回</td><td>93.1034%（正99.3989%）</td><td>分割が勝つ</td></tr><tr><td>④βで純度99%</td><td>99.0000%（正74.6269%）</td><td>抽出量で決まる</td></tr><tr><td>⑤D≈1で無抽出</td><td>0.0000%（正49.7512%）</td><td>D/(D+1)</td></tr><tr><td>⑥濃度比=量比</td><td>9.0000（正4.5000）</td><td>体積比の分だけ違う</td></tr><tr><td>⑦逆抽出pH6</td><td>100.0000%（正50.2488%）</td><td>1/(1+D)</td></tr><tr><td>⑧残存3q</td><td>0.5455（正0.0060）</td><td>掛け算で減る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-partitionExtractionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①90.0000%対81.8182%、②99.0099%対49.7512%、③93.1034%対99.3989%、④99.0000%対74.6269%、⑤0.0000%対49.7512%、⑥9.0000対4.5000、⑦100.0000%対50.2488%、⑧0.5455対0.0060。"></svg>
+<script type="application/json" id="scene-partitionExtractionAuditMap-trap">{"type":"partitionExtractionAuditMap","K":9,"Vaq":100,"Vorg":50,"n0":1,"KHA":100,"pKa":4,"DB":0.5,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。体積比・分率・純度という取り違えの種類の往復が監査点です。監査の手順は「体積比を入れたか」「Dで判定したか」「純度は抽出量で見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは90.0000%・0.5455、正しい値は81.8182%・0.0060です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 体積比を無視して90.0000%として（正81.8182%）、KHAをpH6に使って99.0099%として（正49.7512%）、1回=3回で93.1034%として（正99.3989%）、βで純度99.0000%として（正74.6269%）、D≈1で0.0000%として（正49.7512%）、濃度比=量比で9.0000として（正4.5000）、逆抽出pH6で100.0000%として（正50.2488%）、残存3qで0.5455として（正0.0060）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：抽出率からKへ戻る</h2>
+<p>逆算測定を監査します。体積比r=Vorg/Vaq=0.5000で観測した抽出率81.8182%（厳密には9/11）からは、K=E/(r(1−E))=9.0000と逆算でき、表示値からの逆算でも丸めの範囲でモデル値に一致します。残存率は18.1818%です。観測した抽出率と体積比がKを決めることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Kの逆算</td><td>9.0000（厳密9.0000）</td><td>観測抽出率81.8182%・r=0.5000</td></tr><tr><td>残存率</td><td>18.1818%</td><td>1−E</td></tr><tr><td>体積</td><td>Vorg=50.0000・Vaq=100.0000 mL</td><td>r=0.5000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-partitionExtractionAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。観測抽出率81.8182%・残存率18.1818%・体積比0.5000、逆算K9.0000・厳密9.0000・与件K9.0000、Vorg50.0000・Vaq100.0000mL・1-E0.1818。"></svg>
+<script type="application/json" id="scene-partitionExtractionAuditMap-inverse">{"type":"partitionExtractionAuditMap","K":9,"Vaq":100,"Vorg":50,"n0":1,"KHA":100,"pKa":4,"DB":0.5,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。表示値からの逆算と厳密値からの逆算の差の判定が監査点です。監査の手順は「K=E/(r(1−E))と言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算Kは9.0000、体積比は0.5000です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 観測抽出率81.8182%・r=0.5000からK=E/(r(1-E))=9.0000（厳密9.0000）、残存率18.1818%を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：積が同じなら同じ抽出</h2>
+<p>変化と極限を監査します。Kが18.0000に倍になっても、Vorgが100.0 mLに倍になっても、q=0.1000で抽出率はどちらも90.0000%です。効くのはK・Vorg/Vaqという積だからです。残存率を0.1000%未満にするには段数n&gt;4.0521、すなわち5段が必要です（4段では0.1093%、5段では0.0199%残ります）。K→0では抽出率は0に近づき、K→∞ではq→0ですが、有限の段数と体積が近づき方を支配します。同じ変化でも積で効くことが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>K=18.0000</td><td>q=0.1000・抽出率90.0000%</td><td>積が倍</td></tr><tr><td>Vorg=100.0 mL</td><td>q=0.1000・抽出率90.0000%</td><td>積が倍</td></tr><tr><td>必要段数</td><td>n&gt;4.0521で5段・4段0.1093%・5段0.0199%</td><td>残存0.1000%未満</td></tr><tr><td>極限</td><td>K→0で抽出率→0・K→∞でq→0</td><td>有限の段数・体積が支配</td></tr>
+</table>
+<svg class="fig" data-scene="scene-partitionExtractionAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。K=18抽出率90.0000%・Vorg100抽出率90.0000%・基準81.8182%、qは0.1000・0.1000・0.1818、4段残存0.1093%・5段0.0199%・必要段数4.0521段。"></svg>
+<script type="application/json" id="scene-partitionExtractionAuditMap-vary">{"type":"partitionExtractionAuditMap","K":9,"Vaq":100,"Vorg":50,"n0":1,"KHA":100,"pKa":4,"DB":0.5,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「積が同じなら同じ抽出」です。K×2とVorg×2でどちらも90.0000%になる往復と、5段で初めて0.1000%を切る判定が監査点です。監査の手順は「効くのは積K・Vorg/Vaqと言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>分配係数と体積比が切り分けます。Kと体積比が残存率qを、pHが分配比Dを、抽出量が純度を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ K=18.0000でもVorg=100.0mLでもq=0.1000・抽出率90.0000%、残存0.1000%未満にはn&gt;4.0521で5段が必要（4段0.1093%・5段0.0199%）、K→0で抽出率→0・K→∞でq→0だが有限の段数・体積が支配を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：分配と溶媒抽出を監査しました。②Kと体積比では、濃度比と量比が別物であることを見ました。③繰り返し抽出では、分割が勝つことを見ました。④pHと分配比Dでは、中性HAだけが移ることを見ました。⑤分離と逆抽出では、βと純度が別物であることを見ました。⑥グラフでは、飽和と折れが分配を読むことを見ました。⑦罠では、体積比・分率・純度など8つの取り違えを数値で見ました。⑧逆算では、抽出率からKへ戻る往復を見ました。⑨変化と極限では、積が同じなら同じ抽出であることを見ました。分配係数と体積比が切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="complex-ion-audit-map.html">組み合わせ問題NE：切り分けマップ第190問 錯イオンと配位平衡の監査——遊離イオン濃度が沈殿を切り分ける：切り分けマップ→段階生成定数βと存在分率αの監査→錯形成による溶解の監査→沈殿防止の監査→選択溶解とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NEとは違い、NEは配位で遊離濃度を下げる監査で、本問は2相間の分配で物質を移す監査です。平衡定数と遊離・中性分率で切り分ける点は共通です）、<a href="acid-base-buffer-audit-map.html">組み合わせ問題NC：切り分けマップ第188問 酸塩基平衡と緩衝液の監査——濃度比がpHを切り分ける：切り分けマップ→Kaと濃度比の監査→緩衝液への添加の監査→緩衝能と希釈の監査→滴定曲線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NCとは違い、NCは平衡定数Kaと濃度比が溶液中のpHを決める監査で、本問はpKaとpHが決める中性HAの分率が分配比Dを決める監査です。pKaと分率で切り分ける点は共通です）</p>
+<p>前問：<a href="complex-ion-audit-map.html">組み合わせ問題NE：切り分けマップ第190問 錯イオンと配位平衡の監査——遊離イオン濃度が沈殿を切り分ける：切り分けマップ→段階生成定数βと存在分率αの監査→錯形成による溶解の監査→沈殿防止の監査→選択溶解とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPartitionExtractionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

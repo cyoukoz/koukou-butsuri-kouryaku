@@ -2416,6 +2416,13 @@
   <p id="progress-combo-complex-ion-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題NF：切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第191問。Kと体積比の切り分け（q=0.1818・抽出率81.8182%、Caq=1.8182・Corg=16.3636mmol/Lで濃度比9.0000に対して量比4.5000）と繰り返し抽出の切り分け（溶媒計150.0mLでも1×150.0mLは93.1034%、2×75.0mLは98.3351%、3×50.0mLは残存率0.0060で99.3989%と分割が勝つ）とpHと分配比Dの切り分け（DはpH2で99.0099・pH4で50.0000・pH6で0.9901、等体積抽出率は99.0001%・98.0392%・49.7512%）と分離と逆抽出の切り分け（pH4でβ=100.0000でも有機相A純度74.6269%・水相B純度97.1429%、逆抽出はpH7で90.9173%・pH8で99.0100%）を監査し、グラフ（抽出率−Vorgは94.7368%へ飽和、D−pHはpKaで折れる）・罠8つ（体積比を無視・KHAをpH6へ・1回=3回・βで純度99%・D≈1で無抽出・濃度比=量比・逆抽出pH6・残存3q）・逆算測定（抽出率からK9.0000）・変化と極限（K=18.0000でもVorg=100.0mLでも90.0000%、残存0.1000%未満には5段）まで進める。NEとは違い、NEは配位で遊離濃度を下げる監査で、本問は2相間の分配で物質を移す監査。NCとは違い、NCはKaと濃度比がpHを決める監査で、本問はpKaとpHが決める中性HAの分率が分配比Dを決める監査。</p>
+  <p><a href="content/mechanics/partition-extraction-audit-map.html">切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-partition-extraction-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3440,6 +3447,8 @@
       p.comboSolubilityProductAuditMapDone ? '進捗：組み合わせ問題ND：切り分けマップ第189問 溶解度積と沈殿の監査——化学量論が溶解度を切り分ける：切り分けマップ→Kspと化学量論の監査→共通イオンの監査→沈殿Qの監査→選択沈殿とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題ND：切り分けマップ第189問 溶解度積と沈殿の監査——化学量論が溶解度を切り分ける：切り分けマップ→Kspと化学量論の監査→共通イオンの監査→沈殿Qの監査→選択沈殿とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-complex-ion-audit-map').textContent =
       p.comboComplexIonAuditMapDone ? '進捗：組み合わせ問題NE：切り分けマップ第190問 錯イオンと配位平衡の監査——遊離イオン濃度が沈殿を切り分ける：切り分けマップ→段階生成定数βと存在分率αの監査→錯形成による溶解の監査→沈殿防止の監査→選択溶解とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NE：切り分けマップ第190問 錯イオンと配位平衡の監査——遊離イオン濃度が沈殿を切り分ける：切り分けマップ→段階生成定数βと存在分率αの監査→錯形成による溶解の監査→沈殿防止の監査→選択溶解とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-partition-extraction-audit-map').textContent =
+      p.comboPartitionExtractionAuditMapDone ? '進捗：組み合わせ問題NF：切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NF：切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3868,6 +3877,7 @@
     document.getElementById('progress-combo-acid-base-buffer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-solubility-product-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-complex-ion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-partition-extraction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
