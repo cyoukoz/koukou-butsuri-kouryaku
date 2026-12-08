@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MI：切り分けマップ第168問 超伝導と量子流体の監査——抵抗ゼロが磁束を切り分ける：切り分けマップ→ゼロ抵抗と臨界温度の監査→マイスナー効果と臨界磁場の監査→磁束量子化と渦糸の監査→ロンドン侵入長と遮蔽の監査→クーパー対とジョセフソン効果の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MI：切り分けマップ第168問 超伝導と量子流体の監査——抵抗ゼロが磁束を切り分ける：切り分けマップ→ゼロ抵抗と臨界温度の監査→マイスナー効果と臨界磁場の監査→磁束量子化と渦糸の監査→ロンドン侵入長と遮蔽の監査→クーパー対とジョセフソン効果の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>超伝導と量子流体を監査します。設定は、臨界温度 Hg Tc = 4.2000 K・Pb Tc = 7.2000 K・Nb Tc = 9.3000 K・YBCO Tc = 92.0000 K、動作温度77.0000 K（液体窒素）と4.2000 K（液体ヘリウム）、持続電流リング（インダクタンス L = 1.0000×10⁻⁶ H、初期電流 I<sub>0</sub> = 50.0000 A、常伝導の抵抗 R = 1.0000×10⁻³ Ω、超伝導の抵抗上限 R &lt; 1.0000×10⁻¹² Ω）、臨界磁場モデル Bc(T) = Bc0(1−(T/Tc)²)（Bc0 = 0.2000 T、Tc = 7.2000 K、印加磁場0.1500 T）、磁束量子化リング（面積1.0000×10⁻¹⁰ m²、印加 B = 1.0000×10⁻⁴ T、リングのインダクタンス1.0000×10⁻⁹ H）、渦糸格子（B = 0.1000/1.0000/5.0000 T）、ロンドン侵入長（超伝導電子密度 ns = 1.0000×10²⁸ m⁻³、コヒーレンス長 ξ = 5.0000 nm）、BCSギャップ（Tc = 9.3000 K、Δ(0) = 1.764 k<sub>B</sub>Tc）、ジョセフソン接合（f = 10.0000/70.0000 GHz、電圧標準アレイ N = 10000）です。定数は h = 6.62607015×10⁻³⁴ J·s、e = 1.602176634×10⁻¹⁹ C、k<sub>B</sub> = 1.380649×10⁻²³ J/K、ħ = 1.054571817×10⁻³⁴ J·s、m<sub>e</sub> = 9.1093837×10⁻³¹ kg、μ<sub>0</sub> = 4π×10⁻⁷ H/m（モデル値として明記）、g = 9.80665 m/s² を使います。求めるものは、(1) ゼロ抵抗と臨界温度、(2) マイスナー効果と臨界磁場、(3) 磁束量子化と渦糸、(4) ロンドン侵入長と遮蔽、(5) クーパー対とジョセフソン効果、(6) グラフの形、(7) 罠8つ、(8) 測定からの逆算、(9) 変化と極限、です。答えの一部は先に言っておくと、77.0000 Kで超伝導になるのは <strong>YBCOのみ</strong> で、Hgは T = Tc ちょうどの4.2000 Kでは超伝導ではありません。持続電流の減衰時定数は常伝導で <strong>0.0010 s</strong>、超伝導では抵抗の上限から <strong>1000000.0000 s</strong>（11.5741日）以上であり、「1年で電流減少1.0000×10⁻⁵未満」という観測は R &lt; <strong>3.1688×10⁻¹⁹ Ω</strong> を意味します。臨界磁場は T = 4.2000 K で <strong>0.1319 T</strong> であり、印加0.1500 Tは曲線の外にあるので超伝導は壊れます。磁束量子は Φ<sub>0</sub> = h/2e = <strong>2.0678×10⁻¹⁵ Wb</strong> で、リングの磁束比4.8360は量子数 <strong>n = 5</strong> に切り分きます。ロンドン侵入長は <strong>53.1409 nm</strong> で、磁場はその深さで36.7879%までしか減りません。BCSギャップは <strong>1.4137 meV</strong>、ジョセフソン電圧は f = 10.0000 GHz で <strong>20.6783 μV</strong> です。核心は、<strong>抵抗ゼロが磁束を切り分ける</strong>という切り分けです。MH（情報とエントロピー）とは違い、MHは情報と熱の換算の監査で、本問は巨視的量子現象の監査です。MF（量子と測定）とは違い、MFは確率そのものの監査で、本問は位相のそろった巨視的波動関数の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「Φ<sub>0</sub> = h/e」と対電荷を取り違えること</strong>です。超伝導を運ぶのは電荷2eのクーパー対であり、Φ<sub>0</sub> = h/2e = 2.0678×10⁻¹⁵ Wb です。h/eでは4.1357×10⁻¹⁵ Wbと2倍違います。2つ目は、<strong>「マイスナー効果は完全導体と同じ」と思うこと</strong>です。完全導体は初期磁束を凍結しますが、超伝導体は冷却の順序によらず内部の磁場を0に押し出します。3つ目は、<strong>「λで磁場が止まる」と思うこと</strong>です。磁場は B(x) = B<sub>0</sub>exp(−x/λ) と指数で減り、x = λ でも36.7879%残ります。λは壁ではなく e⁻¹ の目安です。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、持続電流の減衰 τ = L/R と蓄積エネルギー½LI<sub>0</sub>²、臨界磁場 Bc(T) = Bc0(1−(T/Tc)²)（第1種のモデル）、磁気圧 P = B²/(2μ<sub>0</sub>) と凝縮エネルギー密度 Bc0²/(2μ<sub>0</sub>)、磁束量子 Φ<sub>0</sub> = h/2e と渦糸の三角格子間隔 a = √(2Φ<sub>0</sub>/(√3 B))、ロンドン侵入長 λ = √(m<sub>e</sub>/(μ<sub>0</sub>ns e²)) と2流体モデル λ(T) = λ<sub>0</sub>/√(1−(T/Tc)⁴)、κ = λ/ξ と Bc2 = Φ<sub>0</sub>/(2πξ²)・Bc1 ≈ Φ<sub>0</sub>lnκ/(4πλ²)、BCS弱結合ギャップ Δ(0) = 1.764 k<sub>B</sub>Tc（Tc = 92.0000 Kへの外挿はモデル注意書き付きで扱い、銅酸化物の実測比は大きく弱結合式はそのまま使えない旨を明記します）、ジョセフソン関係 V = hf/2e と定数 K<sub>J</sub> = 2e/h です。μ<sub>0</sub> = 4π×10⁻⁷ H/m はモデル値として明記します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。0対正の罠では倍率は無限大になります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>τ（常伝導・超伝導上限）</td><td>0.0010 s・1000000.0000 s</td><td>L/R</td></tr>
+<tr><td>Bc（4.2000 K）</td><td>0.1319 T</td><td>Bc0(1−(T/Tc)²)</td></tr>
+<tr><td>Φ<sub>0</sub></td><td>2.0678×10⁻¹⁵ Wb</td><td>h/2e・対電荷2e</td></tr>
+<tr><td>λ</td><td>53.1409 nm</td><td>√(m<sub>e</sub>/(μ<sub>0</sub>ns e²))</td></tr>
+<tr><td>Δ(0)（9.3000 K）</td><td>1.4137 meV</td><td>1.764 k<sub>B</sub>Tc・弱結合</td></tr>
+<tr><td>V（10.0000 GHz）</td><td>20.6783 μV</td><td>hf/2e</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="information-entropy-audit-map.html">組み合わせ問題MH：切り分けマップ第167問 情報とエントロピーの監査——ビットが熱を切り分ける：切り分けマップ→ビットとシャノン情報量の監査→熱力学エントロピーの監査→マクスウェルの悪魔とランダウアーの監査→通信路容量と圧縮の監査→ブラックホールエントロピーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MHとは違い、MHは情報と熱の換算の監査で、本問は巨視的量子現象の監査です）、<a href="quantum-measurement-audit-map.html">組み合わせ問題MF：切り分けマップ第165問 量子と測定の監査——確率の波が測定を切り分ける：切り分けマップ→二重スリットと確率振幅の監査→不確定性原理の監査→物質波と波束の監査→トンネル効果の監査→量子ビットと測定の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MFとは違い、MFは確率そのものの監査で、本問は位相のそろった巨視的波動関数の監査です）、<a href="cyclotron-accelerator-audit-map.html">組み合わせ問題MA：切り分けマップ第160問 サイクロトロンと粒子加速器の監査——回す磁場と押す電場を切り分ける：切り分けマップ→円運動と周波数の監査→加速回数と経路の監査→位相ずれと相対論の限界の監査→磁石の設計とシンクロトロンの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MAとは違い、MAは磁場中の単一粒子の円運動の監査で、本問は磁場を押し出す集団の監査です）、<a href="carnot-cycle-map.html">組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</a>（第54問とは違い、第54問はQ/Tと効率の監査で、本問は低温で現れる相転移の監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でゼロ抵抗と臨界温度を監査します。②でマイスナー効果と臨界磁場を監査します。③で磁束量子化と渦糸を監査します。④でロンドン侵入長と遮蔽を監査します。⑤でクーパー対とジョセフソン効果を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①ゼロ抵抗と臨界温度の監査</td><td>τ=L/R</td><td>τ=0.0010 s（常伝導）</td><td><strong>0.0010</strong></td></tr>
+<tr><td>②マイスナー効果と臨界磁場の監査</td><td>Bc=Bc0(1−(T/Tc)²)</td><td>Bc=0.1319 T（4.2000 K）</td><td><strong>0.1319</strong></td></tr>
+<tr><td>③磁束量子化と渦糸の監査</td><td>Φ<sub>0</sub>=h/2e</td><td>Φ<sub>0</sub>=2.0678×10⁻¹⁵ Wb</td><td><strong>2.0678×10⁻¹⁵</strong></td></tr>
+<tr><td>④ロンドン侵入長と遮蔽の監査</td><td>λ=√(m<sub>e</sub>/(μ<sub>0</sub>ns e²))</td><td>λ=53.1409 nm</td><td><strong>53.1409</strong></td></tr>
+<tr><td>⑤クーパー対とジョセフソン効果の監査</td><td>V=hf/2e</td><td>V=20.6783 μV（10.0000 GHz）</td><td><strong>20.6783</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>放物線・指数・発散・B⁻¹ᐟ²</td><td>B(λ)=36.7879%</td><td><strong>36.7879</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>8組の倍率</td><td><strong>1.5833</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>B=0.2388 T（a=100.0000 nm）</td><td><strong>0.2388</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Bc2∝1/ξ²</td><td>Bc2=52.6570 T（ξ半分）</td><td><strong>52.6570</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-superconductivityAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。τ=0.0010s、Bc=0.1319T、Φ0=2.0678×10⁻¹⁵Wb、λ=53.1409nm、V=20.6783μV、36.7879%、罠1.5833倍、逆算0.2388T、Bc2=52.6570Tと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-superconductivityAuditMap-map">{"type":"superconductivityAuditMap","h":6.62607015e-34,"e":1.602176634e-19,"kB":1.380649e-23,"hbar":1.054571817e-34,"me":9.1093837e-31,"mu0":1.2566370614359173e-06,"g":9.80665,"tcHg":4.2,"tcPb":7.2,"tcNb":9.3,"tcYBCO":92,"tLN2":77,"tLHe":4.2,"Lring":1e-06,"I0":50,"Rnorm":0.001,"Rsc":1e-12,"Bc0":0.2,"BcTc":7.2,"Bappl":0.15,"BmagP":0.5,"areaCm2":0.0001,"ringA":1e-10,"ringB":0.0001,"ringL":1e-09,"ns":1e28,"xiNm":5,"gapTc":9.3,"measANm":100,"measDVuV":50,"measLamNm":40,"measBc":0.1,"measFGHz":700,"measBc2":13.165,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① ゼロ抵抗と臨界温度の監査：抵抗ゼロを測る</h2>
+<p>ゼロ抵抗と臨界温度を監査します。超伝導の条件は T &lt; Tc です。液体窒素の77.0000 Kでは Tc = 92.0000 K のYBCOだけが超伝導で、Hg（4.2000 K）・Pb（7.2000 K）・Nb（9.3000 K）は常伝導です。液体ヘリウムの4.2000 KではPb・Nb・YBCOが超伝導ですが、Hgは T = Tc ちょうどであり、T &lt; Tc を満たさないので超伝導ではありません。持続電流リングの減衰時定数は τ = L/R です。常伝導（R = 1.0000×10⁻³ Ω）では τ = <strong>0.0010 s</strong> と一瞬で消えますが、超伝導では抵抗の上限 R = 1.0000×10⁻¹² Ω から τ = <strong>1000000.0000 s</strong>、すなわち <strong>11.5741日</strong> 以上が保証されます。蓄積エネルギーは½LI<sub>0</sub>² = <strong>1.2500×10⁻³ J</strong> です。観測「1年で電流減少1.0000×10⁻⁵未満」は ΔI/I ≈ t/τ &lt; 1.0000×10⁻⁵ と読め、τ &gt; <strong>100000.0000年</strong>、R &lt; <strong>3.1688×10⁻¹⁹ Ω</strong> を意味します。抵抗ゼロは「測れないほど小さい」という上限の形でしか言えず、その上限が時定数の下限に翻訳されます。決め手は、T = Tc ちょうどは超伝導でないことと、ゼロの主張は上限で述べることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>77.0000 Kで超伝導</td><td>YBCOのみ</td><td>92.0000&gt;77.0000</td></tr>
+<tr><td>4.2000 Kで超伝導</td><td>Pb・Nb・YBCO（Hgは除く）</td><td>HgはT=Tcちょうど</td></tr>
+<tr><td>τ（常伝導・超伝導上限）</td><td>0.0010 s・1000000.0000 s（11.5741日）</td><td>L/R</td></tr>
+<tr><td>蓄積エネルギーと1年観測</td><td>1.2500×10⁻³ J・R&lt;3.1688×10⁻¹⁹ Ω</td><td>½LI<sub>0</sub>²・τ&gt;100000.0000年</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-superconductivityAuditMap-zerores" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ゼロ抵抗と臨界温度の監査。Tcの棒（4.2000・7.2000・9.3000・92.0000K）と77.0000K・4.2000Kの動作線、持続電流の減衰曲線（τ=0.0010sで36.7879%）と超伝導の平坦線、τの対数棒（0.0010s・1000000.0000s）。"></svg>
+<script type="application/json" id="scene-superconductivityAuditMap-zerores">{"type":"superconductivityAuditMap","h":6.62607015e-34,"e":1.602176634e-19,"kB":1.380649e-23,"hbar":1.054571817e-34,"me":9.1093837e-31,"mu0":1.2566370614359173e-06,"g":9.80665,"tcHg":4.2,"tcPb":7.2,"tcNb":9.3,"tcYBCO":92,"tLN2":77,"tLHe":4.2,"Lring":1e-06,"I0":50,"Rnorm":0.001,"Rsc":1e-12,"Bc0":0.2,"BcTc":7.2,"Bappl":0.15,"BmagP":0.5,"areaCm2":0.0001,"ringA":1e-10,"ringB":0.0001,"ringL":1e-09,"ns":1e28,"xiNm":5,"gapTc":9.3,"measANm":100,"measDVuV":50,"measLamNm":40,"measBc":0.1,"measFGHz":700,"measBc2":13.165,"phase":"zerores"}</script>
+
+<p>ゼロ抵抗の監査をします。決め手は「T &lt; Tc の境界と上限の翻訳」です。Hgの棒端が4.2000 K線にちょうど重なる往復、YBCOだけが77.0000 K線を越える往復、τの対数棒が0.0010 sと1000000.0000 sに分かれる往復が監査点です。監査の手順は「Hgは超伝導でないと言ったか」「11.5741日を言ったか」「R &lt; 3.1688×10⁻¹⁹ Ωと言ったか」です。次の②では、磁場が超伝導を壊す境界を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>τ = 0.0010 s、τ超伝導 = 1000000.0000 s、Tc = 7.2000 K（Pb）です。次の②では、マイスナー効果と臨界磁場を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 77.0000 Kで超伝導はYBCOのみ、4.2000 KではPb・Nb・YBCOが超伝導でHgはT=Tcちょうどで超伝導でない、τは常伝導0.0010 s・超伝導1000000.0000 s（11.5741日）、蓄積エネルギーは1.2500×10⁻³ J、1年で減少1.0000×10⁻⁵未満はτ&gt;100000.0000年・R&lt;3.1688×10⁻¹⁹ Ωを意味することを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② マイスナー効果と臨界磁場の監査：磁場を押し出す</h2>
+<p>マイスナー効果と臨界磁場を監査します。第1種超伝導体の臨界磁場は Bc(T) = Bc0(1−(T/Tc)²) という下に凸の放物線です。Bc0 = 0.2000 T、Tc = 7.2000 Kでは、Bc(0.0000 K) = <strong>0.2000 T</strong>、Bc(2.0000 K) = <strong>0.1846 T</strong>、Bc(4.2000 K) = <strong>0.1319 T</strong>、Bc(6.0000 K) = <strong>0.0611 T</strong>、Bc(7.2000 K) = <strong>0.0000 T</strong> です。傾きは Tc 付近で最大となり、dBc/dT = −2Bc0/Tc = <strong>−0.0556 T/K</strong> です。T = 4.2000 Kで印加0.1500 Tは Bc = 0.1319 T より大きく曲線の外にあるので、超伝導は壊れて常伝導になります。磁場を押し出す仕事は磁気圧 P = B²/(2μ<sub>0</sub>) で測れ、B = 0.5000 Tでは <strong>99471.8394 Pa</strong>、B = 1.0000 Tでは <strong>397887.3577 Pa</strong> です。1.0000 cm²への力は <strong>9.9472 N</strong> で、支えられる質量は <strong>1.0143 kg</strong> です。凝縮エネルギー密度 Bc0²/(2μ<sub>0</sub>) = <strong>15915.4943 J/m³</strong> が、磁場を押し出すエネルギーの勘定です。マイスナー効果は完全導体の磁束凍結とは違い、磁場中で冷やしても内部の磁場は0に押し出されます。決め手は、動作点が放物線の内側か外側かです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Bc（0/2/4.2/6/7.2 K）</td><td>0.2000・0.1846・0.1319・0.0611・0.0000 T</td><td>Bc0(1−(T/Tc)²)</td></tr>
+<tr><td>動作点（4.2000 K・0.1500 T）</td><td>曲線の外→常伝導</td><td>0.1500&gt;0.1319</td></tr>
+<tr><td>磁気圧（0.5000/1.0000 T）</td><td>99471.8394・397887.3577 Pa</td><td>B²/(2μ<sub>0</sub>)</td></tr>
+<tr><td>力と凝縮エネルギー</td><td>9.9472 N・1.0143 kg・15915.4943 J/m³</td><td>P×面積・Bc0²/(2μ<sub>0</sub>)</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-superconductivityAuditMap-meissner" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="マイスナー効果と臨界磁場の監査。Bc(T)放物線と点（0.2000・0.1846・0.1319・0.0611T）、印加0.1500Tが曲線の外にあること、磁束線の押し出し模式（内部B=0）、磁気圧の対数棒（99471.8394・397887.3577Pa）と凝縮エネルギー15915.4943J/m³。"></svg>
+<script type="application/json" id="scene-superconductivityAuditMap-meissner">{"type":"superconductivityAuditMap","h":6.62607015e-34,"e":1.602176634e-19,"kB":1.380649e-23,"hbar":1.054571817e-34,"me":9.1093837e-31,"mu0":1.2566370614359173e-06,"g":9.80665,"tcHg":4.2,"tcPb":7.2,"tcNb":9.3,"tcYBCO":92,"tLN2":77,"tLHe":4.2,"Lring":1e-06,"I0":50,"Rnorm":0.001,"Rsc":1e-12,"Bc0":0.2,"BcTc":7.2,"Bappl":0.15,"BmagP":0.5,"areaCm2":0.0001,"ringA":1e-10,"ringB":0.0001,"ringL":1e-09,"ns":1e28,"xiNm":5,"gapTc":9.3,"measANm":100,"measDVuV":50,"measLamNm":40,"measBc":0.1,"measFGHz":700,"measBc2":13.165,"phase":"meissner"}</script>
+
+<p>マイスナー効果の監査をします。決め手は「放物線の内側と外側」です。Bc(4.2000 K) = 0.1319 Tの往復、印加点が曲線の上にある往復、磁束線が超伝導体の内部に入らない往復が監査点です。監査の手順は「二乗が入ることを言ったか」「冷却順序によらずB = 0と言ったか」「磁気圧の1/2を言ったか」です。次の③では、押し出されきれない磁束が量子化されることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Bc(4.2000 K) = 0.1319 T、磁気圧99471.8394 Pa、凝縮エネルギー15915.4943 J/m³です。次の③では、磁束量子化と渦糸を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Bcは0.2000・0.1846・0.1319・0.0611・0.0000 T（0/2/4.2/6/7.2 K）、傾きはTc付近で−0.0556 T/K、T=4.2000 Kで印加0.1500 T&gt;Bc=0.1319 Tなので常伝導、磁気圧は99471.8394 Pa（0.5000 T）・397887.3577 Pa（1.0000 T）、1.0000 cm²への力9.9472 N・支えられる質量1.0143 kg、凝縮エネルギー密度15915.4943 J/m³であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 磁束量子化と渦糸の監査：磁束は数えられる</h2>
+<p>磁束量子化と渦糸を監査します。超伝導リングを貫く磁束は Φ<sub>0</sub> = h/2e = <strong>2.0678×10⁻¹⁵ Wb</strong> の整数倍に量子化されます。面積1.0000×10⁻¹⁰ m²に B = 1.0000×10⁻⁴ Tをかけると Φ = <strong>1.0000×10⁻¹⁴ Wb</strong> で、比は Φ/Φ<sub>0</sub> = <strong>4.8360</strong> です。実際の磁束は最も近い整数 <strong>n = 5</strong> の 5Φ<sub>0</sub> = <strong>1.0339×10⁻¹⁴ Wb</strong> となり、差は遮蔽電流が調整します。その遮蔽電流は (5−4.8360)Φ<sub>0</sub>/L = <strong>3.3917×10⁻⁷ A</strong> で、印加磁束が半整数（例2.5000Φ<sub>0</sub>）のときに最大となり I = 0.5000Φ<sub>0</sub>/L = <strong>1.0339×10⁻⁶ A</strong> です。第2種超伝導体では磁束は渦糸として入り、各渦糸がΦ<sub>0</sub>を1本運びます。渦糸密度は nv = B/Φ<sub>0</sub> で、B = 0.1000 Tでは <strong>4.8360×10¹³ m⁻²</strong>、1.0000 Tでは <strong>4.8360×10¹⁴ m⁻²</strong> です。渦糸は三角格子を作り、間隔は a = √(2Φ<sub>0</sub>/(√3 B)) で、B = 0.1000 Tで <strong>154.5228 nm</strong>、1.0000 Tで <strong>48.8644 nm</strong>、5.0000 Tで <strong>21.8528 nm</strong> です。a ∝ B⁻¹ᐟ² なので、Bを4倍にするとaは半分になります。決め手は、対電荷2eがΦ<sub>0</sub>の分母に入ることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Φ<sub>0</sub>とリング磁束</td><td>2.0678×10⁻¹⁵ Wb・比4.8360→n=5</td><td>h/2e・5Φ<sub>0</sub>=1.0339×10⁻¹⁴ Wb</td></tr>
+<tr><td>遮蔽電流</td><td>3.3917×10⁻⁷ A（最大1.0339×10⁻⁶ A）</td><td>(n−Φ/Φ<sub>0</sub>)Φ<sub>0</sub>/L</td></tr>
+<tr><td>渦糸密度（0.1000/1.0000 T）</td><td>4.8360×10¹³・4.8360×10¹⁴ m⁻²</td><td>B/Φ<sub>0</sub></td></tr>
+<tr><td>渦糸間隔（0.1/1/5 T）</td><td>154.5228・48.8644・21.8528 nm</td><td>√(2Φ<sub>0</sub>/(√3 B))</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-superconductivityAuditMap-fluxquant" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁束量子化と渦糸の監査。リングと磁束量子n=5、磁束の段と印加点4.8360→n=5、渦糸三角格子（間隔48.8644nm）、渦糸間隔の棒（154.5228・48.8644・21.8528nm）。"></svg>
+<script type="application/json" id="scene-superconductivityAuditMap-fluxquant">{"type":"superconductivityAuditMap","h":6.62607015e-34,"e":1.602176634e-19,"kB":1.380649e-23,"hbar":1.054571817e-34,"me":9.1093837e-31,"mu0":1.2566370614359173e-06,"g":9.80665,"tcHg":4.2,"tcPb":7.2,"tcNb":9.3,"tcYBCO":92,"tLN2":77,"tLHe":4.2,"Lring":1e-06,"I0":50,"Rnorm":0.001,"Rsc":1e-12,"Bc0":0.2,"BcTc":7.2,"Bappl":0.15,"BmagP":0.5,"areaCm2":0.0001,"ringA":1e-10,"ringB":0.0001,"ringL":1e-09,"ns":1e28,"xiNm":5,"gapTc":9.3,"measANm":100,"measDVuV":50,"measLamNm":40,"measBc":0.1,"measFGHz":700,"measBc2":13.165,"phase":"fluxquant"}</script>
+
+<p>磁束量子化の監査をします。決め手は「段と整数への切り分け」です。比4.8360がn = 5の段に乗る往復、半整数で遮蔽電流が最大になる往復、渦糸間隔がB⁻¹ᐟ²で効く往復が監査点です。監査の手順は「2.0678×10⁻¹⁵を言ったか」「三角格子の係数を言ったか」「Bを4倍でaは半分と言ったか」です。次の④では、磁場が表面からどれだけ入り込むかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Φ<sub>0</sub> = 2.0678×10⁻¹⁵ Wb、n = 5、a = 48.8644 nm（1.0000 T）です。次の④では、ロンドン侵入長と遮蔽を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Φ0=2.0678×10⁻¹⁵ Wb、リング磁束1.0000×10⁻¹⁴ Wbの比4.8360はn=5（5Φ0=1.0339×10⁻¹⁴ Wb）、遮蔽電流は3.3917×10⁻⁷ Aで半整数のとき最大1.0339×10⁻⁶ A、渦糸密度は4.8360×10¹³ m⁻²（0.1000 T）・4.8360×10¹⁴ m⁻²（1.0000 T）、渦糸間隔は154.5228・48.8644・21.8528 nm（0.1/1/5 T）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ ロンドン侵入長と遮蔽の監査：磁場は指数で減る</h2>
+<p>ロンドン侵入長と遮蔽を監査します。磁場は表面から B(x) = B<sub>0</sub>exp(−x/λ) と指数で減衰します。ロンドン侵入長は λ = √(m<sub>e</sub>/(μ<sub>0</sub>ns e²)) で、ns = 1.0000×10²⁸ m⁻³では λ = <strong>53.1409 nm</strong> です。x = λで <strong>36.7879%</strong>、2λで <strong>13.5335%</strong>、3λで <strong>4.9787%</strong> が残り、λは壁ではなく e⁻¹ の目安です。遮蔽電流はこのλの厚さの表面層を流れます。温度が上がると2流体モデル λ(T) = λ<sub>0</sub>/√(1−(T/Tc)⁴) により、T/Tc = 0.5000で <strong>1.0328倍</strong>（54.8837 nm）、0.9000で <strong>1.7052倍</strong>、0.9900で <strong>5.0377倍</strong>（267.7066 nm）と発散し、遮蔽が消えていきます。κ = λ/ξ = <strong>10.6282</strong> は 1/√2 = <strong>0.7071</strong> より大きいので第2種です。上部臨界磁場は Bc2 = Φ<sub>0</sub>/(2πξ²) で、ξ = 5.0000 nmでは <strong>13.1642 T</strong>、2.0000 nmでは <strong>82.2765 T</strong>、10.0000 nmでは <strong>3.2911 T</strong> です。下部臨界磁場は Bc1 ≈ Φ<sub>0</sub>lnκ/(4πλ²) = <strong>0.1377 T</strong> です。決め手は、指数減衰とλ(T)の発散を分けることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>λとB(x)</td><td>53.1409 nm・36.7879/13.5335/4.9787%</td><td>exp(−x/λ)（x=λ,2λ,3λ）</td></tr>
+<tr><td>λ(T)/λ<sub>0</sub></td><td>1.0328・1.7052・5.0377倍</td><td>T/Tc=0.5000/0.9000/0.9900</td></tr>
+<tr><td>κと判定</td><td>10.6282&gt;0.7071→第2種</td><td>λ/ξ・1/√2</td></tr>
+<tr><td>Bc2（ξ=2/5/10 nm）とBc1</td><td>82.2765・13.1642・3.2911 T・0.1377 T</td><td>Φ<sub>0</sub>/(2πξ²)</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-superconductivityAuditMap-london" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ロンドン侵入長と遮蔽の監査。B(x)指数減衰と点（36.7879・13.5335・4.9787%）、遮蔽電流の模式とλ=53.1409nmのブラケット、λ(T)の棒（1.0328・1.7052・5.0377倍）、Bc2の対数棒（82.2765・13.1642・3.2911T）。"></svg>
+<script type="application/json" id="scene-superconductivityAuditMap-london">{"type":"superconductivityAuditMap","h":6.62607015e-34,"e":1.602176634e-19,"kB":1.380649e-23,"hbar":1.054571817e-34,"me":9.1093837e-31,"mu0":1.2566370614359173e-06,"g":9.80665,"tcHg":4.2,"tcPb":7.2,"tcNb":9.3,"tcYBCO":92,"tLN2":77,"tLHe":4.2,"Lring":1e-06,"I0":50,"Rnorm":0.001,"Rsc":1e-12,"Bc0":0.2,"BcTc":7.2,"Bappl":0.15,"BmagP":0.5,"areaCm2":0.0001,"ringA":1e-10,"ringB":0.0001,"ringL":1e-09,"ns":1e28,"xiNm":5,"gapTc":9.3,"measANm":100,"measDVuV":50,"measLamNm":40,"measBc":0.1,"measFGHz":700,"measBc2":13.165,"phase":"london"}</script>
+
+<p>ロンドン侵入長の監査をします。決め手は「指数と発散の往復」です。λで36.7879%残る往復、T/Tc = 0.9900で5.0377倍になる往復、κが0.7071を越えて第2種になる往復が監査点です。監査の手順は「53.1409を言ったか」「λは壁ではないと言ったか」「Bc1とBc2の間が混合状態と言ったか」です。次の⑤では、対の正体とジョセフソン効果を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>λ = 53.1409 nm、κ = 10.6282、Bc2 = 13.1642 Tです。次の⑤では、クーパー対とジョセフソン効果を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ λ=53.1409 nm、B(x)はλで36.7879%・2λで13.5335%・3λで4.9787%、λ(T)は1.0328倍（54.8837 nm）・1.7052倍・5.0377倍（267.7066 nm）、κ=10.6282&gt;0.7071で第2種、Bc2は82.2765・13.1642・3.2911 T（ξ=2/5/10 nm）、Bc1=0.1377 Tであることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ クーパー対とジョセフソン効果の監査：対が位相をそろえる</h2>
+<p>クーパー対とジョセフソン効果を監査します。超伝導を運ぶのは電荷2eのクーパー対であり、その結合エネルギーがギャップΔです。弱結合BCSモデルでは Δ(0) = 1.764 k<sub>B</sub>Tc で、Tc = 9.3000 Kでは Δ = <strong>2.2650×10⁻²² J</strong> = <strong>1.4137 meV</strong>、2Δ = <strong>2.8274 meV</strong>、比 2Δ/(k<sub>B</sub>Tc) = <strong>3.5280</strong> です。対を壊す光子のしきい値は f = 2Δ/h = <strong>683.6578 GHz</strong> で、これ未満の光子は対を壊せません。Tc = 92.0000 Kへの弱結合外挿では Δ = <strong>13.9849 meV</strong>、f = <strong>6.7631 THz</strong> となりますが、銅酸化物の実測比は大きく、弱結合式はそのまま使えないモデル注意書き付きの値です。ジョセフソン接合では位相差が電流を決め、電圧と周波数は V = hf/2e で結ばれます。ジョセフソン定数は K<sub>J</sub> = 2e/h = <strong>483597.8484 GHz/V</strong> です。f = 10.0000 GHzでは V = <strong>20.6783 μV</strong>、70.0000 GHzでは <strong>144.7484 μV</strong> で、シャピロ段 n = 5（10.0000 GHz）は <strong>103.3917 μV</strong> です。V = 1.0000 mVは f = <strong>483.5978 GHz</strong> に対応し、接合アレイ N = 10000、f = 70.0000 GHzでは V = <strong>1.4475 V</strong> の電圧標準が得られます。決め手は、ギャップと2eという2つの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δ(0)（9.3000 K）</td><td>2.2650×10⁻²² J・1.4137 meV</td><td>1.764 k<sub>B</sub>Tc・2Δ/(k<sub>B</sub>Tc)=3.5280</td></tr>
+<tr><td>対破壊しきい値</td><td>683.6578 GHz</td><td>f=2Δ/h</td></tr>
+<tr><td>92.0000 K外挿（モデル注意）</td><td>13.9849 meV・6.7631 THz</td><td>弱結合式は銅酸化物に使えない</td></tr>
+<tr><td>V（10/70 GHz）とアレイ</td><td>20.6783・144.7484 μV・1.4475 V</td><td>hf/2e・N=10000</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-superconductivityAuditMap-bcs" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="クーパー対とBCSギャップの監査。伝導帯と価電子帯の間のギャップ2ΔとΔ、準粒子励起、クーパー対の模式、Δの棒（1.4137meV）と対破壊しきい値683.6578GHz、92K外挿13.9849meV・6.7631THz、比3.5280。"></svg>
+<script type="application/json" id="scene-superconductivityAuditMap-bcs">{"type":"superconductivityAuditMap","h":6.62607015e-34,"e":1.602176634e-19,"kB":1.380649e-23,"hbar":1.054571817e-34,"me":9.1093837e-31,"mu0":1.2566370614359173e-06,"g":9.80665,"tcHg":4.2,"tcPb":7.2,"tcNb":9.3,"tcYBCO":92,"tLN2":77,"tLHe":4.2,"Lring":1e-06,"I0":50,"Rnorm":0.001,"Rsc":1e-12,"Bc0":0.2,"BcTc":7.2,"Bappl":0.15,"BmagP":0.5,"areaCm2":0.0001,"ringA":1e-10,"ringB":0.0001,"ringL":1e-09,"ns":1e28,"xiNm":5,"gapTc":9.3,"measANm":100,"measDVuV":50,"measLamNm":40,"measBc":0.1,"measFGHz":700,"measBc2":13.165,"phase":"bcs"}</script>
+
+<svg class="fig" data-scene="scene-superconductivityAuditMap-josephson" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ジョセフソン効果の監査。シャピロ段（20.6783μV刻み、n=5で103.3917μV）と接合の模式、電圧の棒（20.6783・144.7484・103.3917μV）とアレイ電圧1.4475V。"></svg>
+<script type="application/json" id="scene-superconductivityAuditMap-josephson">{"type":"superconductivityAuditMap","h":6.62607015e-34,"e":1.602176634e-19,"kB":1.380649e-23,"hbar":1.054571817e-34,"me":9.1093837e-31,"mu0":1.2566370614359173e-06,"g":9.80665,"tcHg":4.2,"tcPb":7.2,"tcNb":9.3,"tcYBCO":92,"tLN2":77,"tLHe":4.2,"Lring":1e-06,"I0":50,"Rnorm":0.001,"Rsc":1e-12,"Bc0":0.2,"BcTc":7.2,"Bappl":0.15,"BmagP":0.5,"areaCm2":0.0001,"ringA":1e-10,"ringB":0.0001,"ringL":1e-09,"ns":1e28,"xiNm":5,"gapTc":9.3,"measANm":100,"measDVuV":50,"measLamNm":40,"measBc":0.1,"measFGHz":700,"measBc2":13.165,"phase":"josephson"}</script>
+
+<p>クーパー対とジョセフソン効果の監査をします。決め手は「2Δのしきい値と2eの分母」です。683.6578 GHzで対が壊れる往復、シャピロ段が20.6783 μV刻みになる往復、アレイで1.4475 Vになる往復が監査点です。監査の手順は「3.5280を言ったか」「92.0000 K外挿はモデル注意と言ったか」「KJ = 483597.8484 GHz/Vと言ったか」です。次の⑥では、4つのグラフの形をまとめて監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Δ = 1.4137 meV、f = 683.6578 GHz、V = 20.6783 μVです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Δ(0)=2.2650×10⁻²² J=1.4137 meV、2Δ=2.8274 meV、2Δ/(kBTc)=3.5280、対破壊しきい値683.6578 GHz、92.0000 K外挿は13.9849 meV・6.7631 THz（モデル注意）、KJ=483597.8484 GHz/V、Vは20.6783 μV（10.0000 GHz）・144.7484 μV（70.0000 GHz）、シャピロ段n=5で103.3917 μV、1.0000 mV→483.5978 GHz、アレイで1.4475 Vであることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ グラフの監査：放物線・指数・発散・B⁻¹ᐟ²</h2>
+<p>グラフを監査します。A図 Bc(T) は下に凸の放物線で、T = 0.0000 Kで0.2000 T、T = 4.2000 Kで0.1319 T、T = Tcで0.0000 Tとなり、傾きは Tc 付近で最大です。B図 B(x) は指数減衰で、x = λで36.7879%、2λで13.5335%と、λは壁ではなく e⁻¹ の目安であることが曲線の滑らかさに現れます。C図 λ(T) は Tc に近づくと発散し、T/Tc = 0.5000で1.0328倍、0.9000で1.7052倍、0.9900で5.0377倍と、遮蔽が消えていく様子が上向きの曲線になります。D図 a(B) は両対数で傾き−1/2の直線です。B = 0.1000 Tで154.5228 nm、1.0000 Tで48.8644 nm、5.0000 Tで21.8528 nmと、Bを4倍にするとaは半分になることが直線の傾きに現れます。放物線・指数・発散・B⁻¹ᐟ²という4つの形が、臨界磁場・遮蔽・温度依存・渦糸格子という4つの切り分けに対応します。決め手は、グラフの形から効き方を読むことです。</p>
+<table>
+<tr><th>図</th><th>形</th><th>読み取る点</th></tr>
+<tr><td>A:Bc(T)</td><td>下に凸の放物線</td><td>0.2000・0.1319 T</td></tr>
+<tr><td>B:B(x)</td><td>指数減衰</td><td>36.7879・13.5335%</td></tr>
+<tr><td>C:λ(T)</td><td>Tcで発散</td><td>1.0328・1.7052・5.0377倍</td></tr>
+<tr><td>D:a(B)</td><td>両対数で傾き−1/2</td><td>154.5228・48.8644・21.8528 nm</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-superconductivityAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Bc(T)図と0.2000・0.1319、B(x)図と36.7879・13.5335%、λ(T)図と1.0328・1.7052・5.0377、a(B)図と154.5228・48.8644・21.8528。"></svg>
+<script type="application/json" id="scene-superconductivityAuditMap-graph">{"type":"superconductivityAuditMap","h":6.62607015e-34,"e":1.602176634e-19,"kB":1.380649e-23,"hbar":1.054571817e-34,"me":9.1093837e-31,"mu0":1.2566370614359173e-06,"g":9.80665,"tcHg":4.2,"tcPb":7.2,"tcNb":9.3,"tcYBCO":92,"tLN2":77,"tLHe":4.2,"Lring":1e-06,"I0":50,"Rnorm":0.001,"Rsc":1e-12,"Bc0":0.2,"BcTc":7.2,"Bappl":0.15,"BmagP":0.5,"areaCm2":0.0001,"ringA":1e-10,"ringB":0.0001,"ringL":1e-09,"ns":1e28,"xiNm":5,"gapTc":9.3,"measANm":100,"measDVuV":50,"measLamNm":40,"measBc":0.1,"measFGHz":700,"measBc2":13.165,"phase":"graph"}</script>
+
+<p>グラフの監査をします。決め手は「形と効き方の対応」です。Aの放物線、Bの指数、Cの発散、Dの傾き−1/2が監査点です。監査の手順は「4つの形を言ったか」「各図の点を言ったか」です。次の⑦では、8つの取り違えを数値で監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Bc = 0.1319 T、B(λ) = 36.7879%、λ比5.0377倍、a = 48.8644 nmです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ A図Bc(T)は放物線で0.2000・0.1319 T、B図B(x)は指数減衰で36.7879・13.5335%、C図λ(T)はTcで発散し1.0328・1.7052・5.0377倍、D図a(B)は両対数で傾き−1/2・154.5228・48.8644・21.8528 nmであることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：8つの取り違え</h2>
+<p>罠を監査します。①Φ<sub>0</sub> = h/eの誤認：4.1357×10⁻¹⁵ Wbという主張に対し、正しくは対電荷2eで2.0678×10⁻¹⁵ Wbであり2.0000倍違います。②Bc線形の誤認：Bc(T)を(1−T/Tc)とすると T = 4.2000 Kで0.0833 Tとなりますが、正しくは二乗が入って0.1319 Tであり1.5833倍違います。③完全導体の誤認：磁場中冷却で B = 0.0500 Tが残るという完全導体の予測に対し、超伝導体では冷却順序によらず内部 B = 0.0000 Tに押し出され、0対正で倍率は無限大です。④λで止まる誤認：B(λ) = 0.0000%という主張に対し、正しくは36.7879%残り、倍率は無限大です。⑤hf/eの誤認：ジョセフソン電圧を hf/e とすると41.3567 μVとなりますが、正しくは2eで20.6783 μVであり2.0000倍違います。⑥Δ = k<sub>B</sub>Tcの誤認：0.8014 meVという主張に対し、正しくは係数1.764が入って1.4137 meVであり1.7640倍違います。⑦正方格子の誤認：渦糸間隔を√(Φ<sub>0</sub>/B)とすると B = 1.0000 Tで45.4734 nmとなりますが、正しくは三角格子で48.8644 nmであり1.0746倍違います。⑧磁気圧の誤認：B²/μ<sub>0</sub>とすると198943.6789 Paとなりますが、正しくは1/2が入って99471.8394 Paであり2.0000倍違います。決め手は、2e・二乗・指数・1/2に立ち返ることです。</p>
+<table>
+<tr><th>罠</th><th>誤り（上）</th><th>正しい値（下）</th><th>倍率</th></tr>
+<tr><td>①Φ<sub>0</sub>=h/e</td><td>4.1357×10⁻¹⁵ Wb</td><td>2.0678×10⁻¹⁵ Wb</td><td>2.0000倍</td></tr>
+<tr><td>②Bc線形</td><td>0.0833 T</td><td>0.1319 T</td><td>1.5833倍</td></tr>
+<tr><td>③完全導体</td><td>0.0500 T</td><td>0.0000 T</td><td>∞倍</td></tr>
+<tr><td>④λで止まる</td><td>0.0000%</td><td>36.7879%</td><td>∞倍</td></tr>
+<tr><td>⑤hf/e</td><td>41.3567 μV</td><td>20.6783 μV</td><td>2.0000倍</td></tr>
+<tr><td>⑥Δ=k<sub>B</sub>Tc</td><td>0.8014 meV</td><td>1.4137 meV</td><td>1.7640倍</td></tr>
+<tr><td>⑦正方格子</td><td>45.4734 nm</td><td>48.8644 nm</td><td>1.0746倍</td></tr>
+<tr><td>⑧磁気圧</td><td>198943.6789 Pa</td><td>99471.8394 Pa</td><td>2.0000倍</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-superconductivityAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。4.1357×10⁻¹⁵対2.0678×10⁻¹⁵Wb、0.0833対0.1319Tなど8組と倍率。"></svg>
+<script type="application/json" id="scene-superconductivityAuditMap-trap">{"type":"superconductivityAuditMap","h":6.62607015e-34,"e":1.602176634e-19,"kB":1.380649e-23,"hbar":1.054571817e-34,"me":9.1093837e-31,"mu0":1.2566370614359173e-06,"g":9.80665,"tcHg":4.2,"tcPb":7.2,"tcNb":9.3,"tcYBCO":92,"tLN2":77,"tLHe":4.2,"Lring":1e-06,"I0":50,"Rnorm":0.001,"Rsc":1e-12,"Bc0":0.2,"BcTc":7.2,"Bappl":0.15,"BmagP":0.5,"areaCm2":0.0001,"ringA":1e-10,"ringB":0.0001,"ringL":1e-09,"ns":1e28,"xiNm":5,"gapTc":9.3,"measANm":100,"measDVuV":50,"measLamNm":40,"measBc":0.1,"measFGHz":700,"measBc2":13.165,"phase":"trap"}</script>
+
+<p>罠の監査をします。決め手は「2e・二乗・指数・1/2に立ち返る」ことです。対電荷、二乗、冷却順序、指数減衰、2e、係数1.764、三角格子、1/2が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「0対正は倍率が無限大であることを言ったか」です。次の⑧では、観測から元の量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>Φ<sub>0</sub> = 2.0678×10⁻¹⁵ Wb、Bc = 0.1319 T、B(λ) = 36.7879%です。次の⑧では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠①4.1357×10⁻¹⁵ Wb 対 2.0678×10⁻¹⁵ Wb（2.0000倍）、②0.0833 T 対 0.1319 T（1.5833倍）、③0.0500 T 対 0.0000 T（∞倍）、④0.0000% 対 36.7879%（∞倍）、⑤41.3567 μV 対 20.6783 μV（2.0000倍）、⑥0.8014 meV 対 1.4137 meV（1.7640倍）、⑦45.4734 nm 対 48.8644 nm（1.0746倍）、⑧198943.6789 Pa 対 99471.8394 Pa（2.0000倍）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：観測から元の量へ戻る</h2>
+<p>逆算を監査します。渦糸間隔 a = 100.0000 nmが測れれば、B = 2Φ<sub>0</sub>/(√3 a²) = <strong>0.2388 T</strong> が戻ります。シャピロ段間隔 ΔV = 50.0000 μVからは f = ΔV/Φ<sub>0</sub> = <strong>24.1799 GHz</strong> が戻ります。侵入長 λ = 40.0000 nmからは ns = m<sub>e</sub>/(μ<sub>0</sub>e²λ²) = <strong>1.7650×10²⁸ m⁻³</strong> が戻ります。T = 4.2000 Kで Bc = 0.1000 Tが測れれば、Bc0 = Bc/(1−(T/Tc)²) = <strong>0.1516 T</strong> が戻ります。対破壊しきい値 f = 700.0000 GHzからは Tc = fh/(2×1.764 k<sub>B</sub>) = <strong>9.5223 K</strong> が戻ります。Bc2 = 13.1650 Tからは ξ = √(Φ<sub>0</sub>/(2πBc2)) = <strong>4.9999 nm</strong> が戻り、表示では5.0000 nmとなります。6つの経路（渦糸間隔・段間隔・侵入長・臨界磁場・しきい値・上部臨界磁場）が元の与件に戻ることが、切り分けが正しい証拠です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>渦糸間隔からの逆算</td><td>B=0.2388 T</td><td>2Φ<sub>0</sub>/(√3 a²)</td></tr>
+<tr><td>段間隔からの逆算</td><td>f=24.1799 GHz</td><td>ΔV/Φ<sub>0</sub></td></tr>
+<tr><td>λからの逆算</td><td>ns=1.7650×10²⁸ m⁻³</td><td>m<sub>e</sub>/(μ<sub>0</sub>e²λ²)</td></tr>
+<tr><td>Bc・f・Bc2からの逆算</td><td>Bc0=0.1516 T・Tc=9.5223 K・ξ=4.9999 nm</td><td>放物線・2Δ/h・Φ<sub>0</sub>/(2πξ²)</td></tr>
+</table>
+
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。渦糸間隔の往復、段間隔の往復、侵入長の往復、BcとBc2の往復が監査点です。監査の手順は「6つの経路で戻ることを言ったか」「ξは4.9999 nmから5.0000 nmと表示されることを言ったか」です。次の⑨では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>B = 0.2388 T、f = 24.1799 GHz、ξ = 4.9999 nmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ a=100.0000 nmからB=0.2388 T、ΔV=50.0000 μVからf=24.1799 GHz、λ=40.0000 nmからns=1.7650×10²⁸ m⁻³、Bc=0.1000 TからBc0=0.1516 T、f=700.0000 GHzからTc=9.5223 K、Bc2=13.1650 Tからξ=4.9999 nm（表示5.0000 nm）が戻ることを確かめた</label>
+<p class="next"><a href="#step9">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step9">
+<h2>⑨ 変化と極限の監査：温度比が姿を決める</h2>
+<p>変化と極限を監査します。変化Aは温度の変化です。T = 3.6000 K（Tc/2）では Bc = <strong>0.1500 T</strong> と、②で壊れた印加磁場0.1500 Tがちょうど境界に乗ります。T → Tcでは Bc → 0.0000 T、λ → ∞、Δ → 0.0000 meV、ns → 0と、遮蔽・ギャップ・臨界磁場が同時に消えます。T = 0.0000 Kでは Bc = Bc0 = 0.2000 T、λ = λ<sub>0</sub>、Δは最大です。変化Bは磁場の変化です。B &lt; Bc1 = 0.1377 Tではマイスナー状態、B &gt; Bc2 = 13.1642 Tでは常伝導、その間は渦糸が入る混合状態です。変化Cは長さと密度の変化です。ξを半分（5.0000→2.5000 nm）にすると Bc2 は4倍の <strong>52.6570 T</strong> になります。nsを2倍にするとλは1/√2倍の <strong>37.5763 nm</strong> になります。リング磁束が半整数Φ<sub>0</sub>のとき遮蔽電流は最大1.0339×10⁻⁶ A、整数のとき0.0000 Aです。超伝導の切り分けは、温度比 T/Tc と磁束量子Φ<sub>0</sub>という2つの橋渡し量で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:温度変化</td><td>Bc(3.6000 K)=0.1500 T・T→TcでBc→0</td><td>放物線・同時に消える</td></tr>
+<tr><td>B:磁場変化</td><td>Bc1=0.1377 T・Bc2=13.1642 T</td><td>マイスナー・混合・常伝導</td></tr>
+<tr><td>C:ξ半分・ns2倍</td><td>Bc2=52.6570 T・λ=37.5763 nm</td><td>1/ξ²・1/√ns</td></tr>
+<tr><td>極限</td><td>T=0でBc=Bc0・半整数で遮蔽電流最大</td><td>整数で0.0000 A</td></tr>
+</table>
+
+<p>変化と極限の監査をします。決め手は「温度比と磁束量子で分ける」ことです。Tc/2でBc = 0.1500 Tになる往復、ξ半分でBc2が4倍になる往復、半整数で遮蔽電流が最大になる往復が監査点です。監査の手順は「52.6570を言ったか」「37.5763を言ったか」「T → Tcで同時に消えることを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑨まで）：</strong>抵抗ゼロが持続電流を守り、マイスナー効果が磁場を押し出し、磁束量子が渦糸を数え、侵入長が遮蔽の厚さを決め、ギャップと位相がジョセフソン効果を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Bc(3.6000 K)=0.1500 T、T→TcでBc→0・λ→∞・Δ→0、Bc1=0.1377 TとBc2=13.1642 Tの間は混合状態、ξ半分でBc2=52.6570 T、ns2倍でλ=37.5763 nm、半整数で遮蔽電流最大1.0339×10⁻⁶ A・整数で0.0000 Aであることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：超伝導と量子流体を監査しました。①ゼロ抵抗と臨界温度では、77.0000 KでYBCOのみ、τ = 0.0010 sと1000000.0000 s、R &lt; 3.1688×10⁻¹⁹ Ωを見ました。②マイスナー効果と臨界磁場では、Bc = 0.1319 Tの放物線と印加0.1500 Tの外側、磁気圧99471.8394 Paを見ました。③磁束量子化と渦糸では、Φ<sub>0</sub> = 2.0678×10⁻¹⁵ Wbとn = 5、渦糸間隔48.8644 nmを見ました。④ロンドン侵入長と遮蔽では、λ = 53.1409 nmと36.7879%、λ(T)の発散とBc2 = 13.1642 Tを見ました。⑤クーパー対とジョセフソン効果では、Δ = 1.4137 meVと683.6578 GHz、V = 20.6783 μVとアレイ1.4475 Vを見ました。⑥グラフでは、放物線・指数・発散・B⁻¹ᐟ²の4つの形を見ました。⑦罠では、h/e・線形・完全導体・λの壁・hf/e・Δ = k<sub>B</sub>Tc・正方格子・磁気圧の8つの取り違えを数値で見ました。⑧逆算では、渦糸間隔・段間隔・侵入長・臨界磁場・しきい値・上部臨界磁場の6経路で元の量に戻る往復を見ました。⑨変化と極限では、温度比と磁束量子の効き方と極限を見ました。抵抗ゼロが磁束を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="information-entropy-audit-map.html">組み合わせ問題MH：切り分けマップ第167問 情報とエントロピーの監査——ビットが熱を切り分ける：切り分けマップ→ビットとシャノン情報量の監査→熱力学エントロピーの監査→マクスウェルの悪魔とランダウアーの監査→通信路容量と圧縮の監査→ブラックホールエントロピーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MHとは違い、MHは情報と熱の換算の監査で、本問は巨視的量子現象の監査です）、<a href="quantum-measurement-audit-map.html">組み合わせ問題MF：切り分けマップ第165問 量子と測定の監査——確率の波が測定を切り分ける：切り分けマップ→二重スリットと確率振幅の監査→不確定性原理の監査→物質波と波束の監査→トンネル効果の監査→量子ビットと測定の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MFとは違い、MFは確率そのものの監査で、本問は位相のそろった巨視的波動関数の監査です）、<a href="cyclotron-accelerator-audit-map.html">組み合わせ問題MA：切り分けマップ第160問 サイクロトロンと粒子加速器の監査——回す磁場と押す電場を切り分ける：切り分けマップ→円運動と周波数の監査→加速回数と経路の監査→位相ずれと相対論の限界の監査→磁石の設計とシンクロトロンの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MAとは違い、MAは磁場中の単一粒子の円運動の監査で、本問は磁場を押し出す集団の監査です）、<a href="carnot-cycle-map.html">組み合わせ問題HY：切り分けマップ第54問 カルノーサイクル：等温の仕事→断熱の温度比→熱効率の監査→逆サイクルの監査→Q/Tの監査→極限と罠の監査→逆算測定</a>（第54問とは違い、第54問はQ/Tと効率の監査で、本問は低温で現れる相転移の監査です）</p>
+<p>前問：<a href="information-entropy-audit-map.html">組み合わせ問題MH：切り分けマップ第167問 情報とエントロピーの監査——ビットが熱を切り分ける：切り分けマップ→ビットとシャノン情報量の監査→熱力学エントロピーの監査→マクスウェルの悪魔とランダウアーの監査→通信路容量と圧縮の監査→ブラックホールエントロピーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSuperconductivityAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
