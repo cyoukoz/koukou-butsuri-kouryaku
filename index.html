@@ -2313,6 +2313,13 @@
   <p><a href="content/mechanics/viscosity-pipe-flow-audit-map.html">切り分けマップ第174問 粘性と管流の監査——圧力差が流量を切り分ける：切り分けマップ→粘性の監査→ポアズイユ流の監査→力の釣り合いとレイノルズ数の監査→管の抵抗の監査→終端速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-viscosity-pipe-flow-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題MP：切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第175問。連続の式の切り分け（A1v1=A2v2。面積比は直径比の2乗で4.0000、v2=4.0000m/s、Q=7.8540L/s）とベルヌーイの切り分け（Δp=½ρ(v2²−v1²)=7500.0000Pa。動圧500.0000/8000.0000Paと単位質量0.5000/8.0000J/kgの2経路が一致、水柱0.7500m・水銀59.5238mm）と高さと速さの切り分け（同径で2.00m上がると−20000.0000Pa、ベンチュリ＋上昇では−27500.0000Pa＝速さ分7500.0000＋高さ分20000.0000）とトリチェリと排水の切り分け（v=√(2gh)=5.0000m/s、排水500.0000s、半分の高さは146.4466sで半分の時間ではない。有限タンクは5.0252m/s）とピトー管と揚力の切り分け（空気540Paから30.0000m/s・Mach0.0882で非圧縮が通る、揚力は315.0000Pa・6300.0000N、等時間通過の3075.0000Nは前提が誤り）を監査し、グラフ（Δp=7500.0000v1²の放物線、排水の放物線、p2の下向き放物線とpv到達14.4370m/s）・罠8つ（直径比で1500.0000Pa・差の2乗で4500.0000Pa・½なしで15000.0000Pa・√(gh)で3.5355m/s・半分の時間250.0000s・粘性管で0Pa・等時間通過3075.0000N・ゲージ誤読−7500.0000Pa）・逆算測定（Δp→v2=4.0000m/s、液柱→7500.0000Pa、v→h=1.2500m、比→D2=5.0000cm）・変化と極限（キャビテーション上限v1c=3.6092m/s、比16では127500.0000Paが不可能で上限0.8754m/s、MO管では損失1000.0000Paが動圧の128.0000倍）まで進める。MOとは違い、MOは粘性損失が圧力差を食う監査で、本問は損失のない理想流で速さと圧力が釣り合う監査。MNとは違い、MNは表面の曲がりが生む静的な圧力差の監査で、本問は流れの速さが生む動的な圧力差の監査。IRとは違い、IRは仕事とエネルギーの監査で、本問のベルヌーイの式は単位体積あたりのエネルギー保存を流れに沿って書いたもの。</p>
+  <p><a href="content/mechanics/bernoulli-continuity-audit-map.html">切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-bernoulli-continuity-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3301,6 +3308,8 @@
       p.comboSurfaceTensionAuditMapDone ? '進捗：組み合わせ問題MN：切り分けマップ第173問 表面張力と毛管現象の監査——表面が曲がりと上昇を切り分ける：切り分けマップ→表面張力の監査→ラプラス圧の監査→毛管上昇の監査→接触角とぬれの監査→毛管長とボンド数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MN：切り分けマップ第173問 表面張力と毛管現象の監査——表面が曲がりと上昇を切り分ける：切り分けマップ→表面張力の監査→ラプラス圧の監査→毛管上昇の監査→接触角とぬれの監査→毛管長とボンド数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-viscosity-pipe-flow-audit-map').textContent =
       p.comboViscosityPipeFlowAuditMapDone ? '進捗：組み合わせ問題MO：切り分けマップ第174問 粘性と管流の監査——圧力差が流量を切り分ける：切り分けマップ→粘性の監査→ポアズイユ流の監査→力の釣り合いとレイノルズ数の監査→管の抵抗の監査→終端速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MO：切り分けマップ第174問 粘性と管流の監査——圧力差が流量を切り分ける：切り分けマップ→粘性の監査→ポアズイユ流の監査→力の釣り合いとレイノルズ数の監査→管の抵抗の監査→終端速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-bernoulli-continuity-audit-map').textContent =
+      p.comboBernoulliContinuityAuditMapDone ? '進捗：組み合わせ問題MP：切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MP：切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3713,6 +3722,7 @@
     document.getElementById('progress-combo-plasma-fusion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-surface-tension-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-viscosity-pipe-flow-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-bernoulli-continuity-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
