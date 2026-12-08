@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MX：切り分けマップ第183問 相図と三重点の監査——圧力と温度が相を切り分ける：切り分けマップ→三重点と相律の監査→クラペイロンの監査→融解曲線と圧力融解の監査→臨界点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MX：切り分けマップ第183問 相図と三重点の監査——圧力と温度が相を切り分ける：切り分けマップ→三重点と相律の監査→クラペイロンの監査→融解曲線と圧力融解の監査→臨界点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>相図と三重点を監査します。設定は純物質の水で、温度 T と圧力 p の平面（相図）で固体・液体・気体の3つの相が3本の相境界で切り分けられます。定数はモデル値として R = 8.314 J/(mol·K)、モル質量 M = 18.015 g/mol、g = 9.80 m/s<sup>2</sup>、三重点 Tt = 273.16 K（0.01℃）・pt = 611.657 Pa、通常の融点273.15 K（1 atm）、通常の沸点373.15 K（1 atm）、臨界点 Tc = 647.096 K・pc = 22.064 MPa・臨界密度322 kg/m<sup>3</sup>、潜熱は融解 Lfus = 6.0000 kJ/mol、蒸発 Lvap（100℃）= 40.7000 kJ/mol、蒸発 Lvap（三重点）= 45.0000 kJ/mol、昇華 Lsub = 51.0000 kJ/mol、密度は氷917 kg/m<sup>3</sup>・水1000 kg/m<sup>3</sup> と明記します。求めるものは、(1) 三重点と相律、(2) 相境界の傾き（クラペイロン式）、(3) 融解曲線と圧力融解、(4) 臨界点、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、融解曲線の傾きは <strong>−13.4712 MPa/K</strong>、+100 MPa で融点は <strong>−7.4232 K</strong> 下がり、スケーターの圧力で下がるのは <strong>−0.5092 K</strong> だけ、0.5 atm の沸点は <strong>81.2739℃</strong>、臨界圧縮因子は <strong>Zc = 0.2294</strong> です。核心は、<strong>圧力と温度が相を切り分ける</strong>という切り分けです。MV（第181問）とは違い、MVは蒸気圧曲線と沸騰条件の監査で、本問は3曲線の交点（三重点）と傾きの符号・臨界点まで含む相図全体の監査です。MW（第182問）とは違い、MWは溶質が相平衡をずらす監査で、本問は純物質の相境界そのものの監査です。IZ（第81問）とは違い、IZは単一相の状態方程式 pV = nRT の経路の監査で、本問は相共存の監査です。IJ（第65問）とは違い、IJは相転移の熱量と横ばいの監査で、本問は横ばいの温度が圧力でどう動くかの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「融解曲線の傾きは正」</strong>という思い込みです。水は融けると体積が −8.3000% 縮むので ΔV が負で、傾きは −13.4712 MPa/K と負です。2つ目は、<strong>「スケートの刃の圧力で氷が融ける」</strong>という説明です。70 kg・接触面積1.0×10<sup>−4</sup> m<sup>2</sup>（モデル値）では圧力6.8600 MPa で融点は −0.5092 K しか下がらず、−5℃の氷は融けません。3つ目は、<strong>「三重点は通常の融点と同じ」</strong>という思い込みです。三重点は273.16 K・611.657 Pa で自由度 F = 0、通常の融点は1 atm での273.15 K で、定義が違います。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、クラペイロン式 dp/dT = L/(T·ΔV)、クラウジウス–クラペイロン式（潜熱 L 一定モデル）ln(p2/p1) = −(L/R)(1/T2 − 1/T1)、ギブスの相律 F = C − P + 2（純物質は C = 1）、臨界圧縮因子 Zc = pcVc/(RTc)、ファンデルワールス式の臨界定数 b = RTc/(8pc)・a = 27R<sup>2</sup>Tc<sup>2</sup>/(64pc)・Vc = 3b・Zc = 0.3750、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。Lsub = Lfus + Lvap の等式（ヘスの法則）は同じ温度（三重点）でのみ成り立ち、100℃の Lvap を足すと温度がずれて一致しません。定L近似は近似であり、25℃では実測とずれます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>三重点と相律</td><td>Tt=273.16 K・pt=611.657 Pa・F=0</td><td>F=C−P+2</td></tr>
+<tr><td>融解曲線の傾き</td><td>−13.4712 MPa/K・dT/dp=−0.0742 K/MPa</td><td>L/(T·ΔV)、ΔV&lt;0</td></tr>
+<tr><td>圧力融解</td><td>+100 MPaで−7.4232 K・スケーター−0.5092 K</td><td>ΔT=Δp/(dp/dT)</td></tr>
+<tr><td>沸点の圧力依存</td><td>0.5 atmで81.2739℃・2.0 atmで120.8153℃</td><td>クラウジウス–クラペイロン</td></tr>
+<tr><td>臨界点</td><td>Zc=0.2294（vdWは0.3750）・Vc=5.5947×10<sup>−5</sup> m<sup>3</sup>/mol</td><td>pcVc/(RTc)</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="colligative-properties-audit-map.html">組み合わせ問題MW：切り分けマップ第182問 沸点上昇と凝固点降下の監査——溶質が相平衡を切り分ける：切り分けマップ→蒸気圧降下の監査→沸点上昇の監査→凝固点降下の監査→電解質とi因子の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MWとは違い、MWは溶質が相平衡をずらす監査で、本問は純物質の相境界そのものの監査です。MWでずれた沸点・凝固点は、本問の相境界の上の点として読み直せます）、<a href="vapor-pressure-audit-map.html">組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MVとは違い、MVは蒸気圧曲線と沸騰条件の監査で、本問は3曲線の交点と傾きの符号・臨界点まで含む相図全体の監査です。橋渡し量は蒸気圧と沸点で、MVのアントワン式の値90.1268℃・120.8076℃と本問の定Lモデル90.1234℃・120.8153℃は0.01 K以内で一致します）、<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZは単一相の pV = nRT の経路の監査で、本問は相共存の監査です。気体のモル体積 Vg = RT/p は両問で同じ量として引き継ぎます）、<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（IJとは違い、IJは相転移の熱量と横ばいの監査で、本問は横ばいの温度が圧力でどう動くかの監査です。潜熱は両問で同じ量として引き継ぎます）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で三重点と相律を監査します。③でクラペイロンの傾きを監査します。④で融解曲線と圧力融解を監査します。⑤で臨界点を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。T・p・L・ΔV・F・Zc の6つの橋渡し量が8つの監査をつなぎます。T・p→相の切り分けと進み、L と ΔV が傾きへ、傾きが圧力融解と沸点へ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②三重点と相律の監査</td><td>F=C−P+2</td><td>F=0・Lsub=51.0000 kJ/mol</td><td><strong>0.0000</strong></td></tr>
+<tr><td>③クラペイロンの監査</td><td>dp/dT=L/(T·ΔV)</td><td>−13.4712 MPa/K</td><td><strong>−13.4712</strong></td></tr>
+<tr><td>④融解曲線と圧力融解の監査</td><td>ΔT=Δp/(dp/dT)</td><td>+10 MPaで−0.7423 K</td><td><strong>−0.7423</strong></td></tr>
+<tr><td>⑤臨界点の監査</td><td>Zc=pcVc/(RTc)</td><td>Zc=0.2294</td><td><strong>0.2294</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>沸点・昇華圧・融解曲線・折れ点</td><td>傾き比3779.3517</td><td><strong>3779.3517</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>スケーター−0.5092 K</td><td><strong>−0.5092</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>67.3561 MPa</td><td><strong>67.3561</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>pt未満・Tc・傾きの符号</td><td>0.5 atmで81.2739℃</td><td><strong>81.2739</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-phaseDiagramAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。F=0.0000、融解の傾き−13.4712MPa/K、+10MPaで−0.7423K、Zc=0.2294、傾き比3779.3517、スケーター−0.5092K、逆算67.3561MPa、0.5atmで81.2739℃と橋渡し量の棒（Lsub・ΔV・傾き比・Zc）。"></svg>
+<script type="application/json" id="scene-phaseDiagramAuditMap-map">{"type":"phaseDiagramAuditMap","R":8.314,"M":18.015,"g":9.8,"Tt":273.16,"pt":611.657,"Tm":273.15,"Tb":373.15,"p0":101325,"Tc":647.096,"pc":22064000,"rhoC":322,"Lf":6000,"Lv100":40700,"LvT":45000,"rhoIce":917,"rhoWater":1000,"skaterM":70,"skaterArea":0.0001,"psat25Real":3169,"normL":10000,"normDV":0.000005,"normT":278.7,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② 三重点と相律の監査：3相が共存する点は1つだけ</h2>
+<p>三重点と相律を監査します。ギブスの相律は F = C − P + 2 です。純物質は成分 C = 1 なので、1相では F = 2（T と p を自由に選べる）、2相共存では F = 1（相境界の曲線の上だけ）、3相共存では F = 0 となり、温度も圧力も選べず三重点 Tt = 273.16 K・pt = 611.657 Pa の1点に決まります。通常の融点273.15 K との差は0.0100 K です。クラペイロン式で pt から1 atm まで融解曲線をたどると温度のずれは −0.0075 K と見積もられ、0.0100 K と同じ桁で符号も合いますが、−0.0075 と −0.0100 は等しくありません。三重点（真空中の純水の3相共存）と通常の融点（1 atm の空気中での融解）は定義が違う量であり、桁の一致だけを主張します。潜熱も三重点でそろえます。Lsub = Lfus + Lvap（三重点）= 6.0000 + 45.0000 = 51.0000 kJ/mol です（ヘスの法則は同じ温度でのみ成り立ちます）。kg換算では Lfus = 333.0558 kJ/kg、Lvap（100℃）= 2259.2284 kJ/kg、Lsub = 2830.9742 kJ/kg です。切り分けの核心は、F が相の数で決まることです。F = 0 が三重点の1点に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>自由度F</td><td>1相2・2相1・3相0</td><td>F=C−P+2（C=1）</td></tr><tr><td>三重点</td><td>273.16 K・611.657 Pa</td><td>F=0の1点</td></tr><tr><td>通常の融点との差</td><td>0.0100 K（クラペイロンの見積り−0.0075 K）</td><td>定義が違う・桁だけ一致</td></tr><tr><td>潜熱</td><td>Lsub=51.0000 kJ/mol・2830.9742 kJ/kg</td><td>Lfus+Lvap（三重点）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-phaseDiagramAuditMap-triple" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="三重点と相律の監査。Fは2・1・0、温度は273.1600K対273.1500K、圧力は611.6570Pa対101325.0000Pa、潜熱は6.0000・45.0000・51.0000kJ/mol。"></svg>
+<script type="application/json" id="scene-phaseDiagramAuditMap-triple">{"type":"phaseDiagramAuditMap","R":8.314,"M":18.015,"g":9.8,"Tt":273.16,"pt":611.657,"Tm":273.15,"Tb":373.15,"p0":101325,"Tc":647.096,"pc":22064000,"rhoC":322,"Lf":6000,"Lv100":40700,"LvT":45000,"rhoIce":917,"rhoWater":1000,"skaterM":70,"skaterArea":0.0001,"psat25Real":3169,"normL":10000,"normDV":0.000005,"normT":278.7,"phase":"triple"}</script>
+<p>三重点と相律の監査をします。決め手は「相の数と自由度の切り分け」です。F = 0 が三重点の1点に戻る往復と、−0.0075 K と0.0100 K は桁だけの一致で等しくない判定が監査点です。監査の手順は「F=C−P+2と言ったか」「三重点は273.16K・611.657Paと言ったか」「通常の融点とは定義が違うと言ったか」です。次の③では、相境界の傾きを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>F = 0、Tt = 273.16 K、pt = 611.657 Pa、Lsub = 51.0000 kJ/mol です。次の③では、クラペイロンの傾きを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Fは1相で2・2相で1・3相で0、三重点は273.16K・611.657Pa、通常の融点との差0.0100K（クラペイロンの見積り−0.0075Kは桁だけ一致で定義が違う）、Lsub=51.0000kJ/mol・2830.9742kJ/kg、Lfus=333.0558kJ/kg・Lvap100=2259.2284kJ/kgを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ クラペイロンの監査：傾きの符号はΔVで決まる</h2>
+<p>クラペイロンの傾きを監査します。相境界の傾きは dp/dT = L/(T·ΔV) です。融解では氷のモル体積 Vice = 1.9646×10<sup>−5</sup> m<sup>3</sup>/mol（19.6456 cm<sup>3</sup>/mol）、水のモル体積 Vliq = 1.8015×10<sup>−5</sup> m<sup>3</sup>/mol（18.0150 cm<sup>3</sup>/mol）で、ΔV = −1.6306 cm<sup>3</sup>/mol と負です。融けると体積は −8.3000% 縮み、凍ると +9.0513% 膨らみます。傾きは dp/dT = −13.4712 MPa/K、逆数は dT/dp = −0.0742 K/MPa です。蒸発では100℃で Vg = 3.0618×10<sup>−2</sup> m<sup>3</sup>/mol、ΔV = 3.0600×10<sup>−2</sup> m<sup>3</sup>/mol で、傾きは3.5644 kPa/K、dT/dp = 0.2806 K/kPa です。融解の傾きの大きさは蒸発の3779.3517倍で、相図では融解曲線はほぼ垂直に見えます。三重点では Vg = 3.7130 m<sup>3</sup>/mol で、昇華の傾き50.2847 Pa/K と蒸発の傾き44.3689 Pa/K が異なり、相境界に折れ点ができます。傾き比1.1333と潜熱比 Lsub/Lvap = 1.1333 は小数4桁で一致します（厳密には ΔV の分母 Vg−Vice と Vg−Vliq の差だけ異なりますが、差は5×10<sup>−7</sup> で4桁表示では一致します）。切り分けの核心は、傾きの符号が ΔV の符号で決まることです。傾きが L/(T·ΔV) に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>モル体積</td><td>氷19.6456・水18.0150・ΔV=−1.6306 cm³/mol</td><td>M/ρ</td></tr><tr><td>融解の傾き</td><td>−13.4712 MPa/K・dT/dp=−0.0742 K/MPa</td><td>Lfus/(T·ΔV)</td></tr><tr><td>蒸発の傾き（100℃）</td><td>3.5644 kPa/K・0.2806 K/kPa</td><td>Lvap/(T·ΔV)</td></tr><tr><td>三重点の折れ点</td><td>50.2847対44.3689 Pa/K・比1.1333</td><td>潜熱比と4桁一致</td></tr>
+</table>
+<svg class="fig" data-scene="scene-phaseDiagramAuditMap-clapeyron" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="クラペイロンの監査。モル体積19.6456・18.0150・1.6306cm³/mol、融解の傾き13.4712MPa/K、蒸発の傾き3.5644kPa/K、三重点の傾き50.2847対44.3689Pa/K、傾き比1.1333と3.7794。"></svg>
+<script type="application/json" id="scene-phaseDiagramAuditMap-clapeyron">{"type":"phaseDiagramAuditMap","R":8.314,"M":18.015,"g":9.8,"Tt":273.16,"pt":611.657,"Tm":273.15,"Tb":373.15,"p0":101325,"Tc":647.096,"pc":22064000,"rhoC":322,"Lf":6000,"Lv100":40700,"LvT":45000,"rhoIce":917,"rhoWater":1000,"skaterM":70,"skaterArea":0.0001,"psat25Real":3169,"normL":10000,"normDV":0.000005,"normT":278.7,"phase":"clapeyron"}</script>
+<p>クラペイロンの監査をします。決め手は「ΔVの符号と傾きの符号の切り分け」です。−13.4712 MPa/K が L/(T·ΔV) に戻る往復と、折れ点の傾き比1.1333が潜熱比と4桁で一致する判定が監査点です。監査の手順は「dp/dT=L/(T·ΔV)と言ったか」「水は融けると縮むと言ったか」「傾き比は4桁一致と言ったか」です。次の④では、この傾きで圧力融解を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>ΔV = −1.6306 cm<sup>3</sup>/mol、融解の傾き −13.4712 MPa/K、dT/dp = −0.0742 K/MPa、傾き比3779.3517です。次の④では、融解曲線と圧力融解を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 氷19.6456・水18.0150cm³/molでΔV=−1.6306cm³/mol（融解で−8.3000%・凍結で+9.0513%）、融解の傾き−13.4712MPa/K・dT/dp=−0.0742K/MPa、蒸発はVg=3.0618×10⁻²m³/molで3.5644kPa/K・0.2806K/kPa、傾き比3779.3517、三重点ではVg=3.7130m³/molで50.2847対44.3689Pa/K・比1.1333が潜熱比と4桁一致を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 融解曲線と圧力融解の監査：圧力で融点は少しだけ下がる</h2>
+<p>融解曲線と圧力融解を監査します。融点のずれは ΔT = Δp/(dp/dT) です。+10 MPa では ΔT = −0.7423 K、+100 MPa では −7.4232 K です。逆に −1℃で融かすには +13.4712 MPa、−5℃では +67.3561 MPa が必要です。スケーターの罠もここで監査します。質量70 kg、接触面積1.0×10<sup>−4</sup> m<sup>2</sup>（モデル値）では圧力は mg/A = 6.8600 MPa で、融点の低下は −0.5092 K だけです。−5℃の氷を融かすには接触面積が1.0185×10<sup>−5</sup> m<sup>2</sup>（0.1018 cm<sup>2</sup>）まで小さくなければならず、刃の圧力だけでは説明できません。通常の物質（モデル値 L = 10 kJ/mol、ΔV = +5 cm<sup>3</sup>/mol、T = 278.7 K）では傾きは +7.1762 MPa/K と正で、+100 MPa で融点は +13.9350 K 上がります。水の負の傾きは、氷が水より軽いことによる異常です。切り分けの核心は、圧力の効果が傾きの逆数で決まることです。ΔT が Δp/(dp/dT) に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>融点のずれ</td><td>+10 MPaで−0.7423 K・+100 MPaで−7.4232 K</td><td>Δp/(dp/dT)</td></tr><tr><td>必要な圧力</td><td>−1℃で13.4712 MPa・−5℃で67.3561 MPa</td><td>ΔT×(dp/dT)</td></tr><tr><td>スケーター</td><td>6.8600 MPa・−0.5092 K・必要面積0.1018 cm²</td><td>mg/A</td></tr><tr><td>通常物質</td><td>+7.1762 MPa/K・+100 MPaで+13.9350 K</td><td>ΔV&gt;0で正</td></tr>
+</table>
+<svg class="fig" data-scene="scene-phaseDiagramAuditMap-melting" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="融解曲線と圧力融解の監査。ΔTは0.7423Kと7.4232K、必要な圧力13.4712MPaと67.3561MPa、スケーター6.8600MPaと0.1018cm²、通常物質7.1762MPa/K対13.4712MPa/K。"></svg>
+<script type="application/json" id="scene-phaseDiagramAuditMap-melting">{"type":"phaseDiagramAuditMap","R":8.314,"M":18.015,"g":9.8,"Tt":273.16,"pt":611.657,"Tm":273.15,"Tb":373.15,"p0":101325,"Tc":647.096,"pc":22064000,"rhoC":322,"Lf":6000,"Lv100":40700,"LvT":45000,"rhoIce":917,"rhoWater":1000,"skaterM":70,"skaterArea":0.0001,"psat25Real":3169,"normL":10000,"normDV":0.000005,"normT":278.7,"phase":"melting"}</script>
+<p>融解曲線と圧力融解の監査をします。決め手は「傾きの逆数と圧力の効果の切り分け」です。−7.4232 K が Δp/(dp/dT) に戻る往復と、スケーターでは −5℃は融けない判定が監査点です。監査の手順は「ΔT=Δp/(dp/dT)と言ったか」「水は圧力で融点が下がると言ったか」「通常物質は逆と言ったか」です。次の⑤では、相境界の終点である臨界点を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>ΔT = −0.7423 K（+10 MPa）、必要な圧力67.3561 MPa（−5℃）、スケーター −0.5092 K、通常物質 +7.1762 MPa/K です。次の⑤では、臨界点を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ +10MPaで−0.7423K・+100MPaで−7.4232K、−1℃で13.4712MPa・−5℃で67.3561MPaが必要、スケーターは6.8600MPaで−0.5092Kだけ（必要面積0.1018cm²）、通常物質は+7.1762MPa/Kで+100MPaで+13.9350Kを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 臨界点の監査：液体と気体の区別が消える点</h2>
+<p>臨界点を監査します。蒸発の相境界は臨界点 Tc = 647.096 K・pc = 22.064 MPa で終わります。臨界密度322 kg/m<sup>3</sup> から臨界モル体積は Vc = 5.5947×10<sup>−5</sup> m<sup>3</sup>/mol（55.9472 cm<sup>3</sup>/mol）で、臨界圧縮因子は Zc = pcVc/(RTc) = 0.2294 です。ファンデルワールス式は Zc = 0.3750 を予測し、水の実測はその0.6119倍です。vdW定数は b = 3.0479×10<sup>−5</sup> m<sup>3</sup>/mol、a = 0.5534 Pa·m<sup>6</sup>/mol<sup>2</sup> で、vdWの Vc = 3b = 9.1438×10<sup>−5</sup> m<sup>3</sup>/mol（91.4378 cm<sup>3</sup>/mol）は実測の1.6344倍です。臨界点に近づくと ΔV（蒸発）と Lvap がともに0に近づき、メニスカスが消えます。傾き dp/dT = L/(T·ΔV) は分子と分母がともに0に近づくため有限の値に近づきます。Tc より上では沸騰という現象がなく、超臨界流体になります。切り分けの核心は、相境界に終点があることです。Zc が pcVc/(RTc) に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>臨界点</td><td>Tc=647.096 K・pc=22.064 MPa・322 kg/m³</td><td>相境界の終点</td></tr><tr><td>VcとZc</td><td>5.5947×10<sup>−5</sup> m³/mol・Zc=0.2294</td><td>pcVc/(RTc)</td></tr><tr><td>vdW予測</td><td>Zc=0.3750・Vc=9.1438×10<sup>−5</sup> m³/mol（1.6344倍）</td><td>b=RTc/(8pc)・Vc=3b</td></tr><tr><td>vdW定数</td><td>b=3.0479×10<sup>−5</sup> m³/mol・a=0.5534 Pa·m⁶/mol²</td><td>臨界定数</td></tr>
+</table>
+<svg class="fig" data-scene="scene-phaseDiagramAuditMap-critical" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="臨界点の監査。Zcは0.2294対0.3750、Vcは55.9472対91.4378cm³/mol、密度322.0000対1000.0000kg/m³、温度647.0960対373.1500K。"></svg>
+<script type="application/json" id="scene-phaseDiagramAuditMap-critical">{"type":"phaseDiagramAuditMap","R":8.314,"M":18.015,"g":9.8,"Tt":273.16,"pt":611.657,"Tm":273.15,"Tb":373.15,"p0":101325,"Tc":647.096,"pc":22064000,"rhoC":322,"Lf":6000,"Lv100":40700,"LvT":45000,"rhoIce":917,"rhoWater":1000,"skaterM":70,"skaterArea":0.0001,"psat25Real":3169,"normL":10000,"normDV":0.000005,"normT":278.7,"phase":"critical"}</script>
+<p>臨界点の監査をします。決め手は「相境界の終点とZcの切り分け」です。Zc = 0.2294 が pcVc/(RTc) に戻る往復と、vdWの0.3750とは一致しない判定が監査点です。監査の手順は「Zc=pcVc/(RTc)と言ったか」「Tcより上では沸騰がないと言ったか」「LとΔVがともに0に近づくと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Tc = 647.096 K、pc = 22.064 MPa、Vc = 55.9472 cm<sup>3</sup>/mol、Zc = 0.2294 です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Tc=647.096K・pc=22.064MPa・臨界密度322kg/m³、Vc=5.5947×10⁻⁵m³/mol（55.9472cm³/mol）でZc=0.2294、vdWはZc=0.3750（実測は0.6119倍）・b=3.0479×10⁻⁵m³/mol・a=0.5534Pa·m⁶/mol²・Vc=9.1438×10⁻⁵m³/mol（1.6344倍）、Tc→でLとΔVがともに0に近づくを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：曲線の形と折れ点</h2>
+<p>グラフを監査します。Aは沸点–圧力図（定Lモデル）で、点 (0.5 atm, 81.2739℃)、(0.7 atm, 90.1234℃)、(1.5 atm, 111.9006℃)、(2.0 atm, 120.8153℃) を通ります。MVのアントワン式の値90.1268℃・120.8076℃とは0.01 K以内で一致します（定Lモデルとアントワン式は別の近似であり、厳密な一致は主張しません）。120℃の蒸気圧は1.9491 atm（197494.8207 Pa）、90℃では0.6968 atm です。Bは昇華圧–温度図で、点 (−20℃, 103.6599 Pa)、(−10℃, 260.3284 Pa)、(−5℃, 402.0607 Pa)、(0℃, 611.1543 Pa) を通り、三重点 (0.01℃, 611.657 Pa) に届きます。Cは融解曲線で、水は (100 MPa, −7.4232℃) へ下がり、通常物質は (100 MPa, +13.9350℃) へ上がります。Dは三重点の折れ点の接線で、ΔT = 10 K で昇華側1114.5044 Pa、蒸発側1055.3457 Pa と開きます。定L近似の誤差も見ます。25℃の蒸気圧は定Lモデルで3736.8049 Pa、実測3169 Pa で、定L近似は過大評価です。0℃でも831.4994 Pa と三重点の611.657 Pa より大きく、潜熱が温度で変わることの顔です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 沸点–圧力</td><td>81.2739・90.1234・111.9006・120.8153℃</td><td>定Lモデル・MVと0.01K以内</td></tr><tr><td>B: 昇華圧</td><td>103.6599・260.3284・402.0607・611.1543 Pa</td><td>三重点から定L</td></tr><tr><td>C: 融解曲線</td><td>水−7.4232℃・通常物質+13.9350℃（100 MPa）</td><td>傾きの符号</td></tr><tr><td>D: 折れ点</td><td>1114.5044対1055.3457 Pa（ΔT=10 K）</td><td>接線の開き</td></tr>
+</table>
+<svg class="fig" data-scene="scene-phaseDiagramAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは沸点−圧力（81.2739対120.8153℃）、Bは昇華圧（103.6599対611.6570Pa）、Cは融解曲線（−7.4232対13.9350℃）、Dは折れ点の接線（1114.5044対1055.3457Pa）。"></svg>
+<script type="application/json" id="scene-phaseDiagramAuditMap-graph">{"type":"phaseDiagramAuditMap","R":8.314,"M":18.015,"g":9.8,"Tt":273.16,"pt":611.657,"Tm":273.15,"Tb":373.15,"p0":101325,"Tc":647.096,"pc":22064000,"rhoC":322,"Lf":6000,"Lv100":40700,"LvT":45000,"rhoIce":917,"rhoWater":1000,"skaterM":70,"skaterArea":0.0001,"psat25Real":3169,"normL":10000,"normDV":0.000005,"normT":278.7,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの点が定Lモデルの式に戻る往復、Cで水と通常物質の向きが逆である判定、Dの接線が開く判定が監査点です。監査の手順は「AはMVと0.01K以内の一致と言ったか」「Cは符号が逆と言ったか」「定L近似は25℃で過大評価と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点81.2739℃、Bの点103.6599 Pa、Cの点 −7.4232℃、Dの点1114.5044 Pa です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは0.5atmで81.2739℃・0.7atmで90.1234℃・1.5atmで111.9006℃・2.0atmで120.8153℃（MVと0.01K以内）、120℃で1.9491atm・90℃で0.6968atm、Bは−20℃で103.6599Pa・−10℃で260.3284Pa・−5℃で402.0607Pa・0℃で611.1543Pa、Cは100MPaで水−7.4232℃・通常物質+13.9350℃、DはΔT=10Kで1114.5044対1055.3457Pa、定L近似は25℃で3736.8049Pa対実測3169Pa・0℃で831.4994Paを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：符号・温度の取り違え・モデルの範囲</h2>
+<p>罠を監査します。罠①は融解曲線の傾きを正とすることです。ΔV &gt; 0 と思い込むと +13.4712 MPa/K となりますが、水は融けると縮むので正しくは −13.4712 MPa/K です（符号だけの取り違えです）。罠②はスケーターの圧力で −5℃の氷が融けると思うことです。融点の低下は −0.5092 K だけです（5.0000 K に対して9.8187倍の過大評価です）。罠③は Lsub = Lfus + Lvap（100℃）とすることです。2592.2842 kJ/kg となりますが、正しくは2830.9742 kJ/kg で、差238.6900 kJ/kg は潜熱の温度依存の分です（ヘスの法則は同じ温度でのみ成り立ちます）。罠④は三重点を通常の融点と同一視することです。三重点の圧力は611.657 Pa で1 atm（101325 Pa）ではなく、温度も273.16 K で273.15 K とは定義が違います。罠⑤は pt 未満でも液体が存在すると思うことです。611.657 Pa 未満では液体は安定でなく、昇華だけが起こります（凍結乾燥で先に融けることはありません）。罠⑥は水の Zc をvdWの0.3750とすることです。実測は0.2294です。罠⑦は沸点が100℃で固定と思うことです。0.5 atm では81.2739℃、2.0 atm では120.8153℃です。罠⑧は定L近似を厳密と思うことです。25℃では3736.8049 Pa と実測3169 Pa からずれます。符号・温度の取り違え・モデルの範囲の3つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①傾きの符号</td><td>+13.4712（正−13.4712 MPa/K）</td><td>ΔV&lt;0で負</td></tr><tr><td>②スケーターで融ける</td><td>5.0000 K（正0.5092 K）</td><td>9.8187倍の過大評価</td></tr><tr><td>③Lsubの温度違い</td><td>2592.2842（正2830.9742 kJ/kg）</td><td>差238.6900は温度依存</td></tr><tr><td>④三重点=通常の融点</td><td>101325 Pa（正611.657 Pa）</td><td>273.16 K・F=0</td></tr><tr><td>⑤pt未満で液体あり</td><td>103.6599 Paで液体あり（正611.657 Pa必要）</td><td>昇華だけ</td></tr><tr><td>⑥vdWのZc</td><td>0.3750（正0.2294）</td><td>実測は0.6119倍</td></tr><tr><td>⑦沸点は100℃固定</td><td>100.0000℃（正81.2739℃・0.5 atm）</td><td>圧力で変わる</td></tr><tr><td>⑧定L近似は厳密</td><td>3736.8049 Pa（正3169 Pa）</td><td>潜熱は温度依存</td></tr>
+</table>
+<svg class="fig" data-scene="scene-phaseDiagramAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①+13.4712対−13.4712、②5.0000対0.5092、③2592.2842対2830.9742、④101325.0000対611.6570、⑤103.6599対611.6570、⑥0.3750対0.2294、⑦100.0000対81.2739、⑧3736.8049対3169.0000。"></svg>
+<script type="application/json" id="scene-phaseDiagramAuditMap-trap">{"type":"phaseDiagramAuditMap","R":8.314,"M":18.015,"g":9.8,"Tt":273.16,"pt":611.657,"Tm":273.15,"Tb":373.15,"p0":101325,"Tc":647.096,"pc":22064000,"rhoC":322,"Lf":6000,"Lv100":40700,"LvT":45000,"rhoIce":917,"rhoWater":1000,"skaterM":70,"skaterArea":0.0001,"psat25Real":3169,"normL":10000,"normDV":0.000005,"normT":278.7,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。符号・温度の取り違え・モデルの範囲という3種類の往復が監査点です。監査の手順は「傾きはΔVの符号と言ったか」「ヘスは同じ温度と言ったか」「pt未満では昇華だけと言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の倍率は9.8187・1.0921・165.6566・5.9006・1.6344・1.2304・1.1792です（①は符号だけの取り違えです）。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 傾きを+13.4712MPa/Kとして（正−13.4712）、スケーターで5.0000K融けるとして（正0.5092K）、Lsubを2592.2842kJ/kgとして（正2830.9742・差238.6900）、三重点を101325Paとして（正611.657Pa）、103.6599Paで液体ありとして（正611.657Pa必要）、Zcを0.3750として（正0.2294）、沸点を100.0000℃として（正81.2739℃）、定L近似を3736.8049Paとして（正3169Pa）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：ずれと傾きから元の量へ戻る</h2>
+<p>逆算測定を監査します。融点のずれ ΔT = −5 K を測れば、必要な圧力は Δp = ΔT×(dp/dT) = 67.3561 MPa と戻ります。沸点120℃からは蒸気圧 p = 1.9491 atm と戻ります。三重点の折れ点の傾き比1.1333からは潜熱比 Lsub/Lvap = 1.1333 と戻ります（小数4桁での一致であり、ΔV の分母の差は4桁表示に現れません）。Zc = 0.2294 と Tc・pc からは Vc = ZcRTc/pc = 5.5947×10<sup>−5</sup> m<sup>3</sup>/mol と戻り、臨界密度 M/Vc = 322 kg/m<sup>3</sup> も戻ります。4つの経路が元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。融点のずれが1%大きいと逆算した圧力も1%大きく、沸点が1 K 大きいと圧力は dT/dp = 0.2806 K/kPa の逆数で約3.5644 kPa 大きくなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>融点のずれ→圧力</td><td>ΔT=−5 K→67.3561 MPa</td><td>ΔT×(dp/dT)</td></tr><tr><td>沸点→圧力</td><td>120℃→1.9491 atm</td><td>定Lモデルの逆算</td></tr><tr><td>傾き比→潜熱比</td><td>1.1333→Lsub/Lvap=1.1333</td><td>4桁で一致</td></tr><tr><td>Zc→Vc→密度</td><td>Vc=5.5947×10<sup>−5</sup> m³/mol・322 kg/m³</td><td>ZcRTc/pc・M/Vc</td></tr>
+</table>
+<svg class="fig" data-scene="scene-phaseDiagramAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。ΔT=−5Kから67.3561MPa、120℃から1.9491atm、傾き比1.1333から潜熱比1.1333、ZcからVc=55.9472cm³/molと臨界密度322.0000kg/m³へ戻る。"></svg>
+<script type="application/json" id="scene-phaseDiagramAuditMap-inverse">{"type":"phaseDiagramAuditMap","R":8.314,"M":18.015,"g":9.8,"Tt":273.16,"pt":611.657,"Tm":273.15,"Tb":373.15,"p0":101325,"Tc":647.096,"pc":22064000,"rhoC":322,"Lf":6000,"Lv100":40700,"LvT":45000,"rhoIce":917,"rhoWater":1000,"skaterM":70,"skaterArea":0.0001,"psat25Real":3169,"normL":10000,"normDV":0.000005,"normT":278.7,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。67.3561 MPa と1.9491 atm へ戻る往復と、傾き比から潜熱比への4桁一致の判定が監査点です。監査の手順は「Δp=ΔT×(dp/dT)と言ったか」「4桁一致と言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>67.3561 MPa、1.9491 atm、潜熱比1.1333、Vc = 55.9472 cm<sup>3</sup>/mol です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ ΔT=−5Kから67.3561MPa、120℃から1.9491atm、傾き比1.1333から潜熱比1.1333（4桁一致）、Zc=0.2294からVc=5.5947×10⁻⁵m³/mol・臨界密度322kg/m³、感度はΔT+1%でΔp+1%・沸点+1Kで約3.5644kPaを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：相境界の切れ目</h2>
+<p>変化と極限を監査します。圧力を pt に上から近づけると液体の温度範囲は三重点の1点へ縮み、pt 未満ではどの温度でも液体は安定でなく、昇華圧は −20℃で103.6599 Pa、−10℃で260.3284 Pa、−5℃で402.0607 Pa と pt 未満にとどまります。温度を Tc に近づけると ΔV（蒸発）と Lvap がともに0に近づき、傾き dp/dT = L/(T·ΔV) は分子と分母がともに0に近づくため有限の値に近づきます。Tc より上では沸騰がなく超臨界流体になります。沸点は圧力とともに単調に上がり、0.5 atm で81.2739℃、0.7 atm で90.1234℃、1.5 atm で111.9006℃、2.0 atm で120.8153℃です。融点は水では圧力で下がり（+100 MPa で −7.4232 K）、通常物質では上がります（+13.9350 K）。極限では、三重点と臨界点が相境界の2つの切れ目です。圧力と温度の切り分けは、T・p・L・ΔV・F・Zc という橋渡し量と、三重点と臨界点という2つの切れ目で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ptへの接近</td><td>昇華圧103.6599・260.3284・402.0607 Pa（pt未満）</td><td>液体なし・昇華だけ</td></tr><tr><td>Tcへの接近</td><td>L→0・ΔV→0・傾きは有限</td><td>Tcより上は超臨界</td></tr><tr><td>沸点の変化</td><td>81.2739・90.1234・111.9006・120.8153℃</td><td>圧力で単調増加</td></tr><tr><td>融点の変化</td><td>水−7.4232 K・通常物質+13.9350 K</td><td>傾きの符号</td></tr>
+</table>
+<svg class="fig" data-scene="scene-phaseDiagramAuditMap-varylimit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。沸点81.2739・90.1234・111.9006・120.8153℃、昇華圧103.6599・260.3284・402.0607Pa、融点のずれ0.7423Kと7.4232K。"></svg>
+<script type="application/json" id="scene-phaseDiagramAuditMap-varylimit">{"type":"phaseDiagramAuditMap","R":8.314,"M":18.015,"g":9.8,"Tt":273.16,"pt":611.657,"Tm":273.15,"Tb":373.15,"p0":101325,"Tc":647.096,"pc":22064000,"rhoC":322,"Lf":6000,"Lv100":40700,"LvT":45000,"rhoIce":917,"rhoWater":1000,"skaterM":70,"skaterArea":0.0001,"psat25Real":3169,"normL":10000,"normDV":0.000005,"normT":278.7,"phase":"varylimit"}</script>
+<p>変化と極限の監査をします。決め手は「相境界の切れ目」です。pt 未満で昇華圧が pt 未満にとどまる往復と、Tc で L と ΔV がともに0に近づく判定が監査点です。監査の手順は「pt未満では液体なしと言ったか」「Tcより上では沸騰がないと言ったか」「水と通常物質で向きが逆と言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>圧力と温度が相を切り分けます。傾きの符号は ΔV で決まり、三重点と臨界点が相境界の切れ目です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ pt未満では液体なしで昇華圧は−20℃で103.6599Pa・−10℃で260.3284Pa・−5℃で402.0607Pa、Tc→でLとΔVがともに0に近づき傾きは有限・Tcより上は超臨界、沸点は81.2739・90.1234・111.9006・120.8153℃と単調増加、融点は水−7.4232K・通常物質+13.9350Kを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：相図と三重点を監査しました。②三重点と相律では、F = 0 が三重点の1点に決まることを見ました。③クラペイロンでは、ΔV の符号が傾きの符号を決め、融解の傾きが −13.4712 MPa/K であることを見ました。④圧力融解では、+100 MPa で −7.4232 K、スケーターでは −0.5092 K だけであることを見ました。⑤臨界点では、Zc = 0.2294 がvdWの0.3750と一致しないことを見ました。⑥グラフでは、沸点・昇華圧・融解曲線・折れ点の形を見ました。⑦罠では、符号・温度の取り違え・モデルの範囲など8つの取り違えを数値で見ました。⑧逆算では、ずれと傾きから元の量へ戻る往復を見ました。⑨変化と極限では、三重点と臨界点という2つの切れ目を見ました。圧力と温度が相を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="colligative-properties-audit-map.html">組み合わせ問題MW：切り分けマップ第182問 沸点上昇と凝固点降下の監査——溶質が相平衡を切り分ける：切り分けマップ→蒸気圧降下の監査→沸点上昇の監査→凝固点降下の監査→電解質とi因子の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MWとは違い、MWは溶質が相平衡をずらす監査で、本問は純物質の相境界そのものの監査です。MWでずれた沸点・凝固点は、本問の相境界の上の点として読み直せます）、<a href="vapor-pressure-audit-map.html">組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MVとは違い、MVは蒸気圧曲線と沸騰条件の監査で、本問は3曲線の交点と傾きの符号・臨界点まで含む相図全体の監査です。橋渡し量は蒸気圧と沸点で、MVのアントワン式の値90.1268℃・120.8076℃と本問の定Lモデル90.1234℃・120.8153℃は0.01 K以内で一致します）、<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZは単一相の pV = nRT の経路の監査で、本問は相共存の監査です。気体のモル体積 Vg = RT/p は両問で同じ量として引き継ぎます）、<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（IJとは違い、IJは相転移の熱量と横ばいの監査で、本問は横ばいの温度が圧力でどう動くかの監査です。潜熱は両問で同じ量として引き継ぎます）</p>
+<p>前問：<a href="colligative-properties-audit-map.html">組み合わせ問題MW：切り分けマップ第182問 沸点上昇と凝固点降下の監査——溶質が相平衡を切り分ける：切り分けマップ→蒸気圧降下の監査→沸点上昇の監査→凝固点降下の監査→電解質とi因子の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPhaseDiagramAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
