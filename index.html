@@ -2379,6 +2379,12 @@
   <p><a href="content/mechanics/gibbs-equilibrium-audit-map.html">切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-gibbs-equilibrium-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題MZ：切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第185問。標準起電力とΔG°の切り分け（ダニエル電池Zn|Zn2+||Cu2+|Cu、E°(Zn)=−0.763V・E°(Cu)=+0.337VでE°cell=1.1000V、ΔG°=−nFE°=−212.2670kJ/molはMYのダニエル電池の値と一致、300KでRT/F=0.02585065V・傾き0.05952332V/dec・n=2で0.02976166V/dec、log10K=36.9603・K=9.1265×10³⁶でQ=KのときE=0）とネルンスト式とQの切り分け（Q=[Zn2+]/[Cu2+]、Q=0.01でE=1.1595V・ΔG=−223.7532kJ/mol、Q=1で1.1000V、Q=100でE=1.0405V・ΔG=−200.7808kJ/mol、Qが10倍ごとにEは0.02976166V減）と濃淡電池と電荷の切り分け（Cu濃淡電池はE°=0でも濃度比100でE=0.0595V・ΔG=−11.4862kJ/mol、1.0A×1hで3600C・電子0.03731150mol、Cu析出1.1856g・Zn溶解1.2197g、電気エネルギー1.100Wh=3960Jは理想化）とpH電極の切り分け（水素電極E=−0.05952332×pH V、pH7で−0.4167V・pH14で−0.8333V、傾き59.5233mV/pHは濃淡電池と同じ(RT/F)ln10）を監査し、グラフ（E−logQ直線の傾き−0.02976166V/dec・零点log10Q=36.9603は軸範囲の外、ΔG−logQ、E−pH、傾き−T）・罠8つ（ln10忘れで1.1259V・Q逆向きで1.0405V・n=1で1.2190V・ΔG符号で+212.2670kJ/mol・濃淡E=0・E°符号和で−0.4260V・298.15Kの傾きで1.1592V・濃淡符号で−0.0595V）・逆算測定（E=1.1595VからQ=0.0100、E=1.0405VからQ=99.8197≈100、E=−0.4167VからpH=7.0006、感度は1mVでQが1.0804倍）・変化と極限（傾きは273.15Kで0.054196・350Kで0.069444V/dec、E(Q=0.01)はE°固定の理想化で350Kで1.1694V、dE/dT=−0.1036mV/K、Q→KでE→0）まで進める。MYとは違い、MYはΔGの符号が反応の向きを決める監査で、本問はΔG=−nFEとして電圧で読み濃度でEが動く監査。HOとは違い、HOは内部抵抗で端子電圧が下がる監査で、本問は濃度比Qが起電力そのものを決める監査。</p>
+  <p><a href="content/mechanics/electrochemical-nernst-audit-map.html">切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-electrochemical-nernst-audit-map">進捗：読み込み中…</p>
+</div>
 
 
 
@@ -3392,6 +3398,8 @@
       p.comboPhaseDiagramAuditMapDone ? '進捗：組み合わせ問題MX：切り分けマップ第183問 相図と三重点の監査——圧力と温度が相を切り分ける：切り分けマップ→三重点と相律の監査→クラペイロンの監査→融解曲線と圧力融解の監査→臨界点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MX：切り分けマップ第183問 相図と三重点の監査——圧力と温度が相を切り分ける：切り分けマップ→三重点と相律の監査→クラペイロンの監査→融解曲線と圧力融解の監査→臨界点の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-gibbs-equilibrium-audit-map').textContent =
       p.comboGibbsEquilibriumAuditMapDone ? '進捗：組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-electrochemical-nernst-audit-map').textContent =
+      p.comboElectrochemicalNernstAuditMapDone ? '進捗：組み合わせ問題MZ：切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MZ：切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3814,6 +3822,7 @@
     document.getElementById('progress-combo-colligative-properties-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-phase-diagram-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-gibbs-equilibrium-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-electrochemical-nernst-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
