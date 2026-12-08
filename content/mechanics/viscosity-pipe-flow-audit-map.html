@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MO：切り分けマップ第174問 粘性と管流の監査——圧力差が流量を切り分ける：切り分けマップ→粘性の監査→ポアズイユ流の監査→力の釣り合いとレイノルズ数の監査→管の抵抗の監査→終端速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MO：切り分けマップ第174問 粘性と管流の監査——圧力差が流量を切り分ける：切り分けマップ→粘性の監査→ポアズイユ流の監査→力の釣り合いとレイノルズ数の監査→管の抵抗の監査→終端速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>粘性と管流を監査します。設定は、g = 10.0 m/s<sup>2</sup>（与件として明記）、水は η = 1.00×10<sup>−3</sup> Pa·s（20°C）・ρ = 1000 kg/m<sup>3</sup>、グリセリンは η = 1.00 Pa·s・ρ = 1260 kg/m<sup>3</sup>、鋼は ρ = 7800 kg/m<sup>3</sup>、空気は η = 1.80×10<sup>−5</sup> Pa·s・ρ = 1.20 kg/m<sup>3</sup>、油は η = 0.100 Pa·s（せん断の例のみ）です。管は水平で半径 r = 1.00 mm、長さ L = 1.00 m、圧力差 Δp = 1000 Pa です。せん断の例は面積 A = 0.0100 m<sup>2</sup>、すきま1.00 mm、板の速さ0.100 m/s です。求めるものは、(1) 粘性、(2) ポアズイユ流、(3) 力の釣り合いとレイノルズ数、(4) 管の抵抗、(5) 終端速度、(6) グラフの形、(7) 罠6つ、(8) 測定からの逆算、(9) 変化と極限、です。答えの一部は先に言っておくと、流量は Q = <strong>0.3927 mL/s</strong>、レイノルズ数は Re = <strong>250.0000</strong> で層流、グリセリン中の鋼球の終端速度は <strong>14.5333 mm/s</strong>、雨滴は <strong>6.6627 m/s</strong> です。核心は、<strong>圧力差が流量を切り分ける</strong>という切り分けです。MN（表面張力と毛管現象）とは違い、MNは表面の曲がりが生む圧力差の監査で、本問は圧力差が粘性に逆らって生む流れの監査です。KX（地下水流動と透水性）とは違い、KXは多孔質中のダルシー流の監査で、本問は一本の管のポアズイユ流の監査です。IL（抵抗の直列・並列と電力配分）とは違い、ILは電圧と電流の監査で、本問の管抵抗は圧力差と流量の監査です（類推であり同一ではありません）。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「流量は半径に比例する」と思うこと</strong>です。Qはr<sup>4</sup>に比例し、半径2倍で16倍になります。2つ目は、<strong>「ポアズイユの式はいつでも使える」と思うこと</strong>です。層流（Re &lt; 2300）でのみ有効で、r = 2.50 mm では Re = 3906.2500 となり式の値は却下されます。3つ目は、<strong>「落下はストークスの式でよい」と思うこと</strong>です。雨滴は Re<sub>p</sub> = 888.3554 で2次抵抗が正しく、ストークスの式は123.3086 m/s と誤ります。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、せん断応力 τ = η dv/dy・力 F = τA、ポアズイユの式 Q = πr<sup>4</sup>Δp/(8ηL)（層流のみ）、平均速度 v̄ = Q/(πr<sup>2</sup>)、速度分布 v(s) = v<sub>max</sub>(1−(s/r)<sup>2</sup>)・v<sub>max</sub> = 2v̄、レイノルズ数 Re = ρv̄(2r)/η と層流の判定基準 Re &lt; 2300（与件）、管の抵抗 R = 8ηL/(πr<sup>4</sup>)・Δp = RQ（直列はRの和、並列は1/Rの和）、壁のせん断応力 τ<sub>w</sub> = rΔp/(2L)、仕事率 P = Δp·Q、ストークスの抵抗 F = 6πηrv（与件の有効条件 Re<sub>p</sub> = ρ<sub>f</sub>v(2r)/η &lt; 1）、終端速度 v<sub>t</sub> = 2r<sup>2</sup>(ρ<sub>s</sub>−ρ<sub>f</sub>)g/(9η)、2次抵抗 F = (1/2)C<sub>d</sub>ρ<sub>f</sub>Av<sup>2</sup>（雨滴モデルでは C<sub>d</sub> = 0.500 を与件とし、v<sub>t</sub> = √[8r(ρ<sub>s</sub>−ρ<sub>f</sub>)g/(3C<sub>d</sub>ρ<sub>f</sub>)]）、です。水のη(T)は与件表として与え、0°Cで1.78、20°Cで1.00、40°Cで0.653、60°Cで0.467、80°Cで0.355 mPa·s です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。r = 0.500 mm の平均速度は厳密値0.03125 m/s で表示は0.0313 m/s、グリセリンの流量は厳密値3.9270×10<sup>−4</sup> mL/s を0.3927 µL/s と表示し、そのReは厳密値0.000315です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>せん断力</td><td>水0.0010・油0.1000・グリセリン1.0000 N</td><td>F=τA（dv/dy=100.0000 /s）</td></tr>
+<tr><td>Qとv̄・v<sub>max</sub></td><td>0.3927 mL/s・0.1250・0.2500 m/s</td><td>πr<sup>4</sup>Δp/(8ηL)・Q/(πr<sup>2</sup>)</td></tr>
+<tr><td>Reと臨界Δp</td><td>250.0000・9200.0000 Pa</td><td>ρv̄(2r)/η・Re=2300が境</td></tr>
+<tr><td>Rの比と直列・並列</td><td>16.0000・0.0231・0.4172 mL/s</td><td>R=8ηL/(πr<sup>4</sup>)</td></tr>
+<tr><td>終端速度</td><td>14.5333 mm/s・6.6627 m/s</td><td>ストークス・2次抵抗（Re<sub>p</sub>が決める）</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="surface-tension-audit-map.html">組み合わせ問題MN：切り分けマップ第173問 表面張力と毛管現象の監査——表面が曲がりと上昇を切り分ける：切り分けマップ→表面張力の監査→ラプラス圧の監査→毛管上昇の監査→接触角とぬれの監査→毛管長とボンド数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MNとは違い、MNは表面の曲がりが生む圧力差の監査で、本問は圧力差が粘性に逆らって生む流れの監査です）、<a href="groundwater-flow-audit-map.html">組み合わせ問題KX：切り分けマップ第131問 地下水流動と透水性の監査——水頭が流れを決め、揚水が透水量を語る：切り分けマップ→水頭とダルシーの監査→孔隙率と実流速の監査→揚水と水位低下の監査→塩水楔と貯留の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KXとは違い、KXは多孔質中のダルシー流の監査で、本問は一本の管のポアズイユ流の監査です）、<a href="resistor-series-parallel-map.html">組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</a>（ILとは違い、ILは電圧と電流の監査で、本問の管抵抗は圧力差と流量の監査です。類推であり同一ではありません）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で粘性を監査します。②でポアズイユ流を監査します。③で力の釣り合いとレイノルズ数を監査します。④で管の抵抗を監査します。⑤で終端速度を監査します。⑥でグラフを監査します。⑦で罠6つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。η・Δp・Q・Re・v<sub>t</sub>の5つの橋渡し量が9つの監査をつなぎます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①粘性の監査</td><td>τ=η dv/dy</td><td>τ=100.0000 Pa</td><td><strong>100.0000</strong></td></tr>
+<tr><td>②ポアズイユ流の監査</td><td>Q=πr<sup>4</sup>Δp/(8ηL)</td><td>Q=0.3927 mL/s</td><td><strong>0.3927</strong></td></tr>
+<tr><td>③力とReの監査</td><td>Δpπr<sup>2</sup>=τ<sub>w</sub>2πrL</td><td>Re=250.0000</td><td><strong>250.0000</strong></td></tr>
+<tr><td>④管の抵抗の監査</td><td>R=8ηL/(πr<sup>4</sup>)</td><td>R<sub>2</sub>/R<sub>1</sub>=16.0000</td><td><strong>16.0000</strong></td></tr>
+<tr><td>⑤終端速度の監査</td><td>Re<sub>p</sub>が抗力を決める</td><td>v<sub>t</sub>=14.5333 mm/s</td><td><strong>14.5333</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>直線・放物線・与件表</td><td>傾き3.9270×10<sup>−10</sup></td><td><strong>3.9270</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>6組の倍率</td><td><strong>1000.0000</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>η=1.0000 Pa·s</td><td><strong>1.0000</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Reの境・η→0の発散</td><td>1.4142 m/s</td><td><strong>1.4142</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-viscosityPipeFlowAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。100.0000Pa、0.3927mL/s、250.0000、16.0000倍、14.5333mm/s、3.9270×10⁻¹⁰、罠1000.0000倍、逆算1.0000Pa·s、1.4142m/sと橋渡し量の棒（Q・Re・vt・τ）。"></svg>
+<script type="application/json" id="scene-viscosityPipeFlowAuditMap-map">{"type":"viscosityPipeFlowAuditMap","g":10.0,"etaW":0.001,"rhoW":1000,"etaGly":1.0,"rhoGly":1260,"rhoSteel":7800,"etaAir":0.000018,"rhoAir":1.2,"etaOil":0.1,"Cd":0.5,"etaT0mPa":1.78,"etaT20mPa":1.0,"etaT40mPa":0.653,"etaT60mPa":0.467,"etaT80mPa":0.355,"rPipe":0.001,"Lpipe":1.0,"dp":1000,"Aplate":0.01,"gap":0.001,"vplate":0.1,"ReCrit":2300,"rBall":0.001,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① 粘性の監査：速度勾配が力を決める</h2>
+<p>粘性を監査します。粘性係数ηは、速度勾配 dv/dy に対するせん断応力 τ = η dv/dy の比例定数です。面積 A = 0.0100 m<sup>2</sup> の板をすきま1.00 mm で速さ0.100 m/s で動かすと、速度勾配は dv/dy = 100.0000 /s です。同じ勾配でも力はηで決まり、水は τ = 0.1000 Pa・F = 0.0010 N、油は τ = 10.0000 Pa・F = 0.1000 N、グリセリンは τ = 100.0000 Pa・F = 1.0000 N です。水とグリセリンでは1000倍違います。板が流体から受ける摩擦は運動と逆向きで、速度は板で最大、下板で0という直線分布です。粘性とは「隣り合う層が引きずり合う強さ」の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>速度勾配</td><td>100.0000 /s</td><td>0.100 m/s ÷ 1.00 mm</td></tr><tr><td>水</td><td>τ=0.1000 Pa・F=0.0010 N</td><td>τ=η dv/dy・F=τA</td></tr><tr><td>油</td><td>τ=10.0000 Pa・F=0.1000 N</td><td>η=0.100 Pa·s</td></tr><tr><td>グリセリン</td><td>τ=100.0000 Pa・F=1.0000 N</td><td>η=1.00 Pa·s（水の1000倍）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-viscosityPipeFlowAuditMap-shear" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="粘性の監査。dv/dy=100.0000/s、水0.0010N、油0.1000N、グリセリン1.0000N、τは0.1000・10.0000・100.0000Pa。"></svg>
+<script type="application/json" id="scene-viscosityPipeFlowAuditMap-shear">{"type":"viscosityPipeFlowAuditMap","g":10.0,"etaW":0.001,"rhoW":1000,"etaGly":1.0,"rhoGly":1260,"rhoSteel":7800,"etaAir":0.000018,"rhoAir":1.2,"etaOil":0.1,"Cd":0.5,"etaT0mPa":1.78,"etaT20mPa":1.0,"etaT40mPa":0.653,"etaT60mPa":0.467,"etaT80mPa":0.355,"rPipe":0.001,"Lpipe":1.0,"dp":1000,"Aplate":0.01,"gap":0.001,"vplate":0.1,"ReCrit":2300,"rBall":0.001,"phase":"shear"}</script>
+<p>粘性の監査をします。決め手は「同じ勾配、違うη」です。dv/dy = 100.0000 /s が共通で、力が1000倍変わる往復が監査点です。監査の手順は「τ=η dv/dyと言ったか」「摩擦は運動と逆向きと言ったか」です。次の②では、この粘性に逆らって圧力差が流す管流を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>η = 1.00×10<sup>−3</sup> Pa·s（水）、dv/dy = 100.0000 /s、τ = 0.1000〜100.0000 Paです。次の②では、ポアズイユ流を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① dv/dy=100.0000/sで水はτ=0.1000Pa・F=0.0010N、油は10.0000Pa・0.1000N、グリセリンは100.0000Pa・1.0000Nとηで1000倍変わることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>② ポアズイユ流の監査：半径の4乗が流量を決める</h2>
+<p>ポアズイユ流を監査します。半径 r = 1.00 mm、長さ L = 1.00 m の管に Δp = 1000 Pa をかけると、流量は Q = πr<sup>4</sup>Δp/(8ηL) = 3.9270×10<sup>−7</sup> m<sup>3</sup>/s = 0.3927 mL/s です。平均速度は v̄ = Q/(πr<sup>2</sup>) = 0.1250 m/s、中心の最大速度は v<sub>max</sub> = 2v̄ = 0.2500 m/s です。速度分布は放物線 v(s) = v<sub>max</sub>(1−(s/r)<sup>2</sup>) で、s = 0 で0.2500、s = 0.500 mm で0.1875、s = 0.800 mm で0.0900、壁 s = 1.00 mm で0.0000 m/s です。100 mL を流すには254.6479 s かかり、仕事率は P = Δp·Q = 3.9270×10<sup>−4</sup> W です。半径を変えると、r = 0.500 mm で Q = 0.0245 mL/s（v̄は厳密値0.03125 m/s、表示0.0313 m/s）、r = 2.00 mm で Q = 6.2832 mL/s と16倍になります。Q∝r<sup>4</sup>が流量の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Q（r=1.00 mm）</td><td>0.3927 mL/s（3.9270×10<sup>−7</sup> m<sup>3</sup>/s）</td><td>πr<sup>4</sup>Δp/(8ηL)</td></tr><tr><td>v̄とv<sub>max</sub></td><td>0.1250・0.2500 m/s</td><td>v<sub>max</sub>=2v̄</td></tr><tr><td>速度分布</td><td>0.2500・0.1875・0.0900・0.0000 m/s</td><td>v<sub>max</sub>(1−(s/r)<sup>2</sup>)</td></tr><tr><td>時間と仕事率</td><td>254.6479 s・3.9270×10<sup>−4</sup> W</td><td>100 mL ÷ Q・Δp·Q</td></tr>
+</table>
+<svg class="fig" data-scene="scene-viscosityPipeFlowAuditMap-poiseuille" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ポアズイユ流の監査。Q=0.3927mL/s、vmax=0.2500m/s、分布0.2500・0.1875・0.0900、100mLは254.6479s。"></svg>
+<script type="application/json" id="scene-viscosityPipeFlowAuditMap-poiseuille">{"type":"viscosityPipeFlowAuditMap","g":10.0,"etaW":0.001,"rhoW":1000,"etaGly":1.0,"rhoGly":1260,"rhoSteel":7800,"etaAir":0.000018,"rhoAir":1.2,"etaOil":0.1,"Cd":0.5,"etaT0mPa":1.78,"etaT20mPa":1.0,"etaT40mPa":0.653,"etaT60mPa":0.467,"etaT80mPa":0.355,"rPipe":0.001,"Lpipe":1.0,"dp":1000,"Aplate":0.01,"gap":0.001,"vplate":0.1,"ReCrit":2300,"rBall":0.001,"phase":"poiseuille"}</script>
+<p>ポアズイユ流の監査をします。決め手は「r<sup>4</sup>と放物線」です。半径2倍で16倍、v<sub>max</sub> = 2v̄という2つの往復が監査点です。監査の手順は「16倍と言ったか」「壁で0と言ったか」です。次の③では、この流れが本当に層流かを力とReで監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Q = 0.3927 mL/s、v̄ = 0.1250 m/s、v<sub>max</sub> = 0.2500 m/sです。次の③では、力の釣り合いとレイノルズ数を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Q=πr⁴Δp/(8ηL)=0.3927mL/s、v̄=0.1250m/s、vmax=0.2500m/s、分布は0.2500・0.1875・0.0900・0.0000m/sの放物線、100mLは254.6479s、P=3.9270×10⁻⁴W、r=2.00mmで16倍の6.2832mL/sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>③ 力の釣り合いとレイノルズ数の監査：2経路と層流の境</h2>
+<p>力の釣り合いとレイノルズ数を監査します。管内の流体は加速していないため、圧力が押す力 Δp·πr<sup>2</sup> = 3.1416×10<sup>−3</sup> N と、壁のせん断が引く力 τ<sub>w</sub>·2πrL = 3.1416×10<sup>−3</sup> N が一致します。壁のせん断応力は τ<sub>w</sub> = rΔp/(2L) = 0.5000 Pa です。2経路の一致が監査点です。流れの様子は Re = ρv̄(2r)/η = 250.0000 で、与件の基準 Re &lt; 2300 より小さく層流であり、ポアズイユの式は有効です。r = 2.00 mm では Re = 2000.0000 でまだ層流ですが、r = 2.50 mm では式の上では Q = 15.3398 mL/s、v̄は厳密値0.78125 m/s（表示0.7812 m/s）、Re = 3906.2500 となり乱流のため、その値は却下されます。Δpを変えると、500 Pa で Q = 0.1963 mL/s・Re = 125.0000、2000 Pa で0.7854 mL/s・500.0000、10000 Pa では式の上では3.9270 mL/s・Re = 2500.0000 で却下されます。境は v<sub>c</sub> = 1.1500 m/s、Q<sub>c</sub> = 3.6128 mL/s、Δp<sub>c</sub> = 9200.0000 Pa です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>力の2経路</td><td>3.1416×10<sup>−3</sup> N＝3.1416×10<sup>−3</sup> N</td><td>Δpπr<sup>2</sup>＝τ<sub>w</sub>2πrL（τ<sub>w</sub>=0.5000 Pa）</td></tr><tr><td>Re（基準管）</td><td>250.0000（層流）</td><td>ρv̄(2r)/η&lt;2300</td></tr><tr><td>r依存</td><td>31.2500・2000.0000・3906.2500（却下）</td><td>r=0.500・2.00・2.50 mm</td></tr><tr><td>臨界値</td><td>v<sub>c</sub>=1.1500 m/s・Q<sub>c</sub>=3.6128 mL/s・Δp<sub>c</sub>=9200.0000 Pa</td><td>Re=2300</td></tr>
+</table>
+<svg class="fig" data-scene="scene-viscosityPipeFlowAuditMap-balance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="力の釣り合いとレイノルズ数の監査。τw=0.5000Pa、力は3.1416×10⁻³Nで一致、Reは250.0000・2000.0000・基準2300.0000、Δpc=9200.0000Pa。"></svg>
+<script type="application/json" id="scene-viscosityPipeFlowAuditMap-balance">{"type":"viscosityPipeFlowAuditMap","g":10.0,"etaW":0.001,"rhoW":1000,"etaGly":1.0,"rhoGly":1260,"rhoSteel":7800,"etaAir":0.000018,"rhoAir":1.2,"etaOil":0.1,"Cd":0.5,"etaT0mPa":1.78,"etaT20mPa":1.0,"etaT40mPa":0.653,"etaT60mPa":0.467,"etaT80mPa":0.355,"rPipe":0.001,"Lpipe":1.0,"dp":1000,"Aplate":0.01,"gap":0.001,"vplate":0.1,"ReCrit":2300,"rBall":0.001,"phase":"balance"}</script>
+<p>力とReの監査をします。決め手は「2経路の一致とReの境」です。3.1416×10<sup>−3</sup> Nの一致、Re = 3906.2500での却下という2つの往復が監査点です。監査の手順は「τ<sub>w</sub> = 0.5000 Paと言ったか」「境を超えたら却下と言ったか」です。次の④では、管を抵抗としてつなぐ監査をします。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>τ<sub>w</sub> = 0.5000 Pa、Re = 250.0000、Δp<sub>c</sub> = 9200.0000 Paです。次の④では、管の抵抗を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Δpπr²=τw2πrL=3.1416×10⁻³N（τw=0.5000Pa）、Re=250.0000で層流、r=2.00mmで2000.0000、r=2.50mmではRe=3906.2500で15.3398mL/sを却下、臨界はvc=1.1500m/s・Qc=3.6128mL/s・Δpc=9200.0000Paを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ 管の抵抗の監査：細い管が圧力を取る</h2>
+<p>管の抵抗を監査します。管は R = 8ηL/(πr<sup>4</sup>) という抵抗を持ち、Δp = RQ と書けます。r = 1.00 mm では R<sub>1</sub> = 2.5465×10<sup>9</sup> Pa·s/m<sup>3</sup>、r = 0.500 mm では R<sub>2</sub> = 4.0744×10<sup>10</sup> Pa·s/m<sup>3</sup> で、比は16.0000です。2本を直列につなぐと抵抗は和になり、Q = 0.0231 mL/s、圧力は太い管に58.8235 Pa、細い管に941.1765 Pa と、細い管がほとんどを取ります。並列では1/Rが和になり、Q = 0.4172 mL/s = 0.3927 + 0.0245 mL/s です。同径2本では直列0.1963 mL/s、並列0.7854 mL/s です。電気抵抗との類推は配分の考え方を借りるためのもので、圧力差と流量の監査であり同一ではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>R<sub>1</sub>とR<sub>2</sub></td><td>2.5465×10<sup>9</sup>・4.0744×10<sup>10</sup> Pa·s/m<sup>3</sup></td><td>比16.0000</td></tr><tr><td>直列</td><td>Q=0.0231 mL/s・58.8235/941.1765 Pa</td><td>Rの和・細い管がΔpを取る</td></tr><tr><td>並列</td><td>Q=0.4172 mL/s</td><td>1/Rの和（0.3927+0.0245）</td></tr><tr><td>同径2本</td><td>直列0.1963・並列0.7854 mL/s</td><td>半分・2倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-viscosityPipeFlowAuditMap-resistance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="管の抵抗の監査。R2/R1=16.0000、直列の配分58.8235と941.1765Pa、Qは直列0.0231・1本0.3927・並列0.4172mL/s。"></svg>
+<script type="application/json" id="scene-viscosityPipeFlowAuditMap-resistance">{"type":"viscosityPipeFlowAuditMap","g":10.0,"etaW":0.001,"rhoW":1000,"etaGly":1.0,"rhoGly":1260,"rhoSteel":7800,"etaAir":0.000018,"rhoAir":1.2,"etaOil":0.1,"Cd":0.5,"etaT0mPa":1.78,"etaT20mPa":1.0,"etaT40mPa":0.653,"etaT60mPa":0.467,"etaT80mPa":0.355,"rPipe":0.001,"Lpipe":1.0,"dp":1000,"Aplate":0.01,"gap":0.001,"vplate":0.1,"ReCrit":2300,"rBall":0.001,"phase":"resistance"}</script>
+<p>管の抵抗の監査をします。決め手は「配分」です。直列で細い管が941.1765 Paを取る往復、並列で流量が足し算になる往復が監査点です。監査の手順は「16.0000倍と言ったか」「類推であり同一ではないと言ったか」です。次の⑤では、流体中を落ちる球の終端速度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>R<sub>2</sub>/R<sub>1</sub> = 16.0000、直列Q = 0.0231 mL/s、並列Q = 0.4172 mL/sです。次の⑤では、終端速度を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ R1=2.5465×10⁹・R2=4.0744×10¹⁰Pa·s/m³で比16.0000、直列はQ=0.0231mL/sで配分58.8235/941.1765Pa、並列は0.4172mL/s、同径2本は直列0.1963・並列0.7854mL/sを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑤ 終端速度の監査：Re<sub>p</sub>が抗力モデルを決める</h2>
+<p>終端速度を監査します。半径1.00 mm の鋼球をグリセリンに落とすと、終端速度は v<sub>t</sub> = 2r<sup>2</sup>(ρ<sub>s</sub>−ρ<sub>f</sub>)g/(9η) = 14.5333 mm/s です。Re<sub>p</sub> = 0.0366 &lt; 1 でストークスの式は有効であり、0.100 m 落ちるのに6.8807 s かかります。力の2経路でも、ストークスの力6πηrv = 2.7395×10<sup>−4</sup> N と正味の重さ2.7395×10<sup>−4</sup> N が一致します。r = 0.500 mm では3.6333 mm/s（Re<sub>p</sub> = 0.0046）、r = 2.00 mm では58.1333 mm/s（Re<sub>p</sub> = 0.2930）で、どちらも Re<sub>p</sub> &lt; 1 です。一方、空気中の雨滴（r = 1.00 mm）は2次抵抗で v<sub>t</sub> = 6.6627 m/s、Re<sub>p</sub> = 888.3554 であり、ストークスの式が与える123.3086 m/s は却下されます。r = 0.500 mm では4.7112 m/s（Re<sub>p</sub> = 314.0811）、r = 2.00 mm では9.4224 m/s（Re<sub>p</sub> = 2512.6485）です。Re<sub>p</sub>が抗力モデルを決める、というのが終端速度の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>鋼球・グリセリン</td><td>14.5333 mm/s・Re<sub>p</sub>=0.0366</td><td>ストークス有効（&lt;1）</td></tr><tr><td>力の2経路</td><td>2.7395×10<sup>−4</sup> N＝2.7395×10<sup>−4</sup> N</td><td>6πηrv＝正味の重さ</td></tr><tr><td>雨滴</td><td>6.6627 m/s・Re<sub>p</sub>=888.3554</td><td>2次抵抗（C<sub>d</sub>=0.500）</td></tr><tr><td>ストークスの誤値</td><td>123.3086 m/s（却下）</td><td>Re<sub>p</sub>が大きい</td></tr>
+</table>
+<svg class="fig" data-scene="scene-viscosityPipeFlowAuditMap-terminal" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="終端速度の監査。vt=14.5333mm/s、Rep=0.0366、雨滴6.6627m/s・Rep=888.3554、ストークス123.3086は却下、力は2.7395×10⁻⁴Nで一致。"></svg>
+<script type="application/json" id="scene-viscosityPipeFlowAuditMap-terminal">{"type":"viscosityPipeFlowAuditMap","g":10.0,"etaW":0.001,"rhoW":1000,"etaGly":1.0,"rhoGly":1260,"rhoSteel":7800,"etaAir":0.000018,"rhoAir":1.2,"etaOil":0.1,"Cd":0.5,"etaT0mPa":1.78,"etaT20mPa":1.0,"etaT40mPa":0.653,"etaT60mPa":0.467,"etaT80mPa":0.355,"rPipe":0.001,"Lpipe":1.0,"dp":1000,"Aplate":0.01,"gap":0.001,"vplate":0.1,"ReCrit":2300,"rBall":0.001,"phase":"terminal"}</script>
+<p>終端速度の監査をします。決め手は「Re<sub>p</sub>でモデルを選ぶ」ことです。0.0366でストークス有効、888.3554で却下という2つの往復が監査点です。監査の手順は「2.7395×10<sup>−4</sup> Nと言ったか」「123.3086は却下と言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>v<sub>t</sub> = 14.5333 mm/s、Re<sub>p</sub> = 0.0366、雨滴6.6627 m/sです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 鋼球はvt=14.5333mm/s・Rep=0.0366でストークス有効、力は2.7395×10⁻⁴Nで一致し0.100mを6.8807s、雨滴は2次抵抗で6.6627m/s・Rep=888.3554、ストークスの123.3086m/sは却下を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑥ グラフの監査：直線と放物線と与件表</h2>
+<p>グラフを監査します。Aは Q と Δp のグラフで、原点を通る直線です。傾きは3.9270×10<sup>−10</sup> m<sup>3</sup>/(s·Pa)（= 1/R<sub>1</sub>）で、点は (1000, 0.3927)、(2000, 0.7854) です。直線が有効なのは Δp<sub>c</sub> = 9200.0000 Pa までで、それを超えた破線の先（10000 Pa で3.9270 mL/s）は層流でないため使えません。Bは速度分布の放物線で、(0, 0.2500)、(0.500, 0.1875)、(0.800, 0.0900) を通って壁で0になります。Qとr<sup>4</sup>のグラフも原点を通る直線で、傾きは πΔp/(8ηL) = 3.9270×10<sup>5</sup>（SI）です。Cは与件表のη(T)から得る Q(T) で、0°Cで0.2206、40°Cで0.6014、80°Cで1.1062 mL/s と、温度が上がってηが下がるほどQは上がります。直線・放物線・与件表という3つの形がグラフの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: Q−Δp</td><td>原点を通る直線・傾き3.9270×10<sup>−10</sup></td><td>Δp<sub>c</sub>=9200.0000 Paまで有効</td></tr><tr><td>B: 速度分布</td><td>放物線（0.2500・0.1875・0.0900）</td><td>v<sub>max</sub>(1−(s/r)<sup>2</sup>)</td></tr><tr><td>Q−r<sup>4</sup></td><td>原点を通る直線・傾き3.9270×10<sup>5</sup></td><td>πΔp/(8ηL)</td></tr><tr><td>C: Q(T)</td><td>0.2206→0.6014→1.1062 mL/s</td><td>与件表（ηが下がるとQが上がる）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-viscosityPipeFlowAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはQ−Δpの直線（0.3927・0.7854、Δpc=9200.0000Pa）、Bは分布の放物線（0.2500・0.1875・0.0900）、CはQ(T)（0.2206・0.6014・1.1062）。"></svg>
+<script type="application/json" id="scene-viscosityPipeFlowAuditMap-graph">{"type":"viscosityPipeFlowAuditMap","g":10.0,"etaW":0.001,"rhoW":1000,"etaGly":1.0,"rhoGly":1260,"rhoSteel":7800,"etaAir":0.000018,"rhoAir":1.2,"etaOil":0.1,"Cd":0.5,"etaT0mPa":1.78,"etaT20mPa":1.0,"etaT40mPa":0.653,"etaT60mPa":0.467,"etaT80mPa":0.355,"rPipe":0.001,"Lpipe":1.0,"dp":1000,"Aplate":0.01,"gap":0.001,"vplate":0.1,"ReCrit":2300,"rBall":0.001,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と有効範囲」です。原点直線が Δp<sub>c</sub> で切れる往復、放物線が壁で0になる往復が監査点です。監査の手順は「傾き3.9270×10<sup>−10</sup>と言ったか」「破線の先は使えないと言ったか」です。次の⑦では、罠6つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>傾き3.9270×10<sup>−10</sup> m<sup>3</sup>/(s·Pa)、放物線分布、Q(T)は与件表です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはQ−Δpの原点直線で傾き3.9270×10⁻¹⁰（0.3927・0.7854）、Δpc=9200.0000Paまで有効、Bは分布の放物線（0.2500・0.1875・0.0900）、Q−r⁴も直線で傾き3.9270×10⁵、CはQ(T)が0.2206→0.6014→1.1062と上がることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：半径・平均・単位・適用範囲の取り違え</h2>
+<p>罠を監査します。罠①は直径を半径に使うことで、Q = 6.2832 mL/s となり、正しい0.3927 mL/s の16倍です。罠②は v<sub>max</sub> を平均速度に使うことで、Q = 0.7854 mL/s となり、正しい0.3927 mL/s の2倍です。罠③はηに mPa·s の数値1.00をそのまま Pa·s として使うことで、Q = 3.9270×10<sup>−4</sup> mL/s となり、正しい0.3927 mL/s の1000分の1です。罠④は r = 2.50 mm にポアズイユの式を使うことで、15.3398 mL/s が得られますが、Re = 3906.2500 で層流でないため却下されます（層流で使えるのは r = 2.00 mm の6.2832 mL/s までです）。罠⑤は雨滴にストークスの式を使うことで、123.3086 m/s となり、正しい2次抵抗の6.6627 m/s の18.5074倍です。罠⑥は直列の管で2本の流量を足すことで、0.4172 mL/s となり、それは並列の答えです（正しい直列は0.0231 mL/s、18.0625倍の誤りです）。半径・平均・単位・適用範囲の4つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①直径を半径に</td><td>6.2832 mL/s（正0.3927）</td><td>r=1.00 mm（×16）</td></tr><tr><td>②v<sub>max</sub>を平均に</td><td>0.7854 mL/s（正0.3927）</td><td>v̄=v<sub>max</sub>/2（×2）</td></tr><tr><td>③ηの単位</td><td>3.9270×10<sup>−4</sup> mL/s（正0.3927）</td><td>η=1.00×10<sup>−3</sup> Pa·s（÷1000）</td></tr><tr><td>④Re超過で使用</td><td>15.3398 mL/s（却下）</td><td>Re=3906.2500で乱流</td></tr><tr><td>⑤雨滴にストークス</td><td>123.3086 m/s（正6.6627）</td><td>2次抵抗が正しい</td></tr><tr><td>⑥直列でQを足す</td><td>0.4172 mL/s（正0.0231）</td><td>0.4172は並列の答え</td></tr>
+</table>
+<svg class="fig" data-scene="scene-viscosityPipeFlowAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①6.2832対0.3927、②0.7854対0.3927、③3.9270×10⁻⁴対0.3927、④15.3398対6.2832、⑤123.3086対6.6627、⑥0.4172対0.0231。"></svg>
+<script type="application/json" id="scene-viscosityPipeFlowAuditMap-trap">{"type":"viscosityPipeFlowAuditMap","g":10.0,"etaW":0.001,"rhoW":1000,"etaGly":1.0,"rhoGly":1260,"rhoSteel":7800,"etaAir":0.000018,"rhoAir":1.2,"etaOil":0.1,"Cd":0.5,"etaT0mPa":1.78,"etaT20mPa":1.0,"etaT40mPa":0.653,"etaT60mPa":0.467,"etaT80mPa":0.355,"rPipe":0.001,"Lpipe":1.0,"dp":1000,"Aplate":0.01,"gap":0.001,"vplate":0.1,"ReCrit":2300,"rBall":0.001,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。16倍・2倍・1000倍・却下という4種類の往復が監査点です。監査の手順は「半径と言ったか」「単位と言ったか」「Reで却下と言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の倍率は16.0000・2.0000・1000.0000・却下・18.5074・18.0625です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 直径を半径で6.2832mL/s（正0.3927）、vmaxを平均で0.7854mL/s（正0.3927）、ηの単位で3.9270×10⁻⁴mL/s（正0.3927）、r=2.50mmの15.3398mL/sはRe=3906.2500で却下、雨滴のストークス123.3086m/s（正6.6627）、直列でQを足す0.4172mL/s（正0.0231）を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：往復で元の量に戻る</h2>
+<p>逆算測定を監査します。Δp = 1000 Pa で Q = 0.3927 mL/s を測れば、η = πr<sup>4</sup>Δp/(8LQ) = 1.0000×10<sup>−3</sup> Pa·s と戻ります。落下球の v<sub>t</sub> = 14.5333 mm/s からは、η = 2r<sup>2</sup>(ρ<sub>s</sub>−ρ<sub>f</sub>)g/(9v<sub>t</sub>) = 1.0000 Pa·s と戻り、落下球は粘度計になります。Qからは r = 1.0000 mm と戻り、Re = 2300 の条件からは Δp<sub>c</sub> = 9200.0000 Pa と戻ります。4つの経路がすべて元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。rはQの4乗根で決まるため、Qが16倍になって初めてrは2倍になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Q→η</td><td>1.0000×10<sup>−3</sup> Pa·s</td><td>πr<sup>4</sup>Δp/(8LQ)</td></tr><tr><td>v<sub>t</sub>→η</td><td>1.0000 Pa·s</td><td>2r<sup>2</sup>(ρ<sub>s</sub>−ρ<sub>f</sub>)g/(9v<sub>t</sub>)</td></tr><tr><td>Q→r</td><td>1.0000 mm</td><td>Qの4乗根</td></tr><tr><td>Re→Δp<sub>c</sub></td><td>9200.0000 Pa</td><td>Re=2300</td></tr>
+</table>
+<svg class="fig" data-scene="scene-viscosityPipeFlowAuditMap-reverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。ηは1.0000×10⁻³Pa·sと1.0000Pa·s、rは1.0000mm、Δpcは9200.0000Paへ戻る。"></svg>
+<script type="application/json" id="scene-viscosityPipeFlowAuditMap-reverse">{"type":"viscosityPipeFlowAuditMap","g":10.0,"etaW":0.001,"rhoW":1000,"etaGly":1.0,"rhoGly":1260,"rhoSteel":7800,"etaAir":0.000018,"rhoAir":1.2,"etaOil":0.1,"Cd":0.5,"etaT0mPa":1.78,"etaT20mPa":1.0,"etaT40mPa":0.653,"etaT60mPa":0.467,"etaT80mPa":0.355,"rPipe":0.001,"Lpipe":1.0,"dp":1000,"Aplate":0.01,"gap":0.001,"vplate":0.1,"ReCrit":2300,"rBall":0.001,"phase":"reverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。Q・落下・r・Δp<sub>c</sub>の4経路が監査点です。監査の手順は「4経路で戻ることを言ったか」「落下球は粘度計と言ったか」です。次の⑨では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>η = 1.0000×10<sup>−3</sup> Pa·s、r = 1.0000 mm、Δp<sub>c</sub> = 9200.0000 Paです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Q=0.3927mL/sからη=1.0000×10⁻³Pa·s、vt=14.5333mm/sからη=1.0000Pa·s、Qからr=1.0000mm、Re=2300からΔpc=9200.0000Paへ戻ることを確かめた</label>
+<p class="next"><a href="#step9">次へ ↓</a></p>
+</div>
+<div class="step" id="step9">
+<h2>⑨ 変化と極限の監査：粘性が消えるとモデルが替わる</h2>
+<p>変化と極限を監査します。変化Aは半径の変化です。r → 2.50 mm では Re = 3906.2500 と境を超えて乱流になり、ポアズイユの値は却下されます。変化Bは温度の変化です。T → 80°Cではηが下がり Q = 1.1062 mL/s、Re = 1983.7334 で、まだ層流です（0°Cで0.2206 mL/s・78.9042、40°Cで0.6014・586.2916、60°Cで0.8409・1146.3210）。変化Cは流体の変化です。グリセリンを同じ管に1000 Pa で流すと Q = 0.3927 µL/s（厳密値3.9270×10<sup>−4</sup> mL/s、Reは厳密値0.000315）しか流れず、水と同じQには Δp = 1.0000×10<sup>6</sup> Pa が必要です。極限は η → 0 です。ポアズイユの式のQは発散しますが、それは式の破綻であり、粘性のない流れではトリチェリの √(2Δp/ρ) = 1.4142 m/s が引き継ぎます。これは粘性のある平均速度0.1250 m/s の11.3137倍で、粘性が流れを絞っていることが分かります。r → 0 では Q は r<sup>4</sup> で0に近づきます。粘性の切り分けは、η・Δp・Q・Re・v<sub>t</sub>という橋渡し量で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:半径の変化</td><td>r=2.50 mmでRe=3906.2500（却下）</td><td>境2300を超える</td></tr><tr><td>B:温度の変化</td><td>80°Cで1.1062 mL/s・1983.7334</td><td>まだ層流</td></tr><tr><td>C:流体の変化</td><td>グリセリンは1.0000×10<sup>6</sup> Pa必要</td><td>ηが1000倍</td></tr><tr><td>極限 η→0</td><td>1.4142 m/s（11.3137倍）</td><td>トリチェリが引き継ぐ</td></tr>
+</table>
+
+<p>変化と極限の監査をします。決め手は「境でモデルが替わる」ことです。Reの境で却下される往復、η→0で発散してトリチェリに替わる往復が監査点です。監査の手順は「3906.2500と言ったか」「80°Cでも層流と言ったか」「1.4142 m/sと言ったか」です。</p>
+<div class="bridge"><strong>答え（⑨まで）：</strong>粘性がせん断力を決め、圧力差とr<sup>4</sup>が流量を決め、Reが層流の境を決め、Re<sub>p</sub>が抗力モデルを決め、粘性が消えるとトリチェリのモデルが引き継ぎます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ r=2.50mmでRe=3906.2500と却下、80°CでQ=1.1062mL/s・Re=1983.7334とまだ層流、グリセリンは同じQに1.0000×10⁶Pa必要、η→0ではポアズイユが発散しトリチェリの1.4142m/s（11.3137倍）が引き継ぐことを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：粘性と管流を監査しました。①粘性では、同じ速度勾配100.0000 /s でも力が水0.0010 Nからグリセリン1.0000 N まで1000倍変わることを見ました。②ポアズイユ流では、Q = 0.3927 mL/s とr<sup>4</sup>の効き方、放物線分布を見ました。③力とReでは、3.1416×10<sup>−3</sup> Nの2経路の一致と、Re = 3906.2500での却下を見ました。④管の抵抗では、直列で細い管が941.1765 Paを取る配分を見ました。⑤終端速度では、Re<sub>p</sub>がストークスと2次抵抗を切り分けることを見ました。⑥グラフでは、直線・放物線・与件表という3つの形と有効範囲を見ました。⑦罠では、半径・平均・単位・適用範囲の6つの取り違えを数値で見ました。⑧逆算では、η・r・Δp<sub>c</sub>の4経路で元の量に戻る往復を見ました。⑨変化と極限では、半径・温度・流体の効き方と、η→0でトリチェリに替わることを見ました。圧力差が流量を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="surface-tension-audit-map.html">組み合わせ問題MN：切り分けマップ第173問 表面張力と毛管現象の監査——表面が曲がりと上昇を切り分ける：切り分けマップ→表面張力の監査→ラプラス圧の監査→毛管上昇の監査→接触角とぬれの監査→毛管長とボンド数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MNとは違い、MNは表面の曲がりが生む圧力差の監査で、本問は圧力差が粘性に逆らって生む流れの監査です）、<a href="groundwater-flow-audit-map.html">組み合わせ問題KX：切り分けマップ第131問 地下水流動と透水性の監査——水頭が流れを決め、揚水が透水量を語る：切り分けマップ→水頭とダルシーの監査→孔隙率と実流速の監査→揚水と水位低下の監査→塩水楔と貯留の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KXとは違い、KXは多孔質中のダルシー流の監査で、本問は一本の管のポアズイユ流の監査です）、<a href="resistor-series-parallel-map.html">組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</a>（ILとは違い、ILは電圧と電流の監査で、本問の管抵抗は圧力差と流量の監査です。類推であり同一ではありません）</p>
+<p>前問：<a href="surface-tension-audit-map.html">組み合わせ問題MN：切り分けマップ第173問 表面張力と毛管現象の監査——表面が曲がりと上昇を切り分ける：切り分けマップ→表面張力の監査→ラプラス圧の監査→毛管上昇の監査→接触角とぬれの監査→毛管長とボンド数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboViscosityPipeFlowAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
