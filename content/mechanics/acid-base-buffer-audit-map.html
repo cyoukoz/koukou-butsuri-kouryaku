@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NC：切り分けマップ第188問 酸塩基平衡と緩衝液の監査——濃度比がpHを切り分ける：切り分けマップ→Kaと濃度比の監査→緩衝液への添加の監査→緩衝能と希釈の監査→滴定曲線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NC：切り分けマップ第188問 酸塩基平衡と緩衝液の監査——濃度比がpHを切り分ける：切り分けマップ→Kaと濃度比の監査→緩衝液への添加の監査→緩衝能と希釈の監査→滴定曲線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>酸塩基平衡と緩衝液を監査します。設定はモデル値として明記します。弱酸HAのpKa=4.7600（Ka=1.7378×10<sup>−5</sup>）、緩衝液は[HA]=[A<sup>−</sup>]=0.1000 mol/L、25℃モデルでKw=1.0000×10<sup>−14</sup>、pKw=14.0000です。滴定のスライスは25.00 mLの0.1000 mol/L HAに0.1000 mol/L NaOHを加える設定です。求めるものは、(1) Kaと濃度比、(2) 緩衝液への添加、(3) 緩衝能と希釈、(4) 滴定曲線、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、比1でpH=<strong>4.7600</strong>、強酸0.0100 mol/L添加でpH=<strong>4.6728</strong>（ΔpH=−0.0872）、緩衝能の最大は<strong>0.1152 mol/(L・pH)</strong>、当量点のpHは<strong>8.7295</strong>です。核心は、<strong>濃度比がpHを切り分ける</strong>という切り分けです。MYとは違い、MYはΔGとKが平衡一般の行き先を決める監査で、本問はKaと濃度比がpHを決める監査です。MZとは違い、MZは濃度比の対数が起電力を決める監査で、本問は濃度比の対数がpHを決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「緩衝液のpHはいつもpKa」</strong>という思い込みです。比10.0000ではpH=5.7600です。2つ目は、<strong>「当量点のpHは7」</strong>という思い込みです。生成したA<sup>−</sup>の加水分解で8.7295です。3つ目は、<strong>「希釈するとpHが大きく変わる」</strong>という思い込みです。10倍希釈でも厳密解で4.7615とほぼ不変です。</p>
+
+<p><strong>モデルの明記：</strong>理想希薄溶液として活量＝濃度とし、25℃モデルでKw=1.0000×10<sup>−14</sup>、pKw=14.0000とします。モデル式として明記するものは、Ka=10<sup>−pKa</sup>、pH=pKa+log<sub>10</sub>([A<sup>−</sup>]/[HA])、Kb=Kw/Ka、緩衝能β=2.303×(C<sub>tot</sub>Ka[H<sup>+</sup>]/(Ka+[H<sup>+</sup>])<sup>2</sup>+[H<sup>+</sup>]+[OH<sup>−</sup>])、です。強酸・強塩基の添加はmol/Lで表し、滴定のスライス以外では体積変化を無視します。HH式は両成分の濃度が[H<sup>+</sup>]・[OH<sup>−</sup>]より十分大きい範囲の近似であり、希釈と滴定では電荷収支の厳密解と比べます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>濃度比とpH</td><td>比1でpH=4.7600・比10.0000で5.7600</td><td>pH=pKa+log<sub>10</sub>比</td></tr>
+<tr><td>添加への応答</td><td>酸0.0100で4.6728・塩基0.0100で4.8472</td><td>ΔpH=∓0.0872</td></tr>
+<tr><td>緩衝能</td><td>最大0.1152 mol/(L・pH)（pH=pKa）</td><td>ほぼ2.303×C<sub>tot</sub>/4</td></tr>
+<tr><td>当量点</td><td>pH=8.7295（7ではない）</td><td>A<sup>−</sup>の加水分解</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="gibbs-equilibrium-audit-map.html">組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MYとは違い、MYはΔG°とKが平衡一般の行き先を決める監査で、本問はKaと濃度比[A<sup>−</sup>]/[HA]がpHを決める監査です）、<a href="electrochemical-nernst-audit-map.html">組み合わせ問題MZ：切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MZとは違い、MZは濃度比の対数が起電力（電圧）を決める監査で、本問は濃度比の対数がpHを決める監査です。対数の切り分けは共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でKaと濃度比を監査します。③で緩衝液への添加を監査します。④で緩衝能と希釈を監査します。⑤で滴定曲線を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。濃度比とpKaの2つの橋渡し量が8つの監査をつなぎます。比→pH、添加→比の変化、滴定→比の掃引と進み、緩衝能が強さへ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②Kaと濃度比の監査</td><td>pH=pKa+log<sub>10</sub>比</td><td>比1でpH4.7600</td><td><strong>4.7600</strong></td></tr>
+<tr><td>③緩衝液への添加の監査</td><td>添加が比を崩す</td><td>酸0.0100でpH4.6728</td><td><strong>4.6728</strong></td></tr>
+<tr><td>④緩衝能と希釈の監査</td><td>βの式・電荷収支</td><td>β最大0.1152</td><td><strong>0.1152</strong></td></tr>
+<tr><td>⑤滴定曲線の監査</td><td>比の掃引・当量点</td><td>当量点pH8.7295</td><td><strong>8.7295</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>pH−log比・β−pH・滴定</td><td>傾き1の直線</td><td><strong>4.7600</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>4.4590対5.0610</td><td><strong>5.0610</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算比1.9999</td><td><strong>1.9999</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>pKa・比・濃度・pKw</td><td>比100でpH6.7600</td><td><strong>6.7600</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-acidBaseBufferAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。比1のpH4.7600、酸添加pH4.6728、緩衝能0.1152、当量点pH8.7295、傾き1の切片4.7600、罠5.0610、逆算比1.9999、比100のpH6.7600と橋渡し量の棒（pKa・緩衝能β・当量点pH・Ka）。"></svg>
+<script type="application/json" id="scene-acidBaseBufferAuditMap-map">{"type":"acidBaseBufferAuditMap","pKa":4.76,"Kw":1e-14,"concHA":0.1,"concA":0.1,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② Kaと濃度比の監査：比が10倍でpHは+1</h2>
+<p>Kaと濃度比を監査します。弱酸HAのpKa=4.7600からKa=10<sup>−4.7600</sup>=1.7378×10<sup>−5</sup>です。ヘンダーソン–ハッセルバルヒ式pH=pKa+log<sub>10</sub>([A<sup>−</sup>]/[HA])では、濃度比[A<sup>−</sup>]/[HA]が0.1000でpH=3.7600、0.5000で4.4590、1.0000で4.7600、2.0000で5.0610、10.0000で5.7600となります。比が10倍になるごとにpHはちょうど1増え、比1ではpH=pKaです。対照としてHA単独0.1000 mol/Lでは、二次方程式の厳密解で[H<sup>+</sup>]=0.0013096 mol/L、pH=2.8829、電離度は1.3096%です。近似[H<sup>+</sup>]=√(KaC)=0.0013183 mol/LではpH=2.8800となり、[H<sup>+</sup>]で+0.6613%、pHで−0.0029の誤差があります。A<sup>−</sup>単独0.1000 mol/LではKb=Kw/Ka=5.7544×10<sup>−10</sup>、[OH<sup>−</sup>]=7.5855×10<sup>−6</sup> mol/L、pOH=5.1200、pH=8.8800です。緩衝液（[HA]=[A<sup>−</sup>]=0.1000 mol/L）では共通イオン効果で[H<sup>+</sup>]=Ka=1.7378×10<sup>−5</sup> mol/Lとなり、HAに対する実効電離度は0.0174%まで抑えられます。切り分けの核心は、pHを決めるのが濃度そのものではなく濃度比の対数であることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>KaとKb</td><td>Ka=1.7378×10<sup>−5</sup>・Kb=5.7544×10<sup>−10</sup></td><td>Ka=10<sup>−pKa</sup>・Kb=Kw/Ka</td></tr><tr><td>濃度比とpH</td><td>比0.1000で3.7600・0.5000で4.4590・1.0000で4.7600・2.0000で5.0610・10.0000で5.7600</td><td>pH=pKa+log<sub>10</sub>比</td></tr><tr><td>HA単独</td><td>pH=2.8829・電離度1.3096%（近似pH=2.8800）</td><td>[H<sup>+</sup>]=0.0013096 mol/L</td></tr><tr><td>A<sup>−</sup>単独と共通イオン</td><td>pH=8.8800・実効電離度0.0174%</td><td>pOH=5.1200・[H<sup>+</sup>]=Ka</td></tr>
+</table>
+<svg class="fig" data-scene="scene-acidBaseBufferAuditMap-ka" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Kaと濃度比の監査。比0.1000でpH3.7600・比0.5000で4.4590・比1.0000で4.7600・比2.0000で5.0610・比10.0000で5.7600、HA単独pH2.8829、A-単独pH8.8800、電離度1.3096%。"></svg>
+<script type="application/json" id="scene-acidBaseBufferAuditMap-ka">{"type":"acidBaseBufferAuditMap","pKa":4.76,"Kw":1e-14,"concHA":0.1,"concA":0.1,"phase":"ka"}</script>
+<p>Kaと濃度比の監査をします。決め手は「比の対数がpHを決める」ことです。比1でpH=pKa=4.7600に戻る往復と、近似誤差0.6613%の判定が監査点です。監査の手順は「pH=pKa+log<sub>10</sub>([A<sup>−</sup>]/[HA])と言ったか」「比の向きを間違えていないか」です。次の③では、この緩衝液に強酸・強塩基を加えたときのpH変化を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>pKa=4.7600、Ka=1.7378×10<sup>−5</sup>、比1でpH=4.7600です。次の③では、緩衝液への添加を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Ka=1.7378×10⁻⁵、比0.1000でpH3.7600・0.5000で4.4590・1.0000で4.7600・2.0000で5.0610・10.0000で5.7600、HA単独は[H+]=0.0013096mol/L・pH2.8829・電離度1.3096%（近似0.0013183・pH2.8800・誤差0.6613%）、A-単独はKb=5.7544×10⁻¹⁰・pH8.8800、共通イオンで実効電離度0.0174%を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 緩衝液への添加の監査：比の変化だけが効く</h2>
+<p>緩衝液への添加を監査します。[HA]=[A<sup>−</sup>]=0.1000 mol/Lの緩衝液1 Lに、体積変化を無視して強酸・強塩基を加えます。強酸0.0100 mol/Lを加えるとA<sup>−</sup>がHAに変わって[HA]=0.1100、[A<sup>−</sup>]=0.0900 mol/Lとなり、pH=4.6728（ΔpH=−0.0872）です。強塩基0.0100 mol/Lでは[HA]=0.0900、[A<sup>−</sup>]=0.1100 mol/LでpH=4.8472（+0.0872）です。添加量を増やすと、強酸0.0500 mol/LでpH=4.2829、強塩基0.0500 mol/LでpH=5.2371、強酸0.0900 mol/L（[HA]=0.1900、[A<sup>−</sup>]=0.0100 mol/L）でpH=3.4812となります。強酸0.1000 mol/LではA<sup>−</sup>が枯渇して[HA]=0.2000 mol/Lの単独溶液となり、pH=2.7315です。ここでは比が0になってヘンダーソン–ハッセルバルヒ式は使えません。対照として緩衝液でない水に強酸0.0100 mol/Lを加えるとpH=2.0000、強塩基0.0100 mol/LではpH=12.0000です。切り分けの核心は、添加が直接pHを決めるのではなく、濃度比をどれだけ崩すかでpH変化が決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>0.0100添加</td><td>酸でpH=4.6728（−0.0872）・塩基で4.8472（+0.0872）</td><td>[HA]/[A<sup>−</sup>]=0.1100/0.0900ほか</td></tr><tr><td>0.0500・0.0900添加</td><td>酸0.0500で4.2829・塩基0.0500で5.2371・酸0.0900で3.4812</td><td>比が崩れるほどΔpH大</td></tr><tr><td>枯渇</td><td>酸0.1000でpH=2.7315（HA 0.2000単独）</td><td>HH式は使えない</td></tr><tr><td>水の対照</td><td>酸0.0100でpH=2.0000・塩基0.0100で12.0000</td><td>緩衝なし</td></tr>
+</table>
+<svg class="fig" data-scene="scene-acidBaseBufferAuditMap-buffer" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="緩衝液への添加の監査。酸0.0100でpH4.6728・塩基0.0100で4.8472・|ΔpH|0.0872、酸0.0500で4.2829・塩基0.0500で5.2371・酸0.0900で3.4812、酸0.1000で2.7315、水+酸2.0000・水+塩基12.0000。"></svg>
+<script type="application/json" id="scene-acidBaseBufferAuditMap-buffer">{"type":"acidBaseBufferAuditMap","pKa":4.76,"Kw":1e-14,"concHA":0.1,"concA":0.1,"phase":"buffer"}</script>
+<p>添加の監査をします。決め手は「比の変化だけが効く」ことです。0.0100添加でΔpHが0.0872にとどまる往復と、枯渇でHH式が破れる判定が監査点です。監査の手順は「加えた酸はA<sup>−</sup>をHAに変えると言ったか」「枯渇後は単独溶液として解くと言ったか」です。次の④では、緩衝の強さそのものと希釈の影響を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>0.0100添加でΔpH=0.0872、枯渇でpH=2.7315です。次の④では、緩衝能と希釈を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 強酸0.0100添加で[HA]=0.1100・[A-]=0.0900・pH4.6728（Δ-0.0872）、強塩基0.0100でpH4.8472（+0.0872）、酸0.0500で4.2829・塩基0.0500で5.2371・酸0.0900で3.4812、酸0.1000でA-枯渇しHA0.2000単独pH2.7315でHH式は使えない、水では酸0.0100でpH2.0000・塩基0.0100で12.0000を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 緩衝能と希釈の監査：山はpKa、比は希釈に強い</h2>
+<p>緩衝能と希釈を監査します。緩衝能β=2.303×(C<sub>tot</sub>Ka[H<sup>+</sup>]/(Ka+[H<sup>+</sup>])<sup>2</sup>+[H<sup>+</sup>]+[OH<sup>−</sup>])（C<sub>tot</sub>=0.2000 mol/L）は、pH=pKa=4.7600で最大値0.1152 mol/(L・pH)となり、これはほぼ2.303×C<sub>tot</sub>/4です。pKa−1（pH=3.7600）ではβ=0.0385、pKa+1（pH=5.7600）ではβ=0.0381と、[H<sup>+</sup>]項と[OH<sup>−</sup>]項の寄与の違いでわずかに非対称です。希釈については、電荷収支の厳密解で各成分0.1000 mol/LではpH=4.7602、0.0100では4.7615、0.0010では4.7746、0.0001では4.8762です。比が同じでも、濃度が[H<sup>+</sup>]や[OH<sup>−</sup>]に近づくとHH式の前提が崩れ、極端な希釈ではpHは中性の7へ近づきます（各成分0.00001 mol/Lで5.2744、0.000001 mol/Lで6.0403）。切り分けの核心は、緩衝能の山の位置はpKaが決め、pHの値は比が決めるが、その比の支配は濃度が十分大きい範囲でのみ成り立つことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>緩衝能β</td><td>pKaで0.1152・pKa−1で0.0385・pKa+1で0.0381 mol/(L・pH)</td><td>[H<sup>+</sup>]/[OH<sup>−</sup>]項で非対称</td></tr><tr><td>希釈（厳密解）</td><td>各0.1000で4.7602・0.0100で4.7615・0.0010で4.7746・0.0001で4.8762</td><td>電荷収支の解</td></tr><tr><td>極端な希釈</td><td>各0.00001で5.2744・0.000001で6.0403</td><td>中性7へ近づく・HH式破綻</td></tr><tr><td>全濃度</td><td>C<sub>tot</sub>=0.2000 mol/L</td><td>βの大きさを決める</td></tr>
+</table>
+<svg class="fig" data-scene="scene-acidBaseBufferAuditMap-capacity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="緩衝能と希釈の監査。βはpKaで0.1152・pKa-1で0.0385・pKa+1で0.0381、各0.1000でpH4.7602・各0.0100で4.7615・各0.0010で4.7746・各0.0001で4.8762、全濃度0.2000mol/L、2倍濃度のβ0.2303。"></svg>
+<script type="application/json" id="scene-acidBaseBufferAuditMap-capacity">{"type":"acidBaseBufferAuditMap","pKa":4.76,"Kw":1e-14,"concHA":0.1,"concA":0.1,"phase":"capacity"}</script>
+<p>緩衝能と希釈の監査をします。決め手は「山はpKa、希釈では比が保たれる」ことです。βの非対称0.0385対0.0381の判定と、希釈でpHが4.7602から4.8762へずれる往復が監査点です。監査の手順は「β最大はpH=pKaと言ったか」「濃度が[H<sup>+</sup>]に近づくとHH式は破れると言ったか」です。次の⑤では、滴定曲線の各点を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>β最大0.1152 mol/(L・pH)（pH=pKa）、希釈pH4.7615（各0.0100）です。次の⑤では、滴定曲線を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 緩衝能βはpH=pKaで最大0.1152・pKa-1で0.0385・pKa+1で0.0381mol/(L・pH)で[H+]/[OH-]項により非対称、希釈の厳密解は各0.1000でpH4.7602・0.0100で4.7615・0.0010で4.7746・0.0001で4.8762、極端な希釈では中性7へ近づきHH式が破れるを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 滴定曲線の監査：半当量でpKa、当量点は塩基性</h2>
+<p>滴定曲線を監査します。25.00 mLの0.1000 mol/L HAに0.1000 mol/L NaOHを加えます。0 mLではHA単独でpH=2.8829です。10.00 mLではA<sup>−</sup>が1.0000 mmol、HAが1.5000 mmol残って比0.6667、HH式でpH=4.5839（電荷収支の厳密解では4.5846）です。半当量点12.50 mLでは比1となりpH=pKa=4.7600（厳密解4.7605）です。20.00 mLでは比4.0000でpH=5.3621（厳密解5.3623）です。当量点25.00 mLではA<sup>−</sup>が0.0500 mol/Lの単独溶液となり、加水分解でpH=8.7295と塩基性で、7ではありません。30.00 mLでは過剰のOH<sup>−</sup>が0.0090909 mol/LとなりpH=11.9586です。HH式と厳密解の差は、濃度が十分大きい中間部では0.001未満ですが、判定は厳密な値から行います。切り分けの核心は、半当量点がpKaを直接示し、当量点のpHは生成したA<sup>−</sup>の加水分解が決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>滴定前半</td><td>0 mLで2.8829・10.00 mLで4.5839（厳密4.5846）</td><td>比0.6667</td></tr><tr><td>半当量・20 mL</td><td>12.50 mLで4.7600（厳密4.7605）・20.00 mLで5.3621（厳密5.3623）</td><td>比1・比4.0000</td></tr><tr><td>当量点</td><td>25.00 mLでpH=8.7295</td><td>[A<sup>−</sup>]=0.0500 mol/L・加水分解</td></tr><tr><td>過剰</td><td>30.00 mLでpH=11.9586</td><td>過剰OH<sup>−</sup>0.0090909 mol/L</td></tr>
+</table>
+<svg class="fig" data-scene="scene-acidBaseBufferAuditMap-titration" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="滴定曲線の監査。0mLでpH2.8829・10.00mLで4.5839・12.50mLで4.7600・20.00mLで5.3621・25.00mL当量で8.7295・30.00mLで11.9586、当量[A-]0.0500mol/L、過剰OH-9.0909×10⁻³mol/L、pKa4.7600。"></svg>
+<script type="application/json" id="scene-acidBaseBufferAuditMap-titration">{"type":"acidBaseBufferAuditMap","pKa":4.76,"Kw":1e-14,"concHA":0.1,"concA":0.1,"phase":"titration"}</script>
+<p>滴定の監査をします。決め手は「半当量でpKa、当量点は塩基性」であることです。HH式と厳密解の差が小さい往復と、当量点pH=8.7295が7でない判定が監査点です。監査の手順は「当量点ではA<sup>−</sup>単独として解くと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>半当量pH=4.7600、当量点pH=8.7295、過剰pH=11.9586です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 滴定は0mLでpH2.8829・10.00mLで比0.6667・pH4.5839（厳密4.5846）・半当量12.50mLでpH=pKa=4.7600（厳密4.7605）・20.00mLで比4.0000・pH5.3621（厳密5.3623）・当量25.00mLで[A-]=0.0500mol/L・pH8.7295で7ではない・30.00mLで過剰OH-0.0090909mol/L・pH11.9586を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：対数軸だけが直線</h2>
+<p>グラフを監査します。AはpH−log<sub>10</sub>比図で、log<sub>10</sub>比=−1でpH=3.7600、0で4.7600、+1で5.7600を通る傾き1・切片pKaの直線です。BはpH−濃度比図で、比0.1000で3.7600、1.0000で4.7600、10.0000で5.7600を通りますが、比をそのまま横軸にすると対数の形に飽和して見えます。Cは緩衝能β−pH図で、pH=3.7600で0.0385、pKa=4.7600で最大0.1152、5.7600で0.0381の山型です。Dは滴定曲線pH−NaOH体積図で、0 mLで2.8829、半当量12.50 mL付近（厳密解4.7605）では緩やか、当量点25.00 mLで8.7295付近では急峻です。Aだけが直線になることが、対数の切り分けを読み取る監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: pH−log<sub>10</sub>比</td><td>3.7600・4.7600・5.7600（傾き1の直線）</td><td>切片pKa</td></tr><tr><td>B: pH−濃度比</td><td>3.7600・4.7600・5.7600（対数で飽和）</td><td>直線ではない</td></tr><tr><td>C: β−pH</td><td>0.0385・0.1152・0.0381（山型）</td><td>山はpKa</td></tr><tr><td>D: 滴定曲線</td><td>2.8829・4.7605・8.7295</td><td>半当量で緩やか・当量で急</td></tr>
+</table>
+<svg class="fig" data-scene="scene-acidBaseBufferAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはpH−log10比（3.7600・4.7600・5.7600）、BはpH−濃度比（3.7600・4.7600・5.7600）、Cは緩衝能β−pH（0.0385・0.1152・0.0381）、Dは滴定曲線（2.8829・4.7605・8.7295）。"></svg>
+<script type="application/json" id="scene-acidBaseBufferAuditMap-graph">{"type":"acidBaseBufferAuditMap","pKa":4.76,"Kw":1e-14,"concHA":0.1,"concA":0.1,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの傾きが1に戻る往復、Cの山がpKaに付く判定、Dの急峻さが当量点に付く判定が監査点です。監査の手順は「pH−log<sub>10</sub>比だけが直線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点5.7600、Bの点4.7600、Cの山0.1152、Dの点8.7295です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはpH−log10比の傾き1・切片pKaの直線で3.7600・4.7600・5.7600、BはpH−濃度比の対数形で同じ3点、Cはβ−pH山型で0.0385・0.1152・0.0381、Dは滴定曲線で2.8829・4.7605・8.7295、半当量で緩やか当量で急を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：比の向き・固定・無制限の取り違え</h2>
+<p>罠を監査します。罠①は濃度比を逆転することです。比2.0000でpH=4.4590となりますが、正しくは5.0610です。罠②はpHがいつもpKaとすることです。比10.0000では4.7600ではなく5.7600です。罠③は当量点のpHが7とすることです。正しくはA<sup>−</sup>の加水分解で8.7295です。罠④は緩衝液を10倍に希釈すると強酸の逆でpHが1上がって5.7600とすることです。正しくは厳密解で4.7615とほぼ不変です。罠⑤は緩衝液に強酸0.0100 mol/Lを加えるとpHが2.0000まで下がるとすることです。正しくは4.6728です。罠⑥はKaをpHと読むことです。Ka=1.7378×10<sup>−5</sup>はpHではなく、緩衝液のpHは4.7600です（pKa=4.7600をKaと読むのも同様に誤りです）。罠⑦はHH式に比ではなく全濃度0.2000を入れることです。pH=4.0610となりますが、正しくは比1で4.7600です。罠⑧は緩衝が無制限に効いてpH=4.7600のままとすることです。強酸0.1000 mol/LでA<sup>−</sup>が枯渇すればpH=2.7315となり、HH式は使えません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①比の逆転</td><td>4.4590（正5.0610）</td><td>比は[A<sup>−</sup>]/[HA]</td></tr><tr><td>②pH=pKa固定</td><td>4.7600（正5.7600）</td><td>比10.0000</td></tr><tr><td>③当量点pH7</td><td>7.0000（正8.7295）</td><td>加水分解</td></tr><tr><td>④希釈で+1</td><td>5.7600（正4.7615）</td><td>比は不変</td></tr><tr><td>⑤酸でpH2</td><td>2.0000（正4.6728）</td><td>緩衝が効く</td></tr><tr><td>⑥KaをpHと読む</td><td>1.7378×10<sup>−5</sup>（正4.7600）</td><td>Ka≠pH・pKa≠Ka</td></tr><tr><td>⑦全濃度を使う</td><td>4.0610（正4.7600）</td><td>log<sub>10</sub>(0.2000)は誤り</td></tr><tr><td>⑧緩衝は無制限</td><td>4.7600（正2.7315）</td><td>枯渇でHH式破綻</td></tr>
+</table>
+<svg class="fig" data-scene="scene-acidBaseBufferAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①4.4590対5.0610、②4.7600対5.7600、③7.0000対8.7295、④5.7600対4.7615、⑤2.0000対4.6728、⑥1.7378×10⁻⁵対4.7600、⑦4.0610対4.7600、⑧4.7600対2.7315。"></svg>
+<script type="application/json" id="scene-acidBaseBufferAuditMap-trap">{"type":"acidBaseBufferAuditMap","pKa":4.76,"Kw":1e-14,"concHA":0.1,"concA":0.1,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。比の向き・固定・無制限という取り違えの種類の往復が監査点です。監査の手順は「比は[A<sup>−</sup>]/[HA]と言ったか」「当量点は加水分解で決まると言ったか」「枯渇でHH式は破れると言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは4.4590・7.0000、正しい値は5.0610・8.7295です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 比を逆転して4.4590として（正5.0610）、pH=pKa固定で4.7600として（正5.7600）、当量点を7.0000として（正8.7295）、希釈で5.7600として（正4.7615）、酸添加で2.0000として（正4.6728）、KaをpHと読んで1.7378×10⁻⁵として（正4.7600）、全濃度を使って4.0610として（正4.7600）、緩衝無制限で4.7600として（正2.7315）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：pHから比とpKaとKaへ戻る</h2>
+<p>逆算測定を監査します。測定pH=5.0610とpKa=4.7600から濃度比は10<sup>5.0610−4.7600</sup>=10<sup>0.3010</sup>=1.9999と逆算でき、厳密なpH（5.0610…）を使えば2.0000に戻ります。表示値の丸めが1.9999という差を生みます。比0.5000で測定pH=4.4590ならpKa=4.4590−log<sub>10</sub>(0.5000)=4.7600と逆算できます。半当量点ではpHがpKaを直接読み取ります。HA単独0.1000 mol/Lの測定pH=2.8829からは[H<sup>+</sup>]=0.0013095 mol/L、Ka=[H<sup>+</sup>]<sup>2</sup>/(0.1000−[H<sup>+</sup>])=1.7375×10<sup>−5</sup>と逆算でき、厳密な[H<sup>+</sup>]=0.0013096 mol/Lを使えば1.7378×10<sup>−5</sup>に戻ります。測定したpHが比とpKaとKaを決めることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>比の逆算</td><td>1.9999（厳密2.0000）</td><td>測定pH5.0610・表示の丸め</td></tr><tr><td>pKaの逆算</td><td>4.7600</td><td>比0.5000・測定pH4.4590</td></tr><tr><td>半当量点</td><td>pHがpKaを直接読む</td><td>比1</td></tr><tr><td>Kaの逆算</td><td>1.7375×10<sup>−5</sup>（厳密1.7378×10<sup>−5</sup>）</td><td>[H<sup>+</sup>]=0.0013095 mol/L</td></tr>
+</table>
+<svg class="fig" data-scene="scene-acidBaseBufferAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。逆算比1.9999・厳密比2.0000、測定pH5.0610、逆算pKa4.7600・モデルpKa4.7600、測定pH4.4590、逆算Ka1.7375×10⁻⁵・厳密Ka1.7378×10⁻⁵、[H+]1.3095×10⁻³mol/L。"></svg>
+<script type="application/json" id="scene-acidBaseBufferAuditMap-inverse">{"type":"acidBaseBufferAuditMap","pKa":4.76,"Kw":1e-14,"concHA":0.1,"concA":0.1,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。表示値からの1.9999と厳密値からの2.0000の差の判定、Ka逆算の丸めの判定が監査点です。監査の手順は「比=10<sup>pH−pKa</sup>と言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算比1.9999、逆算pKa=4.7600、逆算Ka=1.7375×10<sup>−5</sup>です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定pH5.0610から比は10^0.3010=1.9999（厳密なpHで2.0000）、比0.5000・pH4.4590からpKa=4.7600、半当量点のpHがpKaを直接読む、HA単独pH2.8829から[H+]=0.0013095mol/L・Ka=1.7375×10⁻⁵（厳密1.7378×10⁻⁵）を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：pKaが位置、濃度が強さ</h2>
+<p>変化と極限を監査します。pKaが3.7600や5.7600に変われば、比1のpHも同じ3.7600・5.7600へ移ります。比を100.0000まで上げればHH式ではpH=6.7600、比0.0100では2.7600ですが、片方の成分が極端に小さい範囲では[H<sup>+</sup>]や[OH<sup>−</sup>]の寄与でHH式の前提が弱くなります。全濃度を2倍（各成分0.2000 mol/L）にしても比が同じなのでpH=4.7600は変わりませんが、緩衝能βは0.2303 mol/(L・pH)とほぼ2倍になります（表示値0.1152を2倍した0.2304ではなく、[H<sup>+</sup>]項は2倍にならないため厳密には0.2303です）。pKw=13.0000の高温モデルでは中性pHは6.5000となり、A<sup>−</sup>単独0.1000 mol/LのpHは8.3799へ移ります。比→ ∞や比→0の極限は強塩基・強酸の領域であり、HH式は破れます。同じpHでも緩衝の強さが違うことが、比と全濃度の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>pKa変化</td><td>pKa3.7600でpH3.7600・5.7600で5.7600</td><td>比1</td></tr><tr><td>比の極端</td><td>比100.0000で6.7600・0.0100で2.7600</td><td>HH式の前提に注意</td></tr><tr><td>濃度2倍</td><td>pH4.7600不変・β=0.2303 mol/(L・pH)</td><td>ほぼ2倍・厳密には0.2303</td></tr><tr><td>pKw=13.0000</td><td>中性6.5000・A<sup>−</sup>単独8.3799</td><td>高温モデル</td></tr><tr><td>極限</td><td>比→∞・0でHH式破綻</td><td>強塩基・強酸の領域</td></tr>
+</table>
+<svg class="fig" data-scene="scene-acidBaseBufferAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。pKa3.7600・4.7600・5.7600、比100でpH6.7600・比0.0100で2.7600、2倍濃度のβ0.2303mol/(L・pH)、基準β0.1152mol/(L・pH)、中性pH6.5000、A-単独pH8.3799。"></svg>
+<script type="application/json" id="scene-acidBaseBufferAuditMap-vary">{"type":"acidBaseBufferAuditMap","pKa":4.76,"Kw":1e-14,"concHA":0.1,"concA":0.1,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「pKaが位置、濃度が強さ」であることです。濃度2倍でpH不変・βほぼ2倍の往復と、比の極限でHH式が破れる判定が監査点です。監査の手順は「比がpHを、全濃度がβを決めると言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>濃度比がpHを切り分けます。pKaが位置を、比がずれを、全濃度が緩衝の強さを決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ pKa3.7600・5.7600では比1のpHも3.7600・5.7600、比100.0000でpH6.7600・比0.0100で2.7600（HH式の前提に注意）、全濃度2倍でpH4.7600不変・β=0.2303mol/(L・pH)（ほぼ2倍）、pKw=13.0000では中性6.5000・A-単独8.3799、比→∞・0ではHH式が破れるを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：酸塩基平衡と緩衝液を監査しました。②Kaと濃度比では、比の対数がpHを決めることを見ました。③添加では、比の変化だけが効くことを見ました。④緩衝能と希釈では、山はpKaで希釈では比が保たれることを見ました。⑤滴定では、半当量でpKa・当量点は塩基性であることを見ました。⑥グラフでは、対数軸だけが直線になることを見ました。⑦罠では、比の向き・固定・無制限など8つの取り違えを数値で見ました。⑧逆算では、pHから比とpKaとKaへ戻る往復を見ました。⑨変化と極限では、pKaが位置・濃度が強さを決めることを見ました。濃度比がpHを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="gibbs-equilibrium-audit-map.html">組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MYとは違い、MYはΔG°とKが平衡一般の行き先を決める監査で、本問はKaと濃度比[A<sup>−</sup>]/[HA]がpHを決める監査です）、<a href="electrochemical-nernst-audit-map.html">組み合わせ問題MZ：切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MZとは違い、MZは濃度比の対数が起電力（電圧）を決める監査で、本問は濃度比の対数がpHを決める監査です。対数の切り分けは共通です）</p>
+<p>前問：<a href="reaction-kinetics-arrhenius-audit-map.html">組み合わせ問題NB：切り分けマップ第187問 反応速度とアレニウスの監査——活性化エネルギーが温度感度を切り分ける：切り分けマップ→速度式と反応次数の監査→積分速度式と半減期の監査→アレニウス式の監査→触媒と平衡の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAcidBaseBufferAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
