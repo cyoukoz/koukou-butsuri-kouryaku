@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NA：切り分けマップ第186問 電気分解とファラデーの法則の監査——電荷が物質量を切り分ける：切り分けマップ→ファラデーの法則の監査→直列セルの監査→水の電気分解と気体の監査→エネルギーと効率の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NA：切り分けマップ第186問 電気分解とファラデーの法則の監査——電荷が物質量を切り分ける：切り分けマップ→ファラデーの法則の監査→直列セルの監査→水の電気分解と気体の監査→エネルギーと効率の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>電気分解とファラデーの法則を監査します。設定は電流I=2.0000 A、時間t=3600 s（1.0000 h）と明記します。定数はF=96485 C/mol（MZと同じ値）です。モル質量はM(Cu)=63.55、M(Ag)=107.87、M(Al)=26.98、M(H<sub>2</sub>)=2.016、M(O<sub>2</sub>)=32.00 g/mol、気体のモル体積はVm=24.0 L/mol、Cuの密度は8.96 g/cm³と与えます。エネルギー監査のセル電圧は過電圧込みでV=2.0000 V、H<sub>2</sub>の熱力学電圧1.2300 V・実用電圧1.8000 Vも与えます。反応はCu<sup>2+</sup>+2e<sup>−</sup>→Cu（n=2）、Ag<sup>+</sup>+e<sup>−</sup>→Ag（n=1）、Al<sup>3+</sup>+3e<sup>−</sup>→Al（n=3）、2H<sup>+</sup>+2e<sup>−</sup>→H<sub>2</sub>（H<sub>2</sub> 1 molあたりn=2）、2H<sub>2</sub>O→O<sub>2</sub>+4H<sup>+</sup>+4e<sup>−</sup>（O<sub>2</sub> 1 molあたりn=4）です。求めるものは、(1) ファラデーの法則、(2) 直列セル、(3) 水の電気分解と気体、(4) エネルギーと効率、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、Q=<strong>7200.0000 C</strong>でCuは<strong>2.3711 g</strong>、同じQでAgは<strong>8.0496 g</strong>・Alは<strong>0.6711 g</strong>、H<sub>2</sub>は<strong>0.8955 L</strong>・O<sub>2</sub>は<strong>0.4477 L</strong>です。核心は、<strong>電荷が物質量を切り分ける</strong>という切り分けです。MZ（第185問）とは違い、MZは濃度比Qが起電力そのものを決める監査で、本問は電荷Qが析出量と気体量を決める監査です。HO（第44問）とは違い、HOは内部抵抗で端子電圧が下がる監査で、本問は電圧ではなく電荷が物質量を決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「質量比はモル質量比」</strong>という思い込みです。質量比は化学当量M/nの比で、Ag/Cuは1.6974ではなく3.3948です。2つ目は、<strong>「直列セルでは電流が分かれる」</strong>という思い込みです。直列では同じ電荷がどのセルにも通ります。3つ目は、<strong>「H<sub>2</sub>:O<sub>2</sub>は質量でも2:1」</strong>という思い込みです。2:1は体積比で、質量比は1：7.9365です。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、Q=It、電子の物質量=Q/F、m=QM/(nF)、化学当量=M/n、W=QV、です。電流効率は断りのない限り100%とし、副反応と濃度変化は無視する理想化です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電荷と電子</td><td>Q=7200.0000 C・電子0.07462300 mol</td><td>Q=It・Q/F</td></tr>
+<tr><td>析出質量</td><td>Cu 2.3711 g・Ag 8.0496 g・Al 0.6711 g</td><td>同じQ・当量比</td></tr>
+<tr><td>気体</td><td>H<sub>2</sub> 0.8955 L・O<sub>2</sub> 0.4477 L</td><td>体積比2:1</td></tr>
+<tr><td>エネルギー</td><td>W=14.4000 kJ（2.0000 V）</td><td>W=QV</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="electrochemical-nernst-audit-map.html">組み合わせ問題MZ：切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MZとは違い、MZは濃度比が起電力を決める監査で、本問は電荷が物質量を決める監査です。F=96485 C/molはMZと同じ値を橋渡し量として引き継ぎ、電気分解では陰極が負極でMZのガルバニ電池とは逆です）、<a href="battery-internal-map.html">組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</a>（HOとは違い、HOは内部抵抗で端子電圧が起電力より下がる監査で、本問は電荷Qが析出量を決める監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でファラデーの法則を監査します。③で直列セルを監査します。④で水の電気分解と気体を監査します。⑤でエネルギーと効率を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。Qと電子の物質量の2つの橋渡し量が8つの監査をつなぎます。Q→電子量→物質量と進み、当量が直列セルへ、nが気体へ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ファラデーの法則の監査</td><td>Q=It・m=QM/(nF)</td><td>Cu 2.3711 g</td><td><strong>2.3711</strong></td></tr>
+<tr><td>③直列セルの監査</td><td>同じQ・当量M/n</td><td>Ag 8.0496 g</td><td><strong>8.0496</strong></td></tr>
+<tr><td>④水の電気分解と気体の監査</td><td>H<sub>2</sub> n=2・O<sub>2</sub> n=4</td><td>H<sub>2</sub> 0.8955 L</td><td><strong>0.8955</strong></td></tr>
+<tr><td>⑤エネルギーと効率の監査</td><td>W=QV</td><td>W=14.4000 kJ</td><td><strong>14.4000</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>質量−t・質量−Q・体積−Q・仕事−電圧</td><td>Ag 2 hで16.0992 g</td><td><strong>16.0992</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>4.7423 g対2.3711 g</td><td><strong>2.3711</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>厚さ26.4637 µm</td><td><strong>26.4637</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>I-t交換・効率・枯渇</td><td>効率90%で2.1340 g</td><td><strong>2.1340</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-electrolysisFaradayAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Cu2.3711g、Ag8.0496g、H2 0.8955L、W14.4000kJ、グラフ16.0992g、罠4.7423g、逆算26.4637µm、変化2.1340gと橋渡し量の棒（Q・電子・Cu・Ag）。"></svg>
+<script type="application/json" id="scene-electrolysisFaradayAuditMap-map">{"type":"electrolysisFaradayAuditMap","F":96485,"I":2.0,"t":3600,"MCu":63.55,"MAg":107.87,"MAl":26.98,"MH2":2.016,"MO2":32.0,"Vm":24.0,"rhoCu":8.96,"Vcell":2.0,"Vthermo":1.23,"Vprac":1.8,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② ファラデーの法則の監査：電荷が物質量になる</h2>
+<p>ファラデーの法則を監査します。電流I=2.0000 Aをt=3600 s（1.0000 h）流すと電荷はQ=It=7200.0000 Cで、2.0000 Ahとも書けます。電子の物質量はQ/F=0.07462300 molです。Cu<sup>2+</sup>+2e<sup>−</sup>→Cuでは電子2 molでCu 1 molが析出するので、Cuは0.03731150 mol、質量は2.3711 gです。化学当量M/n=63.55/2=31.7750 g/mol_e、質量−電荷グラフの傾きは0.3293 mg/C、1 Ahあたり1.1856 gです。基準として0.1000 F（9648.5000 C）を流すとCu 3.1775 g・Ag 10.7870 g・Al 0.8993 gが析出します。切り分けの核心は、電荷をFで割って電子の物質量にし、nで割って物質の物質量にすることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電荷</td><td>Q=7200.0000 C=2.0000 Ah</td><td>Q=It</td></tr>
+<tr><td>電子の物質量</td><td>0.07462300 mol</td><td>Q/F</td></tr>
+<tr><td>Cu析出</td><td>0.03731150 mol・2.3711 g</td><td>電子2 molでCu 1 mol</td></tr>
+<tr><td>当量と傾き</td><td>M/n=31.7750 g/mol_e・0.3293 mg/C・1.1856 g/Ah</td><td>m=QM/(nF)</td></tr>
+<tr><td>基準0.1000F</td><td>Cu 3.1775 g・Ag 10.7870 g・Al 0.8993 g</td><td>0.1000/n×M</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolysisFaradayAuditMap-faraday" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ファラデーの法則の監査。Qは7200.0000C、2.0000Ah、電子74.6230mmol、Cuは37.3115mmol・2.3711g、当量31.7750g/mol_e、0.1000FでAg10.7870g・Cu3.1775g・Al0.8993g。"></svg>
+<script type="application/json" id="scene-electrolysisFaradayAuditMap-faraday">{"type":"electrolysisFaradayAuditMap","F":96485,"I":2.0,"t":3600,"MCu":63.55,"MAg":107.87,"MAl":26.98,"MH2":2.016,"MO2":32.0,"Vm":24.0,"rhoCu":8.96,"Vcell":2.0,"Vthermo":1.23,"Vprac":1.8,"phase":"faraday"}</script>
+<p>ファラデーの法則の監査をします。決め手は「Fで割り、nで割る」ことです。7200.0000 Cから2.3711 gへの換算と、0.1000 F基準への往復が監査点です。監査の手順は「m=QM/(nF)と言ったか」「電子2 molでCu 1 molと言ったか」です。次の③では、同じ電荷を直列セルに通したときの質量比を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Q=7200.0000 C、電子0.07462300 mol、Cu 2.3711 gです。次の③では、直列セルを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Q=It=7200.0000C=2.0000Ah、電子はQ/F=0.07462300mol、Cuは0.03731150mol・2.3711g、当量M/n=31.7750g/mol_e・傾き0.3293mg/C・1.1856g/Ah、0.1000FでCu3.1775g・Ag10.7870g・Al0.8993gを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 直列セルの監査：同じQ、違う当量</h2>
+<p>直列セルを監査します。Ag・Cu・Alのセルを直列につなぐと、どのセルにも同じ電荷Q=7200.0000 Cが通ります。Ag<sup>+</sup>+e<sup>−</sup>→Ag（n=1）では0.0746 mol・8.0496 g、Cu（n=2）では2.3711 g、Al<sup>3+</sup>+3e<sup>−</sup>→Al（n=3）では0.0249 mol・0.6711 gが析出します。質量比はモル質量比ではなく化学当量M/nの比107.8700：31.7750：8.9933です。1 kg析出に要る電荷はCu 843.4741 Ah/kg・Ag 248.4601 Ah/kg・Al 2980.1396 Ah/kgで、nが大きいAlほど多くの電荷が要ります。切り分けの核心は、直列では電荷が共通で、質量は当量で切り分けられることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Ag（n=1）</td><td>0.0746 mol・8.0496 g</td><td>当量107.8700 g/mol_e</td></tr>
+<tr><td>Cu（n=2）</td><td>2.3711 g</td><td>当量31.7750 g/mol_e</td></tr>
+<tr><td>Al（n=3）</td><td>0.0249 mol・0.6711 g</td><td>当量8.9933 g/mol_e</td></tr>
+<tr><td>Ah/kg</td><td>Cu 843.4741・Ag 248.4601・Al 2980.1396</td><td>1000/M×nF/3600</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolysisFaradayAuditMap-series" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="直列セルの監査。質量はAg8.0496・Cu2.3711・Al0.6711g、当量は107.8700・31.7750・8.9933g/mol_e、Ah/kgはAl2980.1396・Cu843.4741・Ag248.4601。"></svg>
+<script type="application/json" id="scene-electrolysisFaradayAuditMap-series">{"type":"electrolysisFaradayAuditMap","F":96485,"I":2.0,"t":3600,"MCu":63.55,"MAg":107.87,"MAl":26.98,"MH2":2.016,"MO2":32.0,"Vm":24.0,"rhoCu":8.96,"Vcell":2.0,"Vthermo":1.23,"Vprac":1.8,"phase":"series"}</script>
+<p>直列セルの監査をします。決め手は「同じQ」であることです。質量比が当量比に戻る往復と、Ah/kgの順序が監査点です。監査の手順は「直列では電荷が共通と言ったか」「質量比はM/n比と言ったか」です。次の④では、水の電気分解の気体を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Q=7200.0000 C、Ag 8.0496 g、Cu 2.3711 g、Al 0.6711 gです。次の④では、水の電気分解と気体を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 直列では同じQ=7200.0000Cが通り、Ag8.0496g・Cu2.3711g・Al0.6711g、質量比はM比でなく当量M/n比107.8700：31.7750：8.9933、Ah/kgはCu843.4741・Ag248.4601・Al2980.1396を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 水の電気分解と気体の監査：体積比2:1、質量比は別</h2>
+<p>水の電気分解と気体を監査します。同じQ=7200.0000 Cで、陰極の2H<sup>+</sup>+2e<sup>−</sup>→H<sub>2</sub>ではH<sub>2</sub>が0.0373 mol・0.8955 L・0.0752 g、陽極の2H<sub>2</sub>O→O<sub>2</sub>+4H<sup>+</sup>+4e<sup>−</sup>ではO<sub>2</sub>が0.01865575 mol・0.4477 L・0.5970 g発生します。体積比はちょうど2:1、合計1.3432 Lです。ところが質量比は0.0752：0.5970=1：7.9365で、2:1ではありません。基準0.1000 FではH<sub>2</sub> 1.2000 L・O<sub>2</sub> 0.6000 Lです。切り分けの核心は、体積は物質量に比例しても、質量はモル質量の分だけずれることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>H<sub>2</sub>（n=2/mol）</td><td>0.0373 mol・0.8955 L・0.0752 g</td><td>Vm=24.0 L/mol</td></tr>
+<tr><td>O<sub>2</sub>（n=4/mol）</td><td>0.01865575 mol・0.4477 L・0.5970 g</td><td>電子4 molでO<sub>2</sub> 1 mol</td></tr>
+<tr><td>体積比と合計</td><td>2:1・合計1.3432 L</td><td>物質量比そのまま</td></tr>
+<tr><td>質量比</td><td>1：7.9365（2:1ではない）</td><td>モル質量の比が入る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolysisFaradayAuditMap-gas" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="水の電気分解と気体の監査。H2は0.8955L、O2は0.4477L、合計1.3432L、質量はO2が0.5970g・H2が0.0752g、質量比7.9365、0.1000FでH2が1.2000L・O2が0.6000L。"></svg>
+<script type="application/json" id="scene-electrolysisFaradayAuditMap-gas">{"type":"electrolysisFaradayAuditMap","F":96485,"I":2.0,"t":3600,"MCu":63.55,"MAg":107.87,"MAl":26.98,"MH2":2.016,"MO2":32.0,"Vm":24.0,"rhoCu":8.96,"Vcell":2.0,"Vthermo":1.23,"Vprac":1.8,"phase":"gas"}</script>
+<p>水の電気分解と気体の監査をします。決め手は「体積比と質量比の区別」です。0.8955 Lが0.4477 Lの2倍に戻る往復と、質量比1：7.9365の判定が監査点です。監査の手順は「H<sub>2</sub>はn=2、O<sub>2</sub>はn=4と言ったか」です。次の⑤では、エネルギーと効率を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>H<sub>2</sub> 0.8955 L、O<sub>2</sub> 0.4477 L、合計1.3432 Lです。次の⑤では、エネルギーと効率を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 同じQでH2は0.0373mol・0.8955L・0.0752g、O2は0.01865575mol・0.4477L・0.5970g、体積比は2:1で合計1.3432L、質量比は1：7.9365で2:1ではない、0.1000FでH2 1.2000L・O2 0.6000Lを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ エネルギーと効率の監査：電圧が仕事を切り分ける</h2>
+<p>エネルギーと効率を監査します。セル電圧を過電圧込みでV=2.0000 Vと与えると、仕事はW=QV=14.4000 kJです。Cu 1 molあたりではnFV=385.9400 kJ/mol、Cu 1 kgあたりでは1.6869 kWh/kgです。H<sub>2</sub> 1 kgにはQ=95.7192 MC（9.5719×10<sup>7</sup> C）が必要で、実用電圧1.8000 Vでは47.8596 kWh、熱力学電圧1.2300 Vでは32.7041 kWhとなり、電圧効率は1.23/1.80=68.3333%です。ファラデーの法則は物質量を決め、電圧はエネルギーを決める、という切り分けが核心です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>仕事</td><td>W=QV=14.4000 kJ（2.0000 V）</td><td>Q=7200.0000 C</td></tr>
+<tr><td>Cuあたり</td><td>385.9400 kJ/mol・1.6869 kWh/kg</td><td>nFV</td></tr>
+<tr><td>H<sub>2</sub> 1 kg</td><td>Q=95.7192 MC・実用47.8596 kWh・熱力学32.7041 kWh</td><td>1.8000 V対1.2300 V</td></tr>
+<tr><td>電圧効率</td><td>68.3333%</td><td>1.23/1.80</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolysisFaradayAuditMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーと効率の監査。Wは14.4000kJ、Cu 1molは385.9400kJ/mol、Cu 1kgは1.6869kWh/kg、H2 1kgは実用47.8596kWh・熱力学32.7041kWh、電圧効率68.3333%、電荷95.7192MC。"></svg>
+<script type="application/json" id="scene-electrolysisFaradayAuditMap-energy">{"type":"electrolysisFaradayAuditMap","F":96485,"I":2.0,"t":3600,"MCu":63.55,"MAg":107.87,"MAl":26.98,"MH2":2.016,"MO2":32.0,"Vm":24.0,"rhoCu":8.96,"Vcell":2.0,"Vthermo":1.23,"Vprac":1.8,"phase":"energy"}</script>
+<p>エネルギーと効率の監査をします。決め手は「物質量はQ、エネルギーはQV」であることです。47.8596 kWhと32.7041 kWhの比が電圧比に戻る往復が監査点です。監査の手順は「W=QVと言ったか」「電圧効率68.3333%と言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>W=14.4000 kJ、電圧効率68.3333%です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ W=QV=14.4000kJ（2.0000V）、Cu 1molで385.9400kJ/mol・1kgで1.6869kWh/kg、H2 1kgには95.7192MCが要り実用1.8000Vで47.8596kWh・熱力学1.2300Vで32.7041kWh、電圧効率68.3333%を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：原点を通る直線</h2>
+<p>グラフを監査します。Aは質量−t図で、2.0000 Aでは傾きがAg 8.0496 g/h・Cu 2.3711 g/h・Al 0.6711 g/hの直線となり、2 hでは16.0992 g・4.7423 g・1.3422 gです。BはCu質量−Q図で、Q=0で0.0000 g、3600 Cで1.1856 g、7200 Cで2.3711 gを通る直線です。Cは気体体積−Q図で、7200 CでH<sub>2</sub> 0.8955 L・O<sub>2</sub> 0.4477 Lです。Dは仕事−電圧図で、1.2300 Vで8.8560 kJ、1.8000 Vで12.9600 kJ、2.0000 Vで14.4000 kJです。A・B・Cが原点を通ること、すなわちファラデーの法則自体にはしきい値がないことが監査点です。電流を2倍にすれば傾きは2倍になりますが、同じQなら同じ質量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 質量−t</td><td>傾きAg 8.0496・Cu 2.3711・Al 0.6711 g/h</td><td>2 hで16.0992・4.7423・1.3422 g</td></tr>
+<tr><td>B: Cu質量−Q</td><td>0.0000・1.1856・2.3711 g（直線）</td><td>傾き0.3293 mg/C</td></tr>
+<tr><td>C: 気体体積−Q</td><td>H<sub>2</sub> 0.8955 L・O<sub>2</sub> 0.4477 L</td><td>体積比2:1</td></tr>
+<tr><td>D: 仕事−電圧</td><td>8.8560・12.9600・14.4000 kJ（直線）</td><td>W=QV</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolysisFaradayAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは質量−t（16.0992・4.7423・1.3422）、BはCu質量−Q（0.0000・1.1856・2.3711）、Cは気体体積−Q（0.8955・0.4477）、Dは仕事−電圧（8.8560・12.9600・14.4000）。"></svg>
+<script type="application/json" id="scene-electrolysisFaradayAuditMap-graph">{"type":"electrolysisFaradayAuditMap","F":96485,"I":2.0,"t":3600,"MCu":63.55,"MAg":107.87,"MAl":26.98,"MH2":2.016,"MO2":32.0,"Vm":24.0,"rhoCu":8.96,"Vcell":2.0,"Vthermo":1.23,"Vprac":1.8,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの傾きが当量の順序に戻る往復、原点を通る判定、DがW=QVの直線である判定が監査点です。監査の手順は「A・B・Cは原点を通る直線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点16.0992 g、Bの点2.3711 g、Cの点0.8955 L、Dの点14.4000 kJです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは質量−t直線で傾きAg8.0496・Cu2.3711・Al0.6711g/h・2hで16.0992・4.7423・1.3422g、BはCu質量−Q直線で0.0000・1.1856・2.3711g、Cは気体体積−QでH2 0.8955L・O2 0.4477L、Dは仕事−電圧直線で8.8560・12.9600・14.4000kJ、A・B・Cは原点を通るを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：n・当量・単位・符号の取り違え</h2>
+<p>罠を監査します。罠①はnを忘れることです。Cuが4.7423 gとなりますが、正しくはn=2で割って2.3711 gです。罠②は質量比をモル質量比とすることです。Ag/Cuが107.87/63.55=1.6974となりますが、正しくは当量比で3.3948です。罠③はF=96500 C/molと近似することです。Cuは2.3708 gとなり−0.3686 mg・−0.0155%ずれますが、これは近似の丸めによる小さなずれです。罠④はAhをCと取り違えることです。2 CとしてしまうとCuは0.0007 gで、3600倍の誤りです。罠⑤は直列セルで電流が分かれると思うことです。半分の1.1856 gとなりますが、直列では同じQが通って2.3711 gです（並列では実際に分かれます）。罠⑥はH<sub>2</sub>:O<sub>2</sub>の質量比を2:1とすることです。正しくは質量比H<sub>2</sub>/O<sub>2</sub>=0.1260で、2:1は体積比です。罠⑦は電極の符号を取り違えることです。還元（析出）は陰極で起こり、電気分解では陰極が負極です（MZのガルバニ電池とは逆です）。罠⑧は電流効率100%を仮定することです。効率90.0000%ではCuは2.1340 gで、残り10%の電子はH<sub>2</sub> 0.0895 Lになります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①n忘れ</td><td>4.7423 g（正2.3711 g）</td><td>n=2で割る</td></tr>
+<tr><td>②M比</td><td>1.6974（正3.3948）</td><td>当量M/nの比</td></tr>
+<tr><td>③F近似</td><td>2.3708 g（正2.3711 g）</td><td>−0.3686 mg・−0.0155%</td></tr>
+<tr><td>④Ah誤り</td><td>0.0007 g（正2.3711 g）</td><td>3600倍の誤り</td></tr>
+<tr><td>⑤直列分割</td><td>1.1856 g（正2.3711 g）</td><td>直列は同じQ・並列は分かれる</td></tr>
+<tr><td>⑥質量比</td><td>2.0000（正0.1260）</td><td>2:1は体積比</td></tr>
+<tr><td>⑦電極符号</td><td>+1（正−1）</td><td>陰極が負極・MZと逆</td></tr>
+<tr><td>⑧効率100%</td><td>2.3711 g（正2.1340 g）</td><td>効率90.0000%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolysisFaradayAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①4.7423対2.3711g、②1.6974対3.3948、③2.3708対2.3711g、④0.0007対2.3711g、⑤1.1856対2.3711g、⑥2.0000対0.1260、⑦1.0000対−1.0000、⑧2.3711対2.1340g。"></svg>
+<script type="application/json" id="scene-electrolysisFaradayAuditMap-trap">{"type":"electrolysisFaradayAuditMap","F":96485,"I":2.0,"t":3600,"MCu":63.55,"MAg":107.87,"MAl":26.98,"MH2":2.016,"MO2":32.0,"Vm":24.0,"rhoCu":8.96,"Vcell":2.0,"Vthermo":1.23,"Vprac":1.8,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。n・当量・単位・符号の取り違えという種類の往復が監査点です。監査の手順は「nで割ると言ったか」「当量比と言ったか」「直列は同じQと言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは4.7423 g・1.6974、正しい値は2.3711 g・3.3948です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ nを忘れて4.7423gとして（正2.3711g）、質量比をM比1.6974として（正3.3948）、F=96500で2.3708gとして（正2.3711g・−0.0155%）、AhをCと取り違えて0.0007gとして（正2.3711g）、直列で分かれるとして1.1856gとして（正2.3711g）、質量比を2.0000として（正0.1260）、陰極の符号を+として（正−）、効率100%で2.3711gとして（正2.1340g）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：析出量からFと時間へ戻る</h2>
+<p>逆算測定を監査します。Q=7200.0000 CでCuが2.3708 gと測れたら、Fの推定値は96499.0720 C/molで、真値96485 C/molから+0.0146%ずれます。Cu 10.0000 gを析出させるにはQ=30365.0669 Cが必要で、2.0000 Aではt=15182.5334 s=4.2174 hかかります。めっき厚も逆算できます。Cu 2.3711 gを100 cm²に広げると、密度8.96 g/cm³から厚さは26.4637 µm（0.0265 mm）です。測定した質量が電荷と時間を決めることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>F推定</td><td>96499.0720 C/mol（+0.0146%）</td><td>測定Cu 2.3708 g</td></tr>
+<tr><td>10.0000 g逆算</td><td>Q=30365.0669 C・t=15182.5334 s=4.2174 h</td><td>2.0000 A</td></tr>
+<tr><td>めっき厚</td><td>26.4637 µm（0.0265 mm）</td><td>100 cm²・密度8.96 g/cm³</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolysisFaradayAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。F推定96499.0720C/mol、誤差0.0146%、10gのQは30365.0669C、時間4.2174h、めっき厚26.4637µm。"></svg>
+<script type="application/json" id="scene-electrolysisFaradayAuditMap-inverse">{"type":"electrolysisFaradayAuditMap","F":96485,"I":2.0,"t":3600,"MCu":63.55,"MAg":107.87,"MAl":26.98,"MH2":2.016,"MO2":32.0,"Vm":24.0,"rhoCu":8.96,"Vcell":2.0,"Vthermo":1.23,"Vprac":1.8,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。96499.0720 C/molが96485 C/molの近似である判定と、厚さ26.4637 µmの換算が監査点です。監査の手順は「F=QM/(nm)と言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>F推定96499.0720 C/mol、時間4.2174 h、厚さ26.4637 µmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定Cu2.3708gからF推定96499.0720C/mol（+0.0146%）、Cu10.0000gにはQ=30365.0669C・t=15182.5334s=4.2174h、めっき厚は100cm²で26.4637µm（0.0265mm）を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：交換・効率・枯渇・分解電圧</h2>
+<p>変化と極限を監査します。電流を2倍にして時間を半分にしても（4 A×0.5 h）、Qが同じなのでCuは2.3711 gのままです。1 A×1 hではQが半分で1.1856 gです。電流効率90.0000%ではCuは2.1340 gに減り、残りの電子はH<sub>2</sub> 0.0895 Lになります。nが大きいほど同じQでの質量は減り、Alは0.6711 gです。Q→0では質量→0へ直線的に近づき、ファラデーの法則自体にしきい値はありません。ただし分解電圧未満では電流自体が流れずQ≈0となります。これは別の切り分けです。長時間の極限ではCu<sup>2+</sup>が枯渇します。例えばCu<sup>2+</sup>が0.1000 molしかなければ析出できるのは最大でその分までで、Q=19297.0000 C・2.0000 Aで9648.5000 sが上限となり、それを超えると副反応が主になります。Qと当量という橋渡し量と、効率と枯渇の競合で析出の姿が決まります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>I-t交換</td><td>4 A×0.5 hでも2.3711 g・1 A×1 hで1.1856 g</td><td>同じQなら同じ質量</td></tr>
+<tr><td>効率90.0000%</td><td>Cu 2.1340 g・副生H<sub>2</sub> 0.0895 L</td><td>残り10%の電子</td></tr>
+<tr><td>枯渇の上限</td><td>Cu<sup>2+</sup> 0.1000 molでQ=19297.0000 C・9648.5000 s</td><td>超えると副反応が主</td></tr>
+<tr><td>極限</td><td>Q→0で質量→0・分解電圧未満でQ≈0</td><td>法則としきい値は別</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolysisFaradayAuditMap-varylimit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。2A×1hと4A×0.5hは2.3711g、1A×1hは1.1856g、効率100%は2.3711g・90%は2.1340g、副生H2は0.0895L、枯渇Qは19297.0000C・時間9648.5000s、Q=0で0.0000g。"></svg>
+<script type="application/json" id="scene-electrolysisFaradayAuditMap-varylimit">{"type":"electrolysisFaradayAuditMap","F":96485,"I":2.0,"t":3600,"MCu":63.55,"MAg":107.87,"MAl":26.98,"MH2":2.016,"MO2":32.0,"Vm":24.0,"rhoCu":8.96,"Vcell":2.0,"Vthermo":1.23,"Vprac":1.8,"phase":"varylimit"}</script>
+<p>変化と極限の監査をします。決め手は「同じQなら同じ質量」と「法則のしきい値と分解電圧は別」であることです。I-t交換の往復と、枯渇の上限19297.0000 Cの判定が監査点です。監査の手順は「Qが同じと言ったか」「分解電圧未満ではQ≈0と言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>電荷が物質量を切り分けます。当量M/nが質量比を決め、分解電圧と枯渇が法則の適用範囲を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 4A×0.5hでもCu2.3711g・1A×1hで1.1856g、効率90.0000%でCu2.1340g・副生H2 0.0895L、Cu2+ 0.1000molの枯渇上限はQ=19297.0000C・9648.5000s、Q→0で質量→0だが分解電圧未満ではQ≈0を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：電気分解とファラデーの法則を監査しました。②ファラデーの法則では、電荷7200.0000 CがCu 2.3711 gになることを見ました。③直列セルでは、同じQでも当量で質量が切り分けられることを見ました。④水の電気分解では、体積比2:1と質量比1：7.9365の違いを見ました。⑤エネルギーでは、物質量はQ・エネルギーはQVであることを見ました。⑥グラフでは、原点を通る直線を見ました。⑦罠では、n・当量・単位・符号など8つの取り違えを数値で見ました。⑧逆算では、析出量からFと時間へ戻る往復を見ました。⑨変化と極限では、I-t交換と効率と枯渇と分解電圧を見ました。電荷が物質量を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="electrochemical-nernst-audit-map.html">組み合わせ問題MZ：切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MZとは違い、MZは濃度比が起電力を決める監査で、本問は電荷が物質量を決める監査です。F=96485 C/molはMZと同じ値を橋渡し量として引き継ぎ、電気分解では陰極が負極でMZのガルバニ電池とは逆です）、<a href="battery-internal-map.html">組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</a>（HOとは違い、HOは内部抵抗で端子電圧が起電力より下がる監査で、本問は電荷Qが析出量を決める監査です）</p>
+<p>前問：<a href="electrochemical-nernst-audit-map.html">組み合わせ問題MZ：切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboElectrolysisFaradayAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
