@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MD：切り分けマップ第163問 ヒッグス粒子と質量の起源の監査——真空が質量を与え、崩壊が正体を暴く：切り分けマップ→生成の監査→崩壊と分岐比の監査→結合と質量比例の監査→質量ピークと発見の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MD：切り分けマップ第163問 ヒッグス粒子と質量の起源の監査——真空が質量を与え、崩壊が正体を暴く：切り分けマップ→生成の監査→崩壊と分岐比の監査→結合と質量比例の監査→質量ピークと発見の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>ヒッグス粒子と質量の起源を監査します。設定は、基本（モデル値）G_F = 1.1664×10⁻⁵ GeV⁻²（MCのMSWと同じ定数）、mH = 125.2500 GeV/c²、ΓH = 0.004100 GeV（4.1000 MeV）、ħ = 6.5821×10⁻²⁵ GeV·s、c = 3.0000×10⁸ m/s、ħc = 197.3270 MeV·fm、生成（モデル値）√s = 13000.0000 GeV、σ(ggH) = 48.5000 pb、積分ルミノシティ L = 140.0000 fb⁻¹（1 pb×1 fb⁻¹ = 1000事象）、√s依存の比較値 σ(7 TeV) = 15.1000 pb・σ(8 TeV) = 19.3000 pb・σ(14 TeV) = 54.7000 pb、質量（モデル値、GeV/c²）mt = 172.5000・mb = 4.1800・mτ = 1.7769・mμ = 0.1057・me = 0.000511・mW = 80.3600・mZ = 91.1876、ニュートリノ質量スケール 0.0500 eV（モデルスケールとして明記。MCのΔm²とは別物です）、分岐比（モデル値、%）bb 58.2400・WW* 21.3700・gg 8.1800・ττ 6.2700・cc 2.8900・ZZ* 2.6200・γγ 0.2270・Zγ 0.1540・μμ 0.0218（合計99.9728%、残り0.0272%はその他として明記します）、発見（モデル値）γγ質量分解能 σ_m = 1.7000 GeV・±σ_m窓の信号割合0.6827（ガウスモデル）・Aε(γγ) = 0.4000・B(γγ窓、L = 140) = 1200000.0000事象、BR(H→ZZ*→4l) = 0.0001240・Aε(4l) = 0.5000・B(4l窓、L = 140) = 12000.0000事象、検出（モデル値）頂点分解能 10.0000 µmです。真空期待値 v は与件として独立に置かず、v = 1/√(√2·G_F) から導出します。求めるものは、(1) 生成、(2) 崩壊と分岐比、(3) 結合と質量比例、(4) 質量ピークと発見、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、v = <strong>246.2174 GeV</strong> で、生成数は N = <strong>6790000.0000個</strong>、主崩壊は bb = 58.2400% ですが発見を担うのは γγ = 0.2270% の稀なチャネルです。結合は y = √2·m/v と質量に比例し、yt = 0.9908 から ye = 2.9351×10⁻⁶ まで階層が 3.3757×10⁵ 倍に広がります。γγピークの観測幅 σ_m = 1.7000 GeV は自然幅 Γ = 0.0041 GeV の <strong>414.6341倍</strong>で、幅は検出器分解能です。有意度は Z(γγ) = 3.8423・Z(4l) = 3.8430、結合 Z = <strong>5.4344</strong> です。核心は、<strong>真空が質量を与え、崩壊が正体を暴く</strong>という切り分けです。MC（ニュートリノ振動と検出）とは違い、MCはニュートリノが飛行中にフレーバーを変えることと検出の監査で、本問は真空期待値 v が素粒子の質量を決め、ヒッグス粒子自身の生成・崩壊・質量ピークでその仕組みを確かめる監査です。MB（陽子衝突と検出器）とは違い、MBは衝突で生まれた粒子一般を検出器で測る側の監査で、本問は質量の起源そのもの（結合∝質量）の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「発見チャネルγγが主崩壊」と思うこと</strong>です。BR(γγ) = 0.2270% は主崩壊 bb = 58.2400% の 256.5639分の1で、稀だが背景が少なく綺麗なチャネルが発見を担います。2つ目は、<strong>「ピークの幅＝自然幅Γ」と思うこと</strong>です。観測 σ_m = 1.7000 GeV は Γ = 0.0041 GeV の 414.6341倍で、Γ はピーク幅から直接測れません。3つ目は、<strong>「結合は質量の2乗に比例」と思うこと</strong>です。結合 y は質量の1乗に比例し、率が y² で2乗に比例します。BR(ττ)/BR(μμ) = 287.6147 と (mτ/mμ)² = 282.6025 の比 1.0177 倍は位相空間等のモデル差として明記し、正確な一致とは主張しません。</p>
+
+<p><strong>モデルの明記：</strong>与件はすべてモデル値です。モデル式と明記するものは、v = 1/√(√2·G_F)、自己結合 λ = mH²/(2v²)、湯川結合 y = √2·m/v、ゲージ結合 mW = gv/2・mZ = √(g²+g′²)·v/2、生成数 N = σL（1 pb×1 fb⁻¹ = 1000事象）、x1x2 = mH²/s、寿命 τ = ħ/Γ、不変質量 m_inv = √(2E1E2(1−cosθ))、有意度 Z = S/√B・独立チャネル結合 Z = √(Z1²+Z2²)、±σ_m窓の信号割合0.6827（ガウスモデル）、重いヒッグス幅 Γ_VV = 3·G_F·m³/(16π√2)（VV閾値より上の漸近モデルとして明記し、125 GeVにそのまま適用できないこと——閾値以下ではオフシェル抑制——を明記します）です。v = 246.2174 GeV は G_F から導出し、与件として二重に置きません。分岐比の合計99.9728%と残り0.0272%（その他）を明記します。BR比のモデル差（1.0177倍、逆算差0.8829%）は「モデル差」として明記し、正確な一致と主張しません。重い幅モデル曲線が σ_m = 1.7000 GeV と交わる 151.1547 GeV はモデル曲線の交点として述べ、200 GeVで自然幅が支配する結論と混同しません。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>v・λ</td><td>246.2174 GeV・0.1294</td><td>v=1/√(√2·G_F)</td></tr>
+<tr><td>生成数N</td><td>6790000.0000個</td><td>N=σL</td></tr>
+<tr><td>分岐比</td><td>bb58.2400%・γγ0.2270%</td><td>合計99.9728%</td></tr>
+<tr><td>結合の階層</td><td>yt/ye=3.3757×10⁵</td><td>y∝m</td></tr>
+<tr><td>ピーク幅</td><td>σ_m/Γ=414.6341</td><td>幅は分解能</td></tr>
+<tr><td>有意度</td><td>結合Z=5.4344</td><td>Z=√(Z1²+Z2²)</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="neutrino-oscillation-audit-map.html">組み合わせ問題MC：切り分けマップ第162問 ニュートリノ振動と検出の監査——姿を変えて飛び、ほとんど素通りする：切り分けマップ→生成とフラックスの監査→振動（L/E）の監査→太陽ニュートリノと物質効果の監査→検出（逆β崩壊とチェレンコフ）の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MCとは違い、MCはニュートリノが飛行中にフレーバーを変えることと検出の監査で、本問は真空期待値 v が素粒子の質量を決め、ヒッグス粒子自身の生成・崩壊・質量ピークでその仕組みを確かめる監査です）、<a href="collider-detector-audit-map.html">組み合わせ問題MB：切り分けマップ第161問 陽子衝突と検出器の監査——衝突が粒子を生み、検出器が正体を暴く：切り分けマップ→衝突エネルギーの監査→磁気スペクトロメータの監査→エネルギー測定と不変質量の監査→ルミノシティと事象数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MBとは違い、MBは衝突で生まれた粒子一般を検出器で測る側の監査で、本問は質量の起源そのもの（結合∝質量）の監査です）、<a href="cyclotron-accelerator-audit-map.html">組み合わせ問題MA：切り分けマップ第160問 サイクロトロンと粒子加速器の監査——回す磁場と押す電場を切り分ける：切り分けマップ→円運動と周波数の監査→加速回数と経路の監査→位相ずれと相対論の限界の監査→磁石の設計とシンクロトロンの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MAとは違い、MAは粒子を加速する側の監査で、本問は加速された陽子同士の衝突で生まれるヒッグス粒子の監査です）、<a href="pair-production-audit-map.html">組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KCとは違い、KCは光子1個が対になる閾値の監査で、本問は H→γγ の2光子から不変質量を再構成する監査です）、<a href="half-life-audit-map.html">組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定</a>（IFとは違い、IFは崩壊の時間変化の監査で、本問はβ崩壊の G_F から真空期待値 v を導出し、質量の物差しにする監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で生成を監査します。②で崩壊と分岐比を監査します。③で結合と質量比例を監査します。④で質量ピークと発見を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①生成の監査</td><td>N=σL・x1x2=mH²/s</td><td>6790000.0000個とx=0.0096</td><td><strong>6790000.0000</strong></td></tr>
+<tr><td>②崩壊と分岐比の監査</td><td>BR合計・τ=ħ/Γ</td><td>主崩壊bbと即時崩壊</td><td><strong>58.2400</strong></td></tr>
+<tr><td>③結合と質量比例の監査</td><td>y=√2·m/v・v=1/√(√2·G_F)</td><td>階層3.3757×10⁵倍</td><td><strong>246.2174</strong></td></tr>
+<tr><td>④質量ピークと発見の監査</td><td>m_inv・Z=S/√B</td><td>結合Z=5.4344</td><td><strong>5.4344</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>Z(L)・Γ(m)・m(θ)・σ(√s)</td><td>4つの図</td><td><strong>125.2500</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>414.6341</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>ピーク・G_F・BR比・Sから</td><td>σ=48.5000 pbの往復</td><td><strong>48.5000</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>Γ∝m³・Z∝√L・v→0</td><td>答えの移動</td><td><strong>106.3256</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-higgsMassAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。生成数6790000.0000、BR(bb)58.2400%、v246.2174GeV、結合Z5.4344、m_inv125.2500GeV、罠414.6341倍、逆算σ48.5000pb、Γ(600GeV)106.3256GeVと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-higgsMassAuditMap-map">{"type":"higgsMassAuditMap","GF":1.1664e-05,"mH":125.25,"GammaH":0.0041,"hbar":6.5821e-25,"cL":300000000,"hbarcMeVfm":197.327,"sqrtsGeV":13000,"sigma13":48.5,"sigma7":15.1,"sigma8":19.3,"sigma14":54.7,"Lumi":140,"mt":172.5,"mb":4.18,"mtau":1.7769,"mmu":0.1057,"me":0.000511,"mW":80.36,"mZ":91.1876,"mnuEV":0.05,"brBB":58.24,"brWW":21.37,"brGG":8.18,"brTauTau":6.27,"brCC":2.89,"brZZ":2.62,"brGamGam":0.227,"brZGam":0.154,"brMuMu":0.0218,"sigmaM":1.7,"winFrac":0.6827,"AeffGG":0.4,"Bgg":1200000,"br4l":0.000124,"Aeff4l":0.5,"B4l":12000,"vtxResUm":10,"E1":80,"E2":50,"pH":100,"phase":"map"}</script>
+
+<p>切り分けマップの監査をします。決め手は「生成」「崩壊と分岐比」「結合と質量比例」「質量ピークと発見」で切ることです。MBの衝突と検出器、IFのβ崩壊の G_F、KCの2光子は、どちらも本問の橋渡し量 σ・v・m_inv につながります。図では、8つのスライスと橋渡し量、v・Z・m_inv・BR(γγ)の棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>v = 246.2174 GeV、Z = 5.4344、m_inv = 125.2500 GeVです。次の①では、生成を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①生成数 6790000.0000 個、②BR(bb) 58.2400%、③v 246.2174 GeV、④結合Z 5.4344、⑤m_inv 125.2500 GeV、⑥罠 414.6341 倍、⑦逆算 σ 48.5000 pb、⑧Γ(600 GeV) 106.3256 GeVと橋渡し量「σ・L・BR・Γ・v・y・m_inv・Z」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 生成の監査：gg融合とσL</h2>
+<p>生成を監査します。陽子同士の衝突では、陽子の中のグルーオン同士が融合してヒッグス粒子を作ります（gg融合）。生成数は N = σL = 48.5000×140.0000×1000 = <strong>6790000.0000個</strong>です（1 pb×1 fb⁻¹ = 1000事象）。グルーオンの運動量分率は x1x2 = mH²/s = <strong>9.2826×10⁻⁵</strong> で、対称な場合は x = <strong>0.0096</strong> と、陽子の運動量の1%ほどを運ぶグルーオン同士の衝突です。√s依存では、7 TeV で σ = 15.1000 pb・x = 0.0179・N = 2114000.0000個、8 TeV で σ = 19.3000 pb・x = 0.0157・N = 2702000.0000個、14 TeV で σ = 54.7000 pb・x = 0.0089・N = 7658000.0000個と、σ比 13/7 TeV = <strong>3.2119</strong> です。√s が上がるほど小さい x のグルーオンが使えるようになり、σ が育ちます。√s &lt; mH では生成自体が運動学的に不可能です。決め手は、生成数は σ と L の積で決まり、x は mH/√s で決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>N（13 TeV）</td><td>6790000.0000個</td><td>N=σL</td></tr>
+<tr><td>x1x2・x</td><td>9.2826×10⁻⁵・0.0096</td><td>x1x2=mH²/s</td></tr>
+<tr><td>N（7・8・14 TeV）</td><td>2114000.0000・2702000.0000・7658000.0000個</td><td>σ比3.2119</td></tr>
+<tr><td>x（7・14 TeV）</td><td>0.0179・0.0089</td><td>x=mH/√s</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-higgsMassAuditMap-production" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="生成の監査。陽子同士の衝突とgg→H、x=0.0096、σ=48.5000pb・L=140.0000fb⁻¹・N=6790000.0000、√s依存の生成数の棒。"></svg>
+<script type="application/json" id="scene-higgsMassAuditMap-production">{"type":"higgsMassAuditMap","GF":1.1664e-05,"mH":125.25,"GammaH":0.0041,"hbar":6.5821e-25,"cL":300000000,"hbarcMeVfm":197.327,"sqrtsGeV":13000,"sigma13":48.5,"sigma7":15.1,"sigma8":19.3,"sigma14":54.7,"Lumi":140,"mt":172.5,"mb":4.18,"mtau":1.7769,"mmu":0.1057,"me":0.000511,"mW":80.36,"mZ":91.1876,"mnuEV":0.05,"brBB":58.24,"brWW":21.37,"brGG":8.18,"brTauTau":6.27,"brCC":2.89,"brZZ":2.62,"brGamGam":0.227,"brZGam":0.154,"brMuMu":0.0218,"sigmaM":1.7,"winFrac":0.6827,"AeffGG":0.4,"Bgg":1200000,"br4l":0.000124,"Aeff4l":0.5,"B4l":12000,"vtxResUm":10,"E1":80,"E2":50,"pH":100,"phase":"production"}</script>
+
+<p>生成の監査をします。決め手は「N = σL の往復と x の往復」です。N から σ へ戻る往復、x² = x1x2 の往復、σ比が N の比に一致することが監査点です。監査の手順は「6790000.0000個を言ったか」「0.0096を言ったか」「√s &lt; mH では不可能を言ったか」です。次の②では、作られたヒッグス粒子がどう崩壊するかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>N = 6790000.0000個、x = 0.0096、σ比 3.2119です。次の②では、崩壊と分岐比を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① N = 6790000.0000個、x1x2 = 9.2826×10⁻⁵・対称 x = 0.0096、7 TeV で N = 2114000.0000個・14 TeV で N = 7658000.0000個（σ比 3.2119）、√s &lt; mH では生成不可能であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 崩壊と分岐比の監査：主崩壊bbと即時崩壊</h2>
+<p>崩壊と分岐比を監査します。分岐比（モデル値）は bb 58.2400%・WW* 21.3700%・gg 8.1800%・ττ 6.2700%・cc 2.8900%・ZZ* 2.6200%・γγ 0.2270%・Zγ 0.1540%・μμ 0.0218% で、合計 <strong>99.9728%</strong>、残り <strong>0.0272%</strong> はその他として明記します。崩壊数は N(bb) = <strong>3954496.0000</strong>、N(WW*) = 1451023.0000、N(gg) = 555422.0000、N(ττ) = 425733.0000、N(cc) = 196231.0000、N(ZZ*) = 177898.0000、N(γγ) = <strong>15413.3000</strong>、N(Zγ) = 10456.6000、N(μμ) = 1480.2200、残り 1846.8800 で、合計は生成数 6790000.0000 に一致します。BR(bb)/BR(γγ) = <strong>256.5639</strong> と、主崩壊は bb です。部分幅は Γ(bb) = 2.3878 MeV・Γ(WW*) = 0.8762 MeV・Γ(gg) = 0.3354 MeV・Γ(γγ) = 9.3070×10⁻⁶ GeV です。寿命は τ = ħ/Γ = <strong>1.6054×10⁻²² s</strong>、cτ = <strong>48.1617 fm</strong> で、頂点分解能 10.0000 µm = 10000000000.0000 fm は cτ の <strong>2.0763×10⁸倍</strong>です。崩壊点は分解できず、即時崩壊として崩壊生成物から質量を再構成するしかありません。コンプトン波長 ħc/mH = 0.0016 fm（1.5755×10⁻¹⁸ m）に対して cτ/λC = 30569.8351 です。pH = 100 GeV/c（γ = 1.2796、EH = 160.2734 GeV）でも実験室系崩壊長は 61.6291 fm で即時です。決め手は、主崩壊と発見チャネルは別であり、崩壊点は見えないことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分岐比</td><td>bb58.2400%・γγ0.2270%（合計99.9728%）</td><td>残り0.0272%</td></tr>
+<tr><td>崩壊数</td><td>bb3954496.0000・γγ15413.3000</td><td>N×BR</td></tr>
+<tr><td>τ・cτ</td><td>1.6054×10⁻²² s・48.1617 fm</td><td>τ=ħ/Γ</td></tr>
+<tr><td>頂点分解能との比</td><td>2.0763×10⁸倍</td><td>崩壊点は見えない</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-higgsMassAuditMap-decay" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="崩壊と分岐比の監査。H→γγの模式図、分岐比の対数棒（bb58.2400%・γγ0.2270%）、cτ=48.1617fmと頂点分解能の対数棒。"></svg>
+<script type="application/json" id="scene-higgsMassAuditMap-decay">{"type":"higgsMassAuditMap","GF":1.1664e-05,"mH":125.25,"GammaH":0.0041,"hbar":6.5821e-25,"cL":300000000,"hbarcMeVfm":197.327,"sqrtsGeV":13000,"sigma13":48.5,"sigma7":15.1,"sigma8":19.3,"sigma14":54.7,"Lumi":140,"mt":172.5,"mb":4.18,"mtau":1.7769,"mmu":0.1057,"me":0.000511,"mW":80.36,"mZ":91.1876,"mnuEV":0.05,"brBB":58.24,"brWW":21.37,"brGG":8.18,"brTauTau":6.27,"brCC":2.89,"brZZ":2.62,"brGamGam":0.227,"brZGam":0.154,"brMuMu":0.0218,"sigmaM":1.7,"winFrac":0.6827,"AeffGG":0.4,"Bgg":1200000,"br4l":0.000124,"Aeff4l":0.5,"B4l":12000,"vtxResUm":10,"E1":80,"E2":50,"pH":100,"phase":"decay"}</script>
+
+<p>崩壊の監査をします。決め手は「分岐比の合計の往復と寿命の往復」です。崩壊数の合計が生成数に戻る往復、τ = ħ/Γ の往復、頂点分解能との比が監査点です。監査の手順は「99.9728%と0.0272%を言ったか」「48.1617 fmを言ったか」「崩壊点は見えないことを言ったか」です。次の③では、なぜ bb が主崩壊で γγ が稀なのか、結合と質量の関係を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>BR(bb) = 58.2400%、BR(γγ) = 0.2270%、cτ = 48.1617 fmです。次の③では、結合と質量比例を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分岐比は合計99.9728%・残り0.0272%、N(bb) = 3954496.0000・N(γγ) = 15413.3000、τ = 1.6054×10⁻²² s・cτ = 48.1617 fm、頂点分解能10000000000.0000 fmはcτの2.0763×10⁸倍で崩壊点は見えないことを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 結合と質量比例の監査：vが質量の物差し</h2>
+<p>結合と質量比例を監査します。真空期待値は v = 1/√(√2·G_F) = <strong>246.2174 GeV</strong> で、G_F から導出します（与件として二重に置きません）。自己結合は λ = mH²/(2v²) = <strong>0.1294</strong>、μ = √λ·v = 88.5651 GeV（μ² = 7843.7813 GeV²）です。湯川結合 y = √2·m/v は、yt = <strong>0.9908</strong>、yb = 0.0240、yτ = 0.0102（1.0206×10⁻²）、yμ = 6.0712×10⁻⁴、ye = 2.9351×10⁻⁶、yν（0.0500 eVスケール、モデルスケールとして明記。MCのΔm²とは別物です）= 2.8719×10⁻¹³ で、yt/ye = <strong>3.3757×10⁵</strong> = mt/me と、結合の階層は質量の階層そのものです。ゲージ結合は g = 2mW/v = <strong>0.6528</strong>、cosθW = mW/mZ = 0.8813、sin²θW = 0.2234、g′ = <strong>0.3501</strong> で、mZ = √(g²+g′²)·v/2 = 91.1876 GeV と往復します。率は y² に比例するので、BR(ττ)/BR(μμ) = 287.6147 は (mτ/mμ)² = 282.6025 に近く、その比 1.0177 倍は位相空間等のモデル差として明記し、正確な一致とは主張しません。重い粒子ほど強く結合するので、bb が主崩壊で、軽い μμ は稀です。決め手は、結合は質量の1乗に比例し、v が質量の物差しであることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>v・λ</td><td>246.2174 GeV・0.1294</td><td>v=1/√(√2·G_F)</td></tr>
+<tr><td>湯川結合</td><td>yt0.9908・ye2.9351×10⁻⁶</td><td>y=√2·m/v</td></tr>
+<tr><td>階層</td><td>yt/ye=3.3757×10⁵</td><td>質量の階層</td></tr>
+<tr><td>ゲージ結合</td><td>g0.6528・g′0.3501</td><td>mW=gv/2</td></tr>
+<tr><td>BR比のモデル差</td><td>287.6147対282.6025（1.0177倍）</td><td>モデル差として明記</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-higgsMassAuditMap-coupling" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結合と質量比例の監査。両対数図でt・b・τ・μ・e・νの点がy=√2·m/vの直線に乗り、g・g′・v・λの棒。"></svg>
+<script type="application/json" id="scene-higgsMassAuditMap-coupling">{"type":"higgsMassAuditMap","GF":1.1664e-05,"mH":125.25,"GammaH":0.0041,"hbar":6.5821e-25,"cL":300000000,"hbarcMeVfm":197.327,"sqrtsGeV":13000,"sigma13":48.5,"sigma7":15.1,"sigma8":19.3,"sigma14":54.7,"Lumi":140,"mt":172.5,"mb":4.18,"mtau":1.7769,"mmu":0.1057,"me":0.000511,"mW":80.36,"mZ":91.1876,"mnuEV":0.05,"brBB":58.24,"brWW":21.37,"brGG":8.18,"brTauTau":6.27,"brCC":2.89,"brZZ":2.62,"brGamGam":0.227,"brZGam":0.154,"brMuMu":0.0218,"sigmaM":1.7,"winFrac":0.6827,"AeffGG":0.4,"Bgg":1200000,"br4l":0.000124,"Aeff4l":0.5,"B4l":12000,"vtxResUm":10,"E1":80,"E2":50,"pH":100,"phase":"coupling"}</script>
+
+<p>結合の監査をします。決め手は「v の往復と直線の往復」です。v から G_F へ戻る往復、6つの点が y = √2·m/v の直線の上にある往復、mW・mZ の往復、BR比のモデル差の明記が監査点です。監査の手順は「246.2174 GeVを言ったか」「3.3757×10⁵倍を言ったか」「1.0177倍はモデル差を言ったか」です。次の④では、この結合の仕組みを質量ピークでどう確かめるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>v = 246.2174 GeV、yt = 0.9908、λ = 0.1294です。次の④では、質量ピークと発見を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ v = 246.2174 GeV・λ = 0.1294、yt = 0.9908・yb = 0.0240・yτ = 1.0206×10⁻²・yμ = 6.0712×10⁻⁴・ye = 2.9351×10⁻⁶・yν = 2.8719×10⁻¹³、yt/ye = 3.3757×10⁵、g = 0.6528・g′ = 0.3501・sin²θW = 0.2234、BR比の比1.0177倍はモデル差であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 質量ピークと発見の監査：幅は分解能、Zは2乗和の平方根</h2>
+<p>質量ピークと発見を監査します。H→γγ では、静止系で Eγ = <strong>62.6250 GeV</strong>×2、開き角 θ = 180° です。実験室系の例 E1 = 80.0000・E2 = 50.0000 GeV では cosθ = −0.9609、θ = <strong>163.9344°</strong> で、不変質量 m_inv = √(2E1E2(1−cosθ)) = <strong>125.2500 GeV</strong> と往復します。E1+E2 = 130.0000 GeV は質量ではありません。角度感度は θ±0.5000° で m = 125.1717/125.3259 GeV（dm = −0.0783/+0.0759 GeV）です。発見では、S(γγ、全) = <strong>6165.3200</strong>、±σ_m窓内は割合0.6827（ガウスモデル）で 4209.0640、B = 1200000.0000事象に対して Z(γγ) = 4209.0640/√1200000 = <strong>3.8423</strong> です。S/B（窓内）は 0.0035（0.3508%）で、背景密度 352941.1765/GeV に対して信号ピーク密度は 1446.8275/GeV と、ピークは巨大な背景の上の小さな膨らみです（図は背景差し引きの模式図です）。4lチャネルは S(4l) = 420.9800、B = 12000.0000事象で Z(4l) = <strong>3.8430</strong>（S/B = 0.0351）です。独立チャネル結合は Z = √(Z1²+Z2²) = <strong>5.4344</strong>（モデルとして明記）で、5σに必要な L は <strong>118.5147 fb⁻¹</strong>、L = 25 fb⁻¹ では Z = 2.2964 です。観測ピークの σ_m/Γ = <strong>414.6341</strong>、FWHM = 4.0032 GeV に対して Γ = 0.0041 GeV と、ピーク幅は検出器分解能です。決め手は、不変質量は角度込みで再構成し、幅と有意度の切り分けを守ることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>m_inv</td><td>125.2500 GeV（θ=163.9344°）</td><td>√(2E1E2(1−cosθ))</td></tr>
+<tr><td>S(γγ)・Z(γγ)</td><td>4209.0640・3.8423</td><td>Z=S/√B</td></tr>
+<tr><td>S(4l)・Z(4l)</td><td>420.9800・3.8430</td><td>S/B=0.0351</td></tr>
+<tr><td>結合Z・L5σ</td><td>5.4344・118.5147 fb⁻¹</td><td>Z=√(Z1²+Z2²)</td></tr>
+<tr><td>σ_m/Γ・FWHM</td><td>414.6341・4.0032 GeV</td><td>幅は分解能</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-higgsMassAuditMap-masspeak" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="質量ピークと発見の監査。静止系の2光子（62.6250GeV・180°）と運動系（θ=163.9344°）、背景差し引きのガウスピーク125.2500GeV・FWHM4.0032・±σ窓。"></svg>
+<script type="application/json" id="scene-higgsMassAuditMap-masspeak">{"type":"higgsMassAuditMap","GF":1.1664e-05,"mH":125.25,"GammaH":0.0041,"hbar":6.5821e-25,"cL":300000000,"hbarcMeVfm":197.327,"sqrtsGeV":13000,"sigma13":48.5,"sigma7":15.1,"sigma8":19.3,"sigma14":54.7,"Lumi":140,"mt":172.5,"mb":4.18,"mtau":1.7769,"mmu":0.1057,"me":0.000511,"mW":80.36,"mZ":91.1876,"mnuEV":0.05,"brBB":58.24,"brWW":21.37,"brGG":8.18,"brTauTau":6.27,"brCC":2.89,"brZZ":2.62,"brGamGam":0.227,"brZGam":0.154,"brMuMu":0.0218,"sigmaM":1.7,"winFrac":0.6827,"AeffGG":0.4,"Bgg":1200000,"br4l":0.000124,"Aeff4l":0.5,"B4l":12000,"vtxResUm":10,"E1":80,"E2":50,"pH":100,"phase":"masspeak"}</script>
+
+<p>質量ピークの監査をします。決め手は「m_inv の往復と Z の往復」です。θ から m_inv へ戻る往復、Z の2乗和の往復、L5σ で Z = 5 になる往復、幅が分解能であることの明記が監査点です。監査の手順は「163.9344°を言ったか」「5.4344を言ったか」「414.6341倍を言ったか」です。次の⑤では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>m_inv = 125.2500 GeV、Z = 5.4344、σ_m = 1.7000 GeVです。次の⑤では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 静止系は Eγ = 62.6250 GeV×2、運動系の例は cosθ = −0.9609・θ = 163.9344°・m_inv = 125.2500 GeV（E1+E2 = 130.0000 GeV ではない）、S(γγ) = 6165.3200・窓内4209.0640・Z(γγ) = 3.8423、S(4l) = 420.9800・Z(4l) = 3.8430、結合Z = 5.4344・L5σ = 118.5147 fb⁻¹、σ_m/Γ = 414.6341 であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の Z(L) 図は Z ∝ √L の曲線で、L = 140.0000 fb⁻¹ で Z = 5.4344、5σ線との交差は L = 118.5147 fb⁻¹、L = 280.0000 fb⁻¹ では Z = 7.6853 です。B の Γ_VV(m) 図（対数軸）は Γ ∝ m³ の曲線で、m = 200 GeV で 3.9380 GeV、600 GeV で 106.3256 GeV です。σ_m = 1.7000 GeV の線とモデル曲線が交わるのは 151.1547 GeV ですが、これはモデル曲線の交点であり、式は閾値（160.7200 GeV）より上のモデルです。125 GeVの点 0.9672 GeV は罠⑦の誤り値で、実際の ΓH = 0.0041 GeV ではありません。200 GeVでは自然幅 3.9380 GeV が σ_m を超え、ピーク幅の主役が入れ替わります。C の m_inv(θ) 図は θ = 120° で 109.5445 GeV、163.9344° で 125.2500 GeV、180° で 126.4911 GeV と、E1+E2 = 130.0000 GeV の線には届きません。D の σ(√s) 図は 7 TeV で 15.1000 pb、13 TeV で 48.5000 pb、14 TeV で 54.7000 pb の点です。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:Z(L)図</td><td>140で5.4344・5σは118.5147</td><td>Z∝√L</td></tr>
+<tr><td>B:Γ_VV(m)図</td><td>200で3.9380・600で106.3256 GeV</td><td>Γ∝m³（対数）</td></tr>
+<tr><td>C:m_inv(θ)図</td><td>163.9344°で125.2500・180°で126.4911 GeV</td><td>和130.0000に届かない</td></tr>
+<tr><td>D:σ(√s)図</td><td>15.1000・48.5000・54.7000 pb</td><td>√sで育つ</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-higgsMassAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Z(L)図と5.4344・118.5147、Γ_VV(m)図と151.1547・3.9380・106.3256、m_inv(θ)図と125.2500・126.4911、σ(√s)図と48.5000。"></svg>
+<script type="application/json" id="scene-higgsMassAuditMap-graph">{"type":"higgsMassAuditMap","GF":1.1664e-05,"mH":125.25,"GammaH":0.0041,"hbar":6.5821e-25,"cL":300000000,"hbarcMeVfm":197.327,"sqrtsGeV":13000,"sigma13":48.5,"sigma7":15.1,"sigma8":19.3,"sigma14":54.7,"Lumi":140,"mt":172.5,"mb":4.18,"mtau":1.7769,"mmu":0.1057,"me":0.000511,"mW":80.36,"mZ":91.1876,"mnuEV":0.05,"brBB":58.24,"brWW":21.37,"brGG":8.18,"brTauTau":6.27,"brCC":2.89,"brZZ":2.62,"brGamGam":0.227,"brZGam":0.154,"brMuMu":0.0218,"sigmaM":1.7,"winFrac":0.6827,"AeffGG":0.4,"Bgg":1200000,"br4l":0.000124,"Aeff4l":0.5,"B4l":12000,"vtxResUm":10,"E1":80,"E2":50,"pH":100,"phase":"graph"}</script>
+
+<p>グラフの監査をします。決め手は「4つの形が4つの切り分けを語る」です。A の交差点が5σ線の上にあること、B の交点がモデル曲線の交点であることの明記、C の曲線が和の線を超えないこと、D の点の往復が監査点です。監査の手順は「118.5147を言ったか」「151.1547はモデル曲線の交点を言ったか」「曲線の端点がパネル内であることを言ったか」です。次の⑥では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Z = 5.4344、Γ(200 GeV) = 3.9380 GeV、m_inv = 125.2500 GeVです。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A は L = 140.0000 fb⁻¹ で 5.4344・5σ交差118.5147 fb⁻¹・L = 280.0000 fb⁻¹ で 7.6853、B は 200 GeV で 3.9380 GeV・600 GeV で 106.3256 GeV・交点151.1547 GeVはモデル曲線の交点、C は 163.9344° で 125.2500 GeV・180° で 126.4911 GeV、D は 48.5000 pb であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①発見チャネルγγが主崩壊：BR(γγ) = 0.2270% で、主崩壊 bb = 58.2400% の <strong>256.5639分の1</strong>です（稀だが背景が少なく綺麗なチャネルが発見を担います）。②ピークの幅＝自然幅Γ：観測 σ_m = 1.7000 GeV は Γ = 0.0041 GeV の <strong>414.6341倍</strong>で、幅は検出器分解能です（Γ はピーク幅から直接測れません）。③結合は質量の2乗に比例：y ∝ m（1乗）で、率が ∝ m² です。y比の誤り 282.6025 と正しい質量比 16.8108 は <strong>16.8108倍</strong>の誤りです（BR比 287.6147 との比 1.0177 倍はモデル差として明記します）。④v = mH：v = 246.2174 GeV ≠ mH = 125.2500 GeV で、取り違えると λ = 0.5000 となり正値 0.1294 の <strong>3.8644倍</strong>です。⑤有意度は足し算・Lで2倍：結合は2乗和の平方根 5.4344 で、単純和 7.6853 は <strong>1.4142倍</strong>の誤りです（L×2 で Z×1.4142、L×4 で Z×2.0000 です）。⑥不変質量＝E1+E2：例では 130.0000 GeV ≠ 125.2500 GeV で <strong>1.0379倍</strong>の誤りです（角度が効き、実験室系 θ = 163.9344° で180°ではありません）。⑦重いヒッグス幅の式を125 GeVに適用：Γ_VV = 0.9672 GeV となり ΓH = 0.0041 GeV の <strong>235.9029倍</strong>です（閾値160.7200 GeV以下ではオフシェルで抑制されます）。⑧崩壊点が見える（ずれた頂点）：cτ = 48.1617 fm は頂点分解能 10000000000.0000 fm の <strong>2.0763×10⁸分の1</strong>で、崩壊生成物から質量を再構成するしかありません。②は幅の主役そのものが変わる誤りです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①γγ主崩壊・②幅=Γ</td><td>58.2400 対 0.2270%・0.0041 対 1.7000 GeV</td><td>256.5639倍・414.6341倍</td></tr>
+<tr><td>③y∝m²・④v=mH</td><td>282.6025 対 16.8108・0.5000 対 0.1294</td><td>16.8108倍・3.8644倍</td></tr>
+<tr><td>⑤Z足し算・⑥E1+E2</td><td>7.6853 対 5.4344・130.0000 対 125.2500 GeV</td><td>1.4142倍・1.0379倍</td></tr>
+<tr><td>⑦重い式125・⑧崩壊点可視</td><td>0.9672 対 0.0041 GeV・10000000000.0000 対 48.1617 fm</td><td>235.9029倍・2.0763×10⁸倍</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-higgsMassAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。58.2400対0.2270%、0.0041対1.7000GeVなど8組と倍率（①②⑦⑧は対数棒）。"></svg>
+<script type="application/json" id="scene-higgsMassAuditMap-trap">{"type":"higgsMassAuditMap","GF":1.1664e-05,"mH":125.25,"GammaH":0.0041,"hbar":6.5821e-25,"cL":300000000,"hbarcMeVfm":197.327,"sqrtsGeV":13000,"sigma13":48.5,"sigma7":15.1,"sigma8":19.3,"sigma14":54.7,"Lumi":140,"mt":172.5,"mb":4.18,"mtau":1.7769,"mmu":0.1057,"me":0.000511,"mW":80.36,"mZ":91.1876,"mnuEV":0.05,"brBB":58.24,"brWW":21.37,"brGG":8.18,"brTauTau":6.27,"brCC":2.89,"brZZ":2.62,"brGamGam":0.227,"brZGam":0.154,"brMuMu":0.0218,"sigmaM":1.7,"winFrac":0.6827,"AeffGG":0.4,"Bgg":1200000,"br4l":0.000124,"Aeff4l":0.5,"B4l":12000,"vtxResUm":10,"E1":80,"E2":50,"pH":100,"phase":"trap"}</script>
+
+<p>罠の監査をします。決め手は「結合∝質量と厳密値に立ち返る」ことです。主崩壊と発見チャネルの区別、分解能と自然幅の区別、y∝m と率∝m²の区別、v と mH の区別、2乗和と足し算の区別、不変質量と和の区別、閾値の区別、即時崩壊の区別が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「②で幅の主役が変わることを言ったか」です。次の⑦では、観測から質量と生成へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>BR(γγ) = 0.2270%、σ_m = 1.7000 GeV、Z = 5.4344です。次の⑦では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 罠①58.2400 対 0.2270%（256.5639 倍）、②0.0041 対 1.7000 GeV（414.6341 倍）、③282.6025 対 16.8108（16.8108 倍）、④0.5000 対 0.1294（3.8644 倍）、⑤7.6853 対 5.4344（1.4142 倍）、⑥130.0000 対 125.2500 GeV（1.0379 倍）、⑦0.9672 対 0.0041 GeV（235.9029 倍）、⑧10000000000.0000 対 48.1617 fm（2.0763×10⁸ 倍）であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：観測からmHとσへ戻る</h2>
+<p>逆算を監査します。γγピーク位置 125.2500 GeV からは mH = <strong>125.2500 GeV</strong> が戻ります（E1 = 80.0000・E2 = 50.0000・θ = 163.9344° から m_inv = 125.2500 GeV の往復で、θ感度 ±0.5000° で ∓0.0783/+0.0759 GeV です）。G_F = 1.1664×10⁻⁵ GeV⁻² からは v = <strong>246.2174 GeV</strong> が戻り、mW・mZ から g = 0.6528・g′ = 0.3501 が戻ります。mτ と v からは yτ = <strong>1.0206×10⁻²</strong> が戻ります。BR(ττ)/BR(μμ) = 287.6147 からは質量比 √ = <strong>16.9592</strong> が戻りますが、真値 16.8108 との差 0.8829% はモデル差として明記し、正確な一致とは主張しません。S(γγ) = 6165.3200 からは N = 6790000.0000 を経て σ = <strong>48.5000 pb</strong> が戻ります。結合 Z = 5.4344（L = 140）からは5σ必要 L = <strong>118.5147 fb⁻¹</strong> が戻ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ピークからのmH</td><td>125.2500 GeV</td><td>m_invの往復</td></tr>
+<tr><td>G_Fからのv</td><td>246.2174 GeV</td><td>v=1/√(√2·G_F)</td></tr>
+<tr><td>BR比からの質量比</td><td>16.9592（真値16.8108・差0.8829%はモデル差）</td><td>√BR比</td></tr>
+<tr><td>S(γγ)からのσ</td><td>48.5000 pb</td><td>N=σLの往復</td></tr>
+<tr><td>ZからのL5σ</td><td>118.5147 fb⁻¹</td><td>Z∝√L</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-higgsMassAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。ピークからmH125.2500GeV、G_Fからv246.2174GeV、BR比から質量比16.9592、S(γγ)からσ48.5000pb、ZからL5σ118.5147fb⁻¹、逆算値の棒。"></svg>
+<script type="application/json" id="scene-higgsMassAuditMap-inverse">{"type":"higgsMassAuditMap","GF":1.1664e-05,"mH":125.25,"GammaH":0.0041,"hbar":6.5821e-25,"cL":300000000,"hbarcMeVfm":197.327,"sqrtsGeV":13000,"sigma13":48.5,"sigma7":15.1,"sigma8":19.3,"sigma14":54.7,"Lumi":140,"mt":172.5,"mb":4.18,"mtau":1.7769,"mmu":0.1057,"me":0.000511,"mW":80.36,"mZ":91.1876,"mnuEV":0.05,"brBB":58.24,"brWW":21.37,"brGG":8.18,"brTauTau":6.27,"brCC":2.89,"brZZ":2.62,"brGamGam":0.227,"brZGam":0.154,"brMuMu":0.0218,"sigmaM":1.7,"winFrac":0.6827,"AeffGG":0.4,"Bgg":1200000,"br4l":0.000124,"Aeff4l":0.5,"B4l":12000,"vtxResUm":10,"E1":80,"E2":50,"pH":100,"phase":"inverse"}</script>
+
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。mH の往復、v の往復、質量比の往復（モデル差の明記）、σ の往復、L5σ の往復が監査点です。監査の手順は「5つの経路で元の値が戻ることを言ったか」「0.8829%はモデル差を言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>mH = 125.2500 GeV、v = 246.2174 GeV、σ = 48.5000 pbです。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ ピーク125.2500 GeVから mH = 125.2500 GeV、G_Fから v = 246.2174 GeV、BR比287.6147から質量比16.9592（真値16.8108との差0.8829%はモデル差）、S(γγ) = 6165.3200から σ = 48.5000 pb、Z = 5.4344から L5σ = 118.5147 fb⁻¹ が戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：m³の幅・√LのZ・消える質量</h2>
+<p>変化と極限を監査します。変化Aは重いヒッグスです。mH = 200/400/600 GeV では Γ_VV = <strong>3.9380/31.5039/106.3256 GeV</strong>、Γ/m = 1.9690/7.8760/17.7209% と、重いほど幅が ∝ m³ で育ち共鳴ピークは溶けます。200 GeVでは自然幅 3.9380 GeV が σ_m = 1.7000 GeV を超え（σ_m/m = 0.8500%）、ピーク幅の主役が入れ替わります。モデル曲線の交点 151.1547 GeV は閾値 160.7200 GeV より下にありますが、式は閾値上のモデルであり、交点そのものを物理的な入れ替わりとは主張しません。変化Bは √s です。7→14 TeV で σ = 15.1000→54.7000 pb（13 TeVで48.5000 pb、7 TeV比3.2119）、x は 0.0179→0.0089 です。√s = 1000 GeV では x = 0.1253、x1x2 = 0.0157 で、√s &lt; mH では生成自体が運動学的に不可能です。変化Cは L と分解能です。L×4 で Z×2.0000（10.8687）、σ_m を半分にすると窓内 B が半分になり Z(γγ) = <strong>5.4339</strong>（×1.4142）と、分解能は感度そのものです。変化Dは v です。v→v/2 では全質量が半分（mW = 40.1800、mt = 86.2500、me = 2.5550×10⁻⁴ GeV）になります。極限では、v→0 でフェルミオンと W/Z の質量が消えますが、光子・グルーオンはもともと y = 0 で質量ゼロのままです（モデル帰結として明記します）。λ→0（v固定）では mH² = 2λv² より mH→0 と、質量の起源は「v が質量の物差し、λ がヒッグス自身の質量を決める」と切り分けられます。Γ→大（重い極限）では Γ/m = 49.2248%（1000 GeV）で粒子としてのピーク像が崩れます。Γ→0 では τ→大ですが、125 GeVでは cτ = 48.1617 fm で既に即時崩壊の極限にあります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:重いヒッグス</td><td>Γ=3.9380/31.5039/106.3256 GeV</td><td>Γ∝m³</td></tr>
+<tr><td>B:√s</td><td>σ15.1000→54.7000 pb・x0.0179→0.0089</td><td>√s&lt;mHは不可能</td></tr>
+<tr><td>C:Lと分解能</td><td>L×4でZ10.8687・σ_m半分で5.4339</td><td>Z∝√L</td></tr>
+<tr><td>D:v→v/2</td><td>mW40.1800・mt86.2500 GeV</td><td>全質量が半分</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-higgsMassAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限。Γ_VVの棒（200で3.9380・600で106.3256GeV）、Zのスケーリング、v/2の質量、Γ/mの対数棒（1000GeVで49.2248%）。"></svg>
+<script type="application/json" id="scene-higgsMassAuditMap-limit">{"type":"higgsMassAuditMap","GF":1.1664e-05,"mH":125.25,"GammaH":0.0041,"hbar":6.5821e-25,"cL":300000000,"hbarcMeVfm":197.327,"sqrtsGeV":13000,"sigma13":48.5,"sigma7":15.1,"sigma8":19.3,"sigma14":54.7,"Lumi":140,"mt":172.5,"mb":4.18,"mtau":1.7769,"mmu":0.1057,"me":0.000511,"mW":80.36,"mZ":91.1876,"mnuEV":0.05,"brBB":58.24,"brWW":21.37,"brGG":8.18,"brTauTau":6.27,"brCC":2.89,"brZZ":2.62,"brGamGam":0.227,"brZGam":0.154,"brMuMu":0.0218,"sigmaM":1.7,"winFrac":0.6827,"AeffGG":0.4,"Bgg":1200000,"br4l":0.000124,"Aeff4l":0.5,"B4l":12000,"vtxResUm":10,"E1":80,"E2":50,"pH":100,"phase":"limit"}</script>
+
+<p>変化と極限の監査をします。決め手は「m³・√L・v の3つの変化を分ける」です。Γ∝m³ の往復（400/200 で8倍）、交点がモデル曲線の交点であることの明記、Z の往復、v/2 の往復、λ→0 の意味が監査点です。監査の手順は「3.9380 GeVを言ったか」「5.4339を言ったか」「v が質量の物差しを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑧まで）：</strong>v が質量の物差しを決め、λ がヒッグス自身の質量を決め、崩壊とピークがその仕組みを確かめます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ mH = 200/400/600 GeV で Γ_VV = 3.9380/31.5039/106.3256 GeV、√s = 7→14 TeV で σ = 15.1000→54.7000 pb、L×4で Z = 10.8687・σ_m半分で Z(γγ) = 5.4339、v→v/2で mW = 40.1800・mt = 86.2500 GeV、λ→0では mH→0、Γ/m = 49.2248%（1000 GeV）でピーク像が崩れることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：ヒッグス粒子と質量の起源を監査しました。①生成では、N = 6790000.0000個と x = 0.0096 を見ました。②崩壊と分岐比では、主崩壊 bb = 58.2400% と即時崩壊 cτ = 48.1617 fm を見ました。③結合と質量比例では、v = 246.2174 GeV と階層 3.3757×10⁵ 倍を見ました。④質量ピークと発見では、m_inv = 125.2500 GeV と結合 Z = 5.4344、幅は分解能（414.6341倍）を見ました。⑤グラフでは、Z(L)・Γ(m)・m(θ)・σ(√s) の4つの形を見ました。⑥罠では、γγ主崩壊・幅=Γ・y∝m²・v=mH・Z足し算・E1+E2・重い式125・崩壊点可視の8つの取り違えを数値で見ました。⑦逆算では、mH = 125.2500 GeV と σ = 48.5000 pb の往復を見ました。⑧変化と極限では、Γ∝m³ と v が質量の物差しであることを見ました。真空が質量を与え、崩壊が正体を暴く、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="neutrino-oscillation-audit-map.html">組み合わせ問題MC：切り分けマップ第162問 ニュートリノ振動と検出の監査——姿を変えて飛び、ほとんど素通りする：切り分けマップ→生成とフラックスの監査→振動（L/E）の監査→太陽ニュートリノと物質効果の監査→検出（逆β崩壊とチェレンコフ）の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MCとは違い、MCはニュートリノが飛行中にフレーバーを変えることと検出の監査で、本問は真空期待値 v が素粒子の質量を決め、ヒッグス粒子自身の生成・崩壊・質量ピークでその仕組みを確かめる監査です）、<a href="collider-detector-audit-map.html">組み合わせ問題MB：切り分けマップ第161問 陽子衝突と検出器の監査——衝突が粒子を生み、検出器が正体を暴く：切り分けマップ→衝突エネルギーの監査→磁気スペクトロメータの監査→エネルギー測定と不変質量の監査→ルミノシティと事象数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MBとは違い、MBは衝突で生まれた粒子一般を検出器で測る側の監査で、本問は質量の起源そのもの（結合∝質量）の監査です）、<a href="cyclotron-accelerator-audit-map.html">組み合わせ問題MA：切り分けマップ第160問 サイクロトロンと粒子加速器の監査——回す磁場と押す電場を切り分ける：切り分けマップ→円運動と周波数の監査→加速回数と経路の監査→位相ずれと相対論の限界の監査→磁石の設計とシンクロトロンの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MAとは違い、MAは粒子を加速する側の監査で、本問は加速された陽子同士の衝突で生まれるヒッグス粒子の監査です）、<a href="pair-production-audit-map.html">組み合わせ問題KC：切り分けマップ第110問 対生成と消滅の監査——光子は核のそばでだけ対になり、消滅では二つの光子になる：切り分けマップ→境目の監査→運動量の監査→余剰分配の監査→消滅の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KCとは違い、KCは光子1個が対になる閾値の監査で、本問は H→γγ の2光子から不変質量を再構成する監査です）、<a href="half-life-audit-map.html">組み合わせ問題IF：切り分けマップ第61問 放射性崩壊・半減期の監査——崩壊定数→整数回の半減期→半端な時刻→平均寿命→放射能と総崩壊数→罠の監査→変化の監査→逆算測定</a>（IFとは違い、IFは崩壊の時間変化の監査で、本問はβ崩壊の G_F から真空期待値 v を導出し、質量の物差しにする監査です）</p>
+<p>前問：<a href="neutrino-oscillation-audit-map.html">組み合わせ問題MC：切り分けマップ第162問 ニュートリノ振動と検出の監査——姿を変えて飛び、ほとんど素通りする：切り分けマップ→生成とフラックスの監査→振動（L/E）の監査→太陽ニュートリノと物質効果の監査→検出（逆β崩壊とチェレンコフ）の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboHiggsMassAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
