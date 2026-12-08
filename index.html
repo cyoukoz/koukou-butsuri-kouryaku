@@ -2355,6 +2355,13 @@
   <p id="progress-combo-osmosis-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第181問。蒸気圧曲線の切り分け（クラウジウス–クラペイロン式。psatは20℃で2820.5409Pa・30℃で4893.8360Paと1.7351倍、ρsatは30℃で34.9800g/m³・100℃で588.3848g/m³、倍加は32.6903℃でΔT=12.6903K）と沸騰と圧力の切り分け（psat(T)=外圧で沸点は0.7000atmで90.1268℃・圧力鍋2.0000atmで120.8076℃・高度モデル70000.0000Paで89.7724℃）と露点と湿度の切り分け（30℃60%でpv=2936.3016Pa・露点20.7075℃・VPD=1957.5344Pa、10℃冷却の結露9.0227g/m³・30m³で270.6818g）と蒸発と潜熱の切り分け（汗100gで226000.0000J・体温換算0.9224K、500g/hで313.8889W、100Wには159.2920g/h）を監査し、グラフ（psat−Tの指数曲線、沸点−pの逆関数、ρsat−T、結露量は露点20.7075℃で0）・罠8つ（摂氏をそのまま代入して8.6063×10⁻⁸¹Pa・直線補間で51077.5497Pa・湿度の温度取り違えで100.6701%・乾燥空気のRで56.2484g/m³・沸点は圧力によらないとして100.0000℃・蒸発は沸騰後だけとして0.0000Pa・露点は湿度によらないとして20.7075℃・Lは完全な定数として26.2184MPa）・逆算測定（沸点90.0000℃から外圧70594.3824Pa・0.6967atm、露点からRH=57.6346%、psat比からL=2260000.0000J/kg）・変化と極限（倍加ΔTは0℃から10.9854K・80℃から18.5813Kと高温側で伸び、−10℃で420.0002Pa、臨界647.1000KでL→0）まで進める。IJとは違い、IJは熱量の出入りと相転移の横ばいの監査で、本問は蒸気圧が相平衡の条件を決める監査。LFとは違い、LFは断熱上昇で雲底が決まる大気の監査で、本問は実験室スケールの蒸気圧・沸騰・結露・蒸発冷却の監査。IZとは違い、IZはpV=nRTの経路と仕事の監査で、本問は飽和蒸気圧の温度依存の監査。MUとは違い、MUは膜が溶質を止めて溶媒が流れる監査で、本問は温度が蒸気圧を決めて相が切り替わる監査。</p>
+  <p><a href="content/mechanics/vapor-pressure-audit-map.html">切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-vapor-pressure-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3358,6 +3365,8 @@
       p.comboDiffusionAuditMapDone ? '進捗：組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-osmosis-audit-map').textContent =
       p.comboOsmosisAuditMapDone ? '進捗：組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
+    document.getElementById('progress-combo-vapor-pressure-audit-map').textContent =
+      p.comboVaporPressureAuditMapDone ? '進捗：組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3776,6 +3785,7 @@
     document.getElementById('progress-combo-heat-conduction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-diffusion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-osmosis-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-vapor-pressure-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

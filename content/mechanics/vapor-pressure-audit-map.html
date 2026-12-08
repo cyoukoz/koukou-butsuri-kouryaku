@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>蒸気圧と沸騰を監査します。設定は、水とその蒸気が相平衡にある系で、温度が飽和蒸気圧 psat(T) を決め、psat が外圧と等しくなると沸騰し、水蒸気の分圧 pv が psat と等しくなる温度（露点）まで冷やすと結露し、蒸発は潜熱を持ち去ります。モデルはクラウジウス–クラペイロン式 ln(p/p0) = −(L/Rv)(1/T − 1/T0) で、定数はモデル値として p0 = 101325.0000 Pa、T0 = 373.1500 K（100℃）、L = 2260000.0000 J/kg（100℃の気化熱モデル値）、Rv = 461.5000 J/(kg·K)、L/Rv = 4897.0748 K と明記します。露点の監査では気温30℃・相対湿度60%の空気と体積30 m<sup>3</sup> の部屋を、蒸発の監査では体重70 kg・比熱3500 J/(kg·K) の体と、水の比熱4200 J/(kg·K)（いずれも与件）を使います。求めるものは、(1) 蒸気圧曲線、(2) 沸騰と圧力、(3) 露点と湿度、(4) 蒸発と潜熱、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、psat(20℃) は <strong>2820.5409 Pa</strong>、psat(30℃) は <strong>4893.8360 Pa</strong>、0.7000 atm の沸点は <strong>90.1268℃</strong>、30℃・60%の露点は <strong>20.7075℃</strong>、汗100 g の蒸発は <strong>226000.0000 J</strong> です。核心は、<strong>温度が蒸気圧を切り分ける</strong>という切り分けです。IJ（第65問 熱量保存・相転移の監査）とは違い、IJ は熱量の出入りと相転移の横ばいの監査で、本問は蒸気圧が相平衡の条件を決める監査です。LF（第139問 雲と降水の監査）とは違い、LF は断熱上昇で雲底が決まる大気の監査で、本問は蒸気圧曲線・沸騰・結露量・蒸発冷却の実験室スケールの監査です。IZ（第81問 気体の状態変化の監査）とは違い、IZ は pV = nRT の経路と仕事の監査で、本問は飽和蒸気圧の温度依存の監査です。MU（第180問）とは違い、MU は膜が溶質を止めて溶媒が流れる監査で、本問は温度が蒸気圧を決めて相が切り替わる監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「蒸気圧は温度に直線的に増える」こと</strong>です。0℃と100℃の中点で直線補間すると50℃で51077.5497 Pa になりますが、正しくは13299.9160 Pa で、3.8404倍ずれます。psat は指数関数的に立ち上がります。2つ目は、<strong>「沸点はいつも100℃」こと</strong>です。0.7000 atm では90.1268℃、2.0000 atm の圧力鍋では120.8076℃です。沸騰は psat(T) が外圧に届く条件です。3つ目は、<strong>「蒸発は沸騰してから起こる」こと</strong>です。20℃でも psat = 2820.5409 Pa の蒸気が存在し、表面からは蒸発します。沸騰は液体内部で気泡が育つ条件です。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、クラウジウス–クラペイロン式 ln(p/p0) = −(L/Rv)(1/T − 1/T0)（L を定数とするモデル）、飽和蒸気密度 ρsat = psat/(Rv·T)、沸騰の条件 psat(T) = 外圧、相対湿度 RH = pv/psat(T)（同温度の psat との比）、露点の条件 psat(Td) = pv、蒸発の潜熱 Q = mL、気圧の換算 1 atm = 101325 Pa、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。臨界点647.1000 K では気化熱 L が0へ近づくため、定数Lモデルの結論は臨界点から離れた範囲内のものです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>psat（20℃・30℃）</td><td>2820.5409 Pa・4893.8360 Pa（1.7351倍）</td><td>クラウジウス–クラペイロン式</td></tr>
+<tr><td>沸点（0.7000 atm・2.0000 atm）</td><td>90.1268℃・120.8076℃</td><td>psat(T)=外圧</td></tr>
+<tr><td>露点と結露（30℃・60%）</td><td>Td=20.7075℃・10℃冷却で9.0227 g/m<sup>3</sup></td><td>psat(Td)=pv</td></tr>
+<tr><td>蒸発冷却</td><td>汗100 gで226000.0000 J・500 g/hで313.8889 W</td><td>Q=mL</td></tr>
+<tr><td>逆算したL</td><td>2260000.0000 J/kg</td><td>psat比からの逆算</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（IJとは違い、IJは熱量の出入りと相転移の横ばいの監査で、本問は蒸気圧が相平衡の条件を決める監査です。相転移が熱を出し入れする点は同じで、決め手が熱量から蒸気圧へ替わります）、<a href="cloud-rain-audit-map.html">組み合わせ問題LF：切り分けマップ第139問 雲と降水の監査——空気が冷えて飽和し、潜熱が雲を暖め、粒が育って雨になる：切り分けマップ→飽和と露点の監査→断熱上昇と雲底の監査→湿潤断熱と浮力の監査→落下と雨の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LFとは違い、LFは断熱上昇で雲底が決まる大気の監査で、本問は蒸気圧曲線・沸騰・結露量・蒸発冷却の実験室スケールの監査です。飽和と露点の切り分けは同じで、舞台が大気から実験室へ替わります）、<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZは pV = nRT の経路と仕事の監査で、本問は飽和蒸気圧の温度依存の監査です。圧力と温度の結び付きは同じでも、経路の仕事ではなく相平衡が決め手です）、<a href="osmosis-audit-map.html">組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（MUとは違い、MUは膜が溶質を止めて溶媒が流れる監査で、本問は温度が蒸気圧を決めて相が切り替わる監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で蒸気圧曲線を監査します。②で沸騰と圧力を監査します。③で露点と湿度を監査します。④で蒸発と潜熱を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。psat(T)・pv・ρv・露点 Td・L の5つの橋渡し量が8つの監査をつなぎます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①蒸気圧曲線の監査</td><td>ln(p/p0)=−(L/Rv)(1/T−1/T0)</td><td>psat(30℃)=4893.8360 Pa</td><td><strong>4.8938</strong></td></tr>
+<tr><td>②沸騰と圧力の監査</td><td>psat(T)=外圧</td><td>0.7000 atmで90.1268℃</td><td><strong>90.1268</strong></td></tr>
+<tr><td>③露点と湿度の監査</td><td>psat(Td)=pv</td><td>Td=20.7075℃</td><td><strong>20.7075</strong></td></tr>
+<tr><td>④蒸発と潜熱の監査</td><td>Q=mL</td><td>汗100 gで226000.0000 J</td><td><strong>226000.0000</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>指数曲線と逆関数</td><td>psat(100℃)=101.3250 kPa</td><td><strong>101.3250</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>誤りと正しい値の対</td><td>直線補間で3.8404倍</td><td><strong>3.8404</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>往復で元の量へ</td><td>RH=57.6346%</td><td><strong>57.6346</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>圧力鍋・倍加・臨界点</td><td>2.0000 atmで120.8076℃</td><td><strong>120.8076</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-vaporPressureAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。psat(30℃)=4.8938kPa、沸点90.1268℃、露点20.7075℃、汗100gで226000.0000J、指数曲線、罠3.8404倍、逆算RH57.6346%、120.8076℃と橋渡し量の棒（psat・ρsat・露点・沸点）。"></svg>
+<script type="application/json" id="scene-vaporPressureAuditMap-map">{"type":"vaporPressureAuditMap","p0":101325,"T0":373.15,"L":2260000,"Rv":461.5,"Rdry":287,"cWater":4200,"mBody":70,"cBody":3500,"TairC":30,"RH":0.6,"roomV":30,"TcritK":647.1,"pCritMeas":22064000,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① 蒸気圧曲線の監査：温度が蒸気圧を決める</h2>
+<p>蒸気圧曲線を監査します。飽和蒸気圧は psat(T) = p0·exp(−(L/Rv)(1/T − 1/T0)) で、T は絶対温度です。0℃では830.0994 Pa、10℃では1563.5489 Pa、20℃では2820.5409 Pa、25℃では3732.4808 Pa（20℃比1.3233）、30℃では4893.8360 Pa（20℃比1.7351）、50℃では13299.9160 Pa、80℃では48187.6003 Pa、90℃では70594.3824 Pa、100℃では101325.0000 Pa と p0 に戻り、120℃では197541.0693 Pa です。100℃で p0 に戻る往復が監査点です。飽和蒸気密度 ρsat = psat/(Rv·T) は0℃で6.5850 g/m<sup>3</sup>、10℃で11.9653 g/m<sup>3</sup>、20℃で20.8483 g/m<sup>3</sup>、30℃で34.9800 g/m<sup>3</sup>、50℃で89.1811 g/m<sup>3</sup>、90℃で421.2233 g/m<sup>3</sup>（0.4212 kg/m<sup>3</sup>）、100℃で588.3848 g/m<sup>3</sup>（0.5884 kg/m<sup>3</sup>）です。切り分けの核心は、psat が温度の指数関数で立ち上がることです。20℃から psat が2倍になるのは32.6903℃で、ΔT = 12.6903 K が必要です。「10℃で2倍」は近似でしかありません。ln(psat/p0) が −(L/Rv)(1/T − 1/T0) に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>psat</td><td>830.0994 Pa（0℃）・2820.5409 Pa（20℃）・4893.8360 Pa（30℃）・101325.0000 Pa（100℃）</td><td>指数関数</td></tr><tr><td>psatの比</td><td>1.3233（25℃/20℃）・1.7351（30℃/20℃）</td><td>10℃で2倍は近似</td></tr><tr><td>ρsat</td><td>6.5850・20.8483・34.9800・588.3848 g/m<sup>3</sup>（0・20・30・100℃）</td><td>psat/(Rv·T)</td></tr><tr><td>倍加</td><td>32.6903℃（ΔT=12.6903 K）</td><td>psatが2倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-vaporPressureAuditMap-psat" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="蒸気圧曲線の監査。psatは20℃で2.8205kPa、50℃で13.2999kPa、100℃で101.3250kPa、ρsatは100℃で588.3848g/m³、倍加は32.6903℃。"></svg>
+<script type="application/json" id="scene-vaporPressureAuditMap-psat">{"type":"vaporPressureAuditMap","p0":101325,"T0":373.15,"L":2260000,"Rv":461.5,"Rdry":287,"cWater":4200,"mBody":70,"cBody":3500,"TairC":30,"RH":0.6,"roomV":30,"TcritK":647.1,"pCritMeas":22064000,"phase":"psat"}</script>
+<p>蒸気圧曲線の監査をします。決め手は「温度と蒸気圧の切り分け」です。100℃で psat が p0 = 101325.0000 Pa に戻る往復と、倍加に ΔT = 12.6903 K が要る判定が監査点です。監査の手順は「Tは絶対温度と言ったか」「psatは指数関数と言ったか」「ρsatはRvで割ると言ったか」です。次の②では、この蒸気圧が外圧と等しくなる沸騰を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>psat(20℃) = 2820.5409 Pa、psat(30℃) = 4893.8360 Pa、psat(100℃) = 101325.0000 Pa、ρsat(30℃) = 34.9800 g/m<sup>3</sup> です。次の②では、沸騰と圧力を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① psatは0℃で830.0994Pa・10℃で1563.5489Pa・20℃で2820.5409Pa・25℃で3732.4808Pa（1.3233倍）・30℃で4893.8360Pa（1.7351倍）・50℃で13299.9160Pa・80℃で48187.6003Pa・90℃で70594.3824Pa・100℃で101325.0000Pa・120℃で197541.0693Pa、ρsatは6.5850・11.9653・20.8483・34.9800・89.1811・421.2233・588.3848g/m³、倍加は32.6903℃（ΔT=12.6903K）を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 沸騰と圧力の監査：psatが外圧に届く温度</h2>
+<p>沸騰と圧力を監査します。液体内部で気泡が育つ条件は、蒸気圧 psat(T) が外圧と等しくなることです。沸点は0.5000 atm で81.2801℃、0.7000 atm で90.1268℃、1.0000 atm で100.0000℃、1.5000 atm で111.8963℃、2.0000 atm（圧力鍋）で120.8076℃ です。高度モデルとして外圧70000.0000 Pa では89.7724℃です。切り分けの核心は、沸点が圧力で決まり、温度そのものが先に決まるのではないことです。外圧が下がれば psat がその圧力に届く温度も下がります。psat(沸点) が外圧に戻る往復が監査点です。沸点上昇は圧力比の対数で効くため、圧力を2倍にしても沸点は120.8076℃までしか上がりません。蒸発は沸点より下でも表面から起こりますが、沸騰は気泡が内部で育つ条件である点が、表面の蒸発との切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>沸点</td><td>81.2801℃（0.5000 atm）・90.1268℃（0.7000 atm）・100.0000℃（1.0000 atm）</td><td>psat(T)=外圧</td></tr><tr><td>圧力鍋</td><td>111.8963℃（1.5000 atm）・120.8076℃（2.0000 atm）</td><td>対数で効く</td></tr><tr><td>高度モデル</td><td>89.7724℃（70000.0000 Pa）</td><td>外圧が低い</td></tr>
+</table>
+<svg class="fig" data-scene="scene-vaporPressureAuditMap-boil" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="沸騰と圧力の監査。高度モデルで89.7724℃、圧力鍋で120.8076℃、沸点は0.5000atmで81.2801℃、0.7000atmで90.1268℃、1.0000atmで100.0000℃。"></svg>
+<script type="application/json" id="scene-vaporPressureAuditMap-boil">{"type":"vaporPressureAuditMap","p0":101325,"T0":373.15,"L":2260000,"Rv":461.5,"Rdry":287,"cWater":4200,"mBody":70,"cBody":3500,"TairC":30,"RH":0.6,"roomV":30,"TcritK":647.1,"pCritMeas":22064000,"phase":"boil"}</script>
+<p>沸騰と圧力の監査をします。決め手は「psatと外圧の一致」です。psat(90.1268℃) が0.7000 atm に戻る往復と、圧力鍋で沸点が上がる判定が監査点です。監査の手順は「沸騰はpsat=外圧と言ったか」「外圧が下がると沸点も下がると言ったか」「蒸発と沸騰を分けたか」です。次の③では、冷やすと結露する露点を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>沸点は0.7000 atm で90.1268℃、2.0000 atm で120.8076℃、70000.0000 Pa で89.7724℃です。次の③では、露点と湿度を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 沸点は0.5000atmで81.2801℃・0.7000atmで90.1268℃・1.0000atmで100.0000℃・1.5000atmで111.8963℃・2.0000atmで120.8076℃、高度モデル70000.0000Paで89.7724℃、psat(沸点)が外圧に戻ることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 露点と湿度の監査：冷やすと飽和に届く温度</h2>
+<p>露点と湿度を監査します。気温30℃・相対湿度60%の空気では、水蒸気の分圧は pv = 0.6000 × 4893.8360 = 2936.3016 Pa です。水蒸気密度は ρv = pv/(Rv·T) = 20.9880 g/m<sup>3</sup> で、飽和値34.9800 g/m<sup>3</sup> の60%です。露点は psat(Td) = pv を満たす温度で、Td = 20.7075℃です。飽和水蒸気圧差（VPD）は4893.8360 − 2936.3016 = 1957.5344 Pa です。この空気を10℃まで冷やすと、保持できるのは11.9653 g/m<sup>3</sup> までなので、結露量は20.9880 − 11.9653 = 9.0227 g/m<sup>3</sup> で、30 m<sup>3</sup> の部屋では270.6818 g です。切り分けの核心は、露点が湿度で決まることです。相対湿度40%では露点は13.7276℃、100%では30.0000℃（気温そのもの）です。psat(Td) が pv に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>pvとρv</td><td>2936.3016 Pa・20.9880 g/m<sup>3</sup></td><td>0.6000×psat(30℃)・pv/(Rv·T)</td></tr><tr><td>露点とVPD</td><td>20.7075℃・1957.5344 Pa</td><td>psat(Td)=pv・psat−pv</td></tr><tr><td>結露</td><td>9.0227 g/m<sup>3</sup>・270.6818 g（30 m<sup>3</sup>）</td><td>ρv−ρsat(10℃)</td></tr><tr><td>湿度の効果</td><td>13.7276℃（40%）・30.0000℃（100%）</td><td>露点は湿度で決まる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-vaporPressureAuditMap-dew" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="露点と湿度の監査。psat(30℃)=4893.8360Pa、pv=2936.3016Pa、VPD=1957.5344Pa、ρv=20.9880g/m³、結露9.0227g/m³、露点はRH60%で20.7075℃。"></svg>
+<script type="application/json" id="scene-vaporPressureAuditMap-dew">{"type":"vaporPressureAuditMap","p0":101325,"T0":373.15,"L":2260000,"Rv":461.5,"Rdry":287,"cWater":4200,"mBody":70,"cBody":3500,"TairC":30,"RH":0.6,"roomV":30,"TcritK":647.1,"pCritMeas":22064000,"phase":"dew"}</script>
+<p>露点と湿度の監査をします。決め手は「pvとpsatの一致」です。psat(20.7075℃) が pv = 2936.3016 Pa に戻る往復と、露点が湿度で動く判定が監査点です。監査の手順は「湿度は同温度のpsat比と言ったか」「露点はpsat(Td)=pvと言ったか」「結露量は密度差と言ったか」です。次の④では、蒸発が持ち去る潜熱を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>pv = 2936.3016 Pa、ρv = 20.9880 g/m<sup>3</sup>、Td = 20.7075℃、結露量9.0227 g/m<sup>3</sup> です。次の④では、蒸発と潜熱を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ pv=2936.3016Pa、ρv=20.9880g/m³、露点20.7075℃、VPD=1957.5344Pa、10℃冷却の結露9.0227g/m³（30m³で270.6818g）、RH40%で露点13.7276℃・RH100%で30.0000℃を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 蒸発と潜熱の監査：蒸発は熱を持ち去る</h2>
+<p>蒸発と潜熱を監査します。蒸発する水1 kg は気化熱 L = 2260000.0000 J を持ち去ります。汗100.0000 g の蒸発では Q = 0.1000 × 2260000 = 226000.0000 J です。体重70 kg・比熱3500 J/(kg·K) の体では0.9224 K 分の熱に相当します。500.0000 g/h の発汗は313.8889 W の冷却になり、安静時代謝100.0000 W を蒸発だけで捨てるには159.2920 g/h の発汗が必要です。水1.0000 kg の蒸発は、比熱4200 J/(kg·K) の水10.0000 kg を53.8095 K 冷やす理論上限に相当します（実際は熱流入と相殺される上限値として明記します）。切り分けの核心は、蒸発が温度を変えずに熱を持ち去ることです。蒸発は沸点より下でも起こり、その冷却は潜熱で決まります。仕事率 × 時間 が mL に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>汗100 g</td><td>226000.0000 J・0.9224 K 分</td><td>mL・Q/(m·c)</td></tr><tr><td>仕事率</td><td>313.8889 W（500 g/h）・159.2920 g/h（100 W）</td><td>mL/時間</td></tr><tr><td>理論上限</td><td>53.8095 K（水1 kg→水10 kg）</td><td>L/(10×4200)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-vaporPressureAuditMap-evap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="蒸発と潜熱の監査。汗100gで226000.0000J、500g/hで313.8889W、100Wには159.2920g/h、体温換算0.9224K、理論上限53.8095K。"></svg>
+<script type="application/json" id="scene-vaporPressureAuditMap-evap">{"type":"vaporPressureAuditMap","p0":101325,"T0":373.15,"L":2260000,"Rv":461.5,"Rdry":287,"cWater":4200,"mBody":70,"cBody":3500,"TairC":30,"RH":0.6,"roomV":30,"TcritK":647.1,"pCritMeas":22064000,"phase":"evap"}</script>
+<p>蒸発と潜熱の監査をします。決め手は「潜熱と顕熱の切り分け」です。313.8889 W × 3600 s が0.5000 kg 分の潜熱に戻る往復と、理論上限が熱流入で相殺される判定が監査点です。監査の手順は「Q=mLと言ったか」「蒸発冷却は仕事率で比べたか」「上限値と明記したか」です。次の⑤では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Q = 226000.0000 J、冷却313.8889 W、体温換算0.9224 K です。次の⑤では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 汗100gで226000.0000J・体温換算0.9224K、500g/hで313.8889W、100Wには159.2920g/h、水1kgの蒸発は水10kgを53.8095K冷やす理論上限を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：指数曲線とその逆関数</h2>
+<p>グラフを監査します。Aは psat−T 曲線で、点 (0, 0.8301)、(50, 13.2999)、(100, 101.3250)（縦は kPa）を通る指数関数的に立ち上がる曲線です。低温側で寝て高温側で急になることが、直線ではない顔です。Bは沸点−圧力曲線で、点 (0.7000, 90.1268)、(1.0000, 100.0000)、(2.0000, 120.8076)（横は atm、縦は℃）を通ります。Aの逆関数であることが、圧力を上げても沸点が対数的にしか上がらない顔です。Cは ρsat−T 曲線で、点 (30, 34.9800)、(50, 89.1811)、(100, 588.3848)（縦は g/m<sup>3</sup>）を通ります。Dは結露量−冷却温度の曲線で、点 (0, 14.4030)、(10, 9.0227)、(20, 0.1397)（縦は g/m<sup>3</sup>）を通り、露点20.7075℃以降は0に張り付きます。露点で折れてゼロになることが、結露の切り分けの顔です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: psat−T</td><td>0.8301・13.2999・101.3250 kPa</td><td>指数関数</td></tr><tr><td>B: 沸点−p</td><td>90.1268・100.0000・120.8076℃</td><td>Aの逆関数</td></tr><tr><td>C: ρsat−T</td><td>34.9800・89.1811・588.3848 g/m<sup>3</sup></td><td>psat/(Rv·T)</td></tr><tr><td>D: 結露量−T</td><td>14.4030・9.0227・0.1397 g/m<sup>3</sup>、露点20.7075℃で0</td><td>ρv−ρsat(T)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-vaporPressureAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはpsat−Tの指数曲線（0.8301・13.2999・101.3250）、Bは沸点−pの曲線（90.1268・100.0000・120.8076）、Cはρsat−Tの曲線（34.9800・89.1811・588.3848）、Dは結露量の曲線（14.4030・9.0227、露点20.7075℃で0）。"></svg>
+<script type="application/json" id="scene-vaporPressureAuditMap-graph">{"type":"vaporPressureAuditMap","p0":101325,"T0":373.15,"L":2260000,"Rv":461.5,"Rdry":287,"cWater":4200,"mBody":70,"cBody":3500,"TairC":30,"RH":0.6,"roomV":30,"TcritK":647.1,"pCritMeas":22064000,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの点が psat(T) に戻る往復、BがAの逆関数である判定、Dが露点20.7075℃で0になる判定が監査点です。監査の手順は「Aは指数曲線と言ったか」「Bは逆関数と言ったか」「Dは露点で折れると言ったか」です。次の⑥では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Aの点101.3250 kPa、Bの点90.1268℃、Dの折れ目20.7075℃です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Aは点（0，0.8301）（50，13.2999）（100，101.3250）、Bは点（0.7000，90.1268）（1.0000，100.0000）（2.0000，120.8076）、Cは点（30，34.9800）（50，89.1811）（100，588.3848）、Dは点（0，14.4030）（10，9.0227）（20，0.1397）で露点20.7075℃以降0を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：絶対温度・直線・同温度の取り違え</h2>
+<p>罠を監査します。罠①は T にも T0 にも摂氏をそのまま代入する（1/20 − 1/100）ことで psat = 8.6063×10<sup>−81</sup> Pa となり、正しい2820.5409 Pa とかけ離れます（T は絶対温度）。罠②は psat を直線補間することで50℃で51077.5497 Pa となり、正しい13299.9160 Pa の3.8404倍です（指数関数）。罠③は湿度を密度比で温度を取り違えることで、30℃60%の ρv = 20.9880 を20℃の ρsat = 20.8483 で割って100.6701%となり、正しい60.0000%とずれます（100%超えは取り違えの証拠で、RH は同温度の psat 比）。罠④は乾燥空気の R = 287 を使うことで ρsat(30℃) = 56.2484 g/m<sup>3</sup> となり、正しい34.9800 g/m<sup>3</sup> の1.6080倍です（Rv = 461.5000）。罠⑤は沸点が圧力によらないとみなすことで0.7000 atm でも100.0000℃とし、正しい90.1268℃とずれます。罠⑥は蒸発が沸騰してから起こるとみなすことで20℃の蒸気を0.0000 Pa とし、正しくは2820.5409 Pa の蒸気が存在して表面から蒸発します。罠⑦は露点が湿度によらないとみなすことで RH40%でも20.7075℃とし、正しい13.7276℃とずれます（露点は湿度で決まります）。罠⑧は L が完全な定数とみなすことで臨界点647.1000 K の psat を26.2184 MPa とし、実測22.0640 MPa とずれます（臨界点では L → 0 で、定数Lモデルの適用範囲を超えます）。絶対温度・関数形・同温度・モデルの範囲の4つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①摂氏をそのまま代入</td><td>8.6063×10<sup>−81</sup> Pa（正2820.5409）</td><td>Tは絶対温度</td></tr><tr><td>②直線補間</td><td>51077.5497 Pa（正13299.9160）</td><td>指数関数</td></tr><tr><td>③湿度の温度取り違え</td><td>100.6701%（正60.0000%）</td><td>RHは同温度比</td></tr><tr><td>④乾燥空気のR</td><td>56.2484 g/m<sup>3</sup>（正34.9800）</td><td>Rv=461.5000</td></tr><tr><td>⑤沸点は圧力によらない</td><td>100.0000℃（正90.1268℃）</td><td>psat=外圧</td></tr><tr><td>⑥蒸発は沸騰後だけ</td><td>0.0000 Pa（正2820.5409）</td><td>表面から蒸発</td></tr><tr><td>⑦露点は湿度によらない</td><td>20.7075℃（正13.7276℃）</td><td>露点は湿度で決まる</td></tr><tr><td>⑧Lは完全な定数</td><td>26.2184 MPa（実測22.0640）</td><td>臨界でL→0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-vaporPressureAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①8.6063×10⁻⁸¹対2820.5409、②51077.5497対13299.9160、③100.6701%対60.0000%、④56.2484対34.9800、⑤100.0000対90.1268、⑥0.0000対2820.5409、⑦20.7075対13.7276、⑧26.2184対22.0640。"></svg>
+<script type="application/json" id="scene-vaporPressureAuditMap-trap">{"type":"vaporPressureAuditMap","p0":101325,"T0":373.15,"L":2260000,"Rv":461.5,"Rdry":287,"cWater":4200,"mBody":70,"cBody":3500,"TairC":30,"RH":0.6,"roomV":30,"TcritK":647.1,"pCritMeas":22064000,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。絶対温度・関数形・同温度・モデルの範囲という4種類の往復が監査点です。監査の手順は「Tは絶対温度と言ったか」「RHは同温度比と言ったか」「臨界点ではモデルが破綻すると言ったか」です。次の⑦では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>罠の倍率は3.8404・1.6778・1.6080・1.1095・1.5085・1.1883です（①は3.2773×10<sup>83</sup>倍、⑥は誤り値が0.0000 Pa です）。次の⑦では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 摂氏をそのまま代入して8.6063×10⁻⁸¹Pa（正2820.5409）、直線補間で51077.5497Pa（正13299.9160）、湿度の温度取り違えで100.6701%（正60.0000%）、乾燥空気のRで56.2484g/m³（正34.9800）、沸点は圧力によらないとして100.0000℃（正90.1268℃）、蒸発は沸騰後だけとして0.0000Pa（正2820.5409）、露点は湿度によらないとして20.7075℃（正13.7276℃）、Lは完全な定数として26.2184MPa（実測22.0640）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：往復で元の量に戻る</h2>
+<p>逆算測定を監査します。沸騰温度90.0000℃を測れば、外圧は psat(90℃) = 70594.3824 Pa = 0.6967 atm と戻ります。露点20.0000℃・気温30.0000℃からは、相対湿度 RH = 2820.5409 ÷ 4893.8360 = 57.6346% と戻ります。psat の20℃から30℃への比からは、L = Rv·ln(4893.8360 ÷ 2820.5409) ÷ (1/293.1500 − 1/303.1500) = 2260000.0000 J/kg と戻ります。露点の往復では psat(20.7075℃) = 2936.3016 Pa と pv に戻ります。4つの経路がすべて元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。沸点が1℃高く測れると逆算した外圧は3.7726%大きく、露点が1℃高いと相対湿度は3.3678ポイント大きく、psat比が1%大きいと逆算した L は1.8057%大きく出ます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>沸点→外圧</td><td>70594.3824 Pa・0.6967 atm</td><td>psat(90℃)</td></tr><tr><td>露点→湿度</td><td>57.6346%</td><td>psat(20℃)/psat(30℃)</td></tr><tr><td>psat比→L</td><td>2260000.0000 J/kg</td><td>Rv·ln比/(1/T差)</td></tr><tr><td>露点の往復</td><td>2936.3016 Pa</td><td>psat(Td)=pv</td></tr>
+</table>
+<svg class="fig" data-scene="scene-vaporPressureAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。外圧は70594.3824Pa、湿度は57.6346%、Lは2260000.0000J/kg、psat(Td)は2936.3016Paへ戻る。"></svg>
+<script type="application/json" id="scene-vaporPressureAuditMap-inverse">{"type":"vaporPressureAuditMap","p0":101325,"T0":373.15,"L":2260000,"Rv":461.5,"Rdry":287,"cWater":4200,"mBody":70,"cBody":3500,"TairC":30,"RH":0.6,"roomV":30,"TcritK":647.1,"pCritMeas":22064000,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。4経路の往復と、感度が沸点で+3.7726%・露点で+3.3678ポイント・psat比で+1.8057%である判定が監査点です。監査の手順は「4経路で戻ることを言ったか」「感度の向きを言ったか」です。次の⑧では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>外圧0.6967 atm、RH = 57.6346%、L = 2260000.0000 J/kg です。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 沸点90.0000℃から外圧70594.3824Pa（0.6967atm）、露点20.0000℃・気温30.0000℃からRH=57.6346%、psat比からL=2260000.0000J/kg、psat(Td)=2936.3016Paへ戻り、感度は沸点+1℃で+3.7726%・露点+1℃で+3.3678ポイント・psat比+1%で+1.8057%を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：対数の効きとモデルの切れ目</h2>
+<p>変化と極限を監査します。変化では、圧力鍋を1.5000 atm にすると沸点は111.8963℃、2.0000 atm では120.8076℃です。沸点上昇は圧力比の対数で効きます。高度モデル70000.0000 Pa では89.7724℃です。倍加に要する ΔT は、0℃からでは10.9854 K（10.9854℃まで）、20℃からでは12.6903 K（32.6903℃まで）、80℃からでは18.5813 K（98.5813℃まで）と、高温側で伸びます。指数の傾きが1/T<sup>2</sup> で効くため、低温側ほど少ない ΔT で倍加します。極限では、−10℃のモデル値は psat = 420.0002 Pa で、T → 0 では psat → 0 と指数的に消えます。高温側では臨界点647.1000 K で液相と気相の区別が消えて L → 0 となり、定数Lモデルは破綻します（モデル値26.2184 MPa は実測22.0640 MPa とずれます）。本問の結論は定数Lモデルの範囲内のものです。温度と蒸気圧の切り分けは、psat・pv・ρv・Td・L という橋渡し量と、psat = 外圧という沸騰の切れ目と、臨界点というモデルの切れ目で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>圧力鍋と高度</td><td>111.8963℃・120.8076℃・89.7724℃</td><td>沸点は対数で効く</td></tr><tr><td>倍加ΔT</td><td>10.9854 K（0℃から）・12.6903 K（20℃から）・18.5813 K（80℃から）</td><td>高温側で伸びる</td></tr><tr><td>低温極限</td><td>420.0002 Pa（−10℃）・T→0でpsat→0</td><td>指数的に消える</td></tr><tr><td>高温極限</td><td>臨界647.1000 KでL→0・26.2184対22.0640 MPa</td><td>モデルは破綻</td></tr>
+</table>
+<svg class="fig" data-scene="scene-vaporPressureAuditMap-varylimit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。圧力鍋で111.8963℃・120.8076℃、高度で89.7724℃、倍加ΔTは10.9854・12.6903・18.5813K、−10℃で420.0002Pa、臨界モデル26.2184MPa対実測22.0640MPa。"></svg>
+<script type="application/json" id="scene-vaporPressureAuditMap-varylimit">{"type":"vaporPressureAuditMap","p0":101325,"T0":373.15,"L":2260000,"Rv":461.5,"Rdry":287,"cWater":4200,"mBody":70,"cBody":3500,"TairC":30,"RH":0.6,"roomV":30,"TcritK":647.1,"pCritMeas":22064000,"phase":"varylimit"}</script>
+<p>変化と極限の監査をします。決め手は「対数の効きとモデルの切れ目」です。倍加 ΔT が高温側で伸びる往復（傾きは1/T<sup>2</sup>）と、臨界点で定数Lモデルが破綻する判定が監査点です。監査の手順は「倍加ΔTは高温側で伸びると言ったか」「T→0でpsat→0と言ったか」「臨界点ではL→0と言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑧まで））：</strong>温度は蒸気圧を指数関数で決め、蒸気圧は沸騰と結露の条件を決め、蒸発は潜熱を持ち去ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 圧力鍋1.5000atmで111.8963℃・2.0000atmで120.8076℃、高度モデルで89.7724℃、倍加ΔTは0℃から10.9854K・20℃から12.6903K・80℃から18.5813Kと高温側で伸び、−10℃で420.0002Pa・T→0でpsat→0、臨界647.1000KでL→0（モデル26.2184MPa対実測22.0640MPa）を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：蒸気圧と沸騰を監査しました。①蒸気圧曲線では、psat が指数関数で立ち上がり、倍加に ΔT = 12.6903 K が要ることを見ました。②沸騰と圧力では、psat が外圧に届く温度が沸点で、圧力鍋で120.8076℃になることを見ました。③露点と湿度では、露点20.7075℃と結露9.0227 g/m<sup>3</sup> を見ました。④蒸発と潜熱では、汗100 g で226000.0000 J を持ち去ることを見ました。⑤グラフでは、指数曲線とその逆関数、露点で折れる結露曲線を見ました。⑥罠では、絶対温度・直線補間・同温度比など8つの取り違えを数値で見ました。⑦逆算では、4経路で元の量に戻る往復を見ました。⑧変化と極限では、倍加 ΔT が高温側で伸びることと、臨界点というモデルの切れ目を見ました。温度が蒸気圧を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（IJとは違い、IJは熱量の出入りと相転移の横ばいの監査で、本問は蒸気圧が相平衡の条件を決める監査です。相転移が熱を出し入れする点は同じで、決め手が熱量から蒸気圧へ替わります）、<a href="cloud-rain-audit-map.html">組み合わせ問題LF：切り分けマップ第139問 雲と降水の監査——空気が冷えて飽和し、潜熱が雲を暖め、粒が育って雨になる：切り分けマップ→飽和と露点の監査→断熱上昇と雲底の監査→湿潤断熱と浮力の監査→落下と雨の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LFとは違い、LFは断熱上昇で雲底が決まる大気の監査で、本問は蒸気圧曲線・沸騰・結露量・蒸発冷却の実験室スケールの監査です。飽和と露点の切り分けは同じで、舞台が大気から実験室へ替わります）、<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZは pV = nRT の経路と仕事の監査で、本問は飽和蒸気圧の温度依存の監査です。圧力と温度の結び付きは同じでも、経路の仕事ではなく相平衡が決め手です）、<a href="osmosis-audit-map.html">組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（MUとは違い、MUは膜が溶質を止めて溶媒が流れる監査で、本問は温度が蒸気圧を決めて相が切り替わる監査です）</p>
+<p>前問：<a href="osmosis-audit-map.html">組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboVaporPressureAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
