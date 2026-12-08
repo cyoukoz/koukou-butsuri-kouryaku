@@ -2327,6 +2327,13 @@
   <p id="progress-combo-elasticity-stress-strain-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第177問。線膨張の切り分け（ΔL=αL0ΔT。鋼1.2000mm・Al2.4000mm・黄銅1.9000mm、ひずみ6.0000×10⁻⁴はL0によらない）と面・体積膨張の切り分け（β=2αでΔA=300.0000mm²、γ=3αでΔV=1800.0000mm³、厳密0.00180108と近似0.00180000の差0.0600%、密度7785.9852kg/m³）とすき間と拘束の切り分け（レール0.3000mm/KでΔT=20.0000Kにすき間6.0000mmが閉じ、ΔT=40Kでは超過6.0000mmでMQの拘束スライスσ=120.0000MPaへ引き継ぐ。ボルトと穴のすき間増6.0000µm）と振り子時計の切り分け（T0=1.9869s、dT/T=(1/2)αΔT=1.2000×10⁻⁴で遅れ10.3680s/日・厳密10.3674s/日、インバー0.8640s/日、冷却で進み15.5520s/日）とバイメタルと温度計の切り分け（Δα=7.0000×10⁻⁶/Kからκ=0.5250/m・先端2.6250mm（厳密2.6244mm）で鋼側へ曲がる、γapp=1.0730×10⁻³/Kで上昇85.3866mm・r半分で4.0000倍）を監査し、グラフ（ΔL−ΔTの傾き0.0240/0.0480mm/K、遅れの傾き0.5184s/日/K、水の密度の山999.9700、先端の傾き0.0525mm/K）・罠8つ（体積係数をαにして600.0000mm³・面積係数をαにして150.0000mm²・√の½を忘れて20.7360s・α黄銅だけで7.1250mm・レールでLを忘れて500.0000K・ガラス膨張を無視して87.5352mm・長いほどひずみ大12.0000×10⁻⁴・水を単調とみなして999.8400）・逆算測定（ΔLと遅れからα=12.0000×10⁻⁶/K、先端からα黄銅=19.0000×10⁻⁶/K、上昇からγapp=1.0730×10⁻³/K、すき間からΔT=20.0000K）・変化と極限（水の浮力9.9997/9.9820Nでγの符号が替わり、ΔT=100KとL0×2で2.4000mm・ひずみ固定）まで進める。MQとは違い、MQは拘束された熱応力σ=EαΔT=120.0000MPaの監査で、本問は自由膨張とその計測応用の監査。IOとは違い、IOはLを与件として周期を監査する問題で、本問はαから周期の温度誤差を導く監査。IHとは違い、IHは圧力差から浮力を監査する問題で、本問は水の密度の温度変化が浮力を動かす監査。</p>
+  <p><a href="content/mechanics/thermal-expansion-audit-map.html">切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-thermal-expansion-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3320,6 +3327,8 @@
       p.comboBernoulliContinuityAuditMapDone ? '進捗：組み合わせ問題MP：切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MP：切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-elasticity-stress-strain-audit-map').textContent =
       p.comboElasticityStressStrainAuditMapDone ? '進捗：組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-thermal-expansion-audit-map').textContent =
+      p.comboThermalExpansionAuditMapDone ? '進捗：組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3734,6 +3743,7 @@
     document.getElementById('progress-combo-viscosity-pipe-flow-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-bernoulli-continuity-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-elasticity-stress-strain-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-thermal-expansion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
