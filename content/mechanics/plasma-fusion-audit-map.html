@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MM：切り分けマップ第172問 プラズマと核融合の監査——熱い気体が閉じ込めを切り分ける：切り分けマップ→プラズマと遮蔽の監査→核融合反応と質量欠損の監査→磁気閉じ込めとベータの監査→パワーバランスとQ値の監査→ローソン条件と点火の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MM：切り分けマップ第172問 プラズマと核融合の監査——熱い気体が閉じ込めを切り分ける：切り分けマップ→プラズマと遮蔽の監査→核融合反応と質量欠損の監査→磁気閉じ込めとベータの監査→パワーバランスとQ値の監査→ローソン条件と点火の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>プラズマと核融合を監査します。設定は、D–Tプラズマでイオン密度 n = 1.00×10<sup>20</sup> m<sup>−3</sup>（n<sub>D</sub> = n<sub>T</sub> = n/2、n<sub>e</sub> = n）、イオン温度と電子温度は等しく T<sub>i</sub> = T<sub>e</sub> = T = 10.0 keV、磁場 B = 5.30 T、体積 V = 800 m<sup>3</sup>、エネルギー閉じ込め時間 τ<sub>E</sub> = 2.00 s です。求めるものは、(1) プラズマと遮蔽、(2) 核融合反応と質量欠損、(3) 磁気閉じ込めとベータ、(4) パワーバランスとQ値、(5) ローソン条件と点火、(6) グラフの形、(7) 罠6つ、(8) 測定からの逆算、(9) 変化と極限、です。答えの一部は先に言っておくと、デバイ長は λ<sub>D</sub> = <strong>74.3259 µm</strong>、ベータ比は β = <strong>2.8667%</strong> です。核融合出力は P<sub>fus</sub> = <strong>620.2944 MW</strong>、そのうちプラズマを温めるα粒子出力は P<sub>α</sub> = <strong>123.3540 MW</strong> であり、Q値は Q = <strong>7.5260</strong>、点火に必要な閉じ込め時間は τ<sub>ig</sub> = <strong>3.5010 s</strong> です。核心は、<strong>熱い気体が閉じ込めを切り分ける</strong>という切り分けです。IZ（気体の状態変化）とは違い、IZは分子の圧力・体積の監査で、本問は電離した気体の遮蔽・閉じ込め・反応率の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「中性子出力もプラズマを温める」と思うこと</strong>です。中性子は電荷を持たず磁場に捕まらないため外へ出ていき、プラズマを温めるのはα粒子出力123.3540 MWだけです。2つ目は、<strong>「圧力はイオンだけ」と思うこと</strong>です。圧力はイオンと電子の両方の寄与 p = 2nkT であり、イオンだけではβが半分の1.4333%になります。3つ目は、<strong>「10 keVは10000 K」と思うこと</strong>です。1 keVは約1.1600×10<sup>7</sup> Kに相当し、10 keVは1.1600×10<sup>8</sup> Kです。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、kT = T[keV]×1000×e、デバイ長 λ<sub>D</sub> = √(ε<sub>0</sub>kT/(ne<sup>2</sup>))、デバイ球の粒子数 N<sub>D</sub> = (4π/3)nλ<sub>D</sub><sup>3</sup>、プラズマ振動数 f<sub>p</sub> = (1/2π)√(ne<sup>2</sup>/(ε<sub>0</sub>m<sub>e</sub>))、熱速度 v<sub>⊥</sub> = √(2kT/m)、ラーマー半径 ρ = mv<sub>⊥</sub>/(eB)、圧力 p = (n<sub>i</sub>+n<sub>e</sub>)kT = 2nkT、磁気圧 p<sub>mag</sub> = B<sup>2</sup>/(2μ<sub>0</sub>)、β = p/p<sub>mag</sub>、蓄積エネルギー W = (3/2)(n<sub>i</sub>+n<sub>e</sub>)kT·V = 3nkT·V、反応率密度 (n/2)<sup>2</sup>&lt;σv&gt;、P<sub>loss</sub> = W/τ<sub>E</sub>+P<sub>brem</sub>、P<sub>ext</sub> = P<sub>loss</sub>−P<sub>α</sub>、Q = P<sub>fus</sub>/P<sub>ext</sub>、点火は P<sub>α</sub> = P<sub>loss</sub>（P<sub>ext</sub> = 0）、です。定数は e = 1.602×10<sup>−19</sup> C（1 eV = 1.602×10<sup>−19</sup> J）、ε<sub>0</sub> = 8.85×10<sup>−12</sup>、μ<sub>0</sub> = 4π×10<sup>−7</sup>、m<sub>e</sub> = 9.11×10<sup>−31</sup> kg、m<sub>D</sub> = 3.34×10<sup>−27</sup> kg、k<sub>B</sub> = 1.381×10<sup>−23</sup> J/K（K換算だけに使う）、1 u·c<sup>2</sup> = 931.5 MeV を与えます。反応率 &lt;σv&gt; は与件表として与え、導出はしません：5 keVで1.3×10<sup>−23</sup>、10 keVで1.1×10<sup>−22</sup>、20 keVで4.2×10<sup>−22</sup>、50 keVで8.6×10<sup>−22</sup>、100 keVで8.4×10<sup>−22</sup> m<sup>3</sup>/s です。反応 D+T→He-4+n のエネルギーは E<sub>fus</sub> = 17.6 MeV、配分 E<sub>α</sub> = 3.5 MeV・E<sub>n</sub> = 14.1 MeV を与件として出力計算に使い、質量 D 2.014102 u・T 3.016049 u・He-4 4.002603 u・n 1.008665 u から出した17.5895 MeVとの差は与件の丸めによるものとして区別します。制動放射は与件式 P<sub>brem</sub>/V = 5.35×10<sup>−37</sup>·n<sub>e</sub><sup>2</sup>·√(T[keV]) W/m<sup>3</sup>（Z<sub>eff</sub> = 1）を使います。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。質量欠損の差は厳密値で0.0596%であり、表示値17.5895から計算した0.0597%ではありません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>λ<sub>D</sub>とf<sub>p</sub></td><td>74.3259 µm・89.7949 GHz</td><td>√(ε<sub>0</sub>kT/(ne<sup>2</sup>))・(1/2π)√(ne<sup>2</sup>/(ε<sub>0</sub>m<sub>e</sub>))</td></tr>
+<tr><td>p・p<sub>mag</sub>・β</td><td>3.2040 bar・111.7666 bar・2.8667%</td><td>2nkT・B<sup>2</sup>/(2μ<sub>0</sub>)・p/p<sub>mag</sub></td></tr>
+<tr><td>P<sub>fus</sub>・P<sub>α</sub>・P<sub>n</sub></td><td>620.2944・123.3540・496.9404 MW</td><td>(n/2)<sup>2</sup>&lt;σv&gt;E<sub>fus</sub>Vと配分</td></tr>
+<tr><td>W・P<sub>loss</sub>・P<sub>ext</sub></td><td>384.4800 MJ・205.7745・82.4205 MW</td><td>3nkTV・W/τ<sub>E</sub>+P<sub>brem</sub>・P<sub>loss</sub>−P<sub>α</sub></td></tr>
+<tr><td>Qとτ<sub>ig</sub></td><td>7.5260・3.5010 s</td><td>P<sub>fus</sub>/P<sub>ext</sub>・W/(P<sub>α</sub>−P<sub>brem</sub>)</td></tr>
+<tr><td>三重積 nTτ<sub>E</sub></td><td>2.0000×10<sup>21</sup> keV·s/m<sup>3</sup></td><td>点火では3.5010×10<sup>21</sup></td></tr>
+</table>
+
+<p>土台になっている問題：<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZは分子の圧力・体積とp-Vグラフの面積の監査で、本問は電離した気体の遮蔽・閉じ込め・反応率の監査です）、<a href="superconductivity-audit-map.html">組み合わせ問題MI：切り分けマップ第168問 超伝導と量子流体の監査——抵抗ゼロが磁束を切り分ける：切り分けマップ→ゼロ抵抗と臨界温度の監査→マイスナー効果と臨界磁場の監査→磁束量子化と渦糸の監査→ロンドン侵入長と遮蔽の監査→クーパー対とジョセフソン効果の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MIとは違い、MIは抵抗ゼロと磁束量子化の監査で、本問は磁場で熱いプラズマを閉じ込める圧力比βの監査です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LMとは違い、LMは重力で閉じ込める核融合と恒星の光度・寿命の監査で、本問は磁場で閉じ込める核融合の監査です）、<a href="bell-entanglement-audit-map.html">組み合わせ問題ML：切り分けマップ第171問 量子もつれとベルの不等式の監査——離れた測定が古典の上限を超える：切り分けマップ→単一系と相関の監査→CHSHと古典上限の監査→角度の最適化と光子の監査→可視度と混合の監査→統計と検出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MLとは違い、MLは相関の古典上限の監査で、本問はパワーバランスが点火の境を決める監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でプラズマと遮蔽を監査します。②で核融合反応と質量欠損を監査します。③で磁気閉じ込めとベータを監査します。④でパワーバランスとQ値を監査します。⑤でローソン条件と点火を監査します。⑥でグラフを監査します。⑦で罠6つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。密度・温度・閉じ込め時間の3軸が5つの監査へ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①プラズマと遮蔽の監査</td><td>λ<sub>D</sub>=√(ε<sub>0</sub>kT/(ne<sup>2</sup>))</td><td>λ<sub>D</sub>=74.3259 µm</td><td><strong>74.3259</strong></td></tr>
+<tr><td>②核融合反応と質量欠損の監査</td><td>Δm·c<sup>2</sup></td><td>17.5895 MeV</td><td><strong>17.5895</strong></td></tr>
+<tr><td>③磁気閉じ込めとベータの監査</td><td>β=p/p<sub>mag</sub></td><td>β=2.8667%</td><td><strong>2.8667</strong></td></tr>
+<tr><td>④パワーバランスとQ値の監査</td><td>Q=P<sub>fus</sub>/P<sub>ext</sub></td><td>Q=7.5260</td><td><strong>7.5260</strong></td></tr>
+<tr><td>⑤ローソン条件と点火の監査</td><td>τ<sub>ig</sub>=W/(P<sub>α</sub>−P<sub>brem</sub>)</td><td>τ<sub>ig</sub>=3.5010 s</td><td><strong>3.5010</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>山・放物線・逆2乗</td><td>50 keVで最大</td><td><strong>4849.5744</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>6組の倍率</td><td><strong>4.0000</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>B=4.0131 T</td><td><strong>4.0131</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>P<sub>fus</sub>∝n<sup>2</sup>・β∝1/B<sup>2</sup></td><td>T=20 keVで点火</td><td><strong>67.3673</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-plasmaFusionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。λD=74.3259µm、17.5895MeV、β=2.8667%、Q=7.5260、τig=3.5010s、4849.5744MW、罠4.0000倍、逆算4.0131T、5.7334%と橋渡し量の棒（λD・Q・τig・Pfus）。"></svg>
+<script type="application/json" id="scene-plasmaFusionAuditMap-map">{"type":"plasmaFusionAuditMap","n":100000000000000000000,"TkeV":10,"B":5.3,"Vvol":800,"tauE":2,"e":1.602e-19,"eps0":8.85e-12,"mu0":1.2566370614359173e-06,"me":9.11e-31,"mD":3.34e-27,"kB":1.381e-23,"sv5":1.3e-23,"sv10":1.1e-22,"sv20":4.2e-22,"sv50":8.6e-22,"sv100":8.4e-22,"EfusMeV":17.6,"EaMeV":3.5,"EnMeV":14.1,"mDu":2.014102,"mTu":3.016049,"mHeu":4.002603,"mnu":1.008665,"uMeV":931.5,"bremCoeff":5.35e-37,"targetPfusMW":500,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① プラズマと遮蔽の監査：電荷はλ<sub>D</sub>で遮られる</h2>
+<p>プラズマと遮蔽を監査します。10 keVでは kT = 10×1000×1.602×10<sup>−19</sup> = 1.6020×10<sup>−15</sup> J です。デバイ長は λ<sub>D</sub> = √(ε<sub>0</sub>kT/(ne<sup>2</sup>)) = 74.3259 µm（7.4326×10<sup>−5</sup> m）であり、電荷の作る電場はこの距離で遮られます。デバイ球の中の粒子数は N<sub>D</sub> = (4π/3)nλ<sub>D</sub><sup>3</sup> = 1.7199×10<sup>8</sup> と十分大きく、プラズマとして集団的に振る舞います。プラズマ振動数は f<sub>p</sub> = (1/2π)√(ne<sup>2</sup>/(ε<sub>0</sub>m<sub>e</sub>)) = 89.7949 GHz（ω<sub>p</sub> = 5.6420×10<sup>11</sup> rad/s）です。温度の換算は1 keV ↔ 1.1600×10<sup>7</sup> K、10 keV ↔ 1.1600×10<sup>8</sup> K です。検算すると、密度を2倍にすると λ<sub>D</sub> は1/√2倍の52.5564 µm、f<sub>p</sub> は√2倍の126.9892 GHz となります。感度は、Tが+1%でλ<sub>D</sub>は+0.4988%です。決め手は、遮蔽の距離と集団振動の速さが n と T で決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>kT（10 keV）</td><td>1.6020×10<sup>−15</sup> J</td><td>10×1000×e</td></tr><tr><td>λ<sub>D</sub></td><td>74.3259 µm</td><td>√(ε<sub>0</sub>kT/(ne<sup>2</sup>))・7.4326×10<sup>−5</sup> m</td></tr><tr><td>N<sub>D</sub></td><td>1.7199×10<sup>8</sup></td><td>(4π/3)nλ<sub>D</sub><sup>3</sup></td></tr><tr><td>f<sub>p</sub>とω<sub>p</sub></td><td>89.7949 GHz・5.6420×10<sup>11</sup> rad/s</td><td>(1/2π)√(ne<sup>2</sup>/(ε<sub>0</sub>m<sub>e</sub>))</td></tr><tr><td>K換算</td><td>1 keV↔1.1600×10<sup>7</sup> K・10 keV↔1.1600×10<sup>8</sup> K</td><td>1000e/k<sub>B</sub></td></tr><tr><td>n×2</td><td>λ<sub>D</sub>=52.5564 µm・f<sub>p</sub>=126.9892 GHz</td><td>1/√2倍・√2倍</td></tr><tr><td>感度</td><td>T+1%→λ<sub>D</sub>+0.4988%</td><td>λ<sub>D</sub>∝√T</td></tr>
+</table>
+<svg class="fig" data-scene="scene-plasmaFusionAuditMap-shield" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="プラズマと遮蔽の監査。プラズマの円とデバイ球の破線円（模式）、λD=74.3259µm、ND=1.7199×10⁸、fp=89.7949GHz、λDの棒74.3259・52.5564、fpの棒89.7949・126.9892。"></svg>
+<script type="application/json" id="scene-plasmaFusionAuditMap-shield">{"type":"plasmaFusionAuditMap","n":100000000000000000000,"TkeV":10,"B":5.3,"Vvol":800,"tauE":2,"e":1.602e-19,"eps0":8.85e-12,"mu0":1.2566370614359173e-06,"me":9.11e-31,"mD":3.34e-27,"kB":1.381e-23,"sv5":1.3e-23,"sv10":1.1e-22,"sv20":4.2e-22,"sv50":8.6e-22,"sv100":8.4e-22,"EfusMeV":17.6,"EaMeV":3.5,"EnMeV":14.1,"mDu":2.014102,"mTu":3.016049,"mHeu":4.002603,"mnu":1.008665,"uMeV":931.5,"bremCoeff":5.35e-37,"targetPfusMW":500,"phase":"shield"}</script>
+<p>遮蔽の監査をします。決め手は「電荷はλ<sub>D</sub>で遮られる」です。74.3259 µmの往復、1.7199×10<sup>8</sup>の往復、1.1600×10<sup>8</sup> Kの往復が監査点です。監査の手順は「74.3259を言ったか」「89.7949を言ったか」「10 keVは10000 Kではないと言ったか」です。次の②では、核融合反応のエネルギーと反応率を監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>λ<sub>D</sub> = 74.3259 µm、f<sub>p</sub> = 89.7949 GHz、kT = 1.6020×10<sup>−15</sup> Jです。次の②では、核融合反応と質量欠損を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① kT=1.6020×10⁻¹⁵J、λD=74.3259µm（7.4326×10⁻⁵m）、ND=1.7199×10⁸、fp=89.7949GHz・ωp=5.6420×10¹¹rad/s、1keV↔1.1600×10⁷K・10keV↔1.1600×10⁸K、n×2でλD=52.5564µm・fp=126.9892GHz、感度T+1%→+0.4988%であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>② 核融合反応と質量欠損の監査：質量の差がエネルギーになる</h2>
+<p>核融合反応と質量欠損を監査します。質量の差は Δm = (2.014102+3.016049)−(4.002603+1.008665) = 0.018883 u であり、エネルギーでは0.018883×931.5 = 17.5895 MeV です。与件の17.6000 MeVとの差は厳密値で0.0596%であり、与件の丸めによる差として区別し、出力計算では与件の17.6・3.5・14.1 MeVを使います。運動量保存からエネルギーの分配は質量の逆比となり、厳密には E<sub>α</sub> = 3.5425 MeV・E<sub>n</sub> = 14.0575 MeV、比 E<sub>α</sub>/E<sub>n</sub> = m<sub>n</sub>/m<sub>He</sub> = 0.2520 です。与件の配分の割合は α が0.1989、中性子が0.8011 です。反応率密度は (n/2)<sup>2</sup>&lt;σv&gt; = 2.7500×10<sup>17</sup> /m<sup>3</sup>/s（10 keV）、出力密度は0.7754 MW/m<sup>3</sup> です。P<sub>fus</sub>は T = 5 keVで73.3075 MW、10 keVで620.2944 MW、20 keVで2368.3968 MW、50 keVで4849.5744 MW、100 keVで4736.7936 MW となり、与件表では50 keV付近で最大です。反応率の比は20/10が3.8182、50/10が7.8182、5/10が0.1182 です。決め手は、反応率は与件表で読み、配分は運動量保存で決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δmとエネルギー</td><td>0.018883 u・17.5895 MeV</td><td>与件17.6000 MeVと差0.0596%（丸め）</td></tr><tr><td>厳密な分配</td><td>E<sub>α</sub>=3.5425・E<sub>n</sub>=14.0575 MeV</td><td>比0.2520・与件の割合0.1989・0.8011</td></tr><tr><td>反応率密度</td><td>2.7500×10<sup>17</sup> /m<sup>3</sup>/s</td><td>(n/2)<sup>2</sup>&lt;σv&gt;（10 keV）</td></tr><tr><td>P<sub>fus</sub>（T依存）</td><td>73.3075・620.2944・2368.3968・4849.5744・4736.7936 MW</td><td>T=5・10・20・50・100 keV</td></tr><tr><td>反応率の比</td><td>3.8182・7.8182・0.1182</td><td>20/10・50/10・5/10</td></tr>
+</table>
+<svg class="fig" data-scene="scene-plasmaFusionAuditMap-reaction" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="核融合反応と質量欠損の監査。質量欠損の棒17.6000・17.5895MeVと差0.0596%、分配の棒3.5425・14.0575・3.5000・14.1000MeV、Pfusの棒73.3075・620.2944・2368.3968MW。"></svg>
+<script type="application/json" id="scene-plasmaFusionAuditMap-reaction">{"type":"plasmaFusionAuditMap","n":100000000000000000000,"TkeV":10,"B":5.3,"Vvol":800,"tauE":2,"e":1.602e-19,"eps0":8.85e-12,"mu0":1.2566370614359173e-06,"me":9.11e-31,"mD":3.34e-27,"kB":1.381e-23,"sv5":1.3e-23,"sv10":1.1e-22,"sv20":4.2e-22,"sv50":8.6e-22,"sv100":8.4e-22,"EfusMeV":17.6,"EaMeV":3.5,"EnMeV":14.1,"mDu":2.014102,"mTu":3.016049,"mHeu":4.002603,"mnu":1.008665,"uMeV":931.5,"bremCoeff":5.35e-37,"targetPfusMW":500,"phase":"reaction"}</script>
+<p>反応の監査をします。決め手は「質量の差がエネルギー」です。17.5895の往復、0.0596%の往復、3.5425と14.0575の往復が監査点です。監査の手順は「丸めの差と言ったか」「運動量分配と言ったか」「与件表と言ったか」です。次の③では、磁場による閉じ込めを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>反応率密度 = 2.7500×10<sup>17</sup> /m<sup>3</sup>/s、P<sub>fus</sub> = 620.2944 MW、E<sub>α</sub>の割合 = 0.1989です。次の③では、磁気閉じ込めとベータを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Δm=0.018883u→17.5895MeV、与件17.6000MeVとの差は厳密値で0.0596%（丸め）、厳密な分配はEα=3.5425・En=14.0575MeV・比0.2520、与件の割合は0.1989・0.8011、反応率密度2.7500×10¹⁷/m³/s・出力密度0.7754MW/m³、PfusはT=5/10/20/50/100keVで73.3075・620.2944・2368.3968・4849.5744・4736.7936MWであることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>③ 磁気閉じ込めとベータの監査：磁気圧と熱圧の比</h2>
+<p>磁気閉じ込めとベータを監査します。熱速度は v<sub>⊥D</sub> = √(2kT/m<sub>D</sub>) = 979429.1384 m/s（9.7943×10<sup>5</sup> m/s）、電子は v<sub>⊥e</sub> = 5.9304×10<sup>7</sup> m/s であり、比は60.5500 = √(m<sub>D</sub>/m<sub>e</sub>) です。ラーマー半径は ρ<sub>D</sub> = 3.8528 mm、ρ<sub>e</sub> = 0.0636 mm であり、比も60.5500 です。圧力はイオンと電子の両方で p = 2nkT = 3.2040 bar（3.2040×10<sup>5</sup> Pa）、磁気圧は p<sub>mag</sub> = B<sup>2</sup>/(2μ<sub>0</sub>) = 111.7666 bar であり、β = p/p<sub>mag</sub> = 2.8667% です。検算すると、βは磁気圧の2.8667%であり、磁場が熱圧を十分に上回ります。感度は、Bが+1%でβは−1.9704%です。決め手は、圧力にイオンと電子の両方を数えることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>v<sub>⊥D</sub>・v<sub>⊥e</sub></td><td>979429.1384 m/s・5.9304×10<sup>7</sup> m/s</td><td>比60.5500</td></tr><tr><td>ρ<sub>D</sub>・ρ<sub>e</sub></td><td>3.8528 mm・0.0636 mm</td><td>mv<sub>⊥</sub>/(eB)・比60.5500</td></tr><tr><td>p・p<sub>mag</sub></td><td>3.2040 bar・111.7666 bar</td><td>2nkT・B<sup>2</sup>/(2μ<sub>0</sub>)</td></tr><tr><td>β</td><td>2.8667%</td><td>p/p<sub>mag</sub></td></tr><tr><td>感度</td><td>B+1%→β−1.9704%</td><td>β∝1/B<sup>2</sup></td></tr>
+</table>
+<svg class="fig" data-scene="scene-plasmaFusionAuditMap-beta" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁気閉じ込めとベータの監査。Dとeの旋回軌道の模式（速度矢印は軌道の上端から接線方向へ）、ρD=3.8528mm、ρe=0.0636mm、圧力の棒3.2040・111.7666bar、βの棒2.8667%。"></svg>
+<script type="application/json" id="scene-plasmaFusionAuditMap-beta">{"type":"plasmaFusionAuditMap","n":100000000000000000000,"TkeV":10,"B":5.3,"Vvol":800,"tauE":2,"e":1.602e-19,"eps0":8.85e-12,"mu0":1.2566370614359173e-06,"me":9.11e-31,"mD":3.34e-27,"kB":1.381e-23,"sv5":1.3e-23,"sv10":1.1e-22,"sv20":4.2e-22,"sv50":8.6e-22,"sv100":8.4e-22,"EfusMeV":17.6,"EaMeV":3.5,"EnMeV":14.1,"mDu":2.014102,"mTu":3.016049,"mHeu":4.002603,"mnu":1.008665,"uMeV":931.5,"bremCoeff":5.35e-37,"targetPfusMW":500,"phase":"beta"}</script>
+<p>ベータの監査をします。決め手は「両方の圧力を数える」です。60.5500の往復、3.2040 barの往復、2.8667%の往復が監査点です。監査の手順は「イオンと電子と言ったか」「磁気圧と言ったか」「β∝1/B<sup>2</sup>と言ったか」です。次の④では、出力と損失の釣り合いを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>β = 2.8667%、p = 3.2040 bar、ρ<sub>D</sub> = 3.8528 mmです。次の④では、パワーバランスとQ値を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ v⊥D=979429.1384m/s・v⊥e=5.9304×10⁷m/s・比60.5500、ρD=3.8528mm・ρe=0.0636mm・比60.5500、p=3.2040bar・pmag=111.7666bar・β=2.8667%、感度B+1%→β−1.9704%であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ パワーバランスとQ値の監査：α粒子だけが温める</h2>
+<p>パワーバランスとQ値を監査します。核融合出力は P<sub>fus</sub> = 620.2944 MW であり、α粒子出力は P<sub>α</sub> = 123.3540 MW、中性子出力は P<sub>n</sub> = 496.9404 MW です。中性子は電荷を持たず磁場に捕まらないため外へ出ていき、プラズマを温めるのはα粒子だけです。蓄積エネルギーは W = 3nkT·V = 384.4800 MJ であり、輸送損失は W/τ<sub>E</sub> = 192.2400 MW、制動放射は P<sub>brem</sub> = 13.5345 MW（密度1.6918×10<sup>4</sup> W/m<sup>3</sup>）です。損失の合計は P<sub>loss</sub> = 205.7745 MW、外部加熱は P<sub>ext</sub> = P<sub>loss</sub>−P<sub>α</sub> = 82.4205 MW であり、Q = P<sub>fus</sub>/P<sub>ext</sub> = 7.5260 です。検算すると、P<sub>α</sub> = 123.3540 MW は P<sub>loss</sub> = 205.7745 MW に届かず、まだ点火していません。決め手は、中性子出力を加熱に数えないことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>P<sub>fus</sub>・P<sub>α</sub>・P<sub>n</sub></td><td>620.2944・123.3540・496.9404 MW</td><td>配分0.1989・0.8011</td></tr><tr><td>WとW/τ<sub>E</sub></td><td>384.4800 MJ・192.2400 MW</td><td>3nkT·V</td></tr><tr><td>P<sub>brem</sub></td><td>13.5345 MW</td><td>密度1.6918×10<sup>4</sup> W/m<sup>3</sup></td></tr><tr><td>P<sub>loss</sub>・P<sub>ext</sub>・Q</td><td>205.7745・82.4205 MW・7.5260</td><td>Q=P<sub>fus</sub>/P<sub>ext</sub></td></tr>
+</table>
+<svg class="fig" data-scene="scene-plasmaFusionAuditMap-power" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="パワーバランスとQ値の監査。出力の棒620.2944・123.3540・496.9404MW、損失の棒192.2400・13.5345・205.7745・82.4205MW、Qの棒7.5260。"></svg>
+<script type="application/json" id="scene-plasmaFusionAuditMap-power">{"type":"plasmaFusionAuditMap","n":100000000000000000000,"TkeV":10,"B":5.3,"Vvol":800,"tauE":2,"e":1.602e-19,"eps0":8.85e-12,"mu0":1.2566370614359173e-06,"me":9.11e-31,"mD":3.34e-27,"kB":1.381e-23,"sv5":1.3e-23,"sv10":1.1e-22,"sv20":4.2e-22,"sv50":8.6e-22,"sv100":8.4e-22,"EfusMeV":17.6,"EaMeV":3.5,"EnMeV":14.1,"mDu":2.014102,"mTu":3.016049,"mHeu":4.002603,"mnu":1.008665,"uMeV":931.5,"bremCoeff":5.35e-37,"targetPfusMW":500,"phase":"power"}</script>
+<p>パワーバランスの監査をします。決め手は「α粒子だけが温める」です。123.3540の往復、205.7745の往復、7.5260の往復が監査点です。監査の手順は「中性子は外へ出ると言ったか」「P<sub>ext</sub>で割ると言ったか」「まだ点火していないと言ったか」です。次の⑤では、点火に必要な閉じ込めを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>P<sub>α</sub> = 123.3540 MW、P<sub>loss</sub> = 205.7745 MW、Q = 7.5260です。次の⑤では、ローソン条件と点火を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Pfus=620.2944・Pα=123.3540・Pn=496.9404MW、W=384.4800MJ・W/τE=192.2400MW、Pbrem=13.5345MW（密度1.6918×10⁴W/m³）、Ploss=205.7745・Pext=82.4205MW・Q=7.5260、PαはPlossに届かず未点火であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑤ ローソン条件と点火の監査：三重積が境を決める</h2>
+<p>ローソン条件と点火を監査します。nτ<sub>E</sub> = 2.0000×10<sup>20</sup> s/m<sup>3</sup>、三重積は nTτ<sub>E</sub> = 2.0000×10<sup>21</sup> keV·s/m<sup>3</sup> です。点火は P<sub>α</sub> = P<sub>loss</sub> となる条件であり、必要な閉じ込め時間は τ<sub>ig</sub> = W/(P<sub>α</sub>−P<sub>brem</sub>) = 3.5010 s、そのときの三重積は3.5010×10<sup>21</sup> keV·s/m<sup>3</sup>、nτ<sub>ig</sub> = 3.5010×10<sup>20</sup> s/m<sup>3</sup> です。Q = 10には P<sub>ext</sub> = 62.0294 MW、τ<sub>E</sub> = 2.2373 s が必要です。T = 20 keVにすると P<sub>fus</sub> = 2368.3968 MW、P<sub>α</sub> = 470.9880 MW、W = 768.9600 MJ、W/τ<sub>E</sub> = 384.4800 MW、P<sub>brem</sub> = 19.1407 MW、P<sub>loss</sub> = 403.6207 MW であり、余剰 P<sub>α</sub>−P<sub>loss</sub> = +67.3673 MW と点火します。そのとき β = 5.7334%、τ<sub>ig</sub> = 1.7018 s です。密度を2倍にしても P<sub>fus</sub> = 2481.1776 MW（n<sup>2</sup>で4倍）、余剰+54.7978 MW と点火します。感度は、nが+1%でP<sub>fus</sub>は+2.0100%です。決め手は、点火の境はパワーバランスで決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>nτ<sub>E</sub>・三重積</td><td>2.0000×10<sup>20</sup> s/m<sup>3</sup>・2.0000×10<sup>21</sup> keV·s/m<sup>3</sup></td><td>現在の値</td></tr><tr><td>τ<sub>ig</sub>と点火の三重積</td><td>3.5010 s・3.5010×10<sup>21</sup> keV·s/m<sup>3</sup></td><td>W/(P<sub>α</sub>−P<sub>brem</sub>)</td></tr><tr><td>Q=10</td><td>P<sub>ext</sub>=62.0294 MW・τ<sub>E</sub>=2.2373 s</td><td>点火より手前</td></tr><tr><td>T=20 keV</td><td>余剰+67.3673 MW・β=5.7334%・τ<sub>ig</sub>=1.7018 s</td><td>点火する</td></tr><tr><td>n×2</td><td>P<sub>fus</sub>=2481.1776 MW・余剰+54.7978 MW</td><td>P<sub>fus</sub>∝n<sup>2</sup>で点火する</td></tr>
+</table>
+<svg class="fig" data-scene="scene-plasmaFusionAuditMap-lawson" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ローソン条件と点火の監査。τの棒2.0000・2.2373・3.5010s、点火の余剰の棒67.3673・54.7978MW、三重積の棒2.0000・3.5010。"></svg>
+<script type="application/json" id="scene-plasmaFusionAuditMap-lawson">{"type":"plasmaFusionAuditMap","n":100000000000000000000,"TkeV":10,"B":5.3,"Vvol":800,"tauE":2,"e":1.602e-19,"eps0":8.85e-12,"mu0":1.2566370614359173e-06,"me":9.11e-31,"mD":3.34e-27,"kB":1.381e-23,"sv5":1.3e-23,"sv10":1.1e-22,"sv20":4.2e-22,"sv50":8.6e-22,"sv100":8.4e-22,"EfusMeV":17.6,"EaMeV":3.5,"EnMeV":14.1,"mDu":2.014102,"mTu":3.016049,"mHeu":4.002603,"mnu":1.008665,"uMeV":931.5,"bremCoeff":5.35e-37,"targetPfusMW":500,"phase":"lawson"}</script>
+<p>点火の監査をします。決め手は「三重積が境を決める」です。3.5010 sの往復、2.2373 sの往復、+67.3673 MWの往復が監査点です。監査の手順は「τ<sub>ig</sub>の式を言ったか」「T=20 keVで点火と言ったか」「n<sup>2</sup>で4倍と言ったか」です。次の⑥では、3つのグラフの形をまとめて監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>τ<sub>ig</sub> = 3.5010 s、三重積 = 2.0000×10<sup>21</sup> keV·s/m<sup>3</sup>、余剰 = +67.3673 MWです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ nτE=2.0000×10²⁰s/m³・三重積2.0000×10²¹keV·s/m³、τig=3.5010s・点火の三重積3.5010×10²¹、Q=10にはPext=62.0294MW・τE=2.2373s、T=20keVでPfus=2368.3968・Pα=470.9880・Ploss=403.6207・余剰+67.3673MW・β=5.7334%・τig=1.7018s、n×2でPfus=2481.1776MW・余剰+54.7978MW、感度n+1%→Pfus+2.0100%であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑥ グラフの監査：山・放物線・逆2乗</h2>
+<p>グラフを監査します。A図は与件表の &lt;σv&gt; であり、点 (10 keV, 1.1000)、(20 keV, 4.2000)、(50 keV, 8.6000)（単位10<sup>−22</sup> m<sup>3</sup>/s）を通り、50 keVで山になって100 keVでは8.4000へ少し下がります。与件表の点をつないだ模式であり、表の外へは伸ばしません。B図は P<sub>fus</sub> ∝ n<sup>2</sup> の放物線であり、点 (0.5000, 155.0736)、(1.0000, 620.2944)、(2.0000, 2481.1776) を通ります。密度を2倍にすると出力は4倍です。C図は β ∝ 1/B<sup>2</sup> の曲線であり、点 (2.8377 T, 10.0000%)、(5.3000 T, 2.8667%)、(10.6000 T, 0.7167%) を通ります。磁場を2倍にするとβは1/4です。決め手は、山・放物線・逆2乗という3つの形が境を決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:&lt;σv&gt;</td><td>1.1000・4.2000・8.6000</td><td>T=10・20・50 keV（×10<sup>−22</sup>）</td></tr><tr><td>B:P<sub>fus</sub>(n)</td><td>155.0736・620.2944・2481.1776 MW</td><td>n/n<sub>0</sub>=0.5000・1.0000・2.0000</td></tr><tr><td>C:β(B)</td><td>10.0000%・2.8667%・0.7167%</td><td>B=2.8377・5.3000・10.6000 T</td></tr><tr><td>形</td><td>山・放物線・逆2乗</td><td>50 keVで最大・n<sup>2</sup>・1/B<sup>2</sup></td></tr>
+</table>
+<svg class="fig" data-scene="scene-plasmaFusionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。A <σv>の折れ線と点1.1000・4.2000・8.6000、B Pfus∝n²の放物線と点155.0736・620.2944・2481.1776、C β∝1/B²の曲線と点10.0000%・2.8667%・0.7167%。"></svg>
+<script type="application/json" id="scene-plasmaFusionAuditMap-graph">{"type":"plasmaFusionAuditMap","n":100000000000000000000,"TkeV":10,"B":5.3,"Vvol":800,"tauE":2,"e":1.602e-19,"eps0":8.85e-12,"mu0":1.2566370614359173e-06,"me":9.11e-31,"mD":3.34e-27,"kB":1.381e-23,"sv5":1.3e-23,"sv10":1.1e-22,"sv20":4.2e-22,"sv50":8.6e-22,"sv100":8.4e-22,"EfusMeV":17.6,"EaMeV":3.5,"EnMeV":14.1,"mDu":2.014102,"mTu":3.016049,"mHeu":4.002603,"mnu":1.008665,"uMeV":931.5,"bremCoeff":5.35e-37,"targetPfusMW":500,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「3つの形が境を決める」です。Aの山、Bの4倍、Cの1/4が監査点です。監査の手順は「3つの形を言ったか」「各図の点を言ったか」です。次の⑦では、6つの取り違えを数値で監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>&lt;σv&gt;（50 keV）= 8.6000×10<sup>−22</sup> m<sup>3</sup>/s、P<sub>fus</sub>（n×2）= 2481.1776 MW、β（B×2）= 0.7167%です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ A図は点(10keV, 1.1000)・(20keV, 4.2000)・(50keV, 8.6000)で山になり100keVでは8.4000、B図は点(0.5000, 155.0736)・(1.0000, 620.2944)・(2.0000, 2481.1776)の放物線、C図は点(2.8377T, 10.0000%)・(5.3000T, 2.8667%)・(10.6000T, 0.7167%)の逆2乗であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：6つの取り違え</h2>
+<p>罠を監査します。①イオンだけの圧力：p = nkT = 1.6020 bar とするとβ = 1.4333%となりますが、正しくはイオンと電子の両方で2.8667%であり2.0000倍違います。②n<sup>2</sup>で計算：(n/2)<sup>2</sup>の代わりにn<sup>2</sup>を使うと P<sub>fus</sub> = 2481.1776 MWとなりますが、正しくは620.2944 MWであり4.0000倍違います。③中性子も加熱：加熱を620.2944 MWと数えると誤りであり、正しい加熱は P<sub>α</sub> = 123.3540 MW で5.0286倍違います。④Qの分母違い：Q = P<sub>fus</sub>/P<sub>loss</sub> = 3.0144とすると誤りであり、正しくは Q = P<sub>fus</sub>/P<sub>ext</sub> = 7.5260 で2.4966倍違います。⑤片方だけのW：W = (3/2)nkTV = 192.2400 MJとすると誤りであり、正しくは384.4800 MJで2.0000倍違います。⑥10 keV = 10000 K：温度を10000 Kと読むと λ<sub>D</sub> = 0.6901 µmとなりますが、正しくは74.3259 µmで107.7046倍違います。決め手は、両方の粒子・(n/2)<sup>2</sup>・α粒子だけ・P<sub>ext</sub>・K換算に立ち返ることです。</p>
+<table>
+<tr><th>罠</th><th>誤り（上）</th><th>正しい値（下）</th><th>倍率</th></tr>
+<tr><td>①イオンだけp</td><td>1.4333%</td><td>2.8667%</td><td>2.0000倍</td></tr>
+<tr><td>②n<sup>2</sup>で計算</td><td>2481.1776 MW</td><td>620.2944 MW</td><td>4.0000倍</td></tr>
+<tr><td>③中性子も加熱</td><td>620.2944 MW</td><td>123.3540 MW</td><td>5.0286倍</td></tr>
+<tr><td>④Q=P<sub>fus</sub>/P<sub>loss</sub></td><td>3.0144</td><td>7.5260</td><td>2.4966倍</td></tr>
+<tr><td>⑤片方だけW</td><td>192.2400 MJ</td><td>384.4800 MJ</td><td>2.0000倍</td></tr>
+<tr><td>⑥10 keV=10000 K</td><td>0.6901 µm</td><td>74.3259 µm</td><td>107.7046倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-plasmaFusionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。1.4333対2.8667など6組と倍率。"></svg>
+<script type="application/json" id="scene-plasmaFusionAuditMap-trap">{"type":"plasmaFusionAuditMap","n":100000000000000000000,"TkeV":10,"B":5.3,"Vvol":800,"tauE":2,"e":1.602e-19,"eps0":8.85e-12,"mu0":1.2566370614359173e-06,"me":9.11e-31,"mD":3.34e-27,"kB":1.381e-23,"sv5":1.3e-23,"sv10":1.1e-22,"sv20":4.2e-22,"sv50":8.6e-22,"sv100":8.4e-22,"EfusMeV":17.6,"EaMeV":3.5,"EnMeV":14.1,"mDu":2.014102,"mTu":3.016049,"mHeu":4.002603,"mnu":1.008665,"uMeV":931.5,"bremCoeff":5.35e-37,"targetPfusMW":500,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「数える範囲に立ち返る」ことです。両方の圧力、(n/2)<sup>2</sup>、α粒子だけの加熱、Qの分母、Wの両方、K換算が監査点です。監査の手順は「6組すべてで誤りと正しい値を言ったか」「中性子は温めないと言ったか」です。次の⑧では、観測から元の量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>β = 2.8667%、P<sub>fus</sub> = 620.2944 MW、Q = 7.5260です。次の⑧では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠①1.4333 対 2.8667（2.0000倍）、②2481.1776 対 620.2944（4.0000倍）、③620.2944 対 123.3540（5.0286倍）、④3.0144 対 7.5260（2.4966倍）、⑤192.2400 対 384.4800（2.0000倍）、⑥0.6901 対 74.3259（107.7046倍）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：観測から元の量へ戻る</h2>
+<p>逆算を監査します。β = 5.0000%が測れれば、B = √(2μ<sub>0</sub>p/β) = 4.0131 T が戻ります。β = 10.0000%からは B = 2.8377 T が戻ります。P<sub>fus</sub> = 500 MWからは、n ∝ √P<sub>fus</sub> により n = 8.9781×10<sup>19</sup> m<sup>−3</sup> が戻ります。β = 2.8667%と B = 5.30 Tからは n = 1.0000×10<sup>20</sup> m<sup>−3</sup> が戻ります。パワーバランスからは τ<sub>ig</sub> = W/(P<sub>α</sub>−P<sub>brem</sub>) = 3.5010 s が戻ります。感度は、Bが+1%でβは−1.9704%、nが+1%でP<sub>fus</sub>は+2.0100%です。5つの経路（B・n・n・τ<sub>ig</sub>・感度）が元の与件に戻ることが、切り分けが正しい証拠です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Bの逆算</td><td>β=5.0000%→4.0131 T・β=10.0000%→2.8377 T</td><td>√(2μ<sub>0</sub>p/β)</td></tr><tr><td>nの逆算</td><td>P<sub>fus</sub>=500 MW→8.9781×10<sup>19</sup> m<sup>−3</sup></td><td>n∝√P<sub>fus</sub></td></tr><tr><td>nの逆算（βから）</td><td>β=2.8667%・B=5.30 T→1.0000×10<sup>20</sup> m<sup>−3</sup></td><td>βp<sub>mag</sub>/(2kT)</td></tr><tr><td>τ<sub>ig</sub>の逆算</td><td>3.5010 s</td><td>W/(P<sub>α</sub>−P<sub>brem</sub>)</td></tr><tr><td>感度</td><td>B+1%→β−1.9704%・n+1%→P<sub>fus</sub>+2.0100%</td><td>傾きを使う</td></tr>
+</table>
+<svg class="fig" data-scene="scene-plasmaFusionAuditMap-reverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Bの棒4.0131・2.8377T、nの棒8.9781・10.0000×10¹⁹、τの棒3.5010・2.2373s、β=2.8667%→n=1.0000×10²⁰。"></svg>
+<script type="application/json" id="scene-plasmaFusionAuditMap-reverse">{"type":"plasmaFusionAuditMap","n":100000000000000000000,"TkeV":10,"B":5.3,"Vvol":800,"tauE":2,"e":1.602e-19,"eps0":8.85e-12,"mu0":1.2566370614359173e-06,"me":9.11e-31,"mD":3.34e-27,"kB":1.381e-23,"sv5":1.3e-23,"sv10":1.1e-22,"sv20":4.2e-22,"sv50":8.6e-22,"sv100":8.4e-22,"EfusMeV":17.6,"EaMeV":3.5,"EnMeV":14.1,"mDu":2.014102,"mTu":3.016049,"mHeu":4.002603,"mnu":1.008665,"uMeV":931.5,"bremCoeff":5.35e-37,"targetPfusMW":500,"phase":"reverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。Bの往復、nの往復、τ<sub>ig</sub>の往復、感度の往復が監査点です。監査の手順は「5つの経路で戻ることを言ったか」「n∝√P<sub>fus</sub>と言ったか」です。次の⑨では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>B = 4.0131 T、n = 8.9781×10<sup>19</sup> m<sup>−3</sup>、τ<sub>ig</sub> = 3.5010 sです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ β=5.0000%からB=4.0131T・β=10.0000%からB=2.8377T、Pfus=500MWからn=8.9781×10¹⁹m⁻³、β=2.8667%とB=5.30Tからn=1.0000×10²⁰m⁻³、パワーバランスからτig=3.5010s、感度はB+1%→β−1.9704%・n+1%→Pfus+2.0100%が戻ることを確かめた</label>
+<p class="next"><a href="#step9">次へ ↓</a></p>
+</div>
+<div class="step" id="step9">
+<h2>⑨ 変化と極限の監査：閉じ込めが姿を決める</h2>
+<p>変化と極限を監査します。変化Aは温度の変化です。T → 20 keVでは P<sub>fus</sub> = 2368.3968 MW、余剰+67.3673 MW と点火し、β = 5.7334%、τ<sub>ig</sub> = 1.7018 s となります。与件表では50 keVで &lt;σv&gt; が最大となり、100 keVでは8.4000×10<sup>−22</sup> m<sup>3</sup>/sへ少し下がるため、温度を上げ続けても反応率は際限なくは上がりません。変化Bは磁場の変化です。Bを2倍にすると p<sub>mag</sub> = 447.0662 bar、β = 0.7167%と1/4になり、ρ<sub>D</sub> = 1.9264 mmと半分になります。変化Cは密度の変化です。n → 0では P<sub>fus</sub> ∝ n<sup>2</sup> が W ∝ n より速く消えるため、希薄なプラズマでは加熱が損失に追いつかず点火できません。nを2倍にすると P<sub>fus</sub> は4倍の2481.1776 MWとなり点火します。プラズマの切り分けは、n・T・τ<sub>E</sub>・β・P<sub>fus</sub> という橋渡し量で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:温度の変化</td><td>T=20 keVで点火・余剰+67.3673 MW</td><td>50 keVで山・100 keVで8.4000×10<sup>−22</sup></td></tr><tr><td>B:磁場の変化</td><td>B×2でβ=0.7167%・ρ<sub>D</sub>=1.9264 mm</td><td>β∝1/B<sup>2</sup>・ρ∝1/B</td></tr><tr><td>C:密度の変化</td><td>n×2で2481.1776 MW・n→0で点火不可</td><td>P<sub>fus</sub>∝n<sup>2</sup>・W∝n</td></tr><tr><td>極限</td><td>τ<sub>ig</sub>=3.5010 sが境</td><td>実際の上限は閉じ込め条件</td></tr>
+</table>
+<p>変化と極限の監査をします。決め手は「閉じ込めで分ける」ことです。T → 20 keVで点火する往復、B×2でβが1/4になる往復、n → 0で出力が速く消える往復が監査点です。監査の手順は「+67.3673を言ったか」「0.7167%を言ったか」「n<sup>2</sup>とnの違いを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑨まで）：</strong>密度と温度が反応率を決め、磁場が閉じ込めの圧力比を決め、パワーバランスが点火の境を決め、閉じ込め時間がその境への距離を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ T=20keVで余剰+67.3673MWと点火・β=5.7334%・τig=1.7018s、与件表は50keVで最大・100keVで8.4000×10⁻²²、B×2でpmag=447.0662bar・β=0.7167%・ρD=1.9264mm、n×2でPfus=2481.1776MW、n→0ではPfus∝n²がW∝nより速く消え点火できないことを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：プラズマと核融合を監査しました。①プラズマと遮蔽では、λ<sub>D</sub> = 74.3259 µmとf<sub>p</sub> = 89.7949 GHz、K換算を見ました。②核融合反応と質量欠損では、17.5895 MeVと与件との差0.0596%、運動量分配を見ました。③磁気閉じ込めとベータでは、ρ<sub>D</sub> = 3.8528 mmとβ = 2.8667%を見ました。④パワーバランスとQ値では、P<sub>α</sub> = 123.3540 MWとQ = 7.5260、中性子は温めないことを見ました。⑤ローソン条件と点火では、τ<sub>ig</sub> = 3.5010 sと三重積、T=20 keVでの点火を見ました。⑥グラフでは、山・放物線・逆2乗という3つの形を見ました。⑦罠では、イオンだけp・n<sup>2</sup>・中性子も加熱・Qの分母・片方だけW・K換算の6つの取り違えを数値で見ました。⑧逆算では、B・n・τ<sub>ig</sub>の5経路で元の量に戻る往復を見ました。⑨変化と極限では、温度・磁場・密度の効き方と極限を見ました。熱い気体が閉じ込めを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZは分子の圧力・体積とp-Vグラフの面積の監査で、本問は電離した気体の遮蔽・閉じ込め・反応率の監査です）、<a href="superconductivity-audit-map.html">組み合わせ問題MI：切り分けマップ第168問 超伝導と量子流体の監査——抵抗ゼロが磁束を切り分ける：切り分けマップ→ゼロ抵抗と臨界温度の監査→マイスナー効果と臨界磁場の監査→磁束量子化と渦糸の監査→ロンドン侵入長と遮蔽の監査→クーパー対とジョセフソン効果の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MIとは違い、MIは抵抗ゼロと磁束量子化の監査で、本問は磁場で熱いプラズマを閉じ込める圧力比βの監査です）、<a href="stellar-audit-map.html">組み合わせ問題LM：切り分けマップ第146問 恒星の監査——質量が光度と寿命を決め、温度が色と半径を決める：切り分けマップ→光度と温度の監査→質量と寿命の監査→距離と等級の監査→進化と最期の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（LMとは違い、LMは重力で閉じ込める核融合と恒星の光度・寿命の監査で、本問は磁場で閉じ込める核融合の監査です）、<a href="bell-entanglement-audit-map.html">組み合わせ問題ML：切り分けマップ第171問 量子もつれとベルの不等式の監査——離れた測定が古典の上限を超える：切り分けマップ→単一系と相関の監査→CHSHと古典上限の監査→角度の最適化と光子の監査→可視度と混合の監査→統計と検出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MLとは違い、MLは相関の古典上限の監査で、本問はパワーバランスが点火の境を決める監査です）</p>
+<p>前問：<a href="bell-entanglement-audit-map.html">組み合わせ問題ML：切り分けマップ第171問 量子もつれとベルの不等式の監査——離れた測定が古典の上限を超える：切り分けマップ→単一系と相関の監査→CHSHと古典上限の監査→角度の最適化と光子の監査→可視度と混合の監査→統計と検出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPlasmaFusionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
