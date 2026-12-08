@@ -2348,6 +2348,14 @@
   <p id="progress-combo-diffusion-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第180問。ファントホッフの切り分け（π=cRT。π=249300.0000Pa・249.3000kPa・2.4604atm、効くのは粒子数で18g/Lの比較ではグルコース249300.0000Pa対NaCl 1534153.8462Paと6.1538倍、NaCl i=2で498600.0000Pa）と水柱と等価高さの切り分け（π=ρghでh=24.9300m、c×2で49.8600m、海水で249.3000m）と逆浸透とエネルギーの切り分け（海水π=2.4930MPa、最小仕事0.6925kWh/m³、Jv=Lp(ΔP−π)=1.0140×10⁻⁵m/s・Q=36.5040L/h、ΔP=2.0MPaでは−9.8600×10⁻⁶m/sと逆転）を監査し、グラフ（π−cの傾き2493.0000、Jv−ΔPのゼロ交点2.4930MPa、h−c、π−T）・罠8つ（Tに摂氏27で22437.0000Pa・cの単位を誤って249.3000Pa・i忘れで1246500.0000Pa・質量濃度で249300.0000Pa・同モル濃度で249300.0000Pa・ΔP<πで+9.8600×10⁻⁶m/s・種類で決まるとして473670.0000Pa・ρ忘れで24930.0000m）・逆算測定（πからc=100.0000mol/m³、実測πからi=1.8692・α=0.8692、JvからLp=2.0000×10⁻¹¹m/(s·Pa)）・変化（c×2で498600.0000Pa、330Kで274230.0000Pa、A=2.5m²でQ=91.2600L/h）・極限（c=1で2493.0000Pa・0.2493m、c→0でπ→0、濃厚では希薄近似が崩れる）まで進める。MTとは違い、MTは溶質の粒子が濃度勾配で流れる監査で、本問は膜が溶質を止めるため溶媒が流れる監査。IZとは違い、IZは気体のpV=nRTの監査で、本問はその類推π=cRTの監査。IEとは違い、IEは分子の衝突から圧力を導く監査で、本問は溶質粒子が膜に及ぼす圧力の監査。</p>
+  <p><a href="content/mechanics/osmosis-audit-map.html">切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-osmosis-audit-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -3348,6 +3356,8 @@
       p.comboHeatConductionAuditMapDone ? '進捗：組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-diffusion-audit-map').textContent =
       p.comboDiffusionAuditMapDone ? '進捗：組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-osmosis-audit-map').textContent =
+      p.comboOsmosisAuditMapDone ? '進捗：組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3765,6 +3775,7 @@
     document.getElementById('progress-combo-thermal-expansion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-heat-conduction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-diffusion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-osmosis-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
