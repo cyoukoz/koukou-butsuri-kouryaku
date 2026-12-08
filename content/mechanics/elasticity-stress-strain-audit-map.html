@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>弾性と応力・ひずみを監査します。設定は、g = 10.0 m/s<sup>2</sup>（与件として明記）です。鋼の針金は長さ L<sub>0</sub> = 2.00 m、直径 d = 1.00 mm、ヤング率 E = 200 GPa（材料の与件）、降伏応力 σ<sub>y</sub> = 250 MPa（与件）、線膨張係数 α = 12.0×10<sup>−6</sup> /K（与件）、密度 ρ = 7800 kg/m<sup>3</sup>（自重の監査にだけ使う与件）です。アルミニウムは E = 70.0 GPa（与件）です。基本の荷重は F = 100 N です。熱の監査では ΔT = +50.0 K とし、両端を拘束した場合と自由な場合を比べます。座屈の監査では直径10.0 mm・長さ2.00 m の鋼の棒（両端ピン、K = 1 を与件）を使います。振動の監査では質量10.0 kg を吊るします。求めるものは、(1) 応力とひずみ、(2) 伸びとばね定数、(3) エネルギー、(4) 直列と並列、(5) 降伏と熱応力、(6) グラフの形、(7) 罠8つ、(8) 測定からの逆算、(9) 変化と極限、です。答えの一部は先に言っておくと、応力は σ = <strong>127.3240 MPa</strong>、伸びは ΔL = <strong>1.2732 mm</strong>、ばね定数は k = <strong>78539.8163 N/m</strong>、降伏する力は <strong>196.3495 N</strong> です。核心は、<strong>硬さが伸びを切り分ける</strong>という切り分けです。MP（ベルヌーイと連続の式）とは違い、MPは速さが圧力を切り分ける監査で、本問は材料の硬さEが伸びを切り分ける監査です。ただしMPの圧力も単位体積あたりのエネルギーであり、本問の σ も単位面積あたりの力で、エネルギー密度 u = σ<sup>2</sup>/(2E) と結びます。IQ（単振動）とは違い、IQはばね定数kを与件として周期を監査する問題で、本問は材料と形状から k = EA/L<sub>0</sub> を導く監査です。IR（仕事とエネルギー）とは違い、IRは仕事とエネルギーの監査で、本問の U = (1/2)FΔL はばねのエネルギーのスライスを材料から導いたものです。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「応力は材料で決まる」と思うこと</strong>です。σ = F/A は力と面積だけで決まり、材料を知りません。材料を知るのはひずみ ε = σ/E の側です。2つ目は、<strong>「フックの法則はいつでも使える」と思うこと</strong>です。σ = Eε は降伏応力 σ<sub>y</sub> 未満でのみ有効で、F = 200 N では σ = 254.6479 MPa と σ<sub>y</sub> を超え、弾性のスライスが切れます。3つ目は、<strong>「圧縮でも降伏応力まで安全」と思うこと</strong>です。細長い棒は降伏の前に座屈し、座屈荷重は降伏荷重19634.9541 N の1.2337%にすぎません。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、応力 σ = F/A（A = π(d/2)<sup>2</sup>）、ひずみ ε = ΔL/L<sub>0</sub>（無次元）、フックの法則 σ = Eε（σ &lt; σ<sub>y</sub> が有効条件）、針金のばね定数 k = EA/L<sub>0</sub>（F = kΔL）、弾性エネルギー U = (1/2)FΔL、エネルギー密度 u = σ<sup>2</sup>/(2E) = (1/2)σε、熱応力 σ = EαΔT（両端拘束）、自由膨張 ΔL = αL<sub>0</sub>ΔT、座屈のオイラー式 P<sub>cr</sub> = π<sup>2</sup>EI/L<sup>2</sup>（I = πd<sup>4</sup>/64、σ<sub>cr</sub> &lt; σ<sub>y</sub> が有効条件）、自重の伸び ρgL<sup>2</sup>/(2E)、振動の周期 T = 2π√(m/k)、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>σとε</td><td>127.3240 MPa・6.3662×10<sup>−4</sup></td><td>F/A・σ/E</td></tr>
+<tr><td>ΔLとk</td><td>1.2732 mm・78539.8163 N/m</td><td>FL<sub>0</sub>/(AE)・EA/L<sub>0</sub></td></tr>
+<tr><td>Uとu</td><td>0.0637 J・40528.4735 J/m<sup>3</sup></td><td>(1/2)FΔL・σ<sup>2</sup>/(2E)（u·V=U）</td></tr>
+<tr><td>降伏と熱</td><td>196.3495 N・120.0000 MPa</td><td>σ<sub>y</sub>A・EαΔT</td></tr>
+<tr><td>座屈</td><td>242.2365 N（降伏荷重の1.2337%）</td><td>π<sup>2</sup>EI/L<sup>2</sup></td></tr>
+</table>
+
+<p>土台になっている問題：<a href="bernoulli-continuity-audit-map.html">組み合わせ問題MP：切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MPとは違い、MPは速さが圧力を切り分ける監査で、本問は材料の硬さEが伸びを切り分ける監査です。MPの圧力は単位体積あたりのエネルギーで、本問のσは単位面積あたりの力であり、u = σ<sup>2</sup>/(2E) で結びます）、<a href="shm-audit-map.html">組み合わせ問題IQ：切り分けマップ第72問 単振動の監査——位相・エネルギー・周期は振幅でどう変わるか：切り分けマップ→位相の監査→エネルギーの配分監査→周期の監査→鉛直ばねの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IQとは違い、IQはkを与件として周期を監査する問題で、本問は材料と形状から k = EA/L<sub>0</sub> を導き、T = 2π√(m/k) へ渡す監査です）、<a href="work-energy-audit-map.html">組み合わせ問題IR：切り分けマップ第73問 仕事とエネルギーの監査——仕事は力×距離ではない、向きと経路で決まる：切り分けマップ→仕事の監査→運動エネルギー定理と重力の監査→ばねと摩擦の監査→仕事率の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IRとは違い、IRは仕事とエネルギーの監査で、本問の U = (1/2)FΔL はばねのエネルギーのスライスを材料から導いたもので、u = σ<sup>2</sup>/(2E) はその単位体積あたりの姿です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で応力とひずみを監査します。②で伸びとばね定数を監査します。③でエネルギーを監査します。④で直列と並列を監査します。⑤で降伏と熱応力を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。F・A・σ・ε・E・ΔLの6つの橋渡し量が9つの監査をつなぎます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①応力とひずみの監査</td><td>σ=F/A・σ=Eε</td><td>σ=127.3240 MPa</td><td><strong>127.3240</strong></td></tr>
+<tr><td>②伸びとばね定数の監査</td><td>ΔL=FL<sub>0</sub>/(AE)・k=EA/L<sub>0</sub></td><td>ΔL=1.2732 mm</td><td><strong>1.2732</strong></td></tr>
+<tr><td>③エネルギーの監査</td><td>U=(1/2)FΔL・u=σ<sup>2</sup>/(2E)</td><td>U=0.0637 J</td><td><strong>0.0637</strong></td></tr>
+<tr><td>④直列と並列の監査</td><td>共通な量が規則を決める</td><td>直列ΔL=2.4555 mm</td><td><strong>2.4555</strong></td></tr>
+<tr><td>⑤降伏と熱応力の監査</td><td>F<sub>y</sub>=σ<sub>y</sub>A・σ=EαΔT</td><td>F<sub>y</sub>=196.3495 N</td><td><strong>196.3495</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>直線と上限と逆2乗</td><td>78.5398 N/mm</td><td><strong>78.5398</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>8組の倍率</td><td><strong>81.0569</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>E=200.0000 GPa</td><td><strong>200.0000</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>座屈と自重と振動</td><td>P<sub>cr</sub>=242.2365 N</td><td><strong>242.2365</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-elasticityStressStrainAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。127.3240MPa、1.2732mm、0.0637J、2.4555mm、196.3495N、78.5398N/mm、罠81.0569倍、逆算200.0000GPa、242.2365Nと橋渡し量の棒（σ・ΔL・Fy・Pcr）。"></svg>
+<script type="application/json" id="scene-elasticityStressStrainAuditMap-map">{"type":"elasticityStressStrainAuditMap","g":10.0,"Est":200000000000,"Eal":70000000000,"L0":2.0,"d":0.001,"F":100,"sigY":250000000,"alpha":0.000012,"rho":7800,"dT":50,"mOsc":10,"dRod":0.01,"LRod":2.0,"F200":200,"F150":150,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① 応力とひずみの監査：力は面積で割る</h2>
+<p>応力とひずみを監査します。針金の引っ張りでは、力そのものではなく単位面積あたりの力 σ = F/A が材料の負担を決めます。断面積は半径 d/2 = 0.5000 mm から A = π(d/2)<sup>2</sup> = 0.7854 mm<sup>2</sup>（7.8540×10<sup>−7</sup> m<sup>2</sup>）です。F = 100 N なら σ = 127.3240 MPa です。この σ は鋼でもアルミニウムでも同じで、応力のスライスは材料を知りません。材料を知るのはひずみ ε = ΔL/L<sub>0</sub> の側で、フックの法則 σ = Eε から ε = 6.3662×10<sup>−4</sup> です。ε は無次元であり、MPa ではありません。応力は「力と面積」、ひずみは「材料を通った変形」という切り分けが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A</td><td>0.7854 mm<sup>2</sup></td><td>π(d/2)<sup>2</sup>（半径はd/2）</td></tr><tr><td>σ（鋼・Al共通）</td><td>127.3240 MPa</td><td>F/A（材料によらない）</td></tr><tr><td>ε</td><td>6.3662×10<sup>−4</sup></td><td>σ/E（無次元）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-elasticityStressStrainAuditMap-stress" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="応力とひずみの監査。A=0.7854mm²、σ=127.3240MPaは鋼でもAlでも同じ、ε=6.3662×10⁻⁴。"></svg>
+<script type="application/json" id="scene-elasticityStressStrainAuditMap-stress">{"type":"elasticityStressStrainAuditMap","g":10.0,"Est":200000000000,"Eal":70000000000,"L0":2.0,"d":0.001,"F":100,"sigY":250000000,"alpha":0.000012,"rho":7800,"dT":50,"mOsc":10,"dRod":0.01,"LRod":2.0,"F200":200,"F150":150,"phase":"stress"}</script>
+<p>応力とひずみの監査をします。決め手は「σは材料を知らない」ことです。鋼とAlでσの棒が同じ長さになる往復が監査点です。監査の手順は「Aは π(d/2)<sup>2</sup> と言ったか」「εは無次元と言ったか」です。次の②では、このひずみが実際の伸びとばね定数にどう変わるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>A = 0.7854 mm<sup>2</sup>、σ = 127.3240 MPa、ε = 6.3662×10<sup>−4</sup>です。次の②では、伸びとばね定数を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① A=0.7854mm²（半径はd/2）、σ=127.3240MPaは鋼でもAlでも同じ、ε=6.3662×10⁻⁴で無次元を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 伸びとばね定数の監査：硬さが伸びを決める</h2>
+<p>伸びとばね定数を監査します。伸びは ΔL = εL<sub>0</sub> = FL<sub>0</sub>/(AE) で、鋼では1.2732 mm です。針金をばねと見ると F = kΔL で、ばね定数は k = EA/L<sub>0</sub> = 78539.8163 N/m（78.5398 N/mm）です。k は材料Eと形状A・L<sub>0</sub> の積であり、同じ鋼でも太さと長さで変わります。同じ形のアルミニウム（E = 70.0 GPa）では ΔL = 3.6378 mm、k = 27488.9357 N/m で、伸びの比2.8571はちょうどEの逆比200/70です。σ が同じでも伸びが違うのは、ひずみのスライスがEを通るためです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>鋼のΔLとk</td><td>1.2732 mm・78539.8163 N/m</td><td>FL<sub>0</sub>/(AE)・EA/L<sub>0</sub></td></tr><tr><td>AlのΔLとk</td><td>3.6378 mm・27488.9357 N/m</td><td>σは同じ・εが違う</td></tr><tr><td>伸びの比</td><td>2.8571</td><td>Eの逆比200/70</td></tr>
+</table>
+<svg class="fig" data-scene="scene-elasticityStressStrainAuditMap-stretch" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="伸びとばね定数の監査。鋼は1.2732mm・78539.8163N/m、Alは3.6378mm・27488.9357N/m、比2.8571。"></svg>
+<script type="application/json" id="scene-elasticityStressStrainAuditMap-stretch">{"type":"elasticityStressStrainAuditMap","g":10.0,"Est":200000000000,"Eal":70000000000,"L0":2.0,"d":0.001,"F":100,"sigY":250000000,"alpha":0.000012,"rho":7800,"dT":50,"mOsc":10,"dRod":0.01,"LRod":2.0,"F200":200,"F150":150,"phase":"stretch"}</script>
+<p>伸びとばね定数の監査をします。決め手は「kは材料と形状の積」です。F = kΔL の往復（78539.8163 × 0.0012732 = 100.0000 N）と、伸びの比がEの逆比になる往復が監査点です。監査の手順は「k = EA/L<sub>0</sub> と言ったか」「σは同じでも伸びは違うと言ったか」です。次の③では、伸ばす仕事がどこへ行くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>ΔL = 1.2732 mm、k = 78539.8163 N/m、Alは3.6378 mmです。次の③では、エネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 鋼はΔL=1.2732mm・k=78539.8163N/m（78.5398N/mm）、Alは3.6378mm・27488.9357N/mで比2.8571＝Eの逆比、F=kΔLの往復を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ エネルギーの監査：三角形の面積が蓄えられる</h2>
+<p>エネルギーを監査します。針金を伸ばす仕事は、力が0からFまで直線的に育つため、F−ΔLグラフの三角形の面積 U = (1/2)FΔL = 0.0637 J です。½は「平均の力がF/2」であることの姿です。単位体積あたりでは u = σ<sup>2</sup>/(2E) = (1/2)σε = 40528.4735 J/m<sup>3</sup> で、体積 V = AL<sub>0</sub> をかけると u·V = 0.0637 J とUに戻ります。力の経路と応力の経路という2経路の一致が監査点です。降伏点まで蓄えられる上限（レジリエンス）は u<sub>y</sub> = 0.1563 MJ/m<sup>3</sup>（156250.0000 J/m<sup>3</sup>）、針金全体では U<sub>y</sub> = 0.2454 J です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>U</td><td>0.0637 J</td><td>(1/2)FΔL（三角形の面積）</td></tr><tr><td>u（2経路）</td><td>40528.4735 J/m<sup>3</sup>・u·V=0.0637 J</td><td>σ<sup>2</sup>/(2E)＝(1/2)σε</td></tr><tr><td>レジリエンス</td><td>0.1563 MJ/m<sup>3</sup>・0.2454 J</td><td>σ<sub>y</sub><sup>2</sup>/(2E)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-elasticityStressStrainAuditMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギーの監査。U=0.0637J、u=40528.4735J/m³でu·V=U、レジリエンス0.1563MJ/m³・Uy=0.2454J。"></svg>
+<script type="application/json" id="scene-elasticityStressStrainAuditMap-energy">{"type":"elasticityStressStrainAuditMap","g":10.0,"Est":200000000000,"Eal":70000000000,"L0":2.0,"d":0.001,"F":100,"sigY":250000000,"alpha":0.000012,"rho":7800,"dT":50,"mOsc":10,"dRod":0.01,"LRod":2.0,"F200":200,"F150":150,"phase":"energy"}</script>
+<p>エネルギーの監査をします。決め手は「½と2経路」です。三角形の面積と u·V = U の往復が監査点です。監査の手順は「平均の力はF/2と言ったか」「uは単位体積あたりと言ったか」です。次の④では、2本の針金を組み合わせたときの規則を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>U = 0.0637 J、u = 40528.4735 J/m<sup>3</sup>、U<sub>y</sub> = 0.2454 Jです。次の④では、直列と並列を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ U=½FΔL=0.0637J、u=σ²/(2E)=40528.4735J/m³でu·V=Uの2経路が一致、レジリエンスは0.1563MJ/m³・Uy=0.2454Jを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 直列と並列の監査：共通な量が規則を決める</h2>
+<p>直列と並列を監査します。並列（鋼とAlを同じ長さで並べ、合計100 N を支える）では伸び ΔL が共通で、力はkの比に分かれます。k<sub>合計</sub> = k<sub>1</sub> + k<sub>2</sub> = 106028.7521 N/m、共通の伸びは0.9431 mm、鋼が74.0741 N（74.0741%）、Alが25.9259 N を受け持ちます。硬い方が多く働きます。直列（鋼1.00 m とAl1.00 m をつなぎ、100 N が両方を通る）では力Fが共通で、伸びが足されます。1/k = 1/k<sub>1</sub> + 1/k<sub>2</sub> から k = 40724.3492 N/m、伸びは鋼0.6366 mm + Al1.8189 mm = 2.4555 mm です。σ は両方で同じ（同じF・A）でも、ε と伸びは違います。「何が共通か」が規則を決めることが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>並列</td><td>ΔL=0.9431 mm・74.0741/25.9259 N</td><td>ΔL共通・kの比で分ける</td></tr><tr><td>直列</td><td>k=40724.3492 N/m・ΔL=2.4555 mm</td><td>F共通・伸びを足す</td></tr><tr><td>直列の内訳</td><td>0.6366+1.8189 mm</td><td>σは同じ・εが違う</td></tr>
+</table>
+<svg class="fig" data-scene="scene-elasticityStressStrainAuditMap-seriesparallel" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="直列と並列の監査。並列はΔL=0.9431mmで74.0741/25.9259N、直列はk=40724.3492N/mでΔL=2.4555mm（0.6366+1.8189）。"></svg>
+<script type="application/json" id="scene-elasticityStressStrainAuditMap-seriesparallel">{"type":"elasticityStressStrainAuditMap","g":10.0,"Est":200000000000,"Eal":70000000000,"L0":2.0,"d":0.001,"F":100,"sigY":250000000,"alpha":0.000012,"rho":7800,"dT":50,"mOsc":10,"dRod":0.01,"LRod":2.0,"F200":200,"F150":150,"phase":"seriesparallel"}</script>
+<p>直列と並列の監査をします。決め手は「共通な量」です。並列では74.0741 + 25.9259 = 100.0000 N の往復、直列では0.6366 + 1.8189 = 2.4555 mm の往復が監査点です。監査の手順は「並列はΔL共通と言ったか」「直列はF共通と言ったか」です。次の⑤では、弾性のスライスが切れる降伏と、力なしで応力が生まれる熱を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>並列は0.9431 mm・74.0741 N、直列は2.4555 mm・40724.3492 N/mです。次の⑤では、降伏と熱応力を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 並列はΔL=0.9431mm共通で鋼74.0741N（74.0741%）・Al25.9259N、直列はF共通でk=40724.3492N/m・ΔL=2.4555mm＝0.6366+1.8189mmを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 降伏と熱応力の監査：スライスが切れる場所</h2>
+<p>降伏と熱応力を監査します。降伏する力は F<sub>y</sub> = σ<sub>y</sub>A = 196.3495 N（g = 10.0 で19.6350 kg の重さに相当）で、100 N での安全率は1.9635です。降伏のひずみは1.2500×10<sup>−3</sup>、伸びは2.5000 mm です。F = 200 N では線形の式は σ = 254.6479 MPa を与えますが、これは σ<sub>y</sub> = 250 MPa を超えるため、フックの法則のスライスは切れ、ΔL = 2.5465 mm という予測は信用できません。結論が変わります。熱の監査では、自由なら ΔT = 50.0 K で1.2000 mm 伸びますが、両端を拘束すると伸びの代わりに応力が生まれ、σ = EαΔT = 120.0000 MPa、力は94.2478 N です。拘束した熱応力は L<sub>0</sub> にもAにもよらず（Aは力にだけ効く）、降伏に届くのは ΔT = 104.1667 K です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>F<sub>y</sub>と安全率</td><td>196.3495 N・1.9635</td><td>σ<sub>y</sub>A・F<sub>y</sub>/F</td></tr><tr><td>F=200 N</td><td>σ=254.6479 MPa&gt;σ<sub>y</sub></td><td>弾性のスライスが切れる</td></tr><tr><td>熱（自由・拘束）</td><td>1.2000 mm・120.0000 MPa（94.2478 N）</td><td>αL<sub>0</sub>ΔT・EαΔT</td></tr><tr><td>降伏ΔT</td><td>104.1667 K</td><td>σ<sub>y</sub>/(Eα)・2.4000 MPa/K</td></tr>
+</table>
+<svg class="fig" data-scene="scene-elasticityStressStrainAuditMap-yieldthermal" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="降伏と熱応力の監査。Fy=196.3495N・安全率1.9635、F=200Nは254.6479MPaで降伏、熱応力120.0000MPa・94.2478N、自由膨張1.2000mm。"></svg>
+<script type="application/json" id="scene-elasticityStressStrainAuditMap-yieldthermal">{"type":"elasticityStressStrainAuditMap","g":10.0,"Est":200000000000,"Eal":70000000000,"L0":2.0,"d":0.001,"F":100,"sigY":250000000,"alpha":0.000012,"rho":7800,"dT":50,"mOsc":10,"dRod":0.01,"LRod":2.0,"F200":200,"F150":150,"phase":"yieldthermal"}</script>
+<p>降伏と熱応力の監査をします。決め手は「有効条件」です。254.6479 &gt; 250.0000 という厳密値の比較で結論が変わる往復、2.4000 × 104.1667 = 250.0000 MPa の往復が監査点です。監査の手順は「σ<sub>y</sub> 未満でだけフックと言ったか」「熱応力はL<sub>0</sub>によらないと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>F<sub>y</sub> = 196.3495 N、熱応力120.0000 MPa、降伏ΔT = 104.1667 Kです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Fy=196.3495N・安全率1.9635・降伏の伸び2.5000mm、F=200Nはσ=254.6479MPaで降伏して弾性予測2.5465mmは無効、熱は自由で1.2000mm・拘束で120.0000MPa（94.2478N）・降伏ΔT=104.1667Kを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ グラフの監査：直線と上限と逆2乗</h2>
+<p>グラフを監査します。Aは σ−ε グラフで、σ = Eε の直線が (0.0005, 100.0000 MPa)、(0.001, 200.0000 MPa) を通って降伏点 (0.00125, 250.0000 MPa) に届きます。その先の破線は降伏後の領域で、弾性の式は使えません。Bは F−ΔL グラフで、鋼の傾きは78.5398 N/mm、Alの傾きは27.4889 N/mm です。鋼は (1.2732 mm, 100.0000 N) を通って降伏点 (2.5000 mm, 196.3495 N) に届き、Alは同じ100 N で3.6378 mm まで伸びます。Cは座屈荷重 P<sub>cr</sub> と長さLのグラフで、P<sub>cr</sub> ∝ 1/L<sup>2</sup> の曲線が (1.00 m, 968.9461 N) と (2.00 m, 242.2365 N) を通ります。熱応力は σ = 2.4000·ΔT MPa/K の直線で、50 K で120.0000 MPa、104.1667 K で250.0000 MPa に届きます。直線・直線・逆2乗という3つの形がグラフの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: σ−ε</td><td>直線（100.0000・200.0000・250.0000）</td><td>σ=Eε・破線は降伏後</td></tr><tr><td>B: F−ΔL</td><td>傾き78.5398・27.4889 N/mm</td><td>鋼は降伏点196.3495 N</td></tr><tr><td>C: P<sub>cr</sub>−L</td><td>逆2乗（968.9461・242.2365）</td><td>P<sub>cr</sub>=π<sup>2</sup>EI/L<sup>2</sup></td></tr>
+</table>
+<svg class="fig" data-scene="scene-elasticityStressStrainAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはσ−εの直線（100.0000・200.0000・250.0000）、BはF−ΔLの2直線（100.0000・196.3495・3.6378）、CはPcrの逆2乗（968.9461・242.2365）。"></svg>
+<script type="application/json" id="scene-elasticityStressStrainAuditMap-graph">{"type":"elasticityStressStrainAuditMap","g":10.0,"Est":200000000000,"Eal":70000000000,"L0":2.0,"d":0.001,"F":100,"sigY":250000000,"alpha":0.000012,"rho":7800,"dT":50,"mOsc":10,"dRod":0.01,"LRod":2.0,"F200":200,"F150":150,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と有効範囲」です。Aの直線が降伏点で切れる往復、Bの傾きの比がEの比になる往復、Cの逆2乗でLが2倍ならP<sub>cr</sub>が4分の1になる往復が監査点です。監査の手順は「破線は降伏後と言ったか」「傾きはkと言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>σ = Eε の直線、傾き78.5398/27.4889 N/mm、P<sub>cr</sub> ∝ 1/L<sup>2</sup>です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはσ=Eεの直線で降伏点（0.00125，250.0000MPa）まで・破線は降伏後、Bは傾き78.5398/27.4889N/mmで降伏点196.3495N、CはPcr∝1/L²で968.9461・242.2365N、熱応力は2.4000MPa/Kの直線を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：半径・½・規則・前提の取り違え</h2>
+<p>罠を監査します。罠①は直径を半径に使って A = πd<sup>2</sup> = 3.1416 mm<sup>2</sup> とすることで、σ = 31.8310 MPa、ΔL = 0.3183 mm となり、正しい0.7854 mm<sup>2</sup>・127.3240 MPa・1.2732 mm の4分の1になります。罠②は U = FΔL = 0.1273 J とすることで、½が抜けて2倍になります（正しくは0.0637 J）。罠③は直列に k = k<sub>1</sub> + k<sub>2</sub> = 212057.5041 N/m と足すことで ΔL = 0.4716 mm となり、正しい40724.3492 N/m・2.4555 mm と違います（足すのは並列の規則）。罠④は並列の力を50/50 N と半分ずつにすることで、正しい74.0741/25.9259 N と違います（共通のΔLでは硬い方が多く受け持つ）。罠⑤は αΔT = 6.0000×10<sup>−4</sup> を応力と読むことで、無次元のひずみをMPaと取り違えます（正しくは E を通して120.0000 MPa）。罠⑥は「長いほど応力が大きい」とすることで、Lを2倍にしてもσは127.3240 MPa のままです（伸びは増えてもσは増えない。LのスライスとAのスライスは別）。罠⑦は降伏後もフックの法則を伸ばして F = 200 N で ΔL = 2.5465 mm と弾性を主張することで、σ = 254.6479 MPa &gt; σ<sub>y</sub> で降伏しており線形のスライスは無効です。罠⑧は圧縮を σ<sub>y</sub> だけで判定して「19634.9541 N まで安全」とすることで、正しくは242.2365 N で座屈します。半径・½・規則・単位・前提の5つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①直径を半径に</td><td>31.8310 MPa（正127.3240）</td><td>Aはπ(d/2)<sup>2</sup></td></tr><tr><td>②½なし</td><td>0.1273 J（正0.0637）</td><td>平均の力はF/2</td></tr><tr><td>③直列にkを足す</td><td>0.4716 mm（正2.4555）</td><td>足すのは並列の規則</td></tr><tr><td>④並列を半分ずつ</td><td>50.0000 N（正74.0741）</td><td>硬い方が多く受け持つ</td></tr><tr><td>⑤αΔTを応力に</td><td>6.0000×10<sup>−4</sup>（正120.0000 MPa）</td><td>ひずみはEを通す</td></tr><tr><td>⑥長いほどσ大</td><td>254.6479 MPa（正127.3240）</td><td>LとAのスライスは別</td></tr><tr><td>⑦降伏後もフック</td><td>254.6479 MPa（正250.0000が上限）</td><td>降伏でスライスが切れる</td></tr><tr><td>⑧圧縮をσ<sub>y</sub>で判定</td><td>19634.9541 N（正242.2365）</td><td>座屈が先に来る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-elasticityStressStrainAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①31.8310対127.3240、②0.1273対0.0637、③0.4716対2.4555、④50.0000対74.0741、⑤6.0000×10⁻⁴対120.0000、⑥254.6479対127.3240、⑦254.6479対250.0000、⑧19634.9541対242.2365。"></svg>
+<script type="application/json" id="scene-elasticityStressStrainAuditMap-trap">{"type":"elasticityStressStrainAuditMap","g":10.0,"Est":200000000000,"Eal":70000000000,"L0":2.0,"d":0.001,"F":100,"sigY":250000000,"alpha":0.000012,"rho":7800,"dT":50,"mOsc":10,"dRod":0.01,"LRod":2.0,"F200":200,"F150":150,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。半径・½・規則・単位・前提という5種類の往復が監査点です。監査の手順は「Aは半径からと言ったか」「共通な量で規則が決まると言ったか」「有効条件を確認したか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の倍率は4.0000・2.0000・5.2071・1.4815・200000.0000・2.0000・1.0186・81.0569です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 直径を半径にして31.8310MPa（正127.3240）、½なしで0.1273J（正0.0637）、直列にkを足して0.4716mm（正2.4555）、並列を半分ずつ50.0000N（正74.0741）、αΔTを応力にして6.0000×10⁻⁴（正120.0000MPa）、長いほどσ大254.6479MPa（正127.3240）、降伏後もフック254.6479MPa（上限250.0000）、圧縮をσyで判定19634.9541N（正242.2365）を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：往復で元の量に戻る</h2>
+<p>逆算測定を監査します。F = 100 N で ΔL = 1.2732 mm を測れば、E = FL<sub>0</sub>/(AΔL) = 200.0000 GPa と戻ります。ばね定数 k = 78539.8163 N/m を測っても、E = kL<sub>0</sub>/A = 200.0000 GPa と同じ値に戻ります。降伏の伸び ΔL<sub>y</sub> = 2.5000 mm を測れば、σ<sub>y</sub> = E·ΔL<sub>y</sub>/L<sub>0</sub> = 250.0000 MPa と戻ります。拘束した針金で ΔT = 50 K のとき力94.2478 N を測れば、α = 12.0000×10<sup>−6</sup> /K と戻ります。F = 100 N で σ = 127.3240 MPa なら、d = 1.0000 mm と戻ります。5つの経路がすべて元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。ΔL は1/Eに比例するため、Eが2倍なら伸びは半分になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔL→E</td><td>200.0000 GPa</td><td>FL<sub>0</sub>/(AΔL)</td></tr><tr><td>k→E</td><td>200.0000 GPa</td><td>kL<sub>0</sub>/A</td></tr><tr><td>ΔL<sub>y</sub>→σ<sub>y</sub></td><td>250.0000 MPa</td><td>E·ΔL<sub>y</sub>/L<sub>0</sub></td></tr><tr><td>熱のF→α</td><td>12.0000×10<sup>−6</sup> /K</td><td>F/(EAΔT)</td></tr><tr><td>σ→d</td><td>1.0000 mm</td><td>2√(F/(πσ))</td></tr>
+</table>
+<svg class="fig" data-scene="scene-elasticityStressStrainAuditMap-reverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Eは200.0000GPa、σyは250.0000MPa、αは12.0000×10⁻⁶/K、dは1.0000mmへ戻る。"></svg>
+<script type="application/json" id="scene-elasticityStressStrainAuditMap-reverse">{"type":"elasticityStressStrainAuditMap","g":10.0,"Est":200000000000,"Eal":70000000000,"L0":2.0,"d":0.001,"F":100,"sigY":250000000,"alpha":0.000012,"rho":7800,"dT":50,"mOsc":10,"dRod":0.01,"LRod":2.0,"F200":200,"F150":150,"phase":"reverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。5経路の往復が監査点です。監査の手順は「5経路で戻ることを言ったか」「Eが2倍で伸びは半分と言ったか」です。次の⑨では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>E = 200.0000 GPa、σ<sub>y</sub> = 250.0000 MPa、α = 12.0000×10<sup>−6</sup> /Kです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ ΔL=1.2732mmからE=200.0000GPa、k=78539.8163N/mからE=200.0000GPa、ΔLy=2.5000mmからσy=250.0000MPa、熱のF=94.2478Nからα=12.0000×10⁻⁶/K、σ=127.3240MPaからd=1.0000mmへ戻ることを確かめた</label>
+<p class="next"><a href="#step9">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step9">
+<h2>⑨ 変化と極限の監査：座屈と自重と振動</h2>
+<p>変化と極限を監査します。変化Aは圧縮の監査です。直径10.0 mm・長さ2.00 m の鋼の棒では I = πd<sup>4</sup>/64 = 4.9090×10<sup>−10</sup> m<sup>4</sup>、座屈荷重は P<sub>cr</sub> = π<sup>2</sup>EI/L<sup>2</sup> = 242.2365 N で、そのときの応力は σ<sub>cr</sub> = 3.0843 MPa と σ<sub>y</sub> = 250 MPa よりずっと下です。圧縮で降伏する荷重は19634.9541 N（19.6350 kN）であり、棒はその1.2337%で座屈します。細長比は L/r = 800.0000（r = d/4 = 2.5000 mm）で、長さを1.00 m にすると P<sub>cr</sub> は4倍の968.9461 N になります。σ = F/A だけでは圧縮の壊れ方は決まらず、形状（IとL）のスライスが決めます。変化Bは自重の監査です。針金の質量は0.0123 kg、重さは0.1225 N で、自重による伸びは ρgL<sup>2</sup>/(2E) = 0.7800 µm です。½がつくのは張力が針金に沿って変わり、平均が端の半分になるためです。荷重による伸び1273.2395 µm と比べると無視できるスライスであり、無視できることを数値で示すのが監査です。変化Cは振動の監査です。質量10.0 kg を吊るすと静的なたわみは mg/k = 1.2732 mm で、100 N の伸びと一致します（一致の監査）。周期は T = 2π√(m/k) = 0.0709 s で、IQの単振動のスライスへ k を渡します。変化Dは寸法の変化です。d = 2.00 mm では A が4倍になり σ = 31.8310 MPa、ΔL = 0.3183 mm、k は4倍です。L<sub>0</sub> = 4.00 m では ΔL = 2.5465 mm、k = 39269.9082 N/m で、σ は127.3240 MPa のままです。F = 150 N では σ = 190.9859 MPa、ΔL = 1.9099 mm でまだ弾性範囲（安全率1.3090）です。極限は A → ∞ で σ → 0、L<sub>0</sub> → ∞ で k → 0 でも σ は F/A のまま、E → ∞ で ΔL → 0（剛体の極限は実在の材料では届きません）です。硬さと伸びの切り分けは、F・A・σ・ε・E・ΔLという橋渡し量と、降伏と座屈という2つの上限で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:座屈</td><td>P<sub>cr</sub>=242.2365 N・σ<sub>cr</sub>=3.0843 MPa</td><td>π<sup>2</sup>EI/L<sup>2</sup>・降伏荷重の1.2337%</td></tr><tr><td>B:自重</td><td>0.7800 µm（対1273.2395 µm）</td><td>ρgL<sup>2</sup>/(2E)・無視できる</td></tr><tr><td>C:振動</td><td>T=0.0709 s・たわみ1.2732 mm</td><td>2π√(m/k)・mg/k</td></tr><tr><td>D:寸法と極限</td><td>d×2でΔL/4・L×2でΔL×2・σ不変</td><td>E→∞でΔL→0</td></tr>
+</table>
+<p>変化と極限の監査をします。決め手は「上限でモデルが替わる」ことです。座屈で圧縮の判定が替わる往復、自重を数値で無視する往復、たわみがΔLと一致する往復が監査点です。監査の手順は「242.2365 Nと言ったか」「0.7800 µmと言ったか」「σはLによらないと言ったか」です。</p>
+<div class="bridge"><strong>答え（⑨まで）：</strong>応力は力と面積で決まり、ひずみは材料を通り、伸びは硬さで決まり、降伏と座屈が式の上限を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 座屈はPcr=242.2365N・σcr=3.0843MPaで降伏荷重19634.9541Nの1.2337%（L=1.00mでは968.9461N、細長比800.0000）、自重の伸び0.7800µmは1273.2395µmに対して無視でき、振動はT=0.0709sでたわみ1.2732mmがΔLと一致、d×2でΔLは4分の1・L×2でΔLは2倍でσは127.3240MPaのまま、F=150Nは190.9859MPaで弾性範囲（安全率1.3090）を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：弾性と応力・ひずみを監査しました。①応力とひずみでは、σ = 127.3240 MPa が材料によらず、ε = 6.3662×10<sup>−4</sup> がEを通ることを見ました。②伸びとばね定数では、ΔL = 1.2732 mm と k = 78539.8163 N/m が材料と形状の積で決まることを見ました。③エネルギーでは、U = 0.0637 J と u = 40528.4735 J/m<sup>3</sup> の2経路が一致することを見ました。④直列と並列では、共通な量が規則を決めることを見ました。⑤降伏と熱応力では、F<sub>y</sub> = 196.3495 N でスライスが切り、熱応力120.0000 MPa がL<sub>0</sub>によらないことを見ました。⑥グラフでは、直線と上限と逆2乗を見ました。⑦罠では、半径・½・規則・単位・前提の8つの取り違えを数値で見ました。⑧逆算では、5経路で元の量に戻る往復を見ました。⑨変化と極限では、座屈242.2365 N と自重0.7800 µm と振動0.0709 s を見ました。硬さが伸びを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="bernoulli-continuity-audit-map.html">組み合わせ問題MP：切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MPとは違い、MPは速さが圧力を切り分ける監査で、本問は材料の硬さEが伸びを切り分ける監査です。MPの圧力は単位体積あたりのエネルギーで、本問のσは単位面積あたりの力であり、u = σ<sup>2</sup>/(2E) で結びます）、<a href="shm-audit-map.html">組み合わせ問題IQ：切り分けマップ第72問 単振動の監査——位相・エネルギー・周期は振幅でどう変わるか：切り分けマップ→位相の監査→エネルギーの配分監査→周期の監査→鉛直ばねの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IQとは違い、IQはkを与件として周期を監査する問題で、本問は材料と形状から k = EA/L<sub>0</sub> を導き、T = 2π√(m/k) へ渡す監査です）、<a href="work-energy-audit-map.html">組み合わせ問題IR：切り分けマップ第73問 仕事とエネルギーの監査——仕事は力×距離ではない、向きと経路で決まる：切り分けマップ→仕事の監査→運動エネルギー定理と重力の監査→ばねと摩擦の監査→仕事率の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IRとは違い、IRは仕事とエネルギーの監査で、本問の U = (1/2)FΔL はばねのエネルギーのスライスを材料から導いたもので、u = σ<sup>2</sup>/(2E) はその単位体積あたりの姿です）</p>
+<p>前問：<a href="bernoulli-continuity-audit-map.html">組み合わせ問題MP：切り分けマップ第175問 ベルヌーイと連続の式の監査——速さが圧力を切り分ける：切り分けマップ→連続の式の監査→ベルヌーイの監査→高さと速さの切り分けの監査→トリチェリと排水の監査→ピトー管と揚力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboElasticityStressStrainAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
