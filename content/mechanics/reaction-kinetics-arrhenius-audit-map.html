@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NB：切り分けマップ第187問 反応速度とアレニウスの監査——活性化エネルギーが温度感度を切り分ける：切り分けマップ→速度式と反応次数の監査→積分速度式と半減期の監査→アレニウス式の監査→触媒と平衡の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NB：切り分けマップ第187問 反応速度とアレニウスの監査——活性化エネルギーが温度感度を切り分ける：切り分けマップ→速度式と反応次数の監査→積分速度式と半減期の監査→アレニウス式の監査→触媒と平衡の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>反応速度とアレニウス式を監査します。設定はモデル値として明記します。気体定数はR=8.314 J/(mol・K)、一次反応の頻度因子はA=1.0000×10<sup>7</sup> s<sup>−1</sup>、活性化エネルギーはEa=50.0000 kJ/molです。速度式のスライスはv=k[A]<sup>2</sup>[B]、k=2.0000 L<sup>2</sup>/(mol<sup>2</sup>・s)、[A]=0.1000 mol/L、[B]=0.2000 mol/Lです。二次反応のスライスはk<sub>2</sub>=0.5000 L/(mol・s)、初濃度c<sub>0</sub>=0.1000 mol/Lです。平衡のスライスではMY（第184問）の300 Kでの平衡定数K=55.1084を橋渡し量として引き継ぎます。求めるものは、(1) 速度式と反応次数、(2) 積分速度式と半減期、(3) アレニウス式とQ<sub>10</sub>、(4) 触媒と平衡、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、v=<strong>0.0040 mol/(L・s)</strong>、300 Kでk=<strong>0.0197 s<sup>−1</sup></strong>・半減期<strong>35.2300 s</strong>、Q<sub>10</sub>（300→310 K）は<strong>1.9092</strong>です。核心は、<strong>活性化エネルギーが温度感度を切り分ける</strong>という切り分けです。MYとは違い、MYはΔGとKが反応の行き先を決める監査で、本問はkとEaが到達までの時間を決める監査です。IE（第60問）とは違い、IEは分子の衝突から圧力を導く監査で、本問は障壁を越える割合から速度定数を決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「10 K上げれば速度はちょうど2倍」</strong>という思い込みです。Q<sub>10</sub>はEaで決まり、Ea=40 kJ/molで1.6775、100 kJ/molで3.6449です。2つ目は、<strong>「触媒は平衡を生成物側へずらす」</strong>という思い込みです。触媒は正逆両方の障壁を下げ、Kは変わらず緩和時間だけが短くなります。3つ目は、<strong>「半減期はいつも初濃度によらない」</strong>という思い込みです。それは一次反応だけの性質で、二次反応ではc<sub>0</sub>を半分にすると半減期は20.0000 sから40.0000 sになります。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、v=k[A]<sup>2</sup>[B]、一次反応のc=c<sub>0</sub>exp(−kt)と半減期t<sub>1/2</sub>=ln2/k、二次反応の半減期1/(k<sub>2</sub>c<sub>0</sub>)、アレニウス式k=A exp(−Ea/RT)、平衡K=k<sub>f</sub>/k<sub>r</sub>と緩和時間τ=1/(k<sub>f</sub>+k<sub>r</sub>)、です。AとEaは温度によらないモデル値とし、逆反応・副反応・輸送律速は断りのない限り無視する理想化です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>反応速度</td><td>v=0.0040 mol/(L・s)</td><td>v=k[A]<sup>2</sup>[B]</td></tr>
+<tr><td>速度定数と半減期</td><td>k(300 K)=0.0197 s<sup>−1</sup>・35.2300 s</td><td>k=A exp(−Ea/RT)・ln2/k</td></tr>
+<tr><td>温度感度</td><td>Q<sub>10</sub>=1.9092（+90.9157%）</td><td>k(310 K)/k(300 K)</td></tr>
+<tr><td>触媒</td><td>Ea 50→40 kJ/molでk=1.0843 s<sup>−1</sup>（55.1084倍）</td><td>Kは不変・τだけ短縮</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="gibbs-equilibrium-audit-map.html">組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MYとは違い、MYはΔG°とKが平衡の行き先を決める監査で、本問はkとEaが到達までの時間を決める監査です。K=55.1084はMYの300 Kの値を橋渡し量として引き継ぎます）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（IEとは違い、IEは壁への分子の衝突から圧力を導く監査で、本問は障壁を越えるボルツマン因子から速度定数を決める監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で速度式と反応次数を監査します。③で積分速度式と半減期を監査します。④でアレニウス式を監査します。⑤で触媒と平衡を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。kとEaの2つの橋渡し量が8つの監査をつなぎます。濃度→速度、EaとT→k→半減期と進み、触媒が平衡へ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②速度式と反応次数の監査</td><td>v=k[A]<sup>2</sup>[B]</td><td>v 0.0040 mol/(L・s)</td><td><strong>0.0040</strong></td></tr>
+<tr><td>③積分速度式と半減期の監査</td><td>t<sub>1/2</sub>=ln2/k</td><td>半減期35.2300 s</td><td><strong>35.2300</strong></td></tr>
+<tr><td>④アレニウス式の監査</td><td>k=A exp(−Ea/RT)</td><td>k(300 K) 0.0197 s<sup>−1</sup></td><td><strong>0.0197</strong></td></tr>
+<tr><td>⑤触媒と平衡の監査</td><td>K=k<sub>f</sub>/k<sub>r</sub>・τ=1/(k<sub>f</sub>+k<sub>r</sub>)</td><td>触媒k 1.0843 s<sup>−1</sup></td><td><strong>1.0843</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>k−T・ln k−1/T・c/c<sub>0</sub>−t・半減期−T</td><td>傾き−6013.9524 K</td><td><strong>−6013.9524</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>+3.3333%対+90.9157%</td><td><strong>90.9157</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>Ea逆算49.6283 kJ/mol</td><td><strong>49.6283</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>T→∞・Ea→0・A×10</td><td>k上限1.0000×10<sup>7</sup> s<sup>−1</sup></td><td><strong>1.0000×10<sup>7</sup></strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-reactionKineticsArrheniusAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。v0.0040mol/(L·s)、半減期35.2300s、k0.0197/s、触媒k1.0843/s、傾き−6013.9524K、罠90.9157%、逆算49.6283kJ/mol、上限1.0000×10⁷/sと橋渡し量の棒（k・半減期・Q10・Ea）。"></svg>
+<script type="application/json" id="scene-reactionKineticsArrheniusAuditMap-map">{"type":"reactionKineticsArrheniusAuditMap","R":8.314,"A":10000000,"Ea":50000,"kRate":2.0,"concA":0.1,"concB":0.2,"k2":0.5,"c0":0.1,"Keq":55.1084,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② 速度式と反応次数の監査：指数が倍率を決める</h2>
+<p>速度式と反応次数を監査します。v=k[A]<sup>2</sup>[B]にk=2.0000 L<sup>2</sup>/(mol<sup>2</sup>・s)、[A]=0.1000 mol/L、[B]=0.2000 mol/Lを入れるとv=2.0000×0.1000<sup>2</sup>×0.2000=0.0040 mol/(L・s)です。[A]を2倍にするとvは0.0160 mol/(L・s)で4.0000倍、[B]を2倍にすると0.0080 mol/(L・s)で2.0000倍、両方2倍では0.0320 mol/(L・s)で8.0000倍です。次数は速度式の指数であり、一般には化学反応式の量論係数とは別物です（素反応でない限り、実験で決まります）。切り分けの核心は、濃度の変化が指数の分だけ増幅されて速度に現れることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>基準の速度</td><td>v=0.0040 mol/(L・s)</td><td>2.0000×0.1000<sup>2</sup>×0.2000</td></tr>
+<tr><td>[A]×2</td><td>0.0160 mol/(L・s)・4.0000倍</td><td>2次なので2<sup>2</sup>倍</td></tr>
+<tr><td>[B]×2</td><td>0.0080 mol/(L・s)・2.0000倍</td><td>1次なので2倍</td></tr>
+<tr><td>両方×2</td><td>0.0320 mol/(L・s)・8.0000倍</td><td>全体で3次</td></tr>
+</table>
+<svg class="fig" data-scene="scene-reactionKineticsArrheniusAuditMap-ratelaw" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="速度式と反応次数の監査。vは0.0040、[A]×2で0.0160、[B]×2で0.0080mol/(L·s)、倍率は4.0000・2.0000・8.0000倍、両方×2で0.0320mol/(L·s)。"></svg>
+<script type="application/json" id="scene-reactionKineticsArrheniusAuditMap-ratelaw">{"type":"reactionKineticsArrheniusAuditMap","R":8.314,"A":10000000,"Ea":50000,"kRate":2.0,"concA":0.1,"concB":0.2,"k2":0.5,"c0":0.1,"Keq":55.1084,"phase":"ratelaw"}</script>
+<p>速度式の監査をします。決め手は「指数が倍率になる」ことです。0.0040から0.0160・0.0080・0.0320への往復が監査点です。監査の手順は「次数は指数と言ったか」「量論係数とは別と言ったか」です。次の③では、速度定数から濃度の時間変化と半減期を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>v=0.0040 mol/(L・s)、倍率4.0000・2.0000・8.0000倍です。次の③では、積分速度式と半減期を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② v=k[A]²[B]=0.0040mol/(L·s)、[A]×2で0.0160・4.0000倍、[B]×2で0.0080・2.0000倍、両方×2で0.0320・8.0000倍、次数は指数で量論係数とは一般に別を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 積分速度式と半減期の監査：一次はc<sub>0</sub>によらない</h2>
+<p>積分速度式と半減期を監査します。一次反応ではc=c<sub>0</sub>exp(−kt)で、半減期はt<sub>1/2</sub>=ln2/kと初濃度c<sub>0</sub>によらなくなります。300 Kではk=0.0197 s<sup>−1</sup>なので半減期は35.2300 s、310 Kでは18.4532 s、290 Kでは70.3272 sです。残存率c/c<sub>0</sub>は0.5半減期で0.7071、1半減期で0.5000、2半減期で0.2500、3半減期で0.1250です。90%消費には117.0317 s（3.3219半減期）、99%消費には234.0634 s（6.6439半減期）かかり、モデルでは有限時間でちょうど0にはなりません。対照として二次反応（k<sub>2</sub>=0.5000 L/(mol・s)、c<sub>0</sub>=0.1000 mol/L）の半減期は1/(k<sub>2</sub>c<sub>0</sub>)=20.0000 sで、c<sub>0</sub>を半分にすると40.0000 sに伸びます。20.0000 s後の濃度は0.0500 mol/Lです。切り分けの核心は、半減期のc<sub>0</sub>依存性が反応次数で切り分けられることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>一次半減期</td><td>290 K 70.3272 s・300 K 35.2300 s・310 K 18.4532 s</td><td>ln2/k・c<sub>0</sub>によらない</td></tr>
+<tr><td>残存率</td><td>0.7071・0.5000・0.2500・0.1250</td><td>0.5・1・2・3半減期</td></tr>
+<tr><td>消費時間</td><td>90% 117.0317 s・99% 234.0634 s</td><td>6.6439半減期で99%</td></tr>
+<tr><td>二次反応</td><td>半減期20.0000 s・c<sub>0</sub>半分で40.0000 s</td><td>1/(k<sub>2</sub>c<sub>0</sub>)・c<sub>0</sub>に依存</td></tr>
+</table>
+<svg class="fig" data-scene="scene-reactionKineticsArrheniusAuditMap-halflife" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="積分速度式と半減期の監査。半減期は290Kで70.3272・300Kで35.2300・310Kで18.4532s、残存率は0.7071・0.5000・0.2500、90%消費117.0317s・99%消費234.0634s、二次半減期20.0000s。"></svg>
+<script type="application/json" id="scene-reactionKineticsArrheniusAuditMap-halflife">{"type":"reactionKineticsArrheniusAuditMap","R":8.314,"A":10000000,"Ea":50000,"kRate":2.0,"concA":0.1,"concB":0.2,"k2":0.5,"c0":0.1,"Keq":55.1084,"phase":"halflife"}</script>
+<p>半減期の監査をします。決め手は「一次はc<sub>0</sub>によらない」ことです。35.2300 sがln2/kに戻る往復と、二次反応20.0000→40.0000 sの判定が監査点です。監査の手順は「t<sub>1/2</sub>=ln2/kと言ったか」「99%は6.6439半減期と言ったか」です。次の④では、k自体の温度依存性を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>半減期35.2300 s（300 K）、残存率0.5000・0.2500です。次の④では、アレニウス式を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 一次半減期はln2/kでc0によらず290Kで70.3272s・300Kで35.2300s・310Kで18.4532s、残存率は0.5半減期で0.7071・1で0.5000・2で0.2500・3で0.1250、90%消費117.0317s・99%消費234.0634s（6.6439半減期）、二次半減期は20.0000sでc0半分では40.0000sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ アレニウス式の監査：Eaが温度感度を決める</h2>
+<p>アレニウス式を監査します。k=A exp(−Ea/RT)にA=1.0000×10<sup>7</sup> s<sup>−1</sup>、Ea=50.0000 kJ/molを入れると、kは290 Kで0.0099 s<sup>−1</sup>、300 Kで0.0197 s<sup>−1</sup>、310 Kで0.0376 s<sup>−1</sup>、320 Kで0.0689 s<sup>−1</sup>、350 Kで0.3449 s<sup>−1</sup>です。300 Kのボルツマン因子exp(−Ea/RT)は1.9675×10<sup>−9</sup>で、Ea/RT=20.0465です。試行のうち障壁を越えるのは約10<sup>9</sup>回に2回という切り分けで、Aは試行頻度とエントロピーをまとめた前因子です。Q<sub>10</sub>（300→310 K）は1.9092（+90.9157%）で、普遍の2ではありません。Ea=40 kJ/molでは1.6775、60 kJ/molでは2.1728、75 kJ/molでは2.6379、100 kJ/molでは3.6449と、Eaが大きいほど温度感度が強くなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>k(T)</td><td>290 K 0.0099・300 K 0.0197・310 K 0.0376・320 K 0.0689・350 K 0.3449 s<sup>−1</sup></td><td>A exp(−Ea/RT)</td></tr>
+<tr><td>ボルツマン因子</td><td>1.9675×10<sup>−9</sup>（300 K）・Ea/RT=20.0465</td><td>約10<sup>9</sup>回に2回</td></tr>
+<tr><td>Q<sub>10</sub>（Ea=50）</td><td>1.9092（+90.9157%）</td><td>普遍の2ではない</td></tr>
+<tr><td>Q<sub>10</sub>のEa依存</td><td>40で1.6775・60で2.1728・75で2.6379・100で3.6449</td><td>Ea大ほど感度大</td></tr>
+</table>
+<svg class="fig" data-scene="scene-reactionKineticsArrheniusAuditMap-arrhenius" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="アレニウス式の監査。Q10はEa40で1.6775・Ea50で1.9092・Ea60で2.1728・Ea75で2.6379・Ea100で3.6449倍、ボルツマン因子1.9675×10⁻⁹、Ea/RTは20.0465、k(350K)は0.3449/s。"></svg>
+<script type="application/json" id="scene-reactionKineticsArrheniusAuditMap-arrhenius">{"type":"reactionKineticsArrheniusAuditMap","R":8.314,"A":10000000,"Ea":50000,"kRate":2.0,"concA":0.1,"concB":0.2,"k2":0.5,"c0":0.1,"Keq":55.1084,"phase":"arrhenius"}</script>
+<p>アレニウス式の監査をします。決め手は「Eaが温度感度を決める」ことです。Q<sub>10</sub>が1.6775から3.6449まで動く往復と、ボルツマン因子1.9675×10<sup>−9</sup>の判定が監査点です。監査の手順は「k=A exp(−Ea/RT)と言ったか」「Tはケルビンと言ったか」です。次の⑤では、Eaを下げる触媒と平衡を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>k(300 K)=0.0197 s<sup>−1</sup>、Q<sub>10</sub>=1.9092、Ea=50.0000 kJ/molです。次の⑤では、触媒と平衡を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ kは290Kで0.0099・300Kで0.0197・310Kで0.0376・320Kで0.0689・350Kで0.3449/s、ボルツマン因子は300Kで1.9675×10⁻⁹・Ea/RT=20.0465、Q10は1.9092（+90.9157%）で普遍の2ではなくEa40で1.6775・60で2.1728・75で2.6379・100で3.6449を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 触媒と平衡の監査：行き先はK、時間はk</h2>
+<p>触媒と平衡を監査します。触媒でEaが50.0000から40.0000 kJ/molへ下がると、300 Kのkは1.0843 s<sup>−1</sup>となり、倍率はexp(10000/RT)=55.1084倍、半減期は0.6393 sです。同じkを無触媒で得るには375.0000 Kが必要で、Ea/Tの比が同じになる温度です。平衡のスライスでは、MYのK=55.1084（300 K）とk<sub>f</sub>=0.0197 s<sup>−1</sup>からk<sub>r</sub>=k<sub>f</sub>/K=3.5702×10<sup>−4</sup> s<sup>−1</sup>、緩和時間τ=1/(k<sub>f</sub>+k<sub>r</sub>)=49.9204 s、平衡組成x<sub>B,eq</sub>=0.9822です。触媒は正逆両方の障壁を同じだけ下げるのでKとx<sub>B,eq</sub>=0.9822は変わらず、τだけが0.9059 sに短くなります。切り分けの核心は、速度論が到達までの時間を、ΔGとKが行き先を決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>触媒の効果</td><td>k=1.0843 s<sup>−1</sup>・55.1084倍・半減期0.6393 s</td><td>Ea 50→40 kJ/mol・300 K</td></tr>
+<tr><td>同等の温度</td><td>無触媒375.0000 Kで同じk</td><td>Ea/Tの比が同じ</td></tr>
+<tr><td>平衡と緩和</td><td>k<sub>r</sub>=3.5702×10<sup>−4</sup> s<sup>−1</sup>・τ=49.9204 s・x<sub>B,eq</sub>=0.9822</td><td>K=55.1084（MY）</td></tr>
+<tr><td>触媒下の平衡</td><td>τ=0.9059 s・x<sub>B,eq</sub>=0.9822（不変）</td><td>Kは変わらない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-reactionKineticsArrheniusAuditMap-catalyst" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="触媒と平衡の監査。触媒kは1.0843・無触媒kは0.0197/s、倍率55.1084倍、緩和τは49.9204s・触媒τは0.9059s、xB,eqは0.9822、同等温度375.0000K、触媒半減期0.6393s、krは3.5702×10⁻⁴/s。"></svg>
+<script type="application/json" id="scene-reactionKineticsArrheniusAuditMap-catalyst">{"type":"reactionKineticsArrheniusAuditMap","R":8.314,"A":10000000,"Ea":50000,"kRate":2.0,"concA":0.1,"concB":0.2,"k2":0.5,"c0":0.1,"Keq":55.1084,"phase":"catalyst"}</script>
+<p>触媒と平衡の監査をします。決め手は「Kは不変、τだけ短縮」であることです。55.1084倍がexp(10000/RT)に戻る往復と、x<sub>B,eq</sub>=0.9822が変わらない判定が監査点です。監査の手順は「正逆両方の障壁が下がると言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>触媒k=1.0843 s<sup>−1</sup>、τ=49.9204→0.9059 s、x<sub>B,eq</sub>=0.9822です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 触媒でEa50→40kJ/molではk=1.0843/s・55.1084倍・半減期0.6393s、無触媒では375.0000Kで同じk、K=55.1084からkr=3.5702×10⁻⁴/s・τ=49.9204s・xB,eq=0.9822、触媒下ではτ=0.9059sでxB,eqは不変を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：ln k−1/Tだけが直線</h2>
+<p>グラフを監査します。Aはk−T図で、300 Kで0.0197 s<sup>−1</sup>、310 Kで0.0376 s<sup>−1</sup>、350 Kで0.3449 s<sup>−1</sup>を通る上に凸な指数関数であり、直線ではありません。Bはln k−1/T図で、傾き−Ea/R=−6013.9524 K、切片ln A=16.1181の直線となり、ln kは300 Kで−3.9284、310 Kで−3.2818です。Cはc/c<sub>0</sub>−t図で、半減期ごとに0.5000・0.2500・0.1250へ減る指数減衰です。Dは半減期−T図で、290 Kで70.3272 s、300 Kで35.2300 s、310 Kで18.4532 sと急に短くなります。Bだけが直線になることが、EaとAを分けて読み取る監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: k−T</td><td>0.0197・0.0376・0.3449 s<sup>−1</sup>（凸な指数）</td><td>直線ではない</td></tr>
+<tr><td>B: ln k−1/T</td><td>傾き−6013.9524 K・切片16.1181（直線）</td><td>ln k=−3.9284・−3.2818</td></tr>
+<tr><td>C: c/c<sub>0</sub>−t</td><td>0.5000・0.2500・0.1250（指数減衰）</td><td>半減期ごと</td></tr>
+<tr><td>D: 半減期−T</td><td>70.3272・35.2300・18.4532 s</td><td>ln2/k</td></tr>
+</table>
+<svg class="fig" data-scene="scene-reactionKineticsArrheniusAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはk−T（0.0197・0.0376・0.3449）、Bはln k−1/T（−3.9284・−3.2818・−1.0646）、Cはc/c0−t（0.5000・0.2500・0.1250）、Dは半減期−T（70.3272・35.2300・18.4532）。"></svg>
+<script type="application/json" id="scene-reactionKineticsArrheniusAuditMap-graph">{"type":"reactionKineticsArrheniusAuditMap","R":8.314,"A":10000000,"Ea":50000,"kRate":2.0,"concA":0.1,"concB":0.2,"k2":0.5,"c0":0.1,"Keq":55.1084,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Bの傾きが−Ea/Rに戻る往復、Aが凸である判定、Cの点が半減期の倍数に付く判定が監査点です。監査の手順は「ln k−1/Tだけが直線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点0.3449 s<sup>−1</sup>、Bの傾き−6013.9524 K、Cの点0.5000、Dの点35.2300 sです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはk−Tの凸な指数で0.0197・0.0376・0.3449/s、Bはln k−1/T直線で傾き−6013.9524K・切片16.1181・ln kは−3.9284・−3.2818、Cはc/c0−t指数減衰で0.5000・0.2500・0.1250、Dは半減期−Tで70.3272・35.2300・18.4532sを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：単位・線形化・普遍化の取り違え</h2>
+<p>罠を監査します。罠①は指数に摂氏を代入することです。27（℃）を入れるとボルツマン因子は正しい値の9.3709×10<sup>−89</sup>倍となり、実質0です。Tはケルビンでなければなりません。罠②は+10 Kを線形に予想することです。+3.3333%となりますが、正しくは+90.9157%です。罠③はEaを2倍にするとkが半分になるとすることです。正しい比は1.9675×10<sup>−9</sup>です。罠④はQ<sub>10</sub>がいつもちょうど2とすることです。本問では1.9092で、Eaにより1.6775から3.6449まで動きます。罠⑤は触媒がKを55.1084倍にずらすとすることです。正しくはKの比は1.0000で、τが49.9204 sから0.9059 sへ短くなるだけです。罠⑥は半減期がいつもc<sub>0</sub>によらないとすることです。二次反応ではc<sub>0</sub>半分で20.0000 sから40.0000 sになります。罠⑦は2半減期で完全に消費されるとすることです。正しくは0.2500が残り、99%消費には6.6439半減期が要ります。罠⑧はAの増大とEaの低下を混同することです。A×10は300 KではEaを25.0000 kJ/mol下げることではなく、RT ln10=5.7431 kJ/mol下げることと等価で、しかも温度感度Q<sub>10</sub>への効き方が違います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①摂氏代入</td><td>9.3709×10<sup>−89</sup>倍（正1.0000倍）</td><td>Tはケルビン</td></tr>
+<tr><td>②線形予想</td><td>+3.3333%（正+90.9157%）</td><td>指数関数的</td></tr>
+<tr><td>③Ea2倍</td><td>0.5000倍（正1.9675×10<sup>−9</sup>倍）</td><td>指数の中のEa</td></tr>
+<tr><td>④Q<sub>10</sub>=2</td><td>2.0000（正1.9092）</td><td>Eaで決まる</td></tr>
+<tr><td>⑤触媒とK</td><td>55.1084倍（正1.0000倍）</td><td>τだけ短縮</td></tr>
+<tr><td>⑥半減期一定</td><td>20.0000 s（正40.0000 s）</td><td>二次はc<sub>0</sub>依存</td></tr>
+<tr><td>⑦2半減期</td><td>0.0000（正0.2500残存）</td><td>99%は6.6439半減期</td></tr>
+<tr><td>⑧AとEa混同</td><td>25.0000 kJ/mol（正5.7431 kJ/mol）</td><td>A×10≡RT ln10</td></tr>
+</table>
+<svg class="fig" data-scene="scene-reactionKineticsArrheniusAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①9.3709×10⁻⁸⁹対1.0000、②3.3333%対90.9157%、③0.5000対1.9675×10⁻⁹、④2.0000対1.9092、⑤55.1084倍対1.0000倍、⑥20.0000s対40.0000s、⑦0.0000対0.2500、⑧25.0000kJ/mol対5.7431kJ/mol。"></svg>
+<script type="application/json" id="scene-reactionKineticsArrheniusAuditMap-trap">{"type":"reactionKineticsArrheniusAuditMap","R":8.314,"A":10000000,"Ea":50000,"kRate":2.0,"concA":0.1,"concB":0.2,"k2":0.5,"c0":0.1,"Keq":55.1084,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。単位・線形化・普遍化という取り違えの種類の往復が監査点です。監査の手順は「Tはケルビンと言ったか」「Q<sub>10</sub>はEaで決まると言ったか」「触媒はKを変えないと言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは+3.3333%・2.0000、正しい値は+90.9157%・1.9092です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 摂氏27を代入して9.3709×10⁻⁸⁹倍として（正1.0000倍）、+10Kを+3.3333%として（正+90.9157%）、Ea2倍で0.5000倍として（正1.9675×10⁻⁹倍）、Q10を2.0000として（正1.9092）、触媒でKが55.1084倍として（正1.0000倍）、半減期一定で20.0000sとして（正40.0000s）、2半減期で0.0000として（正0.2500）、A×10をEa25.0000kJ/mol低下として（正5.7431kJ/mol）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：比と半減期からEaとkへ戻る</h2>
+<p>逆算測定を監査します。k(310 K)/k(300 K)が1.9000と測れたら、2点アレニウス式ln(k<sub>2</sub>/k<sub>1</sub>)=−(Ea/R)(1/T<sub>2</sub>−1/T<sub>1</sub>)からEa=49.6283 kJ/molと逆算でき、モデル値50.0000 kJ/molに近くなります。厳密な比1.9092を使えば50.0000 kJ/molに戻ります。半減期35.2300 sが測れればk=ln2/35.2300=0.0197 s<sup>−1</sup>です。ln k−1/T直線の傾き−6013.9524 KからEa=−R×傾き、切片16.1181からAが読み取れます。測定した比と時間がEaとkを決めることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Ea逆算</td><td>49.6283 kJ/mol（モデル50.0000 kJ/mol）</td><td>測定比1.9000</td></tr>
+<tr><td>k逆算</td><td>0.0197 s<sup>−1</sup></td><td>半減期35.2300 sからln2/t<sub>1/2</sub></td></tr>
+<tr><td>直線の読み取り</td><td>傾き−6013.9524 K・切片16.1181</td><td>Ea=−R×傾き・ln A</td></tr>
+</table>
+<svg class="fig" data-scene="scene-reactionKineticsArrheniusAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。逆算Ea49.6283・モデルEa50.0000kJ/mol、測定比1.9000倍、半減期からk0.0197/s、半減期35.2300s、傾き−6013.9524K、切片16.1181。"></svg>
+<script type="application/json" id="scene-reactionKineticsArrheniusAuditMap-inverse">{"type":"reactionKineticsArrheniusAuditMap","R":8.314,"A":10000000,"Ea":50000,"kRate":2.0,"concA":0.1,"concB":0.2,"k2":0.5,"c0":0.1,"Keq":55.1084,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。49.6283 kJ/molが50.0000 kJ/molの近似である判定と、傾き−6013.9524 Kの換算が監査点です。監査の手順は「2点アレニウス式と言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>Ea逆算49.6283 kJ/mol、k=0.0197 s<sup>−1</sup>、傾き−6013.9524 Kです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定比1.9000からEa逆算49.6283kJ/mol（モデル50.0000kJ/mol・厳密な比1.9092で戻る）、半減期35.2300sからk=0.0197/s、傾き−6013.9524Kと切片16.1181からEaとAを読み取るを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：上限Aと温度感度の切り分け</h2>
+<p>変化と極限を監査します。T→∞ではexp(−Ea/RT)→1となり、モデルではkはA=1.0000×10<sup>7</sup> s<sup>−1</sup>に頭打ちし、半減期の下限は6.9315×10<sup>−8</sup> sです。ただし実在の系では拡散や輸送の律速が上限を決めるので、これはモデルの適用限界です。T→0ではkは指数関数的に0へ近づきます。Ea→0でもk→Aとなり、Q<sub>10</sub>→1.0000で温度感度が消えます。Aを10倍にするとkは10.0000倍になりますが、比ではAが消えるのでQ<sub>10</sub>=1.9092は変わりません。一方、EaをRT ln10=5.7431 kJ/mol下げても300 Kでは同じ10.0000倍ですが、Ea自体が変わるのでQ<sub>10</sub>は変わります。同じkでも温度感度が違うことが、AとEaの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>T→∞の上限</td><td>k→1.0000×10<sup>7</sup> s<sup>−1</sup>・半減期下限6.9315×10<sup>−8</sup> s</td><td>実在は拡散律速が上限</td></tr>
+<tr><td>T→0・Ea→0</td><td>k→0（指数関数的）・k→AでQ<sub>10</sub>→1.0000</td><td>温度感度が消える</td></tr>
+<tr><td>A×10</td><td>k 10.0000倍・Q<sub>10</sub>=1.9092（不変）</td><td>比でAが消える</td></tr>
+<tr><td>Ea低下との交換</td><td>Ea−5.7431 kJ/molでも10.0000倍</td><td>ただしQ<sub>10</sub>は変わる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-reactionKineticsArrheniusAuditMap-varylimit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。k上限1.0000×10⁷/s、半減期下限6.9315×10⁻⁸s、Ea0のQ10は1.0000倍、A×10倍率10.0000倍・Ea低下倍率10.0000倍・A×10のQ10は1.9092倍、k(350K)0.3449/s、同等温度375.0000K、RTln10は5.7431kJ/mol。"></svg>
+<script type="application/json" id="scene-reactionKineticsArrheniusAuditMap-varylimit">{"type":"reactionKineticsArrheniusAuditMap","R":8.314,"A":10000000,"Ea":50000,"kRate":2.0,"concA":0.1,"concB":0.2,"k2":0.5,"c0":0.1,"Keq":55.1084,"phase":"varylimit"}</script>
+<p>変化と極限の監査をします。決め手は「上限はA」と「AはQ<sub>10</sub>を変えずEaは変える」ことです。A×10とEa−5.7431 kJ/molの往復と、拡散律速という適用限界の判定が監査点です。監査の手順は「T→∞でk→Aと言ったか」「比でAが消えると言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>活性化エネルギーが温度感度を切り分けます。EaがQ<sub>10</sub>を決め、Aが上限を決め、Kが行き先を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ T→∞でk→A=1.0000×10⁷/s・半減期下限6.9315×10⁻⁸s（実在は拡散律速が上限）、T→0でk→0、Ea→0でk→A・Q10→1.0000、A×10でkは10.0000倍だがQ10=1.9092は不変、Ea−5.7431kJ/molでも10.0000倍だがQ10は変わるを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：反応速度とアレニウス式を監査しました。②速度式では、指数が倍率を決めることを見ました。③半減期では、一次はc<sub>0</sub>によらず二次は依存することを見ました。④アレニウス式では、EaがQ<sub>10</sub>を決めることを見ました。⑤触媒と平衡では、Kは不変でτだけが短くなることを見ました。⑥グラフでは、ln k−1/Tだけが直線になることを見ました。⑦罠では、単位・線形化・普遍化など8つの取り違えを数値で見ました。⑧逆算では、比と半減期からEaとkへ戻る往復を見ました。⑨変化と極限では、上限Aと温度感度の切り分けを見ました。活性化エネルギーが温度感度を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="gibbs-equilibrium-audit-map.html">組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MYとは違い、MYはΔG°とKが平衡の行き先を決める監査で、本問はkとEaが到達までの時間を決める監査です。K=55.1084はMYの300 Kの値を橋渡し量として引き継ぎます）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（IEとは違い、IEは壁への分子の衝突から圧力を導く監査で、本問は障壁を越えるボルツマン因子から速度定数を決める監査です）</p>
+<p>前問：<a href="electrolysis-faraday-audit-map.html">組み合わせ問題NA：切り分けマップ第186問 電気分解とファラデーの法則の監査——電荷が物質量を切り分ける：切り分けマップ→ファラデーの法則の監査→直列セルの監査→水の電気分解と気体の監査→エネルギーと効率の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboReactionKineticsArrheniusAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
