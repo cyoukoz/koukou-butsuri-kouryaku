@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MW：切り分けマップ第182問 沸点上昇と凝固点降下の監査——溶質が相平衡を切り分ける：切り分けマップ→蒸気圧降下の監査→沸点上昇の監査→凝固点降下の監査→電解質とi因子の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MW：切り分けマップ第182問 沸点上昇と凝固点降下の監査——溶質が相平衡を切り分ける：切り分けマップ→蒸気圧降下の監査→沸点上昇の監査→凝固点降下の監査→電解質とi因子の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>沸点上昇と凝固点降下を監査します。設定は、不揮発性の溶質を水に溶かした希薄溶液で、溶質が蒸気圧を下げ、その分だけ沸点が上がり凝固点が下がります。モデルは希薄溶液の束一的性質で、定数はモデル値として R = 8.314 J/(mol·K)、水のモル質量 Mw = 0.018 kg/mol（18 g/mol）、ΔHvap = 2260000 J/kg（モル換算40680.0000 J/mol）、ΔHfus = 334000 J/kg（モル換算6012.0000 J/mol）、T0 = 373.15 K、Tf = 273.15 K、p0 = 101325 Pa、c(水) = 4200 J/(kg·K) と明記します。与える定数は Kb = 0.512 K·kg/mol、Kf = 1.86 K·kg/mol で、理論値 Kb = 0.5122、Kf = 1.8572 と丸めの範囲で一致することを監査します。基準溶液はグルコース（M = 180 g/mol、非電解質）90 g を水500 g に溶かしたもので、n = 0.5000 mol、質量モル濃度 m = 1.0000 mol/kg です。求めるものは、(1) 蒸気圧降下、(2) 沸点上昇、(3) 凝固点降下、(4) 電解質とi因子、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、蒸気圧降下は <strong>1791.6012 Pa</strong>、沸点は <strong>100.5120℃</strong>、凝固点は <strong>−1.8600℃</strong>、NaClのi因子は <strong>1.8710</strong>、未知物質のモル質量は <strong>180.0000 g/mol</strong> です。核心は、<strong>溶質が相平衡を切り分ける</strong>という切り分けです。MV（第181問）とは違い、MVは温度が純水の蒸気圧を決める監査で、本問は溶質が蒸気圧を下げて相平衡の温度をずらす監査です。MU（第180問）とは違い、MUは膜を介した溶媒流の監査で、本問は膜なしで相の温度がずれる監査です。IJ（第65問）とは違い、IJは相転移の熱量と横ばいの監査で、本問は横ばいの温度そのものが溶質でずれる監査です。IZ（第81問）とは違い、IZは pV = nRT の経路の監査で、本問は溶液の相平衡の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「濃度は mol/L で測る」こと</strong>です。束一的性質の濃度は溶媒1 kg あたりの質量モル濃度 m で、1 mol/L の溶液（密度モデルで水890 g/L）では真の m = 1.1236 mol/kg となり、ΔTf = 2.0899 K と1.8600 K からずれます。2つ目は、<strong>「溶質の種類で ΔT が変わる」こと</strong>です。グルコースでも尿素でも m = 1.0000 なら ΔTf = 1.8600 K で、効くのは粒子数だけです（電解質は粒子数が増えます）。3つ目は、<strong>「塩を入れ続ければいくらでも下がる」こと</strong>です。NaCl–水の共晶点 −21.1000℃ が下限で、それ以上は塩が析出して温度は下がりません。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、ラウールの法則 p = (1 − x)p0（Δp = x·p0、x は溶質のモル分率）、質量モル濃度 m = n/（溶媒の質量[kg]）、沸点上昇 ΔTb = Kb·m、凝固点降下 ΔTf = Kf·m、電解質では ΔT = i·K·m（i = 1 + (ν − 1)α）、浸透圧 π = i·cRT、Kb の理論値 R·T0<sup>2</sup>·Mw/ΔHvap、Kf の理論値 R·Tf<sup>2</sup>·Mw/ΔHfus、です。表示は原則として小数4桁（モル分率は6桁）とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。直線 ΔT = K·m は希薄近似で、共晶点より下では液体が存在せずモデルの適用外です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>蒸気圧降下（m=1.0000）</td><td>Δp=1791.6012 Pa・p=99533.3988 Pa</td><td>Δp=x·p0</td></tr>
+<tr><td>沸点上昇と凝固点降下</td><td>100.5120℃・−1.8600℃</td><td>ΔTb=Kb·m・ΔTf=Kf·m</td></tr>
+<tr><td>NaClのi因子</td><td>i=1.8710・α=0.8710</td><td>実測ΔTf/Kf</td></tr>
+<tr><td>逆算したモル質量</td><td>180.0000 g/mol（2経路）</td><td>ΔTf・ΔTbから</td></tr>
+<tr><td>共晶点（下限）</td><td>−21.1000℃・331.8145 g/kg</td><td>これ以上は析出</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="vapor-pressure-audit-map.html">組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MVとは違い、MVは温度が純水の蒸気圧を決める監査で、本問は溶質が蒸気圧を下げて相平衡の温度をずらす監査です。橋渡し量はpsatとdp/dTで、MVの傾き3563.5795Pa/Kを使います）、<a href="osmosis-audit-map.html">組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（MUとは違い、MUは膜を介した溶媒流の監査で、本問は膜なしで相の温度がずれる監査です。i因子は両問で同じ量として引き継ぎます。MUのi=1.8692は実測π=466000Paの別条件の値で、本問のi=1.8710はΔTf=3.4800Kの実測条件の値であり、条件が違います）、<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（IJとは違い、IJは相転移の熱量と横ばいの監査で、本問は横ばいの温度そのものが溶質でずれる監査です）、<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZはpV=nRTの経路の監査で、本問は溶液の相平衡の監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で蒸気圧降下を監査します。③で沸点上昇を監査します。④で凝固点降下を監査します。⑤で電解質とi因子を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。m・x・Δp・i・Kb/Kf の5つの橋渡し量が8つの監査をつなぎます。溶質→x→Δpと進み、Δpが沸点上昇・凝固点降下・浸透圧へ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②蒸気圧降下の監査</td><td>Δp=x·p0</td><td>Δp=1791.6012 Pa</td><td><strong>1791.6012</strong></td></tr>
+<tr><td>③沸点上昇の監査</td><td>ΔTb=Kb·m</td><td>沸点100.5120℃</td><td><strong>100.5120</strong></td></tr>
+<tr><td>④凝固点降下の監査</td><td>ΔTf=Kf·m</td><td>凝固点−1.8600℃</td><td><strong>−1.8600</strong></td></tr>
+<tr><td>⑤電解質とi因子の監査</td><td>ΔT=i·K·m</td><td>i=1.8710</td><td><strong>1.8710</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>p–T曲線とΔT–m直線</td><td>傾き比3.6328</td><td><strong>3.6328</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>質量分率で8.6271倍</td><td><strong>8.6271</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>M=180.0000 g/mol</td><td><strong>180.0000</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>凍結防止・近似破綻・共晶点</td><td>0.7000 atmで90.6123℃</td><td><strong>90.6123</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-colligativePropertiesAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Δp=1791.6012Pa、沸点100.5120℃、凝固点−1.8600℃、i=1.8710、傾き比3.6328、罠8.6271倍、逆算180.0000g/mol、90.6123℃と橋渡し量の棒（Δp・ΔTf・ΔTb・i）。"></svg>
+<script type="application/json" id="scene-colligativePropertiesAuditMap-map">{"type":"colligativePropertiesAuditMap","R":8.314,"Mw":0.018,"dHvap":40680,"dHfus":6012,"T0":373.15,"Tf":273.15,"p0":101325,"Kb":0.512,"Kf":1.86,"cWater":4200,"LfusKg":334000,"LvapKg":2260000,"Rv":461.5,"Mglu":180,"MNaCl":58.5,"Meg":62,"dTfMeas":3.48,"cPi":1000,"Tpi":300,"rhoW":1000,"gPi":9.8,"eutecticC":-21.1,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② 蒸気圧降下の監査：溶質が蒸気圧を下げる</h2>
+<p>蒸気圧降下を監査します。水1 kg は 1/0.018 = 55.5556 mol です。m = 1.0000 mol/kg では溶質のモル分率は x = 1/(1 + 55.5556) = 0.017682 です。ラウールの法則により100℃で Δp = x·p0 = 1791.6012 Pa、溶液の蒸気圧は p = 99533.3988 Pa です。MVのクラウジウス–クラペイロン傾き dp/dT = p0·(L/Rv)/T0<sup>2</sup> = 3563.5795 Pa/K（L/Rv = 4897.0748 K）を使うと、Δp から ΔTb = 1791.6012/3563.5795 = 0.5028 K と戻ります。Kb経路の0.5120 K との差1.8060%（(0.5120 − 0.5028)/0.5120）は希薄近似 x ≈ m·Mw = 0.018000（厳密値0.017682との比0.9823）で説明できます。近似側では ΔTb = 0.5118 K です。差の帰属は希薄近似であり、結論は「2経路は近似の範囲で一致」です。切り分けの核心は、Δp がモル分率で決まることです。x から Δp、Δp から ΔTb への往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>モル分率x</td><td>0.017682（近似0.018000・比0.9823）</td><td>m/(m+55.5556)</td></tr><tr><td>Δpとp</td><td>1791.6012 Pa・99533.3988 Pa</td><td>x·p0・p0−Δp</td></tr><tr><td>ΔTbの2経路</td><td>0.5028 K（傾き）・0.5118 K（近似）・0.5120 K（Kb）</td><td>Δp/(dp/dT)</td></tr><tr><td>差の帰属</td><td>1.8060%・希薄近似</td><td>近似の範囲で一致</td></tr>
+</table>
+<svg class="fig" data-scene="scene-colligativePropertiesAuditMap-raoult" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="蒸気圧降下の監査。x=0.017682、Δp=1791.6012Pa、dp/dT=3563.5795Pa/K、ΔTbは傾き経路0.5028K・近似経路0.5118K・Kb経路0.5120K。"></svg>
+<script type="application/json" id="scene-colligativePropertiesAuditMap-raoult">{"type":"colligativePropertiesAuditMap","R":8.314,"Mw":0.018,"dHvap":40680,"dHfus":6012,"T0":373.15,"Tf":273.15,"p0":101325,"Kb":0.512,"Kf":1.86,"cWater":4200,"LfusKg":334000,"LvapKg":2260000,"Rv":461.5,"Mglu":180,"MNaCl":58.5,"Meg":62,"dTfMeas":3.48,"cPi":1000,"Tpi":300,"rhoW":1000,"gPi":9.8,"eutecticC":-21.1,"phase":"raoult"}</script>
+<p>蒸気圧降下の監査をします。決め手は「モル分率と蒸気圧の切り分け」です。Δp = 1791.6012 Pa が x·p0 に戻る往復と、差1.8060%の帰属が希薄近似である判定が監査点です。監査の手順は「xはモル分率と言ったか」「Δpはx·p0と言ったか」「差は希薄近似と言ったか」です。次の③では、この Δp が沸点をどれだけ上げるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>x = 0.017682、Δp = 1791.6012 Pa、dp/dT = 3563.5795 Pa/K、傾き経路の ΔTb = 0.5028 K です。次の③では、沸点上昇を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 水1kgは55.5556mol、x=0.017682（近似0.018000・比0.9823）、Δp=1791.6012Pa・p=99533.3988Pa、dp/dT=3563.5795Pa/KからΔTb=0.5028K、近似経路0.5118K・Kb経路0.5120K、差1.8060%は希薄近似で2経路は近似の範囲で一致を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 沸点上昇の監査：蒸気圧が下がった分だけ沸点が上がる</h2>
+<p>沸点上昇を監査します。沸点上昇は ΔTb = Kb·m です。Kbの理論値は R·T0<sup>2</sup>·Mw/ΔHvap = 0.5122 K·kg/mol で、与える0.512と丸めの範囲で一致します。基準溶液（m = 1.0000）では ΔTb = 0.5120 K で沸点は100.5120℃です。m = 0.5000 では0.2560 K、m = 2.0000 では1.0240 K、m = 4.0000 では2.0480 K です（直線は希薄の範囲）。厳密にラウールとクラウジウス–クラペイロンで解くと溶液の沸点は100.5079℃で、Kb経路との差0.0041 K は線形近似の分です。切り分けの核心は、蒸気圧が下がるので沸点は上がることです。ΔTb が Kb·m に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Kb理論値</td><td>0.5122 K·kg/mol（与える0.512）</td><td>R·T0²·Mw/ΔHvap</td></tr><tr><td>ΔTb</td><td>0.2560・0.5120・1.0240・2.0480 K（m=0.5・1・2・4）</td><td>Kb·m</td></tr><tr><td>沸点</td><td>100.5120℃（厳密100.5079℃）</td><td>100+ΔTb</td></tr>
+</table>
+<svg class="fig" data-scene="scene-colligativePropertiesAuditMap-boil" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="沸点上昇の監査。Kb理論値0.5122、ΔTbはm=0.5000で0.2560K・1.0000で0.5120K・2.0000で1.0240K・4.0000で2.0480K、沸点100.5120℃。"></svg>
+<script type="application/json" id="scene-colligativePropertiesAuditMap-boil">{"type":"colligativePropertiesAuditMap","R":8.314,"Mw":0.018,"dHvap":40680,"dHfus":6012,"T0":373.15,"Tf":273.15,"p0":101325,"Kb":0.512,"Kf":1.86,"cWater":4200,"LfusKg":334000,"LvapKg":2260000,"Rv":461.5,"Mglu":180,"MNaCl":58.5,"Meg":62,"dTfMeas":3.48,"cPi":1000,"Tpi":300,"rhoW":1000,"gPi":9.8,"eutecticC":-21.1,"phase":"boil"}</script>
+<p>沸点上昇の監査をします。決め手は「蒸気圧降下と沸点上昇の切り分け」です。Kb理論値0.5122が与える値に戻る往復と、蒸気圧が下がるので沸点が上がる判定が監査点です。監査の手順は「ΔTb=Kb·mと言ったか」「mは溶媒1kgあたりと言ったか」「直線は希薄近似と言ったか」です。次の④では、同じ溶質が凝固点を下げる側を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Kb = 0.5122 K·kg/mol（理論値）、ΔTb = 0.5120 K、沸点100.5120℃です。次の④では、凝固点降下を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Kb理論値0.5122K·kg/mol（与える0.512と一致）、ΔTbはm=0.5000で0.2560K・1.0000で0.5120K・2.0000で1.0240K・4.0000で2.0480K、沸点100.5120℃（厳密100.5079℃）を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 凝固点降下の監査：同じxでも凍る側が大きくずれる</h2>
+<p>凝固点降下を監査します。凝固点降下は ΔTf = Kf·m です。Kfの理論値は R·Tf<sup>2</sup>·Mw/ΔHfus = 1.8572 K·kg/mol で、与える1.86と丸めの範囲で一致します。基準溶液では ΔTf = 1.8600 K で凝固点は −1.8600℃です。m = 0.5000 では0.9300 K、m = 2.0000 では3.7200 K、m = 4.0000 では7.4400 K です。Kf &gt; Kb の理由は ΔHfus &lt; ΔHvap（6012 J/mol 対40680 J/mol）で、同じ x でも凍る側の方が温度が大きくずれます。冷却曲線も見ます。溶液500 g を50 W で冷やすと20℃→−1.8600℃ の冷却に45906.0000 J（918.1200 s）、凝固の横ばいに167000.0000 J（3340.0000 s、冷却の3.6379倍）かかります。純水の冷却は840.0000 s で横ばいは0.0000℃です。切り分けの核心は、横ばいの温度そのものが溶質でずれることです。ΔTf が Kf·m に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Kf理論値</td><td>1.8572 K·kg/mol（与える1.86）</td><td>R·Tf²·Mw/ΔHfus</td></tr><tr><td>ΔTf</td><td>0.9300・1.8600・3.7200・7.4400 K（m=0.5・1・2・4）</td><td>Kf·m</td></tr><tr><td>冷却曲線</td><td>冷却918.1200 s・横ばい3340.0000 s（3.6379倍）</td><td>Q/P</td></tr><tr><td>Kf&gt;Kbの理由</td><td>6012 &lt; 40680 J/mol</td><td>ΔHfus&lt;ΔHvap</td></tr>
+</table>
+<svg class="fig" data-scene="scene-colligativePropertiesAuditMap-freeze" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="凝固点降下の監査。Kf理論値1.8572、ΔTfは0.9300・1.8600・3.7200・7.4400K、冷却曲線の横ばいは純水0.0000℃・溶液−1.8600℃、冷却918.1200s。"></svg>
+<script type="application/json" id="scene-colligativePropertiesAuditMap-freeze">{"type":"colligativePropertiesAuditMap","R":8.314,"Mw":0.018,"dHvap":40680,"dHfus":6012,"T0":373.15,"Tf":273.15,"p0":101325,"Kb":0.512,"Kf":1.86,"cWater":4200,"LfusKg":334000,"LvapKg":2260000,"Rv":461.5,"Mglu":180,"MNaCl":58.5,"Meg":62,"dTfMeas":3.48,"cPi":1000,"Tpi":300,"rhoW":1000,"gPi":9.8,"eutecticC":-21.1,"phase":"freeze"}</script>
+<p>凝固点降下の監査をします。決め手は「潜熱と温度のずれの切り分け」です。Kf理論値1.8572が与える値に戻る往復と、横ばいが −1.8600℃ にずれる判定が監査点です。監査の手順は「ΔTf=Kf·mと言ったか」「Kf&gt;KbはΔHfus&lt;ΔHvapと言ったか」「横ばいの温度がずれたと言ったか」です。次の⑤では、電解質で粒子数が増える場合を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Kf = 1.8572 K·kg/mol（理論値）、ΔTf = 1.8600 K、凝固点 −1.8600℃、横ばい3340.0000 s です。次の⑤では、電解質とi因子を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Kf理論値1.8572K·kg/mol（与える1.86と一致）、ΔTfは0.9300・1.8600・3.7200・7.4400K、凝固点−1.8600℃、Kf&gt;KbはΔHfus&lt;ΔHvap（6012対40680）、冷却45906.0000J・918.1200s、横ばい167000.0000J・3340.0000s（3.6379倍）を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 電解質とi因子の監査：効くのは粒子数</h2>
+<p>電解質とi因子を監査します。NaCl（58.5 g/mol）の m = 1.0000 mol/kg では、理想 i = 2 で ΔTb = 1.0240 K、ΔTf = 3.7200 K です。実測 ΔTf = 3.4800 K からは i = 3.4800/1.86 = 1.8710、電離度 α = i − 1 = 0.8710（ν = 2）と戻ります。浸透圧経路（MU引き継ぎ）でも確かめます。c = 1000 mol/m<sup>3</sup>、T = 300 K で π = i·cRT は、理想 i = 2 で4988400.0000 Pa、i = 1.8710 で4666567.7419 Pa（水柱476.1804 m、ρ = 1000 kg/m<sup>3</sup>・g = 9.8 で換算した値として明記します）です。π から逆算した i も1.8710で2経路が一致します。CaCl<sub>2</sub>（ν = 3）の m = 1.0000 理想では ΔTf = 5.5800 K、ΔTb = 1.5360 K です。切り分けの核心は、効くのが粒子数であることです。2経路で i が戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>NaCl理想（i=2）</td><td>ΔTb=1.0240 K・ΔTf=3.7200 K</td><td>i·K·m</td></tr><tr><td>実測とi</td><td>ΔTf=3.4800 K・i=1.8710・α=0.8710</td><td>ΔTf/Kf</td></tr><tr><td>浸透圧経路</td><td>4988400.0000 Pa・4666567.7419 Pa・476.1804 m</td><td>i·cRT・π/(ρg)</td></tr><tr><td>CaCl₂（ν=3）</td><td>ΔTf=5.5800 K・ΔTb=1.5360 K</td><td>粒子数が効く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-colligativePropertiesAuditMap-electrolyte" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電解質とi因子の監査。NaCl理想ΔTf=3.7200K・実測3.4800K・i=1.8710、πは4988400.0000Paと4666567.7419Pa、CaCl₂は5.5800K。"></svg>
+<script type="application/json" id="scene-colligativePropertiesAuditMap-electrolyte">{"type":"colligativePropertiesAuditMap","R":8.314,"Mw":0.018,"dHvap":40680,"dHfus":6012,"T0":373.15,"Tf":273.15,"p0":101325,"Kb":0.512,"Kf":1.86,"cWater":4200,"LfusKg":334000,"LvapKg":2260000,"Rv":461.5,"Mglu":180,"MNaCl":58.5,"Meg":62,"dTfMeas":3.48,"cPi":1000,"Tpi":300,"rhoW":1000,"gPi":9.8,"eutecticC":-21.1,"phase":"electrolyte"}</script>
+<p>電解質とi因子の監査をします。決め手は「粒子数とi因子の切り分け」です。π経路でも i = 1.8710 に戻る往復と、CaCl<sub>2</sub>で ΔTf が大きくなる判定が監査点です。監査の手順は「ΔT=i·K·mと言ったか」「α=i−1と言ったか」「MUのiとは条件が違うと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>i = 1.8710、α = 0.8710、π = 4666567.7419 Pa、CaCl<sub>2</sub>の ΔTf = 5.5800 K です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ NaCl理想i=2でΔTb=1.0240K・ΔTf=3.7200K、実測ΔTf=3.4800Kからi=1.8710・α=0.8710、πは理想4988400.0000Pa・i=1.8710で4666567.7419Pa（水柱476.1804m、g=9.8換算）でπ経路のiも一致、CaCl₂はΔTf=5.5800K・ΔTb=1.5360Kを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：曲線のずれと直線の傾き</h2>
+<p>グラフを監査します。Aは p–T 図（95–102℃の拡大）で、溶液の蒸気圧曲線が純水の曲線より下にずれます。100℃では純水101.3250 kPa に対して溶液99.5334 kPa で、差 Δp = 1.7916 kPa です。溶液の曲線が p0 に届く交点は100.5079℃で、沸点が右へずれます。Bは ΔT–m 直線で、Kb直線は点 (1, 0.5120)、(4, 2.0480)、Kf直線は点 (1, 1.8600)、(4, 7.4400) を通ります。傾き比は3.6328です。Cは冷却曲線で、純水の横ばいは0.0000℃、溶液の横ばいは −1.8600℃ で、凝固点が左（下）へずれます。Dは x–m 図で、厳密な x は点 (1, 0.017682)、(4, 0.067164) を通り、希薄近似の直線 (4, 0.072000) より下に曲がります。近似が濃厚側で破綻する顔です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: p–T</td><td>101.3250・99.5334 kPa（100℃）・交点100.5079℃</td><td>(1−x)psat</td></tr><tr><td>B: ΔT–m</td><td>0.5120・1.8600・2.0480・7.4400 K</td><td>傾き比3.6328</td></tr><tr><td>C: 冷却曲線</td><td>0.0000℃・−1.8600℃</td><td>横ばいのずれ</td></tr><tr><td>D: x–m</td><td>0.017682・0.067164・0.072000</td><td>厳密は直線の下</td></tr>
+</table>
+<svg class="fig" data-scene="scene-colligativePropertiesAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはp−T曲線のずれ（101.3250対99.5334kPa）、BはΔT−m直線（0.5120・1.8600・7.4400）、Cは冷却曲線（0.0000℃対−1.8600℃）、Dはx−m（0.017682・0.067164対0.072000）。"></svg>
+<script type="application/json" id="scene-colligativePropertiesAuditMap-graph">{"type":"colligativePropertiesAuditMap","R":8.314,"Mw":0.018,"dHvap":40680,"dHfus":6012,"T0":373.15,"Tf":273.15,"p0":101325,"Kb":0.512,"Kf":1.86,"cWater":4200,"LfusKg":334000,"LvapKg":2260000,"Rv":461.5,"Mglu":180,"MNaCl":58.5,"Meg":62,"dTfMeas":3.48,"cPi":1000,"Tpi":300,"rhoW":1000,"gPi":9.8,"eutecticC":-21.1,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの点が (1 − x)psat に戻る往復、Bの傾き比3.6328の判定、Dの厳密曲線が近似直線の下にある判定が監査点です。監査の手順は「Aは曲線が下にずれると言ったか」「Bは傾き比と言ったか」「Dは近似の破綻と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの差1.7916 kPa、Bの傾き比3.6328、Dの点0.067164です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは100℃で101.3250対99.5334kPa・交点100.5079℃、Bは点（1，0.5120）（1，1.8600）（4，2.0480）（4，7.4400）で傾き比3.6328、Cは横ばい0.0000℃対−1.8600℃、Dは点（1，0.017682）（4，0.067164）で近似0.072000の下を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：濃度の単位・分率・符号の取り違え</h2>
+<p>罠を監査します。罠①はモル濃度（mol/L）を m の代わりに使うことで、1 mol/L 溶液（密度モデルで水890 g/L）では真の m = 1.1236 で ΔTf = 2.0899 K となり、誤りの1.8600 K と1.1236倍ずれます（m は溶媒1 kg あたり）。罠②は溶液1 kg あたりで割ることで、グルコース180 g＋水1000 g で m = 0.8475 と誤り ΔTf = 1.5763 K となります（正1.8600 K）。罠③はラウールに質量分率を使うことで180/1180 = 0.152542 となり、正しいモル分率0.017682の8.6271倍の過大評価です。罠④は Kb と Kf を取り違えることで ΔTb に Kf を使って1.8600 K とし、正しい0.5120 K の3.6328倍です。罠⑤は NaCl で i を忘れることで ΔTf = 1.8600 K とし、理想3.7200 K・実測3.4800 K とずれます。罠⑥は符号の取り違えで、溶質で凝固点が上がると誤って +1.8600℃ とし、正しくは −1.8600℃ です（蒸気圧が下がるので沸点は上がり、凝固点は下がります。p–T図で確認します）。罠⑦は溶質の種類で ΔT が変わると思うことで、グルコースでも尿素でも m = 1.0000 なら ΔTf = 1.8600 K です（粒子数だけが効きます。ただし電解質は粒子数が増えます）。罠⑧は塩を入れ続ければいくらでも下がると思うことで、m = 10 の外挿では −37.2000℃ となりますが、NaCl–水の共晶点 −21.1000℃ が下限です（必要 m = 5.6720 mol/kg、331.8145 g/kg）。それ以上は塩が析出して温度は下がりません。濃度の単位・分率の種類・符号・モデルの範囲の4つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①mol/Lで代用</td><td>2.0899 K（正1.8600・m=1.1236）</td><td>mは溶媒1kgあたり</td></tr><tr><td>②溶液1kgで割る</td><td>1.5763 K（正1.8600・m=0.8475）</td><td>分母は溶媒</td></tr><tr><td>③質量分率を使う</td><td>0.152542（正0.017682）</td><td>ラウールはモル分率</td></tr><tr><td>④KbとKfの取違え</td><td>1.8600 K（正0.5120）</td><td>傾き比3.6328</td></tr><tr><td>⑤iを忘れる</td><td>1.8600 K（理想3.7200・実測3.4800）</td><td>ΔT=i·K·m</td></tr><tr><td>⑥符号の取違え</td><td>+1.8600℃（正−1.8600℃）</td><td>沸点↑・凝固点↓</td></tr><tr><td>⑦種類で変わる</td><td>尿素1.8600 K（グルコース1.8600 K）</td><td>粒子数だけ</td></tr><tr><td>⑧無限に下がる</td><td>−37.2000℃（下限−21.1000℃）</td><td>共晶点・331.8145 g/kg</td></tr>
+</table>
+<svg class="fig" data-scene="scene-colligativePropertiesAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①2.0899対1.8600、②1.5763対1.8600、③0.152542対0.017682、④1.8600対0.5120、⑤1.8600対3.7200、⑥+1.8600対−1.8600、⑦1.8600対1.8600、⑧−37.2000対−21.1000。"></svg>
+<script type="application/json" id="scene-colligativePropertiesAuditMap-trap">{"type":"colligativePropertiesAuditMap","R":8.314,"Mw":0.018,"dHvap":40680,"dHfus":6012,"T0":373.15,"Tf":273.15,"p0":101325,"Kb":0.512,"Kf":1.86,"cWater":4200,"LfusKg":334000,"LvapKg":2260000,"Rv":461.5,"Mglu":180,"MNaCl":58.5,"Meg":62,"dTfMeas":3.48,"cPi":1000,"Tpi":300,"rhoW":1000,"gPi":9.8,"eutecticC":-21.1,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。濃度の単位・分率の種類・符号・モデルの範囲という4種類の往復が監査点です。監査の手順は「mは溶媒1kgあたりと言ったか」「ラウールはモル分率と言ったか」「共晶点が下限と言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の倍率は1.1236・1.1800・8.6271・3.6328・2.0000・1.0000・1.7630です（⑥は符号だけの取り違えです）。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ mol/Lで代用して2.0899K（正1.8600）、溶液1kgで割って1.5763K（正1.8600）、質量分率で0.152542（正0.017682）、KbとKfの取違えで1.8600K（正0.5120）、iを忘れて1.8600K（理想3.7200・実測3.4800）、符号の取違えで+1.8600℃（正−1.8600℃）、種類で変わるとして尿素も1.8600K、無限に下がるとして−37.2000℃（下限−21.1000℃・331.8145g/kg）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：凝固点降下から物質を同定する</h2>
+<p>逆算測定を監査します。未知物質3.60 g を水100 g に溶かし ΔTf = 0.3720 K を測れば、m = 0.3720/1.86 = 0.2000 mol/kg、n = 0.0200 mol、M = 3.60/0.0200 = 180.0000 g/mol と戻り、グルコースと同定できます。沸騰側でも確かめます。ΔTb = 0.2560 K、9.0 g/水100 g では m = 0.5000、M = 180.0000 g/mol で、同じ同定です。海水の凝固点 −1.9000℃ からは有効 m = 1.0215 mol/kg と戻ります。NaCl換算（i = 1.8710）では m = 0.5460、31.9397 g/kg です。3つの経路が元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。測った ΔTf が1%大きいと逆算した M は0.9901%小さく、ΔTf が0.0100 K 大きい（0.3820 K）と M = 175.2880 g/mol です。海水の凝固点が −1.8000℃ なら30.2586 g/kg、−2.0000℃ なら33.6207 g/kg です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>凝固側の同定</td><td>m=0.2000・n=0.0200 mol・M=180.0000 g/mol</td><td>ΔTf/Kf</td></tr><tr><td>沸騰側の同定</td><td>m=0.5000・M=180.0000 g/mol</td><td>ΔTb/Kb</td></tr><tr><td>海水の換算</td><td>有効m=1.0215・m=0.5460・31.9397 g/kg</td><td>1.9000/Kf/i</td></tr><tr><td>感度</td><td>ΔTf+1%でM−0.9901%・175.2880 g/mol</td><td>M∝1/ΔTf</td></tr>
+</table>
+<svg class="fig" data-scene="scene-colligativePropertiesAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。凝固側も沸騰側もM=180.0000g/molへ戻り、海水は有効m=1.0215・NaCl換算31.9397g/kg。"></svg>
+<script type="application/json" id="scene-colligativePropertiesAuditMap-inverse">{"type":"colligativePropertiesAuditMap","R":8.314,"Mw":0.018,"dHvap":40680,"dHfus":6012,"T0":373.15,"Tf":273.15,"p0":101325,"Kb":0.512,"Kf":1.86,"cWater":4200,"LfusKg":334000,"LvapKg":2260000,"Rv":461.5,"Mglu":180,"MNaCl":58.5,"Meg":62,"dTfMeas":3.48,"cPi":1000,"Tpi":300,"rhoW":1000,"gPi":9.8,"eutecticC":-21.1,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。2経路で M = 180.0000 g/mol に戻る往復と、感度が ΔTf+1%で M−0.9901%である判定が監査点です。監査の手順は「2経路で同定が一致すると言ったか」「感度の向きを言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>M = 180.0000 g/mol（2経路）、海水31.9397 g/kg です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ ΔTf=0.3720Kからm=0.2000・n=0.0200mol・M=180.0000g/mol、ΔTb=0.2560KからもM=180.0000g/mol、海水−1.9000℃から有効m=1.0215・m=0.5460・31.9397g/kg、感度はΔTf+1%でM−0.9901%・ΔTf=0.3820Kで175.2880g/mol、海水−1.8000℃で30.2586g/kg・−2.0000℃で33.6207g/kgを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：凍結防止と近似の切れ目</h2>
+<p>変化と極限を監査します。凍結防止では、−10.0000℃ 目標の NaCl は m = 2.6882 mol/kg（157.2581 g/kg 水、i = 2 理想で計算した値として明記します）です。エチレングリコール（M = 62 g/mol）で −20.0000℃ には m = 10.7527、666.6667 g/kg 水、質量分率40.0000% が必要です。濃厚側の破綻も見ます。m = 4.0000 では厳密 x = 0.067164 に対して希薄近似は0.072000（比0.9328）で、Δp は厳密6805.4104 Pa に対して近似7295.4000 Pa です。直線 ΔT = K·m は希薄近似です。圧力との組み合わせ（MV引き継ぎ）では、0.7000 atm で Kb も T<sup>2</sup> で縮んで Kb = 0.4855 K·kg/mol となり、溶液の沸点は90.1268 + 0.4855 = 90.6123℃（純水90.1268℃）です。極限では m → 0 で ΔT → 0 と純溶媒に戻ります。共晶点より下では液体が存在せず、モデルの適用外です。溶質と相平衡の切り分けは、m・x・Δp・i・Kb/Kf という橋渡し量と、希薄近似と共晶点という2つの切れ目で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>凍結防止</td><td>NaCl 157.2581 g/kg（−10℃・i=2理想）・EG 666.6667 g/kg・40.0000%（−20℃）</td><td>m=ΔTf/(i·Kf)</td></tr><tr><td>濃厚側の破綻</td><td>x=0.067164対0.072000（0.9328）・Δp=6805.4104対7295.4000 Pa</td><td>希薄近似</td></tr><tr><td>圧力との組み合わせ</td><td>Kb=0.4855・90.6123℃（純水90.1268℃）</td><td>Kb∝T²</td></tr><tr><td>極限</td><td>m→0でΔT→0・共晶点より下は適用外</td><td>モデルの切れ目</td></tr>
+</table>
+<svg class="fig" data-scene="scene-colligativePropertiesAuditMap-varylimit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。凍結防止157.2581g/kg、エチレングリコール666.6667g/kg・40.0000%、m=4でx=0.067164対0.072000、0.7000atmで90.6123℃。"></svg>
+<script type="application/json" id="scene-colligativePropertiesAuditMap-varylimit">{"type":"colligativePropertiesAuditMap","R":8.314,"Mw":0.018,"dHvap":40680,"dHfus":6012,"T0":373.15,"Tf":273.15,"p0":101325,"Kb":0.512,"Kf":1.86,"cWater":4200,"LfusKg":334000,"LvapKg":2260000,"Rv":461.5,"Mglu":180,"MNaCl":58.5,"Meg":62,"dTfMeas":3.48,"cPi":1000,"Tpi":300,"rhoW":1000,"gPi":9.8,"eutecticC":-21.1,"phase":"varylimit"}</script>
+<p>変化と極限の監査をします。決め手は「近似とモデルの切れ目」です。m = 4.0000 で厳密 x が近似の下にある往復（比0.9328）と、共晶点より下ではモデルが適用外である判定が監査点です。監査の手順は「直線は希薄近似と言ったか」「m→0でΔT→0と言ったか」「共晶点が下限と言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>溶質は蒸気圧を下げ、沸点を上げ、凝固点を下げます。効くのは粒子数で、直線は希薄近似、共晶点が下限です。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ −10.0000℃目標のNaClはm=2.6882・157.2581g/kg（i=2理想）、エチレングリコールで−20.0000℃はm=10.7527・666.6667g/kg・40.0000%、m=4.0000で厳密x=0.067164対近似0.072000（0.9328）・Δp=6805.4104対7295.4000Pa、0.7000atmでKb=0.4855・溶液90.6123℃（純水90.1268℃）、m→0でΔT→0・共晶点より下は適用外を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：沸点上昇と凝固点降下を監査しました。②蒸気圧降下では、x = 0.017682 から Δp = 1791.6012 Pa となり、2経路の差が希薄近似で説明できることを見ました。③沸点上昇では、Kb理論値0.5122と沸点100.5120℃を見ました。④凝固点降下では、Kf理論値1.8572と凝固点 −1.8600℃、横ばいのずれを見ました。⑤電解質では、i = 1.8710 が2経路で一致することを見ました。⑥グラフでは、曲線のずれと傾き比3.6328を見ました。⑦罠では、濃度の単位・分率・符号など8つの取り違えを数値で見ました。⑧逆算では、2経路で M = 180.0000 g/mol に戻る往復を見ました。⑨変化と極限では、凍結防止と近似の切れ目、共晶点という下限を見ました。溶質が相平衡を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="vapor-pressure-audit-map.html">組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MVとは違い、MVは温度が純水の蒸気圧を決める監査で、本問は溶質が蒸気圧を下げて相平衡の温度をずらす監査です。橋渡し量はpsatとdp/dTで、MVの傾き3563.5795Pa/Kを使います）、<a href="osmosis-audit-map.html">組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（MUとは違い、MUは膜を介した溶媒流の監査で、本問は膜なしで相の温度がずれる監査です。i因子は両問で同じ量として引き継ぎます。MUのi=1.8692は実測π=466000Paの別条件の値で、本問のi=1.8710はΔTf=3.4800Kの実測条件の値であり、条件が違います）、<a href="calorimetry-map.html">組み合わせ問題IJ：切り分けマップ第65問 熱量保存・相転移の監査——熱量と熱容量→混合平衡→相転移の横ばい→氷水混合の分岐→罠の監査→容器の熱容量→逆算測定→変化の監査</a>（IJとは違い、IJは相転移の熱量と横ばいの監査で、本問は横ばいの温度そのものが溶質でずれる監査です）、<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZはpV=nRTの経路の監査で、本問は溶液の相平衡の監査です）</p>
+<p>前問：<a href="vapor-pressure-audit-map.html">組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboColligativePropertiesAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

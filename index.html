@@ -2361,6 +2361,13 @@
   <p><a href="content/mechanics/vapor-pressure-audit-map.html">切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
   <p id="progress-combo-vapor-pressure-audit-map">進捗：読み込み中…</p>
 </div>
+<div class="card">
+  <h2>組み合わせ問題MW：切り分けマップ第182問 沸点上昇と凝固点降下の監査——溶質が相平衡を切り分ける：切り分けマップ→蒸気圧降下の監査→沸点上昇の監査→凝固点降下の監査→電解質とi因子の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第182問。蒸気圧降下の切り分け（ラウールの法則。x=0.017682でΔp=1791.6012Pa・p=99533.3988Pa、MVの傾きdp/dT=3563.5795Pa/KからΔTb=0.5028K、Kb経路0.5120Kとの差1.8060%は希薄近似）と沸点上昇の切り分け（Kb理論値0.5122K·kg/mol、ΔTbはm=0.5000で0.2560K・1.0000で0.5120K・4.0000で2.0480K、沸点100.5120℃）と凝固点降下の切り分け（Kf理論値1.8572K·kg/mol、ΔTfは0.9300・1.8600・7.4400K、凝固点−1.8600℃、冷却曲線の横ばい3340.0000sは冷却918.1200sの3.6379倍）と電解質とi因子の切り分け（NaCl理想i=2でΔTf=3.7200K、実測3.4800Kからi=1.8710・α=0.8710、π経路でも4666567.7419Paからiが一致、CaCl₂で5.5800K）を監査し、グラフ（p–T曲線のずれ101.3250対99.5334kPa、ΔT–m直線の傾き比3.6328、冷却曲線の横ばいのずれ、x–mの近似破綻）・罠8つ（mol/Lで代用して2.0899K・溶液1kgで割って1.5763K・質量分率で0.152542・KbとKfの取違えで1.8600K・iを忘れて1.8600K・符号の取違えで+1.8600℃・種類で変わるとして尿素も1.8600K・無限に下がるとして−37.2000℃）・逆算測定（ΔTf=0.3720KからM=180.0000g/mol、沸騰側でも同定、海水−1.9000℃から31.9397g/kg）・変化と極限（凍結防止157.2581g/kg、エチレングリコール40.0000%、m=4で厳密x=0.067164対近似0.072000、0.7000atmで90.6123℃、共晶点−21.1000℃が下限）まで進める。MVとは違い、MVは温度が純水の蒸気圧を決める監査で、本問は溶質が蒸気圧を下げて相平衡の温度をずらす監査。MUとは違い、MUは膜を介した溶媒流の監査で、本問は膜なしで相の温度がずれる監査（i因子は引き継ぐがMUのi=1.8692とは条件が違う）。IJとは違い、IJは相転移の熱量と横ばいの監査で、本問は横ばいの温度そのものが溶質でずれる監査。IZとは違い、IZはpV=nRTの経路の監査で、本問は溶液の相平衡の監査。</p>
+  <p><a href="content/mechanics/colligative-properties-audit-map.html">切り分けマップ第182問 沸点上昇と凝固点降下の監査——溶質が相平衡を切り分ける：切り分けマップ→蒸気圧降下の監査→沸点上昇の監査→凝固点降下の監査→電解質とi因子の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-colligative-properties-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3367,6 +3374,8 @@
       p.comboOsmosisAuditMapDone ? '進捗：組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査は未完了';
     document.getElementById('progress-combo-vapor-pressure-audit-map').textContent =
       p.comboVaporPressureAuditMapDone ? '進捗：組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MV：切り分けマップ第181問 蒸気圧と沸騰の監査——温度が蒸気圧を切り分ける：切り分けマップ→蒸気圧曲線の監査→沸騰と圧力の監査→露点と湿度の監査→蒸発と潜熱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-colligative-properties-audit-map').textContent =
+      p.comboColligativePropertiesAuditMapDone ? '進捗：組み合わせ問題MW：切り分けマップ第182問 沸点上昇と凝固点降下の監査——溶質が相平衡を切り分ける：切り分けマップ→蒸気圧降下の監査→沸点上昇の監査→凝固点降下の監査→電解質とi因子の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MW：切り分けマップ第182問 沸点上昇と凝固点降下の監査——溶質が相平衡を切り分ける：切り分けマップ→蒸気圧降下の監査→沸点上昇の監査→凝固点降下の監査→電解質とi因子の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3786,6 +3795,7 @@
     document.getElementById('progress-combo-diffusion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-osmosis-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-vapor-pressure-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-colligative-properties-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
