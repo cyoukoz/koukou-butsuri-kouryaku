@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MU：切り分けマップ第180問 浸透と浸透圧の監査——濃度差が溶媒流を切り分ける：切り分けマップ→ファントホッフの監査→水柱と等価高さの監査→逆浸透とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化の監査→極限の監査</h1>
+
+<p>浸透と浸透圧を監査します。設定は、グルコース水溶液（モル濃度 c = 0.10 mol/L = 100 mol/m<sup>3</sup>）と純水を、溶媒（水）だけを通す半透膜で隔てた系です。気体定数は R = 8.31 J/(mol·K)、温度は T = 300 K、水の密度は ρ = 1000 kg/m<sup>3</sup>、重力加速度は g = 10 m/s<sup>2</sup>（いずれも与件）とします。逆浸透の監査では海水モデルとして NaCl 0.50 mol/L（500 mol/m<sup>3</sup>、解離で粒子数が2倍になる i = 2）を使い、膜の水透過係数 Lp = 2.0×10<sup>−11</sup> m/(s·Pa)、圧力差 ΔP = 3.0 MPa、膜面積 A = 1.0 m<sup>2</sup>（与件）とします。逆算測定では、NaCl 0.10 mol/L の実測の浸透圧 π = 466000 Pa（与件）を使います。モル質量はグルコース180 g/mol、NaCl 58.5 g/mol、ショ糖342 g/mol（与件）です。求めるものは、(1) ファントホッフの法則、(2) 水柱と等価高さ、(3) 逆浸透とエネルギー、(4) グラフの形、(5) 罠8つ、(6) 測定からの逆算、(7) 変化、(8) 極限、です。答えの一部は先に言っておくと、浸透圧は <strong>249300.0000 Pa</strong>、等価な水柱の高さは <strong>24.9300 m</strong>、海水モデルの浸透圧は <strong>2.4930 MPa</strong>、逆浸透の体積流束は <strong>1.0140×10<sup>−5</sup> m/s</strong> で流量は <strong>36.5040 L/h</strong> です。核心は、<strong>濃度差が溶媒流を切り分ける</strong>という切り分けです。MT（拡散と濃度勾配）とは違い、MTは溶質の粒子が濃度勾配で流れる監査で、本問は膜が溶質を止めるため溶媒の方が流れる監査です。濃度差が流れを決める点は同じでも、流れる主役が粒子から溶媒へ替わります。IZ（気体の状態変化）とは違い、IZは気体の pV = nRT の監査で、本問はその類推である π = cRT（希薄溶液のファントホッフの法則）の監査です。圧力と粒子数密度と温度の結び付きは同じ形で、舞台が気体から溶液へ替わります。IE（気体の分子運動論）とは違い、IEは分子の衝突から圧力を導く監査で、本問はその圧力の考え方を溶質粒子へ移した監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「質量濃度が同じなら浸透圧も同じ」こと</strong>です。18 g/L のグルコースは249300.0000 Pa ですが、18 g/L の NaCl は1534153.8462 Pa と6.1538倍になります。効くのは質量ではなく粒子の数です。2つ目は、<strong>「圧力をかければ逆浸透できる」こと</strong>です。ΔP = 2.0 MPa は海水の π = 2.4930 MPa より小さいため、流れは逆向きの通常浸透になり、体積流束は −9.8600×10<sup>−6</sup> m/s です。3つ目は、<strong>「0.10 mol/L の浸透圧は小さい」こと</strong>です。249300.0000 Pa は2.4604 atm で、24.9300 m の水柱とつり合います。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、ファントホッフの法則 π = icRT（希薄溶液の理想モデル。i は解離による粒子数の倍率で、グルコースでは1、NaCl の理想では2）、水柱とのつり合い π = ρgh、逆浸透の体積流束 J<sub>v</sub> = Lp(ΔP − π) と流量 Q = J<sub>v</sub>A、最小仕事 W = πV（体積 V の溶媒を浸透圧に逆らって押し出す仕事）、解離度 α と i の関係 i = 1 + α（NaCl が Na<sup>+</sup> と Cl<sup>−</sup> の2粒子に解離する場合）、気圧の換算 1 atm = 101325 Pa、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。濃厚な溶液では希薄近似が崩れるため、本問の結論は希薄な範囲内のものです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>浸透圧π（主系）</td><td>249300.0000 Pa・249.3000 kPa・2.4604 atm</td><td>cRT（c=100 mol/m<sup>3</sup>）</td></tr>
+<tr><td>等価水柱h</td><td>24.9300 m（c×2で49.8600 m）</td><td>π/(ρg)</td></tr>
+<tr><td>海水のπと最小仕事</td><td>2.4930 MPa・0.6925 kWh/m<sup>3</sup>・2493.0000 J/L</td><td>2cRT・πV</td></tr>
+<tr><td>逆浸透の流れ</td><td>J<sub>v</sub>=1.0140×10<sup>−5</sup> m/s・Q=36.5040 L/h</td><td>Lp(ΔP−π)・J<sub>v</sub>A</td></tr>
+<tr><td>逆算したiとα</td><td>i=1.8692・α=0.8692</td><td>実測π/(cRT)・i−1</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="diffusion-audit-map.html">組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MTとは違い、MTは溶質の粒子が濃度勾配で流れる監査で、本問は膜が溶質を止めるため溶媒が流れる監査です。濃度差が流れを決める点は同じで、流れる主役が替わります）、<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZは気体の pV = nRT の監査で、本問はその類推 π = cRT の監査です。圧力＝粒子数密度×RT の形は同じで、舞台が気体から溶液へ替わります）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（IEとは違い、IEは分子の衝突から気体の圧力を導く監査で、本問は溶質粒子が膜に及ぼす圧力の監査です。粒子数が圧力を決める点は同じです）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でファントホッフの法則を監査します。②で水柱と等価高さを監査します。③で逆浸透とエネルギーを監査します。④でグラフを監査します。⑤で罠8つを監査します。⑥で逆算します。⑦で変化を監査します。⑧で極限を監査します。矢印に書いた量が橋渡し量です。π・c・T・i・h・ΔP・J<sub>v</sub>・Q・Lp の9つの橋渡し量が8つの監査をつなぎます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①ファントホッフの監査</td><td>π=icRT</td><td>π=249300.0000 Pa</td><td><strong>249.3000</strong></td></tr>
+<tr><td>②水柱と等価高さの監査</td><td>π=ρgh</td><td>h=24.9300 m</td><td><strong>24.9300</strong></td></tr>
+<tr><td>③逆浸透とエネルギーの監査</td><td>J<sub>v</sub>=Lp(ΔP−π)・W=πV</td><td>Q=36.5040 L/h</td><td><strong>2.4930</strong></td></tr>
+<tr><td>④グラフの監査</td><td>直線とゼロ交点</td><td>傾き2493.0000</td><td><strong>2493.0000</strong></td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>8組の倍率</td><td><strong>1000.0000</strong></td></tr>
+<tr><td>⑥逆算測定</td><td>往復で元の量へ</td><td>i=1.8692</td><td><strong>1.8692</strong></td></tr>
+<tr><td>⑦変化の監査</td><td>c×2・T変化・A変化</td><td>π=498600.0000 Pa</td><td><strong>498.6000</strong></td></tr>
+<tr><td>⑧極限の監査</td><td>c→0・希薄近似</td><td>π=2493.0000 Pa（c=1）</td><td><strong>2493.0000</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-osmosisAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。249.3000kPa、24.9300m、2.4930MPa、傾き2493.0000、罠1000.0000倍、逆算i=1.8692、498.6000kPa、2493.0000Paと橋渡し量の棒（浸透圧π・等価水柱h・海水のπ・逆浸透Jv）。"></svg>
+<script type="application/json" id="scene-osmosisAuditMap-map">{"type":"osmosisAuditMap","Rg":8.31,"T":300,"c":100,"rho":1000,"g":10,"cSea":500,"iSea":2,"Lp":2e-11,"dP":3000000,"A":1,"piMeas":466000,"Mg":180,"MNa":58.5,"Msuc":342,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① ファントホッフの監査：粒子数が圧力を決める</h2>
+<p>ファントホッフの法則を監査します。希薄溶液の浸透圧は π = icRT で、グルコース（i = 1、c = 100 mol/m<sup>3</sup>、T = 300 K）では π = 249300.0000 Pa です。kPa では249.3000 kPa、気圧では2.4604 atm です。傾き dπ/dc = RT = 2493.0000 Pa/(mol/m<sup>3</sup>) が比例の係数で、c を半分（50 mol/m<sup>3</sup>）にすれば124650.0000 Pa、2倍（200 mol/m<sup>3</sup>）にすれば498600.0000 Pa です。切り分けの核心は、効くのが溶質の質量や種類ではなく粒子の数であることです。NaCl は解離して粒子数が2倍になるため、同じ0.10 mol/L でも π = 498600.0000 Pa とグルコースの2倍です。質量濃度で比べると差はもっと開きます。18 g/L のグルコースはモル濃度100.0000 mol/m<sup>3</sup> で π = 249300.0000 Pa ですが、18 g/L の NaCl はモル濃度307.6923 mol/m<sup>3</sup> で、i = 2 を掛けて π = 1534153.8462 Pa（1534.1538 kPa）と6.1538倍です。π = cRT は気体の p = (n/V)RT と同じ形で、溶質粒子が気体分子のように圧力を担うことが類推の芯です。π ÷ c = RT = 2493.0000 Pa/(mol/m<sup>3</sup>) に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>π（主系）</td><td>249300.0000 Pa・249.3000 kPa・2.4604 atm</td><td>cRT</td></tr><tr><td>cの比例</td><td>124650.0000 Pa（c=50）・498600.0000 Pa（c=200）</td><td>傾きRT=2493.0000</td></tr><tr><td>iの効果</td><td>NaCl 0.10 mol/Lで498600.0000 Pa</td><td>粒子数2倍</td></tr><tr><td>18 g/Lの比較</td><td>グルコース249300.0000 Pa・NaCl 1534153.8462 Pa（6.1538倍）</td><td>c=100.0000対307.6923 mol/m<sup>3</sup></td></tr>
+</table>
+<svg class="fig" data-scene="scene-osmosisAuditMap-vanthoff" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ファントホッフの監査。π=249.3000kPa、c=50で124.6500kPa、c=200で498.6000kPa、NaCl i=2で498.6000kPa、RT=2493.0000。"></svg>
+<script type="application/json" id="scene-osmosisAuditMap-vanthoff">{"type":"osmosisAuditMap","Rg":8.31,"T":300,"c":100,"rho":1000,"g":10,"cSea":500,"iSea":2,"Lp":2e-11,"dP":3000000,"A":1,"piMeas":466000,"Mg":180,"MNa":58.5,"Msuc":342,"phase":"vanthoff"}</script>
+<p>ファントホッフの監査をします。決め手は「粒子数と質量の切り分け」です。π ÷ c が RT に戻る往復と、18 g/L の比較で6.1538倍になる往復が監査点です。監査の手順は「効くのは粒子数と言ったか」「iは粒子数の倍率と言ったか」「cはmol/m³と言ったか」です。次の②では、この圧力がどれだけの水柱とつり合うかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>π = 249300.0000 Pa、傾き RT = 2493.0000 Pa/(mol/m<sup>3</sup>)、18 g/L NaCl の π = 1534153.8462 Pa です。次の②では、水柱と等価高さを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① π=249300.0000Pa（249.3000kPa・2.4604atm）、傾きRT=2493.0000Pa/(mol/m³)、c=50で124650.0000Pa・c=200で498600.0000Pa、NaCl i=2で498600.0000Pa、18g/Lはグルコース249300.0000Pa対NaCl 1534153.8462Pa（c=307.6923mol/m³・6.1538倍）を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 水柱と等価高さの監査：圧力は高さで測れる</h2>
+<p>水柱と等価高さを監査します。半透膜で隔てたU字管では、溶液側の液面が上がり、その水柱の圧力 ρgh が浸透圧とつり合ったところで溶媒の流れが止まります。π = ρgh より h = π/(ρg) = 249300.0000 ÷ (1000 × 10) = 24.9300 m です。0.10 mol/L という薄い溶液でも、24.9300 m の水柱とつり合う圧力を持ちます。逆に ρgh = 1000 × 10 × 24.9300 = 249300.0000 Pa と π に戻る往復が監査点です。c を2倍にすれば h = 49.8600 m、半分にすれば12.4650 m と、h も c に比例します。海水モデル（π = 2493000.0000 Pa）では h = 249.3000 m です。高さで圧力を測るこの往復は、圧力の単位 Pa と長さの単位 m を ρg でつなぐ切り分けです。なお本問は g = 10 の与件で計算します。g = 9.8 を混入させると h = 25.4388 m となり、与件の取り違えになります（罠⑧で扱います）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>等価水柱h</td><td>24.9300 m</td><td>π/(ρg)</td></tr><tr><td>往復</td><td>ρgh=249300.0000 Pa</td><td>πに戻る</td></tr><tr><td>cの比例</td><td>12.4650 m（c=50）・49.8600 m（c=200）</td><td>h∝c</td></tr><tr><td>海水と注意</td><td>249.3000 m・g=9.8混入で25.4388 m</td><td>本問はg=10</td></tr>
+</table>
+<svg class="fig" data-scene="scene-osmosisAuditMap-column" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="水柱と等価高さの監査。h=24.9300m、π=ρgh=249.3000kPa、c=200で49.8600m、海水では249.3000m。"></svg>
+<script type="application/json" id="scene-osmosisAuditMap-column">{"type":"osmosisAuditMap","Rg":8.31,"T":300,"c":100,"rho":1000,"g":10,"cSea":500,"iSea":2,"Lp":2e-11,"dP":3000000,"A":1,"piMeas":466000,"Mg":180,"MNa":58.5,"Msuc":342,"phase":"column"}</script>
+<p>水柱と等価高さの監査をします。決め手は「圧力と高さの往復」です。h × ρg が π に戻る往復と、溶液側が高くなる向きの判定が監査点です。監査の手順は「h=π/(ρg)と言ったか」「ρを落としていないか」「gは与件の10と言ったか」です。次の③では、圧力をかけて溶媒を逆向きに押し出す逆浸透を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>h = 24.9300 m、ρgh = 249300.0000 Pa、海水の h = 249.3000 m です。次の③では、逆浸透とエネルギーを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② h=24.9300m、ρgh=249300.0000Paの往復、c=50で12.4650m・c=200で49.8600m、海水で249.3000m、g=9.8混入では25.4388mになることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 逆浸透とエネルギーの監査：ΔP−πの符号が向きを決める</h2>
+<p>逆浸透とエネルギーを監査します。海水モデル（NaCl 0.50 mol/L、i = 2）の浸透圧は π = 2 × 500 × 8.31 × 300 = 2493000.0000 Pa = 2.4930 MPa です。溶媒1 m<sup>3</sup> を浸透圧に逆らって押し出す最小仕事は W = πV = 2493000.0000 J で、0.6925 kWh/m<sup>3</sup>、1 L あたり2493.0000 J です。膜を通る体積流束は J<sub>v</sub> = Lp(ΔP − π) で、ΔP = 3.0 MPa では ΔP − π = 507000.0000 Pa、J<sub>v</sub> = 1.0140×10<sup>−5</sup> m/s です。面積 A = 1.0 m<sup>2</sup> の流量は Q = J<sub>v</sub>A = 36.5040 L/h です。切り分けの核心は、流れの向きが ΔP − π の符号で決まることです。ΔP = π = 2.4930 MPa で流れはゼロになり、ΔP = 2.0 MPa では J<sub>v</sub> = −9.8600×10<sup>−6</sup> m/s と負になって通常浸透へ逆転します。圧力をかけても π に届かなければ逆浸透にはなりません。ΔP = 4.0 MPa では J<sub>v</sub> = 3.0140×10<sup>−5</sup> m/s、Q = 108.5040 L/h です。J<sub>v</sub> ÷ Lp + π が ΔP に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>海水のπ</td><td>2493000.0000 Pa・2.4930 MPa</td><td>2cRT</td></tr><tr><td>最小仕事</td><td>2493000.0000 J/m<sup>3</sup>・0.6925 kWh/m<sup>3</sup>・2493.0000 J/L</td><td>πV</td></tr><tr><td>J<sub>v</sub>とQ</td><td>1.0140×10<sup>−5</sup> m/s・36.5040 L/h</td><td>Lp(ΔP−π)・J<sub>v</sub>A</td></tr><tr><td>向きの切替</td><td>ΔP=πで0・2.0 MPaで−9.8600×10<sup>−6</sup> m/s・4.0 MPaで3.0140×10<sup>−5</sup> m/s</td><td>符号はΔP−π</td></tr>
+</table>
+<svg class="fig" data-scene="scene-osmosisAuditMap-ro" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆浸透とエネルギーの監査。π=2.4930MPa、Jv=1.0140×10⁻⁵m/s、ΔP=2.0MPaで−0.9860×10⁻⁵m/s、最小仕事0.6925kWh/m³。"></svg>
+<script type="application/json" id="scene-osmosisAuditMap-ro">{"type":"osmosisAuditMap","Rg":8.31,"T":300,"c":100,"rho":1000,"g":10,"cSea":500,"iSea":2,"Lp":2e-11,"dP":3000000,"A":1,"piMeas":466000,"Mg":180,"MNa":58.5,"Msuc":342,"phase":"ro"}</script>
+<p>逆浸透とエネルギーの監査をします。決め手は「ΔP−πの符号」です。J<sub>v</sub> ÷ Lp + π が ΔP に戻る往復と、ΔP = 2.0 MPa で符号が逆転する判定が監査点です。監査の手順は「逆浸透はΔP>πと言ったか」「流れゼロはΔP=πと言ったか」「最小仕事はπVと言ったか」です。次の④では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>π（海水）= 2.4930 MPa、J<sub>v</sub> = 1.0140×10<sup>−5</sup> m/s、Q = 36.5040 L/h、最小仕事0.6925 kWh/m<sup>3</sup> です。次の④では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 海水π=2493000.0000Pa（2.4930MPa）、最小仕事2493000.0000J/m³（0.6925kWh/m³・2493.0000J/L）、ΔP−π=507000.0000PaでJv=1.0140×10⁻⁵m/s・Q=36.5040L/h、ΔP=πで流れゼロ、2.0MPaで−9.8600×10⁻⁶m/s、4.0MPaで3.0140×10⁻⁵m/s・108.5040L/hを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ グラフの監査：直線とゼロ交点</h2>
+<p>グラフを監査します。Aは π−c グラフで、傾き2493.0000 Pa/(mol/m<sup>3</sup>) の直線が (50, 124.6500)、(100, 249.3000)、(200, 498.6000)（縦は kPa）を通ります。原点を通る直線であることが、π が c に比例する顔です。Bは J<sub>v</sub>−ΔP グラフで、直線が (2.000, −0.9860)、(2.493, 0.0000)、(3.000, 1.0140)、(4.000, 3.0140)（横は MPa、縦は×10<sup>−5</sup> m/s）を通ります。ゼロ交点が ΔP = π = 2.4930 MPa にあることが、向きの切替の顔です。Cは h−c グラフで、直線が (50, 12.4650)、(100, 24.9300)、(200, 49.8600)（縦は m）を通ります。Dは π−T グラフで、直線が (285, 236.8350)、(300, 249.3000)、(330, 274.2300)（横は K、縦は kPa）を通り、270 K では224.3700 kPa です。4枚とも直線ですが、AとCは原点を通り、Bはゼロ交点が原点からずれることがグラフの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: π−c</td><td>124.6500・249.3000・498.6000 kPa</td><td>傾き2493.0000</td></tr><tr><td>B: J<sub>v</sub>−ΔP</td><td>−0.9860・0.0000・1.0140・3.0140（×10<sup>−5</sup>）</td><td>ゼロ交点2.4930 MPa</td></tr><tr><td>C: h−c</td><td>12.4650・24.9300・49.8600 m</td><td>h∝c</td></tr><tr><td>D: π−T</td><td>236.8350・249.3000・274.2300 kPa</td><td>π∝T</td></tr>
+</table>
+<svg class="fig" data-scene="scene-osmosisAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはπ−cの直線（124.6500・249.3000・498.6000）、BはJv−ΔPの直線（−0.9860・0.0000・1.0140）、Cはh−cの直線（12.4650・24.9300・49.8600）、Dはπ−Tの直線（236.8350・249.3000・274.2300）。"></svg>
+<script type="application/json" id="scene-osmosisAuditMap-graph">{"type":"osmosisAuditMap","Rg":8.31,"T":300,"c":100,"rho":1000,"g":10,"cSea":500,"iSea":2,"Lp":2e-11,"dP":3000000,"A":1,"piMeas":466000,"Mg":180,"MNa":58.5,"Msuc":342,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの傾きが RT = 2493.0000 Pa/(mol/m<sup>3</sup>) になる往復、Bのゼロ交点が ΔP = π = 2.4930 MPa に来る判定が監査点です。監査の手順は「傾きは係数と言ったか」「ゼロ交点はπと言ったか」「直線は原点を通るか言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>傾き2493.0000 Pa/(mol/m<sup>3</sup>)、ゼロ交点2.4930 MPa、h の点24.9300 m です。次の⑤では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Aは傾き2493.0000で点（50，124.6500）（100，249.3000）（200，498.6000）、Bは点（2.000，−0.9860）（2.493，0.0000）（3.000，1.0140）（4.000，3.0140）でゼロ交点がΔP=π、Cは点（50，12.4650）（100，24.9300）（200，49.8600）、Dは点（285，236.8350）（300，249.3000）（330，274.2300）と270Kで224.3700を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 罠の監査：単位・粒子数・符号の取り違え</h2>
+<p>罠を監査します。罠①は T に摂氏27を使うことで π = 22437.0000 Pa となり、正しい249300.0000 Pa の11.1111分の1です（T は絶対温度）。罠②は c を mol/L の数値0.10のまま mol/m<sup>3</sup> として使うことで π = 249.3000 Pa となり、正しい249300.0000 Pa の1000.0000分の1です（c は mol/m<sup>3</sup> に直す）。罠③は NaCl で i = 2 を忘れることで π = 1246500.0000 Pa となり、正しい2493000.0000 Pa の半分です（解離で粒子数は2倍）。罠④は質量濃度で比べることで、18 g/L の NaCl もグルコースと同じ249300.0000 Pa とみなし、正しい1534153.8462 Pa と6.1538倍ずれます（効くのは粒子数）。罠⑤は同モル濃度なら同πとみなすことで、NaCl 0.10 mol/L を249300.0000 Pa とし、正しい498600.0000 Pa の半分です（i が効く）。罠⑥は ΔP = 2.0 MPa でも逆浸透が起きるとみなすことで J<sub>v</sub> = +9.8600×10<sup>−6</sup> m/s とし、正しい −9.8600×10<sup>−6</sup> m/s と符号が逆です（ΔP > π が必要）。罠⑦は π が溶質の種類（モル質量）で決まるとみなすことで、ショ糖0.10 mol/L を質量比から473670.0000 Pa とし、正しい249300.0000 Pa の1.9000倍です（希薄極限では粒子数だけが効く）。罠⑧は h = π/(ρg) で ρ を落とすことで h = 24930.0000 m となり、正しい24.9300 m の1000.0000倍です（圧力を高さへは ρg で割る）。単位・粒子数・符号・換算の4つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①Tに摂氏27</td><td>22437.0000 Pa（正249300.0000）</td><td>Tは絶対温度</td></tr><tr><td>②cの単位を誤る</td><td>249.3000 Pa（正249300.0000）</td><td>cはmol/m<sup>3</sup></td></tr><tr><td>③NaClでi忘れ</td><td>1246500.0000 Pa（正2493000.0000）</td><td>粒子数2倍</td></tr><tr><td>④質量濃度で比べる</td><td>249300.0000 Pa（正1534153.8462）</td><td>粒子数で決まる</td></tr><tr><td>⑤同モル濃度で同π</td><td>249300.0000 Pa（正498600.0000）</td><td>iが効く</td></tr><tr><td>⑥ΔP&lt;πでも逆浸透</td><td>+9.8600×10<sup>−6</sup> m/s（正−9.8600×10<sup>−6</sup>）</td><td>符号はΔP−π</td></tr><tr><td>⑦πは溶質の種類で決まる</td><td>473670.0000 Pa（正249300.0000）</td><td>希薄では粒子数のみ</td></tr><tr><td>⑧hでρを忘れる</td><td>24930.0000 m（正24.9300）</td><td>ρgで割る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-osmosisAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①22437.0000対249300.0000、②249.3000対249300.0000、③1246500.0000対2493000.0000、④249300.0000対1534153.8462、⑤249300.0000対498600.0000、⑥+9.8600×10⁻⁶対−9.8600×10⁻⁶、⑦473670.0000対249300.0000、⑧24930.0000対24.9300。"></svg>
+<script type="application/json" id="scene-osmosisAuditMap-trap">{"type":"osmosisAuditMap","Rg":8.31,"T":300,"c":100,"rho":1000,"g":10,"cSea":500,"iSea":2,"Lp":2e-11,"dP":3000000,"A":1,"piMeas":466000,"Mg":180,"MNa":58.5,"Msuc":342,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。単位・粒子数・符号・換算という4種類の往復が監査点です。監査の手順は「Tは絶対温度と言ったか」「cはmol/m³と言ったか」「符号はΔP−πと言ったか」です。次の⑥では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>罠の倍率は11.1111・1000.0000・2.0000・6.1538・2.0000・1.9000・1000.0000です（⑥は大きさが等しく符号だけが逆です）。次の⑥では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Tに摂氏27で22437.0000Pa（正249300.0000）、cの単位を誤って249.3000Pa（正249300.0000）、i忘れで1246500.0000Pa（正2493000.0000）、質量濃度で249300.0000Pa（正1534153.8462）、同モル濃度で249300.0000Pa（正498600.0000）、ΔP<πで+9.8600×10⁻⁶m/s（正−9.8600×10⁻⁶）、種類で決まるとして473670.0000Pa（正249300.0000）、ρ忘れで24930.0000m（正24.9300）を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 逆算測定：往復で元の量に戻る</h2>
+<p>逆算測定を監査します。浸透圧 π = 249300.0000 Pa を測れば、c = π/(RT) = 100.0000 mol/m<sup>3</sup> と戻ります。水柱 h = 24.9300 m からは π = ρgh = 249300.0000 Pa と戻ります。NaCl 0.10 mol/L の実測 π = 466000 Pa からは i = π/(cRT) = 1.8692 と戻り、解離度は α = i − 1 = 0.8692 です。理想の i = 2 に対する実測の比は0.9346で、解離が完全ではないこと（イオン間の相互作用も含む実効の値）が読み取れます。π と c からは T = π/(cR) = 300.0000 K と戻ります。逆浸透の J<sub>v</sub> = 1.0140×10<sup>−5</sup> m/s からは Lp = J<sub>v</sub>/(ΔP − π) = 2.0000×10<sup>−11</sup> m/(s·Pa) と戻ります。5つの経路がすべて元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。測った π が1%大きいと逆算した c は1.0000%大きく、測った T が1%大きいと c は0.9901%小さく、測った h が1%大きいと π は1.0000%大きく出ます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>π→c</td><td>100.0000 mol/m<sup>3</sup></td><td>π/(RT)</td></tr><tr><td>h→π</td><td>249300.0000 Pa</td><td>ρgh</td></tr><tr><td>実測π→iとα</td><td>i=1.8692・α=0.8692（理想比0.9346）</td><td>π/(cRT)・i−1</td></tr><tr><td>πとc→T</td><td>300.0000 K</td><td>π/(cR)</td></tr><tr><td>J<sub>v</sub>→Lp</td><td>2.0000×10<sup>−11</sup> m/(s·Pa)</td><td>J<sub>v</sub>/(ΔP−π)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-osmosisAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。cは100.0000mol/m³、iは1.8692、αは0.8692、πは249.3000kPa、Lpは2.0000×10⁻¹¹へ戻る。"></svg>
+<script type="application/json" id="scene-osmosisAuditMap-inverse">{"type":"osmosisAuditMap","Rg":8.31,"T":300,"c":100,"rho":1000,"g":10,"cSea":500,"iSea":2,"Lp":2e-11,"dP":3000000,"A":1,"piMeas":466000,"Mg":180,"MNa":58.5,"Msuc":342,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。5経路の往復と、実測の i = 1.8692 が理想の2より小さい判定が監査点です。監査の手順は「5経路で戻ることを言ったか」「感度はπで+1.0000%・Tで−0.9901%・hで+1.0000%と言ったか」です。次の⑦では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>c = 100.0000 mol/m<sup>3</sup>、i = 1.8692、α = 0.8692、Lp = 2.0000×10<sup>−11</sup> m/(s·Pa) です。次の⑦では、変化を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ πからc=100.0000mol/m³、hからπ=249300.0000Pa、実測π=466000Paからi=1.8692・α=0.8692（理想比0.9346）、πとcからT=300.0000K、JvからLp=2.0000×10⁻¹¹m/(s·Pa)へ戻り、感度はπ+1%で+1.0000%・T+1%で−0.9901%・h+1%で+1.0000%を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 変化の監査：比例の向きと全体・単位面積の切れ目</h2>
+<p>変化を監査します。変化Aは濃度と温度の変化です。c を2倍（200 mol/m<sup>3</sup>）にすると π = 498600.0000 Pa、h = 49.8600 m とどちらも2倍です。T を300 K から310 K へ上げると π = 257610.0000 Pa と1.0333倍、330 K では274230.0000 Pa と1.1000倍です（π は T に比例します）。変化Bは圧力差の変化です。ΔP を3.0 MPa から4.0 MPa へ上げると J<sub>v</sub> = 3.0140×10<sup>−5</sup> m/s、Q = 108.5040 L/h です。変化Cは膜面積の変化です。A を1.0 m<sup>2</sup> から2.5 m<sup>2</sup> へ広げると Q = 91.2600 L/h と2.5倍になりますが、J<sub>v</sub> = 1.0140×10<sup>−5</sup> m/s は変わりません。全体の流量 Q と単位面積の流束 J<sub>v</sub> は別のスライスであり、Q = J<sub>v</sub>A の往復が監査点です。π が c と T の積で効くこと、J<sub>v</sub> が A によらないことが変化の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:cとT</td><td>c×2で498600.0000 Pa・49.8600 m、310 Kで257610.0000 Pa（1.0333倍）、330 Kで274230.0000 Pa（1.1000倍）</td><td>π∝cT</td></tr><tr><td>B:ΔP</td><td>4.0 MPaで3.0140×10<sup>−5</sup> m/s・108.5040 L/h</td><td>J<sub>v</sub>=Lp(ΔP−π)</td></tr><tr><td>C:A</td><td>2.5 m<sup>2</sup>でQ=91.2600 L/h（J<sub>v</sub>は不変）</td><td>Q=J<sub>v</sub>A</td></tr>
+</table>
+<svg class="fig" data-scene="scene-osmosisAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化の監査。c×2で498.6000kPa、T=330Kで274.2300kPa、ΔP=4.0MPaで3.0140×10⁻⁵、A=2.5m²で91.2600L/h、h=49.8600m。"></svg>
+<script type="application/json" id="scene-osmosisAuditMap-vary">{"type":"osmosisAuditMap","Rg":8.31,"T":300,"c":100,"rho":1000,"g":10,"cSea":500,"iSea":2,"Lp":2e-11,"dP":3000000,"A":1,"piMeas":466000,"Mg":180,"MNa":58.5,"Msuc":342,"phase":"vary"}</script>
+<p>変化の監査をします。決め手は「比例の向きとスライスの切れ目」です。T の比1.0333と1.1000の往復、A を変えても J<sub>v</sub> が変わらない判定が監査点です。監査の手順は「π∝cTと言ったか」「JvはAによらないと言ったか」「QはAに比例すると言ったか」です。次の⑧では、極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>π（c×2）= 498600.0000 Pa、π（330 K）= 274230.0000 Pa、Q（2.5 m<sup>2</sup>）= 91.2600 L/h です。次の⑧では、極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ c×2でπ=498600.0000Pa・h=49.8600m、T=310Kで257610.0000Pa（1.0333倍）・330Kで274230.0000Pa（1.1000倍）、ΔP=4.0MPaでJv=3.0140×10⁻⁵m/s・Q=108.5040L/h、A=2.5m²でQ=91.2600L/h（Jvは不変）を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 極限の監査：希薄近似の切れ目</h2>
+<p>極限を監査します。c = 1 mol/m<sup>3</sup> では π = 2493.0000 Pa、h = 0.2493 m です。c = 10 mol/m<sup>3</sup> では π = 24930.0000 Pa、h = 2.4930 m です。c → 0 では π → 0、h → 0 となり、濃度差が消えれば溶媒流も止まります。ΔP → π では J<sub>v</sub> → 0 となり、逆浸透と通常浸透の境目に来ます。逆に濃厚な側では、溶質粒子どうしの相互作用が無視できなくなり、π = icRT の希薄近似が崩れます。本問の数値はすべて希薄な範囲の理想モデルでの結論です。実測の i = 1.8692 が理想の2より小さいことも、理想モデルからのずれの現れです。濃度差と溶媒流の切り分けは、π・c・T・i・h・ΔP・J<sub>v</sub>・Q・Lp という橋渡し量と、ΔP = π という向きの切れ目と、希薄近似というモデルの切れ目で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>c=1</td><td>π=2493.0000 Pa・h=0.2493 m</td><td>cRT・π/(ρg)</td></tr><tr><td>c=10</td><td>π=24930.0000 Pa・h=2.4930 m</td><td>比例</td></tr><tr><td>極限</td><td>c→0でπ→0・ΔP→πでJ<sub>v</sub>→0</td><td>流れの停止と境目</td></tr><tr><td>モデルの切れ目</td><td>濃厚では希薄近似が崩れる（実測i=1.8692）</td><td>結論は希薄域内</td></tr>
+</table>
+<svg class="fig" data-scene="scene-osmosisAuditMap-limit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="極限の監査。c=1で2.4930kPa、c=10で24.9300kPa、c=100で249.3000kPa、h=0.2493m、c→0でπ→0。"></svg>
+<script type="application/json" id="scene-osmosisAuditMap-limit">{"type":"osmosisAuditMap","Rg":8.31,"T":300,"c":100,"rho":1000,"g":10,"cSea":500,"iSea":2,"Lp":2e-11,"dP":3000000,"A":1,"piMeas":466000,"Mg":180,"MNa":58.5,"Msuc":342,"phase":"limit"}</script>
+<p>極限の監査をします。決め手は「モデルの切れ目」です。c → 0 で π と h が0へ行く往復、実測の i = 1.8692 が理想モデルからのずれを示す判定が監査点です。監査の手順は「c→0でπ→0と言ったか」「濃厚では希薄近似が崩れると言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑧まで））：</strong>濃度差は粒子数で浸透圧を決め、浸透圧は水柱の高さとつり合い、圧力差との符号で溶媒流の向きが決まります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ c=1でπ=2493.0000Pa・h=0.2493m、c=10でπ=24930.0000Pa・h=2.4930m、c→0でπ→0・h→0、ΔP→πでJv→0、濃厚では希薄近似が崩れる（実測i=1.8692）を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：浸透と浸透圧を監査しました。①ファントホッフでは、π = 249300.0000 Pa が粒子数に比例し、18 g/L の比較で6.1538倍の差が開くことを見ました。②水柱と等価高さでは、24.9300 m の水柱とつり合うことを見ました。③逆浸透とエネルギーでは、ΔP − π の符号が流れの向きを決め、最小仕事が0.6925 kWh/m<sup>3</sup> であることを見ました。④グラフでは、直線とゼロ交点の形の違いを見ました。⑤罠では、単位・粒子数・符号・換算の8つの取り違えを数値で見ました。⑥逆算では、5経路で元の量に戻る往復と、実測の i = 1.8692 を見ました。⑦変化では、π が cT に比例し、J<sub>v</sub> が面積によらないことを見ました。⑧極限では、c → 0 で流れが止まることと、希薄近似というモデルの切れ目を見ました。濃度差が溶媒流を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="diffusion-audit-map.html">組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MTとは違い、MTは溶質の粒子が濃度勾配で流れる監査で、本問は膜が溶質を止めるため溶媒が流れる監査です。濃度差が流れを決める点は同じで、流れる主役が替わります）、<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZは気体の pV = nRT の監査で、本問はその類推 π = cRT の監査です。圧力＝粒子数密度×RT の形は同じで、舞台が気体から溶液へ替わります）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（IEとは違い、IEは分子の衝突から気体の圧力を導く監査で、本問は溶質粒子が膜に及ぼす圧力の監査です。粒子数が圧力を決める点は同じです）</p>
+<p>前問：<a href="diffusion-audit-map.html">組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboOsmosisAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
