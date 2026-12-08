@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>熱伝導と断熱を監査します。設定は、室内側が20.0 °C、室外側が0.0 °C の壁（面積 A = 2.000 m<sup>2</sup>、温度差 ΔT = 20.0 K）です。壁の第1層は熱伝導率 k<sub>1</sub> = 0.800 W/(m·K)（与件）、厚さ d<sub>1</sub> = 0.100 m です。断熱層として第2層 k<sub>2</sub> = 0.0400 W/(m·K)（与件）、厚さ d<sub>2</sub> = 0.0500 m を重ねます。熱の流れは定常（温度分布が時間によらない）とし、側面への漏れはないものとします。放射の監査では放射率 ε = 0.900、ステファン・ボルツマン定数 σ = 5.67×10<sup>−8</sup> W/(m<sup>2</sup>·K<sup>4</sup>)（与件）、表面温度293 K、周囲273 K を使います。対流の比較では熱伝達率 h = 10 W/(m<sup>2</sup>·K)（与件）を使います。過渡の監査では第1層の密度 ρ = 2500 kg/m<sup>3</sup>、比熱 c = 840 J/(kg·K)（与件）を使います。求めるものは、(1) 単層の熱伝導、(2) 熱抵抗と直列、(3) 界面温度と温度分布、(4) 並列と放射・対流の比較、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、裸の壁の熱流量は <strong>320.0000 W</strong>、断熱後の熱流量は <strong>29.0909 W</strong>、界面温度は <strong>18.1818 °C</strong>、放射の正味は <strong>185.2878 W</strong> です。核心は、<strong>温度差が熱流を切り分ける</strong>という切り分けです。MR（熱膨張と温度計測）とは違い、MRは温度差が長さと時刻をどう動かすかの監査で、本問は温度差が熱の流れをどう決めるかの監査です。壁が熱で伸びて拘束される先では、本問の熱流のスライスが終わり、MQの拘束熱応力 σ = EαΔT = 120.0000 MPa のスライスに引き継ぎます。IL（抵抗の直列・並列）とは違い、ILは電流と電圧の監査で、本問は同じ直列・並列の代数を熱抵抗に移した監査です（熱流量が電流、温度差が電圧、熱抵抗が電気抵抗に対応します）。KZ（大気放射収支）とは違い、KZは惑星規模の放射のつり合いの監査で、本問は壁1枚の表面の放射の正味を伝導・対流と並べて監査します。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「放射の式に摂氏を入れる」こと</strong>です。T<sup>4</sup> の T は絶対温度で、摂氏20を入れると0.0163 W という無意味な値になり、正しい正味は185.2878 W です。2つ目は、<strong>「並列でも抵抗を足す」こと</strong>です。並列では熱の道が増えるため熱流量は足し算になり、349.0909 W であって26.6667 W ではありません。3つ目は、<strong>「断熱を2倍にすれば熱流量は半分」と思うこと</strong>です。壁の第1層の熱抵抗が残るため、29.0909 W は14.5455 W ではなく15.2381 W（0.5238倍）になります。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、フーリエの法則 P = kAΔT/d（定常・1次元）、熱流束 q = P/A = kΔT/d、熱抵抗 R = d/(kA) と直列の和 R<sub>tot</sub> = R<sub>1</sub>+R<sub>2</sub>、並列のコンダクタンスの和 1/R<sub>eq</sub> = 1/R<sub>1</sub>+1/R<sub>tot</sub>、定常での熱流束の連続 q<sub>1</sub> = q<sub>2</sub> と温度降下の比（降下は R の比で分かれる）、温度勾配の比は k の逆比、放射の正味 P = εσA(T<sup>4</sup>−T<sub>0</sub><sup>4</sup>)（絶対温度）、対流 P = hAΔT、熱拡散率 α = k/(ρc) と拡散の時間 τ = d<sup>2</sup>/α、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>裸の壁のPとR1</td><td>320.0000 W・0.0625 K/W</td><td>kAΔT/d・d/(kA)</td></tr>
+<tr><td>断熱後のP</td><td>29.0909 W（11.0000分の1）</td><td>ΔT/(R1+R2)</td></tr>
+<tr><td>界面温度</td><td>18.1818 °C</td><td>20−P·R1</td></tr>
+<tr><td>並列合計と放射正味</td><td>349.0909 W・185.2878 W</td><td>Pの和・εσA(T⁴−T0⁴)</td></tr>
+<tr><td>拡散の時間</td><td>26250.0000 s（7.2917 h）</td><td>d²/α</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="thermal-expansion-audit-map.html">組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MRとは違い、MRは温度差が長さと時刻を動かす監査で、本問は温度差が熱流を決める監査です）、<a href="elasticity-stress-strain-audit-map.html">組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MQとは違い、MQは拘束された熱応力 σ = EαΔT = 120.0000 MPa の監査で、本問は自由な熱の流れの監査です。壁の熱膨張が拘束される先でMQのスライスに引き継ぎます）、<a href="resistor-series-parallel-map.html">組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</a>（ILとは違い、ILは電流と電圧の監査で、本問は同じ直列・並列の代数を熱抵抗に移した監査です）、<a href="radiative-balance-audit-map.html">組み合わせ問題KZ：切り分けマップ第133問 大気放射収支と温室効果の監査——入射と放射のつり合いが有効温度を決め、大気の放射率が地表温度を語る：切り分けマップ→放射収支と有効温度の監査→大気層モデルの監査→気温減率と放射対流の監査→スペクトルと吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KZとは違い、KZは惑星規模の放射収支の監査で、本問は壁の表面の放射の正味を伝導・対流と並べて監査します）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で熱伝導（フーリエ）を監査します。②で熱抵抗と直列を監査します。③で界面温度を監査します。④で並列と放射を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。ΔT・k・R・P・q・界面温度の6つの橋渡し量が8つの監査をつなぎます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①熱伝導の監査</td><td>P=kAΔT/d</td><td>P=320.0000 W</td><td><strong>320.0000</strong></td></tr>
+<tr><td>②熱抵抗と直列の監査</td><td>R=d/(kA)・P=ΔT/Rtot</td><td>P=29.0909 W</td><td><strong>29.0909</strong></td></tr>
+<tr><td>③界面温度の監査</td><td>降下はRの比・qは連続</td><td>界面18.1818 °C</td><td><strong>18.1818</strong></td></tr>
+<tr><td>④並列と放射の監査</td><td>Pの和・εσA(T⁴−T0⁴)</td><td>349.0909 W</td><td><strong>349.0909</strong></td></tr>
+<tr><td>⑤グラフの監査</td><td>直線・折れ線・双曲線・4乗</td><td>傾き16.0000 W/K</td><td><strong>16.0000</strong></td></tr>
+<tr><td>⑥罠の監査</td><td>誤りと正しい値の対</td><td>8組の倍率</td><td><strong>13.0909</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>往復で元の量へ</td><td>k2=0.0400 W/(m·K)</td><td><strong>0.0400</strong></td></tr>
+<tr><td>⑧変化と極限の監査</td><td>R1が残る・拡散の時間</td><td>P=15.2381 W</td><td><strong>15.2381</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-heatConductionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。320.0000W、29.0909W、18.1818°C、349.0909W、16.0000W/K、罠13.0909倍、逆算0.0400、15.2381Wと橋渡し量の棒（裸のP・断熱後P・界面T・放射正味）。"></svg>
+<script type="application/json" id="scene-heatConductionAuditMap-map">{"type":"heatConductionAuditMap","k1":0.8,"k2":0.04,"A":2.0,"d1":0.1,"d2":0.05,"Th":20.0,"Tc":0.0,"eps":0.9,"sig":5.67e-8,"hConv":10,"rho1":2500,"c1":840,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① 熱伝導（フーリエ）の監査：温度差は熱流で効く</h2>
+<p>熱伝導を監査します。定常で1次元の熱の流れでは P = kAΔT/d で、裸の壁（k<sub>1</sub> = 0.800 W/(m·K)、A = 2.000 m<sup>2</sup>、d<sub>1</sub> = 0.100 m、ΔT = 20.0 K）は320.0000 W の熱を通します。温度差を半分の10 K にすれば P は160.0000 W と半分になり、傾き dP/dT = kA/d = 16.0000 W/K が比例の係数です。切り分けの核心は、P は面積 A に比例するのに、熱流束 q = P/A = 160.0000 W/m<sup>2</sup> は A によらないことです。全体のスライスと単位面積のスライスは別であり、q×A = 320.0000 W の往復が監査点です。熱抵抗で書けば R<sub>1</sub> = d<sub>1</sub>/(k<sub>1</sub>A) = 0.0625 K/W で、P = ΔT/R<sub>1</sub> = 320.0000 W と同じ値に戻ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>裸の壁のP</td><td>320.0000 W</td><td>kAΔT/d</td></tr><tr><td>ΔT=10Kと傾き</td><td>160.0000 W・16.0000 W/K</td><td>比例・kA/d</td></tr><tr><td>熱流束qとR1</td><td>160.0000 W/m<sup>2</sup>・0.0625 K/W</td><td>P/A・d/(kA)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatConductionAuditMap-fourier" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="熱伝導の監査。P=320.0000W、ΔT半分で160.0000W、q=160.0000W/m²、傾き16.0000W/K。"></svg>
+<script type="application/json" id="scene-heatConductionAuditMap-fourier">{"type":"heatConductionAuditMap","k1":0.8,"k2":0.04,"A":2.0,"d1":0.1,"d2":0.05,"Th":20.0,"Tc":0.0,"eps":0.9,"sig":5.67e-8,"hConv":10,"rho1":2500,"c1":840,"phase":"fourier"}</script>
+<p>熱伝導の監査をします。決め手は「Pとqの切り分け」です。q×A が P に戻る往復と、ΔT/R<sub>1</sub> が P に戻る往復が監査点です。監査の手順は「PはAに比例すると言ったか」「qはAによらないと言ったか」です。次の②では、層を重ねたとき熱抵抗がどう加わるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>P = 320.0000 W、q = 160.0000 W/m<sup>2</sup>、R<sub>1</sub> = 0.0625 K/Wです。次の②では、熱抵抗と直列を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① P=320.0000W、ΔT=10Kで160.0000W（傾き16.0000W/K）、q=160.0000W/m²はAによらずq×Aの往復、R1=0.0625K/WでΔT/R1の往復を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 熱抵抗と直列の監査：抵抗が加わり、熱流が減る</h2>
+<p>熱抵抗と直列を監査します。断熱層の熱抵抗は R<sub>2</sub> = d<sub>2</sub>/(k<sub>2</sub>A) = 0.6250 K/W で、壁の R<sub>1</sub> = 0.0625 K/W の10.0000倍です。直列では熱抵抗が加わり、R<sub>tot</sub> = 0.6875 K/W、熱流量は P = ΔT/R<sub>tot</sub> = 29.0909 W となります。裸の壁の11.0000分の1です。分け前を見ると、R<sub>2</sub> が全体の90.9091%を占め、断熱層が熱流を決めています。P×R<sub>tot</sub> = 20.0000 K の往復が監査点です。ここで電気回路との対応が効きます。直列の電気抵抗が加わるのと同じ代数であり、熱流量が電流、温度差が電圧に対応します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>R1とR2</td><td>0.0625・0.6250 K/W（比10.0000）</td><td>d/(kA)</td></tr><tr><td>RtotとP</td><td>0.6875 K/W・29.0909 W</td><td>和・ΔT/Rtot</td></tr><tr><td>分け前と比</td><td>R2が90.9091%・裸の11.0000分の1</td><td>R2/Rtot・Rtot/R1</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatConductionAuditMap-series" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="熱抵抗と直列の監査。R1=0.0625、R2=0.6250、Rtot=0.6875K/W、P=29.0909W、R2が90.9091%。"></svg>
+<script type="application/json" id="scene-heatConductionAuditMap-series">{"type":"heatConductionAuditMap","k1":0.8,"k2":0.04,"A":2.0,"d1":0.1,"d2":0.05,"Th":20.0,"Tc":0.0,"eps":0.9,"sig":5.67e-8,"hConv":10,"rho1":2500,"c1":840,"phase":"series"}</script>
+<p>熱抵抗と直列の監査をします。決め手は「直列では抵抗が加わる」ことです。P×R<sub>tot</sub> = 20.0000 K の往復と、R<sub>2</sub> の分け前90.9091%の判定が監査点です。監査の手順は「Rはd/(kA)と言ったか」「直列では和と言ったか」です。次の③では、2層の境目の温度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>R<sub>tot</sub> = 0.6875 K/W、P = 29.0909 W、R<sub>2</sub> の分け前90.9091%です。次の③では、界面温度を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② R2=0.6250K/W（R1の10.0000倍）、Rtot=0.6875K/W、P=29.0909W（裸の11.0000分の1）、R2の分け前90.9091%、P×Rtot=20.0000Kの往復を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 界面温度の監査：降下は抵抗の比で分かれる</h2>
+<p>界面温度を監査します。定常では界面に熱がたまらないため、熱流束は連続です。q<sub>1</sub> = q<sub>2</sub> = 14.5455 W/m<sup>2</sup> です。温度降下は熱抵抗の比で分かれ、第1層で1.8182 K、第2層で18.1818 K 下がります。界面温度は20.0−1.8182 = 18.1818 °C です。温度分布は2本の直線の折れ線で、勾配は第1層18.1818 K/m、第2層363.6364 K/m、その比20.0000は k<sub>1</sub>/k<sub>2</sub> と一致します（勾配の比は k の逆比）。降下の和1.8182+18.1818 = 20.0000 K の往復と、q の連続の往復が監査点です。断熱層の中で温度が急に下がることが、断熱の顔です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>温度降下</td><td>1.8182・18.1818 K（和20.0000 K）</td><td>P·R1・P·R2</td></tr><tr><td>界面温度とq</td><td>18.1818 °C・14.5455 W/m<sup>2</sup></td><td>20−降下1・連続</td></tr><tr><td>温度勾配</td><td>18.1818・363.6364 K/m（比20.0000）</td><td>降下/d・k1/k2</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatConductionAuditMap-interface" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="界面温度の監査。降下は1.8182Kと18.1818K、界面18.1818°C、q=14.5455W/m²、勾配の比20.0000。"></svg>
+<script type="application/json" id="scene-heatConductionAuditMap-interface">{"type":"heatConductionAuditMap","k1":0.8,"k2":0.04,"A":2.0,"d1":0.1,"d2":0.05,"Th":20.0,"Tc":0.0,"eps":0.9,"sig":5.67e-8,"hConv":10,"rho1":2500,"c1":840,"phase":"interface"}</script>
+<p>界面温度の監査をします。決め手は「降下の比と勾配の比」です。降下の比が R の比10.0000になる往復、勾配の比が k<sub>1</sub>/k<sub>2</sub> = 20.0000になる往復が監査点です。監査の手順は「qは連続と言ったか」「降下はRの比と言ったか」です。次の④では、道が2つに分かれる並列と、放射・対流を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>界面温度18.1818 °C、q = 14.5455 W/m<sup>2</sup>、勾配363.6364 K/mです。次の④では、並列と放射を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 温度降下1.8182K・18.1818K（和20.0000K、比はRの比10.0000）、界面温度18.1818°C、q1=q2=14.5455W/m²の連続、勾配18.1818・363.6364K/m（比20.0000=k1/k2）を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 並列と放射の監査：道が増えれば熱流が増える</h2>
+<p>並列と放射を監査します。壁の半分が裸（R = 0.0625 K/W）、半分が断熱済み（R = 0.6875 K/W）という2つの道が並列にあると、熱流量は足し算になり、P = 320.0000+29.0909 = 349.0909 W です。等価熱抵抗は R<sub>eq</sub> = 0.0573 K/W で、裸の壁だけより小さくなります（ΔT/R<sub>eq</sub> = 349.0909 W の往復）。放射では、表面293 K が出す放射は752.1874 W、周囲273 K から吸収する放射は566.8996 W、正味は185.2878 W です。総放射と正味は別物です。同じ面の対流（h = 10 W/(m<sup>2</sup>·K)）は400.0000 W で、放射の正味を対流の形に直した等価 h は4.6322 W/(m<sup>2</sup>·K) です。放射を線形近似 4εσAT<sup>3</sup>ΔT で見積もると205.3754 W となり、正味より10.8413%大きく出ます（T<sup>4</sup> の曲がりが効く範囲）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>並列合計とReq</td><td>349.0909 W・0.0573 K/W</td><td>Pの和・1/Reqの和</td></tr><tr><td>放射（出・入・正味）</td><td>752.1874・566.8996・185.2878 W</td><td>εσAT⁴の差</td></tr><tr><td>対流と近似</td><td>400.0000 W・等価h=4.6322・近似205.3754 W（+10.8413%）</td><td>hAΔT・4εσAT³ΔT</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatConductionAuditMap-parallelrad" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="並列と放射の監査。並列合計349.0909W、Req=0.0573K/W、放射の正味185.2878W、対流400.0000W。"></svg>
+<script type="application/json" id="scene-heatConductionAuditMap-parallelrad">{"type":"heatConductionAuditMap","k1":0.8,"k2":0.04,"A":2.0,"d1":0.1,"d2":0.05,"Th":20.0,"Tc":0.0,"eps":0.9,"sig":5.67e-8,"hConv":10,"rho1":2500,"c1":840,"phase":"parallelrad"}</script>
+<p>並列と放射の監査をします。決め手は「並列では熱流量が加わり、放射では差が効く」ことです。ΔT/R<sub>eq</sub> の往復と、752.1874−566.8996 = 185.2878 W の往復が監査点です。監査の手順は「並列ではPの和と言ったか」「放射は絶対温度と言ったか」「正味は差と言ったか」です。次の⑤では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>並列合計349.0909 W、R<sub>eq</sub> = 0.0573 K/W、放射正味185.2878 Wです。次の⑤では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 並列はPの和349.0909W・Req=0.0573K/W（ΔT/Reqの往復）、放射は出752.1874W・入566.8996W・正味185.2878W、対流400.0000W・等価h=4.6322W/(m²·K)、線形近似205.3754W（+10.8413%）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：直線・折れ線・双曲線・4乗</h2>
+<p>グラフを監査します。Aは P−ΔT グラフで、裸の壁の直線は傾き16.0000 W/K で (20, 320.0000) と (40, 640.0000) を通り、断熱後の直線は傾き1.4545 W/K で (20, 29.0909) を通ります。Bは温度分布で、点 (0, 20.0000)、(0.100, 18.1818)、(0.150, 0.0000) が勾配18.1818と363.6364 K/m の折れ線を示します。Cは P−d<sub>2</sub> グラフで、P = ΔT/(R<sub>1</sub>+d<sub>2</sub>/(k<sub>2</sub>A)) の双曲線が (0, 320.0000)、(0.050, 29.0909)、(0.100, 15.2381)、(0.200, 7.8049) を通ります。d<sub>2</sub> = 0 で裸の壁に戻ることが端点の監査です。Dは放射の P−T グラフで、T<sup>4</sup> の曲線が (293, 185.2878) と (303, 293.3532) を通り、線形近似の直線は (293, 205.3754) と曲線の上に来ます。直線・折れ線・双曲線・4乗という形の違いがグラフの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: P−ΔT</td><td>傾き16.0000・1.4545 W/K</td><td>kA/d・1/Rtot</td></tr><tr><td>B: 温度分布</td><td>勾配18.1818・363.6364 K/m</td><td>点(0.100,18.1818)</td></tr><tr><td>C: P−d2</td><td>320.0000・29.0909・15.2381・7.8049 W</td><td>双曲線・d2=0で裸</td></tr><tr><td>D: 放射P−T</td><td>185.2878・205.3754・293.3532 W</td><td>T⁴曲線と近似直線</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatConductionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはP−ΔTの2直線（320.0000・640.0000・29.0909）、Bは温度分布の折れ線（20.0000・18.1818・0.0000）、CはP−d2の双曲線（320.0000・29.0909・15.2381）、Dは放射のT⁴曲線（185.2878・205.3754・293.3532）。"></svg>
+<script type="application/json" id="scene-heatConductionAuditMap-graph">{"type":"heatConductionAuditMap","k1":0.8,"k2":0.04,"A":2.0,"d1":0.1,"d2":0.05,"Th":20.0,"Tc":0.0,"eps":0.9,"sig":5.67e-8,"hConv":10,"rho1":2500,"c1":840,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。傾きが16.0000と1.4545 W/K になる往復、Cの曲線が d<sub>2</sub> = 0 で320.0000 W に戻る往復、Dで近似直線が曲線の上に来る判定が監査点です。監査の手順は「傾きは係数と言ったか」「双曲線はR1が残る形と言ったか」です。次の⑥では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>傾き16.0000/1.4545 W/K、双曲線の点29.0909・15.2381 W、放射293.3532 Wです。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Aは傾き16.0000/1.4545W/Kで点（20，320.0000）（40，640.0000）（20，29.0909）、Bは点（0，20.0000）（0.100，18.1818）（0.150，0.0000）の折れ線、Cは双曲線で（0，320.0000）（0.050，29.0909）（0.100，15.2381）（0.200，7.8049）、DはT⁴曲線で（293，185.2878）（303，293.3532）と近似（293，205.3754）を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：絶対温度・差・並列・比の取り違え</h2>
+<p>罠を監査します。罠①は放射の T<sup>4</sup> に摂氏20を入れることで0.0163 W となり、正しい正味185.2878 W とは桁が違います（T は絶対温度）。罠②は総放射752.1874 W を正味とみなすことで、正しい185.2878 W の4.0596倍です（周囲からの吸収566.8996 W を引く）。罠③は並列の熱抵抗を直列のように足すことで26.6667 W となり、正しい349.0909 W の13.0909分の1です（並列では熱流量が加わる）。罠④は界面温度で層を取り違えて第2層の降下を引くことで1.8182 °C となり、正しい18.1818 °C と入れ替わります（引くのは手前の層の降下）。罠⑤は面積 A を忘れて P = kΔT/d とすることで160.0000 W となり、正しい320.0000 W の半分です（それは熱流束 q の値）。罠⑥は d<sub>2</sub> を2倍にすれば P は半分14.5455 W とすることで、正しい15.2381 W より小さくなります（R<sub>1</sub> が残る）。罠⑦は放射を線形近似することで205.3754 W となり、正しい185.2878 W より10.8413%大きくなります（T<sup>4</sup> の曲がり）。罠⑧は熱流束 q = 14.5455 W/m<sup>2</sup> を熱流量 P とみなすことで、正しい29.0909 W の半分です（A = 2.000 m<sup>2</sup> を掛ける）。絶対温度・差・並列の代数・単位面積と全体の4つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①摂氏でT⁴</td><td>0.0163 W（正185.2878）</td><td>絶対温度293 K</td></tr><tr><td>②総放射を正味に</td><td>752.1874 W（正185.2878）</td><td>吸収を引く</td></tr><tr><td>③並列を直列に</td><td>26.6667 W（正349.0909）</td><td>並列ではPの和</td></tr><tr><td>④界面で層の取違え</td><td>1.8182 °C（正18.1818）</td><td>手前の降下を引く</td></tr><tr><td>⑤面積Aを忘れる</td><td>160.0000 W（正320.0000）</td><td>それはqの値</td></tr><tr><td>⑥d2×2で半分</td><td>14.5455 W（正15.2381）</td><td>R1が残る</td></tr><tr><td>⑦放射を線形近似</td><td>205.3754 W（正185.2878）</td><td>T⁴の曲がり</td></tr><tr><td>⑧qをPとみなす</td><td>14.5455 W（正29.0909）</td><td>Aを掛ける</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatConductionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.0163対185.2878、②752.1874対185.2878、③26.6667対349.0909、④1.8182対18.1818、⑤160.0000対320.0000、⑥14.5455対15.2381、⑦205.3754対185.2878、⑧14.5455対29.0909。"></svg>
+<script type="application/json" id="scene-heatConductionAuditMap-trap">{"type":"heatConductionAuditMap","k1":0.8,"k2":0.04,"A":2.0,"d1":0.1,"d2":0.05,"Th":20.0,"Tc":0.0,"eps":0.9,"sig":5.67e-8,"hConv":10,"rho1":2500,"c1":840,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。絶対温度・差・並列の代数・単位面積と全体という4種類の往復が監査点です。監査の手順は「放射は絶対温度と言ったか」「並列ではPの和と言ったか」「qとPを区別したか」です。次の⑦では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>罠の倍率は11346.7435・4.0596・13.0909・10.0000・2.0000・1.0476・1.1084・2.0000です。次の⑦では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 摂氏でT⁴にして0.0163W（正185.2878）、総放射を正味にして752.1874W（正185.2878）、並列を直列にして26.6667W（正349.0909）、界面で層を取り違えて1.8182°C（正18.1818）、面積Aを忘れて160.0000W（正320.0000）、d2×2で半分14.5455W（正15.2381）、放射を線形近似して205.3754W（正185.2878、+10.8413%）、qをPとみなして14.5455W（正29.0909）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：往復で元の量に戻る</h2>
+<p>逆算測定を監査します。断熱後の熱流量 P = 29.0909 W と ΔT = 20.0 K を測れば、R<sub>tot</sub> = ΔT/P = 0.6875 K/W、R<sub>2</sub> = R<sub>tot</sub>−R<sub>1</sub> = 0.6250 K/W、k<sub>2</sub> = d<sub>2</sub>/(R<sub>2</sub>A) = 0.0400 W/(m·K) と戻ります。界面温度18.1818 °C からは降下の比18.1818/1.8182 = 10.0000、すなわち R<sub>2</sub>/R<sub>1</sub> = 10.0000 と戻ります。並列の合計349.0909 W からは R<sub>eq</sub> = 0.0573 K/W と戻ります。1日の熱量0.6982 kWh からは P = 29.0909 W と戻ります。拡散の時間26250.0000 s からは α = d<sub>1</sub><sup>2</sup>/τ = 3.8095×10<sup>−7</sup> m<sup>2</sup>/s と戻ります。5つの経路がすべて元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。測定した P が1%大きいと、逆算した k<sub>2</sub> は1.1011%大きく出ます（R<sub>1</sub> の分だけ感度が増幅される）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>P→k2</td><td>0.0400 W/(m·K)</td><td>Rtot→R2→d2/(R2A)</td></tr><tr><td>P→Rtot</td><td>0.6875 K/W</td><td>ΔT/P</td></tr><tr><td>界面T→Rの比</td><td>10.0000</td><td>降下の比</td></tr><tr><td>並列P→Req</td><td>0.0573 K/W</td><td>ΔT/Ppar</td></tr><tr><td>τ→α</td><td>3.8095×10<sup>−7</sup> m<sup>2</sup>/s</td><td>d²/τ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatConductionAuditMap-reverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。k2は0.0400W/(m·K)、Rtotは0.6875K/W、Rの比は10.0000、Reqは0.0573K/W、αは3.8095×10⁻⁷m²/sへ戻る。"></svg>
+<script type="application/json" id="scene-heatConductionAuditMap-reverse">{"type":"heatConductionAuditMap","k1":0.8,"k2":0.04,"A":2.0,"d1":0.1,"d2":0.05,"Th":20.0,"Tc":0.0,"eps":0.9,"sig":5.67e-8,"hConv":10,"rho1":2500,"c1":840,"phase":"reverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。5経路の往復と、P が1%大きいとき k<sub>2</sub> が1.1011%大きく出る感度の往復が監査点です。監査の手順は「5経路で戻ることを言ったか」「感度1.1011%と言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>k<sub>2</sub> = 0.0400 W/(m·K)、R<sub>tot</sub> = 0.6875 K/W、α = 3.8095×10<sup>−7</sup> m<sup>2</sup>/sです。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ P=29.0909WからRtot=0.6875K/W・R2=0.6250K/W・k2=0.0400W/(m·K)、界面温度からRの比10.0000、並列PからReq=0.0573K/W、1日の熱量0.6982kWhからP=29.0909W、τ=26250.0000sからα=3.8095×10⁻⁷m²/sへ戻り、P+1%でk2は+1.1011%の感度を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：残る抵抗と拡散の時間</h2>
+<p>変化と極限を監査します。変化Aは断熱の厚さの変化です。d<sub>2</sub> を2倍の0.100 m にすると R<sub>2</sub> = 1.2500 K/W、P = 15.2381 W となり、元の0.5238倍です。半分14.5455 W にならないのは、R<sub>1</sub> = 0.0625 K/W が残るためです。k<sub>2</sub> を半分にしても同じ15.2381 W になります（R<sub>2</sub> は d<sub>2</sub>/k<sub>2</sub> で決まる）。界面温度は19.0476 °C へ上がります。P = 10.0000 W まで下げるには d<sub>2</sub> = 0.1550 m が要ります。変化Bは1日の熱量です。断熱後は0.6982 kWh/日、裸の壁は7.6800 kWh/日、節約は6.9818 kWh/日です。変化Cは過渡の顔です。熱拡散率 α = k<sub>1</sub>/(ρc) = 3.8095×10<sup>−7</sup> m<sup>2</sup>/s、拡散の時間 τ = d<sub>1</sub><sup>2</sup>/α = 26250.0000 s = 7.2917 h です。厚さが半分なら τ は4分の1の6562.5000 s になります（τ ∝ d<sup>2</sup>）。定常の式はこの時間より十分長く待った先の姿です。極限は d<sub>2</sub> → ∞ で P → 0、k<sub>2</sub> → k<sub>1</sub> で単層の顔に戻り、ΔT → 0 で全ての熱流量 → 0 です。温度差と熱流の切り分けは、ΔT・k・R・P・q・界面温度という橋渡し量と、R<sub>1</sub> が残る点と拡散の時間という2つのモデルの切れ目で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:d2×2</td><td>R2=1.2500 K/W・P=15.2381 W（0.5238倍）</td><td>R1が残る</td></tr><tr><td>A:P=10Wに要るd2</td><td>0.1550 m</td><td>(ΔT/10−R1)k2A</td></tr><tr><td>B:1日の熱量</td><td>0.6982・7.6800 kWh/日（節約6.9818）</td><td>P×24h</td></tr><tr><td>C:拡散</td><td>α=3.8095×10<sup>−7</sup> m<sup>2</sup>/s・τ=26250.0000 s（7.2917 h）</td><td>k/(ρc)・d²/α</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatConductionAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。d2×2でP=15.2381W（0.5238倍）、1日の熱量0.6982対7.6800kWh、τ=26250.0000s、界面温度19.0476°C。"></svg>
+<script type="application/json" id="scene-heatConductionAuditMap-vary">{"type":"heatConductionAuditMap","k1":0.8,"k2":0.04,"A":2.0,"d1":0.1,"d2":0.05,"Th":20.0,"Tc":0.0,"eps":0.9,"sig":5.67e-8,"hConv":10,"rho1":2500,"c1":840,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「モデルの切れ目」です。d<sub>2</sub>×2 と k<sub>2</sub> 半分が同じ15.2381 W になる往復、τ が厚さの2乗に比例する往復が監査点です。監査の手順は「0.5238倍と言ったか」「τ=26250.0000sと言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑧まで））：</strong>温度差は熱抵抗で分かれて熱流を決め、直列では抵抗が加わり、並列では熱流量が加わり、放射は絶対温度の4乗の差で効き、拡散の時間が定常の前提を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ d2×2でR2=1.2500K/W・P=15.2381W（0.5238倍、k2半分でも同じ）、界面温度19.0476°C、P=10.0000Wにd2=0.1550m、1日の熱量0.6982対7.6800kWh/日（節約6.9818）、α=3.8095×10⁻⁷m²/s・τ=26250.0000s（7.2917h、厚さ半分で6562.5000s）、d2→∞でP→0を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：熱伝導と断熱を監査しました。①熱伝導では、P = 320.0000 W が A に比例し、q = 160.0000 W/m<sup>2</sup> が A によらないことを見ました。②熱抵抗と直列では、R<sub>2</sub> が90.9091%を占めて P = 29.0909 W になることを見ました。③界面温度では、降下が R の比で分かれて18.1818 °C になり、勾配の比が k の逆比20.0000になることを見ました。④並列と放射では、熱流量の和349.0909 W と放射の正味185.2878 W を見ました。⑤グラフでは、直線・折れ線・双曲線・4乗の形の違いを見ました。⑥罠では、絶対温度・差・並列の代数・単位面積と全体の8つの取り違えを数値で見ました。⑦逆算では、5経路で元の量に戻る往復を見ました。⑧変化と極限では、R<sub>1</sub> が残るため0.5238倍になることと、拡散の時間26250.0000 s を見ました。温度差が熱流を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="thermal-expansion-audit-map.html">組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MRとは違い、MRは温度差が長さと時刻を動かす監査で、本問は温度差が熱流を決める監査です）、<a href="elasticity-stress-strain-audit-map.html">組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MQとは違い、MQは拘束された熱応力 σ = EαΔT = 120.0000 MPa の監査で、本問は自由な熱の流れの監査です。壁の熱膨張が拘束される先でMQのスライスに引き継ぎます）、<a href="resistor-series-parallel-map.html">組み合わせ問題IL：切り分けマップ第67問 抵抗の直列・並列と電力配分の監査——共通量の切り分け→直列の監査→並列の監査→混合接続の監査→罠の監査→熱の監査→逆算測定→変化の監査</a>（ILとは違い、ILは電流と電圧の監査で、本問は同じ直列・並列の代数を熱抵抗に移した監査です）、<a href="radiative-balance-audit-map.html">組み合わせ問題KZ：切り分けマップ第133問 大気放射収支と温室効果の監査——入射と放射のつり合いが有効温度を決め、大気の放射率が地表温度を語る：切り分けマップ→放射収支と有効温度の監査→大気層モデルの監査→気温減率と放射対流の監査→スペクトルと吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KZとは違い、KZは惑星規模の放射収支の監査で、本問は壁の表面の放射の正味を伝導・対流と並べて監査します）</p>
+<p>前問：<a href="thermal-expansion-audit-map.html">組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboHeatConductionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
