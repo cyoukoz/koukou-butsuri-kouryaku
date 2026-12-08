@@ -149079,7 +149079,7 @@ function drawBase(svg, scene) {
       txtMidS(224, 282, '0.1000', 8.5, '#555');
       txtMidS(303, 282, 'B[T]', 8.5, '#555');
       txtMidS(382, 282, '5.0000', 8.5, '#555');
-      txtS(18, 296, '放物線・指数・発散・B⁻¹ᐟ²', 9, '#555');
+      txtS(18, 296, '放物線・指数・発散・B⁻¹/²', 9, '#555');
     } else if (scene.phase === 'trap') {
       txt(18, 22, '⑦罠の監査：誤り（上）と正しい値（下）', '#555');
       const g = d.trapG;
@@ -149207,7 +149207,7 @@ function drawBase(svg, scene) {
       txtS(18, 148, '調和トラップ（N=100000）', 9.5);
       barRow(g.trapBars[0], '#ffd9d9', 'nK');
       barRow(g.trapBars[1], '#cde8ff', '');
-      txtS(18, 204, 'ħω̄/kB=' + f4(v.hbarWkB_nK) + 'nK・ζ(3)⁻¹ᐟ³=' + f4(v.zeta3m13), 9, '#555');
+      txtS(18, 204, 'ħω̄/kB=' + f4(v.hbarWkB_nK) + 'nK・ζ(3)⁻¹/³=' + f4(v.zeta3m13), 9, '#555');
       txtS(18, 220, 'N2倍→Tc' + f4(v.sensN2x) + '倍・ω̄2倍→2.0000倍', 9, '#555');
       txtS(18, 240, '液体He-4（T→0）', 9.5);
       barRow(g.heBars[0], '#cde8ff', '');
