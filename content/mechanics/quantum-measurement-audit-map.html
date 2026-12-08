@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MF：切り分けマップ第165問 量子と測定の監査——確率の波が測定を切り分ける：切り分けマップ→二重スリットと確率振幅の監査→不確定性原理の監査→物質波と波束の監査→トンネル効果の監査→量子ビットと測定の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MF：切り分けマップ第165問 量子と測定の監査——確率の波が測定を切り分ける：切り分けマップ→二重スリットと確率振幅の監査→不確定性原理の監査→物質波と波束の監査→トンネル効果の監査→量子ビットと測定の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>量子と測定を監査します。設定は、電子の運動エネルギー 100.0000 eV、二重スリットの間隔 d = 1.0000 μm、スリット幅 a = 0.2000 μm、スクリーン距離 L = 1.0000 m、電子数 N = 10000、不確定性の単スリット a = 1.0000 μm、ガウス型の Δx = 0.0500/0.1000/0.2000/1.0000 nm、寿命 τ = 1.0000 ns、トンネルは E = 1.0000 eV・V₀ = 2.0000 eV・L = 1.0000 nm、量子ビットは θ = 30/45/60°、CHSH の角度 a = 0°・a′ = 45°・b = 22.5°・b′ = 67.5° です。求めるものは、(1) 二重スリットと確率振幅、(2) 不確定性原理、(3) 物質波と波束、(4) トンネル効果、(5) 量子ビットと測定・CHSH、(6) グラフの形、(7) 罠8つ、(8) 測定からの逆算、(9) 変化と極限、です。答えの一部は先に言っておくと、電子の波長は λ = <strong>0.1228 nm</strong> で縞間隔 Δy = 0.1228 mm、中心ビンの期待カウントは <strong>404.8710</strong>（最小ビン 3.2321 の 125.2637倍）ですが、経路を検出すると中心は 204.1058・旧最小は 197.4798 と縞が消えます。不確定性では Δx = 0.1000 nm で Δp = 5.2760×10⁻²⁵ kg·m/s、運動エネルギー尺度は <strong>0.9549 eV</strong> と原子の eV 尺度が桁として出ます。トンネル透過率は T = <strong>1.4375×10⁻⁴</strong>、CHSH は S = <strong>2.8284</strong> と古典上限 2.0000 を 41.4214% 超えますが、周辺確率は 0.5000 で信号伝達はありません。核心は、<strong>確率の波が測定を切り分ける</strong>という切り分けです。ME（相対論と時間）とは違い、MEは光速 c が時計と長さの測り方を決める監査で、本問は ħ が測定の限界を決める監査です。第29問（電子加速→ド・ブロイ波長→二重スリット干渉）とは違い、第29問は波長から縞位置を求める監査で、本問は確率振幅の加算と測定そのものの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「確率は足せる」と思うこと</strong>です。足すのは確率振幅 ψ で、確率は |ψ|² です。中心では単スリットの 2.0000倍ではなく <strong>4.0000倍</strong>になります。2つ目は、<strong>「不確定性の下限は h」と思うこと</strong>です。単スリットの導出が与える ΔxΔp = h は桁の見積もりで、厳密な下限は ħ/2 です。比は 12.5664倍違います。3つ目は、<strong>「位相速度が信号の速度」と思うこと</strong>です。位相速度 vₚ = 1.5185×10¹⁰ m/s = 50.6181c は光速を超えますが、信号は群速度 v_g = v で運ばれます。</p>
+
+<p><strong>モデルの明記：</strong>定数はモデル値として明記します。h = 6.63×10⁻³⁴ J·s、ħ = h/2π = 1.0552×10⁻³⁴ J·s（厳密値 1.055197×10⁻³⁴）、c = 3.00×10⁸ m/s、mₑ = 9.11×10⁻³¹ kg、mₚ = 1.67×10⁻²⁷ kg、1 eV = 1.60×10⁻¹⁹ J です。この定数では hc = 1243.1250 eV·nm となり、1240 とは混ぜません。モデル式と明記するものは、λ = h/p（p = √(2mE)）、干渉の確率 P(y) = cos²(πy/Δy)·sinc²(πy/y_env)、不確定性の厳密な下限 ΔxΔp ≥ ħ/2 と ΔEΔt ≥ ħ/2、波束の広がり Δx(t) = √(Δx₀²+(ħt/2mΔx₀)²)、矩形障壁の厳密な透過率 T = 1/[1+V₀²sinh²(κL)/(4E(V₀−E))]（κ = √(2m(V₀−E))/ħ）、測定確率 P = cos²θ、CHSH の相関 E = −cos2(a−b) です。カウントは N = 10000、ビン幅 Δy/10、スクリーン ±3.0699 mm（包絡第1暗線の5倍）で数値積分した<strong>期待値</strong>であり、整数ではありません。単スリットの導出による ΔxΔp = h は桁の見積もりとして厳密な下限 ħ/2 と分けて扱い、エネルギー・時間では下限 1/(4πτ) = 79.5775 MHz と寿命幅の慣習値 1/(2πτ) = 159.1549 MHz の2倍差を慣習の違いとして監査し、混ぜません。原子の eV 尺度 0.9549/3.8194 eV は桁の見積もりであり、13.6 eV の厳密値ではありません。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。感度は厳密値 −0.0174533/° を一度明記します。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電子のλ・Δy</td><td>0.1228 nm・0.1228 mm</td><td>λ=h/p・Δy=λL/d</td></tr>
+<tr><td>中心カウント</td><td>404.8710（最小3.2321）</td><td>期待値・数値積分</td></tr>
+<tr><td>Δp・エネルギー尺度</td><td>5.2760×10⁻²⁵・0.9549 eV</td><td>Δx=0.1000 nm</td></tr>
+<tr><td>トンネルT</td><td>1.4375×10⁻⁴</td><td>厳密な矩形障壁公式</td></tr>
+<tr><td>CHSH S</td><td>2.8284（古典上限2.0000）</td><td>E=−cos2(a−b)</td></tr>
+<tr><td>感度（45°）</td><td>−0.0174533/°（厳密値）</td><td>dP/dθ=−sin2θ</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="relativity-time-audit-map.html">組み合わせ問題ME：切り分けマップ第164問 相対論と時間の監査——光速が時計と長さを切り分ける：切り分けマップ→光時計と時間の遅れの監査→ミューオン寿命の監査→長さの収縮の監査→速度合成とドップラーの監査→運動量とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MEとは違い、MEは光速 c が時計と長さの測り方を決める監査で、本問は ħ が測定の限界を決める監査です）、<a href="electron-broglie-slit-map.html">組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉</a>（第29問とは違い、第29問は波長から縞位置を求める監査で、本問は確率振幅の加算と測定の監査です）、<a href="polarization-malus-map.html">組み合わせ問題IG：切り分けマップ第62問 偏光・マリュスの法則の監査——自然光と偏光板→マリュスの法則→吸収の監査→罠の監査→直交2枚→3枚偏光板の逆説→逆算測定→変化の監査</a>（第62問とは違い、第62問は光量の法則の監査で、本問は1光子・1量子ビットの確率の監査です）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第80問とは違い、第80問は光子のエネルギーの監査で、本問は電子の確率波の監査です）、<a href="young-interference-audit-map.html">組み合わせ問題JC：切り分けマップ第84問 ヤングの干渉の監査——明暗は経路差、間隔は λL/d：切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第84問とは違い、第84問は経路差の明暗の監査で、本問は1個ずつの蓄積と経路情報の監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で二重スリットと確率振幅を監査します。②で不確定性原理を監査します。③で物質波と波束を監査します。④でトンネル効果を監査します。⑤で量子ビットと測定・CHSHを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①二重スリットと確率振幅の監査</td><td>P=|ψ₁+ψ₂|²</td><td>中心カウント404.8710</td><td><strong>404.8710</strong></td></tr>
+<tr><td>②不確定性原理の監査</td><td>ΔxΔp≥ħ/2</td><td>エネルギー尺度0.9549 eV</td><td><strong>0.9549</strong></td></tr>
+<tr><td>③物質波と波束の監査</td><td>λ=h/p・Δx(t)</td><td>飛行後9.7717 mm</td><td><strong>9.7717</strong></td></tr>
+<tr><td>④トンネル効果の監査</td><td>厳密な矩形障壁公式</td><td>T=1.4375×10⁻⁴</td><td><strong>1.4375×10⁻⁴</strong></td></tr>
+<tr><td>⑤量子ビットと測定の監査</td><td>P=cos²θ・E=−cos2(a−b)</td><td>S=2.8284</td><td><strong>2.8284</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>P・Δp・T・P(θ)</td><td>4つの図</td><td><strong>125.2637</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>厳密値への立ち返り</td><td>罠8つ</td><td><strong>101.2361</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>Δy・T・P・Δν・Δpから</td><td>E=100.0000 eVの往復</td><td><strong>100.0000</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>E・L・N・ħ→0</td><td>答えの移動</td><td><strong>0.2456</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-quantumMeasurementAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。中心カウント404.8710、エネルギー尺度0.9549eV、飛行後Δx9.7717mm、T1.4375×10⁻⁴、S2.8284、比125.2637、罠101.2361倍、逆算100.0000eV、λ0.2456nmと橋渡し量の棒。"></svg>
+<script type="application/json" id="scene-quantumMeasurementAuditMap-map">{"type":"quantumMeasurementAuditMap","hJ":6.63e-34,"cL":300000000,"meKg":9.11e-31,"mpKg":1.67e-27,"eVJ":1.6e-19,"keEv":100,"dUm":1,"aUm":0.2,"screenM":1,"nElec":10000,"slitUm":1,"tauNs":1,"tunEv":1,"tunV0Ev":2,"tunLNm":1,"baseballKg":0.145,"baseballV":40,"pMeas":0.75,"dnuMeasMHz":79.5775,"dpMeas":5.276e-25,"keVary1Ev":25,"keVary2Ev":400,"phase":"map"}</script>
+
+<p>切り分けマップの監査をします。決め手は「振幅」「広がり」「障壁」「測定」で切ることです。①のλが②のΔpと③の波束の両方に渡り、②のħ/2が④のκに渡ります。第29問の波長、第84問の経路差は、どちらも本問の橋渡し量 λ・P につながります。図では、9つのスライスと橋渡し量、カウント・比・κ・Sの棒が見えます。</p>
+<div class="bridge"><strong>橋渡し量（マップ→①）：</strong>λ = 0.1228 nm、中心カウント 404.8710、κ = 5.1168 nm⁻¹です。次の①では、確率振幅の加算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> 切り分けマップで、①中心カウント 404.8710、②エネルギー尺度 0.9549 eV、③飛行後Δx 9.7717 mm、④T 1.4375×10⁻⁴、⑤S 2.8284、⑥比 125.2637、⑦罠 101.2361 倍、⑧逆算 100.0000 eV、⑨λ 0.2456 nmと橋渡し量「ψ・P・Δx・Δp・λ・κ・T・θ」を確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+
+<div class="step" id="step1">
+<h2>① 二重スリットと確率振幅の監査：振幅を足してから2乗する</h2>
+<p>二重スリットと確率振幅を監査します。100.0000 eV の電子は p = √(2mE) から λ = h/p = <strong>0.1228 nm</strong>（厳密値 0.1227946 nm）、速さは v = <strong>5.9267×10⁶ m/s</strong> です。縞間隔は Δy = λL/d = <strong>0.1228 mm</strong>、包絡第1暗線は λL/a = <strong>0.6140 mm</strong>（厳密値 0.6139731 mm）で、中央包絡の中に明線は m = −4〜4 の9本あります（m = ±5 は包絡ゼロ）。包絡の重みは m = 1 で 0.8751、m = 2 で 0.5728、m = 3 で 0.2546、m = 4 で 0.0547 です。確率の切り分けが核心で、2つのスリットからの<strong>確率振幅を足してから2乗</strong>するため、中心の P は単スリットの <strong>4.0000倍</strong>になり、最小では 0.0000 になります。N = 10000、ビン幅 Δy/10、スクリーン ±3.0699 mm で数値積分した期待カウントは、中心ビン <strong>404.8710</strong>、最小ビン <strong>3.2321</strong>、比 <strong>125.2637</strong>、中央縞全体 <strong>2032.5413</strong> です。カウントは期待値であり整数ではありません。どちらのスリットを通ったか経路を検出すると、振幅の加算が壊れて確率は包絡だけになり、中心ビンは <strong>204.1058</strong>、旧最小ビンは <strong>197.4798</strong> と縞が消えます。電子を1個ずつ送っても、蓄積すれば同じ干渉縞になります。決め手は、測るかどうかが確率の足し方そのものを変えることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>λ・v</td><td>0.1228 nm・5.9267×10⁶ m/s</td><td>λ=h/p</td></tr>
+<tr><td>Δy・包絡第1暗線</td><td>0.1228 mm・0.6140 mm</td><td>λL/d・λL/a</td></tr>
+<tr><td>包絡重み</td><td>m=1:0.8751・m=2:0.5728・m=3:0.2546・m=4:0.0547</td><td>sinc²</td></tr>
+<tr><td>期待カウント</td><td>中心404.8710・最小3.2321・比125.2637</td><td>数値積分（期待値）</td></tr>
+<tr><td>経路検出あり</td><td>中心204.1058・旧最小197.4798</td><td>縞が消える</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-quantumMeasurementAuditMap-doubleslit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="二重スリットと確率振幅の監査。電子源と二重スリットとスクリーン、干渉曲線と包絡（中心404.8710・最小3.2321）、期待カウントの棒（中心404.8710・経路検出204.1058・最小3.2321）。"></svg>
+<script type="application/json" id="scene-quantumMeasurementAuditMap-doubleslit">{"type":"quantumMeasurementAuditMap","hJ":6.63e-34,"cL":300000000,"meKg":9.11e-31,"mpKg":1.67e-27,"eVJ":1.6e-19,"keEv":100,"dUm":1,"aUm":0.2,"screenM":1,"nElec":10000,"slitUm":1,"tauNs":1,"tunEv":1,"tunV0Ev":2,"tunLNm":1,"baseballKg":0.145,"baseballV":40,"pMeas":0.75,"dnuMeasMHz":79.5775,"dpMeas":5.276e-25,"keVary1Ev":25,"keVary2Ev":400,"phase":"doubleslit"}</script>
+
+<p>確率振幅の監査をします。決め手は「振幅の加算とカウントの往復」です。中心 4.0000倍の往復、包絡重みの往復、中心と最小のカウント比 125.2637 の往復、経路検出で中心と旧最小がほぼ等しくなる往復が監査点です。監査の手順は「404.8710を言ったか」「4.0000倍を言ったか」「カウントは期待値であることを言ったか」です。次の②では、スリットで絞ることが運動量を広げることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>λ = 0.1228 nm、中心カウント 404.8710、比 125.2637です。次の②では、不確定性原理を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① λ = 0.1228 nm（厳密値 0.1227946 nm）・v = 5.9267×10⁶ m/s、Δy = 0.1228 mm・包絡第1暗線 0.6140 mm・明線9本、包絡重み 0.8751/0.5728/0.2546/0.0547、中心は単スリットの 4.0000倍・最小 0.0000、期待カウントは中心 404.8710・最小 3.2321・比 125.2637・中央縞 2032.5413、経路検出で中心 204.1058・旧最小 197.4798 であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 不確定性原理の監査：桁の導出と厳密な下限を分ける</h2>
+<p>不確定性原理を監査します。幅 a = 1.0000 μm の単スリットで位置を絞ると、回折の第1暗線の角度から横方向の運動量の広がりは Δp = h/a となり、ΔxΔp = <strong>h = 6.6300×10⁻³⁴</strong> が得られます。これは桁の見積もりの導出であり、厳密な下限 ħ/2 の <strong>12.5664倍</strong>です。桁の導出と厳密な下限は分けて明記します。ガウス型では厳密な下限 Δp = ħ/(2Δx) を使い、Δx = 0.1000 nm で Δp = <strong>5.2760×10⁻²⁵ kg·m/s</strong>、Δv = <strong>5.7914×10⁵ m/s</strong>、運動エネルギー尺度 Δp²/2m = <strong>0.9549 eV</strong> です。Δx = 0.0500 nm では 3.8194 eV、Δx = 0.2000 nm では 0.2387 eV、Δx = 1.0000 nm では 0.0095 eV です。原子の大きさに閉じ込めると eV 尺度のエネルギーが桁として出ることが分かりますが、これは 13.6 eV の厳密値ではありません。エネルギー・時間では、寿命 τ = 1.0000 ns に対して Δν の下限は 1/(4πτ) = <strong>79.5775 MHz</strong> です。寿命幅の慣習値 1/(2πτ) = 159.1549 MHz との2倍差は、定義の慣習の違いとして監査し、混ぜません。決め手は、絞ることと広がることが同じ ħ で結ばれることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>単スリット導出</td><td>ΔxΔp=h（ħ/2の12.5664倍）</td><td>桁の見積もり</td></tr>
+<tr><td>Δp（Δx=0.1000 nm）</td><td>5.2760×10⁻²⁵ kg·m/s</td><td>ħ/(2Δx)</td></tr>
+<tr><td>エネルギー尺度</td><td>0.9549 eV（0.0500 nmで3.8194 eV）</td><td>Δp²/2m（桁）</td></tr>
+<tr><td>Δν下限</td><td>79.5775 MHz（慣習159.1549 MHz）</td><td>1/(4πτ)対1/(2πτ)</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-quantumMeasurementAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="不確定性原理の監査。単スリットと回折、Δpの下限の対数棒、運動エネルギー尺度の棒（3.8194・0.9549eVなど）、Δνの棒（下限79.5775・慣習159.1549MHz）。"></svg>
+<script type="application/json" id="scene-quantumMeasurementAuditMap-uncertainty">{"type":"quantumMeasurementAuditMap","hJ":6.63e-34,"cL":300000000,"meKg":9.11e-31,"mpKg":1.67e-27,"eVJ":1.6e-19,"keEv":100,"dUm":1,"aUm":0.2,"screenM":1,"nElec":10000,"slitUm":1,"tauNs":1,"tunEv":1,"tunV0Ev":2,"tunLNm":1,"baseballKg":0.145,"baseballV":40,"pMeas":0.75,"dnuMeasMHz":79.5775,"dpMeas":5.276e-25,"keVary1Ev":25,"keVary2Ev":400,"phase":"uncertainty"}</script>
+
+<p>不確定性の監査をします。決め手は「ħ/2の往復と慣習の区別」です。ΔxΔp = ħ/2 の往復、単スリット導出 h との 12.5664倍の往復、Δν の下限と慣習値の2倍の往復が監査点です。監査の手順は「5.2760×10⁻²⁵を言ったか」「0.9549 eVは桁であることを言ったか」「79.5775と159.1549を混ぜないことを言ったか」です。次の③では、波束がどう広がるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Δp = 5.2760×10⁻²⁵ kg·m/s、エネルギー尺度 0.9549 eV、Δν下限 79.5775 MHzです。次の③では、物質波と波束を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 単スリット導出は ΔxΔp = h = 6.6300×10⁻³⁴（ħ/2 の 12.5664倍、桁の見積もり）、Δx = 0.1000 nm で Δp = 5.2760×10⁻²⁵ kg·m/s・Δv = 5.7914×10⁵ m/s・エネルギー尺度 0.9549 eV、Δx = 0.0500 nm で 3.8194 eV、Δν下限 79.5775 MHz 対慣習値 159.1549 MHz であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 物質波と波束の監査：信号は群速度が運ぶ</h2>
+<p>物質波と波束を監査します。100.0000 eV の陽子は λ = <strong>0.0029 nm</strong>（厳密値 0.0028680 nm）と電子の約43分の1で、野球ボール（0.145 kg・40 m/s）は λ = <strong>1.1431×10⁻³⁴ m</strong> と波として見えません。電子の波の位相速度は vₚ = c²/v = <strong>1.5185×10¹⁰ m/s = 50.6181c</strong> と光速を超えますが、位相速度は信号を運びません。信号は群速度 v_g = v で運ばれ、vₚv_g = c² が成り立ちます。波束は広がります。Δx₀ = 1.0000 nm の波束は Δv = 5.7914×10⁴ m/s で、2倍化時間は <strong>2.9907×10⁻¹⁴ s</strong>、その間の進行距離は 0.1773 μm です。1.0000 m 飛行後（168.7269 ns）には Δx = <strong>9.7717 mm</strong> まで広がり、Δx₀ = 0.1000 nm では 97.7169 mm、Δx₀ = 10.0000 nm では 0.9772 mm です。最初に絞るほど速く広がることが、不確定性の帰結です。決め手は、波の速さには位相と群の2つがあり、物理的な信号は群速度だけが運ぶことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>陽子・野球ボールのλ</td><td>0.0029 nm・1.1431×10⁻³⁴ m</td><td>λ=h/p</td></tr>
+<tr><td>vₚ・v_g</td><td>50.6181c・v（vₚv_g=c²）</td><td>信号はv_g</td></tr>
+<tr><td>2倍化時間</td><td>2.9907×10⁻¹⁴ s・0.1773 μm</td><td>Δx₀=1.0000 nm</td></tr>
+<tr><td>飛行後のΔx</td><td>9.7717 mm（0.1000 nmで97.7169 mm）</td><td>1.0000 m・168.7269 ns</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-quantumMeasurementAuditMap-wavepacket" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="物質波と波束の監査。物質波λの棒（電子0.1228・陽子0.0029nm）、位相速度と群速度の矢印、波束の広がり、飛行後のΔxの棒（97.7169・9.7717・0.9772mm）。"></svg>
+<script type="application/json" id="scene-quantumMeasurementAuditMap-wavepacket">{"type":"quantumMeasurementAuditMap","hJ":6.63e-34,"cL":300000000,"meKg":9.11e-31,"mpKg":1.67e-27,"eVJ":1.6e-19,"keEv":100,"dUm":1,"aUm":0.2,"screenM":1,"nElec":10000,"slitUm":1,"tauNs":1,"tunEv":1,"tunV0Ev":2,"tunLNm":1,"baseballKg":0.145,"baseballV":40,"pMeas":0.75,"dnuMeasMHz":79.5775,"dpMeas":5.276e-25,"keVary1Ev":25,"keVary2Ev":400,"phase":"wavepacket"}</script>
+
+<p>波束の監査をします。決め手は「vₚv_g = c²の往復と広がりの往復」です。位相速度が c を超える判定、絞るほど飛行後の Δx が大きい往復、2倍化時間の往復が監査点です。監査の手順は「50.6181cを言ったか」「信号は群速度であることを言ったか」「9.7717 mmを言ったか」です。次の④では、波が障壁を抜けることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>λ = 0.1228 nm、飛行後Δx = 9.7717 mm、vₚ = 50.6181cです。次の④では、トンネル効果を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 陽子 λ = 0.0029 nm（厳密値 0.0028680 nm）・野球ボール λ = 1.1431×10⁻³⁴ m、vₚ = 1.5185×10¹⁰ m/s = 50.6181c・v_g = v・vₚv_g = c²、Δx₀ = 1.0000 nm で2倍化 2.9907×10⁻¹⁴ s・0.1773 μm、飛行後は 9.7717 mm（0.1000 nm で 97.7169 mm、10.0000 nm で 0.9772 mm）であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ トンネル効果の監査：厳密公式と指数近似を分ける</h2>
+<p>トンネル効果を監査します。E = 1.0000 eV の電子が V₀ = 2.0000 eV の障壁に入ると、障壁の中で波は減衰し、減衰の速さは κ = √(2m(V₀−E))/ħ = <strong>5.1168 nm⁻¹</strong> です。モデル式は厳密な矩形障壁公式 T = 1/[1+V₀²sinh²(κL)/(4E(V₀−E))] で、L = 1.0000 nm では T = <strong>1.4375×10⁻⁴</strong> です。指数近似 exp(−2κL) = 3.5940×10⁻⁵ との比は <strong>3.9997</strong> で、前因子 16E(V₀−E)/V₀² = 4.0000 がその正体です。指数近似は近似であり、厳密公式がモデルであることを分けて明記します。T(L) は L = 0.5000 nm で 2.3695×10⁻²、1.5000 nm で 8.6185×10⁻⁷、2.0000 nm で 5.1668×10⁻⁹ と指数的に落ちます。STM では L が 0.1000 nm 減ると電流比は厳密公式で <strong>2.7822</strong>（指数近似 2.7825）です。E = 1.5000 eV では κ = 3.6181 nm⁻¹・T = 2.1584×10⁻³、V₀ = 5.0000 eV では κ = 10.2336 nm⁻¹・T = 3.3068×10⁻⁹ です。陽子では κ = 219.0784 nm⁻¹・T = <strong>2.0558×10⁻¹⁹⁰</strong> と事実上ゼロですが、指数表示で出し 0.0000 とは表示しません。決め手は、障壁の厚さに対して透過率が指数で効くことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>κ・T（L=1 nm）</td><td>5.1168 nm⁻¹・1.4375×10⁻⁴</td><td>厳密公式</td></tr>
+<tr><td>指数近似との比</td><td>3.9997（前因子4.0000）</td><td>近似との差</td></tr>
+<tr><td>T(L)</td><td>0.5000 nmで2.3695×10⁻²・2.0000 nmで5.1668×10⁻⁹</td><td>指数的</td></tr>
+<tr><td>STM比</td><td>2.7822（指数近似2.7825）</td><td>L−0.1000 nm</td></tr>
+<tr><td>陽子T</td><td>2.0558×10⁻¹⁹⁰</td><td>κ=219.0784 nm⁻¹</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-quantumMeasurementAuditMap-tunneling" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="トンネル効果の監査。障壁と減衰する波（V0=2.0000eV・E=1.0000eV・κ=5.1168nm⁻¹）、透過率Tの対数棒、指数近似との比3.9997、STM比2.7822、陽子T2.0558×10⁻¹⁹⁰。"></svg>
+<script type="application/json" id="scene-quantumMeasurementAuditMap-tunneling">{"type":"quantumMeasurementAuditMap","hJ":6.63e-34,"cL":300000000,"meKg":9.11e-31,"mpKg":1.67e-27,"eVJ":1.6e-19,"keEv":100,"dUm":1,"aUm":0.2,"screenM":1,"nElec":10000,"slitUm":1,"tauNs":1,"tunEv":1,"tunV0Ev":2,"tunLNm":1,"baseballKg":0.145,"baseballV":40,"pMeas":0.75,"dnuMeasMHz":79.5775,"dpMeas":5.276e-25,"keVary1Ev":25,"keVary2Ev":400,"phase":"tunneling"}</script>
+
+<p>トンネルの監査をします。決め手は「厳密公式と前因子の往復」です。T と指数近似の比 3.9997 の往復、STM 比の往復、陽子で T が指数表示になる判定が監査点です。監査の手順は「1.4375×10⁻⁴を言ったか」「指数近似は近似であることを言ったか」「2.7822を言ったか」です。次の⑤では、測定の確率そのものを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>κ = 5.1168 nm⁻¹、T = 1.4375×10⁻⁴、STM比 2.7822です。次の⑤では、量子ビットと測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ κ = 5.1168 nm⁻¹、厳密 T = 1.4375×10⁻⁴ 対指数近似 3.5940×10⁻⁵（比 3.9997・前因子 4.0000）、T(L) は 2.3695×10⁻²/8.6185×10⁻⁷/5.1668×10⁻⁹、STM比 2.7822（指数近似 2.7825）、E = 1.5000 eV で T = 2.1584×10⁻³、V₀ = 5.0000 eV で T = 3.3068×10⁻⁹、陽子 T = 2.0558×10⁻¹⁹⁰ であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ 量子ビットと測定の監査：確率とCHSH</h2>
+<p>量子ビットと測定を監査します。測定確率 P = cos²θ は θ = 30° で <strong>0.7500</strong>、45° で 0.5000、60° で <strong>0.2500</strong> です。cos そのもの（60°で 0.5000）と取り違えてはいけません。シュテルン・ゲルラッハで z→x→z と測ると、x 測定で状態が切り分け直されるため、最後に元の z が出る確率は 0.5000×0.5000 = <strong>0.2500</strong> です。測ることが状態を変えることの監査です。3枚偏光板 0°-45°-90° では透過率は 0.5000×0.5000×0.5000 = <strong>0.1250</strong> で、直交2枚の 0.0000 とは違います。感度は dP/dθ = −sin2θ で、45° では −1.0000 rad⁻¹ = <strong>−0.0174533/°（厳密値）</strong>、表示は −0.0175/° です。CHSH では相関 E = −cos2(a−b) を a = 0°・a′ = 45°・b = 22.5°・b′ = 67.5° で評価すると E = ∓0.7071 となり、S = |E(a,b)−E(a,b′)+E(a′,b)+E(a′,b′)| = <strong>2.8284</strong> と古典上限 2.0000 の 41.4214% 超です。それでも周辺確率は 0.5000 のままで、相手の設定が自分の結果の分布を変えることはなく、信号伝達はありません。決め手は、相関は古典を超えても、信号は送れないことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>P=cos²θ</td><td>30°で0.7500・45°で0.5000・60°で0.2500</td><td>cosではない</td></tr>
+<tr><td>SG z→x→z</td><td>0.2500</td><td>測定が状態を変える</td></tr>
+<tr><td>3枚偏光板</td><td>0.1250（直交2枚0.0000）</td><td>0°-45°-90°</td></tr>
+<tr><td>CHSH S</td><td>2.8284（41.4214%超）</td><td>E=∓0.7071</td></tr>
+<tr><td>周辺確率・感度</td><td>0.5000・−0.0174533/°（厳密値）</td><td>信号伝達なし</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-quantumMeasurementAuditMap-qubit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="量子ビットと測定の監査。測定確率P=cos²θの棒（0.7500・0.5000・0.2500）、シュテルン・ゲルラッハz→x→zの流れ（P=0.2500）、3枚偏光板の棒（0.1250）、感度−0.0174533/°。"></svg>
+<script type="application/json" id="scene-quantumMeasurementAuditMap-qubit">{"type":"quantumMeasurementAuditMap","hJ":6.63e-34,"cL":300000000,"meKg":9.11e-31,"mpKg":1.67e-27,"eVJ":1.6e-19,"keEv":100,"dUm":1,"aUm":0.2,"screenM":1,"nElec":10000,"slitUm":1,"tauNs":1,"tunEv":1,"tunV0Ev":2,"tunLNm":1,"baseballKg":0.145,"baseballV":40,"pMeas":0.75,"dnuMeasMHz":79.5775,"dpMeas":5.276e-25,"keVary1Ev":25,"keVary2Ev":400,"phase":"qubit"}</script>
+
+<p>測定の監査をします。決め手は「cos²の往復と測定の切り分け直し」です。P の往復、SG で 0.2500 になる往復、3枚偏光板の往復が監査点です。次の CHSH の図では、相関と周辺確率を監査します。</p>
+
+<svg class="fig" data-scene="scene-quantumMeasurementAuditMap-chsh" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="CHSHの監査。相関Eの棒（∓0.7071）、Sの棒（古典上限2.0000対量子力学2.8284）、周辺確率0.5000の棒。"></svg>
+<script type="application/json" id="scene-quantumMeasurementAuditMap-chsh">{"type":"quantumMeasurementAuditMap","hJ":6.63e-34,"cL":300000000,"meKg":9.11e-31,"mpKg":1.67e-27,"eVJ":1.6e-19,"keEv":100,"dUm":1,"aUm":0.2,"screenM":1,"nElec":10000,"slitUm":1,"tauNs":1,"tunEv":1,"tunV0Ev":2,"tunLNm":1,"baseballKg":0.145,"baseballV":40,"pMeas":0.75,"dnuMeasMHz":79.5775,"dpMeas":5.276e-25,"keVary1Ev":25,"keVary2Ev":400,"phase":"chsh"}</script>
+
+<p>CHSHの監査をします。決め手は「S = 2√2の往復と周辺確率の往復」です。E = ∓0.7071 の往復、S が古典上限を超える判定、周辺確率 0.5000 で信号伝達がない往復が監査点です。監査の手順は「2.8284を言ったか」「0.5000を言ったか」「感度の厳密値 −0.0174533/°を言ったか」です。次の⑥では、4つの図を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>P = 0.7500、S = 2.8284、周辺確率 0.5000です。次の⑥では、グラフの形を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ P は 30°で 0.7500・45°で 0.5000・60°で 0.2500、SG z→x→z は 0.2500、3枚偏光板は 0.1250（直交2枚 0.0000）、CHSH は E = ∓0.7071・S = 2.8284（古典上限 2.0000 の 41.4214% 超）・周辺確率 0.5000、感度は −1.0000 rad⁻¹ = −0.0174533/°（厳密値、表示 −0.0175/°）であることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ グラフの監査：4つの図</h2>
+<p>グラフを監査します。A の干渉 P(y/Δy) 図は cos² の曲線で、点は y/Δy = 0 で 1.0000、0.25 で 0.5000、0.5 で 0.0000、0.75 で 0.5000、1.0 で 1.0000 です（包絡込みの重みは①の 0.8751/0.5728/0.2546/0.0547 です）。B の Δp(Δx) 図は両対数で直線になる双曲線で、点は Δx = 0.0500 nm で 1.0552×10⁻²⁴、0.1000 nm で 5.2760×10⁻²⁵、0.2000 nm で 2.6380×10⁻²⁵、1.0000 nm で 5.2760×10⁻²⁶ です。C の T(L) 図は対数で、厳密公式の点は L = 0.5000 nm で 2.3695×10⁻²、1.0000 nm で 1.4375×10⁻⁴、1.5000 nm で 8.6185×10⁻⁷、2.0000 nm で 5.1668×10⁻⁹ で、破線の指数近似は厳密値より下にあります。D の P(θ) = cos²θ 図は点が 30°で 0.7500、45°で 0.5000、60°で 0.2500 です。曲線と点はすべてパネル内です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:干渉P図</td><td>0で1.0000・0.5で0.0000・1.0で1.0000</td><td>cos²</td></tr>
+<tr><td>B:Δp(Δx)図</td><td>0.1000 nmで5.2760×10⁻²⁵</td><td>双曲線（両対数）</td></tr>
+<tr><td>C:T(L)図</td><td>1.0000 nmで1.4375×10⁻⁴</td><td>対数・破線は近似</td></tr>
+<tr><td>D:P(θ)図</td><td>30°で0.7500・60°で0.2500</td><td>cos²θ</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-quantumMeasurementAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。干渉P図と1.0000・0.5000・0.0000、Δp(Δx)図と5.2760×10⁻²⁵など、T(L)図と1.4375×10⁻⁴など、P(θ)図と0.7500・0.5000・0.2500。"></svg>
+<script type="application/json" id="scene-quantumMeasurementAuditMap-graph">{"type":"quantumMeasurementAuditMap","hJ":6.63e-34,"cL":300000000,"meKg":9.11e-31,"mpKg":1.67e-27,"eVJ":1.6e-19,"keEv":100,"dUm":1,"aUm":0.2,"screenM":1,"nElec":10000,"slitUm":1,"tauNs":1,"tunEv":1,"tunV0Ev":2,"tunLNm":1,"baseballKg":0.145,"baseballV":40,"pMeas":0.75,"dnuMeasMHz":79.5775,"dpMeas":5.276e-25,"keVary1Ev":25,"keVary2Ev":400,"phase":"graph"}</script>
+
+<p>グラフの監査をします。決め手は「4つの形が4つの切り分けを語る」です。A の最小が 0.0000 になること、B が両対数で直線になること、C の破線が厳密値より下にあること、D が cos²θ の形であることが監査点です。監査の手順は「125.2637を言ったか」「曲線の端点がパネル内であることを言ったか」です。次の⑦では、これらを取り違える罠を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>P = 1.0000、Δp = 5.2760×10⁻²⁵、T = 1.4375×10⁻⁴です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ A は y/Δy = 0/0.25/0.5/0.75/1.0 で 1.0000/0.5000/0.0000/0.5000/1.0000、B は Δx = 0.0500/0.1000/0.2000/1.0000 nm で 1.0552×10⁻²⁴/5.2760×10⁻²⁵/2.6380×10⁻²⁵/5.2760×10⁻²⁶、C は L = 0.5000/1.0000/1.5000/2.0000 nm で 2.3695×10⁻²/1.4375×10⁻⁴/8.6185×10⁻⁷/5.1668×10⁻⁹、D は 30/45/60°で 0.7500/0.5000/0.2500 であることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：8つの取り違えを数値で見る</h2>
+<p>罠を監査します。①確率の単純加算：中心 2.0000 は正しい 4.0000 の <strong>2.0000分の1</strong>です（振幅を足す誤りです）。②下限を h と誤認：h = 6.6300×10⁻³⁴ は正しい ħ/2 = 5.2760×10⁻³⁵ の <strong>12.5664倍</strong>です（桁の導出と厳密な下限の取り違えです）。③電子に hc/E を流用：12.4313 nm は正しい 0.1228 nm の <strong>101.2361倍</strong>です（光子の式を電子に使う誤りです。hc = 1243.1250 eV·nm はこの定数での値です）。④位相速度を信号速度と誤認：vₚ/v_g = <strong>2562.1875</strong> で、位相速度は信号を運びません。⑤トンネルの線形誤認：L を2倍にして半分になる 0.5000 に対して、厳密な比は <strong>3.5943×10⁻⁵</strong> です（指数で効く誤りです）。⑥cos と cos² の取り違え：60°で cos = 0.5000 は正しい cos² = 0.2500 の <strong>2.0000倍</strong>です。⑦SG の古典誤認：1.0000 は正しい 0.2500 の <strong>4.0000倍</strong>です（測定が状態を変えることを落とす誤りです）。⑧CHSH 古典上限の流用：2.0000 は正しい 2.8284 の <strong>1.4142分の1</strong>です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①単純加算・②下限h</td><td>2.0000 対 4.0000・6.6300×10⁻³⁴ 対 5.2760×10⁻³⁵</td><td>2.0000倍・12.5664倍</td></tr>
+<tr><td>③hc/E流用・④位相速度</td><td>12.4313 対 0.1228 nm・vₚ/v_g=2562.1875</td><td>101.2361倍・2562.1875倍</td></tr>
+<tr><td>⑤線形誤認・⑥cos</td><td>0.5000 対 3.5943×10⁻⁵・0.5000 対 0.2500</td><td>指数・2.0000倍</td></tr>
+<tr><td>⑦SG古典・⑧CHSH古典</td><td>1.0000 対 0.2500・2.0000 対 2.8284</td><td>4.0000倍・1.4142倍</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-quantumMeasurementAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。2.0000対4.0000、12.4313対0.1228nmなど8組と倍率（②④⑤は対数棒）。"></svg>
+<script type="application/json" id="scene-quantumMeasurementAuditMap-trap">{"type":"quantumMeasurementAuditMap","cL":300000000,"hJ":6.63e-34,"meKg":9.11e-31,"mpKg":1.67e-27,"eVJ":1.6e-19,"keEv":100,"dUm":1,"aUm":0.2,"screenM":1,"nElec":10000,"slitUm":1,"tauNs":1,"tunEv":1,"tunV0Ev":2,"tunLNm":1,"baseballKg":0.145,"baseballV":40,"pMeas":0.75,"dnuMeasMHz":79.5775,"dpMeas":5.276e-25,"keVary1Ev":25,"keVary2Ev":400,"phase":"trap"}</script>
+
+<p>罠の監査をします。決め手は「厳密値に立ち返る」ことです。振幅と確率の区別、桁の導出と厳密な下限の区別、光子と電子の区別、位相速度と信号の区別、指数と線形の区別、cos と cos² の区別が監査点です。監査の手順は「8組すべてで誤りと正しい値を言ったか」「②で桁と厳密値を分けたか」です。次の⑧では、観測から元の量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>λ = 0.1228 nm、T = 1.4375×10⁻⁴、P = 0.7500です。次の⑧では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠①2.0000 対 4.0000（2.0000 倍）、②6.6300×10⁻³⁴ 対 5.2760×10⁻³⁵（12.5664 倍）、③12.4313 対 0.1228 nm（101.2361 倍）、④vₚ/v_g = 2562.1875、⑤0.5000 対 3.5943×10⁻⁵、⑥0.5000 対 0.2500（2.0000 倍）、⑦1.0000 対 0.2500（4.0000 倍）、⑧2.0000 対 2.8284（1.4142 倍）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：観測から元の量へ戻る</h2>
+<p>逆算を監査します。縞間隔 Δy = 0.1228 mm からは λ = Δy·d/L = <strong>0.1228 nm</strong> が戻り、E = h²/(2mλ²) = <strong>100.0000 eV</strong> が戻ります。透過率 T = 1.4375×10⁻⁴ からは厳密公式を解いて κL = <strong>5.1168</strong>、L = <strong>1.0000 nm</strong> が戻ります。測定確率 P = 0.7500 からは θ = acos(√P) = <strong>30.0000°</strong> が戻ります。線幅 Δν = 79.5775 MHz からは τ = 1/(4πΔν) = <strong>1.0000 ns</strong> が戻ります。Δp = 5.2760×10⁻²⁵ kg·m/s からは Δx = ħ/(2Δp) = <strong>0.1000 nm</strong> が戻ります。5つの経路（縞・透過・確率・線幅・広がり）が元の与件に戻ることが、切り分けが正しい証拠です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δyからの逆算</td><td>λ=0.1228 nm・E=100.0000 eV</td><td>λ=Δy·d/L</td></tr>
+<tr><td>Tからの逆算</td><td>κL=5.1168・L=1.0000 nm</td><td>厳密公式を解く</td></tr>
+<tr><td>Pからの逆算</td><td>θ=30.0000°</td><td>θ=acos(√P)</td></tr>
+<tr><td>Δν・Δpからの逆算</td><td>τ=1.0000 ns・Δx=0.1000 nm</td><td>1/(4πΔν)・ħ/(2Δp)</td></tr>
+</table>
+
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。Δy の往復、T の往復、P の往復、Δν と Δp の往復が監査点です。監査の手順は「5つの経路で戻ることを言ったか」「100.0000 eVと1.0000 nmを言ったか」です。次の⑨では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>E = 100.0000 eV、L = 1.0000 nm、θ = 30.0000°です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δy = 0.1228 mm から λ = 0.1228 nm・E = 100.0000 eV、T = 1.4375×10⁻⁴ から κL = 5.1168・L = 1.0000 nm、P = 0.7500 から θ = 30.0000°、Δν = 79.5775 MHz から τ = 1.0000 ns、Δp = 5.2760×10⁻²⁵ から Δx = 0.1000 nm が戻ることを確かめた</label>
+<p class="next"><a href="#step9">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step9">
+<h2>⑨ 変化と極限の監査：ħ→0で古典へ戻る</h2>
+<p>変化と極限を監査します。変化Aはエネルギーの変化です。E = 25.0000 eV では λ = <strong>0.2456 nm</strong>・Δy = 0.2456 mm と2倍になり、E = 400.0000 eV では λ = <strong>0.0614 nm</strong>・Δy = 0.0614 mm と半分になります（λ ∝ 1/√E）。スリットを半分にすると回折の広がりは <strong>2.0000倍</strong>になります。変化Bは感度と統計です。STM では L が +0.0100 nm 増えると T 比は厳密公式で <strong>0.9027</strong>（−9.7268%）です。カウントの相対ゆらぎ 1/√N は N = 100 で 0.1000、N = 10000 で 0.0100 です。極限では、ħ→0 で不確定性の下限は 0 に近づき、κ が大きくなって T→0 と古典ではトンネルが消えます。m→大では λ→0 となり、野球ボールの 1.1431×10⁻³⁴ m がその例です。量子の切り分けは、ħ が効く世界でのみ姿を現します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:E=25.0000 eV</td><td>λ=0.2456 nm・Δy=0.2456 mm</td><td>λ∝1/√E</td></tr>
+<tr><td>A:E=400.0000 eV</td><td>λ=0.0614 nm・Δy=0.0614 mm</td><td>半分</td></tr>
+<tr><td>スリット半分</td><td>広がり2.0000倍</td><td>θ∝1/a</td></tr>
+<tr><td>B:STM感度</td><td>T比0.9027（−9.7268%）</td><td>L+0.0100 nm・厳密公式</td></tr>
+<tr><td>統計・極限</td><td>1/√Nは0.1000/0.0100・ħ→0でT→0</td><td>古典へ戻る</td></tr>
+</table>
+
+<p>変化と極限の監査をします。決め手は「指数の効き方と古典回帰を分ける」ことです。λ ∝ 1/√E の往復、STM 感度の往復、ħ→0 で下限と T が消える判定が監査点です。監査の手順は「0.2456 nmを言ったか」「0.9027を言ったか」「ħ→0で古典に戻ることを言ったか」です。</p>
+<div class="bridge"><strong>答え（⑨まで）：</strong>確率振幅の加算が干渉を決め、ħが測定の限界とトンネルの指数を決め、ħ→0では古典に戻ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ E = 25.0000 eV で λ = 0.2456 nm・Δy = 0.2456 mm、E = 400.0000 eV で λ = 0.0614 nm・Δy = 0.0614 mm、スリット半分で広がり 2.0000倍、STM感度は T比 0.9027（−9.7268%）、相対ゆらぎは N = 100 で 0.1000・N = 10000 で 0.0100、ħ→0 で下限→0・T→0 であることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：量子と測定を監査しました。①二重スリットと確率振幅では、λ = 0.1228 nm と中心カウント 404.8710、経路検出で縞が消えることを見ました。②不確定性原理では、桁の導出 ΔxΔp = h と厳密な下限 ħ/2 を分け、エネルギー尺度 0.9549 eV と Δν下限 79.5775 MHz を見ました。③物質波と波束では、位相速度 50.6181c は信号を運ばず、飛行後の Δx = 9.7717 mm を見ました。④トンネル効果では、厳密 T = 1.4375×10⁻⁴ と指数近似との比 3.9997、STM比 2.7822 を見ました。⑤量子ビットと測定では、P = cos²θ と SG の 0.2500、CHSH の S = 2.8284 と周辺確率 0.5000 を見ました。⑥グラフでは、干渉・Δp・T・P の4つの形を見ました。⑦罠では、単純加算・下限の誤認・hc/E流用・位相速度・線形誤認・cos取り違え・古典誤認の8つの取り違えを数値で見ました。⑧逆算では、Δy・T・P・Δν・Δp の5経路で元の量に戻る往復を見ました。⑨変化と極限では、λ ∝ 1/√E と STM感度 0.9027、ħ→0 の古典回帰を見ました。確率の波が測定を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="relativity-time-audit-map.html">組み合わせ問題ME：切り分けマップ第164問 相対論と時間の監査——光速が時計と長さを切り分ける：切り分けマップ→光時計と時間の遅れの監査→ミューオン寿命の監査→長さの収縮の監査→速度合成とドップラーの監査→運動量とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MEとは違い、MEは光速 c が時計と長さの測り方を決める監査で、本問は ħ が測定の限界を決める監査です）、<a href="electron-broglie-slit-map.html">組み合わせ問題GZ：切り分けマップ第29問 電子加速→ド・ブロイ波長→二重スリット干渉</a>（第29問とは違い、第29問は波長から縞位置を求める監査で、本問は確率振幅の加算と測定の監査です）、<a href="polarization-malus-map.html">組み合わせ問題IG：切り分けマップ第62問 偏光・マリュスの法則の監査——自然光と偏光板→マリュスの法則→吸収の監査→罠の監査→直交2枚→3枚偏光板の逆説→逆算測定→変化の監査</a>（第62問とは違い、第62問は光量の法則の監査で、本問は1光子・1量子ビットの確率の監査です）、<a href="photoelectric-audit-map.html">組み合わせ問題IY：切り分けマップ第80問 光電効果の監査——光の強さと光子のエネルギーは別物：切り分けマップ→光子の監査→限界振動数の監査→阻止電圧の監査→強さの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第80問とは違い、第80問は光子のエネルギーの監査で、本問は電子の確率波の監査です）、<a href="young-interference-audit-map.html">組み合わせ問題JC：切り分けマップ第84問 ヤングの干渉の監査——明暗は経路差、間隔は λL/d：切り分けマップ→経路差の監査→縞間隔の監査→強さの監査→2波長と白色光の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（第84問とは違い、第84問は経路差の明暗の監査で、本問は1個ずつの蓄積と経路情報の監査です）</p>
+<p>前問：<a href="relativity-time-audit-map.html">組み合わせ問題ME：切り分けマップ第164問 相対論と時間の監査——光速が時計と長さを切り分ける：切り分けマップ→光時計と時間の遅れの監査→ミューオン寿命の監査→長さの収縮の監査→速度合成とドップラーの監査→運動量とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboQuantumMeasurementAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
