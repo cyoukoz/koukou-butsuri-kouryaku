@@ -104282,6 +104282,22 @@ if (scene.type === 'projectileRangeMap') {
       if (!near(Math.pow(10, g.dBars[0].val), v.lam1000, Math.abs(v.lam1000) * 1e-9)) return ['⑧対数棒の表示値が一致しません'];
       for (const b of [...g.aBars, ...g.bBars, ...g.cBars, ...g.dBars]) if (!inView(b.endX, b.y + b.h)) return ['⑧棒が枠外です'];
     }
+    // ⓪切り分けマップの箱題字：全角1.0em・ASCII0.62emの保守幅で
+    // 箱の左右に6px以上の余白を要求する。9pxでは①の題字幅81pxが
+    // 箱幅90pxに対して余白4.5pxしかなく、実描画で箱右の矢印に
+    // 触れた（PR #343）。題字は8.5pxで描く（draw側と一致させる）。
+    if (scene.phase === 'map') {
+      const titles = ['①生成・フラックス', '②振動(L/E)', '③太陽・物質効果', '④検出', '⑤グラフ', '⑥罠8つ', '⑦逆算測定', '⑧変化と極限'];
+      const titleFs = 8.5;
+      const charEm = (ch) => { const cp = ch.codePointAt(0); return (cp >= 0x3000 || (cp >= 0x2460 && cp <= 0x24FF) || cp >= 0xFF00) ? 1.0 : 0.62; };
+      const boxes = d.mapG.boxes;
+      if (boxes.length !== titles.length) return ['⓪マップの箱の数が一致しません'];
+      for (let i = 0; i < titles.length; i++) {
+        const w = [...titles[i]].reduce((a, ch) => a + charEm(ch), 0) * titleFs;
+        const cx = boxes[i].x + boxes[i].w / 2;
+        if (!(cx - w / 2 >= boxes[i].x + 6 && cx + w / 2 <= boxes[i].x + boxes[i].w - 6)) return ['⓪マップの箱題字が箱からはみ出します'];
+      }
+    }
     return [];
   }
 
@@ -142659,7 +142675,7 @@ function drawBase(svg, scene) {
       ];
       g.boxes.forEach((bx, i) => {
         rect(bx.x, bx.y, bx.w, bx.h, '#eef4ff');
-        txtMidS(bx.x + bx.w / 2, bx.y + 19, rows[i][0], 9);
+        txtMidS(bx.x + bx.w / 2, bx.y + 19, rows[i][0], 8.5);
         txtMidS(bx.x + bx.w / 2, bx.y + 37, rows[i][1], 9, '#b00');
       });
       for (const ar of g.arrows) line(ar.x1, ar.y1, ar.x2, ar.y2, { 'marker-end': 'url(#fig-arrow)' });
