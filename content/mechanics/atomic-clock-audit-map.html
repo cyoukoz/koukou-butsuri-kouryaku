@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MK：切り分けマップ第170問 原子時計と周波数標準の監査——秒が振動を切り分ける：切り分けマップ→秒の定義とCs遷移の監査→ラムゼー干渉とフリンジ幅の監査→ドップラー（1次・2次）の監査→光格子・魔法波長と反跳の監査→重力赤方偏移と高さの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MK：切り分けマップ第170問 原子時計と周波数標準の監査——秒が振動を切り分ける：切り分けマップ→秒の定義とCs遷移の監査→ラムゼー干渉とフリンジ幅の監査→ドップラー（1次・2次）の監査→光格子・魔法波長と反跳の監査→重力赤方偏移と高さの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>原子時計と周波数標準を監査します。設定は、セシウム133の超微細遷移（f<sub>Cs</sub> = 9,192,631,770 Hzは秒の定義値として与件）、ラムゼー干渉の自由発展時間 T<sub>R</sub> = 0.5000 s（比較に1.0000 s・0.2500 s・10.0000 s）、原子の速度 v = 1.0000 m/s・5.0000 m/s・300.0000 m/s・1000.0000 m/s、ストロンチウム87の時計遷移（λ = 698.0000 nm、m(Sr-87) = 87.0000 uはこの問題の与件として明記）、光格子の魔法波長 λ = 813.0000 nm（与件）、高さ h = 1.0000 m・10.0000 m・100.0000 m・1000.0000 m です。定数は c = 299792458 m/s（定義値）、h = 6.62607015×10⁻³⁴ J·s（定義値）、e = 1.602176634×10⁻¹⁹ C（定義値）、g = 9.80665 m/s²、u = 1.66053906660×10⁻²⁷ kg を使います。求めるものは、(1) 秒の定義とCs遷移、(2) ラムゼー干渉とフリンジ幅、(3) ドップラー（1次・2次）、(4) 光格子・魔法波長と反跳、(5) 重力赤方偏移と高さ、(6) グラフの形、(7) 罠6つ、(8) 測定からの逆算、(9) 変化と極限、です。答えの一部は先に言っておくと、Cs遷移の周期は T = <strong>108.7828 ps</strong>、波長は λ = <strong>3.2612 cm</strong> のマイクロ波であり、光子エネルギーは E = <strong>6.0911×10⁻²⁴ J</strong>（3.8018×10⁻⁵ eV）です。ラムゼー干渉では T<sub>R</sub> = 0.5000 sでフリンジ幅 Δf = <strong>1.0000 Hz</strong>、Q値 Q = <strong>9.1926×10⁹</strong> となります。ドップラーは1次が v = 1.0000 m/sで <strong>+30.6633 Hz</strong>、2次は v = 300.0000 m/sでも <strong>−0.0046 Hz</strong>（厳密値−0.0046027 Hz）と常に赤方偏移です。Sr光時計は f = <strong>429.5021 THz</strong> でCsの46722.4294倍高く、反跳振動数は <strong>4707.0286 Hz</strong> です。重力赤方偏移は Δf/f = gh/c² で、h = 1.0000 mで <strong>1.0911×10⁻¹⁶</strong>、Srでは <strong>0.0469 Hz</strong>、h = 10.0000 mで <strong>0.4686 Hz</strong> となります。核心は、<strong>秒が振動を切り分ける</strong>という切り分けです。MJ（ボース凝縮）とは違い、MJは物質波の重なりが凝縮を決める監査で、本問は原子の振動の回数を秒のものさしにする監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「ドップラーは1次だけ」と思うこと</strong>です。v = 300.0000 m/sに1次式を当てはめると9198.9957 Hzとなりますが、原子が平均として静止している時計では1次は平均で消え、残るのは2次の−0.0046 Hzです。2つ目は、<strong>「フリンジ幅は1/T<sub>R</sub>」と係数2を落とすこと</strong>です。ラムゼーフリンジの半値全幅は Δf = 1/(2T<sub>R</sub>) であり、T<sub>R</sub> = 0.5000 sでは2.0000 Hzではなく1.0000 Hzです。3つ目は、<strong>「高さのずれはCsでも同じHz」と思うこと</strong>です。重力赤方偏移で共通なのは割合 Δf/f であり、Hzのずれは振動数に比例します。h = 1.0000 mではCsで1.0030×10⁻⁶ Hz、Srで0.0469 Hzです。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、T = 1/f、λ = c/f、E = hf、ラムゼーフリンジ P = (1+cos(2πΔfT<sub>R</sub>))/2 と半値全幅 Δf = 1/(2T<sub>R</sub>)、Q = f/Δf = 2fT<sub>R</sub>、1次ドップラー Δf/f = v/c（近づく向きを正）、2次ドップラー Δf/f = −v²/(2c²)（時間の遅れによる赤方偏移）、反跳速度 v<sub>r</sub> = h/(mλ) と反跳振動数 f<sub>r</sub> = h/(2mλ²)、重力赤方偏移 Δf/f = gh/c²（弱い重力場の近似として明記します）です。魔法波長では2つの準位の光シフトが等しくなり遷移周波数の差が消えることを、光格子の切り分けとして明記します。f<sub>Cs</sub> = 9,192,631,770 Hz、λ = 698.0000 nm、魔法波長813.0000 nm、m(Sr-87) = 87.0000 u は与件として明記します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。小さなずれは科学的表示で示し、0.0000 とは表示しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>T（Cs）</td><td>108.7828 ps</td><td>1/f・λ=3.2612 cm</td></tr>
+<tr><td>ΔfとQ（T<sub>R</sub>=0.5000 s）</td><td>1.0000 Hz・9.1926×10⁹</td><td>1/(2T<sub>R</sub>)・f/Δf</td></tr>
+<tr><td>ドップラー</td><td>+30.6633 Hz（1次）・−0.0046 Hz（2次）</td><td>v=1.0000 m/s・v=300.0000 m/s</td></tr>
+<tr><td>f（Sr）と反跳</td><td>429.5021 THz・4707.0286 Hz</td><td>c/λ・h/(2mλ²)</td></tr>
+<tr><td>重力Δf（Sr・h=10.0000 m）</td><td>0.4686 Hz</td><td>f·gh/c²</td></tr>
+<tr><td>安定度</td><td>8.6400 ps/日</td><td>割合1.0000×10⁻¹⁶</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="bose-einstein-superfluid-audit-map.html">組み合わせ問題MJ：切り分けマップ第169問 ボース・アインシュタイン凝縮と超流動の監査——波が重なり、摩擦が消える：切り分けマップ→凝縮温度と物質波の監査→凝縮率と閉じ込めの監査→液体ヘリウムとラムダ転移の監査→ランダウ臨界速度の監査→量子渦と循環の監査→噴水効果と第2音波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MJとは違い、MJは中性原子の巨視的量子現象の監査で、本問は原子の振動を秒のものさしにする監査です）、<a href="relativity-time-audit-map.html">組み合わせ問題ME：切り分けマップ第164問 相対論と時間の監査——光速が時計と長さを切り分ける：切り分けマップ→光時計と時間の遅れの監査→ミューオン寿命の監査→長さの収縮の監査→速度合成とドップラーの監査→運動量とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（相対論と時間とは違い、そちらは光時計とミューオンの監査で、本問は2次ドップラーと重力赤方偏移を時計の読みとして使う監査です）、<a href="doppler-audit-map.html">組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（ドップラー効果とは違い、そちらは音の媒質がある場合の監査で、本問は真空中の光と原子で1次と2次を切り分ける監査です）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（原子スペクトルとは違い、そちらは準位差と線の太さの監査で、本問は線の中心を細く測って周波数の標準にする監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で秒の定義とCs遷移を監査します。②でラムゼー干渉とフリンジ幅を監査します。③でドップラー（1次・2次）を監査します。④で光格子・魔法波長と反跳を監査します。⑤で重力赤方偏移と高さを監査します。⑥でグラフを監査します。⑦で罠6つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。振動数・時間・高さの3軸が5つの監査へ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①秒の定義とCs遷移の監査</td><td>T=1/f</td><td>T=108.7828 ps</td><td><strong>108.7828</strong></td></tr>
+<tr><td>②ラムゼー干渉とフリンジ幅の監査</td><td>Δf=1/(2T<sub>R</sub>)</td><td>Δf=1.0000 Hz</td><td><strong>1.0000</strong></td></tr>
+<tr><td>③ドップラー（1次・2次）の監査</td><td>Δf/f=v/c・−v²/(2c²)</td><td>+30.6633 Hz・−0.0046 Hz</td><td><strong>30.6633</strong></td></tr>
+<tr><td>④光格子・魔法波長と反跳の監査</td><td>f<sub>r</sub>=h/(2mλ²)</td><td>f<sub>r</sub>=4707.0286 Hz</td><td><strong>4707.0286</strong></td></tr>
+<tr><td>⑤重力赤方偏移と高さの監査</td><td>Δf/f=gh/c²</td><td>Δf=0.4686 Hz（h=10.0000 m）</td><td><strong>0.4686</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>フリンジ・傾き1・傾き2</td><td>46.8646 Hz（h=1000.0000 m）</td><td><strong>46.8646</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>6組の倍率</td><td><strong>1998616.3867</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>h=10.0000 m</td><td><strong>10.0000</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Q=2fT<sub>R</sub></td><td>Δf=0.0500 Hz（T<sub>R</sub>=10.0000 s）</td><td><strong>0.0500</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-atomicClockAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。T=108.7828ps、Δf=1.0000Hz、ドップラー30.6633Hz、反跳4707.0286Hz、重力0.4686Hz、46.8646Hz、罠1998616.3867倍、逆算10.0000m、0.0500Hzと橋渡し量の棒（λ・Δf・重力Δf・反跳fr）。"></svg>
+<script type="application/json" id="scene-atomicClockAuditMap-map">{"type":"atomicClockAuditMap","c":299792458,"h":6.62607015e-34,"e":1.602176634e-19,"g":9.80665,"u":1.6605390666e-27,"fCs":9192631770,"mSrU":87,"lamSr":6.98e-07,"lamMagic":8.13e-07,"TRa":0.5,"TRb":1,"TRc":0.25,"TRd":10,"v1":1,"v5":5,"v300":300,"v1000":1000,"h1":1,"h10":10,"h100":100,"h1000":1000,"measDf":0.4686456066153234,"measDfRound":0.4686,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① 秒の定義とCs遷移の監査：秒は振動の回数</h2>
+<p>秒の定義とCs遷移を監査します。1秒は、セシウム133の超微細遷移の振動が9,192,631,770回起こる時間として定義されます。周期は T = 1/f = <strong>108.7828 ps</strong>、波長は λ = c/f = <strong>3.2612 cm</strong> であり、Cs遷移はマイクロ波の領域にあります。光子エネルギーは E = hf = <strong>6.0911×10⁻²⁴ J</strong>、eVでは <strong>3.8018×10⁻⁵ eV</strong> です。検算すると T·f = 1、λ·f = c、E/f = h の3つの往復がすべて戻ります。感度は、fの定義値が1.0000×10⁻¹⁶だけずれたと仮定すると、1日で8.6400 psのずれになります。決め手は、秒が天文ではなく原子の振動で定義されることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Tとλ</td><td>108.7828 ps・3.2612 cm</td><td>1/f・c/f</td></tr><tr><td>E</td><td>6.0911×10⁻²⁴ J・3.8018×10⁻⁵ eV</td><td>hf・hf/e</td></tr><tr><td>往復</td><td>T·f=1・λ·f=c・E/f=h</td><td>定義値の検算</td></tr><tr><td>感度</td><td>割合1.0000×10⁻¹⁶→8.6400 ps/日</td><td>86400 sを掛ける</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicClockAuditMap-cs" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="秒の定義とCs遷移の監査。T=108.7828psとλ=3.2612cmの棒、超微細遷移の模式（基底準位から接触点で始まる矢印）、マイクロ波の波、E=6.0911×10⁻²⁴J。"></svg>
+<script type="application/json" id="scene-atomicClockAuditMap-cs">{"type":"atomicClockAuditMap","c":299792458,"h":6.62607015e-34,"e":1.602176634e-19,"g":9.80665,"u":1.6605390666e-27,"fCs":9192631770,"mSrU":87,"lamSr":6.98e-07,"lamMagic":8.13e-07,"TRa":0.5,"TRb":1,"TRc":0.25,"TRd":10,"v1":1,"v5":5,"v300":300,"v1000":1000,"h1":1,"h10":10,"h100":100,"h1000":1000,"measDf":0.4686456066153234,"measDfRound":0.4686,"phase":"cs"}</script>
+<p>秒の定義の監査をします。決め手は「振動の回数が秒」です。T·f = 1の往復、λ·f = cの往復、E = hfの往復が監査点です。監査の手順は「108.7828を言ったか」「3.2612を言ったか」「マイクロ波と言ったか」です。次の②では、この振動をどれだけ細く測れるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>T = 108.7828 ps、λ = 3.2612 cm、E = 6.0911×10⁻²⁴ Jです。次の②では、ラムゼー干渉とフリンジ幅を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① T=108.7828 ps、λ=3.2612 cm、E=6.0911×10⁻²⁴ J（3.8018×10⁻⁵ eV）、T·f=1・λ·f=c・E/f=hの往復、割合1.0000×10⁻¹⁶は8.6400 ps/日であることを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>② ラムゼー干渉とフリンジ幅の監査：長く測るほど細くなる</h2>
+<p>ラムゼー干渉とフリンジ幅を監査します。2回のパルスの間に原子が自由に位相をためる時間 T<sub>R</sub> が、線の細さを決めます。フリンジは P = (1+cos(2πΔfT<sub>R</sub>))/2 であり、半値全幅は Δf = 1/(2T<sub>R</sub>) です。T<sub>R</sub> = 0.5000 sでは Δf = <strong>1.0000 Hz</strong>、Q = f/Δf = <strong>9.1926×10⁹</strong> です。フリンジの点は Δf = 0.0000 Hzで P = 1.0000、0.2500 Hzで0.8536、0.5000 Hzで0.5000、1.0000 Hzで0.0000となります。中心での傾きは −πT<sub>R</sub> = −1.5708 /Hz です。T<sub>R</sub> = 1.0000 sでは Δf = 0.5000 Hz、0.2500 sでは2.0000 Hz、10.0000 sでは0.0500 Hzです。感度は、T<sub>R</sub> +1%で Δf は−0.9901%です。決め手は、係数2を含む 1/(2T<sub>R</sub>) です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δf（T<sub>R</sub>=0.5000 s）</td><td>1.0000 Hz</td><td>1/(2T<sub>R</sub>)</td></tr><tr><td>Q</td><td>9.1926×10⁹</td><td>f/Δf=2fT<sub>R</sub></td></tr><tr><td>フリンジの点</td><td>1.0000・0.8536・0.5000・0.0000</td><td>Δf=0・0.2500・0.5000・1.0000 Hz</td></tr><tr><td>感度</td><td>T<sub>R</sub>+1%→Δf−0.9901%</td><td>Δf∝1/T<sub>R</sub></td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicClockAuditMap-ramsey" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ラムゼー干渉とフリンジ幅の監査。フリンジ曲線と点1.0000・0.5000・0.0000、Δfの棒（2.0000・1.0000・0.5000・0.0500Hz）、Q=9.1926×10⁹。"></svg>
+<script type="application/json" id="scene-atomicClockAuditMap-ramsey">{"type":"atomicClockAuditMap","c":299792458,"h":6.62607015e-34,"e":1.602176634e-19,"g":9.80665,"u":1.6605390666e-27,"fCs":9192631770,"mSrU":87,"lamSr":6.98e-07,"lamMagic":8.13e-07,"TRa":0.5,"TRb":1,"TRc":0.25,"TRd":10,"v1":1,"v5":5,"v300":300,"v1000":1000,"h1":1,"h10":10,"h100":100,"h1000":1000,"measDf":0.4686456066153234,"measDfRound":0.4686,"phase":"ramsey"}</script>
+<p>フリンジ幅の監査をします。決め手は「1/(2T<sub>R</sub>)の係数2」です。半値の点0.5000 Hzの往復、Q = 2fT<sub>R</sub> の往復、T<sub>R</sub>を2倍でΔfが半分になる往復が監査点です。監査の手順は「1.0000を言ったか」「9.1926×10⁹を言ったか」「係数2と言ったか」です。次の③では、原子の運動が線をどうずらすかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Δf = 1.0000 Hz、Q = 9.1926×10⁹、フリンジの半値点は0.5000 Hzです。次の③では、ドップラー（1次・2次）を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Δf=1/(2TR)でTR=0.5000 s→1.0000 Hz・Q=9.1926×10⁹、TR=1.0000 s→0.5000 Hz・0.2500 s→2.0000 Hz・10.0000 s→0.0500 Hz、フリンジの点は1.0000・0.8536・0.5000・0.0000、中心の傾き−1.5708/Hz、感度TR+1%→−0.9901%であることを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>③ ドップラー（1次・2次）の監査：向きで変わるものと変わらないもの</h2>
+<p>ドップラー（1次・2次）を監査します。1次ドップラーは Δf/f = v/c であり、近づく向きを正とします。v = 1.0000 m/sでは Δf = <strong>+30.6633 Hz</strong>、v = 5.0000 m/sでは <strong>+153.3166 Hz</strong> です。向きが逆なら符号が逆になります。2次ドップラーは時間の遅れによるもので、Δf/f = −v²/(2c²) と常に対赤方偏移です。v = 300.0000 m/sでは割合 <strong>−5.0069×10⁻¹³</strong>、Δf = <strong>−0.0046 Hz</strong>（厳密値−0.0046027 Hz）です。v = 1000.0000 m/sでも −0.0511409 Hzです。時計では原子の運動が平均として打ち消し合うため1次は消え、2次だけが残ります。感度は、2次が v² に比例するので v +1%で大きさは+2.0100%です。決め手は、1次は向きで符号が変わり、2次は常に赤方偏移であることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>1次（v=1.0000/5.0000 m/s）</td><td>+30.6633 Hz・+153.3166 Hz</td><td>f·v/c・符号は向き</td></tr><tr><td>2次（v=300.0000 m/s）</td><td>−5.0069×10⁻¹³・−0.0046 Hz</td><td>−v²/(2c²)・厳密値−0.0046027 Hz</td></tr><tr><td>2次（v=1000.0000 m/s）</td><td>−0.0511409 Hz</td><td>v²に比例</td></tr><tr><td>感度</td><td>v+1%→2次の大きさ+2.0100%</td><td>v²比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicClockAuditMap-doppler" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ドップラー（1次・2次）の監査。1次の棒30.6633Hz・153.3166Hz、2次の棒0.0046Hz・0.0511Hz、近づく・遠ざかるの矢印、Δf/f=-5.0069×10⁻¹³。"></svg>
+<script type="application/json" id="scene-atomicClockAuditMap-doppler">{"type":"atomicClockAuditMap","c":299792458,"h":6.62607015e-34,"e":1.602176634e-19,"g":9.80665,"u":1.6605390666e-27,"fCs":9192631770,"mSrU":87,"lamSr":6.98e-07,"lamMagic":8.13e-07,"TRa":0.5,"TRb":1,"TRc":0.25,"TRd":10,"v1":1,"v5":5,"v300":300,"v1000":1000,"h1":1,"h10":10,"h100":100,"h1000":1000,"measDf":0.4686456066153234,"measDfRound":0.4686,"phase":"doppler"}</script>
+<p>ドップラーの監査をします。決め手は「1次は平均で消え、2次は残る」ことです。30.6633 Hzの往復、−0.0046 Hzの往復、符号が向きで変わる往復が監査点です。監査の手順は「30.6633を言ったか」「−5.0069×10⁻¹³を言ったか」「2次は常に赤方偏移と言ったか」です。次の④では、原子を止めて測る光格子を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>1次は+30.6633 Hz（v=1.0000 m/s）、2次は−0.0046 Hz（v=300.0000 m/s）です。次の④では、光格子・魔法波長と反跳を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 1次はv=1.0000 m/sで+30.6633 Hz・5.0000 m/sで+153.3166 Hz・300.0000 m/sに当てはめると9198.9957 Hz、2次はv=300.0000 m/sで割合−5.0069×10⁻¹³・Δf=−0.0046 Hz（厳密値−0.0046027 Hz）・1000.0000 m/sで−0.0511409 Hz、感度はv+1%→+2.0100%であることを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ 光格子・魔法波長と反跳の監査：止めた原子で光を数える</h2>
+<p>光格子・魔法波長と反跳を監査します。Srの時計遷移は λ = 698.0000 nm、f = c/λ = <strong>429.5021 THz</strong> であり、Csの46722.4294倍高い振動数です。光子エネルギーは <strong>1.7763 eV</strong> です。光格子は定在波の腹に原子を捕まえますが、格子の光そのものが準位をずらします。魔法波長 λ = 813.0000 nmでは2つの準位の光シフトが等しくなり、遷移周波数の差が消えます。魔法波長の振動数は <strong>368.7484 THz</strong>、エネルギーは <strong>1.5250 eV</strong> です。光子の反跳は v<sub>r</sub> = h/(mλ) = <strong>6.5710 mm/s</strong>、反跳振動数は f<sub>r</sub> = h/(2mλ²) = <strong>4707.0286 Hz</strong>、反跳エネルギーは1.9466×10⁻¹¹ eVです。魔法波長での反跳振動数は3469.5775 Hzです。T<sub>R</sub> = 0.5000 sならSrのQは4.2950×10¹⁴となります。感度は、f<sub>r</sub> ∝ 1/λ² なので λ +1%で−1.9704%です。決め手は、魔法波長で光シフトの差が消えることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>SrのfとE</td><td>429.5021 THz・1.7763 eV</td><td>c/λ・hf（Csの46722.4294倍）</td></tr><tr><td>魔法波長</td><td>368.7484 THz・1.5250 eV</td><td>813.0000 nm・光シフトの差が消える</td></tr><tr><td>反跳</td><td>6.5710 mm/s・4707.0286 Hz</td><td>h/(mλ)・h/(2mλ²)</td></tr><tr><td>感度</td><td>λ+1%→f<sub>r</sub>−1.9704%</td><td>f<sub>r</sub>∝1/λ²</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicClockAuditMap-lattice" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光格子・魔法波長と反跳の監査。定在波と腹の原子点（模式）、魔法波長368.7484THz・Sr 429.5021THz・反跳6.5710mm/s・4707.0286Hzの棒。"></svg>
+<script type="application/json" id="scene-atomicClockAuditMap-lattice">{"type":"atomicClockAuditMap","c":299792458,"h":6.62607015e-34,"e":1.602176634e-19,"g":9.80665,"u":1.6605390666e-27,"fCs":9192631770,"mSrU":87,"lamSr":6.98e-07,"lamMagic":8.13e-07,"TRa":0.5,"TRb":1,"TRc":0.25,"TRd":10,"v1":1,"v5":5,"v300":300,"v1000":1000,"h1":1,"h10":10,"h100":100,"h1000":1000,"measDf":0.4686456066153234,"measDfRound":0.4686,"phase":"lattice"}</script>
+<p>光格子の監査をします。決め手は「差が消える魔法波長」です。429.5021 THzの往復、4707.0286 Hzの往復、反跳の1/2の往復が監査点です。監査の手順は「368.7484を言ったか」「6.5710を言ったか」「m=87.0000 uは与件と言ったか」です。次の⑤では、高さによるずれを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>f（Sr）= 429.5021 THz、反跳 f<sub>r</sub> = 4707.0286 Hz、魔法波長は368.7484 THzです。次の⑤では、重力赤方偏移と高さを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Srはf=429.5021 THz・E=1.7763 eV・Csの46722.4294倍、魔法波長813.0000 nmは368.7484 THz・1.5250 eV、反跳はvr=6.5710 mm/s・fr=4707.0286 Hz・Er=1.9466×10⁻¹¹ eV・魔法波長では3469.5775 Hz、SrのQ（TR=0.5000 s）は4.2950×10¹⁴、感度λ+1%→−1.9704%であることを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑤ 重力赤方偏移と高さの監査：高い時計ほど速く進む</h2>
+<p>重力赤方偏移と高さを監査します。弱い重力場では Δf/f = gh/c² であり、高い場所の時計ほど速く進みます。h = 1.0000 mでは割合 <strong>1.0911×10⁻¹⁶</strong> です。Srでは Δf = <strong>0.0469 Hz</strong>（厳密値0.0468646 Hz）、h = 10.0000 mでは <strong>0.4686 Hz</strong>（厳密値0.4686456 Hz）、h = 100.0000 mでは4.6865 Hz、h = 1000.0000 mでは46.8646 Hzです。Csでは h = 1.0000 mで1.0030×10⁻⁶ Hzと、割合は共通でもHzのずれは振動数に比例します。傾きは0.0468646 Hz/mです。安定度で言えば、割合1.0000×10⁻¹⁶は1日で8.6400 ps、1.0000×10⁻¹⁸は0.0864 psです。感度は、h +0.1000 mでSrの Δf が+0.0047 Hzです。決め手は、共通なのは割合であり、Hzは振動数で決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>割合（h=1.0000 m）</td><td>1.0911×10⁻¹⁶</td><td>gh/c²</td></tr><tr><td>SrのΔf</td><td>0.0469・0.4686・4.6865・46.8646 Hz</td><td>h=1/10/100/1000 m</td></tr><tr><td>CsのΔf（h=1.0000 m）</td><td>1.0030×10⁻⁶ Hz</td><td>割合は共通・Hzは比例</td></tr><tr><td>安定度</td><td>8.6400 ps/日・0.0864 ps/日</td><td>割合1.0000×10⁻¹⁶・1.0000×10⁻¹⁸</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicClockAuditMap-gravity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="重力赤方偏移と高さの監査。塔と2つの時計の模式（高さ矢印は下の時計から）、SrのΔfの棒0.0469・0.4686・4.6865・46.8646Hz、Δf/f=1.0911×10⁻¹⁶。"></svg>
+<script type="application/json" id="scene-atomicClockAuditMap-gravity">{"type":"atomicClockAuditMap","c":299792458,"h":6.62607015e-34,"e":1.602176634e-19,"g":9.80665,"u":1.6605390666e-27,"fCs":9192631770,"mSrU":87,"lamSr":6.98e-07,"lamMagic":8.13e-07,"TRa":0.5,"TRb":1,"TRc":0.25,"TRd":10,"v1":1,"v5":5,"v300":300,"v1000":1000,"h1":1,"h10":10,"h100":100,"h1000":1000,"measDf":0.4686456066153234,"measDfRound":0.4686,"phase":"gravity"}</script>
+<p>重力赤方偏移の監査をします。決め手は「割合が共通」です。0.4686 Hzの往復、46.8646 Hzの往復、Csとの対比の往復が監査点です。監査の手順は「1.0911×10⁻¹⁶を言ったか」「0.0468646を言ったか」「高い時計ほど速く進むと言ったか」です。次の⑥では、3つのグラフの形をまとめて監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Δf/f = 1.0911×10⁻¹⁶（h=1.0000 m）、Srの Δf = 0.4686 Hz（h=10.0000 m）です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Δf/f=gh/c²でh=1.0000 m→1.0911×10⁻¹⁶、SrのΔfは0.0469・0.4686・4.6865・46.8646 Hz（h=1/10/100/1000 m、厳密値0.0468646・0.4686456 Hz）、Csは1.0030×10⁻⁶ Hz（h=1.0000 m）、傾き0.0468646 Hz/m、安定度は8.6400 ps/日・0.0864 ps/日、感度h+0.1000 m→+0.0047 Hzであることを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑥ グラフの監査：フリンジ・傾き1・傾き2</h2>
+<p>グラフを監査します。A図はラムゼーフリンジ P 対 Δf で、点 (0.0000, 1.0000)、(0.5000, 0.5000)、(1.0000, 0.0000) を通ります。中心の傾きは −1.5708 /Hz であり、半値全幅1.0000 Hzがそのまま読み取れます。B図は重力の Δf 対 h の両対数グラフで、傾き1.0000の直線となり、点は (1.0000, 0.0469)、(10.0000, 0.4686)、(1000.0000, 46.8646) です。hを10倍にすると Δf も10倍になります。C図はドップラーの両対数グラフで、1次は傾き1.0000、2次は傾き2.0000です。v = 300.0000 m/sでは1次式の9198.9957 Hzと2次の0.0046 Hzが大きく離れており、時計で残るのは2次の側です。決め手は、グラフの形から効き方を読むことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:フリンジ</td><td>中心1.0000・半値0.5000・零点0.0000</td><td>傾き−1.5708/Hz</td></tr><tr><td>B:重力Δf</td><td>傾き1.0000の直線</td><td>0.0469・0.4686・46.8646 Hz</td></tr><tr><td>C:ドップラー</td><td>傾き1.0000と2.0000</td><td>9198.9957 Hz対0.0046 Hz</td></tr><tr><td>読み取り</td><td>h10倍→Δf10倍</td><td>Δf∝h</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicClockAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aフリンジと点1.0000・0.5000・0.0000、B重力Δfの両対数直線と点0.0469・0.4686・46.8646、Cドップラーの傾き1.0000と2.0000。"></svg>
+<script type="application/json" id="scene-atomicClockAuditMap-graph">{"type":"atomicClockAuditMap","c":299792458,"h":6.62607015e-34,"e":1.602176634e-19,"g":9.80665,"u":1.6605390666e-27,"fCs":9192631770,"mSrU":87,"lamSr":6.98e-07,"lamMagic":8.13e-07,"TRa":0.5,"TRb":1,"TRc":0.25,"TRd":10,"v1":1,"v5":5,"v300":300,"v1000":1000,"h1":1,"h10":10,"h100":100,"h1000":1000,"measDf":0.4686456066153234,"measDfRound":0.4686,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と効き方の対応」です。Aの半値、Bの傾き1.0000、Cの傾き2.0000が監査点です。監査の手順は「3つの形を言ったか」「各図の点を言ったか」です。次の⑦では、6つの取り違えを数値で監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>フリンジの半値0.5000、重力の傾き1.0000、ドップラーの傾き1.0000と2.0000です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ A図は点(0.0000, 1.0000)・(0.5000, 0.5000)・(1.0000, 0.0000)で傾き−1.5708/Hz、B図は傾き1.0000で点0.0469・0.4686・46.8646 Hz、C図は傾き1.0000と2.0000でv=300.0000 m/sでは9198.9957 Hz対0.0046 Hzであることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：6つの取り違え</h2>
+<p>罠を監査します。①1次式の誤用：v = 300.0000 m/sに1次式を当てはめると9198.9957 Hzとなりますが、正しくは平均で消えた後に残る2次の−0.0046 Hzであり1998616.3867倍違います。②GHzの単位の誤認：f = 9.1926 GHzを9.1926 Hzと読むと T = 1.0878×10¹¹ psとなりますが、正しくは108.7828 psであり1.0000×10⁹倍違います。③1/T<sub>R</sub>の誤認：フリンジ幅を1/T<sub>R</sub>とすると2.0000 Hzとなりますが、正しくは半値全幅1/(2T<sub>R</sub>)で1.0000 Hzであり2.0000倍違います。④cmの取り違え：h = 1.0000 mを100と入れると Δf = 4.6865 Hzとなりますが、正しくは0.0469 Hzであり100.0000倍違います。⑤反跳の1/2の落とし：f<sub>r</sub> = h/(mλ²) とすると9414.0572 Hzとなりますが、正しくは h/(2mλ²) で4707.0286 Hzであり2.0000倍違います。⑥μsの単位の誤認：安定度を8.6400 μs/日とすると8640000.0000 ps/日となりますが、正しくは8.6400 ps/日であり1000000.0000倍違います。決め手は、2次の残り方・単位・係数2・高さの単位・反跳の1/2に立ち返ることです。</p>
+<table>
+<tr><th>罠</th><th>誤り（上）</th><th>正しい値（下）</th><th>倍率</th></tr>
+<tr><td>①1次式の誤用</td><td>9198.9957 Hz</td><td>−0.0046 Hz</td><td>1998616.3867倍</td></tr>
+<tr><td>②GHzの単位</td><td>1.0878×10¹¹ ps</td><td>108.7828 ps</td><td>1.0000×10⁹倍</td></tr>
+<tr><td>③1/T<sub>R</sub></td><td>2.0000 Hz</td><td>1.0000 Hz</td><td>2.0000倍</td></tr>
+<tr><td>④cmの取り違え</td><td>4.6865 Hz</td><td>0.0469 Hz</td><td>100.0000倍</td></tr>
+<tr><td>⑤反跳の1/2</td><td>9414.0572 Hz</td><td>4707.0286 Hz</td><td>2.0000倍</td></tr>
+<tr><td>⑥μsの単位</td><td>8640000.0000 ps/日</td><td>8.6400 ps/日</td><td>1000000.0000倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicClockAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。9198.9957Hz対-0.0046Hzなど6組と倍率。"></svg>
+<script type="application/json" id="scene-atomicClockAuditMap-trap">{"type":"atomicClockAuditMap","c":299792458,"h":6.62607015e-34,"e":1.602176634e-19,"g":9.80665,"u":1.6605390666e-27,"fCs":9192631770,"mSrU":87,"lamSr":6.98e-07,"lamMagic":8.13e-07,"TRa":0.5,"TRb":1,"TRc":0.25,"TRd":10,"v1":1,"v5":5,"v300":300,"v1000":1000,"h1":1,"h10":10,"h100":100,"h1000":1000,"measDf":0.4686456066153234,"measDfRound":0.4686,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「単位と係数に立ち返る」ことです。1次の消え方、GHzの単位、半値全幅の係数2、高さの単位、反跳の1/2、psとμsが監査点です。監査の手順は「6組すべてで誤りと正しい値を言ったか」「2次は常に赤方偏移と言ったか」です。次の⑧では、観測から元の量へ戻ります。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>Δf = 1.0000 Hz、反跳 f<sub>r</sub> = 4707.0286 Hz、重力の割合1.0911×10⁻¹⁶です。次の⑧では、逆算を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 罠①9198.9957 Hz 対 −0.0046 Hz（1998616.3867倍）、②1.0878×10¹¹ ps 対 108.7828 ps（1.0000×10⁹倍）、③2.0000 Hz 対 1.0000 Hz（2.0000倍）、④4.6865 Hz 対 0.0469 Hz（100.0000倍）、⑤9414.0572 Hz 対 4707.0286 Hz（2.0000倍）、⑥8640000.0000 ps/日 対 8.6400 ps/日（1000000.0000倍）であることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：観測から元の量へ戻る</h2>
+<p>逆算を監査します。Srのずれ Δf = 0.4686456 Hz（厳密値）が測れれば、h = Δf·c²/(f·g) = <strong>10.0000 m</strong> が戻ります。丸めた表示0.4686 Hzから計算すると9.9990 mとなり、丸めの感度は0.0010 mです。割合は Δf/f = <strong>1.0911×10⁻¹⁵</strong> です。フリンジ幅 Δf = 0.2500 Hzからは T<sub>R</sub> = 1/(2Δf) = <strong>2.0000 s</strong> が戻り、そのときのQは3.6771×10¹⁰です。1次ドップラー153.3166 Hzからは v = <strong>5.0000 m/s</strong> が戻ります。f（Sr）からは λ = <strong>698.0000 nm</strong> が戻ります。感度は、Δf が+0.0100 Hzずれると h は+0.2134 mずれます。6つの経路（高さ・割合・ラムゼー時間・Q・速度・波長）が元の与件に戻ることが、切り分けが正しい証拠です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>高さの逆算</td><td>h=10.0000 m・丸めで9.9990 m</td><td>Δf·c²/(f·g)</td></tr><tr><td>割合と時間の逆算</td><td>1.0911×10⁻¹⁵・T<sub>R</sub>=2.0000 s</td><td>Δf/f・1/(2Δf)</td></tr><tr><td>速度と波長の逆算</td><td>v=5.0000 m/s・λ=698.0000 nm</td><td>Δf·c/f・c/f</td></tr><tr><td>感度</td><td>Δf+0.0100 Hz→h+0.2134 m</td><td>c²/(f·g)を掛ける</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicClockAuditMap-reverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。高さの棒10.0000m・9.9990m、TR=2.0000s、v=5.0000m/s、Δf/f=1.0911×10⁻¹⁵、感度0.2134m。"></svg>
+<script type="application/json" id="scene-atomicClockAuditMap-reverse">{"type":"atomicClockAuditMap","c":299792458,"h":6.62607015e-34,"e":1.602176634e-19,"g":9.80665,"u":1.6605390666e-27,"fCs":9192631770,"mSrU":87,"lamSr":6.98e-07,"lamMagic":8.13e-07,"TRa":0.5,"TRb":1,"TRc":0.25,"TRd":10,"v1":1,"v5":5,"v300":300,"v1000":1000,"h1":1,"h10":10,"h100":100,"h1000":1000,"measDf":0.4686456066153234,"measDfRound":0.4686,"phase":"reverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。高さの往復、ラムゼー時間の往復、速度の往復、丸めの感度の往復が監査点です。監査の手順は「6つの経路で戻ることを言ったか」「厳密値と丸めた表示を分けたか」です。次の⑨では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>h = 10.0000 m、T<sub>R</sub> = 2.0000 s、v = 5.0000 m/sです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δf=0.4686456 Hz（厳密値）からh=10.0000 m・丸めた0.4686 Hzからは9.9990 m・割合1.0911×10⁻¹⁵、Δf=0.2500 HzからTR=2.0000 s・Q=3.6771×10¹⁰、153.3166 Hzからv=5.0000 m/s、f（Sr）からλ=698.0000 nm、感度Δf+0.0100 Hz→h+0.2134 mが戻ることを確かめた</label>
+<p class="next"><a href="#step9">次へ ↓</a></p>
+</div>
+<div class="step" id="step9">
+<h2>⑨ 変化と極限の監査：振動が姿を決める</h2>
+<p>変化と極限を監査します。変化Aは測定時間の変化です。T<sub>R</sub> = 0.2500 sでは Δf = 2.0000 Hz・Q = 4.5963×10⁹、T<sub>R</sub> = 10.0000 sでは Δf = 0.0500 Hz・Q = 1.8385×10¹¹となります。T<sub>R</sub> → ∞では Δf → 0・Q → ∞ですが、実際には原子の寿命や装置の安定度が上限を決めます。変化Bは高さの変化です。h = 100.0000 mではSrの Δf = 4.6865 Hz、h → 0では Δf → 0と重力のずれは消えます。変化Cは振動数の変化です。CsからSrへ振動数が46722.4294倍になると、同じ割合でもHzのずれは46722.4294倍になり、重力の測定感度が上がります。v → 0では1次も2次も0に近づきますが、2次は v² で消えるため1次より速く小さくなります。原子時計の切り分けは、振動数 f と割合 Δf/f という2つの橋渡し量で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:時間の変化</td><td>T<sub>R</sub>=0.2500 s→2.0000 Hz・10.0000 s→0.0500 Hz</td><td>Q=4.5963×10⁹・1.8385×10¹¹</td></tr><tr><td>B:高さの変化</td><td>h=100.0000 m→4.6865 Hz・h→0でΔf→0</td><td>Δf∝h</td></tr><tr><td>C:振動数の変化</td><td>Cs→Srで46722.4294倍</td><td>Hzのずれも同じ倍率</td></tr><tr><td>極限</td><td>T<sub>R</sub>→∞でΔf→0・v→0で2次はv²で消える</td><td>実際の上限は寿命と安定度</td></tr>
+</table>
+<p>変化と極限の監査をします。決め手は「振動数と割合で分ける」ことです。T<sub>R</sub>を40倍でΔfが40分の1になる往復、h → 0でずれが消える往復、CsからSrへの46722.4294倍の往復が監査点です。監査の手順は「0.0500を言ったか」「4.6865を言ったか」「2次はv²で消えると言ったか」です。</p>
+<div class="bridge"><strong>答え（⑨まで）：</strong>秒の定義が振動数を決め、測定時間が線の細さを決め、運動と高さがずれを決め、割合とHzの切り分けが時計の読みを決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ TR=0.2500 s→Δf=2.0000 Hz・Q=4.5963×10⁹、TR=10.0000 s→Δf=0.0500 Hz・Q=1.8385×10¹¹、TR→∞でΔf→0（実際の上限は寿命と安定度）、h=100.0000 m→4.6865 Hz・h→0でΔf→0、Cs→Srで振動数46722.4294倍・Hzのずれも同じ倍率、v→0で2次はv²で消えることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：原子時計と周波数標準を監査しました。①秒の定義とCs遷移では、T = 108.7828 psとλ = 3.2612 cm、E = 6.0911×10⁻²⁴ Jを見ました。②ラムゼー干渉とフリンジ幅では、Δf = 1.0000 HzとQ = 9.1926×10⁹、係数2を見ました。③ドップラーでは、1次+30.6633 Hzと2次−0.0046 Hzの切り分けを見ました。④光格子・魔法波長と反跳では、f = 429.5021 THzと反跳4707.0286 Hz、光シフトの差が消えることを見ました。⑤重力赤方偏移と高さでは、割合1.0911×10⁻¹⁶とSrの0.4686 Hzを見ました。⑥グラフでは、フリンジ・傾き1.0000・傾き2.0000という3つの形を見ました。⑦罠では、1次式の誤用・GHzの単位・1/T<sub>R</sub>・cmの取り違え・反跳の1/2・μsの単位の6つの取り違えを数値で見ました。⑧逆算では、高さ・割合・ラムゼー時間・Q・速度・波長の6経路で元の量に戻る往復を見ました。⑨変化と極限では、測定時間・高さ・振動数の効き方と極限を見ました。秒が振動を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="bose-einstein-superfluid-audit-map.html">組み合わせ問題MJ：切り分けマップ第169問 ボース・アインシュタイン凝縮と超流動の監査——波が重なり、摩擦が消える：切り分けマップ→凝縮温度と物質波の監査→凝縮率と閉じ込めの監査→液体ヘリウムとラムダ転移の監査→ランダウ臨界速度の監査→量子渦と循環の監査→噴水効果と第2音波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MJとは違い、MJは中性原子の巨視的量子現象の監査で、本問は原子の振動を秒のものさしにする監査です）、<a href="relativity-time-audit-map.html">組み合わせ問題ME：切り分けマップ第164問 相対論と時間の監査——光速が時計と長さを切り分ける：切り分けマップ→光時計と時間の遅れの監査→ミューオン寿命の監査→長さの収縮の監査→速度合成とドップラーの監査→運動量とエネルギーの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（相対論と時間とは違い、そちらは光時計とミューオンの監査で、本問は2次ドップラーと重力赤方偏移を時計の読みとして使う監査です）、<a href="doppler-audit-map.html">組み合わせ問題IP：切り分けマップ第71問 ドップラー効果の監査——動くのは音源か、観測者か、媒質か：切り分けマップ→音源の監査→観測者の監査→両方の運動の監査→風の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（ドップラー効果とは違い、そちらは音の媒質がある場合の監査で、本問は真空中の光と原子で1次と2次を切り分ける監査です）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（原子スペクトルとは違い、そちらは準位差と線の太さの監査で、本問は線の中心を細く測って周波数の標準にする監査です）</p>
+<p>前問：<a href="bose-einstein-superfluid-audit-map.html">組み合わせ問題MJ：切り分けマップ第169問 ボース・アインシュタイン凝縮と超流動の監査——波が重なり、摩擦が消える：切り分けマップ→凝縮温度と物質波の監査→凝縮率と閉じ込めの監査→液体ヘリウムとラムダ転移の監査→ランダウ臨界速度の監査→量子渦と循環の監査→噴水効果と第2音波の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAtomicClockAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
