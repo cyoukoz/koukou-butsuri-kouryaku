@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MZ：切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MZ：切り分けマップ第185問 電気化学セルとネルンスト式の監査——濃度が起電力を切り分ける：切り分けマップ→標準起電力とΔG°の監査→ネルンスト式とQの監査→濃淡電池と電荷の監査→pH電極の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>電気化学セルとネルンスト式を監査します。設定はダニエル電池Zn|Zn<sup>2+</sup>||Cu<sup>2+</sup>|Cuで、標準電極電位はE°(Zn<sup>2+</sup>/Zn)=−0.763 V、E°(Cu<sup>2+</sup>/Cu)=+0.337 V、温度はT=300 K、電子数はn=2と明記します。定数はR=8.314 J/(mol·K)、F=96485 C/molです。求めるものは、(1) 標準起電力とΔG°、(2) ネルンスト式と反応商Q、(3) 濃淡電池と電荷、(4) pH電極、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、E°cell=<strong>1.1000 V</strong>・ΔG°=<strong>−212.2670 kJ/mol</strong>（MYのダニエル電池の値と一致します）、Q=0.01ではE=<strong>1.1595 V</strong>、Q=100ではE=<strong>1.0405 V</strong>、濃淡電池ではE°=0でもE=<strong>0.0595 V</strong>です。核心は、<strong>濃度が起電力を切り分ける</strong>という切り分けです。MY（第184問）とは違い、MYはΔGの符号が反応の向きを決める監査で、本問はそのΔGを電圧として読み、濃度でEが動く監査です。HO（第44問）とは違い、HOは内部抵抗で端子電圧が下がる監査で、本問は抵抗ではなく濃度比Qが起電力そのものを決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「起電力は電池の種類で決まる定数」</strong>という思い込みです。E°は標準濃度での値で、実際のEはQで1.1595 Vにも1.0405 Vにもなります。2つ目は、<strong>「同じ物質の電極同士では電圧は出ない」</strong>という思い込みです。濃淡電池はE°=0でも濃度差だけで0.0595 Vを出します。3つ目は、<strong>「logの底は気にしなくてよい」</strong>という思い込みです。lnとlog10を取り違えると1.1259 Vという誤りになります。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、E°cell=E°(正極)−E°(負極)、ΔG°=−nFE°、E=E°−(RT/nF)lnQ（ネルンスト式）、Q=[Zn<sup>2+</sup>]/[Cu<sup>2+</sup>]（標準濃度で割った無次元量）、log10K=nE°/((RT/F)ln10)、水素電極のE=−((RT/F)ln10)×pH、です。活量は濃度で近似し、液間電位と過電圧は無視する理想化です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>E°cellとΔG°</td><td>1.1000 V・−212.2670 kJ/mol</td><td>0.337−(−0.763)・−nFE°</td></tr>
+<tr><td>傾き（300K）</td><td>(RT/F)ln10=0.05952332 V/dec・n=2で0.02976166 V/dec</td><td>Qが10倍ごとのEの変化</td></tr>
+<tr><td>E（Q依存）</td><td>Q=0.01で1.1595 V・Q=100で1.0405 V</td><td>E°−(RT/nF)lnQ</td></tr>
+<tr><td>平衡</td><td>log10K=36.9603・K=9.1265×10<sup>36</sup></td><td>Q=KでE=0</td></tr>
+<tr><td>濃淡電池</td><td>E°=0でもE=0.0595 V</td><td>濃度比100</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="gibbs-equilibrium-audit-map.html">組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MYとは違い、MYはΔGの符号が反応の向きを決める監査で、本問はΔG=−nFEとして電圧で読む監査です。ΔG°=−212.2670 kJ/molはMYのダニエル電池の値そのものを橋渡し量として引き継ぎます）、<a href="battery-internal-map.html">組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</a>（HOとは違い、HOは内部抵抗で端子電圧が起電力より下がる監査で、本問は濃度比Qが起電力そのものを決める監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で標準起電力とΔG°を監査します。③でネルンスト式とQを監査します。④で濃淡電池と電荷を監査します。⑤でpH電極を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。EとQの2つの橋渡し量が8つの監査をつなぎます。E°→ΔG°と進み、QがEへ、濃度比が濃淡電池とpHへ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②標準起電力とΔG°の監査</td><td>E°cell=E°(正極)−E°(負極)・ΔG°=−nFE°</td><td>E°=1.1000 V</td><td><strong>1.1000</strong></td></tr>
+<tr><td>③ネルンスト式とQの監査</td><td>E=E°−(RT/nF)lnQ</td><td>Q=0.01で1.1595 V</td><td><strong>1.1595</strong></td></tr>
+<tr><td>④濃淡電池と電荷の監査</td><td>E°=0・濃度比100</td><td>E=0.0595 V</td><td><strong>0.0595</strong></td></tr>
+<tr><td>⑤pH電極の監査</td><td>E=−0.05952332×pH</td><td>pH7で−0.4167 V</td><td><strong>−0.4167</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>E−logQ・ΔG−logQ・E−pH・傾き−T</td><td>log10K=36.9603</td><td><strong>36.9603</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>1.1259 V対1.1595 V</td><td><strong>1.1595</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>E=1.0405 VからQ=99.8197</td><td><strong>99.8197</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>温度・希釈・Q→K</td><td>350Kで1.1694 V</td><td><strong>1.1694</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-electrochemicalNernstAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。E°=1.1000V、Q=0.01で1.1595V、濃淡電池0.0595V、pH7で−0.4167V、log10K=36.9603、罠1.1259V、逆算99.8197、変化1.1694Vと橋渡し量の棒（E°・ΔG°・log10K・傾き/n）。"></svg>
+<script type="application/json" id="scene-electrochemicalNernstAuditMap-map">{"type":"electrochemicalNernstAuditMap","R":8.314,"F":96485,"T":300,"n":2,"Ezn":-0.763,"Ecu":0.337,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② 標準起電力とΔG°の監査：差が起電力になる</h2>
+<p>標準起電力とΔG°を監査します。ダニエル電池Zn|Zn<sup>2+</sup>||Cu<sup>2+</sup>|Cuで、E°(Zn<sup>2+</sup>/Zn)=−0.763 V、E°(Cu<sup>2+</sup>/Cu)=+0.337 Vです。E°cellは正極から負極を引いて0.337−(−0.763)=1.1000 Vです。足してしまうと−0.4260 Vという罠の値になります。ΔG°=−nFE°=−2×96485×1.1000=−212.2670 kJ/molで、これはMY（第184問）のダニエル電池の値と一致します。符号が負であることが、自発的に進むことの証拠です。300KではRT/F=0.02585065 V、傾き(RT/F)ln10=0.05952332 V/decade、n=2では0.02976166 V/decadeです。平衡定数はlog10K=nE°/0.05952332=36.9603、K=9.1265×10<sup>36</sup>で、Q=KのときE=0となり電池は死にます。切り分けの核心は、電位の差が起電力になり、ΔG°=−nFE°で化学の言葉へ翻訳できることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>E°cell</td><td>1.1000 V</td><td>0.337−(−0.763)</td></tr>
+<tr><td>ΔG°</td><td>−212.2670 kJ/mol</td><td>−nFE°・MYと一致</td></tr>
+<tr><td>傾き（300K）</td><td>RT/F=0.02585065 V・0.05952332 V/dec・n=2で0.02976166 V/dec</td><td>(RT/F)ln10</td></tr>
+<tr><td>K</td><td>log10K=36.9603・K=9.1265×10<sup>36</sup></td><td>Q=KでE=0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalNernstAuditMap-standard" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="標準起電力とΔG°の監査。E°は−0.7630・0.3370・1.1000V、ΔG°は−212.2670kJ/mol、log10Kは36.9603、Kの仮数は9.1265×10³⁶。"></svg>
+<script type="application/json" id="scene-electrochemicalNernstAuditMap-standard">{"type":"electrochemicalNernstAuditMap","R":8.314,"F":96485,"T":300,"n":2,"Ezn":-0.763,"Ecu":0.337,"phase":"standard"}</script>
+<p>標準起電力とΔG°の監査をします。決め手は「差を取る」ことです。ΔG°=−212.2670 kJ/molがMYの値に戻る往復と、log10K=36.9603の判定が監査点です。監査の手順は「E°cell=E°(正極)−E°(負極)と言ったか」「ΔG°=−nFE°と言ったか」です。次の③では、濃度が標準からずれたときのEを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>E°=1.1000 V、ΔG°=−212.2670 kJ/mol、傾き/n=0.02976166 V/decade、log10K=36.9603です。次の③では、ネルンスト式とQを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② E°cell=0.337−(−0.763)=1.1000V、ΔG°=−nFE°=−212.2670kJ/molでMYと一致、RT/F=0.02585065V・傾き0.05952332V/dec・n=2で0.02976166V/dec、log10K=36.9603・K=9.1265×10³⁶でQ=KのときE=0を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ ネルンスト式とQの監査：濃度比がEを動かす</h2>
+<p>ネルンスト式と反応商Qを監査します。Q=[Zn<sup>2+</sup>]/[Cu<sup>2+</sup>]で、E=E°−(RT/nF)lnQ=1.1000−0.02976166×log10Q（300K）です。[Zn<sup>2+</sup>]=0.010 mol/L、[Cu<sup>2+</sup>]=1.0 mol/LではQ=0.01でE=1.15952332→1.1595 V、ΔG=−223.7532 kJ/molです。逆に[Zn<sup>2+</sup>]=1.0、[Cu<sup>2+</sup>]=0.010ではQ=100でE=1.04047668→1.0405 V、ΔG=−200.7808 kJ/molです。標準のQ=1ではE=1.1000 Vに戻ります。Q=0.1で1.1298 V、Q=10で1.0702 V、Q=1000で1.0107 Vと、Qが10倍ごとにEは0.02976166 Vずつ減ります。生成物のZn<sup>2+</sup>が薄いほど、反応は進みたがってEは大きくなります。切り分けの核心は、Qと1の大小がE°からのずれの向きを決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Q=0.01</td><td>E=1.1595 V・ΔG=−223.7532 kJ/mol</td><td>[Zn<sup>2+</sup>]=0.010・[Cu<sup>2+</sup>]=1.0</td></tr>
+<tr><td>Q=1</td><td>E=1.1000 V</td><td>標準状態</td></tr>
+<tr><td>Q=100</td><td>E=1.0405 V・ΔG=−200.7808 kJ/mol</td><td>[Zn<sup>2+</sup>]=1.0・[Cu<sup>2+</sup>]=0.010</td></tr>
+<tr><td>10倍ごと</td><td>Eは0.02976166 V減</td><td>傾き/n</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalNernstAuditMap-nernst" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ネルンスト式とQの監査。EはQ=0.01で1.1595・0.1で1.1298・1で1.1000・10で1.0702・100で1.0405・1000で1.0107V、傾きは25.8507・59.5233・29.7617mV。"></svg>
+<script type="application/json" id="scene-electrochemicalNernstAuditMap-nernst">{"type":"electrochemicalNernstAuditMap","R":8.314,"F":96485,"T":300,"n":2,"Ezn":-0.763,"Ecu":0.337,"phase":"nernst"}</script>
+<p>ネルンスト式とQの監査をします。決め手は「Qの向き」です。Q=1でE°=1.1000 Vに戻る往復と、Q=0.01でEが増えQ=100で減る判定が監査点です。監査の手順は「E=E°−(RT/nF)lnQと言ったか」「Q=[Zn<sup>2+</sup>]/[Cu<sup>2+</sup>]と言ったか」です。次の④では、同じ物質同士の濃淡電池と電荷を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Q=0.01でE=1.1595 V、Q=100でE=1.0405 V、傾き/n=0.02976166 V/decadeです。次の④では、濃淡電池と電荷を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Q=[Zn2+]/[Cu2+]、Q=0.01でE=1.1595V・ΔG=−223.7532kJ/mol、Q=0.1で1.1298V、Q=1で1.1000V、Q=10で1.0702V、Q=100でE=1.0405V・ΔG=−200.7808kJ/mol、Q=1000で1.0107V、Qが10倍ごとにEは0.02976166V減を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 濃淡電池と電荷の監査：同じ物質でも濃度差で動く</h2>
+<p>濃淡電池と電荷を監査します。Cu|Cu<sup>2+</sup>(0.010 mol/L)||Cu<sup>2+</sup>(1.0 mol/L)|Cuでは両極とも銅なのでE°=0ですが、濃度比が100あるためE=(RT/2F)ln100=0.05952332→0.0595 Vが出ます。ΔG=−11.4862 kJ/molです。物質の違いではなく濃度の違いが駆動力になることが、ネルンスト式の切り分けの核心です。電荷の監査もします。1.0 Aを1時間流すと電荷は3600 C、電子は0.03731150 mol、Cuの析出は1.1856 g（63.55 g/mol）、Znの溶解は1.2197 g（65.38 g/mol）です。1.100 Vでの電気エネルギーは1.100 Wh=3960 Jですが、これは電圧が一定で内部抵抗がない理想化の値です。切り分けの核心は、E°=0とE=0は別物であることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>濃淡電池</td><td>E°=0・E=0.0595 V・ΔG=−11.4862 kJ/mol</td><td>(RT/2F)ln100</td></tr>
+<tr><td>電荷（1.0A×1h）</td><td>3600 C・電子0.03731150 mol</td><td>Q=It・mol=Q/F</td></tr>
+<tr><td>析出・溶解</td><td>Cu 1.1856 g・Zn 1.2197 g</td><td>電子2 molで金属1 mol</td></tr>
+<tr><td>電気エネルギー</td><td>1.100 Wh=3960 J（理想化）</td><td>E×電荷</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalNernstAuditMap-concentration" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="濃淡電池と電荷の監査。E°は0.0000V、Eは0.0595V、ΔGは−11.4862kJ/mol、電子は37.3115mmol、Cu析出1.1856g、Zn溶解1.2197g、電気エネルギー3960.0000J。"></svg>
+<script type="application/json" id="scene-electrochemicalNernstAuditMap-concentration">{"type":"electrochemicalNernstAuditMap","R":8.314,"F":96485,"T":300,"n":2,"Ezn":-0.763,"Ecu":0.337,"phase":"concentration"}</script>
+<p>濃淡電池と電荷の監査をします。決め手は「E°=0とE=0の区別」です。0.0595 Vが傾き0.05952332 V/decadeに戻る往復と、3600 Cから1.1856 gへの換算が監査点です。監査の手順は「濃度比100と言ったか」「電子2 molで金属1 molと言ったか」です。次の⑤では、水素電極とpHを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>濃淡電池のE=0.0595 V、傾き0.05952332 V/decade、電荷3600 Cです。次の⑤では、pH電極を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Cu濃淡電池はE°=0でも濃度比100でE=0.0595V・ΔG=−11.4862kJ/mol、1.0A×1hで3600C・電子0.03731150mol、Cu析出1.1856g・Zn溶解1.2197g、電気エネルギーは1.100Wh=3960J（理想化）を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ pH電極の監査：pHが電圧になる</h2>
+<p>pH電極を監査します。水素電極2H<sup>+</sup>+2e<sup>−</sup>⇌H2では、ネルンスト式からE=−0.05952332×pH V（300K）となります。pH0で0 V、pH7で−0.4167 V、pH14で−0.8333 Vです。pHが1増えるごとにEは0.05952332 V下がります。これがpHメーターの原理で、電圧を測ればpHが分かります。傾きが④の濃淡電池の0.0595 Vと同じ数であるのは、どちらも(RT/F)ln10という同じ量だからです。切り分けの核心は、pHという対数の尺度がそのまま電圧の直線になることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>E（pH0）</td><td>0 V</td><td>標準水素電極</td></tr>
+<tr><td>E（pH7）</td><td>−0.4167 V</td><td>−0.05952332×7</td></tr>
+<tr><td>E（pH14）</td><td>−0.8333 V</td><td>−0.05952332×14</td></tr>
+<tr><td>傾き</td><td>59.5233 mV/pH</td><td>(RT/F)ln10</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalNernstAuditMap-ph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="pH電極の監査。EはpH0で0.0000・pH7で−0.4167・pH14で−0.8333V、傾きは59.5233mV/pH。"></svg>
+<script type="application/json" id="scene-electrochemicalNernstAuditMap-ph">{"type":"electrochemicalNernstAuditMap","R":8.314,"F":96485,"T":300,"n":2,"Ezn":-0.763,"Ecu":0.337,"phase":"ph"}</script>
+<p>pH電極の監査をします。決め手は「傾きの同一性」です。−0.4167 Vが−0.05952332×7に戻る往復と、傾きが濃淡電池と同じ判定が監査点です。監査の手順は「E=−0.05952332×pHと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>pH7でE=−0.4167 V、傾き59.5233 mV/pHです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 水素電極はE=−0.05952332×pH Vで、pH0で0V・pH7で−0.4167V・pH14で−0.8333V、傾き59.5233mV/pHは濃淡電池の0.0595Vと同じ(RT/F)ln10を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：直線の傾きと切片</h2>
+<p>グラフを監査します。AはE−log10Q図で、点(log10Q=−2, 1.1595 V)、(0, 1.1000 V)、(3, 1.0107 V)を通る直線です。傾きは−0.02976166 V/decade、切片はE°=1.1000 Vです。E=0となる零点はlog10Q=36.9603ですが、これは図の軸範囲（−2から3）の外にあり、図は零点を示しません。BはΔG−log10Q図で、(log10Q=−2, −223.7532 kJ/mol)から(3, −195.0377 kJ/mol)へ上がる直線です。CはE−pH図で、(pH0, 0 V)から(pH14, −0.8333 V)へ下がる直線です。Dは傾き−T図で、273.15 Kで54.1960 mV/decade、300 Kで59.5233 mV/decade、350 Kで69.4439 mV/decadeへ上がる直線です。4つとも直線になることと、Aの零点が範囲外であることが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: E−logQ</td><td>1.1595・1.1000・1.0107 V（直線）</td><td>傾き−0.02976166 V/dec・零点は範囲外</td></tr>
+<tr><td>B: ΔG−logQ</td><td>−223.7532→−195.0377 kJ/mol（直線）</td><td>ΔG=−nFE</td></tr>
+<tr><td>C: E−pH</td><td>0→−0.8333 V（直線）</td><td>傾き−59.5233 mV/pH</td></tr>
+<tr><td>D: 傾き−T</td><td>54.1960→69.4439 mV/dec（直線）</td><td>(RT/F)ln10はTに比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalNernstAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはE−logQ（1.1595・1.1000・1.0107）、BはΔG−logQ（−223.7532・−212.2670・−195.0377）、CはE−pH（0.0000・−0.4167・−0.8333）、Dは傾き−T（54.1960・59.5233・69.4439）。零点log10Q=36.9603はAの範囲外。"></svg>
+<script type="application/json" id="scene-electrochemicalNernstAuditMap-graph">{"type":"electrochemicalNernstAuditMap","R":8.314,"F":96485,"T":300,"n":2,"Ezn":-0.763,"Ecu":0.337,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの直線がネルンスト式に戻る往復、零点log10Q=36.9603が図の範囲外である判定、DがTに比例する判定が監査点です。監査の手順は「4つとも直線と言ったか」「零点は範囲外と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点1.1595 V、Bの点−223.7532 kJ/mol、Cの点−0.4167 V、Dの点59.5233 mV/decadeです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはE−log10Q直線で1.1595・1.1000・1.0107V・傾き−0.02976166V/dec・零点log10Q=36.9603は軸範囲の外、BはΔG−log10Q直線で−223.7532→−195.0377kJ/mol、CはE−pH直線で0→−0.8333V、Dは傾き−T直線で54.1960→69.4439mV/decを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：対数・符号・nの取り違え</h2>
+<p>罠を監査します。罠①はlog10をlnの代わりに使いln10の因子を忘れることです。E=1.1259 Vとなりますが、正しくは1.1595 Vです。罠②はQを逆向きに取ることです。Q=0.01の条件で1.0405 Vとなり符号が反転しますが、正しくは1.1595 Vです。罠③はn=1とすることです。E=1.2190 Vとなりますが、正しくはn=2で1.1595 Vです。罠④はΔGの符号を取り違えることです。+212.2670 kJ/molとなりますが、正しくは−212.2670 kJ/molです。罠⑤は濃淡電池でE°=0だからE=0と思うことです。正しくは0.0595 Vです。罠⑥はE°を足してしまうことです。−0.4260 Vとなりますが、正しくは差を取って1.1000 Vです。罠⑦は300 Kなのに298.15 Kの傾き0.059156 V/decadeを使うことです。E=1.1592 Vとなりますが、正しくは1.1595 Vです。罠⑧は濃淡電池の符号を逆にすることです。−0.0595 Vとなりますが、正しくは+0.0595 Vです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①ln10忘れ</td><td>1.1259 V（正1.1595 V）</td><td>lnとlog10の区別</td></tr>
+<tr><td>②Q逆向き</td><td>1.0405 V（正1.1595 V）</td><td>Q=[Zn<sup>2+</sup>]/[Cu<sup>2+</sup>]</td></tr>
+<tr><td>③n=1誤り</td><td>1.2190 V（正1.1595 V）</td><td>n=2</td></tr>
+<tr><td>④ΔG符号</td><td>+212.2670（正−212.2670 kJ/mol）</td><td>ΔG°=−nFE°</td></tr>
+<tr><td>⑤濃淡E=0</td><td>0 V（正0.0595 V）</td><td>E°=0とE=0は別</td></tr>
+<tr><td>⑥E°符号和</td><td>−0.4260 V（正1.1000 V）</td><td>差を取る</td></tr>
+<tr><td>⑦298K傾き</td><td>1.1592 V（正1.1595 V）</td><td>T=300Kの傾き</td></tr>
+<tr><td>⑧濃淡符号</td><td>−0.0595 V（正+0.0595 V）</td><td>濃い側が正極</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalNernstAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①1.1259対1.1595V、②1.0405対1.1595V、③1.2190対1.1595V、④212.2670対−212.2670kJ/mol、⑤0.0000対0.0595V、⑥−0.4260対1.1000V、⑦1.1592対1.1595V、⑧−0.0595対0.0595V。"></svg>
+<script type="application/json" id="scene-electrochemicalNernstAuditMap-trap">{"type":"electrochemicalNernstAuditMap","R":8.314,"F":96485,"T":300,"n":2,"Ezn":-0.763,"Ecu":0.337,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。対数・符号・nの取り違えという3種類の往復が監査点です。監査の手順は「ln10の因子と言ったか」「Qの向きと言ったか」「n=2と言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは1.1259・1.0405・1.2190 V、正しい値は1.1595 Vです。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ ln10を忘れて1.1259Vとして（正1.1595V）、Qを逆向きに1.0405Vとして（正1.1595V）、n=1で1.2190Vとして（正1.1595V）、ΔGの符号を+212.2670kJ/molとして（正−212.2670）、濃淡電池をE=0として（正0.0595V）、E°を足して−0.4260Vとして（正1.1000V）、298.15Kの傾きで1.1592Vとして（正1.1595V）、濃淡電池の符号を−0.0595Vとして（正+0.0595V）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：電圧から濃度へ戻る</h2>
+<p>逆算測定を監査します。表示されたE=1.1595 Vから厳密に逆算するとQ=0.01001806→0.0100と戻ります。E=1.0405 VからはQ=99.8197と戻り、これは100の近似です（表示値の丸めの分だけずれます）。水素電極でE=−0.4167 Vと測ればpH=7.0006→7.00と戻ります。感度も見ます。Eが1 mV違うとQは1.0804倍違い、pHは0.0168違います。電圧の測定精度が濃度の精度を決めることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>E→Q</td><td>1.1595 V→Q=0.0100（厳密には0.01001806）</td><td>log10Q=(E°−E)/0.02976166</td></tr>
+<tr><td>E→Q</td><td>1.0405 V→Q=99.8197（≈100）</td><td>表示値からの逆算</td></tr>
+<tr><td>E→pH</td><td>−0.4167 V→pH=7.0006（≈7.00）</td><td>pH=−E/0.05952332</td></tr>
+<tr><td>感度</td><td>1 mVでQは1.0804倍・pHは0.0168</td><td>傾きの逆数</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalNernstAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。1.1595VからQは10.0181×10⁻³、1.0405VからQは99.8197、−0.4167VからpHは7.0006、感度はQが1.0804倍・pHが16.8001×10⁻³。"></svg>
+<script type="application/json" id="scene-electrochemicalNernstAuditMap-inverse">{"type":"electrochemicalNernstAuditMap","R":8.314,"F":96485,"T":300,"n":2,"Ezn":-0.763,"Ecu":0.337,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。Q=99.8197が100の近似であることと、表示値から厳密に逆算する判定が監査点です。監査の手順は「log10Q=(E°−E)/0.02976166と言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>Q=0.0100、Q=99.8197、pH=7.0006、感度1.0804倍です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ E=1.1595VからQ=0.01001806→0.0100、E=1.0405VからQ=99.8197≈100、E=−0.4167VからpH=7.0006≈7.00、感度は1mVでQが1.0804倍・pHが0.0168違うを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：温度と死んだ電池</h2>
+<p>変化と極限を監査します。傾き(RT/F)ln10は温度に比例し、273.15 Kで0.054196 V/decade、298.15 Kで0.059156 V/decade、300 Kで0.05952332 V/decade、350 Kで0.069444 V/decadeです。E°を固定する理想化のもとでは、Q=0.01のEは273.15 Kで1.1542 V、350 Kで1.1694 Vとなります。ただし実際にはE°自体も温度で変わり、dE/dT=ΔS/(nF)で、ΔS=−20 J/(mol·K)なら−0.1036 mV/Kです。E°固定は理想化として明記します。希釈の極限ではQ=10<sup>−4</sup>でE=1.2190 V、Q=10<sup>−6</sup>でE=1.2786 Vと、対数でゆっくり増えます。逆にQ→K=9.1265×10<sup>36</sup>ではE→0となり、電池は死にます。EとQという橋渡し量と、温度と濃度の競合で起電力の姿が決まります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>傾きと温度</td><td>273.15Kで0.054196・298.15Kで0.059156・350Kで0.069444 V/dec</td><td>(RT/F)ln10</td></tr>
+<tr><td>E(Q=0.01)</td><td>273.15Kで1.1542 V・350Kで1.1694 V（E°固定の理想化）</td><td>E°+傾き</td></tr>
+<tr><td>dE/dT</td><td>−0.1036 mV/K（ΔS=−20 J/(mol·K)）</td><td>ΔS/(nF)</td></tr>
+<tr><td>極限</td><td>Q=10<sup>−6</sup>で1.2786 V・Q→KでE→0</td><td>対数と死んだ電池</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalNernstAuditMap-varylimit" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。傾きは54.1960・59.1563・59.5233・69.4439mV/dec、Eは1.1542・1.1595・1.1694V、極限は1.2190・1.2786・0.0000V、dE/dTは−0.1036mV/K。"></svg>
+<script type="application/json" id="scene-electrochemicalNernstAuditMap-varylimit">{"type":"electrochemicalNernstAuditMap","R":8.314,"F":96485,"T":300,"n":2,"Ezn":-0.763,"Ecu":0.337,"phase":"varylimit"}</script>
+<p>変化と極限の監査をします。決め手は「E°固定は理想化」であることです。傾きがTに比例する往復と、Q→KでE→0という判定が監査点です。監査の手順は「E°固定の理想化と言ったか」「dE/dT=ΔS/(nF)と言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>濃度が起電力を切り分けます。QがE°からのずれを決め、Q=Kで電池は死にます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 傾きは273.15Kで0.054196・298.15Kで0.059156・350Kで0.069444V/dec、E(Q=0.01)はE°固定の理想化で273.15Kで1.1542V・350Kで1.1694V、dE/dT=ΔS/(nF)=−0.1036mV/K（ΔS=−20J/(mol·K)）、Q=10⁻⁴で1.2190V・Q=10⁻⁶で1.2786V、Q→KでE→0を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：電気化学セルとネルンスト式を監査しました。②標準起電力では、電位の差がE°=1.1000 VになりΔG°=−212.2670 kJ/molであることを見ました。③ネルンスト式では、QがE°からのずれを決めることを見ました。④濃淡電池では、E°=0でも濃度差で0.0595 Vが出ることを見ました。⑤pH電極では、pHが電圧の直線になることを見ました。⑥グラフでは、4つの直線と零点が範囲外であることを見ました。⑦罠では、対数・符号・nなど8つの取り違えを数値で見ました。⑧逆算では、電圧から濃度へ戻る往復を見ました。⑨変化と極限では、温度と死んだ電池を見ました。濃度が起電力を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="gibbs-equilibrium-audit-map.html">組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MYとは違い、MYはΔGの符号が反応の向きを決める監査で、本問はΔG=−nFEとして電圧で読む監査です。ΔG°=−212.2670 kJ/molはMYのダニエル電池の値そのものを橋渡し量として引き継ぎます）、<a href="battery-internal-map.html">組み合わせ問題HO：切り分けマップ第44問 起電力と内部抵抗→端子電圧→出力と効率の監査→最大出力条件→逆算測定</a>（HOとは違い、HOは内部抵抗で端子電圧が起電力より下がる監査で、本問は濃度比Qが起電力そのものを決める監査です）</p>
+<p>前問：<a href="gibbs-equilibrium-audit-map.html">組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboElectrochemicalNernstAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
