@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>熱膨張と温度計測を監査します。設定は、g = 10.0 m/s<sup>2</sup>（与件として明記）です。線膨張係数 α は材料の与件で、鋼12.0×10<sup>−6</sup> /K、アルミニウム24.0×10<sup>−6</sup> /K、黄銅19.0×10<sup>−6</sup> /K、インバー1.0×10<sup>−6</sup> /K、ガラス9.0×10<sup>−6</sup> /K です。基本の鋼の棒は L<sub>0</sub> = 2.00 m、温度差は断りがなければ ΔT = +50.0 K です。鋼の板は0.500×0.500 m（A<sub>0</sub> = 0.2500 m<sup>2</sup>）、鋼の立方体は一辺0.100 m（V<sub>0</sub> = 1.000×10<sup>−3</sup> m<sup>3</sup>）、鋼の密度は ρ = 7800 kg/m<sup>3</sup>（与件）です。レールは鋼で長さ25.0 m、敷設時のすき間は6.00 mm です。振り子時計は鋼の棒 L = 1.00 m で T<sub>0</sub> = 2π√(L/g)、ΔT = +20.0 K で監査します。バイメタルは鋼と黄銅を各0.500 mm 厚（全体 h = 1.00 mm）、長さ0.100 m の片持ちで、曲率の式 κ = (3/2)(Δα·ΔT)/h は与件として明記します（等厚・等弾性率の形）。アルコール温度計は球部の体積0.0500 cm<sup>3</sup>、毛細管の半径0.100 mm、アルコールの体膨張係数 γ = 1.10×10<sup>−3</sup> /K（与件）です。水の密度は与件の表で、0 °C で999.84、4 °C で999.97（最大）、20 °C で998.20 kg/m<sup>3</sup> です。求めるものは、(1) 線膨張、(2) 面・体積膨張と密度、(3) すき間と拘束への引継ぎ、(4) 振り子時計の遅れ、(5) バイメタルと温度計、(6) グラフの形、(7) 罠8つ、(8) 測定からの逆算、(9) 変化と極限、です。答えの一部は先に言っておくと、鋼の棒の伸びは ΔL = <strong>1.2000 mm</strong>、レールのすき間が閉じるのは ΔT = <strong>20.0000 K</strong>、時計の遅れは <strong>10.3680 s/日</strong>、バイメタルの先端は <strong>2.6250 mm</strong> です。核心は、<strong>温度差が長さと時刻を切り分ける</strong>という切り分けです。MQ（弾性と応力・ひずみ）とは違い、MQは拘束された熱応力 σ = EαΔT = 120.0000 MPa の監査で、本問は自由膨張とその計測応用（時計・バイメタル・温度計）の監査です。レールのすき間が閉じた先では、本問の自由膨張のスライスが終わり、MQの拘束のスライスに引き継ぎます。IO（単振り子の周期）とは違い、IOは L を与件として周期の振幅依存を監査する問題で、本問は α から L の変化を導き、T = 2π√(L/g) の温度誤差を監査します。IH（浮力）とは違い、IHは圧力差から浮力を監査する問題で、本問は水の密度の温度変化が浮力9.9997/9.9820 N をどう動かすかを監査します。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「体積もαで膨らむ」と思うこと</strong>です。体積は3方向すべてが伸びるため γ = 3α で、ΔV は600.0000 mm<sup>3</sup> ではなく1800.0000 mm<sup>3</sup> です。2つ目は、<strong>「時計の周期もαΔTだけ変わる」と思うこと</strong>です。T ∝ √L のため割合は½αΔT となり、遅れは20.7360 s/日ではなく10.3680 s/日です。3つ目は、<strong>「温度が上がれば水は必ず膨らむ」と思うこと</strong>です。水は4 °C で密度が最大となり、それより冷たい側では膨張の符号が替わります。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、線膨張 ΔL = αL<sub>0</sub>ΔT（自由膨張）、ひずみ αΔT（無次元）、等方体の面膨張 β = 2α・体膨張 γ = 3α（1次近似。厳密な (1+αΔT)<sup>3</sup>−1 との差を監査する）、密度 ρ′ = ρ/(1+γΔT)、振り子の周期 T = 2π√(L/g) と割合の変化 dT/T = (1/2)αΔT（√L から導く。厳密な√の経路も監査する）、バイメタルの曲率 κ = (3/2)(Δα·ΔT)/h（与件）と先端 δ ≈ κL<sub>b</sub><sup>2</sup>/2（厳密な R(1−cosθ) も監査する）、温度計の見かけの膨張 γ<sub>app</sub> = γ<sub>アルコール</sub>−γ<sub>ガラス</sub>（球部も膨らむため導く）、拘束熱応力 σ = EαΔT = 120.0000 MPa（MQのスライスを引用する）、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔL（鋼・Al・黄銅）</td><td>1.2000・2.4000・1.9000 mm</td><td>αL<sub>0</sub>ΔT</td></tr>
+<tr><td>ΔAとΔV</td><td>300.0000 mm<sup>2</sup>・1800.0000 mm<sup>3</sup></td><td>β=2α・γ=3α</td></tr>
+<tr><td>レール</td><td>0.3000 mm/K・閉じるΔT=20.0000 K</td><td>αL・すき間/(αL)</td></tr>
+<tr><td>時計</td><td>T<sub>0</sub>=1.9869 s・遅れ10.3680 s/日</td><td>2π√(L/g)・(1/2)αΔT</td></tr>
+<tr><td>バイメタルと温度計</td><td>κ=0.5250 /m・先端2.6250 mm・上昇85.3866 mm</td><td>差Δα・γ<sub>app</sub></td></tr>
+</table>
+
+<p>土台になっている問題：<a href="elasticity-stress-strain-audit-map.html">組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MQとは違い、MQは拘束された熱応力 σ = EαΔT = 120.0000 MPa の監査で、本問は自由膨張とその計測応用の監査です。レールのすき間が閉じた先でMQのスライスに引き継ぎます）、<a href="pendulum-period-map.html">組み合わせ問題IO：切り分けマップ第70問 単振り子の周期監査——振幅の切り分け：切り分けマップ→小振幅近似の監査→エネルギーの監査→正確な周期の監査→近似誤差の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IOとは違い、IOは L を与件として周期を監査する問題で、本問は α から L の温度変化を導き、周期の温度誤差を監査します）、<a href="buoyancy-archimedes-map.html">組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小</a>（IHとは違い、IHは圧力差から浮力を監査する問題で、本問の水の密度のスライスは浮力9.9997/9.9820 N へ渡します）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で線膨張を監査します。②で面・体積膨張を監査します。③ですき間と拘束を監査します。④で振り子時計を監査します。⑤でバイメタルと温度計を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。ΔT・α・ΔL・β・γ・κ・Tの7つの橋渡し量が9つの監査をつなぎます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①線膨張の監査</td><td>ΔL=αL<sub>0</sub>ΔT</td><td>ΔL=1.2000 mm</td><td><strong>1.2000</strong></td></tr>
+<tr><td>②面・体積膨張の監査</td><td>β=2α・γ=3α</td><td>ΔA=300.0000 mm<sup>2</sup></td><td><strong>300.0000</strong></td></tr>
+<tr><td>③すき間と拘束の監査</td><td>ΔT=すき間/(αL)</td><td>閉じるΔT=20.0000 K</td><td><strong>20.0000</strong></td></tr>
+<tr><td>④振り子時計の監査</td><td>dT/T=(1/2)αΔT</td><td>遅れ10.3680 s/日</td><td><strong>10.3680</strong></td></tr>
+<tr><td>⑤バイメタルと温度計の監査</td><td>κ=(3/2)ΔαΔT/h・γ<sub>app</sub></td><td>先端2.6250 mm</td><td><strong>2.6250</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>直線と山</td><td>傾き0.0240 mm/K</td><td><strong>0.0240</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>8組の倍率</td><td><strong>25.0000</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>α=12.0000×10<sup>−6</sup> /K</td><td><strong>12.0000</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>水の山と符号の反転</td><td>浮力9.9997 N</td><td><strong>9.9997</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-thermalExpansionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。1.2000mm、300.0000mm²、20.0000K、10.3680s、2.6250mm、0.0240mm/K、罠25.0000倍、逆算12.0000×10⁻⁶、9.9997Nと橋渡し量の棒（ΔL・ΔA・遅れ・先端）。"></svg>
+<script type="application/json" id="scene-thermalExpansionAuditMap-map">{"type":"thermalExpansionAuditMap","g":10.0,"aSt":0.000012,"aAl":0.000024,"aBr":0.000019,"aInv":0.000001,"aGl":0.000009,"L0":2.0,"dT":50,"plateSide":0.5,"cubeSide":0.1,"rhoSt":7800,"railL":25.0,"gapM":0.006,"pendL":1.0,"dTclock":20,"dTcool":-30,"hBim":0.001,"Lb":0.1,"Vb":0.00000005,"rCap":0.0001,"gammaAlc":0.0011,"rhoW0":999.84,"rhoW4":999.97,"rhoW20":998.2,"Vblock":0.001,"dBolt":0.01,"Est":200000000000,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① 線膨張の監査：温度差は長さで効く</h2>
+<p>線膨張を監査します。自由に伸びられる棒では ΔL = αL<sub>0</sub>ΔT で、鋼の棒（L<sub>0</sub> = 2.00 m、ΔT = +50.0 K）は1.2000 mm 伸びます。同じ形のアルミニウムは α が2.0000倍のため2.4000 mm、黄銅は1.9000 mm です。ΔL の比はそのまま α の比になります。傾き ΔL/ΔT は鋼で0.0240 mm/K です。切り分けの核心は、ΔL は L<sub>0</sub> に比例するのに、ひずみ αΔT = 6.0000×10<sup>−4</sup> は L<sub>0</sub> によらないことです。長さのスライスと割合のスライスは別であり、ΔL = ひずみ×L<sub>0</sub> の往復（6.0000×10<sup>−4</sup> × 2.00 m = 1.2000 mm）が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>鋼・Al・黄銅のΔL</td><td>1.2000・2.4000・1.9000 mm</td><td>αL<sub>0</sub>ΔT（比はαの比）</td></tr><tr><td>傾きΔL/ΔT</td><td>0.0240 mm/K（鋼）・0.0480 mm/K（Al）</td><td>αL<sub>0</sub></td></tr><tr><td>ひずみαΔT</td><td>6.0000×10<sup>−4</sup></td><td>無次元・L<sub>0</sub>によらない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermalExpansionAuditMap-linear" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="線膨張の監査。鋼1.2000mm、Al2.4000mm、黄銅1.9000mm、ひずみ6.0000×10⁻⁴、傾き0.0240mm/K。"></svg>
+<script type="application/json" id="scene-thermalExpansionAuditMap-linear">{"type":"thermalExpansionAuditMap","g":10.0,"aSt":0.000012,"aAl":0.000024,"aBr":0.000019,"aInv":0.000001,"aGl":0.000009,"L0":2.0,"dT":50,"plateSide":0.5,"cubeSide":0.1,"rhoSt":7800,"railL":25.0,"gapM":0.006,"pendL":1.0,"dTclock":20,"dTcool":-30,"hBim":0.001,"Lb":0.1,"Vb":0.00000005,"rCap":0.0001,"gammaAlc":0.0011,"rhoW0":999.84,"rhoW4":999.97,"rhoW20":998.2,"Vblock":0.001,"dBolt":0.01,"Est":200000000000,"phase":"linear"}</script>
+<p>線膨張の監査をします。決め手は「ΔLとひずみの切り分け」です。矢印の比が α の比になる往復と、ひずみ×L<sub>0</sub> が ΔL に戻る往復が監査点です。監査の手順は「ΔLはL<sub>0</sub>に比例すると言ったか」「ひずみは無次元と言ったか」です。次の②では、方向が2つ・3つに増えたとき係数がどう変わるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>ΔL = 1.2000 mm、ひずみ6.0000×10<sup>−4</sup>、傾き0.0240 mm/Kです。次の②では、面・体積膨張を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① 鋼1.2000mm・Al2.4000mm（2.0000倍）・黄銅1.9000mm、傾き0.0240/0.0480mm/K、ひずみ6.0000×10⁻⁴はL0によらずΔL＝ひずみ×L0の往復を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 面・体積膨張の監査：方向の数が係数を決める</h2>
+<p>面・体積膨張を監査します。等方体では面は2方向、体積は3方向が伸びるため、β = 2α = 2.4000×10<sup>−5</sup> /K、γ = 3α = 3.6000×10<sup>−5</sup> /K です。鋼の板（0.500×0.500 m）は ΔA = 300.0000 mm<sup>2</sup> 増えて A = 0.250300 m<sup>2</sup> になり、鋼の立方体は ΔV = 1800.0000 mm<sup>3</sup> 増えます。ここで1次近似の監査をします。厳密な (1+αΔT)<sup>3</sup>−1 = 0.00180108 と近似 3αΔT = 0.00180000 の差は0.0600%で、この ΔT では1次近似のスライスが通ります。密度は質量のスライスが不変で体積のスライスが育つため、ρ′ = ρ/(1+γΔT) = 7785.9852 kg/m<sup>3</sup>（Δρ = −14.0148 kg/m<sup>3</sup>）となります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>βとγ</td><td>2.4000×10<sup>−5</sup>・3.6000×10<sup>−5</sup> /K</td><td>2α・3α（方向の数）</td></tr><tr><td>ΔAとΔV</td><td>300.0000 mm<sup>2</sup>・1800.0000 mm<sup>3</sup></td><td>A<sub>0</sub>βΔT・V<sub>0</sub>γΔT</td></tr><tr><td>厳密と近似</td><td>0.00180108・0.00180000（差0.0600%）</td><td>(1+αΔT)<sup>3</sup>−1・3αΔT</td></tr><tr><td>密度</td><td>7785.9852 kg/m<sup>3</sup>（−14.0148）</td><td>ρ/(1+γΔT)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermalExpansionAuditMap-areavol" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="面・体積膨張の監査。β=2α、γ=3α、ΔA=300.0000mm²、ΔV=1800.0000mm³、厳密と近似の差0.0600%、密度7785.9852kg/m³。"></svg>
+<script type="application/json" id="scene-thermalExpansionAuditMap-areavol">{"type":"thermalExpansionAuditMap","g":10.0,"aSt":0.000012,"aAl":0.000024,"aBr":0.000019,"aInv":0.000001,"aGl":0.000009,"L0":2.0,"dT":50,"plateSide":0.5,"cubeSide":0.1,"rhoSt":7800,"railL":25.0,"gapM":0.006,"pendL":1.0,"dTclock":20,"dTcool":-30,"hBim":0.001,"Lb":0.1,"Vb":0.00000005,"rCap":0.0001,"gammaAlc":0.0011,"rhoW0":999.84,"rhoW4":999.97,"rhoW20":998.2,"Vblock":0.001,"dBolt":0.01,"Est":200000000000,"phase":"areavol"}</script>
+<p>面・体積膨張の監査をします。決め手は「方向の数と近似の有効範囲」です。厳密値との差0.0600%を数値で示す往復と、ρ′×(1+γΔT) = 7800.0000 kg/m<sup>3</sup> の往復が監査点です。監査の手順は「β=2α・γ=3αと言ったか」「差0.0600%と言ったか」です。次の③では、伸びる先が塞がれたとき何が起こるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>ΔA = 300.0000 mm<sup>2</sup>、ΔV = 1800.0000 mm<sup>3</sup>、密度7785.9852 kg/m<sup>3</sup>です。次の③では、すき間と拘束を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② β=2.4000×10⁻⁵/KでΔA=300.0000mm²、γ=3.6000×10⁻⁵/KでΔV=1800.0000mm³、厳密0.00180108と近似0.00180000の差0.0600%、密度7785.9852kg/m³（−14.0148）を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ すき間と拘束の監査：閉じた先でモデルが替わる</h2>
+<p>すき間と拘束を監査します。鋼のレール（L = 25.0 m）は0.3000 mm/K 伸びるため、敷設時のすき間6.00 mm は ΔT = 20.0000 K で閉じます（0.3000 × 20.0000 = 6.0000 mm の往復）。ΔT = +40.0 K では自由なら12.0000 mm 伸びようとし、すき間を6.0000 mm 超えます。ここで自由膨張のスライスは終わり、MQの拘束熱応力のスライス（σ = EαΔT = 120.0000 MPa、E = 200 GPa・ΔT = 50 K の引用）に引き継ぎます。現実のレールの座屈はその顔ですが、ここでは定性的な言及にとどめます。差の膨張も監査します。アルミニウムの穴（d = 10.0 mm）に鋼のボルトでは、ΔT = +50 K で穴の方が速く育ち、すき間は (α<sub>Al</sub>−α<sub>鋼</sub>)·d·ΔT = 6.0000 µm（0.0060 mm）増えます。冷やせば逆向きで、焼きばめの顔になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>レールの伸びと閉じるΔT</td><td>0.3000 mm/K・20.0000 K</td><td>αL・すき間/(αL)</td></tr><tr><td>ΔT=40K</td><td>12.0000 mm（超過6.0000 mm）</td><td>閉じた先はMQのスライス</td></tr><tr><td>MQの引用</td><td>σ=120.0000 MPa</td><td>EαΔT（拘束）</td></tr><tr><td>ボルトと穴</td><td>すき間増6.0000 µm</td><td>(α<sub>Al</sub>−α<sub>鋼</sub>)dΔT</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermalExpansionAuditMap-gap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="すき間と拘束の監査。レールは0.3000mm/K、すき間6.0000mmはΔT=20.0000Kで閉じ、ΔT=40Kでは12.0000mmで超過6.0000mm、MQのσ=120.0000MPa、すき間増6.0000µm。"></svg>
+<script type="application/json" id="scene-thermalExpansionAuditMap-gap">{"type":"thermalExpansionAuditMap","g":10.0,"aSt":0.000012,"aAl":0.000024,"aBr":0.000019,"aInv":0.000001,"aGl":0.000009,"L0":2.0,"dT":50,"plateSide":0.5,"cubeSide":0.1,"rhoSt":7800,"railL":25.0,"gapM":0.006,"pendL":1.0,"dTclock":20,"dTcool":-30,"hBim":0.001,"Lb":0.1,"Vb":0.00000005,"rCap":0.0001,"gammaAlc":0.0011,"rhoW0":999.84,"rhoW4":999.97,"rhoW20":998.2,"Vblock":0.001,"dBolt":0.01,"Est":200000000000,"phase":"gap"}</script>
+<p>すき間と拘束の監査をします。決め手は「スライスの引継ぎ」です。0.3000 × 20.0000 = 6.0000 mm の往復と、超過6.0000 mm でモデルが替わる判定が監査点です。監査の手順は「ΔL=αLΔTにはLが要ると言ったか」「閉じた先はMQと言ったか」です。次の④では、伸びが時刻の誤差に変わる振り子時計を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>閉じるΔT = 20.0000 K、超過6.0000 mm、MQのσ = 120.0000 MPaです。次の④では、振り子時計を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ レールは0.3000mm/KでΔT=20.0000Kにすき間6.0000mmが閉じ、ΔT=40Kでは12.0000mmで超過6.0000mmとなりMQの拘束スライスσ=120.0000MPaへ引き継ぐこと、ボルトと穴のすき間増6.0000µmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ 振り子時計の監査：√が½を連れてくる</h2>
+<p>振り子時計を監査します。鋼の棒 L = 1.00 m の周期は T<sub>0</sub> = 2π√(L/g) = 1.9869 s です。T ∝ √L であるため、L の割合の変化 αΔT は周期では半分になり、dT/T = (1/2)αΔT です。ΔT = +20.0 K では (1/2)αΔT = 1.2000×10<sup>−4</sup>、周期は T = 1.9872 s となり、時計は1日に10.3680 s 遅れます。厳密な√の経路では T = 1.987156 s、遅れは10.3674 s/日で、近似との差は0.0006 s です。判定は厳密値から行います。インバーの棒では遅れは0.8640 s/日（鋼の12.0000分の1）です。冷却 ΔT = −30.0 K では棒が−0.7200 mm 縮み、時計は15.5520 s/日 進みます。符号のスライスも監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>T<sub>0</sub>と割合</td><td>1.9869 s・1.2000×10<sup>−4</sup></td><td>2π√(L/g)・(1/2)αΔT</td></tr><tr><td>遅れ（近似・厳密）</td><td>10.3680・10.3674 s/日</td><td>割合×86400・√の経路</td></tr><tr><td>インバー</td><td>0.8640 s/日</td><td>αの比12.0000分の1</td></tr><tr><td>冷却−30K</td><td>ΔL=−0.7200 mm・進み15.5520 s/日</td><td>符号のスライス</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermalExpansionAuditMap-clock" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="振り子時計の監査。T0=1.9869s、½αΔT=1.2000×10⁻⁴、遅れは近似10.3680s/日・厳密10.3674s/日、インバー0.8640s/日、罠20.7360s。"></svg>
+<script type="application/json" id="scene-thermalExpansionAuditMap-clock">{"type":"thermalExpansionAuditMap","g":10.0,"aSt":0.000012,"aAl":0.000024,"aBr":0.000019,"aInv":0.000001,"aGl":0.000009,"L0":2.0,"dT":50,"plateSide":0.5,"cubeSide":0.1,"rhoSt":7800,"railL":25.0,"gapM":0.006,"pendL":1.0,"dTclock":20,"dTcool":-30,"hBim":0.001,"Lb":0.1,"Vb":0.00000005,"rCap":0.0001,"gammaAlc":0.0011,"rhoW0":999.84,"rhoW4":999.97,"rhoW20":998.2,"Vblock":0.001,"dBolt":0.01,"Est":200000000000,"phase":"clock"}</script>
+<p>振り子時計の監査をします。決め手は「√の½と厳密値での判定」です。近似10.3680と厳密10.3674の差0.0006 s を述べる往復、インバーとの比12.0000の往復が監査点です。監査の手順は「dT/T=(1/2)αΔTと言ったか」「冷却で進むと言ったか」です。次の⑤では、差の膨張が曲がりと上昇に変わる計測器を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>T<sub>0</sub> = 1.9869 s、遅れ10.3680 s/日（厳密10.3674）、インバー0.8640 s/日です。次の⑤では、バイメタルと温度計を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ T0=1.9869s、(1/2)αΔT=1.2000×10⁻⁴でT=1.9872s、遅れは近似10.3680s/日・厳密10.3674s/日（差0.0006s）、インバー0.8640s/日、冷却−30KでΔL=−0.7200mm・進み15.5520s/日を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ バイメタルと温度計の監査：差が曲げ、差が上がる</h2>
+<p>バイメタルと温度計を監査します。バイメタルでは曲がるのは α そのものではなく差 Δα = 7.0000×10<sup>−6</sup> /K です。与件の式 κ = (3/2)(Δα·ΔT)/h から κ = 0.5250 /m、曲率半径 R = 1.9048 m、θ = κL<sub>b</sub> = 0.0525 rad = 3.0080°、先端の沈みは δ = 2.6250 mm（厳密な R(1−cosθ) = 2.6244 mm、差0.0006 mm）で、感度は0.0525 mm/K です。帯は α の小さい鋼の側へ曲がります。温度計では球部のガラスも膨らむため、見かけの膨張は γ<sub>app</sub> = γ<sub>アルコール</sub>−γ<sub>ガラス</sub> です。γ<sub>ガラス</sub> = 2.7000×10<sup>−5</sup> /K から γ<sub>app</sub> = 1.0730×10<sup>−3</sup> /K（真の γ の0.9755、97.5455%）です。毛細管の断面積は0.031416 mm<sup>2</sup> で、ΔT = 50 K の上昇は85.3866 mm、感度は1.7077 mm/K です。半径を半分にすると上昇は4.0000倍の341.5465 mm になります（1/r<sup>2</sup> のスライス）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>κとRとθ</td><td>0.5250 /m・1.9048 m・0.0525 rad（3.0080°）</td><td>(3/2)ΔαΔT/h</td></tr><tr><td>先端δ</td><td>2.6250 mm（厳密2.6244・差0.0006）</td><td>κL<sub>b</sub><sup>2</sup>/2・R(1−cosθ)</td></tr><tr><td>γ<sub>app</sub></td><td>1.0730×10<sup>−3</sup> /K（0.9755）</td><td>γ−3α<sub>ガラス</sub></td></tr><tr><td>上昇</td><td>85.3866 mm・1.7077 mm/K・r半分で341.5465 mm</td><td>V<sub>b</sub>γ<sub>app</sub>ΔT/A</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermalExpansionAuditMap-bimtherm" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="バイメタルと温度計の監査。κ=0.5250/m、R=1.9048m、δ=2.6250mm（厳密2.6244）、上昇85.3866mm、γapp=1.0730×10⁻³。"></svg>
+<script type="application/json" id="scene-thermalExpansionAuditMap-bimtherm">{"type":"thermalExpansionAuditMap","g":10.0,"aSt":0.000012,"aAl":0.000024,"aBr":0.000019,"aInv":0.000001,"aGl":0.000009,"L0":2.0,"dT":50,"plateSide":0.5,"cubeSide":0.1,"rhoSt":7800,"railL":25.0,"gapM":0.006,"pendL":1.0,"dTclock":20,"dTcool":-30,"hBim":0.001,"Lb":0.1,"Vb":0.00000005,"rCap":0.0001,"gammaAlc":0.0011,"rhoW0":999.84,"rhoW4":999.97,"rhoW20":998.2,"Vblock":0.001,"dBolt":0.01,"Est":200000000000,"phase":"bimtherm"}</script>
+<p>バイメタルと温度計の監査をします。決め手は「差だけが効く」ことです。κ から弧が導かれる往復（θ = κs）と、γ<sub>app</sub> の比0.9755の往復が監査点です。監査の手順は「曲がるのはΔαと言ったか」「鋼側へ曲がると言ったか」「球部も膨らむと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>κ = 0.5250 /m、先端2.6250 mm、γ<sub>app</sub> = 1.0730×10<sup>−3</sup> /K、上昇85.3866 mmです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Δα=7.0000×10⁻⁶/Kからκ=0.5250/m・R=1.9048m・θ=0.0525rad（3.0080°）・先端2.6250mm（厳密2.6244mm、感度0.0525mm/K）で鋼側へ曲がり、γapp=1.0730×10⁻³/K（0.9755）で上昇85.3866mm・1.7077mm/K・r半分で4.0000倍の341.5465mmを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ グラフの監査：直線と山</h2>
+<p>グラフを監査します。Aは ΔL−ΔT グラフで、鋼の直線は傾き0.0240 mm/K で (50, 1.2000) と (100, 2.4000) を通り、Alの直線は傾き0.0480 mm/K で (50, 2.4000) と (100, 4.8000) を通ります。Bは時計の遅れ−ΔT グラフで、鋼の傾きは0.5184 s/日/K で (20, 10.3680) と (30, 15.5520) を通り、インバーの直線はその12.0000分の1の傾きです。Cは水の密度で、点 (0, 999.8400)、(4, 999.9700)、(20, 998.2000) が4 °C の山を示します。Dはバイメタルの先端−ΔT グラフで、傾き0.0525 mm/K の直線が (50, 2.6250) と (100, 5.2500) を通ります。直線・直線・山・直線という形の違いがグラフの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: ΔL−ΔT</td><td>傾き0.0240・0.0480 mm/K</td><td>αL<sub>0</sub>・点(50,1.2000)</td></tr><tr><td>B: 遅れ−ΔT</td><td>傾き0.5184 s/日/K</td><td>(1/2)α×86400・点(20,10.3680)</td></tr><tr><td>C: 水の密度</td><td>999.8400・999.9700・998.2000</td><td>4 °Cで最大の山</td></tr><tr><td>D: 先端−ΔT</td><td>傾き0.0525 mm/K</td><td>点(50,2.6250)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermalExpansionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはΔL−ΔTの2直線（1.2000・2.4000・4.8000）、Bは遅れの直線（10.3680・15.5520）、Cは水の密度の山（999.8400・999.9700・998.2000）、Dはバイメタル先端の直線（2.6250・5.2500）。"></svg>
+<script type="application/json" id="scene-thermalExpansionAuditMap-graph">{"type":"thermalExpansionAuditMap","g":10.0,"aSt":0.000012,"aAl":0.000024,"aBr":0.000019,"aInv":0.000001,"aGl":0.000009,"L0":2.0,"dT":50,"plateSide":0.5,"cubeSide":0.1,"rhoSt":7800,"railL":25.0,"gapM":0.006,"pendL":1.0,"dTclock":20,"dTcool":-30,"hBim":0.001,"Lb":0.1,"Vb":0.00000005,"rCap":0.0001,"gammaAlc":0.0011,"rhoW0":999.84,"rhoW4":999.97,"rhoW20":998.2,"Vblock":0.001,"dBolt":0.01,"Est":200000000000,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。傾きが αL<sub>0</sub>・(1/2)α×86400・0.0525 mm/K になる往復、Cの山で999.9700が両隣より高い判定が監査点です。監査の手順は「傾きは係数と言ったか」「水は山と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>傾き0.0240/0.0480 mm/K、0.5184 s/日/K、0.0525 mm/K、水の山999.9700です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは傾き0.0240/0.0480mm/Kで点（50，1.2000）（50，2.4000）（100，4.8000）、Bは傾き0.5184s/日/Kで点（20，10.3680）（30，15.5520）、Cは水の密度999.8400・999.9700・998.2000で4°Cの山、Dは傾き0.0525mm/Kで点（50，2.6250）（100，5.2500）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：×3・½・差・前提の取り違え</h2>
+<p>罠を監査します。罠①は体積係数を α とすることで ΔV = 600.0000 mm<sup>3</sup> となり、正しい1800.0000 mm<sup>3</sup> の3分の1です（3方向すべてが伸びる）。罠②は面積係数を α とすることで ΔA = 150.0000 mm<sup>2</sup> となり、正しい300.0000 mm<sup>2</sup> の半分です。罠③は振り子で dT/T = αΔT とすることで遅れ20.7360 s/日となり、正しい10.3680 s/日の2倍です（√L の½が抜けた）。罠④はバイメタルを α<sub>黄銅</sub> だけで曲げることで κ = 1.4250 /m、先端7.1250 mm となり、正しい κ = 0.5250 /m、先端2.6250 mm と違います（曲げるのは差 Δα だけ）。罠⑤はレールで L を忘れて ΔT = すき間/α = 500.0000 K とすることで、正しい20.0000 K の25.0000倍です（ΔL = αLΔT には長さのスライスが要る）。罠⑥は温度計でガラスの膨張を無視することで上昇87.5352 mm となり、正しい85.3866 mm より2.5163%高くなります（球部の成長が盗む）。罠⑦は「長い棒ほどひずみが大きい」とすることで、L<sub>0</sub> = 4.00 m のひずみを12.0000×10<sup>−4</sup> としますが、正しくは6.0000×10<sup>−4</sup> のままです（ΔL は2倍でもひずみは不変）。罠⑧は水を一定 γ で扱って密度が単調に減ると予測することで、4 °C の密度が0 °C の999.8400 kg/m<sup>3</sup> より下になるとしますが、正しくは999.9700 kg/m<sup>3</sup> と山になります（膨張の符号が替わる）。方向の数・½・差・長さ・前提の5つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①体積係数をαに</td><td>600.0000 mm<sup>3</sup>（正1800.0000）</td><td>γ=3α</td></tr><tr><td>②面積係数をαに</td><td>150.0000 mm<sup>2</sup>（正300.0000）</td><td>β=2α</td></tr><tr><td>③√の½を忘れる</td><td>20.7360 s（正10.3680）</td><td>T∝√L</td></tr><tr><td>④α黄銅だけで曲げる</td><td>7.1250 mm（正2.6250）</td><td>差Δαだけが曲げる</td></tr><tr><td>⑤レールでLを忘れる</td><td>500.0000 K（正20.0000）</td><td>ΔL=αLΔT</td></tr><tr><td>⑥ガラス膨張を無視</td><td>87.5352 mm（正85.3866）</td><td>球部も膨らむ</td></tr><tr><td>⑦長いほどひずみ大</td><td>12.0000×10<sup>−4</sup>（正6.0000×10<sup>−4</sup>）</td><td>ひずみはL<sub>0</sub>によらない</td></tr><tr><td>⑧水を単調とみなす</td><td>999.8400（正999.9700）kg/m<sup>3</sup></td><td>4 °Cで最大</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermalExpansionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①600.0000対1800.0000、②150.0000対300.0000、③20.7360対10.3680、④7.1250対2.6250、⑤500.0000対20.0000、⑥87.5352対85.3866、⑦12.0000対6.0000、⑧999.8400対999.9700。"></svg>
+<script type="application/json" id="scene-thermalExpansionAuditMap-trap">{"type":"thermalExpansionAuditMap","g":10.0,"aSt":0.000012,"aAl":0.000024,"aBr":0.000019,"aInv":0.000001,"aGl":0.000009,"L0":2.0,"dT":50,"plateSide":0.5,"cubeSide":0.1,"rhoSt":7800,"railL":25.0,"gapM":0.006,"pendL":1.0,"dTclock":20,"dTcool":-30,"hBim":0.001,"Lb":0.1,"Vb":0.00000005,"rCap":0.0001,"gammaAlc":0.0011,"rhoW0":999.84,"rhoW4":999.97,"rhoW20":998.2,"Vblock":0.001,"dBolt":0.01,"Est":200000000000,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。方向の数・½・差・長さ・前提という5種類の往復が監査点です。監査の手順は「γ=3αと言ったか」「差だけが効くと言ったか」「Lのスライスを確認したか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の倍率は3.0000・2.0000・2.0000・2.7143・25.0000・1.0252・2.0000・1.0001です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 体積係数をαにして600.0000mm³（正1800.0000）、面積係数をαにして150.0000mm²（正300.0000）、√の½を忘れて20.7360s（正10.3680）、α黄銅だけで7.1250mm（正2.6250、κ=1.4250/m）、レールでLを忘れて500.0000K（正20.0000）、ガラス膨張を無視して87.5352mm（正85.3866、+2.5163%）、長いほどひずみ大12.0000×10⁻⁴（正6.0000×10⁻⁴）、水を単調とみなして999.8400（正999.9700）を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：往復で元の量に戻る</h2>
+<p>逆算測定を監査します。ΔL = 1.2000 mm、L<sub>0</sub> = 2.00 m、ΔT = 50 K を測れば、α = ΔL/(L<sub>0</sub>ΔT) = 12.0000×10<sup>−6</sup> /K と戻ります。時計の遅れ10.3680 s/日（ΔT = 20 K）からは α = 2×(10.3680/86400)/20 = 12.0000×10<sup>−6</sup> /K と同じ値に戻ります。バイメタルの先端2.6250 mm からは κ = 0.5250 /m、Δα = 7.0000×10<sup>−6</sup> /K、α<sub>黄銅</sub> = 19.0000×10<sup>−6</sup> /K と戻ります。温度計の上昇85.3866 mm からは γ<sub>app</sub> = 1.0730×10<sup>−3</sup> /K と戻ります。レールのすき間6.00 mm が閉じたことからは ΔT = 20.0000 K と戻ります。5つの経路がすべて元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。ΔL は α に比例するため、α が2倍なら伸びは2倍になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔL→α</td><td>12.0000×10<sup>−6</sup> /K</td><td>ΔL/(L<sub>0</sub>ΔT)</td></tr><tr><td>遅れ→α</td><td>12.0000×10<sup>−6</sup> /K</td><td>2×(遅れ/86400)/ΔT</td></tr><tr><td>先端→α<sub>黄銅</sub></td><td>19.0000×10<sup>−6</sup> /K</td><td>κ→Δα→α<sub>鋼</sub>+Δα</td></tr><tr><td>上昇→γ<sub>app</sub></td><td>1.0730×10<sup>−3</sup> /K</td><td>上昇×A/(V<sub>b</sub>ΔT)</td></tr><tr><td>すき間→ΔT</td><td>20.0000 K</td><td>すき間/(αL)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermalExpansionAuditMap-reverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。αは12.0000×10⁻⁶/K、α黄銅は19.0000×10⁻⁶/K、γappは1.0730×10⁻³/K、ΔTは20.0000Kへ戻る。"></svg>
+<script type="application/json" id="scene-thermalExpansionAuditMap-reverse">{"type":"thermalExpansionAuditMap","g":10.0,"aSt":0.000012,"aAl":0.000024,"aBr":0.000019,"aInv":0.000001,"aGl":0.000009,"L0":2.0,"dT":50,"plateSide":0.5,"cubeSide":0.1,"rhoSt":7800,"railL":25.0,"gapM":0.006,"pendL":1.0,"dTclock":20,"dTcool":-30,"hBim":0.001,"Lb":0.1,"Vb":0.00000005,"rCap":0.0001,"gammaAlc":0.0011,"rhoW0":999.84,"rhoW4":999.97,"rhoW20":998.2,"Vblock":0.001,"dBolt":0.01,"Est":200000000000,"phase":"reverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。5経路の往復が監査点です。監査の手順は「5経路で戻ることを言ったか」「αが2倍で伸びは2倍と言ったか」です。次の⑨では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>α = 12.0000×10<sup>−6</sup> /K、α<sub>黄銅</sub> = 19.0000×10<sup>−6</sup> /K、γ<sub>app</sub> = 1.0730×10<sup>−3</sup> /Kです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ ΔL=1.2000mmからα=12.0000×10⁻⁶/K、遅れ10.3680s/日からα=12.0000×10⁻⁶/K、先端2.6250mmからκ=0.5250/m・Δα=7.0000×10⁻⁶/K・α黄銅=19.0000×10⁻⁶/K、上昇85.3866mmからγapp=1.0730×10⁻³/K、すき間6.00mmからΔT=20.0000Kへ戻ることを確かめた</label>
+<p class="next"><a href="#step9">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step9">
+<h2>⑨ 変化と極限の監査：水の山と符号の反転</h2>
+<p>変化と極限を監査します。変化Aは水の異常の監査です。体積1.000×10<sup>−3</sup> m<sup>3</sup> の物体への浮力は、4 °C で9.9997 N、20 °C で9.9820 N、差は0.0177 N です。密度が4 °C で最大（999.97 &gt; 999.84）であることは、4 °C より冷たい側では γ のスライスの符号が替わることを意味し、一定 γ のモデルはそこで切れます。水は通常の膨張をする液体ではない、というモデルの有効範囲の監査です。変化Bは寸法と温度差の変化です。ΔT = 100 K では鋼の ΔL = 2.4000 mm、L<sub>0</sub> = 4.00 m でも ΔL = 2.4000 mm で、ひずみ αΔT は固定のままです（ΔL ∝ L<sub>0</sub> のスライスとひずみのスライスの切り分け）。変化Cは α → 0 の顔です。インバーでも時計の遅れは0.8640 s/日 で0にはならず、実在の α は決してちょうど0にはなりません。極限は ΔT → 0 で全ての変化 → 0、負の ΔT では縮む（符号のスライス）です。温度差と長さと時刻の切り分けは、ΔT・α・ΔL・β・γ・κ・Tという橋渡し量と、すき間が閉じる点と水の山という2つのモデルの切れ目で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:水の異常</td><td>浮力9.9997・9.9820 N（差0.0177 N）</td><td>ρVg・4 °Cで最大</td></tr><tr><td>B:寸法とΔT</td><td>ΔT=100Kで2.4000 mm・L<sub>0</sub>×2で2.4000 mm</td><td>ひずみは固定</td></tr><tr><td>C:α→0の顔</td><td>インバーの遅れ0.8640 s/日</td><td>実在のαは0でない</td></tr><tr><td>極限</td><td>ΔT→0で全て0・負で縮む</td><td>符号のスライス</td></tr>
+</table>
+<p>変化と極限の監査をします。決め手は「モデルの切れ目」です。水の山で一定 γ のモデルが切れる往復、ひずみが固定のまま ΔL が2倍になる往復が監査点です。監査の手順は「9.9997と9.9820 Nと言ったか」「ひずみは固定と言ったか」です。</p>
+<div class="bridge"><strong>答え（⑨まで）：</strong>温度差は長さに比例して効き、方向の数が係数を決め、すき間が閉じればモデルが替わり、√が時刻の誤差に½を連れてき、水の山がモデルの切れ目を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 水の浮力は4°Cで9.9997N・20°Cで9.9820N（差0.0177N）で密度最大999.97によりγの符号が替わり一定γモデルが切れ、ΔT=100KとL0=4.00mでΔL=2.4000mm・ひずみ固定、α→0の顔インバーでも遅れ0.8640s/日で0にならず、ΔT→0で全て0・負のΔTで縮むことを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：熱膨張と温度計測を監査しました。①線膨張では、ΔL = 1.2000 mm が L<sub>0</sub> に比例し、ひずみ6.0000×10<sup>−4</sup> が L<sub>0</sub> によらないことを見ました。②面・体積膨張では、β = 2α・γ = 3α と厳密値との差0.0600%を見ました。③すき間と拘束では、ΔT = 20.0000 K で閉じてMQのスライスへ引き継ぐことを見ました。④振り子時計では、√の½で遅れ10.3680 s/日（厳密10.3674）を見ました。⑤バイメタルと温度計では、差 Δα が曲げ、γ<sub>app</sub> が上がることを見ました。⑥グラフでは、直線と水の山を見ました。⑦罠では、方向の数・½・差・長さ・前提の8つの取り違えを数値で見ました。⑧逆算では、5経路で元の量に戻る往復を見ました。⑨変化と極限では、水の山9.9997/9.9820 N と符号の反転を見ました。温度差が長さと時刻を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="elasticity-stress-strain-audit-map.html">組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MQとは違い、MQは拘束された熱応力 σ = EαΔT = 120.0000 MPa の監査で、本問は自由膨張とその計測応用の監査です。レールのすき間が閉じた先でMQのスライスに引き継ぎます）、<a href="pendulum-period-map.html">組み合わせ問題IO：切り分けマップ第70問 単振り子の周期監査——振幅の切り分け：切り分けマップ→小振幅近似の監査→エネルギーの監査→正確な周期の監査→近似誤差の監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IOとは違い、IOは L を与件として周期を監査する問題で、本問は α から L の温度変化を導き、周期の温度誤差を監査します）、<a href="buoyancy-archimedes-map.html">組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小</a>（IHとは違い、IHは圧力差から浮力を監査する問題で、本問の水の密度のスライスは浮力9.9997/9.9820 N へ渡します）</p>
+<p>前問：<a href="elasticity-stress-strain-audit-map.html">組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboThermalExpansionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
