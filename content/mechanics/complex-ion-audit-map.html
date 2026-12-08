@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NE：切り分けマップ第190問 錯イオンと配位平衡の監査——遊離イオン濃度が沈殿を切り分ける：切り分けマップ→段階生成定数βと存在分率αの監査→錯形成による溶解の監査→沈殿防止の監査→選択溶解とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NE：切り分けマップ第190問 錯イオンと配位平衡の監査——遊離イオン濃度が沈殿を切り分ける：切り分けマップ→段階生成定数βと存在分率αの監査→錯形成による溶解の監査→沈殿防止の監査→選択溶解とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>錯イオンと配位平衡を監査します。設定はモデル値として明記します。Ag<sup>+</sup>+NH<sub>3</sub>⇌[Ag(NH<sub>3</sub>)]<sup>+</sup>のK1=2.0000×10<sup>3</sup>、[Ag(NH<sub>3</sub>)]<sup>+</sup>+NH<sub>3</sub>⇌[Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>のK2=8.0000×10<sup>3</sup>、AgClのKsp=1.8000×10<sup>−10</sup>、AgBrのKsp=5.0000×10<sup>−13</sup>、AgIのKsp=8.3000×10<sup>−17</sup>、NH<sub>4</sub><sup>+</sup>/NH<sub>3</sub>のpKa=9.2500、ΔG°のスライスではR=8.314 J/(mol・K)、T=300 Kです。求めるものは、(1) 段階生成定数βと存在分率α、(2) 錯形成による溶解、(3) 沈殿防止、(4) 選択溶解とpH、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、全生成定数は<strong>β2=1.6000×10<sup>7</sup></strong>、遊離[NH<sub>3</sub>]=0.1000 mol/LではAgClの溶解度は<strong>5.3666×10<sup>−3</sup> mol/L</strong>と純水の400.0000倍になり、それでも全銀0.0100 mol/L・[Cl<sup>−</sup>]=0.0100 mol/LではQがKspの<strong>3.4679倍</strong>で沈殿します。核心は、<strong>遊離イオン濃度が沈殿を切り分ける</strong>という切り分けです。NDとは違い、NDはKspと化学量論が溶解度を決める監査で、本問は配位が遊離[Ag<sup>+</sup>]を下げて溶解と沈殿を決める監査です。NCとは違い、NCはKaと濃度比が溶液中のpHを決める監査で、本問はpKaが決める遊離NH<sub>3</sub>の分率が配位を決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「β2=K1+K2」</strong>という思い込みです。β2は積で1.6000×10<sup>7</sup>であり、和の1.0000×10<sup>4</sup>ではありません。2つ目は、<strong>「Kspは全銀で判定する」</strong>という思い込みです。Kspが判定するのは遊離[Ag<sup>+</sup>]だけです。3つ目は、<strong>「ほとんど錯イオンになれば沈殿しない」</strong>という思い込みです。α2=0.9987でもQはKspの3.4679倍で沈殿します。</p>
+
+<p><strong>モデルの明記：</strong>理想希薄溶液として活量＝濃度とし、値はすべてモデル値です。明記がない限り遊離[NH<sub>3</sub>]=Lは過剰で固定されているものとします。モデル式として明記するものは、β2=K1・K2、AgCl(s)+2NH<sub>3</sub>⇌[Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>+Cl<sup>−</sup>のK=Ksp・β2、溶解度s=L√K、存在分率はD=1+K1L+β2L<sup>2</sup>としてα0=1/D・α1=K1L/D・α2=β2L<sup>2</sup>/D、沈殿判定は遊離[Ag<sup>+</sup>]で作るQとKspの比較、です。固体そのものは平衡定数の式に含めません。pHのスライスでは全アンモニア濃度を保つ貯蔵庫がある前提で、遊離分率は1/(1+10<sup>pKa−pH</sup>)です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>全生成定数</td><td>β2=1.6000×10<sup>7</sup></td><td>β2=K1・K2（積）</td></tr>
+<tr><td>溶解の平衡定数</td><td>K=2.8800×10<sup>−3</sup>・pK=2.5406・ΔG°=+14.5910 kJ/mol</td><td>K=Ksp・β2</td></tr>
+<tr><td>溶解度</td><td>L=0.1000でs=5.3666×10<sup>−3</sup> mol/L（純水の400.0000倍）</td><td>s=L√K</td></tr>
+<tr><td>沈殿防止</td><td>L=0.1000でもQ/Ksp=3.4679で沈殿・しきいL&gt;0.1863 mol/L</td><td>遊離[Ag<sup>+</sup>]で判定</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="solubility-product-audit-map.html">組み合わせ問題ND：切り分けマップ第189問 溶解度積と沈殿の監査——化学量論が溶解度を切り分ける：切り分けマップ→Kspと化学量論の監査→共通イオンの監査→沈殿Qの監査→選択沈殿とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NDとは違い、NDはKspと化学量論が溶解度を決める監査で、本問は配位で遊離濃度を下げる監査です。Kspと遊離イオンで切り分ける点は共通です）、<a href="acid-base-buffer-audit-map.html">組み合わせ問題NC：切り分けマップ第188問 酸塩基平衡と緩衝液の監査——濃度比がpHを切り分ける：切り分けマップ→Kaと濃度比の監査→緩衝液への添加の監査→緩衝能と希釈の監査→滴定曲線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NCとは違い、NCは平衡定数Kaと濃度比が溶液中のpHを決める監査で、本問はpKaとpHが決める遊離NH<sub>3</sub>の分率が配位を決める監査です。pKaと遊離分率で切り分ける点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で段階生成定数βと存在分率αを監査します。③で錯形成による溶解を監査します。④で沈殿防止を監査します。⑤で選択溶解とpHを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。β2と遊離濃度の2つの橋渡し量が8つの監査をつなぎます。K1・K2→β2、β2→存在分率と溶解度、遊離[Ag<sup>+</sup>]→沈殿判定と進み、pHが遊離NH<sub>3</sub>へ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②段階生成定数βと存在分率αの監査</td><td>β2=K1・K2・D=1+K1L+β2L<sup>2</sup></td><td>β2=1.6000×10<sup>7</sup></td><td><strong>1.6000×10<sup>7</sup></strong></td></tr>
+<tr><td>③錯形成による溶解の監査</td><td>K=Ksp・β2・s=L√K</td><td>L=0.1000で5.3666×10<sup>−3</sup></td><td><strong>5.3666×10<sup>−3</sup></strong></td></tr>
+<tr><td>④沈殿防止の監査</td><td>遊離[Ag<sup>+</sup>]=全銀/D</td><td>L=0.1000でQ/Ksp=3.4679</td><td><strong>3.4679</strong></td></tr>
+<tr><td>⑤選択溶解とpHの監査</td><td>同じβ2・遊離分率</td><td>AgClのs=0.0537</td><td><strong>0.0537</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>log s−log Lほか</td><td>傾き1.0000</td><td><strong>2.5406</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>α2=0.9987でも沈殿</td><td><strong>0.9987</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算β2=1.6000×10<sup>7</sup></td><td><strong>1.6000×10<sup>7</sup></strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>L×10・β2×100・非過剰</td><td>非過剰のs=4.8464×10<sup>−3</sup></td><td><strong>4.8464×10<sup>−3</sup></strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-complexIonAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。β2 1.6000×10⁷、L=0.1000のs5.3666×10⁻³、Q/Ksp3.4679、AgClのs0.0537、pK2.5406、α2 0.9987、逆算β2 1.6000×10⁷、非過剰のs4.8464×10⁻³と橋渡し量の棒（s・β2・K・α2）。"></svg>
+<script type="application/json" id="scene-complexIonAuditMap-map">{"type":"complexIonAuditMap","K1":2000,"K2":8000,"KspAgCl":1.8e-10,"KspAgBr":5e-13,"KspAgI":8.3e-17,"pKa":9.25,"R":8.314,"T":300,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② 段階生成定数βと存在分率αの監査：積が配位の強さ</h2>
+<p>段階生成定数βと存在分率αを監査します。2段階の平衡を足し合わせると平衡定数は掛け算になるので、β2=K1・K2=2.0000×10<sup>3</sup>×8.0000×10<sup>3</sup>=1.6000×10<sup>7</sup>です（和の1.0000×10<sup>4</sup>ではありません）。遊離[NH<sub>3</sub>]=Lでの存在分率はD=1+K1L+β2L<sup>2</sup>としてα0=1/D（遊離Ag<sup>+</sup>）、α1=K1L/D（[Ag(NH<sub>3</sub>)]<sup>+</sup>）、α2=β2L<sup>2</sup>/D（[Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>）です。L=1.0000×10<sup>−4</sup> mol/LではD=1.3600でαは0.7353・0.1471・0.1176、L=2.5000×10<sup>−4</sup> mol/L（=1/√β2）ではD=2.5000でαは0.4000・0.2000・0.4000となりα0とα2が交わり、α1はここで最大0.2000です。L=0.0010 mol/LではD=19.0000でαは0.0526・0.1053・0.8421、L=0.0100 mol/LではD=1621.0000でα2=0.9870、L=0.1000 mol/LではD=160201.0000でα2=0.9987です。切り分けの核心は、β2が積で決まり、存在分率はDで割って決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>全生成定数</td><td>β2=1.6000×10<sup>7</sup>・√β2=4000.0000</td><td>β2=K1・K2</td></tr><tr><td>α（L=1.0000×10<sup>−4</sup>）</td><td>D=1.3600・0.7353/0.1471/0.1176</td><td>α0/α1/α2</td></tr><tr><td>α（交点）</td><td>L=2.5000×10<sup>−4</sup>・D=2.5000・0.4000/0.2000/0.4000</td><td>α1は最大0.2000</td></tr><tr><td>α2（L大）</td><td>L=0.0010で0.8421・0.0100で0.9870・0.1000で0.9987</td><td>D=19.0000・1621.0000・160201.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-complexIonAuditMap-beta" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="段階生成定数βと存在分率αの監査。K1 2.0000×10³・K2 8.0000×10³・和の誤り1.0000×10⁴、交点のα0.4000・0.2000・0.4000、α2は0.8421・0.9870・0.9987。"></svg>
+<script type="application/json" id="scene-complexIonAuditMap-beta">{"type":"complexIonAuditMap","K1":2000,"K2":8000,"KspAgCl":1.8e-10,"KspAgBr":5e-13,"KspAgI":8.3e-17,"pKa":9.25,"R":8.314,"T":300,"phase":"beta"}</script>
+<p>段階生成定数βと存在分率αの監査をします。決め手は「積が配位の強さ」です。β2を掛け算で作る往復と、α0とα2が交わるL=2.5000×10<sup>−4</sup> mol/Lの判定が監査点です。監査の手順は「β2=K1・K2と言ったか」「存在分率はDで割ると言ったか」です。次の③では、錯形成でAgClがどれだけ溶けるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>β2=1.6000×10<sup>7</sup>、L=0.1000 mol/Lでα2=0.9987、D=160201.0000です。次の③では、錯形成による溶解を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② β2=K1・K2=1.6000×10⁷（和1.0000×10⁴ではない）・√β2=4000.0000、αはL=1.0000×10⁻⁴でD=1.3600・0.7353/0.1471/0.1176、交点L=2.5000×10⁻⁴でD=2.5000・0.4000/0.2000/0.4000（α1最大0.2000）、L=0.0010でD=19.0000・0.0526/0.1053/0.8421、α2はL=0.0100で0.9870・0.1000で0.9987を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 錯形成による溶解の監査：sはLに比例する</h2>
+<p>錯形成による溶解を監査します。AgCl(s)+2NH<sub>3</sub>⇌[Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>+Cl<sup>−</sup>の平衡定数は、溶解平衡と生成平衡を足し合わせてK=Ksp・β2=1.8000×10<sup>−10</sup>×1.6000×10<sup>7</sup>=2.8800×10<sup>−3</sup>、√K=0.0537、pK=2.5406、ΔG°=−RT ln K=+14.5910 kJ/molです。K&lt;1でも、遊離Lが大きければ溶解は進みます。遊離Lを固定すると溶解度はs=L√Kで、L=0.0010 mol/Lで5.3666×10<sup>−5</sup> mol/L（純水s0=1.3416×10<sup>−5</sup> mol/Lの4.0000倍）、0.0100 mol/Lで5.3666×10<sup>−4</sup> mol/L（40.0000倍）、0.1000 mol/Lで5.3666×10<sup>−3</sup> mol/L（400.0000倍）、1.0000 mol/Lで0.0537 mol/L（4000.0000倍）です。倍率はL√β2=4000.0000Lで、配位子が2個でもKの中でsが2乗になるためsはLの1乗に比例します。切り分けの核心は、K&lt;1という符号ではなく、L√Kという積が溶解度を決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>溶解の平衡定数</td><td>K=2.8800×10<sup>−3</sup>・√K=0.0537・pK=2.5406・ΔG°=+14.5910 kJ/mol</td><td>K=Ksp・β2</td></tr><tr><td>溶解度</td><td>L=0.0010で5.3666×10<sup>−5</sup>・0.0100で5.3666×10<sup>−4</sup>・0.1000で5.3666×10<sup>−3</sup>・1.0000で0.0537 mol/L</td><td>s=L√K</td></tr><tr><td>純水との比</td><td>4.0000・40.0000・400.0000・4000.0000倍</td><td>倍率=4000.0000L</td></tr>
+</table>
+<svg class="fig" data-scene="scene-complexIonAuditMap-dissolve" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="錯形成による溶解の監査。純水s0 1.3416×10⁻⁵・L=0.0010で5.3666×10⁻⁵・L=0.0100で5.3666×10⁻⁴mol/L、倍率4.0000・40.0000・400.0000倍、K2.8800×10⁻³・√K0.0537・pK2.5406。"></svg>
+<script type="application/json" id="scene-complexIonAuditMap-dissolve">{"type":"complexIonAuditMap","K1":2000,"K2":8000,"KspAgCl":1.8e-10,"KspAgBr":5e-13,"KspAgI":8.3e-17,"pKa":9.25,"R":8.314,"T":300,"phase":"dissolve"}</script>
+<p>錯形成による溶解の監査をします。決め手は「sはLに比例する」ことです。K=Ksp・β2と掛け算で作る往復と、K&lt;1でもLが大きければ溶ける判定が監査点です。監査の手順は「Kは積と言ったか」「s=L√Kと言ったか」です。次の④では、沈殿を防げるかどうかを遊離[Ag<sup>+</sup>]で監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>K=2.8800×10<sup>−3</sup>、L=0.1000 mol/Lでs=5.3666×10<sup>−3</sup> mol/L、純水の400.0000倍です。次の④では、沈殿防止を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ K=Ksp・β2=2.8800×10⁻³・√K=0.0537・pK2.5406・ΔG°+14.5910kJ/mol、s=L√KでL=0.0010で5.3666×10⁻⁵（4.0000倍）・0.0100で5.3666×10⁻⁴（40.0000倍）・0.1000で5.3666×10⁻³（400.0000倍）・1.0000で0.0537mol/L（4000.0000倍）、純水s0=1.3416×10⁻⁵mol/L、K&lt;1でもLが大きければ溶けるを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 沈殿防止の監査：判定は遊離[Ag+]だけ</h2>
+<p>沈殿防止を監査します。全銀0.0100 mol/L、[Cl<sup>−</sup>]=0.0100 mol/Lとし、Kspが判定するのは遊離[Ag<sup>+</sup>]=全銀/Dだけです。L=0.0100 mol/Lでは遊離[Ag<sup>+</sup>]=6.1690×10<sup>−6</sup> mol/L、Q=6.1690×10<sup>−8</sup>でKspの342.7240倍となり沈殿します。L=0.1000 mol/Lでは遊離[Ag<sup>+</sup>]=6.2422×10<sup>−8</sup> mol/L、Q=6.2422×10<sup>−10</sup>でKspの3.4679倍となり、α2=0.9987と99.87%が錯イオンでもまだ沈殿します。ここが核心の監査点です。L=1.0000 mol/Lでは遊離[Ag<sup>+</sup>]=6.2492×10<sup>−10</sup> mol/L、Q=6.2492×10<sup>−12</sup>でKspの0.0347倍となり沈殿しません。沈殿を防ぐにはD&gt;555555.5556、すなわちL&gt;0.1863 mol/Lが必要です。切り分けの核心は、全銀でも錯イオンの割合でもなく、遊離[Ag<sup>+</sup>]が判定を決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>L=0.0100</td><td>遊離6.1690×10<sup>−6</sup> mol/L・Q=6.1690×10<sup>−8</sup>・342.7240倍で沈殿</td><td>遊離=全銀/D</td></tr><tr><td>L=0.1000</td><td>遊離6.2422×10<sup>−8</sup> mol/L・Q=6.2422×10<sup>−10</sup>・3.4679倍で沈殿</td><td>α2=0.9987でも不足</td></tr><tr><td>L=1.0000</td><td>遊離6.2492×10<sup>−10</sup> mol/L・Q=6.2492×10<sup>−12</sup>・0.0347倍で無沈殿</td><td>Q&lt;Ksp</td></tr><tr><td>しきい値</td><td>D&gt;555555.5556・L&gt;0.1863 mol/L</td><td>Q=Kspの境界</td></tr>
+</table>
+<svg class="fig" data-scene="scene-complexIonAuditMap-precip" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="沈殿防止の監査。Qは6.1690×10⁻⁸・6.2422×10⁻¹⁰・6.2492×10⁻¹²、Q/Kspは342.7240・3.4679・0.0347倍、遊離Agは6.1690×10⁻⁶・6.2422×10⁻⁸mol/L、しきいL0.1863mol/L。"></svg>
+<script type="application/json" id="scene-complexIonAuditMap-precip">{"type":"complexIonAuditMap","K1":2000,"K2":8000,"KspAgCl":1.8e-10,"KspAgBr":5e-13,"KspAgI":8.3e-17,"pKa":9.25,"R":8.314,"T":300,"phase":"precip"}</script>
+<p>沈殿防止の監査をします。決め手は「判定は遊離[Ag<sup>+</sup>]だけ」です。Q/Kspが1を越えるかどうかの判定と、α2=0.9987でも沈殿する往復が監査点です。監査の手順は「遊離[Ag<sup>+</sup>]=全銀/Dと言ったか」「割合ではなくQで判定すると言ったか」です。次の⑤では、塩による選択溶解とpHの影響を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>L=0.1000 mol/LでQ/Ksp=3.4679と沈殿し、防止のしきいはL&gt;0.1863 mol/Lです。次の⑤では、選択溶解とpHを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 全銀0.0100・[Cl-]=0.0100mol/LではL=0.0100で遊離6.1690×10⁻⁶mol/L・Q=6.1690×10⁻⁸・342.7240倍で沈殿、L=0.1000で遊離6.2422×10⁻⁸mol/L・Q=6.2422×10⁻¹⁰・3.4679倍でα2=0.9987でも沈殿、L=1.0000で遊離6.2492×10⁻¹⁰mol/L・Q=6.2492×10⁻¹²・0.0347倍で無沈殿、しきいはD&gt;555555.5556・L&gt;0.1863mol/Lを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 選択溶解とpHの監査：Kspの順序と遊離分率</h2>
+<p>選択溶解とpHを監査します。L=1.0000 mol/Lのアンモニア中では、同じβ2が全ての塩に掛かるので、AgClはK=2.8800×10<sup>−3</sup>でs=0.0537 mol/L、AgBrはK=8.0000×10<sup>−6</sup>でs=2.8284×10<sup>−3</sup> mol/L、AgIはK=1.3280×10<sup>−9</sup>でs=3.6442×10<sup>−5</sup> mol/Lです。AgClとAgIの溶解度の比は1472.6421倍で、Kspの順序がそのままsの順序に残ります（NDの化学量論の罠とは違い、ここでは化学量論が同じです）。pHのスライスでは全アンモニア0.1000 mol/Lを保つ貯蔵庫を前提とし、遊離分率α(NH<sub>3</sub>)=1/(1+10<sup>pKa−pH</sup>)、L=0.1000α、s=L√Kです。pH11でα=0.9825・s=5.2728×10<sup>−3</sup>、pH10でα=0.8490・s=4.5563×10<sup>−3</sup>、pH9.2500でα=0.5000・s=2.6833×10<sup>−3</sup>、pH9でα=0.3599・s=1.9316×10<sup>−3</sup>、pH8でα=0.0532・s=2.8572×10<sup>−4</sup>、pH7でα=0.0056・s=3.0010×10<sup>−5</sup> mol/Lです。酸性では配位子である遊離NH<sub>3</sub>がNH<sub>4</sub><sup>+</sup>に変わって減るため、溶けていたAgClは再沈殿します。切り分けの核心は、選択溶解はKspの順序が、pHは遊離分率が決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>選択溶解（L=1.0000）</td><td>AgCl 0.0537・AgBr 2.8284×10<sup>−3</sup>・AgI 3.6442×10<sup>−5</sup> mol/L・比1472.6421倍</td><td>同じβ2・Kspの順序</td></tr><tr><td>pHと遊離分率</td><td>pH11で0.9825・10で0.8490・9.2500で0.5000・9で0.3599・8で0.0532・7で0.0056</td><td>α=1/(1+10<sup>pKa−pH</sup>)</td></tr><tr><td>pHと溶解度</td><td>5.2728×10<sup>−3</sup>・4.5563×10<sup>−3</sup>・2.6833×10<sup>−3</sup>・1.9316×10<sup>−3</sup>・2.8572×10<sup>−4</sup>・3.0010×10<sup>−5</sup> mol/L</td><td>貯蔵庫前提・酸で再沈殿</td></tr>
+</table>
+<svg class="fig" data-scene="scene-complexIonAuditMap-selective" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="選択溶解とpHの監査。AgClのs0.0537・AgBr2.8284×10⁻³・AgI3.6442×10⁻⁵mol/L、Kは2.8800×10⁻³・8.0000×10⁻⁶・1.3280×10⁻⁹、pHでのsは5.2728×10⁻³・2.6833×10⁻³・3.0010×10⁻⁵mol/L。"></svg>
+<script type="application/json" id="scene-complexIonAuditMap-selective">{"type":"complexIonAuditMap","K1":2000,"K2":8000,"KspAgCl":1.8e-10,"KspAgBr":5e-13,"KspAgI":8.3e-17,"pKa":9.25,"R":8.314,"T":300,"phase":"selective"}</script>
+<p>選択溶解とpHの監査をします。決め手は「Kspの順序と遊離分率」です。1472.6421倍という溶解度比の判定と、配位子はNH<sub>4</sub><sup>+</sup>ではなく遊離NH<sub>3</sub>である注意が監査点です。監査の手順は「同じβ2が掛かると言ったか」「全アンモニアの貯蔵庫前提と言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>L=1.0000 mol/LでAgClのs=0.0537・AgIのs=3.6442×10<sup>−5</sup> mol/L、pH7でs=3.0010×10<sup>−5</sup> mol/Lです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ L=1.0000ではAgClはK=2.8800×10⁻³・s=0.0537、AgBrはK=8.0000×10⁻⁶・s=2.8284×10⁻³、AgIはK=1.3280×10⁻⁹・s=3.6442×10⁻⁵mol/Lで比1472.6421倍とKspの順序が残り、全アンモニア0.1000（貯蔵庫前提）ではpH11でα0.9825・s5.2728×10⁻³、pH10で0.8490・4.5563×10⁻³、pH9.2500で0.5000・2.6833×10⁻³、pH9で0.3599・1.9316×10⁻³、pH8で0.0532・2.8572×10⁻⁴、pH7で0.0056・3.0010×10⁻⁵mol/Lと酸で再沈殿を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：傾きと交点が配位を読む</h2>
+<p>グラフを監査します。Aはlog s−log L図で、L=0.0010・0.0100・0.1000 mol/Lに対してs=5.3666×10<sup>−5</sup>・5.3666×10<sup>−4</sup>・5.3666×10<sup>−3</sup> mol/Lを通る傾き1.0000の直線です。配位子が2個でもs∝Lであることが傾きに現れます。Bはα0とα2のlog L図で、L=1.0000×10<sup>−4</sup> mol/Lでα0=0.7353、L=2.5000×10<sup>−4</sup> mol/Lでα0=α2=0.4000と交わり、L=0.0010 mol/Lでα2=0.8421です。Cはlog s−pH図で、pH7・9.2500・11に対してs=3.0010×10<sup>−5</sup>・2.6833×10<sup>−3</sup>・5.2728×10<sup>−3</sup> mol/Lと、pKa付近で立ち上がって飽和します。Dはlog(Q/Ksp)−log L図で、L=0.0100・0.1000・1.0000 mol/Lに対してQ/Ksp=342.7240・3.4679・0.0347と下がり、破線の1を横切る所が沈殿防止のしきいです。傾きと交点そのものが配位を読み取る監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: log s−log L</td><td>5.3666×10<sup>−5</sup>・5.3666×10<sup>−4</sup>・5.3666×10<sup>−3</sup> mol/L（傾き1.0000）</td><td>s=L√K</td></tr><tr><td>B: α0・α2−log L</td><td>α0=0.7353・交点0.4000・α2=0.8421</td><td>交点L=2.5000×10<sup>−4</sup></td></tr><tr><td>C: log s−pH</td><td>3.0010×10<sup>−5</sup>・2.6833×10<sup>−3</sup>・5.2728×10<sup>−3</sup> mol/L</td><td>pKa付近で立ち上がる</td></tr><tr><td>D: log(Q/Ksp)−log L</td><td>342.7240・3.4679・0.0347倍</td><td>1を横切ると無沈殿</td></tr>
+</table>
+<svg class="fig" data-scene="scene-complexIonAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはlog s−log L（5.3666×10⁻⁵・5.3666×10⁻⁴・5.3666×10⁻³）、Bはα0・α2（0.7353・0.4000・0.8421）、Cはlog s−pH（3.0010×10⁻⁵・2.6833×10⁻³・5.2728×10⁻³）、DはQ/Ksp（342.7240・3.4679・0.0347）。"></svg>
+<script type="application/json" id="scene-complexIonAuditMap-graph">{"type":"complexIonAuditMap","K1":2000,"K2":8000,"KspAgCl":1.8e-10,"KspAgBr":5e-13,"KspAgI":8.3e-17,"pKa":9.25,"R":8.314,"T":300,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの傾き1.0000の判定、Bの交点の判定、Dで1を横切る判定が監査点です。監査の手順は「log-logの傾きがLの指数と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点5.3666×10<sup>−3</sup>、Bの交点0.4000、Cの点5.2728×10<sup>−3</sup> mol/L、Dの点0.0347倍です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはlog s−log L傾き1.0000で5.3666×10⁻⁵・5.3666×10⁻⁴・5.3666×10⁻³mol/L、Bはα0=0.7353・交点L=2.5000×10⁻⁴で0.4000・α2=0.8421、Cはlog s−pHで3.0010×10⁻⁵・2.6833×10⁻³・5.2728×10⁻³mol/L、DはQ/Ksp342.7240・3.4679・0.0347倍で1を横切ると無沈殿を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：積・全量・割合の取り違え</h2>
+<p>罠を監査します。罠①はβ2=K1+K2とすることです。1.0000×10<sup>4</sup>ではなく1.6000×10<sup>7</sup>で1600.0000倍違います。罠②はK=Ksp/β2（あるいはKsp+β2）とすることです。1.1250×10<sup>−17</sup>ではなくK=Ksp・β2=2.8800×10<sup>−3</sup>です。罠③は全銀でQを作ることです。全銀0.0100 mol/L同士ではQ=1.0000×10<sup>−4</sup>となりますが、正しくは遊離[Ag<sup>+</sup>]で作り、L=0.1000 mol/LではQ=6.2422×10<sup>−10</sup>です。罠④はα2=0.9987だから沈殿しないとすることです。正しくはQ/Ksp=3.4679で沈殿します。罠⑤はs∝L<sup>2</sup>とすることです。Lが10倍でsは100.0000倍ではなく10.0000倍です。罠⑥はK&lt;1だからAgClはアンモニアに溶けないとすることです。正しくはL=1.0000 mol/Lでs=0.0537 mol/Lです。罠⑦は酸が溶解を助ける、あるいはNH<sub>4</sub><sup>+</sup>が配位子だとすることです。配位子は遊離NH<sub>3</sub>で、pH7ではsは5.3666×10<sup>−3</sup>ではなく3.0010×10<sup>−5</sup> mol/Lまで下がります。罠⑧は遊離Lがいつも全アンモニアに等しいとすることです。非過剰ではs=5.3666×10<sup>−3</sup>ではなく4.8464×10<sup>−3</sup> mol/Lです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①β2=K1+K2</td><td>1.0000×10<sup>4</sup>（正1.6000×10<sup>7</sup>）</td><td>積で作る</td></tr><tr><td>②K=Ksp/β2</td><td>1.1250×10<sup>−17</sup>（正2.8800×10<sup>−3</sup>）</td><td>K=Ksp・β2</td></tr><tr><td>③全銀でQ</td><td>1.0000×10<sup>−4</sup>（正6.2422×10<sup>−10</sup>）</td><td>遊離[Ag<sup>+</sup>]で作る</td></tr><tr><td>④α2で無沈殿</td><td>0.9987（正Q/Ksp=3.4679で沈殿）</td><td>割合ではなくQ</td></tr><tr><td>⑤s∝L<sup>2</sup></td><td>100.0000倍（正10.0000倍）</td><td>s∝L</td></tr><tr><td>⑥K&lt;1で不溶</td><td>0.0000（正0.0537 mol/L）</td><td>Lが大きければ溶ける</td></tr><tr><td>⑦酸で溶ける</td><td>5.3666×10<sup>−3</sup>（正3.0010×10<sup>−5</sup> mol/L）</td><td>配位子は遊離NH<sub>3</sub></td></tr><tr><td>⑧遊離=全量</td><td>5.3666×10<sup>−3</sup>（正4.8464×10<sup>−3</sup> mol/L）</td><td>質量収支</td></tr>
+</table>
+<svg class="fig" data-scene="scene-complexIonAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①1.0000×10⁴対1.6000×10⁷、②1.1250×10⁻¹⁷対2.8800×10⁻³、③1.0000×10⁻⁴対6.2422×10⁻¹⁰、④0.9987対3.4679、⑤100.0000対10.0000、⑥0.0000対0.0537、⑦5.3666×10⁻³対3.0010×10⁻⁵、⑧5.3666×10⁻³対4.8464×10⁻³。"></svg>
+<script type="application/json" id="scene-complexIonAuditMap-trap">{"type":"complexIonAuditMap","K1":2000,"K2":8000,"KspAgCl":1.8e-10,"KspAgBr":5e-13,"KspAgI":8.3e-17,"pKa":9.25,"R":8.314,"T":300,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。積・全量・割合という取り違えの種類の往復が監査点です。監査の手順は「β2とKは積と言ったか」「Qは遊離[Ag<sup>+</sup>]で作ると言ったか」「配位子は遊離NH<sub>3</sub>と言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは1.0000×10<sup>4</sup>・0.9987、正しい値は1.6000×10<sup>7</sup>・Q/Ksp=3.4679です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ β2=K1+K2で1.0000×10⁴として（正1.6000×10⁷）、K=Ksp/β2で1.1250×10⁻¹⁷として（正2.8800×10⁻³）、全銀でQ=1.0000×10⁻⁴として（正6.2422×10⁻¹⁰）、α2=0.9987で無沈殿として（正Q/Ksp=3.4679で沈殿）、s∝L²で100.0000倍として（正10.0000倍）、K&lt;1で0.0000として（正0.0537mol/L）、酸で5.3666×10⁻³として（正3.0010×10⁻⁵mol/L）、遊離=全量で5.3666×10⁻³として（正4.8464×10⁻³mol/L）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：溶解度からβ2へ戻る</h2>
+<p>逆算測定を監査します。L=0.1000 mol/Lで測定した溶解度s=5.3666×10<sup>−3</sup> mol/Lからは、K=(s/L)<sup>2</sup>=2.8800×10<sup>−3</sup>と逆算でき、厳密なsを使えばモデル値2.8800×10<sup>−3</sup>に戻ります。表示値の丸めが差を生みます。さらにβ2=K/Ksp=1.6000×10<sup>7</sup>と逆算でき、表示値からの逆算でも丸めの範囲でモデル値に一致します。測定した溶解度と遊離Lがβ2を決めることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Kの逆算</td><td>2.8800×10<sup>−3</sup>（厳密2.8800×10<sup>−3</sup>）</td><td>測定s=5.3666×10<sup>−3</sup> mol/L・L=0.1000</td></tr><tr><td>β2の逆算</td><td>1.6000×10<sup>7</sup>（厳密1.6000×10<sup>7</sup>）</td><td>β2=K/Ksp</td></tr><tr><td>s/L</td><td>0.0537</td><td>√Kに戻る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-complexIonAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。逆算K2.8800×10⁻³・厳密2.8800×10⁻³・測定s5.3666×10⁻³mol/L、逆算β2 1.6000×10⁷・厳密1.6000×10⁷・Ksp1.8000×10⁻¹⁰、L0.1000・s/L0.0537・√K0.0537。"></svg>
+<script type="application/json" id="scene-complexIonAuditMap-inverse">{"type":"complexIonAuditMap","K1":2000,"K2":8000,"KspAgCl":1.8e-10,"KspAgBr":5e-13,"KspAgI":8.3e-17,"pKa":9.25,"R":8.314,"T":300,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。表示値からの逆算と厳密値からの逆算の差の判定が監査点です。監査の手順は「K=(s/L)<sup>2</sup>、β2=K/Kspと言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算Kは2.8800×10<sup>−3</sup>、逆算β2は1.6000×10<sup>7</sup>です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定s=5.3666×10⁻³mol/L・L=0.1000mol/LからK=(s/L)²=2.8800×10⁻³（厳密2.8800×10⁻³）、β2=K/Ksp=1.6000×10⁷（厳密1.6000×10⁷）、s/L=0.0537が√Kに戻るを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：平方根が倍率を決める</h2>
+<p>変化と極限を監査します。Lが10倍になるとsは10.0000倍になりますが、β2が100倍になってもsは√100で10.0000倍にしかなりません（L=0.1000 mol/Lでs=0.0537 mol/L）。L→0では錯形成の経路のs=L√Kは小さくなりますが、全溶解度は純水の床s0=1.3416×10<sup>−5</sup> mol/Lへ戻るのであって、0にはなりません。ここがモデル式の境界です。遊離Lが固定されない非過剰の場合、全アンモニア0.1000 mol/Lでは遊離L=0.1000−2sという質量収支からs=4.8464×10<sup>−3</sup> mol/Lとなり、過剰近似の5.3666×10<sup>−3</sup> mol/Lは10.7331%高く見積もります。同じ変化でもLの1乗とβ2の平方根で倍率が違うことが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>L×10</td><td>sは10.0000倍</td><td>s∝L</td></tr><tr><td>β2×100</td><td>sは10.0000倍・L=0.1000で0.0537 mol/L</td><td>s∝√β2</td></tr><tr><td>L→0の極限</td><td>全sは純水の床1.3416×10<sup>−5</sup> mol/Lへ</td><td>0にはならない</td></tr><tr><td>非過剰</td><td>s=4.8464×10<sup>−3</sup> mol/L・過剰近似は10.7331%高い</td><td>遊離L=0.1000−2s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-complexIonAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。L=0.0100でs5.3666×10⁻⁴・L=0.1000で5.3666×10⁻³mol/L・10.0000倍、β2×100でs0.0537mol/L・基準5.3666×10⁻³mol/L・10.0000倍、純水の床1.3416×10⁻⁵・非過剰4.8464×10⁻³・過剰近似5.3666×10⁻³mol/L。"></svg>
+<script type="application/json" id="scene-complexIonAuditMap-vary">{"type":"complexIonAuditMap","K1":2000,"K2":8000,"KspAgCl":1.8e-10,"KspAgBr":5e-13,"KspAgI":8.3e-17,"pKa":9.25,"R":8.314,"T":300,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「平方根が倍率を決める」ことです。L×10とβ2×100でどちらも10.0000倍になる往復と、L→0では純水の床へ戻る判定、非過剰では質量収支が効く判定が監査点です。監査の手順は「倍率は指数で決まると言ったか」「遊離Lが固定かどうかを言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>遊離イオン濃度が沈殿を切り分けます。β2が配位の強さを、遊離[NH<sub>3</sub>]が溶解度を、遊離[Ag<sup>+</sup>]が沈殿判定を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ L×10でsは10.0000倍、β2×100でもsは10.0000倍でL=0.1000では0.0537mol/L、L→0では全sは純水の床1.3416×10⁻⁵mol/Lへ戻り0にはならず、全アンモニア0.1000の非過剰では質量収支からs=4.8464×10⁻³mol/Lで過剰近似5.3666×10⁻³mol/Lは10.7331%高いを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：錯イオンと配位平衡を監査しました。②段階生成定数βと存在分率αでは、積が配位の強さであることを見ました。③錯形成による溶解では、sがLに比例することを見ました。④沈殿防止では、判定は遊離[Ag<sup>+</sup>]だけであることを見ました。⑤選択溶解とpHでは、Kspの順序と遊離分率が決めることを見ました。⑥グラフでは、傾きと交点が配位を読むことを見ました。⑦罠では、積・全量・割合など8つの取り違えを数値で見ました。⑧逆算では、溶解度からβ2へ戻る往復を見ました。⑨変化と極限では、平方根が倍率を決めることを見ました。遊離イオン濃度が沈殿を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="solubility-product-audit-map.html">組み合わせ問題ND：切り分けマップ第189問 溶解度積と沈殿の監査——化学量論が溶解度を切り分ける：切り分けマップ→Kspと化学量論の監査→共通イオンの監査→沈殿Qの監査→選択沈殿とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NDとは違い、NDはKspと化学量論が溶解度を決める監査で、本問は配位で遊離濃度を下げる監査です。Kspと遊離イオンで切り分ける点は共通です）、<a href="acid-base-buffer-audit-map.html">組み合わせ問題NC：切り分けマップ第188問 酸塩基平衡と緩衝液の監査——濃度比がpHを切り分ける：切り分けマップ→Kaと濃度比の監査→緩衝液への添加の監査→緩衝能と希釈の監査→滴定曲線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NCとは違い、NCは平衡定数Kaと濃度比が溶液中のpHを決める監査で、本問はpKaとpHが決める遊離NH<sub>3</sub>の分率が配位を決める監査です。pKaと遊離分率で切り分ける点は共通です）</p>
+<p>前問：<a href="solubility-product-audit-map.html">組み合わせ問題ND：切り分けマップ第189問 溶解度積と沈殿の監査——化学量論が溶解度を切り分ける：切り分けマップ→Kspと化学量論の監査→共通イオンの監査→沈殿Qの監査→選択沈殿とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboComplexIonAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
