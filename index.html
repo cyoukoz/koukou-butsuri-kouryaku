@@ -2341,6 +2341,14 @@
   <p id="progress-combo-heat-conduction-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第179問。フィック第1法則の切り分け（J=DΔC/L。J=1.0000×10⁻⁴mol/(m²·s)・速度1.0000×10⁻⁸mol/s、効くのは濃度差で定常分布は直線75.0000・50.0000・25.0000mol/m³）と拡散距離と時間の切り分け（距離は√(2Dt)で4.4721×10⁻⁵m（1s）・2.6833×10⁻³m（3600s）、時間は距離の2乗で1mmに500.0000s・1cmに50000.0000s、気体は距離の比141.4214）と膜透過と直列の切り分け（抵抗L/Dが加わりJ=5.0000×10⁻⁵、界面50.0000mol/m³は抵抗の比で決まり勾配の比2.0000、P=D/L=1.0000×10⁻⁶m/s・K=0.5で5.0000×10⁻⁷m/s）とアインシュタイン関係の切り分け（D=kT/(6πηr)=2.1963×10⁻¹⁰m²/s、r半分で4.3927×10⁻¹⁰、350Kで1.1667倍、グレアム比2.8284）を監査し、グラフ（J−ΔCの傾き1.0000×10⁻⁶m/s、濃度分布の直線、距離−tの平方根曲線、J−Lの双曲線）・罠8つ（C単独でJにして1.0000×10⁻⁴・√(Dt)で3.1623×10⁻⁵m・時間∝距離で5000.0000s・界面を中点にして50.0000・P=D·Lにして1.0000×10⁻¹²・距離も20000.0000倍・D∝rで1.0982×10⁻¹⁰・勾配ゼロで流れ1.0000×10⁻⁴）・逆算測定（J・物質量・時間・距離からD=1.0000×10⁻⁹m²/s、直列JからD2=2.0000×10⁻⁹m²/s、Dからr=1.0000×10⁻⁹m）・変化と極限（L×2で5.0000×10⁻⁵、t×4で距離2.0000倍、L2×2で界面66.6667、ΔC→0でJ→0）まで進める。MSとは違い、MSは温度勾配が熱流を決める監査で、本問は濃度勾配が粒子流を決める監査（数学は同じで橋渡し量が替わる）。MOとは違い、MOは圧力差が体積流量を決める監査で、本問は圧力差なしの正味の流れの監査。IEとは違い、IEは分子の運動から圧力と速さを導く監査で、本問はランダムな運動に勾配が重なった正味の流れの監査。</p>
+  <p><a href="content/mechanics/diffusion-audit-map.html">切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-diffusion-audit-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -3338,6 +3346,8 @@
       p.comboThermalExpansionAuditMapDone ? '進捗：組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-heat-conduction-audit-map').textContent =
       p.comboHeatConductionAuditMapDone ? '進捗：組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-diffusion-audit-map').textContent =
+      p.comboDiffusionAuditMapDone ? '進捗：組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3754,6 +3764,7 @@
     document.getElementById('progress-combo-elasticity-stress-strain-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-thermal-expansion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-heat-conduction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-diffusion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
