@@ -2334,6 +2334,13 @@
   <p id="progress-combo-thermal-expansion-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第178問。熱伝導の切り分け（P=kAΔT/d。裸の壁320.0000W・q=160.0000W/m²はAによらない）と熱抵抗と直列の切り分け（R=d/(kA)。R1=0.0625・R2=0.6250・Rtot=0.6875K/WでP=29.0909W、R2が90.9091%を占める）と界面温度の切り分け（降下1.8182K・18.1818Kで界面18.1818°C、q1=q2=14.5455W/m²の連続、勾配の比20.0000=k1/k2）と並列と放射の切り分け（並列はPの和349.0909W・Req=0.0573K/W。放射は出752.1874W・入566.8996W・正味185.2878W、対流400.0000W、線形近似205.3754Wは+10.8413%）を監査し、グラフ（P−ΔTの傾き16.0000/1.4545W/K、温度分布の折れ線、P−d2の双曲線、放射のT⁴曲線）・罠8つ（摂氏でT⁴にして0.0163W・総放射を正味にして752.1874W・並列を直列にして26.6667W・界面で層を取り違えて1.8182°C・面積Aを忘れて160.0000W・d2×2で半分14.5455W・放射を線形近似して205.3754W・qをPとみなして14.5455W）・逆算測定（Pからk2=0.0400W/(m·K)、界面TからRの比10.0000、τからα=3.8095×10⁻⁷m²/s）・変化と極限（d2×2で15.2381W・0.5238倍、1日の熱量0.6982対7.6800kWh、拡散の時間26250.0000s）まで進める。MRとは違い、MRは温度差が長さと時刻を動かす監査で、本問は温度差が熱流を決める監査。MQとは違い、MQは拘束された熱応力σ=EαΔT=120.0000MPaの監査で、本問は自由な熱の流れの監査。ILとは違い、ILは電流と電圧の監査で、本問は同じ直列・並列の代数を熱抵抗に移した監査。KZとは違い、KZは惑星規模の放射収支の監査で、本問は壁の表面の放射の正味の監査。</p>
+  <p><a href="content/mechanics/heat-conduction-audit-map.html">切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-heat-conduction-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3329,6 +3336,8 @@
       p.comboElasticityStressStrainAuditMapDone ? '進捗：組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MQ：切り分けマップ第176問 弾性と応力・ひずみの監査——硬さが伸びを切り分ける：切り分けマップ→応力とひずみの監査→伸びとばね定数の監査→エネルギーの監査→直列と並列の監査→降伏と熱応力の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-thermal-expansion-audit-map').textContent =
       p.comboThermalExpansionAuditMapDone ? '進捗：組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MR：切り分けマップ第177問 熱膨張と温度計測の監査——温度差が長さと時刻を切り分ける：切り分けマップ→線膨張の監査→面・体積膨張の監査→すき間と拘束の監査→振り子時計の監査→バイメタルと温度計の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-heat-conduction-audit-map').textContent =
+      p.comboHeatConductionAuditMapDone ? '進捗：組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3744,6 +3753,7 @@
     document.getElementById('progress-combo-bernoulli-continuity-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-elasticity-stress-strain-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-thermal-expansion-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-heat-conduction-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
