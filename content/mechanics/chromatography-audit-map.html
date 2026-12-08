@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NG：切り分けマップ第192問 クロマトグラフィーの監査——保持係数と理論段数が分離を切り分ける：切り分けマップ→保持係数kの監査→理論段数Nの監査→分離度Rsの監査→流速と段高Hの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NG：切り分けマップ第192問 クロマトグラフィーの監査——保持係数と理論段数が分離を切り分ける：切り分けマップ→保持係数kの監査→理論段数Nの監査→分離度Rsの監査→流速と段高Hの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>クロマトグラフィーを監査します。設定はモデル値として明記します。カラム長L=250 mm、移動相の流速u=2.50 mm/s、溶質Aの保持係数kA=2.00、溶質Bの保持係数kB=2.60です。段高はvan Deemter式H=A+B/u+Cu（A=0.0500 mm、B=0.250 mm²/s、C=0.0200 s）で与えます。求めるものは、(1) 保持係数k、(2) 理論段数N、(3) 分離度Rs、(4) 流速と段高H、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、保持時間はtRA=<strong>300.0 s</strong>・tRB=<strong>360.0 s</strong>、理論段数は<strong>N=1250.0000段</strong>、分離度は厳密には<strong>Rs=1.6071</strong>でベースライン分離ですが、近似式では<strong>1.4731</strong>と判定が反転します。核心は、<strong>保持係数と理論段数が分離を切り分ける</strong>という切り分けです。NFとは違い、NFは2相間の分配で物質を移す監査で、本問はカラム内での保持の差とピーク幅が分離を決める監査です。MTとは違い、MTは濃度差が拡散流を決める監査で、本問は保持係数と段高が保持時間と幅を決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「k=tR/tM」</strong>という思い込みです。tRA/tM=3.0000は1+kAで、kA=2.0000です。2つ目は、<strong>「Rs近似式で判定できる」</strong>という思い込みです。近似式1.4731に対して厳密値は1.6071です。3つ目は、<strong>「流速を速くすれば分離も良くなる」</strong>という思い込みです。流速4倍ではRs=1.3705と1.5を割ります。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。保持係数kは固定相にいる時間と移動相にいる時間の比とし、ピークはガウス型で基準幅w=4σとします。モデル式として明記するものは、tM=L/u、tR=tM(1+k)、α=kB/kA、Rf=1/(1+k)、H=A+B/u+Cu、N=L/H、w=4tR/√N、Rs=2(tRB−tRA)/(wA+wB)、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。例えばRsは厳密には1.60706…で表示は1.6071、近似式は1.47313…で表示は1.4731です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>保持時間</td><td>tRA=300.0 s・tRB=360.0 s・α=1.3000</td><td>tR=tM(1+k)</td></tr>
+<tr><td>段高と理論段数</td><td>H=0.2000 mm・N=1250.0000段</td><td>H=A+B/u+Cu・N=L/H</td></tr>
+<tr><td>分離度</td><td>Rs=1.6071（近似式では1.4731）</td><td>判定は厳密な幅から</td></tr>
+<tr><td>流速の影響</td><td>流速×4でRs=1.3705<1.5</td><td>Hを通してだけ効く</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="partition-extraction-audit-map.html">組み合わせ問題NF：切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NFとは違い、NFは2相間の分配で物質を移す監査で、本問はカラム内での保持の差とピーク幅が分離を決める監査です。分配・保持の比で切り分ける点は共通です）、<a href="diffusion-audit-map.html">組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MTとは違い、MTは濃度差が拡散流を決める監査で、本問は保持係数と段高が保持時間と幅を決める監査です。拡散がピークの広がりに関わる点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で保持係数kを監査します。③で理論段数Nを監査します。④で分離度Rsを監査します。⑤で流速と段高Hを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。保持係数kと理論段数Nの2つの橋渡し量が8つの監査をつなぎます。k→保持時間、H→N→ピーク幅、間隔と幅→Rsと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②保持係数kの監査</td><td>tR=tM(1+k)</td><td>tRB=360.0000 s</td><td><strong>360.0000 s</strong></td></tr>
+<tr><td>③理論段数Nの監査</td><td>N=L/H</td><td>N=1250.0000段</td><td><strong>1250.0000</strong></td></tr>
+<tr><td>④分離度Rsの監査</td><td>Rs=2ΔtR/(wA+wB)</td><td>Rs=1.6071</td><td><strong>1.6071</strong></td></tr>
+<tr><td>⑤流速と段高Hの監査</td><td>H=A+B/u+Cu</td><td>流速×4でRs=1.3705</td><td><strong>1.3705</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>H−uほか</td><td>Hmin=0.1914 mm</td><td><strong>0.1914 mm</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>半値幅の罠3606.7376</td><td><strong>3606.7376</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>必要N=1089.0000段</td><td><strong>1089.0000</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>溶媒・カラム長・極限</td><td>Rsの上限2.3058</td><td><strong>2.3058</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-chromatographyAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。tRB360.0000s、N1250.0000、Rs1.6071、流速×4のRs1.3705、Hmin0.1914mm、罠3606.7376、必要N1089.0000、Rs上限2.3058と橋渡し量の棒（tRB・N・Rs・α）。"></svg>
+<script type="application/json" id="scene-chromatographyAuditMap-map">{"type":"chromatographyAuditMap","L":250,"u":2.5,"kA":2,"kB":2.6,"vdA":0.05,"vdB":0.25,"vdC":0.02,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② 保持係数kの監査：kはtR/tM−1</h2>
+<p>保持係数を監査します。カラム長L=250 mm、移動相の流速u=2.50 mm/sなので、保持されない成分の時間はtM=L/u=100.0 sです。溶質AはkA=2.00、溶質BはkB=2.60で、保持時間はtR=tM(1+k)からtRA=300.0 s、tRB=360.0 s、分離係数はα=kB/kA=1.3000です。溶質が移動相にいる分率Rf=1/(1+k)はAで0.3333、Bで0.2778、溶質の平均速度u/(1+k)はAで0.8333 mm/s、Bで0.6944 mm/sです。固定相にいる時間の分率k/(1+k)はAで66.6667%、Bで72.2222%です。切り分けの核心は、kが「固定相にいる時間/移動相にいる時間」の比であり、tR/tMそのものではないことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>保持時間</td><td>tM=100.0 s・tRA=300.0 s・tRB=360.0 s</td><td>tR=tM(1+k)</td></tr>
+<tr><td>保持係数と分離係数</td><td>kA=2.0000・kB=2.6000・α=1.3000</td><td>α=kB/kA</td></tr>
+<tr><td>分率と速度</td><td>Rfは0.3333・0.2778、速度は0.8333・0.6944 mm/s、固定相分率は66.6667%・72.2222%</td><td>Rf=1/(1+k)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-chromatographyAuditMap-retention" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="保持係数kの監査。tM100.0000s・tRA300.0000s・tRB360.0000s、kA2.0000・kB2.6000・α1.3000、固定相分率66.6667%・72.2222%・Rf(A)0.3333。"></svg>
+<script type="application/json" id="scene-chromatographyAuditMap-retention">{"type":"chromatographyAuditMap","L":250,"u":2.5,"kA":2,"kB":2.6,"vdA":0.05,"vdB":0.25,"vdC":0.02,"phase":"retention"}</script>
+<p>保持係数の監査をします。決め手は「kはtR/tM−1」です。tRA/tM=3.0000ではなくkA=2.0000という判定と、固定相分率の往復が監査点です。監査の手順は「tR=tM(1+k)と言ったか」「αはkの比と言ったか」です。次の③では、ピークの幅を決める理論段数を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>tRA=300.0 s、tRB=360.0 s、α=1.3000です。次の③では、理論段数Nを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② tM=100.0s・tRA=300.0s・tRB=360.0s、kA=2.0000・kB=2.6000・α=1.3000、Rfは0.3333・0.2778、速度は0.8333・0.6944mm/s、固定相分率は66.6667%・72.2222%を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 理論段数Nの監査：段高Hが幅を決める</h2>
+<p>理論段数を監査します。van Deemter式H=A+B/u+CuにA=0.0500 mm、B=0.250 mm²/s、C=0.0200 s、u=2.50 mm/sを入れると、3項は0.0500 mm、0.1000 mm、0.0500 mmで、段高はH=0.2000 mmです。理論段数はN=L/H=250/0.2000=1250.0段、√N=35.3553です。ピークの基準幅w=4tR/√NはAで33.9411 s、Bで40.7294 s、標準偏差σ=w/4は8.4853 sと10.1823 sです。保持が長いピークほど幅も比例して広がることが、幅の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>van Deemterの3項</td><td>0.0500 mm・0.1000 mm・0.0500 mm</td><td>H=A+B/u+Cu</td></tr>
+<tr><td>段高と理論段数</td><td>H=0.2000 mm・N=1250.0000段・√N=35.3553</td><td>N=L/H</td></tr>
+<tr><td>ピーク幅</td><td>wA=33.9411 s・wB=40.7294 s・σA=8.4853 s・σB=10.1823 s</td><td>w=4tR/√N</td></tr>
+</table>
+<svg class="fig" data-scene="scene-chromatographyAuditMap-plates" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="理論段数Nの監査。3項は0.0500・0.1000・0.0500mm、H0.2000mm・N1250.0000・√N35.3553、wA33.9411s・wB40.7294s・σA8.4853s。"></svg>
+<script type="application/json" id="scene-chromatographyAuditMap-plates">{"type":"chromatographyAuditMap","L":250,"u":2.5,"kA":2,"kB":2.6,"vdA":0.05,"vdB":0.25,"vdC":0.02,"phase":"plates"}</script>
+<p>理論段数の監査をします。決め手は「段高Hが幅を決める」ことです。3項の和からN、Nから幅へ進む往復と、遅いピークほど広いという判定が監査点です。監査の手順は「H=A+B/u+Cuと言ったか」「wはtRに比例すると言ったか」です。次の④では、2ピークの分離度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>H=0.2000 mm、N=1250.0000段、wA=33.9411 s、wB=40.7294 sです。次の④では、分離度Rsを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 3項は0.0500・0.1000・0.0500mmでH=0.2000mm、N=1250.0000段・√N=35.3553、wA=33.9411s・wB=40.7294s・σA=8.4853s・σB=10.1823sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 分離度Rsの監査：近似式では判定が反転する</h2>
+<p>分離度を監査します。ピーク間隔はΔtR=60.0 s、幅の和はwA+wB=74.6705 sなので、厳密な分離度Rs=2ΔtR/(wA+wB)=1.6071で、基準1.5以上を満たしベースライン分離です。ところが教科書の近似式(√N/4)((α−1)/α)(kB/(1+kB))では1.4731となり、1.5未満と判定が反転します。近似式は2ピークの幅が等しいとみなす近似で、ここでは幅が33.9411 sと40.7294 sと違うためずれます。判定は近似式ではなく、厳密な幅から行うことが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分離度（厳密）</td><td>Rs=1.6071（基準1.5以上）</td><td>Rs=2ΔtR/(wA+wB)</td></tr>
+<tr><td>分離度（近似式）</td><td>1.4731（1.5未満に見える）</td><td>判定が反転する</td></tr>
+<tr><td>間隔と幅</td><td>ΔtR=60.0000 s・wA=33.9411 s・wB=40.7294 s・和74.6705 s</td><td>幅は等しくない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-chromatographyAuditMap-resolution" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="分離度Rsの監査。Rs厳密1.6071・近似式1.4731・基準1.5000、ΔtR60.0000s・wA33.9411s・wB40.7294s、α1.3000・kB2.6000・√N35.3553。"></svg>
+<script type="application/json" id="scene-chromatographyAuditMap-resolution">{"type":"chromatographyAuditMap","L":250,"u":2.5,"kA":2,"kB":2.6,"vdA":0.05,"vdB":0.25,"vdC":0.02,"phase":"resolution"}</script>
+<p>分離度の監査をします。決め手は「近似式では判定が反転する」ことです。厳密値1.6071と近似値1.4731が基準1.5を挟む判定が監査点です。監査の手順は「判定は厳密な幅からと言ったか」です。次の⑤では、流速を変えるとHとRsがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Rs=1.6071（厳密）、近似式では1.4731です。次の⑤では、流速と段高Hを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ ΔtR=60.0000s・幅の和74.6705sでRs=1.6071≥1.5とベースライン分離、近似式では1.4731<1.5と判定が反転するので判定は厳密な幅から行うを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 流速と段高Hの監査：流速はHを通してだけRsを壊す</h2>
+<p>流速と段高を監査します。Hが最小になる最適流速はu_opt=√(B/C)=3.5355 mm/sで、Hmin=0.1914 mm、Nmax=1306.0194段、Rs=1.6427、tM=70.7107 sです。流速を2倍（u=5.00 mm/s）にするとB/u項とCu項が入れ替わってH=0.2000 mmのまま、NもRs=1.6071も変わらず、時間だけが半分（tRB=180.0 s）になります。流速4倍でも0.5倍でもH=0.2750 mm、N=909.0909段、Rs=1.3705と1.5を割り、ベースライン分離を失います。kもαも変わらないのに、流速はHを通してだけ分離を壊すことが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>最適流速</td><td>u_opt=3.5355 mm/s・Hmin=0.1914 mm・Nmax=1306.0194段・Rs=1.6427・tM=70.7107 s</td><td>u_opt=√(B/C)</td></tr>
+<tr><td>流速×2</td><td>H=0.2000 mm・N=1250.0000段・Rs=1.6071・tRB=180.0000 s</td><td>B/u項とCu項が入れ替わる</td></tr>
+<tr><td>流速×4・×0.5</td><td>どちらもH=0.2750 mm・N=909.0909段・Rs=1.3705<1.5</td><td>k・αは不変</td></tr>
+</table>
+<svg class="fig" data-scene="scene-chromatographyAuditMap-flow" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="流速と段高Hの監査。u_opt3.5355mm/s・Hmin0.1914mm・Rs1.6427、流速×2でH0.2000mm・Rs1.6071・tRB180.0000s、流速×4でH0.2750mm・Rs1.3705・×0.5も1.3705。"></svg>
+<script type="application/json" id="scene-chromatographyAuditMap-flow">{"type":"chromatographyAuditMap","L":250,"u":2.5,"kA":2,"kB":2.6,"vdA":0.05,"vdB":0.25,"vdC":0.02,"phase":"flow"}</script>
+<p>流速の監査をします。決め手は「流速はHを通してだけRsを壊す」ことです。×2ではHが変わらず×4と×0.5では同じHになる往復と、Rsが1.5を割る判定が監査点です。監査の手順は「kとαは流速で変わらないと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>u_opt=3.5355 mm/s、Hmin=0.1914 mm、流速×4でRs=1.3705です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ u_opt=3.5355mm/s・Hmin=0.1914mm・Nmax=1306.0194段・Rs=1.6427・tM=70.7107s、流速×2はH=0.2000mm・Rs=1.6071・tRB=180.0000s、流速×4と×0.5はH=0.2750mm・N=909.0909段・Rs=1.3705<1.5を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：最小点と最大点が流速を読む</h2>
+<p>グラフを監査します。Aは段高H−流速u図で、u=1.25 mm/sで0.2750 mm、u=2.50 mm/sで0.2000 mm、u=10.0 mm/sで0.2750 mmと、最適流速3.5355 mm/sで最小0.1914 mmになるU字です。Bはクロマトグラムで、ピークAは300.0000 s、ピークBは360.0000 sに立ち、Bの方が幅広く低くなります。CはtRB−流速u図で、720.0000 s、360.0000 s、90.0000 sと流速に反比例します。Dは分離度Rs−流速u図で、1.3705、1.6071、1.3705と最適流速で最大1.6427になる山形です。最小点と最大点の位置そのものが流速の選び方を読み取る監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: H−u</td><td>0.2750 mm・0.2000 mm・0.2750 mm（最小0.1914 mm）</td><td>U字</td></tr>
+<tr><td>B: クロマトグラム</td><td>ピーク300.0000 s・360.0000 s</td><td>Bは幅広く低い</td></tr>
+<tr><td>C: tRB−u</td><td>720.0000 s・360.0000 s・90.0000 s</td><td>反比例</td></tr>
+<tr><td>D: Rs−u</td><td>1.3705・1.6071・1.3705（最大1.6427）</td><td>山形</td></tr>
+</table>
+<svg class="fig" data-scene="scene-chromatographyAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはH−u（0.2750mm・0.2000mm・0.2750mm）、Bはクロマトグラム（300.0000s・360.0000s）、CはtRB−u（720.0000s・360.0000s・90.0000s）、DはRs−u（1.3705・1.6071・1.3705）。"></svg>
+<script type="application/json" id="scene-chromatographyAuditMap-graph">{"type":"chromatographyAuditMap","L":250,"u":2.5,"kA":2,"kB":2.6,"vdA":0.05,"vdB":0.25,"vdC":0.02,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。AのU字の判定、Bのピーク位置の判定、Dの山形の判定が監査点です。監査の手順は「Hの最小とRsの最大は同じ流速と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点0.2750 mm、Bの点360.0000 s、Cの点720.0000 s、Dの点1.6071です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはH0.2750・0.2000・0.2750mmのU字（最小0.1914mm）、Bはピーク300.0000・360.0000s、CはtRB720.0000・360.0000・90.0000s、DはRs1.3705・1.6071・1.3705の山形（最大1.6427）を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：定義・幅・流速の取り違え</h2>
+<p>罠を監査します。罠①はk=tR/tMとすることです。3.0000ではなく2.0000です。罠②はα=tRB/tRAとすることです。1.2000ではなく1.3000です。罠③は半値幅w½,A=19.9813 sをN=16(tR/w)²に入れることです。3606.7376ではなく1250.0000段で、半値幅の係数は5.54です。罠④はRs近似式で判定することです。1.4731ではなく厳密には1.6071です。罠⑤は流速×2でHも半分とすることです。0.1000 mmではなく0.2000 mmです。罠⑥は速いほど分離するとすることです。流速×4では1.6071ではなく1.3705です。罠⑦はRf=1/kとすることです。0.5000ではなく0.3333です。罠⑧はL×2でRsも2倍とすることです。3.2141ではなく2.2727です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①k=tR/tM</td><td>3.0000（正2.0000）</td><td>1+kがtR/tM</td></tr>
+<tr><td>②α=tRB/tRA</td><td>1.2000（正1.3000）</td><td>αはkの比</td></tr>
+<tr><td>③半値幅で16式</td><td>3606.7376（正1250.0000）</td><td>半値幅の係数は5.54</td></tr>
+<tr><td>④Rs近似式</td><td>1.4731（正1.6071）</td><td>判定が反転する</td></tr>
+<tr><td>⑤流速×2でH半分</td><td>0.1000 mm（正0.2000 mm）</td><td>項が入れ替わる</td></tr>
+<tr><td>⑥速いほど分離</td><td>1.6071（正1.3705）</td><td>Hが増える</td></tr>
+<tr><td>⑦Rf=1/k</td><td>0.5000（正0.3333）</td><td>Rf=1/(1+k)</td></tr>
+<tr><td>⑧L×2でRs2倍</td><td>3.2141（正2.2727）</td><td>√2倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-chromatographyAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①3.0000対2.0000、②1.2000対1.3000、③3606.7376対1250.0000、④1.4731対1.6071、⑤0.1000mm対0.2000mm、⑥1.6071対1.3705、⑦0.5000対0.3333、⑧3.2141対2.2727。"></svg>
+<script type="application/json" id="scene-chromatographyAuditMap-trap">{"type":"chromatographyAuditMap","L":250,"u":2.5,"kA":2,"kB":2.6,"vdA":0.05,"vdB":0.25,"vdC":0.02,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。定義・幅・流速という取り違えの種類の往復が監査点です。監査の手順は「kはtR/tM−1と言ったか」「幅の定義を確かめたか」「流速はHで見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは3606.7376・1.4731、正しい値は1250.0000・1.6071です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ k=tR/tMで3.0000として（正2.0000）、α=tRB/tRAで1.2000として（正1.3000）、半値幅19.9813sを16式に入れて3606.7376として（正1250.0000）、Rs近似式1.4731として（正1.6071）、流速×2でH0.1000mmとして（正0.2000mm）、速いほど分離で1.6071として（正1.3705）、Rf=1/kで0.5000として（正0.3333）、L×2でRs3.2141として（正2.2727）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：保持時間と幅からkとNへ戻る</h2>
+<p>逆算測定を監査します。観測したtM=100.0 s、tRA=300.0 s、tRB=360.0 sからはkA=tRA/tM−1=2.0000、kB=2.6000、α=1.3000と逆算できます。観測した幅wA=33.9411 sからはN=16(tRA/wA)²=1250.0000段、H=L/N=0.2000 mmと戻ります。Rs=1.5に必要な段数はNreq=1089.0000段、同じHなら必要なカラム長はLreq=217.8000 mmで、現在の250 mmには余裕があります。保持時間がkを、幅がNを決めることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>kとαの逆算</td><td>kA=2.0000・kB=2.6000・α=1.3000</td><td>k=tR/tM−1</td></tr>
+<tr><td>NとHの逆算</td><td>N=1250.0000段・H=0.2000 mm</td><td>N=16(tR/w)²</td></tr>
+<tr><td>必要な段数と長さ</td><td>Nreq=1089.0000段・Lreq=217.8000 mm（現在250 mm）</td><td>余裕がある</td></tr>
+</table>
+<svg class="fig" data-scene="scene-chromatographyAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。逆算kA2.0000・kB2.6000・α1.3000、逆算N1250.0000・H0.2000mm・必要N1089.0000、必要L217.8000mm・現在のL250.0000mm・目標Rs1.5000。"></svg>
+<script type="application/json" id="scene-chromatographyAuditMap-inverse">{"type":"chromatographyAuditMap","L":250,"u":2.5,"kA":2,"kB":2.6,"vdA":0.05,"vdB":0.25,"vdC":0.02,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。保持時間からk、幅からNへ戻る往復と、必要長217.8000 mmが現在より短い判定が監査点です。監査の手順は「k=tR/tM−1と言ったか」「N=16(tR/w)²のwは基準幅と言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算kAは2.0000、逆算Nは1250.0000段、必要Lは217.8000 mmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ tM・tRからkA=2.0000・kB=2.6000・α=1.3000、wAからN=1250.0000段・H=0.2000mm、Rs=1.5にはNreq=1089.0000段・Lreq=217.8000mmで現在の250mmに余裕があるを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：kを増やしても上限がある</h2>
+<p>変化と極限を監査します。溶媒を弱くしてkを1.5倍（3.00と3.90、αは同じ）にするとtRは400.0 sと490.0 s、Rs=1.7876と上がりますが、伸びは鈍ります。溶媒を強くしてkを0.5倍（1.00と1.30）にするとtRは200.0 sと230.0 s、Rs=1.2333と1.5を割ります。カラムを2倍長くするとN=2500段、Rs=2.2727（√2倍）ですがtRB=720.0 sと時間も2倍です。αとNを固定してk→∞としてもRsは(√N/2)(α−1)/(α+1)=2.3058が上限で、時間だけが発散します。α→1ではRs→0です。保持を伸ばす効果には上限があることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>弱い溶媒（k×1.5）</td><td>tR=400.0000・490.0000 s・Rs=1.7876</td><td>伸びは鈍る</td></tr>
+<tr><td>強い溶媒（k×0.5）</td><td>tR=200.0000・230.0000 s・Rs=1.2333<1.5</td><td>分離を失う</td></tr>
+<tr><td>カラムL×2</td><td>N=2500.0000段・Rs=2.2727・tRB=720.0000 s</td><td>√2倍・時間2倍</td></tr>
+<tr><td>極限</td><td>k→∞でRs→2.3058が上限・α→1でRs→0</td><td>時間は発散</td></tr>
+</table>
+<svg class="fig" data-scene="scene-chromatographyAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。弱い溶媒Rs1.7876・強い溶媒Rs1.2333・基準Rs1.6071、tRBは490.0000s・230.0000s・L×2で720.0000s、L×2 Rs2.2727・k→∞上限2.3058・L×2 N2500.0000。"></svg>
+<script type="application/json" id="scene-chromatographyAuditMap-vary">{"type":"chromatographyAuditMap","L":250,"u":2.5,"kA":2,"kB":2.6,"vdA":0.05,"vdB":0.25,"vdC":0.02,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「kを増やしても上限がある」ことです。弱い溶媒でRs=1.7876、強い溶媒で1.2333になる往復と、上限2.3058の判定が監査点です。監査の手順は「αが同じでもkでRsは変わると言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>保持係数と理論段数が分離を切り分けます。kとαが保持と間隔を、Nが幅を、流速はHを通してだけ分離を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 弱い溶媒（k×1.5）はtR=400.0000・490.0000s・Rs=1.7876、強い溶媒（k×0.5）はtR=200.0000・230.0000s・Rs=1.2333<1.5、L×2はN=2500.0000段・Rs=2.2727・tRB=720.0000s、k→∞でもRsは2.3058が上限で時間は発散しα→1でRs→0を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：クロマトグラフィーを監査しました。②保持係数kでは、kはtR/tM−1であることを見ました。③理論段数Nでは、段高Hが幅を決めることを見ました。④分離度Rsでは、近似式では判定が反転することを見ました。⑤流速と段高Hでは、流速はHを通してだけRsを壊すことを見ました。⑥グラフでは、最小点と最大点が流速を読むことを見ました。⑦罠では、定義・幅・流速など8つの取り違えを数値で見ました。⑧逆算では、保持時間と幅からkとNへ戻る往復を見ました。⑨変化と極限では、kを増やしてもRsには上限があることを見ました。保持係数と理論段数が分離を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="partition-extraction-audit-map.html">組み合わせ問題NF：切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NFとは違い、NFは2相間の分配で物質を移す監査で、本問はカラム内での保持の差とピーク幅が分離を決める監査です。分配・保持の比で切り分ける点は共通です）、<a href="diffusion-audit-map.html">組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MTとは違い、MTは濃度差が拡散流を決める監査で、本問は保持係数と段高が保持時間と幅を決める監査です。拡散がピークの広がりに関わる点は共通です）</p>
+<p>前問：<a href="partition-extraction-audit-map.html">組み合わせ問題NF：切り分けマップ第191問 分配と溶媒抽出の監査——分配係数と体積比が切り分ける：切り分けマップ→Kと体積比の監査→繰り返し抽出の監査→pHと分配比Dの監査→分離と逆抽出の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboChromatographyAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
