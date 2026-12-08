@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>拡散と濃度勾配を監査します。設定は、濃度 C<sub>1</sub> = 100 mol/m<sup>3</sup> の側と C<sub>2</sub> = 0 mol/m<sup>3</sup> の側を、厚さ L = 1.0×10<sup>−3</sup> m（1 mm）、面積 A = 1.0×10<sup>−4</sup> m<sup>2</sup> の膜で隔てた系です。液体中の拡散係数は D = 1.0×10<sup>−9</sup> m<sup>2</sup>/s（与件）、気体中では D = 2.0×10<sup>−5</sup> m<sup>2</sup>/s（与件）とします。2層の膜では第2層 D<sub>2</sub> = 2.0×10<sup>−9</sup> m<sup>2</sup>/s、厚さ L<sub>2</sub> = 2.0×10<sup>−3</sup> m、分配係数 K = 0.5（与件）を使います。アインシュタイン関係の監査では温度 T = 300 K、粘度 η = 1.0×10<sup>−3</sup> Pa·s、粒子半径 r = 1.0×10<sup>−9</sup> m、ボルツマン定数 k = 1.38×10<sup>−23</sup> J/K（与件）を使います。流れは1次元とし、膜を通る定常の拡散と、境界の影響を受けない広がりでの二乗平均変位を切り分けて扱います。求めるものは、(1) フィック第1法則、(2) 拡散距離と時間、(3) 膜透過と直列、(4) アインシュタイン関係、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、粒子流束は <strong>1.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s)</strong>、1 mm を拡散する時間は液体で <strong>500.0000 s</strong>、2層直列の界面濃度は <strong>50.0000 mol/m<sup>3</sup></strong>、アインシュタイン関係の D は <strong>2.1963×10<sup>−10</sup> m<sup>2</sup>/s</strong> です。核心は、<strong>濃度差が粒子流を切り分ける</strong>という切り分けです。MS（熱伝導と断熱）とは違い、MSは温度差が熱流を決める監査で、本問は濃度差が粒子の流れを決める監査です。数学は同じ形（流束＝係数×勾配）でも、橋渡し量は ΔT・k・R・P・q・界面温度から ΔC・D・J・界面濃度へ替わります。MO（粘性と管流）とは違い、MOは圧力差が体積流量を決める監査で、本問は圧力差なしに濃度勾配だけで生じる正味の流れの監査です。粘度 η は MO では管流の抵抗として、本問ではアインシュタイン関係の分母（粒子の抗力）として現れます。IE（気体の分子運動論）とは違い、IEは分子の運動から圧力と速さを導く監査で、本問はそのランダムな運動に濃度勾配が重なったときの正味の流れの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「拡散の時間は距離に比例する」こと</strong>です。時間は距離の2乗に比例し、1 cm では5000.0000 s ではなく50000.0000 s（1 mm の100.0000倍）かかります。2つ目は、<strong>「気体の D が20000倍なら広がる距離も20000倍」と思うこと</strong>です。距離は D の平方根で効くため、141.4214倍にとどまります。3つ目は、<strong>「濃度がゼロでなければ流れがある」こと</strong>です。効くのは濃度そのものではなく濃度差であり、両側とも100 mol/m<sup>3</sup> なら分子は動き続けても正味の粒子流束は0です。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、フィック第1法則 J = −D·dC/dx（大きさは J = DΔC/L、定常・1次元）、物質量の速度 J·A、定常での直線の濃度分布、1次元の二乗平均変位 √(2Dt) と到達時間 t = x<sup>2</sup>/(2D)、拡散の抵抗 L/D と直列の和、界面での J の連続と濃度降下の比（降下は抵抗の比で分かれる）、透過係数 P = D/L と分配を入れた K·P、アインシュタイン関係 D = kT/(6πηr)（球形粒子のストークス抗力 6πηr を使う）、グレアムの法則（速さの比はモル質量の平方根の逆比）、です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>粒子流束Jと速度</td><td>1.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s)・1.0000×10<sup>−8</sup> mol/s</td><td>DΔC/L・J·A</td></tr>
+<tr><td>拡散距離と時間</td><td>4.4721×10<sup>−5</sup> m（1 s）・500.0000 s（1 mm）</td><td>√(2Dt)・x²/(2D)</td></tr>
+<tr><td>2層直列</td><td>J=5.0000×10<sup>−5</sup>・界面50.0000 mol/m<sup>3</sup></td><td>抵抗L/Dの和</td></tr>
+<tr><td>透過係数P</td><td>1.0000×10<sup>−6</sup> m/s（K=0.5で5.0000×10<sup>−7</sup>）</td><td>D/L・K·P</td></tr>
+<tr><td>アインシュタインのD</td><td>2.1963×10<sup>−10</sup> m<sup>2</sup>/s</td><td>kT/(6πηr)</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="heat-conduction-audit-map.html">組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MSとは違い、MSは温度勾配が熱流を決める監査で、本問は濃度勾配が粒子流を決める監査です。流束＝係数×勾配と直列の抵抗の代数は同じで、橋渡し量が替わります）、<a href="viscosity-pipe-flow-audit-map.html">組み合わせ問題MO：切り分けマップ第174問 粘性と管流の監査——圧力差が流量を切り分ける：切り分けマップ→粘性の監査→ポアズイユ流の監査→力の釣り合いとレイノルズ数の監査→管の抵抗の監査→終端速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MOとは違い、MOは圧力差が体積流量を決める監査で、本問は圧力差なしの正味の流れの監査です。η は MO の管流の抵抗から、本問では粒子の抗力 6πηr のスライスに引き継ぎます）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（IEとは違い、IEは分子の運動から圧力と速さを導く監査で、本問はランダムな運動に濃度勾配が重なった正味の流れの監査です。勾配がなければ正味は0でも、IEの分子の運動は止まりません）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①でフィック第1法則を監査します。②で拡散距離と時間を監査します。③で膜透過と直列を監査します。④でアインシュタイン関係を監査します。⑤でグラフを監査します。⑥で罠8つを監査します。⑦で逆算します。⑧で変化と極限を監査します。矢印に書いた量が橋渡し量です。J・D・C・x・t・P・η・r・T の9つの橋渡し量が8つの監査をつなぎます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①フィック第1法則の監査</td><td>J=DΔC/L</td><td>J=1.0000×10<sup>−4</sup></td><td><strong>1.0000×10<sup>−4</sup></strong></tr>
+<tr><td>②拡散距離と時間の監査</td><td>√(2Dt)・t=x²/(2D)</td><td>500.0000 s</td><td><strong>500.0000</strong></td></tr>
+<tr><td>③膜透過と直列の監査</td><td>抵抗L/Dの和・P=D/L</td><td>界面50.0000</td><td><strong>50.0000</strong></td></tr>
+<tr><td>④アインシュタイン関係の監査</td><td>D=kT/(6πηr)</td><td>2.1963×10<sup>−10</sup></td><td><strong>2.1963×10<sup>−10</sup></strong></tr>
+<tr><td>⑤グラフの監査</td><td>直線・平方根・双曲線</td><td>傾き1.0000×10<sup>−6</sup></td><td><strong>1.0000×10<sup>−6</sup></strong></tr>
+<tr><td>⑥罠の監査</td><td>誤りと正しい値の対</td><td>8組の倍率</td><td><strong>10.0000</strong></td></tr>
+<tr><td>⑦逆算測定</td><td>往復で元の量へ</td><td>D=1.0000×10<sup>−9</sup></td><td><strong>1.0000×10<sup>−9</sup></strong></tr>
+<tr><td>⑧変化と極限の監査</td><td>L×2・t×4・r半分</td><td>J=5.0000×10<sup>−5</sup></td><td><strong>5.0000×10<sup>−5</sup></strong></tr>
+</table>
+
+<svg class="fig" data-scene="scene-diffusionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。1.0000×10⁻⁴、4.4721×10⁻⁵、5.0000×10⁻⁵、2.1963×10⁻¹⁰、1.0000×10⁻⁶、罠10.0000倍、逆算1.0000×10⁻⁹、5.0000×10⁻⁵と橋渡し量の棒（粒子流束J・拡散距離・界面C・D）。"></svg>
+<script type="application/json" id="scene-diffusionAuditMap-map">{"type":"diffusionAuditMap","Dliq":1e-9,"Dgas":2e-5,"C1":100,"C2":0,"L":0.001,"A":0.0001,"T":300,"eta":0.001,"r":1e-9,"kB":1.38e-23,"D2l":2e-9,"L2l":0.002,"Kpart":0.5,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① フィック第1法則の監査：濃度差は粒子流で効く</h2>
+<p>フィック第1法則を監査します。定常で1次元の拡散では粒子流束は J = DΔC/L で、ΔC = 100 mol/m<sup>3</sup>、L = 1.0×10<sup>−3</sup> m の膜は J = 1.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s) の粒子流を通します。面積 A = 1.0×10<sup>−4</sup> m<sup>2</sup> を掛けた物質量の速度は1.0000×10<sup>−8</sup> mol/s です。切り分けの核心は、効くのが濃度 C そのものではなく濃度差 ΔC であることです。C<sub>2</sub> = 50 mol/m<sup>3</sup> にして ΔC を半分にすれば J は5.0000×10<sup>−5</sup> mol/(m<sup>2</sup>·s) と半分になり、傾き dJ/dΔC = D/L = 1.0000×10<sup>−6</sup> m/s が比例の係数です。定常の濃度分布は直線で、膜の4分の1の位置では75.0000 mol/m<sup>3</sup>、中央では50.0000 mol/m<sup>3</sup>、4分の3では25.0000 mol/m<sup>3</sup> です。濃度勾配は1.0000×10<sup>5</sup> mol/m<sup>4</sup> で、D を掛けると J に戻ります。面積を2倍にすれば速度は2.0000×10<sup>−8</sup> mol/s になりますが J は変わりません。全体のスライスと単位面積のスライスは別であり、J×A の往復が監査点です。同じ膜が気体中（D = 2.0×10<sup>−5</sup> m<sup>2</sup>/s）なら J = 2.0000 mol/(m<sup>2</sup>·s)、速度は2.0000×10<sup>−4</sup> mol/s と20000.0000倍になります。拡散の抵抗で書けば L/D = 1.0000×10<sup>6</sup> s/m で、ΔC を割ると J に戻ります。なお直線の定常分布は、距離 L を拡散する時間の目安500.0000 s 程度が過ぎた先の姿です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Jと速度</td><td>1.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s)・1.0000×10<sup>−8</sup> mol/s</td><td>DΔC/L・J·A</td></tr><tr><td>ΔC半分と傾き</td><td>5.0000×10<sup>−5</sup>・1.0000×10<sup>−6</sup> m/s</td><td>比例・D/L</td></tr><tr><td>分布と勾配</td><td>75.0000・50.0000・25.0000 mol/m<sup>3</sup>・1.0000×10<sup>5</sup> mol/m<sup>4</sup></td><td>直線・ΔC/L</td></tr><tr><td>気体と抵抗</td><td>J=2.0000・L/D=1.0000×10<sup>6</sup> s/m</td><td>DgasΔC/L・L/D</td></tr>
+</table>
+<svg class="fig" data-scene="scene-diffusionAuditMap-fick" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="フィック第1法則の監査。J=1.0000×10⁻⁴、ΔC半分で5.0000×10⁻⁵、速度1.0000×10⁻⁸mol/s、傾き1.0000×10⁻⁶m/s、C(L/4)=75.0000。"></svg>
+<script type="application/json" id="scene-diffusionAuditMap-fick">{"type":"diffusionAuditMap","Dliq":1e-9,"Dgas":2e-5,"C1":100,"C2":0,"L":0.001,"A":0.0001,"T":300,"eta":0.001,"r":1e-9,"kB":1.38e-23,"D2l":2e-9,"L2l":0.002,"Kpart":0.5,"phase":"fick"}</script>
+<p>フィック第1法則の監査をします。決め手は「ΔCとCの切り分け」と「Jと速度の切り分け」です。勾配に D を掛けると J に戻る往復と、J×A が速度に戻る往復が監査点です。監査の手順は「効くのはΔCと言ったか」「JはAによらないと言ったか」です。次の②では、粒子が時間とともにどれだけ広がるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>J = 1.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s)、傾き P = 1.0000×10<sup>−6</sup> m/s、抵抗 L/D = 1.0000×10<sup>6</sup> s/mです。次の②では、拡散距離と時間を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① J=1.0000×10⁻⁴mol/(m²·s)、速度1.0000×10⁻⁸mol/s、ΔC半分で5.0000×10⁻⁵（傾き1.0000×10⁻⁶m/s）、分布75.0000・50.0000・25.0000mol/m³と勾配1.0000×10⁵mol/m⁴、気体でJ=2.0000、A×2で速度2.0000×10⁻⁸mol/sを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>② 拡散距離と時間の監査：時間は距離の2乗で効く</h2>
+<p>拡散距離と時間を監査します。境界の影響を受けない1次元の広がりでは、粒子の二乗平均変位は √(2Dt) です。液体（D = 1.0×10<sup>−9</sup> m<sup>2</sup>/s）では1 s で4.4721×10<sup>−5</sup> m、100 s で4.4721×10<sup>−4</sup> m、3600 s で2.6833×10<sup>−3</sup> m まで広がります。時間を100.0000倍にして距離は10.0000倍です。逆に距離 x へ届く時間は t = x<sup>2</sup>/(2D) で、0.1 mm では5.0000 s、1 mm では500.0000 s、1 cm では50000.0000 s です。距離が10.0000倍で時間は100.0000倍になることが、拡散が遅い理由です。気体（D = 2.0×10<sup>−5</sup> m<sup>2</sup>/s）では1 s で6.3246×10<sup>−3</sup> m、1 mm へは0.0250 s、1 cm へは2.5000 s です。D の比は20000.0000倍でも、同じ時間の距離の比はその平方根の141.4214倍にとどまります。√(Dt) と √(2Dt) の取り違えは1.4142倍の誤りになります（3.1623×10<sup>−5</sup> m 対4.4721×10<sup>−5</sup> m）。距離の往復 √(2Dt) と時間の往復 x<sup>2</sup>/(2D) が互いに戻ることが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>距離（液体）</td><td>4.4721×10<sup>−5</sup>・4.4721×10<sup>−4</sup>・2.6833×10<sup>−3</sup> m</td><td>√(2Dt)・1/100/3600 s</td></tr><tr><td>時間（液体）</td><td>5.0000・500.0000・50000.0000 s</td><td>x²/(2D)・0.1mm/1mm/1cm</td></tr><tr><td>気体</td><td>6.3246×10<sup>−3</sup> m・0.0250 s・2.5000 s</td><td>Dの比20000.0000・距離の比141.4214</td></tr>
+</table>
+<svg class="fig" data-scene="scene-diffusionAuditMap-length" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="拡散距離と時間の監査。距離は4.4721×10⁻⁵m、4.4721×10⁻⁴m、2.6833×10⁻³m、時間は500.0000sと0.0250s。"></svg>
+<script type="application/json" id="scene-diffusionAuditMap-length">{"type":"diffusionAuditMap","Dliq":1e-9,"Dgas":2e-5,"C1":100,"C2":0,"L":0.001,"A":0.0001,"T":300,"eta":0.001,"r":1e-9,"kB":1.38e-23,"D2l":2e-9,"L2l":0.002,"Kpart":0.5,"phase":"length"}</script>
+<p>拡散距離と時間の監査をします。決め手は「平方根と2乗の切り分け」です。距離が時間の平方根に比例する往復と、時間が距離の2乗に比例する往復が監査点です。監査の手順は「距離は√tと言ったか」「時間はx²と言ったか」「気体の距離の比は141.4214と言ったか」です。次の③では、膜が2層になったときの透過を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>1 mm の到達時間500.0000 s、距離の比141.4214、D の比20000.0000です。次の③では、膜透過と直列を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 距離4.4721×10⁻⁵m（1s）・4.4721×10⁻⁴m（100s）・2.6833×10⁻³m（3600s）、時間5.0000s（0.1mm）・500.0000s（1mm）・50000.0000s（1cm）で距離10倍に時間100倍、気体は6.3246×10⁻³m・0.0250s・2.5000sで距離の比141.4214、√(Dt)との比1.4142を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>③ 膜透過と直列の監査：抵抗が加わり、界面が決まる</h2>
+<p>膜透過と直列を監査します。第1層（D<sub>1</sub> = 1.0×10<sup>−9</sup> m<sup>2</sup>/s、L<sub>1</sub> = 1.0×10<sup>−3</sup> m）の抵抗は L<sub>1</sub>/D<sub>1</sub> = 1.0000×10<sup>6</sup> s/m、第2層（D<sub>2</sub> = 2.0×10<sup>−9</sup> m<sup>2</sup>/s、L<sub>2</sub> = 2.0×10<sup>−3</sup> m）の抵抗も1.0000×10<sup>6</sup> s/m です。直列では抵抗が加わり、合計2.0000×10<sup>6</sup> s/m、粒子流束は J = 5.0000×10<sup>−5</sup> mol/(m<sup>2</sup>·s) と単層の半分になります。定常では界面に粒子がたまらないため J は両層で連続し、濃度降下は抵抗の比で分かれます。抵抗が等しいため降下は50.0000と50.0000 mol/m<sup>3</sup>、界面濃度は50.0000 mol/m<sup>3</sup> です。濃度勾配は第1層5.0000×10<sup>4</sup> mol/m<sup>4</sup>、第2層2.5000×10<sup>4</sup> mol/m<sup>4</sup> で、その比2.0000は D の逆比です。透過係数は P = D/L = 1.0000×10<sup>−6</sup> m/s、分配係数 K = 0.5 を入れると5.0000×10<sup>−7</sup> m/s、粒子流束は5.0000×10<sup>−5</sup> mol/(m<sup>2</sup>·s) です。抵抗が等しくない場合も見ます。L<sub>2</sub> を2倍にすると J = 3.3333×10<sup>−5</sup> mol/(m<sup>2</sup>·s)、第2層の降下が66.6667 mol/m<sup>3</sup> となり界面濃度は66.6667 mol/m<sup>3</sup> です（中点の50.0000ではありません）。逆に L<sub>1</sub> を2倍にすれば界面濃度は33.3333 mol/m<sup>3</sup> です。界面濃度は、どちらの層の抵抗が大きいかで決まります。J×抵抗の合計が ΔC = 100 mol/m<sup>3</sup> に戻る往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>抵抗とJ</td><td>1.0000×10<sup>6</sup>・1.0000×10<sup>6</sup>・合計2.0000×10<sup>6</sup> s/m・5.0000×10<sup>−5</sup></td><td>L/D・ΔC/合計</td></tr><tr><td>界面と降下</td><td>50.0000 mol/m<sup>3</sup>・降下50.0000/50.0000</td><td>抵抗の比</td></tr><tr><td>勾配</td><td>5.0000×10<sup>4</sup>・2.5000×10<sup>4</sup> mol/m<sup>4</sup>（比2.0000）</td><td>J/D・Dの逆比</td></tr><tr><td>Pと変化</td><td>1.0000×10<sup>−6</sup> m/s・K·P=5.0000×10<sup>−7</sup>・L2×2で界面66.6667</td><td>D/L・K·P</td></tr>
+</table>
+<svg class="fig" data-scene="scene-diffusionAuditMap-series" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="膜透過と直列の監査。界面濃度50.0000、勾配5.0000×10⁴と2.5000×10⁴、J=5.0000×10⁻⁵、P=1.0000×10⁻⁶m/s。"></svg>
+<script type="application/json" id="scene-diffusionAuditMap-series">{"type":"diffusionAuditMap","Dliq":1e-9,"Dgas":2e-5,"C1":100,"C2":0,"L":0.001,"A":0.0001,"T":300,"eta":0.001,"r":1e-9,"kB":1.38e-23,"D2l":2e-9,"L2l":0.002,"Kpart":0.5,"phase":"series"}</script>
+<p>膜透過と直列の監査をします。決め手は「抵抗の比と勾配の比」です。降下の比が抵抗の比になる往復、勾配の比が D の逆比2.0000になる往復が監査点です。監査の手順は「Jは連続と言ったか」「界面は抵抗の比で決まると言ったか」「P=D/Lと言ったか」です。次の④では、D そのものが何で決まるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>界面濃度50.0000 mol/m<sup>3</sup>、P = 1.0000×10<sup>−6</sup> m/s、抵抗の合計2.0000×10<sup>6</sup> s/mです。次の④では、アインシュタイン関係を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 抵抗1.0000×10⁶・1.0000×10⁶s/m（合計2.0000×10⁶）、J=5.0000×10⁻⁵、降下50.0000/50.0000で界面50.0000mol/m³、勾配5.0000×10⁴・2.5000×10⁴mol/m⁴（比2.0000）、P=1.0000×10⁻⁶m/s・K·P=5.0000×10⁻⁷m/s、L2×2で界面66.6667・L1×2で33.3333を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>④ アインシュタイン関係の監査：熱運動と抗力の比がDを決める</h2>
+<p>アインシュタイン関係を監査します。球形粒子の拡散係数は D = kT/(6πηr) で、分子の kT = 4.1400×10<sup>−21</sup> J が熱運動の強さ、分母の6πηr = 1.8850×10<sup>−11</sup> N·s/m が粘性による抗力の係数です。T = 300 K、η = 1.0×10<sup>−3</sup> Pa·s、r = 1.0×10<sup>−9</sup> m では D = 2.1963×10<sup>−10</sup> m<sup>2</sup>/s です。与件の液体の D = 1.0×10<sup>−9</sup> m<sup>2</sup>/s の0.2196倍で、この D で1 mm を拡散する時間は2276.5164 s です。D は r に反比例し、r を半分にすれば4.3927×10<sup>−10</sup> m<sup>2</sup>/s と2.0000倍、r を2倍にすれば1.0982×10<sup>−10</sup> m<sup>2</sup>/s と半分になります。D は T/η に比例し、η を固定して300 K から350 K へ上げると1.1667倍の2.5624×10<sup>−10</sup> m<sup>2</sup>/s、η を2倍にすれば半分の1.0982×10<sup>−10</sup> m<sup>2</sup>/s です。気体の比較ではグレアムの法則が効き、ヘリウム（モル質量4）と酸素（32）の速さの比は √(32/4) = 2.8284 です。D×6πηr = kT の往復が監査点です。MOの粘性がここでは抗力の分母として現れることが、2つの問題の橋渡しです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Dと部品</td><td>2.1963×10<sup>−10</sup> m<sup>2</sup>/s・kT=4.1400×10<sup>−21</sup> J・6πηr=1.8850×10<sup>−11</sup></td><td>kT/(6πηr)</td></tr><tr><td>rの効果</td><td>半分で4.3927×10<sup>−10</sup>・2倍で1.0982×10<sup>−10</sup></td><td>D∝1/r</td></tr><tr><td>Tとηの効果</td><td>350 Kで2.5624×10<sup>−10</sup>（1.1667倍）・η×2で1.0982×10<sup>−10</sup></td><td>D∝T/η</td></tr><tr><td>比較</td><td>グレアム比2.8284・与件Dの0.2196倍・1 mmに2276.5164 s</td><td>√(32/4)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-diffusionAuditMap-einstein" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="アインシュタイン関係の監査。D=2.1963×10⁻¹⁰、r半分で4.3927×10⁻¹⁰、T=350Kで2.5624×10⁻¹⁰、He/O₂=2.8284。"></svg>
+<script type="application/json" id="scene-diffusionAuditMap-einstein">{"type":"diffusionAuditMap","Dliq":1e-9,"Dgas":2e-5,"C1":100,"C2":0,"L":0.001,"A":0.0001,"T":300,"eta":0.001,"r":1e-9,"kB":1.38e-23,"D2l":2e-9,"L2l":0.002,"Kpart":0.5,"phase":"einstein"}</script>
+<p>アインシュタイン関係の監査をします。決め手は「比例と反比例の向き」です。D×6πηr = kT の往復と、r 半分で D が2.0000倍になる往復が監査点です。監査の手順は「D∝1/rと言ったか」「D∝T/ηと言ったか」「グレアム比は平方根と言ったか」です。次の⑤では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>D = 2.1963×10<sup>−10</sup> m<sup>2</sup>/s、グレアム比2.8284、T の比1.1667です。次の⑤では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ D=2.1963×10⁻¹⁰m²/s、kT=4.1400×10⁻²¹J・6πηr=1.8850×10⁻¹¹N·s/mでD×6πηr=kTの往復、r半分で4.3927×10⁻¹⁰・r×2で1.0982×10⁻¹⁰、350Kで2.5624×10⁻¹⁰（1.1667倍）・η×2で半分、グレアム比2.8284、与件Dの0.2196倍で1mmに2276.5164sを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑤ グラフの監査：直線・平方根・双曲線</h2>
+<p>グラフを監査します。Aは J−ΔC グラフで、傾き1.0000×10<sup>−6</sup> m/s の直線が (50, 0.5000)、(100, 1.0000)、(200, 2.0000)（J は×10<sup>−4</sup> mol/(m<sup>2</sup>·s)）を通ります。Bは単層の濃度分布で、点 (0, 100.0000)、(0.250, 75.0000)、(1.000, 0.0000)（横は mm、縦は mol/m<sup>3</sup>）が勾配1.0000×10<sup>5</sup> mol/m<sup>4</sup> の直線を示します。Cは拡散距離−時間グラフで、√(2Dt) の曲線が (100, 0.4472)、(900, 1.3416)、(3600, 2.6833)（横は s、縦は mm）を通ります。同じ終点へ直線で結んだ比例の線は900 s で0.6708 mm しか進まず、平方根の曲線がその上に来ることが、時間∝距離<sup>2</sup> の顔です。Dは J−L グラフで、J = DΔC/L の双曲線が (0.500, 2.0000)、(1.000, 1.0000)、(2.000, 0.5000)、(4.000, 0.2500)（横は mm）を通ります。直線・直線・平方根・双曲線という形の違いがグラフの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: J−ΔC</td><td>0.5000・1.0000・2.0000（×10<sup>−4</sup>）</td><td>傾き1.0000×10<sup>−6</sup> m/s</td></tr><tr><td>B: 濃度分布</td><td>100.0000・75.0000・0.0000 mol/m<sup>3</sup></td><td>点(0.250,75.0000)</td></tr><tr><td>C: 距離−t</td><td>0.4472・1.3416・2.6833 mm（直線は0.6708）</td><td>√(2Dt)曲線</td></tr><tr><td>D: J−L</td><td>2.0000・1.0000・0.5000・0.2500（×10<sup>−4</sup>）</td><td>双曲線・L=1で基準</td></tr>
+</table>
+<svg class="fig" data-scene="scene-diffusionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはJ−ΔCの直線（0.5000・1.0000・2.0000）、Bは濃度分布の直線（100.0000・75.0000・0.0000）、Cは距離−tの平方根曲線（0.4472・1.3416・2.6833）、DはJ−Lの双曲線（2.0000・1.0000・0.5000）。"></svg>
+<script type="application/json" id="scene-diffusionAuditMap-graph">{"type":"diffusionAuditMap","Dliq":1e-9,"Dgas":2e-5,"C1":100,"C2":0,"L":0.001,"A":0.0001,"T":300,"eta":0.001,"r":1e-9,"kB":1.38e-23,"D2l":2e-9,"L2l":0.002,"Kpart":0.5,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの傾きが P = 1.0000×10<sup>−6</sup> m/s になる往復、Cで平方根の曲線が比例の直線の上に来る判定、Dの曲線が L = 1.000 mm で基準の1.0000に戻る往復が監査点です。監査の手順は「傾きは係数と言ったか」「距離は√tと言ったか」「Jは1/Lと言ったか」です。次の⑥では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>傾き1.0000×10<sup>−6</sup> m/s、平方根の点1.3416 mm、双曲線の点0.5000です。次の⑥では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Aは傾き1.0000×10⁻⁶m/sで点（50，0.5000）（100，1.0000）（200，2.0000）、Bは点（0，100.0000）（0.250，75.0000）（1.000，0.0000）の直線、Cは平方根曲線で（100，0.4472）（900，1.3416）（3600，2.6833）と比例の直線0.6708、Dは双曲線で（0.500，2.0000）（1.000，1.0000）（2.000，0.5000）（4.000，0.2500）を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑥ 罠の監査：差・平方根・2乗・比の取り違え</h2>
+<p>罠を監査します。罠①は濃度 C<sub>1</sub> = 100 mol/m<sup>3</sup> 単独で J を決めることで、C<sub>2</sub> = 50 mol/m<sup>3</sup> の場合に1.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s) となり、正しい5.0000×10<sup>−5</sup> mol/(m<sup>2</sup>·s) の2.0000倍です（効くのは ΔC）。罠②は距離を √(Dt) で見積もることで3.1623×10<sup>−5</sup> m となり、正しい4.4721×10<sup>−5</sup> m の1.4142分の1です（1次元では √(2Dt)）。罠③は時間を距離に比例させることで、1 cm へ5000.0000 s となり、正しい50000.0000 s の10.0000分の1です（時間は距離の2乗）。罠④は L<sub>2</sub> を2倍にしても界面濃度は中点の50.0000 mol/m<sup>3</sup> とみなすことで、正しい66.6667 mol/m<sup>3</sup> と1.3333倍ずれます（界面は抵抗の比で決まる）。罠⑤は透過係数を P = D·L とすることで1.0000×10<sup>−12</sup> m<sup>3</sup>/s となり、正しい1.0000×10<sup>−6</sup> m/s と単位から違います（P = D/L）。罠⑥は気体の距離も20000.0000倍とみなすことで、正しい141.4214倍と141.4214倍ずれます（距離は D の平方根）。罠⑦はアインシュタイン関係で D が r に比例するとみなすことで、r 半分で1.0982×10<sup>−10</sup> m<sup>2</sup>/s となり、正しい4.3927×10<sup>−10</sup> m<sup>2</sup>/s の4.0000分の1です（D ∝ 1/r）。罠⑧は両側とも100 mol/m<sup>3</sup> でも濃度があるから流れがあるとみなすことで1.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s) となり、正しい正味は0です（勾配ゼロでは正味の流れはなく、分子の運動自体は続く）。差・平方根と2乗・抵抗の比・比例の向きの4つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①C単独でJ</td><td>1.0000×10<sup>−4</sup>（正5.0000×10<sup>−5</sup>）</td><td>効くのはΔC</td></tr><tr><td>②√(Dt)で距離</td><td>3.1623×10<sup>−5</sup> m（正4.4721×10<sup>−5</sup>）</td><td>1次元は√(2Dt)</td></tr><tr><td>③時間∝距離</td><td>5000.0000 s（正50000.0000）</td><td>時間は距離の2乗</td></tr><tr><td>④界面を中点に</td><td>50.0000（正66.6667）</td><td>抵抗の比で決まる</td></tr><tr><td>⑤P=D·L</td><td>1.0000×10<sup>−12</sup>（正1.0000×10<sup>−6</sup>）</td><td>P=D/L</td></tr><tr><td>⑥距離も20000倍</td><td>20000.0000倍（正141.4214）</td><td>距離はDの平方根</td></tr><tr><td>⑦D∝r</td><td>1.0982×10<sup>−10</sup>（正4.3927×10<sup>−10</sup>）</td><td>D∝1/r</td></tr><tr><td>⑧勾配ゼロで流れ</td><td>1.0000×10<sup>−4</sup>（正0）</td><td>正味は0・運動は続く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-diffusionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①1.0000×10⁻⁴対5.0000×10⁻⁵、②3.1623×10⁻⁵対4.4721×10⁻⁵、③5000.0000対50000.0000、④50.0000対66.6667、⑤1.0000×10⁻¹²対1.0000×10⁻⁶、⑥20000.0000対141.4214、⑦1.0982×10⁻¹⁰対4.3927×10⁻¹⁰、⑧1.0000×10⁻⁴対0。"></svg>
+<script type="application/json" id="scene-diffusionAuditMap-trap">{"type":"diffusionAuditMap","Dliq":1e-9,"Dgas":2e-5,"C1":100,"C2":0,"L":0.001,"A":0.0001,"T":300,"eta":0.001,"r":1e-9,"kB":1.38e-23,"D2l":2e-9,"L2l":0.002,"Kpart":0.5,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。差・平方根と2乗・抵抗の比・比例の向きという4種類の往復が監査点です。監査の手順は「効くのはΔCと言ったか」「時間は距離の2乗と言ったか」「D∝1/rと言ったか」です。次の⑦では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>罠の倍率は2.0000・1.4142・10.0000・1.3333・1.0000×10<sup>6</sup>・141.4214・4.0000です（⑧は正しい値が0のため倍率なし）。次の⑦では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ C単独でJにして1.0000×10⁻⁴（正5.0000×10⁻⁵）、√(Dt)で3.1623×10⁻⁵m（正4.4721×10⁻⁵）、時間∝距離で5000.0000s（正50000.0000）、界面を中点にして50.0000（正66.6667）、P=D·Lにして1.0000×10⁻¹²（正1.0000×10⁻⁶）、距離も20000.0000倍（正141.4214）、D∝rで1.0982×10⁻¹⁰（正4.3927×10⁻¹⁰）、勾配ゼロで流れ1.0000×10⁻⁴（正0）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑦ 逆算測定：往復で元の量に戻る</h2>
+<p>逆算測定を監査します。粒子流束 J = 1.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s) を測れば、D = J·L/ΔC = 1.0000×10<sup>−9</sup> m<sup>2</sup>/s と戻ります。1時間に通った物質量3.6000×10<sup>−5</sup> mol（1日では8.6400×10<sup>−4</sup> mol）からも、速度→J→D の順に同じ1.0000×10<sup>−9</sup> m<sup>2</sup>/s へ戻ります。1 mm の到達時間500.0000 s からは D = x<sup>2</sup>/(2t) = 1.0000×10<sup>−9</sup> m<sup>2</sup>/s、100 s の拡散距離4.4721×10<sup>−4</sup> m からも D = x<sup>2</sup>/(2t) = 1.0000×10<sup>−9</sup> m<sup>2</sup>/s と戻ります。直列の J = 5.0000×10<sup>−5</sup> mol/(m<sup>2</sup>·s) からは抵抗の合計2.0000×10<sup>6</sup> s/m、第2層の抵抗1.0000×10<sup>6</sup> s/m を経て D<sub>2</sub> = 2.0000×10<sup>−9</sup> m<sup>2</sup>/s と戻ります。アインシュタイン関係の D = 2.1963×10<sup>−10</sup> m<sup>2</sup>/s からは r = kT/(6πηD) = 1.0000×10<sup>−9</sup> m と戻ります。6つの経路がすべて元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。測った J が1%大きいと逆算した D は1.0000%大きく、測った時間が1%大きいと D は0.9901%小さく、測った距離が1%大きいと D は2.0100%大きく出ます（距離は2乗で効くため感度が2倍になります）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>J→D</td><td>1.0000×10<sup>−9</sup> m<sup>2</sup>/s</td><td>J·L/ΔC</td></tr><tr><td>物質量→D</td><td>1.0000×10<sup>−9</sup> m<sup>2</sup>/s</td><td>3.6000×10<sup>−5</sup> mol/hから</td></tr><tr><td>時間→D</td><td>1.0000×10<sup>−9</sup> m<sup>2</sup>/s</td><td>x²/(2t)・500.0000 s</td></tr><tr><td>距離→D</td><td>1.0000×10<sup>−9</sup> m<sup>2</sup>/s</td><td>x²/(2t)・100 s</td></tr><tr><td>直列J→D2</td><td>2.0000×10<sup>−9</sup> m<sup>2</sup>/s</td><td>抵抗の合計から</td></tr><tr><td>D→r</td><td>1.0000×10<sup>−9</sup> m</td><td>kT/(6πηD)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-diffusionAuditMap-reverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Dは1.0000×10⁻⁹m²/s、D2は2.0000×10⁻⁹m²/s、rは1.0000×10⁻⁹mへ戻る。"></svg>
+<script type="application/json" id="scene-diffusionAuditMap-reverse">{"type":"diffusionAuditMap","Dliq":1e-9,"Dgas":2e-5,"C1":100,"C2":0,"L":0.001,"A":0.0001,"T":300,"eta":0.001,"r":1e-9,"kB":1.38e-23,"D2l":2e-9,"L2l":0.002,"Kpart":0.5,"phase":"reverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。6経路の往復と、距離の感度が2.0100%になる往復が監査点です。監査の手順は「6経路で戻ることを言ったか」「感度はJで1.0000%・時間で−0.9901%・距離で2.0100%と言ったか」です。次の⑧では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>D = 1.0000×10<sup>−9</sup> m<sup>2</sup>/s、D<sub>2</sub> = 2.0000×10<sup>−9</sup> m<sup>2</sup>/s、r = 1.0000×10<sup>−9</sup> mです。次の⑧では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ JからD=1.0000×10⁻⁹m²/s、物質量3.6000×10⁻⁵mol/hからD、時間500.0000sからD、距離4.4721×10⁻⁴m（100s）からD、直列Jから抵抗合計2.0000×10⁶s/mを経てD2=2.0000×10⁻⁹m²/s、Dからr=1.0000×10⁻⁹mへ戻り、感度はJ+1%で+1.0000%・時間+1%で−0.9901%・距離+1%で+2.0100%を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑧ 変化と極限の監査：2乗と平方根の切れ目</h2>
+<p>変化と極限を監査します。変化Aは膜と濃度差の変化です。L を2倍にすると J = 5.0000×10<sup>−5</sup> mol/(m<sup>2</sup>·s) と半分、L を半分にすると2.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s) と2倍、ΔC を2倍にしても2.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s) です。A を2倍にしても J は変わらず、速度だけが2.0000×10<sup>−8</sup> mol/s になります。変化Bは時間と直列の変化です。時間を4倍（100 s から400 s）にすると拡散距離は8.9443×10<sup>−4</sup> m と2.0000倍です。直列では L<sub>2</sub> を2倍にすると界面濃度は66.6667 mol/m<sup>3</sup> へ上がり、L<sub>1</sub> を2倍にすると33.3333 mol/m<sup>3</sup> へ下がります（どちらも J = 3.3333×10<sup>−5</sup> mol/(m<sup>2</sup>·s)）。変化Cは粒子と温度の変化です。r を半分にすると D = 4.3927×10<sup>−10</sup> m<sup>2</sup>/s、T を350 K にすると2.5624×10<sup>−10</sup> m<sup>2</sup>/s です。極限は ΔC → 0 で J → 0、L → ∞ で J → 0、D → 0 で J も拡散距離も0です。t → ∞ では √(2Dt) は限りなく大きくなりますが、有限の容器では濃度が一様になって勾配が消え、このモデルの切れ目を迎えます。濃度差と粒子流の切り分けは、J・D・C・x・t・P・η・r・T という橋渡し量と、時間∝距離<sup>2</sup> という2乗の切れ目と、勾配ゼロでも分子の運動は続くという平衡の切れ目で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:LとΔC</td><td>L×2で5.0000×10<sup>−5</sup>・L半分とΔC×2で2.0000×10<sup>−4</sup></td><td>J∝ΔC/L</td></tr><tr><td>B:t×4と直列</td><td>距離8.9443×10<sup>−4</sup> m・界面66.6667/33.3333</td><td>√t・抵抗の比</td></tr><tr><td>C:rとT</td><td>4.3927×10<sup>−10</sup>・2.5624×10<sup>−10</sup> m<sup>2</sup>/s</td><td>D∝T/(ηr)</td></tr><tr><td>極限</td><td>ΔC→0でJ→0・L→∞でJ→0</td><td>有限容器では一様化</td></tr>
+</table>
+<svg class="fig" data-scene="scene-diffusionAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。L×2でJ=5.0000×10⁻⁵、ΔC×2で2.0000×10⁻⁴、t×4で距離0.8944mm、r半分で4.3927×10⁻¹⁰、界面濃度66.6667。"></svg>
+<script type="application/json" id="scene-diffusionAuditMap-vary">{"type":"diffusionAuditMap","Dliq":1e-9,"Dgas":2e-5,"C1":100,"C2":0,"L":0.001,"A":0.0001,"T":300,"eta":0.001,"r":1e-9,"kB":1.38e-23,"D2l":2e-9,"L2l":0.002,"Kpart":0.5,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「モデルの切れ目」です。t×4 で距離が2.0000倍になる往復、L<sub>2</sub>×2 と L<sub>1</sub>×2 で界面濃度が66.6667と33.3333へ対称に動く往復が監査点です。監査の手順は「J∝ΔC/Lと言ったか」「有限容器では一様化すると言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑧まで））：</strong>濃度差は拡散の抵抗で分かれて粒子流を決め、時間は距離の2乗で効き、D は熱運動と抗力の比で決まり、勾配が消えれば正味の流れは止まります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ L×2でJ=5.0000×10⁻⁵・L半分とΔC×2で2.0000×10⁻⁴、A×2で速度2.0000×10⁻⁸mol/s、t×4で距離8.9443×10⁻⁴m（2.0000倍）、L2×2で界面66.6667・L1×2で33.3333（J=3.3333×10⁻⁵）、r半分で4.3927×10⁻¹⁰・T350Kで2.5624×10⁻¹⁰、ΔC→0とL→∞でJ→0を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：拡散と濃度勾配を監査しました。①フィック第1法則では、J = 1.0000×10<sup>−4</sup> mol/(m<sup>2</sup>·s) が ΔC に比例し、定常分布が直線になることを見ました。②拡散距離と時間では、距離が √(2Dt) で伸び、時間が距離の2乗で効くことを見ました。③膜透過と直列では、抵抗 L/D が加わって界面濃度50.0000 mol/m<sup>3</sup> が抵抗の比で決まることを見ました。④アインシュタイン関係では、D = 2.1963×10<sup>−10</sup> m<sup>2</sup>/s が T/(ηr) で決まることを見ました。⑤グラフでは、直線・平方根・双曲線の形の違いを見ました。⑥罠では、差・平方根と2乗・抵抗の比・比例の向きの8つの取り違えを数値で見ました。⑦逆算では、6経路で元の量に戻る往復を見ました。⑧変化と極限では、t×4 で距離が2.0000倍になることと、有限容器での一様化というモデルの切れ目を見ました。濃度差が粒子流を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="heat-conduction-audit-map.html">組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MSとは違い、MSは温度勾配が熱流を決める監査で、本問は濃度勾配が粒子流を決める監査です。流束＝係数×勾配と直列の抵抗の代数は同じで、橋渡し量が替わります）、<a href="viscosity-pipe-flow-audit-map.html">組み合わせ問題MO：切り分けマップ第174問 粘性と管流の監査——圧力差が流量を切り分ける：切り分けマップ→粘性の監査→ポアズイユ流の監査→力の釣り合いとレイノルズ数の監査→管の抵抗の監査→終端速度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MOとは違い、MOは圧力差が体積流量を決める監査で、本問は圧力差なしの正味の流れの監査です。η は MO の管流の抵抗から、本問では粒子の抗力 6πηr のスライスに引き継ぎます）、<a href="kinetic-theory-map.html">組み合わせ問題IE：切り分けマップ第60問 気体の分子運動論の監査——壁の衝突→圧力の導出→温度と速さ→内部エネルギーの切り分け→代表速度の監査→罠の監査→変化の監査→逆算測定</a>（IEとは違い、IEは分子の運動から圧力と速さを導く監査で、本問はランダムな運動に濃度勾配が重なった正味の流れの監査です。勾配がなければ正味は0でも、IEの分子の運動は止まりません）</p>
+<p>前問：<a href="heat-conduction-audit-map.html">組み合わせ問題MS：切り分けマップ第178問 熱伝導と断熱の監査——温度差が熱流を切り分ける：切り分けマップ→熱伝導（フーリエ）の監査→熱抵抗と直列の監査→界面温度の監査→並列と放射の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboDiffusionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
