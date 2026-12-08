@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題MN：切り分けマップ第173問 表面張力と毛管現象の監査——表面が曲がりと上昇を切り分ける：切り分けマップ→表面張力の監査→ラプラス圧の監査→毛管上昇の監査→接触角とぬれの監査→毛管長とボンド数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題MN：切り分けマップ第173問 表面張力と毛管現象の監査——表面が曲がりと上昇を切り分ける：切り分けマップ→表面張力の監査→ラプラス圧の監査→毛管上昇の監査→接触角とぬれの監査→毛管長とボンド数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>表面張力と毛管現象を監査します。設定は、g = 10.0 m/s<sup>2</sup>（与件として明記）、水は γ = 0.0720 N/m（20°C）・ρ = 1000 kg/m<sup>3</sup>、シャボン液は γ = 0.0300 N/m、水銀は γ = 0.465 N/m・ρ = 13600 kg/m<sup>3</sup> です。接触角は測定値として与え、ガラスと水で θ = 0°、ワックスと水で110°、ガラスと水銀で140°です。毛管の半径は r = 0.500 mm、リングの半径は R = 20.0 mm、膜の枠の幅は L = 50.0 mm、大気圧は101.3 kPa です。求めるものは、(1) 表面張力、(2) ラプラス圧、(3) 毛管上昇、(4) 接触角とぬれ、(5) 毛管長とボンド数、(6) グラフの形、(7) 罠6つ、(8) 測定からの逆算、(9) 変化と極限、です。答えの一部は先に言っておくと、毛管上昇は h = <strong>28.8000 mm</strong>、半径1.00 mm の液滴のラプラス圧は Δp = <strong>144.0000 Pa</strong>、水銀は <strong>−10.4768 mm</strong> と下降します。核心は、<strong>表面が曲がりと上昇を切り分ける</strong>という切り分けです。IH（浮力・アルキメデス）とは違い、IHは体積の圧力差の監査で、本問は表面の曲がりが生む圧力差と上昇の監査です。IZ（気体の状態変化）とは違い、IZは分子運動の圧力の監査で、本問は界面のエネルギーγが圧力と高さを決める監査です。MM（プラズマと核融合）とは違い、MMは圧力比βの監査で、本問は圧力差Δp=2γ/rの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「面は1つ」と思うこと</strong>です。リングは内側と外側の2面、シャボン玉は表裏の2面であり、面を数え落とすと力が半分になります。2つ目は、<strong>「大きい泡が小さい泡を吸う」と思うこと</strong>です。Δpは小さい泡の方が大きいため、小さい泡が縮みます。3つ目は、<strong>「水銀も上がる」と思うこと</strong>です。θ = 140°ではcosθが負で、水銀は下降します。</p>
+
+<p><strong>モデルの明記：</strong>モデル式として明記するものは、力 F = γ×(接触線の長さ)（1面あたり）、表面エネルギー E = γA、ラプラス圧は球 Δp = 2γ/r・円筒 Δp = γ/r・シャボン玉（2面）Δp = 4γ/r、ジュランの式 h = 2γcosθ/(ρgr)、ヤング式 cosθ = (γ<sub>sg</sub>−γ<sub>sl</sub>)/γ<sub>lg</sub>、メニスカスの曲率半径 R = r/|cosθ|、毛管長 λ<sub>c</sub> = √(γ/(ρg))、ボンド数 Bo = ρgr<sup>2</sup>/γ、です。ヤング式の界面張力は与件として与え、ガラスと水で γ<sub>sg</sub> = 0.0750・γ<sub>sl</sub> = 0.0030 N/m、ワックスと水で γ<sub>sg</sub> = 0.0250・γ<sub>sl</sub> = 0.0496 N/m、γ<sub>lg</sub> = 0.0720 N/m（共通）です。水のγ(T)は与件表として与え、0°Cで0.0756、20°Cで0.0720、40°Cで0.0684、60°Cで0.0648、80°Cで0.0612 N/m です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。ワックスのヤング経路（−9.8400 mm）と与件角度の経路（−9.8502 mm）の差0.0102 mmは界面張力の与件の丸めによるものであり、見出しは与件角度の経路です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>リング・膜の力</td><td>18.0956 mN・7.2000 mN</td><td>4πRγ・2γL（ともに2面）</td></tr>
+<tr><td>Δp（球・円筒・泡）</td><td>144.0000・72.0000・12.0000 Pa</td><td>2γ/r・γ/r・4γ/r</td></tr>
+<tr><td>hと2経路</td><td>28.8000 mm・2.2619×10<sup>−4</sup> N・288.0000 Pa</td><td>ジュランの式・力と圧力の一致</td></tr>
+<tr><td>水銀・ワックス</td><td>−10.4768 mm・−9.8502 mm</td><td>θ&gt;90°で下降</td></tr>
+<tr><td>λ<sub>c</sub>とBo</td><td>2.6833 mm・0.0347〜3.4722</td><td>√(γ/(ρg))・Bo=1が境</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="buoyancy-archimedes-map.html">組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小</a>（IHとは違い、IHは体積の圧力差（浮力）の監査で、本問は表面の曲がりが生む圧力差と上昇の監査です）、<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZは分子運動の圧力の監査で、本問は界面のエネルギーγが圧力と高さを決める監査です）、<a href="plasma-fusion-audit-map.html">組み合わせ問題MM：切り分けマップ第172問 プラズマと核融合の監査——熱い気体が閉じ込めを切り分ける：切り分けマップ→プラズマと遮蔽の監査→核融合反応と質量欠損の監査→磁気閉じ込めとベータの監査→パワーバランスとQ値の監査→ローソン条件と点火の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MMとは違い、MMは圧力比βの監査で、本問は圧力差Δp=2γ/rの監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>①で表面張力を監査します。②でラプラス圧を監査します。③で毛管上昇を監査します。④で接触角とぬれを監査します。⑤で毛管長とボンド数を監査します。⑥でグラフを監査します。⑦で罠6つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。γ・r・θの3軸が5つの監査へ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>①表面張力の監査</td><td>F=γ×接触線（1面あたり）</td><td>F=18.0956 mN</td><td><strong>18.0956</strong></td></tr>
+<tr><td>②ラプラス圧の監査</td><td>Δp=2γ/r（球）</td><td>Δp=144.0000 Pa</td><td><strong>144.0000</strong></td></tr>
+<tr><td>③毛管上昇の監査</td><td>h=2γcosθ/(ρgr)</td><td>h=28.8000 mm</td><td><strong>28.8000</strong></td></tr>
+<tr><td>④接触角とぬれの監査</td><td>cosθ=(γ<sub>sg</sub>−γ<sub>sl</sub>)/γ<sub>lg</sub></td><td>h=−10.4768 mm</td><td><strong>−10.4768</strong></td></tr>
+<tr><td>⑤毛管長とボンド数の監査</td><td>Bo=ρgr<sup>2</sup>/γ</td><td>λ<sub>c</sub>=2.6833 mm</td><td><strong>2.6833</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>直線・双曲線・原点通過</td><td>傾き1.4400×10<sup>−5</sup></td><td><strong>1.4400</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>6組の倍率</td><td><strong>1000.0000</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>γ=0.0720 N/m</td><td><strong>0.0720</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>h∝γ/r・Δp∝1/r</td><td>60°Cで25.9200 mm</td><td><strong>25.9200</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-surfaceTensionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。18.0956mN、144.0000Pa、28.8000mm、−10.4768mm、2.6833mm、1.4400×10⁻⁵、罠1000.0000倍、逆算0.0720N/m、25.9200mmと橋渡し量の棒（h・Δp・λc・Fring）。"></svg>
+<script type="application/json" id="scene-surfaceTensionAuditMap-map">{"type":"surfaceTensionAuditMap","g":10.0,"gammaW":0.072,"rhoW":1000,"gammaSoap":0.03,"gammaHg":0.465,"rhoHg":13600,"thGlassDeg":0,"thWaxDeg":110,"thHgDeg":140,"gsgGlass":0.075,"gslGlass":0.003,"gsgWax":0.025,"gslWax":0.0496,"glg":0.072,"gT0":0.0756,"gT20":0.072,"gT40":0.0684,"gT60":0.0648,"gT80":0.0612,"rTube":0.0005,"Rring":0.02,"Lfilm":0.05,"patmKPa":101.3,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>① 表面張力の監査：面の数が力を決める</h2>
+<p>表面張力を監査します。表面張力γは、接触線1 mあたりに働く力であり、表面積1 m<sup>2</sup>あたりのエネルギーでもあります。力は1面あたり F = γ×(接触線の長さ) です。半径 R = 20.0 mm のリングを引き上げるとき、液面はリングの内側と外側の2面で引くため、接触線は 2×2πR で、力は F = 4πRγ = 18.0956 mN です。片面だけなら9.0478 mNであり、半分になります。幅 L = 50.0 mm の枠に張った膜は表と裏の2面を持つため F = 2γL = 7.2000 mN です。半径1.00 mm の液滴の表面積は A<sub>1</sub> = 4πr<sup>2</sup> = 1.2566×10<sup>−5</sup> m<sup>2</sup>、表面エネルギーは E<sub>1</sub> = γA<sub>1</sub> = 0.9048 µJ です。これを体積を保って8個（半径0.500 mm）に割ると、面積は A<sub>8</sub> = 2.5133×10<sup>−5</sup> m<sup>2</sup> と2倍になり、エネルギーは ΔE = 0.9048 µJ だけ増えます。割るには仕事が要る、というのが表面の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>リングの力（2面）</td><td>18.0956 mN</td><td>4πRγ（片面だけなら9.0478 mN）</td></tr><tr><td>膜の力（2面）</td><td>7.2000 mN</td><td>2γL</td></tr><tr><td>液滴の面積とエネルギー</td><td>1.2566×10<sup>−5</sup> m<sup>2</sup>・0.9048 µJ</td><td>4πr<sup>2</sup>・γA</td></tr><tr><td>8分割</td><td>面積2.5133×10<sup>−5</sup> m<sup>2</sup>（2倍）・ΔE=0.9048 µJ</td><td>体積保存で r→r/2、面積は2倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-surfaceTensionAuditMap-surface" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="表面張力の監査。リング18.0956・9.0478mN、膜7.2000mN、液滴の面積1.2566×10⁻⁵m²と8分割2.5133×10⁻⁵m²、E1とΔEは0.9048µJ。"></svg>
+<script type="application/json" id="scene-surfaceTensionAuditMap-surface">{"type":"surfaceTensionAuditMap","g":10.0,"gammaW":0.072,"rhoW":1000,"gammaSoap":0.03,"gammaHg":0.465,"rhoHg":13600,"thGlassDeg":0,"thWaxDeg":110,"thHgDeg":140,"gsgGlass":0.075,"gslGlass":0.003,"gsgWax":0.025,"gslWax":0.0496,"glg":0.072,"gT0":0.0756,"gT20":0.072,"gT40":0.0684,"gT60":0.0648,"gT80":0.0612,"rTube":0.0005,"Rring":0.02,"Lfilm":0.05,"patmKPa":101.3,"phase":"surface"}</script>
+<p>表面張力の監査をします。決め手は「面の数を数える」ことです。リングの2面、膜の2面、分割で面積が2倍になる往復が監査点です。監査の手順は「4πRγと言ったか」「面積は2倍と言ったか」です。次の②では、曲がった表面が圧力差を生むことを監査します。</p>
+<div class="bridge"><strong>橋渡し量（①→②）：</strong>γ = 0.0720 N/m、F = 18.0956 mN、ΔE = 0.9048 µJです。次の②では、ラプラス圧を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ① リングは2面でF=4πRγ=18.0956mN（片面9.0478mN）、膜は2面で7.2000mN、液滴はA1=1.2566×10⁻⁵m²・E1=0.9048µJ、8分割で面積2.5133×10⁻⁵m²と2倍・ΔE=0.9048µJを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>② ラプラス圧の監査：曲がりが圧力を決める</h2>
+<p>ラプラス圧を監査します。曲がった表面の内側は外側より圧力が高く、その差は曲率で決まります。球（曲率2方向）では Δp = 2γ/r、円筒（曲率1方向）では Δp = γ/r です。半径1.00 mm の水滴では Δp = 144.0000 Pa で、内側の圧力は 101.4440 kPa です。半径0.100 mm では Δp = 1440.0000 Pa と10倍になります。円筒なら72.0000 Paと半分です。シャボン玉は膜の表裏2面を持つため Δp = 4γ/r で、半径10.0 mm では12.0000 Pa、5.00 mm では24.0000 Pa、20.0 mm では6.0000 Pa です。2つの泡をつなぐと、小さい方のΔpが大きいため、小さい泡が縮んで大きい泡へ空気を送ります。「大きい泡が小さい泡を吸う」のではなく、小さい方が圧力で勝つのです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>球のΔp（r=1.00 mm）</td><td>144.0000 Pa（内圧101.4440 kPa）</td><td>2γ/r</td></tr><tr><td>球（r=0.100 mm）・円筒</td><td>1440.0000 Pa・72.0000 Pa</td><td>2γ/r・γ/r（曲率1方向）</td></tr><tr><td>シャボン玉（2面）</td><td>12.0000 Pa（10.0 mm）・24.0000（5.00）・6.0000（20.0）</td><td>4γ/r</td></tr><tr><td>つながった泡</td><td>小さい方が縮む</td><td>小さい方がΔpが大きい</td></tr>
+</table>
+<svg class="fig" data-scene="scene-surfaceTensionAuditMap-laplace" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ラプラス圧の監査。球144.0000Pa、円筒72.0000Pa、泡は24.0000・12.0000Pa、小さい泡が縮む。"></svg>
+<script type="application/json" id="scene-surfaceTensionAuditMap-laplace">{"type":"surfaceTensionAuditMap","g":10.0,"gammaW":0.072,"rhoW":1000,"gammaSoap":0.03,"gammaHg":0.465,"rhoHg":13600,"thGlassDeg":0,"thWaxDeg":110,"thHgDeg":140,"gsgGlass":0.075,"gslGlass":0.003,"gsgWax":0.025,"gslWax":0.0496,"glg":0.072,"gT0":0.0756,"gT20":0.072,"gT40":0.0684,"gT60":0.0648,"gT80":0.0612,"rTube":0.0005,"Rring":0.02,"Lfilm":0.05,"patmKPa":101.3,"phase":"laplace"}</script>
+<p>ラプラス圧の監査をします。決め手は「曲率の方向と面の数」です。球の2γ/r、円筒のγ/r、泡の4γ/rという3つの往復が監査点です。監査の手順は「泡は2面と言ったか」「小さい方が縮むと言ったか」です。次の③では、この圧力差が毛管上昇を決めることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Δp = 144.0000 Pa（球）、288.0000 Pa（メニスカス）です。次の③では、毛管上昇を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 球はΔp=2γ/r=144.0000Pa（内圧101.4440kPa）、r=0.100mmで1440.0000Pa、円筒はγ/r=72.0000Pa、泡は2面で4γ/r=12.0000Pa（5.00mmで24.0000・20.0mmで6.0000）、つながった泡は小さい方が縮むことを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>③ 毛管上昇の監査：力と圧力の2経路が一致する</h2>
+<p>毛管上昇を監査します。半径 r = 0.500 mm の毛管を水に立てると、水は h = 28.8000 mm まで上がります。ジュランの式 h = 2γcosθ/(ρgr) です。力の経路では、表面張力の上向き成分 2πrγcosθ = 2.2619×10<sup>−4</sup> N と、持ち上がった水柱の重さ ρπr<sup>2</sup>hg = 2.2619×10<sup>−4</sup> N が一致し、水柱の質量は22.6195 mg です。圧力の経路では、メニスカスの曲がりが生む Δp = 2γcosθ/r = 288.0000 Pa と、水柱の圧力 ρgh = 288.0000 Pa が一致します。2つの経路が同じhを与えることが監査点です。r = 0.250 mm では h = 57.6000 mm、メニスカスのΔpは576.0000 Pa、r = 1.00 mm では h = 14.4000 mm、r = 0.100 mm では144.0000 mm です。細いほど高く上がります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>上昇 h（r=0.500 mm）</td><td>28.8000 mm</td><td>2γcosθ/(ρgr)</td></tr><tr><td>力の経路</td><td>2.2619×10<sup>−4</sup> N＝2.2619×10<sup>−4</sup> N</td><td>2πrγcosθ＝ρπr<sup>2</sup>hg（質量22.6195 mg）</td></tr><tr><td>圧力の経路</td><td>288.0000 Pa＝288.0000 Pa</td><td>2γcosθ/r＝ρgh</td></tr><tr><td>r依存</td><td>57.6000（0.250）・14.4000（1.00）・144.0000（0.100）mm</td><td>h∝1/r</td></tr>
+</table>
+<svg class="fig" data-scene="scene-surfaceTensionAuditMap-jurin" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="毛管上昇の監査。h=28.8000mm、力の経路2.2619×10⁻⁴N、圧力の経路288.0000Pa、質量22.6195mg。"></svg>
+<script type="application/json" id="scene-surfaceTensionAuditMap-jurin">{"type":"surfaceTensionAuditMap","g":10.0,"gammaW":0.072,"rhoW":1000,"gammaSoap":0.03,"gammaHg":0.465,"rhoHg":13600,"thGlassDeg":0,"thWaxDeg":110,"thHgDeg":140,"gsgGlass":0.075,"gslGlass":0.003,"gsgWax":0.025,"gslWax":0.0496,"glg":0.072,"gT0":0.0756,"gT20":0.072,"gT40":0.0684,"gT60":0.0648,"gT80":0.0612,"rTube":0.0005,"Rring":0.02,"Lfilm":0.05,"patmKPa":101.3,"phase":"jurin"}</script>
+<p>毛管上昇の監査をします。決め手は「2経路の一致」です。力のつり合いと圧力のつり合いが同じh=28.8000mmを与える往復が監査点です。監査の手順は「2.2619×10<sup>−4</sup> Nと言ったか」「288.0000 Paと言ったか」です。次の④では、接触角が上昇と下降を切り分けることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>h = 28.8000 mm、Δp = 288.0000 Pa、質量22.6195 mgです。次の④では、接触角とぬれを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ h=2γcosθ/(ρgr)=28.8000mm、力の経路2πrγcosθ=ρπr²hg=2.2619×10⁻⁴N（質量22.6195mg）、圧力の経路2γcosθ/r=ρgh=288.0000Pa、r=0.250mmで57.6000mm・576.0000Pa、r=1.00mmで14.4000mmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>④ 接触角とぬれの監査：θが上昇と下降を切り分ける</h2>
+<p>接触角とぬれを監査します。接触角θは界面張力のつり合いで決まります。ヤング式 cosθ = (γ<sub>sg</sub>−γ<sub>sl</sub>)/γ<sub>lg</sub> です。ガラスと水では cosθ = (0.0750−0.0030)/0.0720 = 1.0000 で θ = 0°、完全ぬれの境です。ワックスと水ではヤング式から cosθ = −0.3417、θ = 109.9784°、h = −9.8400 mm となり、与件の測定角110°からの h = −9.8502 mm と0.0102 mm だけ違います。この差は界面張力の与件の丸めによるもので、見出しは与件角度の経路（−9.8502 mm）です。判定は厳密な値から行い、丸めた表示からは判定しません。水銀は θ = 140°、cosθ = −0.7660 で、h = −10.4768 mm と下降し、メニスカスの曲率半径は R = r/|cosθ| = 0.6527 mm です。θ &lt; 90°で上昇、θ &gt; 90°で下降、θ = 90°で h = 0 です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ガラス・水</td><td>cosθ=1.0000・θ=0°</td><td>ヤング式（完全ぬれの境）</td></tr><tr><td>ワックス・水</td><td>与件110°→−9.8502 mm／ヤング−0.3417・109.9784°→−9.8400 mm</td><td>差0.0102 mmは与件の丸め</td></tr><tr><td>ガラス・水銀</td><td>cosθ=−0.7660・h=−10.4768 mm</td><td>下降（θ&gt;90°）</td></tr><tr><td>メニスカス半径</td><td>R=0.6527 mm</td><td>r/|cosθ|</td></tr>
+</table>
+<svg class="fig" data-scene="scene-surfaceTensionAuditMap-wetting" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="接触角とぬれの監査。ガラス28.8000mm、ワックス−9.8502mm、水銀−10.4768mm、cosθは1.0000と−0.3417。"></svg>
+<script type="application/json" id="scene-surfaceTensionAuditMap-wetting">{"type":"surfaceTensionAuditMap","g":10.0,"gammaW":0.072,"rhoW":1000,"gammaSoap":0.03,"gammaHg":0.465,"rhoHg":13600,"thGlassDeg":0,"thWaxDeg":110,"thHgDeg":140,"gsgGlass":0.075,"gslGlass":0.003,"gsgWax":0.025,"gslWax":0.0496,"glg":0.072,"gT0":0.0756,"gT20":0.072,"gT40":0.0684,"gT60":0.0648,"gT80":0.0612,"rTube":0.0005,"Rring":0.02,"Lfilm":0.05,"patmKPa":101.3,"phase":"wetting"}</script>
+<p>接触角とぬれの監査をします。決め手は「符号が上昇と下降を分ける」ことです。cosθの符号、ヤング経路と与件角度の差0.0102 mmの往復が監査点です。監査の手順は「差は丸めと言ったか」「水銀は下降と言ったか」です。次の⑤では、大きさで表面と重力の勝者が変わることを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>θ = 0°・110°・140°、h = 28.8000・−9.8502・−10.4768 mm、R = 0.6527 mmです。次の⑤では、毛管長とボンド数を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ ヤング式でガラスはcosθ=1.0000・θ=0°、ワックスは与件110°でh=−9.8502mm（ヤング経路−0.3417・109.9784°・−9.8400mmとの差0.0102mmは与件の丸め）、水銀はcosθ=−0.7660でh=−10.4768mmと下降しR=0.6527mmを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑤ 毛管長とボンド数の監査：大きさで勝者が変わる</h2>
+<p>毛管長とボンド数を監査します。表面と重力の境は毛管長 λ<sub>c</sub> = √(γ/(ρg)) = 2.6833 mm です。ボンド数 Bo = ρgr<sup>2</sup>/γ = (r/λ<sub>c</sub>)<sup>2</sup> は、重力と表面張力の比です。r = 0.500 mm では Bo = 0.0347 と1よりずっと小さく、表面が勝ちます。r = 1.00 mm の液滴では Bo = 0.1389、r = 5.00 mm では Bo = 3.4722 と1を超え、重力が勝って液滴は平らに潰れます。毛管が細いほど表面が支配的で高く上がり、太いと重力に負ける、というのが大きさの切り分けです。60°Cでは λ<sub>c</sub> = 2.5456 mm と少し小さくなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>毛管長 λ<sub>c</sub></td><td>2.6833 mm（60°Cで2.5456 mm）</td><td>√(γ/(ρg))</td></tr><tr><td>Bo（r=0.500 mm）</td><td>0.0347</td><td>表面が勝つ</td></tr><tr><td>Bo（r=1.00 mm）</td><td>0.1389</td><td>表面が勝つ</td></tr><tr><td>Bo（r=5.00 mm）</td><td>3.4722</td><td>重力が勝ち平らになる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-surfaceTensionAuditMap-bond" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="毛管長とボンド数の監査。λc=2.6833mm、Boは0.0347・0.1389・3.4722、Bo=1が境。"></svg>
+<script type="application/json" id="scene-surfaceTensionAuditMap-bond">{"type":"surfaceTensionAuditMap","g":10.0,"gammaW":0.072,"rhoW":1000,"gammaSoap":0.03,"gammaHg":0.465,"rhoHg":13600,"thGlassDeg":0,"thWaxDeg":110,"thHgDeg":140,"gsgGlass":0.075,"gslGlass":0.003,"gsgWax":0.025,"gslWax":0.0496,"glg":0.072,"gT0":0.0756,"gT20":0.072,"gT40":0.0684,"gT60":0.0648,"gT80":0.0612,"rTube":0.0005,"Rring":0.02,"Lfilm":0.05,"patmKPa":101.3,"phase":"bond"}</script>
+<p>毛管長とボンド数の監査をします。決め手は「Bo=1が境」です。r=0.500 mmの0.0347とr=5.00 mmの3.4722の往復が監査点です。監査の手順は「λ<sub>c</sub>=2.6833 mmと言ったか」「1を超えると重力が勝つと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>λ<sub>c</sub> = 2.6833 mm、Bo = 0.0347（表面）〜3.4722（重力）です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ λc=√(γ/(ρg))=2.6833mm（60°Cで2.5456mm）、Bo=ρgr²/γはr=0.500mmで0.0347・r=1.00mmで0.1389と表面が勝ち、r=5.00mmで3.4722と重力が勝つことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑥ グラフの監査：直線と双曲線が境を決める</h2>
+<p>グラフを監査します。Aは h と 1/r のグラフで、原点を通る直線です。傾きは 2γcosθ/(ρg) = 1.4400×10<sup>−5</sup> m<sup>2</sup> で、点は (1000, 14.4000)、(2000, 28.8000)、(4000, 57.6000) です。Bは Δp と r のグラフで、双曲線 Δp = 2γ/r です。点は (0.250, 576.0000)、(0.500, 288.0000)、(1.00, 144.0000) です。h と cosθ のグラフも原点を通る直線で、θ = 90°（cosθ = 0）で h = 0 となり、符号が上昇と下降を分けます。Cは与件表の γ(T) で、0°Cで0.0756、40°Cで0.0684、80°Cで0.0612 N/m と、温度が上がるほどγは下がります。直線・双曲線・原点通過がグラフの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: h−1/r</td><td>原点を通る直線・傾き1.4400×10<sup>−5</sup> m<sup>2</sup></td><td>h=2γcosθ/(ρgr)</td></tr><tr><td>B: Δp−r</td><td>双曲線（576.0000・288.0000・144.0000 Pa）</td><td>Δp=2γ/r</td></tr><tr><td>h−cosθ</td><td>原点を通る直線・θ=90°で0</td><td>符号が上昇と下降を分ける</td></tr><tr><td>C: γ(T)</td><td>0.0756→0.0684→0.0612 N/m</td><td>与件表（Tで下がる）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-surfaceTensionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはh−1/rの直線（14.4000・28.8000・57.6000）、BはΔp−rの双曲線（576.0000・288.0000・144.0000）、Cはγ(T)の表（0.0756・0.0684・0.0612）。"></svg>
+<script type="application/json" id="scene-surfaceTensionAuditMap-graph">{"type":"surfaceTensionAuditMap","g":10.0,"gammaW":0.072,"rhoW":1000,"gammaSoap":0.03,"gammaHg":0.465,"rhoHg":13600,"thGlassDeg":0,"thWaxDeg":110,"thHgDeg":140,"gsgGlass":0.075,"gslGlass":0.003,"gsgWax":0.025,"gslWax":0.0496,"glg":0.072,"gT0":0.0756,"gT20":0.072,"gT40":0.0684,"gT60":0.0648,"gT80":0.0612,"rTube":0.0005,"Rring":0.02,"Lfilm":0.05,"patmKPa":101.3,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「直線か双曲線か」です。h∝1/rの直線、Δp∝1/rの双曲線、γ(T)の低下の往復が監査点です。監査の手順は「傾き1.4400×10<sup>−5</sup>と言ったか」「θ=90°で0と言ったか」です。次の⑦では、罠6つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>傾き1.4400×10<sup>−5</sup> m<sup>2</sup>、双曲線Δp=2γ/rです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはh−1/rの原点直線で傾き1.4400×10⁻⁵m²（14.4000・28.8000・57.6000）、BはΔp−rの双曲線（576.0000・288.0000・144.0000）、h−cosθも原点直線でθ=90°で0、Cはγ(T)が0.0756→0.0684→0.0612と下がることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑦ 罠の監査：面・半径・符号・単位の取り違え</h2>
+<p>罠を監査します。罠①は泡に2γ/rを使うことで、6.0000 Pa となり、正しい12.0000 Pa の半分です（泡は2面で4γ/r）。罠②は直径を半径に使うことで、h = 14.4000 mm となり、正しい28.8000 mm の半分です。罠③は水銀のcosθの符号を落とすことで、h = +10.4768 mm と上昇になり、正しい−10.4768 mm の下降と符号が逆です。罠④はリングを片面で数えることで、9.0478 mN となり、正しい18.0956 mN の半分です。罠⑤は球に円筒の式γ/rを使うことで、72.0000 Pa となり、正しい144.0000 Pa の半分です。罠⑥はρ=1.00 g/cm<sup>3</sup>をSIのまま使うことで、h = 28.8000 m となり、正しい28.8000 mm の1000倍です。面の数・半径・符号・単位の4つが罠の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①泡を2γ/r</td><td>6.0000 Pa（正12.0000）</td><td>泡は2面で4γ/r</td></tr><tr><td>②直径を半径に</td><td>14.4000 mm（正28.8000）</td><td>r=0.500 mm</td></tr><tr><td>③符号落ち</td><td>+10.4768 mm（正−10.4768）</td><td>cos140°&lt;0で下降</td></tr><tr><td>④リング片面</td><td>9.0478 mN（正18.0956）</td><td>2面で4πRγ</td></tr><tr><td>⑤球に円筒式</td><td>72.0000 Pa（正144.0000）</td><td>球は2γ/r</td></tr><tr><td>⑥ρの単位</td><td>28.8000 m（正28.8000 mm）</td><td>ρ=1000 kg/m<sup>3</sup>（×1000）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-surfaceTensionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①6.0000対12.0000、②14.4000対28.8000、③+10.4768対−10.4768、④9.0478対18.0956、⑤72.0000対144.0000、⑥28.8000m対28.8000mm。"></svg>
+<script type="application/json" id="scene-surfaceTensionAuditMap-trap">{"type":"surfaceTensionAuditMap","g":10.0,"gammaW":0.072,"rhoW":1000,"gammaSoap":0.03,"gammaHg":0.465,"rhoHg":13600,"thGlassDeg":0,"thWaxDeg":110,"thHgDeg":140,"gsgGlass":0.075,"gslGlass":0.003,"gsgWax":0.025,"gslWax":0.0496,"glg":0.072,"gT0":0.0756,"gT20":0.072,"gT40":0.0684,"gT60":0.0648,"gT80":0.0612,"rTube":0.0005,"Rring":0.02,"Lfilm":0.05,"patmKPa":101.3,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。2倍・符号・1000倍という3種類の往復が監査点です。監査の手順は「泡は2面と言ったか」「符号と言ったか」「単位と言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の倍率は2.0000・符号・1000.0000です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 泡を2γ/rで6.0000Pa（正12.0000）、直径を半径で14.4000mm（正28.8000）、符号落ちで+10.4768mm（正−10.4768）、リング片面で9.0478mN（正18.0956）、球に円筒式で72.0000Pa（正144.0000）、ρの単位で28.8000m（正28.8000mm・1000倍）を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑧ 逆算測定：往復で元の量に戻る</h2>
+<p>逆算測定を監査します。r = 0.500 mm で h = 28.8000 mm を測れば、γ = ρghr/(2cosθ) = 0.0720 N/m と戻ります。Δp = 144.0000 Pa を測れば、r = 2γ/Δp = 1.0000 mm と戻ります。水銀の下降 −10.4768 mm からは cosθ = hρgr/(2γ) を経て θ = 140.0000° と戻ります。リングの力18.0956 mN からは γ = F/(4πR) = 0.0720 N/m と戻ります。4つの経路がすべて元の量へ戻ることが、式の切り分けが正しい証拠です。感度も見ます。γが1%増えればhも1%増え、rが1%増えればhは約1%減ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>h→γ</td><td>0.0720 N/m</td><td>ρghr/(2cosθ)</td></tr><tr><td>Δp→r</td><td>1.0000 mm</td><td>2γ/Δp</td></tr><tr><td>下降→θ</td><td>140.0000°</td><td>cosθ=hρgr/(2γ)</td></tr><tr><td>リングF→γ</td><td>0.0720 N/m</td><td>F/(4πR)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-surfaceTensionAuditMap-reverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。γは0.0720N/m、rは1.0000mm、θは140.0000°へ戻る。"></svg>
+<script type="application/json" id="scene-surfaceTensionAuditMap-reverse">{"type":"surfaceTensionAuditMap","g":10.0,"gammaW":0.072,"rhoW":1000,"gammaSoap":0.03,"gammaHg":0.465,"rhoHg":13600,"thGlassDeg":0,"thWaxDeg":110,"thHgDeg":140,"gsgGlass":0.075,"gslGlass":0.003,"gsgWax":0.025,"gslWax":0.0496,"glg":0.072,"gT0":0.0756,"gT20":0.072,"gT40":0.0684,"gT60":0.0648,"gT80":0.0612,"rTube":0.0005,"Rring":0.02,"Lfilm":0.05,"patmKPa":101.3,"phase":"reverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。h・Δp・下降・リングの4経路が監査点です。監査の手順は「4経路で戻ることを言ったか」「γ=0.0720と言ったか」です。次の⑨では、与件が変わると答えがどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>γ = 0.0720 N/m、r = 1.0000 mm、θ = 140.0000°です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ h=28.8000mmからγ=0.0720N/m、Δp=144.0000Paからr=1.0000mm、下降−10.4768mmからθ=140.0000°、リング18.0956mNからγ=0.0720N/mへ戻ることを確かめた</label>
+<p class="next"><a href="#step9">次へ ↓</a></p>
+</div>
+<div class="step" id="step9">
+<h2>⑨ 変化と極限の監査：表面は重力がなくても残る</h2>
+<p>変化と極限を監査します。変化Aは半径の変化です。r → 0.0500 mm では h = 288.0000 mm と10倍になり、細いほど高く上がります。変化Bは接触角の変化です。θ → 90°では cosθ → 0 で h = 0 となり、90°を境に上昇と下降が入れ替わります。変化Cは温度と界面活性剤です。T → 60°Cではγが下がり h = 25.9200 mm（0°Cで30.2400 mm、40°Cで27.3600 mm、80°Cで24.4800 mm）、界面活性剤でγが半分の0.0360 N/m になれば h = 14.4000 mm、液滴のΔpも72.0000 Pa と半分になります。極限は g → 0 です。ジュランの式のhは発散しますが、ラプラス圧Δp = 2γ/r は重力なしでも残ります。無重力では「高さ」の概念が消えても、表面の曲がりが生む圧力差は消えません。表面の切り分けは、γ・r・θ・Δp・h という橋渡し量で姿を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A:半径の変化</td><td>r=0.0500 mmで288.0000 mm</td><td>h∝1/r</td></tr><tr><td>B:接触角の変化</td><td>θ=90°でh=0</td><td>cosθ=0が境</td></tr><tr><td>C:温度・界面活性剤</td><td>60°Cで25.9200 mm・γ半分で14.4000 mm</td><td>h∝γ</td></tr><tr><td>極限 g→0</td><td>hは発散・Δp=144.0000 Paは残る</td><td>表面の圧力差は重力と無関係</td></tr>
+</table>
+
+<p>変化と極限の監査をします。決め手は「境で分ける」ことです。r→0でhが伸びる往復、θ=90°で符号が変わる往復、g→0でもΔpが残る往復が監査点です。監査の手順は「288.0000と言ったか」「θ=90°で0と言ったか」「Δpは残ると言ったか」です。</p>
+<div class="bridge"><strong>答え（⑨まで）：</strong>表面張力が力を決め、曲がりが圧力を決め、接触角が上昇と下降を決め、大きさが表面と重力の勝者を決め、重力がなくても表面の圧力差は残ります。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ r=0.0500mmでh=288.0000mm、θ=90°でh=0、60°Cで25.9200mm（0°C30.2400・40°C27.3600・80°C24.4800）、γ半分でh=14.4000mm・Δp=72.0000Pa、g→0ではhが発散してもΔp=144.0000Paが残ることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：表面張力と毛管現象を監査しました。①表面張力では、リング18.0956 mNと膜7.2000 mN、液滴の分割で面積2倍・ΔE=0.9048 µJを見ました。②ラプラス圧では、球144.0000 Pa・円筒72.0000 Pa・泡12.0000 Paと、小さい泡が縮むことを見ました。③毛管上昇では、h=28.8000 mmと、力2.2619×10<sup>−4</sup> N・圧力288.0000 Paの2経路の一致を見ました。④接触角とぬれでは、ヤング式と、水銀−10.4768 mmの下降、差0.0102 mmが与件の丸めであることを見ました。⑤毛管長とボンド数では、λ<sub>c</sub>=2.6833 mmとBo=1の境を見ました。⑥グラフでは、直線・双曲線・原点通過という3つの形を見ました。⑦罠では、面・半径・符号・単位の6つの取り違えを数値で見ました。⑧逆算では、γ・r・θの4経路で元の量に戻る往復を見ました。⑨変化と極限では、半径・角度・温度の効き方と、g→0でもΔpが残ることを見ました。表面が曲がりと上昇を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="buoyancy-archimedes-map.html">組み合わせ問題IH：切り分けマップ第63問 浮力・アルキメデスの監査——圧力差→全没→浮上平衡→見かけの重さ→罠の監査→液体の変化→逆算測定→積載・仕事・拡大縮小</a>（IHとは違い、IHは体積の圧力差（浮力）の監査で、本問は表面の曲がりが生む圧力差と上昇の監査です）、<a href="gas-state-audit-map.html">組み合わせ問題IZ：切り分けマップ第81問 気体の状態変化の監査——p-Vグラフの面積は仕事、熱は経路で決まる：切り分けマップ→状態量の監査→仕事＝面積の監査→経路の監査→サイクルの監査→罠の監査→逆算測定→変化の監査→極限の監査</a>（IZとは違い、IZは分子運動の圧力の監査で、本問は界面のエネルギーγが圧力と高さを決める監査です）、<a href="plasma-fusion-audit-map.html">組み合わせ問題MM：切り分けマップ第172問 プラズマと核融合の監査——熱い気体が閉じ込めを切り分ける：切り分けマップ→プラズマと遮蔽の監査→核融合反応と質量欠損の監査→磁気閉じ込めとベータの監査→パワーバランスとQ値の監査→ローソン条件と点火の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MMとは違い、MMは圧力比βの監査で、本問は圧力差Δp=2γ/rの監査です）</p>
+<p>前問：<a href="plasma-fusion-audit-map.html">組み合わせ問題MM：切り分けマップ第172問 プラズマと核融合の監査——熱い気体が閉じ込めを切り分ける：切り分けマップ→プラズマと遮蔽の監査→核融合反応と質量欠損の監査→磁気閉じ込めとベータの監査→パワーバランスとQ値の監査→ローソン条件と点火の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSurfaceTensionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
