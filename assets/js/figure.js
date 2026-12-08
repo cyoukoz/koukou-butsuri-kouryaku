@@ -23353,6 +23353,9 @@ function opticalInstrumentsAuditMapDerived(data) {
   const thNaked = Math.atan(hObj / Dnear);
   const thInf = Math.atan(hObj / feEye);
   const thNear = Math.atan(mags[0].mNear * hObj / Dnear);
+  // 視角そのものの厳密な比（近軸倍率 D/f(+1) との差を監査する）。
+  const thRatioInf = thInf / thNaked, thRatioNear = thNear / thNaked;
+  const thRatioSmall = Math.atan(2.5 / feEye) / Math.atan(2.5 / Dnear);
   // ②顕微鏡：対物の横倍率 × 接眼の角倍率。物体は焦点のすぐ外。
   const bMicro = imgB(foMicro, aMicro), moMicro = bMicro / aMicro;
   const tubeL = bMicro - foMicro, moFromL = tubeL / foMicro;
@@ -23369,7 +23372,7 @@ function opticalInstrumentsAuditMapDerived(data) {
   const mKep = -foTele / feTele, tubeKep = foTele + feTele;
   const mGal = -foTele / (-feTele), tubeGal = foTele - feTele;
   const moonImgMm = foTele * Math.tan(rad(moonDeg));
-  const moonAppDeg = Math.abs(mKep) * moonDeg;
+  const moonAppDeg = 2 * degOf(Math.atan(Math.abs(mKep) * Math.tan(rad(moonDeg) / 2))); // 厳密な見かけの視直径（|M|×θ の掛け算は近軸近似）
   const exitPupil = aperMm / Math.abs(mKep);
   const minUsefulM = aperMm / pupilMm;
   const brightRatio = Math.pow(exitPupil / pupilMm, 2);
@@ -23531,7 +23534,7 @@ function opticalInstrumentsAuditMapDerived(data) {
     Dnear, feEye, fe50, fe10, foMicro, aMicro, aSensLo, aSensHi, aTrap, objMm, fieldNum,
     foTele, feTele, aperMm, pupilMm, lamNm, moonDeg, moonDistKm, eyeArcsec,
     naDry, naOil, nOil, aperVaryMm, aperLimitM, measLo, measHi, seeingArcsec,
-    mags, aNear25, fMinusA, hObj, thNaked, thInf, thNear,
+    mags, aNear25, fMinusA, hObj, thNaked, thInf, thNear, thRatioInf, thRatioNear, thRatioSmall,
     bMicro, moMicro, tubeL, moFromL, imgMm, fieldMm, sens, trapB, trapMo,
     sensPctLo, sensPctHi, totInf, totNear, totFe10, totFe5,
     mKep, tubeKep, mGal, tubeGal, moonImgMm, moonAppDeg, exitPupil, minUsefulM, brightRatio,
@@ -96539,6 +96542,7 @@ if (scene.type === 'projectileRangeMap') {
       }
       if (!near4(d.aNear25, 22.7273) || !near4(d.fMinusA, 2.2727) || !(d.aNear25 < 25)) return ['①物体位置22.7273mmが一致しません'];
       if (!rel(d.thNaked, Math.atan(25 / 250)) || !rel(d.thInf, Math.atan(25 / 25)) || !rel(d.thNear, Math.atan(275 / 250))) return ['①視角の厳密式が一致しません'];
+      if (!near4(d.thRatioInf, 7.8801) || !near4(d.thRatioNear, 8.3575) || !near4(d.thRatioSmall, 9.9672)) return ['①厳密な角度比が一致しません'];
       if (!(d.thNear > d.thInf && d.thInf > d.thNaked)) return ['①視角の大小が一致しません'];
       // 図の幾何：視角の線は角度×縮尺、棒は M×縮尺で検算する。
       const g = d.magG;
@@ -96572,7 +96576,7 @@ if (scene.type === 'projectileRangeMap') {
       if (!near4(d.mKep, -40.0000) || !near4(d.tubeKep, 1025.0000) || !rel(d.mKep, -1000 / 25)) return ['③ケプラー式が一致しません'];
       if (!near4(d.mGal, 40.0000) || !near4(d.tubeGal, 975.0000) || !rel(d.mGal, -1000 / -25)) return ['③ガリレイ式が一致しません'];
       if (!near4(d.moonImgMm, 8.7269) || !rel(d.moonImgMm, 1000 * Math.tan(0.5 * Math.PI / 180))) return ['③月の像8.7269mmが一致しません'];
-      if (!near4(d.moonAppDeg, 20.0000) || !rel(d.moonAppDeg, 40 * 0.5)) return ['③見かけの視角20.0000°が一致しません'];
+      if (!near4(d.moonAppDeg, 19.8007) || !rel(d.moonAppDeg, 2 * (180 / Math.PI) * Math.atan(40 * Math.tan((0.5 * Math.PI / 180) / 2)))) return ['③見かけの視角19.8007°が一致しません'];
       if (!near4(d.exitPupil, 2.5000) || !near4(d.minUsefulM, 14.2857) || !rel(d.exitPupil * 40, 100)) return ['③射出瞳と最低有効倍率が一致しません'];
       if (!near4(d.brightRatio, 0.1276) || !rel(d.brightRatio, Math.pow(2.5 / 7, 2)) || !(d.brightRatio < 1)) return ['③表面輝度0.1276倍が一致しません'];
       const g = d.teleG;
@@ -133728,8 +133732,8 @@ function drawBase(svg, scene) {
       dot(g.eye.x, g.eye.y, '#333');
       txtS(24, 160, '目', 9.5);
       txtS(170, 112, '裸眼 θ=' + f4(d.thNaked) + 'rad', 9.5);
-      txtS(120, 52, '無限遠像 ' + f4(d.mags[0].mInf) + '倍', 9.5, '#06c');
-      txtS(240, 30, '明視距離像 ' + f4(d.mags[0].mNear) + '倍', 9.5, '#b00');
+      txtS(96, 44, '無限遠像 ' + f4(d.mags[0].mInf) + '倍（厳密' + f4(d.thRatioInf) + '）', 9.5, '#06c');
+      txtS(200, 30, '明視距離像 ' + f4(d.mags[0].mNear) + '倍（厳密' + f4(d.thRatioNear) + '）', 9.5, '#b00');
       txtS(310, 160, 'D=' + f4(d.Dnear) + 'mm', 9);
       txtS(18, 184, '接眼ごとの角倍率（上：無限遠像、下：明視距離像）', 9.5);
       const flabs = ['f=25', 'f=50', 'f=10'];
