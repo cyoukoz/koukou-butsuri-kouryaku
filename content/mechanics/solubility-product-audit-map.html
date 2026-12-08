@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題ND：切り分けマップ第189問 溶解度積と沈殿の監査——化学量論が溶解度を切り分ける：切り分けマップ→Kspと化学量論の監査→共通イオンの監査→沈殿Qの監査→選択沈殿とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題ND：切り分けマップ第189問 溶解度積と沈殿の監査——化学量論が溶解度を切り分ける：切り分けマップ→Kspと化学量論の監査→共通イオンの監査→沈殿Qの監査→選択沈殿とpHの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>溶解度積と沈殿を監査します。設定はモデル値として明記します。AgClのKsp=1.8000×10<sup>−10</sup>（モル質量143.3 g/mol）、CaF<sub>2</sub>のKsp=3.9000×10<sup>−11</sup>、Ag<sub>2</sub>CrO<sub>4</sub>のKsp=1.1000×10<sup>−12</sup>、Mg(OH)<sub>2</sub>のKsp=5.6000×10<sup>−12</sup>、25℃モデルでKw=1.0000×10<sup>−14</sup>、ΔG°のスライスではR=8.314 J/(mol・K)、T=300 Kです。求めるものは、(1) Kspと化学量論、(2) 共通イオン、(3) 沈殿Q、(4) 選択沈殿とpH、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、AgClの溶解度は<strong>1.3416×10<sup>−5</sup> mol/L</strong>、Ag<sub>2</sub>CrO<sub>4</sub>はKspが小さいのに溶解度<strong>6.5030×10<sup>−5</sup> mol/L</strong>と大きく、[Cl<sup>−</sup>]=0.0100 mol/LではAgClの溶解度は<strong>1.8000×10<sup>−8</sup> mol/L</strong>まで下がり、選択沈殿ではAgClが<strong>582.6716倍</strong>低い[Ag<sup>+</sup>]で先に沈殿します。核心は、<strong>化学量論が溶解度を切り分ける</strong>という切り分けです。NCとは違い、NCはKaと濃度比が溶液中のpHを決める監査で、本問は固相との平衡であるKspと化学量論が溶解度を決める監査です。MYとは違い、MYはΔG°とKが平衡一般の行き先を決める監査で、本問はΔG°=−RT ln Kspを溶解平衡に当てはめ、化学量論の指数が溶解度を決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「Kspが小さいほど溶解度も小さい」</strong>という思い込みです。Ag<sub>2</sub>CrO<sub>4</sub>のKsp=1.1000×10<sup>−12</sup>はAgClの1.8000×10<sup>−10</sup>より小さいのに、溶解度は6.5030×10<sup>−5</sup> mol/LとAgClの1.3416×10<sup>−5</sup> mol/Lより大きいです。2つ目は、<strong>「溶解度sはKspそのもの」</strong>という思い込みです。AgClではs=√Ksp=1.3416×10<sup>−5</sup> mol/Lです。3つ目は、<strong>「共通イオンを加えても溶解度は変わらない」</strong>という思い込みです。[Cl<sup>−</sup>]=0.0100 mol/Lではs=1.8000×10<sup>−8</sup> mol/Lと745.3573分の1になります。</p>
+
+<p><strong>モデルの明記：</strong>理想希薄溶液として活量＝濃度とし、25℃モデルでKw=1.0000×10<sup>−14</sup>とします。モデル式として明記するものは、1:1塩ではKsp=s<sup>2</sup>すなわちs=√Ksp、1:2塩・2:1塩ではKsp=4s<sup>3</sup>すなわちs=(Ksp/4)<sup>1/3</sup>、pKsp=−log<sub>10</sub>Ksp、ΔG°=−RT ln Ksp、沈殿判定は混合後の濃度で作るQとKspの比較（Q&gt;Kspで沈殿、Q&lt;Kspで沈殿なし）、です。固体そのものはKspの式に含めません。共通イオンがある場合は厳密な二次方程式と近似Ksp/[共通イオン]を比べます。固定pHの溶解度はpHを保つ貯蔵庫がある前提であり、固体の量がその溶解度より少なければ全部溶けてしまいます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>AgClの溶解度</td><td>1.3416×10<sup>−5</sup> mol/L・1.9226×10<sup>−3</sup> g/L</td><td>s=√Ksp</td></tr>
+<tr><td>Ag<sub>2</sub>CrO<sub>4</sub>の溶解度</td><td>6.5030×10<sup>−5</sup> mol/L（Kspは小さいのにsは大きい）</td><td>s=(Ksp/4)<sup>1/3</sup></td></tr>
+<tr><td>共通イオン</td><td>[Cl<sup>−</sup>]=0.0100でs=1.8000×10<sup>−8</sup> mol/L</td><td>745.3573分の1</td></tr>
+<tr><td>選択沈殿</td><td>AgCl開始1.8000×10<sup>−8</sup>・Ag<sub>2</sub>CrO<sub>4</sub>開始1.0488×10<sup>−5</sup> mol/L</td><td>開始比582.6716倍</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="acid-base-buffer-audit-map.html">組み合わせ問題NC：切り分けマップ第188問 酸塩基平衡と緩衝液の監査——濃度比がpHを切り分ける：切り分けマップ→Kaと濃度比の監査→緩衝液への添加の監査→緩衝能と希釈の監査→滴定曲線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NCとは違い、NCは平衡定数Kaと濃度比が溶液中のpHを決める監査で、本問は固相との平衡であるKspと化学量論が溶解度を決める監査です。平衡定数と濃度で切り分ける点は共通です）、<a href="gibbs-equilibrium-audit-map.html">組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MYとは違い、MYはΔG°=−RT ln Kが平衡一般の行き先を決める監査で、本問は同じ式を溶解平衡に当てはめ、化学量論の指数が溶解度を決める監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でKspと化学量論を監査します。③で共通イオンを監査します。④で沈殿Qを監査します。⑤で選択沈殿とpHを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。Kspと溶解度sの2つの橋渡し量が8つの監査をつなぎます。Ksp→s、共通イオン→sの低下、Q→沈殿判定と進み、選択沈殿が開始濃度へ分岐します。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②Kspと化学量論の監査</td><td>1:1は√Ksp・1:2は(Ksp/4)<sup>1/3</sup></td><td>AgClのs=1.3416×10<sup>−5</sup></td><td><strong>1.3416×10<sup>−5</sup></strong></td></tr>
+<tr><td>③共通イオンの監査</td><td>s([Cl<sup>−</sup>]+s)=Ksp</td><td>[Cl<sup>−</sup>]=0.0100で1.8000×10<sup>−8</sup></td><td><strong>1.8000×10<sup>−8</sup></strong></td></tr>
+<tr><td>④沈殿Qの監査</td><td>QとKspの比較</td><td>Q=4.0000×10<sup>−10</sup>で沈殿</td><td><strong>4.0000×10<sup>−10</sup></strong></td></tr>
+<tr><td>⑤選択沈殿とpHの監査</td><td>開始[Ag<sup>+</sup>]・固定pH</td><td>開始比582.6716倍</td><td><strong>1.0488×10<sup>−5</sup></strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>log s−log Kspほか</td><td>傾き1/2と1/3</td><td><strong>9.7447</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>1.3416×10<sup>−5</sup>対6.5030×10<sup>−5</sup></td><td><strong>6.5030×10<sup>−5</sup></strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算Ksp=1.7999×10<sup>−10</sup></td><td><strong>1.7999×10<sup>−10</sup></strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Ksp×100・希釈</td><td>sは10.0000倍と4.6416倍</td><td><strong>1.3416×10<sup>−4</sup></strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-solubilityProductAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。AgClのs1.3416×10⁻⁵、共通イオン1.8000×10⁻⁸、沈殿Q4.0000×10⁻¹⁰、選択沈殿開始1.0488×10⁻⁵、pKsp9.7447、罠6.5030×10⁻⁵、逆算Ksp1.7999×10⁻¹⁰、Ksp×100のs1.3416×10⁻⁴と橋渡し量の棒（s・pKsp・ΔG°・Ksp）。"></svg>
+<script type="application/json" id="scene-solubilityProductAuditMap-map">{"type":"solubilityProductAuditMap","KspAgCl":1.8e-10,"KspCaF2":3.9e-11,"KspAg2CrO4":1.1e-12,"KspMgOH2":5.6e-12,"MAgCl":143.3,"Kw":1e-14,"R":8.314,"T":300,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② Kspと化学量論の監査：指数が溶解度を決める</h2>
+<p>Kspと化学量論を監査します。AgCl（1:1塩）ではKsp=[Ag<sup>+</sup>][Cl<sup>−</sup>]=s<sup>2</sup>なので、s=√(1.8000×10<sup>−10</sup>)=1.3416×10<sup>−5</sup> mol/L、質量溶解度は143.3 g/molを掛けて1.9226×10<sup>−3</sup> g/L、pKsp=9.7447、ΔG°=−RT ln Ksp=+55.9650 kJ/molです。CaF<sub>2</sub>（1:2塩）ではKsp=[Ca<sup>2+</sup>][F<sup>−</sup>]<sup>2</sup>=s(2s)<sup>2</sup>=4s<sup>3</sup>なので、s=(3.9000×10<sup>−11</sup>/4)<sup>1/3</sup>=2.1363×10<sup>−4</sup> mol/L、[F<sup>−</sup>]=4.2727×10<sup>−4</sup> mol/L、pKsp=10.4089、ΔG°=+59.7796 kJ/molです。Ag<sub>2</sub>CrO<sub>4</sub>（2:1塩）でもKsp=4s<sup>3</sup>で、s=(1.1000×10<sup>−12</sup>/4)<sup>1/3</sup>=6.5030×10<sup>−5</sup> mol/L、[Ag<sup>+</sup>]=1.3006×10<sup>−4</sup> mol/L、pKsp=11.9586、ΔG°=+68.6796 kJ/molです。ここが核心で、Ag<sub>2</sub>CrO<sub>4</sub>のKspはAgClより小さいのに溶解度は大きく、化学量論が違う塩のあいだではKspの大小で溶解度の大小を判定できません。切り分けの核心は、Kspそのものではなく、化学量論で決まる指数を通して溶解度が決まることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>AgCl</td><td>s=1.3416×10<sup>−5</sup> mol/L・1.9226×10<sup>−3</sup> g/L・pKsp=9.7447・ΔG°=+55.9650 kJ/mol</td><td>s=√Ksp</td></tr><tr><td>CaF<sub>2</sub></td><td>s=2.1363×10<sup>−4</sup> mol/L・[F<sup>−</sup>]=4.2727×10<sup>−4</sup> mol/L・pKsp=10.4089・ΔG°=+59.7796 kJ/mol</td><td>s=(Ksp/4)<sup>1/3</sup></td></tr><tr><td>Ag<sub>2</sub>CrO<sub>4</sub></td><td>s=6.5030×10<sup>−5</sup> mol/L・[Ag<sup>+</sup>]=1.3006×10<sup>−4</sup> mol/L・pKsp=11.9586・ΔG°=+68.6796 kJ/mol</td><td>Ksp小さいのにs大きい</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solubilityProductAuditMap-ksp" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Kspと化学量論の監査。AgClのs1.3416×10⁻⁵・CaF2のs2.1363×10⁻⁴・Ag2CrO4のs6.5030×10⁻⁵、pKsp9.7447・10.4089・11.9586、ΔG°55.9650・59.7796・68.6796kJ/mol。"></svg>
+<script type="application/json" id="scene-solubilityProductAuditMap-ksp">{"type":"solubilityProductAuditMap","KspAgCl":1.8e-10,"KspCaF2":3.9e-11,"KspAg2CrO4":1.1e-12,"KspMgOH2":5.6e-12,"MAgCl":143.3,"Kw":1e-14,"R":8.314,"T":300,"phase":"ksp"}</script>
+<p>Kspと化学量論の監査をします。決め手は「指数が溶解度を決める」ことです。sを代入してKspに戻る往復と、Ksp大小と溶解度大小が逆転する判定が監査点です。監査の手順は「1:1塩は√Ksp、1:2塩・2:1塩は(Ksp/4)<sup>1/3</sup>と言ったか」「化学量論が違う塩ではKspを直接比べないと言ったか」です。次の③では、共通イオンがある場合の溶解度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>AgClのs=1.3416×10<sup>−5</sup> mol/L、CaF<sub>2</sub>のs=2.1363×10<sup>−4</sup> mol/L、Ag<sub>2</sub>CrO<sub>4</sub>のs=6.5030×10<sup>−5</sup> mol/Lです。次の③では、共通イオンを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② AgClはs=1.3416×10⁻⁵mol/L・1.9226×10⁻³g/L・pKsp9.7447・ΔG°+55.9650kJ/mol、CaF2はs=2.1363×10⁻⁴mol/L・[F-]=4.2727×10⁻⁴mol/L・pKsp10.4089・ΔG°+59.7796kJ/mol、Ag2CrO4はs=6.5030×10⁻⁵mol/L・[Ag+]=1.3006×10⁻⁴mol/L・pKsp11.9586・ΔG°+68.6796kJ/molで、Kspが小さいのにsが大きく化学量論が違う塩ではKspを直接比べられないを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 共通イオンの監査：sはKsp/[共通イオン]へ</h2>
+<p>共通イオンを監査します。AgClに[Cl<sup>−</sup>]を加えると、溶けた分をsとしてs([Cl<sup>−</sup>]+s)=Kspを解きます。[Cl<sup>−</sup>]=0.0010 mol/Lでは厳密解でs=1.7997×10<sup>−7</sup> mol/L（近似Ksp/[Cl<sup>−</sup>]=1.8000×10<sup>−7</sup> mol/L）、0.0100 mol/Lではs=1.8000×10<sup>−8</sup> mol/L、0.1000 mol/Lではs=1.8000×10<sup>−9</sup> mol/Lです。0.0100 mol/Lでは純水の溶解度に対する比は1.3416×10<sup>−3</sup>、すなわち745.3573分の1です。CaF<sub>2</sub>に[F<sup>−</sup>]=0.0100 mol/Lを加えると、s≈Ksp/[F<sup>−</sup>]<sup>2</sup>=3.9000×10<sup>−7</sup> mol/Lとなります。共通イオン濃度がsより十分大きい範囲では近似がよく効き、厳密解との差は表示の丸め以下です。切り分けの核心は、共通イオンが平衡を固体側へ押し戻し、溶解度が共通イオン濃度に反比例して下がることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>AgCl共通イオン</td><td>[Cl<sup>−</sup>]=0.0010で1.7997×10<sup>−7</sup>・0.0100で1.8000×10<sup>−8</sup>・0.1000で1.8000×10<sup>−9</sup> mol/L</td><td>厳密な二次方程式</td></tr><tr><td>減少比</td><td>0.0100で比1.3416×10<sup>−3</sup>・745.3573分の1</td><td>純水sとの比</td></tr><tr><td>CaF<sub>2</sub>共通イオン</td><td>[F<sup>−</sup>]=0.0100でs=3.9000×10<sup>−7</sup> mol/L</td><td>s≈Ksp/[F<sup>−</sup>]<sup>2</sup></td></tr>
+</table>
+<svg class="fig" data-scene="scene-solubilityProductAuditMap-common" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="共通イオンの監査。[Cl-]=0.0010でs1.7997×10⁻⁷・0.0100で1.8000×10⁻⁸・0.1000で1.8000×10⁻⁹、CaF2共通イオン3.9000×10⁻⁷、AgCl純水s1.3416×10⁻⁵、減少倍率745.3573倍。"></svg>
+<script type="application/json" id="scene-solubilityProductAuditMap-common">{"type":"solubilityProductAuditMap","KspAgCl":1.8e-10,"KspCaF2":3.9e-11,"KspAg2CrO4":1.1e-12,"KspMgOH2":5.6e-12,"MAgCl":143.3,"Kw":1e-14,"R":8.314,"T":300,"phase":"common"}</script>
+<p>共通イオンの監査をします。決め手は「sはKsp/[共通イオン]へ下がる」ことです。厳密解と近似が一致する往復と、745.3573分の1という減少の判定が監査点です。監査の手順は「s([Cl<sup>−</sup>]+s)=Kspと言ったか」です。次の④では、混合したときに沈殿するかどうかをQで監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>[Cl<sup>−</sup>]=0.0100 mol/Lでs=1.8000×10<sup>−8</sup> mol/L、減少倍率745.3573倍です。次の④では、沈殿Qを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ AgClは[Cl-]=0.0010でs=1.7997×10⁻⁷（近似1.8000×10⁻⁷）・0.0100で1.8000×10⁻⁸・0.1000で1.8000×10⁻⁹mol/L、0.0100では純水比1.3416×10⁻³・745.3573分の1、CaF2は[F-]=0.0100でs=3.9000×10⁻⁷mol/Lを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 沈殿Qの監査：混合後の濃度で比べる</h2>
+<p>沈殿Qを監査します。判定は混合後の濃度で作るQ=[Ag<sup>+</sup>][Cl<sup>−</sup>]とKspの比較です。混合後[Ag<sup>+</sup>]=[Cl<sup>−</sup>]=2.0000×10<sup>−5</sup> mol/LではQ=4.0000×10<sup>−10</sup>でKspの2.2222倍となり沈殿します。最終的には両イオンとも1.3416×10<sup>−5</sup> mol/Lとなり、沈殿量は6.5836×10<sup>−6</sup> mol/L、混合直後の32.9180%です。混合後[Ag<sup>+</sup>]=1.0000×10<sup>−4</sup>、[Cl<sup>−</sup>]=1.0000×10<sup>−6</sup> mol/LではQ=1.0000×10<sup>−10</sup>でKspの0.5556倍となり沈殿しません。両方1.0000×10<sup>−5</sup> mol/LでもQ=1.0000×10<sup>−10</sup>で沈殿せず、両方1.0000×10<sup>−3</sup> mol/LではQ=1.0000×10<sup>−6</sup>でKspの5555.5556倍となり沈殿します。等量混合では各濃度が半分になるので、混合前の4.0000×10<sup>−5</sup> mol/L同士でQを計算すると1.6000×10<sup>−9</sup>と誤ります。切り分けの核心は、Qを混合後の濃度で作り、Kspと比べることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>沈殿する場合</td><td>Q=4.0000×10<sup>−10</sup>・Kspの2.2222倍・沈殿量6.5836×10<sup>−6</sup> mol/L（32.9180%）</td><td>最終濃度1.3416×10<sup>−5</sup> mol/L</td></tr><tr><td>沈殿しない場合</td><td>Q=1.0000×10<sup>−10</sup>・Kspの0.5556倍</td><td>不均等でも1.0000×10<sup>−5</sup>同士でも同じQ</td></tr><tr><td>濃い場合</td><td>Q=1.0000×10<sup>−6</sup>・Kspの5555.5556倍</td><td>両方1.0000×10<sup>−3</sup> mol/L</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solubilityProductAuditMap-precip" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="沈殿Qの監査。Q4.0000×10⁻¹⁰・1.0000×10⁻¹⁰・1.0000×10⁻¹⁰、Q/Ksp2.2222倍・0.5556倍、沈殿量6.5836×10⁻⁶mol/L、最終濃度1.3416×10⁻⁵mol/L、混合直後2.0000×10⁻⁵mol/L、Ksp1.8000×10⁻¹⁰。"></svg>
+<script type="application/json" id="scene-solubilityProductAuditMap-precip">{"type":"solubilityProductAuditMap","KspAgCl":1.8e-10,"KspCaF2":3.9e-11,"KspAg2CrO4":1.1e-12,"KspMgOH2":5.6e-12,"MAgCl":143.3,"Kw":1e-14,"R":8.314,"T":300,"phase":"precip"}</script>
+<p>沈殿Qの監査をします。決め手は「混合後の濃度で比べる」ことです。Q/Kspが1を越えるかどうかの判定と、最終濃度が純水の溶解度に戻る往復が監査点です。監査の手順は「Qは混合後の濃度で作ると言ったか」「Q&gt;Kspで沈殿と言ったか」です。次の⑤では、2つの塩の選択沈殿とpHの影響を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Q=4.0000×10<sup>−10</sup>で沈殿、沈殿量6.5836×10<sup>−6</sup> mol/L、最終濃度1.3416×10<sup>−5</sup> mol/Lです。次の⑤では、選択沈殿とpHを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 混合後2.0000×10⁻⁵mol/L同士ではQ=4.0000×10⁻¹⁰・Kspの2.2222倍で沈殿し最終濃度1.3416×10⁻⁵mol/L・沈殿量6.5836×10⁻⁶mol/L（32.9180%）、[Ag+]=1.0000×10⁻⁴・[Cl-]=1.0000×10⁻⁶ではQ=1.0000×10⁻¹⁰・0.5556倍で沈殿なし、1.0000×10⁻⁵同士でもQ=1.0000×10⁻¹⁰で沈殿なし、1.0000×10⁻³同士ではQ=1.0000×10⁻⁶・5555.5556倍を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 選択沈殿とpHの監査：開始濃度が順序を決める</h2>
+<p>選択沈殿とpHを監査します。[Cl<sup>−</sup>]=[CrO<sub>4</sub><sup>2−</sup>]=0.0100 mol/Lの溶液にAg<sup>+</sup>を加えると、AgClは[Ag<sup>+</sup>]=Ksp/0.0100=1.8000×10<sup>−8</sup> mol/Lで沈殿し始め、Ag<sub>2</sub>CrO<sub>4</sub>は[Ag<sup>+</sup>]=√(Ksp/0.0100)=1.0488×10<sup>−5</sup> mol/Lで沈殿し始めます。開始濃度の比は582.6716倍で、AgClが先に沈殿します。クロム酸が沈殿し始める時点で残っている[Cl<sup>−</sup>]は1.7162×10<sup>−5</sup> mol/Lで、Cl<sup>−</sup>の99.8284%がすでに沈殿しています。Mg(OH)<sub>2</sub>では純水でs=1.1187×10<sup>−4</sup> mol/L、[OH<sup>−</sup>]=2.2374×10<sup>−4</sup> mol/L、pOH=3.6503、pH=10.3497と塩基性です。pHを固定する貯蔵庫がある前提ではs=Ksp/[OH<sup>−</sup>]<sup>2</sup>となり、pH11で5.6000×10<sup>−6</sup>、pH10で5.6000×10<sup>−4</sup>、pH9で5.6000×10<sup>−2</sup> mol/Lです。ただし固体の量がその溶解度より少なければ全部溶けてしまいます。切り分けの核心は、沈殿の順序はKspそのものではなく開始濃度が決め、pHは[OH<sup>−</sup>]を通して溶解度を決めることです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>選択沈殿の開始</td><td>AgCl 1.8000×10<sup>−8</sup>・Ag<sub>2</sub>CrO<sub>4</sub> 1.0488×10<sup>−5</sup> mol/L・比582.6716倍</td><td>AgClが先</td></tr><tr><td>残存Cl<sup>−</sup></td><td>1.7162×10<sup>−5</sup> mol/L・99.8284%沈殿</td><td>クロム酸開始時点</td></tr><tr><td>Mg(OH)<sub>2</sub>純水</td><td>s=1.1187×10<sup>−4</sup> mol/L・pOH=3.6503・pH=10.3497</td><td>塩基性</td></tr><tr><td>固定pHのs</td><td>pH11で5.6000×10<sup>−6</sup>・pH10で5.6000×10<sup>−4</sup>・pH9で5.6000×10<sup>−2</sup> mol/L</td><td>貯蔵庫前提・固体量に上限</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solubilityProductAuditMap-selective" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="選択沈殿とpHの監査。AgCl開始1.8000×10⁻⁸・Ag2CrO4開始1.0488×10⁻⁵mol/L・開始比582.6716倍、残存Cl-1.7162×10⁻⁵mol/L・99.8284%、Mg(OH)2のpH10.3497、固定pHのs5.6000×10⁻⁶・5.6000×10⁻⁴・5.6000×10⁻²mol/L。"></svg>
+<script type="application/json" id="scene-solubilityProductAuditMap-selective">{"type":"solubilityProductAuditMap","KspAgCl":1.8e-10,"KspCaF2":3.9e-11,"KspAg2CrO4":1.1e-12,"KspMgOH2":5.6e-12,"MAgCl":143.3,"Kw":1e-14,"R":8.314,"T":300,"phase":"selective"}</script>
+<p>選択沈殿とpHの監査をします。決め手は「開始濃度が順序を決める」ことです。582.6716倍という開始比の判定と、固定pHでは固体量が上限になる注意が監査点です。監査の手順は「開始[Ag<sup>+</sup>]を塩ごとに計算したか」「固定pHは貯蔵庫前提と言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>開始[Ag<sup>+</sup>]は1.8000×10<sup>−8</sup>と1.0488×10<sup>−5</sup> mol/L、Mg(OH)<sub>2</sub>飽和pH=10.3497です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ [Cl-]=[CrO4^2-]=0.0100mol/LではAgCl開始[Ag+]=1.8000×10⁻⁸・Ag2CrO4開始1.0488×10⁻⁵mol/L・比582.6716倍でAgClが先、クロム酸開始時の残存[Cl-]=1.7162×10⁻⁵mol/L・99.8284%沈殿、Mg(OH)2純水はs=1.1187×10⁻⁴mol/L・[OH-]=2.2374×10⁻⁴mol/L・pOH3.6503・pH10.3497、固定pHのsはpH11で5.6000×10⁻⁶・pH10で5.6000×10⁻⁴・pH9で5.6000×10⁻²mol/L（貯蔵庫前提・固体量が上限）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：log-logの傾きが化学量論</h2>
+<p>グラフを監査します。Aは1:1塩のlog s−log Ksp図で、Ksp=1.0000×10<sup>−12</sup>・1.0000×10<sup>−10</sup>・1.0000×10<sup>−8</sup>に対してs=1.0000×10<sup>−6</sup>・1.0000×10<sup>−5</sup>・1.0000×10<sup>−4</sup> mol/Lを通る傾き1/2の直線です。BはCaF<sub>2</sub>型（1:2塩）のlog s−log Ksp図で、同じKspに対してs=6.2996×10<sup>−5</sup>・2.9240×10<sup>−4</sup>・1.3572×10<sup>−3</sup> mol/Lを通る傾き1/3の直線です（切片に−log4/3のずれがあります）。Cはlog s−log[Cl<sup>−</sup>]図で、[Cl<sup>−</sup>]=0.0010・0.0100・0.1000 mol/Lに対してs=1.7997×10<sup>−7</sup>・1.8000×10<sup>−8</sup>・1.8000×10<sup>−9</sup> mol/Lと傾き−1で下がります。DはMg(OH)<sub>2</sub>のlog s−pH図で、pH9・10・11に対してs=5.6000×10<sup>−2</sup>・5.6000×10<sup>−4</sup>・5.6000×10<sup>−6</sup> mol/Lと、pHが1上がるごとにsが100分の1になります。傾きそのものが化学量論を読み取る監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: log s−log Ksp（1:1）</td><td>1.0000×10<sup>−6</sup>・1.0000×10<sup>−5</sup>・1.0000×10<sup>−4</sup> mol/L（傾き1/2）</td><td>s=√Ksp</td></tr><tr><td>B: log s−log Ksp（1:2）</td><td>6.2996×10<sup>−5</sup>・2.9240×10<sup>−4</sup>・1.3572×10<sup>−3</sup> mol/L（傾き1/3）</td><td>s=(Ksp/4)<sup>1/3</sup></td></tr><tr><td>C: log s−log[Cl<sup>−</sup>]</td><td>1.7997×10<sup>−7</sup>・1.8000×10<sup>−8</sup>・1.8000×10<sup>−9</sup> mol/L（傾き−1）</td><td>共通イオン</td></tr><tr><td>D: log s−pH</td><td>5.6000×10<sup>−2</sup>・5.6000×10<sup>−4</sup>・5.6000×10<sup>−6</sup> mol/L</td><td>pH+1でsは100分の1</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solubilityProductAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは1:1塩log s−log Ksp（1.0000×10⁻⁶・1.0000×10⁻⁵・1.0000×10⁻⁴）、Bは1:2塩（6.2996×10⁻⁵・2.9240×10⁻⁴・1.3572×10⁻³）、Cはlog s−log[Cl-]（1.7997×10⁻⁷・1.8000×10⁻⁸・1.8000×10⁻⁹）、Dはlog s−pH（5.6000×10⁻²・5.6000×10⁻⁴・5.6000×10⁻⁶）。"></svg>
+<script type="application/json" id="scene-solubilityProductAuditMap-graph">{"type":"solubilityProductAuditMap","KspAgCl":1.8e-10,"KspCaF2":3.9e-11,"KspAg2CrO4":1.1e-12,"KspMgOH2":5.6e-12,"MAgCl":143.3,"Kw":1e-14,"R":8.314,"T":300,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの傾き1/2とBの傾き1/3の判定、Cの傾き−1の判定、DでpH+1ごとに100分の1になる判定が監査点です。監査の手順は「log-logの傾きが化学量論の指数と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点1.0000×10<sup>−4</sup>、Bの点1.3572×10<sup>−3</sup>、Cの点1.8000×10<sup>−9</sup>、Dの点5.6000×10<sup>−6</sup> mol/Lです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは1:1塩log s−log Ksp傾き1/2で1.0000×10⁻⁶・1.0000×10⁻⁵・1.0000×10⁻⁴mol/L、Bは1:2塩傾き1/3で6.2996×10⁻⁵・2.9240×10⁻⁴・1.3572×10⁻³mol/L、Cはlog s−log[Cl-]傾き-1で1.7997×10⁻⁷・1.8000×10⁻⁸・1.8000×10⁻⁹mol/L、Dはlog s−pHで5.6000×10⁻²・5.6000×10⁻⁴・5.6000×10⁻⁶mol/LとpH+1で100分の1を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：化学量論・混合・単位の取り違え</h2>
+<p>罠を監査します。罠①はKspの大小で溶解度の大小を判定することです。AgClのs=1.3416×10<sup>−5</sup> mol/Lを上限とみなしますが、Ag<sub>2</sub>CrO<sub>4</sub>のsは6.5030×10<sup>−5</sup> mol/Lと4.8470倍大きいです。罠②はs=Kspとすることです。1.8000×10<sup>−10</sup>ではなく1.3416×10<sup>−5</sup> mol/Lです。罠③はCaF<sub>2</sub>でs=√Kspとすることです。6.2450×10<sup>−6</sup>ではなく2.1363×10<sup>−4</sup> mol/Lで、34.2086倍違います。罠④は共通イオンでも溶解度は不変とすることです。[Cl<sup>−</sup>]=0.0100 mol/Lでは1.3416×10<sup>−5</sup>ではなく1.8000×10<sup>−8</sup> mol/Lです。罠⑤は混合前の濃度でQを計算することです。等量混合では各濃度が半分になるので、Qは1.6000×10<sup>−9</sup>ではなく4.0000×10<sup>−10</sup>です（Q&gt;Kspで沈殿しないと逆に判定するのも同じ種類の誤りです）。罠⑥はMg(OH)<sub>2</sub>飽和溶液のpHが7とすることです。正しくは10.3497です。罠⑦は単位の混同です。質量溶解度1.9226×10<sup>−3</sup> g/Lをモル溶解度1.3416×10<sup>−5</sup> mol/Lと取り違えると143.3000倍違いますし、固体そのものの濃度をKspの式に含めるのも誤りです。罠⑧は固体がある飽和溶液を希釈するとsが下がるとすることです。2倍希釈で6.7082×10<sup>−6</sup> mol/Lにはならず、固体が溶けて1.3416×10<sup>−5</sup> mol/Lに戻ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①Ksp大小で判断</td><td>1.3416×10<sup>−5</sup>（正6.5030×10<sup>−5</sup> mol/L）</td><td>化学量論が違う</td></tr><tr><td>②s=Ksp</td><td>1.8000×10<sup>−10</sup>（正1.3416×10<sup>−5</sup> mol/L）</td><td>s=√Ksp</td></tr><tr><td>③CaF<sub>2</sub>で√Ksp</td><td>6.2450×10<sup>−6</sup>（正2.1363×10<sup>−4</sup> mol/L）</td><td>s=(Ksp/4)<sup>1/3</sup></td></tr><tr><td>④共通イオン不変</td><td>1.3416×10<sup>−5</sup>（正1.8000×10<sup>−8</sup> mol/L）</td><td>[Cl<sup>−</sup>]=0.0100</td></tr><tr><td>⑤混合前濃度でQ</td><td>1.6000×10<sup>−9</sup>（正4.0000×10<sup>−10</sup>）</td><td>等量混合で半分</td></tr><tr><td>⑥Mg(OH)<sub>2</sub> pH7</td><td>7.0000（正10.3497）</td><td>塩基性</td></tr><tr><td>⑦単位の混同</td><td>1.9226×10<sup>−3</sup> g/L（正1.3416×10<sup>−5</sup> mol/L）</td><td>固体はKspに含めない</td></tr><tr><td>⑧希釈でs低下</td><td>6.7082×10<sup>−6</sup>（正1.3416×10<sup>−5</sup> mol/L）</td><td>固体があれば不変</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solubilityProductAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①1.3416×10⁻⁵対6.5030×10⁻⁵、②1.8000×10⁻¹⁰対1.3416×10⁻⁵、③6.2450×10⁻⁶対2.1363×10⁻⁴、④1.3416×10⁻⁵対1.8000×10⁻⁸、⑤1.6000×10⁻⁹対4.0000×10⁻¹⁰、⑥7.0000対10.3497、⑦1.9226×10⁻³対1.3416×10⁻⁵、⑧6.7082×10⁻⁶対1.3416×10⁻⁵。"></svg>
+<script type="application/json" id="scene-solubilityProductAuditMap-trap">{"type":"solubilityProductAuditMap","KspAgCl":1.8e-10,"KspCaF2":3.9e-11,"KspAg2CrO4":1.1e-12,"KspMgOH2":5.6e-12,"MAgCl":143.3,"Kw":1e-14,"R":8.314,"T":300,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。化学量論・混合・単位という取り違えの種類の往復が監査点です。監査の手順は「化学量論が違う塩ではKspを直接比べないと言ったか」「Qは混合後の濃度で作ると言ったか」「固体はKspに含めないと言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは1.8000×10<sup>−10</sup>・7.0000、正しい値は1.3416×10<sup>−5</sup> mol/L・10.3497です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Ksp大小で判断して1.3416×10⁻⁵として（正6.5030×10⁻⁵mol/L）、s=Kspで1.8000×10⁻¹⁰として（正1.3416×10⁻⁵mol/L）、CaF2で√Kspとして6.2450×10⁻⁶として（正2.1363×10⁻⁴mol/L）、共通イオン不変で1.3416×10⁻⁵として（正1.8000×10⁻⁸mol/L）、混合前濃度でQ=1.6000×10⁻⁹として（正4.0000×10⁻¹⁰）、Mg(OH)2のpHを7.0000として（正10.3497）、単位を混同して1.9226×10⁻³g/Lとして（正1.3416×10⁻⁵mol/L）、希釈で6.7082×10⁻⁶として（正1.3416×10⁻⁵mol/L）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：溶解度からKspへ戻る</h2>
+<p>逆算測定を監査します。測定したAgClの溶解度s=1.3416×10<sup>−5</sup> mol/LからはKsp=s<sup>2</sup>=1.7999×10<sup>−10</sup>と逆算でき、厳密なsを使えばモデル値1.8000×10<sup>−10</sup>に戻ります。表示値の丸めが差を生みます。CaF<sub>2</sub>の測定s=2.1363×10<sup>−4</sup> mol/LからはKsp=4s<sup>3</sup>=3.8998×10<sup>−11</sup>と逆算でき、厳密なsでは3.9000×10<sup>−11</sup>に戻ります。選択沈殿の開始[Ag<sup>+</sup>]=1.0488×10<sup>−5</sup> mol/L（[CrO<sub>4</sub><sup>2−</sup>]=0.0100 mol/L）からはKsp=[Ag<sup>+</sup>]<sup>2</sup>[CrO<sub>4</sub><sup>2−</sup>]=1.1000×10<sup>−12</sup>と逆算でき、表示値では1.1000×10<sup>−12</sup>と丸めの範囲でモデル値に一致します。測定した溶解度と開始濃度がKspを決めることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>AgClの逆算</td><td>1.7999×10<sup>−10</sup>（厳密1.8000×10<sup>−10</sup>）</td><td>測定s=1.3416×10<sup>−5</sup> mol/L</td></tr><tr><td>CaF<sub>2</sub>の逆算</td><td>3.8998×10<sup>−11</sup>（厳密3.9000×10<sup>−11</sup>）</td><td>測定s=2.1363×10<sup>−4</sup> mol/L</td></tr><tr><td>クロム酸の逆算</td><td>1.1000×10<sup>−12</sup>（厳密1.1000×10<sup>−12</sup>）</td><td>開始[Ag<sup>+</sup>]=1.0488×10<sup>−5</sup> mol/L</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solubilityProductAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。AgCl逆算Ksp1.7999×10⁻¹⁰・厳密1.8000×10⁻¹⁰・測定s1.3416×10⁻⁵mol/L、CaF2逆算3.8998×10⁻¹¹・厳密3.9000×10⁻¹¹・測定s2.1363×10⁻⁴mol/L、クロム酸逆算1.1000×10⁻¹²・厳密1.1000×10⁻¹²・開始[Ag+]1.0488×10⁻⁵mol/L。"></svg>
+<script type="application/json" id="scene-solubilityProductAuditMap-inverse">{"type":"solubilityProductAuditMap","KspAgCl":1.8e-10,"KspCaF2":3.9e-11,"KspAg2CrO4":1.1e-12,"KspMgOH2":5.6e-12,"MAgCl":143.3,"Kw":1e-14,"R":8.314,"T":300,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。表示値からの逆算と厳密値からの逆算の差の判定が監査点です。監査の手順は「1:1塩はKsp=s<sup>2</sup>、1:2塩はKsp=4s<sup>3</sup>と言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算Kspは1.7999×10<sup>−10</sup>・3.8998×10<sup>−11</sup>・1.1000×10<sup>−12</sup>です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ AgCl測定s=1.3416×10⁻⁵mol/LからKsp=1.7999×10⁻¹⁰（厳密1.8000×10⁻¹⁰）、CaF2測定s=2.1363×10⁻⁴mol/LからKsp=3.8998×10⁻¹¹（厳密3.9000×10⁻¹¹）、開始[Ag+]=1.0488×10⁻⁵mol/LからKsp=1.1000×10⁻¹²（厳密1.1000×10⁻¹²）を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：指数が倍率を決める</h2>
+<p>変化と極限を監査します。Kspが100倍になると、AgCl（1:1塩）ではsは10.0000倍の1.3416×10<sup>−4</sup> mol/L（Ksp=1.8000×10<sup>−8</sup>）になりますが、CaF<sub>2</sub>型（1:2塩）ではsは4.6416倍の9.9160×10<sup>−4</sup> mol/L（Ksp=3.9000×10<sup>−9</sup>）にしかなりません。指数1/2と1/3の違いが倍率を決めます。共通イオン[Cl<sup>−</sup>]→∞ではs→0となり、s≈Ksp/[Cl<sup>−</sup>]で下がり続けます。固体がある飽和溶液を希釈しても、固体が溶けてs=1.3416×10<sup>−5</sup> mol/Lに戻るので溶解度は不変です。固体がない飽和溶液を2倍に希釈すると各イオン濃度は6.7082×10<sup>−6</sup> mol/L、Q=4.5000×10<sup>−11</sup>でKspの0.2500倍となり、不飽和になります。同じKspの変化でも化学量論で倍率が違うことが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Ksp×100（1:1）</td><td>s=1.3416×10<sup>−4</sup> mol/L・10.0000倍</td><td>指数1/2</td></tr><tr><td>Ksp×100（1:2）</td><td>s=9.9160×10<sup>−4</sup> mol/L・4.6416倍</td><td>指数1/3</td></tr><tr><td>共通イオン極限</td><td>[Cl<sup>−</sup>]→∞でs→0</td><td>s≈Ksp/[Cl<sup>−</sup>]</td></tr><tr><td>希釈</td><td>固体有でs=1.3416×10<sup>−5</sup> mol/L不変・固体無でQ=4.5000×10<sup>−11</sup>（0.2500倍）</td><td>不飽和になる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-solubilityProductAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。AgClはKsp×100でs1.3416×10⁻⁴mol/L・基準1.3416×10⁻⁵mol/L・10.0000倍、CaF2型は9.9160×10⁻⁴mol/L・基準2.1363×10⁻⁴mol/L・4.6416倍、[Cl-]=0.1000で1.8000×10⁻⁹mol/L、希釈後s1.3416×10⁻⁵mol/L、希釈後Q4.5000×10⁻¹¹。"></svg>
+<script type="application/json" id="scene-solubilityProductAuditMap-vary">{"type":"solubilityProductAuditMap","KspAgCl":1.8e-10,"KspCaF2":3.9e-11,"KspAg2CrO4":1.1e-12,"KspMgOH2":5.6e-12,"MAgCl":143.3,"Kw":1e-14,"R":8.314,"T":300,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「指数が倍率を決める」ことです。Ksp×100で10.0000倍と4.6416倍に分かれる往復と、固体がある希釈ではs不変・固体がない希釈では不飽和になる判定が監査点です。監査の手順は「倍率は指数で決まると言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>化学量論が溶解度を切り分けます。Kspが大きさを、化学量論の指数が溶解度と倍率を、共通イオンとpHがずれを決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Ksp×100でAgClのsは10.0000倍の1.3416×10⁻⁴mol/L、CaF2型のsは4.6416倍の9.9160×10⁻⁴mol/L、[Cl-]→∞でs→0、固体がある希釈ではs=1.3416×10⁻⁵mol/L不変、固体がない2倍希釈では各濃度6.7082×10⁻⁶mol/L・Q=4.5000×10⁻¹¹・Kspの0.2500倍で不飽和を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：溶解度積と沈殿を監査しました。②Kspと化学量論では、指数が溶解度を決めることを見ました。③共通イオンでは、sがKsp/[共通イオン]へ下がることを見ました。④沈殿Qでは、混合後の濃度で比べることを見ました。⑤選択沈殿とpHでは、開始濃度が順序を決めることを見ました。⑥グラフでは、log-logの傾きが化学量論であることを見ました。⑦罠では、化学量論・混合・単位など8つの取り違えを数値で見ました。⑧逆算では、溶解度からKspへ戻る往復を見ました。⑨変化と極限では、指数が倍率を決めることを見ました。化学量論が溶解度を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="acid-base-buffer-audit-map.html">組み合わせ問題NC：切り分けマップ第188問 酸塩基平衡と緩衝液の監査——濃度比がpHを切り分ける：切り分けマップ→Kaと濃度比の監査→緩衝液への添加の監査→緩衝能と希釈の監査→滴定曲線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NCとは違い、NCは平衡定数Kaと濃度比が溶液中のpHを決める監査で、本問は固相との平衡であるKspと化学量論が溶解度を決める監査です。平衡定数と濃度で切り分ける点は共通です）、<a href="gibbs-equilibrium-audit-map.html">組み合わせ問題MY：切り分けマップ第184問 ギブス自由エネルギーと化学平衡の監査——ΔGが自発性を切り分ける：切り分けマップ→ΔG°とKの監査→QとΔGの符号の監査→エントロピーとファントホッフの監査→圧力とΔnの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MYとは違い、MYはΔG°=−RT ln Kが平衡一般の行き先を決める監査で、本問は同じ式を溶解平衡に当てはめ、化学量論の指数が溶解度を決める監査です）</p>
+<p>前問：<a href="acid-base-buffer-audit-map.html">組み合わせ問題NC：切り分けマップ第188問 酸塩基平衡と緩衝液の監査——濃度比がpHを切り分ける：切り分けマップ→Kaと濃度比の監査→緩衝液への添加の監査→緩衝能と希釈の監査→滴定曲線の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSolubilityProductAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
