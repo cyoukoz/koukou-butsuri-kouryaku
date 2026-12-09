@@ -2698,6 +2698,13 @@
   <p id="progress-combo-three-omega-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第232問。放射と反射の分離の切り分け（ε=0.8000、T=800.0000K、Tbg=300.0000KでMem=18579.4560W/m²、Mref=91.8540W/m²、Mtot=18671.3100W/m²、放射99.5080%・反射0.4920%）と見かけ温度の切り分け（Tapp=757.5267K、誤差-42.4733K、誤差率-5.3092%）とWienの峰とε設定補正の切り分け（λmaxは800Kで3.6225μm・300Kで9.6600μm、ε設定0.5000/0.8000/0.9500/1.0000で898.0734/800.0000/767.0672/757.5267K、背景補正なし800.9869K）を監査し、罠8つ（ε=1とみなす・Tapp/εの線形補正・温度の平均・反射を無視・摂氏の数をT⁴へ・ε設定0.9500・背景補正を省略・TappのWienの峰）・有効範囲・不確かさ（信号+1.0000%で802.0024K、ε設定0.8200で795.1749K、RSS5.2259Kで放射率の不確かさが支配的）・逆算測定（合計から反射を引いてT800.0000Kへ戻る）・変化と極限（ε0.5000でTapp676.0186K、ε→0でTapp300.0000Kと周囲温度だけが見える）・結論監査まで進める。OTとは違い、OTは交流加熱の2ω温度振動と抵抗変調の混合で生じる3ω電圧のln ωの傾きが熱伝導率kを直接切り分ける3ω法の監査で、本問は放射温度計で表面自身の放射と反射した背景放射を放射率εで切り分けなければ真の温度に戻れないことの監査です。</p>
+  <p><a href="content/mechanics/radiation-thermometer-audit-map.html">OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-radiation-thermometer-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3807,6 +3814,8 @@
       p.comboTemperatureWaveAuditMapDone ? '進捗：組み合わせ問題OS：切り分けマップ第230問 温度波法（周期加熱法）の監査——位相遅れと振幅減衰が熱拡散率αを切り分ける：切り分けマップ→温度波と浸透深さμの監査→深さごとの位相遅れと振幅減衰の監査→位相・振幅からαとkの復元の監査→罠の監査→有限厚さ・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OS：切り分けマップ第230問 温度波法（周期加熱法）の監査——位相遅れと振幅減衰が熱拡散率αを切り分ける：切り分けマップ→温度波と浸透深さμの監査→深さごとの位相遅れと振幅減衰の監査→位相・振幅からαとkの復元の監査→罠の監査→有限厚さ・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-three-omega-audit-map').textContent =
       p.comboThreeOmegaAuditMapDone ? '進捗：組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-radiation-thermometer-audit-map').textContent =
+      p.comboRadiationThermometerAuditMapDone ? '進捗：組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4276,6 +4285,7 @@
     document.getElementById('progress-combo-transient-hot-wire-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-temperature-wave-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-three-omega-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-radiation-thermometer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
