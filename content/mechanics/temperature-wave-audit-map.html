@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OS：切り分けマップ第230問 温度波法（周期加熱法）の監査——位相遅れと振幅減衰が熱拡散率αを切り分ける：切り分けマップ→温度波と浸透深さμの監査→深さごとの位相遅れと振幅減衰の監査→位相・振幅からαとkの復元の監査→罠の監査→有限厚さ・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OS：切り分けマップ第230問 温度波法（周期加熱法）の監査——位相遅れと振幅減衰が熱拡散率αを切り分ける：切り分けマップ→温度波と浸透深さμの監査→深さごとの位相遅れと振幅減衰の監査→位相・振幅からαとkの復元の監査→罠の監査→有限厚さ・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>温度波法（周期加熱法）を監査します。設定は与件・モデル値として明記します。試料の熱拡散率はα=1.0000×10⁻⁶ m²/s、表面温度の振動の角周波数はω=0.0200 rad/s、体積熱容量はρc=2.0000×10⁶ J/(m³·K)、表面の温度振幅はA0=2.0000 Kです。求めるものは、(1) 温度波と浸透深さμ、(2) 深さごとの位相遅れと振幅減衰、(3) 位相・振幅からαとkの復元、(4) 罠8つ、(5) 有限厚さ・熱損失・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、浸透深さμは<strong>10.0000 mm</strong>、深さ5.0000 mmでの位相遅れは<strong>0.5000 rad</strong>です。核心は、<strong>位相遅れと振幅減衰が熱拡散率αを切り分ける</strong>という切り分けです。ORとは違い、ORは過渡熱線法でln tの傾きが熱伝導率kを直接切り分け、本問は周期加熱で深さに対する位相遅れと振幅減衰がまず熱拡散率αを切り分け、kはρcを介してのみ決まる温度波法（周期加熱法）の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「周波数fを角周波数ωの代わりに使う」</strong>という思い込みです。μ=√(2α/ω)のωは角周波数で、fを使うとμは√(2π)倍大きく出ます。2つ目は、<strong>「浸透深さμと波長λが同じ」</strong>という思い込みです。λ=2πμで、μは振幅がexp(-1)倍になる深さです。3つ目は、<strong>「位相からkが直接決まる」</strong>という思い込みです。位相と振幅が決めるのはαで、k=αρcにはρcが別途必要です。</p>
+
+<p><strong>モデルの明記：</strong>半無限の試料の表面温度が角周波数ωで振動し、温度波が深さxで振幅比exp(-x/μ)、位相遅れx/μ（μ=√(2α/ω)）で伝わるとします。深さdではφ=d/μ、振幅比=exp(-φ)、時間遅れΔt=φ/ω、α=ωd²/(2φ²)、k=αρc、熱浸透率e=√(kρc)とします。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>浸透深さ</td><td>μ=10.0000 mm</td><td>√(2α/ω)</td></tr>
+<tr><td>深さ5 mmの位相と振幅比</td><td>φ=0.5000 rad、振幅比0.6065、Δt=25.0000 s</td><td>φ=d/μ、exp(-φ)</td></tr>
+<tr><td>熱伝導率と熱浸透率</td><td>k=2.0000 W/(m·K)、e=2000.0000 J/(m²·K·s^1/2)</td><td>k=αρc、e=√(kρc)</td></tr>
+<tr><td>周期と波長</td><td>T=314.1593 s、λ=62.8319 mm、v=0.2000 mm/s</td><td>λ=2πμ、v=fλ</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="transient-hot-wire-audit-map.html">組み合わせ問題OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（ORとは違い、ORは過渡熱線法でln tの傾きが熱伝導率kを直接切り分け、本問は周期加熱で深さに対する位相遅れと振幅減衰がまず熱拡散率αを切り分け、kはρcを介してのみ決まる温度波法（周期加熱法）の監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で温度波と浸透深さμを監査します。③で深さごとの位相遅れと振幅減衰を監査します。④で位相・振幅からαとkの復元を監査します。⑤で罠8つを監査します。⑥で有限厚さ・熱損失・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。αとωとμとφとkという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②温度波と浸透深さμの監査</td><td>μ=√(2α/ω)</td><td>μ10.0000 mm</td><td>α・ω</td></tr>
+<tr><td>③位相遅れと振幅減衰の監査</td><td>φ=d/μ、比=exp(-φ)</td><td>φ0.5000 rad</td><td>μ・d</td></tr>
+<tr><td>④αとkの復元の監査</td><td>α=ωd²/(2φ²)、k=αρc</td><td>α1.0000×10⁻⁶</td><td>φ・ρc</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>25.0663対10.0000</td><td>ω・f</td></tr>
+<tr><td>⑥補正と不確かさの監査</td><td>位相±1%の向き</td><td>α1.0203/0.9803×10⁻⁶</td><td>φ・μ</td></tr>
+<tr><td>⑦逆算測定</td><td>ω=2α(φ/d)²で戻る</td><td>ω0.0800 rad/s</td><td>α・φ</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>μはωの平方根に反比例</td><td>μ20.0000 mm</td><td>ω・α</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>k2.0000 W/(m·K)</td><td>α・ρc</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temperatureWaveAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。μ10.0000、φ0.5000、α1.0000、罠25.0663、不確かさ1.0203、逆算0.0800、変化20.0000、結論2.0000と橋渡し量の棒（α・ω・μ・φ）。"></svg>
+<script type="application/json" id="scene-temperatureWaveAuditMap-map">{"type": "temperatureWaveAuditMap", "alphaM2s": 0.000001, "omegaRadS": 0.02, "rhoC": 2000000, "amp0K": 2, "depthMm": 5, "targetPhiRad": 1, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 温度波と浸透深さμの監査：μ=√(2α/ω)</h2>
+<p>表面温度を角周波数ωで周期的に振動させると、温度の波は深さ方向へ進みながら減衰します。浸透深さ（熱拡散長）μ=√(2α/ω)=√(2×1.0000×10⁻⁶/0.0200)=0.0100 m=10.0000 mmです。熱伝導率はk=αρc=1.0000×10⁻⁶×2.0000×10⁶=2.0000 W/(m·K)、熱浸透率（effusivity）はe=√(kρc)=2000.0000 J/(m²·K·s^1/2)です。周波数はf=ω/(2π)=0.0031831 Hz、周期はT=314.1593 s、温度波の波長はλ=2πμ=62.8319 mm、位相速度はv=√(2αω)=0.0002000 m/s=0.2000 mm/sで、v=fλでも同じ値になることが照合になります。μは振幅がexp(-1)=0.3679倍になる深さであり、波長λとは2π倍違う量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>浸透深さと波長</td><td>μ=10.0000 mm、λ=62.8319 mm、v=0.2000 mm/s</td><td>μ=√(2α/ω)、λ=2πμ</td></tr>
+<tr><td>周期と周波数</td><td>T=314.1593 s、f=0.0031831 Hz、ω=0.0200 rad/s</td><td>f=ω/(2π)</td></tr>
+<tr><td>kと熱浸透率</td><td>k=2.0000 W/(m·K)、e=2000.0000、ρc=2.0000×10⁶</td><td>k=αρc、e=√(kρc)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temperatureWaveAuditMap-wave" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②温度波と浸透深さμの監査。μ10.0000・λ62.8319・v0.2000、T314.1593・f3.1831mHz・ω0.0200、k2.0000・e2000.0000・ρc2.0000。"></svg>
+<script type="application/json" id="scene-temperatureWaveAuditMap-wave">{"type": "temperatureWaveAuditMap", "alphaM2s": 0.000001, "omegaRadS": 0.02, "rhoC": 2000000, "amp0K": 2, "depthMm": 5, "targetPhiRad": 1, "phase": "wave"}</script>
+<p>② 温度波と浸透深さμの監査を監査します。決め手はμ10.0000 mmとλ62.8319 mmの2π倍の違いことです。「μ=√(2α/ω)」という判定が監査点です。監査の手順は「ωを使ったか、2を忘れていないか」です。次の③では、深さごとの位相遅れと振幅減衰を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：μは10.0000 mm、Tは314.1593 s、vは0.2000 mm/sです。次の③では、深さごとの位相遅れと振幅減衰を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② μ=10.0000mm、λ=62.8319mm、v=0.2000mm/s、T=314.1593s、f=0.0031831Hz、k=2.0000W/(m·K)、e=2000.0000を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 深さごとの位相遅れと振幅減衰の監査：φ=d/μと振幅比exp(-d/μ)</h2>
+<p>深さdでは位相遅れφ=d/μ、振幅比はexp(-d/μ)=exp(-φ)、時間遅れはΔt=φ/ωです。表面振幅A0=2.0000 Kとして、d=2.5000 mmではφ=0.2500 rad=14.3239°、振幅比0.7788、振幅1.5576 K、Δt=12.5000 sです。d=5.0000 mmではφ=0.5000 rad=28.6479°、振幅比0.6065、振幅1.2131 K、Δt=25.0000 sです。d=10.0000 mm（=μ）ではφ=1.0000 rad=57.2958°、振幅比0.3679、振幅0.7358 K、Δt=50.0000 sです。d=20.0000 mmではφ=2.0000 rad=114.5916°、振幅比0.1353、振幅0.2707 K、Δt=100.0000 sです。位相遅れの数値と振幅比の対数-ln(振幅比)がどちらもd/μに等しいことが、2つの測定経路が同じαを指す理由です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>d=2.5000/5.0000 mm</td><td>φ=0.2500/0.5000 rad、14.3239°/28.6479°</td><td>φ=d/μ</td></tr>
+<tr><td>振幅比と振幅</td><td>0.7788/0.6065、1.5576/1.2131 K</td><td>exp(-φ)、A0=2.0000 K</td></tr>
+<tr><td>d=10.0000/20.0000 mm</td><td>φ=1.0000/2.0000 rad、比0.3679/0.1353、Δt50.0000/100.0000 s</td><td>Δt=φ/ω</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temperatureWaveAuditMap-depth" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③深さごとの位相遅れと振幅減衰の監査。振幅比-深さ図の点0.7788・0.6065・0.3679・0.1353。"></svg>
+<script type="application/json" id="scene-temperatureWaveAuditMap-depth">{"type": "temperatureWaveAuditMap", "alphaM2s": 0.000001, "omegaRadS": 0.02, "rhoC": 2000000, "amp0K": 2, "depthMm": 5, "targetPhiRad": 1, "phase": "depth"}</script>
+<p>③ 深さごとの位相遅れと振幅減衰の監査を監査します。決め手はφと-ln(振幅比)がともにd/μに等しいことです。「φ=d/μと振幅比exp(-d/μ)」という判定が監査点です。監査の手順は「位相をradで扱ったか、遅れをφ/ωで求めたか」です。次の④では、位相・振幅からαとkの復元を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：d=5.0000 mmでφは0.5000 rad、振幅比は0.6065、Δtは25.0000 sです。次の④では、位相・振幅からαとkの復元を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ φ=0.2500/0.5000/1.0000/2.0000rad、振幅比0.7788/0.6065/0.3679/0.1353、振幅1.5576/1.2131/0.7358/0.2707K、Δt12.5000/25.0000/50.0000/100.0000sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 位相・振幅からαとkの復元の監査：α=ωd²/(2φ²)</h2>
+<p>位相から熱拡散率を復元するとα=ωd²/(2φ²)=0.0200×(0.0050000)²/(2×0.5000²)=1.0000×10⁻⁶ m²/sと真値に戻ります。振幅からもln(A0/A)=0.5000なので、φの代わりにこの値を入れれば同じα=1.0000×10⁻⁶ m²/sが得られます。2経路の一致が監査点です。熱伝導率はk=αρc=2.0000 W/(m·K)で、ρcが別途必要です。位相法は振幅の校正（ゲイン校正）を必要とせず、振幅法はゲイン校正が必要ですが、両者は互いを照合できます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>位相からの復元</td><td>φ=0.5000 rad、d=5.0000 mm、α=1.0000×10⁻⁶ m²/s</td><td>α=ωd²/(2φ²)</td></tr>
+<tr><td>振幅からの復元</td><td>ln(A0/A)=0.5000、α=1.0000×10⁻⁶ m²/s、k=2.0000</td><td>同じ式で戻る</td></tr>
+<tr><td>振幅の値</td><td>A=1.2131 K、A0=2.0000 K、振幅比0.6065</td><td>ゲイン校正が必要</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temperatureWaveAuditMap-recover" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④位相・振幅からαとkの復元の監査。φ0.5000・ln(A0/A)0.5000・d5.0000、α1.0000・1.0000・k2.0000、A1.2131・A0は2.0000・比0.6065。"></svg>
+<script type="application/json" id="scene-temperatureWaveAuditMap-recover">{"type": "temperatureWaveAuditMap", "alphaM2s": 0.000001, "omegaRadS": 0.02, "rhoC": 2000000, "amp0K": 2, "depthMm": 5, "targetPhiRad": 1, "phase": "recover"}</script>
+<p>④ 位相・振幅からαとkの復元の監査を監査します。決め手は位相と振幅の2経路が同じαに戻ることです。「α=ωd²/(2φ²)」という判定が監査点です。監査の手順は「/2を忘れていないか、kにρcを掛けたか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：αは1.0000×10⁻⁶ m²/s、kは2.0000 W/(m·K)、φは0.5000 radです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ α=ωd²/(2φ²)=1.0000×10⁻⁶m²/s、ln(A0/A)=0.5000でも同じα、k=2.0000W/(m·K)を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：ωとf・2の有無・radと度の取り違え</h2>
+<p>罠を監査します。罠①はfをωの代わりに使ってμ=25.0663 mm、φ(5 mm)=0.1995 radと読むことです。正しくはμ=10.0000 mm、φ=0.5000 radです。罠②はμ=√(α/ω)と2を忘れてμ=7.0711 mm、φ=0.7071 radと読むことです。測れたμ=10.0000 mmをα=ωμ²で戻すとα=2.0000×10⁻⁶ m²/sと2倍に出ます。罠③はα=ωd²/φ²と/2を忘れてα=2.0000×10⁻⁶ m²/sと読むことです。正しくは1.0000×10⁻⁶ m²/sです。罠④はφ=28.6479°の度数をradとしてαの式に入れ、α=3.0462×10⁻¹⁰ m²/sと読むことです。罠⑤は振幅比をexp(-φ²)=0.7788と読むことです。これは実際にはd=2.5000 mmでの値で、正しくは0.6065です。罠⑥は振幅比をexp(-2φ)=0.3679と読むことです。これはd=10.0000 mmでの値です。罠⑦は位相速度をv=ωλ=1.2566 mm/sと読むことです。正しくはv=fλ=ωμ=√(2αω)=0.2000 mm/sで、2π倍大きく出ます。罠⑧は時間遅れをΔt=φ/f=157.0796 sと読むことです。正しくはΔt=φ/ω=25.0000 sです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①fをωの代わりに</td><td>25.0663（正10.0000）</td><td>mm、φは0.1995 rad</td></tr>
+<tr><td>②μの2を忘れる</td><td>7.0711（正10.0000）</td><td>mm、φは0.7071 rad</td></tr>
+<tr><td>③α式の/2忘れ</td><td>2.0000×10⁻⁶（正1.0000×10⁻⁶）</td><td>m²/s</td></tr>
+<tr><td>④度をradに</td><td>3.0462×10⁻¹⁰（正1.0000×10⁻⁶）</td><td>m²/s</td></tr>
+<tr><td>⑤比=exp(-φ²)</td><td>0.7788（正0.6065）</td><td>d=2.5000 mmの値</td></tr>
+<tr><td>⑥比=exp(-2φ)</td><td>0.3679（正0.6065）</td><td>d=10.0000 mmの値</td></tr>
+<tr><td>⑦v=ωλとする</td><td>1.2566（正0.2000）</td><td>mm/s、2π倍</td></tr>
+<tr><td>⑧遅れ=φ/f</td><td>157.0796（正25.0000）</td><td>s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temperatureWaveAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①25.0663対10.0000、②7.0711対10.0000、③2.0000×10⁻⁶対1.0000×10⁻⁶、④3.0462×10⁻¹⁰対1.0000×10⁻⁶、⑤0.7788対0.6065、⑥0.3679対0.6065、⑦1.2566対0.2000、⑧157.0796対25.0000。"></svg>
+<script type="application/json" id="scene-temperatureWaveAuditMap-trap">{"type": "temperatureWaveAuditMap", "alphaM2s": 0.000001, "omegaRadS": 0.02, "rhoC": 2000000, "amp0K": 2, "depthMm": 5, "targetPhiRad": 1, "phase": "trap"}</script>
+<p>⑤ 罠の監査を監査します。決め手はωとf・2の有無・radと度という取り違えの種類の往復ことです。「誤りと正しい値の対」という判定が監査点です。監査の手順は「定義と単位を見たか」です。次の⑥では、有限厚さ・熱損失・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは25.0663・7.0711・2.0000×10⁻⁶、正しいμは10.0000 mm、αは1.0000×10⁻⁶ m²/sです。次の⑥では、有限厚さ・熱損失・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ fでμ25.0663（正10.0000）、2忘れで7.0711、/2忘れでα2.0000×10⁻⁶、度で3.0462×10⁻¹⁰、exp(-φ²)で0.7788、exp(-2φ)で0.3679、v=ωλで1.2566（正0.2000）、φ/fで157.0796（正25.0000）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 有限厚さ・熱損失・不確かさの監査：半無限モデルの破れと位相の誤差</h2>
+<p>半無限モデルの破れを監査します。試料が有限の厚さだと裏面で温度波が反射し、位相と振幅が半無限の式からずれます。表面からの熱損失、センサの熱容量と接触、横方向への広がり、加熱波形の高調波の歪みも位相と振幅を歪めます。不確かさとして位相φが±1.0000%ずれると、φ=0.4950 radではα=1.0203×10⁻⁶ m²/s、φ=0.5050 radではα=0.9803×10⁻⁶ m²/sとなり、αがφの逆二乗に比例するため誤差は約∓2%と非対称に移ります。ρcの不確かさはkにだけ効き、位相だけから決まるαには効きません。位相法は振幅校正を必要とせず、振幅法はゲイン校正が必要で、両者は互いを照合できます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>位相の不確かさ</td><td>φ-1.0000%でα1.0203×10⁻⁶、φ+1.0000%で0.9803×10⁻⁶</td><td>非対称に移る</td></tr>
+<tr><td>位相の値</td><td>φ=0.4950/0.5050 rad、基準0.5000 rad</td><td>逆二乗でαへ</td></tr>
+<tr><td>ρcの効き方</td><td>μ=10.0000 mm、k=2.0000、ρc=2.0000×10⁶</td><td>ρcはkだけに効く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temperatureWaveAuditMap-correction" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="補正と不確かさの監査。α1.0203・0.9803・1.0000、φ0.4950・0.5050・0.5000、μ10.0000・k2.0000・ρc2.0000。"></svg>
+<script type="application/json" id="scene-temperatureWaveAuditMap-correction">{"type": "temperatureWaveAuditMap", "alphaM2s": 0.000001, "omegaRadS": 0.02, "rhoC": 2000000, "amp0K": 2, "depthMm": 5, "targetPhiRad": 1, "phase": "correction"}</script>
+<p>⑥ 有限厚さ・熱損失・不確かさの監査を監査します。決め手は半無限モデルの破れと位相誤差の非対称な移り方ことです。「半無限モデルの破れと位相の誤差」という判定が監査点です。監査の手順は「裏面反射と熱損失を疑ったか、位相法と振幅法を照合したか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：φ-1.0000%でα1.0203×10⁻⁶、φ+1.0000%でα0.9803×10⁻⁶ m²/sです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ φ0.4950radでα1.0203×10⁻⁶、φ0.5050radで0.9803×10⁻⁶（非対称）、ρcはkだけに効くことを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：目標位相から角周波数と深さへ戻る</h2>
+<p>逆算測定を監査します。d=5.0000 mmで位相φ=1.0000 radを狙うには、ω=2α(φ/d)²=0.0800 rad/sが必要で、周期はT=78.5398 sです。逆にφ=0.2500 radになる深さはd=0.2500×μ=2.5000 mmで、その振幅比は0.7788です。順方向と逆方向で同じ温度波の式を使う往復が監査点です。位相が小さすぎると誤差に埋もれ、大きすぎると振幅が消えるため、φが1 rad前後になるようωとdを選ぶことが設計の要点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>角周波数への逆算</td><td>目標φ=1.0000 rad、ω=0.0800 rad/s、T=78.5398 s</td><td>ω=2α(φ/d)²</td></tr>
+<tr><td>深さへの逆算</td><td>d=2.5000 mm、振幅比0.7788、φ=0.2500 rad</td><td>d=φμ</td></tr>
+<tr><td>基準の往復</td><td>α=1.0000×10⁻⁶、d=5.0000 mm、μ=10.0000 mm</td><td>同じ式で戻る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temperatureWaveAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。目標φ1.0000・ω0.0800・T78.5398、d2.5000・比0.7788・φ0.2500、α1.0000・d5.0000・μ10.0000。"></svg>
+<script type="application/json" id="scene-temperatureWaveAuditMap-inverse">{"type": "temperatureWaveAuditMap", "alphaM2s": 0.000001, "omegaRadS": 0.02, "rhoC": 2000000, "amp0K": 2, "depthMm": 5, "targetPhiRad": 1, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手はω0.0800 rad/sとd2.5000 mmへの往復ことです。「目標位相から角周波数と深さへ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：逆算ωは0.0800 rad/s、Tは78.5398 s、φ=0.2500 radの深さは2.5000 mmです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 目標φ1.0000radでω=0.0800rad/s・T=78.5398s、φ0.2500radでd=2.5000mm・振幅比0.7788を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：μはωとαの平方根で変わる</h2>
+<p>μ=√(2α/ω)はωの平方根に反比例し、αの平方根に比例します。ω=0.0050/0.0200/0.0800/0.3200 rad/sではμ=20.0000/10.0000/5.0000/2.5000 mm、φ(5 mm)=0.2500/0.5000/1.0000/2.0000 rad、振幅比0.7788/0.6065/0.3679/0.1353、T=1256.6371/314.1593/78.5398/19.6350 sです。α=0.2500/1.0000/4.0000×10⁻⁶ m²/sではμ=5.0000/10.0000/20.0000 mm、φ(5 mm)=1.0000/0.5000/0.2500 rad、k=0.5000/2.0000/8.0000 W/(m·K)です。極限としてω→0ではμ→∞、φ→0となり準静的で位相の情報が消え、ωが大きいとμ→0で深部の信号が消えます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ωの変化</td><td>ω0.0050/0.0200/0.3200でμ20.0000/10.0000/2.5000 mm</td><td>平方根に反比例</td></tr>
+<tr><td>φの変化</td><td>φ(5 mm)=0.2500/0.5000/2.0000 rad、比0.7788/0.6065/0.1353</td><td>平方根に比例</td></tr>
+<tr><td>αとkの変化</td><td>α0.2500/1.0000/4.0000×10⁻⁶でk0.5000/2.0000/8.0000</td><td>kはαに比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temperatureWaveAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。μ20.0000・10.0000・2.5000、φ0.2500・0.5000・2.0000、k0.5000・2.0000・8.0000。"></svg>
+<script type="application/json" id="scene-temperatureWaveAuditMap-vary">{"type": "temperatureWaveAuditMap", "alphaM2s": 0.000001, "omegaRadS": 0.02, "rhoC": 2000000, "amp0K": 2, "depthMm": 5, "targetPhiRad": 1, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はμの平方根依存と両極限で情報が消えることです。「μはωとαの平方根で変わる」という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：ω4倍でμは半分、φは2倍になり、α4倍でμは2倍、kは4倍になります。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ ω0.0050/0.0200/0.0800/0.3200でμ20.0000/10.0000/5.0000/2.5000mm・φ0.2500/0.5000/1.0000/2.0000rad・T1256.6371/314.1593/78.5398/19.6350s、α変化でk0.5000/2.0000/8.0000を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値はμ=10.0000 mm、d=5.0000 mmでφ=0.5000 rad、振幅比0.6065です。α=1.0000×10⁻⁶ m²/s、k=2.0000 W/(m·K)、e=2000.0000 J/(m²·K·s^1/2)です。T=314.1593 s、λ=62.8319 mm、v=0.2000 mm/s、Δt(5 mm)=25.0000 sです。αとωからμへ、μからφと振幅比へ、φからαへ戻る往復が結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>μ10.0000 mm、φ0.5000 rad、振幅比0.6065</td><td>結論の再掲</td></tr>
+<tr><td>αとk</td><td>α1.0000×10⁻⁶ m²/s、k2.0000 W/(m·K)、e2000.0000</td><td>ρcを介してkへ</td></tr>
+<tr><td>往復の照合</td><td>T314.1593 s、λ62.8319 mm、v0.2000 mm/s</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temperatureWaveAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。μ10.0000・φ0.5000・比0.6065、α1.0000・k2.0000・e2000.0000、T314.1593・λ62.8319・v0.2000。"></svg>
+<script type="application/json" id="scene-temperatureWaveAuditMap-conclusion">{"type": "temperatureWaveAuditMap", "alphaM2s": 0.000001, "omegaRadS": 0.02, "rhoC": 2000000, "amp0K": 2, "depthMm": 5, "targetPhiRad": 1, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はμ・φ・振幅比の再掲と往復の照合ことです。「見出し値を往復で確かめる」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：位相遅れと振幅減衰が熱拡散率αを切り分けます。深さとμの比が位相と減衰を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ μ10.0000mm、φ0.5000rad、振幅比0.6065、α1.0000×10⁻⁶m²/s、k2.0000W/(m·K)、e2000.0000を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：温度波法（周期加熱法）を監査しました。②温度波と浸透深さμでは、μ=√(2α/ω)であることを見ました。③深さごとの位相遅れと振幅減衰では、φ=d/μと振幅比exp(-φ)が同じ比を指すことを見ました。④位相・振幅からαとkの復元では、2経路が同じαに戻り、kにはρcが必要なことを見ました。⑤罠では、ωとf・2の有無・radと度など8つの取り違えを数値で見ました。⑥有限厚さ・熱損失・不確かさでは、半無限モデルの破れと位相誤差の非対称な移り方を見ました。⑦逆算では、目標位相から角周波数と深さへ戻る往復を見ました。⑧変化と極限では、μの平方根依存と両極限で情報が消えることを見ました。⑨結論監査では、見出し値を往復で確かめました。位相遅れと振幅減衰が熱拡散率αを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="transient-hot-wire-audit-map.html">組み合わせ問題OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（ORとは違い、ORは過渡熱線法でln tの傾きが熱伝導率kを直接切り分け、本問は周期加熱で深さに対する位相遅れと振幅減衰がまず熱拡散率αを切り分け、kはρcを介してのみ決まる温度波法（周期加熱法）の監査です。）</p>
+<p>前問：<a href="transient-hot-wire-audit-map.html">組み合わせ問題OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTemperatureWaveAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
