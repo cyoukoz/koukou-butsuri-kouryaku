@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NV：切り分けマップ第207問 原子間力顕微鏡（AFM）の監査——カンチレバーのばね定数と力勾配と接触圧が凹凸と物性を切り分ける：切り分けマップ→カンチレバー共振の監査→静的たわみ・vdW力勾配の監査→FM周波数シフト・Hertz接触圧の監査→タッピング・熱・毛管・走査の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NV：切り分けマップ第207問 原子間力顕微鏡（AFM）の監査——カンチレバーのばね定数と力勾配と接触圧が凹凸と物性を切り分ける：切り分けマップ→カンチレバー共振の監査→静的たわみ・vdW力勾配の監査→FM周波数シフト・Hertz接触圧の監査→タッピング・熱・毛管・走査の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>原子間力顕微鏡（AFM）を監査します。設定はモデル値として明記します。カンチレバーのばね定数k=40.0000 N/m、共振周波数f0=300.0000 kHz、Q=400.0000（空気中）、探針半径R=10.0000 nm、Hamaker定数H=1.0000×10⁻¹⁹ J、換算弾性率E*=10.0000 GPa、温度T=300.0000 K、水の表面張力γ=0.0720 N/m、光てこ感度invOLS=50.0000 nm/Vです。定数はkB=1.380649×10⁻²³ J/Kを使います。求めるものは、(1) カンチレバー共振、(2) 静的たわみとvdW力勾配、(3) FM周波数シフトとHertz接触圧、(4) タッピング・熱・毛管・走査、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、有効質量は<strong>1.1258×10⁻¹¹ kg</strong>、10.0000 nNの静的たわみは<strong>0.2500 nm</strong>、z=1.0000 nmの力勾配は<strong>0.3333 N/m</strong>でΔfは<strong>−1250.0000 Hz</strong>、10.0000 nNの接触半径は<strong>1.9574 nm</strong>、逆算した距離は<strong>1.0000 nm</strong>です。核心は、<strong>カンチレバーのばね定数と力勾配と接触圧が凹凸と物性を切り分ける</strong>という切り分けです。NUとは違い、NUはトンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける監査で、本問は力そのものと力勾配と接触圧が凹凸と物性を切り分ける監査です。導電性のない試料でも使える点がAFMの強みです。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「光てこの電圧はそのままnm」</strong>という思い込みです。0.2000 Vは0.2000 nmではなく10.0000 nmです。2つ目は、<strong>「周波数シフトは力勾配の証明」</strong>という思い込みです。質量が1.0000%増えるだけでもΔf=−1488.8429 Hzとなり、勾配0.3970 N/mに見えます。3つ目は、<strong>「引き離し力はvdW力」</strong>という思い込みです。空気中では毛管力が9.0478 nNと、z=1.0000 nmのvdW力0.1667 nNを大きく上回ります。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。kが力とたわみの換算を決め、力勾配が周波数シフトを決め、接触圧が試料の変形を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>m_eff</td><td>1.1258×10⁻¹¹ kg</td><td>k/(2πf0)²</td></tr><tr><td>静的たわみ（10nN）</td><td>0.2500 nm</td><td>F/k</td></tr><tr><td>力勾配（z=1nm）</td><td>0.3333 N/m</td><td>HR/(3z³)</td></tr><tr><td>接触半径（10nN）</td><td>1.9574 nm</td><td>(3FR/(4E*))の立方根</td></tr></table>
+
+<p>土台になっている問題：<a href="stm-audit-map.html">組み合わせ問題NU：切り分けマップ第206問 走査型トンネル顕微鏡（STM）の監査——トンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける：切り分けマップ→κと指数の監査→帰還と見かけ高さの監査→状態密度と設定値の監査→傾きとSTS分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NUとは違い、NUはトンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける監査で、本問は力と力勾配と接触圧が凹凸と物性を切り分ける監査です。探針で表面をなぞる点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でカンチレバー共振を監査します。③で静的たわみとvdW力勾配を監査します。④でFM周波数シフトとHertz接触圧を監査します。⑤でタッピング・熱・毛管・走査を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。k・力勾配・接触圧という橋渡し量が8つの監査をつなぎます。k→力勾配→接触圧と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②カンチレバー共振の監査</td><td>m_eff=k/(2πf0)²</td><td>m_eff=11.2579 ng</td></tr>
+<tr><td>③静的たわみ・vdW力勾配の監査</td><td>Δz=F/k、勾配はHR/(3z³)</td><td>0.2500 nmと0.3333 N/m</td></tr>
+<tr><td>④FM・Hertz接触圧の監査</td><td>Δf=−f0・勾配/(2k)</td><td>Δf=−1250.0000 Hz</td></tr>
+<tr><td>⑤タッピング・熱・毛管・走査の監査</td><td>散逸はsinφ−A/A0に比例</td><td>2.6389×10⁻¹⁷ J/cycle</td></tr>
+<tr><td>⑥グラフの監査</td><td>直線・1/z³・立方根・sin型</td><td>a=1.9574 nm</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>0.2000対10.0000</td></tr>
+<tr><td>⑧逆算測定</td><td>勾配=−Δf・2k/f0</td><td>逆算z=1.0000 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>snap距離はkの立方根に反比例</td><td>k=0.1000で1.4938 nm</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-afmAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。カンチレバー共振11.2579、静的たわみとvdW0.2500、FMとHertz1250.0000、タッピングと走査2.6389、グラフ1.9574、罠0.2000、逆算0.3333、変化1.4938と橋渡し量の棒（k・Δf・接触半径・毛管力）。"></svg>
+<script type="application/json" id="scene-afmAuditMap-map">{"type": "afmAuditMap", "k": 40, "f0": 300000, "Q": 400, "rTipNm": 10, "hamaker": 1e-19, "eStarGPa": 10, "tempK": 300, "gamma": 0.072, "invOLS": 50, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② カンチレバー共振の監査：kとf0が有効質量を決める</h2>
+<p>カンチレバー共振を監査します。AFM（原子間力顕微鏡）では、鋭い探針のついたカンチレバー（片持ち梁）のたわみや共振の変化で、探針と試料の間の力を読みます。設定はモデル値として、ばね定数k=40.0000 N/m、共振周波数f0=300.0000 kHz、Q=400.0000（空気中）とします。有効質量はm_eff=k/(2πf0)²=1.1258×10⁻¹¹ kg=11.2579 ngです。共振の線幅はf0/Q=750.0000 Hz、振幅の減衰時定数はτ=Q/(πf0)=424.4132 µsです。周期は3.3333 µsなので、減衰までに約127.3239周期振動します。線幅の相対値は2500.0000 ppmです。kとf0が決まれば、力・たわみ・周波数シフトの換算がすべて決まります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>m_eff</td><td>1.1258×10⁻¹¹ kg（11.2579 ng）</td><td>k/(2πf0)²</td></tr><tr><td>線幅</td><td>750.0000 Hz</td><td>f0/Q</td></tr><tr><td>減衰τ</td><td>424.4132 µs</td><td>Q/(πf0)</td></tr><tr><td>周期・減衰周期数</td><td>3.3333 µs・127.3239周期</td><td>1/f0とQ/π</td></tr></table>
+<svg class="fig" data-scene="scene-afmAuditMap-cantilever" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="カンチレバー共振の監査。k40.0000・f0は300.0000kHz・Q400.0000、m_eff11.2579ng・線幅750.0000Hz・τ424.4132µs、周期3.3333µs・減衰127.3239周期・線幅2500.0000ppm。"></svg>
+<script type="application/json" id="scene-afmAuditMap-cantilever">{"type": "afmAuditMap", "k": 40, "f0": 300000, "Q": 400, "rTipNm": 10, "hamaker": 1e-19, "eStarGPa": 10, "tempK": 300, "gamma": 0.072, "invOLS": 50, "phase": "cantilever"}</script>
+<p>カンチレバー共振の監査を監査します。決め手は「kとf0で換算が決まる」ことです。11.2579 ngと750.0000 Hzという判定が監査点です。監査の手順は「m_effの式を言ったか」です。次の③では、静的たわみとvdW力勾配を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>kは40.0000 N/m、m_effは11.2579 ng、線幅は750.0000 Hzです。次の③では、静的たわみとvdW力勾配を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② k=40.0000N/m・f0=300.0000kHzからm_eff=1.1258×10⁻¹¹kg（11.2579ng）、Q=400.0000から線幅750.0000Hz・減衰τ=424.4132µs、周期3.3333µs・減衰127.3239周期を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 静的たわみ・vdW力勾配の監査：力はたわみ、勾配は距離の3乗</h2>
+<p>静的たわみとvdW力勾配を監査します。静的モードではΔz=F/kで、1.0000 nNで0.0250 nm、10.0000 nNで0.2500 nm、100.0000 nNで2.5000 nmたわみます。光てこ感度invOLS=50.0000 nm/Vでは、10.0000 nNの信号は0.2500 nm/50.0000 nm/V=0.0050 Vです。0.2000 Vを0.2000 nmと読むのは誤りで、正しくは0.2000 V×50.0000 nm/V=10.0000 nm、力は400.0000 nNです。球と平面のvdW（ファンデルワールス）力はF=−HR/(6z²)で、z=1.0000 nmで−0.1667 nN、0.5000 nmで−0.6667 nN、0.3000 nmで−1.8519 nNです。力勾配dF/dz=+HR/(3z³)（zは外向き）は0.3333・2.6667・12.3457 N/mとなります。勾配がkを超えると探針は表面に吸い付くsnap-inが起こり、その距離は(HR/(3k))の立方根で、k=40.0000 N/mでは0.2027 nm、k=1.0000 N/mでは0.6934 nm、柔らかい接触用レバーk=0.1000 N/mでは1.4938 nmと、遠くから吸い付きます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>静的たわみ</td><td>0.0250・0.2500・2.5000 nm</td><td>1・10・100 nN、F/k</td></tr><tr><td>光てこ信号</td><td>10nNで0.0050 V、0.2000 Vは10.0000 nm</td><td>invOLS=50.0000 nm/V</td></tr><tr><td>vdW力</td><td>−0.1667・−0.6667・−1.8519 nN</td><td>z=1.0・0.5・0.3 nm</td></tr><tr><td>力勾配・snap距離</td><td>0.3333・2.6667・12.3457 N/m、0.2027 nm</td><td>HR/(3z³)と勾配=k</td></tr></table>
+<svg class="fig" data-scene="scene-afmAuditMap-staticVdw" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="静的たわみとvdW力勾配の監査。Δzは0.0250・0.2500・2.5000nm、勾配は0.3333・2.6667・12.3457N/m、snap距離は0.2027・0.6934・1.4938nm。"></svg>
+<script type="application/json" id="scene-afmAuditMap-staticVdw">{"type": "afmAuditMap", "k": 40, "f0": 300000, "Q": 400, "rTipNm": 10, "hamaker": 1e-19, "eStarGPa": 10, "tempK": 300, "gamma": 0.072, "invOLS": 50, "phase": "staticVdw"}</script>
+<p>静的たわみ・vdW力勾配の監査を監査します。決め手は「勾配は1/z³」ことです。0.2500 nmと0.2027 nmという判定が監査点です。監査の手順は「invOLSを掛けたか」です。次の④では、FM周波数シフトとHertz接触圧を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>10.0000 nNのたわみは0.2500 nm、z=1.0000 nmの勾配は0.3333 N/m、snap距離は0.2027 nmです。次の④では、FM周波数シフトとHertz接触圧を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Δzは1.0000nNで0.0250nm・10.0000nNで0.2500nm・100.0000nNで2.5000nm、10.0000nNの信号0.0050V・0.2000Vは10.0000nmで400.0000nN、vdW力−0.1667・−0.6667・−1.8519nN、勾配0.3333・2.6667・12.3457N/m、snap距離はk=40.0000で0.2027nm・k=1.0000で0.6934nm・k=0.1000で1.4938nmを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ FM周波数シフト・Hertz接触圧の監査：勾配は周波数、荷重は圧力</h2>
+<p>FM周波数シフトとHertz接触圧を監査します。FM-AFMでは実効ばね定数がk_eff=k−dF/dzとなり、周波数シフトはΔf=−f0/(2k)×勾配です。勾配0.3333 N/m（z=1.0000 nm）でΔf=−1250.0000 Hz、勾配2.6667 N/m（z=0.5000 nm）で−10000.0000 Hz、勾配1.0000 N/mでは−3750.0000 Hzです。ただし探針に汚れが付いて有効質量が1.0000%増えるだけでも、厳密にはΔf=−1488.8429 Hzとなり、勾配0.3970 N/mがあるように見えます。周波数シフトだけでは力勾配の証明にならないことが切り分けです。接触側ではHertzの式a=(3FR/(4E*))の立方根、δ=a²/R、平均圧p=F/(πa²)、最大圧はその1.5000倍です。F=10.0000 nNではa=1.9574 nm、δ=0.3832 nm、平均圧0.8308 GPa、最大圧1.2461 GPaです。F=100.0000 nNではa=4.2172 nm、δ=1.7784 nm、平均圧1.7898 GPaとなり、荷重10.0000倍でもaは2.1544倍しか増えません。線形に外挿するのが罠です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Δf</td><td>−1250.0000・−10000.0000・−3750.0000 Hz</td><td>勾配0.3333・2.6667・1.0000 N/m</td></tr><tr><td>質量+1%の罠</td><td>Δf=−1488.8429 Hz、勾配0.3970 N/mに見える</td><td>f0/√1.01−f0</td></tr><tr><td>Hertz（10nN）</td><td>a=1.9574 nm、δ=0.3832 nm、平均圧0.8308 GPa</td><td>最大圧1.2461 GPa</td></tr><tr><td>Hertz（100nN）</td><td>a=4.2172 nm、δ=1.7784 nm、平均圧1.7898 GPa</td><td>aは2.1544倍だけ</td></tr></table>
+<svg class="fig" data-scene="scene-afmAuditMap-fmHertz" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="FM周波数シフトとHertz接触圧の監査。|Δf|は1250.0000・3750.0000・10000.0000Hz、aは1.9574・4.2172nm・δは1.7784nm、圧は0.8308・1.2461・1.7898GPa。"></svg>
+<script type="application/json" id="scene-afmAuditMap-fmHertz">{"type": "afmAuditMap", "k": 40, "f0": 300000, "Q": 400, "rTipNm": 10, "hamaker": 1e-19, "eStarGPa": 10, "tempK": 300, "gamma": 0.072, "invOLS": 50, "phase": "fmHertz"}</script>
+<p>FM周波数シフト・Hertz接触圧の監査を監査します。決め手は「Δfは勾配、aは立方根」ことです。−1250.0000 Hzと1.9574 nmという判定が監査点です。監査の手順は「質量汚染を疑ったか」です。次の⑤では、タッピング・熱・毛管・走査を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Δfは勾配0.3333 N/mで−1250.0000 Hz、接触半径は10.0000 nNで1.9574 nm、平均圧は0.8308 GPaです。次の⑤では、タッピング・熱・毛管・走査を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Δfは勾配0.3333N/mで−1250.0000Hz・2.6667N/mで−10000.0000Hz・1.0000N/mで−3750.0000Hz、質量+1.0000%でΔf=−1488.8429Hz（勾配0.3970N/mに見える）、Hertzは10.0000nNでa=1.9574nm・δ=0.3832nm・平均圧0.8308GPa・最大圧1.2461GPa、100.0000nNでa=4.2172nm・δ=1.7784nm・平均圧1.7898GPaを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ タッピング・熱・毛管・走査の監査：位相・雑音・水・時間が像を曇らせる</h2>
+<p>タッピング・熱・毛管・走査を監査します。タッピングモードでは自由振幅A0=20.0000 nm、設定振幅A=14.0000 nm（設定比0.7000）とします。蓄積エネルギーは(1/2)kA0²=8.0000×10⁻¹⁵ J、1周期の散逸はE_dis=(πkA0A/Q)(sinφ−A/A0)で、位相φ=90.0000°では2.6389×10⁻¹⁷ J/cycle=164.7095 eVです。φ=60.0000°と120.0000°ではどちらも1.4604×10⁻¹⁷ J/cycleとなり、sinが同じでも引力領域か斥力領域かは位相だけでは決まりません。自由振動の損失は1周期あたり2πE/Q=1.2566×10⁻¹⁶ Jです。熱ゆらぎはz_rms=√(kBT/k)で、k=40.0000 N/mでは10.1759 pm、k=0.1000 N/mでは203.5177 pmです。毛管力はF=4πRγ=9.0478 nNで、z=1.0000 nmのvdW力0.1667 nNよりはるかに大きく、空気中の湿度メニスカスが引き離し力を支配します。走査は512.0000列を1.0000列/秒で進めると1フレーム512.0000 sです。ここでは1列の往路（trace）を0.5000 sとする約束を明記し、512.0000画素/列では画素滞留時間は0.9766 msです。1.0000 µmを0.5000 sで進む走査速度は2.0000 µm/s、100.0000 nmの地形を横切る時間は50.0000 msで、減衰τ=0.4244 msより十分長いことが確認できます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>散逸E_dis</td><td>φ90°で2.6389、φ60°・120°で1.4604（×10⁻¹⁷ J）</td><td>164.7095 eV/cycle</td></tr><tr><td>蓄積・自由損失</td><td>8.0000×10⁻¹⁵ J・1.2566×10⁻¹⁶ J</td><td>(1/2)kA0²と2πE/Q</td></tr><tr><td>熱ゆらぎ・毛管力</td><td>10.1759 pm・203.5177 pm、9.0478 nN</td><td>√(kBT/k)と4πRγ</td></tr><tr><td>走査</td><td>512.0000 s、滞留0.9766 ms、横断50.0000 ms</td><td>trace0.5000 sの約束</td></tr></table>
+<svg class="fig" data-scene="scene-afmAuditMap-tappingScan" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="タッピング・熱・毛管・走査の監査。散逸は2.6389・1.4604・1.4604（10⁻¹⁷J）、熱ゆらぎ10.1759・203.5177pm・毛管力9.0478nN、フレーム512.0000s・滞留0.9766ms・横断50.0000ms。"></svg>
+<script type="application/json" id="scene-afmAuditMap-tappingScan">{"type": "afmAuditMap", "k": 40, "f0": 300000, "Q": 400, "rTipNm": 10, "hamaker": 1e-19, "eStarGPa": 10, "tempK": 300, "gamma": 0.072, "invOLS": 50, "phase": "tappingScan"}</script>
+<p>タッピング・熱・毛管・走査の監査を監査します。決め手は「位相だけでは領域は決まらない」ことです。1.4604×10⁻¹⁷ Jと9.0478 nNという判定が監査点です。監査の手順は「traceの約束を明記したか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>散逸はφ=90.0000°で2.6389×10⁻¹⁷ J、毛管力は9.0478 nN、画素滞留は0.9766 msです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ A0=20.0000nm・A=14.0000nm（設定比0.7000）、蓄積8.0000×10⁻¹⁵J、散逸はφ=90.0000°で2.6389×10⁻¹⁷J（164.7095eV）・φ=60.0000°と120.0000°で1.4604×10⁻¹⁷J、自由損失1.2566×10⁻¹⁶J、熱ゆらぎはk=40.0000で10.1759pm・k=0.1000で203.5177pm、毛管力9.0478nN、走査は512.0000s・滞留0.9766ms（trace0.5000s）・横断50.0000msを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：直線・1/z³・立方根・sin型の形</h2>
+<p>グラフを監査します。Aは|Δf|-力勾配図で（図ではkHz表示）、勾配0.3333 N/mで1250.0000 Hz（1.2500 kHz）、1.0000 N/mで3750.0000 Hz（3.7500 kHz）、2.6667 N/mで10000.0000 Hz（10.0000 kHz）と直線で増えます。Bは力勾配-距離z図で、z=0.3000 nmで12.3457 N/m、0.5000 nmで2.6667 N/m、1.0000 nmで0.3333 N/mと1/z³で減ります。Cは接触半径a-荷重F図で、F=1.0000 nNで0.9086 nm、10.0000 nNで1.9574 nm、100.0000 nNで4.2172 nmと立方根で増え、破線は線形外挿の誤りの線です。Dは散逸-位相φ図で、φ=60.0000°で1.4604、90.0000°で2.6389、120.0000°で1.4604（×10⁻¹⁷ J）とsin型の山になります。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: |Δf|-勾配</td><td>1250.0000・3750.0000・10000.0000 Hz</td><td>直線で増加</td></tr><tr><td>B: 勾配-z</td><td>12.3457・2.6667・0.3333 N/m</td><td>1/z³で減少</td></tr><tr><td>C: a-F</td><td>0.9086・1.9574・4.2172 nm</td><td>立方根、破線は線形の誤り</td></tr><tr><td>D: 散逸-φ</td><td>1.4604・2.6389・1.4604</td><td>sin型、×10⁻¹⁷ J</td></tr></table>
+<svg class="fig" data-scene="scene-afmAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは|Δf|kHz（1.2500・3.7500・10.0000）、Bは勾配（12.3457・2.6667・0.3333）、Cはa（0.9086・1.9574・4.2172）、Dは散逸（1.4604・2.6389・1.4604）。"></svg>
+<script type="application/json" id="scene-afmAuditMap-graph">{"type": "afmAuditMap", "k": 40, "f0": 300000, "Q": 400, "rTipNm": 10, "hamaker": 1e-19, "eStarGPa": 10, "tempK": 300, "gamma": 0.072, "invOLS": 50, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの直線、Bの1/z³、Cの立方根、Dのsin型の判定が監査点です。監査の手順は「破線が線形外挿の誤りの線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点1250.0000 Hz、Bの点0.3333 N/m、Cの点1.9574 nm、Dの点2.6389です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは|Δf|1250.0000・3750.0000・10000.0000Hzの直線、Bは勾配12.3457・2.6667・0.3333N/mの1/z³、Cはa0.9086・1.9574・4.2172nmの立方根、Dは散逸1.4604・2.6389・1.4604のsin型を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：換算・汚染・線形化の取り違え</h2>
+<p>罠を監査します。罠①は光てこの0.2000 Vを0.2000 nmと読むことです。正しくは10.0000 nmです。罠②は質量+1.0000%のΔfを力勾配0.3970 N/mとみなすことです。正しくは勾配は0.0000 N/mで、汚染が原因です。罠③は接触半径を線形外挿して100.0000 nNで19.5743 nmとすることです。正しくは立方根で4.2172 nmです。罠④は引き離し力をvdW力0.1667 nNだけとすることです。正しくは毛管力9.0478 nNが支配します。罠⑤はsnap-in距離をk=40.0000の0.2027 nmで固定することです。正しくはk=0.1000では1.4938 nmです。罠⑥は熱ゆらぎを10.1759 pmで固定することです。正しくはk=0.1000では203.5177 pmです。罠⑦は画素滞留を1列全体の約束で1.9531 msとすることです。本問の約束（trace0.5000 s）では0.9766 msです。罠⑧はφ=60.0000°の散逸を最大値2.6389とみなすことです。正しくは1.4604です（×10⁻¹⁷ J）。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①Vをnmと読む</td><td>0.2000（正10.0000）</td><td>たわみnm</td></tr><tr><td>②質量を勾配と誤認</td><td>0.3970（正0.0000）</td><td>勾配N/m</td></tr><tr><td>③aを線形外挿</td><td>19.5743（正4.2172）</td><td>100nNのa、nm</td></tr><tr><td>④引力をvdWだけ</td><td>0.1667（正9.0478）</td><td>引き離し力nN</td></tr><tr><td>⑤snap距離を固定</td><td>0.2027（正1.4938）</td><td>k=0.1000のnm</td></tr><tr><td>⑥熱ゆらぎを固定</td><td>10.1759（正203.5177）</td><td>k=0.1000のpm</td></tr><tr><td>⑦滞留の約束違い</td><td>1.9531（正0.9766）</td><td>滞留ms</td></tr><tr><td>⑧散逸を最大とみなす</td><td>2.6389（正1.4604）</td><td>×10⁻¹⁷ J</td></tr></table>
+<svg class="fig" data-scene="scene-afmAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.2000対10.0000、②0.3970対0.0000、③19.5743対4.2172、④0.1667対9.0478、⑤0.2027対1.4938、⑥10.1759対203.5177、⑦1.9531対0.9766、⑧2.6389対1.4604。"></svg>
+<script type="application/json" id="scene-afmAuditMap-trap">{"type": "afmAuditMap", "k": 40, "f0": 300000, "Q": 400, "rTipNm": 10, "hamaker": 1e-19, "eStarGPa": 10, "tempK": 300, "gamma": 0.072, "invOLS": 50, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。換算・汚染・線形化という取り違えの種類の往復が監査点です。監査の手順は「invOLSと質量と立方根を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは0.2000・0.3970、正しい値は10.0000・0.0000です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Vをnmと読む0.2000nm（正10.0000nm）、質量を勾配と誤認0.3970N/m（正0.0000N/m）、aを線形外挿19.5743nm（正4.2172nm）、引力をvdWだけ0.1667nN（正9.0478nN）、snap距離を固定0.2027nm（正1.4938nm）、熱ゆらぎを固定10.1759pm（正203.5177pm）、滞留の約束違い1.9531ms（正0.9766ms）、散逸を最大とみなす2.6389（正1.4604）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：Δfから勾配と距離へ戻る</h2>
+<p>逆算測定を監査します。Δf=−1250.0000 Hzと測定されたとき、力勾配は−Δf×2k/f0=0.3333 N/mと逆算します。さらに勾配=HR/(3z³)から距離はz=1.0000 nmと戻ります。snap-in距離0.2027 nmより遠いので、吸い付かずに測れていることも確認できます。ただしΔfだけでは、質量汚染による−1488.8429 Hzと区別できません。逆算の前提として、探針の清浄さやf0の基準を確認することが監査です。静的側の往復も確かめます。たわみ0.2500 nmからはF=kΔz=10.0000 nNと戻り、invOLS=50.0000 nm/Vでは信号0.0050 Vです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>勾配の逆算</td><td>Δf=−1250.0000 Hz→0.3333 N/m</td><td>−Δf・2k/f0</td></tr><tr><td>距離の逆算</td><td>z=1.0000 nm</td><td>勾配=HR/(3z³)</td></tr><tr><td>snapとの比較</td><td>0.2027 nmより遠い</td><td>吸い付いていない</td></tr><tr><td>力の往復</td><td>0.2500 nm→10.0000 nN</td><td>F=kΔz</td></tr></table>
+<svg class="fig" data-scene="scene-afmAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。|Δf|1250.0000Hz・f0は300.0000kHz・k40.0000、逆算勾配0.3333N/m・逆算z1.0000nm・snap0.2027nm、逆算F10.0000nN・Δz0.2500nm・invOLS50.0000。"></svg>
+<script type="application/json" id="scene-afmAuditMap-inverse">{"type": "afmAuditMap", "k": 40, "f0": 300000, "Q": 400, "rTipNm": 10, "hamaker": 1e-19, "eStarGPa": 10, "tempK": 300, "gamma": 0.072, "invOLS": 50, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。Δfから勾配と距離へ戻る往復が監査点です。監査の手順は「質量汚染と区別できないと言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算の勾配は0.3333 N/m、距離は1.0000 nmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δf=−1250.0000Hzから勾配0.3333N/m・距離z=1.0000nm、snap距離0.2027nmより遠いこと、たわみ0.2500nmからF=10.0000nN・信号0.0050Vを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：柔らかさは感度と吸着を、真空は鋭さと遅さを連れてくる</h2>
+<p>変化と極限を監査します。レバーを柔らかくするとsnap-in距離はk=40.0000 N/mの0.2027 nmから、k=1.0000 N/mで0.6934 nm、k=0.1000 N/mで1.4938 nmへ伸び、熱ゆらぎも10.1759 pmから203.5177 pmへ増えます。柔らかさは力の感度を上げますが、吸着と熱雑音も連れてきます。毛管力9.0478 nNは湿度のある空気中の極限として残ります。真空でQ=10000.0000にすると線幅は30.0000 Hzと鋭くなりますが、減衰τ=10.6103 msと振幅応答は遅くなります。それでも100.0000 nmの地形を横切る50.0000 msよりは短く、この走査速度では追随できます。どの量を動かしても、k・力勾配・接触圧という橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>snap距離の変化</td><td>0.2027・0.6934・1.4938 nm</td><td>k=40・1・0.1 N/m</td></tr><tr><td>熱ゆらぎの変化</td><td>10.1759 pm→203.5177 pm</td><td>k=40から0.1へ</td></tr><tr><td>毛管力の極限</td><td>9.0478 nN</td><td>空気中の湿度</td></tr><tr><td>真空Q=10000</td><td>線幅30.0000 Hz、τ=10.6103 ms</td><td>横断50.0000 ms未満</td></tr></table>
+<svg class="fig" data-scene="scene-afmAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。snap距離は1.4938・0.6934・0.2027nm、熱ゆらぎ203.5177・10.1759pm・毛管力9.0478nN、真空線幅30.0000Hz・τ10.6103ms・横断50.0000ms。"></svg>
+<script type="application/json" id="scene-afmAuditMap-vary">{"type": "afmAuditMap", "k": 40, "f0": 300000, "Q": 400, "rTipNm": 10, "hamaker": 1e-19, "eStarGPa": 10, "tempK": 300, "gamma": 0.072, "invOLS": 50, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。k=0.1000でsnap距離1.4938 nmという判定と、τ=10.6103 msの往復が監査点です。監査の手順は「k・湿度・Qのどれを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：カンチレバーのばね定数と力勾配と接触圧が凹凸と物性を切り分けます。kが換算を決め、勾配が周波数を決め、圧が変形を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ snap距離はk=40.0000で0.2027nm・k=1.0000で0.6934nm・k=0.1000で1.4938nm、熱ゆらぎ10.1759pmから203.5177pm、毛管力9.0478nN、真空Q=10000.0000で線幅30.0000Hz・τ=10.6103ms（横断50.0000ms未満）を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：原子間力顕微鏡（AFM）を監査しました。②カンチレバー共振では、kとf0が有効質量を決めることを見ました。③静的たわみ・vdW力勾配では、力はたわみ、勾配は距離の3乗で効くことを見ました。④FM周波数シフト・Hertz接触圧では、勾配は周波数、荷重は圧力になることを見ました。⑤タッピング・熱・毛管・走査では、位相・雑音・水・時間が像を曇らせることを見ました。⑥グラフでは、直線・1/z³・立方根・sin型の形を見ました。⑦罠では、換算・汚染・線形化など8つの取り違えを数値で見ました。⑧逆算では、Δfから勾配と距離へ戻る往復を見ました。⑨変化と極限では、柔らかさと真空が感度と応答を交換することを見ました。カンチレバーのばね定数と力勾配と接触圧が凹凸と物性を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="stm-audit-map.html">組み合わせ問題NU：切り分けマップ第206問 走査型トンネル顕微鏡（STM）の監査——トンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける：切り分けマップ→κと指数の監査→帰還と見かけ高さの監査→状態密度と設定値の監査→傾きとSTS分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NUとは違い、NUはトンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける監査で、本問は力と力勾配と接触圧が凹凸と物性を切り分ける監査です。探針で表面をなぞる点は共通です）</p>
+<p>前問：<a href="stm-audit-map.html">組み合わせ問題NU：切り分けマップ第206問 走査型トンネル顕微鏡（STM）の監査——トンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける：切り分けマップ→κと指数の監査→帰還と見かけ高さの監査→状態密度と設定値の監査→傾きとSTS分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAfmAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
