@@ -25528,7 +25528,8 @@ function ledLaserAuditMapDerived(data) {
   const qFactor = omega * tauPps * 1e-12;
   const etaD = etaI * alphaM / gTh;
   const slopeMwMa = etaD * egGaAsEv;
-  const pLaserOf = (iMa) => (iMa <= ithMa ? eqeBelow * iMa * egGaAsEv : slopeMwMa * (iMa - ithMa));
+  // 閾値以上も自然放出分は Ith の値でクランプされて残る（全光出力は閾値で連続）。
+  const pLaserOf = (iMa) => (iMa <= ithMa ? eqeBelow * iMa * egGaAsEv : eqeBelow * ithMa * egGaAsEv + slopeMwMa * (iMa - ithMa));
   const liRows = [0, 10, 20, 50, 80, 100, 120].map((iMa) => ({ iMa, pMw: pLaserOf(iMa) }));
   const pAtIth = eqeBelow * ithMa * egGaAsEv;
   const lcLaserMm = lamLaser * lamLaser / dlamLaserNm / 1e6;
@@ -25537,7 +25538,7 @@ function ledLaserAuditMapDerived(data) {
   const dlamDt = lamLaser / egGaAsEv * Math.abs(data.dEgDtMeVK) / 1000;
   const tempRows = [0, 10, 30, 50].map((dT) => ({
     dT, T: 300 + dT, lam: lamLaser + dlamDt * dT, ith: ithMa * Math.exp(dT / data.t0K),
-    vjLed: vj20V + data.dvjDtMvK / 1000 * dT, p100: slopeMwMa * (100 - ithMa * Math.exp(dT / data.t0K)),
+    vjLed: vj20V + data.dvjDtMvK / 1000 * dT, p100: eqeBelow * egGaAsEv * ithMa * Math.exp(dT / data.t0K) + slopeMwMa * (100 - ithMa * Math.exp(dT / data.t0K)),
   }));
   // ⑦逆算：λpeak→Eg（Vt/2 を引く）、Δλ→L、Popt+I→EQE、傾き→ηd→鏡の分け前。
   const egInv = eOf(lamPeak) - vtV / 2, egNaive = eOf(lamPeak);
@@ -25644,7 +25645,7 @@ function ledLaserAuditMapDerived(data) {
   };
   // ⑤グラフ：L-I 曲線（横2.5167px/mA、縦3px/mW）と LED の破線。
   const lx = (iMa) => 62 + iMa * (302 / 120), ly = (p) => 246 - p * 3;
-  const liCurve = [pt(lx(0), ly(0)), pt(lx(ithMa), ly(pAtIth)), pt(lx(ithMa), ly(0)), pt(lx(120), ly(pLaserOf(120)))];
+  const liCurve = [pt(lx(0), ly(0)), pt(lx(ithMa), ly(pAtIth)), pt(lx(120), ly(pLaserOf(120)))]; // 閾値で連続（垂直な落下なし）
   const graphG = {
     xOf: lx, yOf: ly, liCurve,
     ledLine: seg(lx(0), ly(0), lx(60), ly(eqeRef * 60 * egRedEv)),
@@ -106819,13 +106820,13 @@ if (scene.type === 'projectileRangeMap') {
       if (!near4(d.qFactor, 5120.0598) || !rel(d.qFactor, 2 * Math.PI * cR * d.tauPps * 1e-12 / (lamR * 1e-9))) return ['④Q=5120.0598が一致しません'];
       if (!near4(d.etaD, 0.3983) || !near6(d.etaD, 0.398345) || !rel(d.etaD, 0.5 * amR / (10 + amR))) return ['④ηd=0.398345が一致しません'];
       if (!near4(d.slopeMwMa, 0.5656) || !near(d.slopeMwMa, 0.56564932918091, 1e-12)) return ['④傾き0.565649mW/mAが一致しません'];
-      const eLI = [[0, 0.0000], [10, 0.2840], [20, 0.5680], [50, 16.9695], [80, 33.9390], [100, 45.2519], [120, 56.5649]];
+      const eLI = [[0, 0.0000], [10, 0.2840], [20, 0.5680], [50, 17.5375], [80, 34.5070], [100, 45.8199], [120, 57.1329]];
       for (let i = 0; i < 7; i++) {
         if (d.liRows[i].iMa !== eLI[i][0] || !near4(d.liRows[i].pMw, eLI[i][1])) return ['④L-I点が一致しません: ' + eLI[i][0] + 'mA'];
-        const pR = eLI[i][0] <= 20 ? 0.02 * eLI[i][0] * 1.42 : d.slopeMwMa * (eLI[i][0] - 20);
+        const pR = eLI[i][0] <= 20 ? 0.02 * eLI[i][0] * 1.42 : 0.02 * 20 * 1.42 + d.slopeMwMa * (eLI[i][0] - 20);
         if (!rel(d.liRows[i].pMw, pR)) return ['④L-Iの厳密式が一致しません: ' + eLI[i][0] + 'mA'];
       }
-      if (!near4(d.liRows[5].pMw / 2, 22.6260)) return ['④片端面22.6260mWが一致しません'];
+      if (!near4(d.liRows[5].pMw / 2, 22.9100)) return ['④片端面22.9100mWが一致しません'];
       if (!near4(d.pAtIth, 0.5680) || !rel(d.pAtIth, 0.02 * 20 * 1.42)) return ['④閾値直下0.5680mWが一致しません'];
       if (!near4(d.lcLaserMm, 76.2547) || !rel(d.lcLaserMm * 0.01 * 1e6, lamR * lamR)) return ['④レーザー可干渉長76.2547mmが一致しません'];
       if (!near4(d.lcRatio, 2864.1639) || !rel(d.lcRatio, (lamR * lamR / 0.01) / (d.lamGRed * d.lamGRed / d.dlamLed))) return ['④可干渉長の比2864.1639が一致しません'];
@@ -106842,17 +106843,18 @@ if (scene.type === 'projectileRangeMap') {
       const g = d.graphG;
       for (const p of g.dots) if (!near(p.x, 62 + p.iMa * (302 / 120), 1e-9) || !near(p.y, 246 - p.pMw * 3, 1e-9)) return ['⑤L-I点の位置が一致しません: ' + p.iMa + 'mA'];
       if (!near(g.kinkPt.x, 62 + 20 * (302 / 120), 1e-9) || !near(g.kinkPt.y, 246 - d.pAtIth * 3, 1e-9)) return ['⑤折れ点の位置が一致しません'];
-      const sl = (g.liCurve[3].y - g.liCurve[2].y) / (g.liCurve[3].x - g.liCurve[2].x);
+      const sl = (g.liCurve[2].y - g.liCurve[1].y) / (g.liCurve[2].x - g.liCurve[1].x);
       if (!rel(-sl * (302 / 120) / 3, d.slopeMwMa)) return ['⑤グラフの傾き=0.565649が一致しません'];
       if (!rel((g.ledLine.y1 - g.ledLine.y2) / 3 / ((g.ledLine.x2 - g.ledLine.x1) / (302 / 120)), 0.5 * 1.9)) return ['⑤LED破線の傾きが一致しません'];
       if (!near4(d.slopeMwMa / (0.02 * 1.42), 19.9172)) return ['⑤閾値上下の傾き比19.9172が一致しません'];
-      if (!(g.liCurve[1].y < 246 && g.liCurve[3].y < g.liCurve[2].y)) return ['⑤L-I曲線の単調性が一致しません'];
+      if (!(g.liCurve[1].y < 246 && g.liCurve[2].y < g.liCurve[1].y)) return ['⑤L-I曲線の単調性が一致しません'];
+      if (!(g.liCurve.length === 3 && g.liCurve[1].x === g.kinkPt.x && g.liCurve[1].y === g.kinkPt.y && g.liCurve.every((p, i) => i === 0 || p.x > g.liCurve[i - 1].x))) return ['⑤L-I曲線が閾値で連続ではありません'];
     }
     // ⑥罠：7つの数値監査（図は6対。λg=ピークの罠は①の図）。
     {
       if (!near4(vtR2(0.02) - 1.9, 0.1000) || !(vtR2(0.02) > 1.9)) return ['⑥罠1（Vf=Eg/q）が一致しません'];
       if (d.colourRows[5].direct !== false) return ['⑥罠2（Siは良いLED）が一致しません'];
-      if (!near4(d.slopeMwMa * 100, 56.5649) || !near4(d.liRows[5].pMw, 45.2519) || !(d.liRows[5].pMw < d.slopeMwMa * 100)) return ['⑥罠3（P∝I）が一致しません'];
+      if (!near4(d.slopeMwMa * 100, 56.5649) || !near4(d.liRows[5].pMw, 45.8199) || !(d.liRows[5].pMw < d.slopeMwMa * 100)) return ['⑥罠3（P∝I）が一致しません'];
       if (!near4(d.stokesLossPct, 21.0526) || !(d.yellowW < 1)) return ['⑥罠4（蛍光体は無損失）が一致しません'];
       if (!near4(d.dlamMode / d.dlamLaserNm, 36.3118) || !(d.dlamMode > d.dlamLaserNm)) return ['⑥罠5（モード間隔=線幅）が一致しません'];
       if (!near4(d.eff200.poptMw, 190.0000) || !near4(d.effDroop.poptMw, 133.0000) || !(d.effDroop.poptMw < d.eff200.poptMw)) return ['⑥罠6（Iを2倍でPも2倍）が一致しません'];
@@ -106861,7 +106863,7 @@ if (scene.type === 'projectileRangeMap') {
       for (const r of g.rows) if (!checkBarsH([r.wrong, r.right])) return ['⑥罠の棒が一致しません: 罠' + r.n];
       if (!rel(g.rows[0].wrong.val, 1.9) || !rel(g.rows[0].right.val, vtR2(0.02))) return ['⑥罠1の棒が一致しません'];
       if (!(g.rows[1].right.val === 0 && g.rows[1].right.w === 0)) return ['⑥罠2の棒（0）が一致しません'];
-      if (!rel(g.rows[2].right.val, d.slopeMwMa * 80)) return ['⑥罠3の棒が一致しません'];
+      if (!rel(g.rows[2].right.val, 0.02 * 20 * 1.42 + d.slopeMwMa * 80)) return ['⑥罠3の棒が一致しません'];
       if (!rel(g.rows[3].right.val, 450 / 570)) return ['⑥罠4の棒が一致しません'];
       if (!rel(g.rows[4].wrong.val / g.rows[4].right.val, dlR / 0.01)) return ['⑥罠5の棒の比が一致しません'];
       if (!rel(g.rows[5].right.val / g.rows[5].wrong.val, 0.35 / 0.5)) return ['⑥罠6の棒の比が一致しません'];
@@ -106890,8 +106892,9 @@ if (scene.type === 'projectileRangeMap') {
         if (r.dT !== eT[i][0] || !near4(r.lam, eT[i][1]) || !near4(r.ith, eT[i][2]) || !near4(r.vjLed, eT[i][3])) return ['⑧温度表が一致しません: ΔT=' + eT[i][0]];
         if (!rel(r.ith, 20 * Math.exp(eT[i][0] / 120))) return ['⑧Ith(T)の厳密式が一致しません: ΔT=' + eT[i][0]];
       }
-      if (!near4(d.tempRows[2].p100, 42.0388) || !near4((1 - d.tempRows[2].p100 / d.liRows[5].pMw) * 100, 7.1006)) return ['⑧330KでP低下7.1006%が一致しません'];
-      if (!near4(d.tempRows[1].p100, 44.2688) || !near4(d.tempRows[3].p100, 39.4043)) return ['⑧温度表のP(100mA)が一致しません'];
+      if (!near4(d.tempRows[2].p100, 42.7681) || !near4((1 - d.tempRows[2].p100 / d.liRows[5].pMw) * 100, 6.6605)) return ['⑧330KでP低下6.6605%が一致しません'];
+      if (!near4(d.tempRows[1].p100, 44.8862) || !near4(d.tempRows[3].p100, 40.2659)) return ['⑧温度表のP(100mA)が一致しません'];
+      for (const r of d.tempRows) if (!rel(r.p100, 0.0284 * r.ith + d.slopeMwMa * (100 - r.ith))) return ['⑧温度表Pの厳密式（自然放出分込み・傾き固定）が一致しません: ΔT=' + r.dT];
       const eL = [[1, 39.1858, 49.1858, 0.3631, 0.3983], [2, 19.5929, 29.5929, 0.1816, 0.3310], [10, 3.9186, 13.9186, 0.0363, 0.1408]];
       for (let i = 0; i < 3; i++) {
         const r = d.lVary[i];
