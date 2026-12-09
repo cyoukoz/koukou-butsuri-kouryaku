@@ -2752,6 +2752,13 @@
   <p id="progress-combo-capacitive-humidity-sensor-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第239問。対数校正と抵抗の切り分け（与件の校正log10(Rs/ohm)=6.0000-0.0200×RH、RH50.0000%でlog10 Rs=5.0000、Rs=100000.0000ohm、dR/dRH=-4605.1702ohm/%RH）と分圧読み出しの切り分け（Vout=Vs×Rref/(Rs+Rref)=2.5000V、dV/dRH=0.0576V/%RH、P=62.5000µWで最大）と漏れ・接触・温度の切り分け（Rleak=1000000.0000ohm並列でRp=90909.0909ohm、無視するとRH=52.0696%と+2.0696pp読み過ぎ、接触1000.0000ohm直列でRH=49.7839%、+10KでRH=52.0000%）を監査し、罠8つ（Rを直線補間・漏れを無視・漏れを直列・RHを小数で・センサ側電圧・感度一定・温度符号逆・VsでRHも倍）・感度・不確かさ（RSS=0.6409%RH、校正の傾きと温度が支配的）・逆算測定（Vout=2.6190VからRH=50.0000%へ戻る、目標RH60.0000%でRs=63095.7344ohm・Vout=3.0657V）・変化と極限（Rref2倍でVout=3.3333V、Vs2倍でも比Vout/Vs=0.5000でRH不変、漏れ無視RHは乾燥側で15.0515%）・結論監査まで進める。PAとは違い、PAは静電容量式湿度センサで容量CがRHに比例し（校正はC側で線形）、浮遊容量が並列に加わることの監査で、本問は抵抗式湿度センサでlog10 RsがRHに比例し（Rs自体は指数関数）、漏れ抵抗が並列に、接触抵抗が直列に入ることを切り分けなければRHへ戻れないことの監査です。</p>
+  <p><a href="content/mechanics/resistive-humidity-sensor-audit-map.html">PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-resistive-humidity-sensor-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3876,6 +3883,8 @@
       p.comboPsychrometerAuditMapDone ? '進捗：組み合わせ問題OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-capacitive-humidity-sensor-audit-map').textContent =
       p.comboCapacitiveHumiditySensorAuditMapDone ? '進捗：組み合わせ問題PA：切り分けマップ第238問 静電容量式湿度センサの監査——校正曲線・浮遊容量・温度ドリフトを切り分ける：切り分けマップ→校正曲線と容量の監査→読み出し周波数の監査→浮遊容量と温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PA：切り分けマップ第238問 静電容量式湿度センサの監査——校正曲線・浮遊容量・温度ドリフトを切り分ける：切り分けマップ→校正曲線と容量の監査→読み出し周波数の監査→浮遊容量と温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-resistive-humidity-sensor-audit-map').textContent =
+      p.comboResistiveHumiditySensorAuditMapDone ? '進捗：組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4352,6 +4361,7 @@
     document.getElementById('progress-combo-dew-point-hygrometer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-psychrometer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-capacitive-humidity-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-resistive-humidity-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
