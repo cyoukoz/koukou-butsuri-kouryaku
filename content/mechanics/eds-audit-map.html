@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OD：切り分けマップ第215問 エネルギー分散型X線分光（EDS）の監査——過電圧と特性X線エネルギーと計数統計が元素と組成と空間分解能を切り分ける：切り分けマップ→過電圧と励起の監査→特性X線ピークと分解能の監査→計数統計と定量の監査→相互作用体積と吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OD：切り分けマップ第215問 エネルギー分散型X線分光（EDS）の監査——過電圧と特性X線エネルギーと計数統計が元素と組成と空間分解能を切り分ける：切り分けマップ→過電圧と励起の監査→特性X線ピークと分解能の監査→計数統計と定量の監査→相互作用体積と吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>エネルギー分散型X線分光（EDS）を監査します。設定はモデル値として明記します。hc=1240 eV・nm、ビームエネルギーはE0=20.0000 keV（変化では10.0000・15.0000・30.0000 keV）、K吸収端はAl1.5600・Fe7.1100・Cu8.9800 keV、特性線はAl Kα1.4900・Si Kα1.7400・S Kα2.3100・Mo Lα2.2900・Fe Kα6.4000・Fe Kβ7.0600・Cu Kα8.0400・Cu Kβ8.9100 keV、検出器のFWHMは0.1300 keV、10.0000 eV/ch、取り出し角は35.0000°、検出器面積30.0000 mm²・距離10.0000 mm、不感時間τ=5.0000 µsの非麻痺モデル、プローブ径は0.0100 µmのモデルです。求めるものは、(1) 過電圧と励起、(2) 特性X線ピークと分解能、(3) 計数統計と定量、(4) 相互作用体積と吸収、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、Feの過電圧は<strong>2.8129</strong>、S-Moの分離比は<strong>0.1538</strong>で未分離、補正後のFe組成は<strong>45.7143 wt%</strong>、Feの飛程は<strong>1.6089 µm</strong>、逆算したエネルギーは<strong>8.0400 keV</strong>です。核心は、<strong>過電圧と特性X線エネルギーと計数統計が元素と組成と空間分解能を切り分ける</strong>という切り分けです。OCとは違い、OCは高傾斜試料の菊池バンドと走査マップから相・結晶粒・方位・歪みを読み取る監査で、本問は特性X線のエネルギーと計数から元素・組成・発生体積を読み取る監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「ピーク位置は吸収端エネルギー」</strong>という思い込みです。Fe Kαは6.4000 keVで吸収端7.1100 keVより低くなります。2つ目は、<strong>「SとMoは別ピーク」</strong>という思い込みです。分離比0.1538で未分離です。3つ目は、<strong>「ビーム径が空間分解能」</strong>という思い込みです。飛程1.6089 µmが支配します。</p>
+
+<p><strong>モデルの明記：</strong>Kanaya-Okayama飛程R=0.0276・A・E^1.67/(ρ・Z^0.89) µm（FeはA56・Z26・ρ7.87、Alは27・13・2.70、Cuは63.5・29・8.96）、ZAF風補正係数、MoseleyモデルE=10.2(Z-1)² eV、不感時間・等時間背景・プローブ径はすべてモデルで、普遍定数ではありません。Uが励起を決め、FWHMが分離を決め、σが定量を決め、Rが体積を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>過電圧U</td><td>2.8129</td><td>Fe、E0=20.0000 keV</td></tr><tr><td>分離比</td><td>0.1538</td><td>S-Mo、未分離</td></tr><tr><td>補正後Fe組成</td><td>45.7143 wt%</td><td>補正前42.1053 wt%</td></tr><tr><td>飛程R</td><td>1.6089 µm</td><td>Fe、20.0000 keV</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="ebsd-audit-map.html">組み合わせ問題OC：切り分けマップ第214問 電子線後方散乱回折（EBSD）の監査——菊池バンド幅と結晶方位と走査刻みが相と結晶粒と歪みを切り分ける：切り分けマップ→波長と高傾斜の監査→菊池バンド幅と面間隔の監査→バンド交角と結晶方位の監査→走査刻みと結晶粒の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OCとは違い、OCは菊池バンド幅と結晶方位と走査刻みの監査で、本問は過電圧と特性X線エネルギーと計数統計の監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で過電圧と励起を監査します。③で特性X線ピークと分解能を監査します。④で計数統計と定量を監査します。⑤で相互作用体積と吸収を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。U・FWHM・σ・Rという橋渡し量が8つの監査をつなぎます。U→FWHM→σ→Rと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②過電圧と励起の監査</td><td>U=E0/Ec</td><td>U=2.8129</td></tr>
+<tr><td>③ピークと分解能の監査</td><td>間隔/FWHM</td><td>比0.1538</td></tr>
+<tr><td>④計数統計と定量の監査</td><td>σ=√N、補正</td><td>Fe45.7143 wt%</td></tr>
+<tr><td>⑤体積と吸収の監査</td><td>飛程Rのモデル</td><td>R=1.6089 µm</td></tr>
+<tr><td>⑥グラフの監査</td><td>増加・増加・減少・飽和</td><td>SNR6.9007</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>42.1053対45.7143</td></tr>
+<tr><td>⑧逆算測定</td><td>ch×10.0000 eV/ch</td><td>逆算8.0400 keV</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>E0を下げればRも下がる</td><td>U=1.4065</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-edsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。過電圧2.8129、分離比0.1538、組成45.7143、飛程1.6089、グラフ6.9007、罠45.7143、逆算8.0400、変化1.4065と橋渡し量の棒（U・FWHM・σ・R）。"></svg>
+<script type="application/json" id="scene-edsAuditMap-map">{"type": "edsAuditMap", "e0Kev": 20, "fwhmKev": 0.13, "evPerCh": 10, "takeoffDeg": 35, "detAreaMm2": 30, "detDistMm": 10, "tauUs": 5, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 過電圧と励起の監査：吸収端を超えなければK線は出ない</h2>
+<p>過電圧と励起を監査します。過電圧はU=E0/Ecです。FeのK吸収端Ec=7.1100 keVに対して、UはE0=10.0000 keVで1.4065、15.0000 keVで2.1097、20.0000 keVで2.8129、30.0000 keVで4.2194です。20.0000 keVではCu（Ec=8.9800 keV）でU=2.2272、Al（Ec=1.5600 keV）でU=12.8205、10.0000 keVのCuではU=1.1136と端のすぐ上です。E0がEc未満（Uが1未満）では、その元素のK殻は励起されずK線は<strong>出ません</strong>。弱くなるのではなく消えます。制動放射の上限エネルギー（端点）はE0そのもので、最短波長はλmin=hc/E0から10.0000 keVで0.1240 nm、20.0000 keVで0.0620 nm、30.0000 keVで0.0413 nmです。特性線のエネルギーはE0ではなく元素が決め、E0は励起できるかどうかと強さを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>過電圧U（Fe）</td><td>1.4065・2.1097・2.8129・4.2194</td><td>E0=10.0000・15.0000・20.0000・30.0000 keV</td></tr><tr><td>過電圧U（他元素）</td><td>Cu20で2.2272・Cu10で1.1136・Al20で12.8205</td><td>EcはCu8.9800・Al1.5600 keV</td></tr><tr><td>最短波長λmin</td><td>0.1240・0.0620・0.0413 nm</td><td>hc=1240 eV・nm、端点はE0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-edsAuditMap-excitation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="過電圧と励起の監査。FeのUは1.4065・2.8129・4.2194、20keVでAl12.8205・Cu2.2272、λminは0.1240・0.0620・0.0413nm。"></svg>
+<script type="application/json" id="scene-edsAuditMap-excitation">{"type": "edsAuditMap", "e0Kev": 20, "fwhmKev": 0.13, "evPerCh": 10, "takeoffDeg": 35, "detAreaMm2": 30, "detDistMm": 10, "tauUs": 5, "phase": "excitation"}</script>
+<p>過電圧と励起の監査を監査します。決め手は「吸収端を超えなければK線は出ない」ことです。U=2.8129とλmin=0.0620 nmという判定が監査点です。監査の手順は「E0とEcの大小を言ったか」です。次の③では、特性X線ピークと分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：FeのUは20.0000 keVで2.8129、λminは0.0620 nmです。次の③では、特性X線ピークと分解能を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② UはFeで10.0000keVの1.4065・15.0000keVの2.1097・20.0000keVの2.8129・30.0000keVの4.2194、Cu20で2.2272・Cu10で1.1136・Al20で12.8205、λminは0.1240・0.0620・0.0413nmを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 特性X線ピークと分解能の監査：間隔がFWHM未満なら未分離</h2>
+<p>特性X線ピークと分解能を監査します。検出器のFWHM=0.1300 keVに対して、Al Kα1.4900 keVとSi Kα1.7400 keVの間隔0.2500 keVは比1.9231で分離できます。Fe Kβ7.0600 keVとFe Kα6.4000 keVの間隔0.6600 keVは比5.0769、Cu Kα8.0400 keVとFe Kβの間隔0.9800 keVは比7.5385、Cu Kβ8.9100 keVとCu Kαの間隔0.8700 keVは比6.6923です。一方、S Kα2.3100 keVとMo Lα2.2900 keVの間隔は0.0200 keV、比は0.1538しかなく、<strong>別ピークには分離できません</strong>。ピークの標準偏差はσ=FWHM/(2√(2 ln2))で、FWHM=130.0000 eVならσ=55.2059 eVです。FWHMそのものをσと取り違えてはいけません。10.0000 eV/chのモデルではチャンネルはAl149・Si174・Mo229・S231・Fe Kα640・Fe Kβ706・Cu Kα804・Cu Kβ891です。SとMoは2チャンネルしか離れていません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分離できる間隔</td><td>Si-Al0.2500（比1.9231）・FeKβ-Kα0.6600（比5.0769）</td><td>FWHM=0.1300 keV</td></tr><tr><td>他の間隔</td><td>CuKα-FeKβ0.9800（比7.5385）・CuKβ-Kα0.8700（比6.6923）</td><td>keVとFWHM比</td></tr><tr><td>未分離とσ</td><td>S-Mo0.0200（比0.1538）、σ=55.2059 eV</td><td>チャンネルは149・174・229・231・640・706・804・891</td></tr>
+</table>
+<svg class="fig" data-scene="scene-edsAuditMap-peaks" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="特性X線ピークと分解能の監査。間隔は0.2500・0.0200・0.6600keV、比は1.9231・0.1538・5.0769、チャンネルは149・640・804。"></svg>
+<script type="application/json" id="scene-edsAuditMap-peaks">{"type": "edsAuditMap", "e0Kev": 20, "fwhmKev": 0.13, "evPerCh": 10, "takeoffDeg": 35, "detAreaMm2": 30, "detDistMm": 10, "tauUs": 5, "phase": "peaks"}</script>
+<p>特性X線ピークと分解能の監査を監査します。決め手は「間隔がFWHM未満なら未分離」ことです。比0.1538とσ=55.2059 eVという判定が監査点です。監査の手順は「間隔をFWHMで割ったか」です。次の④では、計数統計と定量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：S-Moの分離比は0.1538、σは55.2059 eVです。次の④では、計数統計と定量を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 間隔はSi-Al0.2500keVで比1.9231、FeKβ-Kα0.6600で5.0769、CuKα-FeKβ0.9800で7.5385、CuKβ-Kα0.8700で6.6923、S-Mo0.0200で0.1538、σ=55.2059eV、チャンネル149・174・229・231・640・706・804・891を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 計数統計と定量の監査：誤差は√N、組成は補正で変わる</h2>
+<p>計数統計と定量を監査します。Poisson統計ではσ=√Nで、N=400ではσ=20.0000・相対5.0000%、N=10000ではσ=100.0000・相対1.0000%、N=1000000ではσ=1000.0000・相対0.1000%です。誤差はNに比例せず√Nで増え、相対誤差は1/√Nで減ります。ピークの正味も監査します。等時間の背景モデルで総計数11000・背景10000なら正味は1000、σ=√21000=144.9138、SNRは6.9007です。背景だけの揺らぎで決まる検出の目安3√Bは、B=10000で300.0000カウントです。定量も監査します。k比がFe0.4000・Cu0.5500のとき、そのまま規格化するとFe42.1053 wt%・Cu57.8947 wt%ですが、ZAF風補正係数のモデル（Fe1.1000・Cu0.9500）を掛けると0.4400と0.5225になり、Fe45.7143 wt%・Cu54.2857 wt%へ変わります。補正は飾りではなく結論を変えます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Poisson誤差</td><td>σ20.0000・100.0000・1000.0000、相対5.0000・1.0000・0.1000%</td><td>N=400・10000・1000000</td></tr><tr><td>正味と検出</td><td>正味1000、σ144.9138、SNR6.9007、3√B=300.0000</td><td>総計数11000・背景10000、等時間モデル</td></tr><tr><td>組成</td><td>補正前Fe42.1053・Cu57.8947、補正後Fe45.7143・Cu54.2857 wt%</td><td>k比0.4000・0.5500、補正係数モデル1.1000・0.9500</td></tr>
+</table>
+<svg class="fig" data-scene="scene-edsAuditMap-counts" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="計数統計と定量の監査。σは20.0000・100.0000・1000.0000、相対誤差は5.0000・1.0000・0.1000%、組成は42.1053・45.7143・54.2857%。"></svg>
+<script type="application/json" id="scene-edsAuditMap-counts">{"type": "edsAuditMap", "e0Kev": 20, "fwhmKev": 0.13, "evPerCh": 10, "takeoffDeg": 35, "detAreaMm2": 30, "detDistMm": 10, "tauUs": 5, "phase": "counts"}</script>
+<p>計数統計と定量の監査を監査します。決め手は「誤差は√N、組成は補正で変わる」ことです。σ=144.9138とFe45.7143 wt%という判定が監査点です。監査の手順は「背景の揺らぎと補正を入れたか」です。次の⑤では、相互作用体積と吸収を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：正味1000カウントのσは144.9138、補正後のFeは45.7143 wt%です。次の⑤では、相互作用体積と吸収を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ σはN400で20.0000・相対5.0000%、N10000で100.0000・1.0000%、N1000000で1000.0000・0.1000%、正味1000でσ144.9138・SNR6.9007、3√B=300.0000、組成は補正前Fe42.1053・Cu57.8947から補正後Fe45.7143・Cu54.2857wt%を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 相互作用体積と吸収の監査：空間分解能は飛程が支配する</h2>
+<p>相互作用体積と吸収を監査します。Kanaya-Okayama飛程のモデルR=0.0276・A・E^1.67/(ρ・Z^0.89) µmでは、FeのRは5.0000 keVで0.1589、10.0000 keVで0.5056、15.0000 keVで0.9951、20.0000 keVで1.6089、30.0000 keVで3.1666 µmです。20.0000 keVではAlで4.1901 µm、Cuで1.4540 µmです。比はR20/R10=3.1821、R30/R20=1.9682で、エネルギーを上げると発生体積は急に広がります。プローブ径のモデル0.0100 µmが細くても、空間分解能は飛程1.6089 µm級が支配します。脱出も監査します。取り出し角35.0000°では経路は深さの1/sin35.0000°=1.7434倍、20.0000°では2.9238倍です。吸収透過exp(-x/l)はx/l=0.1000で0.9048、0.5000で0.6065、1.0000で0.3679、2.0000で0.1353です。検出器の立体角Ω=A/r²は面積30.0000 mm²・距離10.0000 mmで0.3000 sr（4πの2.3873%）、距離20.0000 mmでは0.0750 sr（0.5968%）です。不感時間τ=5.0000 µsの非麻痺モデルの観測率m=n/(1+nτ)は、n=20000 cpsで18181.8182 cps（損失9.0909%）、n=50000 cpsで40000.0000 cps（損失20.0000%）、n=100000 cpsで66666.6667 cps（損失33.3333%）です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Feの飛程R</td><td>0.1589・0.5056・0.9951・1.6089・3.1666 µm</td><td>5.0000・10.0000・15.0000・20.0000・30.0000 keV、比3.1821・1.9682</td></tr><tr><td>元素と経路</td><td>Al4.1901・Cu1.4540 µm、経路1.7434倍（35.0000°）・2.9238倍（20.0000°）</td><td>透過0.9048・0.6065・0.3679・0.1353</td></tr><tr><td>立体角と不感時間</td><td>0.3000 sr（2.3873%）・0.0750 sr（0.5968%）、観測率18181.8182・40000.0000・66666.6667 cps</td><td>損失9.0909・20.0000・33.3333%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-edsAuditMap-volume" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="相互作用体積と吸収の監査。FeのRは0.5056・1.6089・3.1666µm、Al4.1901・Fe1.6089・Cu1.4540µm、経路1.7434倍・2.9238倍・透過0.3679。"></svg>
+<script type="application/json" id="scene-edsAuditMap-volume">{"type": "edsAuditMap", "e0Kev": 20, "fwhmKev": 0.13, "evPerCh": 10, "takeoffDeg": 35, "detAreaMm2": 30, "detDistMm": 10, "tauUs": 5, "phase": "volume"}</script>
+<p>相互作用体積と吸収の監査を監査します。決め手は「空間分解能は飛程が支配する」ことです。R=1.6089 µmと損失20.0000%という判定が監査点です。監査の手順は「発生体積と脱出経路を見たか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：Feの飛程は20.0000 keVで1.6089 µm、経路倍率は1.7434です。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ FeのRは0.1589・0.5056・0.9951・1.6089・3.1666µm、Al4.1901・Cu1.4540µm、比3.1821・1.9682、経路1.7434・2.9238倍、透過0.9048・0.6065・0.3679・0.1353、立体角0.3000sr・2.3873%と0.0750sr・0.5968%、観測率18181.8182・40000.0000・66666.6667cps・損失9.0909・20.0000・33.3333%を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：増加・増加・減少・飽和の形</h2>
+<p>グラフを監査します。Aは過電圧-エネルギー図で、10.0000 keVで1.4065、20.0000 keVで2.8129、30.0000 keVで4.2194と直線的に増加し、破線はU一定の誤りの線です。Bは飛程-エネルギー図で、10.0000 keVで0.5056、20.0000 keVで1.6089、30.0000 keVで3.1666 µmと上に曲がって増加し、破線はR一定の誤りの線です。Cは相対誤差-計数図で、N=400で5.0000%、10000で1.0000%、1000000で0.1000%と減少し、破線は相対誤差一定の誤りの線です。Dは観測率-入射率図で、n=20000 cpsで18181.8182、50000 cpsで40000.0000、100000 cpsで66666.6667 cpsと飽和しながら増加し、破線は損失なし（m=n）の誤りの線です。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 過電圧-エネルギー</td><td>1.4065・2.8129・4.2194</td><td>増加、破線はU一定の誤り</td></tr><tr><td>B: 飛程-エネルギー</td><td>0.5056・1.6089・3.1666 µm</td><td>増加、破線はR一定の誤り</td></tr><tr><td>C: 相対誤差-計数</td><td>5.0000・1.0000・0.1000%</td><td>減少、破線は相対誤差一定の誤り</td></tr><tr><td>D: 観測率-入射率</td><td>18181.8182・40000.0000・66666.6667 cps</td><td>飽和して増加、破線はm=nの誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-edsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは過電圧（1.4065・2.8129・4.2194）、Bは飛程（0.5056・1.6089・3.1666）、Cは相対誤差（5.0000・1.0000・0.1000）、Dは観測率（18181.8182・40000.0000・66666.6667）。"></svg>
+<script type="application/json" id="scene-edsAuditMap-graph">{"type": "edsAuditMap", "e0Kev": 20, "fwhmKev": 0.13, "evPerCh": 10, "takeoffDeg": 35, "detAreaMm2": 30, "detDistMm": 10, "tauUs": 5, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。A・Bの増加、Cの減少、Dの飽和の判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点2.8129、Bの点1.6089 µm、Cの点1.0000%、Dの点40000.0000 cpsです。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはU1.4065・2.8129・4.2194の増加、BはR0.5056・1.6089・3.1666µmの増加、Cは相対誤差5.0000・1.0000・0.1000%の減少、Dは観測率18181.8182・40000.0000・66666.6667cpsの飽和を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：励起・分解能・統計・体積の取り違え</h2>
+<p>罠を監査します。罠①はUが1未満でもK線が出るとみなすことです。正しくはK線は0.0000本で出ません。罠②はピーク位置が吸収端エネルギーだとみなすことです。正しくはFe Kαは6.4000 keVで、吸収端7.1100 keVより低くなります。罠③はFWHMがσだとみなすことです。正しくはσは130.0000 eVではなく55.2059 eVです。罠④はSとMoが別ピークだとみなすことです。正しくは分離比は1.0000以上ではなく0.1538で未分離です。罠⑤は計数誤差がNに比例するとみなすことです。正しくはN=10000のσは10000.0000ではなく100.0000です。罠⑥はk比そのままが組成だとみなすことです。正しくは補正でFeは42.1053 wt%から45.7143 wt%へ変わります。罠⑦はビーム径が空間分解能だとみなすことです。正しくはプローブ径0.0100 µmのモデルでも飛程1.6089 µmが支配します。罠⑧はカウント率を上げれば比例して増えるとみなすことです。正しくはn=50000 cpsの観測率は50000.0000 cpsではなく40000.0000 cpsで、20.0000%失われます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①U未満でもK線</td><td>1.0000（正0.0000）</td><td>本、K線の有無</td></tr><tr><td>②ピーク=吸収端</td><td>7.1100（正6.4000）</td><td>keV、Fe Kα</td></tr><tr><td>③FWHM=σ</td><td>130.0000（正55.2059）</td><td>eV、σ</td></tr><tr><td>④S/Moは別ピーク</td><td>1.0000（正0.1538）</td><td>分離比</td></tr><tr><td>⑤計数σはN</td><td>10000.0000（正100.0000）</td><td>カウント、N=10000のσ</td></tr><tr><td>⑥k比そのまま組成</td><td>42.1053（正45.7143）</td><td>wt%、Fe組成</td></tr><tr><td>⑦ビーム径=分解能</td><td>0.0100（正1.6089）</td><td>µm、空間分解能</td></tr><tr><td>⑧率に比例</td><td>50000.0000（正40000.0000）</td><td>cps、観測率</td></tr>
+</table>
+<svg class="fig" data-scene="scene-edsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①1.0000対0.0000、②7.1100対6.4000、③130.0000対55.2059、④1.0000対0.1538、⑤10000.0000対100.0000、⑥42.1053対45.7143、⑦0.0100対1.6089、⑧50000.0000対40000.0000。"></svg>
+<script type="application/json" id="scene-edsAuditMap-trap">{"type": "edsAuditMap", "e0Kev": 20, "fwhmKev": 0.13, "evPerCh": 10, "takeoffDeg": 35, "detAreaMm2": 30, "detDistMm": 10, "tauUs": 5, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。励起・分解能・統計・体積という取り違えの種類の往復が監査点です。監査の手順は「吸収端とFWHMと√Nと飛程を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは7.1100・42.1053、正しい値は6.4000・45.7143です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ U未満でもK線1.0000本（正0.0000本）、ピーク=吸収端7.1100keV（正6.4000keV）、FWHM=σ130.0000eV（正55.2059eV）、S/Moは別ピーク1.0000（正0.1538）、計数σはN10000.0000（正100.0000）、k比そのまま組成42.1053wt%（正45.7143wt%）、ビーム径=分解能0.0100µm（正1.6089µm）、率に比例50000.0000cps（正40000.0000cps）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：チャンネルからエネルギーと元素へ戻る</h2>
+<p>逆算測定を監査します。ピークが804チャンネルと測られ、10.0000 eV/chのモデルならエネルギーは804×10.0000 eV=8.0400 keVで、Cu Kαと同定されます。MoseleyモデルのE=10.2(Z-1)² eVを逆に解くZ=√(E/10.2)+1では、Cu KαからZ=29.0755（→29）、Fe Kα6.4000 keVからZ=26.0490（→26）、Al Kα1.4900 keVからZ=13.0863（→13）、Si Kα1.7400 keVからZ=14.0609（→14）へ戻ります。逆にMoseleyモデルが予測するエネルギーはZ=13で1.4688、Z=14で1.7238、Z=26で6.3750、Z=29で7.9968 keVで、与えた線エネルギーとは少しずれる近似モデルであることを明記します。丸めた表示から判定せず、厳密な値で往復を見ることが監査です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>エネルギーの逆算</td><td>804ch×10.0000 eV/ch=8.0400 keV</td><td>Cu Kαと同定</td></tr><tr><td>原子番号の逆算</td><td>Z29.0755・26.0490・13.0863・14.0609</td><td>Cu・Fe・Al・Si、Moseleyモデル</td></tr><tr><td>予測エネルギー</td><td>1.4688・1.7238・6.3750・7.9968 keV</td><td>Z=13・14・26・29、近似モデル</td></tr>
+</table>
+<svg class="fig" data-scene="scene-edsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測った804ch・10.0000eV/ch、逆算8.0400keV・Z29.0755・26.0490・13.0863、予測7.9968・6.3750・1.4688keV。"></svg>
+<script type="application/json" id="scene-edsAuditMap-inverse">{"type": "edsAuditMap", "e0Kev": 20, "fwhmKev": 0.13, "evPerCh": 10, "takeoffDeg": 35, "detAreaMm2": 30, "detDistMm": 10, "tauUs": 5, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。チャンネルからエネルギーと元素へ戻る往復が監査点です。監査の手順は「Moseleyが近似モデルだと言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のエネルギーは8.0400 keV、原子番号は29.0755です。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 804chから8.0400keV、MoseleyでZ29.0755・26.0490・13.0863・14.0609、予測エネルギー1.4688・1.7238・6.3750・7.9968keVを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：端未満では消え、率は飽和する</h2>
+<p>変化と極限を監査します。E0を20.0000 keVから10.0000 keVへ下げると、FeのUは2.8129から1.4065へ、飛程Rは1.6089 µmから0.5056 µmへ下がり、空間分解能は良くなりますが励起は弱くなります。E0が吸収端Ec未満になるとK線は弱くなるのではなく消えます。FWHMを半分の0.0650 keVにしてもS-Moの分離比は0.3077で、まだ1未満のため未分離です。正味1000.0000 cpsのモデルでは、相対1.0000%には10000カウント・10.0000 s、相対0.1000%には1000000カウント・1000.0000 sが必要です。不感時間の極限では観測率はm→1/τ=200000.0000 cpsへ飽和し、入射率をいくら上げても超えません。どの量を動かしても、U・FWHM・σ・Rという橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>下げた変化</td><td>U2.8129→1.4065、R1.6089→0.5056 µm</td><td>E0=20.0000→10.0000 keV、Fe</td></tr><tr><td>分解能の変化</td><td>FWHM0.0650 keVでも比0.3077</td><td>S-Moは未分離のまま</td></tr><tr><td>時間と飽和</td><td>1.0000%に10.0000 s、0.1000%に1000.0000 s、飽和200000.0000 cps</td><td>正味1000.0000 cps、τ=5.0000 µsモデル</td></tr>
+</table>
+<svg class="fig" data-scene="scene-edsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。10keVでU1.4065・R0.5056・λmin0.1240、FWHM半分0.0650・比0.3077・基準0.1538、時間10.0000s・1000.0000s・飽和200000.0000cps。"></svg>
+<script type="application/json" id="scene-edsAuditMap-vary">{"type": "edsAuditMap", "e0Kev": 20, "fwhmKev": 0.13, "evPerCh": 10, "takeoffDeg": 35, "detAreaMm2": 30, "detDistMm": 10, "tauUs": 5, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。比0.3077という判定と、飽和200000.0000 cpsの往復が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：過電圧と特性X線エネルギーと計数統計が元素と組成と空間分解能を切り分けます。Uが励起を決め、FWHMが分離を決め、σが定量を決め、Rが体積を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ E0を下げるとU2.8129→1.4065・R1.6089→0.5056µm、FWHM半分0.0650keVでもS-Mo比0.3077で未分離、1.0000%に10.0000s・0.1000%に1000.0000s、観測率は200000.0000cpsへ飽和を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：エネルギー分散型X線分光（EDS）を監査しました。②過電圧と励起では、吸収端を超えなければK線は出ないことを見ました。③特性X線ピークと分解能では、間隔がFWHM未満なら未分離であることを見ました。④計数統計と定量では、誤差は√Nで組成は補正で変わることを見ました。⑤相互作用体積と吸収では、空間分解能は飛程が支配することを見ました。⑥グラフでは、増加・減少・飽和の形を見ました。⑦罠では、励起・分解能・統計・体積など8つの取り違えを数値で見ました。⑧逆算では、チャンネルからエネルギーと元素へ戻る往復を見ました。⑨変化と極限では、端未満ではK線が消え観測率は飽和することを見ました。過電圧と特性X線エネルギーと計数統計が元素と組成と空間分解能を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="ebsd-audit-map.html">組み合わせ問題OC：切り分けマップ第214問 電子線後方散乱回折（EBSD）の監査——菊池バンド幅と結晶方位と走査刻みが相と結晶粒と歪みを切り分ける：切り分けマップ→波長と高傾斜の監査→菊池バンド幅と面間隔の監査→バンド交角と結晶方位の監査→走査刻みと結晶粒の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OCとは違い、OCは菊池バンド幅と結晶方位と走査刻みの監査で、本問は過電圧と特性X線エネルギーと計数統計の監査です）</p>
+<p>前問：<a href="ebsd-audit-map.html">組み合わせ問題OC：切り分けマップ第214問 電子線後方散乱回折（EBSD）の監査——菊池バンド幅と結晶方位と走査刻みが相と結晶粒と歪みを切り分ける：切り分けマップ→波長と高傾斜の監査→菊池バンド幅と面間隔の監査→バンド交角と結晶方位の監査→走査刻みと結晶粒の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboEdsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
