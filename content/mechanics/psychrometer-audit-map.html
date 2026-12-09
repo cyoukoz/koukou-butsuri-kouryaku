@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>通風式の乾湿球湿度計（アスマン式）を監査します。設定は与件・モデル値として明記します。乾球温度はT=25.0000 °C、湿球温度はTw=18.0000 °C、湿球降下T-Twは7.0000 °C、気圧はP=1000.0000 hPa、通風時の乾湿球係数はA=0.00066 /°Cです。求めるものは、(1) 乾湿球式と湿球平衡、(2) 相対湿度と飽和不足、(3) 絶対湿度・混合比、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、実際の水蒸気圧eは<strong>16.0058 hPa</strong>、相対湿度RHは<strong>50.5326 %</strong>です。核心は、<strong>湿球温度Twそのものではなく、湿球降下から乾湿球式で戻したeが橋渡し量であり、RHには乾球温度が、絶対量には温度と気圧が別に要る</strong>という切り分けです。OYとは違い、OYは冷却鏡式露点湿度計で鏡面温度が露点Tdと水蒸気圧eを直接決め、気温と気圧を切り分けなければRHと絶対量に戻れないことの監査で、本問は通風式乾湿球湿度計（アスマン式）で、湿球降下T-Twから乾湿球式でeへ戻り、乾球温度と気圧と通風条件を切り分けなければRHと絶対量に戻れないことの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「湿球温度18.0000 °Cが露点だ」</strong>という思い込みです。露点はTd=14.0308 °Cで、湿球温度と一致するのは飽和したときだけです。2つ目は、<strong>「eは湿球での飽和水蒸気圧es(Tw)=20.6258 hPaだ」</strong>という思い込みです。乾湿球式の補正項AP(T-Tw)=4.6200 hPaを引いてe=16.0058 hPaであり、省略するとRHは65.1185 %と読み過ぎます。3つ目は、<strong>「通風しなくても同じ係数Aでよい」</strong>という思い込みです。無通風ではA=0.00080 /°Cとなり、e=15.0258 hPa、RH=47.4386 %へ変わります。</p>
+
+<p><strong>モデルの明記：</strong>飽和水蒸気圧は水面上のMagnus式 es(T)=6.112 exp(17.67T/(T+243.5)) hPa（Tは摂氏）とし、乾湿球式は e=es(Tw)-A P (T-Tw) とします。湿球では、ガーゼからの蒸発による冷却と、空気からの対流加熱がつり合ってTwが定まります。アスマン式の通風は係数Aを一定に保ち、放射や伝導による誤差を抑えます。Magnus式は水面上の近似であり、0 °C以下では氷面と過冷却水面で飽和水蒸気圧が違うので、本問の範囲はT、Twとも0 °Cより上とします。相対湿度RHは乾球温度Tでの飽和に対する割合として定義します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>乾湿球式</td><td>es(25)=31.6743 hPa、es(18)=20.6258 hPa、AP(T-Tw)=4.6200 hPa</td><td>e=es(Tw)-AP(T-Tw)</td></tr>
+<tr><td>相対湿度</td><td>e=16.0058 hPa、RH=50.5326 %、飽和不足15.6685 hPa</td><td>RH=e/es(T)</td></tr>
+<tr><td>絶対量</td><td>絶対湿度11.6325 g/m3、混合比10.1176 g/kg</td><td>温度と気圧が要る</td></tr>
+<tr><td>感度</td><td>Twが0.1000 °C上がるとeは+0.1961 hPa、Tが0.1000 °C上がると-0.0660 hPa</td><td>湿球誤差が支配的</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="dew-point-hygrometer-audit-map.html">組み合わせ問題OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OYとは違い、OYは冷却鏡式露点湿度計で鏡面温度が露点Tdと水蒸気圧eを直接決め、気温と気圧を切り分けなければRHと絶対量に戻れないことの監査で、本問は通風式乾湿球湿度計（アスマン式）で、湿球降下T-Twから乾湿球式でeへ戻り、乾球温度と気圧と通風条件を切り分けなければRHと絶対量に戻れないことの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で乾湿球式と湿球平衡を監査します。③で相対湿度と飽和不足を監査します。④で絶対湿度・混合比を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。TとTwとeとRHという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②乾湿球式と湿球平衡の監査</td><td>e=es(Tw)-AP(T-Tw)</td><td>e16.0058 hPa</td><td>T・Tw・e</td></tr>
+<tr><td>③相対湿度と飽和不足の監査</td><td>RH=e/es(T)</td><td>RH50.5326 %</td><td>e・RH</td></tr>
+<tr><td>④絶対湿度・混合比の監査</td><td>rho_v=e/(Rv T)、w=0.622e/(P-e)</td><td>11.6325 g/m3</td><td>e・w</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>27.0543対16.0058</td><td>e・RH</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>des/dTとAP、0.1000 °Cの変化</td><td>Δe+0.1961 hPa</td><td>Tw・e</td></tr>
+<tr><td>⑦逆算測定</td><td>乾湿球式をTwについて解く</td><td>Tw17.9137 °C</td><td>e・Tw</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>Tw・T・P・Aの変化</td><td>RH63.3620 %</td><td>RH・w</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>RH50.5326 %</td><td>Tw・e・RH</td></tr>
+</table>
+<svg class="fig" data-scene="scene-psychrometerAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。e16.0058、RH50.5326、絶対湿度11.6325、罠27.0543、感度0.1961、逆算17.9137、変化63.3620、結論50.5326と橋渡し量の棒（T・Tw・e・RH）。"></svg>
+<script type="application/json" id="scene-psychrometerAuditMap-map">{"type": "psychrometerAuditMap", "tDryC": 25, "tWetC": 18, "pHpa": 1000, "aCoef": 0.00066, "rv": 461.5, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 乾湿球式と湿球平衡の監査：e=es(Tw)-AP(T-Tw)</h2>
+<p>湿球では、濡れたガーゼからの蒸発による冷却と、周りの空気からの対流加熱がつり合ってTw=18.0000 °Cが定まります。通風はこの平衡を安定させ、乾湿球係数A=0.00066 /°Cを一定に保ち、放射や伝導の誤差を抑えます。Magnus式（水面上）ではes(15 °C)=17.0405 hPa、es(18 °C)=20.6258 hPa、es(25 °C)=31.6743 hPaです。AP=0.6600 hPa/°C、湿球降下は7.0000 °Cなので補正項はAP(T-Tw)=4.6200 hPa、したがってe=20.6258-4.6200=16.0058 hPaです。引くのは乾球ではなく湿球での飽和からであり、符号はマイナスです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>乾湿球式の内訳</td><td>es(Tw)=20.6258 hPa、AP(T-Tw)=4.6200 hPa、e=16.0058 hPa</td><td>e=es(Tw)-AP(T-Tw)</td></tr>
+<tr><td>飽和水蒸気圧</td><td>es(15)=17.0405 hPa、es(18)=20.6258 hPa、es(25)=31.6743 hPa</td><td>Magnus式（水面上）</td></tr>
+<tr><td>温度の比較</td><td>乾球25.0000 °C、湿球18.0000 °C、湿球降下7.0000 °C</td><td>降下=T-Tw</td></tr>
+</table>
+<svg class="fig" data-scene="scene-psychrometerAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②乾湿球式と湿球平衡の監査。es(Tw)20.6258・AP(T-Tw)4.6200・e16.0058hPa、es(15)17.0405・es(25)31.6743hPa、湿球降下7.0000°C。"></svg>
+<script type="application/json" id="scene-psychrometerAuditMap-relation">{"type": "psychrometerAuditMap", "tDryC": 25, "tWetC": 18, "pHpa": 1000, "aCoef": 0.00066, "rv": 461.5, "phase": "relation"}</script>
+<p>② 乾湿球式と湿球平衡の監査を監査します。決め手は湿球平衡で決まるTwから、補正項を引いてeへ戻ることです。「e=es(Tw)-AP(T-Tw)」という判定が監査点です。監査の手順は「通風でAが定まることを言ったか、引く相手がes(Tw)であることを言ったか」です。次の③では、相対湿度と飽和不足を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：eは16.0058 hPa、es(25 °C)は31.6743 hPa、補正項は4.6200 hPaです。次の③では、相対湿度と飽和不足を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② es(15)=17.0405hPa、es(18)=20.6258hPa、es(25)=31.6743hPa、AP=0.6600hPa/°C、補正項4.6200hPa、e=16.0058hPa、湿球降下7.0000°Cを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 相対湿度と飽和不足の監査：RHは乾球温度で定義する</h2>
+<p>相対湿度はRH=e/es(T)で、乾球温度T=25.0000 °Cでの飽和に対する割合です。本問では16.0058/31.6743でRH=50.5326 %、飽和不足は31.6743-16.0058=15.6685 hPa、100-RHは49.4674 %です。Magnus式を逆に解くと露点はTd=14.0308 °Cであり、Tdは湿球温度18.0000 °Cより低く、乾球温度25.0000 °Cとも違います。TdとTwとTの順序Td&lt;Tw&lt;Tは、飽和していない空気での監査点です。RHの分母はes(Tw)ではなくes(T)です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>圧力の比較</td><td>e=16.0058 hPa、es(25)=31.6743 hPa、飽和不足15.6685 hPa</td><td>RH=e/es(T)</td></tr>
+<tr><td>相対湿度</td><td>RH=50.5326 %、100-RH=49.4674 %、飽和100.0000 %</td><td>同尺度で比べる</td></tr>
+<tr><td>温度の順序</td><td>Td=14.0308 °C、Tw=18.0000 °C、T=25.0000 °C</td><td>Td&lt;Tw&lt;T</td></tr>
+</table>
+<svg class="fig" data-scene="scene-psychrometerAuditMap-rh" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③相対湿度と飽和不足の監査。e16.0058・es(25)31.6743・飽和不足15.6685hPa、RH50.5326%、Td14.0308・Tw18.0000・T25.0000°C。"></svg>
+<script type="application/json" id="scene-psychrometerAuditMap-rh">{"type": "psychrometerAuditMap", "tDryC": 25, "tWetC": 18, "pHpa": 1000, "aCoef": 0.00066, "rv": 461.5, "phase": "rh"}</script>
+<p>③ 相対湿度と飽和不足の監査を監査します。決め手はRHが乾球温度での飽和に対する割合であり、TdとTwが別の温度であることです。「RHは乾球温度で定義する」という判定が監査点です。監査の手順は「分母にes(T)を使ったか、Td&lt;Tw&lt;Tの順序を言ったか」です。次の④では、絶対湿度・混合比を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：RHは50.5326 %、飽和不足は15.6685 hPa、Tdは14.0308 °Cです。次の④では、絶対湿度・混合比を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ RH=50.5326%、飽和不足15.6685hPa、100-RH=49.4674%、Td=14.0308°C、Td&lt;Tw&lt;Tを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 絶対湿度・混合比の監査：絶対量には温度と気圧が要る</h2>
+<p>絶対湿度はrho_v=e/(Rv T)で、Rv=461.5 J/(kg・K)、Tは絶対温度298.1500 Kです。e=1600.5840 Paを入れるとrho_v=11.6325 g/m3、25.0000 °Cで飽和していれば23.0197 g/m3、Tw=20.0000 °Cの変化では14.5858 g/m3です。混合比はw=0.622e/(P-e)=10.1176 g/kgで、分母はPではなくP-e=983.9942 hPaです。近似0.622e/Pでは9.9556 g/kgとなり、気圧800.0000 hPaではw=13.4475 g/kgへ増えます。絶対湿度には温度が、混合比にはさらに気圧が要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>絶対湿度</td><td>11.6325 g/m3、飽和25 °Cで23.0197 g/m3、Tw20 °Cで14.5858 g/m3</td><td>rho_v=e/(Rv T)</td></tr>
+<tr><td>混合比</td><td>w=10.1176 g/kg、近似9.9556 g/kg、800 hPaで13.4475 g/kg</td><td>分母はP-e</td></tr>
+<tr><td>気圧の内訳</td><td>e=16.0058 hPa、P-e=983.9942 hPa、P=1000.0000 hPa</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-psychrometerAuditMap-absolute" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④絶対湿度・混合比の監査。絶対湿度11.6325・飽和23.0197g/m3、w10.1176・近似9.9556g/kg、P1000.0000hPa。"></svg>
+<script type="application/json" id="scene-psychrometerAuditMap-absolute">{"type": "psychrometerAuditMap", "tDryC": 25, "tWetC": 18, "pHpa": 1000, "aCoef": 0.00066, "rv": 461.5, "phase": "absolute"}</script>
+<p>④ 絶対湿度・混合比の監査を監査します。決め手は絶対量には温度と気圧が要り、RHの割合とは別であることです。「絶対量には温度と気圧が要る」という判定が監査点です。監査の手順は「Tを絶対温度へ直したか、wの分母がP-eであることを言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：絶対湿度は11.6325 g/m3、wは10.1176 g/kg、P-eは983.9942 hPaです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 絶対湿度11.6325g/m3、飽和23.0197g/m3、w10.1176g/kg、近似9.9556g/kg、P-e=983.9942hPaを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：引く相手・符号・分母の取り違え</h2>
+<p>罠を監査します。罠①は補正項をes(T)から引くことです。e=27.0543 hPa、RH=85.4140 %となり、正しくはe=16.0058 hPaです。引く相手は湿球での飽和es(Tw)です。罠②は符号をプラスにすることです。e=25.2458 hPa、RH=79.7045 %となります。罠③は補正項AP(T-Tw)を省略することです。e=20.6258 hPa、RH=65.1185 %となります。罠④はRHの分母をes(Tw)にすることです。77.6009 %となり、正しくは50.5326 %です。RHは乾球温度で定義します。罠⑤はTd=Twとすることです。18.0000 °Cとなり、正しいTdは14.0308 °Cです。湿球温度が露点に一致するのは飽和したときだけです。罠⑥は絶対湿度の分母に摂氏25.0000を使うことです。138.7288 g/m3となり、正しくは絶対温度298.1500 Kで割った11.6325 g/m3です。罠⑦は混合比を0.622e/Pと近似することです。9.9556 g/kgとなり、正しくは分母P-eの10.1176 g/kgです。罠⑧は気圧800.0000 hPaでもAPを無視して同じ補正項を使うことです。e=16.0058 hPa、RH=50.5326 %のままとなり、正しくは補正項が3.6960 hPaへ減ってe=16.9298 hPa、RH=53.4498 %です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①es(T)から引く</td><td>27.0543（正16.0058）</td><td>hPa、RH85.4140 %</td></tr>
+<tr><td>②符号をプラス</td><td>25.2458（正16.0058）</td><td>hPa、RH79.7045 %</td></tr>
+<tr><td>③AP項を省略</td><td>20.6258（正16.0058）</td><td>hPa、RH65.1185 %</td></tr>
+<tr><td>④分母es(Tw)</td><td>77.6009（正50.5326）</td><td>%</td></tr>
+<tr><td>⑤Td=Twとする</td><td>18.0000（正14.0308）</td><td>°C</td></tr>
+<tr><td>⑥摂氏で割る</td><td>138.7288（正11.6325）</td><td>g/m3</td></tr>
+<tr><td>⑦w近似0.622e/P</td><td>9.9556（正10.1176）</td><td>g/kg</td></tr>
+<tr><td>⑧気圧を無視</td><td>16.0058（正16.9298）</td><td>hPa、800 hPa、RH53.4498 %</td></tr>
+</table>
+<svg class="fig" data-scene="scene-psychrometerAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①27.0543対16.0058、②25.2458対16.0058、③20.6258対16.0058、④77.6009対50.5326、⑤18.0000対14.0308、⑥138.7288対11.6325、⑦9.9556対10.1176、⑧16.0058対16.9298。"></svg>
+<script type="application/json" id="scene-psychrometerAuditMap-traps">{"type": "psychrometerAuditMap", "tDryC": 25, "tWetC": 18, "pHpa": 1000, "aCoef": 0.00066, "rv": 461.5, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は引く相手・符号・分母という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「TdとTwを区別したか、気圧が補正項へ入ることを言ったか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは27.0543・25.2458・138.7288、正しいeは16.0058 hPaです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ es(T)から引いて27.0543（RH85.4140%）、符号プラスで25.2458（RH79.7045%）、AP項省略で20.6258（RH65.1185%）、分母es(Tw)で77.6009%、Td=Twで18.0000°C（正14.0308°C）、摂氏で割って138.7288g/m3、w近似9.9556g/kg、気圧無視で16.0058hPa（正16.9298hPa）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：湿球誤差が乾球の約3倍効く</h2>
+<p>感度を監査します。飽和水蒸気圧の温度微分はdes/dTが18.0000 °Cで1.2978 hPa/°C、25.0000 °Cで1.8904 hPa/°C、APは0.6600 hPa/°Cです。Twが0.1000 °C上がるとe=16.2020 hPaへ+0.1961 hPa動き、RH=51.1518 %へ+0.6192 pp動きます。Twが0.1000 °C下がるとe=15.8104 hPa、RH=49.9156 %です。一方、Twを固定してTが0.1000 °C上がるとe=15.9398 hPaへ-0.0660 hPaしか動かず、RH=50.0249 %です。分母es(T)も動くためRHの変化は-0.5077 ppと非対称になります。Tが0.1000 °C下がるとe=16.0718 hPa、RH=51.0448 %です。eへの効きは湿球誤差が乾球誤差の約3倍であり、湿球の読みと通風の管理が支配的です。ここでppは百分率点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>微分と係数</td><td>des/dTは18 °Cで1.2978、25 °Cで1.8904 hPa/°C、AP=0.6600 hPa/°C</td><td>同尺度で比べる</td></tr>
+<tr><td>eの変化</td><td>Tw+0.1000 °Cで+0.1961、Tw-0.1000 °Cで-0.1954、T+0.1000 °Cで-0.0660 hPa</td><td>湿球が約3倍</td></tr>
+<tr><td>RHの変化</td><td>Tw+0.1000 °Cで+0.6192、Tw-0.1000 °Cで-0.6170、T+0.1000 °Cで-0.5077 pp</td><td>ppは百分率点</td></tr>
+</table>
+<svg class="fig" data-scene="scene-psychrometerAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度・不確かさの監査。des/dT1.2978・1.8904hPa/°C、AP0.6600hPa/°C、Δe+0.1961・-0.1954・-0.0660hPa、ΔRH+0.6192・-0.6170・-0.5077pp。"></svg>
+<script type="application/json" id="scene-psychrometerAuditMap-uncertainty">{"type": "psychrometerAuditMap", "tDryC": 25, "tWetC": 18, "pHpa": 1000, "aCoef": 0.00066, "rv": 461.5, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手はTwの誤差がes(Tw)と補正項の両方へ効き、Tの誤差より大きく効くことです。「湿球誤差が乾球の約3倍効く」という判定が監査点です。監査の手順は「ppが百分率点であることを言ったか、RHでは分母es(T)も動くことを言ったか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Tw+0.1000 °CでΔeは+0.1961 hPa、T+0.1000 °CでΔeは-0.0660 hPaです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ des/dT=1.2978hPa/°Cと1.8904hPa/°C、Tw+0.1000°Cでe=16.2020hPa・RH=51.1518%、Tw-0.1000°Cでe=15.8104hPa・RH=49.9156%、T+0.1000°Cでe=15.9398hPa・RH=50.0249%、T-0.1000°Cでe=16.0718hPa・RH=51.0448%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：RH50%に必要な湿球温度へ戻る</h2>
+<p>逆算測定を監査します。T=25.0000 °CでRH=50.0000 %ならe=15.8371 hPa、露点はTd=13.8676 °Cです。乾湿球式es(Tw)-0.6600(25.0000-Tw)=15.8371をTwについて数値的に解くと、必要な湿球温度はTw=17.9137 °C、湿球降下は7.0863 °Cです。本問のTw=18.0000 °C、降下7.0000 °C、e=16.0058 hPa、Td=14.0308 °Cと比べると、RHを50.5326 %から50.0000 %へ下げるにはTwが少し下がり降下が少し増えます。RHからTwへ戻るにはTとPとAが要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>RH50%のe</td><td>e=15.8371 hPa、本問16.0058 hPa、es(25)=31.6743 hPa</td><td>e=RH×es(T)</td></tr>
+<tr><td>必要な湿球</td><td>Tw=17.9137 °C、本問18.0000 °C、必要な降下7.0863 °C</td><td>乾湿球式を解く</td></tr>
+<tr><td>露点の往復</td><td>Td(RH50%)=13.8676 °C、Td(本問)=14.0308 °C、必要なTw=17.9137 °C</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-psychrometerAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。e15.8371・16.0058・31.6743hPa、必要なTw17.9137°C・降下7.0863°C、Td13.8676・14.0308°C。"></svg>
+<script type="application/json" id="scene-psychrometerAuditMap-inverse">{"type": "psychrometerAuditMap", "tDryC": 25, "tWetC": 18, "pHpa": 1000, "aCoef": 0.00066, "rv": 461.5, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は乾湿球式をTwについて解く往復であり、RHだけではTとPとAなしにTwへ戻れないことです。「RH50%に必要な湿球温度へ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか、TdとTwを区別したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：RH50.0000 %からe=15.8371 hPa、必要なTw=17.9137 °Cです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ RH50.0000%でe=15.8371hPa・Td=13.8676°C、必要なTw=17.9137°C・降下7.0863°Cを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：Tw・T・P・Aで効き方が違う</h2>
+<p>変化を監査します。(a) Tw=20.0000 °Cではes(Tw)=23.3695 hPa、補正項3.3000 hPa、e=20.0695 hPa、RH=63.3620 %、Td=17.5661 °C、絶対湿度14.5858 g/m3、w=12.7389 g/kgです。(b) T=30.0000 °C、Tw=18.0000 °Cではes(T)=42.4558 hPa、補正項7.9200 hPa、e=12.7058 hPa、RH=29.9273 %、Td=10.5203 °C、絶対湿度9.0818 g/m3、w=8.0047 g/kgです。(c) P=800.0000 hPaでは補正項3.6960 hPa、e=16.9298 hPa、RH=53.4498 %、Td=14.8989 °C、絶対湿度12.3040 g/m3、w=13.4475 g/kgです。wが大きく増えるのは分母P-eが小さくなるためです。(d) 無通風A=0.00080 /°Cでは補正項5.6000 hPa、e=15.0258 hPa、RH=47.4386 %、Td=13.0606 °C、絶対湿度10.9202 g/m3、w=9.4886 g/kgです。(e) 飽和Tw=T=25.0000 °Cでは補正項0.0000 hPa、e=31.6743 hPa、RH=100.0000 %、Td=25.0000 °C、絶対湿度23.0197 g/m3、w=20.3459 g/kgであり、このときだけTd=Tw=Tです。(f) Tw=15.0000 °Cではes(Tw)=17.0405 hPa、補正項6.6000 hPa、e=10.4405 hPa、RH=32.9620 %、Td=7.6091 °C、絶対湿度7.5878 g/m3、w=6.5625 g/kgです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>RHの変化</td><td>Tw20 °Cで63.3620 %、T30 °Cで29.9273 %、P800 hPaで53.4498 %</td><td>同尺度で比べる</td></tr>
+<tr><td>通風と極限</td><td>無通風47.4386 %、飽和100.0000 %、Tw15 °Cで32.9620 %</td><td>同尺度で比べる</td></tr>
+<tr><td>混合比の変化</td><td>Tw20 °Cで12.7389、P800 hPaで13.4475、飽和で20.3459 g/kg</td><td>分母P-eに注意</td></tr>
+</table>
+<svg class="fig" data-scene="scene-psychrometerAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。RH63.3620・29.9273・53.4498%、無通風47.4386・飽和100.0000・Tw15で32.9620%、w12.7389・13.4475・20.3459g/kg。"></svg>
+<script type="application/json" id="scene-psychrometerAuditMap-vary">{"type": "psychrometerAuditMap", "tDryC": 25, "tWetC": 18, "pHpa": 1000, "aCoef": 0.00066, "rv": 461.5, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はTw・T・P・AでeとRHとwへの効き方が違うことです。「Tw・T・P・Aで効き方が違う」という判定が監査点です。監査の手順は「何を固定した変化かを言ったか、飽和のときだけTd=Tw=Tであることを言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：Tw20.0000 °CでRHは63.3620 %、800.0000 hPaでwは13.4475 g/kgです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Tw20°CでRH63.3620%・e20.0695hPa、T30°CでRH29.9273%・e12.7058hPa、P800hPaでRH53.4498%・w13.4475g/kg、無通風でRH47.4386%、飽和でRH100.0000%・w20.3459g/kg、Tw15°CでRH32.9620%・e10.4405hPaを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：湿球降下からeへ戻り、RHには乾球が要る</h2>
+<p>結論を監査します。見出し値はT=25.0000 °C、Tw=18.0000 °C、湿球降下7.0000 °C、e=16.0058 hPa、es(25 °C)=31.6743 hPa、RH=50.5326 %、飽和不足15.6685 hPa、Td=14.0308 °Cです。絶対湿度は11.6325 g/m3、混合比は10.1176 g/kgです。通風式乾湿球湿度計が直接与えるのはTとTwであり、乾湿球式で戻したeが橋渡し量です。RHには乾球温度が、絶対湿度には温度が、混合比には温度と気圧が別に要り、係数Aには通風条件が要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>e=16.0058 hPa、es(25)=31.6743 hPa、飽和不足15.6685 hPa</td><td>結論の再掲</td></tr>
+<tr><td>RHの比較</td><td>本問50.5326 %、Tw20 °Cで63.3620 %、T30 °Cで29.9273 %</td><td>同尺度で比べる</td></tr>
+<tr><td>絶対量</td><td>絶対湿度11.6325 g/m3、w=10.1176 g/kg、飽和絶対23.0197 g/m3</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-psychrometerAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。e16.0058・es(25)31.6743・飽和不足15.6685hPa、RH50.5326・63.3620・29.9273%、絶対湿度11.6325g/m3・w10.1176g/kg。"></svg>
+<script type="application/json" id="scene-psychrometerAuditMap-conclusion">{"type": "psychrometerAuditMap", "tDryC": 25, "tWetC": 18, "pHpa": 1000, "aCoef": 0.00066, "rv": 461.5, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はT・Tw・e・RH・絶対量の再掲と往復の照合です。「湿球降下からeへ戻り、RHには乾球が要る」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：湿球降下・乾湿球式・相対湿度を切り分けます。eが絶対量とRHへの往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ T=25.0000°C、Tw=18.0000°C、e=16.0058hPa、RH=50.5326%、飽和不足15.6685hPa、Td=14.0308°C、絶対湿度11.6325g/m3、w=10.1176g/kgを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：通風式乾湿球湿度計を監査しました。②乾湿球式と湿球平衡では、e=es(Tw)-AP(T-Tw)=16.0058 hPaであることを見ました。③相対湿度では、RH=50.5326 %が乾球温度で定義されることを見ました。④絶対湿度・混合比では、絶対量に温度と気圧が要ることを見ました。⑤罠では、引く相手・符号・分母など8つの取り違えを数値で見ました。⑥感度・不確かさでは、湿球誤差が乾球の約3倍効くことを見ました。⑦逆算では、RH50.0000 %に必要なTw=17.9137 °Cへ戻る往復を見ました。⑧変化では、Tw・T・P・Aで効き方が違うことを見ました。⑨結論監査では、見出し値を往復で確かめました。湿球降下・乾湿球式・相対湿度を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="dew-point-hygrometer-audit-map.html">組み合わせ問題OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OYとは違い、OYは冷却鏡式露点湿度計で鏡面温度が露点Tdと水蒸気圧eを直接決め、気温と気圧を切り分けなければRHと絶対量に戻れないことの監査で、本問は通風式乾湿球湿度計（アスマン式）で、湿球降下T-Twから乾湿球式でeへ戻り、乾球温度と気圧と通風条件を切り分けなければRHと絶対量に戻れないことの監査です。）</p>
+<p>前問：<a href="dew-point-hygrometer-audit-map.html">組み合わせ問題OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPsychrometerAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
