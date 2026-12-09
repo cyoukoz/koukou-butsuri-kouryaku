@@ -2712,6 +2712,13 @@
   <p id="progress-combo-thermocouple-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第234問。抵抗と温度の関係の切り分け（R0=100.0000Ω、A=0.0039083/°C、B=-5.7750×10⁻⁷/°C²でR(100°C)=138.5055Ω、感度0.3908/0.3793/0.3677Ω/Kと温度で下がる）とリード線の切り分け（1本2.0000Ωの2線式で測定値142.5055Ω・誤差+10.5633K、3線式のずれ0.1000Ωで+0.2637K、4線式でほぼ0K）と励起・自己発熱・分解能の切り分け（I=1.0000mAでV=138.5055mV、P=0.1385mW、自己発熱0.0139K、分解能0.0264K、5mAで0.3463K）を監査し、罠8つ（線形αで読む・リードを無視・R0の感度を使う・自己発熱を無視・ΔRと取り違える・mAとAの取り違え・3線式を完全とみなす・二次式の根の枝）・有効範囲・不確かさ（R0公差0.2559K、リードずれ0.2637K、RSS0.3686KでリードずれとR0公差が支配的）・逆算測定（R=150.0000Ωから130.4473°Cへ戻る）・変化と極限（I=2mAで自己発熱0.0554K、感度0の温度3383.8095°Cは有効範囲の外）・結論監査まで進める。OVとは違い、OVは熱電対で起電力が測るのは温度差であり基準接点温度を補償しなければ絶対温度に戻れないことの監査で、本問は白金抵抗温度計で素子自身の抵抗にリード線の抵抗と励起電流による自己発熱が混ざることを切り分けなければ真の温度に戻れないことの監査です。</p>
+  <p><a href="content/mechanics/rtd-audit-map.html">OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-rtd-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3825,6 +3832,8 @@
       p.comboRadiationThermometerAuditMapDone ? '進捗：組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-thermocouple-audit-map').textContent =
       p.comboThermocoupleAuditMapDone ? '進捗：組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-rtd-audit-map').textContent =
+      p.comboRtdAuditMapDone ? '進捗：組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4296,6 +4305,7 @@
     document.getElementById('progress-combo-three-omega-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-radiation-thermometer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-thermocouple-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-rtd-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
