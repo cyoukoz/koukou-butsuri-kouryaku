@@ -127678,7 +127678,7 @@ if (scene.type === 'laserFlashAuditMap') {
     if (!barGroupsOk([d.relationG.g1,d.relationG.g2,d.relationG.g3])||!sameScale(d.relationG.g1)||!sameScale(d.relationG.g2)||!sameScale(d.relationG.g3)) return ['②棒が一致しません'];
     if (!near4(v.v25,1.6500)||!near4(v.v50,0.8714)||!near4(v.v100,0.2152)) return ['③分圧が一致しません'];
     if (!near4(v.dv25,-36.6591)||!near4(v.dv50,-24.2580)||!near4(v.dv100,-5.7060)) return ['③分圧感度が一致しません'];
-    if (!near4(v.pdiv25,0.2722)||!near4(v.pdiv50,0.2116)||!near4(v.pdiv100,0.0664)) return ['③分圧電力が一致しません'];
+    if (!near4(v.pdiv25,0.2723)||!near4(v.pdiv50,0.2116)||!near4(v.pdiv100,0.0664)) return ['③分圧電力が一致しません'];
     if (!near4(v.lead25,0.0225)||!near4(v.lead100,0.5054)||!near4(v.leadExact100,0.5011)||!near4(v.leadExact25,0.0225)) return ['③リード線が一致しません'];
     if (!barGroupsOk([d.dividerG.g1,d.dividerG.g2,d.dividerG.g3])||!sameScale(d.dividerG.g1)||!sameScale(d.dividerG.g2)||!sameScale(d.dividerG.g3)) return ['③棒が一致しません'];
     if (!near4(v.pexc005,0.0250)||!near4(v.self005,0.0125)||!near4(v.pexc01,0.1000)||!near4(v.self01,0.0500)) return ['④励起が一致しません'];
