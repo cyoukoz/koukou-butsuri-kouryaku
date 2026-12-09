@@ -2626,6 +2626,13 @@
   <p id="progress-combo-dls-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OJ：切り分けマップ第221問 静的光散乱（SLS）の監査——散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける：切り分けマップ→qと散乱角の監査→光学定数Kの監査→Zimm角度外挿とMw・Rgの監査→濃度外挿とA2の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第221問。qと散乱角の切り分け（λ0=633nm、n0=1.33、qはθ=30°・90°・150°で6.8337・18.6699・25.5036µm⁻¹、qRg=0.3734、角度項0.0465）と光学定数Kの切り分け（dn/dc=0.185mL/g、K=2.4728×10⁻⁷mol·cm²/g²、dn/dc2倍でK×10⁷は9.8913）とZimm角度外挿の切り分け（Mw=1.00×10⁵g/mol、Rg=20.0nm、Kc/R90=1.0865×10⁻⁵mol/g、傾き9.2951×10⁻⁷mol/g、P(90°)=0.9556）と濃度外挿とA2の切り分け（A2=2.0000×10⁻⁴mol·mL/g²、傾き2A2=4.0000×10⁻⁴、見かけMw92040.7293g/mol）を監査し、グラフ（Zimmの2直線、Rθは曲線、P(θ)は低下）・罠8つ（dn/dc2乗忘れ・λ²で割る・/3忘れ・2A2cの2忘れ・c単位取り違え・切片=Mw・RhをRgに・qでn0忘れ）・逆算測定（Mw100000.0000g/mol・Rg20.0000nm・dn/dc0.1850mL/g・A2=2.0000×10⁻⁴mol·mL/g²）・変化と極限（λ0=532nmでq=22.2144µm⁻¹、c2倍でR90の比1.9290、Rg2倍でKc/R90×10⁵は1.2259、両外挿1.0000×10⁻⁵mol/g）まで進める。OIとは違い、OIはDLSのqとDとΓによる動的な粒子サイズと多分散の切り分けの監査で、本問はSLSのqとKとZimm外挿による静的なMwとRgとA2の切り分けの監査。</p>
+  <p><a href="content/mechanics/sls-audit-map.html">切り分けマップ第221問 静的光散乱（SLS）の監査——散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける：切り分けマップ→qと散乱角の監査→光学定数Kの監査→Zimm角度外挿とMw・Rgの監査→濃度外挿とA2の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-sls-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3713,6 +3720,8 @@
       p.comboSaxsAuditMapDone ? '進捗：組み合わせ問題OH：切り分けマップ第219問 小角X線散乱（SAXS）の監査——散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける：切り分けマップ→qと散乱角・検出器位置の監査→GuinierとRgの監査→Kratky・相関ピーク・形状因子極小の監査→Porod則と界面の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題OH：切り分けマップ第219問 小角X線散乱（SAXS）の監査——散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける：切り分けマップ→qと散乱角・検出器位置の監査→GuinierとRgの監査→Kratky・相関ピーク・形状因子極小の監査→Porod則と界面の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-dls-audit-map').textContent =
       p.comboDlsAuditMapDone ? '進捗：組み合わせ問題OI：切り分けマップ第220問 動的光散乱（DLS）の監査——散乱ベクトルqと拡散係数Dと緩和率Γが粒子サイズと多分散を切り分ける：切り分けマップ→qと散乱角の監査→Stokes-EinsteinとDの監査→自己相関とΓの監査→多分散とキュムラントの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題OI：切り分けマップ第220問 動的光散乱（DLS）の監査——散乱ベクトルqと拡散係数Dと緩和率Γが粒子サイズと多分散を切り分ける：切り分けマップ→qと散乱角の監査→Stokes-EinsteinとDの監査→自己相関とΓの監査→多分散とキュムラントの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-sls-audit-map').textContent =
+      p.comboSlsAuditMapDone ? '進捗：組み合わせ問題OJ：切り分けマップ第221問 静的光散乱（SLS）の監査——散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける：切り分けマップ→qと散乱角の監査→光学定数Kの監査→Zimm角度外挿とMw・Rgの監査→濃度外挿とA2の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題OJ：切り分けマップ第221問 静的光散乱（SLS）の監査——散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける：切り分けマップ→qと散乱角の監査→光学定数Kの監査→Zimm角度外挿とMw・Rgの監査→濃度外挿とA2の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4171,6 +4180,7 @@
     document.getElementById('progress-combo-xafs-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-saxs-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-dls-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-sls-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
