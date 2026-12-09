@@ -2444,6 +2444,13 @@
   <p id="progress-combo-fluorescence-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題NJ：切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第195問。TOFの切り分け（L=1.00m・V=5000Vでm/z=100のt=10.1805μs、m/z=400でも20.3610μsと2.0000倍、運動エネルギーはz=1で5000.0000eV・同じm/zのz=2で10000.0000eVでm/zは質量そのものではない）と磁場セクターの切り分け（r=0.200mでm/z=100のB=0.5090T、m/z=400で1.0181Tと平方根）と同位体の切り分け（C20でM+1/M=22.2447%、近似22.0000%は過小評価、ClでM+2/M=31.9609%、間隔0.5000でz=2）と精密質量と分解能の切り分け（名目28でもCO=27.9949・N2=28.0061、差0.0112に必要なR=2492.6556、C20H24N2O2=324.1838・[M+H]+=325.1911）を監査し、グラフ（tとBは平方根、M+1/Mは直線、Δmは反比例）・罠8つ（m/z400はz=1・名目28で同定・間隔0.5でもz=1・V2倍でt半分・m/z4倍でt4倍・M+1近似が厳密・Cl比は存在比・ppmは絶対誤差）・逆算測定（t=16.0968μsからm/z=250.0000、間隔からM=997.9854）・変化と極限（V4倍でt半分5.0903μs、L2倍で20.3610μs）まで進める。NIとは違い、NIは量子収率と寿命が発光を決める監査で、本問はm/z・同位体・分解能がイオンを決める監査。GYとは違い、GYは速度選別器と磁場半円で同位体を分ける監査で、本問はTOF・セクター・同位体・精密質量を一つの連鎖で監査する。</p>
+  <p><a href="content/mechanics/mass-spectrometry-audit-map.html">切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-mass-spectrometry-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3478,6 +3485,8 @@
       p.comboBeerLambertAuditMapDone ? '進捗：組み合わせ問題NH：切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NH：切り分けマップ第193問 吸光度とランベルト・ベールの監査——透過率の対数が濃度を切り分ける：切り分けマップ→吸光度Aと透過率Tの監査→混合物の連立の監査→迷光の監査→測光誤差と最適Aの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-fluorescence-audit-map').textContent =
       p.comboFluorescenceAuditMapDone ? '進捗：組み合わせ問題NI：切り分けマップ第194問 蛍光の監査——量子収率と寿命が発光を切り分ける：切り分けマップ→量子収率と寿命の監査→濃度と飽和の監査→消光の監査→FRETと異方性の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NI：切り分けマップ第194問 蛍光の監査——量子収率と寿命が発光を切り分ける：切り分けマップ→量子収率と寿命の監査→濃度と飽和の監査→消光の監査→FRETと異方性の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-mass-spectrometry-audit-map').textContent =
+      p.comboMassSpectrometryAuditMapDone ? '進捗：組み合わせ問題NJ：切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NJ：切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3910,6 +3919,7 @@
     document.getElementById('progress-combo-chromatography-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-beer-lambert-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-fluorescence-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-mass-spectrometry-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
