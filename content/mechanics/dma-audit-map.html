@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OM：切り分けマップ第224問 動的粘弾性測定（DMA）の監査——貯蔵弾性率E'と損失弾性率E''とtanδが弾性・散逸・ガラス転移を切り分ける：切り分けマップ→E'・E''・tanδ・|E*|・δの監査→応力・力・剛性の監査→エネルギー散逸と蓄積の監査→温度走査・Tg定義・周波数ずれとコンプライアンス補正の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OM：切り分けマップ第224問 動的粘弾性測定（DMA）の監査——貯蔵弾性率E'と損失弾性率E''とtanδが弾性・散逸・ガラス転移を切り分ける：切り分けマップ→E'・E''・tanδ・|E*|・δの監査→応力・力・剛性の監査→エネルギー散逸と蓄積の監査→温度走査・Tg定義・周波数ずれとコンプライアンス補正の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>動的粘弾性測定（DMA）を監査します。設定は与件・モデル値として明記します。引張DMAで試料長L0=20.0000 mm、幅5 mm×厚さ2 mm（断面積A=10.0000 mm²）、周波数f=1.0000 Hz、ひずみ振幅ε0=0.0010（0.1000%）、変位振幅0.0200 mmとします。監査点ではE'=1.2000 GPa、E''=0.3600 GPaと与えます。温度走査は25 °Cから150 °Cまで3.0000 K/min、E'はガラス状3.0000 GPaからゴム状0.0100 GPaへ下がり、Tgの目印はE'オンセット95 °C、E''ピーク100 °C、tanδピーク105 °C（高さ1.2000）で、tanδピークはf=0.1・1・10 Hzで98・105・112 °Cと与えます。装置剛性は6000 N/mmとします。求めるものは、(1) E'・E''・tanδ・|E*|・δ、(2) 応力・力・剛性、(3) エネルギー散逸と蓄積、(4) 温度走査・Tg定義・周波数ずれとコンプライアンス補正、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、tanδは<strong>0.3000</strong>、|E*|は<strong>1.2528 GPa</strong>、散逸は<strong>1130.9734 J/m³</strong>、見かけのEaは<strong>390.9372 kJ/mol</strong>です。核心は、<strong>貯蔵弾性率E'と損失弾性率E''とtanδが弾性・散逸・ガラス転移を切り分ける</strong>という切り分けです。OLとは違い、OLはTGAの質量段差とDTGと転化率αによる水分・分解・残渣の切り分けの監査で、本問はDMAの貯蔵弾性率E'と損失弾性率E''とtanδによる弾性・散逸・ガラス転移の切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「tanδ=E'/E''」</strong>という思い込みです。正しくはE''/E'です。2つ目は、<strong>「|E*|=E'+E''」</strong>という思い込みです。成分は直交するので斜辺の長さです。3つ目は、<strong>「Tgは定義によらない」</strong>という思い込みです。オンセット・E''ピーク・tanδピークは別の目印です。</p>
+
+<p><strong>モデルの明記：</strong>tanδ=E''/E'、|E*|=√(E'²+E''²)、応力はひずみよりδだけ進む、散逸/周期/体積=πE''ε0²、最大蓄積=½E'ε0²、直列コンプライアンスは逆数の和、Arrheniusはln f対1/Tの端点の傾きから見かけのEaを求めるとします。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>tanδと|E*|</td><td>0.3000、1.2528 GPa</td><td>E''/E'と斜辺</td></tr>
+<tr><td>位相差</td><td>δ=16.6992°</td><td>応力が進む、46.3868 ms</td></tr>
+<tr><td>散逸と蓄積</td><td>1130.9734 J/m³、600.0000 J/m³</td><td>比1.8850</td></tr>
+<tr><td>Tgの目印</td><td>95・100・105 °C</td><td>定義依存で互換でない</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="tga-audit-map.html">組み合わせ問題OL：切り分けマップ第223問 熱重量測定（TGA）の監査——質量段差とDTGと転化率αが水分・分解・残渣を切り分ける：切り分けマップ→質量分率と段差の監査→昇温速度と時間の監査→DTGと転化率αの監査→浮力・ブランク補正とKissingerの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OLとは違い、OLはTGAの質量段差とDTGと転化率αによる水分・分解・残渣の切り分けの監査で、本問はDMAの貯蔵弾性率E'と損失弾性率E''とtanδによる弾性・散逸・ガラス転移の切り分けの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でE'・E''・tanδ・|E*|・δを監査します。③で応力・力・剛性を監査します。④でエネルギー散逸と蓄積を監査します。⑤で温度走査・Tg定義・周波数ずれとコンプライアンス補正を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。tanδとE'・E''という橋渡し量が8つの監査をつなぎます。成分→応力→散逸と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②E'・E''・tanδの監査</td><td>tanδ=E''/E'</td><td>tanδは0.3000</td></tr>
+<tr><td>③応力・力・剛性の監査</td><td>応力=|E*|ε0</td><td>力12.5284 N</td></tr>
+<tr><td>④エネルギー散逸の監査</td><td>散逸=πE''ε0²</td><td>1130.9734 J/m³</td></tr>
+<tr><td>⑤温度走査とTgの監査</td><td>定義依存、対数のずれ</td><td>tanδピーク105 °C</td></tr>
+<tr><td>⑥グラフの監査</td><td>三角形・低下・対数直線・負の傾き</td><td>|E*|1.2528 GPa</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>3.3333対0.3000</td></tr>
+<tr><td>⑧逆算測定</td><td>|E*|とtanδから戻る</td><td>逆算E'1.2000 GPa</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>ε0とfの変化</td><td>散逸4523.8934 J/m³</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-dmaAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。tanδ0.3000、力12.5284、散逸1130.9734、ピーク105.0000、|E*|1.2528、罠3.3333、逆算E'1.2000、変化4523.8934と橋渡し量の棒（tanδ・|E*|・δ・Ea）。"></svg>
+<script type="application/json" id="scene-dmaAuditMap-map">{"type": "dmaAuditMap", "l0Mm": 20, "widthMm": 5, "thickMm": 2, "fHz": 1, "eps0": 0.001, "ePrimeGPa": 1.2, "eDoublePrimeGPa": 0.36, "tStartC": 25, "tEndC": 150, "heatRateKmin": 3, "eGlassyGPa": 3, "eRubberyGPa": 0.01, "tgOnsetC": 95, "tgEppPeakC": 100, "tgTanPeakC": 105, "tanPeakHeight": 1.2, "peakT01C": 98, "peakT1C": 105, "peakT10C": 112, "shiftKPerDecade": 7, "rGas": 8.314, "kMachineNmm": 6000, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② E'・E''・tanδ・|E*|・δの監査：同位相と直交位相を切り分ける</h2>
+<p>引張DMAを監査します。試料長L0=20.0000 mm、幅5 mm×厚さ2 mmで断面積A=10.0000 mm²、周波数f=1.0000 Hz、ひずみ振幅ε0=0.0010（0.1000%）、変位振幅は0.0200 mmです。監査点では貯蔵弾性率E'=1.2000 GPa、損失弾性率E''=0.3600 GPaと与えます。tanδ=E''/E'=0.3600/1.2000=0.3000です。複素弾性率の大きさは|E*|=√(E'²+E''²)=1.2528 GPaで、単純和1.5600 GPaではありません。位相差はδ=16.6992°で、応力はひずみより進みます。周期1000.0000 msに対して時間の進みは46.3868 msです。tanδピーク高さ1.2000は後で使う与件で、監査点のtanδ=0.3000とは別の量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>tanδ</td><td>0.3000</td><td>E''/E'=0.3600/1.2000</td></tr><tr><td>複素弾性率の大きさ</td><td>|E*|=1.2528 GPa</td><td>√(1.2000²+0.3600²)</td></tr><tr><td>位相差と時間の進み</td><td>δ=16.6992°、46.3868 ms</td><td>応力がひずみより進む</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dmaAuditMap-modulus" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="E'・E''・tanδ・|E*|・δの監査。E'1.2000・E''0.3600・|E*|1.2528、tanδ0.3000・逆数3.3333・ピーク高さ1.2000、δ16.6992・時間遅れ46.3868・周期1000.0000。"></svg>
+<script type="application/json" id="scene-dmaAuditMap-modulus">{"type": "dmaAuditMap", "l0Mm": 20, "widthMm": 5, "thickMm": 2, "fHz": 1, "eps0": 0.001, "ePrimeGPa": 1.2, "eDoublePrimeGPa": 0.36, "tStartC": 25, "tEndC": 150, "heatRateKmin": 3, "eGlassyGPa": 3, "eRubberyGPa": 0.01, "tgOnsetC": 95, "tgEppPeakC": 100, "tgTanPeakC": 105, "tanPeakHeight": 1.2, "peakT01C": 98, "peakT1C": 105, "peakT10C": 112, "shiftKPerDecade": 7, "rGas": 8.314, "kMachineNmm": 6000, "phase": "modulus"}</script>
+<p>② E'・E''・tanδ・|E*|・δの監査を監査します。決め手は「同位相と直交位相を切り分ける」ことです。tanδ=0.3000とδ=16.6992°という判定が監査点です。監査の手順は「E''/E'の向きと応力の進みを見たか」です。次の③では、応力・力・剛性を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：tanδは0.3000、|E*|は1.2528 GPa、δは16.6992°です。次の③では、応力・力・剛性を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② tanδ=0.3000、|E*|=1.2528GPa、δ=16.6992°、時間の進み46.3868msを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 応力・力・剛性の監査：ひずみ振幅を掛けて応力と力にする</h2>
+<p>応力・力・剛性を監査します。ひずみ振幅ε0=0.0010を掛けると、同位相の応力振幅はE'ε0=1.2000 MPa、直交位相はE''ε0=0.3600 MPa、合成は|E*|ε0=1.2528 MPaです。断面積A=10.0000 mm²を掛けると力振幅は12.0000 N、3.6000 N、合成12.5284 Nです。貯蔵剛性はk'=E'A/L0=600.0000 N/mmで、同位相の力12.0000 Nを変位振幅0.0200 mmで割っても600.0000 N/mmへ戻ります。%表示の0.1000を分数と読むと応力が100倍になるため、ε0=0.0010と明記します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>応力振幅</td><td>1.2000・0.3600・1.2528 MPa</td><td>同位相・直交位相・合成</td></tr><tr><td>力振幅</td><td>12.0000・3.6000・12.5284 N</td><td>応力×A、A=10.0000 mm²</td></tr><tr><td>貯蔵剛性</td><td>k'=600.0000 N/mm</td><td>E'A/L0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dmaAuditMap-stress" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="応力・力・剛性の監査。応力1.2000・0.3600・1.2528、力12.0000・3.6000・12.5284、変位振幅0.0200・断面積10.0000・k'600.0000。"></svg>
+<script type="application/json" id="scene-dmaAuditMap-stress">{"type": "dmaAuditMap", "l0Mm": 20, "widthMm": 5, "thickMm": 2, "fHz": 1, "eps0": 0.001, "ePrimeGPa": 1.2, "eDoublePrimeGPa": 0.36, "tStartC": 25, "tEndC": 150, "heatRateKmin": 3, "eGlassyGPa": 3, "eRubberyGPa": 0.01, "tgOnsetC": 95, "tgEppPeakC": 100, "tgTanPeakC": 105, "tanPeakHeight": 1.2, "peakT01C": 98, "peakT1C": 105, "peakT10C": 112, "shiftKPerDecade": 7, "rGas": 8.314, "kMachineNmm": 6000, "phase": "stress"}</script>
+<p>③ 応力・力・剛性の監査を監査します。決め手は「ひずみ振幅を掛けて応力と力にする」ことです。合成応力1.2528 MPaと力12.5284 Nという判定が監査点です。監査の手順は「ε0の%と分数を分けたか」です。次の④では、エネルギー散逸と蓄積を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：合成応力は1.2528 MPa、合成力は12.5284 N、k'は600.0000 N/mmです。次の④では、エネルギー散逸と蓄積を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 応力1.2000・0.3600・1.2528MPa、力12.0000・3.6000・12.5284N、k'=600.0000N/mmを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ エネルギー散逸と蓄積の監査：πE''ε0²と½E'ε0²を切り分ける</h2>
+<p>エネルギー散逸と蓄積を監査します。1周期・単位体積あたりの散逸はπE''ε0²=1130.9734 J/m³です。最大蓄積エネルギーは½E'ε0²=600.0000 J/m³で、比は1130.9734/600.0000=1.8850、すなわち2πtanδです。πを落とすと360.0000 J/m³となり、散逸をπ倍だけ小さく読みます。試料体積は2.0000×10⁻⁷ m³なので、試料全体の散逸は0.2262 mJ/周期、f=1.0000 Hzでは出力0.2262 mWです。E'が蓄積を、E''が散逸を決めるという切り分けがここに現れます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>散逸と最大蓄積</td><td>1130.9734 J/m³、600.0000 J/m³</td><td>πE''ε0²と½E'ε0²</td></tr><tr><td>比</td><td>1.8850</td><td>2πtanδ</td></tr><tr><td>試料全体</td><td>0.2262 mJ/周期、0.2262 mW</td><td>体積2.0000×10⁻⁷ m³、f=1.0000 Hz</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dmaAuditMap-energy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="エネルギー散逸と蓄積の監査。散逸1130.9734・最大蓄積600.0000・πなし誤り360.0000、比1.8850・tanδ0.3000・2π6.2832、散逸0.2262mJ・出力0.2262mW・f1.0000。"></svg>
+<script type="application/json" id="scene-dmaAuditMap-energy">{"type": "dmaAuditMap", "l0Mm": 20, "widthMm": 5, "thickMm": 2, "fHz": 1, "eps0": 0.001, "ePrimeGPa": 1.2, "eDoublePrimeGPa": 0.36, "tStartC": 25, "tEndC": 150, "heatRateKmin": 3, "eGlassyGPa": 3, "eRubberyGPa": 0.01, "tgOnsetC": 95, "tgEppPeakC": 100, "tgTanPeakC": 105, "tanPeakHeight": 1.2, "peakT01C": 98, "peakT1C": 105, "peakT10C": 112, "shiftKPerDecade": 7, "rGas": 8.314, "kMachineNmm": 6000, "phase": "energy"}</script>
+<p>④ エネルギー散逸と蓄積の監査を監査します。決め手は「πE''ε0²と½E'ε0²を切り分ける」ことです。散逸1130.9734 J/m³と比1.8850という判定が監査点です。監査の手順は「πと½を取り違えていないか」です。次の⑤では、温度走査・Tg定義・周波数ずれとコンプライアンス補正を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：散逸は1130.9734 J/m³、最大蓄積は600.0000 J/m³、比は1.8850です。次の⑤では、温度走査・Tg定義・周波数ずれとコンプライアンス補正を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 散逸1130.9734J/m³、最大蓄積600.0000J/m³、比1.8850、試料全体0.2262mJ/周期・0.2262mWを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 温度走査・Tg定義・周波数ずれとコンプライアンス補正の監査：定義と対数と直列を切り分ける</h2>
+<p>温度走査・Tg定義・周波数ずれとコンプライアンス補正を監査します。25 °Cから150 °Cまで昇温速度3.0000 K/minでは全体41.6667 min、tanδピーク105 °Cまでは26.6667 minです。E'はガラス状3.0000 GPaからゴム状0.0100 GPaへ下がり、比は300.0000、低下率は99.6667%です。Tgの目印は定義依存で、E'オンセット95 °C、E''ピーク100 °C、tanδピーク105 °C（高さ1.2000、与件）は互換ではありません。周波数ではtanδピークがf=0.1・1・10 Hzで98・105・112 °C、すなわち+7.0000 K/decade（与件）です。ln f対1/Tの端点の傾きは-47021.5581 Kで、見かけのEa=390.9372 kJ/molが得られます。ただし中点のln fは端点を結ぶ直線より0.0426だけ下にあり、厳密なArrheniusではありません。WLF型の温度依存もあり得るため、見かけの値だと明記します。ωτ=1の条件ではτ=1.5915 s（0.1 Hz）、0.1592 s（1 Hz）、0.0159 s（10 Hz）です。装置・クランプ剛性k_machine=6000 N/mmがk'=600.0000 N/mmと直列に入ると測定剛性は545.4545 N/mm、見かけのE'は1.0909 GPaで誤差-9.0909%です。直列コンプライアンスを引く補正で1.2000 GPaへ戻ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>温度走査とE'低下</td><td>全体41.6667 min、ピークまで26.6667 min、比300.0000・低下99.6667%</td><td>3.0000 K/min、3.0000→0.0100 GPa</td></tr><tr><td>Tg定義と周波数ずれ</td><td>オンセット95・E''ピーク100・tanδピーク105 °C、98・105・112 °C</td><td>定義依存、+7.0000 K/decade</td></tr><tr><td>Arrheniusとτと補正</td><td>Ea=390.9372 kJ/mol、τ=1.5915・0.1592・0.0159 s、見かけE'1.0909→補正1.2000 GPa</td><td>端点の傾き、中点ずれ0.0426、直列補正</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dmaAuditMap-scanfreq" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="温度走査・Tg定義・周波数ずれの監査。全体41.6667・ピークまで26.6667・昇温速度3.0000、ピーク温度98.0000・105.0000・112.0000、Ea390.9372・見かけE'1.0909・補正E'1.2000。"></svg>
+<script type="application/json" id="scene-dmaAuditMap-scanfreq">{"type": "dmaAuditMap", "l0Mm": 20, "widthMm": 5, "thickMm": 2, "fHz": 1, "eps0": 0.001, "ePrimeGPa": 1.2, "eDoublePrimeGPa": 0.36, "tStartC": 25, "tEndC": 150, "heatRateKmin": 3, "eGlassyGPa": 3, "eRubberyGPa": 0.01, "tgOnsetC": 95, "tgEppPeakC": 100, "tgTanPeakC": 105, "tanPeakHeight": 1.2, "peakT01C": 98, "peakT1C": 105, "peakT10C": 112, "shiftKPerDecade": 7, "rGas": 8.314, "kMachineNmm": 6000, "phase": "scanfreq"}</script>
+<p>⑤ 温度走査・Tg定義・周波数ずれとコンプライアンス補正の監査を監査します。決め手は「定義と対数と直列を切り分ける」ことです。Tgの95・100・105 °Cと見かけのEa=390.9372 kJ/molという判定が監査点です。監査の手順は「定義・decade・直列コンプライアンスを見たか」です。次の⑥では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：tanδピークは105.0000 °C、見かけのEaは390.9372 kJ/mol、補正E'は1.2000 GPaです。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 全体41.6667min、Tg定義95・100・105°C、ピーク98・105・112°C、Ea=390.9372kJ/mol、τ=1.5915・0.1592・0.0159s、見かけE'1.0909GPa（誤差-9.0909%）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：三角形・低下・対数直線・負の傾きの形</h2>
+<p>グラフを監査します。Aは複素弾性率の三角形で、横成分E'=1.2000 GPa、縦成分E''=0.3600 GPa、斜辺|E*|=1.2528 GPa、破線は単純和1.5600 GPaを実軸上に置いた誤りの線です。BはE'の低下で、ガラス状3.0000 GPaからオンセット95.0000 °Cを過ぎてゴム状0.0100 GPaへ下がり、破線はE'が下がらないとみなした誤りの水平線です。Cはtanδピーク温度とlog fの図で、f=0.1・1・10 Hzで98.0000・105.0000・112.0000 °Cと対数に対して直線的に上がり、破線は周波数でずれないとみなした誤りの水平線です。DはArrheniusの図で、ln fは2.3026・0.0000・-2.3026と1/Tに対して負の傾きで下がり、破線は傾き0とみなした誤りの水平線です。形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 複素弾性率</td><td>0.0000・1.2000・0.3600 GPa、斜辺1.2528 GPa</td><td>三角形、破線は単純和の誤り</td></tr><tr><td>B: E'の低下</td><td>3.0000・95.0000・0.0100</td><td>低下、破線は不変の誤り</td></tr><tr><td>C: tanδピーク温度</td><td>98.0000・105.0000・112.0000 °C</td><td>対数直線、破線は不変の誤り</td></tr><tr><td>D: Arrhenius</td><td>2.3026・0.0000・-2.3026</td><td>負の傾き、破線は傾き0の誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dmaAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは複素弾性率（0.0000・1.2000・0.3600、斜辺1.2528）、BはE'低下（3.0000・95.0000・0.0100）、Cはtanδピーク温度（98.0000・105.0000・112.0000）、DはArrhenius（2.3026・0.0000・-2.3026）。"></svg>
+<script type="application/json" id="scene-dmaAuditMap-graph">{"type": "dmaAuditMap", "l0Mm": 20, "widthMm": 5, "thickMm": 2, "fHz": 1, "eps0": 0.001, "ePrimeGPa": 1.2, "eDoublePrimeGPa": 0.36, "tStartC": 25, "tEndC": 150, "heatRateKmin": 3, "eGlassyGPa": 3, "eRubberyGPa": 0.01, "tgOnsetC": 95, "tgEppPeakC": 100, "tgTanPeakC": 105, "tanPeakHeight": 1.2, "peakT01C": 98, "peakT1C": 105, "peakT10C": 112, "shiftKPerDecade": 7, "rGas": 8.314, "kMachineNmm": 6000, "phase": "graph"}</script>
+<p>⑥ グラフの監査を監査します。決め手は「形と点の帰属」ことです。Aの三角形、Bの低下、Cの対数直線、Dの負の傾きという判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの斜辺1.2528、Bの点0.0100、Cの点105.0000、Dの点0.0000です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは0.0000・1.2000・0.3600GPaの三角形で斜辺1.2528GPa、Bは3.0000から0.0100GPaへの低下、Cは98.0000・105.0000・112.0000°Cの対数直線、Dは2.3026・0.0000・-2.3026の負の傾きを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：逆数・単純和・%・符号・定義・π・補正・対数の取り違え</h2>
+<p>罠を監査します。罠①はtanδを逆数E'/E''=3.3333と読むことです。正しくは0.3000です。罠②は|E*|=E'+E''=1.5600 GPaと単純和にすることです。正しくは1.2528 GPaです。罠③はε0=0.1000と%表示を分数と読むことです。応力は125.2837 MPaとなり、正しくは1.2528 MPaです。罠④は応力が遅れるとしてδ=-16.6992°と読むことです。正しくは応力が進んで+16.6992°です。罠⑤はTg定義を同一視し、E'オンセット95.0000 °Cをtanδピークと読むことです。正しくはtanδピーク105.0000 °Cで、E''ピーク100 °Cも別の目印です。罠⑥は散逸からπを落として360.0000 J/m³とすることです。正しくは1130.9734 J/m³です。罠⑦はコンプライアンスを無視し、見かけのE'=1.0909 GPaを真の値と読むことです。正しくは補正して1.2000 GPaです。罠⑧は周波数ずれを線形とみなし、fが10倍だからずれも10倍の70.0000 Kと読むことです。正しくは対数の+7.0000 K/decadeです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①tanδ逆数</td><td>3.3333（正0.3000）</td><td>E''/E'</td></tr><tr><td>②単純和</td><td>1.5600（正1.2528）</td><td>GPa、斜辺</td></tr><tr><td>③%を分数に</td><td>125.2837（正1.2528）</td><td>MPa、100倍</td></tr><tr><td>④位相の符号</td><td>-16.6992（正16.6992）</td><td>°、応力が進む</td></tr><tr><td>⑤Tg定義同一視</td><td>95.0000（正105.0000）</td><td>°C、定義依存</td></tr><tr><td>⑥πなし</td><td>360.0000（正1130.9734）</td><td>J/m³</td></tr><tr><td>⑦コンプライアンス無視</td><td>1.0909（正1.2000）</td><td>GPa、直列補正</td></tr><tr><td>⑧周波数線形</td><td>70.0000（正7.0000）</td><td>K、対数でdecadeあたり</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dmaAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①3.3333対0.3000、②1.5600対1.2528、③125.2837対1.2528、④-16.6992対16.6992、⑤95.0000対105.0000、⑥360.0000対1130.9734、⑦1.0909対1.2000、⑧70.0000対7.0000。"></svg>
+<script type="application/json" id="scene-dmaAuditMap-trap">{"type": "dmaAuditMap", "l0Mm": 20, "widthMm": 5, "thickMm": 2, "fHz": 1, "eps0": 0.001, "ePrimeGPa": 1.2, "eDoublePrimeGPa": 0.36, "tStartC": 25, "tEndC": 150, "heatRateKmin": 3, "eGlassyGPa": 3, "eRubberyGPa": 0.01, "tgOnsetC": 95, "tgEppPeakC": 100, "tgTanPeakC": 105, "tanPeakHeight": 1.2, "peakT01C": 98, "peakT1C": 105, "peakT10C": 112, "shiftKPerDecade": 7, "rGas": 8.314, "kMachineNmm": 6000, "phase": "trap"}</script>
+<p>⑦ 罠の監査を監査します。決め手は「誤りと正しい値の対」ことです。逆数・単純和・%・符号・定義・π・補正・対数という取り違えの種類の往復という判定が監査点です。監査の手順は「向きと単位と定義を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは3.3333・1.5600、正しい値は0.3000・1.2528です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ tanδ逆数で3.3333（正0.3000）、単純和で1.5600GPa（正1.2528GPa）、%を分数に125.2837MPa（正1.2528MPa）、位相符号で-16.6992°（正16.6992°）、Tg定義同一視で95.0000°C（正105.0000°C）、πなしで360.0000J/m³（正1130.9734J/m³）、コンプライアンス無視で1.0909GPa（正1.2000GPa）、周波数線形で70.0000K（正7.0000K）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：|E*|とtanδからE'とE''へ戻る</h2>
+<p>逆算測定を監査します。測った|E*|=1.2528 GPaとtanδ=0.3000からは、E'=|E*|/√(1+tan²δ)=1.2000 GPa、E''=tanδ×E'=0.3600 GPaへ戻ります。力・変位・位相からも戻れます。合成力12.5284 Nの同位相成分は12.0000 Nで、変位振幅0.0200 mmで割るとk'=600.0000 N/mmです。見かけのE'=1.0909 GPaは直列コンプライアンス補正で1.2000 GPaへ戻る量であり、逆算と補正を混同しません。戻した量からtanδと|E*|へ往復することが監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>E'とE''の逆算</td><td>E'=1.2000 GPa、E''=0.3600 GPa</td><td>|E*|=1.2528 GPaとtanδ=0.3000から</td></tr><tr><td>k'の逆算</td><td>同位相力12.0000 N、k'=600.0000 N/mm</td><td>力・変位・位相から</td></tr><tr><td>補正との照合</td><td>見かけ1.0909 GPa、δ=16.6992°</td><td>直列補正で1.2000 GPaへ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dmaAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測った|E*|1.2528・tanδ0.3000・力振幅12.5284、逆算E'1.2000・E''0.3600・k'600.0000、δ16.6992・変位振幅0.0200・見かけE'1.0909。"></svg>
+<script type="application/json" id="scene-dmaAuditMap-inverse">{"type": "dmaAuditMap", "l0Mm": 20, "widthMm": 5, "thickMm": 2, "fHz": 1, "eps0": 0.001, "ePrimeGPa": 1.2, "eDoublePrimeGPa": 0.36, "tStartC": 25, "tEndC": 150, "heatRateKmin": 3, "eGlassyGPa": 3, "eRubberyGPa": 0.01, "tgOnsetC": 95, "tgEppPeakC": 100, "tgTanPeakC": 105, "tanPeakHeight": 1.2, "peakT01C": 98, "peakT1C": 105, "peakT10C": 112, "shiftKPerDecade": 7, "rGas": 8.314, "kMachineNmm": 6000, "phase": "inverse"}</script>
+<p>⑧ 逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。|E*|とtanδからE'とE''へ戻る往復という判定が監査点です。監査の手順は「大きさ・比・位相を分けたか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のE'は1.2000 GPa、E''は0.3600 GPa、k'は600.0000 N/mmです。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ |E*|=1.2528GPaとtanδ=0.3000からE'=1.2000GPa・E''=0.3600GPa、同位相力12.0000Nからk'=600.0000N/mmを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：応力と散逸は動くがtanδは動かない</h2>
+<p>変化と極限を監査します。線形域でε0を2倍にすると、合成応力は2.5057 MPa、合成力は25.0567 Nへ2倍になります。散逸はε0²に比例して4倍の4523.8934 J/m³、最大蓄積も4倍の2400.0000 J/m³で、比1.8850とtanδ=0.3000は変わりません。ただし線形域を外れればE'とE''自体がひずみに依存し得るため、線形域という前提を明記します。fを10倍にするとtanδピークは+7.0000 Kずれて112.0000 °C、ωτ=1の条件はτ=0.0159 sです。ε0→0では応力と散逸は0へ近づきますが、比であるtanδは成分の比で決まります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ひずみ2倍</td><td>応力2.5057 MPa、力25.0567 N、tanδ0.3000</td><td>線形域</td></tr><tr><td>エネルギーの変化</td><td>散逸4523.8934 J/m³、蓄積2400.0000 J/m³、比1.8850</td><td>どちらも4倍</td></tr><tr><td>周波数10倍</td><td>ピーク112.0000 °C、τ=0.0159 s、ずれ7.0000 K</td><td>対数でdecadeあたり</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dmaAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。応力2.5057・力25.0567・tanδ0.3000、散逸4523.8934・蓄積2400.0000・比1.8850、ピーク温度112.0000・τ0.0159・ずれ7.0000。"></svg>
+<script type="application/json" id="scene-dmaAuditMap-vary">{"type": "dmaAuditMap", "l0Mm": 20, "widthMm": 5, "thickMm": 2, "fHz": 1, "eps0": 0.001, "ePrimeGPa": 1.2, "eDoublePrimeGPa": 0.36, "tStartC": 25, "tEndC": 150, "heatRateKmin": 3, "eGlassyGPa": 3, "eRubberyGPa": 0.01, "tgOnsetC": 95, "tgEppPeakC": 100, "tgTanPeakC": 105, "tanPeakHeight": 1.2, "peakT01C": 98, "peakT1C": 105, "peakT10C": 112, "shiftKPerDecade": 7, "rGas": 8.314, "kMachineNmm": 6000, "phase": "vary"}</script>
+<p>⑨ 変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。tanδの不変性と、線形域を外れる注意の往復という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：貯蔵弾性率E'と損失弾性率E''とtanδが弾性・散逸・ガラス転移を切り分けます。E'が蓄積を、E''が散逸を、その比tanδが位相と損失の割合を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ ε0を2倍で応力2.5057MPa・力25.0567N・散逸4523.8934J/m³、tanδ0.3000不変、f10倍でピーク112.0000°C・τ=0.0159sを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：動的粘弾性測定（DMA）を監査しました。②E'・E''・tanδ・|E*|・δでは、同位相と直交位相を切り分けることを見ました。③応力・力・剛性では、ひずみ振幅を掛けて応力と力にすることを見ました。④エネルギー散逸と蓄積では、πE''ε0²と½E'ε0²を切り分けることを見ました。⑤温度走査・Tg定義・周波数ずれとコンプライアンス補正では、定義と対数と直列を切り分けることを見ました。⑥グラフでは、三角形・低下・対数直線・負の傾きの形を見ました。⑦罠では、逆数・単純和・%・符号・定義・π・補正・対数など8つの取り違えを数値で見ました。⑧逆算では、|E*|とtanδからE'とE''へ戻る往復を見ました。⑨変化と極限では、応力と散逸は動くがtanδは動かないことを見ました。貯蔵弾性率E'と損失弾性率E''とtanδが弾性・散逸・ガラス転移を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="tga-audit-map.html">組み合わせ問題OL：切り分けマップ第223問 熱重量測定（TGA）の監査——質量段差とDTGと転化率αが水分・分解・残渣を切り分ける：切り分けマップ→質量分率と段差の監査→昇温速度と時間の監査→DTGと転化率αの監査→浮力・ブランク補正とKissingerの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OLとは違い、OLはTGAの質量段差とDTGと転化率αによる水分・分解・残渣の切り分けの監査で、本問はDMAの貯蔵弾性率E'と損失弾性率E''とtanδによる弾性・散逸・ガラス転移の切り分けの監査です。）</p>
+<p>前問：<a href="tga-audit-map.html">組み合わせ問題OL：切り分けマップ第223問 熱重量測定（TGA）の監査——質量段差とDTGと転化率αが水分・分解・残渣を切り分ける：切り分けマップ→質量分率と段差の監査→昇温速度と時間の監査→DTGと転化率αの監査→浮力・ブランク補正とKissingerの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboDmaAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
