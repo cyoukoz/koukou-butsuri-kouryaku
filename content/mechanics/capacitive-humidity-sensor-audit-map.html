@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PA：切り分けマップ第238問 静電容量式湿度センサの監査——校正曲線・浮遊容量・温度ドリフトを切り分ける：切り分けマップ→校正曲線と容量の監査→読み出し周波数の監査→浮遊容量と温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PA：切り分けマップ第238問 静電容量式湿度センサの監査——校正曲線・浮遊容量・温度ドリフトを切り分ける：切り分けマップ→校正曲線と容量の監査→読み出し周波数の監査→浮遊容量と温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>静電容量式湿度センサを監査します。設定は与件・モデル値として明記します。高分子膜の比誘電率の校正はeps_r(RH)=3.0000+0.0240×RH（RHは百分率の数値）で、電極面積はA=1.0×10^-5 m2（10 mm2）、膜厚はd=1.0×10^-5 m（10 µm）、eps0=8.85×10^-12 F/mです。読み出しはR=1.0×10^6 Ωとの時定数からf=1/(2πRC)で監査し、配線などの浮遊容量Cs=5.0000 pFが並列に入り、温度係数はdC/dT=-0.0200 pF/Kです。求めるものは、(1) 校正曲線と容量、(2) 読み出し周波数、(3) 浮遊容量と温度ドリフトの分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、RH=50.0000 %でセンサ容量Cは<strong>37.1700 pF</strong>、読み出し周波数fは<strong>4281.8118 Hz</strong>です。核心は、<strong>測れるのは容量（または周波数）だけであり、RHへ戻るには校正曲線が、真の容量へ戻るには浮遊容量と温度ドリフトの分離が別に要る</strong>という切り分けです。OZとは違い、OZは乾湿球湿度計で湿球降下から乾湿球式で水蒸気圧eへ戻ることの監査で、本問は静電容量式湿度センサで、高分子膜のeps_r(RH)から容量Cへ進み、浮遊容量と温度を切り分けなければRHへ戻れないことの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「浮遊容量は小さいから無視できる」</strong>という思い込みです。Cs=5.0000 pFを無視すると測定容量42.1700 pFからRH=73.5405 %と読み、+23.5405 ppも読み過ぎます。2つ目は、<strong>「RHが上がると周波数も上がる」</strong>という思い込みです。Cが増えるのでf=1/(2πRC)は下がり、RH50 %から51 %でfは-24.3285 Hz動きます。3つ目は、<strong>「RH50 %は絶対湿度50 g/m3だ」</strong>という思い込みです。25 °Cでは絶対湿度は11.5107 g/m3であり、RHだけでは温度なしに絶対量は決まりません。</p>
+
+<p><strong>モデルの明記：</strong>校正eps_r(RH)=3.0000+0.0240×RHは本問で与えたモデルであり、すべての高分子膜に成り立つ普遍式ではありません。RHは百分率の数値（50 %なら50）で入れ、小数0.5ではありません。容量は平行平板としてC=eps0 eps_r A/dとし、浮遊容量はセンサと並列に加わります。読み出し周波数はf=1/(2πRC)とし、温度係数dC/dT=-0.0200 pF/Kも与件です。絶対湿度との対比には25 °Cの飽和水蒸気圧es(25 °C)=31.6743 hPaを与件として使います。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>校正と容量</td><td>eps_r(50 %)=4.2000、C=37.1700 pF、dC/dRH=0.2124 pF/%RH</td><td>C=eps0 eps_r A/d</td></tr>
+<tr><td>読み出し</td><td>f=4281.8118 Hz、RH51 %で4257.4833 Hz</td><td>f=1/(2πRC)</td></tr>
+<tr><td>浮遊容量</td><td>測定Cm=42.1700 pF、無視するとRH=73.5405 %</td><td>並列に加わる</td></tr>
+<tr><td>感度</td><td>Δfは1 %RHで-24.3285 Hz、0.0100 pFで1.1516 Hz</td><td>有限差分で定義</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="psychrometer-audit-map.html">組み合わせ問題OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OZとは違い、OZは乾湿球湿度計で湿球降下から乾湿球式で水蒸気圧eへ戻ることの監査で、本問は静電容量式湿度センサで、高分子膜のeps_r(RH)から容量Cへ進み、浮遊容量と温度を切り分けなければRHへ戻れないことの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で校正曲線と容量を監査します。③で読み出し周波数を監査します。④で浮遊容量と温度ドリフトを監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。RHとCとfとCsという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②校正曲線と容量の監査</td><td>eps_r=3+0.024RH、C=eps0 eps_r A/d</td><td>C37.1700 pF</td><td>RH・C</td></tr>
+<tr><td>③読み出し周波数の監査</td><td>f=1/(2πRC)</td><td>f4281.8118 Hz</td><td>C・f</td></tr>
+<tr><td>④浮遊容量と温度の監査</td><td>Cm=C+Cs、dC/dT=-0.0200 pF/K</td><td>RH73.5405 %</td><td>Cm・Cs</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>8392.3510対4281.8118</td><td>C・f</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS0.5857 %RH</td><td>C・RH</td></tr>
+<tr><td>⑦逆算測定</td><td>Cm-Csから校正を逆に解く</td><td>RH50.0000 %</td><td>Cm・RH</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>d・A・R・Csの変化</td><td>C18.5850 pF</td><td>C・f</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>RH50.0000 %</td><td>RH・C・f</td></tr>
+</table>
+<svg class="fig" data-scene="scene-capacitiveHumiditySensorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。C37.1700、f4281.8118、無視したRH73.5405、罠8392.3510、RSS0.5857、逆算50.0000、変化18.5850、結論50.0000と橋渡し量の棒（RH・C・f・Cs）。"></svg>
+<script type="application/json" id="scene-capacitiveHumiditySensorAuditMap-map">{"type": "capacitiveHumiditySensorAuditMap", "rhPct": 50, "eps0": 8.85e-12, "areaM2": 0.00001, "dM": 0.00001, "epsDry": 3, "slopePerPct": 0.024, "rOhm": 1000000, "strayPF": 5, "dCdTPFperK": -0.02, "es25Hpa": 31.6743, "tC": 25, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 校正曲線と容量の監査：eps_r(RH)からCへ</h2>
+<p>校正は与件のモデルeps_r(RH)=3.0000+0.0240×RHであり、RHは百分率の数値で入れます。RH=0 %でeps_r=3.0000、25 %で3.6000、50 %で4.2000、60 %で4.4400、75 %で4.8000、100 %で5.4000です。A/d=1.0000 mなのでC=eps0 eps_r A/dはeps_rに8.8500 pFを掛けた値になり、RH0 %で26.5500 pF、25 %で31.8600 pF、50 %で37.1700 pF、60 %で39.2940 pF、75 %で42.4800 pF、100 %で47.7900 pFです。感度はdC/dRH=0.2124 pF/%RHで、この校正の範囲では一定です。乾燥時のeps_r=3.0000のままでは湿度の変化を一切拾えません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>校正</td><td>eps_rはRH0 %で3.0000、50 %で4.2000、100 %で5.4000</td><td>与件のモデル</td></tr>
+<tr><td>容量</td><td>CはRH0 %で26.5500、50 %で37.1700、100 %で47.7900 pF</td><td>C=eps0 eps_r A/d</td></tr>
+<tr><td>中間値</td><td>CはRH25 %で31.8600、60 %で39.2940、75 %で42.4800 pF</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-capacitiveHumiditySensorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②校正曲線と容量の監査。eps_r3.0000・4.2000・5.4000、C26.5500・37.1700・47.7900pF、C31.8600・39.2940・42.4800pF。"></svg>
+<script type="application/json" id="scene-capacitiveHumiditySensorAuditMap-relation">{"type": "capacitiveHumiditySensorAuditMap", "rhPct": 50, "eps0": 8.85e-12, "areaM2": 0.00001, "dM": 0.00001, "epsDry": 3, "slopePerPct": 0.024, "rOhm": 1000000, "strayPF": 5, "dCdTPFperK": -0.02, "es25Hpa": 31.6743, "tC": 25, "phase": "relation"}</script>
+<p>② 校正曲線と容量の監査を監査します。決め手は校正が与件のモデルであり、RHを百分率の数値で入れることです。「eps_r(RH)からCへ」という判定が監査点です。監査の手順は「校正を普遍式と言わなかったか、RHの入れ方を言ったか」です。次の③では、読み出し周波数を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：RH50.0000 %でeps_rは4.2000、Cは37.1700 pF、dC/dRHは0.2124 pF/%RHです。次の③では、読み出し周波数を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② eps_r=3.0000・3.6000・4.2000・4.4400・4.8000・5.4000、C=26.5500・31.8600・37.1700・39.2940・42.4800・47.7900pF、dC/dRH=0.2124pF/%RHを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 読み出し周波数の監査：RHが上がるとfは下がる</h2>
+<p>読み出しはf=1/(2πRC)で、R=1.0×10^6 Ωです。RH0 %でf=5994.5365 Hz、25 %で4995.4471 Hz、50 %で4281.8118 Hz、60 %で4050.3625 Hz、75 %で3746.5853 Hz、100 %で3330.2980 Hzと、RHが上がるほどCが増えてfは下がります。感度は有限差分で定義し、RH50 %から51 %ではCが37.1700 pFから37.3824 pFへ増え、fは4281.8118 Hzから4257.4833 Hzへ-24.3285 Hz動きます。容量分解能0.0100 pFは周波数では1.1516 Hzの変化に当たります。fはCに反比例するので、Cの増え方とfの下がり方は比例しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>周波数</td><td>fはRH0 %で5994.5365、50 %で4281.8118、100 %で3330.2980 Hz</td><td>f=1/(2πRC)</td></tr>
+<tr><td>中間値</td><td>fはRH25 %で4995.4471、60 %で4050.3625、75 %で3746.5853 Hz</td><td>同尺度で比べる</td></tr>
+<tr><td>感度</td><td>Δfは1 %RHで-24.3285 Hz、0.0100 pFで1.1516 Hz、dC/dRH=0.2124 pF/%RH</td><td>有限差分</td></tr>
+</table>
+<svg class="fig" data-scene="scene-capacitiveHumiditySensorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③読み出し周波数の監査。f5994.5365・4281.8118・3330.2980Hz、f4995.4471・4050.3625・3746.5853Hz、Δf24.3285Hz・1.1516Hz、dC/dRH0.2124pF/%RH。"></svg>
+<script type="application/json" id="scene-capacitiveHumiditySensorAuditMap-readout">{"type": "capacitiveHumiditySensorAuditMap", "rhPct": 50, "eps0": 8.85e-12, "areaM2": 0.00001, "dM": 0.00001, "epsDry": 3, "slopePerPct": 0.024, "rOhm": 1000000, "strayPF": 5, "dCdTPFperK": -0.02, "es25Hpa": 31.6743, "tC": 25, "phase": "readout"}</script>
+<p>③ 読み出し周波数の監査を監査します。決め手はfがCに反比例し、RHの上昇でfが下がることです。「RHが上がるとfは下がる」という判定が監査点です。監査の手順は「感度を有限差分で定義したか、符号を言ったか」です。次の④では、浮遊容量と温度ドリフトを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：RH50.0000 %でfは4281.8118 Hz、Δfは1 %RHで-24.3285 Hzです。次の④では、浮遊容量と温度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ f=5994.5365・4995.4471・4281.8118・4050.3625・3746.5853・3330.2980Hz、Δf=-24.3285Hz/%RH、0.0100pFで1.1516Hzを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 浮遊容量と温度の監査：並列を引いてから校正へ戻る</h2>
+<p>浮遊容量Cs=5.0000 pFはセンサと並列に入るので、測定容量はCm=37.1700+5.0000=42.1700 pF、測定周波数は3774.1272 Hzです。浮遊を無視して42.1700 pFをそのまま校正へ入れるとeps_r=4.7650と推定し、RH=73.5405 %と+23.5405 pp読み過ぎます。Cm-Cs=37.1700 pFと引いてから戻せばRH=50.0000 %です。温度係数dC/dT=-0.0200 pF/Kでは、+10 KでC=36.9700 pFとなり未補正のRHは49.0584 %、-10 KでC=37.3700 pF、RHは50.9416 %です。絶対湿度との対比では、25 °C・RH50.0000 %でe=15.8372 hPa（厳密には15.83715 hPa）、絶対湿度は11.5107 g/m3、飽和では23.0214 g/m3であり、RHだけでは温度なしに絶対量は決まりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>並列の内訳</td><td>センサ37.1700 pF、浮遊5.0000 pF、測定42.1700 pF</td><td>Cm=C+Cs</td></tr>
+<tr><td>RHの読み</td><td>真のRH50.0000 %、無視すると73.5405 %、補正後50.0000 %</td><td>引いてから戻る</td></tr>
+<tr><td>温度</td><td>Cは+10 Kで36.9700、基準37.1700、-10 Kで37.3700 pF</td><td>dC/dT=-0.0200 pF/K</td></tr>
+</table>
+<svg class="fig" data-scene="scene-capacitiveHumiditySensorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④浮遊容量と温度の監査。センサ37.1700・浮遊5.0000・測定42.1700pF、RH50.0000・73.5405・50.0000%、C36.9700・37.1700・37.3700pF。"></svg>
+<script type="application/json" id="scene-capacitiveHumiditySensorAuditMap-stray">{"type": "capacitiveHumiditySensorAuditMap", "rhPct": 50, "eps0": 8.85e-12, "areaM2": 0.00001, "dM": 0.00001, "epsDry": 3, "slopePerPct": 0.024, "rOhm": 1000000, "strayPF": 5, "dCdTPFperK": -0.02, "es25Hpa": 31.6743, "tC": 25, "phase": "stray"}</script>
+<p>④ 浮遊容量と温度の監査を監査します。決め手は浮遊が並列に加わり、引いてからでなければ校正へ戻れないことです。「並列を引いてから校正へ戻る」という判定が監査点です。監査の手順は「温度係数の符号を言ったか、絶対量には温度が要ることを言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：Cmは42.1700 pF、無視したRHは73.5405 %、補正後は50.0000 %です。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Cm=42.1700pF、f=3774.1272Hz、eps_r推定4.7650、無視したRH=73.5405%（誤差+23.5405pp）、+10Kで36.9700pF・49.0584%、-10Kで37.3700pF・50.9416%、e=15.8372hPa、絶対湿度11.5107g/m3を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：校正・並列・比例の取り違え</h2>
+<p>罠を監査します。罠①は乾燥時のeps_r=3.0000のままにすることです。C=26.5500 pFとなり、正しくはRH50 %で37.1700 pFです。罠②は浮遊容量を無視することです。RH=73.5405 %となり、正しくは50.0000 %です。罠③は浮遊を直列にすることです。合成容量は4.4072 pFとなり、正しくは並列の42.1700 pFです。罠④はRHを小数0.5で校正へ入れることです。eps_r=3.0120、C=26.6562 pFとなり、正しくは37.1700 pFです。校正のRHは百分率の数値です。罠⑤はCが膜厚dに比例するとすることです。dを2倍にすると74.3400 pFと予測しますが、正しくは反比例して18.5850 pFです。罠⑥はfがCに比例するとすることです。8392.3510 Hzとなり、正しくは反比例の4281.8118 Hzです。罠⑦はRHを絶対湿度とすることです。50.0000 g/m3となり、正しくは25 °Cで11.5107 g/m3です。罠⑧は温度係数の符号を逆にすることです。+10 KでRH=50.9416 %と読み、正しくは49.0584 %です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①乾燥eps_rのまま</td><td>26.5500（正37.1700）</td><td>pF</td></tr>
+<tr><td>②浮遊を無視</td><td>73.5405（正50.0000）</td><td>%RH</td></tr>
+<tr><td>③直列にする</td><td>4.4072（正42.1700）</td><td>pF、並列が正しい</td></tr>
+<tr><td>④RHを小数で</td><td>26.6562（正37.1700）</td><td>pF、eps_r=3.0120</td></tr>
+<tr><td>⑤Cはdに比例</td><td>74.3400（正18.5850）</td><td>pF、d2倍</td></tr>
+<tr><td>⑥fはCに比例</td><td>8392.3510（正4281.8118）</td><td>Hz</td></tr>
+<tr><td>⑦RH＝絶対湿度</td><td>50.0000（正11.5107）</td><td>g/m3、25 °C</td></tr>
+<tr><td>⑧温度符号逆</td><td>50.9416（正49.0584）</td><td>%RH、+10 K</td></tr>
+</table>
+<svg class="fig" data-scene="scene-capacitiveHumiditySensorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①26.5500対37.1700、②73.5405対50.0000、③4.4072対42.1700、④26.6562対37.1700、⑤74.3400対18.5850、⑥8392.3510対4281.8118、⑦50.0000対11.5107、⑧50.9416対49.0584。"></svg>
+<script type="application/json" id="scene-capacitiveHumiditySensorAuditMap-traps">{"type": "capacitiveHumiditySensorAuditMap", "rhPct": 50, "eps0": 8.85e-12, "areaM2": 0.00001, "dM": 0.00001, "epsDry": 3, "slopePerPct": 0.024, "rOhm": 1000000, "strayPF": 5, "dCdTPFperK": -0.02, "es25Hpa": 31.6743, "tC": 25, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は校正・並列・比例という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「浮遊が並列であることを言ったか、比例と反比例を区別したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは73.5405・8392.3510・50.0000、正しいCは37.1700 pFです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 乾燥eps_rで26.5500pF、浮遊無視で73.5405%、直列で4.4072pF、RH小数で26.6562pF、Cはdに比例で74.3400pF（正18.5850pF）、fはCに比例で8392.3510Hz、RH＝絶対湿度で50.0000g/m3、温度符号逆で50.9416%を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：校正の傾きが支配的</h2>
+<p>感度と不確かさを監査します。換算は1 pF当たり4.7081 pp、温度は1 K当たり0.0942 ppです。不確かさ項は、分解能0.0100 pFが0.0471 %RH、オフセット0.0500 pFが0.2354 %RH、温度±2 K（0.0400 pF）が0.1883 %RH、校正の傾き1 %がRH50 %で0.5000 %RHです。独立とみなして二乗和の平方根を取るとRSS=0.5857 %RHであり、単純和0.9708 %RHより小さくなります。支配的なのは校正の傾きであり、分解能を上げても校正が決まらなければRHは決まりません。ここでppは百分率点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>不確かさ項</td><td>分解能0.0471、オフセット0.2354、温度±2 Kで0.1883 %RH</td><td>同尺度で比べる</td></tr>
+<tr><td>RSSと単純和</td><td>傾き1 %で0.5000、RSS=0.5857、単純和0.9708 %RH</td><td>独立とみなす</td></tr>
+<tr><td>換算係数</td><td>4.7081 pp/pF、温度0.0942 pp/K、dC/dRH=0.2124 pF/%RH</td><td>各棒別尺度</td></tr>
+</table>
+<svg class="fig" data-scene="scene-capacitiveHumiditySensorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度・不確かさの監査。分解能0.0471・オフセット0.2354・温度0.1883%RH、傾き0.5000・RSS0.5857・単純和0.9708%RH、換算4.7081pp/pF・0.0942pp/K。"></svg>
+<script type="application/json" id="scene-capacitiveHumiditySensorAuditMap-uncertainty">{"type": "capacitiveHumiditySensorAuditMap", "rhPct": 50, "eps0": 8.85e-12, "areaM2": 0.00001, "dM": 0.00001, "epsDry": 3, "slopePerPct": 0.024, "rOhm": 1000000, "strayPF": 5, "dCdTPFperK": -0.02, "es25Hpa": 31.6743, "tC": 25, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は校正の傾きの不確かさが他の項より大きいことです。「校正の傾きが支配的」という判定が監査点です。監査の手順は「RSSと単純和を区別したか、ppが百分率点であることを言ったか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは0.5857 %RH、換算は4.7081 pp/pFです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 分解能0.0471%RH、オフセット0.2354%RH、温度0.1883%RH、傾き0.5000%RH、RSS=0.5857%RH、単純和0.9708%RHを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：測定容量からRHへ戻る</h2>
+<p>逆算測定を監査します。測定容量Cm=42.1700 pF、浮遊Cs=5.0000 pFなら、補正後C=42.1700-5.0000=37.1700 pF、eps_r=4.2000、校正を逆に解いてRH=50.0000 %へ戻ります。浮遊を引かなければ73.5405 %です。目標RH=60.0000 %ではeps_r=4.4400、C=39.2940 pF、f=4050.3625 Hzです。周波数から戻る場合も、測定3774.1272 Hzは浮遊込みの容量に対応し、センサだけの4281.8118 Hzとは別です。RHへ戻るには浮遊容量と校正の両方が要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>測定から補正へ</td><td>Cm=42.1700 pF、Cs=5.0000 pF、補正後37.1700 pF</td><td>C=Cm-Cs</td></tr>
+<tr><td>RHの往復</td><td>無視すると73.5405 %、補正後50.0000 %、目標60.0000 %</td><td>校正を逆に解く</td></tr>
+<tr><td>周波数の往復</td><td>測定3774.1272 Hz、RH50 %で4281.8118 Hz、RH60 %で4050.3625 Hz</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-capacitiveHumiditySensorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Cm42.1700・Cs5.0000・補正後37.1700pF、RH73.5405・50.0000・60.0000%、f3774.1272・4281.8118・4050.3625Hz。"></svg>
+<script type="application/json" id="scene-capacitiveHumiditySensorAuditMap-inverse">{"type": "capacitiveHumiditySensorAuditMap", "rhPct": 50, "eps0": 8.85e-12, "areaM2": 0.00001, "dM": 0.00001, "epsDry": 3, "slopePerPct": 0.024, "rOhm": 1000000, "strayPF": 5, "dCdTPFperK": -0.02, "es25Hpa": 31.6743, "tC": 25, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は浮遊を引いてから校正を逆に解く往復であることです。「測定容量からRHへ戻る」という判定が監査点です。監査の手順は「同じ校正で戻したか、測定周波数とセンサの周波数を区別したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：Cm42.1700 pFからRH50.0000 %へ戻り、目標RH60.0000 %ではC39.2940 pFです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Cm=42.1700pF・Cs=5.0000pFから補正後37.1700pF・RH50.0000%、目標RH60.0000%でC=39.2940pF・f=4050.3625Hzを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：d・A・R・Csで効き方が違う</h2>
+<p>変化を監査します。(a) 膜厚dを2倍にするとC=18.5850 pFへ半減し、f=8563.6235 Hzへ2倍になります。(b) 面積Aを2倍にするとC=74.3400 pFへ2倍になり、f=2140.9059 Hzへ半減します。(c) 抵抗Rを2倍にしてもCは37.1700 pFのままfだけが2140.9059 Hzへ半減するので、fの変化だけでは容量の変化と区別できません。(d) 浮遊Csを2倍の10.0000 pFにするとCm=47.1700 pF、測定周波数は3374.0713 Hz、浮遊を無視したRHは97.0810 %と上限100.0000 %に近づきます。(e) 極限ではRH0 %でC=26.5500 pF・f=5994.5365 Hz、RH100 %でC=47.7900 pF・f=3330.2980 Hzです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Cの変化</td><td>d2倍で18.5850、基準37.1700、A2倍で74.3400 pF</td><td>同尺度で比べる</td></tr>
+<tr><td>fの変化</td><td>d2倍で8563.6235、A2倍で2140.9059、R2倍で2140.9059 Hz</td><td>同尺度で比べる</td></tr>
+<tr><td>浮遊と上限</td><td>無視したRHはCsで73.5405 %、2Csで97.0810 %、上限100.0000 %</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-capacitiveHumiditySensorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。C18.5850・37.1700・74.3400pF、f8563.6235・2140.9059・2140.9059Hz、無視したRH73.5405・97.0810・上限100.0000%。"></svg>
+<script type="application/json" id="scene-capacitiveHumiditySensorAuditMap-vary">{"type": "capacitiveHumiditySensorAuditMap", "rhPct": 50, "eps0": 8.85e-12, "areaM2": 0.00001, "dM": 0.00001, "epsDry": 3, "slopePerPct": 0.024, "rOhm": 1000000, "strayPF": 5, "dCdTPFperK": -0.02, "es25Hpa": 31.6743, "tC": 25, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はd・A・R・CsでCとfとRHの読みへの効き方が違うことです。「d・A・R・Csで効き方が違う」という判定が監査点です。監査の手順は「何を固定した変化かを言ったか、Rの変化はfだけに効くことを言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：d2倍でCは18.5850 pF、浮遊2倍で無視したRHは97.0810 %です。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ d2倍でC=18.5850pF・f=8563.6235Hz、A2倍でC=74.3400pF・f=2140.9059Hz、R2倍でf=2140.9059Hz、浮遊2倍でCm=47.1700pF・無視したRH=97.0810%を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：容量が橋渡し量、校正と分離が要る</h2>
+<p>結論を監査します。見出し値はRH=50.0000 %、eps_r=4.2000、センサ容量C=37.1700 pF、浮遊Cs=5.0000 pF、測定Cm=42.1700 pF、f=4281.8118 Hz、測定周波数3774.1272 Hzです。浮遊を無視するとRH=73.5405 %と読み過ぎ、補正すれば50.0000 %へ戻ります。絶対湿度は25 °Cで11.5107 g/m3、飽和では23.0214 g/m3、e=15.8372 hPaです。センサが直接与えるのは容量であり、RHへ戻るには与件の校正が、真の容量へ戻るには浮遊容量と温度ドリフトの分離が別に要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>容量の内訳</td><td>センサ37.1700 pF、浮遊5.0000 pF、測定42.1700 pF</td><td>結論の再掲</td></tr>
+<tr><td>RHの比較</td><td>真のRH50.0000 %、無視すると73.5405 %、目標60.0000 %</td><td>同尺度で比べる</td></tr>
+<tr><td>絶対量</td><td>絶対湿度11.5107 g/m3、飽和23.0214 g/m3、e=15.8372 hPa</td><td>各棒別尺度</td></tr>
+</table>
+<svg class="fig" data-scene="scene-capacitiveHumiditySensorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。センサ37.1700・浮遊5.0000・測定42.1700pF、RH50.0000・73.5405・60.0000%、絶対湿度11.5107・飽和23.0214g/m3、e15.8372hPa。"></svg>
+<script type="application/json" id="scene-capacitiveHumiditySensorAuditMap-conclusion">{"type": "capacitiveHumiditySensorAuditMap", "rhPct": 50, "eps0": 8.85e-12, "areaM2": 0.00001, "dM": 0.00001, "epsDry": 3, "slopePerPct": 0.024, "rOhm": 1000000, "strayPF": 5, "dCdTPFperK": -0.02, "es25Hpa": 31.6743, "tC": 25, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はRH・C・f・Csの再掲と往復の照合です。「容量が橋渡し量、校正と分離が要る」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：校正曲線・浮遊容量・温度ドリフトを切り分けます。CがRHとfへの往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ RH=50.0000%、eps_r=4.2000、C=37.1700pF、Cs=5.0000pF、Cm=42.1700pF、f=4281.8118Hz、無視したRH=73.5405%、絶対湿度11.5107g/m3を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：静電容量式湿度センサを監査しました。②校正曲線と容量では、eps_r(RH)からC=37.1700 pFへ進むことを見ました。③読み出し周波数では、RHが上がるとf=4281.8118 Hzから下がることを見ました。④浮遊容量と温度では、並列のCsを引かなければRH=73.5405 %と読み過ぎることを見ました。⑤罠では、校正・並列・比例など8つの取り違えを数値で見ました。⑥感度・不確かさでは、RSS=0.5857 %RHで校正の傾きが支配的であることを見ました。⑦逆算では、Cm=42.1700 pFからRH=50.0000 %へ戻る往復を見ました。⑧変化では、d・A・R・Csで効き方が違うことを見ました。⑨結論監査では、見出し値を往復で確かめました。校正曲線・浮遊容量・温度ドリフトを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="psychrometer-audit-map.html">組み合わせ問題OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OZとは違い、OZは乾湿球湿度計で湿球降下から乾湿球式で水蒸気圧eへ戻ることの監査で、本問は静電容量式湿度センサで、高分子膜のeps_r(RH)から容量Cへ進み、浮遊容量と温度を切り分けなければRHへ戻れないことの監査です。）</p>
+<p>前問：<a href="psychrometer-audit-map.html">組み合わせ問題OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCapacitiveHumiditySensorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
