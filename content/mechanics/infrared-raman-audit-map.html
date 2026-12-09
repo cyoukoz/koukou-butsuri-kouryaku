@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NL：切り分けマップ第197問 赤外分光とラマン分光の監査——振動数と選択則が結合を切り分ける：切り分けマップ→調和振動子と波数の監査→同位体シフトの監査→ラマン散乱と選択則の監査→強度比と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NL：切り分けマップ第197問 赤外分光とラマン分光の監査——振動数と選択則が結合を切り分ける：切り分けマップ→調和振動子と波数の監査→同位体シフトの監査→ラマン散乱と選択則の監査→強度比と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>赤外分光（IR）とラマン分光を監査します。設定はモデル値として明記します。原子質量単位amu=1.66053906660×10⁻²⁷ kg、光速c=2.99792458×10⁸ m/s、プランク定数h=6.62607015×10⁻³⁴ J・s、ボルツマン定数kB=1.380649×10⁻²³ J/Kです。結合は力の定数kの調和振動子として扱い、C=Oはk=1200 N/m、C-HとC-Dはk=500 N/m、C-Cはk=450 N/m、O-Hはk=700 N/mです。ラマンのレーザーは532 nm、シフトは1000 cm-1、FTIRの最大光路差OPDmaxは2.5 cmです。求めるものは、(1) 調和振動子と波数、(2) 同位体シフト、(3) ラマン散乱と選択則、(4) 強度比と分解能、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、C=Oの波数は<strong>1723.4310 cm-1</strong>、13C=Oへの同位体シフトは<strong>-38.3032 cm-1</strong>、ストークス線は<strong>561.8927 nm</strong>、300 Kでの反ストークス/ストークス強度比は<strong>0.0127</strong>です。核心は、<strong>振動数と選択則が結合を切り分ける</strong>という切り分けです。NKとは違い、NKは核スピンの共鳴周波数と分裂と面積が構造を決める監査で、本問は結合振動の波数と選択則が結合を決める監査です。KAとは違い、KAは電子準位差が線の位置を決める監査で、本問は振動準位差と力の定数・換算質量が線の位置を決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「ラマンシフトは波長でも対称」</strong>という思い込みです。シフトは波数では±1000 cm-1と対称ですが、波長では+29.8927 nmと-26.8728 nmと非対称です。2つ目は、<strong>「質量は合計を使う」</strong>という思い込みです。使うのは換算質量muで、C=Oでは28 amuではなく6.8571 amuです。3つ目は、<strong>「重い同位体ほど波数が上がる」</strong>という思い込みです。同じkでは重いほど波数は下がり、13C=Oは1685.1278 cm-1です。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。kとmuが波数を決め、同位体置換はkを変えずmuだけを変え、ラマンシフトは波数で測り、選択則がIRとラマンのどちらに見えるかを決め、ボルツマン因子とnuの4乗因子が強度比を決め、OPDmaxが分解能を決めます。モデル式として明記するものは、波数wn[cm-1]=sqrt(k/mu)/(2πc×100)（muはkg）、mu=m1m2/(m1+m2)、波長[um]=10000/wn、零点エネルギー=(1/2)hc×100×wn、強度比=((nu0+nu)/(nu0-nu))の4乗×exp(-hc×100×nu/(kBT))、分解能=1/OPDmax[cm]、です。FTIRの約束として、OPDmaxは最大光路差そのもので、鏡の移動距離はその半分（OPDmax=2×鏡の移動）として扱います。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>C=Oの波数</td><td>k=1200 N/m・mu=6.8571 amuで1723.4310 cm-1</td><td>sqrt(k/mu)/(2πc×100)</td></tr>
+<tr><td>同位体シフト</td><td>13C=Oは1685.1278 cm-1・差-38.3032 cm-1</td><td>同じk・muだけ変化</td></tr>
+<tr><td>ラマン</td><td>ストークス561.8927 nm・反ストークス505.1272 nm</td><td>波数では±1000 cm-1</td></tr>
+<tr><td>強度比と分解能</td><td>300 Kで0.0127・分解能0.4000 cm-1</td><td>ボルツマン因子と1/OPDmax</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="nmr-audit-map.html">組み合わせ問題NK：切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NKとは違い、NKは核スピンの共鳴と分裂と面積で構造を決める監査で、本問は結合振動の波数と選択則で結合を決める監査です。橋渡し量で監査をつなぐ点は共通です）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KAとは違い、KAは電子準位差が線の位置を決める監査で、本問は振動準位差とk・muが線の位置を決めます。準位差が周波数を決める点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で調和振動子と波数を監査します。③で同位体シフトを監査します。④でラマン散乱と選択則を監査します。⑤で強度比と分解能を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。k・mu・波数・同位体差・ラマンシフト・選択則・強度比・OPDmaxという橋渡し量が8つの監査をつなぎます。kとmu→波数→同位体差→ラマンシフトと選択則→強度比と分解能と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②調和振動子と波数の監査</td><td>wn=sqrt(k/mu)/(2πc×100)</td><td>C=O 1723.4310 cm-1</td><td><strong>1723.4310</strong></td></tr>
+<tr><td>③同位体シフトの監査</td><td>同じk・muだけ変化</td><td>差-38.3032 cm-1</td><td><strong>-38.3032</strong></td></tr>
+<tr><td>④ラマン散乱と選択則の監査</td><td>波数では±1000 cm-1</td><td>ストークス561.8927 nm</td><td><strong>561.8927</strong></td></tr>
+<tr><td>⑤強度比と分解能の監査</td><td>ボルツマン因子と1/OPDmax</td><td>比0.0127・分解能0.4000</td><td><strong>0.0127</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>波数-kほか</td><td>k=4800で3446.8620</td><td><strong>3446.8620</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>対称波長差は502.1073</td><td><strong>502.1073</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算k=1188.2879 N/m</td><td><strong>1188.2879</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>k+10%とT変化</td><td>波数1807.5497 cm-1</td><td><strong>1807.5497</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-infraredRamanAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。C=O波数1723.4310cm-1、同位体差-38.3032cm-1、ストークス561.8927nm、強度比0.0127、グラフ3446.8620、罠502.1073、逆算k1188.2879N/m、k+10%で1807.5497cm-1と橋渡し量の棒（C=O波数・同位体差・ストークス・強度比600K）。"></svg>
+<script type="application/json" id="scene-infraredRamanAuditMap-map">{"type":"infraredRamanAuditMap","amu":1.66053906660e-27,"c":2.99792458e8,"h":6.62607015e-34,"kB":1.380649e-23,"eCharge":1.602176634e-19,"avogadro":6.02214076e23,"kCO":1200,"laserNm":532,"ramanShift":1000,"opdMax":2.5,"wnObs":1715,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② 調和振動子と波数の監査：kとmuが波数を決める</h2>
+<p>調和振動子と波数を監査します。C=Oはk=1200 N/m、mu=12×16/28=6.8571 amuで、波数は1723.4310 cm-1、波長は5.8024 um、光子エネルギーは0.2137 eV、零点エネルギーは10.3084 kJ/mol、振動数は5.1667×10¹³ Hzです。結合を比べると、C-Hはk=500 N/m・mu=0.9231 amuで3032.0820 cm-1、C-Cはk=450 N/m・mu=6.0000 amuで1128.2504 cm-1、O-Hはk=700 N/m・mu=0.9412 amuで3552.9441 cm-1です。軽い水素を含む結合はmuが小さいので波数が高く、重い原子同士の単結合は波数が低いことが切り分けです。波数はkにもmuにも平方根で効きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>C=O</td><td>mu=6.8571 amu・1723.4310 cm-1・5.8024 um</td><td>sqrt(k/mu)/(2πc×100)</td></tr>
+<tr><td>エネルギー</td><td>0.2137 eV・零点10.3084 kJ/mol・5.1667×10¹³ Hz</td><td>hc×100×wnとその半分</td></tr>
+<tr><td>C-HとO-H</td><td>3032.0820 cm-1・3552.9441 cm-1</td><td>muが小さい</td></tr>
+<tr><td>C-C</td><td>mu=6.0000 amu・1128.2504 cm-1</td><td>kもmuも効く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-infraredRamanAuditMap-oscillator" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="調和振動子と波数の監査。C=O波数1723.4310cm-1・波長5.8024um・零点10.3084kJ/mol、C-H3032.0820・C-C1128.2504・O-H3552.9441cm-1、エネルギー0.2137eV・零点10.3084kJ/mol・振動数5.1667×10¹³Hz。"></svg>
+<script type="application/json" id="scene-infraredRamanAuditMap-oscillator">{"type":"infraredRamanAuditMap","amu":1.66053906660e-27,"c":2.99792458e8,"h":6.62607015e-34,"kB":1.380649e-23,"eCharge":1.602176634e-19,"avogadro":6.02214076e23,"kCO":1200,"laserNm":532,"ramanShift":1000,"opdMax":2.5,"wnObs":1715,"phase":"oscillator"}</script>
+<p>調和振動子と波数の監査をします。決め手は「kとmuが波数を決める」ことです。C=Oの1723.4310 cm-1という判定と、O-Hの3552.9441 cm-1へ上がる往復が監査点です。監査の手順は「換算質量を使ったか」「平方根を取ったか」です。次の③では、同位体置換で波数がどう動くかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>C=Oの波数は1723.4310 cm-1、muは6.8571 amuです。次の③では、同位体シフトを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② C=Oはk=1200N/m・mu=6.8571amuで1723.4310cm-1・5.8024um・0.2137eV・零点10.3084kJ/mol・5.1667×10¹³Hz、C-Hは3032.0820cm-1・C-Cは1128.2504cm-1・O-Hは3552.9441cm-1、波数はsqrt(k/mu)に比例を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 同位体シフトの監査：同じkでは重いほど波数は下がる</h2>
+<p>同位体シフトを監査します。13C=Oはkが同じ1200 N/mのままmuが7.1724 amuへ増えるので、波数は1685.1278 cm-1へ下がり、シフトは-38.3032 cm-1です。C-Dはmu=1.7143 amuで2224.9399 cm-1、C-Hの3032.0820 cm-1との比は0.7338です。同位体置換は電子状態とkをほぼ変えず、muだけを変えるので、シフトの向きと大きさが同位体の証拠になることが切り分けです。重い同位体ほど波数は下がります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>13C=O</td><td>mu=7.1724 amu・1685.1278 cm-1</td><td>同じk</td></tr>
+<tr><td>シフト</td><td>-38.3032 cm-1</td><td>重いほど下がる</td></tr>
+<tr><td>C-D</td><td>mu=1.7143 amu・2224.9399 cm-1</td><td>同じk=500 N/m</td></tr>
+<tr><td>比CD/CH</td><td>0.7338</td><td>sqrt(muCH/muCD)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-infraredRamanAuditMap-isotope" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="同位体シフトの監査。12C=O1723.4310・13C=O1685.1278・差38.3032cm-1、C-H3032.0820・C-D2224.9399cm-1・比0.7338、muは6.8571・7.1724・1.7143amu。"></svg>
+<script type="application/json" id="scene-infraredRamanAuditMap-isotope">{"type":"infraredRamanAuditMap","amu":1.66053906660e-27,"c":2.99792458e8,"h":6.62607015e-34,"kB":1.380649e-23,"eCharge":1.602176634e-19,"avogadro":6.02214076e23,"kCO":1200,"laserNm":532,"ramanShift":1000,"opdMax":2.5,"wnObs":1715,"phase":"isotope"}</script>
+<p>同位体シフトの監査をします。決め手は「同じkでは重いほど下がる」ことです。-38.3032 cm-1という符号の判定と、C-D/C-H比0.7338の往復が監査点です。監査の手順は「kを変えなかったか」「muだけを変えたか」です。次の④では、ラマン散乱と選択則を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>同位体シフトは-38.3032 cm-1、C-D/C-H比は0.7338です。次の④では、ラマン散乱と選択則を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 13C=Oはmu=7.1724amuで1685.1278cm-1・シフト-38.3032cm-1、C-Dはmu=1.7143amuで2224.9399cm-1・C-H3032.0820cm-1との比0.7338、同じkでは重い同位体ほど波数は下がるを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ ラマン散乱と選択則の監査：波数では対称・波長では非対称</h2>
+<p>ラマン散乱と選択則を監査します。レーザー532 nmは18796.9925 cm-1です。シフト1000 cm-1では、ストークス線は17796.9925 cm-1で561.8927 nm（波長差+29.8927 nm）、反ストークス線は19796.9925 cm-1で505.1272 nm（波長差-26.8728 nm）です。波数では±1000 cm-1と対称でも、波長では非対称なことが切り分けです。選択則は定性的に扱います。振動で双極子モーメントが変わればIR活性、分極率が変わればラマン活性です。対称中心を持つ分子では相互排他則が働き、geradeな振動はラマンのみ、ungeradeな振動はIRのみに見えます。例えばCO2の対称伸縮はラマンのみ、逆対称伸縮はIRのみです。N2やO2のような等核二原子分子はIR不活性でラマン活性です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>レーザー</td><td>532 nm=18796.9925 cm-1</td><td>1e7/532</td></tr>
+<tr><td>ストークス</td><td>17796.9925 cm-1・561.8927 nm・+29.8927 nm</td><td>波数-1000</td></tr>
+<tr><td>反ストークス</td><td>19796.9925 cm-1・505.1272 nm・-26.8728 nm</td><td>波数+1000</td></tr>
+<tr><td>選択則</td><td>IRは双極子変化・ラマンは分極率変化</td><td>相互排他則</td></tr>
+</table>
+<svg class="fig" data-scene="scene-infraredRamanAuditMap-raman" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ラマン散乱と選択則の監査。波数は18796.9925・17796.9925・19796.9925cm-1、波長は532.0000・561.8927・505.1272nm、波長差は29.8927・26.8728nm・シフト1000.0000cm-1。"></svg>
+<script type="application/json" id="scene-infraredRamanAuditMap-raman">{"type":"infraredRamanAuditMap","amu":1.66053906660e-27,"c":2.99792458e8,"h":6.62607015e-34,"kB":1.380649e-23,"eCharge":1.602176634e-19,"avogadro":6.02214076e23,"kCO":1200,"laserNm":532,"ramanShift":1000,"opdMax":2.5,"wnObs":1715,"phase":"raman"}</script>
+<p>ラマン散乱と選択則の監査をします。決め手は「波数では対称・波長では非対称」です。+29.8927 nmと-26.8728 nmの判定と、CO2対称伸縮がラマンのみという往復が監査点です。監査の手順は「波数で引いてから波長へ戻したか」「双極子と分極率を分けたか」です。次の⑤では、強度比と分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>ストークスは561.8927 nm、反ストークスは505.1272 nm、シフトは1000 cm-1です。次の⑤では、強度比と分解能を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ レーザー532nmは18796.9925cm-1、ストークスは17796.9925cm-1で561.8927nm・波長差+29.8927nm、反ストークスは19796.9925cm-1で505.1272nm・波長差-26.8728nm、IR活性は双極子モーメント変化・ラマン活性は分極率変化、対称中心分子では相互排他則（CO2対称伸縮はラマンのみ・逆対称伸縮はIRのみ）、N2・O2はIR不活性でラマン活性を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 強度比と分解能の監査：反ストークスは温度で増える</h2>
+<p>強度比と分解能を監査します。反ストークス/ストークス強度比は、nuの4乗因子1.5311とボルツマン因子の積です。hc×100×1000/kB=1438.7769 Kなので、300 Kではボルツマン因子だけでは0.0083、比は0.0127です。600 Kでは比は0.1392へ増えます。反ストークスは励起状態の占有を要するので、常温ではストークスよりずっと弱いことが切り分けです。FTIRの分解能は約束として分解能=1/OPDmax[cm]で、OPDmax=2.5 cmでは0.4000 cm-1です。OPDmaxは最大光路差そのもので、鏡の移動距離はその半分の1.2500 cmです。OPDmaxが0.5 cmなら2.0000 cm-1、1 cmなら1.0000 cm-1、5 cmなら0.2000 cm-1です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>強度比300 K</td><td>0.0127（ボルツマン因子だけ0.0083）</td><td>nu4因子1.5311との積</td></tr>
+<tr><td>強度比600 K</td><td>0.1392</td><td>hc波数/kB=1438.7769 K</td></tr>
+<tr><td>分解能</td><td>OPDmax=2.5 cmで0.4000 cm-1</td><td>1/OPDmax</td></tr>
+<tr><td>鏡の移動</td><td>1.2500 cm</td><td>OPDmaxの半分</td></tr>
+</table>
+<svg class="fig" data-scene="scene-infraredRamanAuditMap-intensity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="強度比と分解能の監査。比300K0.0127・ボルツマン0.0083・比600K0.1392、nu4因子1.5311・hc波数/kB1438.7769K・温度300.0000K、OPDmax2.5000cm・分解能0.4000cm-1・鏡の移動1.2500cm。"></svg>
+<script type="application/json" id="scene-infraredRamanAuditMap-intensity">{"type":"infraredRamanAuditMap","amu":1.66053906660e-27,"c":2.99792458e8,"h":6.62607015e-34,"kB":1.380649e-23,"eCharge":1.602176634e-19,"avogadro":6.02214076e23,"kCO":1200,"laserNm":532,"ramanShift":1000,"opdMax":2.5,"wnObs":1715,"phase":"intensity"}</script>
+<p>強度比と分解能の監査をします。決め手は「反ストークスは温度で増える」ことです。300 Kで0.0127という判定と、OPDmaxと鏡の移動の2倍関係の往復が監査点です。監査の手順は「nu4因子を掛けたか」「OPDと鏡の移動を分けたか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>強度比は300 Kで0.0127、600 Kで0.1392、分解能は0.4000 cm-1です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ nu4因子1.5311・hc波数/kB=1438.7769K、強度比は300Kで0.0127（ボルツマン因子だけ0.0083）・600Kで0.1392、分解能=1/OPDmaxの約束でOPDmax=2.5cmでは0.4000cm-1・鏡の移動は半分の1.2500cm、OPDmax0.5・1・5cmでは2.0000・1.0000・0.2000cm-1を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：平方根・指数・反比例</h2>
+<p>グラフを監査します。Aは波数-k図で、k=300で861.7155 cm-1、1200で1723.4310 cm-1、4800で3446.8620 cm-1と平方根の曲線です。Bは波数-mu図で、mu=1で4513.0018 cm-1、6.8571で1723.4310 cm-1、16で1128.2504 cm-1と逆平方根です。Cは強度比-T図で、300 Kで0.0127、450 Kで0.0626、600 Kで0.1392と指数的に増えます。Dは波長-波数図で、1000 cm-1で10.0000 um、1723.4310 cm-1で5.8024 um、3552.9441 cm-1で2.8146 umと反比例です。形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 波数-k</td><td>861.7155・1723.4310・3446.8620 cm-1</td><td>平方根</td></tr>
+<tr><td>B: 波数-mu</td><td>4513.0018・1723.4310・1128.2504 cm-1</td><td>逆平方根</td></tr>
+<tr><td>C: 強度比-T</td><td>0.0127・0.0626・0.1392</td><td>指数</td></tr>
+<tr><td>D: 波長-波数</td><td>10.0000・5.8024・2.8146 um</td><td>反比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-infraredRamanAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは波数-k（861.7155・1723.4310・3446.8620）、Bは波数-mu（4513.0018・1723.4310・1128.2504）、Cは強度比-T（0.0127・0.0626・0.1392）、Dは波長-波数（10.0000・5.8024・2.8146）。"></svg>
+<script type="application/json" id="scene-infraredRamanAuditMap-graph">{"type":"infraredRamanAuditMap","amu":1.66053906660e-27,"c":2.99792458e8,"h":6.62607015e-34,"kB":1.380649e-23,"eCharge":1.602176634e-19,"avogadro":6.02214076e23,"kCO":1200,"laserNm":532,"ramanShift":1000,"opdMax":2.5,"wnObs":1715,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。AとBの平方根の判定、Cの指数の判定、Dの反比例の判定が監査点です。監査の手順は「波数はsqrt(k/mu)で強度比は指数と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点1723.4310 cm-1、Bの点1723.4310 cm-1、Cの点0.1392、Dの点5.8024 umです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは波数861.7155・1723.4310・3446.8620cm-1の平方根、Bは波数4513.0018・1723.4310・1128.2504cm-1の逆平方根、Cは強度比0.0127・0.0626・0.1392の指数、Dは波長10.0000・5.8024・2.8146umの反比例を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：波長対称・全質量・比例の取り違え</h2>
+<p>罠を監査します。罠①は波長差も対称として反ストークスを502.1073 nmとすることです。正しくは505.1272 nmです。罠②は全質量28 amuを使って波数を852.8772 cm-1とすることです。正しくは換算質量で1723.4310 cm-1です。罠③は波数がkに比例としてk+10%で1895.7741 cm-1とすることです。正しくは1807.5497 cm-1です。罠④は重い同位体で波数が上がるとして1761.7343 cm-1とすることです。正しくは1685.1278 cm-1です。罠⑤は300 Kで反ストークスが強いとして強度比79.0374とすることです。正しくは0.0127です。罠⑥は零点エネルギーを全量20.6168 kJ/molとすることです。正しくは半分の10.3084 kJ/molです。罠⑦は分解能に余分な2倍を入れて0.2000 cm-1とすることです。正しくは1/OPDmaxで0.4000 cm-1です。罠⑧はnu4因子を忘れて強度比0.0083とすることです。正しくは0.0127です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①波長差も対称</td><td>502.1073（正505.1272）</td><td>波数で対称</td></tr>
+<tr><td>②全質量を使う</td><td>852.8772（正1723.4310）</td><td>換算質量</td></tr>
+<tr><td>③波数はkに比例</td><td>1895.7741（正1807.5497）</td><td>sqrt(k)</td></tr>
+<tr><td>④重いと波数上昇</td><td>1761.7343（正1685.1278）</td><td>重いほど下がる</td></tr>
+<tr><td>⑤反Sが強い</td><td>79.0374（正0.0127）</td><td>励起占有が要る</td></tr>
+<tr><td>⑥零点は全量</td><td>20.6168（正10.3084）</td><td>半分</td></tr>
+<tr><td>⑦分解能に2倍</td><td>0.2000（正0.4000）</td><td>1/OPDmax</td></tr>
+<tr><td>⑧nu4因子なし</td><td>0.0083（正0.0127）</td><td>因子1.5311</td></tr>
+</table>
+<svg class="fig" data-scene="scene-infraredRamanAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①502.1073対505.1272、②852.8772対1723.4310、③1895.7741対1807.5497、④1761.7343対1685.1278、⑤79.0374対0.0127、⑥20.6168対10.3084、⑦0.2000対0.4000、⑧0.0083対0.0127。"></svg>
+<script type="application/json" id="scene-infraredRamanAuditMap-trap">{"type":"infraredRamanAuditMap","amu":1.66053906660e-27,"c":2.99792458e8,"h":6.62607015e-34,"kB":1.380649e-23,"eCharge":1.602176634e-19,"avogadro":6.02214076e23,"kCO":1200,"laserNm":532,"ramanShift":1000,"opdMax":2.5,"wnObs":1715,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。波長対称、全質量、比例という取り違えの種類の往復が監査点です。監査の手順は「波数で対称と言ったか」「換算質量を使ったか」「平方根を取ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは502.1073・852.8772、正しい値は505.1272・1723.4310です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 波長差対称で502.1073として（正505.1272）、全質量で852.8772として（正1723.4310）、k比例で1895.7741として（正1807.5497）、重い同位体で1761.7343として（正1685.1278）、反ストークスが強いとして79.0374（正0.0127）、零点を20.6168として（正10.3084）、分解能0.2000として（正0.4000）、nu4因子なしで0.0083として（正0.0127）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：測定波数からkへ戻る</h2>
+<p>逆算測定を監査します。測定したC=O波数1715 cm-1は、mu=6.8571 amuを使うとk=1188.2879 N/mと逆算できます。基準の1723.4310 cm-1とk=1200 N/mより少し弱い結合です。ストークス波長561.8927 nmからは波数17796.9925 cm-1へ戻り、レーザー18796.9925 cm-1との差でシフト1000 cm-1が確認できます。強度比0.1392からは温度600 K、0.0127からは300 Kと戻ります。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>kの逆算</td><td>測定1715 cm-1→k=1188.2879 N/m</td><td>(2πc×100×wn)の2乗×mu</td></tr>
+<tr><td>基準</td><td>1723.4310 cm-1・k=1200 N/m</td><td>往復の確認</td></tr>
+<tr><td>シフトの逆算</td><td>561.8927 nm→シフト1000 cm-1</td><td>波数へ戻す</td></tr>
+<tr><td>温度の逆算</td><td>比0.1392→600 K・比0.0127→300 K</td><td>ボルツマン因子</td></tr>
+</table>
+<svg class="fig" data-scene="scene-infraredRamanAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定波数1715.0000cm-1・基準1723.4310cm-1・逆算k1188.2879N/m、ストークス561.8927nm・レーザー532.0000nm・シフト1000.0000cm-1、比0.1392・温度600.0000K・比0.0127。"></svg>
+<script type="application/json" id="scene-infraredRamanAuditMap-inverse">{"type":"infraredRamanAuditMap","amu":1.66053906660e-27,"c":2.99792458e8,"h":6.62607015e-34,"kB":1.380649e-23,"eCharge":1.602176634e-19,"avogadro":6.02214076e23,"kCO":1200,"laserNm":532,"ramanShift":1000,"opdMax":2.5,"wnObs":1715,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。測定波数からkへ、ストークス波長からシフトへ戻る往復が監査点です。監査の手順は「muを掛けて2乗したか」「波数へ戻したか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算kは1188.2879 N/m、逆算シフトは1000 cm-1です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定波数1715cm-1とmu=6.8571amuからk=1188.2879N/m、ストークス561.8927nmからシフト1000cm-1、強度比0.1392から600K・0.0127から300Kと戻るを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：k+10%でも波数は+4.88%・反SはT=0で消える</h2>
+<p>変化と極限を監査します。kを10%増やして1320 N/mにすると波数は1807.5497 cm-1で、比はsqrt(1.1)=1.0488、つまり+10%ではなく約+4.88%です。温度を300 Kから600 Kへ上げると強度比は0.0127から0.1392へ増え、高温極限ではnu4因子1.5311へ近づきます。極限では、T→0で反ストークスは消えて比は0、k→0で波数は0、kを半分にすると波数は1218.6498 cm-1です。どの量を動かしても、k・mu・波数・選択則・強度比という橋渡し量が答えを決めることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>k+10%</td><td>波数1807.5497 cm-1・比1.0488</td><td>sqrt(1.1)</td></tr>
+<tr><td>温度変化</td><td>比0.0127→0.1392・高温極限1.5311</td><td>ボルツマン因子</td></tr>
+<tr><td>極限</td><td>T=0で比0・k=0で波数0</td><td>占有と復元力</td></tr>
+<tr><td>k半分</td><td>波数1218.6498 cm-1</td><td>sqrt(0.5)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-infraredRamanAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。k+10%波数1807.5497・基準1723.4310cm-1・比1.0488、強度比0.0127・0.1392・高温極限1.5311、k=0波数0.0000・T=0比0.0000・k半分1218.6498cm-1。"></svg>
+<script type="application/json" id="scene-infraredRamanAuditMap-vary">{"type":"infraredRamanAuditMap","amu":1.66053906660e-27,"c":2.99792458e8,"h":6.62607015e-34,"kB":1.380649e-23,"eCharge":1.602176634e-19,"avogadro":6.02214076e23,"kCO":1200,"laserNm":532,"ramanShift":1000,"opdMax":2.5,"wnObs":1715,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「橋渡し量が答えを決める」ことです。k+10%で波数が1.0488倍という往復と、T→0で反ストークスが消える判定が監査点です。監査の手順は「平方根で効くと言ったか」「占有が消えると見たか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>振動数と選択則が結合を切り分けます。kとmuが波数を決め、同位体がmuを変え、選択則が見える分光を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ k+10%（1320N/m）で波数1807.5497cm-1・比sqrt(1.1)=1.0488、温度300K→600Kで強度比0.0127→0.1392・高温極限1.5311、T→0で反ストークスは消えて比0・k→0で波数0・k半分で1218.6498cm-1を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：赤外分光とラマン分光を監査しました。②調和振動子と波数では、kとmuが波数を決めることを見ました。③同位体シフトでは、同じkでは重いほど波数は下がることを見ました。④ラマン散乱と選択則では、波数では対称で波長では非対称なことと、双極子と分極率の選択則を見ました。⑤強度比と分解能では、反ストークスは温度で増えることとOPDの約束を見ました。⑥グラフでは、平方根・指数・反比例の形を見ました。⑦罠では、波長対称・全質量・比例など8つの取り違えを数値で見ました。⑧逆算では、測定波数からkへ戻る往復を見ました。⑨変化と極限では、k+10%でも波数は1.0488倍で反ストークスはT=0で消えることを見ました。振動数と選択則が結合を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="nmr-audit-map.html">組み合わせ問題NK：切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NKとは違い、NKは核スピンの共鳴と分裂と面積で構造を決める監査で、本問は結合振動の波数と選択則で結合を決める監査です。橋渡し量で監査をつなぐ点は共通です）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KAとは違い、KAは電子準位差が線の位置を決める監査で、本問は振動準位差とk・muが線の位置を決めます。準位差が周波数を決める点は共通です）</p>
+<p>前問：<a href="nmr-audit-map.html">組み合わせ問題NK：切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboInfraredRamanAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
