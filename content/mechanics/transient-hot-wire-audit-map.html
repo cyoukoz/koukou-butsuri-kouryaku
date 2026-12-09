@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>過渡熱線法（過渡法熱伝導率測定）を監査します。設定は与件・モデル値として明記します。加熱電力はP=0.5000 W、熱線の長さはLw=0.1000 m、単位長さあたり電力はq'=P/Lw=5.0000 W/m、試料の真の熱伝導率はk=0.2000 W/(m·K)です。密度はρ=1000.0000 kg/m³、比熱はcp=2000.0000 J/(kg·K)です。白金熱線の抵抗はR0=10.0000 Ω、抵抗温度係数は0.00385 /Kです。求めるものは、(1) 線熱源とln t傾きS、(2) 傾きからkと10倍時間換算、(3) 熱拡散率と浸透深さ・時間窓、(4) 罠8つ、(5) 熱線熱容量・接触・境界・対流・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、傾きSは<strong>1.9894 K</strong>、時間が10倍になる間の温度上昇は<strong>4.5808 K</strong>です。核心は、<strong>ln tの傾きが熱伝導率kを切り分ける</strong>という切り分けです。OQとは違い、OQは定常状態で電気電力とガードが熱流を切り分ける保護熱板法の監査で、本問は非定常の温度上昇のln tに対する傾きだけからkを取り出す過渡熱線法の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「10倍時間の上昇4.5808 Kがそのままln tの傾き」</strong>という思い込みです。傾きSはln tあたりで、10倍時間の上昇はS×ln10です。2つ目は、<strong>「全体電力Pが式に入る」</strong>という思い込みです。入るのは単位長さあたり電力q'=P/Lwです。3つ目は、<strong>「温度上昇の絶対値からkが決まる」</strong>という思い込みです。絶対値を決める切片には熱拡散率・熱線半径・接触が混ざり、kを決めるのは傾きだけです。</p>
+
+<p><strong>モデルの明記：</strong>細い熱線を無限に長い線熱源とし、温度上昇ΔTがln tに比例する時間窓で、傾きS=dΔT/d(ln t)=q'/(4πk)、10倍時間の上昇=S×ln10、k=q'/(4πS)、熱拡散率α=k/(ρcp)、浸透深さδ=√(αt)（この定義で述べ、2√(αt)で定義する流儀では値は2倍）とします。切片はα・熱線半径・接触を含むため、kの決定には使いません。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>単位長さあたり電力</td><td>q'=5.0000 W/m</td><td>P/Lw</td></tr>
+<tr><td>ln tの傾き</td><td>S=1.9894 K（厳密には1.989437 K）</td><td>q'/(4πk)</td></tr>
+<tr><td>10倍時間の上昇</td><td>4.5808 K（厳密には4.580847 K）</td><td>S×ln10、比だけで決まる</td></tr>
+<tr><td>熱拡散率と浸透深さ</td><td>α=1.0000×10⁻⁷ m²/s、δ(10 s)=1.0000 mm</td><td>k/(ρcp)と√(αt)</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="guarded-hot-plate-audit-map.html">組み合わせ問題OQ：切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OQとは違い、OQは定常状態で電気電力とガードが熱流を切り分ける保護熱板法の監査で、本問は非定常の温度上昇のln tに対する傾きだけからkを取り出す過渡熱線法の監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で線熱源とln t傾きを監査します。③で傾きからkと10倍時間換算を監査します。④で熱拡散率と浸透深さ・時間窓を監査します。⑤で罠8つを監査します。⑥で熱線熱容量・接触・境界・対流・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。Pとq'とSとkとαという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②線熱源とln t傾きの監査</td><td>S=q'/(4πk)</td><td>S1.9894 K</td><td>q'・k</td></tr>
+<tr><td>③傾きからkと10倍時間換算の監査</td><td>10倍上昇=S×ln10</td><td>k0.2000 W/(m·K)</td><td>S・ln10</td></tr>
+<tr><td>④熱拡散率と浸透深さの監査</td><td>α=k/(ρcp)、δ=√(αt)</td><td>δ(10 s)1.0000 mm</td><td>α・t</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>0.0869対0.2000</td><td>ln10・q'</td></tr>
+<tr><td>⑥補正と不確かさの監査</td><td>傾き±1%の向き</td><td>k0.1980/0.2020</td><td>S・δ</td></tr>
+<tr><td>⑦逆算測定</td><td>q'=4πkSで戻る</td><td>q'2.5133 W/m</td><td>k・S</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>Sはq'に比例、kに反比例</td><td>S3.9789 K</td><td>q'・k</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>k0.2000 W/(m·K)</td><td>S・q'</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transientHotWireAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。S1.9894、k0.2000、δ1.0000、罠0.0869、不確かさ0.1980、逆算2.5133、変化3.9789、結論0.2000と橋渡し量の棒（P・q線・S・k）。"></svg>
+<script type="application/json" id="scene-transientHotWireAuditMap-map">{"type": "transientHotWireAuditMap", "powerW": 0.5, "wireLengthM": 0.1, "kTrue": 0.2, "rho": 1000, "cp": 2000, "r0Ohm": 10, "alphaR": 0.00385, "targetSlopeK": 1, "riseK": 2, "t1S": 1, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 線熱源とln t傾きの監査：S=q'/(4πk)</h2>
+<p>過渡熱線法では、試料に埋めた細い熱線に一定電力を流し、熱線自身の温度上昇を抵抗変化で測ります。熱線を無限に長い線熱源とみなせる時間窓では、温度上昇ΔTはln tに比例し、その傾きはS=dΔT/d(ln t)=q'/(4πk)です。加熱電力P=0.5000 W、熱線の長さLw=0.1000 mなので、単位長さあたり電力はq'=P/Lw=5.0000 W/mです。真のk=0.2000 W/(m·K)ではS=5.0000/(4π×0.2000)=1.9894 K（厳密には1.989437 K）となります。時間が10倍になる間の上昇はS×ln10=4.5808 K（厳密には4.580847 K）です。白金熱線の抵抗R0=10.0000 Ω、抵抗温度係数0.00385 /Kでは、10倍時間あたりの抵抗変化はΔR=R0×0.00385×4.5808=0.1764 Ω（厳密には0.176363 Ω）で、抵抗の測りやすさが温度上昇の測りやすさを決めます。切片（ln t=0での外挿値）には熱拡散率・熱線半径・接触が混ざるため、kは傾きだけから取り出します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>単位長さあたり電力</td><td>P=0.5000 W、q'=5.0000 W/m、Lw=0.1000 m</td><td>q'=P/Lw</td></tr>
+<tr><td>傾きと10倍上昇</td><td>S=1.9894 K、10倍上昇4.5808 K、k=0.2000</td><td>S=q'/(4πk)</td></tr>
+<tr><td>抵抗変化</td><td>ΔR=0.1764 Ω、R0=10.0000 Ω、係数0.00385 /K</td><td>10倍時間あたり</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transientHotWireAuditMap-slope" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②線熱源とln t傾きの監査。P0.5000・q線5.0000・Lw0.1000、S1.9894・10倍上昇4.5808・k0.2000、ΔR0.1764・R0は10.0000・係数0.0039。"></svg>
+<script type="application/json" id="scene-transientHotWireAuditMap-slope">{"type": "transientHotWireAuditMap", "powerW": 0.5, "wireLengthM": 0.1, "kTrue": 0.2, "rho": 1000, "cp": 2000, "r0Ohm": 10, "alphaR": 0.00385, "targetSlopeK": 1, "riseK": 2, "t1S": 1, "phase": "slope"}</script>
+<p>② 線熱源とln t傾きの監査を監査します。決め手はq'5.0000 W/mとS1.9894 Kことです。「S=q'/(4πk)」という判定が監査点です。監査の手順は「全体電力ではなく単位長さあたり電力を使ったか、切片ではなく傾きを見たか」です。次の③では、傾きからkと10倍時間換算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：q'は5.0000 W/m、Sは1.9894 K、10倍上昇は4.5808 Kです。次の③では、傾きからkと10倍時間換算を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② P=0.5000W、q'=5.0000W/m、S=1.9894K、10倍上昇4.5808K、ΔR=0.1764Ωを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 傾きからkと10倍時間換算の監査：k=q'/(4πS)とln10</h2>
+<p>傾きから熱伝導率を復元するとk=q'/(4πS)=5.0000/(4π×1.9894)=0.2000 W/(m·K)と真値に戻ります。ここでln tの傾きS=1.9894 Kと、時間が10倍になる間の上昇4.5808 Kの換算が監査点です。両者の比はln10=2.3026で、10倍上昇=S×ln10です。上昇は時刻の比だけで決まり、1 s→10 sでも2 s→20 sでも0.5 s→5 sでも同じ4.5808 Kです。絶対時刻ではなく比が効くことが、ln t比例の本質です。逆に10倍上昇をそのまま傾きとして使うとkはln10倍小さく出ます（⑤の罠①）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>10倍換算</td><td>10倍上昇4.5808 K、S=1.9894 K、ln10=2.3026</td><td>10倍上昇=S×ln10</td></tr>
+<tr><td>比だけの上昇</td><td>1→10 s、2→20 s、0.5→5 sで各4.5808 K</td><td>絶対時刻によらない</td></tr>
+<tr><td>kの復元</td><td>k=0.2000 W/(m·K)、q'=5.0000 W/m、S=1.9894 K</td><td>k=q'/(4πS)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transientHotWireAuditMap-decade" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③傾きからkと10倍時間換算の監査。10倍上昇4.5808・S1.9894・ln10は2.3026、各区間4.5808、k0.2000・q線5.0000・S1.9894。"></svg>
+<script type="application/json" id="scene-transientHotWireAuditMap-decade">{"type": "transientHotWireAuditMap", "powerW": 0.5, "wireLengthM": 0.1, "kTrue": 0.2, "rho": 1000, "cp": 2000, "r0Ohm": 10, "alphaR": 0.00385, "targetSlopeK": 1, "riseK": 2, "t1S": 1, "phase": "decade"}</script>
+<p>③ 傾きからkと10倍時間換算の監査を監査します。決め手はln10=2.3026の換算と比だけの上昇ことです。「k=q'/(4πS)とln10」という判定が監査点です。監査の手順は「10倍上昇とln傾きを取り違えていないか」です。次の④では、熱拡散率と浸透深さ・時間窓を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：kは0.2000 W/(m·K)、Sは1.9894 K、10倍上昇は4.5808 Kです。次の④では、熱拡散率と浸透深さ・時間窓を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 10倍上昇4.5808K、S=1.9894K、ln10=2.3026、1→10s・2→20s・0.5→5sで各4.5808K、k=0.2000W/(m·K)を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 熱拡散率と浸透深さ・時間窓の監査：α=k/(ρcp)とδ=√(αt)</h2>
+<p>熱拡散率はα=k/(ρcp)=0.2000/(1000.0000×2000.0000)=1.0000×10⁻⁷ m²/sです。熱が届く深さの目安を浸透深さδ=√(αt)と定義すると、t=1 sで0.3162 mm、10 sで1.0000 mm、20 sで1.4142 mm、100 sで3.1623 mmです。2√(αt)で定義する流儀では値は2倍で、0.6325/2.0000/2.8284/6.3246 mmとなります。定義を明記しないと深さの議論が2倍ずれることが監査点です。δは√tで増えるため、試料の境界までの距離よりδが十分小さい間だけ線熱源モデルが成り立ち、有効な時間窓の上限が決まります。逆に短時間側では熱線自身の熱容量と接触の影響が残るため、窓には下限もあります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>熱拡散率</td><td>α=1.0000×10⁻⁷ m²/s、k=0.2000、ρcp=2000000.0000</td><td>α=k/(ρcp)</td></tr>
+<tr><td>浸透深さ</td><td>1 sで0.3162、10 sで1.0000、20 sで1.4142 mm</td><td>δ=√(αt)</td></tr>
+<tr><td>長時間側</td><td>100 sで3.1623 mm、2倍定義では6.3246 mm</td><td>境界到達で窓が閉じる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transientHotWireAuditMap-diffusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④熱拡散率と浸透深さの監査。δ-t図の点0.3162・1.0000・1.4142・3.1623mm。"></svg>
+<script type="application/json" id="scene-transientHotWireAuditMap-diffusion">{"type": "transientHotWireAuditMap", "powerW": 0.5, "wireLengthM": 0.1, "kTrue": 0.2, "rho": 1000, "cp": 2000, "r0Ohm": 10, "alphaR": 0.00385, "targetSlopeK": 1, "riseK": 2, "t1S": 1, "phase": "diffusion"}</script>
+<p>④ 熱拡散率と浸透深さ・時間窓の監査を監査します。決め手はα=1.0000×10⁻⁷ m²/sとδの√t依存ことです。「α=k/(ρcp)とδ=√(αt)」という判定が監査点です。監査の手順は「δの定義を明記したか、境界までの距離と比べたか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：αは1.0000×10⁻⁷ m²/s、δは1/10/20/100 sで0.3162/1.0000/1.4142/3.1623 mmです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ α=1.0000×10⁻⁷m²/s、δ=0.3162/1.0000/1.4142/3.1623mm（1/10/20/100s）、2倍定義で0.6325/2.0000/2.8284/6.3246mmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：ln10・単位長さ・4πの取り違え</h2>
+<p>罠を監査します。罠①は10倍時間の上昇4.5808 Kをln tの傾きとしてk=0.0869と読むことです。正しくは0.2000 W/(m·K)で、ln10倍小さく出ます。罠②は全体電力P=0.5000 Wをq'の代わりに使ってk=0.0200と読むことです。熱線の長さ0.1000 mの分だけ小さくなります。罠③は4πの代わりに2πを使ってk=0.4000と読むことです。2倍大きく出ます。罠④はln換算を逆向きにして傾きを4.5808×ln10と取り、k=0.0377と読むことです。罠⑤はq'をW/cmの値0.0500のままW/mとして使いk=0.0020と読むことです。罠⑥は熱拡散率の割り算を逆にしてα=400000.0000と読むことです。正しくは1.0000×10⁻⁷ m²/sです。罠⑦は浸透深さをδ=αtと読んで10 sで0.0010 mmとすることです。正しくは√(αt)で1.0000 mmです。罠⑧は抵抗変化で温度係数を忘れてΔR=45.8085 Ωと読むことです。正しくは0.1764 Ωです。なお切片にはα・熱線半径・接触が混ざるため、絶対的なΔTの値からkを読むことも罠の仲間で、傾きだけがkを決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①10倍傾きをln傾きに</td><td>0.0869（正0.2000）</td><td>ln10倍小さい</td></tr>
+<tr><td>②全体Pをq'に</td><td>0.0200（正0.2000）</td><td>単位長さあたりが必要</td></tr>
+<tr><td>③2πを使う</td><td>0.4000（正0.2000）</td><td>4πが正しい</td></tr>
+<tr><td>④ln換算を逆向きに</td><td>0.0377（正0.2000）</td><td>W/(m·K)</td></tr>
+<tr><td>⑤q'をW/cmのまま</td><td>0.0020（正0.2000）</td><td>単位換算が必要</td></tr>
+<tr><td>⑥αの割り算を逆に</td><td>400000.0000（正1.0000×10⁻⁷）</td><td>m²/s</td></tr>
+<tr><td>⑦δ=αtと読む</td><td>0.0010（正1.0000）</td><td>mm、√tが正しい</td></tr>
+<tr><td>⑧ΔRで係数を忘れる</td><td>45.8085（正0.1764）</td><td>Ω</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transientHotWireAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.0869対0.2000、②0.0200対0.2000、③0.4000対0.2000、④0.0377対0.2000、⑤0.0020対0.2000、⑥400000.0000対1.0000×10⁻⁷、⑦0.0010対1.0000、⑧45.8085対0.1764。"></svg>
+<script type="application/json" id="scene-transientHotWireAuditMap-trap">{"type": "transientHotWireAuditMap", "powerW": 0.5, "wireLengthM": 0.1, "kTrue": 0.2, "rho": 1000, "cp": 2000, "r0Ohm": 10, "alphaR": 0.00385, "targetSlopeK": 1, "riseK": 2, "t1S": 1, "phase": "trap"}</script>
+<p>⑤ 罠の監査を監査します。決め手はln10・単位長さ・4πという取り違えの種類の往復ことです。「誤りと正しい値の対」という判定が監査点です。監査の手順は「定義と単位を見たか」です。次の⑥では、熱線熱容量・接触・境界・対流・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは0.0869・0.0200・0.4000、正しいkは0.2000 W/(m·K)です。次の⑥では、熱線熱容量・接触・境界・対流・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 10倍傾きで0.0869（正0.2000）、全体Pで0.0200、2πで0.4000、ln逆向きで0.0377、W/cmのままで0.0020、α逆で400000.0000、δ=αtで0.0010（正1.0000）、係数忘れで45.8085（正0.1764）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 熱線熱容量・接触・境界・対流・不確かさの監査：時間窓の両端と傾きの誤差</h2>
+<p>有効な時間窓の両端を監査します。短時間側では熱線自身の熱容量と試料との接触が温度上昇を歪め、長時間側では浸透深さδが試料境界に届くことと、液体試料では対流の発生がln t比例を崩します。有限の熱線長さによる端部損失も長時間側の歪みの原因です。傾きが求まるのは、その中間の窓だけです。不確かさとして傾きSが+1.0000%大きく測れるとk=0.1980 W/(m·K)（厳密には0.198020 W/(m·K)）、-1.0000%小さく測れるとk=0.2020 W/(m·K)（厳密には0.202020 W/(m·K)）となり、逆数関係のため誤差は非対称に移ります。δは1 sで0.3162 mm、10 sで1.0000 mm、100 sで3.1623 mmと増えるため、境界までの距離と比べることが窓の上限の監査になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>傾きの不確かさ</td><td>S+1.0000%でk0.1980、S-1.0000%でk0.2020</td><td>非対称に移る</td></tr>
+<tr><td>浸透深さと窓</td><td>δは0.3162/1.0000/3.1623 mm（1/10/100 s）</td><td>境界到達で上限</td></tr>
+<tr><td>傾きの値</td><td>S+1.0000%で2.0093、S-1.0000%で1.9695、基準1.9894 K</td><td>逆数でkへ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transientHotWireAuditMap-correction" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="補正と不確かさの監査。k0.1980・0.2020・0.2000、δ0.3162・1.0000・3.1623、S2.0093・1.9695・1.9894。"></svg>
+<script type="application/json" id="scene-transientHotWireAuditMap-correction">{"type": "transientHotWireAuditMap", "powerW": 0.5, "wireLengthM": 0.1, "kTrue": 0.2, "rho": 1000, "cp": 2000, "r0Ohm": 10, "alphaR": 0.00385, "targetSlopeK": 1, "riseK": 2, "t1S": 1, "phase": "correction"}</script>
+<p>⑥ 熱線熱容量・接触・境界・対流・不確かさの監査を監査します。決め手は窓の両端の歪みと傾き誤差の非対称な移り方ことです。「時間窓の両端と傾きの誤差」という判定が監査点です。監査の手順は「窓の中の傾きだけを使ったか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：傾き+1.0000%でk0.1980、-1.0000%でk0.2020 W/(m·K)です。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ S+1.0000%でk0.1980、S-1.0000%でk0.2020（非対称）、δ0.3162/1.0000/3.1623mm、窓の両端の歪みを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：目標傾きと上昇から電力と時刻へ戻る</h2>
+<p>逆算測定を監査します。k=0.2000 W/(m·K)の試料で傾きS=1.0000 Kを狙うには、q'=4πkS=2.5133 W/m（厳密には2.513274 W/m）が必要で、熱線の長さLw=0.1000 mでは全体電力P=q'Lw=0.2513 W（厳密には0.251327 W）です。またt1=1.0000 sから温度がさらに2.0000 K上がる時刻は、上昇=S×ln(t2/t1)よりt2=t1×exp(2.0000/S)=2.7328 s（厳密には2.732753 s）です。順方向と逆方向で同じ線熱源の式を使う往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電力への逆算</td><td>目標S=1.0000 K、q'=2.5133 W/m、P=0.2513 W</td><td>q'=4πkS</td></tr>
+<tr><td>時刻への逆算</td><td>t2=2.7328 s、t1=1.0000 s、上昇2.0000 K</td><td>t2=t1×exp(上昇/S)</td></tr>
+<tr><td>基準の往復</td><td>k=0.2000、q'=5.0000 W/m、S=1.9894 K</td><td>同じ式で戻る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transientHotWireAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。目標S1.0000・q線2.5133・P0.2513、t2は2.7328・t1は1.0000・上昇2.0000、k0.2000・q線5.0000・S1.9894。"></svg>
+<script type="application/json" id="scene-transientHotWireAuditMap-inverse">{"type": "transientHotWireAuditMap", "powerW": 0.5, "wireLengthM": 0.1, "kTrue": 0.2, "rho": 1000, "cp": 2000, "r0Ohm": 10, "alphaR": 0.00385, "targetSlopeK": 1, "riseK": 2, "t1S": 1, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手はq'2.5133 W/mとt2=2.7328 sへの往復ことです。「目標傾きと上昇から電力と時刻へ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：逆算q'は2.5133 W/m、Pは0.2513 W、t2は2.7328 sです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 目標S1.0000Kでq'=2.5133W/m・P=0.2513W、2.0000K上昇でt2=2.7328sを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：q'とkの比例・反比例と比の不変性</h2>
+<p>傾きS=q'/(4πk)はq'に比例しkに反比例します。q'を2倍の10.0000 W/mにするとS=3.9789 K、kを2倍の0.4000 W/(m·K)にするとS=0.9947 K、q'を半分にするとS=0.9947 K、kを半分の0.1000 W/(m·K)にするとS=3.9789 Kです。10倍時間の上昇も同じ割合で変わり、基準4.5808 Kに対してq'2倍で9.1617 K、k2倍で2.2904 Kとなります。極限としてkが無限大に近づくとSは0に近づき、温度上昇は消えます。また10倍時間の上昇は絶対時刻によらず比だけで決まるため、境界に届くまではどの10倍区間でも同じ値が保たれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>2倍の変化</td><td>q'2倍でS3.9789 K、k2倍でS0.9947 K、基準1.9894 K</td><td>比例と反比例</td></tr>
+<tr><td>半分の変化</td><td>q'半分でS0.9947 K、k半分でS3.9789 K、基準1.9894 K</td><td>同じ割合</td></tr>
+<tr><td>10倍上昇と極限</td><td>基準4.5808、q'2倍で9.1617、k2倍で2.2904 K</td><td>k→∞でS→0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transientHotWireAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。S3.9789・0.9947・1.9894、S0.9947・3.9789・1.9894、10倍上昇4.5808・9.1617・2.2904。"></svg>
+<script type="application/json" id="scene-transientHotWireAuditMap-vary">{"type": "transientHotWireAuditMap", "powerW": 0.5, "wireLengthM": 0.1, "kTrue": 0.2, "rho": 1000, "cp": 2000, "r0Ohm": 10, "alphaR": 0.00385, "targetSlopeK": 1, "riseK": 2, "t1S": 1, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はSのq'比例・k反比例と10倍上昇の比の不変性ことです。「q'とkの比例・反比例と比の不変性」という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：q'2倍でS3.9789 K、k2倍でS0.9947 K、10倍上昇は比だけで決まります。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ q'2倍でS3.9789K、k2倍で0.9947K、q'半分で0.9947K、k半分で3.9789K、10倍上昇9.1617/2.2904Kを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値はk=0.2000 W/(m·K)、S=1.9894 K、10倍時間の上昇4.5808 Kです。q'=5.0000 W/m、P=0.5000 W、10倍時間あたりの抵抗変化ΔR=0.1764 Ωです。α=1.0000×10⁻⁷ m²/s、δ(10 s)=1.0000 mm、δ(100 s)=3.1623 mm、逆算t2=2.7328 sです。q'からSへ、Sからkへ、目標傾きから電力へ戻る往復が結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>k0.2000 W/(m·K)、S1.9894 K、10倍上昇4.5808 K</td><td>結論の再掲</td></tr>
+<tr><td>電力と抵抗</td><td>q'5.0000 W/m、P0.5000 W、ΔR0.1764 Ω</td><td>単位長さあたり</td></tr>
+<tr><td>往復の照合</td><td>δ10 sで1.0000 mm、100 sで3.1623 mm、t2=2.7328 s</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-transientHotWireAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。k0.2000・S1.9894・10倍上昇4.5808、q線5.0000・P0.5000・ΔR0.1764、δ1.0000・3.1623・t2は2.7328。"></svg>
+<script type="application/json" id="scene-transientHotWireAuditMap-conclusion">{"type": "transientHotWireAuditMap", "powerW": 0.5, "wireLengthM": 0.1, "kTrue": 0.2, "rho": 1000, "cp": 2000, "r0Ohm": 10, "alphaR": 0.00385, "targetSlopeK": 1, "riseK": 2, "t1S": 1, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はk・S・10倍上昇の再掲と往復の照合ことです。「見出し値を往復で確かめる」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：ln tの傾きが熱伝導率kを切り分けます。単位長さあたり電力が傾きを、傾きがkを決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ k0.2000W/(m·K)、S1.9894K、10倍上昇4.5808K、q'5.0000W/m、P0.5000W、ΔR0.1764Ωを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：過渡熱線法（過渡法熱伝導率測定）を監査しました。②線熱源とln t傾きでは、S=q'/(4πk)であることを見ました。③傾きからkと10倍時間換算では、ln10の換算と比だけの上昇を見ました。④熱拡散率と浸透深さ・時間窓では、α=k/(ρcp)とδ=√(αt)の定義と窓を見ました。⑤罠では、ln10・単位長さ・4πなど8つの取り違えを数値で見ました。⑥熱線熱容量・接触・境界・対流・不確かさでは、時間窓の両端と傾き誤差の非対称な移り方を見ました。⑦逆算では、目標傾きと上昇から電力と時刻へ戻る往復を見ました。⑧変化と極限では、q'とkの比例・反比例と比の不変性を見ました。⑨結論監査では、見出し値を往復で確かめました。ln tの傾きが熱伝導率kを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="guarded-hot-plate-audit-map.html">組み合わせ問題OQ：切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OQとは違い、OQは定常状態で電気電力とガードが熱流を切り分ける保護熱板法の監査で、本問は非定常の温度上昇のln tに対する傾きだけからkを取り出す過渡熱線法の監査です。）</p>
+<p>前問：<a href="guarded-hot-plate-audit-map.html">組み合わせ問題OQ：切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTransientHotWireAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
