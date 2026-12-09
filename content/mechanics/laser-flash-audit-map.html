@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OO：切り分けマップ第226問 レーザーフラッシュ法（熱拡散率測定）の監査——半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける：切り分けマップ→Parker半値時間の監査→熱伝導率k=αρcpの監査→厚さ二乗則の監査→罠の監査→有限パルス・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OO：切り分けマップ第226問 レーザーフラッシュ法（熱拡散率測定）の監査——半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける：切り分けマップ→Parker半値時間の監査→熱伝導率k=αρcpの監査→厚さ二乗則の監査→罠の監査→有限パルス・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>レーザーフラッシュ法（熱拡散率測定）を監査します。設定は与件・モデル値として明記します。円板試料は厚さL=2.0000 mm、直径10.0000 mm、密度ρ=8000 kg/m³、比熱cp=500 J/(kg·K)で、測った半値時間はt1/2=0.11104 sです。Parkerの式α=0.1388・L²/t1/2（0.1388はParker係数、Fo=α・t1/2/L²=0.1388）を使います。求めるものは、(1) Parker半値時間からα、(2) 熱伝導率k=αρcp、(3) 厚さ二乗則、(4) 罠8つ、(5) 有限パルス・熱損失・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、αは<strong>5.0000 mm²/s</strong>、kは<strong>20.0000 W/(m·K)</strong>です。核心は、<strong>半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける</strong>という切り分けです。ONとは違い、ONはTMAのΔL-T図の傾きと交点によるガラス転移と熱膨張の切り分けの監査で、本問はレーザーフラッシュ法の半値時間と厚さ二乗による熱拡散率と熱伝導率の切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「αとkは同じ量」</strong>という思い込みです。kにはρcpが必要です。2つ目は、<strong>「厚さを2倍にすれば時間も2倍」</strong>という思い込みです。時間は厚さの二乗に比例します。3つ目は、<strong>「半値時間で熱がちょうど厚さだけ進んだ」</strong>という思い込みです。Fo=0.1388で、拡散長はLの0.3726倍です。</p>
+
+<p><strong>モデルの明記：</strong>α=0.1388・L²/t1/2、k=αρcp、有限パルスは見かけ時間がτ/2遅れる簡略モデル、熱損失は低下したプラトーの半分に達する時刻の観測読みを与件とします。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>熱拡散率</td><td>α=5.0000 mm²/s</td><td>0.1388×4.0000/0.11104</td></tr>
+<tr><td>熱伝導率</td><td>k=20.0000 W/(m·K)</td><td>αρcp、ρcp=4.0000×10⁶</td></tr>
+<tr><td>拡散長</td><td>0.7451 mm、比0.3726</td><td>√(α・t1/2)</td></tr>
+<tr><td>不確かさ</td><td>k RSS1.7436%</td><td>Lの二乗を含む</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="tma-audit-map.html">組み合わせ問題ON：切り分けマップ第225問 熱機械分析（TMA）の監査——ΔL-T図の傾きと交点がガラス転移と熱膨張を切り分ける：切り分けマップ→ガラス状の傾きの監査→ゴム状の傾きと全ΔLの監査→Tg交点の監査→罠の監査→CTE不一致応力の監査→逆算測定→変化と極限の監査→結論監査</a>（ONとは違い、ONはTMAのΔL-T図の傾きと交点によるガラス転移と熱膨張の切り分けの監査で、本問はレーザーフラッシュ法の半値時間と厚さ二乗による熱拡散率と熱伝導率の切り分けの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でParker半値時間を監査します。③で熱伝導率k=αρcpを監査します。④で厚さ二乗則を監査します。⑤で罠8つを監査します。⑥で有限パルス・熱損失・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。αとkとt1/2とL²という橋渡し量が8つの監査をつなぎます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②Parker半値時間の監査</td><td>α=0.1388・L²/t1/2</td><td>α5.0000 mm²/s</td></tr>
+<tr><td>③熱伝導率の監査</td><td>k=αρcp</td><td>k20.0000 W/(m·K)</td></tr>
+<tr><td>④厚さ二乗則の監査</td><td>t1/2はL²比例</td><td>0.44416 s</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>2.5000対5.0000</td></tr>
+<tr><td>⑥補正と不確かさの監査</td><td>向きとRSS</td><td>1.7436%</td></tr>
+<tr><td>⑦逆算測定</td><td>平方根で戻る</td><td>L1.8980 mm</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>αとt1/2は反比例</td><td>高温k19.3050</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>α5.0000 mm²/s</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-laserFlashAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。α5.0000、k20.0000、厚さ二乗則0.44416、罠2.5000、不確かさ1.7436、逆算1.8980、高温k19.3050、結論5.0000と橋渡し量の棒（α・k・t1/2・L）。"></svg>
+<script type="application/json" id="scene-laserFlashAuditMap-map">{"type": "laserFlashAuditMap", "lMm": 2, "diaMm": 10, "rho": 8000, "cp": 500, "tHalfS": 0.11104, "parker": 0.1388, "qJ": 0.6283185307179586, "noiseK": 0.002, "pulseMs": 0.5, "heatLossTS": 0.104, "uncLPct": 0.5, "uncTPct": 0.2, "uncRhoPct": 1, "uncCpPct": 1, "targetTS": 0.1, "kTarget": 15, "alphaLow1": 0.1, "alphaLow2": 0.5, "alphaHigh1": 100, "alphaHigh2": 170, "htAlpha": 4.5, "htRho": 7800, "htCp": 550, "coatMm": 0.01, "coatAlpha": 10, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② Parker半値時間の監査：αはL²/t1/2にParker係数を掛けた量</h2>
+<p>前面に短いレーザーパルスを当て、裏面温度が最大上昇の半分に達するまでの半値時間t1/2=0.11104 sを測ります。厚さL=2.0000 mmの円板では、Parkerの式α=0.1388・L²/t1/2によりα=0.1388×4.0000/0.11104=5.0000 mm²/s=5.0000×10⁻⁶ m²/sです。0.1388はParker係数で、無次元のFo=α・t1/2/L²=0.1388に対応します。拡散長√(α・t1/2)=0.7451 mmで、Lに対する比は0.3726です。半値時間の時点で熱がちょうどLだけ進んだわけではない、という切り分けがここに現れます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>与件</td><td>L=2.0000 mm、t1/2=0.11104 s、Parker係数0.1388</td><td>α=0.1388・L²/t1/2</td></tr><tr><td>熱拡散率</td><td>α=5.0000 mm²/s=5.0000×10⁻⁶ m²/s、Fo=0.1388</td><td>単位換算に注意</td></tr><tr><td>拡散長</td><td>0.7451 mm、Lとの比0.3726</td><td>Lそのものではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-laserFlashAuditMap-parker" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②Parker半値時間の監査。L2.0000・t1/2 0.11104・係数0.1388、α5.0000・5.0000・Fo0.1388、拡散長0.7451・比0.3726・L2.0000。"></svg>
+<script type="application/json" id="scene-laserFlashAuditMap-parker">{"type": "laserFlashAuditMap", "lMm": 2, "diaMm": 10, "rho": 8000, "cp": 500, "tHalfS": 0.11104, "parker": 0.1388, "qJ": 0.6283185307179586, "noiseK": 0.002, "pulseMs": 0.5, "heatLossTS": 0.104, "uncLPct": 0.5, "uncTPct": 0.2, "uncRhoPct": 1, "uncCpPct": 1, "targetTS": 0.1, "kTarget": 15, "alphaLow1": 0.1, "alphaLow2": 0.5, "alphaHigh1": 100, "alphaHigh2": 170, "htAlpha": 4.5, "htRho": 7800, "htCp": 550, "coatMm": 0.01, "coatAlpha": 10, "phase": "parker"}</script>
+<p>② Parker半値時間の監査を監査します。決め手はα5.0000 mm²/sとFo0.1388ことです。「αはL²/t1/2にParker係数を掛けた量」という判定が監査点です。監査の手順は「Lを二乗したか」です。次の③では、熱伝導率k=αρcpを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：αは5.0000 mm²/s、Foは0.1388、拡散長は0.7451 mmです。次の③では、熱伝導率を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② α=5.0000mm²/s=5.0000×10⁻⁶m²/s、Fo=0.1388、拡散長0.7451mm（比0.3726）を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 熱伝導率k=αρcpの監査：αだけではkは決まらない</h2>
+<p>熱伝導率はk=αρcpです。ρ=8000 kg/m³、cp=500 J/(kg·K)なのでρcp=4.0000×10⁶ J/(m³·K)で、k=5.0000×10⁻⁶×8000×500=20.0000 W/(m·K)です。直径10.0000 mm、厚さ2.0000 mmの円板の体積は1.5708×10⁻⁷ m³、質量は1.2566 g、熱容量は0.6283 J/Kです。吸収エネルギーQ=0.6283 Jが断熱的に均一化すればΔTmax=1.0000 Kで、半値上昇は0.5000 Kです。検出器ノイズ0.0020 Kに対してSNRは500.0000です。αは温度の伝わる速さ、kは熱の流れやすさで、ρcpが両者を切り分けます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>熱伝導率</td><td>k=20.0000 W/(m·K)、ρcp=4.0000×10⁶ J/(m³·K)</td><td>k=αρcp</td></tr><tr><td>試料</td><td>体積1.5708×10⁻⁷ m³、質量1.2566 g、熱容量0.6283 J/K</td><td>円板の形状</td></tr><tr><td>温度上昇</td><td>ΔTmax=1.0000 K、半値0.5000 K、SNR500.0000</td><td>Q=0.6283 J、ノイズ0.0020 K</td></tr>
+</table>
+<svg class="fig" data-scene="scene-laserFlashAuditMap-conductivity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="熱伝導率の監査。k20.0000・ρcp4.0000・α5.0000、体積1.5708・質量1.2566・熱容量0.6283、ΔTmax1.0000・半値0.5000・SNR500.0000。"></svg>
+<script type="application/json" id="scene-laserFlashAuditMap-conductivity">{"type": "laserFlashAuditMap", "lMm": 2, "diaMm": 10, "rho": 8000, "cp": 500, "tHalfS": 0.11104, "parker": 0.1388, "qJ": 0.6283185307179586, "noiseK": 0.002, "pulseMs": 0.5, "heatLossTS": 0.104, "uncLPct": 0.5, "uncTPct": 0.2, "uncRhoPct": 1, "uncCpPct": 1, "targetTS": 0.1, "kTarget": 15, "alphaLow1": 0.1, "alphaLow2": 0.5, "alphaHigh1": 100, "alphaHigh2": 170, "htAlpha": 4.5, "htRho": 7800, "htCp": 550, "coatMm": 0.01, "coatAlpha": 10, "phase": "conductivity"}</script>
+<p>③ 熱伝導率k=αρcpの監査を監査します。決め手はk20.0000 W/(m·K)とΔTmax1.0000 Kことです。「αだけではkは決まらない」という判定が監査点です。監査の手順は「ρcpを掛けたか」です。次の④では、厚さ二乗則を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：kは20.0000 W/(m·K)、ΔTmaxは1.0000 K、半値は0.5000 Kです。次の④では、厚さ二乗則を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ k=20.0000W/(m·K)、体積1.5708×10⁻⁷m³、質量1.2566g、熱容量0.6283J/K、ΔTmax1.0000K、SNR500.0000を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 厚さ二乗則の監査：t1/2はL²に比例しαは不変</h2>
+<p>α=5.0000 mm²/sのまま厚さを変えると、t1/2=0.1388・L²/αから、L=1/2/3/4 mmでt1/2=0.02776/0.11104/0.24984/0.44416 sとなります。厚さを2倍にすると半値時間は4倍になり、線形の2倍ではありません。どの厚さから計算してもαは5.0000 mm²/sに戻ります。t1/2は試料形状を含む量、αは材料の量だという切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>厚さと半値時間</td><td>L=1 mmで0.02776 s、2 mmで0.11104 s</td><td>t1/2=0.1388・L²/α</td></tr><tr><td>厚い場合</td><td>L=3 mmで0.24984 s、4 mmで0.44416 s</td><td>二乗則</td></tr><tr><td>不変性</td><td>α=5.0000 mm²/sのまま</td><td>材料の量</td></tr>
+</table>
+<svg class="fig" data-scene="scene-laserFlashAuditMap-thickness" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="厚さ二乗則の監査。t1/2-L図の点0.02776・0.11104・0.24984・0.44416。"></svg>
+<script type="application/json" id="scene-laserFlashAuditMap-thickness">{"type": "laserFlashAuditMap", "lMm": 2, "diaMm": 10, "rho": 8000, "cp": 500, "tHalfS": 0.11104, "parker": 0.1388, "qJ": 0.6283185307179586, "noiseK": 0.002, "pulseMs": 0.5, "heatLossTS": 0.104, "uncLPct": 0.5, "uncTPct": 0.2, "uncRhoPct": 1, "uncCpPct": 1, "targetTS": 0.1, "kTarget": 15, "alphaLow1": 0.1, "alphaLow2": 0.5, "alphaHigh1": 100, "alphaHigh2": 170, "htAlpha": 4.5, "htRho": 7800, "htCp": 550, "coatMm": 0.01, "coatAlpha": 10, "phase": "thickness"}</script>
+<p>④ 厚さ二乗則の監査を監査します。決め手はL=4 mmで0.44416 sという二乗則ことです。「t1/2はL²に比例しαは不変」という判定が監査点です。監査の手順は「線形に外挿していないか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：L=1/2/3/4 mmでt1/2は0.02776/0.11104/0.24984/0.44416 s、αは不変です。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ L=1/2/3/4mmでt1/2=0.02776/0.11104/0.24984/0.44416s、α不変を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：二乗・半値・単位・外挿の取り違え</h2>
+<p>罠を監査します。罠①は二乗を忘れて0.1388・L/t1/2=2.5000と読むことです。正しくは5.0000 mm²/sです。罠②は半値時間をさらに半分にしてα=10.0000と読むことです。罠③はα=5.0000をそのままkと読むことです。正しくはρcpを掛けた20.0000 W/(m·K)です。罠④は厚さに線形に外挿してL=4 mmのt1/2=0.22208 sと読むことです。正しくは0.44416 sです。罠⑤はcp=0.5000 J/(g·K)をJ/(kg·K)と混同してk=0.0200と読むことです。罠⑥は半値上昇0.5000 KをΔTmaxと読むことです。正しくは1.0000 Kで、Qも半分の0.3142 Jと誤ります。罠⑦はFo=1と置いてα=L²/t1/2=36.0231 mm²/sと読むことです。罠⑧はαのmm²/sの数値をm²/sとしてk=2.0000×10⁷と読むことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①二乗を忘れる</td><td>2.5000（正5.0000）</td><td>mm²/s、L²が必要</td></tr><tr><td>②半値を二重に半分</td><td>10.0000（正5.0000）</td><td>mm²/s</td></tr><tr><td>③αをkと読む</td><td>5.0000（正20.0000）</td><td>ρcp=4.0000×10⁶が欠落</td></tr><tr><td>④厚さ線形外挿</td><td>0.22208（正0.44416）</td><td>s、二乗則</td></tr><tr><td>⑤cpの単位混同</td><td>0.0200（正20.0000）</td><td>W/(m·K)</td></tr><tr><td>⑥半値をΔTmaxに</td><td>0.5000（正1.0000）</td><td>K、Qは0.3142 Jと誤る</td></tr><tr><td>⑦Fo=1と置く</td><td>36.0231（正5.0000）</td><td>mm²/s、Fo=0.1388</td></tr><tr><td>⑧mm²をm²に</td><td>2.0000×10⁷（正20.0000）</td><td>W/(m·K)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-laserFlashAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①2.5000対5.0000、②10.0000対5.0000、③5.0000対20.0000、④0.22208対0.44416、⑤0.0200対20.0000、⑥0.5000対1.0000、⑦36.0231対5.0000、⑧2.0000×10⁷対20.0000。"></svg>
+<script type="application/json" id="scene-laserFlashAuditMap-trap">{"type": "laserFlashAuditMap", "lMm": 2, "diaMm": 10, "rho": 8000, "cp": 500, "tHalfS": 0.11104, "parker": 0.1388, "qJ": 0.6283185307179586, "noiseK": 0.002, "pulseMs": 0.5, "heatLossTS": 0.104, "uncLPct": 0.5, "uncTPct": 0.2, "uncRhoPct": 1, "uncCpPct": 1, "targetTS": 0.1, "kTarget": 15, "alphaLow1": 0.1, "alphaLow2": 0.5, "alphaHigh1": 100, "alphaHigh2": 170, "htAlpha": 4.5, "htRho": 7800, "htCp": 550, "coatMm": 0.01, "coatAlpha": 10, "phase": "trap"}</script>
+<p>⑤ 罠の監査を監査します。決め手は二乗・半値・単位・外挿という取り違えの種類の往復ことです。「誤りと正しい値の対」という判定が監査点です。監査の手順は「定義と単位を見たか」です。次の⑥では、有限パルス・熱損失・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは2.5000・36.0231、正しい値は5.0000です。次の⑥では、補正と不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 二乗忘れで2.5000（正5.0000）、半値二重で10.0000、αをkで5.0000（正20.0000）、線形外挿で0.22208s（正0.44416s）、cp混同で0.0200、半値をΔTmaxで0.5000K（正1.0000K）、Fo=1で36.0231、単位混同で2.0000×10⁷（正20.0000）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 有限パルス・熱損失・不確かさの監査：補正の向きと大きさ</h2>
+<p>有限パルス幅τ=0.5000 msについては、見かけの半値時間がτ/2=0.2500 msだけ遅れる簡略モデルを与件として明記します。見かけt1/2=0.11129 s、見かけα=4.9888 mm²/sで、誤差は-0.2246%です。熱損失については、低下したプラトーの半分にt=0.10400 sで達したという観測読みを与件とします。見かけα=5.3385 mm²/sで、誤差は+6.7692%と大きく出ます。不確かさはL±0.5000%が二乗でα±1.0000%となり、t±0.2000%と合わせたRSSはαで1.0198%、ρ±1%とcp±1%も加えたkのRSSは1.7436%、最悪値の和は3.2000%です。補正モデルと観測読みの区別を明記することが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>有限パルス</td><td>τ=0.5000 ms、見かけt=0.11129 s、α=4.9888、誤差-0.2246%</td><td>簡略モデルτ/2遅れ</td></tr><tr><td>熱損失</td><td>t=0.10400 s、見かけα=5.3385、誤差+6.7692%</td><td>観測読みとして与件</td></tr><tr><td>不確かさ</td><td>α RSS1.0198%、k RSS1.7436%、k最悪3.2000%</td><td>Lの二乗で2倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-laserFlashAuditMap-corrections" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="補正と不確かさの監査。見かけt0.1113・α4.9888・誤差-0.2246、熱損失t0.1040・α5.3385・誤差6.7692、RSS1.0198・1.7436・最悪3.2000。"></svg>
+<script type="application/json" id="scene-laserFlashAuditMap-corrections">{"type": "laserFlashAuditMap", "lMm": 2, "diaMm": 10, "rho": 8000, "cp": 500, "tHalfS": 0.11104, "parker": 0.1388, "qJ": 0.6283185307179586, "noiseK": 0.002, "pulseMs": 0.5, "heatLossTS": 0.104, "uncLPct": 0.5, "uncTPct": 0.2, "uncRhoPct": 1, "uncCpPct": 1, "targetTS": 0.1, "kTarget": 15, "alphaLow1": 0.1, "alphaLow2": 0.5, "alphaHigh1": 100, "alphaHigh2": 170, "htAlpha": 4.5, "htRho": 7800, "htCp": 550, "coatMm": 0.01, "coatAlpha": 10, "phase": "corrections"}</script>
+<p>⑥ 有限パルス・熱損失・不確かさの監査を監査します。決め手はパルス-0.2246%と熱損失+6.7692%の向きの区別ことです。「補正の向きと大きさ」という判定が監査点です。監査の手順は「モデルの明記を見たか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：有限パルス誤差は-0.2246%、熱損失誤差は+6.7692%、kのRSSは1.7436%です。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 有限パルスでα4.9888（-0.2246%）、熱損失でα5.3385（+6.7692%）、RSS α1.0198%・k1.7436%・最悪3.2000%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：t1/2とkからLとαへ戻る</h2>
+<p>逆算測定を監査します。α=5.0000 mm²/sで目標t1/2=0.10000 sにする厚さはL=√(α・t1/2/0.1388)=1.8980 mmです。k=15.0000 W/(m·K)ならα=k/(ρcp)=3.7500 mm²/sで、L=2.0000 mmではt1/2=0.1481 s（厳密には0.1480533 s）です。L=3 mm、t1/2=0.24984 sからはα=5.0000 mm²/sへ戻ります。順方向と逆方向で同じParkerの式を使う往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>厚さの逆算</td><td>目標t1/2=0.10000 s、L=1.8980 mm、α=5.0000</td><td>平方根で戻る</td></tr><tr><td>kからの逆算</td><td>k=15.0000、α=3.7500 mm²/s、t1/2=0.1481 s</td><td>厳密値0.1480533 s</td></tr><tr><td>往復</td><td>L=3 mm、t1/2=0.24984 s、α=5.0000</td><td>元へ戻る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-laserFlashAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。目標t0.1000・L1.8980・α5.0000、k15.0000・α3.7500・t0.1481、L3.0000・t0.2498・α5.0000。"></svg>
+<script type="application/json" id="scene-laserFlashAuditMap-inverse">{"type": "laserFlashAuditMap", "lMm": 2, "diaMm": 10, "rho": 8000, "cp": 500, "tHalfS": 0.11104, "parker": 0.1388, "qJ": 0.6283185307179586, "noiseK": 0.002, "pulseMs": 0.5, "heatLossTS": 0.104, "uncLPct": 0.5, "uncTPct": 0.2, "uncRhoPct": 1, "uncCpPct": 1, "targetTS": 0.1, "kTarget": 15, "alphaLow1": 0.1, "alphaLow2": 0.5, "alphaHigh1": 100, "alphaHigh2": 170, "htAlpha": 4.5, "htRho": 7800, "htCp": 550, "coatMm": 0.01, "coatAlpha": 10, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手はL1.8980 mmとα5.0000への往復ことです。「t1/2とkからLとαへ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：逆算Lは1.8980 mm、k=15.0000ではα3.7500・t1/2 0.1481 sです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 目標t1/2=0.10000sでL=1.8980mm、k=15.0000でα3.7500・t1/2=0.1481s、L=3mmからα5.0000へ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：αの桁と高温と被膜</h2>
+<p>L=2.0000 mmでαを変えると、α=0.1000/0.5000/5.0000/100.0000/170.0000 mm²/sに対してt1/2=5.5520/1.1104/0.11104/0.005552/0.003266 s（最後は厳密には0.0032659 s）です。αが大きいほど半値時間は短く、測定系の時間分解能が限界になります。高温の例としてα=4.5000 mm²/s、ρ=7800 kg/m³、cp=550 J/(kg·K)とするとk=19.3050 W/(m·K)、t1/2=0.1234 s（厳密には0.1233778 s）です。黒鉛被膜0.0100 mm、α被膜=10.0000 mm²/sの時間尺度x²/αは10.0000 µsで、t1/2=0.11104 sに対する比は9.0058×10⁻⁵と無視できる大きさです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>αの変化</td><td>0.1000で5.5520 s、0.5000で1.1104 s、5.0000で0.11104 s</td><td>L=2.0000 mm</td></tr><tr><td>大きいα</td><td>100.0000で0.005552 s、170.0000で0.003266 s</td><td>厳密値0.0032659 s</td></tr><tr><td>高温と被膜</td><td>k=19.3050、t1/2=0.1234 s、被膜10.0000 µs、比9.0058×10⁻⁵</td><td>被膜は無視できる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-laserFlashAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。t5.5520・1.1104・0.1110、0.0056・0.0033・高温t0.1234、高温k19.3050・被膜10.0000・比9.0058。"></svg>
+<script type="application/json" id="scene-laserFlashAuditMap-vary">{"type": "laserFlashAuditMap", "lMm": 2, "diaMm": 10, "rho": 8000, "cp": 500, "tHalfS": 0.11104, "parker": 0.1388, "qJ": 0.6283185307179586, "noiseK": 0.002, "pulseMs": 0.5, "heatLossTS": 0.104, "uncLPct": 0.5, "uncTPct": 0.2, "uncRhoPct": 1, "uncCpPct": 1, "targetTS": 0.1, "kTarget": 15, "alphaLow1": 0.1, "alphaLow2": 0.5, "alphaHigh1": 100, "alphaHigh2": 170, "htAlpha": 4.5, "htRho": 7800, "htCp": 550, "coatMm": 0.01, "coatAlpha": 10, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はαとt1/2の反比例と被膜時間の小ささことです。「αの桁と高温と被膜」という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：高温kは19.3050 W/(m·K)、被膜時間は10.0000 µsです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ α=0.1000/0.5000/5.0000/100.0000/170.0000でt1/2=5.5520/1.1104/0.11104/0.005552/0.003266s、高温k19.3050・t0.1234s、被膜10.0000µsを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値はα=5.0000 mm²/s、k=20.0000 W/(m·K)、t1/2=0.11104 sです。L=2.0000 mm、拡散長0.7451 mm、比0.3726です。逆算Lは1.8980 mm、kのRSS不確かさは1.7436%、高温kは19.3050 W/(m·K)です。αからt1/2へ、kからαへ、厚さからαへ戻る往復が結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>α5.0000 mm²/s、k20.0000 W/(m·K)、t1/2 0.11104 s</td><td>結論の再掲</td></tr><tr><td>形状</td><td>L2.0000 mm、拡散長0.7451 mm、比0.3726</td><td>二乗則の土台</td></tr><tr><td>往復の照合</td><td>逆算L1.8980 mm、k RSS1.7436%、高温k19.3050</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-laserFlashAuditMap-summary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。α5.0000・k20.0000・t0.1110、L2.0000・拡散長0.7451・比0.3726、逆算L1.8980・RSS1.7436・高温k19.3050。"></svg>
+<script type="application/json" id="scene-laserFlashAuditMap-summary">{"type": "laserFlashAuditMap", "lMm": 2, "diaMm": 10, "rho": 8000, "cp": 500, "tHalfS": 0.11104, "parker": 0.1388, "qJ": 0.6283185307179586, "noiseK": 0.002, "pulseMs": 0.5, "heatLossTS": 0.104, "uncLPct": 0.5, "uncTPct": 0.2, "uncRhoPct": 1, "uncCpPct": 1, "targetTS": 0.1, "kTarget": 15, "alphaLow1": 0.1, "alphaLow2": 0.5, "alphaHigh1": 100, "alphaHigh2": 170, "htAlpha": 4.5, "htRho": 7800, "htCp": 550, "coatMm": 0.01, "coatAlpha": 10, "phase": "summary"}</script>
+<p>⑨ 結論監査を監査します。決め手はα・k・t1/2の再掲と往復の照合ことです。「見出し値を往復で確かめる」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分けます。Parkerの式がαを、ρcpがkを決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ α5.0000mm²/s、k20.0000W/(m·K)、t1/2 0.11104s、逆算L1.8980mm、k RSS1.7436%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：レーザーフラッシュ法（熱拡散率測定）を監査しました。②Parker半値時間では、αはL²/t1/2にParker係数を掛けた量であることを見ました。③熱伝導率では、αだけではkは決まらずρcpが必要なことを見ました。④厚さ二乗則では、t1/2はL²に比例しαは不変なことを見ました。⑤罠では、二乗・半値・単位・外挿など8つの取り違えを数値で見ました。⑥有限パルス・熱損失・不確かさでは、補正の向きと大きさを見ました。⑦逆算では、t1/2とkからLとαへ戻る往復を見ました。⑧変化と極限では、αの桁と高温と被膜を見ました。⑨結論監査では、見出し値を往復で確かめました。半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="tma-audit-map.html">組み合わせ問題ON：切り分けマップ第225問 熱機械分析（TMA）の監査——ΔL-T図の傾きと交点がガラス転移と熱膨張を切り分ける：切り分けマップ→ガラス状の傾きの監査→ゴム状の傾きと全ΔLの監査→Tg交点の監査→罠の監査→CTE不一致応力の監査→逆算測定→変化と極限の監査→結論監査</a>（ONとは違い、ONはTMAのΔL-T図の傾きと交点によるガラス転移と熱膨張の切り分けの監査で、本問はレーザーフラッシュ法の半値時間と厚さ二乗による熱拡散率と熱伝導率の切り分けの監査です。）</p>
+<p>前問：<a href="tma-audit-map.html">組み合わせ問題ON：切り分けマップ第225問 熱機械分析（TMA）の監査——ΔL-T図の傾きと交点がガラス転移と熱膨張を切り分ける：切り分けマップ→ガラス状の傾きの監査→ゴム状の傾きと全ΔLの監査→Tg交点の監査→罠の監査→CTE不一致応力の監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboLaserFlashAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
