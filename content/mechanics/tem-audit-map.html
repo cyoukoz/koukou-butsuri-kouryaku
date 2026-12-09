@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NX：切り分けマップ第209問 透過電子顕微鏡（TEM）の監査——波長・球面収差・回折・試料厚さが原子像と結晶情報を切り分ける：切り分けマップ→電子波長と相対論の監査→球面収差とシェルツァー分解能の監査→回折とカメラ長の監査→試料厚さ・非弾性散乱と線量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NX：切り分けマップ第209問 透過電子顕微鏡（TEM）の監査——波長・球面収差・回折・試料厚さが原子像と結晶情報を切り分ける：切り分けマップ→電子波長と相対論の監査→球面収差とシェルツァー分解能の監査→回折とカメラ長の監査→試料厚さ・非弾性散乱と線量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>透過電子顕微鏡（TEM）を監査します。設定はモデル値として明記します。加速電圧200.0000 kV、球面収差係数Cs=1.0000 mm、色収差係数Cc=1.5000 mm、収束半角α=10.0000 mrad、カメラ長L=0.8000 m、Si111面間隔d=0.3135 nm、非弾性散乱の平均自由行程Λ=100.0000 nm、検出器画素15.0000 µmです。定数はh=6.62607015×10⁻³⁴ J・s、m=9.1093837015×10⁻³¹ kg、e=1.602176634×10⁻¹⁹ C、c=299792458.0000 m/sを使います。求めるものは、(1) 電子波長と相対論、(2) 球面収差とシェルツァー分解能、(3) 回折とカメラ長、(4) 試料厚さ・非弾性散乱と線量、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、200.0000 kVの波長は<strong>2.5079 pm</strong>、シェルツァー分解能は<strong>0.2339 nm</strong>、Si111回折のRは<strong>6.3998 mm</strong>、厚さ50.0000 nmの無散乱割合は<strong>0.6065</strong>、逆算したdは<strong>0.3135 nm</strong>です。核心は、<strong>波長・球面収差・回折・試料厚さが原子像と結晶情報を切り分ける</strong>という切り分けです。NWとは違い、NWは電子プローブと相互作用体積と信号の脱出深さが表面・組成・元素を切り分ける走査電子顕微鏡（SEM）の監査で、本問は薄い試料を透過した電子の波長・収差・回折・厚さが原子像と結晶情報を切り分ける監査です。NVとは違い、NVはカンチレバーのばね定数と力勾配と接触圧が凹凸と物性を切り分ける監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「分解能は波長そのもの」</strong>という思い込みです。λ=2.5079 pmでもシェルツァー分解能は0.2339 nmあります。2つ目は、<strong>「Csを小さくすれば比例して良くなる」</strong>という思い込みです。分解能はCsの4乗根でしか効きません。3つ目は、<strong>「倍率を上げれば細かく見える」</strong>という思い込みです。画素0.0150 nmは分解能0.2000 nmより細かい空倍率です。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。λが回折と収差の釣り合いを決め、Csが原子像の分解能を決め、カメラ長が結晶情報の読み取りを決め、厚さt/Λが像のぼけを決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>λ（200kV）</td><td>2.5079 pm</td><td>相対論的式</td></tr><tr><td>シェルツァー分解能（Cs=1mm）</td><td>0.2339 nm</td><td>0.66(Csλ³)^(1/4)</td></tr><tr><td>Si111回折R（L=0.8m）</td><td>6.3998 mm</td><td>R=L・2θ</td></tr><tr><td>無散乱割合（t=50nm）</td><td>0.6065</td><td>exp(-t/Λ)</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="sem-audit-map.html">組み合わせ問題NW：切り分けマップ第208問 走査電子顕微鏡（SEM）の監査——電子プローブと相互作用体積と信号の脱出深さが表面・組成・元素を切り分ける：切り分けマップ→電子波長とプローブの監査→相互作用体積（KO飛程）の監査→SE/BSE信号と脱出深さ・Zコントラストの監査→EDS過電圧と計数・走査の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NWとは違い、NWは電子プローブを走査して出てくる信号で表面・組成・元素を読む監査で、本問は薄い試料を透過した電子で原子像と結晶情報を読む監査です。電子波長と収差が分解能を決める点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で電子波長と相対論を監査します。③で球面収差とシェルツァー分解能を監査します。④で回折とカメラ長を監査します。⑤で試料厚さ・非弾性散乱と線量を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。λ・d・R・t/Λという橋渡し量が8つの監査をつなぎます。λ→d→R→t/Λと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②電子波長と相対論の監査</td><td>λは相対論的式</td><td>λ=2.5079 pm</td></tr>
+<tr><td>③球面収差とシェルツァーの監査</td><td>dはCs^(1/4)λ^(3/4)</td><td>d=0.2339 nm</td></tr>
+<tr><td>④回折とカメラ長の監査</td><td>R=L・2θ、θ=λ/(2d)</td><td>R=6.3998 mm</td></tr>
+<tr><td>⑤試料厚さと線量の監査</td><td>無散乱はexp(-t/Λ)</td><td>t=50nmで0.6065</td></tr>
+<tr><td>⑥グラフの監査</td><td>λ減少・4乗根・指数・比例</td><td>無散乱0.3679</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>0.0025対0.2339</td></tr>
+<tr><td>⑧逆算測定</td><td>d=λL/R</td><td>逆算d=0.3135 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Cs補正でpm級へ</td><td>Cs=1µmで41.5940 pm</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-temAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。電子波長と相対論2.5079、球面収差とシェルツァー0.2339、回折とカメラ長6.3998、試料厚さと線量0.6065、グラフ0.3679、罠0.0025、逆算0.3135、変化41.5940と橋渡し量の棒（λ・d・R・t/Λ）。"></svg>
+<script type="application/json" id="scene-temAuditMap-map">{"type": "temAuditMap", "vKv": 200, "csMm": 1, "ccMm": 1.5, "alphaMrad": 10, "camLM": 0.8, "dSiNm": 0.3135, "mfpNm": 100, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 電子波長と相対論の監査：200kVでは相対論補正が9%級</h2>
+<p>電子波長と相対論を監査します。TEM（透過電子顕微鏡）では、薄い試料を透過した電子をレンズで拡大して原子像を見て、回折図形から結晶情報を読みます。加速電圧200.0000 kVの電子の波長は相対論的式λ=h/√(2meV(1+eV/(2mc²)))で2.5079 pmです。100.0000 kVでは3.7014 pm、300.0000 kVでは1.9687 pmで、100.0000 kVと300.0000 kVのλ比は1.8801倍です。非相対論式では200.0000 kVで2.7424 pmとなり、9.3478%大きく出ます。200.0000 kVのγは1.3914、β=v/cは0.6953で、光速の7割近くまで加速されているため相対論補正を落とせません。しかし分解能はλそのものではありません。λ=2.5079 pmは0.0025 nmにすぎず、次の③で見るように収差との釣り合いが分解能を決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>λ（相対論）</td><td>100kVで3.7014、200kVで2.5079、300kVで1.9687 pm</td><td>h/√(2meV(1+eV/(2mc²)))</td></tr><tr><td>λ（非相対論・200kV）</td><td>2.7424 pm（9.3478%ずれ）</td><td>相対論補正を落とした値</td></tr><tr><td>γ・β（200kV）</td><td>γ=1.3914、β=0.6953</td><td>γ=1+eV/(mc²)</td></tr><tr><td>λ比</td><td>100kV/300kVで1.8801倍</td><td>電圧3倍でλは半分以下</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temAuditMap-wavelength" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電子波長と相対論の監査。λは3.7014・2.5079・1.9687pm、非相対論2.7424pm・ずれ9.3478%、γ1.3914・β0.6953・λ比1.8801。"></svg>
+<script type="application/json" id="scene-temAuditMap-wavelength">{"type": "temAuditMap", "vKv": 200, "csMm": 1, "ccMm": 1.5, "alphaMrad": 10, "camLM": 0.8, "dSiNm": 0.3135, "mfpNm": 100, "phase": "wavelength"}</script>
+<p>電子波長と相対論の監査を監査します。決め手は「200kVでは相対論補正が9%級」ことです。2.5079 pmと9.3478%という判定が監査点です。監査の手順は「相対論補正を入れたか」です。次の③では、球面収差とシェルツァー分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：λは200.0000 kVで2.5079 pm、γは1.3914、βは0.6953です。次の③では、球面収差とシェルツァー分解能を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② λは100.0000kVで3.7014pm・200.0000kVで2.5079pm・300.0000kVで1.9687pm、非相対論では2.7424pmで9.3478%ずれ、γ=1.3914・β=0.6953、λ比1.8801倍を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 球面収差とシェルツァー分解能の監査：dはCsの4乗根でしか効かない</h2>
+<p>球面収差とシェルツァー分解能を監査します。対物レンズの球面収差Csと回折の釣り合いで決まるシェルツァー分解能はd=0.66(Csλ³)^(1/4)で、200.0000 kVではCs=0.5000 mmで0.1967 nm、1.0000 mmで0.2339 nm、2.0000 mmで0.2782 nmです。dはCs^(1/4)λ^(3/4)に比例するので、Csを16.0000倍にしてもdは2.0000倍の0.4678 nmにしかなりません。最適デフォーカスΔf=-1.2√(Csλ)はCs=1.0000 mmで-60.0951 nmです。Cs補正器でCsを10.0000 µmまで下げるとdは73.9658 pm、1.0000 µmでは41.5940 pmとpm級に入ります。色収差のぼけdc=Cc・α・(ΔE/E)はCc=1.5000 mm、α=10.0000 mrad、E=200.0000 keVで、ΔE=0.3000 eVで22.5000 pm、0.7000 eVで52.5000 pm、2.0000 eVで150.0000 pmです。試料の縁に出るフレネルフリンジ幅√(λ|Δf|)はΔf=50.0000 nmで0.3541 nm、100.0000 nmで0.5008 nmで、これはデフォーカスの人工物であって原子の位置ではありません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>シェルツァーd</td><td>Cs0.5mmで0.1967、1.0mmで0.2339、2.0mmで0.2782 nm</td><td>0.66(Csλ³)^(1/4)</td></tr><tr><td>Cs補正・最適Δf</td><td>10µmで73.9658 pm、1µmで41.5940 pm、Δf=-60.0951 nm</td><td>-1.2√(Csλ)</td></tr><tr><td>色収差dc</td><td>ΔE0.3eVで22.5000、0.7eVで52.5000、2.0eVで150.0000 pm</td><td>Cc・α・(ΔE/E)</td></tr><tr><td>フレネルフリンジ</td><td>Δf50nmで0.3541、100nmで0.5008 nm</td><td>√(λ|Δf|)、人工物</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temAuditMap-scherzer" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="球面収差とシェルツァー分解能の監査。dは0.1967・0.2339・0.2782nm、Cs補正73.9658・41.5940pm・|Δf|60.0951nm、色収差150.0000pm・フリンジ0.5008・0.3541nm。"></svg>
+<script type="application/json" id="scene-temAuditMap-scherzer">{"type": "temAuditMap", "vKv": 200, "csMm": 1, "ccMm": 1.5, "alphaMrad": 10, "camLM": 0.8, "dSiNm": 0.3135, "mfpNm": 100, "phase": "scherzer"}</script>
+<p>球面収差とシェルツァー分解能の監査を監査します。決め手は「dはCsの4乗根でしか効かない」ことです。0.2339 nmと41.5940 pmという判定が監査点です。監査の手順は「λを分解能と取り違えていないか」です。次の④では、回折とカメラ長を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：シェルツァーdはCs=1.0000 mmで0.2339 nm、最適Δfは-60.0951 nmです。次の④では、回折とカメラ長を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ dはCs=0.5000mmで0.1967nm・1.0000mmで0.2339nm・2.0000mmで0.2782nm、Cs16.0000倍でも0.4678nm、最適Δf=-60.0951nm、Cs補正10.0000µmで73.9658pm・1.0000µmで41.5940pm、色収差は22.5000・52.5000・150.0000pm、フリンジは0.3541・0.5008nmを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 回折とカメラ長の監査：R=L・2θが結晶情報を読む</h2>
+<p>回折とカメラ長を監査します。結晶試料ではブラッグ回折θ=λ/(2d)で電子が曲げられ、カメラ長Lの検出器上で中心からR=L・2θの位置に回折スポットが出ます。Si111面間隔d=0.3135 nm、200.0000 kVではθ=3.9999 mrad、2θ=7.9998 mrad、L=0.8000 mでR=6.3998 mmです。カメラ定数λLは、λをnm、Lをmmで書くと2.0063 mm・nmで、d=λL/Rの形で面間隔へ戻ります。逆格子の大きさg=1/dは3.1898 /nmです。RはLに比例し、L=0.4000 mで3.1999 mm、1.6000 mで12.7997 mmです。θと2θを取り違えるとRは半分の3.1999 mmになってしまいます。原子像が実空間の情報なら、回折図形は逆空間の結晶情報です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>回折角とR</td><td>θ=3.9999 mrad、2θ=7.9998 mrad、R=6.3998 mm</td><td>θ=λ/(2d)、R=L・2θ</td></tr><tr><td>カメラ定数・g・d</td><td>λL=2.0063 mm・nm、g=3.1898 /nm、d=0.3135 nm</td><td>d=λL/R、g=1/d</td></tr><tr><td>RのL比例</td><td>L0.4mで3.1999、0.8mで6.3998、1.6mで12.7997 mm</td><td>RはLに比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temAuditMap-diffraction" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="回折とカメラ長の監査。θ3.9999・2θ7.9998mrad・R6.3998mm、λL2.0063mm・nm・g3.1898/nm・d0.3135nm、Rは3.1999・6.3998・12.7997mm。"></svg>
+<script type="application/json" id="scene-temAuditMap-diffraction">{"type": "temAuditMap", "vKv": 200, "csMm": 1, "ccMm": 1.5, "alphaMrad": 10, "camLM": 0.8, "dSiNm": 0.3135, "mfpNm": 100, "phase": "diffraction"}</script>
+<p>回折とカメラ長の監査を監査します。決め手は「R=L・2θ」ことです。6.3998 mmと2.0063 mm・nmという判定が監査点です。監査の手順は「θと2θを取り違えていないか」です。次の⑤では、試料厚さ・非弾性散乱と線量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：RはL=0.8000 mで6.3998 mm、λLは2.0063 mm・nm、gは3.1898 /nmです。次の⑤では、試料厚さ・非弾性散乱と線量を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ θ=3.9999mrad・2θ=7.9998mrad・R=6.3998mm、λL=2.0063mm・nm・g=3.1898/nm・d=0.3135nm、RはL=0.4000mで3.1999mm・1.6000mで12.7997mmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 試料厚さ・非弾性散乱と線量の監査：厚さは指数で、線量は面積で効く</h2>
+<p>試料厚さ・非弾性散乱と線量を監査します。非弾性散乱の平均自由行程Λ=100.0000 nmのモデルでは、散乱されずに透過する割合はexp(-t/Λ)で、t=20.0000 nmで0.8187、50.0000 nmで0.6065、100.0000 nmで0.3679、200.0000 nmで0.1353しか残りません。EELSのlog-ratio法ではt/Λ=ln(It/I0)で、強度比It/I0=1.6487ならt/Λ=0.5000、2.7183なら1.0000と厚さへ戻ります。線量は電流を照射面積で割ったもので、1.0000 nAを直径1.0000 µmの円に当てると79.4694 e/Å2/s、100.0000 pAを直径100.0000 nmの円に当てると794.6936 e/Å2/sです。電流は1/10でも直径が1/10で面積が1/100になるため、線量は10.0000倍になります。標本化側では検出器画素15.0000 µmに対して、倍率50000.0000倍で画素は0.3000 nm/px、200000.0000倍で0.0750 nm/px、1000000.0000倍で0.0150 nm/pxです。分解能0.2000 nmのナイキスト条件は画素0.1000 nm以下、すなわち倍率150000.0000倍以上で、それ以上の倍率は情報を増やさない空倍率です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>無散乱割合</td><td>t20nmで0.8187、50nmで0.6065、100nmで0.3679、200nmで0.1353</td><td>exp(-t/100nm)</td></tr><tr><td>EELS log-ratio</td><td>比1.6487でt/Λ=0.5000、比2.7183で1.0000</td><td>t/Λ=ln(It/I0)</td></tr><tr><td>線量</td><td>79.4694と794.6936 e/Å2/s（10.0000倍）</td><td>電流/面積</td></tr><tr><td>画素とナイキスト</td><td>0.3000・0.0750・0.0150 nm/px、必要倍率150000.0000倍</td><td>画素15µm/倍率</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temAuditMap-thickness" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="試料厚さ・非弾性散乱と線量の監査。無散乱は0.8187・0.6065・0.3679、EELS比1.6487・2.7183・無散乱0.1353、線量79.4694・794.6936e/Å2/s・画素0.0750nm。"></svg>
+<script type="application/json" id="scene-temAuditMap-thickness">{"type": "temAuditMap", "vKv": 200, "csMm": 1, "ccMm": 1.5, "alphaMrad": 10, "camLM": 0.8, "dSiNm": 0.3135, "mfpNm": 100, "phase": "thickness"}</script>
+<p>試料厚さ・非弾性散乱と線量の監査を監査します。決め手は「厚さは指数で、線量は面積で効く」ことです。0.1353と794.6936 e/Å2/sという判定が監査点です。監査の手順は「直径と面積を取り違えていないか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：無散乱割合はt=50.0000 nmで0.6065、線量は794.6936 e/Å2/s、必要倍率は150000.0000倍です。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 無散乱はt=20.0000nmで0.8187・50.0000nmで0.6065・100.0000nmで0.3679・200.0000nmで0.1353、EELS比1.6487でt/Λ=0.5000・2.7183で1.0000、線量79.4694と794.6936e/Å2/sで10.0000倍、画素0.3000・0.0750・0.0150nm/px、ナイキスト0.1000nm・必要倍率150000.0000倍を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：λ減少・4乗根・指数・比例の形</h2>
+<p>グラフを監査します。Aはλ-加速電圧図で、100.0000 kVで3.7014 pm、200.0000 kVで2.5079 pm、300.0000 kVで1.9687 pmと減り、破線は非相対論の誤りの線です。Bはシェルツァーd-Cs図で、Cs=0.5000 mmで0.1967 nm、1.0000 mmで0.2339 nm、2.0000 mmで0.2782 nmと4乗根で緩やかに増え、破線はCs比例の誤りの線です。Cは無散乱割合-厚さ図で、t=20.0000 nmで0.8187、50.0000 nmで0.6065、100.0000 nmで0.3679と指数で減ります。Dは回折R-カメラ長図で、L=0.4000 mで3.1999 mm、0.8000 mで6.3998 mm、1.6000 mで12.7997 mmと比例します。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: λ-電圧</td><td>3.7014・2.5079・1.9687 pm</td><td>相対論、破線は非相対論の誤り</td></tr><tr><td>B: d-Cs</td><td>0.1967・0.2339・0.2782 nm</td><td>4乗根、破線は比例の誤り</td></tr><tr><td>C: 無散乱-t</td><td>0.8187・0.6065・0.3679</td><td>指数で減少</td></tr><tr><td>D: R-L</td><td>3.1999・6.3998・12.7997 mm</td><td>比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはλ（3.7014・2.5079・1.9687）、Bはシェルツァーd（0.1967・0.2339・0.2782）、Cは無散乱（0.8187・0.6065・0.3679）、Dは回折R（3.1999・6.3998・12.7997）。"></svg>
+<script type="application/json" id="scene-temAuditMap-graph">{"type": "temAuditMap", "vKv": 200, "csMm": 1, "ccMm": 1.5, "alphaMrad": 10, "camLM": 0.8, "dSiNm": 0.3135, "mfpNm": 100, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aのλ減少、Bの4乗根、Cの指数、Dの比例の判定が監査点です。監査の手順は「破線が誤りの線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点2.5079 pm、Bの点0.2339 nm、Cの点0.3679、Dの点6.3998 mmです。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはλ3.7014・2.5079・1.9687pmの減少、Bはd0.1967・0.2339・0.2782nmの4乗根、Cは無散乱0.8187・0.6065・0.3679の指数、DはR3.1999・6.3998・12.7997mmの比例を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：λ・比例・倍率の取り違え</h2>
+<p>罠を監査します。罠①は分解能をλ=0.0025 nmとみなすことです。正しくはシェルツァー分解能0.2339 nmです。罠②は200.0000 kVで非相対論λ=2.7424 pmを使うことです。正しくは2.5079 pmです。罠③はCs16.0000倍でdも16.0000倍の3.7424 nmになるとみなすことです。正しくは4乗根で2.0000倍の0.4678 nmです。罠④はθを2θと誤ってR=3.1999 mmとすることです。正しくは6.3998 mmです。罠⑤は厚さ200.0000 nmでも全て無散乱で透過するとみなすことです。正しくは0.1353です。罠⑥は電流1/10だから線量も1/10の7.9469 e/Å2/sとみなすことです。正しくは面積1/100で794.6936 e/Å2/sです。罠⑦は倍率を上げれば分解能が上がるとみなすことです。画素0.0150 nmは分解能0.2000 nmより細かく、空倍率です。罠⑧はフレネルフリンジ幅0.5008 nmを分解能とみなすことです。正しくはデフォーカスの人工物で、分解能は0.2339 nmです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①分解能=λ</td><td>0.0025（正0.2339）</td><td>nm</td></tr><tr><td>②非相対論λ</td><td>2.7424（正2.5079）</td><td>pm、200kV</td></tr><tr><td>③Cs16倍でd16倍</td><td>3.7424（正0.4678）</td><td>nm</td></tr><tr><td>④θを2θと誤る</td><td>3.1999（正6.3998）</td><td>R、mm</td></tr><tr><td>⑤厚くても全透過</td><td>1.0000（正0.1353）</td><td>t=200nmの無散乱割合</td></tr><tr><td>⑥電流1/10で線量1/10</td><td>7.9469（正794.6936）</td><td>e/Å2/s</td></tr><tr><td>⑦空倍率</td><td>0.0150（正0.2000）</td><td>画素nm対分解能nm</td></tr><tr><td>⑧フリンジ=分解能</td><td>0.5008（正0.2339）</td><td>nm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.0025対0.2339、②2.7424対2.5079、③3.7424対0.4678、④3.1999対6.3998、⑤1.0000対0.1353、⑥7.9469対794.6936、⑦0.0150対0.2000、⑧0.5008対0.2339。"></svg>
+<script type="application/json" id="scene-temAuditMap-trap">{"type": "temAuditMap", "vKv": 200, "csMm": 1, "ccMm": 1.5, "alphaMrad": 10, "camLM": 0.8, "dSiNm": 0.3135, "mfpNm": 100, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。λ・比例・倍率という取り違えの種類の往復が監査点です。監査の手順は「4乗根と面積と2θを見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは0.0025・2.7424、正しい値は0.2339・2.5079です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 分解能=λ0.0025nm（正0.2339nm）、非相対論λ2.7424pm（正2.5079pm）、Cs16.0000倍でd16.0000倍3.7424nm（正0.4678nm）、θを2θと誤るR3.1999mm（正6.3998mm）、厚くても全透過1.0000（正0.1353）、電流1/10で線量1/10の7.9469e/Å2/s（正794.6936e/Å2/s）、空倍率0.0150nm（正0.2000nm）、フリンジ=分解能0.5008nm（正0.2339nm）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：Rからdへ、EELS比からtへ、画素から倍率へ戻る</h2>
+<p>逆算測定を監査します。回折スポットがR=6.3998 mmと測られたとき、カメラ定数λL=2.0063 mm・nmからd=λL/R=0.3135 nmと面間隔へ戻ります。EELS比It/I0=1.6487と測られたとき、t/Λ=ln(1.6487)=0.5000、Λ=100.0000 nmならt=50.0000 nmと厚さへ戻ります。分解能0.2000 nmのナイキスト画素0.1000 nmから必要倍率は150000.0000倍、画素0.0750 nm・倍率200000.0000倍からは検出器画素15.0000 µmへ戻ります。往復で元の条件に戻ることが監査です。ただしRからの逆算はλLが校正済みであることが前提で、未校正ではdとカメラ定数を分離できません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>dの逆算</td><td>R6.3998 mm→0.3135 nm</td><td>d=λL/R</td></tr><tr><td>tの逆算</td><td>比1.6487→t/Λ=0.5000→50.0000 nm</td><td>t=Λ・ln(It/I0)</td></tr><tr><td>倍率の逆算</td><td>画素0.1000 nm→150000.0000倍</td><td>15µm/画素</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。R6.3998mm・EELS比1.6487・2.7183、逆算d0.3135nm・t50.0000nm・必要倍率150000.0000倍、λL2.0063・g3.1898・画素0.0750nm。"></svg>
+<script type="application/json" id="scene-temAuditMap-inverse">{"type": "temAuditMap", "vKv": 200, "csMm": 1, "ccMm": 1.5, "alphaMrad": 10, "camLM": 0.8, "dSiNm": 0.3135, "mfpNm": 100, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。Rからdへ戻る往復が監査点です。監査の手順は「λLが校正済みという前提を言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のdは0.3135 nm、tは50.0000 nm、必要倍率は150000.0000倍です。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ R6.3998mmからd=0.3135nm、EELS比1.6487からt/Λ=0.5000・t=50.0000nm、画素0.1000nmから必要倍率150000.0000倍、画素0.0750nmから検出器画素15.0000µmを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：Cs→0でも色収差と回折が残る</h2>
+<p>変化と極限を監査します。加速電圧を100.0000 kVから300.0000 kVへ上げるとλは3.7014 pmから1.9687 pmへ、比1.8801倍で短くなります。Cs補正でCsを1.0000 mmから10.0000 µm、1.0000 µmへ下げるとdは233.9004 pmから73.9658 pm、41.5940 pmへ進みますが、Cs→0の極限でも色収差のぼけ（ΔE=0.3000 eVで22.5000 pm、2.0000 eVで150.0000 pm）と回折が残るため、分解能は0にはなりません。ΔE→0では色収差のぼけは0へ近づきます。厚さの極限ではt/Λ→∞で無散乱割合は0へ近づき、t=200.0000 nmでも0.1353しか残りません。倍率M→∞では画素は0へ近づきますが、分解能0.2000 nmを超える情報は増えず空倍率になります。どの量を動かしても、λ・d・R・t/Λという橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電圧の変化</td><td>λは3.7014から1.9687 pm、比1.8801倍</td><td>100kVから300kV</td></tr><tr><td>Cs補正の変化</td><td>dは233.9004・73.9658・41.5940 pm</td><td>Cs1mm・10µm・1µm</td></tr><tr><td>極限</td><td>色収差22.5000・150.0000 pm、無散乱0.1353</td><td>Cs→0でも残る、t/Λ→∞で0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-temAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。λ3.7014・1.9687pm・比1.8801、d73.9658・41.5940・233.9004pm、色収差22.5000・150.0000pm・無散乱0.1353。"></svg>
+<script type="application/json" id="scene-temAuditMap-vary">{"type": "temAuditMap", "vKv": 200, "csMm": 1, "ccMm": 1.5, "alphaMrad": 10, "camLM": 0.8, "dSiNm": 0.3135, "mfpNm": 100, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。Cs=1.0000 µmで41.5940 pmという判定と、t/Λ→∞の往復が監査点です。監査の手順は「電圧・Cs・厚さ・倍率のどれを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：波長・球面収差・回折・試料厚さが原子像と結晶情報を切り分けます。λとCsが分解能を決め、カメラ長が結晶情報を決め、厚さが像のぼけを決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ λは100.0000kVで3.7014pmから300.0000kVで1.9687pmへ比1.8801倍、dはCs1.0000mmで233.9004pm・10.0000µmで73.9658pm・1.0000µmで41.5940pm、色収差は22.5000・150.0000pmでCs→0でも残り、無散乱はt=200.0000nmで0.1353、M→∞は空倍率を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：透過電子顕微鏡（TEM）を監査しました。②電子波長と相対論では、200kVでは相対論補正が9%級であることを見ました。③球面収差とシェルツァー分解能では、dはCsの4乗根でしか効かないことを見ました。④回折とカメラ長では、R=L・2θが結晶情報を読むことを見ました。⑤試料厚さ・非弾性散乱と線量では、厚さは指数で、線量は面積で効くことを見ました。⑥グラフでは、λ減少・4乗根・指数・比例の形を見ました。⑦罠では、λ・比例・倍率など8つの取り違えを数値で見ました。⑧逆算では、Rからdへ、EELS比からtへ、画素から倍率へ戻る往復を見ました。⑨変化と極限では、Cs→0でも色収差と回折が残ることを見ました。波長・球面収差・回折・試料厚さが原子像と結晶情報を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="sem-audit-map.html">組み合わせ問題NW：切り分けマップ第208問 走査電子顕微鏡（SEM）の監査——電子プローブと相互作用体積と信号の脱出深さが表面・組成・元素を切り分ける：切り分けマップ→電子波長とプローブの監査→相互作用体積（KO飛程）の監査→SE/BSE信号と脱出深さ・Zコントラストの監査→EDS過電圧と計数・走査の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NWとは違い、NWは電子プローブを走査して出てくる信号で表面・組成・元素を読む監査で、本問は薄い試料を透過した電子で原子像と結晶情報を読む監査です。電子波長と収差が分解能を決める点は共通です）</p>
+<p>前問：<a href="sem-audit-map.html">組み合わせ問題NW：切り分けマップ第208問 走査電子顕微鏡（SEM）の監査——電子プローブと相互作用体積と信号の脱出深さが表面・組成・元素を切り分ける：切り分けマップ→電子波長とプローブの監査→相互作用体積（KO飛程）の監査→SE/BSE信号と脱出深さ・Zコントラストの監査→EDS過電圧と計数・走査の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTemAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
