@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OF：切り分けマップ第217問 蛍光X線分析（XRF）の監査——励起しきい値と蛍光収率と吸収深さが元素と濃度を切り分ける：切り分けマップ→励起しきい値の監査→蛍光収率と特性線の監査→吸収と脱出深さの監査→計数統計と定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OF：切り分けマップ第217問 蛍光X線分析（XRF）の監査——励起しきい値と蛍光収率と吸収深さが元素と濃度を切り分ける：切り分けマップ→励起しきい値の監査→蛍光収率と特性線の監査→吸収と脱出深さの監査→計数統計と定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>蛍光X線分析（XRF）を監査します。設定はモデル値として明記します。hc=12.40 keV・Å、入射は20.0000 keV、Fe K吸収端は7.1100 keV、特性線はFe Kα6.4000・Fe Kβ7.0600・Cu Kα8.0400・Zn Kα8.6300 keV、蛍光収率ωK=0.3400、Kαの割合は0.8800、質量吸収係数(μ/ρ)=60.0000 cm²/g、密度ρ=7.8700 g/cm³、取り出し角は45°、検出器FWHMは130.0000 eV、計数は100 sで総計数62500・背景2500カウント、感度は120.0000 cps/wt%、マトリクス補正係数は1.2500です。求めるものは、(1) 励起しきい値、(2) 蛍光収率と特性線、(3) 吸収と脱出深さ、(4) 計数統計と定量、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、過電圧Uは<strong>2.8129</strong>、蛍光収率は<strong>0.3400</strong>、有効深さは<strong>14.9747 µm</strong>、正味の相対σは<strong>0.4249%</strong>、補正後の濃度は<strong>6.2500 wt%</strong>です。核心は、<strong>励起しきい値と蛍光収率と吸収深さが元素と濃度を切り分ける</strong>という切り分けです。OEとは違い、OEはWDSのブラッグ回折による波長振り分けの監査で、本問はXRFの励起しきい値と蛍光収率と吸収深さによる元素と濃度の切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「K端未満でもKαが出る」</strong>という思い込みです。7.0000 keVはK端7.1100 keV未満でFe K蛍光は出ません。2つ目は、<strong>「空孔の全部が蛍光になる」</strong>という思い込みです。蛍光収率は0.3400で、残り0.6600はオージェ過程です。3つ目は、<strong>「厚くすれば信号が比例して増える」</strong>という思い込みです。脱出割合は50 µmで0.9645、100 µmで0.9987と飽和します。</p>
+
+<p><strong>モデルの明記：</strong>hc=12.40 keV・Å、特性線エネルギー、蛍光収率、吸収係数、感度、マトリクス補正係数はすべてモデルで、普遍定数ではありません。光電断面積の(E端/E)³も端より上でのモデル近似です。E端が励起を決め、ωKが蛍光を決め、μeffが深さを決め、σが定量を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>過電圧U</td><td>2.8129</td><td>20.0000/7.1100</td></tr><tr><td>蛍光収率ωK</td><td>0.3400</td><td>オージェ0.6600</td></tr><tr><td>有効深さ</td><td>14.9747 µm</td><td>μeff667.7916 cm⁻¹</td></tr><tr><td>正味の相対σ</td><td>0.4249%</td><td>σ254.9510カウント</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="wds-audit-map.html">組み合わせ問題OE：切り分けマップ第216問 波長分散型X線分光（WDS）の監査——ブラッグ角と分光結晶とローランド円が波長と元素と微量定量を切り分ける：切り分けマップ→波長とブラッグ角の監査→分光結晶と走査範囲の監査→ピーク分離と分解能の監査→計数統計と定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OEとは違い、OEはWDSのブラッグ回折による波長振り分けの監査で、本問はXRFの励起しきい値と蛍光収率と吸収深さによる元素と濃度の切り分けの監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で励起しきい値を監査します。③で蛍光収率と特性線を監査します。④で吸収と脱出深さを監査します。⑤で計数統計と定量を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。E端・ωK・μeff・σという橋渡し量が8つの監査をつなぎます。E端→ωK→μeff→σと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②励起しきい値の監査</td><td>U=E/E端、σは(E端/E)³</td><td>U=2.8129</td></tr>
+<tr><td>③蛍光収率と特性線の監査</td><td>ωKとKα割合</td><td>ωK0.3400</td></tr>
+<tr><td>④吸収と脱出深さの監査</td><td>μeff=μ/sin45°</td><td>有効深さ14.9747 µm</td></tr>
+<tr><td>⑤計数統計と定量の監査</td><td>σ=√(総計数+背景)、補正</td><td>相対σ0.4249%</td></tr>
+<tr><td>⑥グラフの監査</td><td>しきい値・飽和・直線・指数減衰</td><td>脱出0.9645</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>7.0000対7.1100</td></tr>
+<tr><td>⑧逆算測定</td><td>E=12.40/λ</td><td>逆算6.4000 keV</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>端未満では蛍光なし</td><td>U5.6259</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-xrfAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。過電圧2.8129、蛍光収率0.3400、有効深さ14.9747、相対σ0.4249、脱出0.9645、罠7.0000、逆算6.4000、変化5.6259と橋渡し量の棒（E端・ωK・μeff・σ）。"></svg>
+<script type="application/json" id="scene-xrfAuditMap-map">{"type": "xrfAuditMap", "eIncKev": 20, "edgeKev": 7.11, "fwhmEv": 130, "takeoffDeg": 45, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 励起しきい値の監査：K端を超えて初めてK空孔ができる</h2>
+<p>励起しきい値を監査します。hc=12.40 keV・Åのモデルでは入射20.0000 keVの波長はλ=12.40/20.0000=0.6200 Åです。Fe K吸収端7.1100 keVに対する過電圧はU=20.0000/7.1100=2.8129、余りは12.8900 keVで、これは放出される光電子の運動エネルギーです。入射がK端を超えて初めてK殻に空孔ができます。光電断面積は、端より上ではσが(E端/E)³に比例するというモデル近似で監査します。相対値は20.0000 keVで0.0449、10.0000 keVで0.3594、その比は8.0000です。エネルギーを上げるほど励起はできても断面積は小さくなります。Fe Kα6.4000 keVはλ=1.9375 Å、Fe Kβ7.0600 keVはλ=1.7564 Åです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>入射とK端</td><td>20.0000 keV・λ0.6200 Å・K端7.1100 keV</td><td>U=2.8129、余り12.8900 keV</td></tr><tr><td>断面積モデル</td><td>σ相対は10keVで0.3594・20keVで0.0449</td><td>比8.0000、(E端/E)³のモデル近似</td></tr><tr><td>特性線の波長</td><td>Fe Kα1.9375 Å・Fe Kβ1.7564 Å</td><td>λ=12.40/E</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrfAuditMap-excitation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="励起しきい値の監査。入射20.0000・K端7.1100・余り12.8900keV、U2.8129・σ相対0.3594・0.0449、λ0.6200・1.9375・1.7564Å。"></svg>
+<script type="application/json" id="scene-xrfAuditMap-excitation">{"type": "xrfAuditMap", "eIncKev": 20, "edgeKev": 7.11, "fwhmEv": 130, "takeoffDeg": 45, "phase": "excitation"}</script>
+<p>励起しきい値の監査を監査します。決め手は「K端を超えて初めてK空孔ができる」ことです。U=2.8129とσ相対0.0449という判定が監査点です。監査の手順は「入射とK端の大小を言ったか」です。次の③では、蛍光収率と特性線を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：Fe K端は7.1100 keV、過電圧Uは2.8129です。次の③では、蛍光収率と特性線を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 入射20.0000keV・λ0.6200Å、Fe K端7.1100keV・U2.8129・余り12.8900keV、σ相対は10keVで0.3594・20keVで0.0449・比8.0000、Fe Kαλ1.9375Å・Fe Kβλ1.7564Åを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 蛍光収率と特性線の監査：空孔の全部が蛍光にはならない</h2>
+<p>蛍光収率と特性線を監査します。Feの蛍光収率ωK=0.3400はモデル値で、残り0.6600はオージェ過程へ行きます。蛍光とオージェの比は0.5152です。K空孔10000個あたり、蛍光は3400個、そのうちKαの割合0.8800からKαは2992個、Kβは408個、オージェは6600個です。Kα6.4000 keVとKβ7.0600 keVの間隔は660.0000 eVで、検出器FWHM130.0000 eVに対する分離比は5.0769です。Cu Kα8.0400 keVとZn Kα8.6300 keVの間隔590.0000 eVでも分離比は4.5385です。K端7.1100 keVとKα6.4000 keVの差は0.7100 keVで、KαのエネルギーはK端そのものではありません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>蛍光収率</td><td>ωK0.3400・オージェ0.6600・比0.5152</td><td>モデル値</td></tr><tr><td>10000個あたり</td><td>蛍光3400・Kα2992・Kβ408・オージェ6600</td><td>Kα割合0.8800</td></tr><tr><td>線の分離</td><td>Fe間隔660.0000 eV・比5.0769</td><td>Cu-Zn間隔590.0000 eV・比4.5385、FWHM130.0000 eV</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrfAuditMap-yield" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="蛍光収率と特性線の監査。ωK0.3400・オージェ0.6600・比0.5152、蛍光3400.0000・Kα2992.0000・Kβ408.0000、間隔660.0000・590.0000・FWHM130.0000eV。"></svg>
+<script type="application/json" id="scene-xrfAuditMap-yield">{"type": "xrfAuditMap", "eIncKev": 20, "edgeKev": 7.11, "fwhmEv": 130, "takeoffDeg": 45, "phase": "yield"}</script>
+<p>蛍光収率と特性線の監査を監査します。決め手は「空孔の全部が蛍光にはならない」ことです。ωK=0.3400と分離比5.0769という判定が監査点です。監査の手順は「オージェへの振り分けを入れたか」です。次の④では、吸収と脱出深さを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：蛍光収率ωKは0.3400、Kαは10000個あたり2992個です。次の④では、吸収と脱出深さを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ωK0.3400・オージェ0.6600・比0.5152、10000個あたり蛍光3400・Kα2992・Kβ408・オージェ6600、Fe間隔660.0000eV・分離比5.0769、Cu-Zn間隔590.0000eV・比4.5385、K端-Kα0.7100keVを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 吸収と脱出深さの監査：見えるのは表面近くの層だけ</h2>
+<p>吸収と脱出深さを監査します。質量吸収係数(μ/ρ)=60.0000 cm²/g、密度ρ=7.8700 g/cm³のモデルではμ=472.2000 cm⁻¹、減衰長1/μは21.1775 µmです。取り出し角45°では経路が伸び、μeff=μ/sin45°=667.7916 cm⁻¹、有効深さは14.9747 µm、99%が吸収される深さは68.9612 µmです。厚さtの層から脱出する割合1-exp(-μeff t)は、t=10 µmで0.4872、50 µmで0.9645、100 µmで0.9987です。厚さを50 µmから100 µmへ倍にしても比は1.0355しか増えません。信号は表面近くの層で決まります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>吸収係数</td><td>μ472.2000 cm⁻¹・μeff667.7916 cm⁻¹</td><td>(μ/ρ)60.0000 cm²/g・ρ7.8700 g/cm³、45°</td></tr><tr><td>深さ</td><td>減衰長21.1775 µm・有効深さ14.9747 µm</td><td>99%深さ68.9612 µm</td></tr><tr><td>脱出割合</td><td>10µmで0.4872・50µmで0.9645・100µmで0.9987</td><td>100/50の比1.0355</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrfAuditMap-absorption" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="吸収と脱出深さの監査。μ472.2000・μeff667.7916・μ/ρ60.0000、減衰長21.1775・有効深さ14.9747・99%深さ68.9612µm、脱出0.4872・0.9645・0.9987。"></svg>
+<script type="application/json" id="scene-xrfAuditMap-absorption">{"type": "xrfAuditMap", "eIncKev": 20, "edgeKev": 7.11, "fwhmEv": 130, "takeoffDeg": 45, "phase": "absorption"}</script>
+<p>吸収と脱出深さの監査を監査します。決め手は「見えるのは表面近くの層だけ」ことです。有効深さ14.9747 µmと脱出割合0.9645という判定が監査点です。監査の手順は「取り出し角で経路を伸ばしたか」です。次の⑤では、計数統計と定量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：μeffは667.7916 cm⁻¹、有効深さは14.9747 µmです。次の⑤では、計数統計と定量を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ μ472.2000cm⁻¹・減衰長21.1775µm、45°でμeff667.7916cm⁻¹・有効深さ14.9747µm・99%深さ68.9612µm、脱出割合は10µmで0.4872・50µmで0.9645・100µmで0.9987・比1.0355を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 計数統計と定量の監査：σは√(総計数+背景)、濃度には補正が要る</h2>
+<p>計数統計と定量を監査します。100 sの計数で総計数62500、背景2500、正味60000カウントのモデルでは、σ=√(62500+2500)=254.9510カウント、相対σは0.4249%です。正味率は600.0000 cps、背景率は25.0000 cpsです。感度120.0000 cps/wt%のモデルでは見かけ濃度は5.0000 wt%ですが、マトリクス補正係数1.2500を掛けた補正後は6.2500 wt%です。ピーク率だけでは真の濃度は決まりません。背景の揺らぎから決まる検出限界LOD(3σ)は0.0125 wt%=125.0000 ppm、定量限界LOQ(10σ)は0.0417 wt%=416.6667 ppmです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>正味とσ</td><td>正味60000・σ254.9510・相対0.4249%</td><td>総計数62500・背景2500、100 s</td></tr><tr><td>率と濃度</td><td>正味率600.0000 cps・見かけ5.0000 wt%</td><td>感度120.0000 cps/wt%、補正後6.2500 wt%</td></tr><tr><td>検出・定量限界</td><td>LOD0.0125 wt%=125.0000 ppm</td><td>LOQ0.0417 wt%=416.6667 ppm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrfAuditMap-counts" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="計数統計と定量の監査。総計数62500.0000・背景2500.0000・正味60000.0000、σ254.9510・相対0.4249・正味率600.0000、感度120.0000・見かけ5.0000・補正後6.2500。"></svg>
+<script type="application/json" id="scene-xrfAuditMap-counts">{"type": "xrfAuditMap", "eIncKev": 20, "edgeKev": 7.11, "fwhmEv": 130, "takeoffDeg": 45, "phase": "counts"}</script>
+<p>計数統計と定量の監査を監査します。決め手は「σは√(総計数+背景)、濃度には補正が要る」ことです。σ=254.9510と補正後6.2500 wt%という判定が監査点です。監査の手順は「背景の揺らぎとマトリクス補正を入れたか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：正味のσは254.9510、相対σは0.4249%です。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 正味60000・σ254.9510・相対0.4249%・正味率600.0000cps・背景率25.0000cps、見かけ5.0000wt%・補正後6.2500wt%、LOD0.0125wt%=125.0000ppm・LOQ0.0417wt%=416.6667ppmを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：しきい値・飽和・直線・指数減衰の形</h2>
+<p>グラフを監査します。Aはσ相対-入射E図で、K端7.1100 keV未満では0.0000、10.0000 keVで0.3594、20.0000 keVで0.0449と、端で跳ね上がってから減少し、破線はσ一定の誤りの線です。Bは脱出割合-厚さ図で、10 µmで0.4872、50 µmで0.9645、100 µmで0.9987と増加して1へ飽和し、破線は厚さに比例し続ける誤りの線です。Cは正味率-濃度図で、2.5000 wt%で300.0000 cps、5.0000 wt%で600.0000 cps、10.0000 wt%で1200.0000 cpsと直線的に増加し、破線は率一定の誤りの線です。Dは強度-深さ図で、表面で1.0000、有効深さ14.9747 µmで0.3679、50 µmで0.0355と指数関数的に減少し、破線は直線的に減る誤りの線です。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: σ相対-入射E</td><td>0.0000・0.3594・0.0449</td><td>端未満は0、破線はσ一定の誤り</td></tr><tr><td>B: 脱出割合-厚さ</td><td>0.4872・0.9645・0.9987</td><td>飽和、破線は比例の誤り</td></tr><tr><td>C: 正味率-濃度</td><td>300.0000・600.0000・1200.0000 cps</td><td>直線、破線は率一定の誤り</td></tr><tr><td>D: 強度-深さ</td><td>1.0000・0.3679・0.0355</td><td>指数減衰、破線は直線減衰の誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrfAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはσ相対（0.0000・0.3594・0.0449）、Bは脱出割合（0.4872・0.9645・0.9987）、Cは正味率（300.0000・600.0000・1200.0000）、Dは強度（1.0000・0.3679・0.0355）。"></svg>
+<script type="application/json" id="scene-xrfAuditMap-graph">{"type": "xrfAuditMap", "eIncKev": 20, "edgeKev": 7.11, "fwhmEv": 130, "takeoffDeg": 45, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aのしきい値、Bの飽和、Cの直線、Dの指数減衰の判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点0.3594、Bの点0.9645、Cの点600.0000 cps、Dの点0.3679です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはσ相対0.0000・0.3594・0.0449のしきい値と減少、Bは脱出割合0.4872・0.9645・0.9987の飽和、Cは正味率300.0000・600.0000・1200.0000cpsの直線、Dは強度1.0000・0.3679・0.0355の指数減衰を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：しきい値・収率・飽和・統計の取り違え</h2>
+<p>罠を監査します。罠①は入射がK端未満でもFe Kαが出るとみなすことです。7.0000 keVはK端7.1100 keV未満で、Fe K蛍光は出ません。罠②はKαのエネルギーがK端に等しいとみなすことです。正しくは7.1100 keVではなく6.4000 keVです。罠③は蛍光収率が1だとみなすことです。正しくは1.0000ではなく0.3400で、残りはオージェ過程です。罠④は厚くすれば信号が比例し続けるとみなすことです。50 µmから100 µmで比は2.0000ではなく1.0355です。罠⑤はσを√正味だけとみなすことです。正しくは244.9490（0.4082%）ではなく254.9510です。罠⑥はピーク率だけで真の濃度が決まるとみなすことです。正しくは見かけ5.0000 wt%ではなく補正後6.2500 wt%です。罠⑦は波長が長いほどエネルギーが高いとみなすことです。Kαのλ1.9375 ÅはKβの1.7564 Åより長く、エネルギーは逆に低くなります。罠⑧はKβがKαより強いとみなすことです。正しくは408個対2992個でKαが強くなります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①端未満でもKα</td><td>7.0000（正7.1100）</td><td>keV、入射とK端</td></tr><tr><td>②Kα=K端</td><td>7.1100（正6.4000）</td><td>keV、Kαエネルギー</td></tr><tr><td>③蛍光収率1</td><td>1.0000（正0.3400）</td><td>蛍光収率ωK</td></tr><tr><td>④厚さに比例</td><td>2.0000（正1.0355）</td><td>脱出割合の比</td></tr><tr><td>⑤σは√正味</td><td>244.9490（正254.9510）</td><td>カウント、σ</td></tr><tr><td>⑥補正なし濃度</td><td>5.0000（正6.2500）</td><td>wt%、濃度</td></tr><tr><td>⑦長λが高E</td><td>1.9375（正1.7564）</td><td>Å、KαとKβの波長</td></tr><tr><td>⑧Kβが強い</td><td>408.0000（正2992.0000）</td><td>個、KβとKα</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrfAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①7.0000対7.1100、②7.1100対6.4000、③1.0000対0.3400、④2.0000対1.0355、⑤244.9490対254.9510、⑥5.0000対6.2500、⑦1.9375対1.7564、⑧408.0000対2992.0000。"></svg>
+<script type="application/json" id="scene-xrfAuditMap-trap">{"type": "xrfAuditMap", "eIncKev": 20, "edgeKev": 7.11, "fwhmEv": 130, "takeoffDeg": 45, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。しきい値・収率・飽和・統計という取り違えの種類の往復が監査点です。監査の手順は「K端とωKと背景を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは7.0000・244.9490、正しい値は7.1100・254.9510です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 端未満でもKα7.0000keV（正7.1100keV）、Kα=K端7.1100keV（正6.4000keV）、蛍光収率1.0000（正0.3400）、厚さに比例2.0000（正1.0355）、σは√正味244.9490（正254.9510）、補正なし濃度5.0000wt%（正6.2500wt%）、長λが高E1.9375Å（正1.7564Å）、Kβが強い408個（正2992個）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：波長から元素へ、率から濃度へ戻る</h2>
+<p>逆算測定を監査します。λ=1.9375 Åと測られたら、E=12.40/1.9375=6.4000 keVへ戻り、Fe Kαと同定されます。波長からエネルギーへ、エネルギーから元素へ戻る往復が監査です。正味率600.0000 cpsを感度120.0000 cps/wt%で割ると見かけ濃度5.0000 wt%へ戻ります。ただしこれはマトリクス補正前の値で、補正係数1.2500を掛けた6.2500 wt%とは区別します。丸めた表示から判定せず、厳密な値で往復を見ることが監査です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>エネルギーの逆算</td><td>E=12.40/1.9375=6.4000 keV</td><td>Fe Kαと同定</td></tr><tr><td>濃度の逆算</td><td>600.0000/120.0000=5.0000 wt%</td><td>見かけ濃度、補正前</td></tr><tr><td>特性線の照合</td><td>Fe Kα6.4000・Fe Kβ7.0600・Cu Kα8.0400 keV</td><td>モデル値</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrfAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測ったλ1.9375・hc12.4000・逆算E6.4000、正味率600.0000・感度120.0000・見かけ5.0000、Fe Kα6.4000・Fe Kβ7.0600・Cu Kα8.0400keV。"></svg>
+<script type="application/json" id="scene-xrfAuditMap-inverse">{"type": "xrfAuditMap", "eIncKev": 20, "edgeKev": 7.11, "fwhmEv": 130, "takeoffDeg": 45, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。波長から元素へ、率から濃度へ戻る往復が監査点です。監査の手順は「補正前と補正後を分けたか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のエネルギーは6.4000 keV、見かけ濃度は5.0000 wt%です。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ λ1.9375ÅからE6.4000keVでFe Kα、正味率600.0000cpsから見かけ濃度5.0000wt%へ戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：入射・厚さ・取り出し角の端が答えを動かす</h2>
+<p>変化と極限を監査します。入射を7.0000 keVへ下げるとK端7.1100 keV未満となり、Fe K蛍光は出ません。入射を40.0000 keVへ上げるとλ=0.3100 Å、U=5.6259、σ相対は0.0056で、20.0000 keVに対する比は0.1250です。励起の余裕は増えても断面積は小さくなります。厚さt→∞では脱出割合は1へ近づきます。取り出し角を45°から90°へ上げると有効深さは14.9747 µmから21.1775 µmへ深くなります。どの量を動かしても、E端・ωK・μeff・σという橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>入射の変化</td><td>7.0000 keVでは蛍光なし、40.0000 keVでλ0.3100 Å</td><td>U5.6259・σ相対0.0056・比0.1250</td></tr><tr><td>厚さの極限</td><td>t→∞で脱出割合→1.0000</td><td>飽和</td></tr><tr><td>取り出し角の変化</td><td>深さ14.9747→21.1775 µm</td><td>45°→90°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrfAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。入射7.0000・K端7.1100・入射40.0000keV、λ0.3100・U5.6259・σ相対0.0056、深さ14.9747・21.1775µm・脱出1.0000。"></svg>
+<script type="application/json" id="scene-xrfAuditMap-vary">{"type": "xrfAuditMap", "eIncKev": 20, "edgeKev": 7.11, "fwhmEv": 130, "takeoffDeg": 45, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。σ相対0.0056という判定と、深さ21.1775 µmの往復が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：励起しきい値と蛍光収率と吸収深さが元素と濃度を切り分けます。E端が励起を決め、ωKが蛍光を決め、μeffが深さを決め、σが定量を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 入射7.0000keVではFe K蛍光なし、40.0000keVでλ0.3100Å・U5.6259・σ相対0.0056・比0.1250、t→∞で脱出割合→1.0000、取り出し角90°で深さ21.1775µmを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：蛍光X線分析（XRF）を監査しました。②励起しきい値では、K端を超えて初めてK空孔ができることを見ました。③蛍光収率と特性線では、空孔の全部が蛍光にはならないことを見ました。④吸収と脱出深さでは、見えるのは表面近くの層だけであることを見ました。⑤計数統計と定量では、σは√(総計数+背景)で濃度には補正が要ることを見ました。⑥グラフでは、しきい値・飽和・直線・指数減衰の形を見ました。⑦罠では、しきい値・収率・飽和・統計など8つの取り違えを数値で見ました。⑧逆算では、波長から元素へ、率から濃度へ戻る往復を見ました。⑨変化と極限では、入射・厚さ・取り出し角の端が答えを動かすことを見ました。励起しきい値と蛍光収率と吸収深さが元素と濃度を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="wds-audit-map.html">組み合わせ問題OE：切り分けマップ第216問 波長分散型X線分光（WDS）の監査——ブラッグ角と分光結晶とローランド円が波長と元素と微量定量を切り分ける：切り分けマップ→波長とブラッグ角の監査→分光結晶と走査範囲の監査→ピーク分離と分解能の監査→計数統計と定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OEとは違い、OEはWDSのブラッグ回折による波長振り分けの監査で、本問はXRFの励起しきい値と蛍光収率と吸収深さによる元素と濃度の切り分けの監査です）</p>
+<p>前問：<a href="wds-audit-map.html">組み合わせ問題OE：切り分けマップ第216問 波長分散型X線分光（WDS）の監査——ブラッグ角と分光結晶とローランド円が波長と元素と微量定量を切り分ける：切り分けマップ→波長とブラッグ角の監査→分光結晶と走査範囲の監査→ピーク分離と分解能の監査→計数統計と定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboXrfAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
