@@ -2719,6 +2719,14 @@
   <p id="progress-combo-rtd-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第235問。抵抗と温度の関係の切り分け（R25=10000.0000Ω、B=3950.0000KでR(50°C)=3588.1826Ω、R(100°C)=697.5198Ω、α(25°C)=-4.4435%/Kと負で大きい）と分圧とリード線の切り分け（Vs=3.3000V、Rf=10000.0000ΩでVout(50°C)=0.8714V、リード10.0000Ωの誤差は25°Cで0.0225Kでも100°Cで0.5054K）と励起・自己発熱の切り分け（δ=2.0000mW/K、0.2000mAで自己発熱0.2000K、0.5000mAで1.2500KとI²で増える）を監査し、罠8つ（摂氏を1/Tへ・指数の符号反転・αの直線外挿・α=-B/Tとする・固定抵抗側の電圧・自己発熱はI比例・リード誤差一定・+273.15を忘れる）・有効範囲・不確かさ（R25公差0.2644K、B公差0.2710K、RSS0.3945KでB公差は基準点で消え高温で支配的）・逆算測定（3600.0000Ωから49.9131°Cへ戻る）・変化と極限（B=4500.0000KでR(50°C)=3110.9644Ω、極限R0.0176Ωで負にならない）・結論監査まで進める。OWとは違い、OWは白金抵抗温度計で素子自身の抵抗にリード線の抵抗と励起電流による自己発熱が混ざることを切り分けなければ真の温度に戻れないことの監査で、本問はNTCサーミスタで抵抗が指数関数で急に下がり感度が負で大きく、リード線誤差とB定数公差の効き方が温度で大きく変わることを切り分けなければ真の温度に戻れないことの監査です。</p>
+  <p><a href="content/mechanics/thermistor-audit-map.html">OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-thermistor-audit-map">進捗：読み込み中…</p>
+</div>
+
+
 
 
 
@@ -3834,6 +3842,8 @@
       p.comboThermocoupleAuditMapDone ? '進捗：組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-rtd-audit-map').textContent =
       p.comboRtdAuditMapDone ? '進捗：組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-thermistor-audit-map').textContent =
+      p.comboThermistorAuditMapDone ? '進捗：組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4306,6 +4316,7 @@
     document.getElementById('progress-combo-radiation-thermometer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-thermocouple-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-rtd-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-thermistor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
