@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OI：切り分けマップ第220問 動的光散乱（DLS）の監査——散乱ベクトルqと拡散係数Dと緩和率Γが粒子サイズと多分散を切り分ける：切り分けマップ→qと散乱角の監査→Stokes-EinsteinとDの監査→自己相関とΓの監査→多分散とキュムラントの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OI：切り分けマップ第220問 動的光散乱（DLS）の監査——散乱ベクトルqと拡散係数Dと緩和率Γが粒子サイズと多分散を切り分ける：切り分けマップ→qと散乱角の監査→Stokes-EinsteinとDの監査→自己相関とΓの監査→多分散とキュムラントの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>動的光散乱（DLS）を監査します。設定は与件・モデル値として明記します。ボルツマン定数はkB=1.38×10⁻²³ J/K、温度はT=300 K、溶媒の粘度はη=1.00×10⁻³ Pa·s、粒子の流体力学的半径はRh=50.0 nm、レーザーの真空中の波長はλ0=633 nm、溶媒の屈折率はn=1.33、散乱角はθ=90°、コヒーレンス因子はβ=0.900、多分散指数はPDI=0.0500とします。求めるものは、(1) qと散乱角、(2) Stokes-EinsteinとD、(3) 自己相関とΓ、(4) 多分散とキュムラント、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、散乱ベクトルqは<strong>18.6699 µm⁻¹</strong>、拡散係数Dは<strong>4.3927×10⁻¹² m²/s</strong>、緩和率Γは<strong>1531.1397 /s</strong>、緩和時間τcは<strong>653.1083 µs</strong>です。核心は、<strong>散乱ベクトルqと拡散係数Dと緩和率Γが粒子サイズと多分散を切り分ける</strong>という切り分けです。OHとは違い、OHはSAXSのqとRgとdによる粒子サイズと構造の切り分けの監査で、本問はDLSのqとDとΓによる粒子サイズと多分散の切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「直径をRhに入れる」</strong>という思い込みです。Rhは半径50.0 nmで、直径は100 nmです。2つ目は、<strong>「屈折率nを落とす」</strong>という思い込みです。qにはn=1.33が入ります。3つ目は、<strong>「g2の指数はΓ」</strong>という思い込みです。g2-1の指数は2Γです。</p>
+
+<p><strong>モデルの明記：</strong>q=(4πn/λ0)sin(θ/2)、D=kBT/(6πηRh)、Γ=Dq²、τc=1/Γ、g1=exp(-Γτ)、g2-1=βexp(-2Γτ)、PDI=µ2/Γ²とします。希薄で単一散乱、粒子は球形とし、Stokes-Einsteinは連続溶媒と滑りなし条件を仮定します。強度で重み付けしたサイズは大きい粒子に偏ります（レイリー域では散乱強度が直径の6乗に比例するため）。qが角度を決め、Dが粒子サイズを決め、Γが時間スケールを決め、PDIが広がりを決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>散乱ベクトルq</td><td>18.6699 µm⁻¹</td><td>q=(4πn/λ0)sin(θ/2)、θ=90°</td></tr><tr><td>拡散係数D</td><td>4.3927×10⁻¹² m²/s</td><td>D=kBT/(6πηRh)、Rh=50.0 nm</td></tr><tr><td>緩和率Γ</td><td>1531.1397 /s</td><td>Γ=Dq²</td></tr><tr><td>緩和時間τc</td><td>653.1083 µs</td><td>τc=1/Γ</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="saxs-audit-map.html">組み合わせ問題OH：切り分けマップ第219問 小角X線散乱（SAXS）の監査——散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける：切り分けマップ→qと散乱角・検出器位置の監査→GuinierとRgの監査→Kratky・相関ピーク・形状因子極小の監査→Porod則と界面の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OHとは違い、OHはSAXSのqとRgとdによる粒子サイズと構造の切り分けの監査で、本問はDLSのqとDとΓによる粒子サイズと多分散の切り分けの監査です）／<a href="diffusion-audit-map.html">組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MTとは違い、MTは濃度勾配による粒子流の切り分けの監査で、本問はブラウン運動による自己相関の減衰の切り分けの監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でqと散乱角を監査します。③でStokes-EinsteinとDを監査します。④で自己相関とΓを監査します。⑤で多分散とキュムラントを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。q・D・Γという橋渡し量が8つの監査をつなぎます。q→D→Γと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②qと散乱角の監査</td><td>q=(4πn/λ0)sin(θ/2)</td><td>q=18.6699 µm⁻¹</td></tr>
+<tr><td>③Stokes-EinsteinとDの監査</td><td>D=kBT/(6πηRh)</td><td>D=4.3927 µm²/s</td></tr>
+<tr><td>④自己相関とΓの監査</td><td>g2-1=βexp(-2Γτ)</td><td>Γ=1531.1397 /s</td></tr>
+<tr><td>⑤多分散とキュムラントの監査</td><td>PDI=µ2/Γ²</td><td>µ2=117219.4341 /s²</td></tr>
+<tr><td>⑥グラフの監査</td><td>直線・直線・減衰・直線</td><td>g2-1=0.3311</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>765.5698対1531.1397</td></tr>
+<tr><td>⑧逆算測定</td><td>D=Γ/q²</td><td>逆算Rh=76.5570 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Rh・θの変化</td><td>Γ=3062.2793 /s</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-dlsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。q18.6699、D4.3927、Γ1531.1397、µ2/1000は117.2194、g2-1は0.3311、罠765.5698、逆算76.5570、変化3062.2793と橋渡し量の棒（q・D・Γ・τc）。"></svg>
+<script type="application/json" id="scene-dlsAuditMap-map">{"type": "dlsAuditMap", "rhNm": 50, "lambdaNm": 633, "nRef": 1.33, "thetaDeg": 90, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② qと散乱角の監査：qはθ/2とnで決まる</h2>
+<p>qと散乱角を監査します。散乱ベクトルの大きさはq=(4πn/λ0)sin(θ/2)で、θは散乱角、nは溶媒の屈折率、λ0は真空中の波長です。λ0=633 nm、n=1.33では、θ=30°でq=6.8337 µm⁻¹、θ=90°でq=18.6699 µm⁻¹、θ=173°でq=26.3540 µm⁻¹です。θ=90°では1/q=53.5621 nmで、粒子半径Rh=50.0 nmに対してqRh=0.9335です。緩和率Γ=Dq²はθ=30°で205.1338 /s、θ=90°で1531.1397 /s、θ=173°で3050.8665 /sとなり、Γはsin²(θ/2)に比例します。緩和時間τc=1/Γは4874.8666 µs、653.1083 µs、327.7757 µsです。角度を変えるとqが変わり、Γはその2乗で変わります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>散乱ベクトルq</td><td>θ=30°・90°・173°で6.8337・18.6699・26.3540 µm⁻¹</td><td>q=(4πn/λ0)sin(θ/2)</td></tr><tr><td>緩和率Γ</td><td>205.1338・1531.1397・3050.8665 /s</td><td>Γ=Dq²、sin²(θ/2)に比例</td></tr><tr><td>緩和時間τcと長さ</td><td>4874.8666・653.1083・327.7757 µs、1/q=53.5621 nm、qRh=0.9335</td><td>τc=1/Γ、θ=90°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dlsAuditMap-qangle" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="qと散乱角の監査。qは6.8337・18.6699・26.3540、Γは205.1338・1531.1397・3050.8665、τcは4874.8666・653.1083・327.7757。"></svg>
+<script type="application/json" id="scene-dlsAuditMap-qangle">{"type": "dlsAuditMap", "rhNm": 50, "lambdaNm": 633, "nRef": 1.33, "thetaDeg": 90, "phase": "qangle"}</script>
+<p>② qと散乱角の監査を監査します。決め手は「qはθ/2とnで決まる」ことです。q=18.6699 µm⁻¹とΓ=1531.1397 /sという判定が監査点です。監査の手順は「sin(θ/2)の/2と屈折率nを落としていないか」です。次の③では、Stokes-EinsteinとDを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：q=18.6699 µm⁻¹、Γ=1531.1397 /sです。次の③では、Stokes-EinsteinとDを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② qはθ=30°・90°・173°で6.8337・18.6699・26.3540µm⁻¹、Γは205.1338・1531.1397・3050.8665/s、τcは4874.8666・653.1083・327.7757µs、1/q=53.5621nm・qRh=0.9335を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ Stokes-EinsteinとDの監査：Rhは半径で決まる</h2>
+<p>Stokes-EinsteinとDを監査します。拡散係数はD=kBT/(6πηRh)で、kB=1.38×10⁻²³ J/K、T=300 K、η=1.00×10⁻³ Pa·s、Rh=50.0 nmでは、kBT=4.1400×10⁻²¹ J、抗力係数6πηRh=9.4248×10⁻¹⁰ kg/s、D=4.3927×10⁻¹² m²/s、すなわち4.3927 µm²/sです。Rhは流体力学的半径で、直径100 nmではありません。Rh=25 nmではD=8.7854 µm²/sと2倍に、Rh=100 nmではD=2.1963 µm²/sと半分になります。粘度ηを2倍にするとDは2.1963 µm²/sへ半分になり、温度をT=330 KにするとDは4.8319 µm²/sへ増えます。Stokes-Einsteinは連続溶媒と滑りなし条件を仮定します。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>拡散係数D</td><td>4.3927×10⁻¹² m²/s（4.3927 µm²/s）</td><td>D=kBT/(6πηRh)</td></tr><tr><td>部品</td><td>kBT=4.1400×10⁻²¹ J、6πηRh=9.4248×10⁻¹⁰ kg/s</td><td>T=300 K、η=1.00×10⁻³ Pa·s</td></tr><tr><td>Rh・η・Tの役割</td><td>Rh=25・100 nmで8.7854・2.1963、η2倍で2.1963、T=330 Kで4.8319 µm²/s</td><td>DはRhとηに反比例、Tに比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dlsAuditMap-stokes" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Stokes-EinsteinとDの監査。kBTは4.1400、抗力係数は9.4248、Dは4.3927・8.7854・2.1963・4.8319。"></svg>
+<script type="application/json" id="scene-dlsAuditMap-stokes">{"type": "dlsAuditMap", "rhNm": 50, "lambdaNm": 633, "nRef": 1.33, "thetaDeg": 90, "phase": "stokes"}</script>
+<p>③ Stokes-EinsteinとDの監査を監査します。決め手は「Rhは半径で決まる」ことです。D=4.3927 µm²/sと抗力係数9.4248×10⁻¹⁰ kg/sという判定が監査点です。監査の手順は「直径をRhに入れていないか」です。次の④では、自己相関とΓを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：Dは4.3927 µm²/s、抗力係数は9.4248×10⁻¹⁰ kg/sです。次の④では、自己相関とΓを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ D=4.3927µm²/s・kBT=4.1400×10⁻²¹J・6πηRh=9.4248×10⁻¹⁰kg/s、Rh=25・100nmでD=8.7854・2.1963µm²/s、η2倍で2.1963µm²/s、T=330Kで4.8319µm²/sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 自己相関とΓの監査：g2の指数は2Γで決まる</h2>
+<p>自己相関とΓを監査します。電場の自己相関はg1(τ)=exp(-Γτ)、強度の自己相関はg2(τ)-1=βexp(-2Γτ)で、β=0.900です。Γ=1531.1397 /s、τc=1/Γ=653.1083 µsでは、g2-1はτ=0で0.9000、τc/2で0.3311、τcで0.1218、2τcで0.0165です。g1はτc/2で0.6065、τcで0.3679、2τcで0.1353です。g2-1の半減期はln2/(2Γ)=226.3501 µsで、τcそのものではありません。τcの間に進む拡散距離の目安√(2Dτc)は75.7482 nmです。単分散球ではqRh=0.9335は形状因子P(q)=0.8382を通して振幅を変えますが、Γ=Dq²そのものは変えません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>g2-1</td><td>τ=0・τc/2・τc・2τcで0.9000・0.3311・0.1218・0.0165</td><td>βexp(-2Γτ)、β=0.900</td></tr><tr><td>g1</td><td>τc/2・τc・2τcで0.6065・0.3679・0.1353</td><td>exp(-Γτ)</td></tr><tr><td>半減期と拡散距離</td><td>半減期226.3501 µs、√(2Dτc)=75.7482 nm、P(q)=0.8382</td><td>ln2/(2Γ)、qRh=0.9335</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dlsAuditMap-autocorr" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="自己相関とΓの監査。g2-1は0.9000・0.3311・0.1218、g1は0.6065・0.3679・0.1353、qRh0.9335・P(q)0.8382・半減期226.3501。"></svg>
+<script type="application/json" id="scene-dlsAuditMap-autocorr">{"type": "dlsAuditMap", "rhNm": 50, "lambdaNm": 633, "nRef": 1.33, "thetaDeg": 90, "phase": "autocorr"}</script>
+<p>④ 自己相関とΓの監査を監査します。決め手は「g2の指数は2Γで決まる」ことです。g2-1の0.3311と半減期226.3501 µsという判定が監査点です。監査の手順は「指数の2を落としていないか」です。次の⑤では、多分散とキュムラントを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：Γは1531.1397 /s、τcは653.1083 µs、半減期は226.3501 µsです。次の⑤では、多分散とキュムラントを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ g2-1はτ=0・τc/2・τc・2τcで0.9000・0.3311・0.1218・0.0165、g1は0.6065・0.3679・0.1353、半減期226.3501µs・√(2Dτc)=75.7482nm・P(q)=0.8382を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 多分散とキュムラントの監査：PDIはΓ²で割る</h2>
+<p>多分散とキュムラントを監査します。粒子サイズに広がりがあるとΓにも広がりが生じ、キュムラント展開ではln g1=-Γτ+µ2τ²/2+…と書けます。多分散指数はPDI=µ2/Γ²で、PDI=0.0500、Γ=1531.1397 /sではµ2=117219.4341 /s²、√µ2=342.3732 /s、√µ2/Γ=√PDI=0.2236です。キュムラントのg1はτcで0.3772、2τcで0.1496となり、単分散の0.3679・0.1353よりゆっくり落ちます。PDIはΓで割るのではなくΓ²で割った無次元の広がりです。強度で重み付けしたサイズは大きい粒子に偏ります（レイリー域では散乱強度が直径の6乗に比例するため）ので、平均の読み方には注意が要ります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>PDIとµ2</td><td>PDI=0.0500、µ2=117219.4341 /s²</td><td>PDI=µ2/Γ²</td></tr><tr><td>広がり</td><td>√µ2=342.3732 /s、√µ2/Γ=0.2236</td><td>√PDI=0.2236</td></tr><tr><td>キュムラントg1</td><td>τcで0.3772、2τcで0.1496（単分散0.3679・0.1353）</td><td>ln g1=-Γτ+µ2τ²/2</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dlsAuditMap-cumulant" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="多分散とキュムラントの監査。PDI0.0500・√PDI0.2236・µ2/1000は117.2194、Γ1531.1397・√µ2は342.3732、g1は0.3679・0.3772・0.1496。"></svg>
+<script type="application/json" id="scene-dlsAuditMap-cumulant">{"type": "dlsAuditMap", "rhNm": 50, "lambdaNm": 633, "nRef": 1.33, "thetaDeg": 90, "phase": "cumulant"}</script>
+<p>⑤ 多分散とキュムラントの監査を監査します。決め手は「PDIはΓ²で割る」ことです。µ2=117219.4341 /s²と√µ2/Γ=0.2236という判定が監査点です。監査の手順は「µ2をΓで割っていないか」です。次の⑥では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：PDIは0.0500、µ2は117219.4341 /s²です。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ PDI=0.0500・µ2=117219.4341/s²・√µ2=342.3732/s・√µ2/Γ=0.2236、キュムラントg1はτcで0.3772・2τcで0.1496を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：原点を通る直線と片対数直線の形</h2>
+<p>グラフを監査します。AはΓ-q²図で、θ=30°で205.1338 /s、θ=90°で1531.1397 /s、θ=173°で3050.8665 /sと原点を通る直線になり、その傾きがD=4.3927 µm²/sです。破線は直径をRhに入れた誤りの直線です。Bは片対数図ln(g2-1)-τで、τ=0で-0.1054、τc/2で-1.1054、τcで-2.1054と直線で減少し、傾きは-2Γです。破線は2倍を忘れた誤りの直線です。Cはg2-1-τ図で、0.9000・0.3311・0.1218と減衰し、破線はβ=1とみなした誤りの曲線です。Dはτc-Rh図で、Rh=25・50・100 nmで326.5541・653.1083・1306.2166 µsと直線で増加し、破線は直径をRhに入れた誤りの直線です。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: Γ-q²</td><td>205.1338・1531.1397・3050.8665 /s</td><td>原点を通る直線、傾きD、破線は直径の誤り</td></tr><tr><td>B: ln(g2-1)-τ</td><td>-0.1054・-1.1054・-2.1054</td><td>直線、傾き-2Γ、破線は2倍忘れの誤り</td></tr><tr><td>C: g2-1-τ</td><td>0.9000・0.3311・0.1218</td><td>減衰、破線はβ=1の誤り</td></tr><tr><td>D: τc-Rh</td><td>326.5541・653.1083・1306.2166 µs</td><td>直線、破線は直径の誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dlsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはΓ（205.1338・1531.1397・3050.8665）、Bはln(g2-1)（-0.1054・-1.1054・-2.1054）、Cはg2-1（0.9000・0.3311・0.1218）、Dはτc（326.5541・653.1083・1306.2166）。"></svg>
+<script type="application/json" id="scene-dlsAuditMap-graph">{"type": "dlsAuditMap", "rhNm": 50, "lambdaNm": 633, "nRef": 1.33, "thetaDeg": 90, "phase": "graph"}</script>
+<p>⑥ グラフの監査を監査します。決め手は「形と点の帰属」ことです。Aの原点直線、Bの片対数直線、Cの減衰、Dの直線の判定という判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点1531.1397、Bの点-1.1054、Cの点0.3311、Dの点653.1083です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはΓ205.1338・1531.1397・3050.8665/sの原点直線、Bはln(g2-1)-0.1054・-1.1054・-2.1054の直線、Cはg2-1の0.9000・0.3311・0.1218の減衰、Dはτc326.5541・653.1083・1306.2166µsの直線を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：半径・屈折率・2倍・θ/2の取り違え</h2>
+<p>罠を監査します。罠①は直径100 nmをRhに入れることです。正しくはΓ=765.5698 /sではなく1531.1397 /sです。罠②は屈折率をn=1とみなすことです。正しくは865.5886 /sではなく1531.1397 /sで、比は0.5653です。罠③はg2の指数の2倍を忘れて半減期を求めることです。正しくは452.7002 µsではなく226.3501 µsです。罠④はsin(θ/2)ではなくsinθを使うことです。正しくは3062.2793 /sではなく1531.1397 /sです。罠⑤はqを2πで書くことです。正しくは382.7849 /sではなく1531.1397 /sです。罠⑥は抗力係数を滑り条件の4πηRhとみなすことです。正しくは2296.7095 /sではなく1531.1397 /sです。罠⑦はPDI=µ2/Γとみなすことです。正しくはµ2=76.5570 /s²ではなく117219.4341 /s²です。罠⑧はτc=1/(2Γ)とみなすことです。正しくは326.5541 µsではなく653.1083 µsです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①直径をRhに</td><td>765.5698（正1531.1397）</td><td>/s、Γ</td></tr><tr><td>②n=1</td><td>865.5886（正1531.1397）</td><td>/s、Γ、比0.5653</td></tr><tr><td>③2倍忘れ半減期</td><td>452.7002（正226.3501）</td><td>µs、半減期</td></tr><tr><td>④θ/2忘れ</td><td>3062.2793（正1531.1397）</td><td>/s、Γ</td></tr><tr><td>⑤2πでq</td><td>382.7849（正1531.1397）</td><td>/s、Γ</td></tr><tr><td>⑥抗力4πηRh</td><td>2296.7095（正1531.1397）</td><td>/s、Γ</td></tr><tr><td>⑦PDI=µ2/Γ</td><td>76.5570（正117219.4341）</td><td>/s²、µ2</td></tr><tr><td>⑧τc=1/(2Γ)</td><td>326.5541（正653.1083）</td><td>µs、τc</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dlsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①765.5698対1531.1397、②865.5886対1531.1397、③452.7002対226.3501、④3062.2793対1531.1397、⑤382.7849対1531.1397、⑥2296.7095対1531.1397、⑦76.5570対117219.4341、⑧326.5541対653.1083。"></svg>
+<script type="application/json" id="scene-dlsAuditMap-trap">{"type": "dlsAuditMap", "rhNm": 50, "lambdaNm": 633, "nRef": 1.33, "thetaDeg": 90, "phase": "trap"}</script>
+<p>⑦ 罠の監査を監査します。決め手は「誤りと正しい値の対」ことです。半径・屈折率・2倍・θ/2という取り違えの種類の往復という判定が監査点です。監査の手順は「Rhとnと2とθ/2を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは765.5698・865.5886、正しい値は1531.1397です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 直径をRhに765.5698/s（正1531.1397/s）、n=1で865.5886/s（正1531.1397/s）、2倍忘れ半減期452.7002µs（正226.3501µs）、θ/2忘れ3062.2793/s（正1531.1397/s）、2πでq382.7849/s（正1531.1397/s）、抗力4πηRh2296.7095/s（正1531.1397/s）、PDI=µ2/Γで76.5570/s²（正117219.4341/s²）、τc=1/(2Γ)で326.5541µs（正653.1083µs）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：ΓからDを経てRhへ戻る</h2>
+<p>逆算測定を監査します。θ=90°でΓ=1000 /sと測られたら、q=18.6699 µm⁻¹、q²=348.5665 µm⁻²からD=Γ/q²=2.8689 µm²/sへ戻り、Stokes-EinsteinからRh=kBT/(6πηD)=76.5570 nmへ戻ります。このときτc=1000.0000 µsです。戻したDとqからΓ=Dq²=1000.0000 /sへ往復することが監査です。丸めた表示から判定せず、厳密な値で往復を見ることが監査です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Dの逆算</td><td>D=1000/348.5665=2.8689 µm²/s</td><td>q²=348.5665 µm⁻²</td></tr><tr><td>Rhの逆算</td><td>Rh=76.5570 nm</td><td>Stokes-Einsteinから</td></tr><tr><td>往復</td><td>Γ=1000.0000 /s、τc=1000.0000 µs</td><td>Dq²へ戻る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dlsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測ったΓ1000.0000・q18.6699・q²348.5665、逆算D2.8689・逆算Rh76.5570・τc1000.0000、戻したΓ1000.0000・基準Rh50.0000・基準D4.3927。"></svg>
+<script type="application/json" id="scene-dlsAuditMap-inverse">{"type": "dlsAuditMap", "rhNm": 50, "lambdaNm": 633, "nRef": 1.33, "thetaDeg": 90, "phase": "inverse"}</script>
+<p>⑧ 逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。ΓからDを経てRhへ戻る往復という判定が監査点です。監査の手順は「Γ/q²とStokes-Einsteinを分けたか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のDは2.8689 µm²/s、逆算のRhは76.5570 nmです。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Γ=1000/sからD2.8689µm²/s・Rh76.5570nm、τc1000.0000µsへ戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：Rhとθの端が答えを動かす</h2>
+<p>変化と極限を監査します。Rhを25 nmに半分にするとDは8.7854 µm²/sへ2倍になり、Γは3062.2793 /s、τcは326.5541 µsになります。Rhを100 nmに2倍にするとΓは765.5698 /s、τcは1306.2166 µsになります。極限ではθ→0でq→0となりΓ→0、τcは発散します。沈降の確認として、密度差Δρ=50 kg/m³、g=10 m/s²では沈降速度は2.7778×10⁻¹⁰ m/s、ペクレ数Pe=vRh/D=3.1618×10⁻⁶で1よりはるかに小さく、ブラウン運動が支配的です。どの量を動かしても、q・D・Γという橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Rhの変化</td><td>Rh=25 nmでΓ=3062.2793 /s・τc=326.5541 µs</td><td>D=8.7854 µm²/s</td></tr><tr><td>Rhの変化</td><td>Rh=100 nmでΓ=765.5698 /s・τc=1306.2166 µs</td><td>θ→0でΓ→0</td></tr><tr><td>沈降の確認</td><td>v=2.7778×10⁻¹⁰ m/s、Pe=3.1618×10⁻⁶</td><td>Δρ=50 kg/m³、g=10 m/s²</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dlsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Γは3062.2793・1531.1397・765.5698、τcは326.5541・653.1083・1306.2166、Pe×10⁶は3.1618・沈降v×10¹⁰は2.7778・Δρ50.0000。"></svg>
+<script type="application/json" id="scene-dlsAuditMap-vary">{"type": "dlsAuditMap", "rhNm": 50, "lambdaNm": 633, "nRef": 1.33, "thetaDeg": 90, "phase": "vary"}</script>
+<p>⑨ 変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。Γ=3062.2793 /sという判定と、τc=326.5541 µsの往復という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：散乱ベクトルqと拡散係数Dと緩和率Γが粒子サイズと多分散を切り分けます。qが角度を決め、Dが粒子サイズを決め、Γが時間スケールを決め、PDIが広がりを決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Rh=25nmでΓ3062.2793/s・τc326.5541µs、Rh=100nmでΓ765.5698/s・τc1306.2166µs、θ→0でΓ→0、沈降v=2.7778×10⁻¹⁰m/s・Pe=3.1618×10⁻⁶を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：動的光散乱（DLS）を監査しました。②qと散乱角では、qはθ/2とnで決まることを見ました。③Stokes-EinsteinとDでは、Rhは半径で決まることを見ました。④自己相関とΓでは、g2の指数は2Γで決まることを見ました。⑤多分散とキュムラントでは、PDIはΓ²で割ることを見ました。⑥グラフでは、原点を通る直線と片対数直線の形を見ました。⑦罠では、半径・屈折率・2倍・θ/2など8つの取り違えを数値で見ました。⑧逆算では、ΓからDを経てRhへ戻る往復を見ました。⑨変化と極限では、Rhとθの端が答えを動かすことを見ました。散乱ベクトルqと拡散係数Dと緩和率Γが粒子サイズと多分散を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="saxs-audit-map.html">組み合わせ問題OH：切り分けマップ第219問 小角X線散乱（SAXS）の監査——散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける：切り分けマップ→qと散乱角・検出器位置の監査→GuinierとRgの監査→Kratky・相関ピーク・形状因子極小の監査→Porod則と界面の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OHとは違い、OHはSAXSのqとRgとdによる粒子サイズと構造の切り分けの監査で、本問はDLSのqとDとΓによる粒子サイズと多分散の切り分けの監査です）／<a href="diffusion-audit-map.html">組み合わせ問題MT：切り分けマップ第179問 拡散と濃度勾配の監査——濃度差が粒子流を切り分ける：切り分けマップ→フィック第1法則の監査→拡散距離と時間の監査→膜透過と直列の監査→アインシュタイン関係の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MTとは違い、MTは濃度勾配による粒子流の切り分けの監査で、本問はブラウン運動による自己相関の減衰の切り分けの監査です）</p>
+<p>前問：<a href="saxs-audit-map.html">組み合わせ問題OH：切り分けマップ第219問 小角X線散乱（SAXS）の監査——散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける：切り分けマップ→qと散乱角・検出器位置の監査→GuinierとRgの監査→Kratky・相関ピーク・形状因子極小の監査→Porod則と界面の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboDlsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
