@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NY：切り分けマップ第210問 集束イオンビーム（FIB）の監査——スパッタ収率と注入深さと電流密度が加工と損傷を切り分ける：切り分けマップ→ビームと電流密度の監査→スパッタ除去と線量深さの監査→Ga注入損傷と低電圧仕上げの監査→アスペクト比・画像SNR・Xe比較の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NY：切り分けマップ第210問 集束イオンビーム（FIB）の監査——スパッタ収率と注入深さと電流密度が加工と損傷を切り分ける：切り分けマップ→ビームと電流密度の監査→スパッタ除去と線量深さの監査→Ga注入損傷と低電圧仕上げの監査→アスペクト比・画像SNR・Xe比較の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>集束イオンビーム（FIB）を監査します。設定はモデル値として明記します。Ga+ 30.0000 keV、質量69.7230 u、Siの原子密度n=5.0000×10²⁸ /m³、スパッタ収率Y=2.5000 atoms/ion、注入の射影飛程R=25.0000 nmとストラグルσ=8.0000 nm、低電圧仕上げ2.0000 keVではR=3.0000 nmとσ=1.2000 nm、再堆積モデルYeff=Y/(1+0.2500×AR)です。定数はh=6.62607015×10⁻³⁴ J・s、e=1.602176634×10⁻¹⁹ C、u=1.66053906660×10⁻²⁷ kgを使います。求めるものは、(1) ビームと電流密度、(2) スパッタ除去と線量深さ、(3) Ga注入損傷と低電圧仕上げ、(4) アスペクト比・画像SNR・Xe比較、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、電流密度は<strong>1273.2395 A/cm²</strong>、除去率は<strong>0.3121 µm³/s</strong>、33.0000 nmより深い注入割合は<strong>0.1587</strong>、逆算したYは<strong>2.4994 atoms/ion</strong>です。核心は、<strong>スパッタ収率と注入深さと電流密度が加工と損傷を切り分ける</strong>という切り分けです。NXとは違い、NXは薄い試料を透過した電子の波長・収差・回折・厚さが原子像と結晶情報を切り分ける監査で、本問はイオンで削る加工と、その注入損傷を切り分ける監査です。FIBで作った薄片をNXのTEMで見る、という順序でつながります。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「λが小さいから分解能もλ級」</strong>という思い込みです。λ=0.0199 pmでもスポット径は10.0000 nmの級です。2つ目は、<strong>「Jが同じなら削れ方も同じ」</strong>という思い込みです。J=509.2958 A/cm²でも総電流が違えば除去率は100.0000倍違います。3つ目は、<strong>「電流だけで除去率が決まる」</strong>という思い込みです。Yが倍になれば除去率も倍になります。</p>
+
+<p><strong>モデルの明記：</strong>Y・n・R・σ・再堆積の係数はすべてモデル値で、普遍定数ではありません。Jが局所の強さを決め、Yと総電流が除去を決め、Rとσが損傷を決め、ARが深い溝の実効収率を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>J（1nA/10nm）</td><td>1273.2395 A/cm²</td><td>J=I/A</td></tr><tr><td>除去率（1nA）</td><td>0.3121 µm³/s</td><td>(I/e)Y/n</td></tr><tr><td>注入尾部（33nm超）</td><td>0.1587</td><td>ガウス分布の尾部</td></tr><tr><td>Yeff（AR=5）</td><td>1.1111 atoms/ion</td><td>Y/(1+0.2500AR)</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="tem-audit-map.html">組み合わせ問題NX：切り分けマップ第209問 透過電子顕微鏡（TEM）の監査——波長・球面収差・回折・試料厚さが原子像と結晶情報を切り分ける：切り分けマップ→電子波長と相対論の監査→球面収差とシェルツァー分解能の監査→回折とカメラ長の監査→試料厚さ・非弾性散乱と線量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NXとは違い、NXは透過電子で原子像と結晶情報を読む監査で、本問はイオンで削る加工と注入損傷の監査です。FIBで作った薄片の損傷層が、NXの試料厚さの監査につながります）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でビームと電流密度を監査します。③でスパッタ除去と線量深さを監査します。④でGa注入損傷と低電圧仕上げを監査します。⑤でアスペクト比・画像SNR・Xe比較を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。J・Y・R・ARという橋渡し量が8つの監査をつなぎます。J→Y→R→ARと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ビームと電流密度の監査</td><td>J=I/A</td><td>J=1273.2395 A/cm²</td></tr>
+<tr><td>③スパッタ除去の監査</td><td>除去率は(I/e)Y/n</td><td>0.3121 µm³/s</td></tr>
+<tr><td>④Ga注入損傷の監査</td><td>尾部はガウス分布</td><td>33nm超0.1587</td></tr>
+<tr><td>⑤AR・SNR・Xeの監査</td><td>Yeff=Y/(1+0.2500AR)</td><td>AR5で1.1111</td></tr>
+<tr><td>⑥グラフの監査</td><td>比例・低下・尾部・平方根</td><td>尾部0.0228</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>0.0199対10000.0000</td></tr>
+<tr><td>⑧逆算測定</td><td>Yは除去率から戻る</td><td>逆算Y=2.4994</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Xe大電流で大体積</td><td>312.0755 µm³/s</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-fibAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。ビームと電流密度1273.2395、スパッタ除去0.3121、Ga注入損傷0.1587、AR・SNR・Xe1.1111、グラフ0.0228、罠0.0199、逆算2.4994、変化312.0755と橋渡し量の棒（J・Y・R・AR）。"></svg>
+<script type="application/json" id="scene-fibAuditMap-map">{"type": "fibAuditMap", "vKv": 30, "massU": 69.723, "yieldY": 2.5, "nSiE28": 5, "rangeNm": 25, "straggleNm": 8, "lowRangeNm": 3, "lowStraggleNm": 1.2, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② ビームと電流密度の監査：λは小さくても分解能は決まらない</h2>
+<p>ビームと電流密度を監査します。集束イオンビーム（FIB）では、細く絞ったイオンを試料に当て、スパッタで削りながら像も見ます。Ga+（質量69.7230 u）を30.0000 keVに加速すると速度は288149.7457 m/s、ド・ブロイ波長は0.0199 pmです。NXのTEMの電子波長2.5079 pmよりはるかに小さいのに、FIBの細かさはこのλでは決まりません。スポット径と電流のトレードオフと、後で見る注入損傷が限界を決めます。電流密度J=I/Aは、1.0000 nAを直径10.0000 nmのスポットに入れると1273.2395 A/cm²、100.0000 pAを5.0000 nmに入れると509.2958 A/cm²、10.0000 nAを50.0000 nmに入れても509.2958 A/cm²です。後ろ2つはJが同じでも総電流が100.0000倍違うので、削れる総量はまったく違います。Jだけでは加工速度は決まりません。ビーム電力は1.0000 nA×30.0000 kV=30.0000 µW、10.0000 nAで300.0000 µWと総量は小さいのにJは高く、発熱は局所の問題です。ここでは温度の数値は作らず、全体加熱と同一視しないことだけを監査します。1.0000 nAは6.2415×10⁹ ions/sです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>速度とλ</td><td>288149.7457 m/s、0.0199 pm</td><td>v=√(2eV/m)、λ=h/(mv)</td></tr><tr><td>電流密度J</td><td>1273.2395、509.2958、509.2958 A/cm²</td><td>J=I/A、同じJでも総量は別</td></tr><tr><td>電力とイオン数</td><td>30.0000・300.0000 µW、6.2415×10⁹ ions/s</td><td>P=IV、イオン数=I/e</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fibAuditMap-beam" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ビームと電流密度の監査。速度288149.7457m/s・λ0.0199pm・スポット10.0000nm、Jは1273.2395・509.2958・509.2958A/cm²、電力30.0000・300.0000µW・イオン6.2415。"></svg>
+<script type="application/json" id="scene-fibAuditMap-beam">{"type": "fibAuditMap", "vKv": 30, "massU": 69.723, "yieldY": 2.5, "nSiE28": 5, "rangeNm": 25, "straggleNm": 8, "lowRangeNm": 3, "lowStraggleNm": 1.2, "phase": "beam"}</script>
+<p>ビームと電流密度の監査を監査します。決め手は「λは分解能を決めない」ことです。0.0199 pmと1273.2395 A/cm²という判定が監査点です。監査の手順は「Jと総電流を取り違えていないか」です。次の③では、スパッタ除去と線量深さを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：Jは1.0000 nA・10.0000 nmで1273.2395 A/cm²、イオン数は6.2415×10⁹ ions/sです。次の③では、スパッタ除去と線量深さを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 速度288149.7457m/s・λ=0.0199pm、Jは1273.2395・509.2958・509.2958A/cm²、電力30.0000・300.0000µW、イオン数6.2415×10⁹ions/sを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ スパッタ除去と線量深さの監査：除去は電流と収率Yの両方で決まる</h2>
+<p>スパッタ除去と線量深さを監査します。モデル値として、Siの原子密度n=5.0000×10²⁸ /m³、スパッタ収率Y=2.5000 atoms/ionと与えます。普遍定数ではなく、この材料・条件でのモデル値です。除去率は(I/e)Y/nで、100.0000 pAで0.0312 µm³/s、1.0000 nAで0.3121 µm³/s、10.0000 nAで3.1208 µm³/sです。10.0000×5.0000×2.0000 µm=100.0000 µm³を1.0000 nAで削ると320.4353 sかかります。Yが5.0000 atoms/ionに倍増すれば同じ1.0000 nAでも0.6242 µm³/sと倍になります。材料や入射角でYが変わる以上、電流だけでは除去率は決まりません。深さは線量×Y/nで、1.0000 µm削るには2.0000×10¹⁸ ions/cm²=0.3204 C/cm²、100.0000 nmには2.0000×10¹⁷ ions/cm²=0.0320 C/cm²が必要です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>除去率</td><td>0.0312・0.3121・3.1208 µm³/s</td><td>(I/e)Y/n、Y=2.5000のモデル</td></tr><tr><td>Y依存と加工時間</td><td>Y=5.0000で0.6242 µm³/s、100.0000 µm³に320.4353 s</td><td>電流だけでは決まらない</td></tr><tr><td>線量深さ</td><td>1.0000 µmに2.0000×10¹⁸ ions/cm²=0.3204 C/cm²、100.0000 nmに0.0320 C/cm²</td><td>深さ=線量×Y/n</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fibAuditMap-sputter" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="スパッタ除去と線量深さの監査。除去率は0.3121・3.1208・0.6242µm³/s、線量は2.0000・0.2000・電荷0.3204、加工時間320.4353s・体積100.0000µm³・電荷0.0320。"></svg>
+<script type="application/json" id="scene-fibAuditMap-sputter">{"type": "fibAuditMap", "vKv": 30, "massU": 69.723, "yieldY": 2.5, "nSiE28": 5, "rangeNm": 25, "straggleNm": 8, "lowRangeNm": 3, "lowStraggleNm": 1.2, "phase": "sputter"}</script>
+<p>スパッタ除去と線量深さの監査を監査します。決め手は「除去は電流とYの両方」ことです。0.3121 µm³/sと320.4353 sという判定が監査点です。監査の手順は「Yをモデル値として言ったか」です。次の④では、Ga注入損傷と低電圧仕上げを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：除去率は1.0000 nAで0.3121 µm³/s、1.0000 µmの線量は0.3204 C/cm²です。次の④では、Ga注入損傷と低電圧仕上げを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 除去率は100.0000pAで0.0312・1.0000nAで0.3121・10.0000nAで3.1208µm³/s、Y=5.0000で0.6242µm³/s、100.0000µm³に320.4353s、線量は1.0000µmに2.0000×10¹⁸ions/cm²=0.3204C/cm²・100.0000nmに2.0000×10¹⁷ions/cm²=0.0320C/cm²を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ Ga注入損傷と低電圧仕上げの監査：損傷層は薄片の厚さに匹敵する</h2>
+<p>Ga注入損傷と低電圧仕上げを監査します。モデル値として、30.0000 keVのGa注入は射影飛程R=25.0000 nm、ストラグルσ=8.0000 nmのガウス分布と与えます。25.0000 nmより深い割合は0.5000、33.0000 nmより深い割合は0.1587、41.0000 nmより深い割合は0.0228、50.0000 nmより深い割合は0.0009です。平均深さRで止まるのではなく、尾部が深くまで届きます。NXで見たTEM薄片が50.0000-100.0000 nm級なら、この損傷層は薄片の厚さに匹敵します。仕上げに2.0000 keVへ下げたモデル（R=3.0000 nm、σ=1.2000 nm）では、10.0000 nmより深い割合は2.7165×10⁻⁹とほぼ消えます。遅く浅い代わりに損傷を残さない、というトレードオフです。結論は、最終の薄片化では電圧を下げなければ損傷層が残る、です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>30keVの尾部</td><td>25.0000 nm超0.5000、33.0000 nm超0.1587、41.0000 nm超0.0228、50.0000 nm超0.0009</td><td>R=25.0000 nm、σ=8.0000 nmのモデル</td></tr><tr><td>2keV仕上げ</td><td>R=3.0000 nm、σ=1.2000 nm、10.0000 nm超2.7165×10⁻⁹</td><td>遅いが損傷が浅い</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fibAuditMap-damage" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Ga注入損傷と低電圧仕上げの監査。尾部は0.5000・0.1587・0.0228、R25.0000nm・σ8.0000nm・50nm超0.0009、2keVはR3.0000nm・σ1.2000nm・10nm超2.7165。"></svg>
+<script type="application/json" id="scene-fibAuditMap-damage">{"type": "fibAuditMap", "vKv": 30, "massU": 69.723, "yieldY": 2.5, "nSiE28": 5, "rangeNm": 25, "straggleNm": 8, "lowRangeNm": 3, "lowStraggleNm": 1.2, "phase": "damage"}</script>
+<p>Ga注入損傷と低電圧仕上げの監査を監査します。決め手は「仕上げは電圧を下げる」ことです。0.1587と2.7165×10⁻⁹という判定が監査点です。監査の手順は「Rとσをモデル値として言ったか」です。次の⑤では、アスペクト比・画像SNR・Xe比較を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：33.0000 nmより深い割合は0.1587、2.0000 keVでは10.0000 nm超が2.7165×10⁻⁹です。次の⑤では、アスペクト比・画像SNR・Xe比較を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 尾部は25.0000nm超0.5000・33.0000nm超0.1587・41.0000nm超0.0228・50.0000nm超0.0009、2.0000keVではR=3.0000nm・σ=1.2000nm・10.0000nm超2.7165×10⁻⁹を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ アスペクト比・画像SNR・Xe比較の監査：深い溝と見る行為そのものが削る</h2>
+<p>アスペクト比・画像SNR・Xe比較を監査します。再堆積のモデル値として実効収率Yeff=Y/(1+0.2500×AR)と与えると、アスペクト比AR=1.0000で2.0000、5.0000で1.1111、10.0000で0.7143、20.0000で0.4167 atoms/ionです。深く狭い溝ほど1イオンあたり削れず、③の線形な線量深さは崩れます。AR=10.0000では1.0000 nAの除去率は0.0892 µm³/sまで落ちます。画像側では滞留1.0000 µs/画素で、100.0000 pAは624.1509 ions/画素、ショットノイズSNR=√N=24.9830、1.0000 nAは6241.5091 ions/画素でSNR=79.0032です。見る行為そのものがスパッタするので、電流を増やすとSNRは良くなりますが損傷と除去も増えます。XeプラズマFIBの1.0000 µAを同じY/nモデルで計算すると312.0755 µm³/sで、1.0000 nAのGaの1000.0000倍級です。大体積の粗加工と細かい仕上げのトレードオフであり、同じスポット径とは主張しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>実効収率Yeff</td><td>AR1.0000で2.0000、5.0000で1.1111、10.0000で0.7143、20.0000で0.4167</td><td>Y/(1+0.2500AR)のモデル</td></tr><tr><td>画像SNR</td><td>624.1509 ions/画素で24.9830、6241.5091で79.0032</td><td>SNR=√N、見る行為も削る</td></tr><tr><td>Xe比較</td><td>1.0000 µAで312.0755 µm³/s</td><td>同じY/nモデル、スポット径は別</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fibAuditMap-conditions" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="アスペクト比・画像SNR・Xe比較の監査。Yeffは2.0000・1.1111・0.7143、SNRは24.9830・79.0032・イオン6241.5091、Xe312.0755・Ga3.1208・0.3121µm³/s。"></svg>
+<script type="application/json" id="scene-fibAuditMap-conditions">{"type": "fibAuditMap", "vKv": 30, "massU": 69.723, "yieldY": 2.5, "nSiE28": 5, "rangeNm": 25, "straggleNm": 8, "lowRangeNm": 3, "lowStraggleNm": 1.2, "phase": "conditions"}</script>
+<p>アスペクト比・画像SNR・Xe比較の監査を監査します。決め手は「深い溝ほど削れない」ことです。0.7143と79.0032という判定が監査点です。監査の手順は「再堆積モデルを明記したか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：YeffはAR=5.0000で1.1111、SNRは1.0000 nAで79.0032、Xe除去率は312.0755 µm³/sです。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ YeffはAR=1.0000で2.0000・5.0000で1.1111・10.0000で0.7143・20.0000で0.4167、AR=10.0000の除去率0.0892µm³/s、画像は624.1509ions/画素でSNR24.9830・6241.5091で79.0032、Xe1.0000µAで312.0755µm³/sを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：比例・低下・尾部・平方根の形</h2>
+<p>グラフを監査します。Aは除去率-電流図で、1.0000 nAで0.3121、5.0000 nAで1.5604、10.0000 nAで3.1208 µm³/sと比例し、破線はY=5.0000の線です。BはYeff-アスペクト比図で、AR=1.0000で2.0000、5.0000で1.1111、10.0000で0.7143と低下し、破線はY一定の誤りの線です。Cは注入尾部-深さ図で、25.0000 nmで0.5000、33.0000 nmで0.1587、41.0000 nmで0.0228と尾部が減ります。DはSNR-電流図で、100.0000 pAで24.9830、400.0000 pAで49.9660、1.0000 nAで79.0032と平方根で増え、破線は電流比例の誤りの線です。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 除去率-電流</td><td>0.3121・1.5604・3.1208 µm³/s</td><td>比例、破線はY=5.0000</td></tr><tr><td>B: Yeff-AR</td><td>2.0000・1.1111・0.7143</td><td>低下、破線はY一定の誤り</td></tr><tr><td>C: 注入尾部-深さ</td><td>0.5000・0.1587・0.0228</td><td>ガウス尾部</td></tr><tr><td>D: SNR-電流</td><td>24.9830・49.9660・79.0032</td><td>平方根、破線は比例の誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fibAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは除去率（0.3121・1.5604・3.1208）、BはYeff（2.0000・1.1111・0.7143）、Cは注入尾部（0.5000・0.1587・0.0228）、DはSNR（24.9830・49.9660・79.0032）。"></svg>
+<script type="application/json" id="scene-fibAuditMap-graph">{"type": "fibAuditMap", "vKv": 30, "massU": 69.723, "yieldY": 2.5, "nSiE28": 5, "rangeNm": 25, "straggleNm": 8, "lowRangeNm": 3, "lowStraggleNm": 1.2, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの比例、Bの低下、Cの尾部、Dの平方根の判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点0.3121 µm³/s、Bの点1.1111、Cの点0.1587、Dの点79.0032です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは除去率0.3121・1.5604・3.1208µm³/sの比例、BはYeff2.0000・1.1111・0.7143の低下、Cは尾部0.5000・0.1587・0.0228、DはSNR24.9830・49.9660・79.0032の平方根を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：λ・J・Y・線量の取り違え</h2>
+<p>罠を監査します。罠①は分解能をλ=0.0199 pmとみなすことです。正しくはスポット径10.0000 nm=10000.0000 pmの級で、λは分解能を決めません。罠②はJが同じ509.2958 A/cm²だから除去も同じとみなすことです。正しくは100.0000 pAで0.0312、10.0000 nAで3.1208 µm³/sです。罠③は電流だけで除去が決まるとみなすことです。Y=5.0000では0.6242 µm³/sで、0.3121 µm³/sではありません。罠④は100.0000 nmの線量を1.0000 µmと同じ0.3204 C/cm²とすることです。正しくは0.0320 C/cm²です。罠⑤は損傷がR=25.0000 nmで止まり、それより深い割合は0.0000とみなすことです。正しくは0.5000です。罠⑥は深い溝でもY=2.5000一定とみなすことです。AR=10.0000では0.7143です。罠⑦は電流10.0000倍でSNRも10.0000倍の249.8301とみなすことです。正しくは平方根で79.0032です。罠⑧はXe 1.0000 µAでもGa 1.0000 nAと同じ0.3121 µm³/sとみなすことです。正しくは同じモデルで312.0755 µm³/sです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①分解能=λ</td><td>0.0199（正10000.0000）</td><td>pm、スポット径の級</td></tr><tr><td>②J同じで除去同じ</td><td>0.0312（正3.1208）</td><td>µm³/s</td></tr><tr><td>③電流だけで除去</td><td>0.3121（正0.6242）</td><td>Y=5.0000、µm³/s</td></tr><tr><td>④線量の桁違い</td><td>0.3204（正0.0320）</td><td>100.0000 nm、C/cm²</td></tr><tr><td>⑤損傷はRで止まる</td><td>0.0000（正0.5000）</td><td>25.0000 nmより深い割合</td></tr><tr><td>⑥深くてもY一定</td><td>2.5000（正0.7143）</td><td>AR=10.0000</td></tr><tr><td>⑦SNRは電流比例</td><td>249.8301（正79.0032）</td><td>電流10.0000倍</td></tr><tr><td>⑧XeもGaと同じ</td><td>0.3121（正312.0755）</td><td>µm³/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fibAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.0199対10000.0000、②0.0312対3.1208、③0.3121対0.6242、④0.3204対0.0320、⑤0.0000対0.5000、⑥2.5000対0.7143、⑦249.8301対79.0032、⑧0.3121対312.0755。"></svg>
+<script type="application/json" id="scene-fibAuditMap-trap">{"type": "fibAuditMap", "vKv": 30, "massU": 69.723, "yieldY": 2.5, "nSiE28": 5, "rangeNm": 25, "straggleNm": 8, "lowRangeNm": 3, "lowStraggleNm": 1.2, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。λ・J・Y・線量という取り違えの種類の往復が監査点です。監査の手順は「総電流とYと尾部を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは0.0199・0.0312、正しい値は10000.0000・3.1208です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 分解能=λ0.0199pm（正10000.0000pm）、J同じで除去同じ0.0312µm³/s（正3.1208µm³/s）、電流だけで除去0.3121µm³/s（正0.6242µm³/s）、線量0.3204C/cm²（正0.0320C/cm²）、損傷はRで止まる0.0000（正0.5000）、深くてもY一定2.5000（正0.7143）、SNR比例249.8301（正79.0032）、XeもGaと同じ0.3121µm³/s（正312.0755µm³/s）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：除去率からYへ、線量から深さへ、SNRからイオン数へ戻る</h2>
+<p>逆算測定を監査します。1.0000 nAで除去率0.3120 µm³/sと測られたとき、n=5.0000×10²⁸ /m³のモデルではY=2.4994 atoms/ionと逆算され、与えた2.5000 atoms/ionを、測った値の表示丸めの範囲で回復します。線量2.0000×10¹⁸ ions/cm²からは深さ1.0000 µmへ戻り、SNR=79.0032からはイオン数6241.5056 ions/画素へ戻ります。往復で元の条件に戻ることが監査です。ただし除去率からの逆算はnと電流が分かっていることが前提で、未知のままではYとnを分離できません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Yの逆算</td><td>除去率0.3120 µm³/s→Y=2.4994</td><td>表示丸めの範囲で2.5000を回復</td></tr><tr><td>深さの逆算</td><td>線量2.0000×10¹⁸ ions/cm²→1.0000 µm</td><td>深さ=線量×Y/n</td></tr><tr><td>イオン数の逆算</td><td>SNR79.0032→6241.5056 ions/画素</td><td>N=SNR²</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fibAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測った除去率0.3120・線量2.0000・SNR79.0032、逆算Y2.4994・深さ1.0000µm・イオン6241.5056、与えたY2.5000・線量0.2000・イオン624.1509。"></svg>
+<script type="application/json" id="scene-fibAuditMap-inverse">{"type": "fibAuditMap", "vKv": 30, "massU": 69.723, "yieldY": 2.5, "nSiE28": 5, "rangeNm": 25, "straggleNm": 8, "lowRangeNm": 3, "lowStraggleNm": 1.2, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。除去率からYへ戻る往復が監査点です。監査の手順は「nが既知という前提を言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のYは2.4994 atoms/ion、深さは1.0000 µm、イオン数は6241.5056 ions/画素です。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 除去率0.3120µm³/sからY=2.4994、線量2.0000×10¹⁸ions/cm²から深さ1.0000µm、SNR79.0032から6241.5056ions/画素を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：AR→∞でYeffは0へ、電圧を下げれば損傷は浅く</h2>
+<p>変化と極限を監査します。Yを2.5000から5.0000 atoms/ionへ倍増すると1.0000 nAの除去率は0.3121から0.6242 µm³/sへ倍になります。ARを大きくするとYeffはAR=20.0000で0.4167 atoms/ionまで下がり、AR→∞の極限では0へ近づきます。電流をXeの1.0000 µA級へ上げれば同じモデルで312.0755 µm³/sと大体積加工になりますが、スポット径と損傷は別に監査が必要です。電力は10.0000 nAでも300.0000 µWと小さいのにJは高いままです。電圧を30.0000 keVから2.0000 keVへ下げるとRは25.0000 nmから3.0000 nmへ浅くなり、10.0000 nmより深い割合は2.7165×10⁻⁹まで落ちます。どの量を動かしても、J・Y・R・ARという橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>YとARの変化</td><td>除去率0.3121から0.6242 µm³/s、YeffはAR20.0000で0.4167</td><td>AR→∞でYeff→0</td></tr><tr><td>電流の変化</td><td>Xe 1.0000 µAで312.0755 µm³/s、電力300.0000 µW</td><td>大体積と仕上げは別</td></tr><tr><td>電圧の変化</td><td>Rは25.0000から3.0000 nm、尾部2.7165×10⁻⁹</td><td>仕上げは低電圧</td></tr>
+</table>
+<svg class="fig" data-scene="scene-fibAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Y=5で0.6242・Y=2.5で0.3121µm³/s・Yeff0.4167、Xe312.0755・Ga3.1208µm³/s・電力300.0000µW、2keV尾部2.7165・41nm超0.0228・R3.0000nm。"></svg>
+<script type="application/json" id="scene-fibAuditMap-vary">{"type": "fibAuditMap", "vKv": 30, "massU": 69.723, "yieldY": 2.5, "nSiE28": 5, "rangeNm": 25, "straggleNm": 8, "lowRangeNm": 3, "lowStraggleNm": 1.2, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。AR=20.0000で0.4167という判定と、AR→∞の往復が監査点です。監査の手順は「Y・AR・電流・電圧のどれを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：スパッタ収率と注入深さと電流密度が加工と損傷を切り分けます。JとYが除去を決め、Rが損傷を決め、ARが深い溝を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Y倍増で除去率0.3121から0.6242µm³/s、YeffはAR=20.0000で0.4167でAR→∞では0へ、Xe1.0000µAで312.0755µm³/s、電力300.0000µW、電圧を下げるとR=3.0000nm・尾部2.7165×10⁻⁹を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：集束イオンビーム（FIB）を監査しました。②ビームと電流密度では、λは分解能を決めないことを見ました。③スパッタ除去と線量深さでは、除去は電流とYの両方で決まることを見ました。④Ga注入損傷と低電圧仕上げでは、仕上げは電圧を下げることを見ました。⑤アスペクト比・画像SNR・Xe比較では、深い溝ほど削れず、見る行為も削ることを見ました。⑥グラフでは、比例・低下・尾部・平方根の形を見ました。⑦罠では、λ・J・Y・線量など8つの取り違えを数値で見ました。⑧逆算では、除去率からYへ、線量から深さへ、SNRからイオン数へ戻る往復を見ました。⑨変化と極限では、AR→∞でYeffが0へ近づくことを見ました。スパッタ収率と注入深さと電流密度が加工と損傷を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="tem-audit-map.html">組み合わせ問題NX：切り分けマップ第209問 透過電子顕微鏡（TEM）の監査——波長・球面収差・回折・試料厚さが原子像と結晶情報を切り分ける：切り分けマップ→電子波長と相対論の監査→球面収差とシェルツァー分解能の監査→回折とカメラ長の監査→試料厚さ・非弾性散乱と線量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NXとは違い、NXは透過電子で原子像と結晶情報を読む監査で、本問はイオンで削る加工と注入損傷の監査です。FIBで作った薄片の損傷層が、NXの試料厚さの監査につながります）</p>
+<p>前問：<a href="tem-audit-map.html">組み合わせ問題NX：切り分けマップ第209問 透過電子顕微鏡（TEM）の監査——波長・球面収差・回折・試料厚さが原子像と結晶情報を切り分ける：切り分けマップ→電子波長と相対論の監査→球面収差とシェルツァー分解能の監査→回折とカメラ長の監査→試料厚さ・非弾性散乱と線量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboFibAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
