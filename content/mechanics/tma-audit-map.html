@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題ON：切り分けマップ第225問 熱機械分析（TMA）の監査——ΔL-T図の傾きと交点がガラス転移と熱膨張を切り分ける：切り分けマップ→ガラス状の傾きの監査→ゴム状の傾きと全ΔLの監査→Tg交点の監査→罠の監査→CTE不一致応力の監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題ON：切り分けマップ第225問 熱機械分析（TMA）の監査——ΔL-T図の傾きと交点がガラス転移と熱膨張を切り分ける：切り分けマップ→ガラス状の傾きの監査→ゴム状の傾きと全ΔLの監査→Tg交点の監査→罠の監査→CTE不一致応力の監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>熱機械分析（TMA）を監査します。設定は与件・モデル値として明記します。試料長L0=10.00 mm、ガラス状の線膨張係数αg=5.0×10⁻⁵ /K、ゴム状αr=1.5×10⁻⁴ /K、ガラス転移温度Tg=100 °Cとし、25 °Cから175 °Cまで加熱します。ΔL-T図はTgで折れる2本の直線で近似します。求めるものは、(1) ガラス状の傾きとΔL、(2) ゴム状の傾きと全ΔL、(3) Tgの交点としての読み方、(4) 罠8つ、(5) シリコン基板とのCTE不一致応力、(6) 測定からの逆算、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、全ΔLは<strong>150.0000 µm</strong>、傾き比は<strong>3.0000</strong>、不一致応力は<strong>10.5750 MPa</strong>です。核心は、<strong>ΔL-T図の傾きと交点がガラス転移と熱膨張を切り分ける</strong>という切り分けです。OMとは違い、OMはDMAの貯蔵弾性率と損失弾性率とtanδによる弾性・散逸・ガラス転移の切り分けの監査で、本問はTMAのΔL-T図の傾きと交点によるガラス転移と熱膨張の切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「全範囲の平均のαが真のα」</strong>という思い込みです。平均は折れ点を隠します。2つ目は、<strong>「Tgは範囲の中点やΔLが半分になる温度」</strong>という思い込みです。Tgは2直線の交点です。3つ目は、<strong>「試料が長ければαも大きい」</strong>という思い込みです。ΔLは長さに比例しますがαは材料の量です。</p>
+
+<p><strong>モデルの明記：</strong>傾き=L0α、ΔLは各区間の傾き×温度幅の和、Tgは2直線の交点、不一致応力は完全拘束のモデルでσ=E(αg-αSi)ΔT、逆算は属する区間の傾きで割るとします。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>傾き</td><td>0.5000 µm/K、1.5000 µm/K</td><td>L0αgとL0αr、比3.0000</td></tr>
+<tr><td>全ΔL</td><td>150.0000 µm=0.1500 mm</td><td>37.5000+112.5000 µm、L=10.1500 mm</td></tr>
+<tr><td>Tg</td><td>100.0000 °C、ΔL=37.5000 µm</td><td>2直線の交点</td></tr>
+<tr><td>不一致応力</td><td>10.5750 MPa</td><td>Δα=4.7000×10⁻⁵ /K、E=3.0 GPa</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="dma-audit-map.html">組み合わせ問題OM：切り分けマップ第224問 動的粘弾性測定（DMA）の監査——貯蔵弾性率E'と損失弾性率E''とtanδが弾性・散逸・ガラス転移を切り分ける：切り分けマップ→E'・E''・tanδ・|E*|・δの監査→応力・力・剛性の監査→エネルギー散逸と蓄積の監査→温度走査・Tg定義・周波数ずれとコンプライアンス補正の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OMとは違い、OMはDMAの貯蔵弾性率と損失弾性率とtanδによる弾性・散逸・ガラス転移の切り分けの監査で、本問はTMAのΔL-T図の傾きと交点によるガラス転移と熱膨張の切り分けの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でガラス状の傾きを監査します。③でゴム状の傾きと全ΔLを監査します。④でTgの交点を監査します。⑤で罠8つを監査します。⑥でCTE不一致応力を監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。ΔLと傾きとTgという橋渡し量が8つの監査をつなぎます。傾き→ΔL→交点と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ガラス状の傾きの監査</td><td>傾き=L0αg</td><td>0.5000 µm/K</td></tr>
+<tr><td>③ゴム状と全ΔLの監査</td><td>区間ごとの和</td><td>全ΔL150.0000 µm</td></tr>
+<tr><td>④Tg交点の監査</td><td>2直線の交点</td><td>Tg100.0000 °C</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>10.0000対5.0000</td></tr>
+<tr><td>⑥CTE不一致応力の監査</td><td>σ=EΔαΔT</td><td>10.5750 MPa</td></tr>
+<tr><td>⑦逆算測定</td><td>区間の傾きで割る</td><td>T135.0000 °C</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>ΔLはL0比例、α不変</td><td>0.3000 mm</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>150.0000 µm</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-tmaAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。傾き0.5000、全ΔL150.0000、Tg100.0000、見かけα10.0000、応力10.5750、逆算135.0000、変化0.3000、結論150.0000と橋渡し量の棒（傾き・全ΔL・応力）。"></svg>
+<script type="application/json" id="scene-tmaAuditMap-map">{"type": "tmaAuditMap", "l0Mm": 10, "alphaG": 0.00005, "alphaR": 0.00015, "tgC": 100, "tStartC": 25, "tEndC": 175, "alphaSi": 0.000003, "coolDTK": 75, "eGPa": 3, "measUm": 90, "resUm": 0.1, "l0VaryMm": 20, "ramp1Kmin": 5, "ramp2Kmin": 10, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② ガラス状の傾きの監査：傾きはL0とαの積</h2>
+<p>ガラス状の傾きを監査します。試料長L0=10.00 mm=10000 µm、αg=5.0×10⁻⁵ /Kなので、ΔL-T図の傾きはL0αg=0.5000 µm/Kです。25 °CからTg=100 °Cまでの温度幅75.0000 KでΔL=0.5000×75.0000=37.5000 µm、ひずみは37.5000/10000=0.00375です。αr=1.5×10⁻⁴ /KとαSi=3.0×10⁻⁶ /Kは後の区間と基板の与件で、ガラス状の傾きには入りません。傾きはαそのものではなくL0を掛けた量だという切り分けがここに現れます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>αの与件</td><td>αg=5.0000、αr=15.0000、αSi=0.3000（×10⁻⁵ /K）</td><td>同尺度の比較</td></tr><tr><td>傾きとΔL</td><td>0.5000 µm/K、37.5000 µm</td><td>L0αg、温度幅75.0000 K</td></tr><tr><td>形状とひずみ</td><td>L0=10.0000 mm、Tg=100.0000 °C、ひずみ0.00375</td><td>ΔL/L0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tmaAuditMap-glassy" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ガラス状の傾きの監査。α5.0000・15.0000・0.3000、傾き0.5000・温度幅75.0000・ΔL37.5000、L0 10.0000・Tg100.0000・ひずみ0.0038。"></svg>
+<script type="application/json" id="scene-tmaAuditMap-glassy">{"type": "tmaAuditMap", "l0Mm": 10, "alphaG": 0.00005, "alphaR": 0.00015, "tgC": 100, "tStartC": 25, "tEndC": 175, "alphaSi": 0.000003, "coolDTK": 75, "eGPa": 3, "measUm": 90, "resUm": 0.1, "l0VaryMm": 20, "ramp1Kmin": 5, "ramp2Kmin": 10, "phase": "glassy"}</script>
+<p>② ガラス状の傾きの監査を監査します。決め手は「傾きはL0とαの積」ことです。傾き0.5000 µm/KとΔL37.5000 µmという判定が監査点です。監査の手順は「αと傾きを取り違えていないか」です。次の③では、ゴム状の傾きと全ΔLを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：ガラス状の傾きは0.5000 µm/K、TgまでのΔLは37.5000 µmです。次の③では、ゴム状の傾きと全ΔLを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② αg=5.0000×10⁻⁵/K、傾き0.5000µm/K、ΔL(25→Tg)=37.5000µmを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ ゴム状の傾きと全ΔLの監査：区間ごとに足す</h2>
+<p>ゴム状の傾きと全ΔLを監査します。αr=1.5×10⁻⁴ /Kなので傾きはL0αr=1.5000 µm/Kで、ガラス状の3.0000倍です。Tg=100 °Cから175 °Cまでの温度幅75.0000 KでΔL=1.5000×75.0000=112.5000 µmです。全ΔLは区間ごとの和37.5000+112.5000=150.0000 µm=0.1500 mmで、試料長は10.1500 mmになります。温度幅が同じ75.0000 KでもΔLが3倍違うのは、傾きが切り替わるためです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>傾きと比</td><td>1.5000 µm/K、0.5000 µm/K、比3.0000</td><td>L0αrとL0αg</td></tr><tr><td>ΔLの内訳</td><td>112.5000 µm、37.5000 µm、全150.0000 µm</td><td>区間ごとの和</td></tr><tr><td>試料長</td><td>全ΔL0.1500 mm、L=10.1500 mm、L0=10.0000 mm</td><td>µmとmmの換算</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tmaAuditMap-rubbery" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ゴム状の傾きと全ΔLの監査。傾き1.5000・0.5000・比3.0000、ΔL112.5000・37.5000・150.0000、全ΔL0.1500・L10.1500・L0 10.0000。"></svg>
+<script type="application/json" id="scene-tmaAuditMap-rubbery">{"type": "tmaAuditMap", "l0Mm": 10, "alphaG": 0.00005, "alphaR": 0.00015, "tgC": 100, "tStartC": 25, "tEndC": 175, "alphaSi": 0.000003, "coolDTK": 75, "eGPa": 3, "measUm": 90, "resUm": 0.1, "l0VaryMm": 20, "ramp1Kmin": 5, "ramp2Kmin": 10, "phase": "rubbery"}</script>
+<p>③ ゴム状の傾きと全ΔLの監査を監査します。決め手は「区間ごとに足す」ことです。傾き比3.0000と全ΔL150.0000 µmという判定が監査点です。監査の手順は「区間を分けて足したか」です。次の④では、Tgの交点を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：ゴム状の傾きは1.5000 µm/K、全ΔLは150.0000 µm、Lは10.1500 mmです。次の④では、Tgの交点を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 傾き1.5000µm/K（比3.0000）、ΔL(Tg→175)=112.5000µm、全ΔL150.0000µm=0.1500mm、L=10.1500mmを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ Tg交点の監査：折れ点は2直線の交点で読む</h2>
+<p>Tgの交点を監査します。ガラス状の直線ΔL=0.5000(T-25)とゴム状の直線ΔL=37.5000+1.5000(T-100)の交点はT=100.0000 °C、ΔL=37.5000 µmで、これがTgです。加熱範囲25 °Cから175 °Cの中点も100.0000 °Cですが、これは範囲を対称に選んだための偶然の一致で、範囲を変えれば中点は動いてもTgは動きません。ΔLが全ΔLの半分75.0000 µmになる温度は125.0000 °Cで、Tgではありません。破線はガラス状の直線を175 °Cまで外挿した線で、75.0000 µmまでしか届きません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>交点</td><td>Tg=100.0000 °C、ΔL=37.5000 µm</td><td>2直線の交点</td></tr><tr><td>中点との関係</td><td>範囲中点100.0000 °C</td><td>偶然の一致で定義ではない</td></tr><tr><td>ΔL半分の温度</td><td>125.0000 °C</td><td>Tgではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tmaAuditMap-tg" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Tg交点の監査。ΔL-T図の点0.0000・37.5000・150.0000、破線の外挿75.0000、Tg=100.0000°C。"></svg>
+<script type="application/json" id="scene-tmaAuditMap-tg">{"type": "tmaAuditMap", "l0Mm": 10, "alphaG": 0.00005, "alphaR": 0.00015, "tgC": 100, "tStartC": 25, "tEndC": 175, "alphaSi": 0.000003, "coolDTK": 75, "eGPa": 3, "measUm": 90, "resUm": 0.1, "l0VaryMm": 20, "ramp1Kmin": 5, "ramp2Kmin": 10, "phase": "tg"}</script>
+<p>④ Tg交点の監査を監査します。決め手は「折れ点は2直線の交点で読む」ことです。交点100.0000 °CとΔL半分の温度125.0000 °Cの区別という判定が監査点です。監査の手順は「中点や半分ではなく交点を見たか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：Tgは100.0000 °C、交点のΔLは37.5000 µmです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Tg=100.0000°Cは2直線の交点（ΔL37.5000µm）、範囲中点の一致は偶然、ΔL半分の温度125.0000°CはTgでないことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：平均・外挿・半分・逆数・基板・傾き・長さ・速度の取り違え</h2>
+<p>罠を監査します。罠①は全範囲の平均α=1.0000×10⁻⁴ /K（10.0000×10⁻⁵ /K）を真のαと読むことです。ガラス状は5.0000×10⁻⁵ /Kで、平均は折れ点を隠します。罠②はガラス状の直線を175 °Cまで外挿して全ΔL=75.0000 µmと読むことです。正しくは150.0000 µmで、不足は75.0000 µmです。罠③はΔLが半分になる温度125.0000 °CをTgと読むことです。正しくは交点の100.0000 °Cです。罠④は傾き比を逆数の0.3333と読むことです。正しくは3.0000です。罠⑤はシリコンの膨張を無視して応力11.2500 MPaと読むことです。正しくは10.5750 MPaです。罠⑥は逆算にガラス状の傾きを使って205.0000 °Cと読むことです。正しくは135.0000 °Cです。罠⑦はL0を2倍にしたらαも2倍の20.0000×10⁻⁵ /Kと読むことです。正しくは見かけα10.0000×10⁻⁵ /Kのままです。罠⑧は昇温速度を速くしたらΔLが半分の75.0000 µmと読むことです。平衡を保つモデルでは正しくは150.0000 µmのままです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①平均αを真値に</td><td>10.0000（正5.0000）</td><td>×10⁻⁵ /K、平均はTgを隠す</td></tr><tr><td>②ガラス直線外挿</td><td>75.0000（正150.0000）</td><td>µm、不足75.0000 µm</td></tr><tr><td>③ΔL半分をTgに</td><td>125.0000（正100.0000）</td><td>°C、交点で読む</td></tr><tr><td>④傾き比の逆数</td><td>0.3333（正3.0000）</td><td>ゴム状/ガラス状</td></tr><tr><td>⑤Si膨張を無視</td><td>11.2500（正10.5750）</td><td>MPa、Δαで計算</td></tr><tr><td>⑥逆算に誤った傾き</td><td>205.0000（正135.0000）</td><td>°C、区間の傾き</td></tr><tr><td>⑦L0倍でαも倍に</td><td>20.0000（正10.0000）</td><td>×10⁻⁵ /K、αは不変</td></tr><tr><td>⑧速い昇温でΔL半分</td><td>75.0000（正150.0000）</td><td>µm、平衡モデル</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tmaAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①10.0000対5.0000、②75.0000対150.0000、③125.0000対100.0000、④0.3333対3.0000、⑤11.2500対10.5750、⑥205.0000対135.0000、⑦20.0000対10.0000、⑧75.0000対150.0000。"></svg>
+<script type="application/json" id="scene-tmaAuditMap-trap">{"type": "tmaAuditMap", "l0Mm": 10, "alphaG": 0.00005, "alphaR": 0.00015, "tgC": 100, "tStartC": 25, "tEndC": 175, "alphaSi": 0.000003, "coolDTK": 75, "eGPa": 3, "measUm": 90, "resUm": 0.1, "l0VaryMm": 20, "ramp1Kmin": 5, "ramp2Kmin": 10, "phase": "trap"}</script>
+<p>⑤ 罠の監査を監査します。決め手は「誤りと正しい値の対」ことです。平均・外挿・半分・逆数・基板・傾き・長さ・速度という取り違えの種類の往復という判定が監査点です。監査の手順は「区間と定義を見たか」です。次の⑥では、CTE不一致応力を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは10.0000・75.0000、正しい値は5.0000・150.0000です。次の⑥では、CTE不一致応力を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 平均αで10.0000（正5.0000）、外挿で75.0000µm（正150.0000µm）、ΔL半分で125.0000°C（正100.0000°C）、傾き比逆数で0.3333（正3.0000）、Si無視で11.2500MPa（正10.5750MPa）、誤った傾きで205.0000°C（正135.0000°C）、L0倍で20.0000（正10.0000）、速い昇温で75.0000µm（正150.0000µm）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ CTE不一致応力の監査：差Δαがひずみと応力を決める</h2>
+<p>CTE不一致応力を監査します。シリコン基板のαSi=3.0×10⁻⁶ /Kに対して、ガラス状の試料との差はΔα=5.0×10⁻⁵-3.0×10⁻⁶=4.7000×10⁻⁵ /Kです。75 K冷却すると不一致ひずみはε=Δα×75=0.003525で、L0=10.00 mmでは変位差35.2500 µmに相当します。完全拘束のモデルでE=3.0 GPaを掛けると応力σ=Eε=10.5750 MPaです。基板の膨張を無視すると11.2500 MPaとなり、差の分だけ大きく読みます。実際の応力は拘束の程度や緩和で変わるため、完全拘束のモデル値だと明記します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>αの差</td><td>αg=5.0000、αSi=0.3000、Δα=4.7000（×10⁻⁵ /K）</td><td>差が効く</td></tr><tr><td>ひずみと変位差</td><td>冷却75.0000 K、ε=0.003525、変位差35.2500 µm</td><td>ε=ΔαΔT</td></tr><tr><td>応力</td><td>E=3.0000 GPa、σ=10.5750 MPa、Si無視11.2500 MPa</td><td>σ=Eε、完全拘束モデル</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tmaAuditMap-mismatch" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="CTE不一致応力の監査。α5.0000・0.3000・Δα4.7000、冷却75.0000・ひずみ0.0035・変位差35.2500、E3.0000・σ10.5750・Si無視11.2500。"></svg>
+<script type="application/json" id="scene-tmaAuditMap-mismatch">{"type": "tmaAuditMap", "l0Mm": 10, "alphaG": 0.00005, "alphaR": 0.00015, "tgC": 100, "tStartC": 25, "tEndC": 175, "alphaSi": 0.000003, "coolDTK": 75, "eGPa": 3, "measUm": 90, "resUm": 0.1, "l0VaryMm": 20, "ramp1Kmin": 5, "ramp2Kmin": 10, "phase": "mismatch"}</script>
+<p>⑥ CTE不一致応力の監査を監査します。決め手は「差Δαがひずみと応力を決める」ことです。Δα=4.7000×10⁻⁵ /Kとσ=10.5750 MPaという判定が監査点です。監査の手順は「αそのものではなく差を見たか」です。次の⑦では、測定から温度へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Δαは4.7000×10⁻⁵ /K、εは0.003525、σは10.5750 MPaです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Δα=4.7000×10⁻⁵/K、冷却75Kでε=0.003525、変位差35.2500µm、σ=10.5750MPaを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：属する区間の傾きで温度へ戻る</h2>
+<p>逆算測定を監査します。測ったΔL=90.0 µmはTgでの37.5000 µmより大きいのでゴム状の区間に属します。超過分52.5000 µmをゴム状の傾き1.5000 µm/Kで割ると35.0000 Kで、T=100.0000+35.0000=135.0000 °Cへ戻ります。変位分解能0.1 µmの温度分解能は傾きで決まり、ガラス状では0.1/0.5000=0.2000 K、ゴム状では0.1/1.5000=0.0667 Kです。傾きが大きい区間ほど温度分解能は細かくなります。区間を間違えると205.0000 °Cという罠の値になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>測定と区間</td><td>ΔL=90.0000 µm、Tgで37.5000 µm、分解能0.1000 µm</td><td>ゴム状の区間</td></tr><tr><td>逆算温度</td><td>T=135.0000 °C、Tg=100.0000 °C、超過35.0000 K</td><td>52.5000/1.5000</td></tr><tr><td>温度分解能</td><td>ガラス状0.2000 K、ゴム状0.0667 K、傾き1.5000 µm/K</td><td>分解能/傾き</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tmaAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定ΔL90.0000・Tgで37.5000・分解能0.1000、逆算T135.0000・Tg100.0000・超過35.0000、温度分解能0.2000・0.0667・傾き1.5000。"></svg>
+<script type="application/json" id="scene-tmaAuditMap-inverse">{"type": "tmaAuditMap", "l0Mm": 10, "alphaG": 0.00005, "alphaR": 0.00015, "tgC": 100, "tStartC": 25, "tEndC": 175, "alphaSi": 0.000003, "coolDTK": 75, "eGPa": 3, "measUm": 90, "resUm": 0.1, "l0VaryMm": 20, "ramp1Kmin": 5, "ramp2Kmin": 10, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は「属する区間の傾きで温度へ戻る」ことです。T=135.0000 °Cと温度分解能0.2000 K・0.0667 Kの往復という判定が監査点です。監査の手順は「先に区間を決めたか」です。次の⑧では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：逆算温度は135.0000 °C、温度分解能はガラス状0.2000 K・ゴム状0.0667 Kです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ ΔL=90.0000µmからT=135.0000°C、温度分解能ガラス状0.2000K・ゴム状0.0667Kを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：ΔLは長さに比例しαは動かない</h2>
+<p>変化と極限を監査します。L0を20.00 mmに2倍にすると傾きもΔLも2倍になり、全ΔLは0.3000 mmになりますが、αg・αr・見かけα=1.0000×10⁻⁴ /Kは変わりません。昇温速度5 K/minでは25 °Cから175 °Cまで30.0000 min、10 K/minでは15.0000 minかかり、平衡を保つモデルではΔL-T図そのものは変わりません。ただし速い昇温では熱遅れで見かけのTgがずれることがあるため、平衡という前提を明記します。L0→0ではΔL→0ですが、αとTgは材料の量として残ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>長さ2倍</td><td>L0=20.0000 mm、全ΔL0.3000 mm、元0.1500 mm</td><td>ΔLはL0比例</td></tr><tr><td>αの不変性</td><td>見かけα=10.0000、αg=5.0000、αr=15.0000（×10⁻⁵ /K）</td><td>長さによらない</td></tr><tr><td>昇温速度</td><td>5 K/minで30.0000 min、10 K/minで15.0000 min、温度幅150.0000 K</td><td>時間だけ変わる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tmaAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。L0 20.0000・全ΔL0.3000・元0.1500、見かけα10.0000・αg5.0000・αr15.0000、時間30.0000・15.0000・温度幅150.0000。"></svg>
+<script type="application/json" id="scene-tmaAuditMap-vary">{"type": "tmaAuditMap", "l0Mm": 10, "alphaG": 0.00005, "alphaR": 0.00015, "tgC": 100, "tStartC": 25, "tEndC": 175, "alphaSi": 0.000003, "coolDTK": 75, "eGPa": 3, "measUm": 90, "resUm": 0.1, "l0VaryMm": 20, "ramp1Kmin": 5, "ramp2Kmin": 10, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は「ΔLは長さに比例しαは動かない」ことです。αの不変性と、熱遅れの注意の往復という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：L0を2倍で全ΔLは0.3000 mm、αは不変、時間は30.0000 minと15.0000 minです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ L0=20.0000mmで全ΔL0.3000mm・α不変、昇温5K/minで30.0000min・10K/minで15.0000minを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値は全ΔL=150.0000 µm、Tg=100.0000 °C、不一致応力σ=10.5750 MPaです。傾きはガラス状0.5000 µm/K、ゴム状1.5000 µm/Kで比は3.0000です。逆算温度は135.0000 °C、見かけαは10.0000×10⁻⁵ /K、L0を2倍にした全ΔLは0.3000 mmです。37.5000+112.5000=150.0000 µm、150.0000 µmを温度幅150.0000 KとL0で割ると見かけαへ戻り、交点からTgへ戻るという往復が結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>全ΔL150.0000 µm、Tg100.0000 °C、σ10.5750 MPa</td><td>結論の再掲</td></tr><tr><td>傾きと比</td><td>0.5000 µm/K、1.5000 µm/K、比3.0000</td><td>区間の切り分け</td></tr><tr><td>往復の照合</td><td>逆算135.0000 °C、見かけα10.0000×10⁻⁵ /K、変化後0.3000 mm</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tmaAuditMap-summary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。全ΔL150.0000・Tg100.0000・σ10.5750、傾き0.5000・1.5000・比3.0000、逆算135.0000・見かけα10.0000・変化後0.3000。"></svg>
+<script type="application/json" id="scene-tmaAuditMap-summary">{"type": "tmaAuditMap", "l0Mm": 10, "alphaG": 0.00005, "alphaR": 0.00015, "tgC": 100, "tStartC": 25, "tEndC": 175, "alphaSi": 0.000003, "coolDTK": 75, "eGPa": 3, "measUm": 90, "resUm": 0.1, "l0VaryMm": 20, "ramp1Kmin": 5, "ramp2Kmin": 10, "phase": "summary"}</script>
+<p>⑨ 結論監査を監査します。決め手は「見出し値を往復で確かめる」ことです。全ΔL・Tg・σの再掲と往復の照合という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：ΔL-T図の傾きと交点がガラス転移と熱膨張を切り分けます。傾きが区間のαを、交点がTgを、差Δαが不一致応力を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 全ΔL150.0000µm、Tg100.0000°C、σ10.5750MPa、傾き比3.0000、逆算135.0000°Cを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：熱機械分析（TMA）を監査しました。②ガラス状の傾きでは、傾きはL0とαの積であることを見ました。③ゴム状の傾きと全ΔLでは、区間ごとに足すことを見ました。④Tg交点では、折れ点は2直線の交点で読むことを見ました。⑤罠では、平均・外挿・半分・逆数・基板・傾き・長さ・速度など8つの取り違えを数値で見ました。⑥CTE不一致応力では、差Δαがひずみと応力を決めることを見ました。⑦逆算では、属する区間の傾きで温度へ戻る往復を見ました。⑧変化と極限では、ΔLは長さに比例しαは動かないことを見ました。⑨結論監査では、見出し値を往復で確かめました。ΔL-T図の傾きと交点がガラス転移と熱膨張を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="dma-audit-map.html">組み合わせ問題OM：切り分けマップ第224問 動的粘弾性測定（DMA）の監査——貯蔵弾性率E'と損失弾性率E''とtanδが弾性・散逸・ガラス転移を切り分ける：切り分けマップ→E'・E''・tanδ・|E*|・δの監査→応力・力・剛性の監査→エネルギー散逸と蓄積の監査→温度走査・Tg定義・周波数ずれとコンプライアンス補正の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OMとは違い、OMはDMAの貯蔵弾性率と損失弾性率とtanδによる弾性・散逸・ガラス転移の切り分けの監査で、本問はTMAのΔL-T図の傾きと交点によるガラス転移と熱膨張の切り分けの監査です。）</p>
+<p>前問：<a href="dma-audit-map.html">組み合わせ問題OM：切り分けマップ第224問 動的粘弾性測定（DMA）の監査——貯蔵弾性率E'と損失弾性率E''とtanδが弾性・散逸・ガラス転移を切り分ける：切り分けマップ→E'・E''・tanδ・|E*|・δの監査→応力・力・剛性の監査→エネルギー散逸と蓄積の監査→温度走査・Tg定義・周波数ずれとコンプライアンス補正の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTmaAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
