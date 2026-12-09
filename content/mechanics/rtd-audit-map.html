@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>白金抵抗温度計（Pt100）を監査します。設定は与件・モデル値として明記します。0 °Cの抵抗はR0=100.0000 Ω、係数はA=0.0039083 /°C、B=-5.7750×10⁻⁷ /°C²、測る温度はT=100.0000 °C、リード線は1本2.0000 Ω、励起電流はI=1.0000 mAです。求めるものは、(1) 抵抗と温度の関係、(2) リード線の誤差と結線方式、(3) 励起・自己発熱・分解能、(4) 罠8つ、(5) 有効範囲・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、R(100 °C)は<strong>138.5055 Ω</strong>、2線式のリード線誤差は<strong>+10.5633 K</strong>です。核心は、<strong>測れる抵抗には素子自身の抵抗にリード線の抵抗が加わり、励起電流の自己発熱で素子自身が温まるので、結線方式と電流を切り分けなければ真の温度に戻れない</strong>という切り分けです。OVとは違い、OVは熱電対で起電力が測るのは温度差であり基準接点温度を補償しなければ絶対温度に戻れないことの監査で、本問は白金抵抗温度計で、素子自身の抵抗にリード線の抵抗と励起電流による自己発熱が混ざることを切り分けなければ真の温度に戻れないことの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「抵抗は温度に比例する」</strong>という思い込みです。Bが負なので感度は温度とともに下がり、直線近似では200 °Cで-2.9714 Kずれます。2つ目は、<strong>「リード線の抵抗は小さいから無視できる」</strong>という思い込みです。2線式では合計4.0000 Ωが加わり、誤差は+10.5633 Kになります。3つ目は、<strong>「電流を増やせば信号が大きくなって正確になる」</strong>という思い込みです。自己発熱はI²で増え、5 mAでは0.3463 Kも高く出ます。</p>
+
+<p><strong>モデルの明記：</strong>抵抗はR(T)=R0[1+A T+B T²]の二次式とし、Tが0 °C以上の範囲で使います。0 °C未満の実際のCVD式には三次項が入るので、この二次式をそのまま使うことはできません。自己発熱の熱抵抗θ=100.0000 K/Wはモデル値として明記します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>抵抗と感度</td><td>R(100)=138.5055 Ω、感度0.3793 Ω/K</td><td>R(T)=R0[1+A T+B T²]</td></tr>
+<tr><td>リード線誤差</td><td>2線式+10.5633 K、3線式のずれ+0.2637 K、4線式ほぼ0 K</td><td>結線方式で切り分ける</td></tr>
+<tr><td>自己発熱と分解能</td><td>1 mAで0.0139 K、分解能0.0264 K、5 mAで0.3463 K</td><td>P=I²R、ΔT=θP</td></tr>
+<tr><td>不確かさ</td><td>RSS0.3686 K、リードのずれとR0公差が支配的</td><td>二乗和の平方根</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="thermocouple-audit-map.html">組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OVとは違い、OVは熱電対で起電力が測るのは温度差であり基準接点温度を補償しなければ絶対温度に戻れないことの監査で、本問は白金抵抗温度計で、素子自身の抵抗にリード線の抵抗と励起電流による自己発熱が混ざることを切り分けなければ真の温度に戻れないことの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で抵抗と温度の関係を監査します。③でリード線を監査します。④で励起・自己発熱・分解能を監査します。⑤で罠8つを監査します。⑥で有効範囲・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。Rと感度とIとリード線という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②抵抗と温度の関係の監査</td><td>R(T)=R0[1+A T+B T²]</td><td>R138.5055 Ω</td><td>R・感度</td></tr>
+<tr><td>③リード線の監査</td><td>結線方式で加わり方が変わる</td><td>誤差+10.5633 K</td><td>リード・R</td></tr>
+<tr><td>④励起・自己発熱・分解能の監査</td><td>P=I²R、ΔT=θP</td><td>自己発熱0.0139 K</td><td>I・R</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>110.5633対100.0000</td><td>R・感度</td></tr>
+<tr><td>⑥有効範囲・不確かさの監査</td><td>二次式の限界、RSS</td><td>RSS0.3686 K</td><td>R0・リード</td></tr>
+<tr><td>⑦逆算測定</td><td>二次式の物理的な根</td><td>T130.4473 °C</td><td>R・感度</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>IとTの変化、感度0の極限</td><td>自己発熱0.0554 K</td><td>I・感度</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>R138.5055 Ω</td><td>R・リード</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rtdAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。R138.5055、リード誤差10.5633、自己発熱0.0139、罠110.5633、不確かさ0.3686、逆算130.4473、変化0.0554、結論138.5055と橋渡し量の棒（R・感度・I・リード）。"></svg>
+<script type="application/json" id="scene-rtdAuditMap-map">{"type": "rtdAuditMap", "r0Ohm": 100, "aCoeff": 0.0039083, "bCoeff": -5.775e-07, "tC": 100, "leadOhm": 2, "iMa": 1, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 抵抗と温度の関係の監査：R(T)=R0[1+A T+B T²]</h2>
+<p>白金素子の抵抗はR(T)=R0[1+A T+B T²]で、R0=100.0000 Ω、A=0.0039083 /°C、B=-5.7750×10⁻⁷ /°C²です。T=0 °Cで100.0000 Ω、50 °Cで119.3971 Ω、100 °Cで138.5055 Ω、200 °Cで175.8560 Ω、300 °Cで212.0515 Ωです。感度dR/dT=R0(A+2B T)は0 °Cで0.3908 Ω/K、100 °Cで0.3793 Ω/K、200 °Cで0.3677 Ω/Kと、温度が上がるほど下がります。Bが負なので直線ではなく、0 °Cから100 °Cの平均の温度係数は約0.00385 /°Cです。抵抗の増え方そのものが温度で変わることが、後の罠と逆算の前提になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>抵抗の温度変化</td><td>R(0)=100.0000 Ω、R(50)=119.3971 Ω、R(100)=138.5055 Ω</td><td>R(T)=R0[1+A T+B T²]</td></tr>
+<tr><td>高温側の抵抗</td><td>R(100)=138.5055 Ω、R(200)=175.8560 Ω、R(300)=212.0515 Ω</td><td>同尺度で比べる</td></tr>
+<tr><td>感度</td><td>0 °Cで0.3908 Ω/K、100 °Cで0.3793 Ω/K、200 °Cで0.3677 Ω/K</td><td>dR/dT=R0(A+2B T)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rtdAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②抵抗と温度の関係の監査。R0 100.0000・R50 119.3971・R100 138.5055、R200 175.8560・R300 212.0515、感度0.3908・0.3793・0.3677。"></svg>
+<script type="application/json" id="scene-rtdAuditMap-relation">{"type": "rtdAuditMap", "r0Ohm": 100, "aCoeff": 0.0039083, "bCoeff": -5.775e-07, "tC": 100, "leadOhm": 2, "iMa": 1, "phase": "relation"}</script>
+<p>② 抵抗と温度の関係の監査を監査します。決め手はBが負で感度が温度とともに下がることです。「R(T)=R0[1+A T+B T²]」という判定が監査点です。監査の手順は「二次項を落としていないか、感度を一定とみなしていないか」です。次の③では、リード線を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：R(100 °C)は138.5055 Ω、感度は0.3793 Ω/K、平均の温度係数は約0.00385 /°Cです。次の③では、リード線を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② R(0)=100.0000Ω、R(50)=119.3971Ω、R(100)=138.5055Ω、R(200)=175.8560Ω、R(300)=212.0515Ω、感度0.3908・0.3793・0.3677Ω/Kを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ リード線の監査：2線式・3線式・4線式を切り分ける</h2>
+<p>2線式では、1本2.0000 Ωのリード線が2本とも測定回路に入り、合計4.0000 Ωが素子の抵抗に加わります。測定値は142.5055 Ωとなり、逆算すると見かけ温度は110.5633 °C、誤差は+10.5633 Kです。感度で割る線形近似では4.0000/0.3793=10.5463 Kとなり、厳密な逆算の10.5633 Kとは少し違います。3線式では matched なリード線同士が打ち消し合いますが、0.1000 Ωのずれが残ると誤差は+0.2637 Kです。4線式（ケルビン接続）では電圧検出側のリード線にほとんど電流が流れないので、リード線での電圧降下はほぼ0となり、誤差はほぼ消えます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>2線式の測定値</td><td>測定値142.5055 Ω、真のR138.5055 Ω、リード線合計4.0000 Ω</td><td>同尺度で比べる</td></tr>
+<tr><td>見かけ温度と誤差</td><td>見かけ110.5633 °C、真値100.0000 °C、誤差+10.5633 K</td><td>厳密な逆算</td></tr>
+<tr><td>結線方式ごとの誤差</td><td>2線式+10.5633 K、3線式のずれ+0.2637 K、4線式ほぼ0 K</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rtdAuditMap-leads" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③リード線の監査。測定値142.5055・真のR138.5055・リード合計4.0000、見かけ110.5633・真値100.0000・誤差10.5633、2線式10.5633・3線式0.2637・4線式0。"></svg>
+<script type="application/json" id="scene-rtdAuditMap-leads">{"type": "rtdAuditMap", "r0Ohm": 100, "aCoeff": 0.0039083, "bCoeff": -5.775e-07, "tC": 100, "leadOhm": 2, "iMa": 1, "phase": "leads"}</script>
+<p>③ リード線の監査を監査します。決め手はリード線の抵抗が素子の抵抗にそのまま加わるかどうかが結線方式で決まることです。「2線式・3線式・4線式を切り分ける」という判定が監査点です。監査の手順は「線形近似と厳密な逆算を区別したか、3線式のずれを見たか」です。次の④では、励起・自己発熱・分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：2線式誤差は+10.5633 K、3線式のずれは+0.2637 K、4線式ではほぼ0 Kです。次の④では、励起・自己発熱・分解能を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ リード合計4.0000Ω、測定値142.5055Ω、見かけ110.5633°C、誤差+10.5633K（線形近似10.5463K）、3線式のずれ+0.2637K、4線式ほぼ0Kを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 励起・自己発熱・分解能の監査：自己発熱はI²で増える</h2>
+<p>励起電流I=1.0000 mAを流すと、素子の両端の電圧はV=I R=138.5055 mV、感度はdV/dT=I・dR/dT=0.3793 mV/Kです。消費電力はP=I²R=0.1385 mWで、熱抵抗θ=100.0000 K/W（モデル値と明記します）を掛けると自己発熱はΔT=0.0139 Kです。電圧分解能10.0000 μVは温度で0.0264 Kに当たります。電流を5.0000 mAにすると電力は3.4626 mW、自己発熱は0.3463 Kと25倍になります。電流を増やすと信号は比例して大きくなりますが、自己発熱はI²で増えるので、励起電流には釣り合いがあります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電圧と感度と分解能</td><td>V=138.5055 mV、dV/dT=0.3793 mV/K、分解能0.0264 K</td><td>V=I R</td></tr>
+<tr><td>消費電力</td><td>1 mAで0.1385 mW、2 mAで0.5540 mW、5 mAで3.4626 mW</td><td>P=I²R</td></tr>
+<tr><td>自己発熱と分解能</td><td>1 mAで0.0139 K、分解能0.0264 K、5 mAで0.3463 K</td><td>ΔT=θP</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rtdAuditMap-excitation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④励起・自己発熱・分解能の監査。V138.5055mV・dV/dT0.3793mV/K・分解能0.0264K、電力0.1385・0.5540・3.4626mW、自己発熱0.0139K・分解能0.0264K・自己発熱5mA0.3463K。"></svg>
+<script type="application/json" id="scene-rtdAuditMap-excitation">{"type": "rtdAuditMap", "r0Ohm": 100, "aCoeff": 0.0039083, "bCoeff": -5.775e-07, "tC": 100, "leadOhm": 2, "iMa": 1, "phase": "excitation"}</script>
+<p>④ 励起・自己発熱・分解能の監査を監査します。決め手は自己発熱がI²に比例し、分解能は感度で割って温度へ換算できることです。「自己発熱はI²で増える」という判定が監査点です。監査の手順は「mAとAを取り違えていないか、θがモデル値であることを言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：Vは138.5055 mV、自己発熱は0.0139 K、分解能は0.0264 Kです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ V=138.5055mV、dV/dT=0.3793mV/K、P=0.1385mW、自己発熱0.0139K、分解能0.0264K、5mAで3.4626mW・0.3463Kを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：直線近似と結線と単位の取り違え</h2>
+<p>罠を監査します。罠①は平均の温度係数0.00385 /°Cの直線で200 °Cを読むことです。直線ではR=177.0000 Ωとなり、真の175.8560 Ωを直線で逆算すると197.0286 °C、誤差は-2.9714 Kです。罠②は2線式のリード線を無視して110.5633 °Cと読むことです。正しくは100.0000 °Cです。罠③は100 °Cでも0 °Cの感度0.3908 Ω/Kを使い、ΔR=38.5055 ΩからΔT=98.5224 Kとすることです。罠④は5 mAの自己発熱を無視することです。読みは100.3463 °Cと高く出ます。罠⑤は138.5055 ΩをΔRと取り違え、R=238.5055 Ωとして375.1880 °Cと読むことです。罠⑥はmAをAと読み違えることです。I=1.0000 AではP=138505.5000 mWと常識外れの値になります。正しくは0.1385 mWです。罠⑦は3線式を完全とみなすことです。0.1000 Ωのずれで100.2637 °Cと読めます。罠⑧は二次式のもう一方の根6667.6190 °Cを取ることです。モデルの有効範囲の外なので捨てます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①線形αで読む</td><td>197.0286（正200.0000）</td><td>°C、Rは177.0000対175.8560 Ω</td></tr>
+<tr><td>②リードを無視</td><td>110.5633（正100.0000）</td><td>°C</td></tr>
+<tr><td>③R0の感度を使う</td><td>98.5224（正100.0000）</td><td>°C</td></tr>
+<tr><td>④自己発熱を無視</td><td>100.3463（正100.0000）</td><td>°C、5 mA</td></tr>
+<tr><td>⑤ΔRと取り違える</td><td>375.1880（正100.0000）</td><td>°C、Rは238.5055 Ω</td></tr>
+<tr><td>⑥mAとAの取り違え</td><td>138505.5000（正0.1385）</td><td>mW</td></tr>
+<tr><td>⑦3線式を完全とみなす</td><td>100.2637（正100.0000）</td><td>°C</td></tr>
+<tr><td>⑧二次式の根の枝</td><td>6667.6190（正100.0000）</td><td>°C</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rtdAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①197.0286対200.0000、②110.5633対100.0000、③98.5224対100.0000、④100.3463対100.0000、⑤375.1880対100.0000、⑥138505.5000対0.1385、⑦100.2637対100.0000、⑧6667.6190対100.0000。"></svg>
+<script type="application/json" id="scene-rtdAuditMap-traps">{"type": "rtdAuditMap", "r0Ohm": 100, "aCoeff": 0.0039083, "bCoeff": -5.775e-07, "tC": 100, "leadOhm": 2, "iMa": 1, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は直線近似・結線・単位という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「感度が温度で変わることを見たか、根の枝と単位を見たか」です。次の⑥では、有効範囲・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは197.0286・110.5633・98.5224、正しい温度は100.0000 °Cです。次の⑥では、有効範囲・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 線形αで197.0286、リード無視で110.5633、R0の感度で98.5224、自己発熱無視で100.3463、ΔR取り違えで375.1880、mAとAで138505.5000（正0.1385）、3線式完全とみなして100.2637、根の枝で6667.6190を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 有効範囲・不確かさの監査：リードのずれとR0公差が支配的</h2>
+<p>有効範囲を監査します。本問の二次式はTが0 °C以上のモデルで、0 °C未満の実際のCVD式には三次項が入るため、この式をそのまま使うことはできません。感度は温度とともに下がります。不確かさとして、R0公差±0.1000 Ωは0 °Cの感度で割って±0.2559 K、3線式のリード線のずれは0.2637 K、自己発熱は0.0139 K、分解能は0.0264 Kです。ずれ0.2559 K・0.2637 K・0.0139 K・0.0264 Kの二乗和の平方根は0.3686 Kで、推定範囲は99.6314 °Cから100.3686 °Cです。リード線のずれとR0公差が支配的で、自己発熱と分解能はその10分の1程度です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ずれの大きさ</td><td>R0公差0.2559 K、リードのずれ0.2637 K、自己発熱0.0139 K</td><td>同尺度で比べる</td></tr>
+<tr><td>分解能とRSS</td><td>分解能0.0264 K、リードのずれ0.2637 K、RSS0.3686 K</td><td>二乗和の平方根</td></tr>
+<tr><td>不確かさの範囲</td><td>下限99.6314 °C、真値100.0000 °C、上限100.3686 °C</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rtdAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="有効範囲・不確かさの監査。R0公差0.2559・リードずれ0.2637・自己発熱0.0139K、分解能0.0264・リードずれ0.2637・RSS0.3686K、下限99.6314・真値100.0000・上限100.3686°C。"></svg>
+<script type="application/json" id="scene-rtdAuditMap-uncertainty">{"type": "rtdAuditMap", "r0Ohm": 100, "aCoeff": 0.0039083, "bCoeff": -5.775e-07, "tC": 100, "leadOhm": 2, "iMa": 1, "phase": "uncertainty"}</script>
+<p>⑥ 有効範囲・不確かさの監査を監査します。決め手は二次式モデルの限界と、リード線のずれとR0公差が他の要因より大きいことです。「リードのずれとR0公差が支配的」という判定が監査点です。監査の手順は「0 °C未満では三次項が要ることを言ったか、誤差を二乗和で合成したか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは0.3686 K、リードのずれは0.2637 K、R0公差は0.2559 Kです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ R0公差0.2559K、リードずれ0.2637K、自己発熱0.0139K、分解能0.0264K、RSS0.3686K、範囲99.6314°Cから100.3686°Cを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：二次式を解いて真値へ戻る</h2>
+<p>逆算測定を監査します。測定した抵抗R=150.0000 Ωを二次式R=R0[1+A T+B T²]に代入して解くと、物理的な根はT=130.4473 °Cです。R=138.5055 ΩではT=100.0000 °Cと真値に戻ります。二次式にはもう一方の根6667.6190 °Cもありますが、モデルの有効範囲の外なので捨てます。抵抗から温度へ戻るには、直線近似ではなく二次式そのものを解くことが必要です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>抵抗の比較</td><td>R=150.0000 Ω、R(100)=138.5055 Ω、R0=100.0000 Ω</td><td>同尺度で比べる</td></tr>
+<tr><td>逆算した温度</td><td>150 Ωから130.4473 °C、138.5055 Ωから100.0000 °C、差30.4473 K</td><td>二次式の物理的な根</td></tr>
+<tr><td>二つの根</td><td>物理的な根100.0000 °C、もう一方6667.6190 °C、真値100.0000 °C</td><td>有効範囲で選ぶ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rtdAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。R150.0000・138.5055・100.0000Ω、逆算130.4473・100.0000°C・差30.4473K、根100.0000・6667.6190・真値100.0000°C。"></svg>
+<script type="application/json" id="scene-rtdAuditMap-inverse">{"type": "rtdAuditMap", "r0Ohm": 100, "aCoeff": 0.0039083, "bCoeff": -5.775e-07, "tC": 100, "leadOhm": 2, "iMa": 1, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は二次式を解いて物理的な根を選ぶ往復です。「二次式を解いて真値へ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか、もう一方の根を捨てた理由を言ったか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：R=150.0000 ΩからTは130.4473 °C、R=138.5055 Ωから100.0000 °Cです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ R=150.0000Ωから130.4473°C、R=138.5055Ωから100.0000°C、もう一方の根6667.6190°Cを捨てることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：自己発熱はI²、感度は下がる</h2>
+<p>励起電流をI=2.0000 mAに変えると消費電力は0.5540 mW、自己発熱は0.0554 Kと1 mAの4倍になります。5 mAでは0.3463 Kと25倍です。温度を200 °Cに変えると感度は0.3677 Ω/Kまで下がります。極限として感度dR/dTが0になる温度はT=A/(2|B|)=3383.8095 °Cですが、これはモデルの有効範囲のはるか外で、白金が溶ける温度よりも高く、物理的な意味はありません。二次式を有効範囲の外へ伸ばしてはいけないことの確認です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>自己発熱の変化</td><td>1 mAで0.0139 K、2 mAで0.0554 K、5 mAで0.3463 K</td><td>I²に比例</td></tr>
+<tr><td>感度の変化</td><td>0 °Cで0.3908 Ω/K、100 °Cで0.3793 Ω/K、200 °Cで0.3677 Ω/K</td><td>同尺度で比べる</td></tr>
+<tr><td>極限</td><td>感度0の温度3383.8095 °C、200.0000 °C、100.0000 °C</td><td>モデルの有効範囲の外</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rtdAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。自己発熱0.0139・0.0554・0.3463K、感度0.3908・0.3793・0.3677、感度0の温度3383.8095・200.0000・100.0000°C。"></svg>
+<script type="application/json" id="scene-rtdAuditMap-vary">{"type": "rtdAuditMap", "r0Ohm": 100, "aCoeff": 0.0039083, "bCoeff": -5.775e-07, "tC": 100, "leadOhm": 2, "iMa": 1, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は自己発熱がI²で増えることと、感度が0になる温度がモデルの有効範囲の外にあることです。「自己発熱はI²、感度は下がる」という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：I=2 mAで自己発熱は0.0554 K、200 °Cで感度は0.3677 Ω/Kです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ I=2mAでP0.5540mW・自己発熱0.0554K、200°Cで感度0.3677Ω/K、感度0の温度3383.8095°Cは有効範囲の外を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値はR(100 °C)=138.5055 Ω、感度0.3793 Ω/K、2線式では測定値142.5055 Ωで誤差+10.5633 Kです。3線式のずれは0.2637 K、4線式ではほぼ0 K、自己発熱は1 mAで0.0139 KとI²に比例します。RSSは0.3686 K、分解能は0.0264 Kです。抵抗から二次式で温度へ戻る往復と、リード線と自己発熱の切り分けが結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>R0=100.0000 Ω、R(100)=138.5055 Ω、2線式測定142.5055 Ω</td><td>結論の再掲</td></tr>
+<tr><td>誤差の比較</td><td>2線式+10.5633 K、3線式のずれ0.2637 K、自己発熱0.0139 K</td><td>同尺度で比べる</td></tr>
+<tr><td>往復の照合</td><td>RSS0.3686 K、分解能0.0264 K、感度0.3793 Ω/K</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rtdAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。R0 100.0000・R100 138.5055・2線式142.5055Ω、誤差10.5633・0.2637・0.0139K、RSS0.3686K・分解能0.0264K・感度0.3793。"></svg>
+<script type="application/json" id="scene-rtdAuditMap-conclusion">{"type": "rtdAuditMap", "r0Ohm": 100, "aCoeff": 0.0039083, "bCoeff": -5.775e-07, "tC": 100, "leadOhm": 2, "iMa": 1, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はR・誤差・感度の再掲と往復の照合です。「見出し値を往復で確かめる」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：抵抗・リード線・自己発熱を切り分けます。結線方式と励起電流が真の温度への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ R(100)=138.5055Ω、感度0.3793Ω/K、2線式誤差+10.5633K、3線式ずれ0.2637K、自己発熱0.0139K、RSS0.3686K、分解能0.0264Kを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：白金抵抗温度計（Pt100）を監査しました。②抵抗と温度の関係では、感度が温度とともに下がることを見ました。③リード線では、2線式で+10.5633 Kの誤差が出ることを見ました。④励起・自己発熱・分解能では、自己発熱がI²で増えることを見ました。⑤罠では、直線近似・結線・単位など8つの取り違えを数値で見ました。⑥有効範囲・不確かさでは、二次式モデルの限界とリードのずれ・R0公差が支配的であることを見ました。⑦逆算では、二次式の物理的な根で真値へ戻る往復を見ました。⑧変化と極限では、感度が0になる温度がモデルの有効範囲の外にあることを見ました。⑨結論監査では、見出し値を往復で確かめました。抵抗・リード線・自己発熱を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="thermocouple-audit-map.html">組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OVとは違い、OVは熱電対で起電力が測るのは温度差であり基準接点温度を補償しなければ絶対温度に戻れないことの監査で、本問は白金抵抗温度計で、素子自身の抵抗にリード線の抵抗と励起電流による自己発熱が混ざることを切り分けなければ真の温度に戻れないことの監査です。）</p>
+<p>前問：<a href="thermocouple-audit-map.html">組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRtdAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
