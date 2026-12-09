@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NJ：切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NJ：切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>質量分析のm/z・同位体・分解能を監査します。設定はモデル値として明記します。原子質量単位u=1.66053906660×10⁻²⁷ kg、電気素量e=1.602176634×10⁻¹⁹ C、飛行時間型（TOF）の飛行距離L=1.00 m、加速電圧V=5000 V、磁場セクターの半径r=0.200 mです。求めるものは、(1) TOF、(2) 磁場セクター、(3) 同位体、(4) 精密質量と分解能、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、m/z=100の飛行時間は<strong>10.1805 μs</strong>、m/z=400でも<strong>20.3610 μs</strong>と2.0000倍までしか増えず、名目質量28のCOとN2を分けるには分解能<strong>2492.6556</strong>が要り、炭素20個のM+1/Mは<strong>22.2447%</strong>です。核心は、<strong>m/z・同位体・分解能がイオンを切り分ける</strong>という切り分けです。NIとは違い、NIは量子収率と寿命が発光を決める監査で、本問はイオンのm/zと同位体パターンが素性を決める監査です。GYとは違い、GYは速度選別器と磁場半円で同位体を分ける監査で、本問はTOF・セクター・同位体・精密質量を一つの監査連鎖でつなぐ監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「m/zは質量そのもの」</strong>という思い込みです。m/z=400でもz=2なら中性質量は797.9854で、運動エネルギーも10000.0000 eVとz=1の5000.0000 eVの2倍です。2つ目は、<strong>「名目質量が分かれば同定できる」</strong>という思い込みです。名目28でもCO=27.9949、N2=28.0061、C2H4=28.0313と精密質量は違います。3つ目は、<strong>「M+1ピークは不純物」</strong>という思い込みです。M+1は同位体ピークで、その間隔が電荷zを教えます。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。イオン化で電荷zと付加陽子が決まり、加速で運動エネルギーzeVを受け、TOFと磁場セクターはm/zだけを分けます。モデル式として明記するものは、TOFのt=L√((m/z)u/(2eV))、速度v=√(2eV/((m/z)u))、セクターのBr=√(2(m/z)uV/e)、分解能R=m/Δm、同位体比M+1/M=np/(1-p)（pは13C存在比0.0110）、です。精密質量は1H=1.007825、12C=12.000000、14N=14.003074、16O=15.994915、陽子=1.007276（いずれもu）、13C存在比は1.10%、35Clは75.78%、37Clは24.22%を使います。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。例えばN2とCOの差は厳密には0.011233…で表示は0.0112です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>TOF</td><td>m/z=100でt=10.1805 μs・m/z=400で20.3610 μs</td><td>tはm/zの平方根</td></tr>
+<tr><td>磁場セクター</td><td>m/z=100でB=0.5090 T・m/z=400で1.0181 T</td><td>Br=√(2(m/z)uV/e)</td></tr>
+<tr><td>同位体</td><td>C20でM+1/M=22.2447%・ClでM+2/M=31.9609%</td><td>炭素数とClを読む</td></tr>
+<tr><td>精密質量・分解能</td><td>CO=27.9949・N2=28.0061・必要なR=2492.6556</td><td>名目28では同定できない</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="fluorescence-audit-map.html">組み合わせ問題NI：切り分けマップ第194問 蛍光の監査——量子収率と寿命が発光を切り分ける：切り分けマップ→量子収率と寿命の監査→濃度と飽和の監査→消光の監査→FRETと異方性の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NIとは違い、NIは吸収した光子がどれだけ発光に戻るかを量子収率と寿命で決める監査で、本問はイオンのm/zと同位体パターンで素性を決める監査です。橋渡し量で監査をつなぐ点は共通です）、<a href="velocity-selector-mass-map.html">組み合わせ問題GY：切り分けマップ第28問 速度選別器→磁場半円→同位体の分離</a>（GYとは違い、GYは速度選別器で速度をそろえて磁場半円の半径で同位体を分ける監査で、本問はTOFの飛行時間・セクターのBr・同位体比・精密質量と分解能までを一つの連鎖で監査します。磁場がm/zを分ける点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でTOFを監査します。③で磁場セクターを監査します。④で同位体を監査します。⑤で精密質量と分解能を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。m/zとzという2つの橋渡し量が8つの監査をつなぎます。イオン化（z・付加陽子）→加速（zeV）→TOF・セクター（m/zだけ）→同位体（炭素数・Cl・間隔からz）→精密質量とR・ppm（組成式の判定）→フラグメントの中性ロスと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②TOFの監査</td><td>t=L√((m/z)u/(2eV))</td><td>m/z=100でt=10.1805 μs</td><td><strong>10.1805</strong></td></tr>
+<tr><td>③磁場セクターの監査</td><td>Br=√(2(m/z)uV/e)</td><td>m/z=100でB=0.5090 T</td><td><strong>0.5090</strong></td></tr>
+<tr><td>④同位体の監査</td><td>M+1/M=np/(1-p)</td><td>C20で22.2447%</td><td><strong>22.2447</strong></td></tr>
+<tr><td>⑤精密質量と分解能の監査</td><td>R=m/Δm</td><td>必要なR=2492.6556</td><td><strong>2492.6556</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>t−m/zほか</td><td>m/z=400でt=20.3610 μs</td><td><strong>20.3610</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>N2−CO=0.0112</td><td><strong>0.0112</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算m/z=250.0000</td><td><strong>250.0000</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>V・L・m/zの平方根と比例</td><td>V4倍でt=5.0903 μs</td><td><strong>5.0903</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-massSpectrometryAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。t10.1805μs、B0.5090T、M+1/M22.2447%、必要なR2492.6556、t20.3610μs、質量差0.0112、逆算m/z250.0000、V4倍で5.0903μsと橋渡し量の棒（t(m/z100)・R(CO/N2)・M+1/M(C20)・Cl M+2/M）。"></svg>
+<script type="application/json" id="scene-massSpectrometryAuditMap-map">{"type":"massSpectrometryAuditMap","u":1.6605390666e-27,"e":1.602176634e-19,"L":1,"V":5000,"rSector":0.2,"mH":1.007825,"mC":12,"mN":14.003074,"mO":15.994915,"proton":1.007276,"p13":0.011,"cl35":0.7578,"cl37":0.2422,"phase":"map"}</script>
+
+
+<div class="step" id="step1">
+<h2>② TOFの監査：tはm/zの平方根・運動エネルギーはzで決まる</h2>
+<p>TOFを監査します。飛行距離L=1.00 m、加速電圧V=5000 Vのとき、飛行時間はt=L√((m/z)u/(2eV))です。m/z=25ではt=5.0903 μs・v=196453.8950 m/s、m/z=100ではt=10.1805 μs・v=98226.9475 m/s、m/z=400ではt=20.3610 μs・v=49113.4738 m/sです。m/zが4倍でもtは2.0000倍、vは0.5000倍と平方根でしか動きません。運動エネルギーはz=1ならm/zによらず5000.0000 eVで、同じm/z=400でもz=2なら10000.0000 eVです。TOFが分けるのは質量ではなくm/zであり、m/zは質量そのものではないことが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>飛行時間</td><td>m/z=25で5.0903 μs・100で10.1805 μs・400で20.3610 μs</td><td>t=L√((m/z)u/(2eV))</td></tr>
+<tr><td>速度</td><td>196453.8950・98226.9475・49113.4738 m/s</td><td>v=√(2eV/((m/z)u))</td></tr>
+<tr><td>平方根の比</td><td>m/z4倍でt比2.0000・v比0.5000</td><td>4倍ではない</td></tr>
+<tr><td>運動エネルギー</td><td>z=1で5000.0000 eV・同じm/z=400のz=2で10000.0000 eV</td><td>zeV・m/zは質量でない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSpectrometryAuditMap-tof" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="TOFの監査。tは5.0903μs・10.1805μs・20.3610μs、vは196453.8950m/s・98226.9475m/s・49113.4738m/s、運動エネルギーは5000.0000eV・5000.0000eV・10000.0000eV。"></svg>
+<script type="application/json" id="scene-massSpectrometryAuditMap-tof">{"type":"massSpectrometryAuditMap","u":1.6605390666e-27,"e":1.602176634e-19,"L":1,"V":5000,"rSector":0.2,"mH":1.007825,"mC":12,"mN":14.003074,"mO":15.994915,"proton":1.007276,"p13":0.011,"cl35":0.7578,"cl37":0.2422,"phase":"tof"}</script>
+<p>TOFの監査をします。決め手は「tはm/zの平方根」です。m/z=400でもtが20.3610 μsと2.0000倍にとどまる判定と、同じm/zでも運動エネルギーがzで変わる往復が監査点です。監査の手順は「m/zと言ったか」「平方根と言ったか」です。次の③では、磁場セクターがどうm/zを分けるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>m/z=100でt=10.1805 μs、m/z=400でt=20.3610 μs、運動エネルギーはz=1で5000.0000 eVです。次の③では、磁場セクターを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② L=1.00m・V=5000Vでm/z=25・100・400のtは5.0903・10.1805・20.3610μs、vは196453.8950・98226.9475・49113.4738m/s、m/z4倍でt比2.0000・v比0.5000、運動エネルギーはz=1で5000.0000eV・同じm/z=400のz=2で10000.0000eVでm/zは質量そのものではないを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 磁場セクターの監査：Brもm/zの平方根</h2>
+<p>磁場セクターを監査します。半径r=0.200 mに通すにはBr=√(2(m/z)uV/e)が必要です。m/z=25ではBr=0.0509 T・m・B=0.2545 T、m/z=100ではBr=0.1018 T・m・B=0.5090 T、m/z=400ではBr=0.2036 T・m・B=1.0181 Tです。m/zが4倍でもBは2.0000倍と、TOFと同じ平方根の動きです。速度はm/z=100で98226.9475 m/s、m/z=400で49113.4738 m/s、運動エネルギーはz=1で5000.0000 eVのままです。セクターもTOFも分けるのはm/zだけで、質量と電荷の組み合わせまでは決められないことが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Br</td><td>m/z=25で0.0509・100で0.1018・400で0.2036 T・m</td><td>Br=√(2(m/z)uV/e)</td></tr>
+<tr><td>磁場B</td><td>0.2545・0.5090・1.0181 T（r=0.200 m）</td><td>B=Br/r</td></tr>
+<tr><td>Bの比</td><td>m/z4倍で2.0000倍</td><td>平方根で動く</td></tr>
+<tr><td>速度・エネルギー</td><td>v=98226.9475・49113.4738 m/s、KE=5000.0000 eV（z=1）</td><td>m/zだけを分ける</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSpectrometryAuditMap-sector" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁場セクターの監査。Brは0.0509T・m・0.1018T・m・0.2036T・m、Bは0.2545T・0.5090T・1.0181T、vは98226.9475m/s・49113.4738m/s、運動エネルギーは5000.0000eV。"></svg>
+<script type="application/json" id="scene-massSpectrometryAuditMap-sector">{"type":"massSpectrometryAuditMap","u":1.6605390666e-27,"e":1.602176634e-19,"L":1,"V":5000,"rSector":0.2,"mH":1.007825,"mC":12,"mN":14.003074,"mO":15.994915,"proton":1.007276,"p13":0.011,"cl35":0.7578,"cl37":0.2422,"phase":"sector"}</script>
+<p>磁場セクターの監査をします。決め手は「Brもm/zの平方根」です。m/z=400でB=1.0181 Tと2.0000倍にとどまる判定と、TOFと同じm/zしか分けない往復が監査点です。監査の手順は「Brと言ったか」「rで割ってBにしたか」です。次の④では、同位体パターンが炭素数と塩素と電荷をどう教えるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>m/z=100でBr=0.1018 T・m・B=0.5090 T、m/z=400でB=1.0181 Tです。次の④では、同位体を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ r=0.200mでm/z=25・100・400のBrは0.0509・0.1018・0.2036T・m、Bは0.2545・0.5090・1.0181T、m/z4倍でB比2.0000、vは98226.9475・49113.4738m/s、運動エネルギーはz=1で5000.0000eV、セクターもm/zだけを分けるを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 同位体の監査：M+1が炭素数・M+2がCl・間隔がzを教える</h2>
+<p>同位体を監査します。13C存在比1.10%のとき、M+1/M=np/(1-p)で、炭素6個では6.6734%、20個では22.2447%、50個では55.6117%です。近似n×1.1%では6.6000%、22.0000%、55.0000%と、p/(1-p)を使う分だけ近似は過小評価します。塩素ではM+2/M=24.22/75.78=0.3196、すなわち31.9609%で、Cl2ではM:M+2:M+4が1:0.6392:0.1022という特徴的なパターンになります。同位体ピークの間隔が0.5000ならz=2で、[M+2H]2+のm/z=500.0000からは中性質量M=997.9854、[M+H]+=998.9927と戻ります。間隔1.0000ならz=1です。M+1ピークは不純物やプロトン化体とは限らず、同位体が炭素数とClとzを教えることが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>M+1/M</td><td>C6で6.6734%・C20で22.2447%・C50で55.6117%</td><td>np/(1-p)</td></tr>
+<tr><td>近似</td><td>6.6000%・22.0000%・55.0000%（過小評価）</td><td>n×1.1%</td></tr>
+<tr><td>塩素</td><td>ClでM+2/M=31.9609%・Cl2で1:0.6392:0.1022</td><td>24.22/75.78</td></tr>
+<tr><td>電荷</td><td>間隔0.5000でz=2・M=997.9854・[M+H]+=998.9927、間隔1.0000でz=1</td><td>間隔=1/z</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSpectrometryAuditMap-isotope" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="同位体の監査。M+1/Mは6.6734%・22.2447%・55.6117%、近似は6.6000%・22.0000%・55.0000%、Cl M+2/Mは31.9609%、Cl2 M+2/Mは0.6392、Cl2 M+4/Mは0.1022。"></svg>
+<script type="application/json" id="scene-massSpectrometryAuditMap-isotope">{"type":"massSpectrometryAuditMap","u":1.6605390666e-27,"e":1.602176634e-19,"L":1,"V":5000,"rSector":0.2,"mH":1.007825,"mC":12,"mN":14.003074,"mO":15.994915,"proton":1.007276,"p13":0.011,"cl35":0.7578,"cl37":0.2422,"phase":"isotope"}</script>
+<p>同位体の監査をします。決め手は「M+1が炭素数・M+2がCl・間隔がz」です。近似22.0000%に対して厳密には22.2447%という判定と、間隔0.5000からz=2と中性質量997.9854へ戻る往復が監査点です。監査の手順は「p/(1-p)と言ったか」「間隔からzを読んだか」です。次の⑤では、精密質量と分解能が組成式をどう判定するかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>C20でM+1/M=22.2447%、ClでM+2/M=31.9609%、間隔0.5000でz=2です。次の⑤では、精密質量と分解能を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 13C存在比1.10%でC6・C20・C50のM+1/Mは6.6734%・22.2447%・55.6117%、近似n×1.1%は6.6000%・22.0000%・55.0000%と過小評価、ClでM+2/M=0.3196・31.9609%、Cl2は1:0.6392:0.1022、間隔0.5000でz=2・[M+2H]2+のm/z=500.0000からM=997.9854・[M+H]+=998.9927、間隔1.0000でz=1を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 精密質量と分解能の監査：名目質量では同定できない</h2>
+<p>精密質量と分解能を監査します。名目質量はすべて28でも、精密質量はCO=27.9949、N2=28.0061、C2H4=28.0313と違います。N2−CO=0.0112（厳密には0.011233…）を分けるにはR=28/0.011233=2492.6556、C2H4−N2=0.0252にはR=1113.2316が要ります。分解能R=m/Δmで、m/z=500ではR=10000でΔm=0.0500、R=1000でΔm=0.5000です。分子C20H24N2O2の精密質量は324.1838（名目324、質量欠損0.1838）、[M+H]+=325.1911で、H2Oの精密質量18.0106を失うフラグメントは307.1805です。名目質量では同定できず、精密質量と分解能が組成式を判定することが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>名目28の精密質量</td><td>CO=27.9949・N2=28.0061・C2H4=28.0313</td><td>名目は同じ28</td></tr>
+<tr><td>質量差と必要なR</td><td>N2−CO=0.0112でR=2492.6556、C2H4−N2=0.0252でR=1113.2316</td><td>R=m/Δm</td></tr>
+<tr><td>Δm</td><td>m/z=500でR=10000なら0.0500、R=1000なら0.5000</td><td>Δm=m/R</td></tr>
+<tr><td>分子と中性ロス</td><td>C20H24N2O2=324.1838・[M+H]+=325.1911・欠損0.1838、H2O=18.0106・脱離後307.1805</td><td>組成式を判定</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSpectrometryAuditMap-exact" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="精密質量と分解能の監査。CO27.9949・N2 28.0061・C2H4 28.0313、N2-CO0.0112・必要なR2492.6556・dm(R10000)0.0500、分子324.1838・[M+H]+325.1911・H2O脱離後307.1805。"></svg>
+<script type="application/json" id="scene-massSpectrometryAuditMap-exact">{"type":"massSpectrometryAuditMap","u":1.6605390666e-27,"e":1.602176634e-19,"L":1,"V":5000,"rSector":0.2,"mH":1.007825,"mC":12,"mN":14.003074,"mO":15.994915,"proton":1.007276,"p13":0.011,"cl35":0.7578,"cl37":0.2422,"phase":"exact"}</script>
+<p>精密質量と分解能の監査をします。決め手は「名目質量では同定できない」ことです。差0.0112に対して必要なRが2492.6556という判定と、[M+H]+=325.1911からH2O脱離で307.1805へ進む往復が監査点です。監査の手順は「精密質量で比べたか」「R=m/Δmと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>CO=27.9949、N2=28.0061、必要なR=2492.6556、[M+H]+=325.1911です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 名目28でもCO=27.9949・N2=28.0061・C2H4=28.0313、N2−CO=0.0112で必要なR=2492.6556、C2H4−N2=0.0252でR=1113.2316、m/z=500でR=10000ならΔm=0.0500・R=1000なら0.5000、C20H24N2O2=324.1838・名目324・[M+H]+=325.1911・質量欠損0.1838、H2O=18.0106・脱離後307.1805を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：平方根・直線・反比例</h2>
+<p>グラフを監査します。Aは飛行時間t−m/z図で、5.0903 μs、10.1805 μs、20.3610 μsと平方根の曲線です。Bは磁場B−m/z図で、0.5090 T、0.8048 T、1.0181 Tとこちらも平方根です。CはM+1/M−炭素数図で、6.6734%、22.2447%、55.6117%と直線です。DはΔm−R図で、0.5000、0.2000、0.0500と反比例です。平方根・直線・反比例という形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: t−m/z</td><td>5.0903・10.1805・20.3610 μs</td><td>平方根</td></tr>
+<tr><td>B: B−m/z</td><td>0.5090・0.8048・1.0181 T</td><td>平方根</td></tr>
+<tr><td>C: M+1/M−C数</td><td>6.6734%・22.2447%・55.6117%</td><td>直線</td></tr>
+<tr><td>D: Δm−R</td><td>0.5000・0.2000・0.0500</td><td>反比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSpectrometryAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはt−m/z（5.0903・10.1805・20.3610）、BはB−m/z（0.5090・0.8048・1.0181）、CはM+1/M−C数（6.6734%・22.2447%・55.6117%）、Dはdm−R（0.5000・0.2000・0.0500）。"></svg>
+<script type="application/json" id="scene-massSpectrometryAuditMap-graph">{"type":"massSpectrometryAuditMap","u":1.6605390666e-27,"e":1.602176634e-19,"L":1,"V":5000,"rSector":0.2,"mH":1.007825,"mC":12,"mN":14.003074,"mO":15.994915,"proton":1.007276,"p13":0.011,"cl35":0.7578,"cl37":0.2422,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。AとBの平方根の判定、Cの直線の判定、Dの反比例の判定が監査点です。監査の手順は「tとBは平方根でM+1/Mは直線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点20.3610 μs、Bの点1.0181 T、Cの点22.2447%、Dの点0.0500です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはt5.0903・10.1805・20.3610μsの平方根、BはB0.5090・0.8048・1.0181Tの平方根、CはM+1/M6.6734%・22.2447%・55.6117%の直線、DはΔm0.5000・0.2000・0.0500の反比例を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：m/z・名目質量・平方根の取り違え</h2>
+<p>罠を監査します。罠①はm/z=400をz=1と決めることです。中性質量は398.9927ではなく、z=2なら797.9854です。罠②は名目28で同定することです。質量差は0.0000ではなく0.0112です。罠③は同位体間隔0.5000でもz=1とすることです。1.0000ではなく2.0000です。罠④はVを2倍にすればtが半分になるとすることです。5.0903 μsではなく7.1987 μsです。罠⑤はm/zが4倍ならtも4倍とすることです。40.7220 μsではなく20.3610 μsです。罠⑥はM+1/Mの近似n×1.1%を厳密とすることです。22.0000%ではなく22.2447%です。罠⑦はClのM+2/Mを存在比24.22%のままにすることです。24.2200%ではなく31.9609%です。罠⑧はppmを絶対誤差で読むことです。m/z=100では5.0000 ppmではなく25.0000 ppmです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①m/z400はz=1</td><td>398.9927（正797.9854）</td><td>m/zは質量でない</td></tr>
+<tr><td>②名目28で同定</td><td>0.0000（正0.0112）</td><td>精密質量で分ける</td></tr>
+<tr><td>③間隔0.5でもz=1</td><td>1.0000（正2.0000）</td><td>間隔=1/z</td></tr>
+<tr><td>④V2倍でt半分</td><td>5.0903（正7.1987）</td><td>平方根で動く</td></tr>
+<tr><td>⑤m/z4倍でt4倍</td><td>40.7220（正20.3610）</td><td>平方根で動く</td></tr>
+<tr><td>⑥M+1近似が厳密</td><td>22.0000（正22.2447）</td><td>p/(1-p)を使う</td></tr>
+<tr><td>⑦Cl比は存在比</td><td>24.2200（正31.9609）</td><td>比で読む</td></tr>
+<tr><td>⑧ppmは絶対誤差</td><td>5.0000（正25.0000）</td><td>相対誤差で読む</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSpectrometryAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①398.9927対797.9854、②0.0000対0.0112、③1.0000対2.0000、④5.0903対7.1987、⑤40.7220対20.3610、⑥22.0000対22.2447、⑦24.2200対31.9609、⑧5.0000対25.0000。"></svg>
+<script type="application/json" id="scene-massSpectrometryAuditMap-trap">{"type":"massSpectrometryAuditMap","u":1.6605390666e-27,"e":1.602176634e-19,"L":1,"V":5000,"rSector":0.2,"mH":1.007825,"mC":12,"mN":14.003074,"mO":15.994915,"proton":1.007276,"p13":0.011,"cl35":0.7578,"cl37":0.2422,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。m/z・名目質量・平方根という取り違えの種類の往復が監査点です。監査の手順は「m/zは質量でないと言ったか」「名目では同定できないと言ったか」「平方根と言ったか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは398.9927・0.0000、正しい値は797.9854・0.0112です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ m/z=400をz=1として中性質量398.9927として（正797.9854）、名目28で質量差0.0000として（正0.0112）、間隔0.5000でもz=1.0000として（正2.0000）、V2倍でt=5.0903として（正7.1987）、m/z4倍でt=40.7220として（正20.3610）、M+1近似22.0000として（正22.2447）、Cl比24.2200として（正31.9609）、ppm5.0000として（正25.0000）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：t・間隔・誤差から元の量へ戻る</h2>
+<p>逆算測定を監査します。測定した飛行時間t=16.0968 μsからは、m/z=100×(t/10.1805)²=250.0000と逆算できます。同位体間隔0.5000からはz=2.0000で、[M+2H]2+のm/z=500.0000からは中性質量M=997.9854、[M+H]+=998.9927です。絶対誤差0.0025はm/z=500では5.0000 ppm、同じ絶対誤差でもm/z=100では25.0000 ppmです。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>m/zの逆算</td><td>t=16.0968 μs→m/z=250.0000</td><td>100×(t/10.1805)²</td></tr>
+<tr><td>zとMの逆算</td><td>間隔0.5000→z=2.0000→M=997.9854・[M+H]+=998.9927</td><td>間隔=1/z</td></tr>
+<tr><td>ppmの逆算</td><td>絶対誤差0.0025はm/z=500で5.0000 ppm</td><td>相対誤差</td></tr>
+<tr><td>同じ絶対誤差</td><td>m/z=100では25.0000 ppm</td><td>m/zで変わる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSpectrometryAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定t16.0968μs・t(m/z100)10.1805μs・逆算m/z250.0000、同位体間隔0.5000・逆算z2.0000・逆算M997.9854、絶対誤差0.0025・ppm(m/z500)5.0000ppm・ppm(m/z100)25.0000ppm。"></svg>
+<script type="application/json" id="scene-massSpectrometryAuditMap-inverse">{"type":"massSpectrometryAuditMap","u":1.6605390666e-27,"e":1.602176634e-19,"L":1,"V":5000,"rSector":0.2,"mH":1.007825,"mC":12,"mN":14.003074,"mO":15.994915,"proton":1.007276,"p13":0.011,"cl35":0.7578,"cl37":0.2422,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。tからm/zへ、間隔からzとMへ戻る往復と、同じ絶対誤差でもppmが変わる判定が監査点です。監査の手順は「tの比を2乗したか」「間隔からzを読んだか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算m/zは250.0000、逆算zは2.0000、逆算Mは997.9854です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ t=16.0968μsからm/z=250.0000、間隔0.5000からz=2.0000・M=997.9854・[M+H]+=998.9927、絶対誤差0.0025はm/z=500で5.0000ppm・m/z=100で25.0000ppmと戻るを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：V4倍で半分・L2倍で2倍・平方根</h2>
+<p>変化と極限を監査します。加速電圧Vを4倍（20000 V）にするとtは10.1805 μsから5.0903 μsと半分になり、Vを2倍にしても7.1987 μsまでしか下がりません。飛行距離Lを2倍にするとtは20.3610 μsと2倍になり、m/zを4倍にしても20.3610 μsと2倍です。極限では、R=1000でΔm=0.5000、R=10000でΔm=0.0500と分解能を上げるほど分けられる質量差は小さくなり、炭素50個ではM+1/Mが55.6117%まで大きくなります。どの量を動かしても、m/z・z・同位体比・分解能という橋渡し量が答えを決めることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Vを変える</td><td>V5000で10.1805 μs・V10000で7.1987 μs・V20000で5.0903 μs</td><td>平方根で動く</td></tr>
+<tr><td>Lとm/zを変える</td><td>L2倍で20.3610 μs・m/z400で20.3610 μs・m/z25で5.0903 μs</td><td>比例と平方根</td></tr>
+<tr><td>極限</td><td>R=1000でΔm=0.5000・R=10000で0.0500</td><td>反比例</td></tr>
+<tr><td>同位体の極限</td><td>C50でM+1/M=55.6117%</td><td>炭素数に比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSpectrometryAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。t(V5000)10.1805μs・t(V10000)7.1987μs・t(V20000)5.0903μs、t(L2m)20.3610μs・t(m/z400)20.3610μs・t(m/z25)5.0903μs、dm(R1000)0.5000・dm(R10000)0.0500・M+1/M(C50)55.6117%。"></svg>
+<script type="application/json" id="scene-massSpectrometryAuditMap-vary">{"type":"massSpectrometryAuditMap","u":1.6605390666e-27,"e":1.602176634e-19,"L":1,"V":5000,"rSector":0.2,"mH":1.007825,"mC":12,"mN":14.003074,"mO":15.994915,"proton":1.007276,"p13":0.011,"cl35":0.7578,"cl37":0.2422,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「橋渡し量が答えを決める」ことです。V4倍で半分、L2倍で2倍という往復と、Δmの反比例の判定が監査点です。監査の手順は「平方根と比例を分けたか」「V2倍で半分にならないと見たか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>m/z・同位体・分解能がイオンを切り分けます。TOFとセクターはm/zだけを分け、同位体が炭素数とClとzを教え、精密質量と分解能が組成式を判定します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ V5000でt=10.1805μs・V10000で7.1987μs・V20000で5.0903μsとV4倍で半分、L2倍で20.3610μs・m/z400で20.3610μs・m/z25で5.0903μs、R=1000でΔm=0.5000・R=10000で0.0500、C50でM+1/M=55.6117%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：質量分析のm/z・同位体・分解能を監査しました。②TOFでは、tはm/zの平方根で運動エネルギーはzで決まることを見ました。③磁場セクターでは、Brもm/zの平方根であることを見ました。④同位体では、M+1が炭素数・M+2がCl・間隔がzを教えることを見ました。⑤精密質量と分解能では、名目質量では同定できないことを見ました。⑥グラフでは、平方根・直線・反比例の形を見ました。⑦罠では、m/z・名目質量・平方根など8つの取り違えを数値で見ました。⑧逆算では、t・間隔・誤差から元の量へ戻る往復を見ました。⑨変化と極限では、V4倍で半分・L2倍で2倍という平方根と比例を見ました。m/z・同位体・分解能がイオンを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="fluorescence-audit-map.html">組み合わせ問題NI：切り分けマップ第194問 蛍光の監査——量子収率と寿命が発光を切り分ける：切り分けマップ→量子収率と寿命の監査→濃度と飽和の監査→消光の監査→FRETと異方性の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NIとは違い、NIは吸収した光子がどれだけ発光に戻るかを量子収率と寿命で決める監査で、本問はイオンのm/zと同位体パターンで素性を決める監査です。橋渡し量で監査をつなぐ点は共通です）、<a href="velocity-selector-mass-map.html">組み合わせ問題GY：切り分けマップ第28問 速度選別器→磁場半円→同位体の分離</a>（GYとは違い、GYは速度選別器で速度をそろえて磁場半円の半径で同位体を分ける監査で、本問はTOFの飛行時間・セクターのBr・同位体比・精密質量と分解能までを一つの連鎖で監査します。磁場がm/zを分ける点は共通です）</p>
+<p>前問：<a href="fluorescence-audit-map.html">組み合わせ問題NI：切り分けマップ第194問 蛍光の監査——量子収率と寿命が発光を切り分ける：切り分けマップ→量子収率と寿命の監査→濃度と飽和の監査→消光の監査→FRETと異方性の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboMassSpectrometryAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
