@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NM：切り分けマップ第198問 ESR（電子スピン共鳴）の監査——g値と超微細分裂が不対電子を切り分ける：切り分けマップ→共鳴とg値の監査→超微細分裂の監査→ボルツマン過剰の監査→線幅・飽和・二重積分の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NM：切り分けマップ第198問 ESR（電子スピン共鳴）の監査——g値と超微細分裂が不対電子を切り分ける：切り分けマップ→共鳴とg値の監査→超微細分裂の監査→ボルツマン過剰の監査→線幅・飽和・二重積分の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>ESR（電子スピン共鳴、EPRとも言います）を監査します。設定はモデル値として明記します。プランク定数h=6.62607015×10⁻³⁴ J・s、ボルツマン定数kB=1.380649×10⁻²³ J/K、ボーア磁子μB=9.2740100783×10⁻²⁴ J/T、自由電子のg値ge=2.00231930436、電気素量e=1.602176634×10⁻¹⁹ Cです。X帯のマイクロ波はν=9.5000 GHz、ラジカルのg値は2.0055、温度は298 Kです。ニトロキシドの14N（核スピンI=1）の超微細結合定数はA=1.6000 mT、等価な水素3個のメチル基はa=2.3000 mTです。横緩和時間はT2=2.0×10⁻⁷ s、飽和は明記したモデル式amp=sqrt(P)/(1+P/Phalf)、Phalf=2.0000 mWで扱います。標準試料は1.0000×10¹⁵個のスピンで二重積分DI=2.5000、試料は同じ条件でDI=7.5000です。求めるものは、(1) 共鳴とg値、(2) 超微細分裂、(3) ボルツマン過剰、(4) 線幅・飽和・二重積分、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、ラジカルの共鳴磁場は<strong>338.4460 mT</strong>、14N三重線は<strong>336.8460・338.4460・340.0460 mT</strong>、298 Kでの過剰は<strong>764.9799 ppm</strong>、スピン数は<strong>3.0000×10¹⁵個</strong>です。核心は、<strong>g値と超微細分裂が不対電子を切り分ける</strong>という切り分けです。NKとは違い、NKは核スピンの共鳴で化学シフト・結合定数・積分が構造を決める監査で、本問は電子スピンの共鳴でg値と超微細分裂が不対電子を決める監査です。電子の磁気回転比は陽子の658.2107倍です。NLとは違い、NLは結合振動の波数と選択則が結合を決める監査で、本問は磁場中の電子スピン準位差が線の位置を決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「g=2で十分」</strong>という思い込みです。g=1と置くと共鳴磁場は678.7535 mTとなり、正しい338.9836 mTの約2倍です。2つ目は、<strong>「線の高さがスピン数」</strong>という思い込みです。微分形の高さは線幅の2乗に反比例するので、数を決めるのは二重積分です。3つ目は、<strong>「磁場を上げると超微細分裂も広がる」</strong>という思い込みです。g値の分離は磁場に比例して伸びますが、超微細AはmTでは磁場によらず1.6000 mTのままです。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。共鳴条件hν=gμBBが線の中心を決め、超微細結合が本数2nI+1と間隔を決め、ボルツマン過剰tanh(dE/(2kBT))が信号の大きさを決め、T2が線幅を決め、飽和モデルが出力依存性を決め、二重積分がスピン数を決めます。モデル式として明記するものは、B[mT]=hν/(gμB)×1000、換算28.0695 MHz/mT（g=2.0055）、A[MHz]=A[mT]×28.0695、過剰[ppm]=tanh(hν/(2kBT))×10⁶、線幅Δν=1/(πT2)、ΔB=Δν/(gμB/h)、微分形のピーク間幅=ΔB/sqrt(3)（ローレンツ形）、飽和amp=sqrt(P)/(1+P/Phalf)、です。変調振幅は線幅0.0567 mTより十分小さいものとして扱います。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>共鳴磁場</td><td>自由電子338.9836 mT・ラジカル338.4460 mT・ずれ-0.5376 mT</td><td>hν=gμBB</td></tr>
+<tr><td>超微細分裂</td><td>14N三重線の間隔1.6000 mT=44.9112 MHz</td><td>本数は2nI+1=3本</td></tr>
+<tr><td>ボルツマン過剰</td><td>298 Kで764.9799 ppm・77 Kで2960.5634 ppm</td><td>tanh(dE/(2kBT))</td></tr>
+<tr><td>線幅とスピン数</td><td>ΔB=0.0567 mT・スピン数3.0000×10¹⁵個</td><td>1/(πT2)と二重積分比</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="infrared-raman-audit-map.html">組み合わせ問題NL：切り分けマップ第197問 赤外分光とラマン分光の監査——振動数と選択則が結合を切り分ける：切り分けマップ→調和振動子と波数の監査→同位体シフトの監査→ラマン散乱と選択則の監査→強度比と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NLとは違い、NLは結合振動の波数と選択則で結合を決める監査で、本問は電子スピンのg値と超微細分裂で不対電子を決める監査です。橋渡し量で監査をつなぐ点は共通です）、<a href="nmr-audit-map.html">組み合わせ問題NK：切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NKとは違い、NKは核スピンの共鳴と分裂と面積で構造を決める監査で、本問は電子スピンの共鳴でg値と超微細分裂が不対電子を決めます。スピン共鳴の切り分けは共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で共鳴とg値を監査します。③で超微細分裂を監査します。④でボルツマン過剰を監査します。⑤で線幅・飽和・二重積分を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。g値・共鳴磁場・超微細A・過剰ppm・線幅・飽和・二重積分という橋渡し量が8つの監査をつなぎます。g値→共鳴磁場→超微細分裂→過剰→線幅と飽和と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②共鳴とg値の監査</td><td>hν=gμBB</td><td>ラジカル338.4460 mT</td><td><strong>338.4460</strong></td></tr>
+<tr><td>③超微細分裂の監査</td><td>本数2nI+1・間隔A</td><td>A=44.9112 MHz</td><td><strong>44.9112</strong></td></tr>
+<tr><td>④ボルツマン過剰の監査</td><td>tanh(dE/(2kBT))</td><td>298 Kで764.9799 ppm</td><td><strong>764.9799</strong></td></tr>
+<tr><td>⑤線幅・飽和・二重積分の監査</td><td>Δν=1/(πT2)・二重積分</td><td>ΔB=0.0567 mT</td><td><strong>0.0567</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>B-νほか</td><td>19 GHzで676.8920 mT</td><td><strong>676.8920</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>g=1では678.7535 mT</td><td><strong>678.7535</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算g=2.0055</td><td><strong>2.0055</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Q帯35 GHz</td><td>ラジカル1246.9064 mT</td><td><strong>1246.9064</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-esrAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。共鳴磁場338.4460mT、超微細A44.9112MHz、過剰764.9799ppm、線幅0.0567mT、グラフ676.8920、罠678.7535、逆算g2.0055、Q帯1246.9064mTと橋渡し量の棒（共鳴磁場・超微細A・過剰ppm・Q帯の分離）。"></svg>
+<script type="application/json" id="scene-esrAuditMap-map">{"type":"esrAuditMap","h":6.62607015e-34,"kB":1.380649e-23,"muB":9.2740100783e-24,"ge":2.00231930436,"eCharge":1.602176634e-19,"nuGHz":9.5,"gRad":2.0055,"tempK":298,"aN":1.6,"aH":2.3,"t2":2e-7,"pHalf":2,"diStd":2.5,"diSample":7.5,"spinsStd":1e15,"bObs":338.446,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② 共鳴とg値の監査：hν=gμBBが中心を決める</h2>
+<p>共鳴とg値を監査します。ν=9.5000 GHzでは、自由電子（ge=2.00231930436）の共鳴磁場は338.9836 mT、g=2.0055のラジカルでは338.4460 mTで、ずれは-0.5376 mTです。gが大きいほど同じνに必要なBは小さくなります。換算はg=2.0055で28.0695 MHz/mT、自由電子では28024.9514 MHz/Tです。電子の磁気回転比は陽子の658.2107倍で、陽子は42.5775 MHz/Tです。ゼーマン分裂はdE=hν=6.2948×10⁻²⁴ J=3.9289×10⁻⁵ eVで、dE/kB=0.4559 Kしかありません。この小ささが④の過剰の小ささにつながります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>自由電子</td><td>ge=2.00231930436で338.9836 mT</td><td>hν/(geμB)</td></tr>
+<tr><td>ラジカル</td><td>g=2.0055で338.4460 mT・ずれ-0.5376 mT</td><td>gが大きいほどBは小さい</td></tr>
+<tr><td>換算</td><td>28.0695 MHz/mT・自由電子28024.9514 MHz/T</td><td>gμB/h</td></tr>
+<tr><td>電子/陽子</td><td>磁気回転比658.2107倍・陽子42.5775 MHz/T</td><td>μBとμNの比</td></tr>
+</table>
+<svg class="fig" data-scene="scene-esrAuditMap-resonance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="共鳴とg値の監査。自由電子338.9836mT・ラジカル338.4460mT・ずれ0.5376mT、換算28.0695MHz/mT・電子/陽子658.2107倍・陽子42.5775MHz/T、分裂6.2948×10⁻²⁴J・3.9289×10⁻⁵eV・dE/kB0.4559K。"></svg>
+<script type="application/json" id="scene-esrAuditMap-resonance">{"type":"esrAuditMap","h":6.62607015e-34,"kB":1.380649e-23,"muB":9.2740100783e-24,"ge":2.00231930436,"eCharge":1.602176634e-19,"nuGHz":9.5,"gRad":2.0055,"tempK":298,"aN":1.6,"aH":2.3,"t2":2e-7,"pHalf":2,"diStd":2.5,"diSample":7.5,"spinsStd":1e15,"bObs":338.446,"phase":"resonance"}</script>
+<p>共鳴とg値の監査をします。決め手は「hν=gμBBが中心を決める」ことです。338.4460 mTという判定と、gが増えるとBが減る往復が監査点です。監査の手順は「μBを使ったか」「νとωを取り違えていないか」です。次の③では、超微細分裂を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>共鳴磁場は338.4460 mT、換算は28.0695 MHz/mTです。次の③では、超微細分裂を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 自由電子は338.9836mT・g=2.0055のラジカルは338.4460mT・ずれ-0.5376mT、換算28.0695MHz/mT・自由電子28024.9514MHz/T、電子の磁気回転比は陽子の658.2107倍・陽子42.5775MHz/T、分裂dE=6.2948×10⁻²⁴J=3.9289×10⁻⁵eV・dE/kB=0.4559K、hν=gμBBを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 超微細分裂の監査：本数と間隔が核を決める</h2>
+<p>超微細分裂を監査します。ニトロキシドの14NはI=1なので、本数は2nI+1=3本の三重線で、強度比は1:1:1、位置は336.8460・338.4460・340.0460 mTです。間隔A=1.6000 mTは44.9112 MHzです。等価な水素3個（I=1/2）のメチル基では本数は4本の四重線で、強度比は1:3:3:1、a=2.3000 mT=64.5598 MHz、位置は334.9960・337.2960・339.5960・341.8960 mT、全幅は6.9000 mTです。本数が核の種類と個数を、間隔が結合の強さを決めることが切り分けです。中心はg値、間隔は超微細結合と役割が分かれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>14N三重線</td><td>336.8460・338.4460・340.0460 mT・1:1:1</td><td>2nI+1=3本</td></tr>
+<tr><td>Aの換算</td><td>1.6000 mT=44.9112 MHz</td><td>28.0695 MHz/mT</td></tr>
+<tr><td>メチル四重線</td><td>334.9960から341.8960 mT・1:3:3:1</td><td>等価なH3個</td></tr>
+<tr><td>aと全幅</td><td>a=2.3000 mT=64.5598 MHz・全幅6.9000 mT</td><td>3a</td></tr>
+</table>
+<svg class="fig" data-scene="scene-esrAuditMap-hyperfine" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="超微細分裂の監査。三重線336.8460・338.4460・340.0460mT、A1.6000mT・44.9112MHz・本数3本、四重線の幅6.9000mT・a2.3000mT・64.5598MHz。"></svg>
+<script type="application/json" id="scene-esrAuditMap-hyperfine">{"type":"esrAuditMap","h":6.62607015e-34,"kB":1.380649e-23,"muB":9.2740100783e-24,"ge":2.00231930436,"eCharge":1.602176634e-19,"nuGHz":9.5,"gRad":2.0055,"tempK":298,"aN":1.6,"aH":2.3,"t2":2e-7,"pHalf":2,"diStd":2.5,"diSample":7.5,"spinsStd":1e15,"bObs":338.446,"phase":"hyperfine"}</script>
+<p>超微細分裂の監査をします。決め手は「本数と間隔が核を決める」ことです。3本という判定と、1.6000 mTから44.9112 MHzへの往復が監査点です。監査の手順は「2nI+1で数えたか」「中心と間隔を分けたか」です。次の④では、ボルツマン過剰を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>三重線の間隔は1.6000 mT=44.9112 MHz、中心は338.4460 mTです。次の④では、ボルツマン過剰を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 14N（I=1）は2nI+1=3本の三重線1:1:1で336.8460・338.4460・340.0460mT、A=1.6000mT=44.9112MHz、メチル基は四重線1:3:3:1で334.9960・337.2960・339.5960・341.8960mT・a=2.3000mT=64.5598MHz・全幅6.9000mT、中心はg値・間隔は超微細結合を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ ボルツマン過剰の監査：信号は過剰分だけ</h2>
+<p>ボルツマン過剰を監査します。dE/kB=0.4559 Kは温度298 Kよりずっと小さいので、下準位の過剰はtanh(dE/(2kBT))で764.9799 ppmしかありません。占有比は0.9985です。77 Kまで冷やすと過剰は2960.5634 ppm、占有比は0.9941で、倍率は3.8701倍です。150 Kでは1519.7591 ppm、600 Kでは379.9401 ppmです。信号は全スピンではなく過剰分だけが作るので、冷やすほど強くなることが切り分けです。dEが小さい分、常温のESRは感度との戦いになります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>過剰298 K</td><td>764.9799 ppm・占有比0.9985</td><td>tanh(dE/(2kBT))</td></tr>
+<tr><td>過剰77 K</td><td>2960.5634 ppm・占有比0.9941・3.8701倍</td><td>冷却で増える</td></tr>
+<tr><td>温度変化</td><td>150 Kで1519.7591 ppm・600 Kで379.9401 ppm</td><td>ほぼ1/T</td></tr>
+<tr><td>分裂の目安</td><td>dE/kB=0.4559 K</td><td>温度よりずっと小さい</td></tr>
+</table>
+<svg class="fig" data-scene="scene-esrAuditMap-boltzmann" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ボルツマン過剰の監査。過剰298K764.9799ppm・77K2960.5634ppm・倍率3.8701、占有比0.9985・0.9941・dE/kB0.4559K、過剰150K1519.7591ppm・600K379.9401ppm・温度298.0000K。"></svg>
+<script type="application/json" id="scene-esrAuditMap-boltzmann">{"type":"esrAuditMap","h":6.62607015e-34,"kB":1.380649e-23,"muB":9.2740100783e-24,"ge":2.00231930436,"eCharge":1.602176634e-19,"nuGHz":9.5,"gRad":2.0055,"tempK":298,"aN":1.6,"aH":2.3,"t2":2e-7,"pHalf":2,"diStd":2.5,"diSample":7.5,"spinsStd":1e15,"bObs":338.446,"phase":"boltzmann"}</script>
+<p>ボルツマン過剰の監査をします。決め手は「信号は過剰分だけ」です。764.9799 ppmという判定と、77 Kで3.8701倍になる往復が監査点です。監査の手順は「tanhで数えたか」「全スピンと過剰を分けたか」です。次の⑤では、線幅・飽和・二重積分を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>過剰は298 Kで764.9799 ppm、77 Kで2960.5634 ppmです。次の⑤では、線幅・飽和・二重積分を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 過剰は298Kで764.9799ppm・占有比0.9985、77Kで2960.5634ppm・占有比0.9941・倍率3.8701倍、150Kで1519.7591ppm・600Kで379.9401ppm、dE/kB=0.4559Kで信号は過剰分だけを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 線幅・飽和・二重積分の監査：高さでなく面積が数を決める</h2>
+<p>線幅・飽和・二重積分を監査します。T2=2.0×10⁻⁷ sでは線幅はΔν=1/(πT2)=1.5915 MHz、磁場ではΔB=0.0567 mT、微分形のピーク間幅は0.0327 mTです。T2が半分になるとΔν=3.1831 MHz、ΔB=0.1134 mTと2倍に広がります。同じ形では微分形の高さはスピン数NをΔBの2乗で割ったものに比例するので、線幅が2倍になると同じNでも高さは0.2500倍です。変調振幅は線幅0.0567 mTより十分小さく保ちます。飽和モデルamp=sqrt(P)/(1+P/Phalf)、Phalf=2.0000 mWでは、振幅はP=0.02・0.2・2・20・200 mWで0.1400・0.4066・0.7071・0.4066・0.1400となり、最大はP=Phalfです。二重積分は標準2.5000に対して試料7.5000で比は3.0000倍、同じ条件ではスピン数は3.0000×10¹⁵個です。高さではなく二重積分が数を決めることが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>線幅</td><td>Δν=1.5915 MHz・ΔB=0.0567 mT・微分pp幅0.0327 mT</td><td>1/(πT2)</td></tr>
+<tr><td>線幅2倍</td><td>Δν=3.1831 MHz・ΔB=0.1134 mT・高さ0.2500倍</td><td>高さはN/ΔB²に比例</td></tr>
+<tr><td>飽和</td><td>0.1400・0.4066・0.7071・0.4066・0.1400</td><td>最大はP=Phalf=2.0000 mW</td></tr>
+<tr><td>二重積分</td><td>比3.0000倍・スピン数3.0000×10¹⁵個</td><td>同じ条件で比較</td></tr>
+</table>
+<svg class="fig" data-scene="scene-esrAuditMap-linewidth" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="線幅・飽和・二重積分の監査。線幅1.5915MHz・0.0567mT・微分pp幅0.0327mT、振幅0.4066・0.7071・0.4066、二重積分2.5000・7.5000・スピン数3.0000×10¹⁵個。"></svg>
+<script type="application/json" id="scene-esrAuditMap-linewidth">{"type":"esrAuditMap","h":6.62607015e-34,"kB":1.380649e-23,"muB":9.2740100783e-24,"ge":2.00231930436,"eCharge":1.602176634e-19,"nuGHz":9.5,"gRad":2.0055,"tempK":298,"aN":1.6,"aH":2.3,"t2":2e-7,"pHalf":2,"diStd":2.5,"diSample":7.5,"spinsStd":1e15,"bObs":338.446,"phase":"linewidth"}</script>
+<p>線幅・飽和・二重積分の監査をします。決め手は「高さでなく面積が数を決める」ことです。線幅2倍で高さ0.2500倍という判定と、飽和の最大が2.0000 mWという往復が監査点です。監査の手順は「二重積分で数えたか」「出力を上げすぎていないか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>線幅は0.0567 mT、スピン数は3.0000×10¹⁵個です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ T2=2.0×10⁻⁷sでΔν=1.5915MHz・ΔB=0.0567mT・微分pp幅0.0327mT、T2半分で3.1831MHz・0.1134mT・高さは0.2500倍、飽和振幅は0.1400・0.4066・0.7071・0.4066・0.1400で最大はP=Phalf、二重積分比3.0000倍でスピン数3.0000×10¹⁵個、高さでなく二重積分が数を決めるを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：直線・反比例・山</h2>
+<p>グラフを監査します。AはB-ν図で、5 GHzで178.1295 mT、9.5000 GHzで338.4460 mT、19 GHzで676.8920 mTと原点を通る直線です。Bは過剰-T図で、77 Kで2960.5634 ppm、150 Kで1519.7591 ppm、298 Kで764.9799 ppmとほぼ反比例です。Cは振幅-logP図で、0.02 mWで0.1400、2 mWで0.7071、200 mWで0.1400と山の形です。DはΔB-T2図で、T2=1.0×10⁻⁷ sで0.1134 mT、2.0×10⁻⁷ sで0.0567 mT、4.0×10⁻⁷ sで0.0284 mTと反比例です。形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: B-ν</td><td>178.1295・338.4460・676.8920 mT</td><td>直線</td></tr>
+<tr><td>B: 過剰-T</td><td>2960.5634・1519.7591・764.9799 ppm</td><td>ほぼ反比例</td></tr>
+<tr><td>C: 振幅-logP</td><td>0.1400・0.7071・0.1400</td><td>山</td></tr>
+<tr><td>D: ΔB-T2</td><td>0.1134・0.0567・0.0284 mT</td><td>反比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-esrAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはB-ν（178.1295・338.4460・676.8920）、Bは過剰-T（2960.5634・1519.7591・764.9799）、Cは振幅-logP（0.1400・0.7071・0.1400）、DはΔB-T2（0.1134・0.0567・0.0284）。"></svg>
+<script type="application/json" id="scene-esrAuditMap-graph">{"type":"esrAuditMap","h":6.62607015e-34,"kB":1.380649e-23,"muB":9.2740100783e-24,"ge":2.00231930436,"eCharge":1.602176634e-19,"nuGHz":9.5,"gRad":2.0055,"tempK":298,"aN":1.6,"aH":2.3,"t2":2e-7,"pHalf":2,"diStd":2.5,"diSample":7.5,"spinsStd":1e15,"bObs":338.446,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。Aの直線の判定、BとDの反比例の判定、Cの山の判定が監査点です。監査の手順は「Bはνに比例し過剰と線幅は反比例と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点338.4460 mT、Bの点764.9799 ppm、Cの点0.7071、Dの点0.0567 mTです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはB178.1295・338.4460・676.8920mTの直線、Bは過剰2960.5634・1519.7591・764.9799ppmのほぼ反比例、Cは振幅0.1400・0.7071・0.1400の山、DはΔB0.1134・0.0567・0.0284mTの反比例を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：g・ω・μN・単位の取り違え</h2>
+<p>罠を監査します。罠①はg=1として共鳴磁場を678.7535 mTとすることです。正しくは自由電子で338.9836 mTです。罠②はω=2πνをνの代わりに使って2126.5190 mTとすることです。正しくはg=2.0055で338.4460 mTです。罠③はμBの代わりに核磁子μNを使うことで、磁場は1836.1527倍にずれます。正しくは1.0000倍です。罠④は3384.4601 GをmTと読むことです。正しくは338.4460 mTです。罠⑤は線幅が半分で微分形の高さが4.0000倍になったことをスピン数4倍とすることです。正しくは二重積分比1.0000倍です。罠⑥はI=1の14Nにn+1則を使って2.0000本とすることです。正しくは2nI+1=3.0000本です。罠⑦はQ帯でAも磁場に比例して5.8947 mTとすることです。正しくは1.6000 mTのままです。罠⑧は出力を上げるほど振幅が増えるとして200 mWで7.0711とすることです。正しくは飽和して0.1400です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①g=1とする</td><td>678.7535（正338.9836）</td><td>ge=2.00231930436</td></tr>
+<tr><td>②ωをνとする</td><td>2126.5190（正338.4460）</td><td>2πの余分</td></tr>
+<tr><td>③μNを使う</td><td>1836.1527倍（正1.0000倍）</td><td>μBを使う</td></tr>
+<tr><td>④GとmT混同</td><td>3384.4601（正338.4460）</td><td>1 mT=10 G</td></tr>
+<tr><td>⑤高さ=数</td><td>4.0000倍（正1.0000倍）</td><td>二重積分</td></tr>
+<tr><td>⑥n+1則</td><td>2.0000本（正3.0000本）</td><td>2nI+1</td></tr>
+<tr><td>⑦Aも比例</td><td>5.8947（正1.6000）</td><td>AはmTで不変</td></tr>
+<tr><td>⑧出力は増える</td><td>7.0711（正0.1400）</td><td>飽和</td></tr>
+</table>
+<svg class="fig" data-scene="scene-esrAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①678.7535対338.9836、②2126.5190対338.4460、③1836.1527対1.0000、④3384.4601対338.4460、⑤4.0000対1.0000、⑥2.0000対3.0000、⑦5.8947対1.6000、⑧7.0711対0.1400。"></svg>
+<script type="application/json" id="scene-esrAuditMap-trap">{"type":"esrAuditMap","h":6.62607015e-34,"kB":1.380649e-23,"muB":9.2740100783e-24,"ge":2.00231930436,"eCharge":1.602176634e-19,"nuGHz":9.5,"gRad":2.0055,"tempK":298,"aN":1.6,"aH":2.3,"t2":2e-7,"pHalf":2,"diStd":2.5,"diSample":7.5,"spinsStd":1e15,"bObs":338.446,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。g・ω・μN・単位という取り違えの種類の往復が監査点です。監査の手順は「gとμBを使ったか」「高さでなく面積で数えたか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは678.7535・2126.5190、正しい値は338.9836・338.4460です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ g=1で678.7535として（正338.9836）、ωをνとして2126.5190として（正338.4460）、μNで1836.1527倍として（正1.0000倍）、3384.4601GをmTと読んで（正338.4460）、高さ4.0000倍を数として（正1.0000倍）、n+1則で2.0000本として（正3.0000本）、Aが比例して5.8947として（正1.6000）、出力で7.0711として（正0.1400）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：測定磁場からg値へ戻る</h2>
+<p>逆算測定を監査します。測定した中心磁場338.4460 mTは、ν=9.5000 GHzを使うとg=2.0055と逆算できます。自由電子の338.9836 mTより低磁場側にあることが、gがgeより大きい証拠です。三重線の間隔1.6000 mTからはA=44.9112 MHz、中心338.4460 mTが確認できます。二重積分7.5000と標準2.5000の比3.0000倍からは、スピン数3.0000×10¹⁵個と戻ります。過剰2960.5634 ppmからは温度77 Kと戻ります。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>gの逆算</td><td>測定338.4460 mT→g=2.0055</td><td>hν/(μBB)</td></tr>
+<tr><td>基準</td><td>自由電子338.9836 mT</td><td>往復の確認</td></tr>
+<tr><td>Aの逆算</td><td>間隔1.6000 mT→44.9112 MHz</td><td>28.0695 MHz/mT</td></tr>
+<tr><td>スピン数の逆算</td><td>DI比3.0000倍→3.0000×10¹⁵個</td><td>同じ条件</td></tr>
+</table>
+<svg class="fig" data-scene="scene-esrAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定B338.4460mT・自由電子338.9836mT・逆算g2.0055、間隔1.6000mT・A44.9112MHz・中心338.4460mT、DI7.5000・比3.0000倍・スピン数3.0000×10¹⁵個。"></svg>
+<script type="application/json" id="scene-esrAuditMap-inverse">{"type":"esrAuditMap","h":6.62607015e-34,"kB":1.380649e-23,"muB":9.2740100783e-24,"ge":2.00231930436,"eCharge":1.602176634e-19,"nuGHz":9.5,"gRad":2.0055,"tempK":298,"aN":1.6,"aH":2.3,"t2":2e-7,"pHalf":2,"diStd":2.5,"diSample":7.5,"spinsStd":1e15,"bObs":338.446,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。測定磁場からg値へ、間隔からAへ戻る往復が監査点です。監査の手順は「νを固定してBからgへ戻したか」「二重積分比を使ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算gは2.0055、逆算スピン数は3.0000×10¹⁵個です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定磁場338.4460mTとν=9.5000GHzからg=2.0055、間隔1.6000mTからA=44.9112MHz、二重積分比3.0000倍からスピン数3.0000×10¹⁵個、過剰2960.5634ppmから77Kと戻るを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：g分離は伸び・AはmTで不変</h2>
+<p>変化と極限を監査します。Q帯35 GHzでは自由電子は1248.8871 mT、ラジカルは1246.9064 mTで、分離は-1.9807 mTとX帯の3.6842倍に伸びます。g異方性2.0090と2.0020の分離は、X帯で1.1813 mT、Q帯で4.3522 mTです。一方、超微細AはmTでは1.6000 mTのまま変わりません。W帯94 GHzでは自由電子は3354.1539 mTです。極限では、T→0で過剰は1000000 ppm（全スピンが下準位）へ近づき、ν→0で共鳴磁場は0へ近づきます。どの量を動かしても、g値・超微細A・過剰・線幅という橋渡し量が答えを決めることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Q帯35 GHz</td><td>自由電子1248.8871・ラジカル1246.9064 mT・分離-1.9807 mT</td><td>X帯の3.6842倍</td></tr>
+<tr><td>g異方性</td><td>X帯1.1813 mT・Q帯4.3522 mT</td><td>磁場に比例</td></tr>
+<tr><td>Aは不変</td><td>1.6000 mTのまま</td><td>mTでは磁場によらない</td></tr>
+<tr><td>極限</td><td>W帯3354.1539 mT・過剰の上限1000000 ppm</td><td>T→0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-esrAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Q帯自由電子1248.8871・ラジカル1246.9064mT・分離1.9807mT、異方性X帯1.1813・Q帯4.3522mT・比3.6842、W帯3354.1539mT・A1.6000mT・過剰の極限1.0000×10⁶ppm。"></svg>
+<script type="application/json" id="scene-esrAuditMap-vary">{"type":"esrAuditMap","h":6.62607015e-34,"kB":1.380649e-23,"muB":9.2740100783e-24,"ge":2.00231930436,"eCharge":1.602176634e-19,"nuGHz":9.5,"gRad":2.0055,"tempK":298,"aN":1.6,"aH":2.3,"t2":2e-7,"pHalf":2,"diStd":2.5,"diSample":7.5,"spinsStd":1e15,"bObs":338.446,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「橋渡し量が答えを決める」ことです。g分離が3.6842倍に伸びる往復と、Aが不変という判定が監査点です。監査の手順は「磁場に比例する量としない量を分けたか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>g値と超微細分裂が不対電子を切り分けます。g値が中心を決め、超微細結合が本数と間隔を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Q帯35GHzで自由電子1248.8871mT・ラジカル1246.9064mT・分離-1.9807mTでX帯の3.6842倍、g異方性の分離はX帯1.1813mT・Q帯4.3522mT、Aは1.6000mTのまま不変、W帯94GHzで3354.1539mT、T→0で過剰は1000000ppmへ近づくを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：ESR（電子スピン共鳴）を監査しました。②共鳴とg値では、hν=gμBBが中心を決めることを見ました。③超微細分裂では、本数と間隔が核を決めることを見ました。④ボルツマン過剰では、信号は過剰分だけであることを見ました。⑤線幅・飽和・二重積分では、高さでなく面積が数を決めることを見ました。⑥グラフでは、直線・反比例・山の形を見ました。⑦罠では、g・ω・μN・単位など8つの取り違えを数値で見ました。⑧逆算では、測定磁場からg値へ戻る往復を見ました。⑨変化と極限では、g分離は伸びてAはmTで不変なことを見ました。g値と超微細分裂が不対電子を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="infrared-raman-audit-map.html">組み合わせ問題NL：切り分けマップ第197問 赤外分光とラマン分光の監査——振動数と選択則が結合を切り分ける：切り分けマップ→調和振動子と波数の監査→同位体シフトの監査→ラマン散乱と選択則の監査→強度比と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NLとは違い、NLは結合振動の波数と選択則で結合を決める監査で、本問は電子スピンのg値と超微細分裂で不対電子を決める監査です。橋渡し量で監査をつなぐ点は共通です）、<a href="nmr-audit-map.html">組み合わせ問題NK：切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NKとは違い、NKは核スピンの共鳴と分裂と面積で構造を決める監査で、本問は電子スピンの共鳴でg値と超微細分裂が不対電子を決めます。スピン共鳴の切り分けは共通です）</p>
+<p>前問：<a href="infrared-raman-audit-map.html">組み合わせ問題NL：切り分けマップ第197問 赤外分光とラマン分光の監査——振動数と選択則が結合を切り分ける：切り分けマップ→調和振動子と波数の監査→同位体シフトの監査→ラマン散乱と選択則の監査→強度比と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboEsrAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
