@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OJ：切り分けマップ第221問 静的光散乱（SLS）の監査——散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける：切り分けマップ→qと散乱角の監査→光学定数Kの監査→Zimm角度外挿とMw・Rgの監査→濃度外挿とA2の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OJ：切り分けマップ第221問 静的光散乱（SLS）の監査——散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける：切り分けマップ→qと散乱角の監査→光学定数Kの監査→Zimm角度外挿とMw・Rgの監査→濃度外挿とA2の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>静的光散乱（SLS）を監査します。設定は与件・モデル値として明記します。レーザーの真空中の波長はλ0=633 nm、溶媒の屈折率はn0=1.33、屈折率増分はdn/dc=0.185 mL/g、重量平均分子量はMw=1.00×10⁵ g/mol、回転半径はRg=20.0 nm、第2ビリアル係数はA2=2.00×10⁻⁴ mol·mL/g²、濃度はc=1.00 mg/mL、すなわち1.00×10⁻³ g/mL、散乱角はθ=90°、アボガドロ定数はNA=6.02×10²³ /molとします。求めるものは、(1) qと散乱角、(2) 光学定数K、(3) Zimm角度外挿とMw・Rg、(4) 濃度外挿とA2、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、散乱ベクトルqは<strong>18.6699 µm⁻¹</strong>、光学定数Kは<strong>2.4728×10⁻⁷ mol·cm²/g²</strong>、Kc/R90は<strong>1.0865×10⁻⁵ mol/g</strong>、レイリー比R90は<strong>2.2760×10⁻⁵ /cm</strong>です。核心は、<strong>散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける</strong>という切り分けです。OIとは違い、OIはDLSのqとDとΓによる動的な粒子サイズと多分散の切り分けの監査で、本問はSLSのqとKとZimm外挿による静的なMwとRgとA2の切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「dn/dcは1乗で効く」</strong>という思い込みです。Kには(dn/dc)²が入ります。2つ目は、<strong>「切片がMw」</strong>という思い込みです。Zimm外挿の切片は1/Mwです。3つ目は、<strong>「RgとRhは同じ」</strong>という思い込みです。Rgは質量分布の広がり、Rhは流体力学的半径で、別の量です。</p>
+
+<p><strong>モデルの明記：</strong>q=(4πn0/λ0)sin(θ/2)、K=4π²n0²(dn/dc)²/(NAλ0⁴)、Kc/Rθ=(1/Mw)[1+q²Rg²/3]+2A2cとします。希薄で単一散乱、qRgが小さい範囲のZimm近似とし、角度項はq²Rg²/3までで打ち切ります。qが角度を決め、Kが散乱の強さの換算を決め、角度外挿の傾きがRgを、濃度外挿の傾きがA2を、両外挿の切片1/MwがMwを決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>散乱ベクトルq</td><td>18.6699 µm⁻¹</td><td>q=(4πn0/λ0)sin(θ/2)、θ=90°</td></tr><tr><td>光学定数K</td><td>2.4728×10⁻⁷ mol·cm²/g²</td><td>K=4π²n0²(dn/dc)²/(NAλ0⁴)</td></tr><tr><td>Kc/R90</td><td>1.0865×10⁻⁵ mol/g</td><td>Zimm式、c=1.00 mg/mL</td></tr><tr><td>レイリー比R90</td><td>2.2760×10⁻⁵ /cm</td><td>Rθ=Kc/(Kc/Rθ)</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="dls-audit-map.html">組み合わせ問題OI：切り分けマップ第220問 動的光散乱（DLS）の監査——散乱ベクトルqと拡散係数Dと緩和率Γが粒子サイズと多分散を切り分ける：切り分けマップ→qと散乱角の監査→Stokes-EinsteinとDの監査→自己相関とΓの監査→多分散とキュムラントの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OIとは違い、OIはDLSのqとDとΓによる動的な粒子サイズと多分散の切り分けの監査で、本問はSLSのqとKとZimm外挿による静的なMwとRgとA2の切り分けの監査です）／<a href="saxs-audit-map.html">組み合わせ問題OH：切り分けマップ第219問 小角X線散乱（SAXS）の監査——散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける：切り分けマップ→qと散乱角・検出器位置の監査→GuinierとRgの監査→Kratky・相関ピーク・形状因子極小の監査→Porod則と界面の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OHとは違い、OHはSAXSのqとRgとdによる粒子サイズと構造の切り分けの監査で、本問は可視光のSLSでMwとRgとA2を外挿で切り分ける監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でqと散乱角を監査します。③で光学定数Kを監査します。④でZimm角度外挿とMw・Rgを監査します。⑤で濃度外挿とA2を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。q・K・Kc/Rという橋渡し量が8つの監査をつなぎます。q→K→Kc/Rと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②qと散乱角の監査</td><td>q=(4πn0/λ0)sin(θ/2)</td><td>q=18.6699 µm⁻¹</td></tr>
+<tr><td>③光学定数Kの監査</td><td>K=4π²n0²(dn/dc)²/(NAλ0⁴)</td><td>K=2.4728×10⁻⁷ mol·cm²/g²</td></tr>
+<tr><td>④Zimm角度外挿の監査</td><td>Kc/Rθ=(1/Mw)[1+q²Rg²/3]+2A2c</td><td>Kc/R90=1.0865×10⁻⁵ mol/g</td></tr>
+<tr><td>⑤濃度外挿とA2の監査</td><td>傾き2A2</td><td>見かけMw=92040.7293 g/mol</td></tr>
+<tr><td>⑥グラフの監査</td><td>直線・直線・曲線・低下</td><td>P(90°)=0.9556</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>13.3667対2.4728</td></tr>
+<tr><td>⑧逆算測定</td><td>切片と傾きから戻る</td><td>逆算Rg=20.0000 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>dn/dc・λ・c・Rg・Mwの変化</td><td>Kc/R=1.2259×10⁻⁵ mol/g</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-slsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。q18.6699、K×10⁷は2.4728、Kc/R×10⁵は1.0865、見かけMw/1000は92.0407、Pは0.9556、罠13.3667、逆算Rg20.0000、変化1.2259と橋渡し量の棒（q・K・Kc/R・Rθ）。"></svg>
+<script type="application/json" id="scene-slsAuditMap-map">{"type": "slsAuditMap", "lambdaNm": 633, "nRef": 1.33, "dndc": 0.185, "mw": 100000, "rgNm": 20, "a2": 0.0002, "cMgMl": 1, "thetaDeg": 90, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② qと散乱角の監査：qはθ/2とn0で決まる</h2>
+<p>qと散乱角を監査します。散乱ベクトルの大きさはq=(4πn0/λ0)sin(θ/2)で、θは散乱角、n0は溶媒の屈折率、λ0は真空中の波長です。λ0=633 nm、n0=1.33では、θ=30°・60°・90°・120°・150°でq=6.8337・13.2016・18.6699・22.8659・25.5036 µm⁻¹です。sin²(θ/2)は0.0670・0.2500・0.5000・0.7500・0.9330で、Zimmプロットの横軸になります。θ=90°では1/q=53.5621 nm、Rg=20.0 nmに対してqRg=0.3734、角度項q²Rg²/3=0.0465、すなわち4.6476%です。角度項はθ=30°で0.0062、θ=150°で0.0867となり、sin²(θ/2)に比例します。OIのDLSと同じ幾何で、qの値は同じです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>散乱ベクトルq</td><td>θ=30°・60°・90°・120°・150°で6.8337・13.2016・18.6699・22.8659・25.5036 µm⁻¹</td><td>q=(4πn0/λ0)sin(θ/2)</td></tr>
+<tr><td>sin²(θ/2)</td><td>0.0670・0.2500・0.5000・0.7500・0.9330</td><td>Zimmプロットの横軸</td></tr>
+<tr><td>角度項</td><td>θ=30°・90°・150°で0.0062・0.0465・0.0867、qRg=0.3734</td><td>q²Rg²/3、θ=90°で4.6476%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-slsAuditMap-qangle" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="qと散乱角の監査。qは6.8337・18.6699・25.5036、sin²(θ/2)は0.0670・0.5000・0.9330、角度項は0.0062・0.0465・0.0867。"></svg>
+<script type="application/json" id="scene-slsAuditMap-qangle">{"type": "slsAuditMap", "lambdaNm": 633, "nRef": 1.33, "dndc": 0.185, "mw": 100000, "rgNm": 20, "a2": 0.0002, "cMgMl": 1, "thetaDeg": 90, "phase": "qangle"}</script>
+<p>② qと散乱角の監査を監査します。決め手は「qはθ/2とn0で決まる」ことです。q=18.6699 µm⁻¹と角度項0.0465という判定が監査点です。監査の手順は「sin(θ/2)の/2と屈折率n0を落としていないか」です。次の③では、光学定数Kを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：q=18.6699 µm⁻¹、角度項は0.0465です。次の③では、光学定数Kを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② qはθ=30°・60°・90°・120°・150°で6.8337・13.2016・18.6699・22.8659・25.5036µm⁻¹、sin²(θ/2)は0.0670・0.2500・0.5000・0.7500・0.9330、角度項は0.0062・0.0465・0.0867、qRg=0.3734を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 光学定数Kの監査：dn/dcは2乗、λ0は4乗で決まる</h2>
+<p>光学定数Kを監査します。K=4π²n0²(dn/dc)²/(NAλ0⁴)で、4π²=39.4784、n0²=1.7689、(dn/dc)²=0.0342 mL²/g²、NA=6.02×10²³ /mol、λ0=633 nmではK=2.4728×10⁻⁷ mol·cm²/g²です。dn/dc=0.100 mL/gではK=0.7225×10⁻⁷ mol·cm²/g²へ下がり、dn/dcを2倍の0.370 mL/gにするとKは4倍の9.8913×10⁻⁷ mol·cm²/g²になります。波長をλ0=532 nmにするとK=4.9564×10⁻⁷ mol·cm²/g²へ増え、λ0=1064 nmでは0.3098×10⁻⁷ mol·cm²/g²へ下がります。dn/dcは2乗、λ0は4乗で効くため、Kの誤りはそのままMwの誤りになります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>光学定数K</td><td>2.4728×10⁻⁷ mol·cm²/g²</td><td>K=4π²n0²(dn/dc)²/(NAλ0⁴)</td></tr>
+<tr><td>部品</td><td>4π²=39.4784、n0²=1.7689、(dn/dc)²×100=3.4225</td><td>dn/dc=0.185 mL/g</td></tr>
+<tr><td>dn/dcと波長</td><td>dn/dc=0.100・0.370でK×10⁷は0.7225・9.8913、λ0=532・1064 nmで4.9564・0.3098</td><td>dn/dcは2乗、λ0は4乗</td></tr>
+</table>
+<svg class="fig" data-scene="scene-slsAuditMap-kopt" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光学定数Kの監査。4π²は39.4784、n0²は1.7689、(dn/dc)²×100は3.4225、K×10⁷は0.7225・2.4728・9.8913、波長で4.9564・2.4728・0.3098。"></svg>
+<script type="application/json" id="scene-slsAuditMap-kopt">{"type": "slsAuditMap", "lambdaNm": 633, "nRef": 1.33, "dndc": 0.185, "mw": 100000, "rgNm": 20, "a2": 0.0002, "cMgMl": 1, "thetaDeg": 90, "phase": "kopt"}</script>
+<p>③ 光学定数Kの監査を監査します。決め手は「dn/dcは2乗、λ0は4乗で決まる」ことです。K=2.4728×10⁻⁷ mol·cm²/g²という判定が監査点です。監査の手順は「(dn/dc)²とλ0⁴の指数を見たか」です。次の④では、Zimm角度外挿とMw・Rgを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：Kは2.4728×10⁻⁷ mol·cm²/g²です。次の④では、Zimm角度外挿とMw・Rgを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ K=2.4728×10⁻⁷mol·cm²/g²・4π²=39.4784・n0²=1.7689・(dn/dc)²×100=3.4225、dn/dc=0.100・0.370でK×10⁷は0.7225・9.8913、λ0=532・1064nmで4.9564・0.3098を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ Zimm角度外挿とMw・Rgの監査：切片は1/Mw、傾きがRgを決める</h2>
+<p>Zimm角度外挿とMw・Rgを監査します。Zimm式はKc/Rθ=(1/Mw)[1+q²Rg²/3]+2A2cで、1/Mw=1.0000×10⁻⁵ mol/g、2A2c=4.0000×10⁻⁷ mol/g、すなわち1/Mwの4.0000%です。c=1.00 mg/mLでは、θ=30°・60°・90°・120°・150°でKc/Rθ=1.0462・1.0632・1.0865・1.1097・1.1267×10⁻⁵ mol/gとなります。sin²(θ/2)に対する傾きは9.2951×10⁻⁷ mol/gで、この傾きと切片の比がRg=20.0 nmを決めます。θ=90°ではP(θ)≈1/(1+q²Rg²/3)=0.9556、レイリー比はR90=2.2760×10⁻⁵ /cmです。切片はMwではなく1/Mwです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Kc/Rθ</td><td>θ=30°・60°・90°・120°・150°で1.0462・1.0632・1.0865・1.1097・1.1267×10⁻⁵ mol/g</td><td>c=1.00 mg/mL</td></tr>
+<tr><td>傾きと切片</td><td>傾き9.2951×10⁻⁷ mol/g、1/Mw=1.0000×10⁻⁵ mol/g</td><td>sin²(θ/2)に対する傾き</td></tr>
+<tr><td>RgとP(θ)</td><td>Rg=20.0 nm、qRg=0.3734、P(90°)=0.9556、R90=2.2760×10⁻⁵ /cm</td><td>角度項0.0465</td></tr>
+</table>
+<svg class="fig" data-scene="scene-slsAuditMap-zimmang" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Zimm角度外挿の監査。Kc/R×10⁵は1.0462・1.0865・1.1267、傾き×10⁷は9.2951、1/Mw×10⁵は1.0000、角度項は4.6476%、Rg20.0000・qRg0.3734・P0.9556。"></svg>
+<script type="application/json" id="scene-slsAuditMap-zimmang">{"type": "slsAuditMap", "lambdaNm": 633, "nRef": 1.33, "dndc": 0.185, "mw": 100000, "rgNm": 20, "a2": 0.0002, "cMgMl": 1, "thetaDeg": 90, "phase": "zimmang"}</script>
+<p>④ Zimm角度外挿とMw・Rgの監査を監査します。決め手は「切片は1/Mw、傾きがRgを決める」ことです。Kc/R90=1.0865×10⁻⁵ mol/gと傾き9.2951×10⁻⁷ mol/gという判定が監査点です。監査の手順は「切片をMwと読み違えていないか」です。次の⑤では、濃度外挿とA2を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：Kc/R90は1.0865×10⁻⁵ mol/g、傾きは9.2951×10⁻⁷ mol/gです。次の⑤では、濃度外挿とA2を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Kc/Rθはθ=30°・60°・90°・120°・150°で1.0462・1.0632・1.0865・1.1097・1.1267×10⁻⁵mol/g、傾き9.2951×10⁻⁷mol/g、1/Mw=1.0000×10⁻⁵mol/g、P(90°)=0.9556、R90=2.2760×10⁻⁵/cmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 濃度外挿とA2の監査：傾きは2A2、外挿なしは見かけMw</h2>
+<p>濃度外挿とA2を監査します。θ=90°では、c=0.5・1・2・4 mg/mLでKc/Rθ=1.0665・1.0865・1.1265・1.2065×10⁻⁵ mol/gとなります。濃度に対する傾きは2A2=4.0000×10⁻⁴ mol·mL/g²で、A2=2.00×10⁻⁴ mol·mL/g²の2倍です。c=1.00 mg/mLでは2A2c=4.0000×10⁻⁷ mol/gで、1/Mwの4.0000%を占めます。角度も濃度も外挿せずθ=90°、c=1.00 mg/mLの1点からMwを読むと、見かけのMwは92040.7293 g/mol、真のMwの92.0407%にしかなりません。外挿を省く誤りは、角度項4.6476%と濃度項4.0000%の両方から来ます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Kc/Rθ</td><td>c=0.5・1・2・4 mg/mLで1.0665・1.0865・1.1265・1.2065×10⁻⁵ mol/g</td><td>θ=90°</td></tr>
+<tr><td>A2</td><td>2A2c=4.0000×10⁻⁷ mol/g、傾き2A2=4.0000×10⁻⁴、A2=2.0000×10⁻⁴ mol·mL/g²</td><td>傾きはA2の2倍</td></tr>
+<tr><td>見かけMw</td><td>92040.7293 g/mol（真の92.0407%）</td><td>外挿なし、θ=90°・c=1.00 mg/mL</td></tr>
+</table>
+<svg class="fig" data-scene="scene-slsAuditMap-zimmconc" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="濃度外挿とA2の監査。Kc/R×10⁵は1.0665・1.0865・1.2065、2A2c×10⁷は4.0000、傾き2A2×10⁴は4.0000、A2×10⁴は2.0000、見かけMw/1000は92.0407、真Mw/1000は100.0000。"></svg>
+<script type="application/json" id="scene-slsAuditMap-zimmconc">{"type": "slsAuditMap", "lambdaNm": 633, "nRef": 1.33, "dndc": 0.185, "mw": 100000, "rgNm": 20, "a2": 0.0002, "cMgMl": 1, "thetaDeg": 90, "phase": "zimmconc"}</script>
+<p>⑤ 濃度外挿とA2の監査を監査します。決め手は「傾きは2A2、外挿なしは見かけMw」ことです。見かけMw=92040.7293 g/molという判定が監査点です。監査の手順は「2A2cの2と外挿を見たか」です。次の⑥では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：A2は2.0000×10⁻⁴ mol·mL/g²、見かけMwは92040.7293 g/molです。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Kc/Rθはc=0.5・1・2・4mg/mLで1.0665・1.0865・1.1265・1.2065×10⁻⁵mol/g、2A2c=4.0000×10⁻⁷mol/g、傾き2A2=4.0000×10⁻⁴、見かけMw92040.7293g/mol（92.0407%）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：Zimmの2直線とRθの曲線の形</h2>
+<p>グラフを監査します。AはKc/Rθ-sin²(θ/2)図で、θ=30°・90°・150°で1.0462・1.0865・1.1267×10⁻⁵ mol/gと直線になり、その傾きがRgを決めます。破線は角度項の/3を忘れた誤りの直線です。BはKc/Rθ-c図で、c=0.5・1・4 mg/mLで1.0665・1.0865・1.2065×10⁻⁵ mol/gと直線になり、傾きは2A2です。破線は2A2cの2を忘れた誤りの直線です。CはRθ-c図で、1.1593・2.2760・8.1985×10⁻⁵ /cmと曲線で増え、破線はRθがcに比例するとみなした誤りの直線です。DはP(θ)-θ図で、θ=30°・90°・150°で0.9938・0.9556・0.9202と低下し、破線はP(θ)=1とみなした誤りの水平線です。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: Kc/Rθ-sin²(θ/2)</td><td>1.0462・1.0865・1.1267×10⁻⁵ mol/g</td><td>直線、破線は/3忘れの誤り</td></tr>
+<tr><td>B: Kc/Rθ-c</td><td>1.0665・1.0865・1.2065×10⁻⁵ mol/g</td><td>直線、傾き2A2、破線は2忘れの誤り</td></tr>
+<tr><td>C: Rθ-c</td><td>1.1593・2.2760・8.1985×10⁻⁵ /cm</td><td>曲線、破線はc比例の誤り</td></tr>
+<tr><td>D: P(θ)-θ</td><td>0.9938・0.9556・0.9202</td><td>低下、破線はP(θ)=1の誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-slsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはKc/R×10⁵（1.0462・1.0865・1.1267）、BはKc/R×10⁵（1.0665・1.0865・1.2065）、CはRθ×10⁵（1.1593・2.2760・8.1985）、DはP(θ)（0.9938・0.9556・0.9202）。"></svg>
+<script type="application/json" id="scene-slsAuditMap-graph">{"type": "slsAuditMap", "lambdaNm": 633, "nRef": 1.33, "dndc": 0.185, "mw": 100000, "rgNm": 20, "a2": 0.0002, "cMgMl": 1, "thetaDeg": 90, "phase": "graph"}</script>
+<p>⑥ グラフの監査を監査します。決め手は「形と点の帰属」ことです。AとBの直線、Cの曲線、Dの低下の判定という判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点1.0865、Bの点1.0865、Cの点2.2760、Dの点0.9556です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはKc/R×10⁵が1.0462・1.0865・1.1267の直線、Bは1.0665・1.0865・1.2065の直線、CはRθ×10⁵が1.1593・2.2760・8.1985の曲線、DはP(θ)0.9938・0.9556・0.9202の低下を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：2乗・4乗・/3・2倍・単位の取り違え</h2>
+<p>罠を監査します。罠①はdn/dcを2乗しないことです。正しくはK×10⁷は13.3667ではなく2.4728で、比は5.4054です。罠②はλ0⁴ではなくλ0²で割ることです。正しくはKは9.9084×10⁻¹⁶ではなく2.4728×10⁻⁷ mol·cm²/g²です。罠③は角度項の/3を忘れることです。正しくはKc/R90×10⁵は1.1794ではなく1.0865です。罠④は2A2cの2を忘れることです。正しくは1.0665ではなく1.0865です。罠⑤はc=1.00 mg/mLを1 g/mLと読むことです。正しくはKc/R90×10⁵は41.0465ではなく1.0865です。罠⑥は切片1/MwをMwと読むことです。正しくは1.0000×10⁻⁵ではなく100000.0000 g/molです。罠⑦はOIのRh=50.0 nmをRgに入れることです。正しくは角度項は0.2905ではなく0.0465です。罠⑧はqでn0を落とすことです。正しくはq=14.0375 µm⁻¹ではなく18.6699 µm⁻¹です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①dn/dc2乗忘れ</td><td>13.3667（正2.4728）</td><td>K×10⁷、比5.4054</td></tr>
+<tr><td>②λ²で割る</td><td>9.9084×10⁻¹⁶（正2.4728×10⁻⁷）</td><td>K、mol·cm²/g²</td></tr>
+<tr><td>③/3忘れ</td><td>1.1794（正1.0865）</td><td>Kc/R90×10⁵</td></tr>
+<tr><td>④2A2cの2忘れ</td><td>1.0665（正1.0865）</td><td>Kc/R90×10⁵</td></tr>
+<tr><td>⑤c単位取り違え</td><td>41.0465（正1.0865）</td><td>Kc/R90×10⁵</td></tr>
+<tr><td>⑥切片=Mw</td><td>1.0000×10⁻⁵（正100000.0000）</td><td>Mw、g/mol</td></tr>
+<tr><td>⑦RhをRgに</td><td>0.2905（正0.0465）</td><td>角度項</td></tr>
+<tr><td>⑧qでn0忘れ</td><td>14.0375（正18.6699）</td><td>q、µm⁻¹</td></tr>
+</table>
+<svg class="fig" data-scene="scene-slsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①13.3667対2.4728、②9.9084×10⁻¹⁶対2.4728×10⁻⁷、③1.1794対1.0865、④1.0665対1.0865、⑤41.0465対1.0865、⑥1.0000×10⁻⁵対100000.0000、⑦0.2905対0.0465、⑧14.0375対18.6699。"></svg>
+<script type="application/json" id="scene-slsAuditMap-trap">{"type": "slsAuditMap", "lambdaNm": 633, "nRef": 1.33, "dndc": 0.185, "mw": 100000, "rgNm": 20, "a2": 0.0002, "cMgMl": 1, "thetaDeg": 90, "phase": "trap"}</script>
+<p>⑦ 罠の監査を監査します。決め手は「誤りと正しい値の対」ことです。2乗・4乗・/3・2倍・単位という取り違えの種類の往復という判定が監査点です。監査の手順は「指数と単位とRg・Rhの区別を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは13.3667・1.1794、正しい値は2.4728・1.0865です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ dn/dc2乗忘れでK×10⁷は13.3667（正2.4728）、λ²で割って9.9084×10⁻¹⁶（正2.4728×10⁻⁷）、/3忘れで1.1794（正1.0865）、2A2cの2忘れで1.0665（正1.0865）、c単位取り違えで41.0465（正1.0865）、切片=Mwで1.0000×10⁻⁵（正100000.0000）、RhをRgに入れて角度項0.2905（正0.0465）、qでn0忘れで14.0375µm⁻¹（正18.6699µm⁻¹）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：切片と傾きからMw・Rg・A2へ戻る</h2>
+<p>逆算測定を監査します。Kc/R90=1.0865×10⁻⁵ mol/g、角度項0.0465、2A2c=4.0000×10⁻⁷ mol/gから、1/Mw=(Kc/R90-2A2c)/(1+角度項)としてMw=100000.0000 g/molへ戻ります。sin²(θ/2)に対する傾き9.2951×10⁻⁷ mol/gと切片1/Mwの比からRg=20.0000 nmへ戻り、K=2.4728×10⁻⁷ mol·cm²/g²からdn/dc=0.1850 mL/gへ戻り、濃度の傾き2A2=4.0000×10⁻⁴ mol·mL/g²の半分からA2=2.0000×10⁻⁴ mol·mL/g²へ戻ります。戻した量からKc/R90=1.0865×10⁻⁵ mol/gへ往復することが監査です。丸めた表示から判定せず、厳密な値で往復を見ることが監査です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Mwの逆算</td><td>Mw=100000.0000 g/mol</td><td>1/Mw=(Kc/R90-2A2c)/(1+角度項)</td></tr>
+<tr><td>Rgとdn/dcの逆算</td><td>Rg=20.0000 nm、dn/dc=0.1850 mL/g</td><td>傾きと切片の比、Kから</td></tr>
+<tr><td>A2の逆算と往復</td><td>A2=2.0000×10⁻⁴ mol·mL/g²、Kc/R90=1.0865×10⁻⁵ mol/g</td><td>濃度の傾きの半分</td></tr>
+</table>
+<svg class="fig" data-scene="scene-slsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測ったKc/R×10⁵は1.0865・角度項0.0465・2A2c×10⁷は4.0000、逆算Mw/1000は100.0000・逆算Rg20.0000・逆算dn/dc×100は18.5000、逆算A2×10⁴は2.0000・傾き×10⁷は9.2951・戻したKc/R×10⁵は1.0865。"></svg>
+<script type="application/json" id="scene-slsAuditMap-inverse">{"type": "slsAuditMap", "lambdaNm": 633, "nRef": 1.33, "dndc": 0.185, "mw": 100000, "rgNm": 20, "a2": 0.0002, "cMgMl": 1, "thetaDeg": 90, "phase": "inverse"}</script>
+<p>⑧ 逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。切片と傾きからMw・Rg・A2へ戻る往復という判定が監査点です。監査の手順は「切片・角度の傾き・濃度の傾きを分けたか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のMwは100000.0000 g/mol、逆算のRgは20.0000 nmです。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Kc/R90からMw100000.0000g/mol、傾きからRg20.0000nm、Kからdn/dc0.1850mL/g、濃度の傾きからA2=2.0000×10⁻⁴mol·mL/g²へ戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：外挿の端が答えを動かす</h2>
+<p>変化と極限を監査します。dn/dcを2倍にするとKは4倍の9.8913×10⁻⁷ mol·cm²/g²、R90も4倍の9.1041×10⁻⁵ /cmになりますが、Kc/R90は変わりません。波長をλ0=532 nmにするとK=4.9564×10⁻⁷ mol·cm²/g²、q=22.2144 µm⁻¹、角度項は0.0658、Kc/R90=1.1058×10⁻⁵ mol/gになります。濃度を2倍にするとKc/R90=1.1265×10⁻⁵ mol/g、R90=4.3904×10⁻⁵ /cmで、R90の比は1.9290と2倍にはなりません。Rgを2倍の40.0 nmにすると角度項は0.1859、Kc/R90=1.2259×10⁻⁵ mol/gになります。Mwを2倍にするとKc/R90=5.6324×10⁻⁶ mol/gへ下がります。極限ではθ→0かつc→0でKc/Rθ→1/Mw=1.0000×10⁻⁵ mol/g、θ→0のみでは1.0400×10⁻⁵ mol/g、c→0のみ（θ=90°）では1.0465×10⁻⁵ mol/gです。どの量を動かしても、q・K・Kc/Rという橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>dn/dcと波長の変化</td><td>dn/dc2倍でK×10⁷は9.8913・R90×10⁵は9.1041、λ0=532 nmでK×10⁷は4.9564・q=22.2144 µm⁻¹</td><td>Kc/R90はdn/dcで不変</td></tr>
+<tr><td>c・Rg・Mwの変化</td><td>c2倍でKc/R90×10⁵は1.1265・R90の比1.9290、Rg2倍で1.2259、Mw2倍で0.5632</td><td>×10⁵ mol/g</td></tr>
+<tr><td>外挿の極限</td><td>両外挿1.0000、θのみ1.0400、cのみ1.0465（×10⁻⁵ mol/g）</td><td>θ→0、c→0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-slsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。K×10⁷は9.8913・4.9564・2.4728、Kc/R×10⁵は1.1265・1.2259・0.5632、外挿の極限×10⁵は1.0000・1.0400・1.0465。"></svg>
+<script type="application/json" id="scene-slsAuditMap-vary">{"type": "slsAuditMap", "lambdaNm": 633, "nRef": 1.33, "dndc": 0.185, "mw": 100000, "rgNm": 20, "a2": 0.0002, "cMgMl": 1, "thetaDeg": 90, "phase": "vary"}</script>
+<p>⑨ 変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。Kc/R90=1.2259×10⁻⁵ mol/gという判定と、両外挿1.0000×10⁻⁵ mol/gの往復という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分けます。qが角度を決め、Kが散乱の強さの換算を決め、角度外挿の傾きがRgを、濃度外挿の傾きがA2を、両外挿の切片1/MwがMwを決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ dn/dc2倍でK×10⁷は9.8913・R90×10⁵は9.1041、λ0=532nmでq=22.2144µm⁻¹・Kc/R90×10⁵は1.1058、c2倍でR90の比1.9290、Rg2倍で角度項0.1859・Kc/R90×10⁵は1.2259、Mw2倍で0.5632、両外挿1.0000・θのみ1.0400・cのみ1.0465（×10⁻⁵mol/g）を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：静的光散乱（SLS）を監査しました。②qと散乱角では、qはθ/2とn0で決まることを見ました。③光学定数Kでは、dn/dcは2乗、λ0は4乗で決まることを見ました。④Zimm角度外挿とMw・Rgでは、切片は1/Mw、傾きがRgを決めることを見ました。⑤濃度外挿とA2では、傾きは2A2、外挿なしは見かけMwになることを見ました。⑥グラフでは、Zimmの2直線とRθの曲線の形を見ました。⑦罠では、2乗・4乗・/3・2倍・単位など8つの取り違えを数値で見ました。⑧逆算では、切片と傾きからMw・Rg・A2へ戻る往復を見ました。⑨変化と極限では、外挿の端が答えを動かすことを見ました。散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="dls-audit-map.html">組み合わせ問題OI：切り分けマップ第220問 動的光散乱（DLS）の監査——散乱ベクトルqと拡散係数Dと緩和率Γが粒子サイズと多分散を切り分ける：切り分けマップ→qと散乱角の監査→Stokes-EinsteinとDの監査→自己相関とΓの監査→多分散とキュムラントの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OIとは違い、OIはDLSのqとDとΓによる動的な粒子サイズと多分散の切り分けの監査で、本問はSLSのqとKとZimm外挿による静的なMwとRgとA2の切り分けの監査です）／<a href="saxs-audit-map.html">組み合わせ問題OH：切り分けマップ第219問 小角X線散乱（SAXS）の監査——散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける：切り分けマップ→qと散乱角・検出器位置の監査→GuinierとRgの監査→Kratky・相関ピーク・形状因子極小の監査→Porod則と界面の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OHとは違い、OHはSAXSのqとRgとdによる粒子サイズと構造の切り分けの監査で、本問は可視光のSLSでMwとRgとA2を外挿で切り分ける監査です）</p>
+<p>前問：<a href="dls-audit-map.html">組み合わせ問題OI：切り分けマップ第220問 動的光散乱（DLS）の監査——散乱ベクトルqと拡散係数Dと緩和率Γが粒子サイズと多分散を切り分ける：切り分けマップ→qと散乱角の監査→Stokes-EinsteinとDの監査→自己相関とΓの監査→多分散とキュムラントの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSlsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
