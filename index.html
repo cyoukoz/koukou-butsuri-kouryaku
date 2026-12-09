@@ -2733,6 +2733,13 @@
   <p id="progress-combo-dew-point-hygrometer-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第237問。乾湿球式と湿球平衡の切り分け（T=25.0000°C、Tw=18.0000°C、湿球降下7.0000°C、P=1000.0000hPa、A=0.00066/°C、Magnus式（水面上）でes(Tw)=20.6258hPa、補正項AP(T-Tw)=4.6200hPa、e=16.0058hPa）と相対湿度と飽和不足の切り分け（RH=50.5326%、飽和不足15.6685hPa、Td=14.0308°CでTd&lt;Tw&lt;T）と絶対湿度・混合比の切り分け（絶対湿度11.6325g/m3、混合比10.1176g/kg）を監査し、罠8つ（es(T)から引く・符号をプラス・AP項を省略・分母es(Tw)・Td=Twとする・摂氏で割る・w近似0.622e/P・気圧を無視）・感度・不確かさ（des/dT=1.2978hPa/°Cと1.8904hPa/°C、Tw+0.1000°CでΔe+0.1961hPa、T+0.1000°CでΔe-0.0660hPaと湿球誤差が約3倍）・逆算測定（RH50.0000%に必要なTw=17.9137°Cへ戻る）・変化と極限（Tw20.0000°CでRH63.3620%、T30.0000°CでRH29.9273%、800.0000hPaでRH53.4498%・w13.4475g/kg、無通風でRH47.4386%、飽和でRH100.0000%）・結論監査まで進める。OYとは違い、OYは冷却鏡式露点湿度計で鏡面温度が露点Tdと水蒸気圧eを直接決め、気温と気圧を切り分けなければRHと絶対量に戻れないことの監査で、本問は通風式乾湿球湿度計（アスマン式）で、湿球降下T-Twから乾湿球式でeへ戻り、乾球温度と気圧と通風条件を切り分けなければRHと絶対量に戻れないことの監査です。</p>
+  <p><a href="content/mechanics/psychrometer-audit-map.html">OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-psychrometer-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3853,6 +3860,8 @@
       p.comboThermistorAuditMapDone ? '進捗：組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-dew-point-hygrometer-audit-map').textContent =
       p.comboDewPointHygrometerAuditMapDone ? '進捗：組み合わせ問題OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-psychrometer-audit-map').textContent =
+      p.comboPsychrometerAuditMapDone ? '進捗：組み合わせ問題OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OZ：切り分けマップ第237問 乾湿球湿度計（通風式）の監査——湿球降下・乾湿球式・相対湿度を切り分ける：切り分けマップ→乾湿球式と湿球平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4327,6 +4336,7 @@
     document.getElementById('progress-combo-rtd-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-thermistor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-dew-point-hygrometer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-psychrometer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
