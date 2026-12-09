@@ -2677,6 +2677,13 @@
   <p id="progress-combo-guarded-hot-plate-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第229問。線熱源とln t傾きの切り分け（P=0.5000W、Lw=0.1000mで単位長さあたり電力5.0000W/m、k=0.2000W/(m·K)で傾きS=1.9894K、10倍時間の上昇4.5808K、抵抗変化0.1764Ω）と傾きからkと10倍時間換算の切り分け（ln10=2.3026、1→10s・2→20s・0.5→5sで各4.5808K、k0.2000W/(m·K)へ復元）と熱拡散率と浸透深さの切り分け（α=1.0000×10⁻⁷m²/s、δは1/10/20/100sで0.3162/1.0000/1.4142/3.1623mm）を監査し、罠8つ（10倍傾きをln傾き・全体Pを単位長さあたりに・2π・ln換算逆向き・W/cmのまま・α逆算・δ=αt・抵抗係数忘れ）・熱線熱容量・接触・境界・対流・不確かさ（傾き±1.0000%でk0.1980/0.2020と非対称）・逆算測定（目標傾き1.0000Kで単位長さあたり2.5133W/m・P0.2513W、2.0000K上昇でt2=2.7328s）・変化と極限（単位長さあたり電力2倍でS3.9789K、k2倍で0.9947K）・結論監査まで進める。OQとは違い、OQは定常状態で電気電力とガードが熱流を切り分ける保護熱板法の監査で、本問は非定常の温度上昇のln tに対する傾きだけからkを取り出す過渡熱線法の監査。</p>
+  <p><a href="content/mechanics/transient-hot-wire-audit-map.html">OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-transient-hot-wire-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3780,6 +3787,8 @@
       p.comboHeatFlowMeterAuditMapDone ? '進捗：組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-guarded-hot-plate-audit-map').textContent =
       p.comboGuardedHotPlateAuditMapDone ? '進捗：組み合わせ問題OQ：切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OQ：切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-transient-hot-wire-audit-map').textContent =
+      p.comboTransientHotWireAuditMapDone ? '進捗：組み合わせ問題OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4246,6 +4255,7 @@
     document.getElementById('progress-combo-laser-flash-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-heat-flow-meter-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-guarded-hot-plate-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-transient-hot-wire-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
