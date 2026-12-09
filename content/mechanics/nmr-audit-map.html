@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NK：切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NK：切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>NMRの化学シフト・結合定数・積分を監査します。設定はモデル値として明記します。1Hのγ/(2π)=42.577478 MHz/T、静磁場B0=11.74 T、温度T=298 K、プランク定数h=6.62607015×10⁻³⁴ J・s、ボルツマン定数k=1.380649×10⁻²³ J/Kです。13Cのγ/(2π)=10.705 MHz/T、存在比は1.10%です。エタノール様のピークとして、δ=1.20 ppmのCH3（3H・三重線）とδ=3.65 ppmのCH2（2H・四重線）、その間の結合定数J=7.0 Hz、緩和時間の例T1=2.0 sを使います。求めるものは、(1) ラーマー周波数、(2) 化学シフト、(3) 結合定数と積分、(4) 感度と緩和、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、ν0は<strong>499.8596 MHz</strong>、2つのピークの分離は2.4500 ppmで<strong>1224.6560 Hz</strong>、Δν/Jは<strong>174.9509</strong>、信号に寄与する過剰スピンは約<strong>40.2508 ppm</strong>です。核心は、<strong>化学シフト・結合定数・積分が構造を切り分ける</strong>という切り分けです。NJとは違い、NJはイオンのm/zと同位体パターンが素性を決める監査で、本問は核スピンの共鳴周波数と分裂と面積が構造を決める監査です。KAとは違い、KAは電子準位差が線の位置を決める監査で、本問は磁場中の核準位差と遮蔽が線の位置を決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「ppmとHzは同じもの」</strong>という思い込みです。分離2.4500 ppmは2.4500 Hzではなく1224.6560 Hzで、J=7.0 Hzは7 ppm（3499.0171 Hz）ではありません。2つ目は、<strong>「磁場を強くすればδもJも変わる」</strong>という思い込みです。δはppmで不変、JはHzで不変で、変わるのはHz分離とΔν/Jです。3つ目は、<strong>「ピークの高さがH数」</strong>という思い込みです。H数を数えるのは積分面積で、高さは多重度に面積が分かれる分だけ変わります。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。B0がν0を決め、遮蔽がδ（ppm・磁場不変）を決め、ν0でHzへ換算し、J（Hz・磁場不変）とΔν/Jが一次の分裂かどうかを判定し、積分と多重度がH数と隣のH数を数え、ボルツマン過剰とB0の2乗と積算回数の平方根が感度を判定し、T1の待ちとT2*の線幅が定量と分解能を判定します。モデル式として明記するものは、ν0=(γ/(2π))B0、offset(Hz)=δ(ppm)×ν0(MHz)、ΔE=hν0、過剰分率≈ΔE/(2kT)、信号∝B0²/T（同じコイル・試料の近似）、SNR∝√(積算回数)、回復率=1−exp(−t/T1)、線幅≈1/(πT2*)、です。13Cの受容度はγ³×存在比という近似モデルで見積もります。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ラーマー周波数</td><td>B0=11.74 Tでν0=499.8596 MHz</td><td>ν0=(γ/(2π))B0</td></tr>
+<tr><td>化学シフト</td><td>分離2.4500 ppm=1224.6560 Hz</td><td>offset=δ×ν0</td></tr>
+<tr><td>結合と積分</td><td>J=7.0000 Hz・Δν/J=174.9509・積分比3:2</td><td>一次のn+1則</td></tr>
+<tr><td>感度</td><td>過剰40.2508 ppm・信号比24.9575倍</td><td>ΔE/(2kT)とB0²</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="mass-spectrometry-audit-map.html">組み合わせ問題NJ：切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NJとは違い、NJはイオンのm/zと同位体パターンで素性を決める監査で、本問は核スピンの共鳴と分裂と面積で構造を決める監査です。橋渡し量で監査をつなぐ点は共通です）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KAとは違い、KAは電子準位差が線の位置を決める監査で、本問は磁場中の核準位差と遮蔽が線の位置を決めます。準位差が周波数を決める点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でラーマー周波数を監査します。③で化学シフトを監査します。④で結合定数と積分を監査します。⑤で感度と緩和を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。B0・ν0・δ・offset・J・Δν/J・積分・ΔE/kT・T1/T2*という橋渡し量が8つの監査をつなぎます。B0→ν0→δ（ppm）→offset（Hz）→JとΔν/J→積分と多重度→ボルツマン過剰と感度→T1の待ちとT2*の線幅と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ラーマー周波数の監査</td><td>ν0=(γ/(2π))B0</td><td>ν0=499.8596 MHz</td><td><strong>499.8596</strong></td></tr>
+<tr><td>③化学シフトの監査</td><td>offset=δ×ν0</td><td>分離1224.6560 Hz</td><td><strong>1224.6560</strong></td></tr>
+<tr><td>④結合定数と積分の監査</td><td>Δν/Jとn+1則</td><td>Δν/J=174.9509</td><td><strong>174.9509</strong></td></tr>
+<tr><td>⑤感度と緩和の監査</td><td>過剰≈ΔE/(2kT)</td><td>過剰40.2508 ppm</td><td><strong>40.2508</strong></td></tr>
+<tr><td>⑥グラフの監査</td><td>ν0−B0ほか</td><td>回復99.3262%</td><td><strong>99.3262</strong></td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>7 ppmは3499.0171 Hz</td><td><strong>3499.0171</strong></td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算δ=3.6510 ppm</td><td><strong>3.6510</strong></td></tr>
+<tr><td>⑨変化と極限の監査</td><td>B0×2とT×2</td><td>ν0=999.7192 MHz</td><td><strong>999.7192</strong></td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-nmrAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。ν0 499.8596MHz、分離1224.6560Hz、Δν/J 174.9509、過剰40.2508ppm、回復99.3262%、7ppmは3499.0171Hz、逆算δ3.6510ppm、B0×2で999.7192MHzと橋渡し量の棒（ν0・分離・Δν/J・過剰）。"></svg>
+<script type="application/json" id="scene-nmrAuditMap-map">{"type":"nmrAuditMap","gammaH":42.577478,"B0":11.74,"T":298,"h":6.62607015e-34,"kB":1.380649e-23,"gammaC":10.705,"abundC":0.011,"eCharge":1.602176634e-19,"deltaCH3":1.2,"deltaCH2":3.65,"J":7,"T1":2,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② ラーマー周波数の監査：B0がν0を決める・核でγが違う</h2>
+<p>ラーマー周波数を監査します。1Hのγ/(2π)=42.577478 MHz/Tのとき、ν0=(γ/(2π))B0で、B0=2.35 Tでは100.0571 MHz、9.40 Tでは400.2283 MHz、11.74 Tでは499.8596 MHz、14.10 Tでは600.3424 MHz、23.50 Tでは1000.5707 MHzです。装置の「500 MHz」はこのν0の呼び名です。13Cではγ/(2π)=10.705 MHz/Tと小さいので、同じ11.74 Tでもν=125.6767 MHz、γ比は0.2514、δ=128 ppmのoffsetは16086.6176 Hzです。受容度は近似モデルγ³×存在比で1.7483×10⁻⁴と、1Hに比べて桁違いに小さいことが切り分けです。広帯域デカップリングでC−H分裂が潰れるのは定性的な効果として扱います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>1Hのν0</td><td>2.35 Tで100.0571・9.40 Tで400.2283・11.74 Tで499.8596 MHz</td><td>ν0=(γ/(2π))B0</td></tr>
+<tr><td>高磁場</td><td>14.10 Tで600.3424・23.50 Tで1000.5707 MHz</td><td>B0に比例</td></tr>
+<tr><td>13C</td><td>ν=125.6767 MHz・γ比0.2514・128 ppmで16086.6176 Hz</td><td>γが核で違う</td></tr>
+<tr><td>13C受容度</td><td>1.7483×10⁻⁴（近似モデル）</td><td>γ³×存在比1.10%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nmrAuditMap-larmor" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ラーマー周波数の監査。νは100.0571MHz・499.8596MHz・1000.5707MHz、400.2283MHz・499.8596MHz・600.3424MHz、13C ν125.6767MHz・γ比0.2514・13C 128ppmは16086.6176Hz。"></svg>
+<script type="application/json" id="scene-nmrAuditMap-larmor">{"type":"nmrAuditMap","gammaH":42.577478,"B0":11.74,"T":298,"h":6.62607015e-34,"kB":1.380649e-23,"gammaC":10.705,"abundC":0.011,"eCharge":1.602176634e-19,"deltaCH3":1.2,"deltaCH2":3.65,"J":7,"T1":2,"phase":"larmor"}</script>
+<p>ラーマー周波数の監査をします。決め手は「B0がν0を決める」ことです。11.74 Tで499.8596 MHzという判定と、13Cでは125.6767 MHzへ下がる往復が監査点です。監査の手順は「γ/(2π)にB0を掛けたか」「核ごとにγを変えたか」です。次の③では、化学シフトがppmとHzでどう違うかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>ν0は499.8596 MHz、13Cでは125.6767 MHzです。次の③では、化学シフトを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② γ/(2π)=42.577478MHz/TでB0=2.35・9.40・11.74・14.10・23.50Tのν0は100.0571・400.2283・499.8596・600.3424・1000.5707MHz、13Cはγ/(2π)=10.705MHz/Tでν=125.6767MHz・γ比0.2514・δ128ppmのoffset16086.6176Hz・受容度1.7483×10⁻⁴（近似）を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 化学シフトの監査：δはppmで不変・Hz分離はB0で変わる</h2>
+<p>化学シフトを監査します。offset(Hz)=δ(ppm)×ν0(MHz)で、ν0=499.8596 MHzでは1.00 ppmが499.8596 Hz、CH3の1.20 ppmが599.8315 Hz、CH2の3.65 ppmが1824.4875 Hz、7.26 ppmが3628.9806 Hz、10.0 ppmが4998.5959 Hzです。CH2とCH3の分離は3.65−1.20=2.4500 ppmで、11.74 Tでは1224.6560 Hzですが、2.35 Tでは同じ2.4500 ppmでも245.1398 Hzと、比4.9957倍だけHz分離が変わります。δはppmで磁場不変、Hz分離は磁場で変わることが切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>offset</td><td>1.00 ppmで499.8596・3.65 ppmで1824.4875・7.26 ppmで3628.9806 Hz</td><td>δ×ν0</td></tr>
+<tr><td>CH3とCH2</td><td>1.20 ppmで599.8315 Hz・3.65 ppmで1824.4875 Hz</td><td>遮蔽の違い</td></tr>
+<tr><td>分離</td><td>2.4500 ppm・11.74 Tで1224.6560 Hz・2.35 Tで245.1398 Hz</td><td>ppmは不変</td></tr>
+<tr><td>分離の比</td><td>4.9957倍</td><td>B0の比</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nmrAuditMap-shift" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="化学シフトの監査。offsetは499.8596Hz・1824.4875Hz・3628.9806Hz、分離は1224.6560Hz・245.1398Hz・2.4500ppm、δは1.2000ppm・3.6500ppm・2.4500ppm。"></svg>
+<script type="application/json" id="scene-nmrAuditMap-shift">{"type":"nmrAuditMap","gammaH":42.577478,"B0":11.74,"T":298,"h":6.62607015e-34,"kB":1.380649e-23,"gammaC":10.705,"abundC":0.011,"eCharge":1.602176634e-19,"deltaCH3":1.2,"deltaCH2":3.65,"J":7,"T1":2,"phase":"shift"}</script>
+<p>化学シフトの監査をします。決め手は「δはppmで不変」です。分離が2.4500 ppmのままHzでは1224.6560 Hzから245.1398 Hzへ変わる判定が監査点です。監査の手順は「ppmにν0を掛けてHzにしたか」「δそのものは変えなかったか」です。次の④では、結合定数Jと積分が隣のH数とH数をどう数えるかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>分離は2.4500 ppmで1224.6560 Hz、CH2は1824.4875 Hzです。次の④では、結合定数と積分を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ν0=499.8596MHzで1.00・1.20・3.65・7.26・10.0ppmのoffsetは499.8596・599.8315・1824.4875・3628.9806・4998.5959Hz、分離は2.4500ppmで11.74Tでは1224.6560Hz・2.35Tでは245.1398Hz・比4.9957、δはppmで磁場不変を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 結合定数と積分の監査：JはHzで不変・積分がH数を数える</h2>
+<p>結合定数と積分を監査します。J=7.0 HzはHzでは磁場不変ですが、ppmでは499.8596 MHzで0.0140 ppm、100.0571 MHzで0.0700 ppmと変わります。Δν/Jは高磁場で174.9509、低磁場で35.0200と大きく、一次のn+1則が使えます。Δν=20 Hzなら比2.8571、Δν=7 Hzなら比1.0000と、近接すると二次効果への注意が要ります。CH3は隣のCH2で三重線1:2:1、CH2は隣のCH3で四重線1:3:3:1、積分比は3:2です。OHの1Hがあれば3:2:1になりますが、交換性OHは消えたり動いたりするので過大に主張しません。積分がH数を数え、ピークの高さは数えません。三重線の最も高い線は面積の2/4、四重線では3/8で、高さ比は1.5000ではなく2.0000です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>J</td><td>7.0000 Hz・高磁場で0.0140 ppm・低磁場で0.0700 ppm</td><td>Hzで不変</td></tr>
+<tr><td>Δν/J</td><td>174.9509・35.0200・近接で2.8571・1.0000</td><td>一次か二次か</td></tr>
+<tr><td>多重度</td><td>CH3三重線1:2:1・CH2四重線1:3:3:1</td><td>n+1則</td></tr>
+<tr><td>積分と高さ</td><td>積分比3:2・高さ比2.0000（1.5000ではない）</td><td>面積がH数</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nmrAuditMap-coupling" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結合定数と積分の監査。Jは7.0000Hz・0.0140ppm・0.0700ppm、Δν/Jは174.9509・35.0200・2.8571、積分は3.0000・2.0000・高さ比2.0000。"></svg>
+<script type="application/json" id="scene-nmrAuditMap-coupling">{"type":"nmrAuditMap","gammaH":42.577478,"B0":11.74,"T":298,"h":6.62607015e-34,"kB":1.380649e-23,"gammaC":10.705,"abundC":0.011,"eCharge":1.602176634e-19,"deltaCH3":1.2,"deltaCH2":3.65,"J":7,"T1":2,"phase":"coupling"}</script>
+<p>結合定数と積分の監査をします。決め手は「JはHzで不変・積分がH数」です。Δν/J=174.9509で一次が使える判定と、高さ比2.0000が積分比1.5000と違う往復が監査点です。監査の手順は「JをHzで読んだか」「面積で数えたか」です。次の⑤では、感度と緩和が定量をどう制限するかを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Jは7.0000 Hz、Δν/Jは174.9509、積分比は3:2です。次の⑤では、感度と緩和を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ J=7.0000Hzは高磁場で0.0140ppm・低磁場で0.0700ppm、Δν/Jは174.9509・35.0200・近接20Hzで2.8571・7Hzで1.0000、CH3三重線1:2:1・CH2四重線1:3:3:1・積分比3:2、最も高い線の割合は三重線2/4・四重線3/8で高さ比2.0000、交換性OHは過大に主張しないを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 感度と緩和の監査：過剰は約40 ppm・待ちと線幅が効く</h2>
+<p>感度と緩和を監査します。ΔE=hν0=3.3121×10⁻²⁵ J=2.0673×10⁻⁶ eV、kT=4.1143×10⁻²¹ Jで、ΔE/kT=8.0502×10⁻⁵、過剰分率は≈ΔE/(2kT)=4.0251×10⁻⁵、すなわち40.2508 ppm、100万スピンあたり約40個の過剰しかありません。ΔEがkTより桁違いに小さいのでNMRは感度が低いのです。同じコイル・試料の近似では磁化はB0/T、誘導電圧はB0²/Tに比例し、11.74 Tと2.35 Tの信号比は24.9575倍です。SNRは積算回数の平方根で、16回から64回で2.0000倍、1回2 sなら64回で128 sかかります。T1=2.0 sの回復率はt=1 sで39.3469%、2 sで63.2121%、4 sで86.4665%、10 s（5T1）で99.3262%で、待ち1 sと10 sの比0.3961と、短い待ちは積分を歪めます。線幅≈1/(πT2*)はT2*=0.5 sで0.6366 Hz、0.1 sで3.1831 Hz、0.05 sで6.3662 Hzと、J=7.0 Hzに近づくと分裂が洗い流されます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ボルツマン</td><td>ΔE=3.3121×10⁻²⁵ J・kT=4.1143×10⁻²¹ J・過剰40.2508 ppm</td><td>ΔE/(2kT)</td></tr>
+<tr><td>信号と積算</td><td>信号比24.9575倍・16→64回でSNR 2.0000倍・128 s</td><td>B0²と平方根</td></tr>
+<tr><td>T1回復</td><td>1 sで39.3469%・2 sで63.2121%・4 sで86.4665%・10 sで99.3262%</td><td>1−exp(−t/T1)</td></tr>
+<tr><td>線幅</td><td>T2*=0.5 sで0.6366・0.1 sで3.1831・0.05 sで6.3662 Hz</td><td>1/(πT2*)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nmrAuditMap-sens" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度と緩和の監査。過剰40.2508ppm・dE/kT 8.0502×10⁻⁵・13C受容度1.7483×10⁻⁴、信号比24.9575倍・SNR 4.0000・8.0000、回復39.3469%・99.3262%・線幅6.3662Hz。"></svg>
+<script type="application/json" id="scene-nmrAuditMap-sens">{"type":"nmrAuditMap","gammaH":42.577478,"B0":11.74,"T":298,"h":6.62607015e-34,"kB":1.380649e-23,"gammaC":10.705,"abundC":0.011,"eCharge":1.602176634e-19,"deltaCH3":1.2,"deltaCH2":3.65,"J":7,"T1":2,"phase":"sens"}</script>
+<p>感度と緩和の監査をします。決め手は「過剰は約40 ppm」です。全スピンではなく40.2508 ppmだけが寄与する判定と、待ち1 sで回復39.3469%にとどまる往復が監査点です。監査の手順は「ΔEとkTを比べたか」「待ちと線幅を見たか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>過剰は40.2508 ppm、信号比は24.9575倍、回復10 sは99.3262%です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ ΔE=3.3121×10⁻²⁵J=2.0673×10⁻⁶eV・kT=4.1143×10⁻²¹J・ΔE/kT=8.0502×10⁻⁵・過剰4.0251×10⁻⁵=40.2508ppm、信号比24.9575倍・SNRは16→64回で2.0000倍・128s、T1=2.0sの回復は39.3469%・63.2121%・86.4665%・99.3262%・待ち比0.3961、線幅は0.6366・3.1831・6.3662Hzを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：直線・飽和・反比例</h2>
+<p>グラフを監査します。Aはν0−B0図で、100.0571 MHz、499.8596 MHz、1000.5707 MHzと直線です。Bはoffset−δ図で、599.8315 Hz、1824.4875 Hz、3628.9806 Hzとこちらも直線です。Cは回復率−t図で、39.3469%、63.2121%、99.3262%と飽和する曲線です。Dは線幅−T2*図で、6.3662 Hz、3.1831 Hz、0.6366 Hzと反比例です。直線・飽和・反比例という形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: ν0−B0</td><td>100.0571・499.8596・1000.5707 MHz</td><td>直線</td></tr>
+<tr><td>B: offset−δ</td><td>599.8315・1824.4875・3628.9806 Hz</td><td>直線</td></tr>
+<tr><td>C: 回復−t</td><td>39.3469%・63.2121%・99.3262%</td><td>飽和</td></tr>
+<tr><td>D: 線幅−T2*</td><td>6.3662・3.1831・0.6366 Hz</td><td>反比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nmrAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはν0−B0（100.0571・499.8596・1000.5707）、Bはoffset−δ（599.8315・1824.4875・3628.9806）、Cは回復−t（39.3469%・63.2121%・99.3262%）、Dは線幅−T2*（6.3662・3.1831・0.6366）。"></svg>
+<script type="application/json" id="scene-nmrAuditMap-graph">{"type":"nmrAuditMap","gammaH":42.577478,"B0":11.74,"T":298,"h":6.62607015e-34,"kB":1.380649e-23,"gammaC":10.705,"abundC":0.011,"eCharge":1.602176634e-19,"deltaCH3":1.2,"deltaCH2":3.65,"J":7,"T1":2,"phase":"graph"}</script>
+<p>グラフの監査をします。決め手は「形と点の帰属」です。AとBの直線の判定、Cの飽和の判定、Dの反比例の判定が監査点です。監査の手順は「ν0とoffsetは直線で回復は飽和と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点499.8596 MHz、Bの点1824.4875 Hz、Cの点99.3262%、Dの点6.3662 Hzです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはν0 100.0571・499.8596・1000.5707MHzの直線、Bはoffset 599.8315・1824.4875・3628.9806Hzの直線、Cは回復39.3469%・63.2121%・99.3262%の飽和、Dは線幅6.3662・3.1831・0.6366Hzの反比例を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：ppmとHz・高さと面積の取り違え</h2>
+<p>罠を監査します。罠①は分離2.4500 ppmを2.4500 Hzと読むことです。正しくは1224.6560 Hzです。罠②はJ=7.0 Hzを7 ppmと読むことです。3499.0171 Hzではなく7.0000 Hzです。罠③は高磁場でδが変わるとすることです。分離は4.9000 ppmではなく2.4500 ppmのままです。罠④はピークの高さ比を積分比1.5000とすることです。正しくは2.0000です。罠⑤は全スピンが寄与するとすることです。1000000.0000 ppmではなく40.2508 ppmです。罠⑥はJのppmが不変とすることです。低磁場では0.0140 ppmではなく0.0700 ppmです。罠⑦は短い待ちでも積分が同じとすることです。99.3262%ではなく39.3469%しか回復しません。罠⑧は線幅が不変とすることです。T2*=0.05 sでは3.1831 Hzではなく6.3662 Hzです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①2.45 ppmはHz</td><td>2.4500（正1224.6560）</td><td>ν0を掛ける</td></tr>
+<tr><td>②J 7 Hzは7 ppm</td><td>3499.0171（正7.0000）</td><td>JはHzで読む</td></tr>
+<tr><td>③高磁場でδ変化</td><td>4.9000（正2.4500）</td><td>δはppmで不変</td></tr>
+<tr><td>④高さ=H数</td><td>1.5000（正2.0000）</td><td>面積がH数</td></tr>
+<tr><td>⑤全スピン寄与</td><td>1000000.0000（正40.2508）</td><td>過剰だけ</td></tr>
+<tr><td>⑥Jのppm不変</td><td>0.0140（正0.0700）</td><td>ppmでは変わる</td></tr>
+<tr><td>⑦短い待ちで積分</td><td>99.3262（正39.3469）</td><td>飽和で歪む</td></tr>
+<tr><td>⑧線幅は不変</td><td>3.1831（正6.3662）</td><td>1/(πT2*)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nmrAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①2.4500対1224.6560、②3499.0171対7.0000、③4.9000対2.4500、④1.5000対2.0000、⑤1000000.0000対40.2508、⑥0.0140対0.0700、⑦99.3262対39.3469、⑧3.1831対6.3662。"></svg>
+<script type="application/json" id="scene-nmrAuditMap-trap">{"type":"nmrAuditMap","gammaH":42.577478,"B0":11.74,"T":298,"h":6.62607015e-34,"kB":1.380649e-23,"gammaC":10.705,"abundC":0.011,"eCharge":1.602176634e-19,"deltaCH3":1.2,"deltaCH2":3.65,"J":7,"T1":2,"phase":"trap"}</script>
+<p>罠の監査をします。決め手は「誤りと正しい値の対」です。ppmとHz、高さと面積という取り違えの種類の往復が監査点です。監査の手順は「ppmにν0を掛けたか」「JはHzで不変と言ったか」「面積で数えたか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは2.4500・3499.0171、正しい値は1224.6560・7.0000です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 分離2.4500として（正1224.6560）、Jを3499.0171として（正7.0000）、高磁場で分離4.9000として（正2.4500）、高さ比1.5000として（正2.0000）、全スピン1000000.0000として（正40.2508）、Jのppm0.0140として（正0.0700）、短い待ちで99.3262として（正39.3469）、線幅3.1831として（正6.3662）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：offset・呼び名から元の量へ戻る</h2>
+<p>逆算測定を監査します。測定したoffset 1825 Hzは、ν0=499.8596 MHzで割るとδ=3.6510 ppmと逆算できます。呼び名600 MHzからはB0=14.0920 T、400 MHzからはB0=9.3946 Tと戻ります。分離1224.6560 HzとJ=7.0000 HzからはΔν/J=174.9509と確認できます。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>δの逆算</td><td>offset 1825 Hz→δ=3.6510 ppm</td><td>offset/ν0</td></tr>
+<tr><td>B0の逆算</td><td>600 MHz→14.0920 T・400 MHz→9.3946 T</td><td>ν/(γ/(2π))</td></tr>
+<tr><td>基準</td><td>B0=11.74 T・ν0=499.8596 MHz</td><td>往復の確認</td></tr>
+<tr><td>Δν/Jの確認</td><td>1224.6560/7.0000=174.9509</td><td>一次の判定</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nmrAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定offset 1825.0000Hz・ν0 499.8596MHz・逆算δ3.6510ppm、B(600MHz)14.0920T・B(400MHz)9.3946T・B0 11.7400T、分離1224.6560Hz・J7.0000Hz・Δν/J174.9509。"></svg>
+<script type="application/json" id="scene-nmrAuditMap-inverse">{"type":"nmrAuditMap","gammaH":42.577478,"B0":11.74,"T":298,"h":6.62607015e-34,"kB":1.380649e-23,"gammaC":10.705,"abundC":0.011,"eCharge":1.602176634e-19,"deltaCH3":1.2,"deltaCH2":3.65,"J":7,"T1":2,"phase":"inverse"}</script>
+<p>逆算の監査をします。決め手は「往復で元の値に戻る」ことです。offsetからδへ、呼び名からB0へ戻る往復が監査点です。監査の手順は「ν0で割ったか」「γ/(2π)で割ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算δは3.6510 ppm、逆算B0は14.0920 Tと9.3946 Tです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ offset 1825Hzからδ=3.6510ppm、600MHzからB0=14.0920T・400MHzから9.3946T、分離1224.6560HzとJ=7.0000HzからΔν/J=174.9509と戻るを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：B0×2でν0とHz分離は2倍・δとJは不変</h2>
+<p>変化と極限を監査します。B0を2倍（23.48 T）にするとν0は999.7192 MHz、分離は2449.3120 Hzと2倍になりますが、δ=2.4500 ppmとJ=7.0000 Hzは不変で、過剰は近似で80.5016 ppmと2倍になります。温度Tを2倍にすると過剰は20.1254 ppmと半分になります。極限では、待ち10 sで回復99.3262%まで進み、T2*=0.05 sで線幅6.3662 HzとJに近づき、積算64回でSNRは8.0000と平方根でしか増えません。どの量を動かしても、B0・δ・J・積分・ΔE/kTという橋渡し量が答えを決めることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>B0×2</td><td>ν0=999.7192 MHz・分離2449.3120 Hz・J=7.0000 Hz不変</td><td>比例と不変</td></tr>
+<tr><td>過剰の変化</td><td>B0×2で80.5016・基準40.2508・T×2で20.1254 ppm</td><td>B0/Tに比例</td></tr>
+<tr><td>極限</td><td>回復99.3262%・線幅6.3662 Hz</td><td>飽和と反比例</td></tr>
+<tr><td>積算の極限</td><td>64回でSNR 8.0000</td><td>平方根</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nmrAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。ν(B0×2)999.7192MHz・分離2449.3120Hz・J7.0000Hz、過剰80.5016ppm・40.2508ppm・20.1254ppm、回復99.3262%・線幅6.3662Hz・SNR 8.0000。"></svg>
+<script type="application/json" id="scene-nmrAuditMap-vary">{"type":"nmrAuditMap","gammaH":42.577478,"B0":11.74,"T":298,"h":6.62607015e-34,"kB":1.380649e-23,"gammaC":10.705,"abundC":0.011,"eCharge":1.602176634e-19,"deltaCH3":1.2,"deltaCH2":3.65,"J":7,"T1":2,"phase":"vary"}</script>
+<p>変化と極限の監査をします。決め手は「橋渡し量が答えを決める」ことです。B0×2でν0とHz分離が2倍、δとJが不変という往復と、過剰のB0/T比例の判定が監査点です。監査の手順は「比例と不変を分けたか」「T×2で過剰が半分と見たか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>化学シフト・結合定数・積分が構造を切り分けます。B0がν0を決め、δがppmで位置を決め、JとΔν/Jが分裂を決め、積分がH数を数えます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ B0×2でν0=999.7192MHz・分離2449.3120Hz・δ2.4500ppmとJ7.0000Hzは不変、過剰はB0×2で80.5016ppm・基準40.2508ppm・T×2で20.1254ppm、回復99.3262%・線幅6.3662Hz・SNR 64回で8.0000を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：NMRの化学シフト・結合定数・積分を監査しました。②ラーマー周波数では、B0がν0を決め核でγが違うことを見ました。③化学シフトでは、δはppmで不変でHz分離はB0で変わることを見ました。④結合定数と積分では、JはHzで不変で積分がH数を数えることを見ました。⑤感度と緩和では、過剰は約40 ppmで待ちと線幅が効くことを見ました。⑥グラフでは、直線・飽和・反比例の形を見ました。⑦罠では、ppmとHz、高さと面積など8つの取り違えを数値で見ました。⑧逆算では、offsetと呼び名から元の量へ戻る往復を見ました。⑨変化と極限では、B0×2でν0とHz分離は2倍でδとJは不変という比例と不変を見ました。化学シフト・結合定数・積分が構造を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="mass-spectrometry-audit-map.html">組み合わせ問題NJ：切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NJとは違い、NJはイオンのm/zと同位体パターンで素性を決める監査で、本問は核スピンの共鳴と分裂と面積で構造を決める監査です。橋渡し量で監査をつなぐ点は共通です）、<a href="atomic-spectra-audit-map.html">組み合わせ問題KA：切り分けマップ第108問 原子スペクトルの監査——線の位置は準位差、太さと強さは温度と寿命が決める：切り分けマップ→準位差の監査→系列限界と混雑の監査→線の太さの監査→強さと温度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（KAとは違い、KAは電子準位差が線の位置を決める監査で、本問は磁場中の核準位差と遮蔽が線の位置を決めます。準位差が周波数を決める点は共通です）</p>
+<p>前問：<a href="mass-spectrometry-audit-map.html">組み合わせ問題NJ：切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboNmrAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -2451,6 +2451,13 @@
   <p id="progress-combo-mass-spectrometry-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題NK：切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第196問。ラーマー周波数の切り分け（γ/(2π)=42.577478MHz/T、B0=11.74Tでν0=499.8596MHz、13Cは125.6767MHz・受容度1.7483×10⁻⁴）と化学シフトの切り分け（分離2.4500ppmは1224.6560Hz、2.35Tでは同じ2.4500ppmでも245.1398Hzでδはppmで不変）と結合定数と積分の切り分け（J=7.0000HzはHzで不変、Δν/J=174.9509で一次のn+1則、積分比3:2・高さ比2.0000）と感度と緩和の切り分け（過剰40.2508ppm、信号比24.9575倍、T1回復は待ち1sで39.3469%・10sで99.3262%、線幅6.3662Hz）を監査し、グラフ（ν0とoffsetは直線、回復は飽和、線幅は反比例）・罠8つ（2.45ppmはHz・J7Hzは7ppm・高磁場でδ変化・高さ=H数・全スピン寄与・Jのppm不変・短い待ちで積分・線幅は不変）・逆算測定（offset1825Hzからδ=3.6510ppm、600MHzからB0=14.0920T）・変化と極限（B0×2でν0=999.7192MHz・分離2449.3120Hz、δとJは不変）まで進める。NJとは違い、NJはm/z・同位体・分解能がイオンを決める監査で、本問は化学シフト・結合定数・積分が構造を決める監査。KAとは違い、KAは電子準位差が線の位置を決める監査で、本問は磁場中の核準位差と遮蔽が線の位置を決める監査。</p>
+  <p><a href="content/mechanics/nmr-audit-map.html">切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査のドリルを開く →</a></p>
+  <p id="progress-combo-nmr-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3487,6 +3494,8 @@
       p.comboFluorescenceAuditMapDone ? '進捗：組み合わせ問題NI：切り分けマップ第194問 蛍光の監査——量子収率と寿命が発光を切り分ける：切り分けマップ→量子収率と寿命の監査→濃度と飽和の監査→消光の監査→FRETと異方性の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NI：切り分けマップ第194問 蛍光の監査——量子収率と寿命が発光を切り分ける：切り分けマップ→量子収率と寿命の監査→濃度と飽和の監査→消光の監査→FRETと異方性の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-combo-mass-spectrometry-audit-map').textContent =
       p.comboMassSpectrometryAuditMapDone ? '進捗：組み合わせ問題NJ：切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NJ：切り分けマップ第195問 質量分析の監査——m/z・同位体・分解能がイオンを切り分ける：切り分けマップ→TOFの監査→磁場セクターの監査→同位体の監査→精密質量と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
+    document.getElementById('progress-combo-nmr-audit-map').textContent =
+      p.comboNmrAuditMapDone ? '進捗：組み合わせ問題NK：切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査を完了済み ✓' : '進捗：まだ組み合わせ問題NK：切り分けマップ第196問 NMRの監査——化学シフト・結合定数・積分が構造を切り分ける：切り分けマップ→ラーマー周波数の監査→化学シフトの監査→結合定数と積分の監査→感度と緩和の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -3920,6 +3929,7 @@
     document.getElementById('progress-combo-beer-lambert-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-fluorescence-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-mass-spectrometry-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-nmr-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
