@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NQ：切り分けマップ第202問 XPS（X線光電子分光）の監査——結合エネルギーと化学シフトが表面を切り分ける：切り分けマップ→光電子放出の監査→化学シフトの監査→帯電とオージェの監査→脱出深さと定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NQ：切り分けマップ第202問 XPS（X線光電子分光）の監査——結合エネルギーと化学シフトが表面を切り分ける：切り分けマップ→光電子放出の監査→化学シフトの監査→帯電とオージェの監査→脱出深さと定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>XPS（X線光電子分光）を監査します。設定はモデル値として明記します。Al Kαはhv=1486.6000 eV、Mg Kαはhv=1253.6000 eV、分光器の仕事関数はφ=4.5000 eVで、KE=hv-BE-φです。求めるものは、(1) 光電子放出、(2) 化学シフト、(3) 帯電とオージェ、(4) 脱出深さと定量、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、C1sのKEは<strong>1197.3000 eV</strong>、化学シフトは最大<strong>+4.2000 eV</strong>、オージェパラメータは<strong>α′=556.8000 eV</strong>、95%信号深さは<strong>6.0000 nm</strong>です。核心は、<strong>結合エネルギーと化学シフトが表面を切り分ける</strong>という切り分けです。NPとは違い、NPは電子の波長が結晶を切り分ける監査で、本問は表面から出る電子のKEが内殻のBEと化学状態を切り分ける監査です。NMとは違い、NMはg値と超微細分裂が不対電子を切り分ける監査で、本問は内殻BEと化学シフトが表面を切り分ける監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「KEとBEは同じ」</strong>という思い込みです。C1sではKE=1197.3000 eV、BE=284.8000 eVです。2つ目は、<strong>「光源を変えるとBEも動く」</strong>という思い込みです。MgではKEが964.3000 eVに下がるだけでBEは284.8000 eVのままです。3つ目は、<strong>「帯電は化学シフト」</strong>という思い込みです。帯電では全ピークが一緒に+3.0000 eVずれ、α′=556.8000 eVは不変です。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。KE=hv-BE-φが測る量を決め、化学シフトが結合相手を決め、α′=BE+KE（オージェ）が帯電を切り分け、exp(-d/(λ cosθ))と面積/Sが表面組成を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>C1s</td><td>BE=284.8000 eV・KE=1197.3000 eV</td><td>KE=hv-BE-φ</td></tr>
+<tr><td>化学シフト</td><td>最大+4.2000 eV（O-C=O）</td><td>酸化するほどBEは大きい</td></tr>
+<tr><td>オージェ</td><td>α′=556.8000 eV</td><td>帯電でも不変</td></tr>
+<tr><td>表面深さ</td><td>95%で6.0000 nm</td><td>約3λ cosθ</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="electron-diffraction-audit-map.html">組み合わせ問題NP：切り分けマップ第201問 電子回折の監査——ド・ブロイ波長と相対論補正が結晶を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→相対論補正の監査→SAEDとカメラ定数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NPとは違い、NPは電子の波長が結晶を切り分ける監査で、本問は表面から出る電子のKEが内殻のBEと化学状態を切り分ける監査です。電子を測る点は共通です）、<a href="esr-audit-map.html">組み合わせ問題NM：切り分けマップ第198問 ESR（電子スピン共鳴）の監査——g値と超微細分裂が不対電子を切り分ける：切り分けマップ→共鳴とg値の監査→超微細分裂の監査→ボルツマン過剰の監査→線幅・飽和・二重積分の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NMとは違い、NMはg値と超微細分裂が不対電子を切り分ける監査で、本問は内殻BEと化学シフトが表面を切り分ける監査です。分光で物質を切り分ける点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で光電子放出を監査します。③で化学シフトを監査します。④で帯電とオージェを監査します。⑤で脱出深さと定量を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。BE・KE・α′という橋渡し量が8つの監査をつなぎます。BE→KE→α′と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②光電子放出の監査</td><td>KE=hv-BE-φ</td><td>KE=1197.3000 eV</td></tr>
+<tr><td>③化学シフトの監査</td><td>BEのずれ</td><td>最大+4.2000 eV</td></tr>
+<tr><td>④帯電とオージェの監査</td><td>α′=BE+KE（オージェ）</td><td>α′=556.8000 eV</td></tr>
+<tr><td>⑤脱出深さと定量の監査</td><td>exp(-d/(λ cosθ))・面積/S</td><td>C 60.7328 at%</td></tr>
+<tr><td>⑥グラフの監査</td><td>I/I0-dほか</td><td>0.3679</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>φ忘れは289.3000 eV</td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算d=2.7726 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Mg・θ・衛線</td><td>ゴースト275.0000 eV</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xpsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。光電子放出1197.3000、化学シフト4.2000、帯電とAuger556.8000、脱出深さ・定量60.7328、グラフ0.3679、罠284.8000、逆算2.7726、変化275.0000と橋渡し量の棒（C1sのKE・化学シフト・α′・95%深さ）。"></svg>
+<script type="application/json" id="scene-xpsAuditMap-map">{"type": "xpsAuditMap", "hvAl": 1486.6, "hvMg": 1253.6, "phi": 4.5, "hc": 1239.842, "beCC": 284.8, "beCO": 286.3, "beCeqO": 288.0, "beOCO": 289.0, "beO1s": 531.5, "beSi": 99.3, "beSiO2": 103.3, "beAu72": 84.0, "beAu52": 87.7, "charge": 3.0, "augerKE": 272.0, "lambdaNm": 2.0, "iC": 10000, "sC": 1.0, "iO": 8000, "sO": 2.85, "iSi": 3000, "sSi": 0.82, "satellite": 9.8, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 光電子放出の監査：KE=hv-BE-φが測る量と物質の量を分ける</h2>
+<p>光電子放出を監査します。X線光電子分光（XPS）では、hvのX線を当てて飛び出した電子の運動エネルギーKEを測ります。関係はKE=hv-BE-φで、BEは内殻電子の結合エネルギー、φ=4.5000 eVは分光器の仕事関数です。Al Kα（hv=1486.6000 eV）ではC1s（C-C、BE=284.8000 eV）のKEは1197.3000 eV、O1s（BE=531.5000 eV）は950.6000 eV、Au4f7/2（BE=84.0000 eV）は1398.1000 eVです。BEが大きいほどKEは小さくなります。光子の波長はAlで0.8340 nm、Mgで0.9890 nmです。KE=1197.3000 eVの電子の速さは2.0522×10⁷ m/s、ド・ブロイ波長は0.0354 nmです。NPでは電子の波長が結晶を切り分けましたが、本問では表面から出る電子のKEがBEを切り分けます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>C1s</td><td>BE=284.8000 eV・KE=1197.3000 eV</td><td>KE=hv-BE-φ</td></tr><tr><td>O1s・Au4f7/2</td><td>KE=950.6000 eV・1398.1000 eV</td><td>BEが大きいほどKEは小さい</td></tr><tr><td>光源</td><td>Al hv=1486.6000 eV・λ=0.8340 nm、Mg hv=1253.6000 eV・λ=0.9890 nm</td><td>hc=1239.8420 eV・nm（モデル値）</td></tr><tr><td>電子</td><td>v=2.0522×10⁷ m/s・λ=0.0354 nm</td><td>KE=1197.3000 eVから</td></tr></table>
+<svg class="fig" data-scene="scene-xpsAuditMap-photoemission" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="光電子放出の監査。Al hv1486.6000・Mg hv1253.6000・φ4.5000eV、C1s KE1197.3000・O1s KE950.6000・Au4f KE1398.1000eV、Al λ0.8340nm・Mg λ0.9890nm・速さ2.0522×10⁷m/s。"></svg>
+<script type="application/json" id="scene-xpsAuditMap-photoemission">{"type": "xpsAuditMap", "hvAl": 1486.6, "hvMg": 1253.6, "phi": 4.5, "hc": 1239.842, "beCC": 284.8, "beCO": 286.3, "beCeqO": 288.0, "beOCO": 289.0, "beO1s": 531.5, "beSi": 99.3, "beSiO2": 103.3, "beAu72": 84.0, "beAu52": 87.7, "charge": 3.0, "augerKE": 272.0, "lambdaNm": 2.0, "iC": 10000, "sC": 1.0, "iO": 8000, "sO": 2.85, "iSi": 3000, "sSi": 0.82, "satellite": 9.8, "phase": "photoemission"}</script>
+<p>光電子放出の監査を監査します。決め手は「KEは測る量、BEは物質の量」です。KE=1197.3000 eVという判定と、hvとBEとφの往復が監査点です。監査の手順は「φを引いたか」「BEとKEの向きを取り違えていないか」です。次の③では、化学シフトを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>C1sのBEは284.8000 eV、KEは1197.3000 eVです。次の③では、化学シフトを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Al hv=1486.6000eV・φ=4.5000eVでC1s KE=1197.3000eV・O1s KE=950.6000eV・Au4f7/2 KE=1398.1000eV、光子のλはAl 0.8340nm・Mg 0.9890nm、電子の速さ2.0522×10⁷m/s・λ=0.0354nmを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 化学シフトの監査：酸化するほどBEは大きい</h2>
+<p>化学シフトを監査します。同じC1sでも結合相手でBEが変わります。C-Cは284.8000 eV、C-Oは286.3000 eV（+1.5000 eV）、C=Oは288.0000 eV（+3.2000 eV）、O-C=Oは289.0000 eV（+4.2000 eV）です。対応するKEは1197.3000・1195.8000・1194.1000・1193.1000 eVと逆向きに小さくなります。Si2pは99.3000 eV、SiO2では103.3000 eVと+4.0000 eVシフトし、KEは1382.8000 eVから1378.8000 eVへ下がります。Au4fは84.0000 eVと87.7000 eVの二重線で、分裂は3.7000 eV、面積比は4:3です。ピーク位置の小さなずれが化学状態を切り分けます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>C1s成分</td><td>284.8000・286.3000・288.0000・289.0000 eV</td><td>シフト+1.5000・+3.2000・+4.2000 eV</td></tr><tr><td>C1sのKE</td><td>1197.3000・1195.8000・1194.1000・1193.1000 eV</td><td>BEと逆向き</td></tr><tr><td>Si2p</td><td>99.3000 eV→SiO2で103.3000 eV</td><td>シフト+4.0000 eV</td></tr><tr><td>Au4f二重線</td><td>84.0000・87.7000 eV・分裂3.7000 eV</td><td>面積比4:3</td></tr></table>
+<svg class="fig" data-scene="scene-xpsAuditMap-chemicalShift" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="化学シフトの監査。C-C BE284.8000・C-O BE286.3000・C=O BE288.0000eV、シフト1.5000・3.2000・4.2000eV、SiO2シフト4.0000eV・Au分裂3.7000eV・面積比1.3333（4:3）。"></svg>
+<script type="application/json" id="scene-xpsAuditMap-chemicalShift">{"type": "xpsAuditMap", "hvAl": 1486.6, "hvMg": 1253.6, "phi": 4.5, "hc": 1239.842, "beCC": 284.8, "beCO": 286.3, "beCeqO": 288.0, "beOCO": 289.0, "beO1s": 531.5, "beSi": 99.3, "beSiO2": 103.3, "beAu72": 84.0, "beAu52": 87.7, "charge": 3.0, "augerKE": 272.0, "lambdaNm": 2.0, "iC": 10000, "sC": 1.0, "iO": 8000, "sO": 2.85, "iSi": 3000, "sSi": 0.82, "satellite": 9.8, "phase": "chemicalShift"}</script>
+<p>化学シフトの監査を監査します。決め手は「酸化するほどBEは大きい」ことです。+4.2000 eVという判定と、BEとKEの逆向きの往復が監査点です。監査の手順は「基準のC-Cと比べたか」「KEの向きを逆にしたか」です。次の④では、帯電とオージェを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>化学シフトは最大+4.2000 eV、C1sのBEは284.8000 eVです。次の④では、帯電とオージェを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ C1sは284.8000・286.3000（+1.5000）・288.0000（+3.2000）・289.0000eV（+4.2000）でKEは1197.3000・1195.8000・1194.1000・1193.1000eV、Si2pは99.3000から103.3000eVへ+4.0000eV、Au4f分裂3.7000eV・面積比4:3を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 帯電とオージェの監査：剛体シフトと不変量α′</h2>
+<p>帯電とオージェを監査します。絶縁体が+3.0000 eV帯電すると、全ピークの見かけBEが同じだけ増え、C1sは287.8000 eV、KEは1194.3000 eVになります。ピーク間隔は変わりません。C1sを284.8000 eVに合わせる電荷補正で3.0000 eVを引くと元に戻ります。一方、C KLLオージェ電子のKE=272.0000 eVはhvによらず一定で、修正オージェパラメータα′=BE+KE（オージェ）=556.8000 eVです。帯電しても287.8000+269.0000=556.8000 eVと不変です。ただしBE目盛りで見たオージェピークの見かけ位置はAlで1210.1000 eV、Mgで977.1000 eVと233.0000 eV動きます。光電子のBEは光源で動きません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>帯電+3.0000 eV</td><td>見かけBE=287.8000 eV・KE=1194.3000 eV</td><td>全ピークが剛体シフト</td></tr><tr><td>オージェ</td><td>C KLL KE=272.0000 eV</td><td>hvによらない</td></tr><tr><td>α′</td><td>556.8000 eV・帯電時も556.8000 eV</td><td>α′=BE+KE（オージェ）</td></tr><tr><td>見かけ位置</td><td>Al 1210.1000 eV・Mg 977.1000 eV</td><td>差233.0000 eV</td></tr></table>
+<svg class="fig" data-scene="scene-xpsAuditMap-chargingAuger" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="帯電とオージェの監査。見かけBE287.8000・帯電KE1194.3000・帯電量3.0000eV、α′556.8000・帯電時α′556.8000・Auger KE272.0000eV、Auger見かけAl1210.1000・Mg977.1000・C1s BE284.8000eV。"></svg>
+<script type="application/json" id="scene-xpsAuditMap-chargingAuger">{"type": "xpsAuditMap", "hvAl": 1486.6, "hvMg": 1253.6, "phi": 4.5, "hc": 1239.842, "beCC": 284.8, "beCO": 286.3, "beCeqO": 288.0, "beOCO": 289.0, "beO1s": 531.5, "beSi": 99.3, "beSiO2": 103.3, "beAu72": 84.0, "beAu52": 87.7, "charge": 3.0, "augerKE": 272.0, "lambdaNm": 2.0, "iC": 10000, "sC": 1.0, "iO": 8000, "sO": 2.85, "iSi": 3000, "sSi": 0.82, "satellite": 9.8, "phase": "chargingAuger"}</script>
+<p>帯電とオージェの監査を監査します。決め手は「帯電は剛体シフト、α′は不変」です。556.8000 eVという判定と、帯電前後の往復が監査点です。監査の手順は「全ピークが一緒に動いたか」「オージェをBE目盛りで固定していないか」です。次の⑤では、脱出深さと定量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>α′は556.8000 eV、帯電量は3.0000 eVです。次の⑤では、脱出深さと定量を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 帯電+3.0000eVで見かけBE=287.8000eV・KE=1194.3000eV、C KLL KE=272.0000eVでα′=556.8000eVは帯電時287.8000+269.0000=556.8000eVと不変、Auger見かけBEはAl 1210.1000・Mg 977.1000eVを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 脱出深さと定量の監査：表面約6nmだけが見える</h2>
+<p>脱出深さと定量を監査します。電子の平均自由行程をλ=2.0000 nm（モデル値）とすると、深さdからの信号はI/I0=exp(-d/(λ cosθ))で減衰します。θは表面法線からの角です。垂直放出ではd=1・2・3・4・6 nmで0.6065・0.3679・0.2231・0.1353・0.0498です。95%信号深さは約3λ cosθで、θ=0°で6.0000 nm（厳密には5.9915 nm）、45°で4.2426 nm、60°で3.0000 nm、75°で1.5529 nmです。d=2.0000 nmの被覆層の下ではθ=60°で0.1353、75°で0.0210まで下がります。定量は面積を感度因子Sで割ります。I/SはCが10000.0000、Oが2807.0175、Siが3658.5366で、at%はC 60.7328・O 17.0478・Si 22.2193です。バルク組成ではなく表面組成です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>減衰</td><td>d=1・2・3・4・6 nmで0.6065・0.3679・0.2231・0.1353・0.0498</td><td>I/I0=exp(-d/(λ cosθ))</td></tr><tr><td>95%深さ</td><td>θ=0・45・60・75°で6.0000・4.2426・3.0000・1.5529 nm</td><td>約3λ cosθ</td></tr><tr><td>被覆層d=2.0000 nm</td><td>θ=60°で0.1353・75°で0.0210</td><td>斜めほど表面敏感</td></tr><tr><td>定量</td><td>at% C 60.7328・O 17.0478・Si 22.2193</td><td>面積/Sで割る</td></tr></table>
+<svg class="fig" data-scene="scene-xpsAuditMap-escapeQuant" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="脱出深さと定量の監査。d1nm I/I0 0.6065・d2nm 0.3679・d6nm 0.0498、θ0°深さ6.0000・45°4.2426・75°1.5529nm、C at%60.7328・O17.0478・Si22.2193%。"></svg>
+<script type="application/json" id="scene-xpsAuditMap-escapeQuant">{"type": "xpsAuditMap", "hvAl": 1486.6, "hvMg": 1253.6, "phi": 4.5, "hc": 1239.842, "beCC": 284.8, "beCO": 286.3, "beCeqO": 288.0, "beOCO": 289.0, "beO1s": 531.5, "beSi": 99.3, "beSiO2": 103.3, "beAu72": 84.0, "beAu52": 87.7, "charge": 3.0, "augerKE": 272.0, "lambdaNm": 2.0, "iC": 10000, "sC": 1.0, "iO": 8000, "sO": 2.85, "iSi": 3000, "sSi": 0.82, "satellite": 9.8, "phase": "escapeQuant"}</script>
+<p>脱出深さと定量の監査を監査します。決め手は「見えるのは表面約6 nmだけ」です。at%の和100.0000という判定と、面積とSの往復が監査点です。監査の手順は「θを法線から測ったか」「ピーク高さでなく面積/Sを使ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>95%深さは6.0000 nm、Cのat%は60.7328です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ λ=2.0000nmで減衰はd=1・2・3・4・6nmで0.6065・0.3679・0.2231・0.1353・0.0498、95%深さはθ=0・45・60・75°で6.0000・4.2426・3.0000・1.5529nm、at%はC60.7328・O17.0478・Si22.2193を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：凸の減少・S補正・水平線</h2>
+<p>グラフを監査します。Aは減衰I/I0-d図で、d=1 nmで0.6065、2 nmで0.3679、4 nmで0.1353と凸の減少です。Bは95%深さ-θ図で、θ=0°で6.0000 nm、45°で4.2426 nm、75°で1.5529 nmと凸の減少です。Cは定量at%で、正しい値はC 60.7328・O 17.0478・Si 22.2193、Sを無視した罠は47.6190・38.0952・14.2857です。DはKE-hv図で、C1sのKEはMgで964.3000 eV、Alで1197.3000 eVと増えますが、オージェKE=272.0000 eVは水平です。形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: I/I0-d</td><td>0.6065・0.3679・0.1353</td><td>凸の減少</td></tr><tr><td>B: 深さ-θ</td><td>6.0000・4.2426・1.5529 nm</td><td>凸の減少</td></tr><tr><td>C: at%</td><td>60.7328・17.0478・22.2193</td><td>S補正が順序を変える</td></tr><tr><td>D: KE-hv</td><td>964.3000・1197.3000 eV、Auger 272.0000 eV</td><td>光電子は増加・Augerは水平</td></tr></table>
+<svg class="fig" data-scene="scene-xpsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは減衰（0.6065・0.3679・0.1353）、Bは深さ-θ（6.0000・4.2426・1.5529）、Cはat%（60.7328・17.0478・22.2193）、DはKE-hv（964.3000・1197.3000）とAuger水平272.0000。"></svg>
+<script type="application/json" id="scene-xpsAuditMap-graph">{"type": "xpsAuditMap", "hvAl": 1486.6, "hvMg": 1253.6, "phi": 4.5, "hc": 1239.842, "beCC": 284.8, "beCO": 286.3, "beCeqO": 288.0, "beOCO": 289.0, "beO1s": 531.5, "beSi": 99.3, "beSiO2": 103.3, "beAu72": 84.0, "beAu52": 87.7, "charge": 3.0, "augerKE": 272.0, "lambdaNm": 2.0, "iC": 10000, "sC": 1.0, "iO": 8000, "sO": 2.85, "iSi": 3000, "sSi": 0.82, "satellite": 9.8, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。AとBの凸の減少、CのS補正、Dの水平線の判定が監査点です。監査の手順は「θが増えると深さが減ると言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点0.3679、Bの点6.0000 nm、Cの点60.7328、Dの点1197.3000 eVです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはI/I0 0.6065・0.3679・0.1353の凸の減少、Bは深さ6.0000・4.2426・1.5529nmの凸の減少、Cはat%60.7328・17.0478・22.2193、DはKE964.3000・1197.3000eVの増加とAuger272.0000eVの水平を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：KE・BE・帯電の取り違え</h2>
+<p>罠を監査します。罠①はKEとBEを混同してKE=284.8000 eVとすることです。正しくは1197.3000 eVです。罠②はφを忘れてBE=289.3000 eVとすることです。正しくは284.8000 eVで、4.5000 eVずれます。罠③はBEが大きいほどKEも大きいとしてC-OのKE=1198.8000 eVとすることです。正しくは1195.8000 eVです。罠④は光源をMgに変えるとBEも233.0000 eV動いて51.8000 eVになるとすることです。正しくはBE=284.8000 eVのままで、動くのはKEです。罠⑤はオージェピークがBE目盛りで固定としてMgでも1210.1000 eVとすることです。正しくは977.1000 eVです。罠⑥は帯電を化学シフトと読み、見かけBE=287.8000 eVを真のBEとすることです。正しくは補正後284.8000 eVです。罠⑦は感度因子Sを無視してCを47.6190 at%とすることです。正しくは60.7328 at%です。罠⑧はθを表面から測ってsinで計算し、d=2.0000 nm・θ=60°でI/I0=0.3152とすることです。正しくは法線から測ってcosを使い0.1353です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①KE=BEと混同</td><td>284.8000（正1197.3000）</td><td>KEとBEは別物</td></tr><tr><td>②φを忘れる</td><td>289.3000（正284.8000）</td><td>4.5000 eVずれる</td></tr><tr><td>③BE大でKE大</td><td>1198.8000（正1195.8000）</td><td>逆向き</td></tr><tr><td>④光源でBEが動く</td><td>51.8000（正284.8000）</td><td>動くのはKE</td></tr><tr><td>⑤Auger固定</td><td>1210.1000（正977.1000）</td><td>BE目盛りでは動く</td></tr><tr><td>⑥帯電=化学シフト</td><td>287.8000（正284.8000）</td><td>全ピーク一緒</td></tr><tr><td>⑦Sを無視</td><td>47.6190（正60.7328）</td><td>面積/Sが必要</td></tr><tr><td>⑧θの基準を誤る</td><td>0.3152（正0.1353）</td><td>θは法線から・cos</td></tr></table>
+<svg class="fig" data-scene="scene-xpsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①284.8000対1197.3000、②289.3000対284.8000、③1198.8000対1195.8000、④51.8000対284.8000、⑤1210.1000対977.1000、⑥287.8000対284.8000、⑦47.6190対60.7328、⑧0.3152対0.1353。"></svg>
+<script type="application/json" id="scene-xpsAuditMap-trap">{"type": "xpsAuditMap", "hvAl": 1486.6, "hvMg": 1253.6, "phi": 4.5, "hc": 1239.842, "beCC": 284.8, "beCO": 286.3, "beCeqO": 288.0, "beOCO": 289.0, "beO1s": 531.5, "beSi": 99.3, "beSiO2": 103.3, "beAu72": 84.0, "beAu52": 87.7, "charge": 3.0, "augerKE": 272.0, "lambdaNm": 2.0, "iC": 10000, "sC": 1.0, "iO": 8000, "sO": 2.85, "iSi": 3000, "sSi": 0.82, "satellite": 9.8, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。KE・BE・帯電という取り違えの種類の往復が監査点です。監査の手順は「φとSとθの基準を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは284.8000・289.3000、正しい値は1197.3000・284.8000です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ KE=284.8000eVとして（正1197.3000eV）、φを忘れてBE=289.3000eVとして（正284.8000eV）、C-OのKE=1198.8000eVとして（正1195.8000eV）、MgでBE=51.8000eVとして（正284.8000eV）、Auger見かけ1210.1000eVとして（正977.1000eV）、帯電を化学シフトとして287.8000eV（正284.8000eV）、S無視でC47.6190at%として（正60.7328at%）、θを表面から測って0.3152として（正0.1353）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：KEからBEへ、減衰から厚さへ戻る</h2>
+<p>逆算測定を監査します。測定したKE=1197.3000 eVからは、hv=1486.6000 eVとφ=4.5000 eVを使ってBE=hv-KE-φ=284.8000 eVと戻ります。基板信号の減衰比I/I0=0.2500からは、λ=2.0000 nmを使って被覆厚さd=-λ ln(0.2500)=2.7726 nmと戻り、0.5000ではd=1.3863 nmです。逆にこのdからexp(-d/λ)を計算すると0.2500と0.5000に戻ります。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>BEの逆算</td><td>測定KE=1197.3000 eV→BE=284.8000 eV</td><td>BE=hv-KE-φ</td></tr><tr><td>dの逆算</td><td>I/I0=0.2500→d=2.7726 nm</td><td>d=-λ ln(I/I0)</td></tr><tr><td>dの逆算2</td><td>I/I0=0.5000→d=1.3863 nm</td><td>半分になる厚さ</td></tr><tr><td>前提</td><td>λ=2.0000 nm・φ=4.5000 eV</td><td>モデル値</td></tr></table>
+<svg class="fig" data-scene="scene-xpsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定KE1197.3000・Al hv1486.6000・φ4.5000eV、逆算BE284.8000eV・I/I0 0.2500・0.5000、d2.7726・1.3863・λ2.0000nm。"></svg>
+<script type="application/json" id="scene-xpsAuditMap-inverse">{"type": "xpsAuditMap", "hvAl": 1486.6, "hvMg": 1253.6, "phi": 4.5, "hc": 1239.842, "beCC": 284.8, "beCO": 286.3, "beCeqO": 288.0, "beOCO": 289.0, "beO1s": 531.5, "beSi": 99.3, "beSiO2": 103.3, "beAu72": 84.0, "beAu52": 87.7, "charge": 3.0, "augerKE": 272.0, "lambdaNm": 2.0, "iC": 10000, "sC": 1.0, "iO": 8000, "sO": 2.85, "iSi": 3000, "sSi": 0.82, "satellite": 9.8, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。KEからBEへ、減衰比から厚さへ戻る往復が監査点です。監査の手順は「φを引いたか」「lnの符号を見たか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算BEは284.8000 eV、逆算dは2.7726 nmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定KE=1197.3000eVからBE=284.8000eVと戻り、I/I0=0.2500からd=2.7726nm・0.5000からd=1.3863nmと戻るを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：光源・角度・衛線が答えを動かす</h2>
+<p>変化と極限を監査します。Mg光源に変えるとC1sのKEは964.3000 eVと233.0000 eV下がりますが、BE=284.8000 eVは変わりません。放出角をθ=75°にすると95%深さは1.5529 nmまで浅くなり、d=2.0000 nmの被覆層の下の信号は0.0210まで下がります。θ=60°では0.1353です。Al Kα3,4衛線（hvより9.8000 eV高い）では、C1sのゴーストピークが見かけBE=275.0000 eVに現れます。どの量を動かしても、BE・KE・α′という橋渡し量が答えを決めることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Mg光源</td><td>KE=964.3000 eV・BE=284.8000 eV</td><td>差233.0000 eVはKEだけ</td></tr><tr><td>θ=75°</td><td>深さ1.5529 nm・I/I0=0.0210</td><td>表面敏感</td></tr><tr><td>θ=60°</td><td>I/I0=0.1353</td><td>被覆層d=2.0000 nm</td></tr><tr><td>衛線ゴースト</td><td>見かけBE=275.0000 eV</td><td>衛線の差9.8000 eV</td></tr></table>
+<svg class="fig" data-scene="scene-xpsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Mg KE964.3000・C1s BE284.8000・hvの差233.0000eV、θ75°深さ1.5529nm・I/I0 0.0210・θ60°0.1353、ゴーストBE275.0000・衛線の差9.8000・C1s BE284.8000eV。"></svg>
+<script type="application/json" id="scene-xpsAuditMap-vary">{"type": "xpsAuditMap", "hvAl": 1486.6, "hvMg": 1253.6, "phi": 4.5, "hc": 1239.842, "beCC": 284.8, "beCO": 286.3, "beCeqO": 288.0, "beOCO": 289.0, "beO1s": 531.5, "beSi": 99.3, "beSiO2": 103.3, "beAu72": 84.0, "beAu52": 87.7, "charge": 3.0, "augerKE": 272.0, "lambdaNm": 2.0, "iC": 10000, "sC": 1.0, "iO": 8000, "sO": 2.85, "iSi": 3000, "sSi": 0.82, "satellite": 9.8, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。MgでKEだけが動く往復と、ゴースト275.0000 eVという判定が監査点です。監査の手順は「光源と角度と衛線のどれを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>結合エネルギーと化学シフトが表面を切り分けます。BEが化学状態を決め、KEが測定を決め、α′が帯電を切り分けます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ MgでKE=964.3000eV・BE=284.8000eVのまま、θ=75°で深さ1.5529nm・I/I0=0.0210、θ=60°で0.1353、衛線ゴーストは見かけBE=275.0000eVを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：XPSを監査しました。②光電子放出では、KE=hv-BE-φが測る量と物質の量を分けることを見ました。③化学シフトでは、酸化するほどBEが大きいことを見ました。④帯電とオージェでは、剛体シフトと不変量α′を見ました。⑤脱出深さと定量では、表面約6 nmだけが見えることを見ました。⑥グラフでは、凸の減少・S補正・水平線の形を見ました。⑦罠では、KE・BE・帯電など8つの取り違えを数値で見ました。⑧逆算では、KEからBEへ、減衰から厚さへ戻る往復を見ました。⑨変化と極限では、光源・角度・衛線が答えを動かすことを見ました。結合エネルギーと化学シフトが表面を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="electron-diffraction-audit-map.html">組み合わせ問題NP：切り分けマップ第201問 電子回折の監査——ド・ブロイ波長と相対論補正が結晶を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→相対論補正の監査→SAEDとカメラ定数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NPとは違い、NPは電子の波長が結晶を切り分ける監査で、本問は表面から出る電子のKEが内殻のBEと化学状態を切り分ける監査です。電子を測る点は共通です）、<a href="esr-audit-map.html">組み合わせ問題NM：切り分けマップ第198問 ESR（電子スピン共鳴）の監査——g値と超微細分裂が不対電子を切り分ける：切り分けマップ→共鳴とg値の監査→超微細分裂の監査→ボルツマン過剰の監査→線幅・飽和・二重積分の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NMとは違い、NMはg値と超微細分裂が不対電子を切り分ける監査で、本問は内殻BEと化学シフトが表面を切り分ける監査です。分光で物質を切り分ける点は共通です）</p>
+<p>前問：<a href="electron-diffraction-audit-map.html">組み合わせ問題NP：切り分けマップ第201問 電子回折の監査——ド・ブロイ波長と相対論補正が結晶を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→相対論補正の監査→SAEDとカメラ定数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboXpsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
