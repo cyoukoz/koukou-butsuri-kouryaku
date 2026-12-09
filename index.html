@@ -2726,6 +2726,13 @@
   <p id="progress-combo-thermistor-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第236問。飽和水蒸気圧と鏡面平衡の切り分け（気温25.0000°C、Td=15.0000°C、p=1013.2500hPa、Magnus式（水面上）でes(25°C)=31.6743hPa、e=es(Td)=17.0405hPa）と相対湿度と飽和不足の切り分け（RH=53.7991%、飽和不足14.6338hPa、露点差10.0000K）と絶対湿度・混合比の切り分け（絶対湿度12.3844g/m3、混合比10.6395g/kg、比湿10.5275g/kg）を監査し、罠8つ（RHは質量%・Td/気温の比・不足をeとする・es(25)をeとする・氷に水の式・鏡が14°Cに偏る・圧力比でRH縮小・wとqの取違え）・感度・不確かさ（感度6.4389%/Kと5.9682%/K、RSS0.4723pp）・逆算測定（RH60.0000%からTd=16.7054°Cへ戻る）・変化と極限（気温30.0000°CでRH40.1371%、Td20.0000°CでRH73.7806%、800.0000hPaでRH不変・w13.5373g/kg）・結論監査まで進める。OXとは違い、OXはNTCサーミスタで抵抗が指数関数で急に下がり感度が負で大きく、リード線誤差とB定数公差の効き方が温度で大きく変わることを切り分けなければ真の温度に戻れないことの監査で、本問は冷却鏡式露点湿度計で鏡面温度が露点Tdとeを決め、気温と気圧を切り分けなければRHと絶対量に戻れないことの監査です。</p>
+  <p><a href="content/mechanics/dew-point-hygrometer-audit-map.html">OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-dew-point-hygrometer-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3844,6 +3851,8 @@
       p.comboRtdAuditMapDone ? '進捗：組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-thermistor-audit-map').textContent =
       p.comboThermistorAuditMapDone ? '進捗：組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-dew-point-hygrometer-audit-map').textContent =
+      p.comboDewPointHygrometerAuditMapDone ? '進捗：組み合わせ問題OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4317,6 +4326,7 @@
     document.getElementById('progress-combo-thermocouple-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-rtd-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-thermistor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-dew-point-hygrometer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
