@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NW：切り分けマップ第208問 走査電子顕微鏡（SEM）の監査——電子プローブと相互作用体積と信号の脱出深さが表面・組成・元素を切り分ける：切り分けマップ→電子波長とプローブの監査→相互作用体積（KO飛程）の監査→SE/BSE信号と脱出深さ・Zコントラストの監査→EDS過電圧と計数・走査の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NW：切り分けマップ第208問 走査電子顕微鏡（SEM）の監査——電子プローブと相互作用体積と信号の脱出深さが表面・組成・元素を切り分ける：切り分けマップ→電子波長とプローブの監査→相互作用体積（KO飛程）の監査→SE/BSE信号と脱出深さ・Zコントラストの監査→EDS過電圧と計数・走査の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>走査電子顕微鏡（SEM）を監査します。設定はモデル値として明記します。加速電圧20.0000 kV、収束半角α=5.0000 mrad、球面収差係数Cs=1.0000 mm、プローブ径5.0000 nm、プローブ電流1.0000 nA、画素滞留10.0000 µs、SE脱出長λesc=2.0000 nmです。定数はh=6.62607015×10⁻³⁴ J・s、m=9.1093837015×10⁻³¹ kg、e=1.602176634×10⁻¹⁹ C、c=299792458.0000 m/sを使います。求めるものは、(1) 電子波長とプローブ、(2) 相互作用体積（KO飛程）、(3) SE/BSE信号と脱出深さ・Zコントラスト、(4) EDS過電圧と計数・走査、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、20.0000 kVの波長は<strong>8.5885 pm</strong>、回折円板は<strong>1.0478 nm</strong>、Si飛程は<strong>4.7282 µm</strong>、Auのηは<strong>0.4870</strong>、逆算したエネルギーは<strong>20.0000 keV</strong>です。核心は、<strong>電子プローブと相互作用体積と信号の脱出深さが表面・組成・元素を切り分ける</strong>という切り分けです。NVとは違い、NVはカンチレバーのばね定数と力勾配と接触圧が凹凸と物性を切り分ける監査で、本問は電子プローブと相互作用体積と脱出深さが表面・組成・元素を切り分ける監査です。NUとは違い、NUはトンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける監査です。NQとは違い、NQはX線光電子分光（XPS）の監査で、本問は電子線を入れて出てくる信号で像と元素を読む監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「分解能は波長そのもの」</strong>という思い込みです。λ=8.5885 pmでも回折円板は1.0478 nmあります。2つ目は、<strong>「信号はプローブの当たった点から出る」</strong>という思い込みです。電子はSiで4.7282 µmの体積に広がります。3つ目は、<strong>「倍率を上げれば細かく見える」</strong>という思い込みです。画素0.9766 nmはプローブ径5.0000 nmより細かい空倍率です。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。λと収差がプローブを決め、飛程が相互作用体積を決め、脱出深さが信号の出所を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>λ（20kV）</td><td>8.5885 pm</td><td>相対論的式</td></tr><tr><td>回折円板（α=5mrad）</td><td>1.0478 nm</td><td>0.61λ/α</td></tr><tr><td>Si飛程（20keV）</td><td>4.7282 µm</td><td>Kanaya–Okayama式</td></tr><tr><td>η（Au）</td><td>0.4870</td><td>BSE係数モデル</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="afm-audit-map.html">組み合わせ問題NV：切り分けマップ第207問 原子間力顕微鏡（AFM）の監査——カンチレバーのばね定数と力勾配と接触圧が凹凸と物性を切り分ける：切り分けマップ→カンチレバー共振の監査→静的たわみ・vdW力勾配の監査→FM周波数シフト・Hertz接触圧の監査→タッピング・熱・毛管・走査の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NVとは違い、NVは機械的な探針の力と力勾配と接触圧が凹凸と物性を切り分ける監査で、本問は電子プローブと相互作用体積と脱出深さが表面・組成・元素を切り分ける監査です。探針・プローブで表面を走査する点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で電子波長とプローブを監査します。③で相互作用体積（KO飛程）を監査します。④でSE/BSE信号と脱出深さ・Zコントラストを監査します。⑤でEDS過電圧と計数・走査を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。λ・飛程R・η・Uという橋渡し量が8つの監査をつなぎます。λ→R→η→Uと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②電子波長とプローブの監査</td><td>回折円板は0.61λ/α</td><td>λ=8.5885 pm</td></tr>
+<tr><td>③相互作用体積（KO飛程）の監査</td><td>RはE^1.67に比例</td><td>Siで4.7282 µm</td></tr>
+<tr><td>④SE/BSE信号と脱出深さの監査</td><td>SE脱出はexp(-d/λesc)</td><td>η Au=0.4870</td></tr>
+<tr><td>⑤EDS過電圧と計数・走査の監査</td><td>U=E0/Ec、SNR=√N</td><td>U Fe=2.8121</td></tr>
+<tr><td>⑥グラフの監査</td><td>1/α・E^1.67・飽和・指数</td><td>脱出0.3679</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>0.0086対1.0478</td></tr>
+<tr><td>⑧逆算測定</td><td>KO式を逆に解く</td><td>逆算E=20.0000 keV</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>飛程は(1/20)^1.67倍</td><td>1keVで0.0318 µm</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-semAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。電子波長とプローブ8.5885、相互作用体積4.7282、SE/BSEと脱出深さ0.4870、EDS過電圧と計数2.8121、グラフ0.3679、罠0.0086、逆算20.0000、変化0.0318と橋渡し量の棒（λ・飛程・η・U）。"></svg>
+<script type="application/json" id="scene-semAuditMap-map">{"type": "semAuditMap", "vKv": 20, "alphaMrad": 5, "csMm": 1, "probeNm": 5, "iNA": 1, "dwellUs": 10, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 電子波長とプローブの監査：分解能はλではなく収差との釣り合い</h2>
+<p>電子波長とプローブを監査します。SEM（走査電子顕微鏡）では、細く絞った電子プローブを試料上で走査し、出てくる信号を画素ごとに記録して像を作ります。加速電圧20.0000 kVの電子の波長は相対論的式λ=h/√(2meV(1+eV/(2mc²)))で8.5885 pmです。非相対論式では8.6721 pmとなり、0.9737%ずれます。1.0000 kVでは38.7640 pm、5.0000 kVでは17.3020 pm、30.0000 kVでは6.9791 pmです。しかし分解能はλそのものではありません。収束半角α=5.0000 mradの回折円板0.61λ/αは1.0478 nmで、λの100倍以上あります。球面収差円板(1/2)Csα³（Cs=1.0000 mm）はα=5.0000 mradで0.0625 nm、10.0000 mradで0.5000 nm、20.0000 mradで4.0000 nmとα³で急増します。回折はα=10.0000 mradで0.5239 nm、20.0000 mradで0.2619 nmと減るので、釣り合いはα=10.1174 mrad付近で、α=10.0000 mradの二乗和は0.7242 nmです。プローブ径d=5.0000 nm、α=5.0000 mradの焦点深度はおよそ2d/α=2.0000 µmと深く、凹凸のある試料でもピントが合って見える理由です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>λ（相対論）</td><td>1kVで38.7640、5kVで17.3020、20kVで8.5885、30kVで6.9791 pm</td><td>h/√(2meV(1+eV/(2mc²)))</td></tr><tr><td>λ（非相対論・20kV）</td><td>8.6721 pm（0.9737%ずれ）</td><td>相対論補正を落とした値</td></tr><tr><td>回折円板</td><td>α5で1.0478、α10で0.5239、α20で0.2619 nm</td><td>0.61λ/α、αはmrad</td></tr><tr><td>球面収差円板・焦点深度</td><td>0.0625・0.5000・4.0000 nm、2.0000 µm</td><td>(1/2)Csα³と2d/α</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semAuditMap-probe" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="電子波長とプローブの監査。λは38.7640・17.3020・8.5885pm、回折円板は1.0478・0.5239・0.2619nm、球面収差は0.0625・0.5000・4.0000nm。"></svg>
+<script type="application/json" id="scene-semAuditMap-probe">{"type": "semAuditMap", "vKv": 20, "alphaMrad": 5, "csMm": 1, "probeNm": 5, "iNA": 1, "dwellUs": 10, "phase": "probe"}</script>
+<p>電子波長とプローブの監査を監査します。決め手は「分解能はλではなく円板の釣り合い」ことです。1.0478 nmと10.1174 mradという判定が監査点です。監査の手順は「相対論補正を入れたか」です。次の③では、相互作用体積を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：λは20.0000 kVで8.5885 pm、回折円板はα=5.0000 mradで1.0478 nm、焦点深度は2.0000 µmです。次の③では、相互作用体積（KO飛程）を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② λは1.0000kVで38.7640pm・5.0000kVで17.3020pm・20.0000kVで8.5885pm・30.0000kVで6.9791pm、非相対論では8.6721pm、回折円板はα=5.0000mradで1.0478nm・10.0000mradで0.5239nm・20.0000mradで0.2619nm、球面収差は0.0625・0.5000・4.0000nm、最適αは10.1174mrad付近、焦点深度2.0000µmを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 相互作用体積（KO飛程）の監査：電子はµmの体積で止まる</h2>
+<p>相互作用体積を監査します。試料に入った電子は散乱を繰り返し、プローブ径よりはるかに大きい体積の中でエネルギーを失います。Kanaya–Okayama飛程R[µm]=0.0276AE^1.67/(Z^0.89ρ)（EはkeV）では、Si（A=28.0850、Z=14.0000、ρ=2.3300 g/cm³）の飛程は5.0000 keVで0.4669 µm、10.0000 keVで1.4858 µm、20.0000 keVで4.7282 µm、30.0000 keVで9.3061 µmです。エネルギーを2.0000倍にすると飛程は2^1.67=3.1821倍で、E²の4.0000倍ではありません。20.0000 keVの物質別ではC（A=12.0110、Z=6.0000、ρ=2.2600）が4.4314 µm、Siが4.7282 µm、Feが1.6044 µm、Au（A=196.9700、Z=79.0000、ρ=19.3000）が0.8582 µmです。重く密度の高いAuでは、Zが大きいにもかかわらず飛程は短くなります。像の空間分解能は、信号がこのµmの体積のどこから出てくるかで決まります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Si飛程</td><td>5keVで0.4669、10keVで1.4858、20keVで4.7282、30keVで9.3061 µm</td><td>0.0276AE^1.67/(Z^0.89ρ)</td></tr><tr><td>物質別飛程（20keV）</td><td>C4.4314、Si4.7282、Fe1.6044、Au0.8582 µm</td><td>重く密度が高いほど短い</td></tr><tr><td>エネルギーの効き方</td><td>2倍で3.1821倍</td><td>E^1.67、E²ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semAuditMap-range" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="相互作用体積の監査。Si飛程は0.4669・1.4858・4.7282µm、C4.4314・Si4.7282・Au0.8582µm、Si30keV9.3061µm・倍率3.1821・Fe1.6044µm。"></svg>
+<script type="application/json" id="scene-semAuditMap-range">{"type": "semAuditMap", "vKv": 20, "alphaMrad": 5, "csMm": 1, "probeNm": 5, "iNA": 1, "dwellUs": 10, "phase": "range"}</script>
+<p>相互作用体積の監査を監査します。決め手は「飛程はE^1.67でµm級」ことです。4.7282 µmと0.8582 µmという判定が監査点です。監査の手順は「密度ρを入れたか」です。次の④では、SE/BSE信号と脱出深さを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：Si飛程は20.0000 keVで4.7282 µm、Auは0.8582 µmです。次の④では、SE/BSE信号と脱出深さ・Zコントラストを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Si飛程は5.0000keVで0.4669µm・10.0000keVで1.4858µm・20.0000keVで4.7282µm・30.0000keVで9.3061µm、20.0000keVでC4.4314µm・Fe1.6044µm・Au0.8582µm、エネルギー2.0000倍で飛程3.1821倍を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ SE/BSE信号と脱出深さ・Zコントラストの監査：表面はnm、組成はµm</h2>
+<p>SE/BSE信号と脱出深さ・Zコントラストを監査します。二次電子（SE）はエネルギーが低く、深さdで生じても表面まで出てこられる割合はexp(-d/λesc)（λesc=2.0000 nmのモデル）で減ります。d=2.0000 nmで0.3679、5.0000 nmで0.0821、10.0000 nmで0.0067しか残りません。だからSE像は表面数nmの凹凸に敏感です。一方、反射電子（BSE）と特性X線はµmの相互作用体積から出てきます。BSE係数のモデルη=-0.0254+0.0160Z-0.000186Z²+0.00000083Z³では、C（Z=6.0000）で0.0641、Si（Z=14.0000）で0.1644、Fe（Z=26.0000）で0.2795、Au（Z=79.0000）で0.4870です。AuとCのη比は7.5994倍で、Z比13.1667倍には比例せず飽和します。SEが表面、BSEが組成（平均Z）、X線が元素を切り分けるのがSEMの核心です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>SE脱出割合</td><td>d=2nmで0.3679、5nmで0.0821、10nmで0.0067</td><td>exp(-d/2nm)</td></tr><tr><td>BSE係数η</td><td>C0.0641、Si0.1644、Fe0.2795、Au0.4870</td><td>η(Z)多項式モデル</td></tr><tr><td>η比とZ比</td><td>η比7.5994倍、Z比13.1667倍</td><td>比例せず飽和する</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semAuditMap-signal" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="SE/BSE信号と脱出深さの監査。脱出は0.3679・0.0821・0.0067、ηはC0.0641・Si0.1644・Au0.4870、ηFe0.2795・η比7.5994・Z比13.1667。"></svg>
+<script type="application/json" id="scene-semAuditMap-signal">{"type": "semAuditMap", "vKv": 20, "alphaMrad": 5, "csMm": 1, "probeNm": 5, "iNA": 1, "dwellUs": 10, "phase": "signal"}</script>
+<p>SE/BSE信号と脱出深さの監査を監査します。決め手は「SEはnm、BSE/X線はµm」ことです。0.0067と7.5994倍という判定が監査点です。監査の手順は「脱出深さを信号ごとに分けたか」です。次の⑤では、EDS過電圧と計数・走査を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：SE脱出はd=10.0000 nmで0.0067、ηはAuで0.4870です。次の⑤では、EDS過電圧と計数・走査を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ SE脱出はd=2.0000nmで0.3679・5.0000nmで0.0821・10.0000nmで0.0067、ηはC0.0641・Si0.1644・Fe0.2795・Au0.4870、η比7.5994倍はZ比13.1667倍に比例しないことを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ EDS過電圧と計数・走査の監査：電圧は元素ごとに、SNRは平方根で</h2>
+<p>EDS過電圧と計数・走査を監査します。特性X線を励起するには加速電圧が吸収端エネルギーEcを超える必要があり、過電圧U=E0/Ecが目安です。Si K端1.8390 keVでは20.0000 kVでU=10.8755と高すぎて発生体積が深くなり、5.0000 kVでU=2.7189と最適な2.0000から3.0000の範囲に入ります。Fe K端7.1120 keVでは20.0000 kVでU=2.8121、10.0000 kVでU=1.4061、5.0000 kVではU=0.7030でFe K線はまったく励起できません。計数のSNR=S/√(S+B)はS=10000.0000、B=2500.0000で89.4427、S=100.0000、B=25.0000で8.9443となり、計数100.0000倍でSNRは10.0000倍です。走査側ではプローブ電流1.0000 nA、滞留10.0000 µsで画素あたり電子数は62415.0907個、ショットSNRは249.8301です。滞留0.1000 µsでは624.1509個でSNR24.9830、電流100.0000 pA・滞留10.0000 µsでは6241.5091個でSNR79.0032です。1024×1024画素・滞留10.0000 µsのフレームは10.4858 s（1行10.2400 ms）です。視野幅10.0000 µmでは画素は9.7656 nm、表示幅100.0000 mmとの比で倍率は10000.0000倍です。視野1.0000 µmでは倍率100000.0000倍・画素0.9766 nmとなり、プローブ径5.0000 nmより細かい画素は空倍率です。1.0000 nAを直径5.0000 nmに絞った電流密度は5092.9582 A/cm²です。試料傾斜の短縮はcosで、30.0000°で0.8660、45.0000°で0.7071、60.0000°で0.5000です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>過電圧U</td><td>Si20kVで10.8755、Si5kVで2.7189、Fe20kVで2.8121、Fe10kVで1.4061</td><td>U=E0/Ec</td></tr><tr><td>EDS計数SNR</td><td>89.4427と8.9443</td><td>S/√(S+B)、100倍で10倍</td></tr><tr><td>画素電子数とSNR</td><td>62415.0907個で249.8301、624.1509個で24.9830</td><td>N=It/e、SNR=√N</td></tr><tr><td>フレーム・画素・倍率</td><td>10.4858 s、9.7656 nm、10000.0000倍</td><td>1024×1024、視野10µm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semAuditMap-edsScan" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="EDS過電圧と計数・走査の監査。Uは10.8755・2.7189・2.8121、SNRは89.4427・8.9443・249.8301、フレーム10.4858s・画素9.7656nm・SNR79.0032。"></svg>
+<script type="application/json" id="scene-semAuditMap-edsScan">{"type": "semAuditMap", "vKv": 20, "alphaMrad": 5, "csMm": 1, "probeNm": 5, "iNA": 1, "dwellUs": 10, "phase": "edsScan"}</script>
+<p>EDS過電圧と計数・走査の監査を監査します。決め手は「Uは元素ごと、SNRは平方根」ことです。2.7189と249.8301という判定が監査点です。監査の手順は「Ecと比べたか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：UはFe20.0000 kVで2.8121、画素SNRは249.8301、フレームは10.4858 sです。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ UはSi20.0000kVで10.8755・Si5.0000kVで2.7189・Fe20.0000kVで2.8121・Fe10.0000kVで1.4061、EDS SNRは89.4427と8.9443、電子数は62415.0907個でSNR249.8301・624.1509個で24.9830・6241.5091個で79.0032、フレーム10.4858s・画素9.7656nm・倍率10000.0000倍、電流密度5092.9582A/cm²、傾斜短縮0.8660・0.7071・0.5000を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：1/αとα³・E^1.67・飽和・指数の形</h2>
+<p>グラフを監査します。Aは回折円板-α図で、α=5.0000 mradで1.0478 nm、10.0000 mradで0.5239 nm、20.0000 mradで0.2619 nmと1/αで減り、破線は球面収差α³の線です。BはSi飛程-エネルギー図で、5.0000 keVで0.4669 µm、10.0000 keVで1.4858 µm、20.0000 keVで4.7282 µmとE^1.67で増え、破線はE²の誤りの線です。Cはη-Z図で、C0.0641、Fe0.2795、Au0.4870と飽和しながら増え、破線はZ比例の誤りの線です。DはSE脱出-深さ図で、d=2.0000 nmで0.3679、5.0000 nmで0.0821、10.0000 nmで0.0067と指数で減ります。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 回折円板-α</td><td>1.0478・0.5239・0.2619 nm</td><td>1/α、破線はα³</td></tr><tr><td>B: Si飛程-E</td><td>0.4669・1.4858・4.7282 µm</td><td>E^1.67、破線はE²の誤り</td></tr><tr><td>C: η-Z</td><td>0.0641・0.2795・0.4870</td><td>飽和、破線はZ比例の誤り</td></tr><tr><td>D: SE脱出-d</td><td>0.3679・0.0821・0.0067</td><td>指数で減少</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは回折円板（1.0478・0.5239・0.2619）、BはSi飛程（0.4669・1.4858・4.7282）、Cはη（0.0641・0.2795・0.4870）、DはSE脱出（0.3679・0.0821・0.0067）。"></svg>
+<script type="application/json" id="scene-semAuditMap-graph">{"type": "semAuditMap", "vKv": 20, "alphaMrad": 5, "csMm": 1, "probeNm": 5, "iNA": 1, "dwellUs": 10, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの1/αとα³、BのE^1.67、Cの飽和、Dの指数の判定が監査点です。監査の手順は「破線が誤りの線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点1.0478 nm、Bの点4.7282 µm、Cの点0.4870、Dの点0.3679です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは回折円板1.0478・0.5239・0.2619nmの1/α、BはSi飛程0.4669・1.4858・4.7282µmのE^1.67、Cはη0.0641・0.2795・0.4870の飽和、DはSE脱出0.3679・0.0821・0.0067の指数を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：λ・比例・倍率の取り違え</h2>
+<p>罠を監査します。罠①は分解能をλ=0.0086 nmとみなすことです。正しくは回折円板だけでも1.0478 nmです。罠②は20.0000 kVで非相対論λ=8.6721 pmを使うことです。正しくは8.5885 pmです。罠③は飛程をE²で見積もってSi10.0000 keVを1.1820 µmとすることです。正しくはE^1.67で1.4858 µmです。罠④はSEが相互作用体積全体から出るとみなすことです。深さ10.0000 nmの脱出割合は1.0000ではなく0.0067です。罠⑤はηがZに比例するとみなしてAuを0.8438とすることです。正しくは飽和して0.4870です。罠⑥はEDSでは高kVが常に良いとみなすことです。SiではU=10.8755よりU=2.7189の方が発生体積が浅く有利です。罠⑦は倍率を上げれば分解能が上がるとみなすことです。画素0.9766 nmはプローブ径5.0000 nmより細かく、空倍率です。罠⑧は滞留100.0000倍でSNRも100.0000倍の2498.3012になるとみなすことです。正しくは平方根で249.8301です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①分解能=λ</td><td>0.0086（正1.0478）</td><td>nm</td></tr><tr><td>②非相対論λ</td><td>8.6721（正8.5885）</td><td>pm、20kV</td></tr><tr><td>③飛程はE²</td><td>1.1820（正1.4858）</td><td>Si10keV、µm</td></tr><tr><td>④SEは全体積</td><td>1.0000（正0.0067）</td><td>d=10nmの脱出割合</td></tr><tr><td>⑤ηはZに比例</td><td>0.8438（正0.4870）</td><td>Auのη</td></tr><tr><td>⑥高kVが常に良い</td><td>10.8755（正2.7189）</td><td>SiのU</td></tr><tr><td>⑦空倍率</td><td>0.9766（正5.0000）</td><td>画素nm対プローブnm</td></tr><tr><td>⑧滞留とSNR</td><td>2498.3012（正249.8301）</td><td>SNR</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.0086対1.0478、②8.6721対8.5885、③1.1820対1.4858、④1.0000対0.0067、⑤0.8438対0.4870、⑥10.8755対2.7189、⑦0.9766対5.0000、⑧2498.3012対249.8301。"></svg>
+<script type="application/json" id="scene-semAuditMap-trap">{"type": "semAuditMap", "vKv": 20, "alphaMrad": 5, "csMm": 1, "probeNm": 5, "iNA": 1, "dwellUs": 10, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。λ・比例・倍率という取り違えの種類の往復が監査点です。監査の手順は「円板と脱出深さと平方根を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは0.0086・8.6721、正しい値は1.0478・8.5885です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 分解能=λ0.0086nm（正1.0478nm）、非相対論λ8.6721pm（正8.5885pm）、飛程はE²で1.1820µm（正1.4858µm）、SEは全体積1.0000（正0.0067）、ηはZに比例0.8438（正0.4870）、高kVが常に良いU10.8755（正2.7189）、空倍率0.9766nm（正5.0000nm）、滞留とSNR2498.3012（正249.8301）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：飛程からEへ、SNRから滞留へ、画素から視野へ戻る</h2>
+<p>逆算測定を監査します。Siの飛程が4.7282 µmと見積もられたとき、Kanaya–Okayama式を逆に解くとE=20.0000 keVと戻ります。画素SNRが249.8301と測られたとき、電子数はSNR²=62415.0907個、電流1.0000 nAでは滞留は10.0000 µsと逆算します。画素が9.7656 nmで1024画素なら視野幅は10.0000 µm、表示幅100.0000 mmとの比で倍率は10000.0000倍です。往復で元の条件に戻ることが監査です。ただし飛程からの逆算は物質（A、Z、ρ）が既知であることが前提で、未知の物質ではEと物質を分離できません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Eの逆算</td><td>飛程4.7282 µm→20.0000 keV</td><td>KO式を逆に解く</td></tr><tr><td>滞留の逆算</td><td>SNR249.8301→電子数62415.0907個→10.0000 µs</td><td>N=SNR²、t=Ne/I</td></tr><tr><td>視野の逆算</td><td>画素9.7656 nm×1024→10.0000 µm</td><td>倍率10000.0000倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。飛程4.7282µm・SNR249.8301・画素9.7656nm、逆算E20.0000keV・滞留10.0000µs・視野10.0000µm、電子数62415.0907・倍率10000.0000・U2.8121。"></svg>
+<script type="application/json" id="scene-semAuditMap-inverse">{"type": "semAuditMap", "vKv": 20, "alphaMrad": 5, "csMm": 1, "probeNm": 5, "iNA": 1, "dwellUs": 10, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。飛程からEへ戻る往復が監査点です。監査の手順は「物質が既知という前提を言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のEは20.0000 keV、滞留は10.0000 µs、視野は10.0000 µmです。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 飛程4.7282µmからE=20.0000keV、SNR249.8301から電子数62415.0907個・滞留10.0000µs、画素9.7656nmから視野10.0000µm・倍率10000.0000倍を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：低kVは表面感度と励起不可を連れてくる</h2>
+<p>変化と極限を監査します。加速電圧を1.0000 kVまで下げるとλは38.7640 pmに伸びますが、Si飛程は20.0000 kVの(1/20)^1.67=0.0067倍、すなわち0.0318 µmまで縮み、相互作用体積が表面に寄って表面感度が上がります。帯電しやすい試料でも有利です。物質を変えると20.0000 keVの飛程はAu0.8582 µm、C4.4314 µm、Si4.7282 µmと動き、重く密度の高い物質ほど浅く止まります。元素側の極限では、5.0000 kVではFe K端7.1120 keVに対してU=0.7030でFe K線は励起できず、10.0000 kVでU=1.4061、20.0000 kVでU=2.8121と初めて最適域に入ります。低kVは表面感度を上げますが、励起できる元素を狭めます。どの量を動かしても、λ・飛程R・η・Uという橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>1kVの変化</td><td>λ38.7640 pm、Si飛程0.0318 µm</td><td>(1/20)^1.67=0.0067倍</td></tr><tr><td>物質の変化</td><td>Au0.8582、C4.4314、Si4.7282 µm</td><td>20keVの飛程</td></tr><tr><td>Fe K線の極限</td><td>Uは5kVで0.7030、10kVで1.4061、20kVで2.8121</td><td>5kVでは励起不可</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。λ38.7640pm・Si飛程0.0318µm・λ8.5885pm、Au0.8582・C4.4314・Si4.7282µm、Uは0.7030・1.4061・2.8121。"></svg>
+<script type="application/json" id="scene-semAuditMap-vary">{"type": "semAuditMap", "vKv": 20, "alphaMrad": 5, "csMm": 1, "probeNm": 5, "iNA": 1, "dwellUs": 10, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。1.0000 kVで飛程0.0318 µmという判定と、U=0.7030の往復が監査点です。監査の手順は「電圧・物質・元素のどれを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：電子プローブと相互作用体積と信号の脱出深さが表面・組成・元素を切り分けます。λと収差がプローブを決め、飛程が体積を決め、脱出深さが信号の出所を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 1.0000kVでλ38.7640pm・Si飛程0.0318µm（0.0067倍）、20.0000keVの飛程はAu0.8582µm・C4.4314µm・Si4.7282µm、Fe K線のUは5.0000kVで0.7030（励起不可）・10.0000kVで1.4061・20.0000kVで2.8121を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：走査電子顕微鏡（SEM）を監査しました。②電子波長とプローブでは、分解能はλではなく収差との釣り合いで決まることを見ました。③相互作用体積では、電子はµmの体積で止まることを見ました。④SE/BSE信号と脱出深さでは、表面はnm、組成はµmの信号で読むことを見ました。⑤EDS過電圧と計数・走査では、電圧は元素ごとに、SNRは平方根で効くことを見ました。⑥グラフでは、1/αとα³・E^1.67・飽和・指数の形を見ました。⑦罠では、λ・比例・倍率など8つの取り違えを数値で見ました。⑧逆算では、飛程からEへ、SNRから滞留へ、画素から視野へ戻る往復を見ました。⑨変化と極限では、低kVが表面感度と励起不可を連れてくることを見ました。電子プローブと相互作用体積と信号の脱出深さが表面・組成・元素を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="afm-audit-map.html">組み合わせ問題NV：切り分けマップ第207問 原子間力顕微鏡（AFM）の監査——カンチレバーのばね定数と力勾配と接触圧が凹凸と物性を切り分ける：切り分けマップ→カンチレバー共振の監査→静的たわみ・vdW力勾配の監査→FM周波数シフト・Hertz接触圧の監査→タッピング・熱・毛管・走査の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NVとは違い、NVは機械的な探針の力と力勾配と接触圧が凹凸と物性を切り分ける監査で、本問は電子プローブと相互作用体積と脱出深さが表面・組成・元素を切り分ける監査です。探針・プローブで表面を走査する点は共通です）</p>
+<p>前問：<a href="afm-audit-map.html">組み合わせ問題NV：切り分けマップ第207問 原子間力顕微鏡（AFM）の監査——カンチレバーのばね定数と力勾配と接触圧が凹凸と物性を切り分ける：切り分けマップ→カンチレバー共振の監査→静的たわみ・vdW力勾配の監査→FM周波数シフト・Hertz接触圧の監査→タッピング・熱・毛管・走査の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSemAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
