@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OY：切り分けマップ第236問 露点湿度計（冷却鏡式）の監査——鏡面温度・飽和水蒸気圧・相対湿度を切り分ける：切り分けマップ→飽和水蒸気圧と鏡面平衡の監査→相対湿度と飽和不足の監査→絶対湿度・混合比の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>冷却鏡式の露点湿度計を監査します。設定は与件・モデル値として明記します。気温は25.0000 °C、鏡面で凝結と蒸発がつり合った温度（露点）はTd=15.0000 °C、気圧はp=1013.2500 hPaです。求めるものは、(1) 飽和水蒸気圧と鏡面平衡、(2) 相対湿度と飽和不足、(3) 絶対湿度・混合比・比湿、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、実際の水蒸気圧eは<strong>17.0405 hPa</strong>、相対湿度RHは<strong>53.7991 %</strong>です。核心は、<strong>鏡が直接測るのは露点Td（したがってe）であって、RHには気温が、絶対量には温度と気圧が別に要る</strong>という切り分けです。OXとは違い、OXはNTCサーミスタで抵抗が指数関数で急に下がり感度が負で大きく、リード線誤差とB定数公差の効き方が温度で大きく変わることを切り分けなければ真の温度に戻れないことの監査で、本問は冷却鏡式露点湿度計で、鏡面温度が露点Tdとeを決め、気温と気圧を切り分けなければRHと絶対量に戻れないことの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「RH 53.7991 %は空気の質量の53.7991 %が水蒸気だ」</strong>という思い込みです。比湿は10.5275 g/kg、質量の割合では1.0528 %にすぎません。2つ目は、<strong>「露点が分かればRHも分かる」</strong>という思い込みです。Td=15.0000 °Cのまま気温が30.0000 °Cになれば、RHは40.1371 %へ下がります。3つ目は、<strong>「0 °C以下でも鏡の温度を水の式へ入れればよい」</strong>という思い込みです。-10.0000 °Cでは氷面の飽和水蒸気圧2.5987 hPaと過冷却水面の2.8677 hPaが違い、鏡に付くのは霜で、測るのは霜点です。</p>
+
+<p><strong>モデルの明記：</strong>飽和水蒸気圧は水面上のMagnus式 es(T)=6.112 exp(17.67T/(T+243.5)) hPa（Tは摂氏）とします。氷面では es_ice(T)=6.112 exp(22.46T/(T+272.62)) hPaを使います。鏡面温度がTdに等しいのは、清浄な鏡の上で凝結と蒸発がつり合った平衡状態のときだけです。汚れや速すぎる冷却は読みを偏らせます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>飽和水蒸気圧</td><td>es(25)=31.6743 hPa、es(15)=17.0405 hPa</td><td>Magnus式（水面上）</td></tr>
+<tr><td>相対湿度</td><td>RH=53.7991 %、飽和不足14.6338 hPa</td><td>RH=es(Td)/es(気温)</td></tr>
+<tr><td>絶対量</td><td>絶対湿度12.3844 g/m3、混合比10.6395 g/kg</td><td>温度と気圧が要る</td></tr>
+<tr><td>不確かさ</td><td>RSS0.4723 pp（鏡と気温が各0.1000 K）</td><td>ppは百分率点</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="thermistor-audit-map.html">組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OXとは違い、OXはNTCサーミスタで抵抗が指数関数で急に下がり感度が負で大きく、リード線誤差とB定数公差の効き方が温度で大きく変わることを切り分けなければ真の温度に戻れないことの監査で、本問は冷却鏡式露点湿度計で、鏡面温度が露点Tdとeを決め、気温と気圧を切り分けなければRHと絶対量に戻れないことの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で飽和水蒸気圧と鏡面平衡を監査します。③で相対湿度と飽和不足を監査します。④で絶対湿度・混合比を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。TdとeとRHとwという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②飽和水蒸気圧と鏡面平衡の監査</td><td>es(T)=6.112 exp(17.67T/(T+243.5))</td><td>e17.0405 hPa</td><td>Td・e</td></tr>
+<tr><td>③相対湿度と飽和不足の監査</td><td>RH=es(Td)/es(気温)</td><td>RH53.7991 %</td><td>e・RH</td></tr>
+<tr><td>④絶対湿度・混合比の監査</td><td>rho_v=e/(Rv T)、w=0.622e/(p-e)</td><td>12.3844 g/m3</td><td>e・w</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>53.7991対1.0528</td><td>RH・w</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>d ln es/dT、RSS</td><td>RSS0.4723 pp</td><td>Td・RH</td></tr>
+<tr><td>⑦逆算測定</td><td>Magnus式の逆算</td><td>Td16.7054 °C</td><td>e・Td</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>気温・Td・気圧の変化</td><td>RH40.1371 %</td><td>RH・w</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>RH53.7991 %</td><td>Td・e・RH</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dewPointHygrometerAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。e17.0405、RH53.7991、絶対湿度12.3844、罠53.7991、不確かさ0.4723、逆算16.7054、変化40.1371、結論53.7991と橋渡し量の棒（Td・e・RH・w）。"></svg>
+<script type="application/json" id="scene-dewPointHygrometerAuditMap-map">{"type": "dewPointHygrometerAuditMap", "tAirC": 25, "tDewC": 15, "pHpa": 1013.25, "rv": 461.5, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 飽和水蒸気圧と鏡面平衡の監査：e=es(Td)</h2>
+<p>冷却鏡式では、鏡を冷やして表面に露が付き始め、凝結と蒸発がつり合う温度を読みます。その平衡温度が露点Td=15.0000 °Cであり、このとき実際の水蒸気圧eはTdでの飽和水蒸気圧に等しくなります。Magnus式（水面上）es(T)=6.112 exp(17.67T/(T+243.5)) hPaでは、es(0 °C)=6.1120 hPa、es(15 °C)=17.0405 hPa、es(20 °C)=23.3695 hPa、es(25 °C)=31.6743 hPa、es(30 °C)=42.4558 hPaです。したがってe=17.0405 hPa、気温25.0000 °Cでの飽和は31.6743 hPaで、飽和不足は14.6338 hPaです。鏡面温度がTdに等しいのは清浄な鏡の上の平衡のときだけであり、汚れや速すぎる冷却では読みが偏ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>飽和水蒸気圧</td><td>es(0)=6.1120 hPa、es(15)=17.0405 hPa、es(25)=31.6743 hPa</td><td>Magnus式（水面上）</td></tr>
+<tr><td>高温側の飽和</td><td>es(15)=17.0405 hPa、es(20)=23.3695 hPa、es(30)=42.4558 hPa</td><td>同尺度で比べる</td></tr>
+<tr><td>不足と実際</td><td>飽和不足14.6338 hPa、e=17.0405 hPa、es(25)=31.6743 hPa</td><td>不足=es(気温)-e</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dewPointHygrometerAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②飽和水蒸気圧と鏡面平衡の監査。es(0)6.1120・es(15)17.0405・es(25)31.6743、es(20)23.3695・es(30)42.4558、飽和不足14.6338。"></svg>
+<script type="application/json" id="scene-dewPointHygrometerAuditMap-relation">{"type": "dewPointHygrometerAuditMap", "tAirC": 25, "tDewC": 15, "pHpa": 1013.25, "rv": 461.5, "phase": "relation"}</script>
+<p>② 飽和水蒸気圧と鏡面平衡の監査を監査します。決め手は鏡が測るのがTdであり、e=es(Td)で橋渡しされることです。「e=es(Td)」という判定が監査点です。監査の手順は「Magnus式が水面上の式であることを言ったか、鏡面平衡の条件を言ったか」です。次の③では、相対湿度と飽和不足を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：eは17.0405 hPa、es(25 °C)は31.6743 hPa、飽和不足は14.6338 hPaです。次の③では、相対湿度と飽和不足を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② es(0)=6.1120hPa、es(15)=17.0405hPa、es(20)=23.3695hPa、es(25)=31.6743hPa、es(30)=42.4558hPa、e=17.0405hPa、飽和不足14.6338hPaを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 相対湿度と飽和不足の監査：RHには気温が要る</h2>
+<p>相対湿度はRH=e/es(気温)=es(Td)/es(気温)です。本問では17.0405/31.6743でRH=53.7991 %、飽和不足は31.6743-17.0405=14.6338 hPa、露点差（気温-Td）は10.0000 Kです。RHは飽和に対する割合であって、水蒸気の絶対量でも空気の質量割合でもありません。鏡だけではTdとeまでしか決まらず、RHには気温25.0000 °Cが別に要ります。なお露点差10.0000 Kに125 m/Kを掛けた1250 mは持ち上げ凝結高度の粗い近似にすぎず、厳密な値として使ってはいけません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>圧力の比較</td><td>e=17.0405 hPa、es(25)=31.6743 hPa、飽和不足14.6338 hPa</td><td>RH=e/es(気温)</td></tr>
+<tr><td>相対湿度</td><td>RH=53.7991 %、100-RH=46.2009 %、逆算目標60.0000 %</td><td>同尺度で比べる</td></tr>
+<tr><td>温度の比較</td><td>露点差10.0000 K、Td=15.0000 °C、気温25.0000 °C</td><td>露点差=気温-Td</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dewPointHygrometerAuditMap-rh" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③相対湿度と飽和不足の監査。e17.0405・es(25)31.6743・飽和不足14.6338hPa、RH53.7991%、露点差10.0000K。"></svg>
+<script type="application/json" id="scene-dewPointHygrometerAuditMap-rh">{"type": "dewPointHygrometerAuditMap", "tAirC": 25, "tDewC": 15, "pHpa": 1013.25, "rv": 461.5, "phase": "rh"}</script>
+<p>③ 相対湿度と飽和不足の監査を監査します。決め手はRHが飽和に対する割合であり、気温なしでは決まらないことです。「RHには気温が要る」という判定が監査点です。監査の手順は「RHを質量割合や絶対量と取り違えていないか、凝結高度の近似を粗い近似と言ったか」です。次の④では、絶対湿度・混合比を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：RHは53.7991 %、飽和不足は14.6338 hPa、露点差は10.0000 Kです。次の④では、絶対湿度・混合比を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ RH=53.7991%、飽和不足14.6338hPa、露点差10.0000K、凝結高度の粗い近似1250mを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 絶対湿度・混合比の監査：絶対量には温度と気圧が要る</h2>
+<p>絶対湿度はrho_v=e/(Rv T)で、Rv=461.5 J/(kg・K)、T=298.1500 Kです。e=1704.0485 Paを入れるとrho_v=12.3844 g/m3、25.0000 °Cで飽和していれば23.0197 g/m3です。混合比はw=0.622e/(p-e)=10.6395 g/kg、比湿はq=0.622e/(p-0.378e)=10.5275 g/kgで、質量割合では1.0528 %です。wとqは分母が違うので取り違えてはいけません。絶対湿度には温度が、混合比にはさらに気圧p=1013.2500 hPaが要ります。RH 53.7991 %という割合と、10.6395 g/kgという絶対量は別の量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>絶対湿度</td><td>12.3844 g/m3、飽和25 °Cで23.0197 g/m3</td><td>rho_v=e/(Rv T)</td></tr>
+<tr><td>混合比と比湿</td><td>w=10.6395 g/kg、q=10.5275 g/kg、800 hPaでw=13.5373 g/kg</td><td>分母が違う</td></tr>
+<tr><td>気圧の内訳</td><td>e=17.0405 hPa、p-e=996.2095 hPa、p=1013.2500 hPa</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dewPointHygrometerAuditMap-absolute" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④絶対湿度・混合比の監査。絶対湿度12.3844・飽和23.0197g/m3、w10.6395・q10.5275g/kg、p1013.2500hPa。"></svg>
+<script type="application/json" id="scene-dewPointHygrometerAuditMap-absolute">{"type": "dewPointHygrometerAuditMap", "tAirC": 25, "tDewC": 15, "pHpa": 1013.25, "rv": 461.5, "phase": "absolute"}</script>
+<p>④ 絶対湿度・混合比の監査を監査します。決め手は絶対量には温度と気圧が要り、RHの割合とは別であることです。「絶対量には温度と気圧が要る」という判定が監査点です。監査の手順は「wとqの分母を区別したか、eをPaへ直したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：絶対湿度は12.3844 g/m3、wは10.6395 g/kg、qは10.5275 g/kgです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 絶対湿度12.3844g/m3、飽和23.0197g/m3、w10.6395g/kg、q10.5275g/kg、質量割合1.0528%を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：割合と絶対量と霜点の取り違え</h2>
+<p>罠を監査します。罠①はRHを質量割合とみなすことです。53.7991 %と読めますが、質量割合は1.0528 %です。罠②はTd/気温=15/25でRHとすることです。60.0000 %となり、正しくは53.7991 %です。罠③は飽和不足をeとみなすことです。14.6338 hPaとなり、正しくは17.0405 hPaです。罠④はes(25 °C)をeとみなすことです。31.6743 hPa（RH 100 %）となり、正しくは17.0405 hPaです。罠⑤は-10.0000 °Cの氷面に水面の式を使うことです。2.8677 hPaとなり、正しい氷面の値は2.5987 hPa、比は0.9062です。鏡に付くのは霜であり、測るのは露点ではなく霜点なので、水の式へ無批判に入れてはいけません。罠⑥は鏡が汚れや速すぎる冷却で14.0000 °Cに偏ることです。RHは50.4316 %と読み、正しくは53.7991 %です。鏡面温度がTdに等しいのは清浄な鏡の上の平衡のときだけです。罠⑦は気圧800.0000 hPaでRHを圧力比で縮めることです。42.4765 %となり、正しくは53.7991 %のままです。罠⑧はwとqを取り違えることです。10.5275 g/kgとなり、正しいwは10.6395 g/kgです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①RHは質量%</td><td>53.7991（正1.0528）</td><td>%</td></tr>
+<tr><td>②Td/気温の比</td><td>60.0000（正53.7991）</td><td>%</td></tr>
+<tr><td>③不足をeとする</td><td>14.6338（正17.0405）</td><td>hPa</td></tr>
+<tr><td>④es(25)をeとする</td><td>31.6743（正17.0405）</td><td>hPa</td></tr>
+<tr><td>⑤氷に水の式</td><td>2.8677（正2.5987）</td><td>hPa、-10 °C、比0.9062</td></tr>
+<tr><td>⑥鏡が14 °Cに偏る</td><td>50.4316（正53.7991）</td><td>%</td></tr>
+<tr><td>⑦圧力比でRH縮小</td><td>42.4765（正53.7991）</td><td>%、800 hPa</td></tr>
+<tr><td>⑧wとqの取違え</td><td>10.5275（正10.6395）</td><td>g/kg</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dewPointHygrometerAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①53.7991対1.0528、②60.0000対53.7991、③14.6338対17.0405、④31.6743対17.0405、⑤2.8677対2.5987、⑥50.4316対53.7991、⑦42.4765対53.7991、⑧10.5275対10.6395。"></svg>
+<script type="application/json" id="scene-dewPointHygrometerAuditMap-traps">{"type": "dewPointHygrometerAuditMap", "tAirC": 25, "tDewC": 15, "pHpa": 1013.25, "rv": 461.5, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は割合・絶対量・霜点という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「0 °C以下で霜点と露点を区別したか、鏡面平衡の条件を言ったか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは53.7991・60.0000・2.8677、正しいRHは53.7991 %です。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ RHを質量%とみなして53.7991（正1.0528）、Td/気温で60.0000（正53.7991）、不足をeとして14.6338（正17.0405）、es(25)をeとして31.6743、氷に水の式で2.8677（正2.5987、比0.9062）、鏡の偏りで50.4316、圧力比で42.4765、wとqの取違えで10.5275（正10.6395）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：温度0.1 KでRHは約0.47 pp動く</h2>
+<p>感度を監査します。Magnus式の対数微分はd ln es/dT=17.67×243.5/(T+243.5)²で、15.0000 °Cで6.4389 %/K、25.0000 °Cで5.9682 %/Kです。したがってdRH/dTd=+3.4641 pp/K、dRH/d気温=-3.2109 pp/Kです。ここでppは百分率点（パーセンテージポイント）です。鏡面温度と気温の不確かさが各0.1000 Kなら、寄与は0.3464 ppと0.3211 pp、二乗和の平方根は0.4723 ppです。符号が逆であることも監査点で、Tdが上がればRHは上がり、気温が上がればRHは下がります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>飽和の感度</td><td>15 °Cで6.4389 %/K、25 °Cで5.9682 %/K</td><td>d ln es/dT</td></tr>
+<tr><td>RHの感度</td><td>dRH/dTd=+3.4641 pp/K、dRH/d気温=-3.2109 pp/K</td><td>符号が逆</td></tr>
+<tr><td>RSS</td><td>鏡0.3464 pp、気温0.3211 pp、RSS0.4723 pp</td><td>各0.1000 K、二乗和の平方根</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dewPointHygrometerAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度・不確かさの監査。感度6.4389・5.9682%/K、dRH/dTd3.4641・dRH/d気温3.2109pp/K、RSS0.4723pp。"></svg>
+<script type="application/json" id="scene-dewPointHygrometerAuditMap-uncertainty">{"type": "dewPointHygrometerAuditMap", "tAirC": 25, "tDewC": 15, "pHpa": 1013.25, "rv": 461.5, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手はTdと気温でRH感度の符号が逆になることです。「温度0.1 KでRHは約0.47 pp動く」という判定が監査点です。監査の手順は「ppが百分率点であることを言ったか、誤差を二乗和で合成したか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：感度は6.4389 %/Kと5.9682 %/K、RSSは0.4723 ppです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度6.4389%/Kと5.9682%/K、dRH/dTd=+3.4641pp/K、dRH/d気温=-3.2109pp/K、寄与0.3464ppと0.3211pp、RSS0.4723ppを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：Magnus式を逆に解いてTdへ戻る</h2>
+<p>逆算測定を監査します。Magnus式を解くとTd=243.5 ln(e/6.112)/(17.67-ln(e/6.112))です。気温25.0000 °CでRH=60.0000 %ならe=19.0046 hPa、逆算するとTd=16.7054 °Cです。往復として、RH=40.0000 %ではe=12.6697 hPaからTd=10.4776 °C、本問のe=17.0405 hPaからはTd=15.0000 °C、Td=20.0000 °CではRH=73.7806 %です。RHからTdへ戻るには気温が要り、対数で戻す往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>RHから戻したe</td><td>RH40 %で12.6697 hPa、本問17.0405 hPa、RH60 %で19.0046 hPa</td><td>e=RH×es(気温)</td></tr>
+<tr><td>逆算したTd</td><td>RH40 %から10.4776 °C、本問15.0000 °C、RH60 %から16.7054 °C</td><td>Magnus式の逆算</td></tr>
+<tr><td>Tdの往復</td><td>15.0000 °C、16.7054 °C、20.0000 °C</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dewPointHygrometerAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。e12.6697・17.0405・19.0046hPa、Td10.4776・15.0000・16.7054°C、Td20.0000°C。"></svg>
+<script type="application/json" id="scene-dewPointHygrometerAuditMap-inverse">{"type": "dewPointHygrometerAuditMap", "tAirC": 25, "tDewC": 15, "pHpa": 1013.25, "rv": 461.5, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は対数でTdへ戻す往復であり、RHだけでは気温なしにTdへ戻れないことです。「Magnus式を逆に解いてTdへ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか、気温を使ったか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：RH60.0000 %からe=19.0046 hPa、Td=16.7054 °Cです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ RH60%でe=19.0046hPaからTd=16.7054°C、RH40%でe=12.6697hPaからTd=10.4776°C、本問へ15.0000°Cと戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：気温・Td・気圧で効き方が違う</h2>
+<p>変化を監査します。(a) 気温だけ30.0000 °Cへ上がりTd=15.0000 °Cのままなら、eは同じ17.0405 hPaでもes(30 °C)=42.4558 hPaへ増えるのでRHは40.1371 %へ下がります。絶対的な水の量はほぼ同じでもRHは下がります。(b) Tdが20.0000 °Cへ上がればRH=73.7806 %、絶対湿度は16.9841 g/m3です。(c) 気圧だけ800.0000 hPaへ下がりe・Td・気温が同じなら、RHは53.7991 %のまま変わりませんが、混合比はw=13.5373 g/kgへ増えます。RHは固定したeと気温では気圧によらず、混合比は気圧によります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>RHの変化</td><td>本問53.7991 %、気温30 °Cで40.1371 %、Td20 °Cで73.7806 %</td><td>同尺度で比べる</td></tr>
+<tr><td>絶対湿度の変化</td><td>12.3844 g/m3、Td20 °Cで16.9841 g/m3、飽和23.0197 g/m3</td><td>同尺度で比べる</td></tr>
+<tr><td>気圧と混合比</td><td>w=10.6395 g/kg、800 hPaで13.5373 g/kg、q=10.5275 g/kg</td><td>RHは不変、wは変わる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dewPointHygrometerAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。RH53.7991・40.1371・73.7806%、絶対湿度12.3844・16.9841g/m3、w10.6395・13.5373g/kg。"></svg>
+<script type="application/json" id="scene-dewPointHygrometerAuditMap-vary">{"type": "dewPointHygrometerAuditMap", "tAirC": 25, "tDewC": 15, "pHpa": 1013.25, "rv": 461.5, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は気温・Td・気圧でRHと混合比への効き方が違うことです。「気温・Td・気圧で効き方が違う」という判定が監査点です。監査の手順は「何を固定した変化かを言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：気温30.0000 °CでRHは40.1371 %、800.0000 hPaでwは13.5373 g/kgです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 気温30°CでRH40.1371%、Td20°CでRH73.7806%・絶対湿度16.9841g/m3、800hPaでRH不変53.7991%・w13.5373g/kgを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：鏡はTdとeを測り、RHには気温が要る</h2>
+<p>結論を監査します。見出し値はTd=15.0000 °C、e=17.0405 hPa、es(25 °C)=31.6743 hPa、RH=53.7991 %、飽和不足14.6338 hPaです。絶対湿度は12.3844 g/m3、混合比は10.6395 g/kg、比湿は10.5275 g/kg、不確かさのRSSは0.4723 ppです。冷却鏡が直接測るのはTd（したがってe）であり、RHには気温が、絶対湿度には温度が、混合比には温度と気圧が別に要ります。0 °C以下では霜点と露点の区別も要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>e=17.0405 hPa、es(25)=31.6743 hPa、飽和不足14.6338 hPa</td><td>結論の再掲</td></tr>
+<tr><td>RHの比較</td><td>本問53.7991 %、気温30 °Cで40.1371 %、Td20 °Cで73.7806 %</td><td>同尺度で比べる</td></tr>
+<tr><td>絶対量</td><td>絶対湿度12.3844 g/m3、w=10.6395 g/kg、q=10.5275 g/kg</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dewPointHygrometerAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。e17.0405・es(25)31.6743・飽和不足14.6338hPa、RH53.7991・40.1371・73.7806%、絶対湿度12.3844g/m3・w10.6395g/kg。"></svg>
+<script type="application/json" id="scene-dewPointHygrometerAuditMap-conclusion">{"type": "dewPointHygrometerAuditMap", "tAirC": 25, "tDewC": 15, "pHpa": 1013.25, "rv": 461.5, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はTd・e・RH・絶対量の再掲と往復の照合です。「鏡はTdとeを測り、RHには気温が要る」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：鏡面温度・飽和水蒸気圧・相対湿度を切り分けます。Tdとeが絶対量とRHへの往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Td=15.0000°C、e=17.0405hPa、RH=53.7991%、飽和不足14.6338hPa、絶対湿度12.3844g/m3、w=10.6395g/kg、RSS0.4723ppを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：冷却鏡式露点湿度計を監査しました。②飽和水蒸気圧と鏡面平衡では、e=es(Td)=17.0405 hPaであることを見ました。③相対湿度では、RH=53.7991 %に気温が要ることを見ました。④絶対湿度・混合比では、絶対量に温度と気圧が要ることを見ました。⑤罠では、割合と絶対量と霜点など8つの取り違えを数値で見ました。⑥感度・不確かさでは、RSS0.4723 ppを見ました。⑦逆算では、RH60.0000 %からTd=16.7054 °Cへ戻る往復を見ました。⑧変化では、気温・Td・気圧で効き方が違うことを見ました。⑨結論監査では、見出し値を往復で確かめました。鏡面温度・飽和水蒸気圧・相対湿度を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="thermistor-audit-map.html">組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OXとは違い、OXはNTCサーミスタで抵抗が指数関数で急に下がり感度が負で大きく、リード線誤差とB定数公差の効き方が温度で大きく変わることを切り分けなければ真の温度に戻れないことの監査で、本問は冷却鏡式露点湿度計で、鏡面温度が露点Tdとeを決め、気温と気圧を切り分けなければRHと絶対量に戻れないことの監査です。）</p>
+<p>前問：<a href="thermistor-audit-map.html">組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboDewPointHygrometerAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
