@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OH：切り分けマップ第219問 小角X線散乱（SAXS）の監査——散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける：切り分けマップ→qと散乱角・検出器位置の監査→GuinierとRgの監査→Kratky・相関ピーク・形状因子極小の監査→Porod則と界面の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OH：切り分けマップ第219問 小角X線散乱（SAXS）の監査——散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける：切り分けマップ→qと散乱角・検出器位置の監査→GuinierとRgの監査→Kratky・相関ピーク・形状因子極小の監査→Porod則と界面の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>小角X線散乱（SAXS）を監査します。設定は与件・モデル値として明記します。X線の波長はλ=0.1000 nm、試料と検出器の距離はL=2.00 m、粒子は半径R=5.00 nmの均一な球、検出器で測れる半径はr=2.00 mmから100 mmまでとします。求めるものは、(1) qと散乱角・検出器位置、(2) GuinierとRg、(3) Kratky・相関ピーク・形状因子極小、(4) Porod則と界面、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、q=0.2000 nm⁻¹での検出器半径は<strong>6.3662 mm</strong>、回転半径Rgは<strong>3.8730 nm</strong>、Kratkyピークは<strong>0.4472 nm⁻¹</strong>、相関距離dは<strong>10.0000 nm</strong>です。核心は、<strong>散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける</strong>という切り分けです。OGとは違い、OGはXAFSの吸収端と光電子波数とEXAFS振動周期による結合距離と配位数と乱れの切り分けの監査で、本問はSAXSのqとRgとdによる粒子サイズと構造の切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「q=(4π/λ)sinφ」</strong>という思い込みです。散乱角φに対して入るのはsin(φ/2)です。2つ目は、<strong>「Rg=R」</strong>という思い込みです。均一な球ではRg=√(3/5)R=3.8730 nmです。3つ目は、<strong>「d=1/q*」</strong>という思い込みです。相関距離はd=2π/q*=10.0000 nmです。</p>
+
+<p><strong>モデルの明記：</strong>q=(4π/λ)sin(φ/2)、検出器半径r=L tanφ、球のRg=√(3/5)R、Guinier則I/I0=exp(-q²Rg²/3)、球状粒子のKratkyピークはqRg=√3、相関ピークq*に対してd=2π/q*、球形状因子の第1極小はqR=4.4934、Porod則はIがq⁻⁴に比例するとします。Guinier則は小さいqでの近似、Porod則は大きいqでの漸近形です。qが位置を決め、Rgが粒子サイズを決め、dが相関距離を決め、Porodの指数が界面を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>r（q=0.2000 nm⁻¹）</td><td>6.3662 mm</td><td>r=L tanφ、φ=0.1824°</td></tr><tr><td>回転半径Rg</td><td>3.8730 nm</td><td>√(3/5)R、R=5.00 nm</td></tr><tr><td>Kratkyピーク</td><td>0.4472 nm⁻¹</td><td>qRg=√3</td></tr><tr><td>相関距離d</td><td>10.0000 nm</td><td>d=2π/q*、q*=0.6283 nm⁻¹</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="xafs-audit-map.html">組み合わせ問題OG：切り分けマップ第218問 X線吸収微細構造（XAFS）の監査——吸収端と光電子波数とEXAFS振動周期が結合距離と配位数と乱れを切り分ける：切り分けマップ→吸収端と光電子波数kの監査→EXAFS振動周期と結合距離Rの監査→振幅・配位数・Debye-Waller因子の監査→試料厚さと吸収端ジャンプの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OGとは違い、OGはXAFSの吸収端と光電子波数とEXAFS振動周期による結合距離と配位数と乱れの切り分けの監査で、本問はSAXSのqとRgとdによる粒子サイズと構造の切り分けの監査です）／<a href="xray-diffraction-audit-map.html">組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NNとは違い、NNはブラッグ条件による結晶面間隔の切り分けの監査で、本問は小角散乱による粒子サイズと相関距離の切り分けの監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でqと散乱角・検出器位置を監査します。③でGuinierとRgを監査します。④でKratky・相関ピーク・形状因子極小を監査します。⑤でPorod則と界面を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。q・Rg・d・比という橋渡し量が8つの監査をつなぎます。q→Rg→d→比と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②qと散乱角・検出器位置の監査</td><td>q=(4π/λ)sin(φ/2)</td><td>r=6.3662 mm</td></tr>
+<tr><td>③GuinierとRgの監査</td><td>Rg=√(3/5)R</td><td>Rg=3.8730 nm</td></tr>
+<tr><td>④Kratky・相関ピーク・形状因子極小の監査</td><td>qRg=√3、d=2π/q*</td><td>q=0.4472 nm⁻¹</td></tr>
+<tr><td>⑤Porod則と界面の監査</td><td>Iはq⁻⁴に比例</td><td>比0.0625</td></tr>
+<tr><td>⑥グラフの監査</td><td>直線・直線・山・急減衰</td><td>I/I0=0.8187</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>0.4000対0.2000</td></tr>
+<tr><td>⑧逆算測定</td><td>Rg=√3/q</td><td>逆算R=5.0000 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>R・λ・Lの変化</td><td>Rg=7.7460 nm</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-saxsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。q0.2000、Rg3.8730、Kratky0.4472、Porod比0.0625、I/I0は0.8187、罠0.4000、逆算5.0000、変化7.7460と橋渡し量の棒（q・Rg・d・比）。"></svg>
+<script type="application/json" id="scene-saxsAuditMap-map">{"type": "saxsAuditMap", "lambdaNm": 0.1, "distM": 2, "radiusNm": 5, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② qと散乱角・検出器位置の監査：qはφ/2で決まる</h2>
+<p>qと散乱角・検出器位置を監査します。散乱ベクトルの大きさはq=(4π/λ)sin(φ/2)で、φは散乱角です。λ=0.1000 nmでは、q=0.1000 nm⁻¹でφ=0.0912°・検出器半径r=L tanφ=3.1831 mm、q=0.2000 nm⁻¹でφ=0.1824°・r=6.3662 mm、q=0.5000 nm⁻¹でr=15.9159 mm、q=1.0000 nm⁻¹でφ=0.9119°・r=31.8340 mmです。角度は1°にも届かず、これが小角散乱です。検出器の内側r=2.00 mmではqmin=0.0628 nm⁻¹で、対応する最大の長さはdmax=2π/qmin=100.0000 nmほどです。外側r=100 mmではqmax=3.1387 nm⁻¹、dmin=2.0019 nmです。測れるqの範囲が、見える長さの範囲を決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>検出器半径r</td><td>q=0.1000・0.2000・0.5000・1.0000 nm⁻¹で3.1831・6.3662・15.9159・31.8340 mm</td><td>r=L tanφ、L=2.00 m</td></tr><tr><td>散乱角φ</td><td>q=0.2000で0.1824°、q=1.0000で0.9119°</td><td>q=(4π/λ)sin(φ/2)</td></tr><tr><td>測れる範囲</td><td>qmin=0.0628・dmax=100.0000 nm、qmax=3.1387・dmin=2.0019 nm</td><td>r=2.00 mmと100 mm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-saxsAuditMap-qdet" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="qと散乱角・検出器位置の監査。rは3.1831・6.3662・15.9159、φは0.1824・0.9119・0.0573、dmax100.0000・qmax3.1387・dmin2.0019。"></svg>
+<script type="application/json" id="scene-saxsAuditMap-qdet">{"type": "saxsAuditMap", "lambdaNm": 0.1, "distM": 2, "radiusNm": 5, "phase": "qdet"}</script>
+<p>qと散乱角・検出器位置の監査を監査します。決め手は「qはφ/2で決まる」ことです。r=6.3662 mmとφ=0.1824°という判定が監査点です。監査の手順は「sin(φ/2)の/2を落としていないか」です。次の③では、GuinierとRgを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：q=0.2000 nm⁻¹ではφ=0.1824°、r=6.3662 mmです。次の③では、GuinierとRgを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② q=0.1000・0.2000・0.5000・1.0000nm⁻¹でr=3.1831・6.3662・15.9159・31.8340mm、φ=0.1824°・0.9119°、qmin=0.0628nm⁻¹・dmax=100.0000nm、qmax=3.1387nm⁻¹・dmin=2.0019nmを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ GuinierとRgの監査：RgはRより小さい</h2>
+<p>GuinierとRgを監査します。均一な球の回転半径はRg=√(3/5)Rで、R=5.00 nmではRg=3.8730 nm、Rg²=15.0000 nm²です。小さいqでは強度はGuinier則I/I0=exp(-q²Rg²/3)に従い、q=0.1000 nm⁻¹で0.9512、q=0.2000 nm⁻¹で0.8187、q=0.3000 nm⁻¹で0.6376です。ln(I/I0)をq²に対して描くと直線になり、その傾きは-Rg²/3=-5.0000 nm²です。傾きからRgを、Rgから球の半径Rを読み分けます。Guinier則はqRgが小さい範囲の近似で、大きいqまでそのまま伸ばしてはいけません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>回転半径</td><td>Rg=3.8730 nm、Rg²=15.0000 nm²</td><td>Rg=√(3/5)R、R=5.00 nm</td></tr><tr><td>Guinier強度</td><td>q=0.1000・0.2000・0.3000で0.9512・0.8187・0.6376</td><td>I/I0=exp(-q²Rg²/3)</td></tr><tr><td>Guinier傾き</td><td>-Rg²/3=-5.0000 nm²</td><td>ln(I/I0)とq²の直線</td></tr>
+</table>
+<svg class="fig" data-scene="scene-saxsAuditMap-guinier" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="GuinierとRgの監査。R5.0000・Rg3.8730・Rg²15.0000、I/I0は0.9512・0.8187・0.6376、傾き-5.0000・Rg²/3は5.0000・q²0.0400。"></svg>
+<script type="application/json" id="scene-saxsAuditMap-guinier">{"type": "saxsAuditMap", "lambdaNm": 0.1, "distM": 2, "radiusNm": 5, "phase": "guinier"}</script>
+<p>GuinierとRgの監査を監査します。決め手は「RgはRより小さい」ことです。Rg=3.8730 nmと傾き-5.0000 nm²という判定が監査点です。監査の手順は「expの/3を落としていないか」です。次の④では、Kratky・相関ピーク・形状因子極小を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：Rgは3.8730 nm、Guinier傾きは-5.0000 nm²です。次の④では、Kratky・相関ピーク・形状因子極小を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Rg=3.8730nm・Rg²=15.0000nm²、I/I0はq=0.1000・0.2000・0.3000で0.9512・0.8187・0.6376、傾き-5.0000nm²を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ Kratky・相関ピーク・形状因子極小の監査：ピーク位置がサイズを決める</h2>
+<p>Kratky・相関ピーク・形状因子極小を監査します。球状粒子ではKratkyプロットq²IのピークはqRg=√3に現れ、q=0.4472 nm⁻¹、検出器半径ではr=14.2355 mmです。粒子どうしの相関ピークがq*=0.6283 nm⁻¹に現れたら、相関距離はd=2π/q*=10.0000 nmです。球の形状因子の第1極小はqR=4.4934、すなわちq=0.8987 nm⁻¹に現れます。KratkyピークはRgを、相関ピークは粒子間距離を、形状因子極小は球の半径Rを、それぞれ別の位置で決めます。ピークの位置を取り違えると、サイズと距離が混ざります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Kratkyピーク</td><td>q=0.4472 nm⁻¹、r=14.2355 mm</td><td>qRg=√3、Rg=3.8730 nm</td></tr><tr><td>相関ピーク</td><td>q*=0.6283 nm⁻¹、d=10.0000 nm</td><td>d=2π/q*</td></tr><tr><td>形状因子極小</td><td>q=0.8987 nm⁻¹、qR=4.4934</td><td>球の第1極小、R=5.00 nm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-saxsAuditMap-kratky" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Kratky・相関ピーク・形状因子極小の監査。Kratkyは0.4472・14.2355・1.7321、相関は0.6283・10.0000・20.0008、極小は0.8987・4.4934・28.6081。"></svg>
+<script type="application/json" id="scene-saxsAuditMap-kratky">{"type": "saxsAuditMap", "lambdaNm": 0.1, "distM": 2, "radiusNm": 5, "phase": "kratky"}</script>
+<p>Kratky・相関ピーク・形状因子極小の監査を監査します。決め手は「ピーク位置がサイズを決める」ことです。q=0.4472 nm⁻¹とd=10.0000 nmという判定が監査点です。監査の手順は「√3と2πと4.4934を分けたか」です。次の⑤では、Porod則と界面を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：Kratkyピークは0.4472 nm⁻¹、相関距離dは10.0000 nmです。次の⑤では、Porod則と界面を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Kratkyピークq=0.4472nm⁻¹・r=14.2355mm、相関q*=0.6283nm⁻¹・d=10.0000nm、形状因子極小q=0.8987nm⁻¹・qR=4.4934を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ Porod則と界面の監査：界面はq⁻⁴で落ちる</h2>
+<p>Porod則と界面を監査します。鋭い界面を持つ粒子では、大きいqで強度はPorod則Iがq⁻⁴に比例して落ちます。q=0.5000 nm⁻¹での強度を1.0000と規格化すると、q=1.0000 nm⁻¹では0.0625、q=2.0000 nm⁻¹では0.0039です。qを2倍にすると強度は0.0625倍、すなわち16分の1になります。q⁻²で落ちるとみなすと比は0.2500となり、界面の鋭さを読み違えます。Porod則はqRが大きい漸近形で、q=0.5000・1.0000・2.0000 nm⁻¹ではqR=2.5000・5.0000・10.0000です。小さいqのGuinier則と大きいqのPorod則は、見る範囲が違います。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Porod強度</td><td>q=0.5000・1.0000・2.0000で1.0000・0.0625・0.0039</td><td>Iはq⁻⁴に比例、規格化</td></tr><tr><td>2倍の比</td><td>正しくは0.0625、q⁻²では0.2500</td><td>指数4</td></tr><tr><td>Porod域</td><td>qR=2.5000・5.0000・10.0000</td><td>R=5.00 nm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-saxsAuditMap-porod" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="Porod則と界面の監査。Iは1.0000・0.0625・0.0039、比は0.0625・0.2500・指数4.0000、qRは2.5000・5.0000・10.0000。"></svg>
+<script type="application/json" id="scene-saxsAuditMap-porod">{"type": "saxsAuditMap", "lambdaNm": 0.1, "distM": 2, "radiusNm": 5, "phase": "porod"}</script>
+<p>Porod則と界面の監査を監査します。決め手は「界面はq⁻⁴で落ちる」ことです。比0.0625という判定が監査点です。監査の手順は「指数4と2を分けたか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：qを2倍にしたPorod比は0.0625です。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Porod強度はq=0.5000・1.0000・2.0000で1.0000・0.0625・0.0039、2倍の比0.0625、qR=2.5000・5.0000・10.0000を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：直線・直線・山・急減衰の形</h2>
+<p>グラフを監査します。Aはr-q図で、q=0.2000 nm⁻¹で6.3662 mm、q=0.5000 nm⁻¹で15.9159 mm、q=1.0000 nm⁻¹で31.8340 mmとほぼ直線で増加し、破線は検出器角を半分に読んだ誤りの線です。BはGuinier図ln(I/I0)-q²で、q=0.1000で-0.0500、q=0.2000で-0.2000、q=0.3000で-0.4500と直線で減少し、破線は/3を落とした誤りの直線です。CはKratky図q²I/I0-qで、q=0.2000で0.0327、ピークq=0.4472で0.0736、q=0.8000で0.0261と山の形になり、破線は/3を落とした誤りの山です。DはPorod図I-qで、q=0.5000で1.0000、q=1.0000で0.0625、q=2.0000で0.0039と急減衰し、破線はq⁻²の誤りの線です。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: r-q</td><td>6.3662・15.9159・31.8340 mm</td><td>ほぼ直線、破線は角半分の誤り</td></tr><tr><td>B: Guinier</td><td>-0.0500・-0.2000・-0.4500</td><td>直線、破線は/3なしの誤り</td></tr><tr><td>C: Kratky</td><td>0.0327・0.0736・0.0261</td><td>山、破線は/3なしの誤り</td></tr><tr><td>D: Porod</td><td>1.0000・0.0625・0.0039</td><td>急減衰、破線はq⁻²の誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-saxsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはr（6.3662・15.9159・31.8340）、BはGuinier（-0.0500・-0.2000・-0.4500）、CはKratky（0.0327・0.0736・0.0261）、DはPorod（1.0000・0.0625・0.0039）。"></svg>
+<script type="application/json" id="scene-saxsAuditMap-graph">{"type": "saxsAuditMap", "lambdaNm": 0.1, "distM": 2, "radiusNm": 5, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの直線、Bの直線、Cの山、Dの急減衰の判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点6.3662、Bの点-0.2000、Cの点0.0736、Dの点0.0625です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはr6.3662・15.9159・31.8340mmの直線、BはGuinier-0.0500・-0.2000・-0.4500の直線、CはKratky0.0327・0.0736・0.0261の山、DはPorod1.0000・0.0625・0.0039の急減衰を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：/2・√3・2π・指数の取り違え</h2>
+<p>罠を監査します。罠①はq=(4π/λ)sinφと/2を忘れることです。正しくは0.4000 nm⁻¹ではなく0.2000 nm⁻¹です。罠②は検出器角をφ/2と読むことです。正しくは3.1831 mmではなく6.3662 mmです。罠③はRg=Rとみなすことです。正しくは5.0000 nmではなく3.8730 nmです。罠④はGuinier則の/3を落とすことです。正しくは0.5488ではなく0.8187です。罠⑤はKratkyピークを1/Rgとみなすことです。正しくは0.2582 nm⁻¹ではなく√3/Rg=0.4472 nm⁻¹です。罠⑥はd=1/q*とみなすことです。正しくは1.5915 nmではなく2π/q*=10.0000 nmです。罠⑦は形状因子極小をπ/Rとみなすことです。正しくは0.6283 nm⁻¹ではなく0.8987 nm⁻¹です。罠⑧はPorod則をq⁻²とみなすことです。正しくは比0.2500ではなく0.0625です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①qの/2忘れ</td><td>0.4000（正0.2000）</td><td>nm⁻¹、q</td></tr><tr><td>②検出器角半分</td><td>3.1831（正6.3662）</td><td>mm、検出器半径r</td></tr><tr><td>③Rg=R</td><td>5.0000（正3.8730）</td><td>nm、回転半径Rg</td></tr><tr><td>④Guinier/3なし</td><td>0.5488（正0.8187）</td><td>I/I0、q=0.2000</td></tr><tr><td>⑤Kratky 1/Rg</td><td>0.2582（正0.4472）</td><td>nm⁻¹、Kratkyピーク</td></tr><tr><td>⑥d=1/q</td><td>1.5915（正10.0000）</td><td>nm、相関距離d</td></tr><tr><td>⑦極小π/R</td><td>0.6283（正0.8987）</td><td>nm⁻¹、形状因子極小</td></tr><tr><td>⑧Porod q⁻²</td><td>0.2500（正0.0625）</td><td>qを2倍にした比</td></tr>
+</table>
+<svg class="fig" data-scene="scene-saxsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.4000対0.2000、②3.1831対6.3662、③5.0000対3.8730、④0.5488対0.8187、⑤0.2582対0.4472、⑥1.5915対10.0000、⑦0.6283対0.8987、⑧0.2500対0.0625。"></svg>
+<script type="application/json" id="scene-saxsAuditMap-trap">{"type": "saxsAuditMap", "lambdaNm": 0.1, "distM": 2, "radiusNm": 5, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。/2・√3・2π・指数という取り違えの種類の往復が監査点です。監査の手順は「φ/2と√3と2πを見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは0.4000・3.1831、正しい値は0.2000・6.3662です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ qの/2忘れ0.4000nm⁻¹（正0.2000nm⁻¹）、検出器角半分3.1831mm（正6.3662mm）、Rg=R5.0000nm（正3.8730nm）、Guinier/3なし0.5488（正0.8187）、Kratky 1/Rg0.2582nm⁻¹（正0.4472nm⁻¹）、d=1/q1.5915nm（正10.0000nm）、極小π/R0.6283nm⁻¹（正0.8987nm⁻¹）、Porod q⁻²0.2500（正0.0625）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：Kratkyピークと傾きからRへ戻る</h2>
+<p>逆算測定を監査します。Kratkyピークがq=0.4472 nm⁻¹と測られたら、Rg=√3/q=3.8730 nmへ戻り、球の半径はR=Rg/√(3/5)=5.0000 nmです。Guinier傾きが-5.0000 nm²と測られたら、Rg=√(3×5.0000)=√15=3.8730 nmへ戻ります。2つの逆算が同じRgに合うことが監査です。丸めた表示から判定せず、厳密な値で往復を見ることが監査です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Rgの逆算</td><td>Rg=√3/0.4472=3.8730 nm</td><td>Kratkyピークから</td></tr><tr><td>Rの逆算</td><td>R=3.8730/√(3/5)=5.0000 nm</td><td>球のRgから</td></tr><tr><td>傾きからの逆算</td><td>傾き-5.0000 nm²からRg=3.8730 nm</td><td>Rg=√15</td></tr>
+</table>
+<svg class="fig" data-scene="scene-saxsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測ったq0.4472・√3は1.7321・逆算Rg3.8730、測った傾き-5.0000・Rg²15.0000・逆算R5.0000、R5.0000・Rg3.8730・d10.0000。"></svg>
+<script type="application/json" id="scene-saxsAuditMap-inverse">{"type": "saxsAuditMap", "lambdaNm": 0.1, "distM": 2, "radiusNm": 5, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。Kratkyピークと傾きからRへ戻る往復が監査点です。監査の手順は「√3/qと√15を分けたか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のRgは3.8730 nm、逆算のRは5.0000 nmです。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Kratkyピーク0.4472nm⁻¹からRg3.8730nm・R5.0000nm、Guinier傾き-5.0000nm²からRg3.8730nmへ戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：R・λ・Lの端が答えを動かす</h2>
+<p>変化と極限を監査します。半径をR=5.00 nmから10.00 nmへ2倍にすると、Rgは3.8730 nmから7.7460 nmへ2倍になり、Kratkyピークは0.4472 nm⁻¹から0.2236 nm⁻¹へ半分になり、q=0.2000 nm⁻¹でのGuinier強度は0.8187から0.4493へ落ち、形状因子極小は0.4493 nm⁻¹へ移ります。波長λを2倍にすると、同じq=0.2000 nm⁻¹に必要な散乱角は0.1824°から0.3648°へほぼ2倍になります。距離Lを2.00 mから4.00 mへ2倍にすると、同じqでの検出器半径は6.3662 mmから12.7324 mmへ2倍になります。極限では、q→0でGuinier則はI/I0→1となり、大きいqではPorod則のq⁻⁴が効きます。どの量を動かしても、q・Rg・d・比という橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Rの変化</td><td>R=10.00 nmでRg=7.7460 nm、Kratky0.2236 nm⁻¹</td><td>I/I0は0.4493、極小0.4493 nm⁻¹</td></tr><tr><td>λの変化</td><td>λを2倍でφ=0.3648°</td><td>同じq=0.2000 nm⁻¹</td></tr><tr><td>Lの変化と極限</td><td>Lを2倍でr=12.7324 mm</td><td>q→0でI/I0→1、大きいqでq⁻⁴</td></tr>
+</table>
+<svg class="fig" data-scene="scene-saxsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Rg7.7460・Kratky0.2236・I/I0は0.4493、φは0.1824・0.3648・q0.2000、rは6.3662・12.7324・極小0.4493。"></svg>
+<script type="application/json" id="scene-saxsAuditMap-vary">{"type": "saxsAuditMap", "lambdaNm": 0.1, "distM": 2, "radiusNm": 5, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。Rg=7.7460 nmという判定と、Kratkyピーク0.2236 nm⁻¹の往復が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分けます。qが位置を決め、Rgが粒子サイズを決め、dが相関距離を決め、Porodの指数が界面を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ R=10.00nmでRg7.7460nm・Kratky0.2236nm⁻¹・I/I0は0.4493、λを2倍でφ0.3648°、Lを2倍でr12.7324mm、極小0.4493nm⁻¹、q→0でI/I0→1を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：小角X線散乱（SAXS）を監査しました。②qと散乱角・検出器位置では、qはφ/2で決まることを見ました。③GuinierとRgでは、RgはRより小さいことを見ました。④Kratky・相関ピーク・形状因子極小では、ピーク位置がサイズを決めることを見ました。⑤Porod則と界面では、界面はq⁻⁴で落ちることを見ました。⑥グラフでは、直線・直線・山・急減衰の形を見ました。⑦罠では、/2・√3・2π・指数など8つの取り違えを数値で見ました。⑧逆算では、Kratkyピークと傾きからRへ戻る往復を見ました。⑨変化と極限では、R・λ・Lの端が答えを動かすことを見ました。散乱ベクトルqと回転半径Rgと相関距離dが粒子サイズと構造を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="xafs-audit-map.html">組み合わせ問題OG：切り分けマップ第218問 X線吸収微細構造（XAFS）の監査——吸収端と光電子波数とEXAFS振動周期が結合距離と配位数と乱れを切り分ける：切り分けマップ→吸収端と光電子波数kの監査→EXAFS振動周期と結合距離Rの監査→振幅・配位数・Debye-Waller因子の監査→試料厚さと吸収端ジャンプの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OGとは違い、OGはXAFSの吸収端と光電子波数とEXAFS振動周期による結合距離と配位数と乱れの切り分けの監査で、本問はSAXSのqとRgとdによる粒子サイズと構造の切り分けの監査です）／<a href="xray-diffraction-audit-map.html">組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NNとは違い、NNはブラッグ条件による結晶面間隔の切り分けの監査で、本問は小角散乱による粒子サイズと相関距離の切り分けの監査です）</p>
+<p>前問：<a href="xafs-audit-map.html">組み合わせ問題OG：切り分けマップ第218問 X線吸収微細構造（XAFS）の監査——吸収端と光電子波数とEXAFS振動周期が結合距離と配位数と乱れを切り分ける：切り分けマップ→吸収端と光電子波数kの監査→EXAFS振動周期と結合距離Rの監査→振幅・配位数・Debye-Waller因子の監査→試料厚さと吸収端ジャンプの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSaxsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
