@@ -2705,6 +2705,13 @@
   <p id="progress-combo-radiation-thermometer-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第233問。起電力と温度差の切り分け（S=41.0000μV/K、Th=500.0000°C、Tref=25.0000°CでΔT=475.0000K、V=19.4750mV、絶対温度でも773.1500-298.1500=475.0000K）と基準接点補償の切り分け（補償項1.0250mV、換算値20.5000mV、補償なし475.0000°Cで誤差-25.0000K）と感度・分解能と負荷の切り分け（1μVで0.0244K、10μVで0.2439K、リード100.0000Ωと入力10.0000MΩでVmeas=19.4748mV、負荷誤差-0.1947μV・-9.9999ppm）を監査し、罠8つ（絶対温度で計算・補償を忘れる・リード逆接続・Sが-1%ずれる・ΔTに273.15を足す・μVをmVと読む・V=0を0°Cと読む・補償の符号を逆に）・有効範囲・不確かさ（S公差2.3750K、電圧測定0.1220K、RSS2.4301KでS公差が支配的）・逆算測定（V/SにTrefを足してTh500.0000°Cへ戻る）・変化と極限（Tref35.0000°CでV19.0650mV、両接点500.0000°CでV0.0000mV）・結論監査まで進める。OUとは違い、OUは放射温度計で表面自身の放射と反射した背景放射を放射率εで切り分けなければ真の温度に戻れないことの監査で、本問は熱電対で起電力が測るのは温度差であり基準接点温度を補償しなければ絶対温度に戻れないことの監査です。</p>
+  <p><a href="content/mechanics/thermocouple-audit-map.html">OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-thermocouple-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3816,6 +3823,8 @@
       p.comboThreeOmegaAuditMapDone ? '進捗：組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-radiation-thermometer-audit-map').textContent =
       p.comboRadiationThermometerAuditMapDone ? '進捗：組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-thermocouple-audit-map').textContent =
+      p.comboThermocoupleAuditMapDone ? '進捗：組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4286,6 +4295,7 @@
     document.getElementById('progress-combo-temperature-wave-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-three-omega-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-radiation-thermometer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-thermocouple-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

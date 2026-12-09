@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OV：切り分けマップ第233問 熱電対（ゼーベック効果）の監査——温度差と基準接点補償を切り分ける：切り分けマップ→起電力と温度差の監査→基準接点補償の監査→感度・分解能と負荷の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>熱電対（ゼーベック効果）を監査します。設定は与件・モデル値として明記します。ゼーベック係数はS=41.0000 μV/Kで一定、測温接点はTh=500.0000 °C、基準接点（冷接点）はTref=25.0000 °Cです。求めるものは、(1) 起電力と温度差、(2) 基準接点補償、(3) 感度・分解能と負荷、(4) 罠8つ、(5) 有効範囲・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、温度差ΔTは<strong>475.0000 K</strong>、起電力V=S・ΔTは<strong>19.4750 mV</strong>です。核心は、<strong>熱電対が測るのは絶対温度ではなく温度差であり、基準接点補償でS・Tref=1.0250 mVを足して換算値20.5000 mVにしなければ絶対温度に戻れない</strong>という切り分けです。OUとは違い、OUは放射温度計で表面自身の放射と反射した背景放射を放射率εで切り分けなければ真の温度に戻れないことの監査で、本問は熱電対で、起電力が測るのは温度差であり基準接点温度を補償しなければ絶対温度に戻れないことの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「熱電対は測温接点の温度を直接測る」</strong>という思い込みです。起電力が決めるのは測温接点と基準接点の温度差だけです。2つ目は、<strong>「補償は小さな補正だから省略してよい」</strong>という思い込みです。補償を省略すると475.0000 °Cと読み、誤差は-25.0000 Kになります。3つ目は、<strong>「起電力が0なら0 °Cである」</strong>という思い込みです。両接点が同じ温度なら、たとえ両方とも高温でも起電力は0になります。</p>
+
+<p><strong>モデルの明記：</strong>ゼーベック係数S=41.0000 μV/Kを温度によらない定数とする線形モデルとし、起電力はV=S(Th-Tref)、基準接点補償は補償項S・Trefを足すこととします。実際のK熱電対ではSは温度とともに変わるので、実機は多項式や表による変換を使い、この線形の式をそのまま使うことはできません。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>温度差と起電力</td><td>ΔT=475.0000 K、V=19.4750 mV</td><td>V=S・ΔT</td></tr>
+<tr><td>基準接点補償</td><td>補償項1.0250 mV、換算値20.5000 mV、補償なし475.0000 °C</td><td>S・Trefを足す</td></tr>
+<tr><td>分解能と負荷</td><td>1 μVで0.0244 K、負荷誤差-0.1947 μV</td><td>電圧をSで割る</td></tr>
+<tr><td>不確かさ</td><td>RSS2.4301 K、S公差2.3750 Kが支配的</td><td>二乗和の平方根</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="radiation-thermometer-audit-map.html">組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OUとは違い、OUは放射温度計で表面自身の放射と反射した背景放射を放射率εで切り分けなければ真の温度に戻れないことの監査で、本問は熱電対で、起電力が測るのは温度差であり基準接点温度を補償しなければ絶対温度に戻れないことの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で起電力と温度差を監査します。③で基準接点補償を監査します。④で感度・分解能と負荷を監査します。⑤で罠8つを監査します。⑥で有効範囲・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。SとΔTとTrefとVという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②起電力と温度差の監査</td><td>V=S(Th-Tref)</td><td>V19.4750 mV</td><td>S・ΔT</td></tr>
+<tr><td>③基準接点補償の監査</td><td>補償項S・Trefを足す</td><td>補償項1.0250 mV</td><td>Tref・V</td></tr>
+<tr><td>④感度・分解能と負荷の監査</td><td>電圧分解能をSで割る</td><td>0.0244 K</td><td>S・V</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>20.5000対19.4750</td><td>ΔT・Tref</td></tr>
+<tr><td>⑥有効範囲・不確かさの監査</td><td>線形Sの限界、RSS</td><td>RSS2.4301 K</td><td>S・Tref</td></tr>
+<tr><td>⑦逆算測定</td><td>V/SにTrefを足す</td><td>Th500.0000 °C</td><td>V・S</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>TrefとThの変化、Th=Trefの極限</td><td>V19.0650 mV</td><td>ΔT・Tref</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>V19.4750 mV</td><td>V・ΔT</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermocoupleAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。V19.4750、補償項1.0250、分解能0.0244、罠20.5000、不確かさ2.4301、逆算500.0000、変化19.0650、結論19.4750と橋渡し量の棒（V・ΔT・S・Tref）。"></svg>
+<script type="application/json" id="scene-thermocoupleAuditMap-map">{"type": "thermocoupleAuditMap", "seebeckUvPerK": 41, "tHotC": 500, "tRefC": 25, "leadOhm": 100, "rinOhm": 10000000, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 起電力と温度差の監査：V=S(Th-Tref)</h2>
+<p>測温接点Th=500.0000 °C、基準接点Tref=25.0000 °C、ゼーベック係数S=41.0000 μV/Kとします。温度差はΔT=Th-Tref=475.0000 Kで、起電力はV=S・ΔT=19.4750 mVです。絶対温度で書いてもTh=773.1500 K、Tref=298.1500 Kで、差は773.1500-298.1500=475.0000 Kとまったく同じです。温度差は摂氏でも絶対温度でも同じ数になるので、差を取る限り273.15は消えます。基準接点補償の補償項はS・Tref=1.0250 mVで、起電力に足した換算値は20.5000 mVです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>接点温度と温度差</td><td>Th=500.0000 °C、Tref=25.0000 °C、ΔT=475.0000 K</td><td>ΔT=Th-Tref</td></tr>
+<tr><td>起電力と補償項と換算値</td><td>V=19.4750 mV、補償項1.0250 mV、換算値20.5000 mV</td><td>V=S・ΔT</td></tr>
+<tr><td>絶対温度の差</td><td>Th=773.1500 K、Tref=298.1500 K、差475.0000 K</td><td>273.15は消える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermocoupleAuditMap-emf" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②起電力と温度差の監査。Th500.0000・Tref25.0000・ΔT475.0000、V19.4750・補償項1.0250・換算値20.5000、Th773.1500K・Tref298.1500K・差475.0000K。"></svg>
+<script type="application/json" id="scene-thermocoupleAuditMap-emf">{"type": "thermocoupleAuditMap", "seebeckUvPerK": 41, "tHotC": 500, "tRefC": 25, "leadOhm": 100, "rinOhm": 10000000, "phase": "emf"}</script>
+<p>② 起電力と温度差の監査を監査します。決め手は起電力が決めるのが絶対温度ではなく温度差だけであることです。「V=S(Th-Tref)」という判定が監査点です。監査の手順は「差を取ったか、絶対温度でも差が同じか」です。次の③では、基準接点補償を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：ΔTは475.0000 K、Vは19.4750 mV、補償項は1.0250 mVです。次の③では、基準接点補償を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② ΔT=475.0000K、V=19.4750mV、補償項1.0250mV、換算値20.5000mV、773.1500-298.1500=475.0000Kを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 基準接点補償の監査：補償項S・Trefを足す</h2>
+<p>起電力19.4750 mVをそのままSで割ると475.0000 Kとなり、これを摂氏温度と読み違えると補償なしの推定は475.0000 °Cで、真値500.0000 °Cとの誤差は-25.0000 Kです。基準接点補償では、基準接点温度の測定から補償項S・Tref=1.0250 mVを作って起電力に足し、換算値20.5000 mVとしてからSで割るので、500.0000 °Cと真値に戻ります。誤差の大きさ25.0000 Kは、ちょうど基準接点温度25.0000 °Cの分です。補償は小さな補正ではなく、絶対温度へ戻るために欠かせない一段です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>起電力と補償項と換算値</td><td>V=19.4750 mV、補償項1.0250 mV、換算値20.5000 mV</td><td>同尺度で比べる</td></tr>
+<tr><td>補償なしと補償ありと真値</td><td>475.0000 °C、500.0000 °C、500.0000 °C</td><td>補償で真値に戻る</td></tr>
+<tr><td>誤差と基準接点温度</td><td>誤差-25.0000 K、Tref=25.0000 °C、補償温度25.0000 K</td><td>誤差はTrefの分</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermocoupleAuditMap-compensation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③基準接点補償の監査。V19.4750・補償項1.0250・換算値20.5000、補償なし475.0000・補償あり500.0000・真値500.0000、誤差25.0000・Tref25.0000。"></svg>
+<script type="application/json" id="scene-thermocoupleAuditMap-compensation">{"type": "thermocoupleAuditMap", "seebeckUvPerK": 41, "tHotC": 500, "tRefC": 25, "leadOhm": 100, "rinOhm": 10000000, "phase": "compensation"}</script>
+<p>③ 基準接点補償の監査を監査します。決め手は補償を省略した誤差がちょうど基準接点温度の分になることです。「補償項S・Trefを足す」という判定が監査点です。監査の手順は「補償項を足したか、誤差の符号を見たか」です。次の④では、感度・分解能と負荷を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：補償項は1.0250 mV、補償なしは475.0000 °C、誤差は-25.0000 Kです。次の④では、感度・分解能と負荷を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 補償項1.0250mV、換算値20.5000mV、補償なし475.0000°C、誤差-25.0000K、補償あり500.0000°Cを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 感度・分解能と負荷の監査：電圧をSで割る</h2>
+<p>感度はS=41.0000 μV/Kなので、電圧分解能1.0000 μVは温度で0.0244 K、10.0000 μVは0.2439 Kに当たります。次に負荷を監査します。リード抵抗100.0000 Ω、電圧計の入力抵抗10.0000 MΩとすると、分圧で測定値はVmeas=19.4748 mVとなり、誤差は-0.1947 μV、温度換算で-0.0047 K、割合で-9.9999 ppmです。入力抵抗がリード抵抗よりはるかに大きいので負荷誤差は分解能1 μVよりも小さく、無視できる水準です。逆に入力抵抗が小さい電圧計では、この分圧がそのまま誤差になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分解能の温度換算</td><td>1 μVで0.0244 K、10 μVで0.2439 K、負荷誤差0.0047 K</td><td>電圧をSで割る</td></tr>
+<tr><td>電圧の大きさ</td><td>1.0000 μV、10.0000 μV、負荷誤差0.1947 μV</td><td>同尺度で比べる</td></tr>
+<tr><td>測定値と起電力と感度</td><td>Vmeas=19.4748 mV、V=19.4750 mV、S=41.0000 μV/K</td><td>分圧の誤差-9.9999 ppm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermocoupleAuditMap-sensitivity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④感度・分解能と負荷の監査。1μVで0.0244K・10μVで0.2439K・負荷誤差0.0047K、電圧1.0000・10.0000・0.1947μV、Vmeas19.4748・V19.4750・S41.0000。"></svg>
+<script type="application/json" id="scene-thermocoupleAuditMap-sensitivity">{"type": "thermocoupleAuditMap", "seebeckUvPerK": 41, "tHotC": 500, "tRefC": 25, "leadOhm": 100, "rinOhm": 10000000, "phase": "sensitivity"}</script>
+<p>④ 感度・分解能と負荷の監査を監査します。決め手は電圧の分解能も負荷誤差もSで割って温度へ換算できることです。「電圧をSで割る」という判定が監査点です。監査の手順は「μVとmVを取り違えていないか、分圧を見たか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：1 μVは0.0244 K、Vmeasは19.4748 mV、負荷誤差は-0.1947 μVです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 1μVで0.0244K、10μVで0.2439K、Vmeas=19.4748mV、負荷誤差-0.1947μV・-0.0047K・-9.9999ppmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：温度差と補償と単位の取り違え</h2>
+<p>罠を監査します。罠①は絶対温度Thで計算してV=20.5000 mVとすることです。正しくは温度差で19.4750 mVです。罠②は補償を忘れて475.0000 °Cと読むことです。正しくは500.0000 °Cです。罠③はリードを逆接続することです。起電力は-19.4750 mVとなり、補償しても推定は-450.0000 °Cです。罠④はSが-1.0000%ずれることです。起電力は19.2803 mVとなり、推定は495.2500 °C、誤差は-4.7500 Kです。罠⑤はΔTに273.15を足して748.1500 Kとし、V=30.6742 mVとすることです。差では273.15は消えます。罠⑥はμVをmVと読んで19475.0000 mVとすることです。正しくは19.4750 mVで1000倍の取り違えです。罠⑦はV=0を0.0000 °Cと読むことです。両接点が25.0000 °Cで等しいときもV=0です。罠⑧は補償の符号を逆にして450.0000 °Cと読むことです。正しくは500.0000 °Cです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①絶対温度で計算</td><td>20.5000（正19.4750）</td><td>mV</td></tr>
+<tr><td>②補償を忘れる</td><td>475.0000（正500.0000）</td><td>°C</td></tr>
+<tr><td>③リード逆接続</td><td>-450.0000（正500.0000）</td><td>°C、Vは-19.4750 mV</td></tr>
+<tr><td>④Sが-1%ずれる</td><td>495.2500（正500.0000）</td><td>°C、Vは19.2803 mV</td></tr>
+<tr><td>⑤ΔTに273.15を足す</td><td>30.6742（正19.4750）</td><td>mV</td></tr>
+<tr><td>⑥μVをmVと読む</td><td>19475.0000（正19.4750）</td><td>mV、1000倍</td></tr>
+<tr><td>⑦V=0を0°Cと読む</td><td>0.0000（正25.0000）</td><td>°C、両接点が等しい</td></tr>
+<tr><td>⑧補償の符号を逆に</td><td>450.0000（正500.0000）</td><td>°C</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermocoupleAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①20.5000対19.4750、②475.0000対500.0000、③-450.0000対500.0000、④495.2500対500.0000、⑤30.6742対19.4750、⑥19475.0000対19.4750、⑦0.0000対25.0000、⑧450.0000対500.0000。"></svg>
+<script type="application/json" id="scene-thermocoupleAuditMap-traps">{"type": "thermocoupleAuditMap", "seebeckUvPerK": 41, "tHotC": 500, "tRefC": 25, "leadOhm": 100, "rinOhm": 10000000, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は温度差・補償・単位という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「差を取ったか、補償の符号と単位を見たか」です。次の⑥では、有効範囲・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは20.5000・475.0000・-450.0000、正しい起電力は19.4750 mVです。次の⑥では、有効範囲・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 絶対温度で20.5000、補償忘れで475.0000、逆接続で-450.0000、S-1%で495.2500、273.15を足して30.6742、μVをmVと読んで19475.0000、V=0で0.0000（正25.0000）、符号逆で450.0000を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 有効範囲・不確かさの監査：S公差が支配的</h2>
+<p>有効範囲を監査します。本問はS一定の線形モデルで、実際のK熱電対ではSが温度とともに変わるため、実機は多項式や表による変換を使います。接点以外の場所に温度勾配がある場合、異種金属の接合が途中にできる場合、基準接点温度の測定がずれる場合には切り分けが崩れます。不確かさとして、S公差0.5000%はΔTの0.5000%で2.3750 K、電圧測定5.0000 μVは0.1220 K、基準接点センサは0.5000 Kです。ずれ2.3750 K・0.1220 K・0.5000 Kの二乗和の平方根は2.4301 Kで、推定範囲は497.5699 °Cから502.4301 °Cです。S公差が支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ずれの大きさ</td><td>S公差2.3750 K、電圧測定0.1220 K、Trefセンサ0.5000 K</td><td>同尺度で比べる</td></tr>
+<tr><td>RSSと範囲</td><td>RSS2.4301 K、下限497.5699 °C、上限502.4301 °C</td><td>二乗和の平方根</td></tr>
+<tr><td>不確かさの入力</td><td>S公差0.5000%、電圧5.0000 μV、センサ0.5000 K</td><td>S公差が支配的</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermocoupleAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="有効範囲・不確かさの監査。ずれ2.3750・0.1220・0.5000K、RSS2.4301K・下限497.5699°C・上限502.4301°C、入力0.5000%・5.0000μV・0.5000K。"></svg>
+<script type="application/json" id="scene-thermocoupleAuditMap-uncertainty">{"type": "thermocoupleAuditMap", "seebeckUvPerK": 41, "tHotC": 500, "tRefC": 25, "leadOhm": 100, "rinOhm": 10000000, "phase": "uncertainty"}</script>
+<p>⑥ 有効範囲・不確かさの監査を監査します。決め手は線形Sモデルの限界と、S公差が他の要因より大きいことです。「S公差が支配的」という判定が監査点です。監査の手順は「実機では多項式や表の変換が要ることを言ったか、誤差を二乗和で合成したか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは2.4301 K、S公差のずれは2.3750 K、電圧測定のずれは0.1220 Kです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ S公差2.3750K、電圧測定0.1220K、Trefセンサ0.5000K、RSS2.4301K、範囲497.5699°Cから502.4301°Cを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：V/SにTrefを足して真値へ戻る</h2>
+<p>逆算測定を監査します。測定した起電力V=19.4750 mVと基準接点Tref=25.0000 °Cから、温度差はV/S=475.0000 K、測温接点はTh=475.0000+25.0000=500.0000 °Cと真値に戻ります。補償項1.0250 mVを足した換算値20.5000 mVをSで割っても500.0000 °Cです。起電力だけでは温度差しか決まらず、絶対温度へ戻るには基準接点温度が必ず必要です。どちらか一方が欠けると、罠②のように真値からずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>起電力と補償項と換算値</td><td>V=19.4750 mV、補償項1.0250 mV、換算値20.5000 mV</td><td>同尺度で比べる</td></tr>
+<tr><td>温度差に基準接点を足す</td><td>ΔT=475.0000 K、Tref=25.0000 °C、Th=500.0000 °C</td><td>Th=V/S+Tref</td></tr>
+<tr><td>感度と絶対温度</td><td>S=41.0000 μV/K、Th=773.1500 K、Tref=298.1500 K</td><td>両方が必要</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermocoupleAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。V19.4750・補償項1.0250・換算値20.5000、ΔT475.0000・Tref25.0000・Th500.0000、S41.0000・Th773.1500K・Tref298.1500K。"></svg>
+<script type="application/json" id="scene-thermocoupleAuditMap-inverse">{"type": "thermocoupleAuditMap", "seebeckUvPerK": 41, "tHotC": 500, "tRefC": 25, "leadOhm": 100, "rinOhm": 10000000, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は起電力をSで割って温度差に戻し、基準接点温度を足す往復です。「V/SにTrefを足して真値へ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか、VとTrefの両方を使ったか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：Thは500.0000 °C、ΔTは475.0000 K、Vは19.4750 mVです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Th=V/S+Tref=500.0000°C、ΔT475.0000K、換算値20.5000mVをSで割っても500.0000°Cを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：両接点が等しければV=0</h2>
+<p>基準接点をTref=35.0000 °Cに変えると温度差は465.0000 K、起電力は19.0650 mVとなり、補償なしの推定は465.0000 °Cです。補償すれば500.0000 °Cに戻ります。測温接点をTh=600.0000 °Cに変えると温度差は575.0000 K、起電力は23.5750 mV、補償なしの推定は575.0000 °Cです。極限として両接点とも500.0000 °Cで等しいと、両方とも高温なのに温度差は0.0000 K、起電力は0.0000 mVです。補償すれば500.0000 °Cに戻りますが、起電力だけからは高温であることは分かりません。これが温度差だけを測ることの帰結です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>起電力の変化</td><td>Tref35 °Cで19.0650 mV、基準19.4750 mV、Th600 °Cで23.5750 mV</td><td>同尺度で比べる</td></tr>
+<tr><td>補償なし推定の変化</td><td>465.0000 °C、475.0000 °C、575.0000 °C</td><td>同尺度で比べる</td></tr>
+<tr><td>極限</td><td>V=0.0000 mV、Th=500.0000 °C、Tref=500.0000 °C</td><td>等しければV=0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermocoupleAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Tref35°CのV19.0650・基準19.4750・Th600°CのV23.5750、補償なし推定465.0000/475.0000/575.0000、極限V0.0000・Th500.0000・Tref500.0000。"></svg>
+<script type="application/json" id="scene-thermocoupleAuditMap-vary">{"type": "thermocoupleAuditMap", "seebeckUvPerK": 41, "tHotC": 500, "tRefC": 25, "leadOhm": 100, "rinOhm": 10000000, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は基準接点の変化が起電力をそのまま動かすことと、両接点が等しい極限で起電力が0になることです。「両接点が等しければV=0」という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：Tref35.0000 °CでVは19.0650 mV、Th600.0000 °CでVは23.5750 mV、極限ではVは0.0000 mVです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Tref35°CでV19.0650mV・補償なし465.0000°C、Th600°CでV23.5750mV・補償なし575.0000°C、両接点500.0000°CでV0.0000mVを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値はΔT=475.0000 K、V=19.4750 mV、補償項1.0250 mV、換算値20.5000 mVです。Th=500.0000 °C、Tref=25.0000 °C、補償なしでは475.0000 °Cです。S=41.0000 μV/K、RSS=2.4301 K、1 μV分解能は0.0244 Kです。起電力から温度差へ、基準接点補償で絶対温度へ戻る往復が結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>V19.4750 mV、補償項1.0250 mV、換算値20.5000 mV</td><td>結論の再掲</td></tr>
+<tr><td>温度差と接点温度</td><td>ΔT475.0000 K、Tref25.0000 °C、Th500.0000 °C</td><td>同尺度で比べる</td></tr>
+<tr><td>往復の照合</td><td>S41.0000 μV/K、RSS2.4301 K、分解能0.0244 K</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermocoupleAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。V19.4750・補償項1.0250・換算値20.5000、ΔT475.0000・Tref25.0000・Th500.0000、S41.0000・RSS2.4301・分解能0.0244。"></svg>
+<script type="application/json" id="scene-thermocoupleAuditMap-conclusion">{"type": "thermocoupleAuditMap", "seebeckUvPerK": 41, "tHotC": 500, "tRefC": 25, "leadOhm": 100, "rinOhm": 10000000, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はV・ΔT・Thの再掲と往復の照合です。「見出し値を往復で確かめる」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：温度差と基準接点補償を切り分けます。SとTrefの両方が絶対温度への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ ΔT475.0000K、V19.4750mV、補償項1.0250mV、換算値20.5000mV、Th500.0000°C、Tref25.0000°C、RSS2.4301K、分解能0.0244Kを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：熱電対（ゼーベック効果）を監査しました。②起電力と温度差では、起電力が決めるのが温度差だけであることを見ました。③基準接点補償では、補償を省略すると475.0000 °Cと低く出ることを見ました。④感度・分解能と負荷では、電圧をSで割って温度へ換算できることを見ました。⑤罠では、温度差・補償・単位など8つの取り違えを数値で見ました。⑥有効範囲・不確かさでは、線形Sモデルの限界とS公差が支配的であることを見ました。⑦逆算では、V/SにTrefを足して真値へ戻る往復を見ました。⑧変化と極限では、両接点が等しければ高温でもV=0になることを見ました。⑨結論監査では、見出し値を往復で確かめました。温度差と基準接点補償を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="radiation-thermometer-audit-map.html">組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OUとは違い、OUは放射温度計で表面自身の放射と反射した背景放射を放射率εで切り分けなければ真の温度に戻れないことの監査で、本問は熱電対で、起電力が測るのは温度差であり基準接点温度を補償しなければ絶対温度に戻れないことの監査です。）</p>
+<p>前問：<a href="radiation-thermometer-audit-map.html">組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboThermocoupleAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
