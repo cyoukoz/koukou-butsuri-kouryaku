@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>3ω法（交流加熱・第3高調波検出）を監査します。設定は与件・モデル値として明記します。半無限の試料（熱伝導率k=2.0000 W/(m·K)、熱拡散率α=1.0000×10⁻⁶ m²/s、厚さ0.5000 mm）の表面に、半幅b=5.0000 μm、長さl=1.0000 mmの金属細線ヒーターを置き、交流電流I=I0 cos(ωe t)（I0=0.0100 A、fe=100.0000 Hz、ωe=628.3185 rad/s）を流します。ヒーターの抵抗はR0=100.0000 Ω、抵抗の温度係数はβ=0.0040 /Kです。求めるものは、(1) 交流加熱と2ω温度振動、(2) 浸透深さと線熱源モデル、(3) 第3高調波電圧と周波数依存、(4) 罠8つ、(5) 有効範囲・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、温度振動の振幅ΔTは<strong>2.1114 K</strong>、第3高調波電圧の振幅V3ωは<strong>4.2227 mV</strong>です。核心は、<strong>ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける</strong>という切り分けです。OSとは違い、OSは周期加熱で深さに対する位相遅れと振幅減衰がまず熱拡散率αを切り分け、kはρcを介してのみ決まる温度波法の監査で、本問は金属細線ヒーターの交流加熱で生じる2ω温度振動が抵抗変調と混合して3ω電圧となり、そのln ωに対する傾きが熱伝導率kを直接切り分ける3ω法の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「温度振動も電気と同じωeで振動する」</strong>という思い込みです。ジュール熱は電流の二乗に比例するので、熱振動の角周波数はΩ=2ωeです。2つ目は、<strong>「V3ω=I0R0βΔTで混合の1/2が要らない」</strong>という思い込みです。cos(ωe t)とcos(2ωe t)の積は第3高調波に1/2の係数を与えます。3つ目は、<strong>「傾きは10倍あたりもe倍あたりも同じ」</strong>という思い込みです。ln ωの傾きはe倍あたりの値で、10倍あたりではln10倍になります。</p>
+
+<p><strong>モデルの明記：</strong>ジュール電力はP=I²R=(I0²R0/2)(1+cos 2ωe t)とし、平均電力Pavg=I0²R0/2、熱振動の角周波数Ω=2ωe、2ω成分の単位長さあたり電力振幅q=Pavg/lとします。浸透深さはμ=√(2α/Ω)、線熱源モデルの温度振動振幅はΔT=(q/(πk))[-0.5 ln Ω+0.5 ln(α/b²)+η]（η=0.9230はモデル定数）、第3高調波電圧振幅はV3ω=(1/2)I0R0βΔTとします。有効範囲はbがμより十分小さく、μが試料の厚さより十分小さい範囲です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>平均電力と単位長さあたり電力</td><td>Pavg=0.005000 W、q=5.0000 W/m、Ω=1256.6371 rad/s</td><td>q=Pavg/l、Ω=2ωe</td></tr>
+<tr><td>浸透深さと温度振幅</td><td>μ=0.0399 mm、μ/b=7.9788、ΔT=2.1114 K</td><td>μ=√(2α/Ω)、線熱源モデル</td></tr>
+<tr><td>第3高調波電圧</td><td>V3ω=4.2227 mV、V1ω=1.0000 V、比0.004223</td><td>V3ω=(1/2)I0R0βΔT</td></tr>
+<tr><td>傾き</td><td>-0.3979 K/e倍、-0.9162 K/10倍</td><td>dΔT/d ln ωe=-q/(2πk)</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="temperature-wave-audit-map.html">組み合わせ問題OS：切り分けマップ第230問 温度波法（周期加熱法）の監査——位相遅れと振幅減衰が熱拡散率αを切り分ける：切り分けマップ→温度波と浸透深さμの監査→深さごとの位相遅れと振幅減衰の監査→位相・振幅からαとkの復元の監査→罠の監査→有限厚さ・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OSとは違い、OSは周期加熱で深さに対する位相遅れと振幅減衰がまず熱拡散率αを切り分け、kはρcを介してのみ決まる温度波法の監査で、本問は金属細線ヒーターの交流加熱で生じる2ω温度振動が抵抗変調と混合して3ω電圧となり、そのln ωに対する傾きが熱伝導率kを直接切り分ける3ω法の監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で交流加熱と2ω温度振動を監査します。③で浸透深さと線熱源モデルを監査します。④で第3高調波電圧と周波数依存を監査します。⑤で罠8つを監査します。⑥で有効範囲・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。qとμとΔTとV3ωという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②交流加熱と2ω温度振動の監査</td><td>P=(I0²R0/2)(1+cos 2ωe t)</td><td>q5.0000 W/m</td><td>I0・R0</td></tr>
+<tr><td>③浸透深さと線熱源モデルの監査</td><td>μ=√(2α/Ω)、ΔTの式</td><td>μ0.0399 mm</td><td>α・Ω</td></tr>
+<tr><td>④第3高調波電圧と周波数依存の監査</td><td>V3ω=(1/2)I0R0βΔT</td><td>V3ω4.2227 mV</td><td>ΔT・β</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>0.0564対0.0399</td><td>Ω・ωe</td></tr>
+<tr><td>⑥有効範囲・不確かさの監査</td><td>bとμと厚さの大小、RSS</td><td>kの誤差1.1180%</td><td>μ・b</td></tr>
+<tr><td>⑦逆算測定</td><td>傾きからk、切片からα</td><td>k2.0000 W/(m·K)</td><td>q・傾き</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>I0・k・feの変化</td><td>ΔT8.4455 K</td><td>I0・k</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>ΔT2.1114 K</td><td>q・μ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-threeOmegaAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。q5.0000、μ0.0399、V3ω4.2227、罠0.0564、不確かさ1.1180、逆算2.0000、変化8.4455、結論2.1114と橋渡し量の棒（q・μ・ΔT・V3ω）。"></svg>
+<script type="application/json" id="scene-threeOmegaAuditMap-map">{"type": "threeOmegaAuditMap", "bUm": 5, "lengthMm": 1, "kTrue": 2, "alphaM2s": 0.000001, "i0A": 0.01, "feHz": 100, "r0Ohm": 100, "betaPerK": 0.004, "eta": 0.923, "thicknessMm": 0.5, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 交流加熱と2ω温度振動の監査：P=(I0²R0/2)(1+cos 2ωe t)</h2>
+<p>電流I=I0 cos(ωe t)（I0=0.0100 A、fe=100.0000 Hz、ωe=628.3185 rad/s）によるジュール電力はP=I²R=(I0²R0/2)(1+cos 2ωe t)です。平均電力はPavg=I0²R0/2=0.005000 W、最大電力はI0²R0=0.010000 Wで、2ω成分の振幅は平均電力に等しくなります。熱振動の角周波数はΩ=2ωe=1256.6371 rad/sです。ヒーター長l=1.0000 mmなので、2ω成分の単位長さあたり電力振幅はq=Pavg/l=5.0000 W/mです。温度振動は電気の2倍の周波数で振動し、抵抗の温度変調と混合して第3高調波電圧を生むことが3ω法の出発点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>平均電力と単位長さあたり電力</td><td>Pavg=0.005000 W、q=5.0000 W/m、P最大=0.010000 W</td><td>q=Pavg/l</td></tr>
+<tr><td>角周波数</td><td>fe=100.0000 Hz、ωe=628.3185 rad/s、Ω=1256.6371 rad/s</td><td>Ω=2ωe</td></tr>
+<tr><td>電流と抵抗と温度係数</td><td>I0=0.0100 A、R0=100.0000 Ω、β=0.0040 /K</td><td>与件・モデル値</td></tr>
+</table>
+<svg class="fig" data-scene="scene-threeOmegaAuditMap-power" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②交流加熱と2ω温度振動の監査。P平均5.0000mW・q5.0000・P最大10.0000mW、fe100.0000・ωe628.3185・Ω1256.6371、I0は10.0000mA・R0は100.0000・β4.0000。"></svg>
+<script type="application/json" id="scene-threeOmegaAuditMap-power">{"type": "threeOmegaAuditMap", "bUm": 5, "lengthMm": 1, "kTrue": 2, "alphaM2s": 0.000001, "i0A": 0.01, "feHz": 100, "r0Ohm": 100, "betaPerK": 0.004, "eta": 0.923, "thicknessMm": 0.5, "phase": "power"}</script>
+<p>② 交流加熱と2ω温度振動の監査を監査します。決め手は熱振動が2ωeで振動し、2ω成分の振幅が平均電力に等しいことです。「P=(I0²R0/2)(1+cos 2ωe t)」という判定が監査点です。監査の手順は「二乗で2倍周波数になることを見たか、qに長さで割ったか」です。次の③では、浸透深さと線熱源モデルを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：qは5.0000 W/m、Ωは1256.6371 rad/s、Pavgは0.005000 Wです。次の③では、浸透深さと線熱源モデルを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Pavg=0.005000W、q=5.0000W/m、ωe=628.3185rad/s、Ω=1256.6371rad/s、P最大=0.010000Wを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 浸透深さと線熱源モデルの監査：μ=√(2α/Ω)とΔTの対数項</h2>
+<p>熱振動の浸透深さはμ=√(2α/Ω)=√(2×1.0000×10⁻⁶/1256.6371)=0.0399 mm（39.8942 μm）で、ヒーター半幅b=5.0000 μmとの比はμ/b=7.9788、試料の厚さ0.5000 mmとの比は厚さ/μ=12.5331です。線熱源モデルの温度振動振幅はΔT=(q/(πk))[-0.5 ln Ω+0.5 ln(α/b²)+η]で、q/(πk)=0.7958 K、括弧の中は2.6532、ΔT=2.1114 Kです。括弧の中の-0.5 ln Ωが周波数依存を担い、0.5 ln(α/b²)+ηが切片を担うことが、傾きと切片の切り分けの理由です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>浸透深さと半幅</td><td>μ=0.0399 mm、b=0.0050 mm、μ/b=7.9788</td><td>μ=√(2α/Ω)</td></tr>
+<tr><td>線熱源モデル</td><td>括弧の中2.6532、q/(πk)=0.7958 K、ΔT=2.1114 K</td><td>η=0.9230はモデル定数</td></tr>
+<tr><td>kとαと厚さ</td><td>k=2.0000 W/(m·K)、α=1.0000×10⁻⁶ m²/s、厚さ0.5000 mm</td><td>与件・モデル値</td></tr>
+</table>
+<svg class="fig" data-scene="scene-threeOmegaAuditMap-model" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③浸透深さと線熱源モデルの監査。μ0.0399・b0.0050・μ/b7.9788、括弧2.6532・q/(πk)0.7958・ΔT2.1114、k2.0000・α1.0000・厚さ0.5000。"></svg>
+<script type="application/json" id="scene-threeOmegaAuditMap-model">{"type": "threeOmegaAuditMap", "bUm": 5, "lengthMm": 1, "kTrue": 2, "alphaM2s": 0.000001, "i0A": 0.01, "feHz": 100, "r0Ohm": 100, "betaPerK": 0.004, "eta": 0.923, "thicknessMm": 0.5, "phase": "model"}</script>
+<p>③ 浸透深さと線熱源モデルの監査を監査します。決め手はμがbと厚さの間にあることと、括弧の中の対数項の役割分担です。「μ=√(2α/Ω)とΔTの対数項」という判定が監査点です。監査の手順は「Ωを使ったか、bは半幅か」です。次の④では、第3高調波電圧と周波数依存を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：μは0.0399 mm、ΔTは2.1114 K、括弧の中は2.6532です。次の④では、第3高調波電圧と周波数依存を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ μ=0.0399mm、μ/b=7.9788、厚さ/μ=12.5331、括弧の中2.6532、q/(πk)=0.7958K、ΔT=2.1114Kを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 第3高調波電圧と周波数依存の監査：V3ω=(1/2)I0R0βΔT</h2>
+<p>温度振動で抵抗が2ωeで変調され、電流cos(ωe t)との積が第3高調波を生みます。その振幅はV3ω=(1/2)I0R0βΔT=4.2227 mVで、第1高調波V1ω≈I0R0=1.0000 Vとの比は0.004223です。周波数を変えると、fe=10.0000/100.0000/1000.0000/10000.0000 HzでΔT=3.0275/2.1114/1.1952/0.2790 K、V3ω=6.0551/4.2227/2.3904/0.5581 mV、μ=0.1262/0.0399/0.0126/0.0040 mmです。feが10倍になるごとにΔTは0.9162 Kずつ直線的に下がり、この等間隔の低下がln ωの傾きの現れです。ただしfe=10000.0000 Hzではμ=0.0040 mmがb=0.0050 mmより小さくなり、線熱源モデルは破れます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>第3高調波電圧</td><td>V3ω=4.2227 mV、V1ω=1.0000 V、比0.004223</td><td>混合の1/2を含む</td></tr>
+<tr><td>ΔTの周波数表</td><td>fe10/100/1000/10000 Hzで3.0275/2.1114/1.1952/0.2790 K</td><td>10倍ごとに0.9162 K低下</td></tr>
+<tr><td>V3ωとμの表</td><td>V3ω6.0551/4.2227/2.3904/0.5581 mV、μ0.1262/0.0399/0.0126/0.0040 mm</td><td>μは周波数の平方根に反比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-threeOmegaAuditMap-freq" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④第3高調波電圧と周波数依存の監査。ΔT-log fe図の点3.0275・2.1114・1.1952・0.2790、V3ωは6.0551/4.2227/2.3904/0.5581mV。"></svg>
+<script type="application/json" id="scene-threeOmegaAuditMap-freq">{"type": "threeOmegaAuditMap", "bUm": 5, "lengthMm": 1, "kTrue": 2, "alphaM2s": 0.000001, "i0A": 0.01, "feHz": 100, "r0Ohm": 100, "betaPerK": 0.004, "eta": 0.923, "thicknessMm": 0.5, "phase": "freq"}</script>
+<p>④ 第3高調波電圧と周波数依存の監査を監査します。決め手は混合の1/2と、10倍周波数ごとの等間隔の低下です。「V3ω=(1/2)I0R0βΔT」という判定が監査点です。監査の手順は「1/2を入れたか、低下量が一定か」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：V3ωは4.2227 mV、比は0.004223、10倍ごとの低下は0.9162 Kです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ V3ω=4.2227mV、V1ω=1.0000V、比0.004223、ΔT3.0275/2.1114/1.1952/0.2790K、V3ω6.0551/4.2227/2.3904/0.5581mV、μ0.1262/0.0399/0.0126/0.0040mmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：2ω・混合の1/2・対数の底の取り違え</h2>
+<p>罠を監査します。罠①は熱振動の角周波数をωeとしてμ=0.0564 mmと読むことです。正しくはΩ=2ωeでμ=0.0399 mm、√2倍大きく出ます。罠②は混合の1/2を忘れてV3ω=I0R0βΔTとし、ΔT=1.0557 Kと半分に読むことです。正しくは2.1114 Kです。罠③は10倍あたりの傾きをe倍あたりの値-0.3979 Kと取り違えることです。正しくは-0.9162 K/10倍で、kはln10倍の4.6052 W/(m·K)と過大に出ます。罠④は最大電力I0²R0を2ω成分の振幅としてq=10.0000 W/mとし、ΔT=4.2227 Kと2倍に読むことです。罠⑤は全幅10.0000 μmを半幅bとしてΔT=1.5598 Kと読むことです。正しくはb=5.0000 μmで2.1114 Kです。罠⑥はfeを角周波数としてμ=0.1000 mmと読むことです。罠⑦はβを忘れてΔT=0.0084 Kと読むことです。罠⑧はμ=√(α/Ω)と2を忘れてμ=0.0282 mmと読むことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①ωeでμを読む</td><td>0.0564（正0.0399）</td><td>mm、√2倍</td></tr>
+<tr><td>②混合の1/2忘れ</td><td>1.0557（正2.1114）</td><td>K、半分に出る</td></tr>
+<tr><td>③decadeとe-fold</td><td>0.3979（正0.9162）</td><td>K、kは4.6052に過大</td></tr>
+<tr><td>④P最大を振幅に</td><td>4.2227（正2.1114）</td><td>K、2倍に出る</td></tr>
+<tr><td>⑤全幅をbに</td><td>1.5598（正2.1114）</td><td>K</td></tr>
+<tr><td>⑥feを角周波数に</td><td>0.1000（正0.0399）</td><td>mm</td></tr>
+<tr><td>⑦βを忘れる</td><td>0.0084（正2.1114）</td><td>K</td></tr>
+<tr><td>⑧μの2を忘れる</td><td>0.0282（正0.0399）</td><td>mm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-threeOmegaAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.0564対0.0399、②1.0557対2.1114、③0.3979対0.9162、④4.2227対2.1114、⑤1.5598対2.1114、⑥0.1000対0.0399、⑦0.0084対2.1114、⑧0.0282対0.0399。"></svg>
+<script type="application/json" id="scene-threeOmegaAuditMap-trap">{"type": "threeOmegaAuditMap", "bUm": 5, "lengthMm": 1, "kTrue": 2, "alphaM2s": 0.000001, "i0A": 0.01, "feHz": 100, "r0Ohm": 100, "betaPerK": 0.004, "eta": 0.923, "thicknessMm": 0.5, "phase": "trap"}</script>
+<p>⑤ 罠の監査を監査します。決め手は2ω・混合の1/2・対数の底という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「定義と単位を見たか」です。次の⑥では、有効範囲・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは0.0564・1.0557・0.3979、正しいμは0.0399 mm、ΔTは2.1114 Kです。次の⑥では、有効範囲・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ ωeでμ0.0564（正0.0399）、1/2忘れでΔT1.0557、傾き0.3979（正0.9162）でk4.6052、P最大で4.2227、全幅で1.5598、feでμ0.1000、β忘れで0.0084、2忘れで0.0282を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 有効範囲・不確かさの監査：bとμと厚さの大小とRSS</h2>
+<p>有効範囲を監査します。線熱源モデルはbがμより十分小さく、μが試料の厚さより十分小さい範囲で成り立ちます。本問ではb=0.0050 mm、μ=0.0399 mm、厚さ0.5000 mmで、μ/b=7.9788、厚さ/μ=12.5331です。低周波ではμが厚さに近づいて裏面の影響が出て、高周波ではfe=10000.0000 Hzでμ=0.0040 mmがb=0.0050 mmを下回って線熱源モデルが破れます。ヒーターの熱容量、界面の熱抵抗、放射と対流の熱損失、βの校正誤差もΔTとV3ωを歪めます。不確かさとして傾きに1.0000%、qに0.5000%の誤差があると、kの誤差は二乗和の平方根で1.1180%になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>bとμと厚さ</td><td>b=0.0050 mm、μ=0.0399 mm、厚さ0.5000 mm</td><td>同尺度で比べる</td></tr>
+<tr><td>不確かさ</td><td>傾き1.0000%、q0.5000%、kのRSS1.1180%</td><td>二乗和の平方根</td></tr>
+<tr><td>比と低周波のμ</td><td>厚さ/μ=12.5331、μ/b=7.9788、μ(10 Hz)=0.1262 mm</td><td>有効範囲の目安</td></tr>
+</table>
+<svg class="fig" data-scene="scene-threeOmegaAuditMap-correction" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="有効範囲・不確かさの監査。b0.0050・μ0.0399・厚さ0.5000、傾き誤差1.0000・q誤差0.5000・RSS1.1180、厚さ/μ12.5331・μ/b7.9788・μ(10Hz)0.1262。"></svg>
+<script type="application/json" id="scene-threeOmegaAuditMap-correction">{"type": "threeOmegaAuditMap", "bUm": 5, "lengthMm": 1, "kTrue": 2, "alphaM2s": 0.000001, "i0A": 0.01, "feHz": 100, "r0Ohm": 100, "betaPerK": 0.004, "eta": 0.923, "thicknessMm": 0.5, "phase": "correction"}</script>
+<p>⑥ 有効範囲・不確かさの監査を監査します。決め手はbとμと厚さの大小関係と、誤差の二乗和です。「bとμと厚さの大小とRSS」という判定が監査点です。監査の手順は「両端の周波数でモデルが破れないか、誤差を二乗和で合成したか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：μ/bは7.9788、厚さ/μは12.5331、kの不確かさは1.1180%です。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ b0.0050mm・μ0.0399mm・厚さ0.5000mm、μ/b7.9788、厚さ/μ12.5331、傾き1.0000%とq0.5000%でkのRSS1.1180%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：傾きからkへ、切片からαへ戻る</h2>
+<p>逆算測定を監査します。傾きdΔT/d ln ωe=-q/(2πk)=-0.3979 K/e倍（-0.9162 K/10倍）からk=-q/(2π×傾き)=2.0000 W/(m·K)と真値に戻ります。切片の括弧の中2.6532とη=0.9230からα=b² exp(2(ΔTπk/q-η)+ln Ω)=1.0000×10⁻⁶ m²/sと真値に戻ります。傾きはkだけを、切片はαとbとηの組を決めることが切り分けの核心です。逆にμ=bになる周波数はfe=6366.1977 Hzで、これより高い周波数では線熱源モデルが破れる境界の目安になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>傾きからkへ</td><td>傾き0.9162 K/10倍、k復元2.0000 W/(m·K)、q5.0000 W/m</td><td>k=-q/(2π×傾き)</td></tr>
+<tr><td>切片からαへ</td><td>α復元1.0000×10⁻⁶ m²/s、括弧の中2.6532、η0.9230</td><td>指数で戻る</td></tr>
+<tr><td>境界の周波数</td><td>μ=bのfe6366.1977 Hz、fe100.0000 Hz、μ0.0399 mm</td><td>モデルが破れる目安</td></tr>
+</table>
+<svg class="fig" data-scene="scene-threeOmegaAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。傾き0.9162・k復元2.0000・q5.0000、α復元1.0000・括弧2.6532・η0.9230、μ=bのfe6366.1977・fe100.0000・μ0.0399。"></svg>
+<script type="application/json" id="scene-threeOmegaAuditMap-inverse">{"type": "threeOmegaAuditMap", "bUm": 5, "lengthMm": 1, "kTrue": 2, "alphaM2s": 0.000001, "i0A": 0.01, "feHz": 100, "r0Ohm": 100, "betaPerK": 0.004, "eta": 0.923, "thicknessMm": 0.5, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は傾きと切片が別々の量へ戻る往復です。「傾きからkへ、切片からαへ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか、対数の底をそろえたか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：kは2.0000 W/(m·K)、αは1.0000×10⁻⁶ m²/s、μ=bのfeは6366.1977 Hzです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 傾き-0.3979K/e倍・-0.9162K/10倍からk2.0000W/(m·K)、切片からα1.0000×10⁻⁶m²/s、μ=bのfe6366.1977Hzを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：I0の3乗とkの逆比例</h2>
+<p>I0を2倍にするとqは4倍、ΔT=8.4455 Kと4倍、V3ω=33.7818 mVと8倍になります。電流の3乗に比例することが3ω信号の特徴です。kを2倍にするとΔT=1.0557 Kと半分、傾きは-0.4581 K/10倍と半分になります。feを10倍にするとΔTは0.9162 K下がります。極限としてfeを上げすぎるとμがbを下回って線熱源モデルが破れ、feを下げすぎるとμが厚さに近づいて半無限の仮定が破れます。切り分けが成り立つのはその間の周波数帯です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔTの変化</td><td>基準2.1114 K、I0×2で8.4455 K、k×2で1.0557 K</td><td>同尺度で比べる</td></tr>
+<tr><td>V3ωの変化</td><td>基準4.2227 mV、I0×2で33.7818 mV、k×2で2.1114 mV</td><td>I0の3乗に比例</td></tr>
+<tr><td>傾きと低下量</td><td>基準0.9162、k×2で0.4581、fe×10の低下0.9162 K</td><td>kに逆比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-threeOmegaAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。ΔT2.1114・8.4455・1.0557、V3ω4.2227・33.7818・2.1114、傾き0.9162・0.4581・低下0.9162。"></svg>
+<script type="application/json" id="scene-threeOmegaAuditMap-vary">{"type": "threeOmegaAuditMap", "bUm": 5, "lengthMm": 1, "kTrue": 2, "alphaM2s": 0.000001, "i0A": 0.01, "feHz": 100, "r0Ohm": 100, "betaPerK": 0.004, "eta": 0.923, "thicknessMm": 0.5, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はV3ωのI0の3乗依存と、両端の周波数でモデルが破れることです。「I0の3乗とkの逆比例」という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：I0×2でΔTは4倍、V3ωは8倍になり、k×2でΔTと傾きは半分になります。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ I0×2でΔT8.4455K・V3ω33.7818mV、k×2でΔT1.0557K・傾き-0.4581K/10倍、fe×10でΔTが0.9162K低下を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値はΔT=2.1114 K、V3ω=4.2227 mV、μ=0.0399 mmです。k=2.0000 W/(m·K)、α=1.0000×10⁻⁶ m²/s、傾き-0.9162 K/10倍です。q=5.0000 W/m、括弧の中2.6532、電圧比0.004223です。qとΩからμとΔTへ、ΔTからV3ωへ、傾きからkへ、切片からαへ戻る往復が結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>ΔT2.1114 K、V3ω4.2227 mV、μ0.0399 mm</td><td>結論の再掲</td></tr>
+<tr><td>kとαと傾き</td><td>k2.0000 W/(m·K)、α1.0000×10⁻⁶ m²/s、傾き0.9162 K/10倍</td><td>傾きと切片で切り分け</td></tr>
+<tr><td>往復の照合</td><td>q5.0000 W/m、括弧の中2.6532、比0.004223</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-threeOmegaAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。ΔT2.1114・V3ω4.2227・μ0.0399、k2.0000・α1.0000・傾き0.9162、q5.0000・括弧2.6532・比4.2227。"></svg>
+<script type="application/json" id="scene-threeOmegaAuditMap-conclusion">{"type": "threeOmegaAuditMap", "bUm": 5, "lengthMm": 1, "kTrue": 2, "alphaM2s": 0.000001, "i0A": 0.01, "feHz": 100, "r0Ohm": 100, "betaPerK": 0.004, "eta": 0.923, "thicknessMm": 0.5, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はΔT・V3ω・μの再掲と往復の照合です。「見出し値を往復で確かめる」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分けます。2ω温度振動と混合の1/2が3ω電圧を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ ΔT2.1114K、V3ω4.2227mV、μ0.0399mm、k2.0000W/(m·K)、α1.0000×10⁻⁶m²/s、傾き-0.9162K/10倍を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：3ω法（交流加熱・第3高調波検出）を監査しました。②交流加熱と2ω温度振動では、ジュール熱が2ωeで振動することを見ました。③浸透深さと線熱源モデルでは、μと対数項がΔTを決めることを見ました。④第3高調波電圧と周波数依存では、混合の1/2と10倍ごとの等間隔の低下を見ました。⑤罠では、2ω・混合の1/2・対数の底など8つの取り違えを数値で見ました。⑥有効範囲・不確かさでは、bとμと厚さの大小とRSSを見ました。⑦逆算では、傾きからkへ、切片からαへ戻る往復を見ました。⑧変化と極限では、V3ωのI0の3乗依存と両端でモデルが破れることを見ました。⑨結論監査では、見出し値を往復で確かめました。ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="temperature-wave-audit-map.html">組み合わせ問題OS：切り分けマップ第230問 温度波法（周期加熱法）の監査——位相遅れと振幅減衰が熱拡散率αを切り分ける：切り分けマップ→温度波と浸透深さμの監査→深さごとの位相遅れと振幅減衰の監査→位相・振幅からαとkの復元の監査→罠の監査→有限厚さ・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OSとは違い、OSは周期加熱で深さに対する位相遅れと振幅減衰がまず熱拡散率αを切り分け、kはρcを介してのみ決まる温度波法の監査で、本問は金属細線ヒーターの交流加熱で生じる2ω温度振動が抵抗変調と混合して3ω電圧となり、そのln ωに対する傾きが熱伝導率kを直接切り分ける3ω法の監査です。）</p>
+<p>前問：<a href="temperature-wave-audit-map.html">組み合わせ問題OS：切り分けマップ第230問 温度波法（周期加熱法）の監査——位相遅れと振幅減衰が熱拡散率αを切り分ける：切り分けマップ→温度波と浸透深さμの監査→深さごとの位相遅れと振幅減衰の監査→位相・振幅からαとkの復元の監査→罠の監査→有限厚さ・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboThreeOmegaAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
