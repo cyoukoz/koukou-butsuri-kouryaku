@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>X線回折を監査します。設定はモデル値として明記します。Cu Kαはλ=0.15406 nm、換算定数はhc=1.239841984 keV・nmで、エネルギーはE=8.0478 keVです。立方晶の格子定数はa=0.4000 nm、シェラーの定数はK=0.9、ひずみはε=0.0010、ウィリアムソン・ホールの結晶子はL=50 nmです。求めるものは、(1) ブラッグ条件、(2) 立方晶のd、(3) 消滅則、(4) シェラーとウィリアムソン・ホール、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、110反射は<strong>2θ=31.6074°</strong>、最初のピークは単純立方で<strong>22.2062°</strong>、BCCで<strong>31.6074°</strong>、FCCで<strong>38.9687°</strong>、β=0.1000°での結晶子は<strong>L=82.5638 nm</strong>です。核心は、<strong>ブラッグ条件と消滅則が結晶を切り分ける</strong>という切り分けです。NMとは違い、NMは電子スピンの共鳴でg値と超微細分裂が不対電子を決める監査で、本問は結晶面の間隔と消滅則が格子を決める監査です。NLとは違い、NLは結合振動の波数と選択則が結合を決める監査で、本問は回折角と消えたピークが結晶構造を決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「θが回折角」</strong>という思い込みです。110ではθ=15.8037°ですが、実験で読む回折角は2θ=31.6074°です。2つ目は、<strong>「消えたピークは面がない証拠」</strong>という思い込みです。BCCで100が消えるのは散乱波の打ち消し合いで、d=0.4000 nmの面そのものはあります。3つ目は、<strong>「ピークが低いと量が少ない」</strong>という思い込みです。線幅が広がると高さは下がりますが、量を決めるのは積分強度です。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。ブラッグ条件2d sinθ=λがピークの位置を決め、d=a/sqrt(h²+k²+l²)が指数と面間隔をつなぎ、消滅則が格子の種類を決め、シェラーの式L=Kλ/(βcosθ)とウィリアムソン・ホールの式βcosθ=Kλ/L+4εsinθが線幅から結晶子とひずみを分けます。次数nは指数に吸収します（100のn=2は200反射）。βはラジアンで式に入れます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>110反射</td><td>d=0.2828 nm・2θ=31.6074°</td><td>2d sinθ=λ</td></tr>
+<tr><td>最初のピーク</td><td>単純22.2062°・BCC31.6074°・FCC38.9687°</td><td>消滅則</td></tr>
+<tr><td>結晶子</td><td>β=0.1000°でL=82.5638 nm</td><td>シェラーの式</td></tr>
+<tr><td>WH</td><td>切片0.0027731・傾きε=0.0010</td><td>βcosθ=Kλ/L+4εsinθ</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="esr-audit-map.html">組み合わせ問題NM：切り分けマップ第198問 ESR（電子スピン共鳴）の監査——g値と超微細分裂が不対電子を切り分ける：切り分けマップ→共鳴とg値の監査→超微細分裂の監査→ボルツマン過剰の監査→線幅・飽和・二重積分の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NMとは違い、NMは電子スピンの共鳴でg値と超微細分裂が不対電子を決める監査で、本問は結晶面の間隔と消滅則が格子を決める監査です。橋渡し量で監査をつなぐ点は共通です）、<a href="infrared-raman-audit-map.html">組み合わせ問題NL：切り分けマップ第197問 赤外分光とラマン分光の監査——振動数と選択則が結合を切り分ける：切り分けマップ→調和振動子と波数の監査→同位体シフトの監査→ラマン散乱と選択則の監査→強度比と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NLとは違い、NLは結合振動の波数と選択則で結合を決める監査で、本問は回折角と消えたピークで結晶構造を決める監査です。選択則で線が消える点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でブラッグ条件を監査します。③で立方晶のdを監査します。④で消滅則を監査します。⑤でシェラーとウィリアムソン・ホールを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。d・2θ・消滅則・β・Lという橋渡し量が8つの監査をつなぎます。d→2θ→消滅則→線幅と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ブラッグ条件の監査</td><td>2d sinθ=λ</td><td>110は31.6074°</td></tr>
+<tr><td>③立方晶のdの監査</td><td>d=a/sqrt(h²+k²+l²)</td><td>d110=0.2828 nm</td></tr>
+<tr><td>④消滅則の監査</td><td>BCC奇数・FCC混在が消滅</td><td>FCC最初38.9687°</td></tr>
+<tr><td>⑤シェラーとWHの監査</td><td>L=Kλ/(βcosθ)</td><td>L=82.5638 nm</td></tr>
+<tr><td>⑥グラフの監査</td><td>2θ-dほか</td><td>220は66.0062°</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>βの罠は1.4410</td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算a=0.4000 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Mo Kα</td><td>110は14.4349°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayDiffractionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。110の2θ31.6074、d110は0.2828、FCC最初38.9687、結晶子82.5638、グラフ66.0062、罠82.5638、逆算a0.4000、Mo110は14.4349と橋渡し量の棒（110の2θ・d110・結晶子L・FCC最初）。"></svg>
+<script type="application/json" id="scene-xrayDiffractionAuditMap-map">{"type":"xrayDiffractionAuditMap","lamCu":0.15406,"a":0.4,"hc":1.239841984,"lamMo":0.07107,"K":0.9,"eps":0.001,"Lwh":50,"twoThetaObs":31.6074,"dLam":0.00038,"phase":"map"}</script>
+
+
+<div class="step" id="step1">
+<h2>② ブラッグ条件の監査：2d sinθ=λが角を決める</h2>
+<p>ブラッグ条件を監査します。Cu Kαはλ=0.15406 nmで、hc=1.239841984 keV・nmを使うとエネルギーE=hc/λ=8.0478 keVです。立方晶の格子定数はa=0.4000 nmです。100面はd=0.4000 nmで2θ=22.2062°、110面はd=0.2828 nm（厳密には0.282843 nm）でsinθ=0.272342、θ=15.8037°、2θ=31.6074°、111面はd=0.2309 nmで2θ=38.9687°です。ここでθは結晶面と入射X線のなす角（すれすれ角）で、実験で読む回折角はその2倍の2θです。dが大きいほどsinθ=λ/(2d)は小さく、ピークは低角側に出ます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Cu Kα</td><td>λ=0.15406 nm・E=8.0478 keV</td><td>E=hc/λ</td></tr>
+<tr><td>100</td><td>d=0.4000 nm・2θ=22.2062°</td><td>2d sinθ=λ</td></tr>
+<tr><td>110</td><td>d=0.2828 nm・sinθ=0.272342・θ=15.8037°・2θ=31.6074°</td><td>θと2θを分ける</td></tr>
+<tr><td>111</td><td>d=0.2309 nm・2θ=38.9687°</td><td>dが小さいほど高角</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayDiffractionAuditMap-bragg" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ブラッグ条件の監査。d100は0.4000nm・d110は0.2828nm・d111は0.2309nm、2θは22.2062・31.6074・38.9687°、Cu Kαは8.0478keV・λ0.15406nm・sinθ110は0.2723。"></svg>
+<script type="application/json" id="scene-xrayDiffractionAuditMap-bragg">{"type":"xrayDiffractionAuditMap","lamCu":0.15406,"a":0.4,"hc":1.239841984,"lamMo":0.07107,"K":0.9,"eps":0.001,"Lwh":50,"twoThetaObs":31.6074,"dLam":0.00038,"phase":"bragg"}</script>
+<p>ブラッグ条件の監査を監査します。決め手は「2d sinθ=λが角を決める」ことです。110の2θ=31.6074°という判定と、dが増えると角が減る往復が監査点です。監査の手順は「θと2θを分けたか」「dとaを取り違えていないか」です。次の③では、立方晶のdを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>110のdは0.2828 nm、2θは31.6074°です。次の③では、立方晶のdを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Cu Kαはλ=0.15406nm・E=8.0478keV、100はd=0.4000nm・2θ=22.2062°、110はd=0.2828nm・sinθ=0.272342・θ=15.8037°・2θ=31.6074°、111はd=0.2309nm・2θ=38.9687°、2d sinθ=λでdが大きいほど角は小さいを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+
+<div class="step" id="step2">
+<h2>③ 立方晶のdの監査：指数が面間隔を決める</h2>
+<p>立方晶のdを監査します。面間隔はd=a/sqrt(h²+k²+l²)です。a=0.4000 nmでは、200面はd=0.2000 nmで2θ=45.3061°、220面はd=0.1414 nmで2θ=66.0062°です。d/aは110で0.7071、111で0.5774、220で0.3536です。指数の二乗和が大きいほどdは小さく、ピークは高角側へ移ります。100の2次反射（n=2）は200反射と同じ位置に出るので、次数nは指数に吸収して数えます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>200</td><td>d=0.2000 nm・2θ=45.3061°</td><td>100のn=2と同じ位置</td></tr>
+<tr><td>220</td><td>d=0.1414 nm・2θ=66.0062°</td><td>110のn=2と同じ位置</td></tr>
+<tr><td>d/a</td><td>110で0.7071・111で0.5774・220で0.3536</td><td>1/sqrt(h²+k²+l²)</td></tr>
+<tr><td>順序</td><td>dは100・110・111・200・220の順に小さい</td><td>2θは逆の順に大きい</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayDiffractionAuditMap-cubic" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="立方晶のdの監査。d200は0.2000nm・d220は0.1414nm・d100は0.4000nm、2θは45.3061・66.0062・22.2062°、d/aは0.7071・0.5774・0.3536。"></svg>
+<script type="application/json" id="scene-xrayDiffractionAuditMap-cubic">{"type":"xrayDiffractionAuditMap","lamCu":0.15406,"a":0.4,"hc":1.239841984,"lamMo":0.07107,"K":0.9,"eps":0.001,"Lwh":50,"twoThetaObs":31.6074,"dLam":0.00038,"phase":"cubic"}</script>
+<p>立方晶のdの監査を監査します。決め手は「指数が面間隔を決める」ことです。220の2θ=66.0062°という判定と、指数の二乗和とdの往復が監査点です。監査の手順は「sqrtを忘れていないか」「nを二重に数えていないか」です。次の④では、消滅則を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>d200は0.2000 nm、d220は0.1414 nmです。次の④では、消滅則を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ d=a/sqrt(h²+k²+l²)で200はd=0.2000nm・2θ=45.3061°、220はd=0.1414nm・2θ=66.0062°、d/aは110で0.7071・111で0.5774・220で0.3536、100のn=2は200と同じ位置を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+
+<div class="step" id="step3">
+<h2>④ 消滅則の監査：消えたピークが格子を決める</h2>
+<p>消滅則を監査します。同じa=0.4000 nmでも、単純立方では100・110・111・200・220のすべてが許容され、最初のピークは100の22.2062°です。体心立方（BCC）ではh+k+lが奇数の反射が消滅するので100（和1）と111（和3）は出ず、最初のピークは110の31.6074°です。面心立方（FCC）ではh・k・lの偶奇が混在する反射が消滅するので100と110は出ず、最初のピークは111の38.9687°です。5反射中、許容数は単純立方で5本、BCCとFCCで3本ずつです。消滅は面が存在しないことではなく、単位胞内の原子からの散乱波が打ち消し合うことです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>単純立方</td><td>すべて許容・最初は100の22.2062°</td><td>消滅なし</td></tr>
+<tr><td>BCC</td><td>h+k+l奇数が消滅・100と111なし・最初は110の31.6074°</td><td>和が偶数だけ</td></tr>
+<tr><td>FCC</td><td>偶奇混在が消滅・100と110なし・最初は111の38.9687°</td><td>すべて偶数かすべて奇数</td></tr>
+<tr><td>許容数</td><td>5反射中で単純5本・BCC3本・FCC3本</td><td>消えた本数も情報</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayDiffractionAuditMap-absence" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="消滅則の監査。最初のピークは単純立方22.2062・BCC31.6074・FCC38.9687°、h+k+lは100で1・111で3・110で2、許容数は5・3・3本。"></svg>
+<script type="application/json" id="scene-xrayDiffractionAuditMap-absence">{"type":"xrayDiffractionAuditMap","lamCu":0.15406,"a":0.4,"hc":1.239841984,"lamMo":0.07107,"K":0.9,"eps":0.001,"Lwh":50,"twoThetaObs":31.6074,"dLam":0.00038,"phase":"absence"}</script>
+<p>消滅則の監査を監査します。決め手は「消えたピークが格子を決める」ことです。最初のピークが22.2062・31.6074・38.9687°のどれかという判定が監査点です。監査の手順は「h+k+lの偶奇を見たか」「偶奇の混在を見たか」です。次の⑤では、シェラーとウィリアムソン・ホールを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>最初のピークは単純立方22.2062°、BCC31.6074°、FCC38.9687°です。次の⑤では、線幅を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 単純立方はすべて許容で最初は100の22.2062°、BCCはh+k+l奇数が消滅して100と111がなく最初は110の31.6074°、FCCは偶奇混在が消滅して100と110がなく最初は111の38.9687°、消滅は面がないことではないを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+
+<div class="step" id="step4">
+<h2>⑤ シェラーとウィリアムソン・ホールの監査：線幅が結晶子とひずみを分ける</h2>
+<p>線幅を監査します。シェラーの式L=Kλ/(βcosθ)（K=0.9）では、110反射でβ=0.1000°のとき結晶子サイズL=82.5638 nm、β=0.2000°で41.2819 nm、β=0.5000°で16.5128 nmです。βは式に入れる前にラジアンへ直します。ひずみによる広がりはβ=4εtanθで、ε=0.0010では110でβ=0.0649°です。ウィリアムソン・ホール（WH）の式βcosθ=Kλ/L+4εsinθでL=50 nm、ε=0.0010とすると、切片Kλ/L=0.0027731、横軸を4sinθと取った傾きはε=0.0010（sinθに対しては4ε=0.0040）で、110ではβ=0.2300°、220ではβ=0.3383°です。βcosθは110で0.0038624、220で0.0049518です。サイズの広がりはcosθ、ひずみの広がりはtanθに効くので、角度依存性が2つを切り分けます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>シェラーL</td><td>β0.1000°で82.5638 nm・0.2000°で41.2819 nm・0.5000°で16.5128 nm</td><td>βはラジアン</td></tr>
+<tr><td>ひずみβ</td><td>ε=0.0010で110では0.0649°</td><td>β=4εtanθ</td></tr>
+<tr><td>WH</td><td>切片0.0027731・傾きε=0.0010（横軸4sinθ）</td><td>βcosθ=Kλ/L+4εsinθ</td></tr>
+<tr><td>WHのβ</td><td>110で0.2300°・220で0.3383°</td><td>高角ほどひずみが効く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayDiffractionAuditMap-scherrer" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="シェラーとWHの監査。Lは82.5638・41.2819・16.5128nm、βは0.1000・0.2000・0.5000°、WHのβは110で0.2300°・220で0.3383°・ひずみβは0.0649°。"></svg>
+<script type="application/json" id="scene-xrayDiffractionAuditMap-scherrer">{"type":"xrayDiffractionAuditMap","lamCu":0.15406,"a":0.4,"hc":1.239841984,"lamMo":0.07107,"K":0.9,"eps":0.001,"Lwh":50,"twoThetaObs":31.6074,"dLam":0.00038,"phase":"scherrer"}</script>
+<p>シェラーとウィリアムソン・ホールの監査を監査します。決め手は「線幅が結晶子とひずみを分ける」ことです。β=0.1000°でL=82.5638 nmという判定と、WH直線の切片と傾きの往復が監査点です。監査の手順は「βをラジアンに直したか」「切片と傾きを分けたか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>β=0.1000°でL=82.5638 nm、WHの切片は0.0027731です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ シェラーL=Kλ/(βcosθ)でβ=0.1000°では82.5638nm・0.2000°では41.2819nm・0.5000°では16.5128nm、ひずみβ=4εtanθはε=0.0010で0.0649°、WHは切片0.0027731・傾きε=0.0010でβは110で0.2300°・220で0.3383°を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：凸の減少・反比例・直線</h2>
+<p>グラフを監査します。Aは2θ-d図で、d=0.1414 nmで66.0062°、0.2000 nmで45.3061°、0.2828 nmで31.6074°、0.4000 nmで22.2062°と、dが増えるほど2θは下がる凸の曲線です。Bはβ-L図で、L=16.5128 nmでβ=0.5000°、41.2819 nmで0.2000°、82.5638 nmで0.1000°と反比例です。CはWH図で、横軸4sinθ、縦軸βcosθ（×10⁻³）では切片2.7731、110で3.8624、220で4.9518と直線です。Dは2θ-a比図で、aが0.99倍で31.9351°、1倍で31.6074°、1.01倍で31.2864°と下がります。形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 2θ-d</td><td>66.0062・45.3061・31.6074・22.2062°</td><td>凸の減少</td></tr>
+<tr><td>B: β-L</td><td>0.5000・0.2000・0.1000°</td><td>反比例</td></tr>
+<tr><td>C: WH</td><td>2.7731・3.8624・4.9518（×10⁻³）</td><td>直線</td></tr>
+<tr><td>D: 2θ-a比</td><td>31.9351・31.6074・31.2864°</td><td>減少</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayDiffractionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは2θ-d（66.0062・45.3061・22.2062）、Bはβ-L（0.5000・0.2000・0.1000）、CはWH（2.7731・3.8624・4.9518）、Dは2θ-a比（31.9351・31.6074・31.2864）。"></svg>
+<script type="application/json" id="scene-xrayDiffractionAuditMap-graph">{"type":"xrayDiffractionAuditMap","lamCu":0.15406,"a":0.4,"hc":1.239841984,"lamMo":0.07107,"K":0.9,"eps":0.001,"Lwh":50,"twoThetaObs":31.6074,"dLam":0.00038,"phase":"graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの凸の減少、Bの反比例、Cの直線の判定が監査点です。監査の手順は「dが増えると2θが下がると言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点31.6074°、Bの点0.1000°、Cの切片2.7731、Dの点31.6074°です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは2θ66.0062・45.3061・31.6074・22.2062°の凸の減少、Bはβ0.5000・0.2000・0.1000°の反比例、CはWHの2.7731・3.8624・4.9518の直線、Dは31.9351・31.6074・31.2864°の減少を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：θ・d・βの取り違え</h2>
+<p>罠を監査します。罠①はθ=15.8037°を回折角と読むことです。正しくは2θ=31.6074°です。罠②はdの代わりにa=0.4000 nmを使って110を22.2062°とすることです。正しくは31.6074°です。罠③は100のn=2と200を別のピークとして2.0000本と数えることです。正しくは同じ位置で1.0000本です。罠④はシェラーのβを度のまま入れてL=1.4410 nmとすることです。正しくはラジアンに直して82.5638 nmです。罠⑤はBCCで100が消滅したことを面がないこととして最初のピークを22.2062°とすることです。正しくは110の31.6074°です。罠⑥はdが大きいほど角も大きいとして100を110より高角の31.6074°側に置くことです。正しくは100が22.2062°で低角側です。罠⑦は線幅が2倍になってピークの高さが半分になったことを量が0.5000倍とすることです。正しくは積分強度が量を決め、同じ量では1.0000倍です。罠⑧はd=0.0700 nmでも反射が出るとすることです。sinθ=λ/(2d)=1.1004となり1.0000を超えるので反射は出ません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①θと2θ混同</td><td>15.8037（正31.6074）</td><td>回折角は2θ</td></tr>
+<tr><td>②dとa混同</td><td>22.2062（正31.6074）</td><td>d110=0.2828 nm</td></tr>
+<tr><td>③n=2を二重数え</td><td>2.0000本（正1.0000本）</td><td>200に含める</td></tr>
+<tr><td>④βを度で入れる</td><td>1.4410（正82.5638）</td><td>βはラジアン</td></tr>
+<tr><td>⑤消滅=面なし</td><td>22.2062（正31.6074）</td><td>打ち消し合い</td></tr>
+<tr><td>⑥d大で角大</td><td>31.6074（正22.2062）</td><td>d大ほど低角</td></tr>
+<tr><td>⑦高さ=量</td><td>0.5000倍（正1.0000倍）</td><td>積分強度</td></tr>
+<tr><td>⑧λ>2dでも出る</td><td>sinθ=1.1004（上限1.0000）</td><td>反射なし</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayDiffractionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①15.8037対31.6074、②22.2062対31.6074、③2.0000対1.0000、④1.4410対82.5638、⑤22.2062対31.6074、⑥31.6074対22.2062、⑦0.5000対1.0000、⑧1.1004対1.0000。"></svg>
+<script type="application/json" id="scene-xrayDiffractionAuditMap-trap">{"type":"xrayDiffractionAuditMap","lamCu":0.15406,"a":0.4,"hc":1.239841984,"lamMo":0.07107,"K":0.9,"eps":0.001,"Lwh":50,"twoThetaObs":31.6074,"dLam":0.00038,"phase":"trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。θ・d・βという取り違えの種類の往復が監査点です。監査の手順は「2θで読んだか」「βをラジアンに直したか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは15.8037・1.4410、正しい値は31.6074・82.5638です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ θ15.8037°を回折角として（正31.6074°）、aを使って22.2062°として（正31.6074°）、n=2を二重に数えて2.0000本として（正1.0000本）、βを度で入れて1.4410nmとして（正82.5638nm）、消滅を面なしとして22.2062°として（正31.6074°）、d大で角大として31.6074°側に置いて（正22.2062°）、高さ半分を量0.5000倍として（正1.0000倍）、sinθ=1.1004でも出るとして（上限1.0000）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：測定角から格子定数へ戻る</h2>
+<p>逆算測定を監査します。測定した2θ=31.6074°からはθ=15.8037°、sinθ=0.272342と戻り、d=λ/(2sinθ)=0.2828 nm、110反射と分かればa=d×sqrt2=0.4000 nmと元の格子定数へ戻ります。最初のピークが31.6074°で100と111が出ていないことは、BCCの消滅則とも一致します。β=0.1000°からはシェラーの式でL=82.5638 nmと戻ります。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>dの逆算</td><td>測定2θ=31.6074°→d=0.2828 nm</td><td>d=λ/(2sinθ)</td></tr>
+<tr><td>aの逆算</td><td>d×sqrt2=0.4000 nm</td><td>110反射</td></tr>
+<tr><td>格子の照合</td><td>最初は110の31.6074°でBCCと一致</td><td>消滅則</td></tr>
+<tr><td>Lの逆算</td><td>β=0.1000°→L=82.5638 nm</td><td>シェラーの式</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayDiffractionAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定2θ31.6074°・θ15.8037°・sinθ0.2723、逆算d0.2828nm・sqrt2は1.4142・逆算a0.4000nm、元のa0.4000nm・L82.5638nm・BCC最初31.6074°。"></svg>
+<script type="application/json" id="scene-xrayDiffractionAuditMap-inverse">{"type":"xrayDiffractionAuditMap","lamCu":0.15406,"a":0.4,"hc":1.239841984,"lamMo":0.07107,"K":0.9,"eps":0.001,"Lwh":50,"twoThetaObs":31.6074,"dLam":0.00038,"phase":"inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。測定角からdへ、dからaへ戻る往復が監査点です。監査の手順は「2θを半分にしてからsinを取ったか」「指数でsqrtを掛け戻したか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算aは0.4000 nm、逆算Lは82.5638 nmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定2θ=31.6074°からd=0.2828nm、a=d×sqrt2=0.4000nmと戻り、最初のピーク31.6074°はBCCと一致し、β=0.1000°からL=82.5638nmと戻るを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：λとaが角を動かす</h2>
+<p>変化と極限を監査します。Mo Kα（λ=0.07107 nm、E=17.4454 keV）に変えると、110は2θ=14.4349°、111は17.7027°と低角側へ移ります。aが1%大きくなると110は31.2864°と-0.3210°ずれ、1%小さくなると31.9351°へずれます。反射が出る限界はsinθ=1のときで、dの最小値はλ/2=0.0770 nmです。これより小さいdではsinθが1を超えて反射は出ません。Cu Kαの二重線（Δλ=0.00038 nm）は110でΔ2θ=0.0800°だけ分かれます。どの量を動かしても、d・2θ・βという橋渡し量が答えを決めることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Mo Kα</td><td>λ=0.07107 nm・E=17.4454 keV・110は14.4349°・111は17.7027°</td><td>λが短いほど低角</td></tr>
+<tr><td>aの変化</td><td>a+1%で31.2864°（-0.3210°）・a-1%で31.9351°</td><td>aが大きいほど低角</td></tr>
+<tr><td>極限</td><td>d最小はλ/2=0.0770 nm</td><td>sinθ=1が上限</td></tr>
+<tr><td>Kα二重線</td><td>Δλ=0.00038 nmでΔ2θ=0.0800°</td><td>110での分離</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xrayDiffractionAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Mo110は14.4349・Mo111は17.7027・Cu110は31.6074°、a+1%で31.2864・元31.6074・a-1%で31.9351°、d最小0.0770nm・二重線分離0.0800°・Mo17.4454keV。"></svg>
+<script type="application/json" id="scene-xrayDiffractionAuditMap-vary">{"type":"xrayDiffractionAuditMap","lamCu":0.15406,"a":0.4,"hc":1.239841984,"lamMo":0.07107,"K":0.9,"eps":0.001,"Lwh":50,"twoThetaObs":31.6074,"dLam":0.00038,"phase":"vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。Moで14.4349°へ移る往復と、d最小0.0770 nmという判定が監査点です。監査の手順は「λとaのどちらを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>ブラッグ条件と消滅則が結晶を切り分けます。dが角を決め、消滅則が格子を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Mo Kα（λ=0.07107nm・E=17.4454keV）で110は14.4349°・111は17.7027°、a+1%で31.2864°（-0.3210°）・a-1%で31.9351°、d最小はλ/2=0.0770nm、Kα二重線はΔ2θ=0.0800°を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：X線回折を監査しました。②ブラッグ条件では、2d sinθ=λが角を決めることを見ました。③立方晶のdでは、指数が面間隔を決めることを見ました。④消滅則では、消えたピークが格子を決めることを見ました。⑤シェラーとウィリアムソン・ホールでは、線幅が結晶子とひずみを分けることを見ました。⑥グラフでは、凸の減少・反比例・直線の形を見ました。⑦罠では、θ・d・βなど8つの取り違えを数値で見ました。⑧逆算では、測定角から格子定数へ戻る往復を見ました。⑨変化と極限では、λとaが角を動かすことを見ました。ブラッグ条件と消滅則が結晶を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="esr-audit-map.html">組み合わせ問題NM：切り分けマップ第198問 ESR（電子スピン共鳴）の監査——g値と超微細分裂が不対電子を切り分ける：切り分けマップ→共鳴とg値の監査→超微細分裂の監査→ボルツマン過剰の監査→線幅・飽和・二重積分の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NMとは違い、NMは電子スピンの共鳴でg値と超微細分裂が不対電子を決める監査で、本問は結晶面の間隔と消滅則が格子を決める監査です。橋渡し量で監査をつなぐ点は共通です）、<a href="infrared-raman-audit-map.html">組み合わせ問題NL：切り分けマップ第197問 赤外分光とラマン分光の監査——振動数と選択則が結合を切り分ける：切り分けマップ→調和振動子と波数の監査→同位体シフトの監査→ラマン散乱と選択則の監査→強度比と分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NLとは違い、NLは結合振動の波数と選択則で結合を決める監査で、本問は回折角と消えたピークで結晶構造を決める監査です。選択則で線が消える点は共通です）</p>
+<p>前問：<a href="esr-audit-map.html">組み合わせ問題NM：切り分けマップ第198問 ESR（電子スピン共鳴）の監査——g値と超微細分裂が不対電子を切り分ける：切り分けマップ→共鳴とg値の監査→超微細分裂の監査→ボルツマン過剰の監査→線幅・飽和・二重積分の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboXrayDiffractionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
