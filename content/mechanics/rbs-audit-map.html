@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NR：切り分けマップ第203問 RBS（ラザフォード後方散乱）の監査——弾性衝突の運動学と阻止能が組成と深さを切り分ける：切り分けマップ→運動学と表面端の監査→質量分解能の監査→深さと阻止能の監査→断面積・収量・チャネリングの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NR：切り分けマップ第203問 RBS（ラザフォード後方散乱）の監査——弾性衝突の運動学と阻止能が組成と深さを切り分ける：切り分けマップ→運動学と表面端の監査→質量分解能の監査→深さと阻止能の監査→断面積・収量・チャネリングの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>RBS（ラザフォード後方散乱）を監査します。設定はモデル値として明記します。He+（M1=4）をE0=2.0000 MeVで当て、散乱角θ=170°、検出器分解能は15.0000 keVです。求めるものは、(1) 運動学と表面端、(2) 質量分解能、(3) 深さと阻止能、(4) 断面積・収量・チャネリング、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、Siの表面端は<strong>1129.8946 keV</strong>、Auの表面端は<strong>1845.1022 keV</strong>、Au膜のピーク幅は<strong>120.0000 keV</strong>、深さ分解能は<strong>25.0000 nm</strong>です。核心は、<strong>弾性衝突の運動学と阻止能が組成と深さを切り分ける</strong>という切り分けです。NQとは違い、NQは表面から出る電子のKEが内殻のBEと化学状態を切り分ける監査で、本問は跳ね返ったHeのエネルギーが原子の質量と深さを切り分ける監査です。NPとは違い、NPは電子の波長が結晶を切り分ける監査で、本問は弾性衝突の運動学が組成を切り分ける監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「θ=180°の式でよい」</strong>という思い込みです。Si端は1125.0000 keVではなく1129.8946 keVです。2つ目は、<strong>「ピークの高さは濃度」</strong>という思い込みです。原子あたりAuはSiの31.8418倍の断面積を持ちます。3つ目は、<strong>「重い元素も同じだけ分かれる」</strong>という思い込みです。Pt-Auの分離は1.5253 keVしかありません。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。K(M2)が表面端を決め、[S]が幅とずれを決め、dσ/dΩが収量を決め、ψcがチャネリングを決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Si表面端</td><td>1129.8946 keV</td><td>E=K・E0</td></tr>
+<tr><td>Au表面端</td><td>1845.1022 keV</td><td>E=K・E0</td></tr>
+<tr><td>Au膜の幅</td><td>120.0000 keV</td><td>[S]Au×膜厚</td></tr>
+<tr><td>深さ分解能</td><td>25.0000 nm</td><td>検出器分解能/[S]Si</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="xps-audit-map.html">組み合わせ問題NQ：切り分けマップ第202問 XPS（X線光電子分光）の監査——結合エネルギーと化学シフトが表面を切り分ける：切り分けマップ→光電子放出の監査→化学シフトの監査→帯電とオージェの監査→脱出深さと定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NQとは違い、NQは表面から出る電子のKEが内殻のBEと化学状態を切り分ける監査で、本問は跳ね返ったHeのエネルギーが原子の質量と深さを切り分ける監査です。表面を測る点は共通です）、<a href="electron-diffraction-audit-map.html">組み合わせ問題NP：切り分けマップ第201問 電子回折の監査——ド・ブロイ波長と相対論補正が結晶を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→相対論補正の監査→SAEDとカメラ定数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NPとは違い、NPは電子の波長が結晶を切り分ける監査で、本問は弾性衝突の運動学が組成を切り分ける監査です。粒子を当てて測る点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で運動学と表面端を監査します。③で質量分解能を監査します。④で深さと阻止能を監査します。⑤で断面積・収量・チャネリングを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。K・[S]・σという橋渡し量が8つの監査をつなぎます。K→[S]→σと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②運動学と表面端の監査</td><td>E=K・E0</td><td>Si端1129.8946 keV</td></tr>
+<tr><td>③質量分解能の監査</td><td>分離と検出器分解能</td><td>Al-Si 23.9903 keV</td></tr>
+<tr><td>④深さと阻止能の監査</td><td>幅=[S]×膜厚</td><td>Au幅120.0000 keV</td></tr>
+<tr><td>⑤断面積・収量・チャネリングの監査</td><td>dσ/dΩ・ψc</td><td>Au 8.2126 barn/sr</td></tr>
+<tr><td>⑥グラフの監査</td><td>E-M2ほか</td><td>ψc=0.4937°</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>θ=180°で1125.0000 keV</td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算M2=28.0000</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>θ・E0</td><td>Au端1854.0241 keV</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rbsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。運動学・表面端1129.8946、質量分解能23.9903、深さ・阻止能120.0000、断面積・収量8.2126、グラフ0.4937、罠1129.8946、逆算28.0000、変化1854.0241と橋渡し量の棒（Si表面端・Au表面端・Au膜の幅・深さ分解能）。"></svg>
+<script type="application/json" id="scene-rbsAuditMap-map">{"type": "rbsAuditMap", "m1": 4, "e0MeV": 2, "thetaDeg": 170, "detKeV": 15, "sAu": 1.2, "sSiShift": 0.9, "sSi": 0.6, "filmNm": 100, "chargeUc": 10, "omegaMsr": 2, "ntAu": 5.9e+17, "dSiNm": 0.543, "chiMin": 0.03, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 運動学と表面端の監査：Kが元素を決める</h2>
+<p>運動学と表面端を監査します。RBS（ラザフォード後方散乱）では、M1=4のHe+をE0=2.0000 MeVで当て、散乱角θ=170°へ跳ね返ったHeのエネルギーを測ります。弾性衝突の運動学因子はK(M2)=[(sqrt(M2^2-M1^2 sin^2θ)+M1 cosθ)/(M1+M2)]^2で、表面の原子で散乱したときの端（表面端）はE=K・E0です。C（M=12）はK=0.2525で505.0941 keV、O（M=16）はK=0.3627で725.4926 keV、Si（M=28）はK=0.5649で1129.8946 keV、Cu（M=63.5）はK=0.7785で1556.9965 keV、Au（M=197）はK=0.9226で1845.1022 keVです。重い原子ほどHeはエネルギーを失わず、端はE0=2000.0000 keVに近づきます。端の位置だけで元素が切り分けられます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>C・O</td><td>K=0.2525・0.3627、E=505.0941・725.4926 keV</td><td>E=K・E0</td></tr><tr><td>Si</td><td>K=0.5649、E=1129.8946 keV</td><td>E=K・E0</td></tr><tr><td>Cu・Au</td><td>K=0.7785・0.9226、E=1556.9965・1845.1022 keV</td><td>重いほどE0に近い</td></tr><tr><td>入射</td><td>E0=2000.0000 keV、θ=170°</td><td>モデル値</td></tr></table>
+<svg class="fig" data-scene="scene-rbsAuditMap-kinematics" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="運動学と表面端の監査。C表面端505.0941・O725.4926・Si1129.8946keV、Cu1556.9965・Au1845.1022・E0 2000.0000keV、K(C)0.2525・K(Si)0.5649・K(Au)0.9226。"></svg>
+<script type="application/json" id="scene-rbsAuditMap-kinematics">{"type": "rbsAuditMap", "m1": 4, "e0MeV": 2, "thetaDeg": 170, "detKeV": 15, "sAu": 1.2, "sSiShift": 0.9, "sSi": 0.6, "filmNm": 100, "chargeUc": 10, "omegaMsr": 2, "ntAu": 5.9e+17, "dSiNm": 0.543, "chiMin": 0.03, "phase": "kinematics"}</script>
+<p>運動学と表面端の監査を監査します。決め手は「端の位置が元素を決める」ことです。1129.8946 keVという判定と、KとE0の往復が監査点です。監査の手順は「θ=170°の式を使ったか」「M2の順序と端の順序が一致するか」です。次の③では、質量分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>Siの表面端は1129.8946 keV、Auの表面端は1845.1022 keVです。次の③では、質量分解能を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② E0=2.0000MeV・θ=170°でC端505.0941・O端725.4926・Si端1129.8946・Cu端1556.9965・Au端1845.1022keV、Kは0.2525・0.3627・0.5649・0.7785・0.9226を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 質量分解能の監査：軽い側は分かれ、重い側は縮む</h2>
+<p>質量分解能を監査します。検出器の分解能は15.0000 keV（与件）です。Al（M=27）の端は1105.9043 keV、Siは1129.8946 keVで、分離は23.9903 keVです。15.0000 keVより大きいので辛うじて分離できます。C-Oの分離は220.3985 keVで容易に分かれます。一方、重い側ではPt（M=195）の端1843.5769 keVとAu（M=197）の1845.1022 keVの分離は1.5253 keVしかなく、15.0000 keVの検出器では分離できません。KがM2に対して飽和するため、質量分離は重い側で縮みます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Al-Si分離</td><td>23.9903 keV（端1105.9043・1129.8946 keV）</td><td>検出器15.0000 keVより大</td></tr><tr><td>C-O分離</td><td>220.3985 keV</td><td>容易に分離</td></tr><tr><td>Pt-Au分離</td><td>1.5253 keV（端1843.5769・1845.1022 keV）</td><td>検出器15.0000 keVより小</td></tr><tr><td>検出器</td><td>分解能15.0000 keV</td><td>与件</td></tr></table>
+<svg class="fig" data-scene="scene-rbsAuditMap-massResolution" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="質量分解能の監査。C-O分離220.3985・Al-Si分離23.9903・検出器15.0000keV、Al端1105.9043・Si端1129.8946・Au端1845.1022keV、Pt-Au分離1.5253keV。"></svg>
+<script type="application/json" id="scene-rbsAuditMap-massResolution">{"type": "rbsAuditMap", "m1": 4, "e0MeV": 2, "thetaDeg": 170, "detKeV": 15, "sAu": 1.2, "sSiShift": 0.9, "sSi": 0.6, "filmNm": 100, "chargeUc": 10, "omegaMsr": 2, "ntAu": 5.9e+17, "dSiNm": 0.543, "chiMin": 0.03, "phase": "massResolution"}</script>
+<p>質量分解能の監査を監査します。決め手は「分離と検出器分解能の大小」です。23.9903 keVと1.5253 keVという判定が監査点です。監査の手順は「分離を15.0000 keVと比べたか」です。次の④では、深さと阻止能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>Al-Si分離は23.9903 keV、Pt-Au分離は1.5253 keVです。次の④では、深さと阻止能を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Al端1105.9043・Si端1129.8946keVで分離23.9903keVは検出器15.0000keVより大きく、C-O分離220.3985keV、Pt-Au分離1.5253keVは分離できないを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 深さと阻止能の監査：幅とずれが深さを決める</h2>
+<p>深さと阻止能を監査します。深い場所で散乱したHeは、往復の途中でエネルギーを失うので端より低いエネルギーに現れます。有効エネルギー損失因子[S]は与件として、Au膜では[S]Au=1.2000 keV/nm、膜の下のSi端のずれの因子は0.9000 keV/nm、Si中の深さ換算は[S]Si=0.6000 keV/nmとします。100.0000 nmのAu膜では、Auピークの幅は1.2000×100.0000=120.0000 keVで、1845.1022 keVから1725.1022 keVまで広がります。膜の下のSi端は0.9000×100.0000=90.0000 keVずれて1039.8946 keVに現れます。深さ分解能は検出器15.0000 keVを[S]Si=0.6000 keV/nmで割って25.0000 nmです。幅とずれが深さを切り分けます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Auピーク幅</td><td>120.0000 keV（1845.1022→1725.1022 keV）</td><td>[S]Au=1.2000 keV/nm×100.0000 nm</td></tr><tr><td>Si端のずれ</td><td>90.0000 keV（1129.8946→1039.8946 keV）</td><td>因子0.9000 keV/nm×100.0000 nm</td></tr><tr><td>深さ分解能</td><td>25.0000 nm</td><td>15.0000 keV / 0.6000 keV/nm</td></tr><tr><td>膜厚</td><td>100.0000 nm</td><td>与件</td></tr></table>
+<svg class="fig" data-scene="scene-rbsAuditMap-depthScale" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="深さと阻止能の監査。Au端1845.1022・Au膜の下端1725.1022・幅120.0000keV、Si端1129.8946・膜の下1039.8946・ずれ90.0000keV、因子1.2000・0.9000・0.6000keV/nm。"></svg>
+<script type="application/json" id="scene-rbsAuditMap-depthScale">{"type": "rbsAuditMap", "m1": 4, "e0MeV": 2, "thetaDeg": 170, "detKeV": 15, "sAu": 1.2, "sSiShift": 0.9, "sSi": 0.6, "filmNm": 100, "chargeUc": 10, "omegaMsr": 2, "ntAu": 5.9e+17, "dSiNm": 0.543, "chiMin": 0.03, "phase": "depthScale"}</script>
+<p>深さと阻止能の監査を監査します。決め手は「幅とずれが深さを決める」ことです。120.0000 keVと25.0000 nmという判定が監査点です。監査の手順は「因子と膜厚を掛けたか」「ずれを端から引いたか」です。次の⑤では、断面積・収量・チャネリングを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Auピーク幅は120.0000 keV、深さ分解能は25.0000 nmです。次の⑤では、断面積・収量・チャネリングを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ [S]Au=1.2000keV/nmで100.0000nmのAu幅120.0000keV（1845.1022から1725.1022keV）、Si端は90.0000keVずれて1039.8946keV、深さ分解能25.0000nmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 断面積・収量・チャネリングの監査：Zの2乗と結晶軸</h2>
+<p>断面積・収量・チャネリングを監査します。ラザフォード散乱の微分断面積はdσ/dΩ=(Z1 Z2・1.4400 MeV・fm/(4 E0 sin^2(θ/2)))^2です（1.4400はモデル値）。Si（Z=14）は0.2579 barn/sr、Cu（Z=29）は1.1067 barn/sr、Au（Z=79）は8.2126 barn/srで、Au/Si比は(79/14)^2=31.8418倍です。電荷Q=10.0000 µCのHe+は、e=1.602×10⁻¹⁹ Cとして6.2422×10¹³個です。立体角Ω=2.0000 msr、Auの面密度Nt=5.9000×10¹⁷ /cm2（与件）では、収量Y=Q・Ω・Nt・dσ/dΩ=6.0493×10⁵ countsです。同じNtのSiでは0.1900×10⁵ countsです。ピークの高さは濃度そのものではなく、Z2の2乗で重み付けされます。結晶軸にそろえたチャネリングでは、臨界角ψc=sqrt(2 Z1 Z2・1.4400 eV・nm/(E0 d))で、Siのd=0.5430 nm（与件）ではψc=0.4937°（0.0086 rad）です。そろえたときの収量比χmin=0.0300は与件として、収量は大きく落ち込みます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>断面積</td><td>Si 0.2579・Cu 1.1067・Au 8.2126 barn/sr</td><td>dσ/dΩの式</td></tr><tr><td>Au/Si比</td><td>31.8418倍</td><td>(79/14)^2</td></tr><tr><td>収量</td><td>Au 6.0493×10⁵・Si 0.1900×10⁵ counts</td><td>Y=Q・Ω・Nt・dσ/dΩ</td></tr><tr><td>チャネリング</td><td>ψc=0.4937°（0.0086 rad）、χmin=0.0300（与件）</td><td>Lindhardの式</td></tr></table>
+<svg class="fig" data-scene="scene-rbsAuditMap-crossSectionYield" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="断面積・収量・チャネリングの監査。Si断面積0.2579・Cu1.1067・Au8.2126barn/sr、Au/Si比31.8418倍・Z比5.6429倍・χmin0.0300、Au収量6.0493×10⁵・Si収量0.1900×10⁵・入射6.2422×10¹³。"></svg>
+<script type="application/json" id="scene-rbsAuditMap-crossSectionYield">{"type": "rbsAuditMap", "m1": 4, "e0MeV": 2, "thetaDeg": 170, "detKeV": 15, "sAu": 1.2, "sSiShift": 0.9, "sSi": 0.6, "filmNm": 100, "chargeUc": 10, "omegaMsr": 2, "ntAu": 5.9e+17, "dSiNm": 0.543, "chiMin": 0.03, "phase": "crossSectionYield"}</script>
+<p>断面積・収量・チャネリングの監査を監査します。決め手は「Zの2乗と結晶軸」です。31.8418倍と0.4937°という判定が監査点です。監査の手順は「Z比を2乗したか」「ψcの単位を度にしたか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Au/Si断面積比は31.8418倍、ψcは0.4937°です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 断面積はSi0.2579・Cu1.1067・Au8.2126barn/srでAu/Si比31.8418倍、収量はAu6.0493×10⁵・Si0.1900×10⁵counts、ψc=0.4937°・χmin=0.0300（与件）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：飽和・Zの2乗・直線・落ち込み</h2>
+<p>グラフを監査します。Aは表面端E-M2図で、Cで505.0941 keV、Siで1129.8946 keV、Auで1845.1022 keVと増えますが、重い側では飽和します。Bは断面積-Z2図で、Siで0.2579、Cuで1.1067、Auで8.2126 barn/srとZの2乗で増えます。Cは幅・ずれ-膜厚図で、膜厚100.0000 nmでAu幅120.0000 keV、Si端のずれ90.0000 keV、膜厚50.0000 nmではAu幅60.0000 keVと直線です。Dはチャネリングの落ち込みで、モデルとして収量比をχmin+(1-χmin)(ψ/ψc)^2（ψがψc以下）と置くと、ψ=0で0.0300、ψ=ψc/2で0.2725、ψ=ψcで1.0000です。形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: E-M2</td><td>505.0941・1129.8946・1845.1022 keV</td><td>増加して飽和</td></tr><tr><td>B: 断面積-Z2</td><td>0.2579・1.1067・8.2126 barn/sr</td><td>Zの2乗で増加</td></tr><tr><td>C: 幅・ずれ-膜厚</td><td>120.0000・90.0000・60.0000 keV</td><td>直線</td></tr><tr><td>D: チャネリング</td><td>0.0300・0.2725・1.0000</td><td>落ち込み（モデル）</td></tr></table>
+<svg class="fig" data-scene="scene-rbsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは表面端（505.0941・1129.8946・1845.1022）、Bは断面積（0.2579・1.1067・8.2126）、Cは幅とずれ（120.0000・90.0000・60.0000）、Dはチャネリング（0.0300・0.2725・1.0000）。"></svg>
+<script type="application/json" id="scene-rbsAuditMap-graph">{"type": "rbsAuditMap", "m1": 4, "e0MeV": 2, "thetaDeg": 170, "detKeV": 15, "sAu": 1.2, "sSiShift": 0.9, "sSi": 0.6, "filmNm": 100, "chargeUc": 10, "omegaMsr": 2, "ntAu": 5.9e+17, "dSiNm": 0.543, "chiMin": 0.03, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの飽和、BのZの2乗、Cの直線、Dの落ち込みの判定が監査点です。監査の手順は「重い側で端が飽和すると言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点1129.8946 keV、Bの点8.2126 barn/sr、Cの点120.0000 keV、Dの点0.0300です。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはE505.0941・1129.8946・1845.1022keVの飽和、Bは断面積0.2579・1.1067・8.2126barn/sr、Cは120.0000・90.0000・60.0000keVの直線、Dは0.0300・0.2725・1.0000の落ち込みを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：角度・高さ・単位の取り違え</h2>
+<p>罠を監査します。罠①はθ=180°の式K=((M2-M1)/(M2+M1))^2でSi端を1125.0000 keVとすることです。正しくは1129.8946 keVで、4.8946 keV低くなります。罠②は同じ近似でAu端を1843.9643 keVとすることです。正しくは1845.1022 keVで、差1.1380 keVは小さいものの深さのずれと比べられる大きさです。罠③はピークの高さを濃度そのものとして、原子あたりのAu/Si比を1.0000とすることです。正しくは断面積比31.8418倍です。罠④は表面端を入射エネルギーとして2000.0000 keVとすることです。正しくはSiで1129.8946 keVです。罠⑤は膜の下のSi端のずれを無視して1129.8946 keVとすることです。正しくは1039.8946 keVです。罠⑥は断面積がZに比例するとしてAu/Si比を5.6429倍とすることです。正しくはZの2乗で31.8418倍です。罠⑦はψc=0.0086 radを度と読み違えることです。正しくは0.4937°です。罠⑧は重い側でもAl-Siと同じ分離23.9903 keVがあるとすることです。正しくはPt-Auで1.5253 keVです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①θ=180°でSi</td><td>1125.0000（正1129.8946）</td><td>4.8946 keV低い</td></tr><tr><td>②θ=180°でAu</td><td>1843.9643（正1845.1022）</td><td>1.1380 keV低い</td></tr><tr><td>③高さ=濃度</td><td>1.0000（正31.8418）</td><td>断面積はZの2乗</td></tr><tr><td>④端=E0</td><td>2000.0000（正1129.8946）</td><td>Kを掛ける</td></tr><tr><td>⑤Si端のずれ無視</td><td>1129.8946（正1039.8946）</td><td>90.0000 keVずれる</td></tr><tr><td>⑥断面積はZ比例</td><td>5.6429（正31.8418）</td><td>Zの2乗</td></tr><tr><td>⑦ψcの単位</td><td>0.0086（正0.4937）</td><td>radと度の混同</td></tr><tr><td>⑧重い側も同分離</td><td>23.9903（正1.5253）</td><td>Kは飽和する</td></tr></table>
+<svg class="fig" data-scene="scene-rbsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①1125.0000対1129.8946、②1843.9643対1845.1022、③1.0000対31.8418、④2000.0000対1129.8946、⑤1129.8946対1039.8946、⑥5.6429対31.8418、⑦0.0086対0.4937、⑧23.9903対1.5253。"></svg>
+<script type="application/json" id="scene-rbsAuditMap-trap">{"type": "rbsAuditMap", "m1": 4, "e0MeV": 2, "thetaDeg": 170, "detKeV": 15, "sAu": 1.2, "sSiShift": 0.9, "sSi": 0.6, "filmNm": 100, "chargeUc": 10, "omegaMsr": 2, "ntAu": 5.9e+17, "dSiNm": 0.543, "chiMin": 0.03, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。角度・高さ・単位という取り違えの種類の往復が監査点です。監査の手順は「θとZの2乗と単位を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは1125.0000・1843.9643、正しい値は1129.8946・1845.1022です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ θ=180°近似でSi1125.0000keVとして（正1129.8946keV）、Au1843.9643keVとして（正1845.1022keV）、高さ=濃度として1.0000（正31.8418）、端=E0として2000.0000keV（正1129.8946keV）、Si端のずれ無視1129.8946keV（正1039.8946keV）、Z比例として5.6429倍（正31.8418倍）、ψc=0.0086°として（正0.4937°）、重い側も23.9903keVとして（正1.5253keV）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：端から質量へ、幅から膜厚へ戻る</h2>
+<p>逆算測定を監査します。測定した表面端1129.8946 keVからは、E0=2.0000 MeV、θ=170°のKの式を数値的に逆転してM2=28.0000、すなわちSiと戻ります。Au端1845.1022 keVからはM2=197.0000と戻ります。測定したAuピーク幅120.0000 keVからは、[S]Au=1.2000 keV/nmで割って膜厚100.0000 nmと戻ります。端が1120.0000 keVの例では、厳密な逆算でM2=27.5811、θ=180°近似の逆算では27.7878となり、近似のずれが見えます。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Siの逆算</td><td>測定端1129.8946 keV→M2=28.0000</td><td>Kの式を逆転</td></tr><tr><td>Auの逆算</td><td>測定端1845.1022 keV→M2=197.0000</td><td>Kの式を逆転</td></tr><tr><td>膜厚の逆算</td><td>測定幅120.0000 keV→100.0000 nm</td><td>幅/[S]Au</td></tr><tr><td>1120 keVの例</td><td>厳密27.5811・180°近似27.7878</td><td>近似のずれ</td></tr></table>
+<svg class="fig" data-scene="scene-rbsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定Si端1129.8946・Au端1845.1022・Au幅120.0000keV、逆算M(Si)28.0000・M(Au)197.0000・膜厚100.0000nm、測定端1120.0000keV・厳密27.5811・近似27.7878。"></svg>
+<script type="application/json" id="scene-rbsAuditMap-inverse">{"type": "rbsAuditMap", "m1": 4, "e0MeV": 2, "thetaDeg": 170, "detKeV": 15, "sAu": 1.2, "sSiShift": 0.9, "sSi": 0.6, "filmNm": 100, "chargeUc": 10, "omegaMsr": 2, "ntAu": 5.9e+17, "dSiNm": 0.543, "chiMin": 0.03, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。端から質量へ、幅から膜厚へ戻る往復が監査点です。監査の手順は「θ=170°の式を逆転したか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算M2は28.0000、逆算膜厚は100.0000 nmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定端1129.8946keVからM2=28.0000・1845.1022keVからM2=197.0000と戻り、幅120.0000keVから膜厚100.0000nmと戻り、1120.0000keVでは厳密27.5811・近似27.7878を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：角度とエネルギーが答えを動かす</h2>
+<p>変化と極限を監査します。散乱角をθ=150°に変えると、Si端は1168.9567 keV、Au端は1854.0241 keVと上がりますが、Al-Si分離は23.3741 keVとわずかに縮み、断面積は1.1314倍に増えます。入射エネルギーをE0=1.0000 MeVに下げると、Si端は564.9473 keV、Au端は922.5511 keVと半分になり、断面積は4.0000倍（Auで32.8505 barn/sr）に増え、ψcはsqrt(2)倍の0.6982°になります。端の分離を取るか、収量を取るかというトレードオフが、変化と極限の切り分けです。どの量を動かしても、K・[S]・σという橋渡し量が答えを決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>θ=150°</td><td>Si端1168.9567・Au端1854.0241 keV</td><td>Al-Si分離23.3741 keV</td></tr><tr><td>θ=150°の断面積</td><td>1.1314倍</td><td>sin^2(θ/2)が小さい</td></tr><tr><td>E0=1.0000 MeV</td><td>Si端564.9473・Au端922.5511 keV</td><td>端は半分</td></tr><tr><td>E0=1.0000 MeVの断面積・ψc</td><td>4.0000倍（Au 32.8505 barn/sr）・ψc=0.6982°</td><td>収量と引き換え</td></tr></table>
+<svg class="fig" data-scene="scene-rbsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。θ150°Si端1168.9567・Au端1854.0241・Al-Si分離23.3741keV、1MeV Si端564.9473・Au端922.5511keV・Au断面積32.8505、倍率は断面積4.0000・ψc1.4142・表面端0.5000。"></svg>
+<script type="application/json" id="scene-rbsAuditMap-vary">{"type": "rbsAuditMap", "m1": 4, "e0MeV": 2, "thetaDeg": 170, "detKeV": 15, "sAu": 1.2, "sSiShift": 0.9, "sSi": 0.6, "filmNm": 100, "chargeUc": 10, "omegaMsr": 2, "ntAu": 5.9e+17, "dSiNm": 0.543, "chiMin": 0.03, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。θ=150°で端が上がる往復と、E0半分で断面積4.0000倍という判定が監査点です。監査の手順は「角度とエネルギーのどちらを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：</strong>弾性衝突の運動学と阻止能が組成と深さを切り分けます。Kが元素を決め、[S]が深さを決め、σが量を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ θ=150°でSi端1168.9567・Au端1854.0241keV・Al-Si分離23.3741keV、E0=1.0000MeVでSi端564.9473・Au端922.5511keV・断面積4.0000倍・ψc=0.6982°を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：RBSを監査しました。②運動学と表面端では、Kが元素を決めることを見ました。③質量分解能では、軽い側は分かれ重い側は縮むことを見ました。④深さと阻止能では、幅とずれが深さを決めることを見ました。⑤断面積・収量・チャネリングでは、Zの2乗と結晶軸を見ました。⑥グラフでは、飽和・Zの2乗・直線・落ち込みの形を見ました。⑦罠では、角度・高さ・単位など8つの取り違えを数値で見ました。⑧逆算では、端から質量へ、幅から膜厚へ戻る往復を見ました。⑨変化と極限では、角度とエネルギーが答えを動かすことを見ました。弾性衝突の運動学と阻止能が組成と深さを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="xps-audit-map.html">組み合わせ問題NQ：切り分けマップ第202問 XPS（X線光電子分光）の監査——結合エネルギーと化学シフトが表面を切り分ける：切り分けマップ→光電子放出の監査→化学シフトの監査→帯電とオージェの監査→脱出深さと定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NQとは違い、NQは表面から出る電子のKEが内殻のBEと化学状態を切り分ける監査で、本問は跳ね返ったHeのエネルギーが原子の質量と深さを切り分ける監査です。表面を測る点は共通です）、<a href="electron-diffraction-audit-map.html">組み合わせ問題NP：切り分けマップ第201問 電子回折の監査——ド・ブロイ波長と相対論補正が結晶を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→相対論補正の監査→SAEDとカメラ定数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NPとは違い、NPは電子の波長が結晶を切り分ける監査で、本問は弾性衝突の運動学が組成を切り分ける監査です。粒子を当てて測る点は共通です）</p>
+<p>前問：<a href="xps-audit-map.html">組み合わせ問題NQ：切り分けマップ第202問 XPS（X線光電子分光）の監査——結合エネルギーと化学シフトが表面を切り分ける：切り分けマップ→光電子放出の監査→化学シフトの監査→帯電とオージェの監査→脱出深さと定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRbsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
