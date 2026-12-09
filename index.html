@@ -2663,6 +2663,13 @@
   <p id="progress-combo-laser-flash-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第227問。Fourier定常熱流の切り分け（基準試料q_ref=36.0000W/m²・E_ref=3.6000mVからf=10.0000W/m²/mV、E=4.0000mVでq=40.0000W/m²、d=20.0000mm・ΔT=20.0000Kでk=0.0400W/(m·K)、勾配1000.0000K/m、中点25.0000°C）と熱抵抗と熱貫流率の切り分け（R=0.5000m²·K/W、U=2.0000W/(m²·K)、Q=1.6000W、24h138.2400kJ、拡散時間300.0000s）と厚さ比例の切り分け（d=10/20/30/40mmでq=80.0000/40.0000/26.6667/20.0000W/m²、Rはdに比例、k不変）を監査し、罠8つ（mmのまま・平均温度をΔT・RとU交換・Qをq・校正逆・温度の和・厚さ倍でk半分・mWをW）・接触抵抗・端部損失・不確かさ（-3.8462%と+2.0000%、RSS1.2247%）・逆算測定（R2.5000でd100.0000mm、U0.3000でd133.3333mm）・変化と極限（温度依存k0.0360/0.0400/0.0440、湿潤q50.0000、小さいΔT）・結論監査まで進める。OOとは違い、OOはレーザーフラッシュ法の半値時間と厚さ二乗による熱拡散率と熱伝導率の切り分けの監査で、本問は熱流計法の定常熱流と温度差と厚さによる熱伝導率と熱抵抗の切り分けの監査。</p>
+  <p><a href="content/mechanics/heat-flow-meter-audit-map.html">切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-heat-flow-meter-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3762,6 +3769,8 @@
       p.comboTmaAuditMapDone ? '進捗：組み合わせ問題ON：切り分けマップ第225問 熱機械分析（TMA）の監査——ΔL-T図の傾きと交点がガラス転移と熱膨張を切り分ける：切り分けマップ→ガラス状の傾きの監査→ゴム状の傾きと全ΔLの監査→Tg交点の監査→罠の監査→CTE不一致応力の監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題ON：切り分けマップ第225問 熱機械分析（TMA）の監査——ΔL-T図の傾きと交点がガラス転移と熱膨張を切り分ける：切り分けマップ→ガラス状の傾きの監査→ゴム状の傾きと全ΔLの監査→Tg交点の監査→罠の監査→CTE不一致応力の監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-laser-flash-audit-map').textContent =
       p.comboLaserFlashAuditMapDone ? '進捗：組み合わせ問題OO：切り分けマップ第226問 レーザーフラッシュ法（熱拡散率測定）の監査——半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける：切り分けマップ→Parker半値時間の監査→熱伝導率k=αρcpの監査→厚さ二乗則の監査→罠の監査→有限パルス・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OO：切り分けマップ第226問 レーザーフラッシュ法（熱拡散率測定）の監査——半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける：切り分けマップ→Parker半値時間の監査→熱伝導率k=αρcpの監査→厚さ二乗則の監査→罠の監査→有限パルス・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-heat-flow-meter-audit-map').textContent =
+      p.comboHeatFlowMeterAuditMapDone ? '進捗：組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4226,6 +4235,7 @@
     document.getElementById('progress-combo-dma-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-tma-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-laser-flash-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-heat-flow-meter-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>熱流計法（定常熱伝導率測定）を監査します。設定は与件・モデル値として明記します。試料は厚さd=20.0000 mm=0.0200 m、面積A=0.0400 m²（200.0000 mm×200.0000 mm）で、高温板35.0000 °C、低温板15.0000 °C、温度差ΔT=20.0000 K、平均温度25.0000 °Cです。熱流束センサの出力はE=4.0000 mV、校正係数はf=10.0000 W/m²/mVで、基準試料（k_ref=0.0360 W/(m·K)、d_ref=20.0000 mm、ΔT_ref=20.0000 K、q_ref=36.0000 W/m²、E_ref=3.6000 mV）から決まります。密度ρ=30 kg/m³、比熱cp=1000 J/(kg·K)は過渡の目安にだけ使います。求めるものは、(1) Fourier定常熱流からk、(2) 熱抵抗Rと熱貫流率U、(3) 厚さ比例、(4) 罠8つ、(5) 接触抵抗・端部損失・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、kは<strong>0.0400 W/(m·K)</strong>、Rは<strong>0.5000 m²·K/W</strong>です。核心は、<strong>温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける</strong>という切り分けです。OOとは違い、OOはレーザーフラッシュ法の半値時間と厚さ二乗による熱拡散率と熱伝導率の切り分けの監査で、本問は熱流計法の定常熱流と温度差と厚さによる熱伝導率と熱抵抗の切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「センサ出力Eがそのまま熱流束」</strong>という思い込みです。校正係数fを掛ける必要があります。2つ目は、<strong>「厚さを2倍にすればkも半分」</strong>という思い込みです。半分になるのはqで、kは材料の量です。3つ目は、<strong>「平均温度が温度差」</strong>という思い込みです。使うのは板どうしの差ΔTです。</p>
+
+<p><strong>モデルの明記：</strong>q=fE、k=q・d/ΔT、R=d/k、U=k/d=1/R、Q=qAとし、接触抵抗・端部損失・温度依存・湿潤は与件のモデル値とします。拡散時間d²/αは定常到達のオーダーの目安です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>熱伝導率</td><td>k=0.0400 W/(m·K)=40.0000 mW/(m·K)</td><td>q・d/ΔT</td></tr>
+<tr><td>熱流束</td><td>q=40.0000 W/m²</td><td>fE、校正係数10.0000</td></tr>
+<tr><td>熱抵抗</td><td>R=0.5000 m²·K/W、U=2.0000 W/(m²·K)</td><td>d/kとその逆数</td></tr>
+<tr><td>不確かさ</td><td>RSS1.2247%</td><td>d・ΔT・qの二乗和平方根</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="laser-flash-audit-map.html">組み合わせ問題OO：切り分けマップ第226問 レーザーフラッシュ法（熱拡散率測定）の監査——半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける：切り分けマップ→Parker半値時間の監査→熱伝導率k=αρcpの監査→厚さ二乗則の監査→罠の監査→有限パルス・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OOとは違い、OOはレーザーフラッシュ法の半値時間と厚さ二乗による熱拡散率と熱伝導率の切り分けの監査で、本問は熱流計法の定常熱流と温度差と厚さによる熱伝導率と熱抵抗の切り分けの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でFourier定常熱流を監査します。③で熱抵抗と熱貫流率を監査します。④で厚さ比例を監査します。⑤で罠8つを監査します。⑥で接触抵抗・端部損失・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。qとkとRとdとΔTという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②Fourier定常熱流の監査</td><td>q=fE、k=q・d/ΔT</td><td>k0.0400 W/(m·K)</td><td>q・ΔT</td></tr>
+<tr><td>③熱抵抗と熱貫流率の監査</td><td>R=d/k、U=1/R</td><td>R0.5000 m²·K/W</td><td>k・d</td></tr>
+<tr><td>④厚さ比例の監査</td><td>qは1/d、Rはdに比例</td><td>q20.0000 W/m²</td><td>d</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>0.0320対0.0400</td><td>単位・ΔT</td></tr>
+<tr><td>⑥補正と不確かさの監査</td><td>向きとRSS</td><td>1.2247%</td><td>Rc</td></tr>
+<tr><td>⑦逆算測定</td><td>d=kRで戻る</td><td>d100.0000 mm</td><td>R・U</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>kは温度と湿潤で変わる</td><td>k0.0440 W/(m·K)</td><td>平均温度</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>k0.0400 W/(m·K)</td><td>q・R</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatFlowMeterAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。q40.0000、R0.5000、厚さ比例20.0000、罠0.0320、不確かさ1.2247、逆算100.0000、変化0.0440、結論0.0400と橋渡し量の棒（q・k・R・d）。"></svg>
+<script type="application/json" id="scene-heatFlowMeterAuditMap-map">{"type": "heatFlowMeterAuditMap", "dMm": 20, "areaM2": 0.04, "tHotC": 35, "tColdC": 15, "eMv": 4, "calibF": 10, "kRef": 0.036, "dRefMm": 20, "dTRefK": 20, "eRefMv": 3.6, "rho": 30, "cp": 1000, "rcTotal": 0.02, "edgePct": 2, "uncDPct": 0.5, "uncDTPct": 0.5, "uncQPct": 1, "uncDTK": 0.1, "targetR": 2.5, "targetU": 0.3, "qTarget": 30, "dkDt": 0.00016, "kMoist": 0.05, "dTSmallK": 2, "noiseK": 0.05, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② Fourier定常熱流の監査：q=fEとk=q・d/ΔT</h2>
+<p>熱流計法では、高温板と低温板のあいだに試料をはさみ、定常状態で熱流束センサの出力を読みます。校正は基準試料で行います。基準試料はk_ref=0.0360 W/(m·K)、d_ref=20.0000 mm、ΔT_ref=20.0000 Kで、q_ref=k_ref・ΔT_ref/d_ref=36.0000 W/m²、出力E_ref=3.6000 mVなので、校正係数はf=q_ref/E_ref=10.0000 W/m²/mVです。本試料の出力E=4.0000 mVからq=fE=40.0000 W/m²となります。厚さd=20.0000 mm=0.0200 m、温度差ΔT=35.0000-15.0000=20.0000 K、平均温度は25.0000 °Cです。Fourierの定常熱流q=k・ΔT/dをkについて解くとk=q・d/ΔT=40.0000×0.0200/20.0000=0.0400 W/(m·K)=40.0000 mW/(m·K)です。温度勾配はΔT/d=1000.0000 K/mで、温度分布が直線なら中点（10.0000 mm）の温度は25.0000 °Cと平均温度に一致します。センサ出力そのものではなく、校正係数を掛けた熱流束が橋渡し量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>校正</td><td>q_ref=36.0000 W/m²、E_ref=3.6000 mV、f=10.0000 W/m²/mV</td><td>基準試料から決める</td></tr>
+<tr><td>熱流束と熱伝導率</td><td>q=40.0000 W/m²、k=0.0400 W/(m·K)=40.0000 mW/(m·K)</td><td>q=fE、k=q・d/ΔT</td></tr>
+<tr><td>温度</td><td>ΔT=20.0000 K、勾配1000.0000 K/m、中点25.0000 °C</td><td>平均温度と一致</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatFlowMeterAuditMap-fourier" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②Fourier定常熱流の監査。E4.0000・f10.0000・q40.0000、k40.0000・勾配1000.0000・ΔT20.0000、高温35.0000・中点25.0000・低温15.0000。"></svg>
+<script type="application/json" id="scene-heatFlowMeterAuditMap-fourier">{"type": "heatFlowMeterAuditMap", "dMm": 20, "areaM2": 0.04, "tHotC": 35, "tColdC": 15, "eMv": 4, "calibF": 10, "kRef": 0.036, "dRefMm": 20, "dTRefK": 20, "eRefMv": 3.6, "rho": 30, "cp": 1000, "rcTotal": 0.02, "edgePct": 2, "uncDPct": 0.5, "uncDTPct": 0.5, "uncQPct": 1, "uncDTK": 0.1, "targetR": 2.5, "targetU": 0.3, "qTarget": 30, "dkDt": 0.00016, "kMoist": 0.05, "dTSmallK": 2, "noiseK": 0.05, "phase": "fourier"}</script>
+<p>② Fourier定常熱流の監査を監査します。決め手はq40.0000 W/m²とk0.0400 W/(m·K)ことです。「q=fEとk=q・d/ΔT」という判定が監査点です。監査の手順は「校正係数を掛けたか、厚さをmに直したか」です。次の③では、熱抵抗と熱貫流率を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：qは40.0000 W/m²、kは0.0400 W/(m·K)、勾配は1000.0000 K/mです。次の③では、熱抵抗と熱貫流率を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② q=40.0000W/m²、k=0.0400W/(m·K)=40.0000mW/(m·K)、勾配1000.0000K/m、中点25.0000°Cを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 熱抵抗と熱貫流率の監査：R=d/kとU=1/R</h2>
+<p>熱抵抗はR=d/k=0.0200/0.0400=0.5000 m²·K/Wで、熱貫流率はU=k/d=2.0000 W/(m²·K)=1/Rです。Rは厚さを含む量、kは材料の量だという切り分けがここに現れます。試料面積A=0.0400 m²（200.0000 mm×200.0000 mm）なので、熱量はQ=qA=40.0000×0.0400=1.6000 Wです。24時間のエネルギーは1.6000×86400=138.2400 kJとなります。過渡の目安として、密度ρ=30 kg/m³、比熱cp=1000 J/(kg·K)とすると熱拡散率α=k/(ρcp)=1.3333×10⁻⁶ m²/sで、拡散時間d²/α=300.0000 s=5.0000 minです。これは定常に達するまでの時間のオーダーの目安であり、厳密な到達時刻ではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>熱抵抗と熱貫流率</td><td>R=0.5000 m²·K/W、U=2.0000 W/(m²·K)</td><td>R=d/k、U=1/R</td></tr>
+<tr><td>熱量</td><td>Q=1.6000 W、24hで138.2400 kJ</td><td>Q=qA、A=0.0400 m²</td></tr>
+<tr><td>過渡の目安</td><td>α=1.3333×10⁻⁶ m²/s、d²/α=300.0000 s=5.0000 min</td><td>オーダーの目安</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatFlowMeterAuditMap-resistance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="熱抵抗と熱貫流率の監査。R0.5000・U2.0000・k40.0000、Q1.6000・q40.0000・A0.0400、24h138.2400・α1.3333・拡散時間5.0000。"></svg>
+<script type="application/json" id="scene-heatFlowMeterAuditMap-resistance">{"type": "heatFlowMeterAuditMap", "dMm": 20, "areaM2": 0.04, "tHotC": 35, "tColdC": 15, "eMv": 4, "calibF": 10, "kRef": 0.036, "dRefMm": 20, "dTRefK": 20, "eRefMv": 3.6, "rho": 30, "cp": 1000, "rcTotal": 0.02, "edgePct": 2, "uncDPct": 0.5, "uncDTPct": 0.5, "uncQPct": 1, "uncDTK": 0.1, "targetR": 2.5, "targetU": 0.3, "qTarget": 30, "dkDt": 0.00016, "kMoist": 0.05, "dTSmallK": 2, "noiseK": 0.05, "phase": "resistance"}</script>
+<p>③ 熱抵抗と熱貫流率の監査を監査します。決め手はR0.5000 m²·K/WとU2.0000 W/(m²·K)の逆数関係ことです。「R=d/kとU=1/R」という判定が監査点です。監査の手順は「RとUを取り違えていないか」です。次の④では、厚さ比例を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：Rは0.5000 m²·K/W、Uは2.0000 W/(m²·K)、Qは1.6000 Wです。次の④では、厚さ比例を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ R=0.5000m²·K/W、U=2.0000W/(m²·K)、Q=1.6000W、24h138.2400kJ、α1.3333×10⁻⁶m²/s、拡散時間300.0000sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 厚さ比例の監査：qは1/d、Rはdに比例しkは不変</h2>
+<p>ΔT=20.0000 Kのまま厚さを変えると、k=0.0400 W/(m·K)が不変でもqとRとUは変わります。d=10.0000/20.0000/30.0000/40.0000 mmでq=80.0000/40.0000/26.6667/20.0000 W/m²、R=0.2500/0.5000/0.7500/1.0000 m²·K/W、U=4.0000/2.0000/1.3333/1.0000 W/(m²·K)、Q=3.2000/1.6000/1.0667/0.8000 Wです。qは厚さに反比例し、Rは厚さに比例します。どの厚さから計算してもkは0.0400 W/(m·K)に戻ります。qとRは試料形状を含む量、kは材料の量だという切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>厚さと熱流束</td><td>d=10.0000 mmでq80.0000、20.0000 mmで40.0000 W/m²</td><td>qは1/dに比例</td></tr>
+<tr><td>厚い場合</td><td>d=30.0000 mmでq26.6667、40.0000 mmで20.0000 W/m²</td><td>Rは0.7500・1.0000</td></tr>
+<tr><td>不変性</td><td>k=0.0400 W/(m·K)のまま、Rはdに比例</td><td>材料の量と形状の量</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatFlowMeterAuditMap-thickness" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="厚さ比例の監査。q-d図の点80.0000・40.0000・26.6667・20.0000。"></svg>
+<script type="application/json" id="scene-heatFlowMeterAuditMap-thickness">{"type": "heatFlowMeterAuditMap", "dMm": 20, "areaM2": 0.04, "tHotC": 35, "tColdC": 15, "eMv": 4, "calibF": 10, "kRef": 0.036, "dRefMm": 20, "dTRefK": 20, "eRefMv": 3.6, "rho": 30, "cp": 1000, "rcTotal": 0.02, "edgePct": 2, "uncDPct": 0.5, "uncDTPct": 0.5, "uncQPct": 1, "uncDTK": 0.1, "targetR": 2.5, "targetU": 0.3, "qTarget": 30, "dkDt": 0.00016, "kMoist": 0.05, "dTSmallK": 2, "noiseK": 0.05, "phase": "thickness"}</script>
+<p>④ 厚さ比例の監査を監査します。決め手はd=40.0000 mmでq20.0000 W/m²、R1.0000 m²·K/Wという比例関係ことです。「qは1/d、Rはdに比例しkは不変」という判定が監査点です。監査の手順は「kまで変わると読んでいないか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：d=10.0000/20.0000/30.0000/40.0000 mmでqは80.0000/40.0000/26.6667/20.0000 W/m²、kは不変です。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ d=10/20/30/40mmでq=80.0000/40.0000/26.6667/20.0000W/m²、R=0.2500/0.5000/0.7500/1.0000、k不変を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：単位・温度差・逆数・面積の取り違え</h2>
+<p>罠を監査します。罠①は厚さをmmのまま使ってk=40.0000と読むことです。正しくは0.0400 W/(m·K)です。罠②はΔTの代わりに平均温度25.0000を使ってk=0.0320と読むことです。罠③はRとUを交換してR=2.0000と読むことです。正しくは0.5000 m²·K/Wで、誤ったRからはk=d/R=0.0100と出ます。罠④は面積を忘れてQをqとして使い、k=Q・d/ΔT=0.0016と読むことです。罠⑤は校正を逆にしてq=E/f=0.4000と読むことです。正しくは40.0000 W/m²で、誤りからはk=0.0004と出ます。罠⑥は高温板と低温板の和50.0000をΔTとしてk=0.0160と読むことです。罠⑦は厚さを2倍にするとqが20.0000 W/m²に半減するのを見て、kも半分の0.0200になると読むことです。正しくはkは不変で、Rが1.0000 m²·K/Wに倍増します。罠⑧はk=40.0000 mW/(m·K)を40.0000 W/(m·K)と読み、q=40000.0000 W/m²と出すことです。正しくは40.0000 W/m²です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①dをmmのまま</td><td>40.0000（正0.0400）</td><td>W/(m·K)、mへの換算が必要</td></tr>
+<tr><td>②平均温度をΔTに</td><td>0.0320（正0.0400）</td><td>W/(m·K)</td></tr>
+<tr><td>③RとUを交換</td><td>R2.0000（正0.5000）</td><td>k=d/R=0.0100と誤る</td></tr>
+<tr><td>④Qをqと読む</td><td>0.0016（正0.0400）</td><td>面積Aが欠落</td></tr>
+<tr><td>⑤校正を逆に</td><td>q0.4000（正40.0000）</td><td>k=0.0004と誤る</td></tr>
+<tr><td>⑥温度の和をΔTに</td><td>0.0160（正0.0400）</td><td>和50.0000はΔTでない</td></tr>
+<tr><td>⑦厚さ倍でk半分</td><td>0.0200（正0.0400）</td><td>Rは1.0000に倍増</td></tr>
+<tr><td>⑧mWをWと読む</td><td>q40000.0000（正40.0000）</td><td>W/m²、1000倍の誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatFlowMeterAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①40.0000対0.0400、②0.0320対0.0400、③2.0000対0.5000、④0.0016対0.0400、⑤0.4000対40.0000、⑥0.0160対0.0400、⑦0.0200対0.0400、⑧4.0000×10⁴対40.0000。"></svg>
+<script type="application/json" id="scene-heatFlowMeterAuditMap-trap">{"type": "heatFlowMeterAuditMap", "dMm": 20, "areaM2": 0.04, "tHotC": 35, "tColdC": 15, "eMv": 4, "calibF": 10, "kRef": 0.036, "dRefMm": 20, "dTRefK": 20, "eRefMv": 3.6, "rho": 30, "cp": 1000, "rcTotal": 0.02, "edgePct": 2, "uncDPct": 0.5, "uncDTPct": 0.5, "uncQPct": 1, "uncDTK": 0.1, "targetR": 2.5, "targetU": 0.3, "qTarget": 30, "dkDt": 0.00016, "kMoist": 0.05, "dTSmallK": 2, "noiseK": 0.05, "phase": "trap"}</script>
+<p>⑤ 罠の監査を監査します。決め手は単位・温度差・逆数・面積という取り違えの種類の往復ことです。「誤りと正しい値の対」という判定が監査点です。監査の手順は「定義と単位を見たか」です。次の⑥では、接触抵抗・端部損失・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは40.0000・0.0320、正しいkは0.0400 W/(m·K)です。次の⑥では、補正と不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ mmのままで40.0000（正0.0400）、平均温度で0.0320、RとU交換で2.0000（正0.5000）、Qをqで0.0016、校正逆でq0.4000（正40.0000）、温度の和で0.0160、厚さ倍でk0.0200（正不変）、mW誤読でq40000.0000を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 接触抵抗・端部損失・不確かさの監査：補正の向きと大きさ</h2>
+<p>接触抵抗の合計Rc=0.0200 m²·K/Wがあると、全体の熱抵抗はR+Rc=0.5200 m²·K/Wとなり、測れる熱流束はq=ΔT/0.5200=38.4615 W/m²に下がります。見かけの熱伝導率は0.0385 W/(m·K)（厳密には0.0384615 W/(m·K)）で、誤差は-3.8462%です。全体からRcを引いて補正すればk=0.0400 W/(m·K)に戻ります。端部損失で電力が+2.0000%大きく見える場合はq=40.8000 W/m²、見かけk=0.0408 W/(m·K)と+2.0000%大きく出ます。不確かさはdが0.5000%、ΔTが0.1000 K/20.0000 K=0.5000%、qが1.0000%で、二乗和平方根（RSS）は1.2247%、kの不確かさは±0.0005 W/(m·K)（厳密には0.0004899 W/(m·K)）です。補正の向きを区別することが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>接触抵抗</td><td>Rc=0.0200、全体0.5200、q=38.4615 W/m²</td><td>見かけk0.0385、誤差-3.8462%</td></tr>
+<tr><td>端部損失</td><td>q=40.8000 W/m²、見かけk=0.0408 W/(m·K)</td><td>+2.0000%大きく出る</td></tr>
+<tr><td>不確かさ</td><td>RSS1.2247%、k±0.0005 W/(m·K)</td><td>厳密値0.0004899</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatFlowMeterAuditMap-correction" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="補正と不確かさの監査。Rc0.0200・全体0.5200・q38.4615、見かけk38.4615・誤差-3.8462・端部q40.8000、不確かさ0.5000・0.5000・RSS1.2247。"></svg>
+<script type="application/json" id="scene-heatFlowMeterAuditMap-correction">{"type": "heatFlowMeterAuditMap", "dMm": 20, "areaM2": 0.04, "tHotC": 35, "tColdC": 15, "eMv": 4, "calibF": 10, "kRef": 0.036, "dRefMm": 20, "dTRefK": 20, "eRefMv": 3.6, "rho": 30, "cp": 1000, "rcTotal": 0.02, "edgePct": 2, "uncDPct": 0.5, "uncDTPct": 0.5, "uncQPct": 1, "uncDTK": 0.1, "targetR": 2.5, "targetU": 0.3, "qTarget": 30, "dkDt": 0.00016, "kMoist": 0.05, "dTSmallK": 2, "noiseK": 0.05, "phase": "correction"}</script>
+<p>⑥ 接触抵抗・端部損失・不確かさの監査を監査します。決め手は接触-3.8462%と端部+2.0000%の向きの区別ことです。「補正の向きと大きさ」という判定が監査点です。監査の手順は「引く補正か足す補正かを見たか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：接触誤差は-3.8462%、端部誤差は+2.0000%、RSSは1.2247%です。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 接触でq38.4615W/m²・見かけk0.0385（-3.8462%）、端部でq40.8000・k0.0408（+2.0000%）、RSS1.2247%・k±0.0005を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：RとUとqから厚さとΔTへ戻る</h2>
+<p>逆算測定を監査します。k=0.0400 W/(m·K)で目標R=2.5000 m²·K/Wにする厚さはd=kR=100.0000 mmです。目標U=0.3000 W/(m²·K)ならd=k/U=133.3333 mmで、このときR=1/U=3.3333 m²·K/Wです。d=20.0000 mmでq=30.0000 W/m²にするにはΔT=q・d/k=15.0000 Kが必要で、センサ出力はE=q/f=3.0000 mVとなります。順方向と逆方向で同じFourierの式を使う往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Rからの逆算</td><td>目標R=2.5000、d=100.0000 mm、k=0.0400</td><td>d=kR</td></tr>
+<tr><td>Uからの逆算</td><td>目標U=0.3000、d=133.3333 mm、R=3.3333</td><td>d=k/U</td></tr>
+<tr><td>qからの逆算</td><td>q=30.0000、ΔT=15.0000 K、E=3.0000 mV</td><td>d=20.0000 mm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatFlowMeterAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。目標R2.5000・d100.0000・k40.0000、目標U0.3000・d133.3333・R3.3333、目標q30.0000・ΔT15.0000・E3.0000。"></svg>
+<script type="application/json" id="scene-heatFlowMeterAuditMap-inverse">{"type": "heatFlowMeterAuditMap", "dMm": 20, "areaM2": 0.04, "tHotC": 35, "tColdC": 15, "eMv": 4, "calibF": 10, "kRef": 0.036, "dRefMm": 20, "dTRefK": 20, "eRefMv": 3.6, "rho": 30, "cp": 1000, "rcTotal": 0.02, "edgePct": 2, "uncDPct": 0.5, "uncDTPct": 0.5, "uncQPct": 1, "uncDTK": 0.1, "targetR": 2.5, "targetU": 0.3, "qTarget": 30, "dkDt": 0.00016, "kMoist": 0.05, "dTSmallK": 2, "noiseK": 0.05, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手はd100.0000 mmとd133.3333 mmへの往復ことです。「RとUとqから厚さとΔTへ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：逆算dは100.0000 mmと133.3333 mm、q30.0000ではΔT15.0000 K・E3.0000 mVです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 目標R2.5000でd=100.0000mm、目標U0.3000でd=133.3333mm、q30.0000でΔT15.0000K・E3.0000mVを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：温度依存と湿潤と小さいΔT</h2>
+<p>平均温度でkが変わるモデルk=0.0400+0.00016×（平均温度-25.0000）を与件とします。平均温度0.0000/25.0000/50.0000 °Cでk=0.0360/0.0400/0.0440 W/(m·K)、ΔT=20.0000 K、d=20.0000 mmではq=36.0000/40.0000/44.0000 W/m²となります。湿潤でk=0.0500 W/(m·K)と+25.0000%増えるとq=50.0000 W/m²、R=0.4000 m²·K/Wです。ΔTを2.0000 Kまで小さくするとq=4.0000 W/m²となり、温度ノイズ0.0500 KはΔTの2.5000%を占めます。ΔT=20.0000 Kでは0.2500%です。極限として厚さを大きくするとRは厚さに比例して増え、固定したΔTではqは0に近づきますが、kそのものは変わりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>温度依存</td><td>平均0.0000/25.0000/50.0000 °Cでk0.0360/0.0400/0.0440</td><td>qは36.0000/40.0000/44.0000</td></tr>
+<tr><td>湿潤</td><td>k=0.0500（+25.0000%）、q=50.0000、R=0.4000</td><td>水分でkが増える</td></tr>
+<tr><td>小さいΔTと極限</td><td>ΔT2.0000 Kでq4.0000、ノイズ比2.5000%対0.2500%</td><td>d大でR増、qは0へ、k不変</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatFlowMeterAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。k36.0000・40.0000・44.0000、湿潤q50.0000・R0.4000・増加25.0000、小ΔTq4.0000・ノイズ比2.5000・通常比0.2500。"></svg>
+<script type="application/json" id="scene-heatFlowMeterAuditMap-vary">{"type": "heatFlowMeterAuditMap", "dMm": 20, "areaM2": 0.04, "tHotC": 35, "tColdC": 15, "eMv": 4, "calibF": 10, "kRef": 0.036, "dRefMm": 20, "dTRefK": 20, "eRefMv": 3.6, "rho": 30, "cp": 1000, "rcTotal": 0.02, "edgePct": 2, "uncDPct": 0.5, "uncDTPct": 0.5, "uncQPct": 1, "uncDTK": 0.1, "targetR": 2.5, "targetU": 0.3, "qTarget": 30, "dkDt": 0.00016, "kMoist": 0.05, "dTSmallK": 2, "noiseK": 0.05, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は温度依存と湿潤でk自体が変わることと、小さいΔTでノイズ比が増えることです。「温度依存と湿潤と小さいΔT」という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：平均50.0000 °Cでk0.0440 W/(m·K)、湿潤でq50.0000 W/m²です。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 平均0/25/50°Cでk0.0360/0.0400/0.0440・q36.0000/40.0000/44.0000、湿潤k0.0500・q50.0000・R0.4000、小ΔTでq4.0000・ノイズ比2.5000%を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値はk=0.0400 W/(m·K)、q=40.0000 W/m²、R=0.5000 m²·K/W、U=2.0000 W/(m²·K)、Q=1.6000 Wです。d=20.0000 mm、ΔT=20.0000 K、E=4.0000 mV、f=10.0000 W/m²/mVです。逆算dは100.0000 mm、不確かさRSSは1.2247%です。qからkへ、Rからdへ、ΔTからqへ戻る往復が結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>k0.0400 W/(m·K)、q40.0000 W/m²、R0.5000 m²·K/W</td><td>結論の再掲</td></tr>
+<tr><td>熱貫流率と熱量</td><td>U2.0000 W/(m²·K)、Q1.6000 W、d20.0000 mm</td><td>形状の量</td></tr>
+<tr><td>往復の照合</td><td>ΔT20.0000 K、E4.0000 mV、f10.0000 W/m²/mV</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-heatFlowMeterAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。k40.0000・q40.0000・R0.5000、U2.0000・Q1.6000・d20.0000、ΔT20.0000・E4.0000・f10.0000。"></svg>
+<script type="application/json" id="scene-heatFlowMeterAuditMap-conclusion">{"type": "heatFlowMeterAuditMap", "dMm": 20, "areaM2": 0.04, "tHotC": 35, "tColdC": 15, "eMv": 4, "calibF": 10, "kRef": 0.036, "dRefMm": 20, "dTRefK": 20, "eRefMv": 3.6, "rho": 30, "cp": 1000, "rcTotal": 0.02, "edgePct": 2, "uncDPct": 0.5, "uncDTPct": 0.5, "uncQPct": 1, "uncDTK": 0.1, "targetR": 2.5, "targetU": 0.3, "qTarget": 30, "dkDt": 0.00016, "kMoist": 0.05, "dTSmallK": 2, "noiseK": 0.05, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はk・q・R・U・Qの再掲と往復の照合ことです。「見出し値を往復で確かめる」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：温度差と厚さが熱伝導率kと熱抵抗Rを切り分けます。校正係数がqを、Fourierの式がkを決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ k0.0400W/(m·K)、q40.0000W/m²、R0.5000m²·K/W、U2.0000W/(m²·K)、Q1.6000Wを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：熱流計法（定常熱伝導率測定）を監査しました。②Fourier定常熱流では、q=fEとk=q・d/ΔTであることを見ました。③熱抵抗と熱貫流率では、R=d/kとU=1/Rの逆数関係を見ました。④厚さ比例では、qは1/d、Rはdに比例しkは不変なことを見ました。⑤罠では、単位・温度差・逆数・面積など8つの取り違えを数値で見ました。⑥接触抵抗・端部損失・不確かさでは、補正の向きと大きさを見ました。⑦逆算では、RとUとqから厚さとΔTへ戻る往復を見ました。⑧変化と極限では、温度依存と湿潤と小さいΔTを見ました。⑨結論監査では、見出し値を往復で確かめました。温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="laser-flash-audit-map.html">組み合わせ問題OO：切り分けマップ第226問 レーザーフラッシュ法（熱拡散率測定）の監査——半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける：切り分けマップ→Parker半値時間の監査→熱伝導率k=αρcpの監査→厚さ二乗則の監査→罠の監査→有限パルス・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OOとは違い、OOはレーザーフラッシュ法の半値時間と厚さ二乗による熱拡散率と熱伝導率の切り分けの監査で、本問は熱流計法の定常熱流と温度差と厚さによる熱伝導率と熱抵抗の切り分けの監査です。）</p>
+<p>前問：<a href="laser-flash-audit-map.html">組み合わせ問題OO：切り分けマップ第226問 レーザーフラッシュ法（熱拡散率測定）の監査——半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける：切り分けマップ→Parker半値時間の監査→熱伝導率k=αρcpの監査→厚さ二乗則の監査→罠の監査→有限パルス・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboHeatFlowMeterAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
