@@ -2691,6 +2691,13 @@
   <p id="progress-combo-temperature-wave-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第231問。交流加熱と2ω温度振動の切り分け（I0=0.0100A、fe=100.0000Hz、R0=100.0000ΩでPavg=0.005000W、q=5.0000W/m、Ω=1256.6371rad/s）と浸透深さと線熱源モデルの切り分け（b=5.0000μm、k=2.0000W/(m·K)、α=1.0000×10⁻⁶m²/sでμ=0.0399mm、μ/b=7.9788、括弧の中2.6532、ΔT=2.1114K）と第3高調波電圧と周波数依存の切り分け（V3ω=4.2227mV、V1ω=1.0000V、比0.004223、fe10/100/1000/10000HzでΔT3.0275/2.1114/1.1952/0.2790K、μ0.1262/0.0399/0.0126/0.0040mm）を監査し、罠8つ（ωeでμ・混合の1/2忘れ・decadeとe-fold・P最大を振幅に・全幅をbに・feを角周波数に・β忘れ・μの2忘れ）・有効範囲・不確かさ（b0.0050mm・μ0.0399mm・厚さ0.5000mm、傾き1.0000%とq0.5000%でkのRSS1.1180%）・逆算測定（傾き-0.9162K/10倍からk2.0000W/(m·K)、切片からα1.0000×10⁻⁶m²/s）・変化と極限（I0×2でΔT8.4455K・V3ω33.7818mV、k×2でΔT1.0557K）・結論監査まで進める。OSとは違い、OSは周期加熱で位相遅れと振幅減衰がまず熱拡散率αを切り分け、kはρcを介してのみ決まる温度波法の監査で、本問は交流加熱の2ω温度振動と抵抗変調の混合で生じる3ω電圧のln ωの傾きが熱伝導率kを直接切り分ける3ω法の監査です。</p>
+  <p><a href="content/mechanics/three-omega-audit-map.html">OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-three-omega-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3798,6 +3805,8 @@
       p.comboTransientHotWireAuditMapDone ? '進捗：組み合わせ問題OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OR：切り分けマップ第229問 過渡熱線法（過渡法熱伝導率測定）の監査——ln tの傾きが熱伝導率kを切り分ける：切り分けマップ→線熱源とln t傾きの監査→傾きからkと10倍時間換算の監査→熱拡散率と浸透深さ・時間窓の監査→罠の監査→熱線熱容量・接触・境界・対流・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-temperature-wave-audit-map').textContent =
       p.comboTemperatureWaveAuditMapDone ? '進捗：組み合わせ問題OS：切り分けマップ第230問 温度波法（周期加熱法）の監査——位相遅れと振幅減衰が熱拡散率αを切り分ける：切り分けマップ→温度波と浸透深さμの監査→深さごとの位相遅れと振幅減衰の監査→位相・振幅からαとkの復元の監査→罠の監査→有限厚さ・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OS：切り分けマップ第230問 温度波法（周期加熱法）の監査——位相遅れと振幅減衰が熱拡散率αを切り分ける：切り分けマップ→温度波と浸透深さμの監査→深さごとの位相遅れと振幅減衰の監査→位相・振幅からαとkの復元の監査→罠の監査→有限厚さ・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-three-omega-audit-map').textContent =
+      p.comboThreeOmegaAuditMapDone ? '進捗：組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4266,6 +4275,7 @@
     document.getElementById('progress-combo-guarded-hot-plate-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-transient-hot-wire-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-temperature-wave-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-three-omega-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
