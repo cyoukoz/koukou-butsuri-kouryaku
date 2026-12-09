@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NO：切り分けマップ第200問 中性子回折の監査——波長・散乱長・磁気散乱が原子核と磁性を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→散乱長の監査→磁気散乱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NO：切り分けマップ第200問 中性子回折の監査——波長・散乱長・磁気散乱が原子核と磁性を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→散乱長の監査→磁気散乱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>中性子回折を監査します。設定はモデル値として明記します。定数はh=6.626×10⁻³⁴ J・s、m_n=1.675×10⁻²⁷ kg、m_e=9.11×10⁻³¹ kg、e=1.602×10⁻¹⁹ C、k=1.381×10⁻²³ J/K、c=3.00×10⁸ m/sを使います。熱中性子はλ=0.1800 nm、立方晶の格子定数はNNと同じa=0.4000 nm、散乱長はHが-3.74 fm・Dが6.67 fm・Oが5.80 fm・Feが9.45 fm、磁気モーメントの大きさは1.913 μ_N（μ_N=5.051×10⁻²⁷ J/T）です。求めるものは、(1) ド・ブロイ波長、(2) ブラッグ条件、(3) 散乱長、(4) 磁気散乱、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、熱中性子は<strong>v=2197.6783 m/s・E=25.2494 meV</strong>、110反射は<strong>2θ=37.1080°</strong>、DとHの強度比は<strong>3.1806倍</strong>、B=1.0000 Tのスピン分裂は<strong>0.1206 μeV・29.1656 MHz</strong>です。核心は、<strong>波長・散乱長・磁気散乱が原子核と磁性を切り分ける</strong>という切り分けです。NNとは違い、NNはX線のブラッグ条件と消滅則が結晶を決める監査で、本問は中性子の波長・散乱長・磁気モーメントが原子核と磁性を決める監査です。NMとは違い、NMは電子スピンの共鳴でg値と超微細分裂が不対電子を決める監査で、本問は中性子の磁気モーメントが試料の磁性を決める監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「HとDは同じ」</strong>という思い込みです。X線ではほぼ同じですが、中性子では強度比が3.1806倍に変わります。2つ目は、<strong>「bが負なら強度も負」</strong>という思い込みです。符号は干渉を決め、強度は二乗で決まります。3つ目は、<strong>「電荷がないから磁気とは無関係」</strong>という思い込みです。中性子は磁気モーメントを持ち、磁気散乱で磁性を見ます。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。λ=h/(m_n v)が波長を決め、2d sinθ=λがピークの位置を決め、散乱長bの符号と|b|²が核散乱の干渉と強度を決め、2|μ|Bが磁気分裂を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>熱中性子</td><td>λ=0.1800 nm・v=2197.6783 m/s・E=25.2494 meV</td><td>λ=h/(m_n v)</td></tr>
+<tr><td>110反射</td><td>d=0.2828 nm・2θ=37.1080°</td><td>2d sinθ=λ</td></tr>
+<tr><td>散乱長</td><td>D/H強度比3.1806倍・H2Oのb和-1.6800 fm</td><td>符号と二乗</td></tr>
+<tr><td>磁気分裂</td><td>0.1206 μeV・29.1656 MHz</td><td>2|μ|B</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="xray-diffraction-audit-map.html">組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NNとは違い、NNはX線のブラッグ条件と消滅則が結晶を決める監査で、本問は中性子の波長・散乱長・磁気モーメントが原子核と磁性を決める監査です。ブラッグ条件で角が決まる点は共通です）、<a href="esr-audit-map.html">組み合わせ問題NM：切り分けマップ第198問 ESR（電子スピン共鳴）の監査——g値と超微細分裂が不対電子を切り分ける：切り分けマップ→共鳴とg値の監査→超微細分裂の監査→ボルツマン過剰の監査→線幅・飽和・二重積分の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NMとは違い、NMは電子スピンの共鳴でg値と超微細分裂が不対電子を決める監査で、本問は中性子の磁気モーメントが試料の磁性を決める監査です。磁気モーメントと磁場の分裂を見る点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でド・ブロイ波長を監査します。③でブラッグ条件を監査します。④で散乱長を監査します。⑤で磁気散乱を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。λ・2θ・b・μという橋渡し量が8つの監査をつなぎます。λ→2θ→b→μと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ド・ブロイ波長の監査</td><td>λ=h/(m_n v)</td><td>E=25.2494 meV</td></tr>
+<tr><td>③ブラッグ条件の監査</td><td>2d sinθ=λ</td><td>110は37.1080°</td></tr>
+<tr><td>④散乱長の監査</td><td>強度は|b|²</td><td>D/H比3.1806倍</td></tr>
+<tr><td>⑤磁気散乱の監査</td><td>分裂は2|μ|B</td><td>29.1656 MHz</td></tr>
+<tr><td>⑥グラフの監査</td><td>λ-vほか</td><td>220は79.0472°</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>電子質量の罠は7.7183</td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算a=0.4000 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>λ=0.1000 nm</td><td>110は20.3641°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronDiffractionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。熱中性子E25.2494、110の2θ37.1080、D/H比3.1806、磁気分裂29.1656、グラフ79.0472、罠0.1800、逆算a0.4000、λ0.1の110は20.3641と橋渡し量の棒（熱中性子λ・110の2θ・D/H強度比・磁気分裂ν）。"></svg>
+<script type="application/json" id="scene-neutronDiffractionAuditMap-map">{"type":"neutronDiffractionAuditMap","lam":0.18,"a":0.4,"h":6.626e-34,"mn":1.675e-27,"me":9.11e-31,"e":1.602e-19,"k":1.381e-23,"c":300000000.0,"Ltof":10,"bH":-3.74,"bD":6.67,"bO":5.8,"bFe":9.45,"muN":5.051e-27,"muFactor":1.913,"B":1,"twoThetaObs":37.108,"phase":"map"}</script>
+
+<div class="step" id="step1">
+<h2>② ド・ブロイ波長の監査：熱中性子のλが速さとエネルギーを決める</h2>
+<p>ド・ブロイ波長を監査します。熱中性子はλ=0.1800 nmで、v=h/(m_n λ)=2197.6783 m/s、E=(1/2)m_n v²=25.2494 meV、等価温度はT=E/k=292.9000 Kです。飛行距離L=10.0 mの飛行時間（TOF）はt=L/v=4.5503 msです。電子と比べると、100 V加速でλ=0.1226 nm、10 kVでは非相対論で0.01226 nm・相対論補正後で0.01220 nm、100 kVでは相対論補正後で0.00370 nmです。電子は電圧が上がるほど相対論補正が効きますが、熱中性子は非相対論で十分です。速いほどλは小さくなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>熱中性子</td><td>λ=0.1800 nm・v=2197.6783 m/s・E=25.2494 meV</td><td>λ=h/(m_n v)</td></tr>
+<tr><td>温度・TOF</td><td>T=292.9000 K・L=10.0 mでt=4.5503 ms</td><td>T=E/k・t=L/v</td></tr>
+<tr><td>電子100 V</td><td>λ=0.1226 nm</td><td>λ=h/sqrt(2 m_e eV)</td></tr>
+<tr><td>電子10 kV・100 kV</td><td>10 kVは非相対論0.01226 nm・補正後0.01220 nm、100 kVは補正後0.00370 nm</td><td>高電圧では相対論補正</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronDiffractionAuditMap-deBroglie" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ド・ブロイ波長の監査。λ0.1800nm・v2197.6783m/s・E25.2494meV、T292.9000K・TOF4.5503ms・L10.0000m、電子λは0.1226・0.0122・0.0037nm。"></svg>
+<script type="application/json" id="scene-neutronDiffractionAuditMap-deBroglie">{"type":"neutronDiffractionAuditMap","lam":0.18,"a":0.4,"h":6.626e-34,"mn":1.675e-27,"me":9.11e-31,"e":1.602e-19,"k":1.381e-23,"c":300000000.0,"Ltof":10,"bH":-3.74,"bD":6.67,"bO":5.8,"bFe":9.45,"muN":5.051e-27,"muFactor":1.913,"B":1,"twoThetaObs":37.108,"phase":"deBroglie"}</script>
+<p>ド・ブロイ波長の監査を監査します。決め手は「λが速さとエネルギーを決める」ことです。λ=0.1800 nmでE=25.2494 meVという判定と、vとλの反比例の往復が監査点です。監査の手順は「中性子の質量を使ったか」「電子では相対論補正を見たか」です。次の③では、ブラッグ条件を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>λは0.1800 nm、vは2197.6783 m/sです。次の③では、ブラッグ条件を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② λ=0.1800nmでv=2197.6783m/s・E=25.2494meV・T=292.9000K・TOFは10.0mで4.5503ms、電子は100Vで0.1226nm・10kVで非相対論0.01226nmと補正後0.01220nm・100kVで補正後0.00370nm、速いほどλは小さいを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ ブラッグ条件の監査：同じ結晶でもλが違えば角が違う</h2>
+<p>ブラッグ条件を監査します。NNと同じ立方晶a=0.4000 nmにλ=0.1800 nmの中性子を当てると、110面はd=0.2828 nmで2θ=37.1080°（θ=18.5540°、sinθ=0.318198）、200面はd=0.2000 nmで2θ=53.4874°、220面はd=0.1414 nmで2θ=79.0472°です。NNのX線（λ=0.15406 nm）では110が31.6074°だったので、λが長いほどピークは高角側へ移ります。実験で読む回折角はθではなく2θです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>110</td><td>d=0.2828 nm・θ=18.5540°・2θ=37.1080°</td><td>2d sinθ=λ</td></tr>
+<tr><td>200</td><td>d=0.2000 nm・2θ=53.4874°</td><td>d=a/sqrt(h²+k²+l²)</td></tr>
+<tr><td>220</td><td>d=0.1414 nm・2θ=79.0472°</td><td>dが小さいほど高角</td></tr>
+<tr><td>NNとの対比</td><td>X線110は31.6074°・中性子110は37.1080°</td><td>λが長いほど高角</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronDiffractionAuditMap-bragg" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ブラッグ条件の監査。d110は0.2828・d200は0.2000・d220は0.1414nm、2θは37.1080・53.4874・79.0472°、sinθ110は0.3182・θ110は18.5540°・λ0.1800nm。"></svg>
+<script type="application/json" id="scene-neutronDiffractionAuditMap-bragg">{"type":"neutronDiffractionAuditMap","lam":0.18,"a":0.4,"h":6.626e-34,"mn":1.675e-27,"me":9.11e-31,"e":1.602e-19,"k":1.381e-23,"c":300000000.0,"Ltof":10,"bH":-3.74,"bD":6.67,"bO":5.8,"bFe":9.45,"muN":5.051e-27,"muFactor":1.913,"B":1,"twoThetaObs":37.108,"phase":"bragg"}</script>
+<p>ブラッグ条件の監査を監査します。決め手は「同じ結晶でもλが違えば角が違う」ことです。110の2θ=37.1080°という判定と、λと角の往復が監査点です。監査の手順は「θと2θを分けたか」「NNのX線の角と混同していないか」です。次の④では、散乱長を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>110のdは0.2828 nm、2θは37.1080°です。次の④では、散乱長を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ a=0.4000nmで110はd=0.2828nm・θ=18.5540°・2θ=37.1080°、200はd=0.2000nm・2θ=53.4874°、220はd=0.1414nm・2θ=79.0472°、NNのX線110の31.6074°より高角を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 散乱長の監査：符号と同位体が原子核を切り分ける</h2>
+<p>散乱長を監査します。コヒーレント散乱長bはHが-3.74 fm、Dが6.67 fm、Oが5.80 fm、Feが9.45 fmです。強度は|b|²で決まり、Hは13.9876、Dは44.4889、Oは33.6400、Feは89.3025（単位はfm²）です。DとHの強度比は3.1806倍です。分子では符号が効き、H2Oのbの和は-1.6800 fmで|b|²=2.8224、D2Oは19.1400 fmで366.3396です。X線では散乱は電子数Zでほぼ決まりHとDはほぼ同じですが、中性子は原子核で散乱するので同位体で大きく変わり、符号による打ち消し合いも起きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>b</td><td>H -3.74 fm・D 6.67 fm・O 5.80 fm・Fe 9.45 fm</td><td>原子核で決まる</td></tr>
+<tr><td>|b|²</td><td>H 13.9876・D 44.4889・O 33.6400・Fe 89.3025</td><td>強度は二乗</td></tr>
+<tr><td>D/H比</td><td>強度比3.1806倍</td><td>同位体で変わる</td></tr>
+<tr><td>分子</td><td>H2Oは-1.6800 fmで2.8224・D2Oは19.1400 fmで366.3396</td><td>符号が干渉を決める</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronDiffractionAuditMap-scatteringLength" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="散乱長の監査。bHは-3.7400・bDは6.6700・bFeは9.4500fm、|b|²は13.9876・44.4889・89.3025、H2Oのb和-1.6800・D2Oのb和19.1400fm・D/H比3.1806。"></svg>
+<script type="application/json" id="scene-neutronDiffractionAuditMap-scatteringLength">{"type":"neutronDiffractionAuditMap","lam":0.18,"a":0.4,"h":6.626e-34,"mn":1.675e-27,"me":9.11e-31,"e":1.602e-19,"k":1.381e-23,"c":300000000.0,"Ltof":10,"bH":-3.74,"bD":6.67,"bO":5.8,"bFe":9.45,"muN":5.051e-27,"muFactor":1.913,"B":1,"twoThetaObs":37.108,"phase":"scatteringLength"}</script>
+<p>散乱長の監査を監査します。決め手は「符号と同位体が原子核を切り分ける」ことです。D/H強度比3.1806倍という判定と、bの和と二乗の往復が監査点です。監査の手順は「符号を落としていないか」「強度を二乗で見たか」です。次の⑤では、磁気散乱を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>D/H強度比は3.1806倍、H2Oのb和は-1.6800 fmです。次の⑤では、磁気散乱を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ bはH-3.74・D6.67・O5.80・Fe9.45fm、|b|²は13.9876・44.4889・33.6400・89.3025、D/H強度比3.1806倍、H2Oは-1.6800fmで2.8224・D2Oは19.1400fmで366.3396、符号は干渉で強度は二乗を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 磁気散乱の監査：電荷でなく磁気モーメントが磁性を切り分ける</h2>
+<p>磁気散乱を監査します。中性子は電荷を持ちませんが、大きさ1.913 μ_Nの磁気モーメントを持ちます（μ_N=5.051×10⁻²⁷ J/T）。B=1.0000 Tではスピン分裂は2|μ|B=0.1206 μeV、周波数に直すと29.1656 MHzです。熱中性子のエネルギー25.2494 meVに比べると分裂はごく小さいですが、磁気散乱は不対電子の磁気モーメントや磁気秩序のある場所でだけ起きるので、核散乱とは別に磁性の情報を持ちます。NMのESRが電子スピンの共鳴だったのに対し、本問の磁気散乱は中性子の磁気モーメントが試料の磁性と相互作用する監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>磁気モーメント</td><td>|μ|=1.913 μ_N・μ_N=5.051×10⁻²⁷ J/T</td><td>電荷は0でもμはある</td></tr>
+<tr><td>分裂</td><td>B=1.0000 Tで2|μ|B=0.1206 μeV</td><td>半分裂は0.0603 μeV</td></tr>
+<tr><td>周波数</td><td>29.1656 MHz</td><td>ν=2|μ|B/h</td></tr>
+<tr><td>対比</td><td>熱Eは25.2494 meV・分裂は0.1206 μeV</td><td>磁気の情報は小さい分裂に乗る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronDiffractionAuditMap-magnetic" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="磁気散乱の監査。|μ|/μNは1.9130・μN換算5.0510・B1.0000T、分裂0.1206μeV・半分裂0.0603μeV・ν29.1656MHz、熱E25.2494meV・T292.9000K・TOF4.5503ms。"></svg>
+<script type="application/json" id="scene-neutronDiffractionAuditMap-magnetic">{"type":"neutronDiffractionAuditMap","lam":0.18,"a":0.4,"h":6.626e-34,"mn":1.675e-27,"me":9.11e-31,"e":1.602e-19,"k":1.381e-23,"c":300000000.0,"Ltof":10,"bH":-3.74,"bD":6.67,"bO":5.8,"bFe":9.45,"muN":5.051e-27,"muFactor":1.913,"B":1,"twoThetaObs":37.108,"phase":"magnetic"}</script>
+<p>磁気散乱の監査を監査します。決め手は「電荷でなく磁気モーメントが磁性を切り分ける」ことです。分裂0.1206 μeV・29.1656 MHzという判定と、Bと分裂の比例の往復が監査点です。監査の手順は「電荷0で終わりにしていないか」「2|μ|Bの2を落としていないか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>分裂は0.1206 μeV、周波数は29.1656 MHzです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ |μ|=1.913μN・μN=5.051×10⁻²⁷J/T、B=1.0000Tで分裂2|μ|B=0.1206μeV・半分裂0.0603μeV・周波数29.1656MHz、電荷でなく磁気モーメントで磁気秩序を見るを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：反比例・凸の減少・直線</h2>
+<p>グラフを監査します。Aはλ-v図で、v=1000 m/sでλ=0.3956 nm、2197.6783 m/sで0.1800 nm、4000 m/sで0.0989 nmと反比例です。Bはλ-E図で、E=10.0 meVでλ=0.2860 nm、25.2494 meVで0.1800 nm、100.0 meVで0.0904 nmとλは1/sqrt(E)に比例する凸の減少です。Cは2θ-d図で、d=0.1414 nmで79.0472°、0.2000 nmで53.4874°、0.2828 nmで37.1080°と凸の減少です。Dは磁気分裂-B図で、B=0で0.0000 μeV、0.5000 Tで0.0603 μeV、1.0000 Tで0.1206 μeVと直線です。形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: λ-v</td><td>0.3956・0.1800・0.0989 nm</td><td>反比例</td></tr>
+<tr><td>B: λ-E</td><td>0.2860・0.1800・0.0904 nm</td><td>1/sqrt(E)の凸の減少</td></tr>
+<tr><td>C: 2θ-d</td><td>79.0472・53.4874・37.1080°</td><td>凸の減少</td></tr>
+<tr><td>D: 分裂-B</td><td>0.0000・0.0603・0.1206 μeV</td><td>直線</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronDiffractionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはλ-v（0.3956・0.1800・0.0989）、Bはλ-E（0.2860・0.1800・0.0904）、Cは2θ-d（79.0472・53.4874・37.1080）、Dは分裂-B（0.0000・0.0603・0.1206）。"></svg>
+<script type="application/json" id="scene-neutronDiffractionAuditMap-graph">{"type":"neutronDiffractionAuditMap","lam":0.18,"a":0.4,"h":6.626e-34,"mn":1.675e-27,"me":9.11e-31,"e":1.602e-19,"k":1.381e-23,"c":300000000.0,"Ltof":10,"bH":-3.74,"bD":6.67,"bO":5.8,"bFe":9.45,"muN":5.051e-27,"muFactor":1.913,"B":1,"twoThetaObs":37.108,"phase":"graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの反比例、BとCの凸の減少、Dの直線の判定が監査点です。監査の手順は「vが増えるとλが減ると言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点0.1800 nm、Bの点0.1800 nm、Cの点37.1080°、Dの点0.1206 μeVです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはλ0.3956・0.1800・0.0989nmの反比例、Bはλ0.2860・0.1800・0.0904nmの凸の減少、Cは2θ79.0472・53.4874・37.1080°の凸の減少、Dは分裂0.0000・0.0603・0.1206μeVの直線を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：質量・符号・同位体の取り違え</h2>
+<p>罠を監査します。罠①はθ=18.5540°を回折角と読むことです。正しくは2θ=37.1080°です。罠②は同じエネルギーで中性子の質量の代わりに電子の質量を使ってλ=7.7183 nmとすることです。正しくは0.1800 nmで、比はsqrt(m_n/m_e)=42.8794倍です。罠③はbが負だから強度も-13.9876とすることです。正しくは二乗して13.9876です。罠④はbがZに比例するとしてFeのbをHの大きさの26倍の97.2400 fmとすることです。正しくは9.4500 fmです。罠⑤はHとDは中性子でも同じとして強度比を1.0000倍とすることです。正しくは3.1806倍です。罠⑥は中性子は電荷がないから磁気散乱も分裂も0.0000 μeVとすることです。正しくは磁気モーメントで0.1206 μeVです。罠⑦はd=0.0700 nmでも反射が出るとすることです。sinθ=λ/(2d)=1.2857となり1.0000を超えるので反射は出ません。罠⑧は速さが2倍になるとλも2倍の0.3600 nmとすることです。正しくは半分の0.0900 nmです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①θと2θ混同</td><td>18.5540（正37.1080）</td><td>回折角は2θ</td></tr>
+<tr><td>②電子質量を使う</td><td>7.7183（正0.1800）</td><td>比は42.8794倍</td></tr>
+<tr><td>③負の強度</td><td>-13.9876（正13.9876）</td><td>強度は二乗</td></tr>
+<tr><td>④bはZに比例</td><td>97.2400（正9.4500）</td><td>bは原子核で決まる</td></tr>
+<tr><td>⑤HとDは同じ</td><td>1.0000倍（正3.1806倍）</td><td>同位体で変わる</td></tr>
+<tr><td>⑥電荷で磁気散乱</td><td>0.0000（正0.1206）</td><td>磁気モーメント</td></tr>
+<tr><td>⑦λ>2dでも出る</td><td>sinθ=1.2857（上限1.0000）</td><td>反射なし</td></tr>
+<tr><td>⑧速いほどλ大</td><td>0.3600（正0.0900）</td><td>λは反比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronDiffractionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①18.5540対37.1080、②7.7183対0.1800、③-13.9876対13.9876、④97.2400対9.4500、⑤1.0000対3.1806、⑥0.0000対0.1206、⑦1.2857対1.0000、⑧0.3600対0.0900。"></svg>
+<script type="application/json" id="scene-neutronDiffractionAuditMap-trap">{"type":"neutronDiffractionAuditMap","lam":0.18,"a":0.4,"h":6.626e-34,"mn":1.675e-27,"me":9.11e-31,"e":1.602e-19,"k":1.381e-23,"c":300000000.0,"Ltof":10,"bH":-3.74,"bD":6.67,"bO":5.8,"bFe":9.45,"muN":5.051e-27,"muFactor":1.913,"B":1,"twoThetaObs":37.108,"phase":"trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。質量・符号・同位体という取り違えの種類の往復が監査点です。監査の手順は「中性子の質量を使ったか」「強度を二乗で見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは7.7183・-13.9876、正しい値は0.1800・13.9876です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ θ18.5540°を回折角として（正37.1080°）、電子質量でλ7.7183nmとして（正0.1800nm・42.8794倍）、負の強度-13.9876として（正13.9876）、bがZ比例で97.2400fmとして（正9.4500fm）、HとD同じで1.0000倍として（正3.1806倍）、電荷なしで分裂0.0000μeVとして（正0.1206μeV）、sinθ=1.2857でも出るとして（上限1.0000）、速さ2倍でλ0.3600nmとして（正0.0900nm）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：測定角から格子定数へ戻る</h2>
+<p>逆算測定を監査します。測定した2θ=37.1080°からはθ=18.5540°、sinθ=0.318198と戻り、d=λ/(2sinθ)=0.2828 nm、110反射と分かればa=d×sqrt2=0.4000 nmと元の格子定数へ戻ります。λ=0.1800 nmが分かっていることが逆算の前提で、TOFからvとλを決める測定がその前提を作ります。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>dの逆算</td><td>測定2θ=37.1080°→d=0.2828 nm</td><td>d=λ/(2sinθ)</td></tr>
+<tr><td>aの逆算</td><td>d×sqrt2=0.4000 nm</td><td>110反射</td></tr>
+<tr><td>前提</td><td>λ=0.1800 nm・v=2197.6783 m/s</td><td>TOFで決める</td></tr>
+<tr><td>照合</td><td>D/H強度比3.1806倍</td><td>散乱長の監査と一致</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronDiffractionAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定2θ37.1080°・θ18.5540°・sinθ0.3182、逆算d0.2828nm・sqrt2は1.4142・逆算a0.4000nm、元のa0.4000nm・λ0.1800nm・D/H比3.1806。"></svg>
+<script type="application/json" id="scene-neutronDiffractionAuditMap-inverse">{"type":"neutronDiffractionAuditMap","lam":0.18,"a":0.4,"h":6.626e-34,"mn":1.675e-27,"me":9.11e-31,"e":1.602e-19,"k":1.381e-23,"c":300000000.0,"Ltof":10,"bH":-3.74,"bD":6.67,"bO":5.8,"bFe":9.45,"muN":5.051e-27,"muFactor":1.913,"B":1,"twoThetaObs":37.108,"phase":"inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。測定角からdへ、dからaへ戻る往復が監査点です。監査の手順は「2θを半分にしてからsinを取ったか」「指数でsqrtを掛け戻したか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算aは0.4000 nm、λは0.1800 nmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定2θ=37.1080°からd=0.2828nm、a=d×sqrt2=0.4000nmと戻り、λ=0.1800nmが前提でD/H強度比3.1806倍と照合するを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：λとEが角を動かす</h2>
+<p>変化と極限を監査します。λ=0.1000 nmに変えると110は2θ=20.3641°と低角側へ移ります。E=100.0 meVではλ=0.0904 nm・v=4373.5979 m/s、E=10.0 meVではλ=0.2860 nm・v=1383.0531 m/sで110は60.7448°です。反射が出る限界はsinθ=1のときで、λ=0.1800 nmではdの最小値はλ/2=0.0900 nmです。これより小さいdではsinθが1を超えて反射は出ません。どの量を動かしても、λ・b・μという橋渡し量が答えを決めることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>λの変化</td><td>λ=0.1000 nmで110は20.3641°・元は37.1080°</td><td>λが短いほど低角</td></tr>
+<tr><td>Eの変化</td><td>100.0 meVでλ=0.0904 nm・v=4373.5979 m/s</td><td>λは1/sqrt(E)</td></tr>
+<tr><td>E小</td><td>10.0 meVでλ=0.2860 nm・v=1383.0531 m/s・110は60.7448°</td><td>λが長いほど高角</td></tr>
+<tr><td>極限</td><td>d最小はλ/2=0.0900 nm</td><td>sinθ=1が上限</td></tr>
+</table>
+<svg class="fig" data-scene="scene-neutronDiffractionAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。λ0.1の110は20.3641・元の110は37.1080・E10の110は60.7448°、E100のλ0.0904・元のλ0.1800・E10のλ0.2860nm、d最小0.0900nm・E100のv4373.5979・E10のv1383.0531m/s。"></svg>
+<script type="application/json" id="scene-neutronDiffractionAuditMap-vary">{"type":"neutronDiffractionAuditMap","lam":0.18,"a":0.4,"h":6.626e-34,"mn":1.675e-27,"me":9.11e-31,"e":1.602e-19,"k":1.381e-23,"c":300000000.0,"Ltof":10,"bH":-3.74,"bD":6.67,"bO":5.8,"bFe":9.45,"muN":5.051e-27,"muFactor":1.913,"B":1,"twoThetaObs":37.108,"phase":"vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。λ=0.1000 nmで20.3641°へ移る往復と、d最小0.0900 nmという判定が監査点です。監査の手順は「λとEのどちらを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>波長・散乱長・磁気散乱が原子核と磁性を切り分けます。λが角を決め、bが核を決め、μが磁性を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ λ=0.1000nmで110は20.3641°、E=100.0meVでλ=0.0904nm・v=4373.5979m/s、E=10.0meVでλ=0.2860nm・v=1383.0531m/s・110は60.7448°、d最小はλ/2=0.0900nmを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：中性子回折を監査しました。②ド・ブロイ波長では、熱中性子のλが速さとエネルギーを決めることを見ました。③ブラッグ条件では、同じ結晶でもλが違えば角が違うことを見ました。④散乱長では、符号と同位体が原子核を切り分けることを見ました。⑤磁気散乱では、電荷でなく磁気モーメントが磁性を切り分けることを見ました。⑥グラフでは、反比例・凸の減少・直線の形を見ました。⑦罠では、質量・符号・同位体など8つの取り違えを数値で見ました。⑧逆算では、測定角から格子定数へ戻る往復を見ました。⑨変化と極限では、λとEが角を動かすことを見ました。波長・散乱長・磁気散乱が原子核と磁性を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="xray-diffraction-audit-map.html">組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NNとは違い、NNはX線のブラッグ条件と消滅則が結晶を決める監査で、本問は中性子の波長・散乱長・磁気モーメントが原子核と磁性を決める監査です。ブラッグ条件で角が決まる点は共通です）、<a href="esr-audit-map.html">組み合わせ問題NM：切り分けマップ第198問 ESR（電子スピン共鳴）の監査——g値と超微細分裂が不対電子を切り分ける：切り分けマップ→共鳴とg値の監査→超微細分裂の監査→ボルツマン過剰の監査→線幅・飽和・二重積分の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NMとは違い、NMは電子スピンの共鳴でg値と超微細分裂が不対電子を決める監査で、本問は中性子の磁気モーメントが試料の磁性を決める監査です。磁気モーメントと磁場の分裂を見る点は共通です）</p>
+<p>前問：<a href="xray-diffraction-audit-map.html">組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboNeutronDiffractionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
