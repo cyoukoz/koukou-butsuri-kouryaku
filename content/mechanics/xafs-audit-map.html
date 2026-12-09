@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OG：切り分けマップ第218問 X線吸収微細構造（XAFS）の監査——吸収端と光電子波数とEXAFS振動周期が結合距離と配位数と乱れを切り分ける：切り分けマップ→吸収端と光電子波数kの監査→EXAFS振動周期と結合距離Rの監査→振幅・配位数・Debye-Waller因子の監査→試料厚さと吸収端ジャンプの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OG：切り分けマップ第218問 X線吸収微細構造（XAFS）の監査——吸収端と光電子波数とEXAFS振動周期が結合距離と配位数と乱れを切り分ける：切り分けマップ→吸収端と光電子波数kの監査→EXAFS振動周期と結合距離Rの監査→振幅・配位数・Debye-Waller因子の監査→試料厚さと吸収端ジャンプの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>X線吸収微細構造（XAFS）、とくに吸収端より上のEXAFS振動を監査します。設定は与件・モデル値として明記します。Fe K吸収端はE0=7112 eV、電子の質量はme=9.109×10⁻³¹ kg、ħ=1.055×10⁻³⁴ J・s、電気素量はe=1.602×10⁻¹⁹ C、hc=1240 eV・nm、近接原子までの距離はR=2.50 Å、配位数はN=8、振幅低減因子はS0²=0.80、後方散乱振幅はF=0.50（簡略化した与件）、Debye-Waller因子のσ=0.08 Å、質量吸収係数は端の下で60・端の上で300 cm²/g（モデル値）、密度はρ=7.87 g/cm³、箔の厚さはt=5 µm、光電子の平均自由行程はλmfp=8 Å（与件）です。求めるものは、(1) 吸収端と光電子波数k、(2) EXAFS振動周期と結合距離R、(3) 振幅・配位数・Debye-Waller因子、(4) 試料厚さと吸収端ジャンプ、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、ΔE=100 eVでのkは<strong>5.1207 Å⁻¹</strong>、振動周期Δkは<strong>1.2566 Å⁻¹</strong>、振幅A(k=5)は<strong>0.0744</strong>、吸収端ジャンプは<strong>0.9444</strong>です。核心は、<strong>吸収端と光電子波数とEXAFS振動周期が結合距離と配位数と乱れを切り分ける</strong>という切り分けです。OFとは違い、OFはXRFの励起しきい値と蛍光収率と吸収深さによる元素と濃度の切り分けの監査で、本問はXAFSの吸収端と光電子波数とEXAFS振動周期による結合距離と配位数と乱れの切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「kは入射エネルギー全体で決まる」</strong>という思い込みです。kを決めるのはEそのものではなく、端からの余りE-E0です。2つ目は、<strong>「振動周期は2π/R」</strong>という思い込みです。振動はsin(2kR)なので、周期はπ/R=1.2566 Å⁻¹です。3つ目は、<strong>「試料は厚いほど良い」</strong>という思い込みです。ジャンプが大きくなっても透過率が落ち、測れる信号は失われます。</p>
+
+<p><strong>モデルの明記：</strong>k=√(2me(E-E0))/ħ、振幅A(k)=N・S0²・F/(kR²)・exp(-2σ²k²)、振動はsin(2kR)、透過はT=exp(-μx)とします。F=0.50は簡略化した与件で、実際の後方散乱振幅はkに依存します。μ/ρの端下60・端上300 cm²/gもモデル値です。E0がkの原点を決め、Δk=π/Rが結合距離を決め、Aが配位数と乱れを決め、Δ(μx)が厚さを決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>k（ΔE=100 eV）</td><td>5.1207 Å⁻¹</td><td>√(2meΔE)/ħ</td></tr><tr><td>振動周期Δk</td><td>1.2566 Å⁻¹</td><td>π/R、R=2.50 Å</td></tr><tr><td>振幅A(k=5)</td><td>0.0744</td><td>N・S0²・F/(kR²)・exp(-2σ²k²)</td></tr><tr><td>吸収端ジャンプ</td><td>0.9444</td><td>Δ(μx)、t=5 µm</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="xrf-audit-map.html">組み合わせ問題OF：切り分けマップ第217問 蛍光X線分析（XRF）の監査——励起しきい値と蛍光収率と吸収深さが元素と濃度を切り分ける：切り分けマップ→励起しきい値の監査→蛍光収率と特性線の監査→吸収と脱出深さの監査→計数統計と定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OFとは違い、OFはXRFの励起しきい値と蛍光収率と吸収深さによる元素と濃度の切り分けの監査で、本問はXAFSの吸収端と光電子波数とEXAFS振動周期による結合距離と配位数と乱れの切り分けの監査です）／<a href="xray-diffraction-audit-map.html">組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NNとは違い、NNはブラッグ条件による結晶面間隔の切り分けの監査で、本問は光電子の干渉による近接原子までの距離の切り分けの監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で吸収端と光電子波数kを監査します。③でEXAFS振動周期と結合距離Rを監査します。④で振幅・配位数・Debye-Waller因子を監査します。⑤で試料厚さと吸収端ジャンプを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。k・Δk・A・Δ(μx)という橋渡し量が8つの監査をつなぎます。k→Δk→A→Δ(μx)と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②吸収端と光電子波数kの監査</td><td>k=√(2me(E-E0))/ħ</td><td>k=5.1207 Å⁻¹</td></tr>
+<tr><td>③EXAFS振動周期と結合距離Rの監査</td><td>Δk=π/R</td><td>Δk=1.2566 Å⁻¹</td></tr>
+<tr><td>④振幅・配位数・Debye-Waller因子の監査</td><td>A=N・S0²・F/(kR²)・exp(-2σ²k²)</td><td>A(k=5)=0.0744</td></tr>
+<tr><td>⑤試料厚さと吸収端ジャンプの監査</td><td>T=exp(-μx)</td><td>ジャンプ0.9444</td></tr>
+<tr><td>⑥グラフの監査</td><td>平方根・振動・減衰・指数減衰</td><td>周期の数9.1383</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>43.4868対5.1207</td></tr>
+<tr><td>⑧逆算測定</td><td>R=π/Δk</td><td>逆算R=2.5000 Å</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>σ・走査・厚さ・Rの変化</td><td>周期1.5708 Å⁻¹</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-xafsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。k5.1207、周期1.2566、振幅0.0744、ジャンプ0.9444、周期の数9.1383、罠43.4868、逆算2.5000、変化1.5708と橋渡し量の棒（k・Δk・A・Δ(μx)）。"></svg>
+<script type="application/json" id="scene-xafsAuditMap-map">{"type": "xafsAuditMap", "e0Ev": 7112, "rA": 2.5, "sigmaA": 0.08, "foilUm": 5, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 吸収端と光電子波数kの監査：kはEではなくE-E0で決まる</h2>
+<p>吸収端と光電子波数kを監査します。入射X線のエネルギーがFe K吸収端E0=7112 eVを超えると、余りΔE=E-E0が放出される光電子の運動エネルギーになります。波数はk=√(2meΔE)/ħで、ΔE=10 eVで1.6193、25 eVで2.5603、50 eVで3.6209、100 eVで5.1207、200 eVで7.2418、400 eVで10.2414、800 eVで14.4835 Å⁻¹です。ΔEが4倍になってもkは2倍にしかならず、kはΔEの平方根に比例します。ΔE=100 eVでの光電子の波長は2π/k=1.2270 Åです。一方、端そのものの光子の波長はhc/E0=1240/7112 nm=1.7435 Åで、これは光電子の波長とは別の量です。ΔE=100 eV付近では、エネルギーを1 eV動かすとkは0.0256 Å⁻¹だけ動きます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>kの走査</td><td>ΔE=10・25・50・100 eVで1.6193・2.5603・3.6209・5.1207 Å⁻¹</td><td>k=√(2meΔE)/ħ</td></tr><tr><td>kの走査（続き）</td><td>ΔE=200・400・800 eVで7.2418・10.2414・14.4835 Å⁻¹</td><td>平方根の比例</td></tr><tr><td>波長の区別</td><td>光電子1.2270 Å・端の光子1.7435 Å</td><td>2π/kとhc/E0、Δk/1 eVは0.0256 Å⁻¹</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xafsAuditMap-edgek" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="吸収端と光電子波数kの監査。kは1.6193・2.5603・3.6209、5.1207・7.2418・10.2414、λ端1.7435・λ光電子1.2270・k800は14.4835。"></svg>
+<script type="application/json" id="scene-xafsAuditMap-edgek">{"type": "xafsAuditMap", "e0Ev": 7112, "rA": 2.5, "sigmaA": 0.08, "foilUm": 5, "phase": "edgek"}</script>
+<p>吸収端と光電子波数kの監査を監査します。決め手は「kはEではなくE-E0で決まる」ことです。k=5.1207 Å⁻¹と平方根の比例という判定が監査点です。監査の手順は「端からの余りを取ったか」です。次の③では、EXAFS振動周期と結合距離Rを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：ΔE=100 eVでのkは5.1207 Å⁻¹、走査上限ΔE=800 eVでは14.4835 Å⁻¹です。次の③では、EXAFS振動周期と結合距離Rを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② kはΔE=10・25・50・100・200・400・800eVで1.6193・2.5603・3.6209・5.1207・7.2418・10.2414・14.4835Å⁻¹、光電子の波長1.2270Å・端の光子の波長1.7435Å・Δk/1eVは0.0256Å⁻¹を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ EXAFS振動周期と結合距離Rの監査：sin(2kR)の周期はπ/R</h2>
+<p>EXAFS振動周期と結合距離Rを監査します。放出された光電子は近接原子で散乱されて戻り、出ていく波と干渉します。往復の距離は2Rなので、振動はsin(2kR)と書けます。位相2kRが2π進むごとに1周期なので、kの周期はΔk=π/Rです。R=2.50 ÅではΔk=1.2566 Å⁻¹です。2π/R=2.5133 Å⁻¹とみなすと周期を2倍に読み違えます。k=3から走査上限k=14.4835 Å⁻¹までの幅では、周期の数は9.1383個です。光電子は往復の途中で散乱により弱まり、平均自由行程λmfp=8 Å（与件）のモデルではexp(-2R/λmfp)=exp(-5.00/8)=0.5353まで減衰します。遠い原子ほど振動への寄与は小さくなります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>振動周期</td><td>Δk=π/R=1.2566 Å⁻¹</td><td>R=2.50 Å、誤り2π/Rは2.5133 Å⁻¹</td></tr><tr><td>周期の数</td><td>k=3から14.4835 Å⁻¹で9.1383個</td><td>k範囲の幅/Δk</td></tr><tr><td>平均自由行程</td><td>exp(-2R/λmfp)=0.5353</td><td>λmfp=8 Å（与件）、2R=5.00 Å</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xafsAuditMap-period" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="EXAFS振動周期と結合距離Rの監査。周期1.2566・誤り2.5133・R2.5000、周期の数9.1383・k範囲11.4835・Δk/1eV0.0256、減衰0.5353・λmfp8.0000・2R5.0000。"></svg>
+<script type="application/json" id="scene-xafsAuditMap-period">{"type": "xafsAuditMap", "e0Ev": 7112, "rA": 2.5, "sigmaA": 0.08, "foilUm": 5, "phase": "period"}</script>
+<p>EXAFS振動周期と結合距離Rの監査を監査します。決め手は「sin(2kR)の周期はπ/R」であることです。Δk=1.2566 Å⁻¹と周期の数9.1383という判定が監査点です。監査の手順は「往復2Rを位相に入れたか」です。次の④では、振幅・配位数・Debye-Waller因子を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：振動周期Δkは1.2566 Å⁻¹、結合距離Rは2.50 Åです。次の④では、振幅・配位数・Debye-Waller因子を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Δk=π/R=1.2566Å⁻¹（誤り2π/R=2.5133Å⁻¹）、周期の数9.1383個、平均自由行程の減衰exp(-2R/λmfp)=0.5353を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 振幅・配位数・Debye-Waller因子の監査：振幅はNに比例しσで減衰する</h2>
+<p>振幅・配位数・Debye-Waller因子を監査します。振動χ(k)の振幅はA(k)=N・S0²・F/(kR²)・exp(-2σ²k²)とします。N=8、S0²=0.80、F=0.50（簡略化した与件）、R=2.50 Å、σ=0.08 Åでは、A(k=3)=0.1521、A(k=5)=0.0744、A(k=8)=0.0282、A(k=10)=0.0142、A(k=12)=0.0068です。振幅は1/kとDebye-Waller因子exp(-2σ²k²)の両方で減衰し、k=8ではこの因子は0.4408です。配位数をN=12に増やすとA(k=5)=0.1115となり、比は1.5000で、振幅はNに比例します。逆にσを0.08 Åから0.12 Åへ増やすとA(k=8)は0.0101まで落ちます。振幅の大きさから配位数を、減衰の速さから乱れσを読み分けます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>振幅A(k)</td><td>k=3・5・8・10・12で0.1521・0.0744・0.0282・0.0142・0.0068</td><td>N=8、σ=0.08 Å</td></tr><tr><td>配位数の比例</td><td>A(k=5,N=12)=0.1115、比1.5000</td><td>振幅はNに比例</td></tr><tr><td>Debye-Waller因子</td><td>k=8で0.4408、σ=0.12 ÅではA(k=8)=0.0101</td><td>exp(-2σ²k²)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xafsAuditMap-amplitude" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="振幅・配位数・Debye-Waller因子の監査。Aは0.1521・0.0744・0.0282、0.0142・0.0068・N=12で0.1115、DW因子0.4408・誤り0.6639・σ増の比0.3592。"></svg>
+<script type="application/json" id="scene-xafsAuditMap-amplitude">{"type": "xafsAuditMap", "e0Ev": 7112, "rA": 2.5, "sigmaA": 0.08, "foilUm": 5, "phase": "amplitude"}</script>
+<p>振幅・配位数・Debye-Waller因子の監査を監査します。決め手は「振幅はNに比例しσで減衰する」ことです。A(k=5)=0.0744とDW因子0.4408という判定が監査点です。監査の手順は「exp(-2σ²k²)の2を落としていないか」です。次の⑤では、試料厚さと吸収端ジャンプを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：振幅A(k=5)は0.0744、k=8のDW因子は0.4408です。次の⑤では、試料厚さと吸収端ジャンプを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ A(k=3・5・8・10・12)=0.1521・0.0744・0.0282・0.0142・0.0068、A(k=5,N=12)=0.1115・比1.5000、DW因子0.4408、σ=0.12ÅでA(k=8)=0.0101を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 試料厚さと吸収端ジャンプの監査：ジャンプ1前後が透過の目安</h2>
+<p>試料厚さと吸収端ジャンプを監査します。透過率はT=exp(-μx)です。質量吸収係数は端の下で60、端の上で300 cm²/g（モデル値）、密度ρ=7.87 g/cm³、箔の厚さt=5 µmでは、μxは端の下で0.2361、端の上で1.1805、その差である吸収端ジャンプは0.9444です。透過率は端の下で0.7897、端の上で0.3071です。ジャンプがちょうど1になる厚さは5.2944 µmで、いまの5 µmはその近くにあります。厚くすればジャンプは増えますが、端の上での透過率は指数関数的に落ち、検出器に届く光子が減ります。ジャンプと透過率の両方を見て厚さを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>μx</td><td>端下0.2361・端上1.1805・ジャンプ0.9444</td><td>μ/ρは60と300 cm²/g、ρ=7.87 g/cm³、t=5 µm</td></tr><tr><td>透過率</td><td>端下0.7897・端上0.3071</td><td>T=exp(-μx)</td></tr><tr><td>最適な厚さ</td><td>ジャンプ1で5.2944 µm</td><td>Δ(μ/ρ)・ρ・t=1</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xafsAuditMap-thickness" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="試料厚さと吸収端ジャンプの監査。μ/ρは60.0000・300.0000・差240.0000、μxは0.2361・1.1805・ジャンプ0.9444、Tは0.7897・0.3071・最適t5.2944。"></svg>
+<script type="application/json" id="scene-xafsAuditMap-thickness">{"type": "xafsAuditMap", "e0Ev": 7112, "rA": 2.5, "sigmaA": 0.08, "foilUm": 5, "phase": "thickness"}</script>
+<p>試料厚さと吸収端ジャンプの監査を監査します。決め手は「ジャンプ1前後が透過の目安」であることです。ジャンプ0.9444と透過率0.3071という判定が監査点です。監査の手順は「ジャンプだけでなく透過率も見たか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：吸収端ジャンプは0.9444、端の上での透過率は0.3071です。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ μxは端下0.2361・端上1.1805・ジャンプ0.9444、透過率は端下0.7897・端上0.3071、ジャンプ1の厚さ5.2944µmを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：平方根・振動・減衰・指数減衰の形</h2>
+<p>グラフを監査します。Aはk-ΔE図で、ΔE=25 eVで2.5603、100 eVで5.1207、400 eVで10.2414 Å⁻¹と平方根の形で増加し、破線はkがΔEに比例する誤りの直線です。Bはχ(k)-k図で、k=3で0.0989、k=8で0.0210、k=12で-0.0021と、周期1.2566 Å⁻¹で振動しながら振幅が減衰し、破線は周期を2倍に読んだ誤りの振動です。Cは振幅A-k図で、k=3で0.1521、k=5で0.0744、k=12で0.0068と減少し、破線は振幅一定の誤りの線です。Dは透過率T-厚さ図（端の上）で、t=0で1.0000、t=5 µmで0.3071、t=10 µmで0.0943と指数関数的に減少し、破線は直線的に減る誤りの線です。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: k-ΔE</td><td>2.5603・5.1207・10.2414 Å⁻¹</td><td>平方根、破線は比例の誤り</td></tr><tr><td>B: χ(k)-k</td><td>0.0989・0.0210・-0.0021</td><td>振動と減衰、破線は周期2倍の誤り</td></tr><tr><td>C: 振幅A-k</td><td>0.1521・0.0744・0.0068</td><td>減衰、破線は振幅一定の誤り</td></tr><tr><td>D: 透過T-厚さ</td><td>1.0000・0.3071・0.0943</td><td>指数減衰、破線は直線減衰の誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xafsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはk（2.5603・5.1207・10.2414）、Bはχ(k)（0.0989・0.0210・-0.0021）、Cは振幅（0.1521・0.0744・0.0068）、Dは透過（1.0000・0.3071・0.0943）。"></svg>
+<script type="application/json" id="scene-xafsAuditMap-graph">{"type": "xafsAuditMap", "e0Ev": 7112, "rA": 2.5, "sigmaA": 0.08, "foilUm": 5, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの平方根、Bの振動、Cの減衰、Dの指数減衰の判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点5.1207、Bの点0.0989、Cの点0.1521、Dの点0.3071です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはk2.5603・5.1207・10.2414Å⁻¹の平方根、Bはχ(k)0.0989・0.0210・-0.0021の振動、Cは振幅0.1521・0.0744・0.0068の減衰、Dは透過1.0000・0.3071・0.0943の指数減衰を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：原点・周期・振幅・厚さの取り違え</h2>
+<p>罠を監査します。罠①は全エネルギーE=7212 eVでkを計算することです。正しくはE-E0=100 eVで、43.4868 Å⁻¹ではなく5.1207 Å⁻¹です。罠②は振動周期を2π/Rとみなすことです。正しくは2.5133 Å⁻¹ではなくπ/R=1.2566 Å⁻¹です。罠③は周期からRを2倍に読むことです。正しくは5.0000 Åではなく2.5000 Åです。罠④は振幅から配位数Nを落とすことです。正しくは0.0093ではなく0.0744で、σの符号を逆にすれば振幅は増えてしまいます。罠⑤は厚いほど良いとみなすことです。t=20 µmではジャンプは3.7776まで増えますが、目安は1.0000前後で、透過率はほぼ失われます。罠⑥はkがΔEに比例するとみなすことです。ΔE=400 eVでは20.4828 Å⁻¹ではなく10.2414 Å⁻¹です。罠⑦は端の光子の波長と光電子の波長を混同することです。正しくは1.7435 Åではなく1.2270 Åです。罠⑧はDebye-Waller因子の2を落とすことです。正しくはexp(-σ²k²)=0.6639ではなくexp(-2σ²k²)=0.4408です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①全Eでk</td><td>43.4868（正5.1207）</td><td>Å⁻¹、k</td></tr><tr><td>②周期2π/R</td><td>2.5133（正1.2566）</td><td>Å⁻¹、振動周期Δk</td></tr><tr><td>③Rが2倍</td><td>5.0000（正2.5000）</td><td>Å、結合距離R</td></tr><tr><td>④Nを落とす</td><td>0.0093（正0.0744）</td><td>振幅A(k=5)</td></tr><tr><td>⑤厚いほど良い</td><td>3.7776（正1.0000）</td><td>ジャンプ、t=20 µmと目安</td></tr><tr><td>⑥kはΔEに比例</td><td>20.4828（正10.2414）</td><td>Å⁻¹、ΔE=400 eVのk</td></tr><tr><td>⑦λの混同</td><td>1.7435（正1.2270）</td><td>Å、端の光子と光電子の波長</td></tr><tr><td>⑧DWの2なし</td><td>0.6639（正0.4408）</td><td>Debye-Waller因子、k=8</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xafsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①43.4868対5.1207、②2.5133対1.2566、③5.0000対2.5000、④0.0093対0.0744、⑤3.7776対1.0000、⑥20.4828対10.2414、⑦1.7435対1.2270、⑧0.6639対0.4408。"></svg>
+<script type="application/json" id="scene-xafsAuditMap-trap">{"type": "xafsAuditMap", "e0Ev": 7112, "rA": 2.5, "sigmaA": 0.08, "foilUm": 5, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。原点・周期・振幅・厚さという取り違えの種類の往復が監査点です。監査の手順は「E0と往復2Rとexpの2を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは43.4868・2.5133、正しい値は5.1207・1.2566です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 全Eでk43.4868Å⁻¹（正5.1207Å⁻¹）、周期2π/R2.5133Å⁻¹（正1.2566Å⁻¹）、Rが2倍5.0000Å（正2.5000Å）、Nを落とす0.0093（正0.0744）、厚いほど良い3.7776（正1.0000）、kはΔEに比例20.4828Å⁻¹（正10.2414Å⁻¹）、λの混同1.7435Å（正1.2270Å）、DWの2なし0.6639（正0.4408）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：周期から結合距離へ、kからΔEへ戻る</h2>
+<p>逆算測定を監査します。振動周期がΔk=1.2566 Å⁻¹と測られたら、R=π/Δk=2.5000 Åへ戻ります。周期から結合距離へ戻る往復が監査です。k=5.1207 Å⁻¹と測られたら、ΔE=(ħk)²/(2me)=100.0000 eVへ戻り、入射エネルギーはE0+ΔE=7212 eVです。丸めた表示から判定せず、厳密な値で往復を見ることが監査です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>結合距離の逆算</td><td>R=π/1.2566=2.5000 Å</td><td>周期Δkから</td></tr><tr><td>ΔEの逆算</td><td>k=5.1207 Å⁻¹からΔE=100.0000 eV</td><td>E=E0+ΔE=7212 eV</td></tr><tr><td>往復の照合</td><td>R=2.5000 Å・Δk=1.2566 Å⁻¹・周期の数9.1383</td><td>モデル値</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xafsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測ったΔk1.2566・π3.1416・逆算R2.5000、測ったk5.1207・逆算ΔE100.0000・E7212.0000、R2.5000・Δk1.2566・周期の数9.1383。"></svg>
+<script type="application/json" id="scene-xafsAuditMap-inverse">{"type": "xafsAuditMap", "e0Ev": 7112, "rA": 2.5, "sigmaA": 0.08, "foilUm": 5, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。周期から結合距離へ、kからΔEへ戻る往復が監査点です。監査の手順は「π/Δkと(ħk)²/(2me)を分けたか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算の結合距離は2.5000 Å、逆算のΔEは100.0000 eVです。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δk1.2566Å⁻¹からR2.5000Å、k5.1207Å⁻¹からΔE100.0000eVへ戻ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：σ・走査・厚さ・Rの端が答えを動かす</h2>
+<p>変化と極限を監査します。σを0.08 Åから0.12 Åへ増やすと、A(k=8)は0.0282から0.0101へ落ち、乱れが大きいほど高kの振動は消えます。走査をΔE=800 eVまで広げるとk=14.4835 Å⁻¹となり、振幅は0.0024まで小さくなります。厚さを5 µmから10 µmへ倍にすると、ジャンプは0.9444から1.8888へ増えますが、端の上での透過率は0.3071から0.0943へ落ちます。Rを2.50 Åから2.00 Åへ短くすると、周期はπ/R=1.5708 Å⁻¹へ広がります。極限では、k→0で振幅式の1/kが発散しますが、これはモデルの破綻で、端の近くではこの式は使えません。σ→0ではDebye-Waller因子は1となり、A(k=8)=0.0640です。どの量を動かしても、k・Δk・A・Δ(μx)という橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>σの変化</td><td>σ=0.12 ÅでA(k=8)=0.0101</td><td>σ=0.08 Åでは0.0282</td></tr><tr><td>走査と厚さの変化</td><td>ΔE=800 eVでk=14.4835 Å⁻¹、t=10 µmでジャンプ1.8888・T0.0943</td><td>振幅0.0024</td></tr><tr><td>Rの変化と極限</td><td>R=2.00 Åで周期1.5708 Å⁻¹、σ→0でA(k=8)=0.0640</td><td>k→0では振幅式は破綻</td></tr>
+</table>
+<svg class="fig" data-scene="scene-xafsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Aはσ0.08で0.0282・σ0.12で0.0101・σ0で0.0640、kは5.1207・10.2414・14.4835、ジャンプ1.8888・T0.0943・周期1.5708。"></svg>
+<script type="application/json" id="scene-xafsAuditMap-vary">{"type": "xafsAuditMap", "e0Ev": 7112, "rA": 2.5, "sigmaA": 0.08, "foilUm": 5, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。A(k=8)=0.0101という判定と、周期1.5708 Å⁻¹の往復が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：吸収端と光電子波数とEXAFS振動周期が結合距離と配位数と乱れを切り分けます。E0がkの原点を決め、Δk=π/Rが結合距離を決め、Aが配位数と乱れを決め、Δ(μx)が厚さを決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ σ=0.12ÅでA(k=8)=0.0101、ΔE=800eVでk14.4835Å⁻¹・振幅0.0024、t=10µmでジャンプ1.8888・透過率0.0943、R=2.00Åで周期1.5708Å⁻¹、k→0では振幅式は破綻、σ→0でA(k=8)=0.0640を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：X線吸収微細構造（XAFS）を監査しました。②吸収端と光電子波数kでは、kはEではなくE-E0で決まることを見ました。③EXAFS振動周期と結合距離Rでは、sin(2kR)の周期はπ/Rであることを見ました。④振幅・配位数・Debye-Waller因子では、振幅はNに比例しσで減衰することを見ました。⑤試料厚さと吸収端ジャンプでは、ジャンプ1前後が透過の目安であることを見ました。⑥グラフでは、平方根・振動・減衰・指数減衰の形を見ました。⑦罠では、原点・周期・振幅・厚さなど8つの取り違えを数値で見ました。⑧逆算では、周期から結合距離へ、kからΔEへ戻る往復を見ました。⑨変化と極限では、σ・走査・厚さ・Rの端が答えを動かすことを見ました。吸収端と光電子波数とEXAFS振動周期が結合距離と配位数と乱れを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="xrf-audit-map.html">組み合わせ問題OF：切り分けマップ第217問 蛍光X線分析（XRF）の監査——励起しきい値と蛍光収率と吸収深さが元素と濃度を切り分ける：切り分けマップ→励起しきい値の監査→蛍光収率と特性線の監査→吸収と脱出深さの監査→計数統計と定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OFとは違い、OFはXRFの励起しきい値と蛍光収率と吸収深さによる元素と濃度の切り分けの監査で、本問はXAFSの吸収端と光電子波数とEXAFS振動周期による結合距離と配位数と乱れの切り分けの監査です）／<a href="xray-diffraction-audit-map.html">組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NNとは違い、NNはブラッグ条件による結晶面間隔の切り分けの監査で、本問は光電子の干渉による近接原子までの距離の切り分けの監査です）</p>
+<p>前問：<a href="xrf-audit-map.html">組み合わせ問題OF：切り分けマップ第217問 蛍光X線分析（XRF）の監査——励起しきい値と蛍光収率と吸収深さが元素と濃度を切り分ける：切り分けマップ→励起しきい値の監査→蛍光収率と特性線の監査→吸収と脱出深さの監査→計数統計と定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboXafsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
