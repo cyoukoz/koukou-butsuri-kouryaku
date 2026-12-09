@@ -76,7 +76,7 @@ th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size
 </div>
 <div class="step" id="step2">
 <h2>③ 分圧とリード線の監査：測る電圧と直列抵抗を切り分ける</h2>
-<p>固定抵抗Rf=10000.0000 ΩとサーミスタでVs=3.3000 Vを分圧し、サーミスタ側の電圧Voutを測ります。Voutは25 °Cで1.6500 V、50 °Cで0.8714 V、100 °Cで0.2152 Vです。感度dV/dTは25 °Cで-36.6591 mV/K、50 °Cで-24.2580 mV/K、100 °Cで-5.7060 mV/Kで、サーミスタの電力は順に0.2722 mW、0.2116 mW、0.0664 mWです。一方、直列に入るリード線10.0000 Ωの温度換算誤差は、線形近似で25 °Cでは0.0225 Kにすぎませんが、抵抗が小さい100 °Cでは0.5054 Kになります。厳密に逆算しても100 °Cで0.5011 K、25 °Cで0.0225 Kです。OWの白金抵抗温度計ではリード線誤差がほぼ温度によらなかったのと違い、本問では高温ほど効きます。</p>
+<p>固定抵抗Rf=10000.0000 ΩとサーミスタでVs=3.3000 Vを分圧し、サーミスタ側の電圧Voutを測ります。Voutは25 °Cで1.6500 V、50 °Cで0.8714 V、100 °Cで0.2152 Vです。感度dV/dTは25 °Cで-36.6591 mV/K、50 °Cで-24.2580 mV/K、100 °Cで-5.7060 mV/Kで、サーミスタの電力は順に0.2723 mW、0.2116 mW、0.0664 mWです。一方、直列に入るリード線10.0000 Ωの温度換算誤差は、線形近似で25 °Cでは0.0225 Kにすぎませんが、抵抗が小さい100 °Cでは0.5054 Kになります。厳密に逆算しても100 °Cで0.5011 K、25 °Cで0.0225 Kです。OWの白金抵抗温度計ではリード線誤差がほぼ温度によらなかったのと違い、本問では高温ほど効きます。</p>
 <table>
 <tr><th>量</th><th>値</th><th>式・意味</th></tr>
 <tr><td>分圧電圧</td><td>25 °Cで1.6500 V、50 °Cで0.8714 V、100 °Cで0.2152 V</td><td>Vout=Vs R/(Rf+R)</td></tr>
@@ -87,19 +87,19 @@ th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size
 <script type="application/json" id="scene-thermistorAuditMap-divider">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "divider"}</script>
 <p>③ 分圧とリード線の監査を監査します。決め手はVoutをサーミスタ側で測ることと、リード線誤差が抵抗の小さい高温で大きくなることです。「測る電圧と直列抵抗を切り分ける」という判定が監査点です。監査の手順は「固定抵抗側の電圧と取り違えていないか、線形近似と厳密な逆算を区別したか」です。次の④では、励起・自己発熱を監査します。</p>
 <div class="bridge"><strong>橋渡し量（③→④）：Vout(50 °C)は0.8714 V、リード線誤差は100 °Cで0.5054 K、分圧電力は50 °Cで0.2116 mWです。次の④では、励起・自己発熱を監査します。</strong></div>
-<label class="step-check"><input type="checkbox" class="step-done"> ③ Vout1.6500・0.8714・0.2152V、dV/dT-36.6591・-24.2580・-5.7060mV/K、電力0.2722・0.2116・0.0664mW、リード誤差0.0225Kと0.5054K（厳密0.5011K）を確かめた</label>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Vout1.6500・0.8714・0.2152V、dV/dT-36.6591・-24.2580・-5.7060mV/K、電力0.2723・0.2116・0.0664mW、リード誤差0.0225Kと0.5054K（厳密0.5011K）を確かめた</label>
 <p class="next"><a href="#step3">次へ ↓</a></p>
 </div>
 <div class="step" id="step3">
 <h2>④ 励起・自己発熱の監査：自己発熱はI²で増える</h2>
-<p>25 °Cで定電流励起すると、電力はP=I²R、自己発熱はΔT=P/δです。放熱定数δ=2.0000 mW/Kは与件として明記します。I=0.0500 mAでP=0.0250 mW・ΔT=0.0125 K、0.1000 mAで0.1000 mW・0.0500 K、0.2000 mAで0.4000 mW・0.2000 K、0.5000 mAで2.5000 mW・1.2500 Kです。電流を2倍にすると自己発熱は4倍になります。分圧回路でも電力は25 °Cで0.2722 mWあり、自己発熱は0.1361 K、50 °Cでは0.2116 mWで0.1058 Kです。信号を大きくする励起と、素子自身を温める自己発熱は切り分けて考えます。</p>
+<p>25 °Cで定電流励起すると、電力はP=I²R、自己発熱はΔT=P/δです。放熱定数δ=2.0000 mW/Kは与件として明記します。I=0.0500 mAでP=0.0250 mW・ΔT=0.0125 K、0.1000 mAで0.1000 mW・0.0500 K、0.2000 mAで0.4000 mW・0.2000 K、0.5000 mAで2.5000 mW・1.2500 Kです。電流を2倍にすると自己発熱は4倍になります。分圧回路でも電力は25 °Cで0.2723 mWあり、自己発熱は0.1361 K、50 °Cでは0.2116 mWで0.1058 Kです。信号を大きくする励起と、素子自身を温める自己発熱は切り分けて考えます。</p>
 <table>
 <tr><th>量</th><th>値</th><th>式・意味</th></tr>
 <tr><td>消費電力</td><td>0.1 mAで0.1000 mW、0.2 mAで0.4000 mW、0.5 mAで2.5000 mW</td><td>P=I²R</td></tr>
 <tr><td>自己発熱</td><td>0.1 mAで0.0500 K、0.2 mAで0.2000 K、0.5 mAで1.2500 K</td><td>ΔT=P/δ、δ=2.0000 mW/K</td></tr>
-<tr><td>分圧回路の電力</td><td>25 °Cで0.2722 mW、50 °Cで0.2116 mW、100 °Cで0.0664 mW</td><td>同尺度で比べる</td></tr>
+<tr><td>分圧回路の電力</td><td>25 °Cで0.2723 mW、50 °Cで0.2116 mW、100 °Cで0.0664 mW</td><td>同尺度で比べる</td></tr>
 </table>
-<svg class="fig" data-scene="scene-thermistorAuditMap-excitation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④励起・自己発熱の監査。P0.1000・0.4000・2.5000mW、自己発熱0.0500・0.2000・1.2500K、分圧電力0.2722・0.2116・0.0664mW。"></svg>
+<svg class="fig" data-scene="scene-thermistorAuditMap-excitation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④励起・自己発熱の監査。P0.1000・0.4000・2.5000mW、自己発熱0.0500・0.2000・1.2500K、分圧電力0.2723・0.2116・0.0664mW。"></svg>
 <script type="application/json" id="scene-thermistorAuditMap-excitation">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "excitation"}</script>
 <p>④ 励起・自己発熱の監査を監査します。決め手は自己発熱がI²に比例することです。「自己発熱はI²で増える」という判定が監査点です。監査の手順は「δが与件であることを言ったか、分圧回路の電力も数えたか」です。次の⑤では、罠8つを監査します。</p>
 <div class="bridge"><strong>橋渡し量（④→⑤）：0.2 mAで自己発熱は0.2000 K、分圧自己発熱は25 °Cで0.1361 Kです。次の⑤では、罠を監査します。</strong></div>
