@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OK：切り分けマップ第222問 示差走査熱量測定（DSC）の監査——熱流Φと積分エンタルピーがガラス転移・融解・結晶化度を切り分ける：切り分けマップ→熱流と昇温速度の監査→ガラス転移の段差とΔCpの監査→融解ピーク面積とΔHの監査→冷結晶化を引いた結晶化度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OK：切り分けマップ第222問 示差走査熱量測定（DSC）の監査——熱流Φと積分エンタルピーがガラス転移・融解・結晶化度を切り分ける：切り分けマップ→熱流と昇温速度の監査→ガラス転移の段差とΔCpの監査→融解ピーク面積とΔHの監査→冷結晶化を引いた結晶化度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>示差走査熱量測定（DSC）を監査します。設定は与件・モデル値として明記します。試料質量はm=10.0 mg、すなわち0.0100 g、昇温速度はβ=10.0 K/min、基準の比熱はCp=1.5000 J/(g・K)、ガラス転移の比熱段差はΔCp=0.3000 J/(g・K)、融解ピークの時間軸面積は12.5000 mW・min、冷結晶化の発熱面積は2.5000 mW・min、完全結晶の基準エンタルピーはΔH°=150.0000 J/g、熱抵抗はR=40.0000 K/W、校正係数はK=1.0500とします。求めるものは、(1) 熱流と昇温速度、(2) ガラス転移の段差とΔCp、(3) 融解ピーク面積とΔH、(4) 冷結晶化を引いた結晶化度、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、ベースライン熱流Φは<strong>2.5000 mW</strong>、段差ΔΦは<strong>0.5000 mW</strong>、融解エンタルピーΔHmは<strong>75.0000 J/g</strong>、初期結晶化度は<strong>40.0000%</strong>です。核心は、<strong>熱流Φと積分エンタルピーがガラス転移・融解・結晶化度を切り分ける</strong>という切り分けです。OJとは違い、OJはSLSのqとKとZimm外挿による静的なMwとRgとA2の切り分けの監査で、本問はDSCの熱流と積分エンタルピーによる段差・融解・結晶化度の切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「段差はピーク」</strong>という思い込みです。ガラス転移はCpの段差で、潜熱はありません。2つ目は、<strong>「温度軸面積がそのままエネルギー」</strong>という思い込みです。∫ΦdTはβで割って時間軸面積に戻します。3つ目は、<strong>「融解だけで結晶化度が決まる」</strong>という思い込みです。冷結晶化分を引いて初期結晶化度になります。</p>
+
+<p><strong>モデルの明記：</strong>Φ=m・Cp・β、ΔΦ=m・ΔCp・β、ΔH=(面積[mW・min]×60/1000)/m[g]、初期結晶化度=(ΔHm-ΔHc)/ΔH°とします。ピーク面積はベースラインを引いた超過熱流の積分とし、三角形近似は幅1.0000 min・高さ25.0000 mWの例示とします。段差の高さがΔCpを、時間軸面積がΔHを、冷結晶化を引いた差が初期結晶化度を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ベースライン熱流Φ</td><td>2.5000 mW</td><td>Φ=m・Cp・β</td></tr>
+<tr><td>段差ΔΦ</td><td>0.5000 mW</td><td>ΔΦ=m・ΔCp・β</td></tr>
+<tr><td>融解ΔHm</td><td>75.0000 J/g</td><td>面積12.5000 mW・minから</td></tr>
+<tr><td>初期結晶化度</td><td>40.0000%</td><td>(75.0000-15.0000)/150.0000</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="sls-audit-map.html">組み合わせ問題OJ：切り分けマップ第221問 静的光散乱（SLS）の監査——散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける：切り分けマップ→qと散乱角の監査→光学定数Kの監査→Zimm角度外挿とMw・Rgの監査→濃度外挿とA2の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OJとは違い、OJはSLSのqとKとZimm外挿による静的なMwとRgとA2の切り分けの監査で、本問はDSCの熱流と積分エンタルピーによる段差・融解・結晶化度の切り分けの監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で熱流と昇温速度を監査します。③でガラス転移の段差とΔCpを監査します。④で融解ピーク面積とΔHを監査します。⑤で冷結晶化を引いた結晶化度を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。Φと積分エンタルピーという橋渡し量が8つの監査をつなぎます。Φ→ΔΦ→ΔHと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②熱流と昇温速度の監査</td><td>Φ=m・Cp・β</td><td>Φ=2.5000 mW</td></tr>
+<tr><td>③ガラス転移の段差の監査</td><td>ΔΦ=m・ΔCp・β</td><td>ΔΦ=0.5000 mW</td></tr>
+<tr><td>④融解ピーク面積の監査</td><td>ΔH=面積×60/(1000m)</td><td>ΔHm=75.0000 J/g</td></tr>
+<tr><td>⑤冷結晶化と結晶化度の監査</td><td>(ΔHm-ΔHc)/ΔH°</td><td>初期40.0000%</td></tr>
+<tr><td>⑥グラフの監査</td><td>比例・三角形・低下・段差</td><td>高さ25.0000 mW</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>50.0000対40.0000</td></tr>
+<tr><td>⑧逆算測定</td><td>段差・熱流・面積から戻る</td><td>逆算ΔCp=0.3000</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>β・質量の変化</td><td>Φ=5.0000 mW</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-dscAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Φ2.5000、ΔΦ0.5000、ΔHm75.0000、結晶化度40.0000、高さ25.0000、罠50.0000、逆算ΔCp0.3000、変化5.0000と橋渡し量の棒（Φ・ΔΦ・ΔHm・結晶化度）。"></svg>
+<script type="application/json" id="scene-dscAuditMap-map">{"type": "dscAuditMap", "mMg": 10, "betaKmin": 10, "cp": 1.5, "dCp": 0.3, "meltArea": 12.5, "coldArea": 2.5, "dh0": 150, "rTherm": 40, "calibK": 1.05, "phase": "map"}</script>
+
+
+<div class="step" id="step1">
+<h2>② 熱流と昇温速度の監査：Φ=m・Cp・βで決まる</h2>
+<p>熱流と昇温速度を監査します。試料質量はm=10.0 mg、すなわち0.0100 g、昇温速度はβ=10.0 K/min、すなわち0.1667 K/s、基準の比熱はCp=1.5000 J/(g・K)です。ベースライン熱流はΦ=m・Cp・β=0.0100×1.5000×(10.0/60)=0.0025000 W、すなわち2.5000 mWです。単位質量あたりではΦ/m=0.2500 W/gです。βをK/minのまま秒の式に入れると60倍ずれるため、まずβ=0.1667 K/sへの換算が監査点です。熱流は比熱そのものではなく、質量と昇温速度を掛けた量です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ベースライン熱流Φ</td><td>2.5000 mW</td><td>Φ=m・Cp・β</td></tr>
+<tr><td>昇温速度β</td><td>10.0000 K/min=0.1667 K/s</td><td>分から秒へ換算</td></tr>
+<tr><td>単位質量熱流</td><td>Φ/m=0.2500 W/g</td><td>m=0.0100 g</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dscAuditMap-heatflow" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="熱流と昇温速度の監査。Φ基準2.5000・段差後3.0000・ΔΦ0.5000、Cp1.5000・1.8000・ΔCp0.3000、m10.0000・β0.1667・Φ/m0.2500。"></svg>
+<script type="application/json" id="scene-dscAuditMap-heatflow">{"type": "dscAuditMap", "mMg": 10, "betaKmin": 10, "cp": 1.5, "dCp": 0.3, "meltArea": 12.5, "coldArea": 2.5, "dh0": 150, "rTherm": 40, "calibK": 1.05, "phase": "heatflow"}</script>
+<p>② 熱流と昇温速度の監査を監査します。決め手は「Φ=m・Cp・βで決まる」ことです。Φ=2.5000 mWという判定が監査点です。監査の手順は「βをK/sに換算したか」です。次の③では、ガラス転移の段差とΔCpを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：Φは2.5000 mW、βは0.1667 K/sです。次の③では、ガラス転移の段差とΔCpを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Φ=2.5000mW、β=10.0000K/min=0.1667K/s、Cp=1.5000J/(g・K)、Φ/m=0.2500W/gを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ ガラス転移の段差とΔCpの監査：段差はピークではない</h2>
+<p>ガラス転移の段差とΔCpを監査します。ガラス転移では比熱がΔCp=0.3000 J/(g・K)だけ増え、Cpは1.5000から1.8000 J/(g・K)へ移ります。熱流の段差はΔΦ=m・ΔCp・β=0.5000 mWで、Φは2.5000から3.0000 mWへ段差状に移ります。これは潜熱のピークではなく、Cpの段差です。段差の下の面積を潜熱として読むことはできず、ガラス転移の潜熱は0.0000 J/gです。段差の高さΔΦと、ピーク面積から得るエンタルピーを切り分けることが核心です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>段差ΔΦ</td><td>0.5000 mW</td><td>ΔΦ=m・ΔCp・β</td></tr>
+<tr><td>Cpの変化</td><td>1.5000→1.8000 J/(g・K)</td><td>ΔCp=0.3000 J/(g・K)</td></tr>
+<tr><td>潜熱</td><td>0.0000 J/g</td><td>段差はピークではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dscAuditMap-glasstrans" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ガラス転移の段差の監査。Φ前2.5000・Φ後3.0000・段差0.5000、Cp前1.5000・Cp後1.8000・ΔCp0.3000、潜熱0.0000。"></svg>
+<script type="application/json" id="scene-dscAuditMap-glasstrans">{"type": "dscAuditMap", "mMg": 10, "betaKmin": 10, "cp": 1.5, "dCp": 0.3, "meltArea": 12.5, "coldArea": 2.5, "dh0": 150, "rTherm": 40, "calibK": 1.05, "phase": "glasstrans"}</script>
+<p>③ ガラス転移の段差とΔCpの監査を監査します。決め手は「段差はピークではない」ことです。ΔΦ=0.5000 mWと潜熱0.0000 J/gという判定が監査点です。監査の手順は「段差の高さと面積を分けたか」です。次の④では、融解ピーク面積とΔHを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：ΔΦは0.5000 mW、ΔCpは0.3000 J/(g・K)です。次の④では、融解ピーク面積とΔHを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ΔΦ=0.5000mW、Φは2.5000から3.0000mW、Cpは1.5000から1.8000J/(g・K)、潜熱0.0000J/gを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 融解ピーク面積とΔHの監査：面積は時間軸で積分する</h2>
+<p>融解ピーク面積とΔHを監査します。ベースラインを引いた融解ピークの時間軸面積はA=12.5000 mW・minです。エネルギーはE=12.5000×10⁻³×60=0.7500 J、比エンタルピーはΔHm=0.7500/0.0100=75.0000 J/gです。三角形近似では幅1.0000 min、すなわち10.0000 K、高さ25.0000 mW、すなわち2.5000 W/gで、面積は(1/2)×1.0000×25.0000=12.5000 mW・minと一致します。温度軸面積は∫ΦdT=125.0000 mW・Kで、β=10.0000 K/minで割って初めて時間軸面積に戻ります。ピークの高さ25.0000 mWはエンタルピーではありません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>融解面積とエネルギー</td><td>12.5000 mW・min、E=0.7500 J</td><td>E=A×10⁻³×60</td></tr>
+<tr><td>比エンタルピーΔHm</td><td>75.0000 J/g</td><td>ΔHm=E/m、m=0.0100 g</td></tr>
+<tr><td>温度軸面積と三角形</td><td>125.0000 mW・K、幅10.0000 K、高さ25.0000 mW</td><td>∫ΦdT=β・A</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dscAuditMap-melt" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="融解ピーク面積の監査。面積t12.5000・面積T125.0000・幅1.0000、E0.7500・ΔHm75.0000・高さ25.0000、高さ/m2.5000・幅10.0000K。"></svg>
+<script type="application/json" id="scene-dscAuditMap-melt">{"type": "dscAuditMap", "mMg": 10, "betaKmin": 10, "cp": 1.5, "dCp": 0.3, "meltArea": 12.5, "coldArea": 2.5, "dh0": 150, "rTherm": 40, "calibK": 1.05, "phase": "melt"}</script>
+<p>④ 融解ピーク面積とΔHの監査を監査します。決め手は「面積は時間軸で積分する」ことです。ΔHm=75.0000 J/gという判定が監査点です。監査の手順は「mW・minからJへの×60と、温度軸面積をβで割ることを見たか」です。次の⑤では、冷結晶化を引いた結晶化度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：ΔHmは75.0000 J/g、面積は12.5000 mW・minです。次の⑤では、冷結晶化を引いた結晶化度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 面積12.5000mW・min、E=0.7500J、ΔHm=75.0000J/g、温度軸面積125.0000mW・K、高さ25.0000mWを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 冷結晶化を引いた結晶化度の監査：初期結晶は差で決まる</h2>
+<p>冷結晶化を引いた結晶化度を監査します。冷結晶化の発熱ピーク面積は2.5000 mW・minで、エネルギーは0.1500 J、比エンタルピーはΔHc=15.0000 J/gです。完全結晶の基準はΔH°=150.0000 J/gと与えます。融解だけから読む見かけの結晶化度は75.0000/150.0000=50.0000%ですが、昇温中にできた結晶が融解に含まれるため、初期結晶化度は(75.0000-15.0000)/150.0000=40.0000%です。差は60.0000 J/g、結晶化度の差は10.0000 pt、冷結晶化分は融解の20.0000%です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>冷結晶化ΔHc</td><td>15.0000 J/g（0.1500 J）</td><td>面積2.5000 mW・min</td></tr>
+<tr><td>見かけの結晶化度</td><td>50.0000%</td><td>75.0000/150.0000</td></tr>
+<tr><td>初期結晶化度</td><td>40.0000%</td><td>(75.0000-15.0000)/150.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dscAuditMap-crystallinity" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="冷結晶化を引いた結晶化度の監査。ΔHm75.0000・ΔHc15.0000・差60.0000、補正前50.0000・初期40.0000・差10.0000、基準150.0000。"></svg>
+<script type="application/json" id="scene-dscAuditMap-crystallinity">{"type": "dscAuditMap", "mMg": 10, "betaKmin": 10, "cp": 1.5, "dCp": 0.3, "meltArea": 12.5, "coldArea": 2.5, "dh0": 150, "rTherm": 40, "calibK": 1.05, "phase": "crystallinity"}</script>
+<p>⑤ 冷結晶化を引いた結晶化度の監査を監査します。決め手は「初期結晶は差で決まる」ことです。初期結晶化度40.0000%という判定が監査点です。監査の手順は「冷結晶化分を引いたか」です。次の⑥では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：初期結晶化度は40.0000%、差は60.0000 J/gです。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ ΔHc=15.0000J/g、見かけ50.0000%、初期40.0000%、差60.0000J/g・10.0000ptを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：比例・三角形・低下・段差の形</h2>
+<p>グラフを監査します。AはΦ-β図で、β=0・10.0000・20.0000 K/minでΦ=0.0000・2.5000・5.0000 mWと原点を通る比例になり、破線はΦがβによらないとみなした誤りの水平線です。Bは融解ピークの三角形で、時間0・0.5000・1.0000 minで超過熱流は0.0000・25.0000・0.0000 mW、破線は高さをそのまま面積とみなす誤りの水平線です。Cは初期結晶化度と冷結晶化ΔHcの図で、ΔHc=0.0000・15.0000・30.0000 J/gで50.0000・40.0000・30.0000%と低下し、破線は冷結晶化を引かない誤りの50.0000%です。Dはガラス転移の段差で、Φは2.5000から3.0000 mWへ移り段差は0.5000 mW、破線は段差後に戻るピークとみなした誤りの線です。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: Φ-β</td><td>0.0000・2.5000・5.0000 mW</td><td>比例、破線はβ無関係の誤り</td></tr>
+<tr><td>B: 融解三角形</td><td>0.0000・25.0000・0.0000 mW</td><td>三角形、破線は高さ=面積の誤り</td></tr>
+<tr><td>C: 結晶化度-ΔHc</td><td>50.0000・40.0000・30.0000%</td><td>低下、破線は補正なしの誤り</td></tr>
+<tr><td>D: Tg段差</td><td>2.5000・0.5000・3.0000 mW</td><td>段差、破線はピークの誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dscAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはΦ（0.0000・2.5000・5.0000）、Bは三角形（0.0000・25.0000・0.0000）、Cは結晶化度（50.0000・40.0000・30.0000）、Dは段差（2.5000・0.5000・3.0000）。"></svg>
+<script type="application/json" id="scene-dscAuditMap-graph">{"type": "dscAuditMap", "mMg": 10, "betaKmin": 10, "cp": 1.5, "dCp": 0.3, "meltArea": 12.5, "coldArea": 2.5, "dh0": 150, "rTherm": 40, "calibK": 1.05, "phase": "graph"}</script>
+<p>⑥ グラフの監査を監査します。決め手は「形と点の帰属」ことです。Aの比例、Bの三角形、Cの低下、Dの段差という判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点2.5000、Bの点25.0000、Cの点40.0000、Dの点0.5000です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはΦが0.0000・2.5000・5.0000mWの比例、Bは0.0000・25.0000・0.0000mWの三角形、Cは50.0000・40.0000・30.0000%の低下、Dは2.5000から3.0000mWの段差を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：段差・面積軸・単位・符号の取り違え</h2>
+<p>罠を監査します。罠①はガラス転移の段差0.5000 mWを潜熱と読むことです。正しくは潜熱は0.0000 J/gです。罠②は温度軸面積125.0000 mW・Kを125.0000 mJと読むことです。正しくはβで割ってΔHm=75.0000 J/gで、誤りは12.5000 J/gです。罠③はmW・minからJへの×60を忘れることです。正しくは75.0000 J/gで、誤りはE=0.0125 Jから1.2500 J/gです。罠④は冷結晶化を引かず結晶化度50.0000%とすることです。正しくは初期40.0000%です。罠⑤は質量をmgのまま割ることです。正しくは75.0000 J/gで、誤りは0.0750 J/gです。罠⑥はβを2倍にしてΔHも2倍の150.0000 J/gとすることです。正しくは75.0000 J/gのままです。罠⑦はピーク高さ25.0000 mWをエンタルピーと読むことです。正しくは面積から75.0000 J/gです。罠⑧は発熱上向きと下向きの符号規約の反転を負のエンタルピーと読むことです。正しくは大きさ75.0000 J/gで、符号は向きだけが変わります。あわせて、開始温度（onset）とピーク温度は同じではありません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①段差を潜熱に</td><td>0.5000（正0.0000）</td><td>mW対J/g</td></tr>
+<tr><td>②面積Tを直接</td><td>12.5000（正75.0000）</td><td>ΔHm、J/g</td></tr>
+<tr><td>③×60忘れ</td><td>1.2500（正75.0000）</td><td>ΔHm、J/g</td></tr>
+<tr><td>④冷結晶化無視</td><td>50.0000（正40.0000）</td><td>結晶化度、%</td></tr>
+<tr><td>⑤mgとg取違え</td><td>0.0750（正75.0000）</td><td>ΔHm、J/g</td></tr>
+<tr><td>⑥βでΔH倍増</td><td>150.0000（正75.0000）</td><td>ΔHm、J/g</td></tr>
+<tr><td>⑦高さをΔHに</td><td>25.0000（正75.0000）</td><td>mW対J/g</td></tr>
+<tr><td>⑧符号の反転</td><td>-75.0000（正75.0000）</td><td>大きさは不変</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dscAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.5000対0.0000、②12.5000対75.0000、③1.2500対75.0000、④50.0000対40.0000、⑤0.0750対75.0000、⑥150.0000対75.0000、⑦25.0000対75.0000、⑧-75.0000対75.0000。"></svg>
+<script type="application/json" id="scene-dscAuditMap-trap">{"type": "dscAuditMap", "mMg": 10, "betaKmin": 10, "cp": 1.5, "dCp": 0.3, "meltArea": 12.5, "coldArea": 2.5, "dh0": 150, "rTherm": 40, "calibK": 1.05, "phase": "trap"}</script>
+<p>⑦ 罠の監査を監査します。決め手は「誤りと正しい値の対」ことです。段差・面積軸・単位・符号という取り違えの種類の往復という判定が監査点です。監査の手順は「軸と単位と符号規約を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは12.5000・50.0000、正しい値は75.0000・40.0000です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 段差を潜熱と読んで0.5000（正0.0000）、面積Tを直接読んで12.5000J/g（正75.0000J/g）、×60忘れで1.2500J/g（正75.0000J/g）、冷結晶化無視で50.0000%（正40.0000%）、mgとgの取違えで0.0750J/g（正75.0000J/g）、βでΔH倍増とみなして150.0000J/g（正75.0000J/g）、高さをΔHと読んで25.0000（正75.0000）、符号反転で-75.0000（正75.0000）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：段差・熱流・面積から元の量へ戻る</h2>
+<p>逆算測定を監査します。段差ΔΦ=0.5000 mWからはΔCp=ΔΦ/(m・β)=0.3000 J/(g・K)へ戻ります。熱流Φ=2.5000 mWとCp・βからはm=Φ/(Cp・β)=0.0100 gへ戻ります。面積12.5000 mW・minと質量からはΔHm=75.0000 J/gへ戻ります。校正の例では、未補正71.4286 J/gに校正係数K=1.0500を掛けると75.0000 J/gへ戻り、差は3.5714 J/gです。熱抵抗R=40.0000 K/Wとピーク熱流25.0000 mWからは熱遅れΔT=R・Φ=1.0000 Kが得られ、見かけのピーク温度がずれる理由になります。戻した量からΦ・ΔΦ・面積へ往復することが監査です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔCpの逆算</td><td>ΔCp=0.3000 J/(g・K)</td><td>ΔΦ=0.5000 mWから</td></tr>
+<tr><td>質量とΔHmの逆算</td><td>m=0.0100 g、ΔHm=75.0000 J/g</td><td>Φと面積から</td></tr>
+<tr><td>校正と熱遅れ</td><td>71.4286×1.0500=75.0000 J/g、ΔT=1.0000 K</td><td>R=40.0000 K/W</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dscAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測ったΔΦ0.5000・Φ2.5000・面積12.5000、逆算ΔCp0.3000・m10.0000mg・ΔHm75.0000、未補正71.4286・補正後75.0000・遅れ1.0000。"></svg>
+<script type="application/json" id="scene-dscAuditMap-inverse">{"type": "dscAuditMap", "mMg": 10, "betaKmin": 10, "cp": 1.5, "dCp": 0.3, "meltArea": 12.5, "coldArea": 2.5, "dh0": 150, "rTherm": 40, "calibK": 1.05, "phase": "inverse"}</script>
+<p>⑧ 逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。段差・熱流・面積からΔCp・m・ΔHmへ戻る往復という判定が監査点です。監査の手順は「段差・熱流・面積を分けたか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のΔCpは0.3000 J/(g・K)、逆算のmは0.0100 gです。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ ΔΦからΔCp0.3000J/(g・K)、Φからm0.0100g、面積からΔHm75.0000J/g、校正71.4286×1.0500=75.0000J/g、熱遅れ1.0000Kを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：熱流は動くがΔHは動かない</h2>
+<p>変化と極限を監査します。βを20.0000 K/minへ2倍にすると、ベースラインΦは5.0000 mW、段差ΔΦは1.0000 mWへ2倍になります。温度幅10.0000 Kが同じなら時間幅は0.5000 min、ピーク高さは50.0000 mWへ2倍になりますが、時間軸面積は12.5000 mW・minのまま、温度軸面積は250.0000 mW・Kへ2倍になり、ΔHmは75.0000 J/gのままです。質量を20.0000 mgへ2倍にするとΦ・ΔΦ・高さ・面積はすべて2倍（Φ=5.0000 mW、面積25.0000 mW・min）になりますが、比エンタルピーと結晶化度は変わりません。β→0ではΦ→0.0000 mWとなり、Cpが有限でも信号は消えます。発熱上向きと下向きの符号規約はピークの向きだけを変え、面積の大きさは変わりません。速いβでは熱遅れで見かけのピーク温度が上がりますが、開始温度とピーク温度は別の量で、理想的には時間軸面積は不変です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>βを2倍</td><td>Φ5.0000・ΔΦ1.0000・高さ50.0000 mW</td><td>時間幅0.5000 min</td></tr>
+<tr><td>面積とΔHm</td><td>面積t12.5000、面積T250.0000、ΔHm75.0000 J/g</td><td>ΔHは不変</td></tr>
+<tr><td>質量2倍と極限</td><td>Φ5.0000 mW・面積25.0000、β→0でΦ0.0000 mW</td><td>比量は不変</td></tr>
+</table>
+<svg class="fig" data-scene="scene-dscAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Φ5.0000・ΔΦ1.0000・高さ50.0000、面積t12.5000・面積T250.0000・ΔHm75.0000、質量2倍でΦ5.0000・面積25.0000・β→0で0.0000。"></svg>
+<script type="application/json" id="scene-dscAuditMap-vary">{"type": "dscAuditMap", "mMg": 10, "betaKmin": 10, "cp": 1.5, "dCp": 0.3, "meltArea": 12.5, "coldArea": 2.5, "dh0": 150, "rTherm": 40, "calibK": 1.05, "phase": "vary"}</script>
+<p>⑨ 変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。ΔHm=75.0000 J/gの不変性と、β→0でΦ=0.0000 mWになる往復という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：熱流Φと積分エンタルピーがガラス転移・融解・結晶化度を切り分けます。段差の高さがΔCpを、時間軸面積がΔHを、冷結晶化を引いた差が初期結晶化度を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ β2倍でΦ5.0000mW・ΔΦ1.0000mW・高さ50.0000mW・時間幅0.5000min・面積T250.0000mW・K、ΔHm75.0000J/g不変、質量2倍で面積25.0000mW・min、β→0でΦ0.0000mWを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：示差走査熱量測定（DSC）を監査しました。②熱流と昇温速度では、Φ=m・Cp・βで決まることを見ました。③ガラス転移の段差とΔCpでは、段差はピークではないことを見ました。④融解ピーク面積とΔHでは、面積は時間軸で積分することを見ました。⑤冷結晶化を引いた結晶化度では、初期結晶は差で決まることを見ました。⑥グラフでは、比例・三角形・低下・段差の形を見ました。⑦罠では、段差・面積軸・単位・符号など8つの取り違えを数値で見ました。⑧逆算では、段差・熱流・面積から元の量へ戻る往復を見ました。⑨変化と極限では、熱流は動くがΔHは動かないことを見ました。熱流Φと積分エンタルピーがガラス転移・融解・結晶化度を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="sls-audit-map.html">組み合わせ問題OJ：切り分けマップ第221問 静的光散乱（SLS）の監査——散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける：切り分けマップ→qと散乱角の監査→光学定数Kの監査→Zimm角度外挿とMw・Rgの監査→濃度外挿とA2の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OJとは違い、OJはSLSのqとKとZimm外挿による静的なMwとRgとA2の切り分けの監査で、本問はDSCの熱流と積分エンタルピーによる段差・融解・結晶化度の切り分けの監査です）</p>
+<p>前問：<a href="sls-audit-map.html">組み合わせ問題OJ：切り分けマップ第221問 静的光散乱（SLS）の監査——散乱ベクトルqと光学定数KとZimm外挿がMwとRgとA2を切り分ける：切り分けマップ→qと散乱角の監査→光学定数Kの監査→Zimm角度外挿とMw・Rgの監査→濃度外挿とA2の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboDscAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
