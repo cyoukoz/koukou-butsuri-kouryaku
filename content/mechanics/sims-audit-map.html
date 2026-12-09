@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NS：切り分けマップ第204問 SIMS（二次イオン質量分析）の監査——スパッタ速度と質量分解能とイオン化率が深さ・元素・濃度を切り分ける：切り分けマップ→スパッタ速度の監査→質量分解能の監査→イオン化率とカウントの監査→定量と深さ分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NS：切り分けマップ第204問 SIMS（二次イオン質量分析）の監査——スパッタ速度と質量分解能とイオン化率が深さ・元素・濃度を切り分ける：切り分けマップ→スパッタ速度の監査→質量分解能の監査→イオン化率とカウントの監査→定量と深さ分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>SIMS（二次イオン質量分析）を監査します。設定はモデル値として明記します。一次イオンは1価でI=100.0000 nA、スパッタ収率Y=3.0000 atoms/ion、ラスタ200µm×200µm、Si原子密度n=5.0000×10²² /cm3、装置の質量分解能R=5000.0000です。求めるものは、(1) スパッタ速度、(2) 質量分解能、(3) イオン化率とカウント、(4) 定量と深さ分解能、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、スパッタ速度は<strong>0.9362 nm/s</strong>、As干渉に必要なRは<strong>7771.1436</strong>、カウントは<strong>37449.0544 cps</strong>、真の界面幅は<strong>8.0000 nm</strong>です。核心は、<strong>スパッタ速度と質量分解能とイオン化率が深さ・元素・濃度を切り分ける</strong>という切り分けです。NRとは違い、NRは跳ね返ったHeのエネルギーが原子の質量と深さを切り分ける監査で、本問は掘りながら出る二次イオンが深さ・元素・濃度を切り分ける監査ですです。NQとは違い、NQは表面から出る電子のKEが内殻のBEと化学状態を切り分ける監査で、本問はスパッタで掘り進む深さ方向の組成を切り分ける監査ですです。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「深さは時間×普遍の速度」</strong>という思い込みです。酸化物20.0000 nmは48.0000 nmと読み違えます。2つ目は、<strong>「カウントは濃度に比例する」</strong>という思い込みです。マトリクスでαが変わると同じ濃度でも3744.9054 cpsになります。3つ目は、<strong>「公称質量が元素」</strong>という思い込みです。As干渉にはR=7771.1436が必要です。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。速度が深さを決め、R=m/Δmが干渉分離を決め、αとTがカウントを決め、RSFが濃度を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>スパッタ速度</td><td>0.9362 nm/s</td><td>I・Y/(e・A・n)</td></tr><tr><td>As必要R</td><td>7771.1436</td><td>m/Δm</td></tr><tr><td>カウント</td><td>37449.0544 cps</td><td>体積速度×C×α×T</td></tr><tr><td>真の界面幅</td><td>8.0000 nm</td><td>sqrt(10^2-6^2)</td></tr></table>
+
+<p>土台になっている問題：<a href="rbs-audit-map.html">組み合わせ問題NR：切り分けマップ第203問 RBS（ラザフォード後方散乱）の監査——弾性衝突の運動学と阻止能が組成と深さを切り分ける：切り分けマップ→運動学と表面端の監査→質量分解能の監査→深さと阻止能の監査→断面積・収量・チャネリングの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NRとは違い、NRは跳ね返ったHeのエネルギーが原子の質量と深さを切り分ける監査で、本問は掘りながら出る二次イオンが深さ・元素・濃度を切り分ける監査ですです。粒子を当てて深さを読む点は共通です）、<a href="xps-audit-map.html">組み合わせ問題NQ：切り分けマップ第202問 XPS（X線光電子分光）の監査——結合エネルギーと化学シフトが表面を切り分ける：切り分けマップ→光電子放出の監査→化学シフトの監査→帯電とオージェの監査→脱出深さと定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NQとは違い、NQは表面から出る電子のKEが内殻のBEと化学状態を切り分ける監査で、本問はスパッタで掘り進む深さ方向の組成を切り分ける監査ですです。表面分析である点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でスパッタ速度を監査します。③で質量分解能を監査します。④でイオン化率とカウントを監査します。⑤で定量と深さ分解能を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。速度・R・αという橋渡し量が8つの監査をつなぎます。速度→R→αと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②スパッタ速度の監査</td><td>dz/dt=I・Y/(e・A・n)</td><td>速度0.9362 nm/s</td></tr>
+<tr><td>③質量分解能の監査</td><td>R=m/Δm</td><td>As必要R7771.1436</td></tr>
+<tr><td>④イオン化率とカウントの監査</td><td>カウント=体積速度×C×α×T</td><td>37449.0544 cps</td></tr>
+<tr><td>⑤定量と深さ分解能の監査</td><td>C=RSF×比</td><td>C=1.0000×10¹⁸ /cm3</td></tr>
+<tr><td>⑥グラフの監査</td><td>深さ-時間ほか</td><td>界面幅8.0000 nm</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>見かけ48.0000 nm</td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算深さ200.0000 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>電流・面積・エネルギー</td><td>速度1.8725 nm/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-simsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。スパッタ速度0.9362、質量分解能7771.1436、イオン化・カウント37449.0544、定量・深さ分解能1.0000×10¹⁸、グラフ8.0000、罠48.0000、逆算200.0000、変化1.8725と橋渡し量の棒（スパッタ速度・100nmの時間・カウント・深さ分解能）。"></svg>
+<script type="application/json" id="scene-simsAuditMap-map">{"type": "simsAuditMap", "currentNA": 100, "yieldSi": 3, "rasterUm": 200, "nSi": 5e+22, "yieldOx": 1.5, "nOx": 6e+22, "resR": 5000, "conc": 1e+18, "alpha": 0.01, "trans": 0.1, "rsf": 2e+22, "ratio": 5e-05, "gateUm": 60, "tofL": 2, "tofV": 2000, "mix1keV": 2, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② スパッタ速度の監査：時間に材料ごとの速度を掛けて深さ</h2>
+<p>スパッタ速度を監査します。SIMS（二次イオン質量分析）では、一次イオンで表面を掘り（スパッタし）ながら、出てくる二次イオンを質量分析します。設定はモデル値として、一次イオンは1価でI=100.0000 nA、スパッタ収率Y=3.0000 atoms/ion、ラスタは200µm×200µm（面積A=4.0000×10⁻⁴ cm2）、Siの原子密度n=5.0000×10²² /cm3とします。一次イオンはI/e=6.2415×10¹¹ /sです。掘る速度はdz/dt=I・Y/(e・A・n)=0.9362 nm/sで、100.0000 nmの膜は106.8118 s、1µmは1068.1178 s（17.8020 min）かかります。100.0000 nm分のドーズは1.6667×10¹⁷ ions/cm2です。酸化物層ではY=1.5000、n=6.0000×10²² /cm3として速度は0.3901 nm/sに落ち、20.0000 nmの酸化物に51.2697 sかかります。Siの速度のままだと読むと見かけの深さは48.0000 nmとなり、深さの目盛りは材料ごとに変わります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>一次イオン</td><td>6.2415×10¹¹ /s</td><td>I/e、I=100.0000 nA</td></tr><tr><td>スパッタ速度</td><td>0.9362 nm/s</td><td>I・Y/(e・A・n)</td></tr><tr><td>100nm・1µm</td><td>106.8118 s・1068.1178 s（17.8020 min）</td><td>深さ/速度</td></tr><tr><td>酸化物</td><td>0.3901 nm/s、20.0000 nmに51.2697 s</td><td>見かけ48.0000 nm</td></tr></table>
+<svg class="fig" data-scene="scene-simsAuditMap-sputterRate" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="スパッタ速度の監査。一次イオン6.2415×10¹¹・速度0.9362nm/s・100nmに106.8118s、1µmに1068.1178s・17.8020min・ドーズ1.6667×10¹⁷、酸化物速度0.3901nm/s・見かけ48.0000nm・真20.0000nm。"></svg>
+<script type="application/json" id="scene-simsAuditMap-sputterRate">{"type": "simsAuditMap", "currentNA": 100, "yieldSi": 3, "rasterUm": 200, "nSi": 5e+22, "yieldOx": 1.5, "nOx": 6e+22, "resR": 5000, "conc": 1e+18, "alpha": 0.01, "trans": 0.1, "rsf": 2e+22, "ratio": 5e-05, "gateUm": 60, "tofL": 2, "tofV": 2000, "mix1keV": 2, "phase": "sputterRate"}</script>
+<p>スパッタ速度の監査を監査します。決め手は「深さは時間×材料ごとの速度」ことです。0.9362 nm/sと48.0000 nmという判定が監査点です。監査の手順は「Yとnを材料ごとに変えたか」です。次の③では、質量分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>スパッタ速度は0.9362 nm/s、酸化物では0.3901 nm/sです。次の③では、質量分解能を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② I=100.0000nAで一次イオン6.2415×10¹¹/s・速度0.9362nm/s・100nmに106.8118s・1µmに1068.1178s（17.8020min）・ドーズ1.6667×10¹⁷ions/cm2、酸化物は0.3901nm/sで20.0000nmに51.2697s・見かけ48.0000nmを確かめた</label>
+<p class="next"><a href="#step1">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 質量分解能の監査：公称質量ではなく質量差が元素を決める</h2>
+<p>質量分解能を監査します。二次イオンには、目的の元素と同じ公称質量を持つ分子イオンが干渉します。質量は与件として、28Siは27.976927、12C16Oは27.994915で質量差Δm=0.017988、必要な分解能R=m/Δm=1555.3106です。31Pは30.973762、30Si1Hは30.981595でΔm=0.007833、R=3954.2655です。75Asは74.921595、40Ar35Clは74.931236でΔm=0.009641、R=7771.1436です。装置のR=5000.0000ではSiとPの干渉は分けられますが、Asの干渉は分けられません。R=5000.0000で分けられるΔmは、m=28で0.0056、m=31で0.0062、m=75で0.0150です。公称質量が同じでも、質量差とRの大小が元素の切り分けを決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Si/CO</td><td>Δm=0.017988、必要R=1555.3106</td><td>R=5000で分離可</td></tr><tr><td>P/SiH</td><td>Δm=0.007833、必要R=3954.2655</td><td>R=5000で分離可</td></tr><tr><td>As/ArCl</td><td>Δm=0.009641、必要R=7771.1436</td><td>R=5000で分離不可</td></tr><tr><td>R=5000のΔm</td><td>0.0056・0.0062・0.0150</td><td>m=28・31・75</td></tr></table>
+<svg class="fig" data-scene="scene-simsAuditMap-massResolution" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="質量分解能の監査。必要RはSi1555.3106・P3954.2655・As7771.1436、Δmは0.017988・0.007833・0.009641、R5000のΔmは0.0056・0.0062・0.0150。"></svg>
+<script type="application/json" id="scene-simsAuditMap-massResolution">{"type": "simsAuditMap", "currentNA": 100, "yieldSi": 3, "rasterUm": 200, "nSi": 5e+22, "yieldOx": 1.5, "nOx": 6e+22, "resR": 5000, "conc": 1e+18, "alpha": 0.01, "trans": 0.1, "rsf": 2e+22, "ratio": 5e-05, "gateUm": 60, "tofL": 2, "tofV": 2000, "mix1keV": 2, "phase": "massResolution"}</script>
+<p>質量分解能の監査を監査します。決め手は「必要Rと装置Rの大小」です。3954.2655は5000.0000より小さく、7771.1436は大きいという判定が監査点です。監査の手順は「ΔmからR=m/Δmを計算したか」です。次の④では、イオン化率とカウントを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>必要RはSiで1555.3106、Pで3954.2655、Asで7771.1436です。次の④では、イオン化率とカウントを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 28Siと12C16OはΔm=0.017988で必要R=1555.3106、31Pと30Si1HはΔm=0.007833でR=3954.2655、75Asと40Ar35ClはΔm=0.009641でR=7771.1436となりR=5000.0000ではAsだけ分けられないを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ イオン化率とカウントの監査：濃度にαと透過率が掛かる</h2>
+<p>イオン化率とカウントを監査します。掘れた体積の速度はA×速度=3.7449×10⁻¹¹ cm3/sです。ドーパント濃度C=1.0000×10¹⁸ /cm3では、掘れるドーパント原子は3.7449×10⁷ /sです。イオン化率α=0.0100、透過率T=0.1000として、カウントは37449.0544 cpsです。マトリクスが変わってα=0.0010になると、同じ濃度でも3744.9054 cpsと10.0000分の1になります。C=1.0000×10¹⁶ /cm3では374.4905 cpsです。背景1.0000 cpsに対して検出限界はCmin=2.6703×10¹³ /cm3です。クレータの端を除くため200µmラスタの中央60µmだけを数えると面積分率は0.0900で、カウントは3370.4149 cpsになります。カウントは濃度そのものではなく、αとTと面積分率が掛かった量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>体積速度・原子</td><td>3.7449×10⁻¹¹ cm3/s・3.7449×10⁷ /s</td><td>A×速度、C=1.0000×10¹⁸ /cm3</td></tr><tr><td>カウント</td><td>37449.0544 cps</td><td>α=0.0100、T=0.1000</td></tr><tr><td>マトリクス効果</td><td>3744.9054 cps（α=0.0010）</td><td>同じ濃度で10分の1</td></tr><tr><td>検出限界・ゲート</td><td>2.6703×10¹³ /cm3・3370.4149 cps</td><td>面積分率0.0900</td></tr></table>
+<svg class="fig" data-scene="scene-simsAuditMap-ionYield" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="イオン化率とカウントの監査。体積速度3.7449×10⁻¹¹・ドーパント3.7449×10⁷・カウント37449.0544cps、マトリクス3744.9054・低濃度374.4905・ゲート後3370.4149cps、検出限界2.6703×10¹³・面積分率0.0900・背景1.0000cps。"></svg>
+<script type="application/json" id="scene-simsAuditMap-ionYield">{"type": "simsAuditMap", "currentNA": 100, "yieldSi": 3, "rasterUm": 200, "nSi": 5e+22, "yieldOx": 1.5, "nOx": 6e+22, "resR": 5000, "conc": 1e+18, "alpha": 0.01, "trans": 0.1, "rsf": 2e+22, "ratio": 5e-05, "gateUm": 60, "tofL": 2, "tofV": 2000, "mix1keV": 2, "phase": "ionYield"}</script>
+<p>イオン化率とカウントの監査を監査します。決め手は「カウントは濃度×α×T」ことです。37449.0544 cpsと3744.9054 cpsという判定が監査点です。監査の手順は「αがマトリクスで変わると言ったか」です。次の⑤では、定量と深さ分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>カウントは37449.0544 cps、検出限界は2.6703×10¹³ /cm3です。次の⑤では、定量と深さ分解能を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 体積速度3.7449×10⁻¹¹cm3/s・ドーパント3.7449×10⁷/s・α=0.0100とT=0.1000で37449.0544cps、α=0.0010では3744.9054cps、C=1.0000×10¹⁶/cm3では374.4905cps、検出限界2.6703×10¹³/cm3、ゲート面積分率0.0900で3370.4149cpsを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 定量と深さ分解能の監査：RSFと同位体比と混合が答えを決める</h2>
+<p>定量と深さ分解能を監査します。濃度は強度比に相対感度因子RSFを掛けて、C=RSF×(I_dopant/I_matrix)です。RSF=2.0000×10²² /cm3、強度比5.0000×10⁻⁵ではC=1.0000×10¹⁸ /cm3と戻ります。同位体比の確認では、Siの存在比92.2300・4.6700・3.1000%から28/29=19.7495、28/30=29.7516、29/30=1.5065となり、この比からのずれは干渉の兆候です。優先スパッタでは、バルクA:B=1:1でY_A=4.0000、Y_B=2.0000のとき、定常状態の表面はA分率0.3333、B分率0.6667となり、掘れる流束の比は1:1に戻ります。深さ分解能では、測定した界面幅10.0000 nm、混合の寄与6.0000 nmとして、真の界面幅はsqrt(10^2-6^2)=8.0000 nmです。測定幅8.0000 nmで混合6.0000 nmなら5.2915 nmです。混合長は1keVで2.0000 nm、エネルギー平方根に比例するモデルで10keVでは6.3246 nm、500eVでは1.4142 nmです。TOF側ではL=2.0000 m、V=2000.0000 Vで、m=28は17.0352 µs、m=31は17.9246 µs、m=75は27.8805 µs、m=133は37.1275 µs、t75/t28=1.6366=sqrt(75/28)です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>定量</td><td>RSF=2.0000×10²² /cm3、比5.0000×10⁻⁵→C=1.0000×10¹⁸ /cm3</td><td>C=RSF×比</td></tr><tr><td>同位体比</td><td>19.7495・29.7516・1.5065</td><td>28/29・28/30・29/30</td></tr><tr><td>優先スパッタ</td><td>表面A0.3333・B0.6667</td><td>流束比は1:1</td></tr><tr><td>深さ分解能・TOF</td><td>真の幅8.0000 nm・t28=17.0352 µs</td><td>混合6.0000 nm、t75/t28=1.6366</td></tr></table>
+<svg class="fig" data-scene="scene-simsAuditMap-quantification" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="定量と深さ分解能の監査。強度比5.0000×10⁻⁵・RSF2.0000×10²²・濃度1.0000×10¹⁸、同位体比19.7495・29.7516・1.5065、測定幅10.0000・混合6.0000・真の界面幅8.0000nm。"></svg>
+<script type="application/json" id="scene-simsAuditMap-quantification">{"type": "simsAuditMap", "currentNA": 100, "yieldSi": 3, "rasterUm": 200, "nSi": 5e+22, "yieldOx": 1.5, "nOx": 6e+22, "resR": 5000, "conc": 1e+18, "alpha": 0.01, "trans": 0.1, "rsf": 2e+22, "ratio": 5e-05, "gateUm": 60, "tofL": 2, "tofV": 2000, "mix1keV": 2, "phase": "quantification"}</script>
+<p>定量と深さ分解能の監査を監査します。決め手は「比にRSFを掛けて初めて濃度」ことです。1.0000×10¹⁸ /cm3と8.0000 nmという判定が監査点です。監査の手順は「同位体比と優先スパッタを見たか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>濃度は1.0000×10¹⁸ /cm3、真の界面幅は8.0000 nmです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ RSF=2.0000×10²²/cm3と強度比5.0000×10⁻⁵からC=1.0000×10¹⁸/cm3、同位体比19.7495・29.7516・1.5065、優先スパッタで表面A0.3333・B0.6667、界面幅は測定10.0000nmと混合6.0000nmから8.0000nm、TOFは17.0352・17.9246・27.8805・37.1275µsを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：傾き・直線・平方根の形</h2>
+<p>グラフを監査します。Aは深さ-時間図で、Siは速度0.9362 nm/sの直線で106.8118 sに100.0000 nmへ達し、50.0000 sでは46.8113 nmです。酸化物は速度0.3901 nm/sの破線で、51.2697 sに20.0000 nmです。材料で傾きが変わります。Bはカウント-α図で、α=0.0010で3744.9054 cps、α=0.0050で18724.5272 cps、α=0.0100で37449.0544 cpsと直線です。Cは混合長-エネルギー図で、500eVで1.4142 nm、1keVで2.0000 nm、10keVで6.3246 nmと平方根で増えます。DはTOF時間-質量図で、m=28で17.0352 µs、m=75で27.8805 µs、m=133で37.1275 µsと平方根で増えます。形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 深さ-時間</td><td>100.0000・46.8113・20.0000 nm</td><td>材料で傾きが変わる</td></tr><tr><td>B: カウント-α</td><td>37449.0544・18724.5272・3744.9054 cps</td><td>直線</td></tr><tr><td>C: 混合長-エネルギー</td><td>1.4142・2.0000・6.3246 nm</td><td>平方根で増加</td></tr><tr><td>D: TOF-質量</td><td>17.0352・27.8805・37.1275 µs</td><td>平方根で増加</td></tr></table>
+<svg class="fig" data-scene="scene-simsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは深さ（100.0000・46.8113・20.0000）、Bはカウント（37449.0544・18724.5272・3744.9054）、Cは混合長（1.4142・2.0000・6.3246）、DはTOF（17.0352・27.8805・37.1275）。"></svg>
+<script type="application/json" id="scene-simsAuditMap-graph">{"type": "simsAuditMap", "currentNA": 100, "yieldSi": 3, "rasterUm": 200, "nSi": 5e+22, "yieldOx": 1.5, "nOx": 6e+22, "resR": 5000, "conc": 1e+18, "alpha": 0.01, "trans": 0.1, "rsf": 2e+22, "ratio": 5e-05, "gateUm": 60, "tofL": 2, "tofV": 2000, "mix1keV": 2, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの傾き、Bの直線、CとDの平方根の判定が監査点です。監査の手順は「酸化物の線がSiより寝ると言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点100.0000 nm、Bの点37449.0544 cps、Cの点6.3246 nm、Dの点37.1275 µsです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは深さ100.0000・46.8113・20.0000nmで材料により傾きが変わり、Bはカウント37449.0544・18724.5272・3744.9054cpsの直線、Cは混合長1.4142・2.0000・6.3246nm、DはTOF17.0352・27.8805・37.1275µsの平方根を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：速度・α・干渉の取り違え</h2>
+<p>罠を監査します。罠①は深さ=時間×普遍の速度として酸化物を48.0000 nmとすることです。正しくは20.0000 nmです。罠②はカウントがマトリクスを越えて濃度に比例するとして37449.0544 cpsとすることです。正しくはαが変わって3744.9054 cpsです。罠③は公称質量=元素としてR=5000.0000で足りるとすることです。正しくはAs干渉に7771.1436が必要です。罠④は優先スパッタでも表面組成=バルクとしてA分率0.5000とすることです。正しくは0.3333です。罠⑤はクレータ端を含めて37449.0544 cpsとすることです。正しくはゲート後3370.4149 cpsです。罠⑥はRSFなしに強度比5.0000×10⁻⁵を濃度とすることです。正しくはRSFを掛けて1.0000×10¹⁸ /cm3です。罠⑦は同位体比のずれを無視して比を1.0000とみなすことです。正しくは28/29=19.7495です。罠⑧は一次エネルギーが高いほど常に良いとすることです。正しくは混合長が10keVで6.3246 nmとなり、500eVの1.4142 nmより深さ分解能が悪くなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①速度は普遍</td><td>48.0000（正20.0000）</td><td>材料で速度が変わる</td></tr><tr><td>②濃度に比例</td><td>37449.0544（正3744.9054）</td><td>αが10分の1</td></tr><tr><td>③公称質量</td><td>5000.0000（正7771.1436）</td><td>As干渉</td></tr><tr><td>④表面=バルク</td><td>0.5000（正0.3333）</td><td>優先スパッタ</td></tr><tr><td>⑤クレータ端</td><td>37449.0544（正3370.4149）</td><td>面積分率0.0900</td></tr><tr><td>⑥RSFなし</td><td>5.0000×10⁻⁵（正1.0000×10¹⁸）</td><td>RSFを掛ける</td></tr><tr><td>⑦同位体比無視</td><td>1.0000（正19.7495）</td><td>28/29比</td></tr><tr><td>⑧高エネルギー</td><td>6.3246（正1.4142）</td><td>混合が増える</td></tr></table>
+<svg class="fig" data-scene="scene-simsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①48.0000対20.0000、②37449.0544対3744.9054、③5000.0000対7771.1436、④0.5000対0.3333、⑤37449.0544対3370.4149、⑥5.0000×10⁻⁵対1.0000×10¹⁸、⑦1.0000対19.7495、⑧6.3246対1.4142。"></svg>
+<script type="application/json" id="scene-simsAuditMap-trap">{"type": "simsAuditMap", "currentNA": 100, "yieldSi": 3, "rasterUm": 200, "nSi": 5e+22, "yieldOx": 1.5, "nOx": 6e+22, "resR": 5000, "conc": 1e+18, "alpha": 0.01, "trans": 0.1, "rsf": 2e+22, "ratio": 5e-05, "gateUm": 60, "tofL": 2, "tofV": 2000, "mix1keV": 2, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。速度・α・干渉という取り違えの種類の往復が監査点です。監査の手順は「材料とマトリクスと干渉を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは48.0000・37449.0544、正しい値は20.0000・3744.9054です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 速度普遍として48.0000nm（正20.0000nm）、濃度比例として37449.0544cps（正3744.9054cps）、公称質量としてR=5000.0000（正7771.1436）、表面=バルクとして0.5000（正0.3333）、クレータ端込み37449.0544cps（正3370.4149cps）、RSFなし5.0000×10⁻⁵（正1.0000×10¹⁸/cm3）、同位体比1.0000（正19.7495）、高エネルギー混合6.3246nm（正1.4142nm）を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：時間から深さへ、カウントと比から濃度へ戻る</h2>
+<p>逆算測定を監査します。界面に213.6236 sで達した測定からは、Siの速度0.9362 nm/sを掛けて深さ200.0000 nmと戻ります。測定カウント37449.0544 cpsからは、α=0.0100、T=0.1000と体積速度で割ってC=1.0000×10¹⁸ /cm3と戻ります。測定した強度比1.5000×10⁻⁵からは、RSF=2.0000×10²² /cm3を掛けてC=3.0000×10¹⁷ /cm3と戻ります。往復の確認として、100.0000 nmは106.8118 s、強度比5.0000×10⁻⁵は1.0000×10¹⁸ /cm3です。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>深さの逆算</td><td>測定213.6236 s→200.0000 nm</td><td>速度を掛ける</td></tr><tr><td>濃度の逆算</td><td>測定37449.0544 cps→1.0000×10¹⁸ /cm3</td><td>αとTで割る</td></tr><tr><td>比の逆算</td><td>測定比1.5000×10⁻⁵→3.0000×10¹⁷ /cm3</td><td>RSFを掛ける</td></tr><tr><td>往復確認</td><td>106.8118 s↔100.0000 nm</td><td>元の値に戻る</td></tr></table>
+<svg class="fig" data-scene="scene-simsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定時間213.6236s・測定カウント37449.0544cps・測定強度比5.0000×10⁻⁵、逆算深さ200.0000nm・逆算濃度1.0000×10¹⁸・逆算濃度2は3.0000×10¹⁷、100nmの時間106.8118s・深さ100.0000nm・RSF2.0000×10²²。"></svg>
+<script type="application/json" id="scene-simsAuditMap-inverse">{"type": "simsAuditMap", "currentNA": 100, "yieldSi": 3, "rasterUm": 200, "nSi": 5e+22, "yieldOx": 1.5, "nOx": 6e+22, "resR": 5000, "conc": 1e+18, "alpha": 0.01, "trans": 0.1, "rsf": 2e+22, "ratio": 5e-05, "gateUm": 60, "tofL": 2, "tofV": 2000, "mix1keV": 2, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。時間から深さへ、比から濃度へ戻る往復が監査点です。監査の手順は「材料の速度とRSFを使ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算深さは200.0000 nm、逆算濃度は1.0000×10¹⁸ /cm3です。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 界面到達213.6236sから深さ200.0000nm、カウント37449.0544cpsからC=1.0000×10¹⁸/cm3、強度比1.5000×10⁻⁵からC=3.0000×10¹⁷/cm3と戻るを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：電流・面積・エネルギーが答えを動かす</h2>
+<p>変化と極限を監査します。一次電流をI=200.0000 nAに倍にすると速度は1.8725 nm/sとなり、100.0000 nmは53.4059 sです。I=10.0000 nAでは速度0.0936 nm/sで、100.0000 nmに1068.1178 sかかります。ラスタを100µm×100µmに狭めると同じ電流でも速度は3.7449 nm/sとなり、収率Y=6.0000では1.8725 nm/sです。一次エネルギーを10keVに上げると混合長は6.3246 nmと増えて深さ分解能は悪くなり、500eVでは1.4142 nmです。分解能をR=10000.0000に上げるとAs干渉（必要R=7771.1436）も分けられます。速く掘るか、深さ分解能を取るか、干渉を分けるかというトレードオフが、変化と極限の切り分けです。どの量を動かしても、速度・R・αという橋渡し量が答えを決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>I=200nA</td><td>速度1.8725 nm/s、100nmに53.4059 s</td><td>電流に比例</td></tr><tr><td>I=10nA</td><td>速度0.0936 nm/s、100nmに1068.1178 s</td><td>電流に比例</td></tr><tr><td>ラスタ・収率</td><td>3.7449 nm/s・1.8725 nm/s</td><td>面積とY</td></tr><tr><td>エネルギー・R</td><td>混合6.3246 nm・1.4142 nm、R=10000.0000</td><td>Asも分離可</td></tr></table>
+<svg class="fig" data-scene="scene-simsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。200nA速度1.8725・10nA速度0.0936nm/s・10nA時間1068.1178s、狭いラスタ3.7449・Y=6で1.8725・基準0.9362nm/s、10keV混合6.3246・500eV混合1.4142nm・R10000.0000。"></svg>
+<script type="application/json" id="scene-simsAuditMap-vary">{"type": "simsAuditMap", "currentNA": 100, "yieldSi": 3, "rasterUm": 200, "nSi": 5e+22, "yieldOx": 1.5, "nOx": 6e+22, "resR": 5000, "conc": 1e+18, "alpha": 0.01, "trans": 0.1, "rsf": 2e+22, "ratio": 5e-05, "gateUm": 60, "tofL": 2, "tofV": 2000, "mix1keV": 2, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。電流倍で速度1.8725 nm/sという判定と、混合6.3246 nmの往復が監査点です。監査の手順は「電流・面積・エネルギーのどれを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：</strong>スパッタ速度と質量分解能とイオン化率が深さ・元素・濃度を切り分けます。速度が深さを決め、Rが元素を決め、αとRSFが濃度を決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ I=200.0000nAで速度1.8725nm/s・100nmに53.4059s、I=10.0000nAで0.0936nm/s・1068.1178s、ラスタ100µmで3.7449nm/s、Y=6.0000で1.8725nm/s、混合は10keVで6.3246nm・500eVで1.4142nm、R=10000.0000でAs干渉も分離可を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：SIMSを監査しました。②スパッタ速度では、時間に材料ごとの速度を掛けて深さになることを見ました。③質量分解能では、公称質量ではなく質量差が元素を決めることを見ました。④イオン化率とカウントでは、濃度にαと透過率が掛かることを見ました。⑤定量と深さ分解能では、RSFと同位体比と混合が答えを決めることを見ました。⑥グラフでは、傾き・直線・平方根の形を見ました。⑦罠では、速度・α・干渉など8つの取り違えを数値で見ました。⑧逆算では、時間から深さへ、カウントと比から濃度へ戻る往復を見ました。⑨変化と極限では、電流・面積・エネルギーが答えを動かすことを見ました。スパッタ速度と質量分解能とイオン化率が深さ・元素・濃度を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="rbs-audit-map.html">組み合わせ問題NR：切り分けマップ第203問 RBS（ラザフォード後方散乱）の監査——弾性衝突の運動学と阻止能が組成と深さを切り分ける：切り分けマップ→運動学と表面端の監査→質量分解能の監査→深さと阻止能の監査→断面積・収量・チャネリングの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NRとは違い、NRは跳ね返ったHeのエネルギーが原子の質量と深さを切り分ける監査で、本問は掘りながら出る二次イオンが深さ・元素・濃度を切り分ける監査ですです。粒子を当てて深さを読む点は共通です）、<a href="xps-audit-map.html">組み合わせ問題NQ：切り分けマップ第202問 XPS（X線光電子分光）の監査——結合エネルギーと化学シフトが表面を切り分ける：切り分けマップ→光電子放出の監査→化学シフトの監査→帯電とオージェの監査→脱出深さと定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NQとは違い、NQは表面から出る電子のKEが内殻のBEと化学状態を切り分ける監査で、本問はスパッタで掘り進む深さ方向の組成を切り分ける監査ですです。表面分析である点は共通です）</p>
+<p>前問：<a href="rbs-audit-map.html">組み合わせ問題NR：切り分けマップ第203問 RBS（ラザフォード後方散乱）の監査——弾性衝突の運動学と阻止能が組成と深さを切り分ける：切り分けマップ→運動学と表面端の監査→質量分解能の監査→深さと阻止能の監査→断面積・収量・チャネリングの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSimsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
