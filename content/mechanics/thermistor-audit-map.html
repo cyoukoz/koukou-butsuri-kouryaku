@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OX：切り分けマップ第235問 サーミスタ（NTC）の監査——指数関数・分圧・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→分圧とリード線の監査→励起・自己発熱の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>NTCサーミスタを監査します。設定は与件・モデル値として明記します。25 °Cの抵抗はR25=10000.0000 Ω、基準温度はT0=298.1500 K、B定数はB=3950.0000 K、分圧の電源はVs=3.3000 V、固定抵抗はRf=10000.0000 Ω、放熱定数はδ=2.0000 mW/K、リード線は直列に10.0000 Ωです。求めるものは、(1) 抵抗と温度の関係、(2) 分圧とリード線、(3) 励起・自己発熱、(4) 罠8つ、(5) 有効範囲・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、R(50 °C)は<strong>3588.1826 Ω</strong>、α(25 °C)は<strong>-4.4435 %/K</strong>です。核心は、<strong>抵抗が指数関数で急に下がるので、リード線誤差とB定数公差の効き方が温度で大きく変わり、切り分けなければ真の温度に戻れない</strong>という切り分けです。OWとは違い、OWは白金抵抗温度計で素子自身の抵抗にリード線の抵抗と励起電流による自己発熱が混ざることを切り分けなければ真の温度に戻れないことの監査で、本問はNTCサーミスタで、抵抗が指数関数で急に下がり感度が負で大きく、リード線誤差とB定数公差の効き方が温度で大きく変わることを切り分けなければ真の温度に戻れないことの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「抵抗は温度に比例して下がる」</strong>という思い込みです。指数関数なので直線外挿では100 °Cで-23326.4252 Ωと負になります。2つ目は、<strong>「リード線10 Ωは10 kΩに比べて小さいから無視できる」</strong>という思い込みです。100 °Cでは抵抗が697.5198 Ωまで下がり、誤差は0.5054 Kになります。3つ目は、<strong>「B公差はどこでも同じだけ効く」</strong>という思い込みです。基準点25 °Cでは0.0000 Kと消え、100 °Cでは0.9387 Kになります。</p>
+
+<p><strong>モデルの明記：</strong>抵抗はR(T)=R25 exp(B(1/T-1/T0))とし、Tは絶対温度（K）です。B定数は与件の範囲で一定とみなす近似で、実際の素子では温度で少し変わります。放熱定数δ=2.0000 mW/Kは与件として明記します。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>抵抗と感度</td><td>R(50)=3588.1826 Ω、α(25)=-4.4435 %/K</td><td>R(T)=R25 exp(B(1/T-1/T0))</td></tr>
+<tr><td>分圧とリード線</td><td>Vout(50)=0.8714 V、リード誤差は100 °Cで0.5054 K</td><td>測る側と直列抵抗を切り分ける</td></tr>
+<tr><td>自己発熱</td><td>0.2 mAで0.2000 K、分圧では25 °Cで0.1361 K</td><td>P=I²R、ΔT=P/δ</td></tr>
+<tr><td>不確かさ</td><td>RSS0.3945 K（50 °C）、B公差は100 °Cで0.9387 K</td><td>二乗和の平方根</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="rtd-audit-map.html">組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OWとは違い、OWは白金抵抗温度計で素子自身の抵抗にリード線の抵抗と励起電流による自己発熱が混ざることを切り分けなければ真の温度に戻れないことの監査で、本問はNTCサーミスタで、抵抗が指数関数で急に下がり感度が負で大きく、リード線誤差とB定数公差の効き方が温度で大きく変わることを切り分けなければ真の温度に戻れないことの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で抵抗と温度の関係を監査します。③で分圧とリード線を監査します。④で励起・自己発熱を監査します。⑤で罠8つを監査します。⑥で有効範囲・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。RとαとVとIという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②抵抗と温度の関係の監査</td><td>R(T)=R25 exp(B(1/T-1/T0))</td><td>R3588.1826 Ω</td><td>R・α</td></tr>
+<tr><td>③分圧とリード線の監査</td><td>Vout=Vs R/(Rf+R)</td><td>Vout0.8714 V</td><td>V・R</td></tr>
+<tr><td>④励起・自己発熱の監査</td><td>P=I²R、ΔT=P/δ</td><td>自己発熱0.2000 K</td><td>I・R</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>27869.2619対3588.1826</td><td>R・α</td></tr>
+<tr><td>⑥有効範囲・不確かさの監査</td><td>B定数近似の限界、RSS</td><td>RSS0.3945 K</td><td>R25・B</td></tr>
+<tr><td>⑦逆算測定</td><td>対数で戻る</td><td>T49.9131 °C</td><td>R・B</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>BとIの変化、極限R</td><td>R3110.9644 Ω</td><td>B・I</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>R3588.1826 Ω</td><td>R・α</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermistorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。R3588.1826、Vout0.8714、自己発熱0.2000、罠27869.2619、不確かさ0.3945、逆算49.9131、変化3110.9644、結論3588.1826と橋渡し量の棒（R・α・V・リード誤差）。"></svg>
+<script type="application/json" id="scene-thermistorAuditMap-map">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 抵抗と温度の関係の監査：R(T)=R25 exp(B(1/T-1/T0))</h2>
+<p>サーミスタの抵抗はR(T)=R25 exp(B(1/T-1/T0))で、R25=10000.0000 Ω、T0=298.1500 K（25 °C）、B=3950.0000 Kです。Tは絶対温度です。0 °Cで33620.6037 Ω、25 °Cで10000.0000 Ω、50 °Cで3588.1826 Ω、75 °Cで1491.6822 Ω、100 °Cで697.5198 Ωと、温度が上がるほど急に下がります。感度dR/dT=-R B/T²は25 °Cで-444.3523 Ω/K、50 °Cで-135.7261 Ω/K、100 °Cで-19.7873 Ω/Kです。相対感度α=-B/T²は25 °Cで-4.4435 %/K、50 °Cで-3.7826 %/K、100 °Cで-2.8368 %/Kと、負で大きく、しかも温度で変わります。抵抗そのものが桁で変わることが、後のリード線と公差の前提になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>抵抗の温度変化</td><td>R(0)=33620.6037 Ω、R(25)=10000.0000 Ω、R(50)=3588.1826 Ω</td><td>R(T)=R25 exp(B(1/T-1/T0))</td></tr>
+<tr><td>高温側の抵抗</td><td>R(50)=3588.1826 Ω、R(75)=1491.6822 Ω、R(100)=697.5198 Ω</td><td>同尺度で比べる</td></tr>
+<tr><td>感度</td><td>25 °Cで-444.3523 Ω/K、50 °Cで-135.7261 Ω/K、100 °Cで-19.7873 Ω/K</td><td>dR/dT=-R B/T²</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermistorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②抵抗と温度の関係の監査。R0 33620.6037・R25 10000.0000・R50 3588.1826、R75 1491.6822・R100 697.5198、感度-444.3523・-135.7261・-19.7873。"></svg>
+<script type="application/json" id="scene-thermistorAuditMap-relation">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "relation"}</script>
+<p>② 抵抗と温度の関係の監査を監査します。決め手は指数関数で抵抗が急に下がり、感度が負で大きいことです。「R(T)=R25 exp(B(1/T-1/T0))」という判定が監査点です。監査の手順は「Tを絶対温度にしたか、αを一定とみなしていないか」です。次の③では、分圧とリード線を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：R(50 °C)は3588.1826 Ω、α(25 °C)は-4.4435 %/K、感度は-135.7261 Ω/Kです。次の③では、分圧とリード線を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② R(0)=33620.6037Ω、R(25)=10000.0000Ω、R(50)=3588.1826Ω、R(75)=1491.6822Ω、R(100)=697.5198Ω、感度-444.3523・-135.7261・-19.7873Ω/K、α-4.4435・-3.7826・-2.8368%/Kを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 分圧とリード線の監査：測る電圧と直列抵抗を切り分ける</h2>
+<p>固定抵抗Rf=10000.0000 ΩとサーミスタでVs=3.3000 Vを分圧し、サーミスタ側の電圧Voutを測ります。Voutは25 °Cで1.6500 V、50 °Cで0.8714 V、100 °Cで0.2152 Vです。感度dV/dTは25 °Cで-36.6591 mV/K、50 °Cで-24.2580 mV/K、100 °Cで-5.7060 mV/Kで、サーミスタの電力は順に0.2722 mW、0.2116 mW、0.0664 mWです。一方、直列に入るリード線10.0000 Ωの温度換算誤差は、線形近似で25 °Cでは0.0225 Kにすぎませんが、抵抗が小さい100 °Cでは0.5054 Kになります。厳密に逆算しても100 °Cで0.5011 K、25 °Cで0.0225 Kです。OWの白金抵抗温度計ではリード線誤差がほぼ温度によらなかったのと違い、本問では高温ほど効きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分圧電圧</td><td>25 °Cで1.6500 V、50 °Cで0.8714 V、100 °Cで0.2152 V</td><td>Vout=Vs R/(Rf+R)</td></tr>
+<tr><td>分圧感度</td><td>25 °Cで-36.6591 mV/K、50 °Cで-24.2580 mV/K、100 °Cで-5.7060 mV/K</td><td>dV/dTの符号は負</td></tr>
+<tr><td>リード線誤差</td><td>25 °Cで0.0225 K、100 °Cで0.5054 K、厳密な逆算で0.5011 K</td><td>10 Ωを感度で割る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermistorAuditMap-divider" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③分圧とリード線の監査。Vout1.6500・0.8714・0.2152V、dV/dT-36.6591・-24.2580・-5.7060mV/K、リード誤差0.0225・0.5054・厳密0.5011K。"></svg>
+<script type="application/json" id="scene-thermistorAuditMap-divider">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "divider"}</script>
+<p>③ 分圧とリード線の監査を監査します。決め手はVoutをサーミスタ側で測ることと、リード線誤差が抵抗の小さい高温で大きくなることです。「測る電圧と直列抵抗を切り分ける」という判定が監査点です。監査の手順は「固定抵抗側の電圧と取り違えていないか、線形近似と厳密な逆算を区別したか」です。次の④では、励起・自己発熱を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：Vout(50 °C)は0.8714 V、リード線誤差は100 °Cで0.5054 K、分圧電力は50 °Cで0.2116 mWです。次の④では、励起・自己発熱を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Vout1.6500・0.8714・0.2152V、dV/dT-36.6591・-24.2580・-5.7060mV/K、電力0.2722・0.2116・0.0664mW、リード誤差0.0225Kと0.5054K（厳密0.5011K）を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 励起・自己発熱の監査：自己発熱はI²で増える</h2>
+<p>25 °Cで定電流励起すると、電力はP=I²R、自己発熱はΔT=P/δです。放熱定数δ=2.0000 mW/Kは与件として明記します。I=0.0500 mAでP=0.0250 mW・ΔT=0.0125 K、0.1000 mAで0.1000 mW・0.0500 K、0.2000 mAで0.4000 mW・0.2000 K、0.5000 mAで2.5000 mW・1.2500 Kです。電流を2倍にすると自己発熱は4倍になります。分圧回路でも電力は25 °Cで0.2722 mWあり、自己発熱は0.1361 K、50 °Cでは0.2116 mWで0.1058 Kです。信号を大きくする励起と、素子自身を温める自己発熱は切り分けて考えます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>消費電力</td><td>0.1 mAで0.1000 mW、0.2 mAで0.4000 mW、0.5 mAで2.5000 mW</td><td>P=I²R</td></tr>
+<tr><td>自己発熱</td><td>0.1 mAで0.0500 K、0.2 mAで0.2000 K、0.5 mAで1.2500 K</td><td>ΔT=P/δ、δ=2.0000 mW/K</td></tr>
+<tr><td>分圧回路の電力</td><td>25 °Cで0.2722 mW、50 °Cで0.2116 mW、100 °Cで0.0664 mW</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermistorAuditMap-excitation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④励起・自己発熱の監査。P0.1000・0.4000・2.5000mW、自己発熱0.0500・0.2000・1.2500K、分圧電力0.2722・0.2116・0.0664mW。"></svg>
+<script type="application/json" id="scene-thermistorAuditMap-excitation">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "excitation"}</script>
+<p>④ 励起・自己発熱の監査を監査します。決め手は自己発熱がI²に比例することです。「自己発熱はI²で増える」という判定が監査点です。監査の手順は「δが与件であることを言ったか、分圧回路の電力も数えたか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：0.2 mAで自己発熱は0.2000 K、分圧自己発熱は25 °Cで0.1361 Kです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 0.05mAで0.0250mW・0.0125K、0.1mAで0.1000mW・0.0500K、0.2mAで0.4000mW・0.2000K、0.5mAで2.5000mW・1.2500K、分圧自己発熱0.1361Kと0.1058Kを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：絶対温度と符号と直線外挿の取り違え</h2>
+<p>罠を監査します。罠①は摂氏の数を1/Tへ入れることです。50 °Cと25 °Cの数をそのまま入れるとRは4.9061×10⁻³¹ Ωと常識外れになり、正しくは3588.1826 Ωです。罠②は指数の符号を反転することです。27869.2619 Ωとなり、正しくは3588.1826 Ωです。罠③は25 °Cのα=-4.4435 %/Kを直線で100 °Cまで外挿することです。R=-23326.4252 Ωと負になり、正しくは697.5198 Ωです。罠④はα=-B/T²の二乗を落としてα=-B/Tとすることです。-1324.8365 %/Kとなり、正しくは-4.4435 %/Kです。罠⑤は固定抵抗側の電圧を読むことです。50 °Cでは2.4286 Vで、正しいサーミスタ側は0.8714 Vです。25 °Cでは両方1.6500 Vと偶然一致するので、そこで確かめただけでは気づけません。罠⑥は自己発熱を電流に比例とみなすことです。0.2 mAで0.1000 Kと予測しますが、正しくは0.2000 Kです。罠⑦はリード線誤差を25 °Cの0.0225 Kのまま一定とみなすことです。100 °Cでは0.5054 Kです。罠⑧は逆算で273.1500を引くのを忘れることです。323.0631 °Cと読み、正しくは49.9131 °Cです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①摂氏を1/Tへ</td><td>4.9061×10⁻³¹（正3588.1826）</td><td>Ω、50 °C</td></tr>
+<tr><td>②指数の符号反転</td><td>27869.2619（正3588.1826）</td><td>Ω、50 °C</td></tr>
+<tr><td>③αの直線外挿</td><td>-23326.4252（正697.5198）</td><td>Ω、100 °C</td></tr>
+<tr><td>④α=-B/Tとする</td><td>-1324.8365（正-4.4435）</td><td>%/K、25 °C</td></tr>
+<tr><td>⑤固定抵抗側の電圧</td><td>2.4286（正0.8714）</td><td>V、50 °C。25 °Cでは偶然一致</td></tr>
+<tr><td>⑥自己発熱はI比例</td><td>0.1000（正0.2000）</td><td>K、0.2 mA</td></tr>
+<tr><td>⑦リード誤差一定</td><td>0.0225（正0.5054）</td><td>K、100 °C</td></tr>
+<tr><td>⑧+273.15を忘れる</td><td>323.0631（正49.9131）</td><td>°C、3600 Ωの逆算</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermistorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①4.9061×10⁻³¹対3588.1826、②27869.2619対3588.1826、③-23326.4252対697.5198、④-1324.8365対-4.4435、⑤2.4286対0.8714、⑥0.1000対0.2000、⑦0.0225対0.5054、⑧323.0631対49.9131。"></svg>
+<script type="application/json" id="scene-thermistorAuditMap-traps">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は絶対温度・符号・直線外挿という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「負の抵抗や常識外れの小ささに気づいたか、25 °Cの偶然の一致にだまされていないか」です。次の⑥では、有効範囲・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは27869.2619・-23326.4252・2.4286、正しいR(50 °C)は3588.1826 Ωです。次の⑥では、有効範囲・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 摂氏を1/Tへ入れて4.9061×10⁻³¹（正3588.1826）、符号反転で27869.2619、直線外挿で-23326.4252（正697.5198）、α=-B/Tで-1324.8365（正-4.4435）、固定抵抗側で2.4286（正0.8714）、I比例で0.1000（正0.2000）、リード一定で0.0225（正0.5054）、273.15忘れで323.0631（正49.9131）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 有効範囲・不確かさの監査：B公差は基準点で消え高温で支配的</h2>
+<p>有効範囲を監査します。本問のB定数モデルは与件の範囲で使う近似で、実際の素子ではB自体が温度で少し変わるため、広い範囲では校正表や別の式が要ります。不確かさとして、R25公差1.0000 %の温度換算は25 °Cで0.2250 K、50 °Cで0.2644 K、100 °Cで0.3525 Kです。B公差1.0000 %は基準点25 °Cでは0.0000 Kと消え、50 °Cで0.2710 K、100 °Cで0.9387 Kと高温で支配的になります。12ビットADCの1 LSBは0.8057 mVで、分圧感度で割ると分解能は25 °Cで0.0220 K、50 °Cで0.0332 Kです。50 °CでR25公差0.2644 K・B公差0.2710 K・分解能0.0332 K・分圧自己発熱0.1058 Kの二乗和の平方根は0.3945 Kで、推定範囲は49.6055 °Cから50.3945 °Cです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>R25公差1%</td><td>25 °Cで0.2250 K、50 °Cで0.2644 K、100 °Cで0.3525 K</td><td>同尺度で比べる</td></tr>
+<tr><td>B公差1%</td><td>25 °Cで0.0000 K、50 °Cで0.2710 K、100 °Cで0.9387 K</td><td>基準点で消える</td></tr>
+<tr><td>50 °CのRSS</td><td>R25公差0.2644 K、B公差0.2710 K、RSS0.3945 K</td><td>二乗和の平方根</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermistorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="有効範囲・不確かさの監査。R25公差0.2250・0.2644・0.3525K、B公差0.0000・0.2710・0.9387K、RSS0.3945K。"></svg>
+<script type="application/json" id="scene-thermistorAuditMap-uncertainty">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "uncertainty"}</script>
+<p>⑥ 有効範囲・不確かさの監査を監査します。決め手はB公差が基準点で消えて高温で支配的になることです。「B公差は基準点で消え高温で支配的」という判定が監査点です。監査の手順は「Bが温度で変わる近似の限界を言ったか、誤差を二乗和で合成したか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは50 °Cで0.3945 K、B公差は100 °Cで0.9387 K、分解能は25 °Cで0.0220 Kです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ R25公差0.2250・0.2644・0.3525K、B公差0.0000・0.2710・0.9387K、LSB0.8057mV、分解能0.0220Kと0.0332K、RSS0.3945K、範囲49.6055°Cから50.3945°Cを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：対数を取って真値へ戻る</h2>
+<p>逆算測定を監査します。式を解くと1/T=1/T0+ln(R/R25)/Bで、最後に273.1500を引いて摂氏に戻します。測った抵抗3600.0000 Ωからは49.9131 °C、5000.0000 Ωからは41.4602 °C、10000.0000 Ωからは25.0000 °C、20000.0000 Ωからは10.1765 °Cです。抵抗が半分の5000.0000 Ωになる温度は41.4602 °Cで、25 °Cから16.4602 K上がっただけで半分になります。指数関数の逆算は対数であり、直線で戻すことはできません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>測った抵抗</td><td>3600.0000 Ω、5000.0000 Ω、10000.0000 Ω</td><td>同尺度で比べる</td></tr>
+<tr><td>逆算した温度</td><td>3600 Ωから49.9131 °C、5000 Ωから41.4602 °C、10000 Ωから25.0000 °C</td><td>1/T=1/T0+ln(R/R25)/B</td></tr>
+<tr><td>逆算の往復</td><td>20000 Ωから10.1765 °C、10000 Ωから25.0000 °C、3600 Ωから49.9131 °C</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermistorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。R3600・5000・10000Ω、逆算49.9131・41.4602・25.0000°C、20000Ωから10.1765°C。"></svg>
+<script type="application/json" id="scene-thermistorAuditMap-inverse">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は対数を取って絶対温度へ戻し、最後に摂氏へ直す往復です。「対数を取って真値へ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか、273.1500を引いたか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：3600.0000 Ωから49.9131 °C、半分の5000.0000 Ωから41.4602 °Cです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 3600Ωから49.9131°C、5000Ωから41.4602°C、10000Ωから25.0000°C、20000Ωから10.1765°Cを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：BとIの変化、極限でもRは正</h2>
+<p>Bを変えるとR(50 °C)は、B=3500.0000 Kで4032.5989 Ω、3950.0000 Kで3588.1826 Ω、4500.0000 Kで3110.9644 Ωと、Bが大きいほど高温側で抵抗が小さくなります。励起電流を0.1000 mAから0.2000 mA、0.4000 mAへ2倍ずつ増やすと自己発熱は0.0500 K、0.2000 K、0.8000 Kと4倍ずつ増えます。極限としてTを無限大へ伸ばすとRはR25 exp(-B/T0)=0.0176 Ωへ近づき、負にはならず単調に下がり続けます。ただしこれはモデルの数学的な極限で、実際の素子の使用範囲の外です。直線外挿で負になった罠③との違いが、指数関数モデルの監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Bを変えたR(50 °C)</td><td>B=3500で4032.5989 Ω、B=3950で3588.1826 Ω、B=4500で3110.9644 Ω</td><td>同尺度で比べる</td></tr>
+<tr><td>自己発熱の変化</td><td>0.1 mAで0.0500 K、0.2 mAで0.2000 K、0.4 mAで0.8000 K</td><td>I²に比例</td></tr>
+<tr><td>極限</td><td>極限R0.0176 Ω、R(100)=697.5198 Ω、R(25)=10000.0000 Ω</td><td>負にはならない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermistorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。B変化でR50は4032.5989・3588.1826・3110.9644Ω、自己発熱0.0500・0.2000・0.8000K、極限R0.0176Ω。"></svg>
+<script type="application/json" id="scene-thermistorAuditMap-vary">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はBが大きいほど高温側で抵抗が小さくなることと、極限でも抵抗が正のままであることです。「BとIの変化、極限でもRは正」という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：B=4500 KでR(50 °C)は3110.9644 Ω、極限Rは0.0176 Ωです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ B=3500・3950・4500でR(50°C)4032.5989・3588.1826・3110.9644Ω、自己発熱0.0500・0.2000・0.8000K、極限R0.0176Ωで負にならないことを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値はR(25 °C)=10000.0000 Ω、R(50 °C)=3588.1826 Ω、R(100 °C)=697.5198 Ω、α(25 °C)=-4.4435 %/Kです。分圧Vout(50 °C)は0.8714 V、リード線10.0000 Ωの誤差は25 °Cで0.0225 Kでも100 °Cで0.5054 K、B公差1.0000 %は基準点で0.0000 Kでも100 °Cで0.9387 Kです。RSSは50 °Cで0.3945 K、分解能は25 °Cで0.0220 K、分圧自己発熱は25 °Cで0.1361 Kです。抵抗から対数で温度へ戻る往復と、温度で効き方が変わる誤差の切り分けが結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>R(25)=10000.0000 Ω、R(50)=3588.1826 Ω、R(100)=697.5198 Ω</td><td>結論の再掲</td></tr>
+<tr><td>誤差の比較</td><td>リード25 °Cで0.0225 K、リード100 °Cで0.5054 K、B公差100 °Cで0.9387 K</td><td>同尺度で比べる</td></tr>
+<tr><td>往復の照合</td><td>RSS0.3945 K、分解能0.0220 K、分圧自己発熱0.1361 K</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermistorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。R25 10000.0000・R50 3588.1826・R100 697.5198Ω、誤差0.0225・0.5054・0.9387K、RSS0.3945K・分解能0.0220K・自己発熱0.1361K。"></svg>
+<script type="application/json" id="scene-thermistorAuditMap-conclusion">{"type": "thermistorAuditMap", "r25Ohm": 10000, "bK": 3950, "t0K": 298.15, "vsV": 3.3, "rfOhm": 10000, "deltaMwPerK": 2, "leadOhm": 10, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はR・誤差・RSSの再掲と往復の照合です。「見出し値を往復で確かめる」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：指数関数・分圧・自己発熱を切り分けます。温度で効き方が変わる誤差が真の温度への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ R(50)=3588.1826Ω、α-4.4435%/K、Vout0.8714V、リード誤差0.0225Kと0.5054K、B公差0.9387K、RSS0.3945K、分解能0.0220Kを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：NTCサーミスタを監査しました。②抵抗と温度の関係では、指数関数で抵抗が急に下がり感度が負で大きいことを見ました。③分圧とリード線では、リード線誤差が高温で0.5054 Kまで増えることを見ました。④励起・自己発熱では、自己発熱がI²で増えることを見ました。⑤罠では、絶対温度・符号・直線外挿など8つの取り違えを数値で見ました。⑥有効範囲・不確かさでは、B公差が基準点で消えて高温で支配的であることを見ました。⑦逆算では、対数で真値へ戻る往復を見ました。⑧変化と極限では、極限でも抵抗が正のままであることを見ました。⑨結論監査では、見出し値を往復で確かめました。指数関数・分圧・自己発熱を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="rtd-audit-map.html">組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OWとは違い、OWは白金抵抗温度計で素子自身の抵抗にリード線の抵抗と励起電流による自己発熱が混ざることを切り分けなければ真の温度に戻れないことの監査で、本問はNTCサーミスタで、抵抗が指数関数で急に下がり感度が負で大きく、リード線誤差とB定数公差の効き方が温度で大きく変わることを切り分けなければ真の温度に戻れないことの監査です。）</p>
+<p>前問：<a href="rtd-audit-map.html">組み合わせ問題OW：切り分けマップ第234問 白金抵抗温度計（Pt100）の監査——抵抗・リード線・自己発熱を切り分ける：切り分けマップ→抵抗と温度の関係の監査→リード線の監査→励起・自己発熱・分解能の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboThermistorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
