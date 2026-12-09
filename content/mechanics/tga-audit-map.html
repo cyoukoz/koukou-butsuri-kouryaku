@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OL：切り分けマップ第223問 熱重量測定（TGA）の監査——質量段差とDTGと転化率αが水分・分解・残渣を切り分ける：切り分けマップ→質量分率と段差の監査→昇温速度と時間の監査→DTGと転化率αの監査→浮力・ブランク補正とKissingerの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OL：切り分けマップ第223問 熱重量測定（TGA）の監査——質量段差とDTGと転化率αが水分・分解・残渣を切り分ける：切り分けマップ→質量分率と段差の監査→昇温速度と時間の監査→DTGと転化率αの監査→浮力・ブランク補正とKissingerの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>熱重量測定（TGA）を監査します。設定は与件・モデル値として明記します。初期質量はm0=12.0000 mg、段1（水分）の損失は1.2000 mg、段2（分解）の損失は4.8000 mg、残渣は6.0000 mgとします。加熱は25 °Cから600 °Cまで昇温速度β=10.0000 K/min、段2は300 °Cから340 °CまででDTGピーク温度は320 °C、段2の中点質量は8.4000 mgとします。浮力の監査では試料密度1200 kg/m³、体積1.0000×10⁻⁸ m³、気体密度の低下0.8000 kg/m³と与えます。Kissingerの監査ではβ=5・10・20 K/minでTp=580・593・606 Kと与えます。求めるものは、(1) 質量分率と段差、(2) 昇温速度と時間、(3) DTGと転化率α、(4) 浮力・ブランク補正とKissinger、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、段2は<strong>40.0000%</strong>、残渣は<strong>50.0000%</strong>、DTGピークは<strong>2.4000 mg/min</strong>、中点のαは<strong>0.5000</strong>です。核心は、<strong>質量段差とDTGと転化率αが水分・分解・残渣を切り分ける</strong>という切り分けです。OKとは違い、OKはDSCの熱流と積分エンタルピーによる段差・融解・結晶化度の切り分けの監査で、本問はTGAの質量段差とDTGと転化率αによる水分・分解・残渣の切り分けの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「%とmgは同じ」</strong>という思い込みです。分率はm0で割った量です。2つ目は、<strong>「αの分母はm0」</strong>という思い込みです。αは段損失で割ります。3つ目は、<strong>「残渣は灰分」</strong>という思い込みです。不活性ガス中では残渣に炭化物が含まれます。</p>
+
+<p><strong>モデルの明記：</strong>分率=損失/m0、時間=温度幅/β、平均速度=段損失/段時間、三角形DTGのピーク速度=平均速度の2倍、α=(段開始質量-m)/段損失、浮力の見かけ増=気体密度の低下×体積、Kissingerはln(β/Tp²)対1/Tpの端点の傾きからEaを求めるとします。DTGは-dm/dtを正として描きます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>段1と段2</td><td>10.0000%、40.0000%</td><td>損失1.2000 mg、4.8000 mg</td></tr>
+<tr><td>残渣</td><td>6.0000 mg、50.0000%</td><td>6.0000/12.0000</td></tr>
+<tr><td>DTGピーク</td><td>2.4000 mg/min</td><td>平均1.2000 mg/minの2倍</td></tr>
+<tr><td>中点のα</td><td>0.5000</td><td>(10.8000-8.4000)/4.8000</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="dsc-audit-map.html">組み合わせ問題OK：切り分けマップ第222問 示差走査熱量測定（DSC）の監査——熱流Φと積分エンタルピーがガラス転移・融解・結晶化度を切り分ける：切り分けマップ→熱流と昇温速度の監査→ガラス転移の段差とΔCpの監査→融解ピーク面積とΔHの監査→冷結晶化を引いた結晶化度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OKとは違い、OKはDSCの熱流と積分エンタルピーによる段差・融解・結晶化度の切り分けの監査で、本問はTGAの質量段差とDTGと転化率αによる水分・分解・残渣の切り分けの監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で質量分率と段差を監査します。③で昇温速度と時間を監査します。④でDTGと転化率αを監査します。⑤で浮力・ブランク補正とKissingerを監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。段差とDTGとαという橋渡し量が8つの監査をつなぎます。段差→DTG→αと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②質量分率と段差の監査</td><td>分率=損失/m0</td><td>段2は40.0000%</td></tr>
+<tr><td>③昇温速度と時間の監査</td><td>時間=温度幅/β</td><td>全体57.5000 min</td></tr>
+<tr><td>④DTGと転化率αの監査</td><td>α=(段開始質量-m)/段損失</td><td>α中点0.5000</td></tr>
+<tr><td>⑤浮力とKissingerの監査</td><td>見かけ増=Δρ×V、傾き=-Ea/R</td><td>Ea=145.9518 kJ/mol</td></tr>
+<tr><td>⑥グラフの監査</td><td>段差・三角形・直線・負の傾き</td><td>ピーク2.4000 mg/min</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>0.3000対0.5000</td></tr>
+<tr><td>⑧逆算測定</td><td>残渣と分率から戻る</td><td>逆算m0=12.0000 mg</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>βの変化</td><td>ピーク4.8000 mg/min</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-tgaAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。段2 40.0000、全体57.5000、α0.5000、Ea145.9518、ピーク2.4000、罠0.3000、逆算m0 12.0000、変化4.8000と橋渡し量の棒（m0・残渣率・DTGピーク・Ea）。"></svg>
+<script type="application/json" id="scene-tgaAuditMap-map">{"type": "tgaAuditMap", "m0Mg": 12, "loss1Mg": 1.2, "loss2Mg": 4.8, "residueMg": 6, "tStartC": 25, "tEndC": 600, "betaKmin": 10, "step2StartC": 300, "step2EndC": 340, "dtgPeakC": 320, "mMidMg": 8.4, "rhoSample": 1200, "volM3": 1e-08, "dRhoGas": 0.8, "beta1": 5, "tp1": 580, "beta2": 10, "tp2": 593, "beta3": 20, "tp3": 606, "rGas": 8.314, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 質量分率と段差の監査：段差をm0で割って分率にする</h2>
+<p>質量分率と段差を監査します。初期質量はm0=12.0000 mgです。段1（水分）の損失は1.2000 mgで、質量は10.8000 mgのプラトーへ移ります。段2（分解）の損失は4.8000 mgで、残渣は6.0000 mgです。m0で割ると段1は10.0000%、段2は40.0000%、残渣は50.0000%です。全損失は6.0000 mg、すなわち50.0000%で、10.0000+40.0000+50.0000=100.0000%と閉じます。段差のmgと分率の%は別の量で、40.0000%を40.0000 mgと読むことはできません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>段1の損失</td><td>1.2000 mg、10.0000%</td><td>1.2000/12.0000</td></tr><tr><td>段2の損失</td><td>4.8000 mg、40.0000%</td><td>4.8000/12.0000</td></tr><tr><td>残渣</td><td>6.0000 mg、50.0000%</td><td>6.0000/12.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tgaAuditMap-massfrac" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="質量分率と段差の監査。m0 12.0000・段1後10.8000・残渣6.0000、損失1.2000・4.8000・全損失6.0000、分率10.0000・40.0000・50.0000。"></svg>
+<script type="application/json" id="scene-tgaAuditMap-massfrac">{"type": "tgaAuditMap", "m0Mg": 12, "loss1Mg": 1.2, "loss2Mg": 4.8, "residueMg": 6, "tStartC": 25, "tEndC": 600, "betaKmin": 10, "step2StartC": 300, "step2EndC": 340, "dtgPeakC": 320, "mMidMg": 8.4, "rhoSample": 1200, "volM3": 1e-08, "dRhoGas": 0.8, "beta1": 5, "tp1": 580, "beta2": 10, "tp2": 593, "beta3": 20, "tp3": 606, "rGas": 8.314, "phase": "massfrac"}</script>
+<p>② 質量分率と段差の監査を監査します。決め手は「段差をm0で割って分率にする」ことです。段2の40.0000%と残渣の50.0000%という判定が監査点です。監査の手順は「mgと%を分けたか」です。次の③では、昇温速度と時間を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：段2損失は4.8000 mg、残渣率は50.0000%です。次の③では、昇温速度と時間を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② m0=12.0000mg、段1損失1.2000mg=10.0000%、段2損失4.8000mg=40.0000%、残渣6.0000mg=50.0000%を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 昇温速度と時間の監査：温度幅をβで割って時間にする</h2>
+<p>昇温速度と時間を監査します。加熱は25 °Cから600 °Cまで、昇温速度β=10.0000 K/min、すなわち0.1667 K/sです。温度幅は575.0000 Kで、全体の時間は575.0000/10.0000=57.5000 minです。段2は300 °Cから340 °Cまで、温度幅40.0000 K、時間は4.0000 minです。段2開始は開始から27.5000 min、DTGピーク温度320 °Cへの到達は29.5000 min、段2終了は31.5000 minです。βをK/minとK/sで取り違えると時間が60倍ずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>全体の加熱</td><td>575.0000 K、57.5000 min</td><td>β=10.0000 K/min</td></tr><tr><td>段2の幅</td><td>40.0000 K、4.0000 min</td><td>300 °Cから340 °C</td></tr><tr><td>ピーク到達</td><td>320 °C、29.5000 min</td><td>(320-25)/10.0000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tgaAuditMap-heating" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="昇温速度と時間の監査。開始25.0000・段2開始300.0000・終了600.0000、全ΔT575.0000・段2ΔT40.0000・β10.0000、全体57.5000・段2 4.0000・ピーク到達29.5000。"></svg>
+<script type="application/json" id="scene-tgaAuditMap-heating">{"type": "tgaAuditMap", "m0Mg": 12, "loss1Mg": 1.2, "loss2Mg": 4.8, "residueMg": 6, "tStartC": 25, "tEndC": 600, "betaKmin": 10, "step2StartC": 300, "step2EndC": 340, "dtgPeakC": 320, "mMidMg": 8.4, "rhoSample": 1200, "volM3": 1e-08, "dRhoGas": 0.8, "beta1": 5, "tp1": 580, "beta2": 10, "tp2": 593, "beta3": 20, "tp3": 606, "rGas": 8.314, "phase": "heating"}</script>
+<p>③ 昇温速度と時間の監査を監査します。決め手は「温度幅をβで割って時間にする」ことです。全体57.5000 minと段2の4.0000 minという判定が監査点です。監査の手順は「βの単位をそろえたか」です。次の④では、DTGと転化率αを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：段2の時間は4.0000 min、βは10.0000 K/minです。次の④では、DTGと転化率αを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 全体57.5000min、段2は40.0000Kで4.0000min、ピーク320°C到達29.5000min、β=0.1667K/sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ DTGと転化率αの監査：速度の符号とαの分母を切り分ける</h2>
+<p>DTGと転化率αを監査します。段2の平均損失速度は4.8000 mg/4.0000 min=1.2000 mg/min、すなわち0.0200 mg/sです。DTGを三角形とみなすモデルでは、ピーク速度は平均の2倍の2.4000 mg/minで、m0に対して20.0000 %/minです。質量は減るのでdm/dtは負で、ピークでは-2.4000 mg/min、図に描く-DTGは正の2.4000 mg/minです。転化率は段の中で定義し、α=(段開始質量-m)/段損失です。段1後のプラトー10.8000 mgから中点8.4000 mgではα=(10.8000-8.4000)/4.8000=0.5000です。分母にm0を使うと0.3000となり、段の転化率にはなりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>平均とピーク速度</td><td>1.2000 mg/min、2.4000 mg/min</td><td>三角形DTGではピークは平均の2倍</td></tr><tr><td>符号と%/min</td><td>dm/dt=-2.4000 mg/min、20.0000 %/min</td><td>描くのは-dm/dt</td></tr><tr><td>転化率α</td><td>中点で0.5000</td><td>(10.8000-8.4000)/4.8000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tgaAuditMap-dtg" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="DTGと転化率αの監査。平均1.2000・ピーク2.4000・dm/dtピーク-2.4000、段開始10.8000・中点8.4000・段終了6.0000、αは0.0000・0.5000・1.0000。"></svg>
+<script type="application/json" id="scene-tgaAuditMap-dtg">{"type": "tgaAuditMap", "m0Mg": 12, "loss1Mg": 1.2, "loss2Mg": 4.8, "residueMg": 6, "tStartC": 25, "tEndC": 600, "betaKmin": 10, "step2StartC": 300, "step2EndC": 340, "dtgPeakC": 320, "mMidMg": 8.4, "rhoSample": 1200, "volM3": 1e-08, "dRhoGas": 0.8, "beta1": 5, "tp1": 580, "beta2": 10, "tp2": 593, "beta3": 20, "tp3": 606, "rGas": 8.314, "phase": "dtg"}</script>
+<p>④ DTGと転化率αの監査を監査します。決め手は「速度の符号とαの分母を切り分ける」ことです。ピーク2.4000 mg/minとα=0.5000という判定が監査点です。監査の手順は「-dm/dtの符号と段損失の分母を見たか」です。次の⑤では、浮力・ブランク補正とKissingerを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：DTGピークは2.4000 mg/min、α中点は0.5000です。次の⑤では、浮力・ブランク補正とKissingerを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 平均1.2000mg/min=0.0200mg/s、ピーク2.4000mg/min=20.0000%/min、dm/dt=-2.4000mg/min、α中点0.5000を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 浮力・ブランク補正とKissingerの監査：見かけの増減とピーク温度のずれ</h2>
+<p>浮力・ブランク補正とKissingerを監査します。試料密度は1200 kg/m³、体積は1.0000×10⁻⁸ m³と与えます。加熱で気体密度が0.8000 kg/m³下がると浮力が減り、見かけの質量はΔρ×V=0.0080 mgだけ増えます。符号は増える向きで、段2損失4.8000 mgに対して0.1667%の大きさです。だから空のパンでのブランク測定で差し引く補正が要ります。Kissingerの監査では、β=5・10・20 K/minでDTGピーク温度Tp=580・593・606 Kと与えます。ln(β/Tp²)は-11.1166・-10.4678・-9.8180です。両端の2点の傾きからEa=145.9518 kJ/molが得られます。真ん中の点は両端を結ぶ直線から-0.0147だけずれ、ほぼ直線上にあります。ここでは端点の傾きで求める方法だと明記します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>浮力の見かけ増</td><td>0.0080 mg、損失比0.1667%</td><td>Δρ=0.8000 kg/m³、V=1.0000×10⁻⁸ m³</td></tr><tr><td>Kissingerの点</td><td>ln(β/Tp²)=-11.1166・-10.4678・-9.8180</td><td>Tp=580・593・606 K</td></tr><tr><td>活性化エネルギー</td><td>Ea=145.9518 kJ/mol</td><td>端点の傾き、中点ずれ-0.0147</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tgaAuditMap-buoykiss" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="浮力・ブランク補正とKissingerの監査。見かけ増0.0080・損失2 4.8000・損失比0.1667、Tpは580.0000・593.0000・606.0000、Ea145.9518・lnの差1.2986・中点ずれ0.0147。"></svg>
+<script type="application/json" id="scene-tgaAuditMap-buoykiss">{"type": "tgaAuditMap", "m0Mg": 12, "loss1Mg": 1.2, "loss2Mg": 4.8, "residueMg": 6, "tStartC": 25, "tEndC": 600, "betaKmin": 10, "step2StartC": 300, "step2EndC": 340, "dtgPeakC": 320, "mMidMg": 8.4, "rhoSample": 1200, "volM3": 1e-08, "dRhoGas": 0.8, "beta1": 5, "tp1": 580, "beta2": 10, "tp2": 593, "beta3": 20, "tp3": 606, "rGas": 8.314, "phase": "buoykiss"}</script>
+<p>⑤ 浮力・ブランク補正とKissingerの監査を監査します。決め手は「見かけの増減とピーク温度のずれ」ことです。見かけ増0.0080 mgとEa=145.9518 kJ/molという判定が監査点です。監査の手順は「浮力の符号と端点の傾きを見たか」です。次の⑥では、グラフを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：見かけ増は0.0080 mg、Eaは145.9518 kJ/molです。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 見かけ増0.0080mg（増える向き）、ln(β/Tp²)は-11.1166・-10.4678・-9.8180、Ea=145.9518kJ/molを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：段差・三角形・直線・負の傾きの形</h2>
+<p>グラフを監査します。Aは段階と質量の図で、質量は12.0000・10.8000・6.0000 mgと段差状に下がり、破線は直線的に減るとみなした誤りの線です。BはDTGの三角形で、300・320・340 °Cで-DTGは0.0000・2.4000・0.0000 mg/min、破線は平均速度1.2000 mg/minの水平線です。Cは転化率αと温度の図で、300・320・340 °Cでαは0.0000・0.5000・1.0000、破線は分母にm0を使った誤りの0.3000の水平線です。DはKissingerの図で、1000/Tpが1.6502・1.6863・1.7241 /Kのときln(β/Tp²)は-9.8180・-10.4678・-11.1166と負の傾きで下がり、破線は傾き0とみなした誤りの水平線です。形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 段階と質量</td><td>12.0000・10.8000・6.0000 mg</td><td>段差、破線は直線減少の誤り</td></tr><tr><td>B: DTG三角形</td><td>0.0000・2.4000・0.0000 mg/min</td><td>三角形、破線は平均1.2000</td></tr><tr><td>C: αと温度</td><td>0.0000・0.5000・1.0000</td><td>直線、破線は分母誤り0.3000</td></tr><tr><td>D: Kissinger</td><td>-9.8180・-10.4678・-11.1166</td><td>負の傾き、破線は傾き0の誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tgaAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは質量（12.0000・10.8000・6.0000）、BはDTG三角形（0.0000・2.4000・0.0000）、Cはα（0.0000・0.5000・1.0000）、DはKissinger（-9.8180・-10.4678・-11.1166）。"></svg>
+<script type="application/json" id="scene-tgaAuditMap-graph">{"type": "tgaAuditMap", "m0Mg": 12, "loss1Mg": 1.2, "loss2Mg": 4.8, "residueMg": 6, "tStartC": 25, "tEndC": 600, "betaKmin": 10, "step2StartC": 300, "step2EndC": 340, "dtgPeakC": 320, "mMidMg": 8.4, "rhoSample": 1200, "volM3": 1e-08, "dRhoGas": 0.8, "beta1": 5, "tp1": 580, "beta2": 10, "tp2": 593, "beta3": 20, "tp3": 606, "rGas": 8.314, "phase": "graph"}</script>
+<p>⑥ グラフの監査を監査します。決め手は「形と点の帰属」ことです。Aの段差、Bの三角形、Cの直線、Dの負の傾きという判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点6.0000、Bの点2.4000、Cの点0.5000、Dの点-10.4678です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは12.0000・10.8000・6.0000mgの段差、Bは0.0000・2.4000・0.0000mg/minの三角形、Cはαが0.0000・0.5000・1.0000、Dは-9.8180・-10.4678・-11.1166の負の傾きを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：分率・符号・単位・分母の取り違え</h2>
+<p>罠を監査します。罠①は段2の40.0000%を40.0000 mgと読むことです。正しくは4.8000 mgです。罠②はDTGの符号で、dm/dtの-2.4000 mg/minを描く速度と読むことです。正しくは-dm/dtの2.4000 mg/minです。罠③はK/minとK/sの取り違えで、平均速度1.2000 mg/minを1.2000 mg/sと読むことです。正しくは0.0200 mg/sで60倍違います。罠④はαの分母にm0を使うことです。正しくは段損失で割って0.5000で、誤りは0.3000です。罠⑤は残渣50.0000%をそのまま灰分と断定することです。不活性ガス中では残渣は炭化物と灰分の和で、灰分はこの測定だけでは決まらず、酸化雰囲気では酸化で質量が増えることもあります。罠⑥は浮力の符号で、見かけの変化を-0.0080 mgと読むことです。正しくは見かけ増の0.0080 mgです。罠⑦は開始温度300.0000 °CをDTGピーク温度と読むことです。正しくは320.0000 °Cです。罠⑧は平均速度1.2000 mg/minをピーク速度と読むことです。三角形DTGでは正しくは2倍の2.4000 mg/minです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①%をmgに</td><td>40.0000（正4.8000）</td><td>%対mg</td></tr><tr><td>②DTGの符号</td><td>-2.4000（正2.4000）</td><td>mg/min、-dm/dt</td></tr><tr><td>③K/minとK/s</td><td>1.2000（正0.0200）</td><td>mg/s、60倍</td></tr><tr><td>④αの分母</td><td>0.3000（正0.5000）</td><td>段損失で割る</td></tr><tr><td>⑤残渣=灰分</td><td>50.0000（正0.0000）</td><td>灰分は未定</td></tr><tr><td>⑥浮力の符号</td><td>-0.0080（正0.0080）</td><td>見かけ増、mg</td></tr><tr><td>⑦開始とピーク</td><td>300.0000（正320.0000）</td><td>°C</td></tr><tr><td>⑧ピークと平均</td><td>1.2000（正2.4000）</td><td>mg/min、2倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tgaAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①40.0000対4.8000、②-2.4000対2.4000、③1.2000対0.0200、④0.3000対0.5000、⑤50.0000対0.0000、⑥-0.0080対0.0080、⑦300.0000対320.0000、⑧1.2000対2.4000。"></svg>
+<script type="application/json" id="scene-tgaAuditMap-trap">{"type": "tgaAuditMap", "m0Mg": 12, "loss1Mg": 1.2, "loss2Mg": 4.8, "residueMg": 6, "tStartC": 25, "tEndC": 600, "betaKmin": 10, "step2StartC": 300, "step2EndC": 340, "dtgPeakC": 320, "mMidMg": 8.4, "rhoSample": 1200, "volM3": 1e-08, "dRhoGas": 0.8, "beta1": 5, "tp1": 580, "beta2": 10, "tp2": 593, "beta3": 20, "tp3": 606, "rGas": 8.314, "phase": "trap"}</script>
+<p>⑦ 罠の監査を監査します。決め手は「誤りと正しい値の対」ことです。分率・符号・単位・分母という取り違えの種類の往復という判定が監査点です。監査の手順は「単位と符号と分母を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは40.0000・0.3000、正しい値は4.8000・0.5000です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ %をmgと読んで40.0000（正4.8000）、DTG符号で-2.4000（正2.4000）、K/minとK/sで1.2000mg/s（正0.0200mg/s）、αの分母で0.3000（正0.5000）、残渣=灰分とみなして50.0000（正0.0000）、浮力符号で-0.0080mg（正0.0080mg）、開始とピークで300.0000°C（正320.0000°C）、ピークと平均で1.2000mg/min（正2.4000mg/min）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：残渣と分率から元の量へ戻る</h2>
+<p>逆算測定を監査します。残渣6.0000 mgと残渣率50.0000%からはm0=6.0000/0.5000=12.0000 mgへ戻ります。段1後のプラトー10.8000 mgと残渣6.0000 mgからは段2損失4.8000 mgへ戻ります。α=0.5000と段損失4.8000 mgからは中点質量8.4000 mgへ戻ります。ブランク補正では、見かけ増0.0080 mgを引くと補正後の残渣は5.9920 mgです。戻した量から分率と段差へ往復することが監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>m0の逆算</td><td>m0=12.0000 mg</td><td>残渣6.0000 mgと50.0000%から</td></tr><tr><td>損失と中点の逆算</td><td>損失2=4.8000 mg、中点8.4000 mg</td><td>プラトーとαから</td></tr><tr><td>ブランク補正</td><td>補正後残渣5.9920 mg</td><td>見かけ増0.0080 mgを引く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tgaAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測った残渣6.0000・残渣率50.0000・α0.5000、逆算m0 12.0000・損失2 4.8000・中点8.4000、段1後10.8000・補正後残渣5.9920・全損失6.0000。"></svg>
+<script type="application/json" id="scene-tgaAuditMap-inverse">{"type": "tgaAuditMap", "m0Mg": 12, "loss1Mg": 1.2, "loss2Mg": 4.8, "residueMg": 6, "tStartC": 25, "tEndC": 600, "betaKmin": 10, "step2StartC": 300, "step2EndC": 340, "dtgPeakC": 320, "mMidMg": 8.4, "rhoSample": 1200, "volM3": 1e-08, "dRhoGas": 0.8, "beta1": 5, "tp1": 580, "beta2": 10, "tp2": 593, "beta3": 20, "tp3": 606, "rGas": 8.314, "phase": "inverse"}</script>
+<p>⑧ 逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。残渣と分率からm0へ戻る往復という判定が監査点です。監査の手順は「残渣・分率・αを分けたか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算のm0は12.0000 mg、補正後残渣は5.9920 mgです。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 残渣6.0000mgと50.0000%からm0=12.0000mg、段2損失4.8000mg、中点8.4000mg、補正後残渣5.9920mgを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：時間と速度は動くが分率は動かない</h2>
+<p>変化と極限を監査します。βを20.0000 K/minへ2倍にすると、全体の時間は28.7500 minへ半分になります。段2の温度幅40.0000 Kが同じという理想化では、段2の時間は2.0000 min、平均速度は2.4000 mg/min、三角形DTGのピークは4.8000 mg/min、m0に対して40.0000 %/minです。質量分率は10.0000・40.0000・50.0000%のままです。ただし実際にはKissingerの監査で見たように、βが大きいほどDTGピーク温度Tpは高温側へずれ、段の位置と幅も変わり得るため、同じ温度幅という前提は理想化の監査だと明記します。β→0では時間は限りなく長くなり、速度は0へ近づきますが、分率そのものは段差で決まります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>βを2倍</td><td>全体28.7500 min、段2 2.0000 min</td><td>同じ温度幅の理想化</td></tr><tr><td>速度の変化</td><td>平均2.4000、ピーク4.8000 mg/min</td><td>ピークは40.0000 %/min</td></tr><tr><td>分率の不変性</td><td>10.0000・40.0000・50.0000%</td><td>Tpのずれに注意</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tgaAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。全体28.7500・段2 2.0000・段2ΔT40.0000、平均2.4000・ピーク4.8000・ピーク40.0000%/min、分率10.0000・40.0000・50.0000。"></svg>
+<script type="application/json" id="scene-tgaAuditMap-vary">{"type": "tgaAuditMap", "m0Mg": 12, "loss1Mg": 1.2, "loss2Mg": 4.8, "residueMg": 6, "tStartC": 25, "tEndC": 600, "betaKmin": 10, "step2StartC": 300, "step2EndC": 340, "dtgPeakC": 320, "mMidMg": 8.4, "rhoSample": 1200, "volM3": 1e-08, "dRhoGas": 0.8, "beta1": 5, "tp1": 580, "beta2": 10, "tp2": 593, "beta3": 20, "tp3": 606, "rGas": 8.314, "phase": "vary"}</script>
+<p>⑨ 変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。分率の不変性と、Tpがずれる注意の往復という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：質量段差とDTGと転化率αが水分・分解・残渣を切り分けます。段差が分率を、DTGが速度を、段損失で割ったαが段の中の進行を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ β2倍で全体28.7500min・段2 2.0000min・平均2.4000mg/min・ピーク4.8000mg/min、分率10.0000・40.0000・50.0000%不変を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：熱重量測定（TGA）を監査しました。②質量分率と段差では、段差をm0で割って分率にすることを見ました。③昇温速度と時間では、温度幅をβで割って時間にすることを見ました。④DTGと転化率αでは、速度の符号とαの分母を切り分けることを見ました。⑤浮力・ブランク補正とKissingerでは、見かけの増減とピーク温度のずれを見ました。⑥グラフでは、段差・三角形・直線・負の傾きの形を見ました。⑦罠では、分率・符号・単位・分母など8つの取り違えを数値で見ました。⑧逆算では、残渣と分率から元の量へ戻る往復を見ました。⑨変化と極限では、時間と速度は動くが分率は動かないことを見ました。質量段差とDTGと転化率αが水分・分解・残渣を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="dsc-audit-map.html">組み合わせ問題OK：切り分けマップ第222問 示差走査熱量測定（DSC）の監査——熱流Φと積分エンタルピーがガラス転移・融解・結晶化度を切り分ける：切り分けマップ→熱流と昇温速度の監査→ガラス転移の段差とΔCpの監査→融解ピーク面積とΔHの監査→冷結晶化を引いた結晶化度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OKとは違い、OKはDSCの熱流と積分エンタルピーによる段差・融解・結晶化度の切り分けの監査で、本問はTGAの質量段差とDTGと転化率αによる水分・分解・残渣の切り分けの監査です）</p>
+<p>前問：<a href="dsc-audit-map.html">組み合わせ問題OK：切り分けマップ第222問 示差走査熱量測定（DSC）の監査——熱流Φと積分エンタルピーがガラス転移・融解・結晶化度を切り分ける：切り分けマップ→熱流と昇温速度の監査→ガラス転移の段差とΔCpの監査→融解ピーク面積とΔHの監査→冷結晶化を引いた結晶化度の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTgaAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
