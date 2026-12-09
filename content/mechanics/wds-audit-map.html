@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OE：切り分けマップ第216問 波長分散型X線分光（WDS）の監査——ブラッグ角と分光結晶とローランド円が波長と元素と微量定量を切り分ける：切り分けマップ→波長とブラッグ角の監査→分光結晶と走査範囲の監査→ピーク分離と分解能の監査→計数統計と定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OE：切り分けマップ第216問 波長分散型X線分光（WDS）の監査——ブラッグ角と分光結晶とローランド円が波長と元素と微量定量を切り分ける：切り分けマップ→波長とブラッグ角の監査→分光結晶と走査範囲の監査→ピーク分離と分解能の監査→計数統計と定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>波長分散型X線分光（WDS）を監査します。設定はモデル値として明記します。hc=1240 eV・nmとしてλ[Å]=12.4/E[keV]、特性線はS Kα2.3100・Mo Lα2.2900・Fe Kα6.4000・Fe Kβ7.0600・Cu Kα8.0400・Al Kα1.4900・Si Kα1.7400 keV、分光結晶の2dはLiF4.0280・PET8.7420・TAP25.7500 Å、ローランド円半径はR=140.0000 mmでL=2R sinθ、角度FWHMは0.0300°、走査範囲はθ15.0000°から65.0000°、計数はピークP=25000・等時間の背景B=2500カウント、不感時間τ=1.0000 µsの非麻痺モデルで観測率20000.0000 cpsです。求めるものは、(1) 波長とブラッグ角、(2) 分光結晶と走査範囲、(3) ピーク分離と分解能、(4) 計数統計と定量、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、S/PETのθは<strong>37.8824°</strong>、S-Moの分離比は<strong>13.0114</strong>で分離でき、FeのΔEは<strong>6.1078 eV</strong>、正味の相対σは<strong>0.7370%</strong>、逆算したエネルギーは<strong>6.4000 keV</strong>です。核心は、<strong>ブラッグ角と分光結晶とローランド円が波長と元素と微量定量を切り分ける</strong>という切り分けです。ODとは違い、ODはEDSのエネルギー振り分けで元素と組成と空間分解能を読み取る監査で、本問はWDSのブラッグ回折による波長振り分けで波長と元素と微量定量を読み取る監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「EDSで未分離ならWDSでも未分離」</strong>という思い込みです。S-Moの分離比はEDSで0.1538、WDSのPETで13.0114です。2つ目は、<strong>「どの結晶でも測れる」</strong>という思い込みです。SはLiFでsinθ=1.3327となり測れません。3つ目は、<strong>「検出器角2θがブラッグ角」</strong>という思い込みです。Fe/LiFでは2θ=57.5025°、θ=28.7513°です。</p>
+
+<p><strong>モデルの明記：</strong>hc=1240 eV・nm、特性線エネルギー、分光結晶の2d、ローランド円半径、角度FWHM、走査範囲、等時間背景、k比補正係数、不感時間はすべてモデルで、普遍定数ではありません。θが位置を決め、2dが結晶を決め、Lが分離を決め、σが定量を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>S/PETのθ</td><td>37.8824°</td><td>L=171.9321 mm</td></tr><tr><td>S-Mo分離比</td><td>13.0114</td><td>PET、Δθ0.3903°</td></tr><tr><td>FeのΔE</td><td>6.1078 eV</td><td>LiF、E/ΔE1047.8390</td></tr><tr><td>正味の相対σ</td><td>0.7370%</td><td>σ165.8312カウント</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="eds-audit-map.html">組み合わせ問題OD：切り分けマップ第215問 エネルギー分散型X線分光（EDS）の監査——過電圧と特性X線エネルギーと計数統計が元素と組成と空間分解能を切り分ける：切り分けマップ→過電圧と励起の監査→特性X線ピークと分解能の監査→計数統計と定量の監査→相互作用体積と吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（ODとは違い、ODはEDSのエネルギー振り分けの監査で、本問はWDSのブラッグ回折による波長振り分けの監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で波長とブラッグ角を監査します。③で分光結晶と走査範囲を監査します。④でピーク分離と分解能を監査します。⑤で計数統計と定量を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。θ・2d・L・σという橋渡し量が8つの監査をつなぎます。θ→2d→L→σと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②波長とブラッグ角の監査</td><td>λ=12.4/E、2d sinθ=λ</td><td>θ=37.8824°</td></tr>
+<tr><td>③分光結晶と走査範囲の監査</td><td>sinθ=λ/(2d)</td><td>走査11.8942 keVから</td></tr>
+<tr><td>④ピーク分離と分解能の監査</td><td>Δθ/FWHM</td><td>比13.0114</td></tr>
+<tr><td>⑤計数統計と定量の監査</td><td>σ=√(P+B)、k比補正</td><td>相対σ0.7370%</td></tr>
+<tr><td>⑥グラフの監査</td><td>減少・増加・減少・増加</td><td>ΔE6.1078 eV</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>74.1575対28.7513</td></tr>
+<tr><td>⑧逆算測定</td><td>λ=2d・L/(2R)</td><td>逆算6.4000 keV</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Rを下げればΔLも下がる</td><td>ΔL1.0726 mm</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-wdsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。ブラッグ角37.8824、走査範囲11.8942、分離比13.0114、相対σ0.7370、グラフ6.1078、罠74.1575、逆算6.4000、変化1.0726と橋渡し量の棒（θ・2d・L・σ）。"></svg>
+<script type="application/json" id="scene-wdsAuditMap-map">{"type": "wdsAuditMap", "rMm": 140, "dThetaDeg": 0.03, "scanMinDeg": 15, "scanMaxDeg": 65, "tauUs": 1, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 波長とブラッグ角の監査：λ=12.4/Eと2d sinθ=λが位置を決める</h2>
+<p>波長とブラッグ角を監査します。hc=1240 eV・nmのモデルではλ[Å]=12.4/E[keV]で、S Kα2.3100 keVは5.3680 Å、Mo Lα2.2900 keVは5.4148 Å、Fe Kα6.4000 keVは1.9375 Å、Fe Kβ7.0600 keVは1.7564 Å、Cu Kα8.0400 keVは1.5423 Å、Al Kα1.4900 keVは8.3221 Å、Si Kα1.7400 keVは7.1264 Åです。ブラッグ条件nλ=2d sinθ（n=1）から、SはPET（2d=8.7420 Å）でθ=37.8824°、MoはPETで38.2728°、Fe KαはLiF（2d=4.0280 Å）で28.7513°、Cu KαはLiFで22.5129°、Fe KβはLiFで25.8516°、Al KαはTAP（2d=25.7500 Å）で18.8560°、Si KαはPETで54.6067°・TAPで16.0666°です。ローランド円のモデルL=2R sinθ（R=140.0000 mm）では、S/PETでL=171.9321 mm、Mo/PETで173.4337 mm、Fe/LiFで134.6822 mm、Cu/LiFで107.2097 mm、Fe Kβ/LiFで122.0915 mm、Al/TAPで90.4933 mm、Si/PETで228.2547 mm、Si/TAPで77.4914 mmです。θは結晶面との角で、検出器側の角2θとは別です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>波長λ</td><td>S5.3680・Mo5.4148・Fe Kα1.9375・Fe Kβ1.7564 Å</td><td>Cu1.5423・Al8.3221・Si7.1264 Å、λ=12.4/E</td></tr><tr><td>ブラッグ角θ</td><td>S/PET37.8824°・Mo/PET38.2728°・Fe/LiF28.7513°</td><td>Cu/LiF22.5129°・Fe Kβ/LiF25.8516°・Al/TAP18.8560°</td></tr><tr><td>ローランド円L</td><td>S171.9321・Mo173.4337・Fe134.6822 mm</td><td>Cu107.2097・Si/PET228.2547・Si/TAP77.4914 mm、L=2R sinθ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-wdsAuditMap-bragg" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="波長とブラッグ角の監査。λはAl8.3221・S5.3680・Fe1.9375Å、θは37.8824・28.7513・22.5129°、Lは171.9321・134.6822・107.2097mm。"></svg>
+<script type="application/json" id="scene-wdsAuditMap-bragg">{"type": "wdsAuditMap", "rMm": 140, "dThetaDeg": 0.03, "scanMinDeg": 15, "scanMaxDeg": 65, "tauUs": 1, "phase": "bragg"}</script>
+<p>波長とブラッグ角の監査を監査します。決め手は「λ=12.4/Eと2d sinθ=λが位置を決める」ことです。θ=37.8824°とL=171.9321 mmという判定が監査点です。監査の手順は「2dを使い、θと2θを分けたか」です。次の③では、分光結晶と走査範囲を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：S/PETのθは37.8824°、Lは171.9321 mmです。次の③では、分光結晶と走査範囲を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② λはS5.3680・Mo5.4148・Fe Kα1.9375・Fe Kβ1.7564・Cu1.5423・Al8.3221・Si7.1264Å、θはS/PET37.8824°・Mo/PET38.2728°・Fe/LiF28.7513°・Cu/LiF22.5129°・Fe Kβ/LiF25.8516°・Al/TAP18.8560°・Si/PET54.6067°・Si/TAP16.0666°、Lは171.9321・173.4337・134.6822・107.2097・122.0915・90.4933・228.2547・77.4914mmを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 分光結晶と走査範囲の監査：sinθが1を超える結晶では測れない</h2>
+<p>分光結晶と走査範囲を監査します。分光結晶の2dはLiF4.0280 Å・PET8.7420 Å・TAP25.7500 Åのモデルです。sinθ=λ/(2d)が1を超えると解はなく、SはLiFでsinθ=1.3327、Moは1.3443、Alは2.0661となり、LiFでは測れません。結晶選びは好みではなく到達可能性の監査です。走査範囲θ=15.0000°から65.0000°のモデルでは、測れるエネルギーはLiFで11.8942 keVから3.3967 keV、PETで5.4804 keVから1.5651 keV、TAPで1.8606 keVから0.5313 keVへ下がります。θを上げるほどλが大きくEは下がります。θ→90°の極限のEmin=12.4/(2d)はLiFで3.0785 keV、PETで1.4184 keV、TAPで0.4816 keVです。2dが大きい結晶ほど低エネルギー側を受け持ちます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分光結晶2d</td><td>LiF4.0280・PET8.7420・TAP25.7500 Å</td><td>モデル値</td></tr><tr><td>LiFで不可能</td><td>sinθはS1.3327・Mo1.3443・Al2.0661</td><td>1を超えるため解なし</td></tr><tr><td>走査範囲</td><td>LiF11.8942→3.3967・PET5.4804→1.5651 keV</td><td>TAP1.8606→0.5313 keV、θ15°→65°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-wdsAuditMap-crystal" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="分光結晶と走査範囲の監査。2dは4.0280・8.7420・25.7500Å、LiFのsinθは1.3327・1.3443・2.0661、15°のEは11.8942・5.4804・1.8606keV。"></svg>
+<script type="application/json" id="scene-wdsAuditMap-crystal">{"type": "wdsAuditMap", "rMm": 140, "dThetaDeg": 0.03, "scanMinDeg": 15, "scanMaxDeg": 65, "tauUs": 1, "phase": "crystal"}</script>
+<p>分光結晶と走査範囲の監査を監査します。決め手は「sinθが1を超える結晶では測れない」ことです。sinθ=1.3327と走査範囲11.8942 keVから3.3967 keVという判定が監査点です。監査の手順は「λと2dの大小を言ったか」です。次の④では、ピーク分離と分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：LiFの走査範囲は11.8942 keVから3.3967 keV、Sのsinθは1.3327です。次の④では、ピーク分離と分解能を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 2dはLiF4.0280・PET8.7420・TAP25.7500Å、LiFのsinθはS1.3327・Mo1.3443・Al2.0661で測れず、走査範囲はLiF11.8942→3.3967・PET5.4804→1.5651・TAP1.8606→0.5313keV、Eminは3.0785・1.4184・0.4816keVを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ ピーク分離と分解能の監査：EDSで未分離でもWDSでは分離できる</h2>
+<p>ピーク分離と分解能を監査します。SとMoはPETでΔθ=0.3903°、ΔL=1.5016 mm離れ、角度FWHM=0.0300°のモデルに対する分離比は13.0114で、はっきり分離できます。ODのEDSでは分離比0.1538で未分離でした。同じ線の組でも、エネルギーで分けるか波長で分けるかで結論が変わります。TAPではΔθ=0.1067°、ΔL=0.5098 mm、分離比3.5560で、まだ分離できますがPETより小さくなります。エネルギー分解能はΔE=E cotθ・Δθ(rad)で、Fe/LiFではΔE=6.1078 eV、E/ΔE=1047.8390、EDSのFWHM130.0000 eVに対して21.2842倍細かくなります。S/PETではΔE=1.5547 eV、E/ΔE=1485.8444です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>S-Mo分離（PET）</td><td>Δθ0.3903°・ΔL1.5016 mm・比13.0114</td><td>EDSの比0.1538と対照</td></tr><tr><td>S-Mo分離（TAP）</td><td>Δθ0.1067°・ΔL0.5098 mm・比3.5560</td><td>分離できるがPETより小さい</td></tr><tr><td>分解能</td><td>Fe ΔE6.1078 eV・E/ΔE1047.8390</td><td>S ΔE1.5547 eV・1485.8444、EDS比21.2842倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-wdsAuditMap-separation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ピーク分離と分解能の監査。Δθは0.3903・0.1067・0.0300°、分離比は13.0114・3.5560・0.1538、ΔEは6.1078・1.5547・130.0000eV。"></svg>
+<script type="application/json" id="scene-wdsAuditMap-separation">{"type": "wdsAuditMap", "rMm": 140, "dThetaDeg": 0.03, "scanMinDeg": 15, "scanMaxDeg": 65, "tauUs": 1, "phase": "separation"}</script>
+<p>ピーク分離と分解能の監査を監査します。決め手は「EDSで未分離でもWDSでは分離できる」ことです。分離比13.0114とΔE=6.1078 eVという判定が監査点です。監査の手順は「ΔθをFWHMで割ったか」です。次の⑤では、計数統計と定量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：S-Moの分離比は13.0114、FeのΔEは6.1078 eVです。次の⑤では、計数統計と定量を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ S-MoはPETでΔθ0.3903°・ΔL1.5016mm・比13.0114、TAPでΔθ0.1067°・ΔL0.5098mm・比3.5560、EDS比0.1538、Fe ΔE6.1078eV・E/ΔE1047.8390・EDS比21.2842倍、S ΔE1.5547eV・E/ΔE1485.8444を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 計数統計と定量の監査：σは√(P+B)、組成はk比に補正が要る</h2>
+<p>計数統計と定量を監査します。ピークP=25000カウント、等時間の背景B=2500カウントのモデルでは正味は22500カウント、σ=√(P+B)=165.8312カウント、相対σは0.7370%、3σは497.4937カウントです。背景を引いても背景の揺らぎは消えません。定量では、試料の正味率225.0000 cpsと標準450.0000 cpsのk比は0.5000です。Sの例ではk比0.1250に補正係数1.1200のモデルを掛けて14.0000 wt%となります。k比そのままは組成ではありません。不感時間τ=1.0000 µsの非麻痺モデルでは、観測率20000.0000 cpsに対する真の率は20408.1633 cpsです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>正味とσ</td><td>正味22500・σ165.8312・相対0.7370%</td><td>P25000・B2500、3σ497.4937</td></tr><tr><td>k比と組成</td><td>k比0.5000、Sは0.1250×1.1200=14.0000 wt%</td><td>225.0000 cpsと450.0000 cps、補正はモデル</td></tr><tr><td>不感時間</td><td>観測20000.0000 cps→真20408.1633 cps</td><td>τ=1.0000 µs、非麻痺モデル</td></tr>
+</table>
+<svg class="fig" data-scene="scene-wdsAuditMap-counts" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="計数統計と定量の監査。P25000.0000・B2500.0000・正味22500.0000、σ165.8312・相対0.7370・3σ497.4937、k比0.5000・組成14.0000・真の率20408.1633。"></svg>
+<script type="application/json" id="scene-wdsAuditMap-counts">{"type": "wdsAuditMap", "rMm": 140, "dThetaDeg": 0.03, "scanMinDeg": 15, "scanMaxDeg": 65, "tauUs": 1, "phase": "counts"}</script>
+<p>計数統計と定量の監査を監査します。決め手は「σは√(P+B)、組成はk比に補正が要る」ことです。σ=165.8312と14.0000 wt%という判定が監査点です。監査の手順は「背景の揺らぎと補正を入れたか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：正味のσは165.8312、相対σは0.7370%です。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 正味22500・σ165.8312・相対0.7370%・3σ497.4937、k比225.0000/450.0000=0.5000、S組成0.1250×1.1200=14.0000wt%、真の率20408.1633cpsを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：減少・増加・減少・増加の形</h2>
+<p>グラフを監査します。AはE-θ図（LiF）で、θ=15.0000°で11.8942 keV、35.0000°で5.3671 keV、65.0000°で3.3967 keVと減少し、破線はE一定の誤りの線です。BはL-θ図で、15.0000°で72.4693 mm、40.0000°で179.9805 mm、65.0000°で253.7662 mmと増加し、破線はL一定の誤りの線です。Cは分離比-FWHM図で、FWHM0.0100°で39.0342、0.0300°で13.0114、0.1000°で3.9034と減少し、破線は分離比一定の誤りの線です。Dは真の率-観測率図で、観測率20000.0000 cpsで20408.1633 cps、50000.0000 cpsで52631.5789 cps、100000.0000 cpsで111111.1111 cpsと上に曲がって増加し、破線は損失なしの誤りの線です。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: E-θ（LiF）</td><td>11.8942・5.3671・3.3967 keV</td><td>減少、破線はE一定の誤り</td></tr><tr><td>B: L-θ</td><td>72.4693・179.9805・253.7662 mm</td><td>増加、破線はL一定の誤り</td></tr><tr><td>C: 分離比-FWHM</td><td>39.0342・13.0114・3.9034</td><td>減少、破線は分離比一定の誤り</td></tr><tr><td>D: 真の率-観測率</td><td>20408.1633・52631.5789・111111.1111 cps</td><td>増加、破線は損失なしの誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-wdsAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。AはE（11.8942・5.3671・3.3967）、BはL（72.4693・179.9805・253.7662）、Cは分離比（39.0342・13.0114・3.9034）、Dは真の率（20408.1633・52631.5789・111111.1111）。"></svg>
+<script type="application/json" id="scene-wdsAuditMap-graph">{"type": "wdsAuditMap", "rMm": 140, "dThetaDeg": 0.03, "scanMinDeg": 15, "scanMaxDeg": 65, "tauUs": 1, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。A・Cの減少、B・Dの増加の判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点5.3671 keV、Bの点179.9805 mm、Cの点13.0114、Dの点52631.5789 cpsです。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ AはE11.8942・5.3671・3.3967keVの減少、BはL72.4693・179.9805・253.7662mmの増加、Cは分離比39.0342・13.0114・3.9034の減少、Dは真の率20408.1633・52631.5789・111111.1111cpsの増加を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：2d・2θ・結晶・高次・統計の取り違え</h2>
+<p>罠を監査します。罠①は2dではなくdで計算することです。Feのθは74.1575°ではなく28.7513°です。罠②は検出器角2θをブラッグ角とみなすことです。正しくは57.5025°ではなく28.7513°です。罠③はEDSで未分離だからWDSでも未分離とみなすことです。正しくは分離比は0.1538ではなく13.0114です。罠④はどの結晶でも測れるとみなすことです。SはLiFで必要なsinθが1.3327となり、上限1.0000を超えて測れません。罠⑤は高次回折を新元素とみなすことです。Fe Kαの2次は見かけ12.8000 keVですが、正しくは6.4000 keVの2次です。罠⑥はσを√正味だけとみなすことです。正しくは150.0000ではなく165.8312です。罠⑦はk比そのままが組成だとみなすことです。正しくは12.5000 wt%ではなく補正後の14.0000 wt%です。罠⑧は2dが大きいほど分離も大きいとみなすことです。TAPのΔLは0.5098 mmで、PETの1.5016 mmより小さくなります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①dで計算</td><td>74.1575（正28.7513）</td><td>°、Feのθ</td></tr><tr><td>②検出器角2θ</td><td>57.5025（正28.7513）</td><td>°、ブラッグ角</td></tr><tr><td>③EDSでも未分離</td><td>0.1538（正13.0114）</td><td>分離比</td></tr><tr><td>④LiFでS可</td><td>1.3327（正1.0000）</td><td>必要なsinθと上限</td></tr><tr><td>⑤2次は新元素</td><td>12.8000（正6.4000）</td><td>keV、見かけのエネルギー</td></tr><tr><td>⑥σは√正味</td><td>150.0000（正165.8312）</td><td>カウント、σ</td></tr><tr><td>⑦k比=組成</td><td>12.5000（正14.0000）</td><td>wt%、S組成</td></tr><tr><td>⑧2d大が大分離</td><td>0.5098（正1.5016）</td><td>mm、TAPとPETのΔL</td></tr>
+</table>
+<svg class="fig" data-scene="scene-wdsAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①74.1575対28.7513、②57.5025対28.7513、③0.1538対13.0114、④1.3327対1.0000、⑤12.8000対6.4000、⑥150.0000対165.8312、⑦12.5000対14.0000、⑧0.5098対1.5016。"></svg>
+<script type="application/json" id="scene-wdsAuditMap-trap">{"type": "wdsAuditMap", "rMm": 140, "dThetaDeg": 0.03, "scanMinDeg": 15, "scanMaxDeg": 65, "tauUs": 1, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。2d・2θ・結晶・高次・統計という取り違えの種類の往復が監査点です。監査の手順は「2dとsinθと背景を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは74.1575・12.8000、正しい値は28.7513・6.4000です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ dで計算74.1575°（正28.7513°）、検出器角2θ57.5025°（正28.7513°）、EDSでも未分離0.1538（正13.0114）、LiFでS可1.3327（正1.0000）、2次は新元素12.8000keV（正6.4000keV）、σは√正味150.0000（正165.8312）、k比=組成12.5000wt%（正14.0000wt%）、2d大が大分離0.5098mm（正1.5016mm）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：Lから波長と元素へ戻る</h2>
+<p>逆算測定を監査します。LiFでL=134.6822 mmと測られたら、λ=2d・L/(2R)からλ=1.9375 Å、E=12.4/λから6.4000 keVへ戻り、Fe Kαと同定されます。位置から波長へ、波長から元素へ戻る往復が監査です。ただし同じθには高次回折も重なります。Fe Kαの2次（n=2）はλ/2の1次と同じθに現れ、n=1と誤認すると見かけのエネルギーは12.8000 keVとなります。新元素ではなく高次回折であり、パルス高さ弁別で分ける必要があります。丸めた表示から判定せず、厳密な値で往復を見ることが監査です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>波長の逆算</td><td>λ=4.0280×134.6822/280.0000=1.9375 Å</td><td>LiF、R=140.0000 mm</td></tr><tr><td>エネルギーの逆算</td><td>E=12.4/1.9375=6.4000 keV</td><td>Fe Kαと同定</td></tr><tr><td>高次回折</td><td>2次は見かけ12.8000 keV</td><td>パルス高さ弁別が要る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-wdsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測ったL134.6822・2R280.0000・2d4.0280、逆算λ1.9375・E6.4000・θ28.7513、Fe6.4000・2次見かけ12.8000・Cu8.0400keV。"></svg>
+<script type="application/json" id="scene-wdsAuditMap-inverse">{"type": "wdsAuditMap", "rMm": 140, "dThetaDeg": 0.03, "scanMinDeg": 15, "scanMaxDeg": 65, "tauUs": 1, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。Lから波長と元素へ戻る往復が監査点です。監査の手順は「高次回折の重なりを言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算の波長は1.9375 Å、エネルギーは6.4000 keVです。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ L134.6822mmからλ1.9375Å・E6.4000keVでFe Kα、2次回折の見かけ12.8000keVにはパルス高さ弁別が要ることを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：RとFWHMとθの端が答えを動かす</h2>
+<p>変化と極限を監査します。ローランド円半径をR=140.0000 mmから100.0000 mmへ小さくすると、S-MoのΔLは1.5016 mmから1.0726 mmへ小さくなります。Δθそのものは0.3903°のままです。角度FWHMを0.0300°から0.1000°へ広げると、分離比は13.0114から3.9034へ下がり、FeのΔEは6.1078 eVから20.3594 eVへ広がります。それでも分離比は1を超え、SとMoは分離できます。θ→90°ではEminはLiF3.0785 keV・PET1.4184 keV・TAP0.4816 keVへ近づきます。θ→0ではλ→0、Eは形式的に発散しますが、走査は15.0000°で止まるモデルです。どの量を動かしても、θ・2d・L・σという橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Rの変化</td><td>ΔL1.5016→1.0726 mm</td><td>R140.0000→100.0000 mm、Δθ0.3903°</td></tr><tr><td>FWHMの変化</td><td>分離比13.0114→3.9034、ΔE20.3594 eV</td><td>FWHM0.0300°→0.1000°</td></tr><tr><td>θの極限</td><td>EminはLiF3.0785・PET1.4184・TAP0.4816 keV</td><td>θ→90°、θ→0ではEは形式的に発散</td></tr>
+</table>
+<svg class="fig" data-scene="scene-wdsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。ΔLは1.5016・1.0726・Δθ0.3903、分離比13.0114・3.9034・ΔE20.3594、Emin3.0785・1.4184・0.4816keV。"></svg>
+<script type="application/json" id="scene-wdsAuditMap-vary">{"type": "wdsAuditMap", "rMm": 140, "dThetaDeg": 0.03, "scanMinDeg": 15, "scanMaxDeg": 65, "tauUs": 1, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。分離比3.9034という判定と、Emin3.0785 keVの往復が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：ブラッグ角と分光結晶とローランド円が波長と元素と微量定量を切り分けます。θが位置を決め、2dが結晶を決め、Lが分離を決め、σが定量を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Rを小さくするとΔL1.5016→1.0726mm、FWHM0.1000°で分離比3.9034・Fe ΔE20.3594eV、θ→90°でEmin3.0785・1.4184・0.4816keV、θ→0ではEは形式的に発散するが走査は15.0000°で止まることを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：波長分散型X線分光（WDS）を監査しました。②波長とブラッグ角では、λ=12.4/Eと2d sinθ=λが位置を決めることを見ました。③分光結晶と走査範囲では、sinθが1を超える結晶では測れないことを見ました。④ピーク分離と分解能では、EDSで未分離でもWDSでは分離できることを見ました。⑤計数統計と定量では、σは√(P+B)で組成はk比に補正が要ることを見ました。⑥グラフでは、減少・増加の形を見ました。⑦罠では、2d・2θ・結晶・高次・統計など8つの取り違えを数値で見ました。⑧逆算では、Lから波長と元素へ戻る往復を見ました。⑨変化と極限では、RとFWHMとθの端が答えを動かすことを見ました。ブラッグ角と分光結晶とローランド円が波長と元素と微量定量を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="eds-audit-map.html">組み合わせ問題OD：切り分けマップ第215問 エネルギー分散型X線分光（EDS）の監査——過電圧と特性X線エネルギーと計数統計が元素と組成と空間分解能を切り分ける：切り分けマップ→過電圧と励起の監査→特性X線ピークと分解能の監査→計数統計と定量の監査→相互作用体積と吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（ODとは違い、ODはEDSのエネルギー振り分けの監査で、本問はWDSのブラッグ回折による波長振り分けの監査です）</p>
+<p>前問：<a href="eds-audit-map.html">組み合わせ問題OD：切り分けマップ第215問 エネルギー分散型X線分光（EDS）の監査——過電圧と特性X線エネルギーと計数統計が元素と組成と空間分解能を切り分ける：切り分けマップ→過電圧と励起の監査→特性X線ピークと分解能の監査→計数統計と定量の監査→相互作用体積と吸収の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboWdsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
