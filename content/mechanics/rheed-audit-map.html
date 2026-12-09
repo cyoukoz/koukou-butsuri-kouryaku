@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OB：切り分けマップ第213問 反射高速電子線回折（RHEED）の監査——すれすれ入射と垂直成分と層成長がストリークと振動を切り分ける：切り分けマップ→波長とすれすれ入射の監査→ストリーク間隔と表面格子の監査→垂直成分と表面感度の監査→RHEED振動と層成長の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OB：切り分けマップ第213問 反射高速電子線回折（RHEED）の監査——すれすれ入射と垂直成分と層成長がストリークと振動を切り分ける：切り分けマップ→波長とすれすれ入射の監査→ストリーク間隔と表面格子の監査→垂直成分と表面感度の監査→RHEED振動と層成長の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>反射高速電子線回折（RHEED）を監査します。設定はモデル値として明記します。定数はh=6.63×10⁻³⁴ J・s、m=9.11×10⁻³¹ kg、e=1.60×10⁻¹⁹ C、c=3.00×10⁸ m/s、電子エネルギーはE=10.0000 keV、すれすれ入射角θiは<strong>表面から測る</strong>約束で（法線から測る約束とは逆です）基準はθi=2.0000°、正方形の表面格子はa=0.4000 nm、層間隔はd=0.2000 nm、スクリーン距離はL=300.0000 mm、内ポテンシャルのモデル値はV0=10.0000 eV、ビーム径のモデル値は0.1000 mmです。求めるものは、(1) 波長とすれすれ入射、(2) ストリーク間隔と表面格子、(3) 垂直成分と表面感度、(4) RHEED振動と層成長、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、10.0000 keVの波長は<strong>0.012279 nm</strong>、ストリーク間隔は<strong>9.2096 mm</strong>、θi=2.0000°の垂直エネルギーは<strong>12.1797 eV</strong>、振動周期は<strong>20.0000 s</strong>、逆算した格子は<strong>0.4000 nm</strong>です。核心は、<strong>すれすれ入射と垂直成分と層成長がストリークと振動を切り分ける</strong>という切り分けです。OAとは違い、OAは垂直入射に近い低速電子のスポットから表面格子と表面感度を読み取る監査で、本問はすれすれ入射の高速電子のストリークと振動から表面格子と層成長を読み取る監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「10.0000 keVだからバルクを見る」</strong>という思い込みです。θi=2.0000°では垂直成分は12.1797 eVしかありません。2つ目は、<strong>「再構成で周期が2倍ならストリークは遠くへ」</strong>という思い込みです。間隔は9.2096 mmから4.6048 mmへ狭くなります。3つ目は、<strong>「振動がなければ成長していない」</strong>という思い込みです。ステップフロー成長では成長が続いても振動は出ません。</p>
+
+<p><strong>モデルの明記：</strong>V0・ビーム径・段密度モデルはすべてモデル値で、普遍定数ではありません。波長は非相対論モデルλ=h/√(2meE)で計算し、その誤差も監査します。λとaがストリーク間隔を決め、θiが垂直成分を決め、成長速度が振動周期を決めます。表示は原則として小数4桁（波長だけ小数6桁）とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>波長λ</td><td>0.012279 nm</td><td>10.0000 keV、λ=h/√(2meE)</td></tr><tr><td>ストリーク間隔Δx</td><td>9.2096 mm</td><td>Δx=Lλ/a</td></tr><tr><td>垂直エネルギー</td><td>12.1797 eV</td><td>E sin²θi、θi=2.0000°（表面から）</td></tr><tr><td>振動周期</td><td>20.0000 s</td><td>成長速度0.0500 ML/s</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="leed-audit-map.html">組み合わせ問題OA：切り分けマップ第212問 低速電子線回折（LEED）の監査——波長と表面格子と侵入深さがスポット位置と表面感度を切り分ける：切り分けマップ→電子波長と回折条件の監査→2次元スポットとスクリーンの監査→侵入深さと表面感度の監査→I-V曲線と内ポテンシャルの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OAとは違い、OAは波長と表面格子と侵入深さの監査で、本問はすれすれ入射と垂直成分と層成長の監査です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で波長とすれすれ入射を監査します。③でストリーク間隔と表面格子を監査します。④で垂直成分と表面感度を監査します。⑤でRHEED振動と層成長を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。λ・Δx・E垂直・周期という橋渡し量が8つの監査をつなぎます。λ→Δx→E垂直→周期と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②波長とすれすれ入射の監査</td><td>λ=h/√(2meE)</td><td>λ=0.012279 nm</td></tr>
+<tr><td>③ストリークと格子の監査</td><td>Δx=Lλ/a</td><td>Δx=9.2096 mm</td></tr>
+<tr><td>④垂直成分と表面の監査</td><td>E垂直=E sin²θi</td><td>E垂直12.1797 eV</td></tr>
+<tr><td>⑤振動と層成長の監査</td><td>周期=1/成長速度</td><td>20.0000 s</td></tr>
+<tr><td>⑥グラフの監査</td><td>減少・減少・増加・山型</td><td>段密度0.2500</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>10000.0000対12.1797</td></tr>
+<tr><td>⑧逆算測定</td><td>a=Lλ/Δx</td><td>逆算0.4000 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>Eが上がればΔxは下がる</td><td>6.5122 mm</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-rheedAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。波長0.012279、ストリーク9.2096、垂直成分12.1797、振動20.0000、グラフ0.2500、罠12.1797、逆算0.4000、変化6.5122と橋渡し量の棒（λ・Δx・E垂直・周期）。"></svg>
+<script type="application/json" id="scene-rheedAuditMap-map">{"type": "rheedAuditMap", "eKev": 10, "thetaDeg": 2, "aNm": 0.4, "dNm": 0.2, "screenLMm": 300, "v0Ev": 10, "beamMm": 0.1, "rateMlS": 0.05, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 波長とすれすれ入射の監査：θiは表面から測る</h2>
+<p>波長とすれすれ入射を監査します。非相対論モデルλ=h/√(2meE)では、λは5.0000 keVで0.017366 nm、10.0000 keVで0.012279 nm、15.0000 keVで0.010026 nm、20.0000 keVで0.008683 nmです。10.0000 keVの速度は5.9267×10⁷ m/sで0.1976cです。相対論まで入れるとλは0.012220 nmと0.4843%短くなります。OAの100.0000 eVでは補正は0.0049%でしたが、ここでは約0.5000%あり、本問の数値は非相対論モデルの値で、実際のストリーク間隔は約0.4843%小さくなる、という限界を明記します。入射角θiは表面から測ります。法線から測る約束と取り違えると、θi=2.0000°が88.0000°のすれすれでない入射になってしまいます。波数はk=511.6824 /nm、表面格子のロッド間隔は2π/a=15.7080 /nmで、比は32.5747です。Ewald球がロッド間隔よりずっと大きいため、ロッドは球を長く切り、スポットではなくストリークとして現れる、というモデルで読みます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>波長λ</td><td>0.017366・0.012279・0.010026・0.008683 nm</td><td>5.0000・10.0000・15.0000・20.0000 keV</td></tr><tr><td>速度と相対論補正</td><td>0.1976c、補正0.4843%</td><td>λ相対論は0.012220 nm、OAは0.0049%</td></tr><tr><td>kとロッド間隔</td><td>511.6824・15.7080 /nm、比32.5747</td><td>球が大きくストリークになる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rheedAuditMap-wavelength" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="波長とすれすれ入射の監査。λは0.017366・0.012279・0.008683nm、E垂直は3.0459・12.1797・27.3905eV、kは511.6824・ロッド15.7080・比32.5747。"></svg>
+<script type="application/json" id="scene-rheedAuditMap-wavelength">{"type": "rheedAuditMap", "eKev": 10, "thetaDeg": 2, "aNm": 0.4, "dNm": 0.2, "screenLMm": 300, "v0Ev": 10, "beamMm": 0.1, "rateMlS": 0.05, "phase": "wavelength"}</script>
+<p>波長とすれすれ入射の監査を監査します。決め手は「θiは表面から測る」ことです。0.012279 nmと0.4843%という判定が監査点です。監査の手順は「角度の約束を言ったか」です。次の③では、ストリーク間隔と表面格子を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：λは10.0000 keVで0.012279 nm、kは511.6824 /nmです。次の③では、ストリーク間隔と表面格子を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② λは5.0000keVで0.017366・10.0000keVで0.012279・15.0000keVで0.010026・20.0000keVで0.008683nm、速度0.1976c、相対論補正0.4843%でλは0.012220nm、k=511.6824/nm、ロッド間隔15.7080/nm、比32.5747を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ ストリーク間隔と表面格子の監査：周期が大きいほど間隔は狭い</h2>
+<p>ストリーク間隔と表面格子を監査します。スクリーン距離L=300.0000 mmでは間隔はΔx=Lλ/aで、a=0.4000 nmでは9.2096 mm、角度では1.7589°です。表面が2倍周期に再構成してa'=0.8000 nmになると、半次のストリークが元の間に現れて間隔は4.6048 mmと狭くなります。方位を対角方向へ回すと周期はa√2=0.5657 nmとなり、間隔は6.5122 mmです。周期が0.2000 nmなら間隔は18.4192 mmです。実空間の周期が大きいほど間隔は狭い、というOAと同じ逆数の規則です。ストリーク幅も監査します。テラス幅Dのモデルでは幅はLλ/Dで、D=10.0000 nmで0.3684 mm（間隔の4.0000%）、20.0000 nmで0.1842 mm、50.0000 nmで0.0737 mm、100.0000 nmで0.0368 mmです。テラスが狭いほどストリークは太くなります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ストリーク間隔Δx</td><td>9.2096・4.6048・6.5122・18.4192 mm</td><td>a=0.4000・0.8000・0.5657・0.2000 nm</td></tr><tr><td>角度間隔</td><td>1.7589°</td><td>a=0.4000 nm、Δx/L</td></tr><tr><td>ストリーク幅</td><td>0.3684・0.1842・0.0737・0.0368 mm</td><td>D=10.0000・20.0000・50.0000・100.0000 nm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rheedAuditMap-streaks" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ストリーク間隔と表面格子の監査。Δxは9.2096・4.6048・6.5122mm、幅は0.3684・0.0737・0.0368mm、周期0.4000・0.8000nm・L300.0000mm。"></svg>
+<script type="application/json" id="scene-rheedAuditMap-streaks">{"type": "rheedAuditMap", "eKev": 10, "thetaDeg": 2, "aNm": 0.4, "dNm": 0.2, "screenLMm": 300, "v0Ev": 10, "beamMm": 0.1, "rateMlS": 0.05, "phase": "streaks"}</script>
+<p>ストリーク間隔と表面格子の監査を監査します。決め手は「周期が大きいほど間隔は狭い」ことです。4.6048 mmと9.2096 mmという判定が監査点です。監査の手順は「半次が間に出るか」です。次の④では、垂直成分と表面感度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：Δxはa=0.4000 nmで9.2096 mm、再構成では4.6048 mmです。次の④では、垂直成分と表面感度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Δxはa=0.4000nmで9.2096・0.8000nmで4.6048・対角0.5657nmで6.5122・0.2000nmで18.4192mm、角度1.7589°、幅はD=10.0000nmで0.3684・20.0000nmで0.1842・50.0000nmで0.0737・100.0000nmで0.0368mmを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 垂直成分と表面感度の監査：10keVでも垂直成分は12.1797eV</h2>
+<p>垂直成分と表面感度を監査します。垂直エネルギーはE垂直=E sin²θiで、θi=0.5000°で0.7615 eV、1.0000°で3.0459 eV、2.0000°で12.1797 eV、3.0000°で27.3905 eV、5.0000°で75.9612 eVです。全エネルギーは10000.0000 eVでも、表面を横切る成分は12.1797 eVしかないため、高速でも表面に敏感です。波数もk垂直=17.8575 /nm、k平行=511.3707 /nmと、ほとんどが平行成分です。0.2000 nmの1層をθi=2.0000°で横切る経路は5.7307 nmと長く、ビーム径0.1000 mmの足跡はθi=1.0000°で5.7299 mm、2.0000°で2.8654 mm、3.0000°で1.9107 mmと伸びます。鏡面反射のBraggモデル2d sinθ=nλでは、n=1でθ=1.7592°・E垂直=9.4241 eV、n=2で3.5200°・37.6963 eV、n=3で5.2842°・84.8167 eVです。θi=2.0000°では2d sinθi/λ=1.1368と、ちょうどBragg条件ではありません。内ポテンシャルV0=10.0000 eVのモデルでは内部のE垂直は3.0459 eVから13.0459 eVへ（内部角2.0699°）、12.1797 eVから22.1797 eVへ（2.6994°）、27.3905 eVから37.3905 eVへ（3.5057°）と増えます。V0は全エネルギーには小さいのにE垂直とは同程度で、屈折を無視できません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>垂直エネルギー</td><td>0.7615・3.0459・12.1797・27.3905・75.9612 eV</td><td>θi=0.5000・1.0000・2.0000・3.0000・5.0000°</td></tr><tr><td>Bragg条件</td><td>1.7592・3.5200・5.2842°</td><td>n=1・2・3、2.0000°では比1.1368</td></tr><tr><td>足跡と内部E垂直</td><td>足跡2.8654 mm、内部22.1797 eV</td><td>θi=2.0000°、V0=10.0000 eVモデル</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rheedAuditMap-depth" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="垂直成分と表面感度の監査。E垂直12.1797・内部22.1797・V0は10.0000eV、Bragg角1.7592・3.5200°・比1.1368、足跡5.7299・2.8654mm・経路5.7307nm。"></svg>
+<script type="application/json" id="scene-rheedAuditMap-depth">{"type": "rheedAuditMap", "eKev": 10, "thetaDeg": 2, "aNm": 0.4, "dNm": 0.2, "screenLMm": 300, "v0Ev": 10, "beamMm": 0.1, "rateMlS": 0.05, "phase": "depth"}</script>
+<p>垂直成分と表面感度の監査を監査します。決め手は「10keVでも垂直成分は12.1797eV」ことです。12.1797 eVと22.1797 eVという判定が監査点です。監査の手順は「V0をE垂直と比べたか」です。次の⑤では、RHEED振動と層成長を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：E垂直はθi=2.0000°で12.1797 eV、内部では22.1797 eVです。次の⑤では、RHEED振動と層成長を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ E垂直は0.5000°で0.7615・1.0000°で3.0459・2.0000°で12.1797・3.0000°で27.3905・5.0000°で75.9612eV、k垂直17.8575・k平行511.3707/nm、経路5.7307nm、足跡5.7299・2.8654・1.9107mm、Bragg角1.7592・3.5200・5.2842°、内部E垂直13.0459・22.1797・37.3905eVを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ RHEED振動と層成長の監査：1周期が1層</h2>
+<p>RHEED振動と層成長を監査します。成長速度0.0500 ML/sでは振動周期は20.0000 sで、0.0200 ML/sでは50.0000 s、0.1000 ML/sでは10.0000 sです。10周期は10層で厚さ2.0000 nm、時間は200.0000 sです。段密度のモデルθ(1-θ)では、被覆率0.2500で0.1875（最大の75.0000%）、0.5000で0.2500と最大、1.0000で0となります。強度は層が完成したときに最大、半分ほど覆われたときに最小になる、というモデルで読みます。振動が減衰するのは表面が粗くなり多層成長になるためで、ステップフロー成長では成長が続いても振動は出ません。成長様式も切り分けます。平坦な2次元表面ではストリークが出ますが、3次元島を透過するとスポットになり、縦間隔はΔz=Lλ/d=18.4192 mm、横間隔は9.2096 mmです。スポットが出たから平坦、とは言えません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>振動周期</td><td>50.0000・20.0000・10.0000 s</td><td>0.0200・0.0500・0.1000 ML/s</td></tr><tr><td>段密度モデル</td><td>0.1875・0.2500・0.0000</td><td>被覆率0.2500・0.5000・1.0000</td></tr><tr><td>透過スポット</td><td>Δz=18.4192 mm、Δx=9.2096 mm</td><td>3次元島ではスポット、平坦ではストリーク</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rheedAuditMap-oscillation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="RHEED振動と層成長の監査。周期は50.0000・20.0000・10.0000s、段密度は0.1875・0.2500・0.0000、厚さ2.0000nm・時間200.0000s・Δz18.4192mm。"></svg>
+<script type="application/json" id="scene-rheedAuditMap-oscillation">{"type": "rheedAuditMap", "eKev": 10, "thetaDeg": 2, "aNm": 0.4, "dNm": 0.2, "screenLMm": 300, "v0Ev": 10, "beamMm": 0.1, "rateMlS": 0.05, "phase": "oscillation"}</script>
+<p>RHEED振動と層成長の監査を監査します。決め手は「1周期が1層」ことです。20.0000 sと0.2500という判定が監査点です。監査の手順は「ステップフローを見たか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：周期は20.0000 s、段密度は被覆率0.5000で0.2500と最大です。次の⑥では、グラフを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 周期は0.0200ML/sで50.0000・0.0500ML/sで20.0000・0.1000ML/sで10.0000s、10周期は2.0000nm・200.0000s、段密度は被覆率0.2500で0.1875・0.5000で0.2500・1.0000で0.0000、透過Δz=18.4192mmを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：減少・減少・増加・山型の形</h2>
+<p>グラフを監査します。Aはλ-エネルギー図で、5.0000 keVで0.017366、10.0000 keVで0.012279、20.0000 keVで0.008683 nmと減少し、破線はλ一定の誤りの線です。BはΔx-周期図で、a=0.2000 nmで18.4192、0.4000 nmで9.2096、0.8000 nmで4.6048 mmと減少し、破線はΔx一定の誤りの線です。CはE垂直-θi図で、2.0000°で12.1797、3.0000°で27.3905、5.0000°で75.9612 eVと上に曲がって増加し、破線は直線で増えるとみなす誤りの線です。Dは段密度-被覆率図で、0.2500で0.1875、0.5000で0.2500、0.7500で0.1875と山型になり、破線は段密度一定の誤りの線です。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: λ-エネルギー</td><td>0.017366・0.012279・0.008683 nm</td><td>減少、破線はλ一定の誤り</td></tr><tr><td>B: Δx-周期a</td><td>18.4192・9.2096・4.6048 mm</td><td>減少、破線はΔx一定の誤り</td></tr><tr><td>C: E垂直-θi</td><td>12.1797・27.3905・75.9612 eV</td><td>増加、破線は直線の誤り</td></tr><tr><td>D: 段密度-被覆率</td><td>0.1875・0.2500・0.1875</td><td>山型、破線は段密度一定の誤り</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rheedAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはλ（0.017366・0.012279・0.008683）、BはΔx（18.4192・9.2096・4.6048）、CはE垂直（12.1797・27.3905・75.9612）、Dは段密度（0.1875・0.2500・0.1875）。"></svg>
+<script type="application/json" id="scene-rheedAuditMap-graph">{"type": "rheedAuditMap", "eKev": 10, "thetaDeg": 2, "aNm": 0.4, "dNm": 0.2, "screenLMm": 300, "v0Ev": 10, "beamMm": 0.1, "rateMlS": 0.05, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。A・Bの減少、Cの増加、Dの山型の判定が監査点です。監査の手順は「破線が何の線か言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：Aの点0.012279 nm、Bの点9.2096 mm、Cの点27.3905 eV、Dの点0.2500です。次の⑦では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはλ0.017366・0.012279・0.008683nmの減少、BはΔx18.4192・9.2096・4.6048mmの減少、CはE垂直12.1797・27.3905・75.9612eVの増加、Dは段密度0.1875・0.2500・0.1875の山型を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：約束・向き・成長様式の取り違え</h2>
+<p>罠を監査します。罠①は10.0000 keVだからバルクを見るとみなすことです。正しくはθi=2.0000°のE垂直は12.1797 eVです。罠②はθiを法線から測ることです。正しくは表面から2.0000°で、法線からなら88.0000°になってしまいます。罠③は再構成のストリークが遠くへ出るとみなすことです。正しくは間隔は4.6048 mmと狭くなり、半次が元の間に出ます。罠④はエネルギーを上げると間隔が広がるとみなすことです。正しくは20.0000 keVで6.5122 mmと狭くなります。罠⑤は振動がなければ成長していないとみなすことです。正しくはステップフローでは0.0500 ML/sで成長しても振動は出ません。罠⑥は半層で強度が最大とみなすことです。正しくは段密度が0.2500と最大になる半層付近で強度は最小、完成層の被覆率1.0000で最大です。罠⑦はスポットが出れば平坦とみなすことです。正しくは3次元島の透過スポットでΔz=18.4192 mmとなります。罠⑧は10.0000 keVで非相対論のλが厳密とみなすことです。正しくは相対論補正は0.4843%で、OAの0.0049%とは桁が違います。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①10keVでバルク</td><td>10000.0000（正12.1797）</td><td>eV、E垂直</td></tr><tr><td>②θは法線から</td><td>88.0000（正2.0000）</td><td>°、表面からのθi</td></tr><tr><td>③再構成は遠く</td><td>18.4192（正4.6048）</td><td>mm、ストリーク間隔</td></tr><tr><td>④高Eで広く</td><td>13.0243（正6.5122）</td><td>mm、20.0000 keVのΔx</td></tr><tr><td>⑤振動なしは停止</td><td>0.0000（正0.0500）</td><td>ML/s、ステップフロー</td></tr><tr><td>⑥半層で強度最大</td><td>0.5000（正1.0000）</td><td>被覆率、強度最大の位置</td></tr><tr><td>⑦スポットは平坦</td><td>9.2096（正18.4192）</td><td>mm、透過スポットのΔz</td></tr><tr><td>⑧非相対論で厳密</td><td>0.0049（正0.4843）</td><td>%、λの相対論補正</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rheedAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①10000.0000対12.1797、②88.0000対2.0000、③18.4192対4.6048、④13.0243対6.5122、⑤0.0000対0.0500、⑥0.5000対1.0000、⑦9.2096対18.4192、⑧0.0049対0.4843。"></svg>
+<script type="application/json" id="scene-rheedAuditMap-trap">{"type": "rheedAuditMap", "eKev": 10, "thetaDeg": 2, "aNm": 0.4, "dNm": 0.2, "screenLMm": 300, "v0Ev": 10, "beamMm": 0.1, "rateMlS": 0.05, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。約束・向き・成長様式という取り違えの種類の往復が監査点です。監査の手順は「θiの約束とE垂直を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：罠の誤りは10000.0000・88.0000、正しい値は12.1797・2.0000です。次の⑧では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 10keVでバルク10000.0000eV（正12.1797eV）、θは法線から88.0000°（正2.0000°）、再構成は遠く18.4192mm（正4.6048mm）、高Eで広く13.0243mm（正6.5122mm）、振動なしは停止0.0000ML/s（正0.0500ML/s）、半層で強度最大0.5000（正1.0000）、スポットは平坦9.2096mm（正18.4192mm）、非相対論で厳密0.0049%（正0.4843%）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：ストリーク間隔から表面格子へ戻る</h2>
+<p>逆算測定を監査します。スクリーン距離L=300.0000 mmでストリーク間隔がΔx=9.2096 mmと測られたとき、λ=0.012279 nmからa=Lλ/Δx=0.4000 nmへ戻ります。振動周期が20.0000 sと測られれば、成長速度は0.0500 ML/sと逆算されます。鏡面Braggの角度が1.7592°と測られれば、d=λ/(2 sinθ)=0.2000 nmと逆算されます。丸めた表示から判定せず、厳密な値で往復を見ることが監査です。相対論のλ=0.012220 nmを使えば逆算される格子も約0.4843%ずれるため、どのモデルで逆算したかを明記します。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>格子の逆算</td><td>Δx=9.2096 mm→a=0.4000 nm</td><td>a=Lλ/Δx</td></tr><tr><td>成長速度の逆算</td><td>周期20.0000 s→0.0500 ML/s</td><td>速度=1/周期</td></tr><tr><td>層間隔の逆算</td><td>θ=1.7592°→d=0.2000 nm</td><td>d=λ/(2 sinθ)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rheedAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測ったΔx9.2096・L300.0000・周期20.0000、逆算a0.4000nm・速度0.0500・d0.2000nm、Bragg角1.7592・λ0.012279・E垂直12.1797。"></svg>
+<script type="application/json" id="scene-rheedAuditMap-inverse">{"type": "rheedAuditMap", "eKev": 10, "thetaDeg": 2, "aNm": 0.4, "dNm": 0.2, "screenLMm": 300, "v0Ev": 10, "beamMm": 0.1, "rateMlS": 0.05, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。ストリーク間隔から表面格子へ戻る往復が監査点です。監査の手順は「どのλモデルで逆算したか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：逆算の格子は0.4000 nm、成長速度は0.0500 ML/sです。次の⑨では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Δx=9.2096mmからa=0.4000nm、周期20.0000sから0.0500ML/s、Bragg角1.7592°からd=0.2000nmを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：θi→0では足跡が発散する</h2>
+<p>変化と極限を監査します。エネルギーを5.0000 keVへ下げるとλ=0.017366 nm、Δx=13.0243 mm、θi=2.0000°のE垂直は6.0899 eVとなります。20.0000 keVへ上げるとλ=0.008683 nm、Δx=6.5122 mm、E垂直は24.3595 eVとなります。エネルギーを上げるほど間隔は狭く、垂直成分は大きくなります。θi→0の極限ではE垂直→0となり、全反射と影の極限に近づき、足跡は発散します。逆にθiを大きくするとバルクに敏感になり、すれすれ入射で表面を見るというRHEEDの切り分けは成り立たなくなります。どの量を動かしても、λ・Δx・E垂直・周期という橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>下げた変化</td><td>5.0000 keVでΔx=13.0243 mm、E垂直=6.0899 eV</td><td>θi=2.0000°</td></tr><tr><td>上げた変化</td><td>20.0000 keVでΔx=6.5122 mm、E垂直=24.3595 eV</td><td>θi=2.0000°</td></tr><tr><td>極限</td><td>θi→0でE垂直→0、足跡は発散</td><td>θi大ではバルク感度になる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-rheedAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。5keVでΔx13.0243・E垂直6.0899・λ0.017366、20keVでΔx6.5122・E垂直24.3595・λ0.008683、足跡5.7299mm・E垂直75.9612eV・補正0.4843%。"></svg>
+<script type="application/json" id="scene-rheedAuditMap-vary">{"type": "rheedAuditMap", "eKev": 10, "thetaDeg": 2, "aNm": 0.4, "dNm": 0.2, "screenLMm": 300, "v0Ev": 10, "beamMm": 0.1, "rateMlS": 0.05, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。6.5122 mmという判定と、θi→0の極限の往復が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：すれすれ入射と垂直成分と層成長がストリークと振動を切り分けます。λとaがΔxを決め、θiがE垂直を決め、成長速度が周期を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 5.0000keVでΔx=13.0243mm・E垂直=6.0899eV、20.0000keVでΔx=6.5122mm・E垂直=24.3595eV、θi→0でE垂直→0を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：反射高速電子線回折（RHEED）を監査しました。②波長とすれすれ入射では、θiは表面から測ることを見ました。③ストリーク間隔と表面格子では、周期が大きいほど間隔は狭いことを見ました。④垂直成分と表面感度では、10keVでも垂直成分は12.1797eVであることを見ました。⑤RHEED振動と層成長では、1周期が1層であることを見ました。⑥グラフでは、減少と増加と山型の形を見ました。⑦罠では、約束・向き・成長様式など8つの取り違えを数値で見ました。⑧逆算では、ストリーク間隔から表面格子へ戻る往復を見ました。⑨変化と極限では、θi→0で足跡が発散することを見ました。すれすれ入射と垂直成分と層成長がストリークと振動を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="leed-audit-map.html">組み合わせ問題OA：切り分けマップ第212問 低速電子線回折（LEED）の監査——波長と表面格子と侵入深さがスポット位置と表面感度を切り分ける：切り分けマップ→電子波長と回折条件の監査→2次元スポットとスクリーンの監査→侵入深さと表面感度の監査→I-V曲線と内ポテンシャルの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（OAとは違い、OAは波長と表面格子と侵入深さの監査で、本問はすれすれ入射と垂直成分と層成長の監査です）</p>
+<p>前問：<a href="leed-audit-map.html">組み合わせ問題OA：切り分けマップ第212問 低速電子線回折（LEED）の監査——波長と表面格子と侵入深さがスポット位置と表面感度を切り分ける：切り分けマップ→電子波長と回折条件の監査→2次元スポットとスクリーンの監査→侵入深さと表面感度の監査→I-V曲線と内ポテンシャルの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRheedAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
