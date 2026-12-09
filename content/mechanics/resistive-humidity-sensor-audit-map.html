@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>抵抗式湿度センサを監査します。設定は与件・モデル値として明記します。校正はlog10(Rs/ohm)=6.0000-0.0200×RH（RHは百分率の数値）で、読み出しは電源Vs=5.0000 Vと基準抵抗Rref=100000.0000 ohmの分圧とし、出力VoutはRref側の電圧Vout=Vs×Rref/(Rs+Rref)とします。漏れ抵抗Rleak=1000000.0000 ohmがセンサと並列に入り、接触・リード抵抗1000.0000 ohmが直列に入り、温度係数はd(log10 Rs)/dT=-0.0040 /Kです。求めるものは、(1) 対数校正と抵抗、(2) 分圧読み出し、(3) 漏れ・接触・温度の分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、RH=50.0000 %でセンサ抵抗Rsは<strong>100000.0000 ohm</strong>、出力Voutは<strong>2.5000 V</strong>です。核心は、<strong>測れるのは分圧の電圧だけであり、RHへ戻るには対数校正が、真のRsへ戻るには並列の漏れと直列の接触の分離が別に要る</strong>という切り分けです。PAとは違い、PAは静電容量式湿度センサで容量CがRHに比例し（校正はC側で線形）、浮遊容量が並列に加わることの監査で、本問は抵抗式湿度センサでlog10 RsがRHに比例し（Rs自体は指数関数）、漏れ抵抗が並列に、接触抵抗が直列に入ることを切り分けなければRHへ戻れないことの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「RsはRHに比例して減る」</strong>という思い込みです。比例するのはlog10 Rsであり、RH50.0000 %のRsは100000.0000 ohmで、両端の直線補間505000.0000 ohmとは大きく違います。2つ目は、<strong>「漏れ抵抗は大きいから無視できる」</strong>という思い込みです。Rleak=1000000.0000 ohmを無視するとRH=52.0696 %と+2.0696 pp読み過ぎます。3つ目は、<strong>「Vsを上げればRHの読みも上がる」</strong>という思い込みです。Vsを2倍にするとVoutは5.0000 Vになりますが、比Vout/Vs=0.5000は変わらずRHは変わりません。またRHは相対湿度であり、温度なしに絶対湿度へは戻れません。</p>
+
+<p><strong>モデルの明記：</strong>校正log10(Rs/ohm)=6.0000-0.0200×RHは本問で与えたモデルであり、すべての抵抗式湿度センサに成り立つ普遍式ではありません。RHは百分率の数値（50 %なら50）で入れ、小数0.5ではありません。分圧の出力はRref側の電圧とし、漏れ抵抗はセンサと並列、接触抵抗は直列に入ります。温度係数d(log10 Rs)/dT=-0.0040 /Kも与件です。実際の抵抗式センサでは分極を避けるため交流励起が使われることがありますが、本問は直流分圧のモデルで監査し、交流については数値を置きません。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>校正と抵抗</td><td>log10 RsはRH50 %で5.0000、Rs=100000.0000 ohm、dR/dRH=-4605.1702 ohm/%RH</td><td>log10 Rs=6.0000-0.0200 RH</td></tr>
+<tr><td>分圧読み出し</td><td>Vout=2.5000 V、dV/dRH=0.0576 V/%RH、I=25.0000 µA</td><td>Vout=Vs Rref/(Rs+Rref)</td></tr>
+<tr><td>漏れ抵抗</td><td>並列合成Rp=90909.0909 ohm、無視するとRH=52.0696 %</td><td>並列に入る</td></tr>
+<tr><td>感度</td><td>|dR/dRH|はRH0 %で46051.7019、RH100 %で460.5170 ohm/%RH、比は100.0000倍</td><td>Rsに比例する</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="capacitive-humidity-sensor-audit-map.html">組み合わせ問題PA：切り分けマップ第238問 静電容量式湿度センサの監査——校正曲線・浮遊容量・温度ドリフトを切り分ける：切り分けマップ→校正曲線と容量の監査→読み出し周波数の監査→浮遊容量と温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PAとは違い、PAは静電容量式湿度センサで容量CがRHに比例し（校正はC側で線形）、浮遊容量が並列に加わることの監査で、本問は抵抗式湿度センサでlog10 RsがRHに比例し（Rs自体は指数関数）、漏れ抵抗が並列に、接触抵抗が直列に入ることを切り分けなければRHへ戻れないことの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で対数校正と抵抗を監査します。③で分圧読み出しを監査します。④で漏れ・接触・温度を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。RHとRsとVoutという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②対数校正と抵抗の監査</td><td>log10 Rs=6.0000-0.0200 RH</td><td>Rs100000.0000 ohm</td><td>RH・Rs</td></tr>
+<tr><td>③分圧読み出しの監査</td><td>Vout=Vs Rref/(Rs+Rref)</td><td>Vout2.5000 V</td><td>Rs・Vout</td></tr>
+<tr><td>④漏れ・接触・温度の監査</td><td>漏れ並列・接触直列</td><td>RH52.0696 %</td><td>Rp・RH</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>505000.0000対100000.0000</td><td>Rs・RH</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS0.6409 %RH</td><td>Rs・RH</td></tr>
+<tr><td>⑦逆算測定</td><td>1/Rs=1/Rp-1/Rleakから校正を逆に解く</td><td>RH50.0000 %</td><td>Vout・RH</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>Rref・Vs・漏れの変化</td><td>Vout3.3333 V</td><td>Vout・RH</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>RH50.0000 %</td><td>RH・Rs・Vout</td></tr>
+</table>
+<svg class="fig" data-scene="scene-resistiveHumiditySensorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Rs100000.0000、Vout2.5000、漏れ無視RH52.0696、罠505000.0000、RSS0.6409、逆算50.0000、変化3.3333、結論50.0000と橋渡し量の棒（RH・Rs・Vout）。"></svg>
+<script type="application/json" id="scene-resistiveHumiditySensorAuditMap-map">{"type": "resistiveHumiditySensorAuditMap", "rhPct": 50, "logA": 6, "slopePerPct": 0.02, "vsV": 5, "rrefOhm": 100000, "rleakOhm": 1000000, "rcontactOhm": 1000, "dLogRdTperK": -0.004, "phase": "map"}</script>
+<div class="step" id="step1">
+<h2>② 対数校正と抵抗の監査：log10 RsがRHに比例する</h2>
+<p>校正は与件のモデルlog10(Rs/ohm)=6.0000-0.0200×RHであり、RHは百分率の数値で入れます。RH=0 %でlog10 Rs=6.0000、25 %で5.5000、50 %で5.0000、60 %で4.8000、75 %で4.5000、100 %で4.0000です。RsはRH0 %で1000000.0000 ohm、25 %で316227.7660 ohm、50 %で100000.0000 ohm、60 %で63095.7344 ohm、75 %で31622.7766 ohm、100 %で10000.0000 ohmと、RH25.0000 %ごとに約3.1623分の1へ減ります。感度dR/dRH=-0.0200×ln10×RsはRsに比例し、RH0 %で-46051.7019 ohm/%RH、25 %で-14562.8268 ohm/%RH、50 %で-4605.1702 ohm/%RH、60 %で-2905.6660 ohm/%RH、75 %で-1456.2827 ohm/%RH、100 %で-460.5170 ohm/%RHです。両端の感度の大きさの比は100.0000倍であり、感度は一定ではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>校正</td><td>log10 RsはRH0 %で6.0000、50 %で5.0000、100 %で4.0000</td><td>与件のモデル</td></tr><tr><td>抵抗</td><td>RsはRH0 %で1000000.0000、50 %で100000.0000、100 %で10000.0000 ohm</td><td>Rs=10^(6.0000-0.0200 RH)</td></tr><tr><td>中間値</td><td>RsはRH25 %で316227.7660、60 %で63095.7344、75 %で31622.7766 ohm</td><td>同尺度で比べる</td></tr></table>
+<svg class="fig" data-scene="scene-resistiveHumiditySensorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②対数校正と抵抗の監査。log10 Rs6.0000・5.0000・4.0000、Rs1000000.0000・100000.0000・10000.0000ohm、Rs316227.7660・63095.7344・31622.7766ohm。"></svg>
+<script type="application/json" id="scene-resistiveHumiditySensorAuditMap-relation">{"type": "resistiveHumiditySensorAuditMap", "rhPct": 50, "logA": 6, "slopePerPct": 0.02, "vsV": 5, "rrefOhm": 100000, "rleakOhm": 1000000, "rcontactOhm": 1000, "dLogRdTperK": -0.004, "phase": "relation"}</script>
+<p>② 対数校正と抵抗の監査を監査します。決め手は校正が与件のモデルであり、比例するのはlog10 RsであってRs自体ではないことです。「log10 RsがRHに比例する」という判定が監査点です。監査の手順は「校正を普遍式と言わなかったか、RHの入れ方を言ったか」です。次の③では、分圧読み出しを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：RH50.0000 %でlog10 Rsは5.0000、Rsは100000.0000 ohm、dR/dRHは-4605.1702 ohm/%RHです。次の③では、分圧読み出しを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② log10 Rs=6.0000・5.5000・5.0000・4.8000・4.5000・4.0000、Rs=1000000.0000・316227.7660・100000.0000・63095.7344・31622.7766・10000.0000ohm、dR/dRH=-46051.7019・-14562.8268・-4605.1702・-2905.6660・-1456.2827・-460.5170ohm/%RH、感度比100.0000倍を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div><div class="step" id="step2">
+<h2>③ 分圧読み出しの監査：RHが上がるとVoutは上がる</h2>
+<p>読み出しはVs=5.0000 V、Rref=100000.0000 ohmの分圧で、出力はRref側のVout=Vs×Rref/(Rs+Rref)です。RH0 %でVout=0.4545 V、25 %で1.2013 V、50 %で2.5000 V、60 %で3.0657 V、75 %で3.7987 V、100 %で4.5455 Vと、RHが上がってRsが減るほどVoutは上がります。電圧感度dV/dRHはRH0 %で0.0190 V/%RH、50 %で0.0576 V/%RH（厳密には0.0575646 V/%RH）、100 %で0.0190 V/%RHであり、Rs=RrefのRH50.0000 %で最大です。電流はRH0 %で4.5455 µA、50 %で25.0000 µA、100 %で45.4545 µAです。センサの消費電力はRH0 %で20.6612 µW、50 %で62.5000 µW、100 %で20.6612 µWであり、Rs=Rrefで最大になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分圧出力</td><td>VoutはRH0 %で0.4545、50 %で2.5000、100 %で4.5455 V</td><td>Vout=Vs Rref/(Rs+Rref)</td></tr><tr><td>中間値</td><td>VoutはRH25 %で1.2013、60 %で3.0657、75 %で3.7987 V</td><td>同尺度で比べる</td></tr><tr><td>電力</td><td>PはRH0 %で20.6612、50 %で62.5000、100 %で20.6612 µW</td><td>Rs=Rrefで最大</td></tr></table>
+<svg class="fig" data-scene="scene-resistiveHumiditySensorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③分圧読み出しの監査。Vout0.4545・2.5000・4.5455V、Vout1.2013・3.0657・3.7987V、P20.6612・62.5000・20.6612µW。"></svg>
+<script type="application/json" id="scene-resistiveHumiditySensorAuditMap-readout">{"type": "resistiveHumiditySensorAuditMap", "rhPct": 50, "logA": 6, "slopePerPct": 0.02, "vsV": 5, "rrefOhm": 100000, "rleakOhm": 1000000, "rcontactOhm": 1000, "dLogRdTperK": -0.004, "phase": "readout"}</script>
+<p>③ 分圧読み出しの監査を監査します。決め手は出力がRref側の電圧であり、Rsの減少でVoutが上がることです。「RHが上がるとVoutは上がる」という判定が監査点です。監査の手順は「出力の取り出し側を言ったか、感度がRs=Rrefで最大であることを言ったか」です。次の④では、漏れ・接触・温度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：RH50.0000 %でVoutは2.5000 V、dV/dRHは0.0576 V/%RH、Iは25.0000 µAです。次の④では、漏れ・接触・温度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Vout=0.4545・1.2013・2.5000・3.0657・3.7987・4.5455V、dV/dRHはRH0 %で0.0190・50 %で0.0576・100 %で0.0190V/%RH、I=4.5455・25.0000・45.4545µA、P=20.6612・62.5000・20.6612µWを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div><div class="step" id="step3">
+<h2>④ 漏れ・接触・温度の監査：並列と直列を分けてから校正へ戻る</h2>
+<p>漏れ抵抗Rleak=1000000.0000 ohmはセンサと並列に入るので、RH50.0000 %での合成抵抗はRp=90909.0909 ohm、Vout=2.6190 Vです。漏れを無視してRpをそのまま校正へ入れるとRH=52.0696 %と+2.0696 pp読み過ぎます。1/Rs=1/Rp-1/Rleakと補正すればRs=100000.0000 ohm、RH=50.0000 %へ戻ります。接触抵抗1000.0000 ohmは直列に入り、測定抵抗は101000.0000 ohm、Vout=2.4876 V、無視したRHは49.7839 %と-0.2161 pp読み足りません。温度係数d(log10 Rs)/dT=-0.0040 /Kでは、+10 KでRs=91201.0839 ohm、Vout=2.6150 V、未補正のRHは52.0000 %、-10 KでRs=109647.8196 ohm、Vout=2.3850 V、RHは48.0000 %です。漏れはRHを高く、接触はRHを低く読み、符号が逆であることも切り分けの手がかりです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>RHの読み</td><td>真のRH50.0000 %、漏れ無視52.0696 %、接触無視49.7839 %</td><td>並列と直列で符号が逆</td></tr><tr><td>温度</td><td>RHは+10 Kで52.0000 %、基準50.0000 %、-10 Kで48.0000 %</td><td>d(log10 Rs)/dT=-0.0040 /K</td></tr><tr><td>Voutの比較</td><td>漏れ込み2.6190 V、接触込み2.4876 V、基準2.5000 V</td><td>同尺度で比べる</td></tr></table>
+<svg class="fig" data-scene="scene-resistiveHumiditySensorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④漏れ・接触・温度の監査。RH50.0000・52.0696・49.7839%、RH52.0000・50.0000・48.0000%、Vout2.6190・2.4876・2.5000V。"></svg>
+<script type="application/json" id="scene-resistiveHumiditySensorAuditMap-stray">{"type": "resistiveHumiditySensorAuditMap", "rhPct": 50, "logA": 6, "slopePerPct": 0.02, "vsV": 5, "rrefOhm": 100000, "rleakOhm": 1000000, "rcontactOhm": 1000, "dLogRdTperK": -0.004, "phase": "stray"}</script>
+<p>④ 漏れ・接触・温度の監査を監査します。決め手は漏れが並列、接触が直列に入り、補正してからでなければ校正へ戻れないことです。「並列と直列を分けてから校正へ戻る」という判定が監査点です。監査の手順は「漏れと接触で読みの符号が逆であることを言ったか、温度係数の符号を言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：Rpは90909.0909 ohm、漏れ無視のRHは52.0696 %、補正後は50.0000 %です。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Rp=90909.0909ohm、Vout=2.6190V、漏れ無視RH=52.0696%（誤差+2.0696pp）、接触込み101000.0000ohm・2.4876V・49.7839%（誤差-0.2161pp）、+10Kで91201.0839ohm・2.6150V・52.0000%、-10Kで109647.8196ohm・2.3850V・48.0000%を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div><div class="step" id="step4">
+<h2>⑤ 罠の監査：対数・並列直列・取り出し側の取り違え</h2>
+<p>罠を監査します。罠①はRsをRHで直線補間することです。RH50.0000 %で505000.0000 ohmと予測し、正しくは100000.0000 ohmです。逆にRs=100000.0000 ohmを直線で読むとRH=90.9091 %となります。罠②は漏れ抵抗を無視することです。RH=52.0696 %となり、正しくは50.0000 %です。罠③は漏れを直列にすることです。合成抵抗は1100000.0000 ohmとなり、正しくは並列の90909.0909 ohmです。1100000.0000 ohmを校正へ入れるとRH=-2.0696 %です。罠④はRHを小数0.5で校正へ入れることです。log10 Rs=5.9900、Rs=977237.2210 ohmとなり、正しくは100000.0000 ohmです。校正のRHは百分率の数値です。罠⑤はセンサ側の電圧を出力とすることです。RH25.0000 %で3.7987 Vとなり、正しくはRref側の1.2013 Vです。罠⑥はdR/dRHを一定とすることです。RH100.0000 %でも46051.7019 ohm/%RHと予測しますが、正しくは460.5170 ohm/%RHで100.0000分の1です。罠⑦は温度係数の符号を逆にすることです。+10 KでRH=48.0000 %と読み、正しくは52.0000 %です。罠⑧はVsを2倍にするとRHも2倍になるとすることです。100.0000 %と予測しますが、比Vout/Vs=0.5000は変わらず正しくは50.0000 %です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①Rを直線補間</td><td>505000.0000（正100000.0000）</td><td>ohm、直線読みではRH90.9091 %</td></tr><tr><td>②漏れを無視</td><td>52.0696（正50.0000）</td><td>%RH</td></tr><tr><td>③漏れを直列</td><td>1100000.0000（正90909.0909）</td><td>ohm、並列が正しい</td></tr><tr><td>④RHを小数で</td><td>977237.2210（正100000.0000）</td><td>ohm、log10 Rs=5.9900</td></tr><tr><td>⑤センサ側電圧</td><td>3.7987（正1.2013）</td><td>V、RH25.0000 %</td></tr><tr><td>⑥感度一定</td><td>46051.7019（正460.5170）</td><td>ohm/%RH、RH100.0000 %</td></tr><tr><td>⑦温度符号逆</td><td>48.0000（正52.0000）</td><td>%RH、+10 K</td></tr><tr><td>⑧VsでRHも倍</td><td>100.0000（正50.0000）</td><td>%RH、Vs2倍</td></tr></table>
+<svg class="fig" data-scene="scene-resistiveHumiditySensorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①505000.0000対100000.0000、②52.0696対50.0000、③1100000.0000対90909.0909、④977237.2210対100000.0000、⑤3.7987対1.2013、⑥46051.7019対460.5170、⑦48.0000対52.0000、⑧100.0000対50.0000。"></svg>
+<script type="application/json" id="scene-resistiveHumiditySensorAuditMap-traps">{"type": "resistiveHumiditySensorAuditMap", "rhPct": 50, "logA": 6, "slopePerPct": 0.02, "vsV": 5, "rrefOhm": 100000, "rleakOhm": 1000000, "rcontactOhm": 1000, "dLogRdTperK": -0.004, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は対数・並列直列・取り出し側という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「漏れが並列で接触が直列であることを言ったか、出力の取り出し側を区別したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは505000.0000・52.0696・1100000.0000、正しいRsは100000.0000 ohmです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 直線補間で505000.0000ohm（直線読みRH90.9091%）、漏れ無視で52.0696%、直列で1100000.0000ohm（RH-2.0696%）、RH小数で977237.2210ohm、センサ側電圧3.7987V、感度一定で46051.7019ohm/%RH、温度符号逆で48.0000%、VsでRHも倍で100.0000%を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div><div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：校正の傾きと温度が支配的</h2>
+<p>感度と不確かさを監査します。不確かさ項は、抵抗分解能0.1000 %が0.0217 %RH、電圧オフセット1.0000 mVがdV/dRH=0.0576 V/%RHで割って0.0174 %RH、温度±2 Kが0.2000 pp/Kの換算で0.4000 %RH、校正の傾き1.0000 %がRH50.0000 %で0.5000 %RHです。独立とみなして二乗和の平方根を取るとRSS=0.6409 %RHであり、単純和0.9391 %RHより小さくなります。支配的なのは校正の傾きと温度であり、分解能を上げても校正と温度が決まらなければRHは決まりません。ここでppは百分率点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>不確かさ項</td><td>分解能0.0217、電圧オフセット0.0174、温度±2 Kで0.4000 %RH</td><td>同尺度で比べる</td></tr><tr><td>RSSと単純和</td><td>傾き1 %で0.5000、RSS=0.6409、単純和0.9391 %RH</td><td>独立とみなす</td></tr><tr><td>感度</td><td>dV/dRH=0.0576 V/%RH、|dR/dRH|=4605.1702 ohm/%RH、感度比100.0000倍</td><td>各棒別尺度</td></tr></table>
+<svg class="fig" data-scene="scene-resistiveHumiditySensorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度・不確かさの監査。分解能0.0217・電圧0.0174・温度0.4000%RH、傾き0.5000・RSS0.6409・単純和0.9391%RH、dV/dRH0.0576・|dR/dRH|4605.1702・感度比100.0000。"></svg>
+<script type="application/json" id="scene-resistiveHumiditySensorAuditMap-uncertainty">{"type": "resistiveHumiditySensorAuditMap", "rhPct": 50, "logA": 6, "slopePerPct": 0.02, "vsV": 5, "rrefOhm": 100000, "rleakOhm": 1000000, "rcontactOhm": 1000, "dLogRdTperK": -0.004, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は校正の傾きと温度の不確かさが他の項より大きいことです。「校正の傾きと温度が支配的」という判定が監査点です。監査の手順は「RSSと単純和を区別したか、ppが百分率点であることを言ったか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは0.6409 %RH、温度換算は0.2000 pp/Kです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 分解能0.0217%RH、電圧オフセット0.0174%RH、温度0.4000%RH、傾き0.5000%RH、RSS=0.6409%RH、単純和0.9391%RHを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div><div class="step" id="step6">
+<h2>⑦ 逆算測定：分圧電圧からRHへ戻る</h2>
+<p>逆算測定を監査します。測定Vout=2.6190 Vなら、分圧を逆に解いて並列合成Rp=90909.0909 ohm、漏れ補正1/Rs=1/Rp-1/RleakでRs=100000.0000 ohm、校正を逆に解いてRH=50.0000 %へ戻ります。漏れを補正しなければ52.0696 %です。目標RH=60.0000 %ではRs=63095.7344 ohm、Vout=3.0657 Vです。基準のRH50.0000 %ではVout=2.5000 Vであり、測定2.6190 Vは漏れ込みの電圧です。RHへ戻るには漏れ補正と対数校正の両方が要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>測定から補正へ</td><td>Rp=90909.0909 ohm、補正後Rs=100000.0000 ohm、目標Rs=63095.7344 ohm</td><td>1/Rs=1/Rp-1/Rleak</td></tr><tr><td>RHの往復</td><td>漏れ無視52.0696 %、補正後50.0000 %、目標60.0000 %</td><td>校正を逆に解く</td></tr><tr><td>Voutの往復</td><td>測定2.6190 V、RH50 %で2.5000 V、RH60 %で3.0657 V</td><td>同尺度で比べる</td></tr></table>
+<svg class="fig" data-scene="scene-resistiveHumiditySensorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Rp90909.0909・補正後Rs100000.0000・目標Rs63095.7344ohm、RH52.0696・50.0000・60.0000%、Vout2.6190・2.5000・3.0657V。"></svg>
+<script type="application/json" id="scene-resistiveHumiditySensorAuditMap-inverse">{"type": "resistiveHumiditySensorAuditMap", "rhPct": 50, "logA": 6, "slopePerPct": 0.02, "vsV": 5, "rrefOhm": 100000, "rleakOhm": 1000000, "rcontactOhm": 1000, "dLogRdTperK": -0.004, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は漏れを補正してから校正を逆に解く往復であることです。「分圧電圧からRHへ戻る」という判定が監査点です。監査の手順は「同じ校正で戻したか、測定電圧と基準電圧を区別したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：Vout2.6190 VからRH50.0000 %へ戻り、目標RH60.0000 %ではRs63095.7344 ohmです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Vout=2.6190VからRp=90909.0909ohm・補正後Rs=100000.0000ohm・RH50.0000%、目標RH60.0000%でRs=63095.7344ohm・Vout=3.0657Vを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div><div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：Rref・Vs・漏れで効き方が違う</h2>
+<p>変化を監査します。(a) Rrefを2倍にするとRsは100000.0000 ohmのままVout=3.3333 Vへ上がり、比Vout/Vsは0.5000から0.6667へ変わります。(b) Vsを2倍にするとVout=5.0000 Vへ2倍になりますが、比Vout/Vs=0.5000は変わらずRHは変わりません。(c) 漏れ無視のRHは真のRH0.0000 %で15.0515 %、50.0000 %で52.0696 %、100.0000 %で100.2161 %と、Rsが大きい乾燥側ほど漏れの影響が大きくなります。(d) 接触無視のRHは真のRH0.0000 %で-0.0217 %、100.0000 %で97.9304 %と、Rsが小さい湿潤側ほど接触の影響が大きくなります。(e) 極限ではRH0.0000 %でRs=1000000.0000 ohm・Vout=0.4545 V、RH100.0000 %でRs=10000.0000 ohm・Vout=4.5455 Vです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Voutの変化</td><td>基準2.5000 V、Rref2倍で3.3333 V、Vs2倍で5.0000 V</td><td>同尺度で比べる</td></tr><tr><td>漏れ無視RH</td><td>真のRH0 %で15.0515 %、50 %で52.0696 %、100 %で100.2161 %</td><td>乾燥側で大きい</td></tr><tr><td>比Vout/Vs</td><td>基準0.5000、Rref2倍で0.6667、Vs2倍で0.5000</td><td>Vsでは比が不変</td></tr></table>
+<svg class="fig" data-scene="scene-resistiveHumiditySensorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。Vout2.5000・3.3333・5.0000V、漏れ無視RH15.0515・52.0696・100.2161%、比0.5000・0.6667・0.5000。"></svg>
+<script type="application/json" id="scene-resistiveHumiditySensorAuditMap-vary">{"type": "resistiveHumiditySensorAuditMap", "rhPct": 50, "logA": 6, "slopePerPct": 0.02, "vsV": 5, "rrefOhm": 100000, "rleakOhm": 1000000, "rcontactOhm": 1000, "dLogRdTperK": -0.004, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はRref・Vs・漏れでVoutとRHの読みへの効き方が違うことです。「Rref・Vs・漏れで効き方が違う」という判定が監査点です。監査の手順は「何を固定した変化かを言ったか、Vsの変化は比で見れば消えることを言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：Rref2倍でVoutは3.3333 V、Vs2倍でも比は0.5000でRHは不変です。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Rref2倍でVout=3.3333V・比0.6667、Vs2倍でVout=5.0000V・比0.5000、漏れ無視RHは15.0515・52.0696・100.2161%、接触無視RHは-0.0217・97.9304%を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div><div class="step" id="step8">
+<h2>⑨ 結論監査：抵抗が橋渡し量、対数校正と分離が要る</h2>
+<p>結論を監査します。見出し値はRH=50.0000 %、log10 Rs=5.0000、センサ抵抗Rs=100000.0000 ohm、漏れ込みRp=90909.0909 ohm、基準Rref=100000.0000 ohm、Vout=2.5000 V、漏れ込みの測定電圧2.6190 Vです。漏れを無視するとRH=52.0696 %と読み過ぎ、補正すれば50.0000 %へ戻ります。目標RH=60.0000 %ではRs=63095.7344 ohm、Vout=3.0657 Vです。センサが直接与えるのは抵抗であり、RHへ戻るには与件の対数校正が、真のRsへ戻るには並列の漏れと直列の接触の分離が別に要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>抵抗の内訳</td><td>センサRs100000.0000 ohm、漏れ込みRp90909.0909 ohm、基準Rref100000.0000 ohm</td><td>結論の再掲</td></tr><tr><td>RHの比較</td><td>真のRH50.0000 %、漏れ無視52.0696 %、目標60.0000 %</td><td>同尺度で比べる</td></tr><tr><td>Voutの比較</td><td>基準2.5000 V、漏れ込み2.6190 V、RH60 %で3.0657 V</td><td>同尺度で比べる</td></tr></table>
+<svg class="fig" data-scene="scene-resistiveHumiditySensorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。Rs100000.0000・Rp90909.0909・Rref100000.0000ohm、RH50.0000・52.0696・60.0000%、Vout2.5000・2.6190・3.0657V。"></svg>
+<script type="application/json" id="scene-resistiveHumiditySensorAuditMap-conclusion">{"type": "resistiveHumiditySensorAuditMap", "rhPct": 50, "logA": 6, "slopePerPct": 0.02, "vsV": 5, "rrefOhm": 100000, "rleakOhm": 1000000, "rcontactOhm": 1000, "dLogRdTperK": -0.004, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はRH・Rs・Voutの再掲と往復の照合です。「抵抗が橋渡し量、対数校正と分離が要る」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：対数校正・分圧・漏れ抵抗を切り分けます。RsがRHとVoutへの往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ RH=50.0000%、log10 Rs=5.0000、Rs=100000.0000ohm、Rp=90909.0909ohm、Rref=100000.0000ohm、Vout=2.5000V、漏れ無視RH=52.0696%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：抵抗式湿度センサを監査しました。②対数校正と抵抗では、log10 RsからRs=100000.0000 ohmへ進むことを見ました。③分圧読み出しでは、RHが上がるとVout=2.5000 Vから上がることを見ました。④漏れ・接触・温度では、並列の漏れを補正しなければRH=52.0696 %と読み過ぎることを見ました。⑤罠では、対数・並列直列・取り出し側など8つの取り違えを数値で見ました。⑥感度・不確かさでは、RSS=0.6409 %RHで校正の傾きと温度が支配的であることを見ました。⑦逆算では、Vout=2.6190 VからRH=50.0000 %へ戻る往復を見ました。⑧変化では、Rref・Vs・漏れで効き方が違うことを見ました。⑨結論監査では、見出し値を往復で確かめました。対数校正・分圧・漏れ抵抗を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="capacitive-humidity-sensor-audit-map.html">組み合わせ問題PA：切り分けマップ第238問 静電容量式湿度センサの監査——校正曲線・浮遊容量・温度ドリフトを切り分ける：切り分けマップ→校正曲線と容量の監査→読み出し周波数の監査→浮遊容量と温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PAとは違い、PAは静電容量式湿度センサで容量CがRHに比例し（校正はC側で線形）、浮遊容量が並列に加わることの監査で、本問は抵抗式湿度センサでlog10 RsがRHに比例し（Rs自体は指数関数）、漏れ抵抗が並列に、接触抵抗が直列に入ることを切り分けなければRHへ戻れないことの監査です。）</p>
+<p>前問：<a href="capacitive-humidity-sensor-audit-map.html">組み合わせ問題PA：切り分けマップ第238問 静電容量式湿度センサの監査——校正曲線・浮遊容量・温度ドリフトを切り分ける：切り分けマップ→校正曲線と容量の監査→読み出し周波数の監査→浮遊容量と温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboResistiveHumiditySensorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
