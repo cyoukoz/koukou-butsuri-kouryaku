@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NU：切り分けマップ第206問 走査型トンネル顕微鏡（STM）の監査——トンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける：切り分けマップ→κと指数の監査→帰還と見かけ高さの監査→状態密度と設定値の監査→傾きとSTS分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NU：切り分けマップ第206問 走査型トンネル顕微鏡（STM）の監査——トンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける：切り分けマップ→κと指数の監査→帰還と見かけ高さの監査→状態密度と設定値の監査→傾きとSTS分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>走査型トンネル顕微鏡（STM）を監査します。設定はモデル値として明記します。障壁の高さφ=4.0000 eV、設定電流I=1.0000 nA、バイアスV=0.1000 V、I(z)測定の傾きは−20.0000 /nmと−10.0000 /nmです。定数はm=9.11×10⁻³¹ kg、e=1.602×10⁻¹⁹ C、ħ=1.055×10⁻³⁴ J・s、h=6.626×10⁻³⁴ J・s、kB=8.62×10⁻⁵ eV/Kを使います。求めるものは、(1) κと指数、(2) 帰還と見かけ高さ、(3) 状態密度と設定値、(4) 傾きとSTS分解能、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、κは<strong>1.0242 /Å</strong>、隙間が0.1000 nm増えたときの電流比は<strong>0.1289</strong>、状態密度（LDOS）が3倍の場所の見かけ高さは<strong>0.0536 nm</strong>、逆算した高さ差は<strong>0.1015 nm</strong>です。核心は、<strong>トンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける</strong>という切り分けです。NTとは違い、NTは表面から出るオージェ電子のエネルギーが元素と化学状態を切り分ける監査で、本問は真空障壁を抜ける電流の指数が凹凸と電子状態を切り分ける監査です。MFとは違い、MFは確率の波とトンネル効果そのものの監査で、本問はその指数を顕微鏡の像として読む監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「電流は波動関数の振幅exp(−κz)で減る」</strong>という思い込みです。0.3591となります。2つ目は、<strong>「STM像はそのまま地形」</strong>という思い込みです。LDOSが3倍なら真の高さが同じでも0.0536 nm高く見えます。3つ目は、<strong>「傾きから読んだφappが真の障壁」</strong>という思い込みです。傾き−10.0000 /nmではφapp=0.9533 eVとなり、汚染を疑う材料になります。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。κが指数の鋭さを決め、LDOSが像の明暗を決め、バイアスVが見るエネルギー窓を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>κ</td><td>1.0242 /Å</td><td>√(2mφ)/ħ</td></tr><tr><td>電流比（0.10nm）</td><td>0.1289</td><td>exp(−2κΔz)</td></tr><tr><td>見かけ高さ（LDOS×3）</td><td>0.0536 nm</td><td>ln3/(2κ)</td></tr><tr><td>逆算の高さ差</td><td>0.1015 nm</td><td>電流比8.0000から</td></tr></table>
+
+<p>土台になっている問題：<a href="aes-audit-map.html">組み合わせ問題NT：切り分けマップ第205問 オージェ電子分光（AES）の監査——遷移エネルギーと脱出深さと感度係数が表面組成を切り分ける：切り分けマップ→遷移エネルギーの監査→脱出深さ・λの監査→定量（感度係数）の監査→分解能・化学シフト・帯電の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NTとは違い、NTは表面から出るオージェ電子のエネルギーが元素と化学状態を切り分ける監査で、本問は真空障壁を抜ける電流の指数が凹凸と電子状態を切り分ける監査です。表面分析である点は共通です）、<a href="quantum-measurement-audit-map.html">組み合わせ問題MF：切り分けマップ第165問 量子と測定の監査——確率の波が測定を切り分ける：切り分けマップ→二重スリットと確率振幅の監査→不確定性原理の監査→物質波と波束の監査→トンネル効果の監査→量子ビットと測定の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MFとは違い、MFは確率の波とトンネル効果そのものの監査で、本問はその指数を顕微鏡の像として読む監査です。振幅と確率の区別は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でκと指数を監査します。③で帰還と見かけ高さを監査します。④で状態密度と設定値を監査します。⑤で傾きとSTS分解能を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。κ・LDOS・バイアスという橋渡し量が8つの監査をつなぎます。κ→見かけ高さ→設定値と進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②κと指数の監査</td><td>Iはexp(−2κz)に比例</td><td>電流比0.1289</td></tr>
+<tr><td>③帰還と見かけ高さの監査</td><td>見かけはln(比)/(2κ)</td><td>LDOS×3で0.0536 nm</td></tr>
+<tr><td>④状態密度と設定値の監査</td><td>G=I/V、G0=2e²/h</td><td>G/G0=1.2909×10⁻⁴</td></tr>
+<tr><td>⑤傾きとSTS分解能の監査</td><td>傾き=−2κ、熱広がり3.5kBT</td><td>φapp=3.8132 eV</td></tr>
+<tr><td>⑥グラフの監査</td><td>指数・対数・2乗・直線</td><td>熱広がり90.5100 meV</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>0.3591対0.1289</td></tr>
+<tr><td>⑧逆算測定</td><td>Δz=ln(比)/(2κ)</td><td>逆算0.1015 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>κは√φに比例</td><td>φ=1で比0.3591</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-stmAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。κと指数0.1289、帰還と見かけ高さ0.0536、状態密度と設定値1.2909、傾きとSTS分解能3.8132、グラフ90.5100、罠0.3591、逆算0.1015、変化0.3591と橋渡し量の棒（κ・電流倍率・見かけ高さ・φapp）。"></svg>
+<script type="application/json" id="scene-stmAuditMap-map">{"type": "stmAuditMap", "phiEV": 4, "iSetNA": 1, "vBias": 0.1, "slopeA": -20, "slopeB": -10, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② κと指数の監査：電流は確率の指数で減る</h2>
+<p>κと指数を監査します。STM（走査型トンネル顕微鏡）では、鋭い探針と試料の間の真空障壁を電子がトンネルし、その電流で表面を読みます。設定はモデル値として、障壁の高さφ=4.0000 eV、定数はm=9.11×10⁻³¹ kg、e=1.602×10⁻¹⁹ C、ħ=1.055×10⁻³⁴ J・sとします。減衰定数はκ=√(2mφ)/ħ=1.0242×10¹⁰ /m=1.0242 /Å、2κ=2.0484 /Åです。波動関数の振幅はexp(−κz)で減りますが、電流は確率に比例するのでIはexp(−2κz)に比例します。隙間がΔzだけ増えたときの電流比は、0.0500 nmで0.3591、0.1000 nmで0.1289、0.2000 nmで0.0166、0.3000 nmで0.0021です。逆に近づいたときの倍率は2.7849倍・7.7554倍・60.1465倍・466.4611倍となります。0.1000 nmという原子1個分にも満たない変化で電流が約8分の1になることが、STMの原子分解能の源です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>κ・2κ</td><td>1.0242 /Å・2.0484 /Å</td><td>√(2mφ)/ħ</td></tr><tr><td>電流比</td><td>0.3591・0.1289・0.0166・0.0021</td><td>Δz=0.05・0.10・0.20・0.30 nm</td></tr><tr><td>逆数</td><td>2.7849・7.7554・60.1465・466.4611倍</td><td>近づいたとき</td></tr><tr><td>真の傾き</td><td>−20.4839 /nm</td><td>dlnI/dz=−2κ</td></tr></table>
+<svg class="fig" data-scene="scene-stmAuditMap-kappa" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="κと指数の監査。κ1.0242・2κ2.0484/ Å・φ4.0000eV、電流比は0.3591・0.1289・0.0166、逆数は2.7849・7.7554・60.1465倍。"></svg>
+<script type="application/json" id="scene-stmAuditMap-kappa">{"type": "stmAuditMap", "phiEV": 4, "iSetNA": 1, "vBias": 0.1, "slopeA": -20, "slopeB": -10, "phase": "kappa"}</script>
+<p>κと指数の監査を監査します。決め手は「指数は2κ」ことです。0.1289と7.7554倍という判定が監査点です。監査の手順は「振幅ではなく確率と言ったか」です。次の③では、帰還と見かけ高さを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>κは1.0242 /Å、0.1000 nmの電流比は0.1289、逆数は7.7554倍です。次の③では、帰還と見かけ高さを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② φ=4.0000eVからκ=1.0242/Å・2κ=2.0484/Å、電流比はΔz0.0500nmで0.3591・0.1000nmで0.1289・0.2000nmで0.0166・0.3000nmで0.0021、逆数は2.7849・7.7554・60.1465・466.4611倍、真の傾き−20.4839/nmを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 帰還と見かけ高さの監査：像はLDOSの等高線</h2>
+<p>帰還と見かけ高さを監査します。原子が0.1000 nm突起した場所では、探針の高さを固定すれば隙間が0.1000 nm狭くなり、電流は7.7554倍に増えます。一定電流モードでは帰還回路が電流を設定値に戻すため、探針はちょうど0.1000 nm後退し、その後退量が像の高さとして記録されます。ところが電流は隙間だけでなく、フェルミ準位付近の局所状態密度（LDOS）にも比例します。真の高さが同じでもLDOSが3倍の場所では、見かけの高さはln3/(2κ)=0.0536 nm高くなり、LDOSが10倍なら0.1124 nm高くなります。設定電流を1.0000 nAから0.1000 nAへ下げると、探針はln10/(2κ)=0.1124 nm後退します。STM像は純粋な地形ではなく、LDOSの等高線であることが切り分けです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>突起0.10nm</td><td>電流7.7554倍、探針は0.1000 nm後退</td><td>一定電流帰還</td></tr><tr><td>見かけ高さ</td><td>LDOS×3で0.0536 nm、×10で0.1124 nm</td><td>ln(比)/(2κ)</td></tr><tr><td>設定値変更</td><td>1nA→0.1nAで0.1124 nm後退</td><td>ln10/(2κ)</td></tr><tr><td>像の意味</td><td>LDOSの等高線</td><td>地形そのものではない</td></tr></table>
+<svg class="fig" data-scene="scene-stmAuditMap-feedback" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="帰還と見かけ高さの監査。突起の電流倍率7.7554・隙間の減少0.1000・探針の戻り0.1000nm、LDOS×3見かけ0.0536・×10見かけ0.1124nm・LDOS比3.0000、設定変更の戻り0.1124nm・電流比0.1000・ln10は2.3026。"></svg>
+<script type="application/json" id="scene-stmAuditMap-feedback">{"type": "stmAuditMap", "phiEV": 4, "iSetNA": 1, "vBias": 0.1, "slopeA": -20, "slopeB": -10, "phase": "feedback"}</script>
+<p>帰還と見かけ高さの監査を監査します。決め手は「後退量=見かけ高さ」ことです。0.0536 nmと0.1124 nmという判定が監査点です。監査の手順は「LDOSの寄与を分けたか」です。次の④では、状態密度と設定値を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>突起の電流倍率は7.7554倍、LDOS×3の見かけ高さは0.0536 nm、設定変更の後退は0.1124 nmです。次の④では、状態密度と設定値を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 原子が0.1000nm突起すると固定高さで電流7.7554倍・一定電流では探針が0.1000nm後退、LDOS×3の見かけ高さ0.0536nm・×10で0.1124nm、設定電流1.0000nAから0.1000nAでは0.1124nm後退を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 状態密度と設定値の監査：G/G0が真空側を証明する</h2>
+<p>状態密度と設定値を監査します。設定電流I=1.0000 nA、バイアスV=0.1000 Vでは、接合のコンダクタンスはG=I/V=10.0000 nSです。量子コンダクタンスはG0=2e²/h=77.4647 µS、その逆数の抵抗はR0=12.9091 kΩです。比はG/G0=1.2909×10⁻⁴となり、接触したときの目安G0より約4桁小さいので、探針が真空側にいてトンネル領域にあることが数値で証明できます。設定電流を0.1000 nAに下げるとG=1.0000 nSとなり、探針は0.1124 nm後退します。バイアス0.1000 Vはエネルギー窓0.1000 eVに対応し、この窓の中のLDOSを積分したものが電流になります。接触極限ではGがG0の規模に近づき、電流はG0×0.1000 V=7.7465 µAの規模になります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>G</td><td>10.0000 nS</td><td>I/V、1.0000 nAと0.1000 V</td></tr><tr><td>G0・R0</td><td>77.4647 µS・12.9091 kΩ</td><td>2e²/hとその逆数</td></tr><tr><td>G/G0</td><td>1.2909×10⁻⁴</td><td>真空側の証明</td></tr><tr><td>接触電流の目安</td><td>7.7465 µA</td><td>G0×0.1000 V</td></tr></table>
+<svg class="fig" data-scene="scene-stmAuditMap-ldos" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="状態密度と設定値の監査。設定電流1.0000nA・バイアス0.1000V・G10.0000nS、G0は77.4647µS・R0は12.9091kΩ・G/G0×10⁴は1.2909、0.1nA時のG1.0000nS・戻り量0.1124nm・接触電流7.7465µA。"></svg>
+<script type="application/json" id="scene-stmAuditMap-ldos">{"type": "stmAuditMap", "phiEV": 4, "iSetNA": 1, "vBias": 0.1, "slopeA": -20, "slopeB": -10, "phase": "ldos"}</script>
+<p>状態密度と設定値の監査を監査します。決め手は「G0と比べる」ことです。1.2909×10⁻⁴という判定が監査点です。監査の手順は「バイアス窓0.1000 eVと言ったか」です。次の⑤では、傾きとSTS分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>Gは10.0000 nS、G0は77.4647 µS、G/G0は1.2909×10⁻⁴です。次の⑤では、傾きとSTS分解能を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ I=1.0000nA・V=0.1000VからG=10.0000nS、G0=2e²/h=77.4647µS・R0=12.9091kΩ、G/G0=1.2909×10⁻⁴、0.1000nAではG=1.0000nSで0.1124nm後退、接触電流の目安7.7465µAを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 傾きとSTS分解能の監査：傾きは障壁、温度は分解能</h2>
+<p>傾きとSTS分解能を監査します。I(z)測定では探針を動かしてdlnI/dzを測り、傾き=−2κから見かけの障壁φappを逆算します。傾き−20.0000 /nmではκapp=1.0000×10¹⁰ /m、φapp=3.8132 eVとなり、真のφ=4.0000 eVに近い値です。傾き−10.0000 /nmではφapp=0.9533 eVとなり、清浄な真空障壁としては低すぎるため、探針や表面の汚染を疑う警告になります。STS（走査型トンネル分光）のエネルギー分解能は熱広がり約3.5kBTで決まり、kB=8.62×10⁻⁵ eV/Kでは300 Kで90.5100 meV、77 Kで23.2309 meV、4 Kで1.2068 meVです。バイアス窓0.1000 Vは100.0000 meVに対応します。隙間ノイズ0.0100 nmは電流を1.2273倍（+22.7328%）に変え、256×256画素を1 ms/画素で走査すると1フレームは65.5360 sかかります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>φapp</td><td>傾き−20で3.8132 eV、−10で0.9533 eV</td><td>傾き=−2κから逆算</td></tr><tr><td>熱広がり3.5kBT</td><td>90.5100・23.2309・1.2068 meV</td><td>300・77・4 K</td></tr><tr><td>ノイズ</td><td>0.0100 nmで1.2273倍、+22.7328%</td><td>exp(2κΔz)</td></tr><tr><td>フレーム時間</td><td>65.5360 s</td><td>256×256画素、1 ms/画素</td></tr></table>
+<svg class="fig" data-scene="scene-stmAuditMap-slopeSts" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="傾きとSTS分解能の監査。傾き-20のφapp3.8132・傾き-10のφapp0.9533・真のφ4.0000eV、熱広がりは300Kで90.5100・77Kで23.2309・4Kで1.2068meV、バイアス窓100.0000meV・ノイズ倍率1.2273・フレーム65.5360s。"></svg>
+<script type="application/json" id="scene-stmAuditMap-slopeSts">{"type": "stmAuditMap", "phiEV": 4, "iSetNA": 1, "vBias": 0.1, "slopeA": -20, "slopeB": -10, "phase": "slopeSts"}</script>
+<p>傾きとSTS分解能の監査を監査します。決め手は「φappは清浄さの診断」ことです。3.8132 eVと0.9533 eVという判定が監査点です。監査の手順は「熱広がり3.5kBTと言ったか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>φappは傾き−20で3.8132 eV、熱広がりは300 Kで90.5100 meV、フレーム時間は65.5360 sです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 傾き−20.0000/nmからφapp=3.8132eV・傾き−10.0000/nmから0.9533eV、熱広がり3.5kBTは300Kで90.5100meV・77Kで23.2309meV・4Kで1.2068meV、バイアス窓100.0000meV、ノイズ0.0100nmで1.2273倍（+22.7328%）、256×256画素・1ms/画素で65.5360sを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：指数・対数・2乗・直線の形</h2>
+<p>グラフを監査します。Aは電流比-Δz図で、Δz=0.0500 nmで0.3591、0.1000 nmで0.1289、0.2000 nmで0.0166と指数で減ります。Bは見かけ高さ-LDOS比図で、比2で0.0338 nm、比3で0.0536 nm、比10で0.1124 nmと対数で増えます。Cはφapp-傾き図で、傾きの大きさ10 /nmで0.9533 eV、15 /nmで2.1449 eV、20 /nmで3.8132 eVと2乗で増え、破線は傾きに比例とみなす誤りの線です。Dは熱広がり-温度図で、4 Kで1.2068 meV、77 Kで23.2309 meV、300 Kで90.5100 meVと直線で増えます。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 電流比-Δz</td><td>0.3591・0.1289・0.0166</td><td>指数で減少</td></tr><tr><td>B: 見かけ高さ-LDOS比</td><td>0.0338・0.0536・0.1124 nm</td><td>対数で増加</td></tr><tr><td>C: φapp-傾き</td><td>0.9533・2.1449・3.8132 eV</td><td>2乗、破線は比例の誤り</td></tr><tr><td>D: 熱広がり-温度</td><td>1.2068・23.2309・90.5100 meV</td><td>直線で増加</td></tr></table>
+<svg class="fig" data-scene="scene-stmAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは電流比（0.3591・0.1289・0.0166）、Bは見かけ高さ（0.0338・0.0536・0.1124）、Cはφapp（0.9533・2.1449・3.8132）、Dは熱広がり（1.2068・23.2309・90.5100）。"></svg>
+<script type="application/json" id="scene-stmAuditMap-graph">{"type": "stmAuditMap", "phiEV": 4, "iSetNA": 1, "vBias": 0.1, "slopeA": -20, "slopeB": -10, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの指数、Bの対数、Cの2乗、Dの直線の判定が監査点です。監査の手順は「破線が比例の誤りの線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点0.1289、Bの点0.0536 nm、Cの点3.8132 eV、Dの点90.5100 meVです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは電流比0.3591・0.1289・0.0166の指数、Bは見かけ高さ0.0338・0.0536・0.1124nmの対数、Cはφapp0.9533・2.1449・3.8132eVの2乗、Dは熱広がり1.2068・23.2309・90.5100meVの直線を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：振幅・地形・障壁の取り違え</h2>
+<p>罠を監査します。罠①は振幅exp(−κz)で計算して0.1000 nmの電流比を0.3591とすることです。正しくは確率のexp(−2κz)で0.1289です。罠②は見かけ高さを真の高さとみなし、LDOS×3で0.3000 nm高いとすることです。正しくは0.0536 nmです。罠③は傾き−10.0000 /nmのφapp=0.9533 eVを真の障壁とすることです。正しくは真のφ=4.0000 eVで、低いφappは汚染の警告です。罠④は設定値のG=0.0100 µSを接触の目安と混同することです。正しくはG0=77.4647 µSです。罠⑤は熱広がりをkBTだけで25.8600 meVとすることです。正しくは3.5kBTで90.5100 meVです。罠⑥はノイズを線形化して+20.4839%とすることです。正しくは指数で+22.7328%です。罠⑦は走査時間を1列分だけの0.2560 sとすることです。正しくは256×256画素で65.5360 sです。罠⑧はκがφに比例するとしてφ=1.0000 eVでκ=0.2560 /Åとすることです。正しくは√φに比例して0.5121 /Åです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①振幅で計算</td><td>0.3591（正0.1289）</td><td>電流は確率</td></tr><tr><td>②見かけ=真の高さ</td><td>0.3000（正0.0536）</td><td>LDOS×3の見かけnm</td></tr><tr><td>③φappを真とみなす</td><td>0.9533（正4.0000）</td><td>汚染の警告</td></tr><tr><td>④GとG0の混同</td><td>0.0100（正77.4647）</td><td>µS</td></tr><tr><td>⑤kBTだけ</td><td>25.8600（正90.5100）</td><td>熱広がりmeV</td></tr><tr><td>⑥ノイズを線形化</td><td>20.4839（正22.7328）</td><td>%</td></tr><tr><td>⑦1列だけの時間</td><td>0.2560（正65.5360）</td><td>フレーム秒</td></tr><tr><td>⑧κはφに比例</td><td>0.2560（正0.5121）</td><td>φ=1のκ、/Å</td></tr></table>
+<svg class="fig" data-scene="scene-stmAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.3591対0.1289、②0.3000対0.0536、③0.9533対4.0000、④0.0100対77.4647、⑤25.8600対90.5100、⑥20.4839対22.7328、⑦0.2560対65.5360、⑧0.2560対0.5121。"></svg>
+<script type="application/json" id="scene-stmAuditMap-trap">{"type": "stmAuditMap", "phiEV": 4, "iSetNA": 1, "vBias": 0.1, "slopeA": -20, "slopeB": -10, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。振幅・地形・障壁という取り違えの種類の往復が監査点です。監査の手順は「2κとLDOSとφappの意味を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは0.3591・0.3000、正しい値は0.1289・0.0536です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 振幅で計算0.3591（正0.1289）、見かけ=真の高さ0.3000nm（正0.0536nm）、φappを真とみなす0.9533eV（正4.0000eV）、GとG0の混同0.0100µS（正77.4647µS）、kBTだけ25.8600meV（正90.5100meV）、ノイズ線形化20.4839%（正22.7328%）、1列だけ0.2560s（正65.5360s）、κはφに比例0.2560/Å（正0.5121/Å）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：電流比から高さ差へ戻る</h2>
+<p>逆算測定を監査します。固定した高さで電流比が8.0000と測定されたとき、高さ差はΔz=ln8/(2κ)=0.1015 nmと逆算します。電流比2.0000ではΔz=0.0338 nmです。同じ式はLDOS比の見かけ高さにも使え、LDOS×3では0.0536 nmとなります。ただし電流比だけでは、高さの差なのかLDOSの差なのかは切り分けられません。バイアスを変えてSTSで電子状態を見るか、傾き−20.0000 /nmからφapp=3.8132 eVと障壁の清浄さを確認することが、逆算の前提の監査です。設定電流を10分の1にしたときの後退0.1124 nmと、フレーム時間65.5360 sも、測定量から元の量へ戻る往復として確かめます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>高さ差の逆算</td><td>比8.0000→0.1015 nm</td><td>ln(比)/(2κ)</td></tr><tr><td>比2.0000</td><td>0.0338 nm</td><td>同じ式</td></tr><tr><td>LDOS×3</td><td>見かけ0.0536 nm</td><td>高さと区別できない</td></tr><tr><td>前提の確認</td><td>φapp=3.8132 eV</td><td>傾き−20.0000 /nm</td></tr></table>
+<svg class="fig" data-scene="scene-stmAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。電流比8は8.0000倍・電流比2は2.0000倍・2κ2.0484/Å、逆算dzは比8で0.1015・比2で0.0338・LDOS×3見かけ0.0536nm、傾き-20のφapp3.8132eV・設定変更の戻り0.1124nm・フレーム65.5360s。"></svg>
+<script type="application/json" id="scene-stmAuditMap-inverse">{"type": "stmAuditMap", "phiEV": 4, "iSetNA": 1, "vBias": 0.1, "slopeA": -20, "slopeB": -10, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。電流比から高さ差へ戻る往復が監査点です。監査の手順は「高さとLDOSを区別できないと言ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算の高さ差は比8で0.1015 nm、比2で0.0338 nmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 電流比8.0000からΔz=0.1015nm・比2.0000から0.0338nm、LDOS×3の見かけ0.0536nm、傾き−20.0000/nmのφapp=3.8132eV、設定変更の後退0.1124nm、フレーム65.5360sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：φが感度を、接触が極限を決める</h2>
+<p>変化と極限を監査します。障壁をφ=1.0000 eVに下げるとκ=0.5121 /Åと半分になり、0.1000 nmの電流比は0.3591まで緩み、LDOS×3の見かけ高さは0.1073 nmと2倍に広がります。指数の感度は√φで決まります。φ=5.0000 eVではκ=1.1451 /Å、電流比は0.1012、見かけ高さは0.0480 nmとなり、感度が強まります。隙間を大きくする極限では電流は0に近づき、0.3000 nmでも比は0.0021まで落ちます。逆に接触の極限ではGがG0=77.4647 µSの規模に近づき、設定値のG/G0=1.2909×10⁻⁴とは4桁違います。画素を512×512に増やすとフレーム時間は262.1440 sとなり、解像度と時間の交換が見えます。どの量を動かしても、κ・LDOS・バイアスという橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>φ=1.0000 eV</td><td>κ=0.5121 /Å、比0.3591、見かけ0.1073 nm</td><td>感度が緩む</td></tr><tr><td>φ=5.0000 eV</td><td>κ=1.1451 /Å、比0.1012、見かけ0.0480 nm</td><td>感度が強まる</td></tr><tr><td>接触極限</td><td>G0=77.4647 µS、G/G0=1.2909×10⁻⁴</td><td>真空側との差</td></tr><tr><td>512×512画素</td><td>262.1440 s</td><td>1 ms/画素</td></tr></table>
+<svg class="fig" data-scene="scene-stmAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。φ1のκ0.5121/Å・比0.3591・見かけ0.1073nm、φ5のκ1.1451/Å・比0.1012・見かけ0.0480nm、G/G0×10⁴は1.2909・接触電流7.7465µA・512画素フレーム262.1440s。"></svg>
+<script type="application/json" id="scene-stmAuditMap-vary">{"type": "stmAuditMap", "phiEV": 4, "iSetNA": 1, "vBias": 0.1, "slopeA": -20, "slopeB": -10, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。φ=1で比0.3591という判定と、見かけ0.1073 nmの往復が監査点です。監査の手順は「φ・隙間・画素のどれを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：トンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分けます。κが感度を決め、LDOSが像を決め、バイアスが窓を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ φ=1.0000eVでκ=0.5121/Å・0.1000nmの比0.3591・LDOS×3見かけ0.1073nm、φ=5.0000eVでκ=1.1451/Å・比0.1012・見かけ0.0480nm、G/G0=1.2909×10⁻⁴、512×512画素で262.1440sを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：走査型トンネル顕微鏡（STM）を監査しました。②κと指数では、電流は確率の指数で減ることを見ました。③帰還と見かけ高さでは、像はLDOSの等高線であることを見ました。④状態密度と設定値では、G/G0が真空側を証明することを見ました。⑤傾きとSTS分解能では、傾きは障壁、温度は分解能を決めることを見ました。⑥グラフでは、指数・対数・2乗・直線の形を見ました。⑦罠では、振幅・地形・障壁など8つの取り違えを数値で見ました。⑧逆算では、電流比から高さ差へ戻る往復を見ました。⑨変化と極限では、φが感度を、接触が極限を決めることを見ました。トンネル電流の指数感度と状態密度とバイアスが凹凸と電子状態を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="aes-audit-map.html">組み合わせ問題NT：切り分けマップ第205問 オージェ電子分光（AES）の監査——遷移エネルギーと脱出深さと感度係数が表面組成を切り分ける：切り分けマップ→遷移エネルギーの監査→脱出深さ・λの監査→定量（感度係数）の監査→分解能・化学シフト・帯電の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NTとは違い、NTは表面から出るオージェ電子のエネルギーが元素と化学状態を切り分ける監査で、本問は真空障壁を抜ける電流の指数が凹凸と電子状態を切り分ける監査です。表面分析である点は共通です）、<a href="quantum-measurement-audit-map.html">組み合わせ問題MF：切り分けマップ第165問 量子と測定の監査——確率の波が測定を切り分ける：切り分けマップ→二重スリットと確率振幅の監査→不確定性原理の監査→物質波と波束の監査→トンネル効果の監査→量子ビットと測定の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（MFとは違い、MFは確率の波とトンネル効果そのものの監査で、本問はその指数を顕微鏡の像として読む監査です。振幅と確率の区別は共通です）</p>
+<p>前問：<a href="aes-audit-map.html">組み合わせ問題NT：切り分けマップ第205問 オージェ電子分光（AES）の監査——遷移エネルギーと脱出深さと感度係数が表面組成を切り分ける：切り分けマップ→遷移エネルギーの監査→脱出深さ・λの監査→定量（感度係数）の監査→分解能・化学シフト・帯電の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboStmAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
