@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OQ：切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OQ：切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>保護熱板法（GHP・絶対法熱伝導率測定）を監査します。設定は与件・モデル値として明記します。測定用ヒーターの全体電力はQ=8.0000 W、同一試料が上下に2枚あり、厚さL=20.0000 mm=0.0200 m、測定面積A=0.0100 m²（100.0000 mm×100.0000 mm）、高温板40.0000 °C、低温板20.0000 °C、温度差ΔT=20.0000 K、平均温度30.0000 °Cです。ガード部を含む全体の板は110.0000 mm×110.0000 mmで面積0.0121 m²です。求めるものは、(1) 電力二分とFourierからk、(2) 熱抵抗R''とUとRth、(3) 厚さ・面積比例、(4) 罠8つ、(5) ガード不平衡・接触・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、kは<strong>0.4000 W/(m·K)</strong>、R''は<strong>0.0500 m²·K/W</strong>です。核心は、<strong>電気電力とガードが熱流を切り分ける</strong>という切り分けです。OPとは違い、OPは基準試料で校正する比較法の熱流計法の監査で、本問は電気電力そのものが熱流の標準になる絶対法で、ガードリングが側方損失を抑え、同一試料2枚が電力を二分する保護熱板法の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「全体電力Qがそのまま1試料の熱量」</strong>という思い込みです。同一試料2枚で二分する必要があります。2つ目は、<strong>「板全体の面積が測定面積」</strong>という思い込みです。使うのはガードで囲まれた測定面積です。3つ目は、<strong>「平均温度が温度差」</strong>という思い込みです。使うのは板どうしの差ΔTで、平均温度はkがどの温度での値かを示します。</p>
+
+<p><strong>モデルの明記：</strong>q=Q/2、熱流束=q/A、k=qL/(AΔT)、R''=L/k、U=k/L=1/R''、Rth=ΔT/qとし、ガード不平衡・接触抵抗・温度係数は与件のモデル値とします。定常状態で側方損失がガードにより抑えられていることが前提です。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>熱伝導率</td><td>k=0.4000 W/(m·K)</td><td>qL/(AΔT)</td></tr>
+<tr><td>片側熱量と熱流束</td><td>q=4.0000 W、熱流束400.0000 W/m²</td><td>Q/2とq/A</td></tr>
+<tr><td>熱抵抗</td><td>R''=0.0500 m²·K/W、U=20.0000 W/(m²·K)、Rth=5.0000 K/W</td><td>L/kとその逆数とΔT/q</td></tr>
+<tr><td>不確かさ</td><td>RSS0.7762%</td><td>Q・L・A・ΔTの二乗和平方根</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="heat-flow-meter-audit-map.html">組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OPとは違い、OPは基準試料で校正する比較法の熱流計法の監査で、本問は電気電力そのものが熱流の標準になる絶対法で、ガードリングが側方損失を抑え、同一試料2枚が電力を二分する保護熱板法の監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で電力二分とFourierを監査します。③で熱抵抗を監査します。④で厚さ・面積比例を監査します。⑤で罠8つを監査します。⑥でガード不平衡・接触・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。QとqとkとLとΔTという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②電力二分とFourierの監査</td><td>q=Q/2、k=qL/(AΔT)</td><td>k0.4000 W/(m·K)</td><td>q・ΔT</td></tr>
+<tr><td>③熱抵抗の監査</td><td>R''=L/k、U=1/R''</td><td>R''0.0500 m²·K/W</td><td>k・L</td></tr>
+<tr><td>④厚さ・面積比例の監査</td><td>熱流束は1/L、R''はLに比例</td><td>熱流束200.0000 W/m²</td><td>L・A</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>0.8000対0.4000</td><td>二分・面積</td></tr>
+<tr><td>⑥補正と不確かさの監査</td><td>向きとRSS</td><td>0.7762%</td><td>ガード・接触</td></tr>
+<tr><td>⑦逆算測定</td><td>Q=2kAΔT/Lで戻る</td><td>Q8.0000 W</td><td>k・R''</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>kは平均温度で変わる</td><td>k0.4160 W/(m·K)</td><td>平均温度</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>k0.4000 W/(m·K)</td><td>q・R''</td></tr>
+</table>
+<svg class="fig" data-scene="scene-guardedHotPlateAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。q4.0000、R値0.0500、厚さ比例200.0000、罠0.8000、不確かさ0.7762、逆算8.0000、変化0.4160、結論0.4000と橋渡し量の棒（Q・q・R値・L）。"></svg>
+<script type="application/json" id="scene-guardedHotPlateAuditMap-map">{"type": "guardedHotPlateAuditMap", "powerW": 8, "specimens": 2, "thicknessMm": 20, "areaM2": 0.01, "totalAreaM2": 0.0121, "tHotC": 40, "tColdC": 20, "guardImbalPct": 5, "rcEach": 0.001, "tempCoeffPctPerK": 0.2, "uncQPct": 0.5, "uncLPct": 0.5, "uncAPct": 0.2, "uncDTPct": 0.25, "targetRpp": 0.1, "targetU": 8, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 電力二分とFourierの監査：q=Q/2とk=qL/(AΔT)</h2>
+<p>保護熱板法では、中央の測定用ヒーター（メータリング部）の周囲をガードリングが囲み、ガードの温度を測定部にそろえることで側方への熱の逃げを抑えます。定常状態では電気電力そのものが熱流の標準になる絶対法です。測定用ヒーターの全体電力はQ=8.0000 Wで、上下に同一試料が2枚あるため、1試料あたりの熱量はq=Q/2=4.0000 Wに二分されます。測定面積A=0.0100 m²（100.0000 mm×100.0000 mm）なので熱流束はq/A=400.0000 W/m²です。厚さL=20.0000 mm=0.0200 m、高温板40.0000 °C、低温板20.0000 °C、温度差ΔT=20.0000 K、平均温度30.0000 °Cです。Fourierの定常熱流をkについて解くとk=qL/(AΔT)=4.0000×0.0200/(0.0100×20.0000)=0.4000 W/(m·K)です。温度勾配はΔT/L=1000.0000 K/mで、中点の温度は30.0000 °Cと平均温度に一致します。校正係数は要らず、電力の二分が橋渡し量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電力二分</td><td>Q=8.0000 W、q=4.0000 W、熱流束400.0000 W/m²</td><td>同一試料2枚で二分</td></tr>
+<tr><td>熱伝導率</td><td>k=0.4000 W/(m·K)、勾配1000.0000 K/m、ΔT=20.0000 K</td><td>k=qL/(AΔT)</td></tr>
+<tr><td>温度</td><td>高温40.0000 °C、中点30.0000 °C、低温20.0000 °C</td><td>平均温度30.0000 °C</td></tr>
+</table>
+<svg class="fig" data-scene="scene-guardedHotPlateAuditMap-split" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②電力二分とFourierの監査。Q8.0000・q4.0000・熱流束400.0000、k0.4000・勾配1000.0000・ΔT20.0000、高温40.0000・中点30.0000・低温20.0000。"></svg>
+<script type="application/json" id="scene-guardedHotPlateAuditMap-split">{"type": "guardedHotPlateAuditMap", "powerW": 8, "specimens": 2, "thicknessMm": 20, "areaM2": 0.01, "totalAreaM2": 0.0121, "tHotC": 40, "tColdC": 20, "guardImbalPct": 5, "rcEach": 0.001, "tempCoeffPctPerK": 0.2, "uncQPct": 0.5, "uncLPct": 0.5, "uncAPct": 0.2, "uncDTPct": 0.25, "targetRpp": 0.1, "targetU": 8, "phase": "split"}</script>
+<p>② 電力二分とFourierの監査を監査します。決め手はq4.0000 Wとk0.4000 W/(m·K)ことです。「q=Q/2とk=qL/(AΔT)」という判定が監査点です。監査の手順は「電力を二分したか、測定面積を使ったか」です。次の③では、熱抵抗を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：qは4.0000 W、熱流束は400.0000 W/m²、kは0.4000 W/(m·K)です。次の③では、熱抵抗を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Q=8.0000W、q=4.0000W、熱流束400.0000W/m²、k=0.4000W/(m·K)、勾配1000.0000K/m、中点30.0000°Cを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 熱抵抗の監査：R''=L/kとU=k/LとRth=ΔT/q</h2>
+<p>面積あたりの熱抵抗はR''=L/k=0.0200/0.4000=0.0500 m²·K/Wで、熱貫流率はU=k/L=20.0000 W/(m²·K)=1/R''です。試料1枚の熱抵抗はRth=ΔT/q=20.0000/4.0000=5.0000 K/Wで、R''=Rth×A=5.0000×0.0100=0.0500 m²·K/Wと一致します。面積あたりの量と試料そのものの量の切り分けがここに現れます。24時間の電気エネルギーは全体で8.0000×86400=691.2000 kJ、片側では345.6000 kJです。平均温度30.0000 °Cは、kがどの温度での値かを示す量で、温度差とは別です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>面積あたり熱抵抗</td><td>R''=0.0500 m²·K/W、U=20.0000 W/(m²·K)、k=0.4000</td><td>R''=L/k、U=1/R''</td></tr>
+<tr><td>試料の熱抵抗</td><td>Rth=5.0000 K/W、q=4.0000 W、A=0.0100 m²</td><td>Rth=ΔT/q</td></tr>
+<tr><td>エネルギー</td><td>24h全体691.2000 kJ、片側345.6000 kJ、平均30.0000 °C</td><td>Qとqの24時間分</td></tr>
+</table>
+<svg class="fig" data-scene="scene-guardedHotPlateAuditMap-resistance" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="熱抵抗の監査。R値0.0500・U20.0000・k0.4000、Rth5.0000・q4.0000・A0.0100、24h691.2000・片側345.6000・平均30.0000。"></svg>
+<script type="application/json" id="scene-guardedHotPlateAuditMap-resistance">{"type": "guardedHotPlateAuditMap", "powerW": 8, "specimens": 2, "thicknessMm": 20, "areaM2": 0.01, "totalAreaM2": 0.0121, "tHotC": 40, "tColdC": 20, "guardImbalPct": 5, "rcEach": 0.001, "tempCoeffPctPerK": 0.2, "uncQPct": 0.5, "uncLPct": 0.5, "uncAPct": 0.2, "uncDTPct": 0.25, "targetRpp": 0.1, "targetU": 8, "phase": "resistance"}</script>
+<p>③ 熱抵抗の監査を監査します。決め手はR''0.0500 m²·K/WとU20.0000 W/(m²·K)の逆数関係ことです。「R''=L/kとU=k/LとRth=ΔT/q」という判定が監査点です。監査の手順は「面積あたりか試料そのものかを見たか」です。次の④では、厚さ・面積比例を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：R''は0.0500 m²·K/W、Uは20.0000 W/(m²·K)、Rthは5.0000 K/Wです。次の④では、厚さ・面積比例を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ R''=0.0500m²·K/W、U=20.0000W/(m²·K)、Rth=5.0000K/W、24h691.2000kJを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 厚さ・面積比例の監査：熱流束は1/L、R''はLに比例しkは不変</h2>
+<p>ΔT=20.0000 Kのまま厚さを変えると、k=0.4000 W/(m·K)が不変でも熱流束とR''とUは変わります。L=10.0000/20.0000/30.0000/40.0000 mmで熱流束は800.0000/400.0000/266.6667/200.0000 W/m²、qは8.0000/4.0000/2.6667/2.0000 W、R''は0.0250/0.0500/0.0750/0.1000 m²·K/W、Uは40.0000/20.0000/13.3333/10.0000 W/(m²·K)です。熱流束は厚さに反比例し、R''は厚さに比例します。面積を変えると、同じ熱流束400.0000 W/m²ではA=0.0050/0.0100/0.0200 m²でq=2.0000/4.0000/8.0000 W、全体電力は4.0000/8.0000/16.0000 Wと面積に比例します。どの厚さ・面積から計算してもkは0.4000 W/(m·K)に戻ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>厚さと熱流束</td><td>L=10.0000 mmで800.0000、20.0000 mmで400.0000 W/m²</td><td>熱流束は1/Lに比例</td></tr>
+<tr><td>厚い場合</td><td>L=30.0000 mmで266.6667、40.0000 mmで200.0000 W/m²</td><td>R''は0.0750・0.1000</td></tr>
+<tr><td>面積比例</td><td>A=0.0050/0.0100/0.0200 m²で全体4.0000/8.0000/16.0000 W</td><td>kは不変</td></tr>
+</table>
+<svg class="fig" data-scene="scene-guardedHotPlateAuditMap-scaling" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="厚さ・面積比例の監査。熱流束-L図の点800.0000・400.0000・266.6667・200.0000。"></svg>
+<script type="application/json" id="scene-guardedHotPlateAuditMap-scaling">{"type": "guardedHotPlateAuditMap", "powerW": 8, "specimens": 2, "thicknessMm": 20, "areaM2": 0.01, "totalAreaM2": 0.0121, "tHotC": 40, "tColdC": 20, "guardImbalPct": 5, "rcEach": 0.001, "tempCoeffPctPerK": 0.2, "uncQPct": 0.5, "uncLPct": 0.5, "uncAPct": 0.2, "uncDTPct": 0.25, "targetRpp": 0.1, "targetU": 8, "phase": "scaling"}</script>
+<p>④ 厚さ・面積比例の監査を監査します。決め手はL=40.0000 mmで熱流束200.0000 W/m²、R''0.1000 m²·K/Wという比例関係ことです。「熱流束は1/L、R''はLに比例しkは不変」という判定が監査点です。監査の手順は「kまで変わると読んでいないか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：L=10.0000/20.0000/30.0000/40.0000 mmで熱流束は800.0000/400.0000/266.6667/200.0000 W/m²、kは不変です。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ L=10/20/30/40mmで熱流束800.0000/400.0000/266.6667/200.0000W/m²、R''=0.0250/0.0500/0.0750/0.1000、面積比例で全体4.0000/8.0000/16.0000Wを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：二分・面積・温度差の取り違え</h2>
+<p>罠を監査します。罠①は全体電力Q=8.0000 Wを1試料の熱量としてk=0.8000と読むことです。正しくは二分して0.4000 W/(m·K)です。罠②はガード部を含む全体の板面積0.0121 m²（110.0000 mm×110.0000 mm）を測定面積の代わりに使ってk=0.3306と読むことです。正しくは測定面積0.0100 m²です。罠③はΔTの代わりに平均温度30.0000を使ってk=0.2667と読むことです。罠④は温度の比をセルシウスで取って40.0000/20.0000=2.0000と読むことです。絶対温度では313.1500/293.1500=1.0682で、温度差はセルシウスでもケルビンでも20.0000 Kと同じです。差はそのまま使えますが、比は絶対温度でなければ意味を持ちません。罠⑤は厚さをmmのまま使ってk=400.0000と読むことです。罠⑥は熱流束400.0000 W/m²をqとして使いk=40.0000と読むことです。罠⑦は面積を忘れてk=qL/ΔT=0.0040と読むことです。罠⑧はR''とUを交換してR''=20.0000と読むことです。正しくは0.0500 m²·K/Wです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①Q全体を1試料に</td><td>0.8000（正0.4000）</td><td>二分が必要</td></tr>
+<tr><td>②全面積を使う</td><td>0.3306（正0.4000）</td><td>測定面積0.0100 m²</td></tr>
+<tr><td>③平均温度をΔTに</td><td>0.2667（正0.4000）</td><td>W/(m·K)</td></tr>
+<tr><td>④温度比を°Cで</td><td>2.0000（正1.0682）</td><td>比は絶対温度で</td></tr>
+<tr><td>⑤Lをmmのまま</td><td>400.0000（正0.4000）</td><td>mへの換算が必要</td></tr>
+<tr><td>⑥熱流束をqと読む</td><td>40.0000（正0.4000）</td><td>単位が違う</td></tr>
+<tr><td>⑦面積を忘れる</td><td>0.0040（正0.4000）</td><td>Aが欠落</td></tr>
+<tr><td>⑧R''とUを交換</td><td>20.0000（正0.0500）</td><td>逆数の取り違え</td></tr>
+</table>
+<svg class="fig" data-scene="scene-guardedHotPlateAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①0.8000対0.4000、②0.3306対0.4000、③0.2667対0.4000、④2.0000対1.0682、⑤400.0000対0.4000、⑥40.0000対0.4000、⑦0.0040対0.4000、⑧20.0000対0.0500。"></svg>
+<script type="application/json" id="scene-guardedHotPlateAuditMap-trap">{"type": "guardedHotPlateAuditMap", "powerW": 8, "specimens": 2, "thicknessMm": 20, "areaM2": 0.01, "totalAreaM2": 0.0121, "tHotC": 40, "tColdC": 20, "guardImbalPct": 5, "rcEach": 0.001, "tempCoeffPctPerK": 0.2, "uncQPct": 0.5, "uncLPct": 0.5, "uncAPct": 0.2, "uncDTPct": 0.25, "targetRpp": 0.1, "targetU": 8, "phase": "trap"}</script>
+<p>⑤ 罠の監査を監査します。決め手は二分・面積・温度差という取り違えの種類の往復ことです。「誤りと正しい値の対」という判定が監査点です。監査の手順は「定義と単位を見たか」です。次の⑥では、ガード不平衡・接触・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは0.8000・0.3306、正しいkは0.4000 W/(m·K)です。次の⑥では、ガード不平衡・接触・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Q全体で0.8000（正0.4000）、全面積で0.3306、平均温度で0.2667、温度比2.0000（正1.0682）、mmのままで400.0000、熱流束をqで40.0000、面積忘れで0.0040、R''とU交換で20.0000（正0.0500）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ ガード不平衡・接触・不確かさの監査：補正の向きと大きさ</h2>
+<p>ガードの温度がずれると側方損失が残り、有効電力が±5.0000%ずれるモデルを与件とします。有効電力7.6000/8.4000 Wではk=0.3800/0.4200 W/(m·K)とそのまま±5.0000%ずれます。絶対法では電力の誤差がそのままkの誤差になることが監査点です。接触抵抗が界面ごとにRc''=0.0010 m²·K/W、2界面で合計0.0020 m²·K/Wあると、全体はR''+0.0020=0.0520 m²·K/Wとなり、見かけの熱伝導率は0.3846 W/(m·K)（厳密には0.3846154 W/(m·K)）、誤差は-3.8462%です。このとき熱流束は384.6154 W/m²、qは3.8462 Wに下がります。厚さ40.0000 mmでは全体0.1020 m²·K/Wとなり、2つの厚さの差から傾き2.5000、切片0.0020 m²·K/Wが得られ、二厚さ補正でk=0.4000 W/(m·K)に戻ります。不確かさはQが0.5000%、Lが0.5000%、Aが0.2000%、ΔTが0.2500%で、二乗和平方根（RSS）は0.7762%、kの不確かさは±0.0031 W/(m·K)（厳密には0.0031048 W/(m·K)）です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ガード不平衡</td><td>有効電力7.6000/8.4000 W、k=0.3800/0.4200</td><td>±5.0000%がそのまま移る</td></tr>
+<tr><td>接触抵抗</td><td>合計0.0020、全体0.0520、見かけk0.3846</td><td>誤差-3.8462%、二厚さで回復</td></tr>
+<tr><td>不確かさ</td><td>RSS0.7762%、k±0.0031 W/(m·K)</td><td>厳密値0.0031048</td></tr>
+</table>
+<svg class="fig" data-scene="scene-guardedHotPlateAuditMap-correction" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="補正と不確かさの監査。有効電力7.6000・8.4000・k上0.4200、全体0.0520・見かけk0.3846・誤差-3.8462、不確かさ0.5000・0.5000・RSS0.7762。"></svg>
+<script type="application/json" id="scene-guardedHotPlateAuditMap-correction">{"type": "guardedHotPlateAuditMap", "powerW": 8, "specimens": 2, "thicknessMm": 20, "areaM2": 0.01, "totalAreaM2": 0.0121, "tHotC": 40, "tColdC": 20, "guardImbalPct": 5, "rcEach": 0.001, "tempCoeffPctPerK": 0.2, "uncQPct": 0.5, "uncLPct": 0.5, "uncAPct": 0.2, "uncDTPct": 0.25, "targetRpp": 0.1, "targetU": 8, "phase": "correction"}</script>
+<p>⑥ ガード不平衡・接触・不確かさの監査を監査します。決め手はガード±5.0000%と接触-3.8462%の向きの区別ことです。「補正の向きと大きさ」という判定が監査点です。監査の手順は「電力の誤差か抵抗の追加かを見たか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：ガード不平衡でkは0.3800/0.4200、接触誤差は-3.8462%、RSSは0.7762%です。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ ガード±5.0000%でk0.3800/0.4200、接触で全体0.0520・見かけk0.3846（-3.8462%）・二厚さ補正で0.4000、RSS0.7762%・k±0.0031を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：kとΔTとAとLからqとQへ戻る</h2>
+<p>逆算測定を監査します。k=0.4000 W/(m·K)、ΔT=20.0000 K、A=0.0100 m²、L=0.0200 mからq=kAΔT/L=4.0000 W、全体電力Q=2q=8.0000 Wに戻ります。ΔTとqからはRth=ΔT/q=5.0000 K/Wが戻ります。目標R''=0.1000 m²·K/Wにする厚さはL=kR''=40.0000 mmです。目標U=8.0000 W/(m²·K)ならL=k/U=50.0000 mmで、このときR''=1/U=0.1250 m²·K/Wです。順方向と逆方向で同じFourierの式を使う往復が監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>R''からの逆算</td><td>目標R''=0.1000、L=40.0000 mm、k=0.4000</td><td>L=kR''</td></tr>
+<tr><td>Uからの逆算</td><td>目標U=8.0000、L=50.0000 mm、R''=0.1250</td><td>L=k/U</td></tr>
+<tr><td>電力への逆算</td><td>q=4.0000 W、Q=8.0000 W、Rth=5.0000 K/W</td><td>q=kAΔT/L</td></tr>
+</table>
+<svg class="fig" data-scene="scene-guardedHotPlateAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。目標R値0.1000・L40.0000・k0.4000、目標U8.0000・L50.0000・R値0.1250、q4.0000・Q8.0000・Rth5.0000。"></svg>
+<script type="application/json" id="scene-guardedHotPlateAuditMap-inverse">{"type": "guardedHotPlateAuditMap", "powerW": 8, "specimens": 2, "thicknessMm": 20, "areaM2": 0.01, "totalAreaM2": 0.0121, "tHotC": 40, "tColdC": 20, "guardImbalPct": 5, "rcEach": 0.001, "tempCoeffPctPerK": 0.2, "uncQPct": 0.5, "uncLPct": 0.5, "uncAPct": 0.2, "uncDTPct": 0.25, "targetRpp": 0.1, "targetU": 8, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手はQ8.0000 WとL40.0000 mmへの往復ことです。「kとΔTとAとLからqとQへ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：逆算Qは8.0000 W、逆算Lは40.0000 mmと50.0000 mmです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 目標R''0.1000でL=40.0000mm、目標U8.0000でL=50.0000mm、kからq4.0000W・Q8.0000W・Rth5.0000K/Wを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：温度係数と厚さとガードの限界</h2>
+<p>温度係数+0.2000%/Kのモデルを与件とします。平均温度10.0000/30.0000/50.0000 °Cでk=0.3840/0.4000/0.4160 W/(m·K)となります。kは平均温度での値として報告しなければなりません。厚さL=30.0000 mmで同じq=4.0000 Wを流すとΔT=30.0000 Kが必要で、R''=0.0750 m²·K/W、U=13.3333 W/(m²·K)、Rth=7.5000 K/Wとなり、kは0.4000 W/(m·K)のままです。極限として厚さを大きくすると、固定したΔTでは熱流束は0に近づきます。L=40.0000 mmで200.0000 W/m²、L=80.0000 mmで100.0000 W/m²、R''=0.2000 m²·K/Wです。逆にガード不平衡が残る限り、電力の誤差はそのままkに移り、絶対法の精度はガードの温度一致で決まります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>温度係数</td><td>平均10.0000/30.0000/50.0000 °Cでk0.3840/0.4000/0.4160</td><td>+0.2000%/K</td></tr>
+<tr><td>厚さ30mm・同じq</td><td>ΔT=30.0000 K、R''=0.0750、U=13.3333</td><td>kは不変</td></tr>
+<tr><td>極限</td><td>L40.0000 mmで200.0000、L80.0000 mmで100.0000 W/m²</td><td>R''=0.2000、熱流束は0へ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-guardedHotPlateAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。k0.3840・0.4000・0.4160、ΔT30.0000・R値0.0750・U13.3333、熱流束200.0000・100.0000・R値0.2000。"></svg>
+<script type="application/json" id="scene-guardedHotPlateAuditMap-vary">{"type": "guardedHotPlateAuditMap", "powerW": 8, "specimens": 2, "thicknessMm": 20, "areaM2": 0.01, "totalAreaM2": 0.0121, "tHotC": 40, "tColdC": 20, "guardImbalPct": 5, "rcEach": 0.001, "tempCoeffPctPerK": 0.2, "uncQPct": 0.5, "uncLPct": 0.5, "uncAPct": 0.2, "uncDTPct": 0.25, "targetRpp": 0.1, "targetU": 8, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は温度係数でk自体が変わることと、厚さではkが変わらないことです。「温度係数と厚さとガードの限界」という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：平均50.0000 °Cでk0.4160 W/(m·K)、L=30.0000 mm・同じqでΔT30.0000 Kです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 平均10/30/50°Cでk0.3840/0.4000/0.4160、L30mm・同じqでΔT30.0000K・R''0.0750・U13.3333、L80mmで熱流束100.0000を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値はk=0.4000 W/(m·K)、q=4.0000 W、熱流束400.0000 W/m²、R''=0.0500 m²·K/W、U=20.0000 W/(m²·K)、Rth=5.0000 K/Wです。Q=8.0000 W、L=20.0000 mm、ΔT=20.0000 Kです。逆算Qは8.0000 W、不確かさRSSは0.7762%です。Qからqへ、kからQへ、R''からLへ戻る往復が結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>k0.4000 W/(m·K)、q4.0000 W、熱流束400.0000 W/m²</td><td>結論の再掲</td></tr>
+<tr><td>熱抵抗</td><td>R''0.0500 m²·K/W、U20.0000 W/(m²·K)、Rth5.0000 K/W</td><td>形状の量</td></tr>
+<tr><td>往復の照合</td><td>Q8.0000 W、L20.0000 mm、ΔT20.0000 K</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-guardedHotPlateAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。k0.4000・q4.0000・熱流束400.0000、R値0.0500・U20.0000・Rth5.0000、Q8.0000・L20.0000・ΔT20.0000。"></svg>
+<script type="application/json" id="scene-guardedHotPlateAuditMap-conclusion">{"type": "guardedHotPlateAuditMap", "powerW": 8, "specimens": 2, "thicknessMm": 20, "areaM2": 0.01, "totalAreaM2": 0.0121, "tHotC": 40, "tColdC": 20, "guardImbalPct": 5, "rcEach": 0.001, "tempCoeffPctPerK": 0.2, "uncQPct": 0.5, "uncLPct": 0.5, "uncAPct": 0.2, "uncDTPct": 0.25, "targetRpp": 0.1, "targetU": 8, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はk・q・熱流束・R''・Uの再掲と往復の照合ことです。「見出し値を往復で確かめる」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：電気電力とガードが熱流を切り分けます。電力の二分がqを、Fourierの式がkを決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ k0.4000W/(m·K)、q4.0000W、熱流束400.0000W/m²、R''0.0500m²·K/W、U20.0000W/(m²·K)、Rth5.0000K/Wを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：保護熱板法（GHP・絶対法熱伝導率測定）を監査しました。②電力二分とFourierでは、q=Q/2とk=qL/(AΔT)であることを見ました。③熱抵抗では、R''=L/kとU=1/R''とRth=ΔT/qの切り分けを見ました。④厚さ・面積比例では、熱流束は1/L、R''はLに比例しkは不変なことを見ました。⑤罠では、二分・面積・温度差など8つの取り違えを数値で見ました。⑥ガード不平衡・接触・不確かさでは、補正の向きと大きさを見ました。⑦逆算では、kとΔTとAとLからqとQへ戻る往復を見ました。⑧変化と極限では、温度係数と厚さとガードの限界を見ました。⑨結論監査では、見出し値を往復で確かめました。電気電力とガードが熱流を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="heat-flow-meter-audit-map.html">組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OPとは違い、OPは基準試料で校正する比較法の熱流計法の監査で、本問は電気電力そのものが熱流の標準になる絶対法で、ガードリングが側方損失を抑え、同一試料2枚が電力を二分する保護熱板法の監査です。）</p>
+<p>前問：<a href="heat-flow-meter-audit-map.html">組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboGuardedHotPlateAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

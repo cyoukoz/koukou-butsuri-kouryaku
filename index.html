@@ -2670,6 +2670,13 @@
   <p id="progress-combo-heat-flow-meter-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題OQ：切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第228問。電力二分とFourierの切り分け（全体電力Q=8.0000Wを同一試料2枚で二分してq=4.0000W、測定面積A=0.0100m²で熱流束400.0000W/m²、L=20.0000mm・ΔT=20.0000Kでk=0.4000W/(m·K)、勾配1000.0000K/m、中点30.0000°C）と熱抵抗の切り分け（面積あたり熱抵抗0.0500m²·K/W、U=20.0000W/(m²·K)、試料の熱抵抗5.0000K/W、24h691.2000kJ）と厚さ・面積比例の切り分け（L=10/20/30/40mmで熱流束800.0000/400.0000/266.6667/200.0000W/m²、面積比例で全体電力4.0000/8.0000/16.0000W、k不変）を監査し、罠8つ（Q全体を1試料・全面積・平均温度をΔT・温度比を°Cで・mmのまま・熱流束をq・面積忘れ・熱抵抗とU交換）・ガード不平衡・接触・不確かさ（±5.0000%でk0.3800/0.4200、接触-3.8462%と二厚さ補正、RSS0.7762%）・逆算測定（目標熱抵抗0.1000でL40.0000mm、kからQ8.0000Wへ戻る）・変化と極限（温度係数でk0.3840/0.4000/0.4160、L30mm・同じqでΔT30.0000K）・結論監査まで進める。OPとは違い、OPは基準試料で校正する比較法の熱流計法の監査で、本問は電気電力そのものが熱流の標準になる絶対法で、ガードリングが側方損失を抑え、同一試料2枚が電力を二分する保護熱板法の監査。</p>
+  <p><a href="content/mechanics/guarded-hot-plate-audit-map.html">切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-guarded-hot-plate-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3771,6 +3778,8 @@
       p.comboLaserFlashAuditMapDone ? '進捗：組み合わせ問題OO：切り分けマップ第226問 レーザーフラッシュ法（熱拡散率測定）の監査——半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける：切り分けマップ→Parker半値時間の監査→熱伝導率k=αρcpの監査→厚さ二乗則の監査→罠の監査→有限パルス・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OO：切り分けマップ第226問 レーザーフラッシュ法（熱拡散率測定）の監査——半値時間t1/2と厚さL²が熱拡散率αと熱伝導率kを切り分ける：切り分けマップ→Parker半値時間の監査→熱伝導率k=αρcpの監査→厚さ二乗則の監査→罠の監査→有限パルス・熱損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-heat-flow-meter-audit-map').textContent =
       p.comboHeatFlowMeterAuditMapDone ? '進捗：組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OP：切り分けマップ第227問 熱流計法（定常熱伝導率測定）の監査——温度差と厚さが熱伝導率kと熱抵抗Rを切り分ける：切り分けマップ→Fourier定常熱流の監査→熱抵抗と熱貫流率の監査→厚さ比例の監査→罠の監査→接触抵抗・端部損失・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-guarded-hot-plate-audit-map').textContent =
+      p.comboGuardedHotPlateAuditMapDone ? '進捗：組み合わせ問題OQ：切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題OQ：切り分けマップ第228問 保護熱板法（GHP・絶対法熱伝導率測定）の監査——電気電力とガードが熱流を切り分ける：切り分けマップ→電力二分とFourierの監査→熱抵抗の監査→厚さ・面積比例の監査→罠の監査→ガード不平衡・接触・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4236,6 +4245,7 @@
     document.getElementById('progress-combo-tma-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-laser-flash-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-heat-flow-meter-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-guarded-hot-plate-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
