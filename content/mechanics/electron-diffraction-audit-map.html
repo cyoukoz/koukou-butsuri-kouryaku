@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NP：切り分けマップ第201問 電子回折の監査——ド・ブロイ波長と相対論補正が結晶を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→相対論補正の監査→SAEDとカメラ定数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NP：切り分けマップ第201問 電子回折の監査——ド・ブロイ波長と相対論補正が結晶を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→相対論補正の監査→SAEDとカメラ定数の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>電子回折を監査します。設定はモデル値として明記します。定数はh=6.626×10⁻³⁴ J・s、m_e=9.109×10⁻³¹ kg、e=1.602×10⁻¹⁹ C、c=2.998×10⁸ m/sを使います。100 Vで加速した電子を結晶（面間隔d=0.2000 nm）に当て、透過型電子顕微鏡（TEM）の200 kV電子ではカメラ長L=0.8000 mの制限視野電子回折（SAED）を見ます。求めるものは、(1) ド・ブロイ波長、(2) ブラッグ条件、(3) 相対論補正、(4) SAEDとカメラ定数、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、100 V電子は<strong>λ=0.1227 nm</strong>、1次反射は<strong>2θ=35.7121°</strong>、200 kVの補正後の波長は<strong>λ=2.5081 pm</strong>、リング半径は<strong>R=10.0325 mm</strong>です。核心は、<strong>ド・ブロイ波長と相対論補正が結晶を切り分ける</strong>という切り分けです。NOとは違い、NOは中性子の波長・散乱長・磁気モーメントが原子核と磁性を決める監査で、本問は電子の加速電圧で決まる波長と相対論補正が結晶を決める監査です。NNとは違い、NNはX線のブラッグ条件と消滅則が結晶を決める監査で、本問は電子の波長が電圧で変わり、高電圧では相対論補正が効く監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「光子の式λ=hc/(eV)を使う」</strong>という思い込みです。100 eVでは12.4000 nmとなり、正しい0.1227 nmの101.0999倍になります。2つ目は、<strong>「200 kVでも非相対論でよい」</strong>という思い込みです。非相対論では2.7426 pmで、補正後の2.5081 pmより9.3468%大きくなります。3つ目は、<strong>「θが回折角」</strong>という思い込みです。実験で読む角は2θ=35.7121°です。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。λ=h/sqrt(2 m_e eV)が低電圧の波長を決め、2d sinθ=nλがピークの位置を決め、相対論補正の因子(1+eV/(2 m_e c²))が高電圧の波長を決め、R=Lλ/dとカメラ定数R・d=L・λがリング半径を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>100 V電子</td><td>λ=0.1227 nm・v=5.9308×10⁶ m/s</td><td>λ=h/sqrt(2 m_e eV)</td></tr>
+<tr><td>1次反射</td><td>θ=17.8561°・2θ=35.7121°</td><td>2d sinθ=λ</td></tr>
+<tr><td>200 kV電子</td><td>補正後λ=2.5081 pm・非相対論2.7426 pm</td><td>相対論補正</td></tr>
+<tr><td>SAED</td><td>R=10.0325 mm・R・d=2.0065×10⁻¹² m²</td><td>R=Lλ/d</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="neutron-diffraction-audit-map.html">組み合わせ問題NO：切り分けマップ第200問 中性子回折の監査——波長・散乱長・磁気散乱が原子核と磁性を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→散乱長の監査→磁気散乱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NOとは違い、NOは中性子の波長・散乱長・磁気モーメントが原子核と磁性を決める監査で、本問は電子の加速電圧で決まる波長と相対論補正が結晶を決める監査です。ド・ブロイ波長とブラッグ条件で角が決まる点は共通です）、<a href="xray-diffraction-audit-map.html">組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NNとは違い、NNはX線のブラッグ条件と消滅則が結晶を決める監査で、本問は電子の波長が電圧で変わり、高電圧では相対論補正が効く監査です。ブラッグ条件で角が決まる点は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でド・ブロイ波長を監査します。③でブラッグ条件を監査します。④で相対論補正を監査します。⑤でSAEDとカメラ定数を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。λ・2θ・Rという橋渡し量が8つの監査をつなぎます。λ→2θ→Rと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ド・ブロイ波長の監査</td><td>λ=h/sqrt(2 m_e eV)</td><td>λ=0.1227 nm</td></tr>
+<tr><td>③ブラッグ条件の監査</td><td>2d sinθ=nλ</td><td>1次は35.7121°</td></tr>
+<tr><td>④相対論補正の監査</td><td>因子(1+eV/(2 m_e c²))</td><td>λ=2.5081 pm</td></tr>
+<tr><td>⑤SAEDとカメラ定数の監査</td><td>R=Lλ/d</td><td>R=10.0325 mm</td></tr>
+<tr><td>⑥グラフの監査</td><td>λ-Vほか</td><td>補正比1.0935倍</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>光子の式は12.4000 nm</td></tr>
+<tr><td>⑧逆算測定</td><td>往復で元の量へ</td><td>逆算d=0.1338 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>400 V・300 kV</td><td>θ=8.8190°</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electronDiffractionAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。100Vのλ0.1227、1次の2θ35.7121、200kVのλ2.5081、リング半径10.0325、グラフ1.0935、罠0.1227、逆算d0.1338、400Vのθ8.8190と橋渡し量の棒（100Vのλ・1次の2θ・200kVのλ・リング半径R）。"></svg>
+<script type="application/json" id="scene-electronDiffractionAuditMap-map">{"type": "electronDiffractionAuditMap", "h": 6.626e-34, "me": 9.109e-31, "e": 1.602e-19, "c": 299800000, "V100": 100, "dNm": 0.2, "Vtem": 200000, "Lcam": 0.8, "RmeasMm": 15, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② ド・ブロイ波長の監査：加速電圧が電子の波長を決める</h2>
+<p>ド・ブロイ波長を監査します。100 Vで加速した電子は運動量p=sqrt(2 m_e eV)=5.4023×10⁻²⁴ kg・m/s、速さv=5.9308×10⁶ m/sで、v/c=0.0198と光速よりずっと遅いので非相対論で十分です。波長はλ=h/p=0.1227 nm（厳密には0.1226506 nm）で、結晶の面間隔0.2000 nmと同じ桁です。だから電子は結晶で回折します。電圧を変えると、10 Vではλ=0.3879 nm、400 Vではλ=0.0613 nmと、λは1/sqrt(V)に比例して小さくなります。電圧が4倍になってもλは半分にしかなりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>100 V電子</td><td>λ=0.1227 nm・v=5.9308×10⁶ m/s・p=5.4023×10⁻²⁴ kg・m/s</td><td>λ=h/sqrt(2 m_e eV)</td></tr>
+<tr><td>速さの比</td><td>v/c=0.0198</td><td>非相対論で十分</td></tr>
+<tr><td>10 V・400 V</td><td>λ=0.3879 nm・λ=0.0613 nm</td><td>λは1/sqrt(V)に比例</td></tr>
+<tr><td>結晶との対比</td><td>d=0.2000 nmとλ=0.1227 nmは同じ桁</td><td>回折が起きる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electronDiffractionAuditMap-deBroglie" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ド・ブロイ波長の監査。λ0.1227nm・v5.9308×10⁶m/s・p5.4023×10⁻²⁴、v/c0.0198・100.0000V・10Vのλ0.3879nm、λは0.3879・0.1227・0.0613nm。"></svg>
+<script type="application/json" id="scene-electronDiffractionAuditMap-deBroglie">{"type": "electronDiffractionAuditMap", "h": 6.626e-34, "me": 9.109e-31, "e": 1.602e-19, "c": 299800000, "V100": 100, "dNm": 0.2, "Vtem": 200000, "Lcam": 0.8, "RmeasMm": 15, "phase": "deBroglie"}</script>
+<p>ド・ブロイ波長の監査を監査します。決め手は「加速電圧が電子の波長を決める」ことです。λ=0.1227 nmという判定と、Vとλの1/sqrt(V)の往復が監査点です。監査の手順は「光子の式を使っていないか」「sqrtの中の2を落としていないか」です。次の③では、ブラッグ条件を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>λは0.1227 nm、dは0.2000 nmです。次の③では、ブラッグ条件を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 100Vでλ=0.1227nm・v=5.9308×10⁶m/s・p=5.4023×10⁻²⁴kg・m/s・v/c=0.0198、10Vでλ=0.3879nm・400Vでλ=0.0613nm、λは1/sqrt(V)に比例するを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ ブラッグ条件の監査：λとdが回折角を決める</h2>
+<p>ブラッグ条件を監査します。d=0.2000 nmの結晶面にλ=0.1227 nmの電子を当てると、1次反射はsinθ=λ/(2d)=0.3066でθ=17.8561°、実験で読む回折角は2θ=35.7121°です。2次反射はsinθ=0.6133でθ=37.8251°です。NNのX線やNOの中性子と同じブラッグ条件ですが、電子ではλそのものが加速電圧で変えられる点が違います。θは結晶面とのなす角で、入射方向からの散乱角は2θです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>1次反射</td><td>sinθ=0.3066・θ=17.8561°・2θ=35.7121°</td><td>2d sinθ=λ</td></tr>
+<tr><td>2次反射</td><td>sinθ=0.6133・θ=37.8251°</td><td>2d sinθ=2λ</td></tr>
+<tr><td>与件</td><td>d=0.2000 nm・λ=0.1227 nm</td><td>λは電圧で変えられる</td></tr>
+<tr><td>角の読み</td><td>読む角はθでなく2θ</td><td>散乱角</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electronDiffractionAuditMap-bragg" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="ブラッグ条件の監査。d0.2000・λ0.1227・d/2は0.1000nm、sinθは0.3066・0.6133・上限1.0000、θ17.8561・2θ35.7121・2次θ37.8251°。"></svg>
+<script type="application/json" id="scene-electronDiffractionAuditMap-bragg">{"type": "electronDiffractionAuditMap", "h": 6.626e-34, "me": 9.109e-31, "e": 1.602e-19, "c": 299800000, "V100": 100, "dNm": 0.2, "Vtem": 200000, "Lcam": 0.8, "RmeasMm": 15, "phase": "bragg"}</script>
+<p>ブラッグ条件の監査を監査します。決め手は「λとdが回折角を決める」ことです。1次の2θ=35.7121°という判定と、λと角の往復が監査点です。監査の手順は「θと2θを分けたか」「2dの2を落としていないか」です。次の④では、相対論補正を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>1次の2θは35.7121°、λは0.1227 nmです。次の④では、相対論補正を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ d=0.2000nm・λ=0.1227nmで1次はsinθ=0.3066・θ=17.8561°・2θ=35.7121°、2次はsinθ=0.6133・θ=37.8251°、読む角は2θを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 相対論補正の監査：高電圧ではλがさらに短くなる</h2>
+<p>相対論補正を監査します。TEMの200 kV電子では、非相対論の式ではλ=2.7426 pmですが、相対論補正の因子(1+eV/(2 m_e c²))を入れるとλ=2.5081 pmになります。非相対論の値は補正後の1.0935倍で、9.3468%大きすぎます。差は0.2344 pmです。10 kVでは補正後12.2055 pm・非相対論12.2651 pmで比は1.0049倍と小さく、電圧が高いほど補正が効きます。100 Vのv/c=0.0198では補正は無視できましたが、200 kVでは無視できません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>200 kV</td><td>補正後λ=2.5081 pm・非相対論2.7426 pm・差0.2344 pm</td><td>λ=h/sqrt(2 m_e eV(1+eV/(2 m_e c²)))</td></tr>
+<tr><td>過大評価</td><td>比1.0935倍・9.3468%大きい</td><td>非相対論の誤り</td></tr>
+<tr><td>10 kV</td><td>補正後12.2055 pm・非相対論12.2651 pm・比1.0049倍</td><td>補正は小さい</td></tr>
+<tr><td>電圧依存</td><td>電圧が高いほど補正が効く</td><td>因子はVに比例して増える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electronDiffractionAuditMap-relativistic" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="相対論補正の監査。補正後2.5081・非相対論2.7426・差0.2344pm、比1.0935倍・9.3468%・10kV比1.0049倍、10kVは12.2055・12.2651pm・200.0000kV。"></svg>
+<script type="application/json" id="scene-electronDiffractionAuditMap-relativistic">{"type": "electronDiffractionAuditMap", "h": 6.626e-34, "me": 9.109e-31, "e": 1.602e-19, "c": 299800000, "V100": 100, "dNm": 0.2, "Vtem": 200000, "Lcam": 0.8, "RmeasMm": 15, "phase": "relativistic"}</script>
+<p>相対論補正の監査を監査します。決め手は「高電圧ではλがさらに短くなる」ことです。補正後2.5081 pmという判定と、電圧と補正比の往復が監査点です。監査の手順は「補正因子を入れたか」「pmとnmを取り違えていないか」です。次の⑤では、SAEDとカメラ定数を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>補正後のλは2.5081 pm、補正比は1.0935倍です。次の⑤では、SAEDとカメラ定数を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 200kVで補正後λ=2.5081pm・非相対論2.7426pm・差0.2344pm・比1.0935倍で9.3468%大きい、10kVで補正後12.2055pm・非相対論12.2651pm・比1.0049倍を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ SAEDとカメラ定数の監査：リング半径が面間隔を決める</h2>
+<p>SAEDとカメラ定数を監査します。カメラ長L=0.8000 m、λ=2.5081 pmの200 kV電子では、d=0.2000 nmのリング半径はR=Lλ/d=10.0325 mmです。d=0.1000 nmではR=20.0650 mmと2倍になり、d=0.4000 nmではR=5.0162 mmと半分になります。積R・d=L・λ=2.0065×10⁻¹² m²はカメラ定数と呼ばれ、同じ撮影条件では一定です。だからリング半径を測れば面間隔が分かります。Rはdに反比例します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>リング半径</td><td>d=0.2000 nmでR=10.0325 mm</td><td>R=Lλ/d</td></tr>
+<tr><td>dの依存</td><td>d=0.1000 nmで20.0650 mm・d=0.4000 nmで5.0162 mm</td><td>Rはdに反比例</td></tr>
+<tr><td>カメラ定数</td><td>R・d=L・λ=2.0065×10⁻¹² m²</td><td>同じ条件では一定</td></tr>
+<tr><td>与件</td><td>L=0.8000 m・λ=2.5081 pm</td><td>補正後のλを使う</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electronDiffractionAuditMap-camera" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="SAEDとカメラ定数の監査。Rは10.0325・20.0650・5.0162mm、カメラ定数2.0065×10⁻¹²m²・L0.8000m・λ2.5081pm、d0.2000・0.1000nm。"></svg>
+<script type="application/json" id="scene-electronDiffractionAuditMap-camera">{"type": "electronDiffractionAuditMap", "h": 6.626e-34, "me": 9.109e-31, "e": 1.602e-19, "c": 299800000, "V100": 100, "dNm": 0.2, "Vtem": 200000, "Lcam": 0.8, "RmeasMm": 15, "phase": "camera"}</script>
+<p>SAEDとカメラ定数の監査を監査します。決め手は「リング半径が面間隔を決める」ことです。R=10.0325 mmという判定と、Rとdの反比例の往復が監査点です。監査の手順は「補正後のλを使ったか」「Rとdの向きを取り違えていないか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>Rは10.0325 mm、カメラ定数は2.0065×10⁻¹² m²です。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ L=0.8000m・λ=2.5081pmでd=0.2000nmのR=10.0325mm、d=0.1000nmで20.0650mm・d=0.4000nmで5.0162mm、カメラ定数R・d=2.0065×10⁻¹²m²を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：凸の減少・増加・直線</h2>
+<p>グラフを監査します。Aはλ-V図（横軸は対数）で、10 Vで0.3879 nm、100 Vで0.1227 nm、10 kVで0.0122 nmと凸の減少です。BはR-d図で、d=0.1000 nmで20.0650 mm、0.2000 nmで10.0325 mm、0.4000 nmで5.0162 mmと反比例の凸の減少です。Cは相対論補正比-V図で、10 kVで1.0049倍、200 kVで1.0935倍、300 kVで1.1373倍と増加します。DはR-L図で、L=0.2000 mで2.5081 mm、0.4000 mで5.0162 mm、0.8000 mで10.0325 mmと直線です。形そのものが監査点です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: λ-V</td><td>0.3879・0.1227・0.0122 nm</td><td>凸の減少</td></tr>
+<tr><td>B: R-d</td><td>20.0650・10.0325・5.0162 mm</td><td>反比例の凸の減少</td></tr>
+<tr><td>C: 補正比-V</td><td>1.0049・1.0935・1.1373倍</td><td>増加</td></tr>
+<tr><td>D: R-L</td><td>2.5081・5.0162・10.0325 mm</td><td>直線</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electronDiffractionAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aはλ-V（0.3879・0.1227・0.0122）、BはR-d（20.0650・10.0325・5.0162）、Cは補正比-V（1.0049・1.0935・1.1373）、DはR-L（2.5081・5.0162・10.0325）。"></svg>
+<script type="application/json" id="scene-electronDiffractionAuditMap-graph">{"type": "electronDiffractionAuditMap", "h": 6.626e-34, "me": 9.109e-31, "e": 1.602e-19, "c": 299800000, "V100": 100, "dNm": 0.2, "Vtem": 200000, "Lcam": 0.8, "RmeasMm": 15, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。AとBの凸の減少、Cの増加、Dの直線の判定が監査点です。監査の手順は「電圧が上がるとλが減ると言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点0.1227 nm、Bの点10.0325 mm、Cの点1.0935倍、Dの点10.0325 mmです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aはλ0.3879・0.1227・0.0122nmの凸の減少、BはR20.0650・10.0325・5.0162mmの反比例、Cは補正比1.0049・1.0935・1.1373倍の増加、DはR2.5081・5.0162・10.0325mmの直線を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：粒子・補正・角の取り違え</h2>
+<p>罠を監査します。罠①は光子の式λ=hc/(eV)を使って100 eVでλ=12.4000 nmとすることです。正しくは電子の式で0.1227 nm、比は101.0999倍です。罠②は200 kVで相対論補正を忘れてλ=2.7426 pmとすることです。正しくは2.5081 pmです。罠③はθ=17.8561°を回折角と読むことです。正しくは2θ=35.7121°です。罠④は電圧が4倍になるとλも4倍の向きに考え、400 Vでλ=0.2453 nmとすることです。正しくは半分の0.0613 nmです。罠⑤はdが半分になるとRも半分として5.0162 mmとすることです。正しくは2倍の20.0650 mmです。罠⑥はブラッグ条件の2を落としてsinθ=λ/dとし、θ=37.8251°とすることです。正しくは17.8561°です。罠⑦は200 kVのλ=2.5081 pmを2.5081 nmと読み違えることです。正しくは0.0025 nmで、比は1000.0000倍です。罠⑧はλの式のsqrtの中の2を落としてλ=0.1735 nmとすることです。正しくは0.1227 nmです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①光子の式を使う</td><td>12.4000（正0.1227）</td><td>比は101.0999倍</td></tr>
+<tr><td>②補正を忘れる</td><td>2.7426（正2.5081）</td><td>200 kVでは補正が効く</td></tr>
+<tr><td>③θと2θ混同</td><td>17.8561（正35.7121）</td><td>回折角は2θ</td></tr>
+<tr><td>④λはVに比例</td><td>0.2453（正0.0613）</td><td>λは1/sqrt(V)</td></tr>
+<tr><td>⑤Rはdに比例</td><td>5.0162（正20.0650）</td><td>Rはdに反比例</td></tr>
+<tr><td>⑥2を落とす</td><td>37.8251（正17.8561）</td><td>2d sinθ=λ</td></tr>
+<tr><td>⑦pmとnm混同</td><td>2.5081（正0.0025）</td><td>比は1000.0000倍</td></tr>
+<tr><td>⑧2を落とす（λ）</td><td>0.1735（正0.1227）</td><td>sqrt(2 m_e eV)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electronDiffractionAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①12.4000対0.1227、②2.7426対2.5081、③17.8561対35.7121、④0.2453対0.0613、⑤5.0162対20.0650、⑥37.8251対17.8561、⑦2.5081対0.0025、⑧0.1735対0.1227。"></svg>
+<script type="application/json" id="scene-electronDiffractionAuditMap-trap">{"type": "electronDiffractionAuditMap", "h": 6.626e-34, "me": 9.109e-31, "e": 1.602e-19, "c": 299800000, "V100": 100, "dNm": 0.2, "Vtem": 200000, "Lcam": 0.8, "RmeasMm": 15, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。粒子・補正・角という取り違えの種類の往復が監査点です。監査の手順は「電子の式を使ったか」「補正と単位を見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは12.4000・2.7426、正しい値は0.1227・2.5081です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 光子の式でλ12.4000nmとして（正0.1227nm・101.0999倍）、補正を忘れて2.7426pmとして（正2.5081pm）、θ17.8561°を回折角として（正35.7121°）、400Vでλ0.2453nmとして（正0.0613nm）、d半分でR5.0162mmとして（正20.0650mm）、2を落としてθ37.8251°として（正17.8561°）、pmをnmと読んで2.5081として（正0.0025・1000.0000倍）、sqrtの2を落として0.1735nmとして（正0.1227nm）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：リング半径から面間隔へ戻る</h2>
+<p>逆算測定を監査します。測定したリング半径R=15.0000 mmからは、L=0.8000 mと補正後のλ=2.5081 pmを使ってd=Lλ/R=0.1338 nm（厳密には0.1337666 nm）と戻ります。逆にこのdからR=Lλ/dを計算すると15.0000 mmと測定値に戻ります。カメラ定数R・d=2.0065×10⁻¹² m²が分かっていることが逆算の前提で、補正後のλを使うことがその前提を作ります。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>dの逆算</td><td>測定R=15.0000 mm→d=0.1338 nm</td><td>d=Lλ/R</td></tr>
+<tr><td>往復の照合</td><td>戻したR=15.0000 mm</td><td>R=Lλ/d</td></tr>
+<tr><td>前提</td><td>L=0.8000 m・λ=2.5081 pm</td><td>補正後のλ</td></tr>
+<tr><td>カメラ定数</td><td>R・d=2.0065×10⁻¹² m²</td><td>⑤の監査と一致</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electronDiffractionAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定R15.0000mm・L0.8000m・λ2.5081pm、逆算d0.1338nm・元のd0.2000nm・カメラ定数2.0065×10⁻¹²、戻したR15.0000mm・d0.2のR10.0325mm・補正比1.0935倍。"></svg>
+<script type="application/json" id="scene-electronDiffractionAuditMap-inverse">{"type": "electronDiffractionAuditMap", "h": 6.626e-34, "me": 9.109e-31, "e": 1.602e-19, "c": 299800000, "V100": 100, "dNm": 0.2, "Vtem": 200000, "Lcam": 0.8, "RmeasMm": 15, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。測定Rからdへ、dからRへ戻る往復が監査点です。監査の手順は「補正後のλを使ったか」「mmとmの単位をそろえたか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算dは0.1338 nm、測定Rは15.0000 mmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 測定R=15.0000mmからd=Lλ/R=0.1338nmと戻り、戻したR=15.0000mmで照合し、カメラ定数2.0065×10⁻¹²m²と一致するを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：電圧がλと角とRを動かす</h2>
+<p>変化と極限を監査します。400 Vに変えるとλ=0.0613 nmとなり、d=0.2000 nmの1次反射はθ=8.8190°・2θ=17.6380°と低角側へ移ります。300 kVに変えると補正後のλ=1.9689 pm、リング半径はR=7.8756 mmと小さくなり、補正比は1.1373倍とさらに効きます。電圧を上げるほどλは短くなり、回折角もリング半径も小さくなります。どの量を動かしても、λ・2θ・Rという橋渡し量が答えを決めることが、変化と極限の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>400 V</td><td>λ=0.0613 nm・θ=8.8190°・2θ=17.6380°</td><td>λが短いほど低角</td></tr>
+<tr><td>300 kV</td><td>λ=1.9689 pm・R=7.8756 mm</td><td>補正後のλ</td></tr>
+<tr><td>補正比</td><td>300 kVで1.1373倍・200 kVで1.0935倍</td><td>電圧が高いほど効く</td></tr>
+<tr><td>対比</td><td>200 kVのλ=2.5081 pm・R=10.0325 mm</td><td>元の値</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electronDiffractionAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。400Vのλ0.0613nm・θ8.8190・2θ17.6380°、300kVのλ1.9689pm・R7.8756mm・比1.1373倍、200kVのλ2.5081pm・R10.0325mm・100Vのθ17.8561°。"></svg>
+<script type="application/json" id="scene-electronDiffractionAuditMap-vary">{"type": "electronDiffractionAuditMap", "h": 6.626e-34, "me": 9.109e-31, "e": 1.602e-19, "c": 299800000, "V100": 100, "dNm": 0.2, "Vtem": 200000, "Lcam": 0.8, "RmeasMm": 15, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。400 Vでθ=8.8190°へ移る往復と、300 kVでR=7.8756 mmという判定が監査点です。監査の手順は「低電圧と高電圧のどちらを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（答え（⑨まで））：</strong>ド・ブロイ波長と相対論補正が結晶を切り分けます。λが角を決め、補正がλを決め、Rがdを決めます。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 400Vでλ=0.0613nm・θ=8.8190°・2θ=17.6380°、300kVでλ=1.9689pm・R=7.8756mm・補正比1.1373倍、電圧が上がるほどλと角とRは小さいを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：電子回折を監査しました。②ド・ブロイ波長では、加速電圧が電子の波長を決めることを見ました。③ブラッグ条件では、λとdが回折角を決めることを見ました。④相対論補正では、高電圧ではλがさらに短くなることを見ました。⑤SAEDとカメラ定数では、リング半径が面間隔を決めることを見ました。⑥グラフでは、凸の減少・増加・直線の形を見ました。⑦罠では、粒子・補正・角など8つの取り違えを数値で見ました。⑧逆算では、リング半径から面間隔へ戻る往復を見ました。⑨変化と極限では、電圧がλと角とRを動かすことを見ました。ド・ブロイ波長と相対論補正が結晶を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="neutron-diffraction-audit-map.html">組み合わせ問題NO：切り分けマップ第200問 中性子回折の監査——波長・散乱長・磁気散乱が原子核と磁性を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→散乱長の監査→磁気散乱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NOとは違い、NOは中性子の波長・散乱長・磁気モーメントが原子核と磁性を決める監査で、本問は電子の加速電圧で決まる波長と相対論補正が結晶を決める監査です。ド・ブロイ波長とブラッグ条件で角が決まる点は共通です）、<a href="xray-diffraction-audit-map.html">組み合わせ問題NN：切り分けマップ第199問 X線回折の監査——ブラッグ条件と消滅則が結晶を切り分ける：切り分けマップ→ブラッグ条件の監査→立方晶のdの監査→消滅則の監査→シェラーとウィリアムソン・ホールの監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NNとは違い、NNはX線のブラッグ条件と消滅則が結晶を決める監査で、本問は電子の波長が電圧で変わり、高電圧では相対論補正が効く監査です。ブラッグ条件で角が決まる点は共通です）</p>
+<p>前問：<a href="neutron-diffraction-audit-map.html">組み合わせ問題NO：切り分けマップ第200問 中性子回折の監査——波長・散乱長・磁気散乱が原子核と磁性を切り分ける：切り分けマップ→ド・ブロイ波長の監査→ブラッグ条件の監査→散乱長の監査→磁気散乱の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboElectronDiffractionAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
