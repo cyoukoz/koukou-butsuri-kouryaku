@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題NT：切り分けマップ第205問 オージェ電子分光（AES）の監査——遷移エネルギーと脱出深さと感度係数が表面組成を切り分ける：切り分けマップ→遷移エネルギーの監査→脱出深さ・λの監査→定量（感度係数）の監査→分解能・化学シフト・帯電の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題NT：切り分けマップ第205問 オージェ電子分光（AES）の監査——遷移エネルギーと脱出深さと感度係数が表面組成を切り分ける：切り分けマップ→遷移エネルギーの監査→脱出深さ・λの監査→定量（感度係数）の監査→分解能・化学シフト・帯電の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</h1>
+
+<p>オージェ電子分光（AES）を監査します。設定はモデル値として明記します。SiのK殻結合エネルギーEK=1839.0000 eV、L殻EL=99.0000 eV、仕事関数φ=4.5000 eV、観測ピークはSi KLL=1619.0000 eV・O KLL=510.0000 eV・C KLL=272.0000 eV、λ(O510)=1.4000 nmでλは√Eに比例、感度係数SはSi0.3500・O0.5000・C0.1800、強度IはSi8000.0000・O6000.0000・C1800.0000、分析器分解能ΔE/E=0.3000%、スパッタ速度0.0500 nm/s・界面到達200.0000 sです。求めるものは、(1) 遷移エネルギー、(2) 脱出深さとλ、(3) 定量（感度係数）、(4) 分解能・化学シフト・帯電、(5) グラフの形、(6) 罠8つ、(7) 測定からの逆算、(8) 変化と極限、です。答えの一部は先に言っておくと、モデルKLLは<strong>1636.5000 eV</strong>、λ(Si)は<strong>2.4944 nm</strong>、Si原子%は<strong>50.9554%</strong>、逆算層厚は<strong>3.0032 nm</strong>です。核心は、<strong>遷移エネルギーと脱出深さと感度係数が表面組成を切り分ける</strong>という切り分けです。NSとは違い、NSは掘りながら出る二次イオンが深さ・元素・濃度を切り分ける監査で、本問は表面から出るオージェ電子のエネルギーが元素と化学状態を切り分ける監査です。NQとは違い、NQは光電子の運動エネルギーから結合エネルギーを読む監査で、本問は遷移そのもののエネルギーが指紋になる監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「L殻は1回だけ引く」</strong>という思い込みです。1735.5000 eVとなります。2つ目は、<strong>「λは元素によらない」</strong>という思い込みです。Siの95%深さは7.4832 nmです。3つ目は、<strong>「強度がそのまま組成」</strong>という思い込みです。Cは生%で11.3924%、正しくは22.2930%です。</p>
+
+<p><strong>モデルの明記：</strong>値はすべてモデル値です。遷移エネルギーが元素を決め、λが見る深さを決め、感度係数Sが組成を決めます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>モデルKLL</td><td>1636.5000 eV</td><td>EK−2EL−φ</td></tr><tr><td>λ(Si)</td><td>2.4944 nm</td><td>√E比例</td></tr><tr><td>Si原子%</td><td>50.9554%</td><td>I/Sの規格化</td></tr><tr><td>逆算層厚</td><td>3.0032 nm</td><td>比0.3000、Siのλ</td></tr></table>
+
+<p>土台になっている問題：<a href="sims-audit-map.html">組み合わせ問題NS：切り分けマップ第204問 SIMS（二次イオン質量分析）の監査——スパッタ速度と質量分解能とイオン化率が深さ・元素・濃度を切り分ける：切り分けマップ→スパッタ速度の監査→質量分解能の監査→イオン化率とカウントの監査→定量と深さ分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NSとは違い、NSは掘りながら出る二次イオンが深さ・元素・濃度を切り分ける監査で、本問は表面から出るオージェ電子のエネルギーが元素と化学状態を切り分ける監査です。表面分析である点は共通です）、<a href="xps-audit-map.html">組み合わせ問題NQ：切り分けマップ第202問 XPS（X線光電子分光）の監査——結合エネルギーと化学シフトが表面を切り分ける：切り分けマップ→光電子放出の監査→化学シフトの監査→帯電とオージェの監査→脱出深さと定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NQとは違い、NQは光電子の運動エネルギーから結合エネルギーを読む監査で、本問は遷移そのもののエネルギーが指紋になる監査です。脱出深さと定量の考え方は共通です）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で遷移エネルギーを監査します。③で脱出深さ・λを監査します。④で定量（感度係数）を監査します。⑤で分解能・化学シフト・帯電を監査します。⑥でグラフを監査します。⑦で罠8つを監査します。⑧で逆算します。⑨で変化と極限を監査します。矢印に書いた量が橋渡し量です。遷移エネルギー・λ・感度係数という橋渡し量が8つの監査をつなぎます。E→λ→Sと進みます。</p>
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②遷移エネルギーの監査</td><td>E=EK−2EL−φ</td><td>モデル1636.5000 eV</td></tr>
+<tr><td>③脱出深さ・λの監査</td><td>λは√Eに比例</td><td>λ(Si)2.4944 nm</td></tr>
+<tr><td>④定量（感度係数）の監査</td><td>原子%はI/Sの規格化</td><td>Si50.9554%</td></tr>
+<tr><td>⑤分解能・化学シフト・帯電の監査</td><td>ΔE/E=0.0030、間隔不変</td><td>ΔE(Si)4.8570 eV</td></tr>
+<tr><td>⑥グラフの監査</td><td>減衰・λ・深さ・ΔE</td><td>95%深さ7.4832 nm</td></tr>
+<tr><td>⑦罠の監査</td><td>誤りと正しい値の対</td><td>1735.5000 eV</td></tr>
+<tr><td>⑧逆算測定</td><td>d=−λ ln(比)</td><td>逆算層厚3.0032 nm</td></tr>
+<tr><td>⑨変化と極限の監査</td><td>角度・S・一次エネルギー</td><td>C20.6856%</td></tr>
+</table>
+
+<svg class="fig" data-scene="scene-aesAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。遷移エネルギー1636.5000、脱出深さ・λ2.4944、定量・感度係数50.9554、分解能・帯電4.8570、グラフ7.4832、罠1735.5000、逆算3.0032、変化20.6856と橋渡し量の棒（遷移エネルギー・λ(Si)・Si原子%・95%深さ）。"></svg>
+<script type="application/json" id="scene-aesAuditMap-map">{"type": "aesAuditMap", "eK": 1839, "eL": 99, "phi": 4.5, "eSiKLL": 1619, "eOKLL": 510, "eCKLL": 272, "eSiLVV": 92, "eSiOxLVV": 76, "lambdaO": 1.4, "sSi": 0.35, "sO": 0.5, "sC": 0.18, "iSi": 8000, "iO": 6000, "iC": 1800, "resFrac": 0.003, "sputterRate": 0.05, "interfaceTime": 200, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 遷移エネルギーの監査：K殻の穴をL殻が埋め、もう1個が飛び出す</h2>
+<p>遷移エネルギーを監査します。AES（オージェ電子分光）では、一次電子が内殻に穴を作り、外側の電子がその穴を埋めるエネルギーを、別の電子が運動エネルギーとして受け取って飛び出します。設定はモデル値として、SiのK殻結合エネルギーEK=1839.0000 eV、L殻EL=99.0000 eV、仕事関数φ=4.5000 eVとします。KLL遷移のモデル値はE=EK−2EL−φ=1636.5000 eVです。L殻の電子が2個関わるのでELを2回引くことが要点です。観測されたSi KLLは1619.0000 eVで、モデルとの差は17.5000 eVです。この差は計算ミスではなく、穴が2個ある終状態の緩和・終状態効果として監査します。Lを1回だけ引くと1735.5000 eVとなり、結合エネルギーEK=1839.0000 eVをそのまま運動エネルギーとみなすと観測と220.0000 eVずれます。観測ピークはO KLL=510.0000 eV、C KLL=272.0000 eVです。Si LVVは元素で92.0000 eV、酸化物で76.0000 eVとなり、化学シフトは16.0000 eVです。遷移エネルギーは元素と化学状態の指紋になります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>モデルKLL</td><td>1636.5000 eV</td><td>EK−2EL−φ</td></tr><tr><td>観測Si KLL・差</td><td>1619.0000 eV・17.5000 eV</td><td>緩和・終状態効果</td></tr><tr><td>罠の値</td><td>1735.5000 eV・差220.0000 eV</td><td>L1回だけ・EKそのまま</td></tr><tr><td>LVV化学シフト</td><td>92.0000→76.0000 eV、16.0000 eV</td><td>元素と酸化物</td></tr></table>
+<svg class="fig" data-scene="scene-aesAuditMap-transition" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="遷移エネルギーの監査。EK1839.0000・モデル1636.5000・観測1619.0000eV、L1回だけ1735.5000・緩和の差17.5000・EKとの差220.0000eV、LVV元素92.0000・酸化物76.0000・化学シフト16.0000eV。"></svg>
+<script type="application/json" id="scene-aesAuditMap-transition">{"type": "aesAuditMap", "eK": 1839, "eL": 99, "phi": 4.5, "eSiKLL": 1619, "eOKLL": 510, "eCKLL": 272, "eSiLVV": 92, "eSiOxLVV": 76, "lambdaO": 1.4, "sSi": 0.35, "sO": 0.5, "sC": 0.18, "iSi": 8000, "iO": 6000, "iC": 1800, "resFrac": 0.003, "sputterRate": 0.05, "interfaceTime": 200, "phase": "transition"}</script>
+<p>遷移エネルギーの監査を監査します。決め手は「ELを2回引く」ことです。1636.5000 eVと差17.5000 eVという判定が監査点です。監査の手順は「終状態に穴が2個あると言ったか」です。次の③では、脱出深さとλを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：</strong>モデルKLLは1636.5000 eV、観測は1619.0000 eV、LVV化学シフトは16.0000 eVです。次の③では、脱出深さ・λを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② EK=1839.0000eV・EL=99.0000eV・φ=4.5000eVからモデルKLL=1636.5000eV、観測1619.0000eVとの差17.5000eV、L1回だけでは1735.5000eV、EKそのままでは差220.0000eV、LVVは92.0000eVと76.0000eVで化学シフト16.0000eVを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 脱出深さ・λの監査：エネルギーが高いほど深くまで見える</h2>
+<p>脱出深さとλを監査します。飛び出した電子は固体中で散乱され、深さdからの信号はexp(−d/λ)で減衰します。λは非弾性平均自由行程で、モデルとしてλは√Eに比例し、O KLL（510.0000 eV）でλ=1.4000 nmとします。するとSi KLL（1619.0000 eV）ではλ=1.4000×√(1619/510)=2.4944 nm、C KLL（272.0000 eV）ではλ=1.0224 nmです。信号の95%が出る深さ3λは、Cで3.0672 nm、Oで4.2000 nm、Siで7.4832 nm（法線方向）となり、元素ごとに見る深さが違います。表面1.0000 nm以内から来るSi信号の割合は1−exp(−1/2.4944)=0.3303です。汚染層1.0000 nmの下の基板信号はexp(−1/λ)倍に減り、λ=0.8000 nmの例では0.2865、λ=1.4000 nm（O）では0.4895、λ=2.4944 nm（Si）では0.6697、λ=1.0224 nm（C）では0.3760です。同じ1.0000 nmの層でも、ピークごとに減衰が違うことが表面感度の切り分けです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>λ</td><td>C1.0224・O1.4000・Si2.4944 nm</td><td>λは√Eに比例</td></tr><tr><td>95%脱出深さ3λ</td><td>C3.0672・O4.2000・Si7.4832 nm</td><td>法線方向</td></tr><tr><td>表面1nm割合</td><td>Siで0.3303</td><td>1−exp(−1/λ)</td></tr><tr><td>1nm下の減衰</td><td>0.2865・0.4895・0.6697</td><td>λ=0.8000・1.4000・2.4944 nm</td></tr></table>
+<svg class="fig" data-scene="scene-aesAuditMap-escapeDepth" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="脱出深さ・λの監査。λはC1.0224・O1.4000・Si2.4944nm、95%深さはC3.0672・O4.2000・Si7.4832nm、表面1nm割合0.3303・60°で0.5515・1nm下の減衰0.6697。"></svg>
+<script type="application/json" id="scene-aesAuditMap-escapeDepth">{"type": "aesAuditMap", "eK": 1839, "eL": 99, "phi": 4.5, "eSiKLL": 1619, "eOKLL": 510, "eCKLL": 272, "eSiLVV": 92, "eSiOxLVV": 76, "lambdaO": 1.4, "sSi": 0.35, "sO": 0.5, "sC": 0.18, "iSi": 8000, "iO": 6000, "iC": 1800, "resFrac": 0.003, "sputterRate": 0.05, "interfaceTime": 200, "phase": "escapeDepth"}</script>
+<p>脱出深さ・λの監査を監査します。決め手は「λは元素（エネルギー）ごとに違う」ことです。2.4944 nmと7.4832 nmという判定が監査点です。監査の手順は「λを√Eで換算したか」です。次の④では、定量（感度係数）を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：</strong>λはSiで2.4944 nm、95%深さは7.4832 nm、表面1nm割合は0.3303です。次の④では、定量（感度係数）を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ λ(O510)=1.4000nmと√E比例からλ(Si1619)=2.4944nm・λ(C272)=1.0224nm、95%深さ3λはC3.0672・O4.2000・Si7.4832nm、表面1nm割合0.3303、1nm下の減衰はλ0.8000で0.2865・λ1.4000で0.4895・λ2.4944で0.6697を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 定量（感度係数）の監査：強度をSで割って初めて組成</h2>
+<p>定量（感度係数）を監査します。ピーク強度Iは元素ごとの感度係数Sで割ってから規格化します。設定はモデル値として、SはSi0.3500・O0.5000・C0.1800、強度IはSi8000.0000・O6000.0000・C1800.0000です。I/SはSi22857.1429・O12000.0000・C10000.0000、合計44857.1429となり、原子%はSi50.9554%・O26.7516%・C22.2930%です。O/Si比は0.5250で、SiO2の2.0000には程遠く、この酸素は表面汚染や薄い酸化層の寄与として監査し、感度係数の妥当性も疑う材料になります。感度係数を無視した生%はSi50.6329%・O37.9747%・C11.3924%となり、特にCは22.2930%の約半分に過小評価されます。強度そのものは組成ではなく、Sで割って初めて組成になります。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>I/S</td><td>Si22857.1429・O12000.0000・C10000.0000</td><td>合計44857.1429</td></tr><tr><td>原子%</td><td>Si50.9554・O26.7516・C22.2930%</td><td>規格化</td></tr><tr><td>O/Si</td><td>0.5250</td><td>SiO2の2.0000に程遠い</td></tr><tr><td>生%（罠）</td><td>Si50.6329・O37.9747・C11.3924%</td><td>Sを無視</td></tr></table>
+<svg class="fig" data-scene="scene-aesAuditMap-quantification" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="定量（感度係数）の監査。I/SはSi22857.1429・O12000.0000・C10000.0000、原子%はSi50.9554・O26.7516・C22.2930%、生%はSi50.6329・O37.9747・C11.3924%。"></svg>
+<script type="application/json" id="scene-aesAuditMap-quantification">{"type": "aesAuditMap", "eK": 1839, "eL": 99, "phi": 4.5, "eSiKLL": 1619, "eOKLL": 510, "eCKLL": 272, "eSiLVV": 92, "eSiOxLVV": 76, "lambdaO": 1.4, "sSi": 0.35, "sO": 0.5, "sC": 0.18, "iSi": 8000, "iO": 6000, "iC": 1800, "resFrac": 0.003, "sputterRate": 0.05, "interfaceTime": 200, "phase": "quantification"}</script>
+<p>定量（感度係数）の監査を監査します。決め手は「I/Sに直して規格化」ことです。50.9554%とO/Si=0.5250という判定が監査点です。監査の手順は「Sで割ったか、生%と比べたか」です。次の⑤では、分解能・化学シフト・帯電を監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：</strong>原子%はSi50.9554・O26.7516・C22.2930%、O/Siは0.5250です。次の⑤では、分解能・化学シフト・帯電を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ S=Si0.3500・O0.5000・C0.1800とI=Si8000.0000・O6000.0000・C1800.0000からI/S=22857.1429・12000.0000・10000.0000、合計44857.1429、原子%はSi50.9554・O26.7516・C22.2930%、O/Si=0.5250、生%は50.6329・37.9747・11.3924%を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 分解能・化学シフト・帯電の監査：間隔が帯電と化学を切り分ける</h2>
+<p>分解能・化学シフト・帯電を監査します。分析器の分解能はモデルとしてΔE/E=0.3000%（0.0030）とします。ピーク幅ΔEはSi KLL（1619.0000 eV）で4.8570 eV、O KLL（510.0000 eV）で1.5300 eV、C KLL（272.0000 eV）で0.8160 eV、Si LVV（92.0000 eV）で0.2760 eVとなり、分解能R=E/ΔE=333.3333です。Si KLLの化学シフト13.0000 eV（1619.0000→1606.0000 eVを想定）は幅4.8570 eVの2.6765倍で、分離できます。試料が+5.0000 Vに帯電すると全ピークが−5.0000 eVずれ、Siは1614.0000 eV、Oは505.0000 eVになりますが、ピーク間隔は1619.0000−510.0000=1109.0000 eVのまま不変です。全ピークが同じだけ動いて間隔が変わらなければ帯電、特定のピークだけが動けば化学シフト、という切り分けができます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔE</td><td>Si4.8570・O1.5300・C0.8160・LVV0.2760 eV</td><td>ΔE/E=0.3000%</td></tr><tr><td>分解能R</td><td>333.3333</td><td>E/ΔE</td></tr><tr><td>KLL化学シフト</td><td>13.0000 eV、幅の2.6765倍</td><td>分離可</td></tr><tr><td>帯電+5V</td><td>Si1614.0000・O505.0000 eV、間隔1109.0000 eV</td><td>間隔は不変</td></tr></table>
+<svg class="fig" data-scene="scene-aesAuditMap-resolution" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="分解能・化学シフト・帯電の監査。ΔEはSi4.8570・O1.5300・C0.8160eV、化学シフト13.0000eV・ピーク幅4.8570eV・2.6765倍、間隔1109.0000eVは帯電でも不変・帯電シフト5.0000eV。"></svg>
+<script type="application/json" id="scene-aesAuditMap-resolution">{"type": "aesAuditMap", "eK": 1839, "eL": 99, "phi": 4.5, "eSiKLL": 1619, "eOKLL": 510, "eCKLL": 272, "eSiLVV": 92, "eSiOxLVV": 76, "lambdaO": 1.4, "sSi": 0.35, "sO": 0.5, "sC": 0.18, "iSi": 8000, "iO": 6000, "iC": 1800, "resFrac": 0.003, "sputterRate": 0.05, "interfaceTime": 200, "phase": "resolution"}</script>
+<p>分解能・化学シフト・帯電の監査を監査します。決め手は「間隔が不変なら帯電」ことです。2.6765倍と1109.0000 eVという判定が監査点です。監査の手順は「幅とシフトを比べ、間隔を見たか」です。次の⑥では、グラフの形を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：</strong>ΔE(Si)は4.8570 eV、化学シフトは幅の2.6765倍、間隔は1109.0000 eVです。次の⑥では、グラフを監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ ΔE/E=0.3000%からΔEはSi4.8570・O1.5300・C0.8160・LVV0.2760eV、R=333.3333、KLL化学シフト13.0000eVは幅の2.6765倍で分離可、帯電+5.0000VではSi1614.0000・O505.0000eVとなり間隔1109.0000eVは不変を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ グラフの監査：指数・平方根・直線の形</h2>
+<p>グラフを監査します。Aは減衰-深さ図で、Siのλ=2.4944 nmに対して深さ1.0000 nmで0.6697、深さλで0.3679、深さ3λ=7.4832 nmで0.0498と指数で減ります。Bはλ-エネルギー図で、C272.0000 eVで1.0224 nm、O510.0000 eVで1.4000 nm、Si1619.0000 eVで2.4944 nmと平方根で増えます。Cは深さ-時間図（スパッタ深さプロファイル）で、速度0.0500 nm/sの直線は100.0000 sで5.0000 nm、200.0000 sで10.0000 nmに達し、速度2倍の破線は100.0000 sで10.0000 nmです。DはΔE-エネルギー図で、Cで0.8160 eV、Oで1.5300 eV、Siで4.8570 eVと直線で増えます。形そのものが監査点です。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>A: 減衰-深さ</td><td>0.6697・0.3679・0.0498</td><td>指数で減少</td></tr><tr><td>B: λ-エネルギー</td><td>1.0224・1.4000・2.4944 nm</td><td>平方根で増加</td></tr><tr><td>C: 深さ-時間</td><td>5.0000・10.0000・10.0000 nm</td><td>直線、破線は速度2倍</td></tr><tr><td>D: ΔE-エネルギー</td><td>0.8160・1.5300・4.8570 eV</td><td>直線で増加</td></tr></table>
+<svg class="fig" data-scene="scene-aesAuditMap-graph" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="グラフの監査。Aは減衰（0.6697・0.3679・0.0498）、Bはλ（1.0224・1.4000・2.4944）、Cは深さ（5.0000・10.0000・10.0000）、DはΔE（0.8160・1.5300・4.8570）。"></svg>
+<script type="application/json" id="scene-aesAuditMap-graph">{"type": "aesAuditMap", "eK": 1839, "eL": 99, "phi": 4.5, "eSiKLL": 1619, "eOKLL": 510, "eCKLL": 272, "eSiLVV": 92, "eSiOxLVV": 76, "lambdaO": 1.4, "sSi": 0.35, "sO": 0.5, "sC": 0.18, "iSi": 8000, "iO": 6000, "iC": 1800, "resFrac": 0.003, "sputterRate": 0.05, "interfaceTime": 200, "phase": "graph"}</script>
+<p>グラフの監査を監査します。決め手は「形と点の帰属」です。Aの指数、Bの平方根、CとDの直線の判定が監査点です。監査の手順は「破線が速度2倍の線と言ったか」です。次の⑦では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：</strong>Aの点0.6697、Bの点2.4944 nm、Cの点10.0000 nm、Dの点4.8570 eVです。次の⑦では、罠を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ Aは減衰0.6697・0.3679・0.0498の指数、Bはλ1.0224・1.4000・2.4944nmの平方根、Cは深さ5.0000・10.0000・10.0000nmの直線、DはΔE0.8160・1.5300・4.8570eVの直線を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 罠の監査：遷移・λ・感度の取り違え</h2>
+<p>罠を監査します。罠①はLを1回だけ引いて1735.5000 eVとすることです。正しくはモデル1636.5000 eVです。罠②は結合エネルギーEK=1839.0000 eVをそのまま運動エネルギーとすることです。正しくは観測1619.0000 eVです。罠③はλが普遍としてSiの95%深さをOと同じ4.2000 nmとすることです。正しくは7.4832 nmです。罠④は感度係数を無視してCを11.3924%とすることです。正しくは22.2930%です。罠⑤は酸化物だからO/Si=2.0000のはずとすることです。正しくは0.5250です。罠⑥は帯電でピーク間隔も5.0000 eV減って1104.0000 eVとすることです。正しくは1109.0000 eVで不変です。罠⑦は表面1.0000 nmから信号が全部（1.0000）来るとすることです。正しくはSiで0.3303です。罠⑧は放出角を無視して60°でも95%深さ7.4832 nmとすることです。正しくはλeffが半分になり3.7416 nmです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①Lは1回だけ</td><td>1735.5000（正1636.5000）</td><td>ELは2回引く</td></tr><tr><td>②EKがそのまま</td><td>1839.0000（正1619.0000）</td><td>差220.0000 eV</td></tr><tr><td>③λは普遍</td><td>4.2000（正7.4832）</td><td>元素でλが違う</td></tr><tr><td>④感度を無視</td><td>11.3924（正22.2930）</td><td>C原子%</td></tr><tr><td>⑤SiO2のはず</td><td>2.0000（正0.5250）</td><td>O/Si比</td></tr><tr><td>⑥帯電で間隔変化</td><td>1104.0000（正1109.0000）</td><td>間隔は不変</td></tr><tr><td>⑦表面1nm全部</td><td>1.0000（正0.3303）</td><td>指数の割合</td></tr><tr><td>⑧放出角を無視</td><td>7.4832（正3.7416）</td><td>60°で半分</td></tr></table>
+<svg class="fig" data-scene="scene-aesAuditMap-trap" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①1735.5000対1636.5000、②1839.0000対1619.0000、③4.2000対7.4832、④11.3924対22.2930、⑤2.0000対0.5250、⑥1104.0000対1109.0000、⑦1.0000対0.3303、⑧7.4832対3.7416。"></svg>
+<script type="application/json" id="scene-aesAuditMap-trap">{"type": "aesAuditMap", "eK": 1839, "eL": 99, "phi": 4.5, "eSiKLL": 1619, "eOKLL": 510, "eCKLL": 272, "eSiLVV": 92, "eSiOxLVV": 76, "lambdaO": 1.4, "sSi": 0.35, "sO": 0.5, "sC": 0.18, "iSi": 8000, "iO": 6000, "iC": 1800, "resFrac": 0.003, "sputterRate": 0.05, "interfaceTime": 200, "phase": "trap"}</script>
+<p>罠の監査を監査します。決め手は「誤りと正しい値の対」です。遷移・λ・感度という取り違えの種類の往復が監査点です。監査の手順は「ELの回数とλの元素とSを見たか」です。次の⑧では、測定から元の量へ戻る逆算を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：</strong>罠の誤りは1735.5000・1839.0000、正しい値は1636.5000・1619.0000です。次の⑧では、逆算測定を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ L1回だけ1735.5000eV（正1636.5000eV）、EKそのまま1839.0000eV（正1619.0000eV）、λ普遍として4.2000nm（正7.4832nm）、感度無視でC11.3924%（正22.2930%）、O/Si=2.0000（正0.5250）、帯電で間隔1104.0000eV（正1109.0000eV）、表面1nm全部1.0000（正0.3303）、放出角無視7.4832nm（正3.7416nm）を確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 逆算測定：強度比から層厚へ、時間から深さへ戻る</h2>
+<p>逆算測定を監査します。汚染層の下の基板信号の強度比が0.3000と測定されたとき、層厚はd=−λ ln(0.3000)で逆算します。使うλで答えが変わり、Siのλ=2.4944 nmではd=3.0032 nm、Oのλ=1.4000 nmでは1.6856 nm、Cのλ=1.0224 nmでは1.2310 nm、λ=0.8000 nmの例では0.9632 nmです。どの元素のピークで測ったかを言わない逆算は監査に耐えません。スパッタ深さプロファイルでは、速度0.0500 nm/sで界面到達200.0000 sからは深さ10.0000 nmと戻り、速度が2倍なら到達は100.0000 sです。カウント10000.0000では相対ノイズは1.0000%、背景40000.0000カウントのノイズは200.0000カウントです。測定量の種類ごとに逆算の式が決まることが、逆算の切り分けです。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>層厚の逆算</td><td>比0.3000→Siで3.0032 nm</td><td>d=−λ ln(比)</td></tr><tr><td>元素で変わる</td><td>O1.6856・C1.2310・λ0.8000で0.9632 nm</td><td>λの帰属</td></tr><tr><td>深さの逆算</td><td>200.0000 s→10.0000 nm</td><td>速度0.0500 nm/s</td></tr><tr><td>ノイズ</td><td>10000で1.0000%、背景40000で200.0000</td><td>平方根</td></tr></table>
+<svg class="fig" data-scene="scene-aesAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。測定強度比0.3000・λ(Si)2.4944nm・λ(C)1.0224nm、逆算dはSi3.0032・O1.6856・C1.2310nm、スパッタ深さ10.0000nm・界面時間200.0000s・相対ノイズ1.0000%。"></svg>
+<script type="application/json" id="scene-aesAuditMap-inverse">{"type": "aesAuditMap", "eK": 1839, "eL": 99, "phi": 4.5, "eSiKLL": 1619, "eOKLL": 510, "eCKLL": 272, "eSiLVV": 92, "eSiOxLVV": 76, "lambdaO": 1.4, "sSi": 0.35, "sO": 0.5, "sC": 0.18, "iSi": 8000, "iO": 6000, "iC": 1800, "resFrac": 0.003, "sputterRate": 0.05, "interfaceTime": 200, "phase": "inverse"}</script>
+<p>逆算測定を監査します。決め手は「往復で元の値に戻る」ことです。強度比から層厚へ、時間から深さへ戻る往復が監査点です。監査の手順は「どの元素のλを使ったか」です。次の⑨では、与件が変わると答えがどう動くかと極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：</strong>逆算層厚はSiのλで3.0032 nm、スパッタ深さは10.0000 nmです。次の⑨では、変化と極限を監査します。</div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 強度比0.3000から層厚はλ(Si)=2.4944nmで3.0032nm・λ(O)=1.4000nmで1.6856nm・λ(C)=1.0224nmで1.2310nm・λ=0.8000nmで0.9632nm、スパッタは0.0500nm/s×200.0000s=10.0000nmで速度2倍なら100.0000s、カウント10000.0000で相対ノイズ1.0000%・背景40000.0000のノイズ200.0000を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 変化と極限の監査：角度・感度係数・一次エネルギーが答えを動かす</h2>
+<p>変化と極限を監査します。放出角を法線から60.0000°にするとλeff=λcos60°で半分になり、Siではλeff=1.2472 nm、95%深さは7.4832 nmから3.7416 nmへ半分になり、表面1.0000 nm以内の信号割合は0.3303から0.5515へ上がって表面感度が増します。感度係数SCを+10.0000%（0.1800→0.1980）にすると、C原子%は22.2930%から20.6856%へ下がり、Siは52.0095%、Oは27.3050%になります。Sの誤差はそのまま組成の誤差になります。一次電子10.0000 keV（10000.0000 eV）はEK=1839.0000 eVの5.4377倍で、K殻に穴を作るには十分ですが、遷移エネルギーそのものは一次エネルギーによらず1636.5000 eV（モデル）のままです。角度で深さを、Sで組成を、一次エネルギーで励起の可否を切り分けることが、変化と極限の切り分けです。どの量を動かしても、遷移エネルギー・λ・感度係数という橋渡し量が答えを決めます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>放出角60°</td><td>λeff1.2472 nm、95%深さ3.7416 nm</td><td>表面割合0.5515</td></tr><tr><td>SC+10%</td><td>C20.6856・Si52.0095・O27.3050%</td><td>SC=0.1980</td></tr><tr><td>一次電子10keV</td><td>EKの5.4377倍</td><td>10000.0000 eV</td></tr><tr><td>遷移エネルギー</td><td>1636.5000 eVのまま</td><td>一次エネルギーによらない</td></tr></table>
+<svg class="fig" data-scene="scene-aesAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。95%深さ法線7.4832・60°で3.7416nm・表面割合0.5515、C%は22.2930から20.6856%・Si52.0095%、一次/EK5.4377倍・EK1839.0000・一次電子10000.0000eV。"></svg>
+<script type="application/json" id="scene-aesAuditMap-vary">{"type": "aesAuditMap", "eK": 1839, "eL": 99, "phi": 4.5, "eSiKLL": 1619, "eOKLL": 510, "eCKLL": 272, "eSiLVV": 92, "eSiOxLVV": 76, "lambdaO": 1.4, "sSi": 0.35, "sO": 0.5, "sC": 0.18, "iSi": 8000, "iO": 6000, "iC": 1800, "resFrac": 0.003, "sputterRate": 0.05, "interfaceTime": 200, "phase": "vary"}</script>
+<p>変化と極限の監査を監査します。決め手は「橋渡し量が答えを決める」ことです。60°で95%深さ3.7416 nmという判定と、C%20.6856%の往復が監査点です。監査の手順は「角度・S・一次エネルギーのどれを動かしたか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：遷移エネルギーと脱出深さと感度係数が表面組成を切り分けます。遷移エネルギーが元素を決め、λが深さを決め、Sが組成を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 放出角60.0000°でλeff=1.2472nm・95%深さ3.7416nm・表面割合0.5515、SCを+10.0000%の0.1980にするとC20.6856%・Si52.0095%・O27.3050%、一次電子10000.0000eVはEKの5.4377倍を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：オージェ電子分光（AES）を監査しました。②遷移エネルギーでは、K殻の穴をL殻が埋め、もう1個が飛び出すことを見ました。③脱出深さ・λでは、エネルギーが高いほど深くまで見えることを見ました。④定量（感度係数）では、強度をSで割って初めて組成になることを見ました。⑤分解能・化学シフト・帯電では、間隔が帯電と化学を切り分けることを見ました。⑥グラフでは、指数・平方根・直線の形を見ました。⑦罠では、遷移・λ・感度など8つの取り違えを数値で見ました。⑧逆算では、強度比から層厚へ、時間から深さへ戻る往復を見ました。⑨変化と極限では、角度・感度係数・一次エネルギーが答えを動かすことを見ました。遷移エネルギーと脱出深さと感度係数が表面組成を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="sims-audit-map.html">組み合わせ問題NS：切り分けマップ第204問 SIMS（二次イオン質量分析）の監査——スパッタ速度と質量分解能とイオン化率が深さ・元素・濃度を切り分ける：切り分けマップ→スパッタ速度の監査→質量分解能の監査→イオン化率とカウントの監査→定量と深さ分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NSとは違い、NSは掘りながら出る二次イオンが深さ・元素・濃度を切り分ける監査で、本問は表面から出るオージェ電子のエネルギーが元素と化学状態を切り分ける監査です。表面分析である点は共通です）、<a href="xps-audit-map.html">組み合わせ問題NQ：切り分けマップ第202問 XPS（X線光電子分光）の監査——結合エネルギーと化学シフトが表面を切り分ける：切り分けマップ→光電子放出の監査→化学シフトの監査→帯電とオージェの監査→脱出深さと定量の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a>（NQとは違い、NQは光電子の運動エネルギーから結合エネルギーを読む監査で、本問は遷移そのもののエネルギーが指紋になる監査です。脱出深さと定量の考え方は共通です）</p>
+<p>前問：<a href="sims-audit-map.html">組み合わせ問題NS：切り分けマップ第204問 SIMS（二次イオン質量分析）の監査——スパッタ速度と質量分解能とイオン化率が深さ・元素・濃度を切り分ける：切り分けマップ→スパッタ速度の監査→質量分解能の監査→イオン化率とカウントの監査→定量と深さ分解能の監査→グラフの監査→罠の監査→逆算測定→変化と極限の監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAesAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
