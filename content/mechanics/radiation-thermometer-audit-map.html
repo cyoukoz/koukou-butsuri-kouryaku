@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題OU：切り分けマップ第232問 放射温度計（赤外線サーモグラフィ）の監査——放射率と反射した背景放射を切り分ける：切り分けマップ→放射と反射の分離の監査→見かけ温度の監査→Wienの峰とε設定補正の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>放射温度計（赤外線サーモグラフィ）を監査します。設定は与件・モデル値として明記します。不透明で拡散反射する表面（放射率ε=0.8000、表面温度T=800.0000 K）が、一様な周囲（周囲温度Tbg=300.0000 K）に囲まれています。Stefan-Boltzmann定数はσ=5.67×10⁻⁸ W/(m²·K⁴)、Wienの定数は2.898×10⁻³ m·Kです。求めるものは、(1) 放射と反射の分離、(2) 見かけ温度、(3) Wienの峰とε設定補正、(4) 罠8つ、(5) 有効範囲・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、検出器が受ける合計放射Mtotは<strong>18671.3100 W/m²</strong>、放射率を1とみなした見かけ温度Tappは<strong>757.5267 K</strong>です。核心は、<strong>放射率と反射した背景放射を切り分ける</strong>という切り分けです。OTとは違い、OTは金属細線ヒーターの交流加熱で生じる2ω温度振動が抵抗変調と混合して3ω電圧となり、そのln ωに対する傾きが熱伝導率kを直接切り分ける3ω法の監査で、本問は放射温度計で、表面自身の放射と反射した背景放射を放射率εで切り分けなければ真の温度に戻れないことの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「放射温度計は表面温度を直接測る」</strong>という思い込みです。検出器が受けるのは表面自身の放射と反射した背景放射の合計です。2つ目は、<strong>「補正はTapp/εの線形補正でよい」</strong>という思い込みです。放射は温度の4乗に比例するので、補正は4乗根で戻ります。3つ目は、<strong>「反射は小さいので無視してよい」</strong>という思い込みです。反射を無視すると756.5933 K、背景補正を省略すると800.9869 Kとなり、どちらも真値からずれます。</p>
+
+<p><strong>モデルの明記：</strong>全放射モデルとし、不透明で拡散反射する面について反射率=1-ε（Kirchhoffの法則）、周囲は一様な温度Tbgとします。合計放射はMtot=εσT⁴+(1-ε)σTbg⁴、見かけ温度はTapp=(Mtot/σ)^(1/4)、Wienの峰はλmax=2.898×10⁻³/Tとします。実機の帯域検出器では検出波長帯でのPlanck放射の積分が要り、全放射の式をそのまま使うことはできません。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>放射と反射と合計</td><td>Mem=18579.4560 W/m²、Mref=91.8540 W/m²、Mtot=18671.3100 W/m²</td><td>Mtot=εσT⁴+(1-ε)σTbg⁴</td></tr>
+<tr><td>見かけ温度</td><td>Tapp=757.5267 K、誤差-42.4733 K、誤差率-5.3092%</td><td>Tapp=(Mtot/σ)^(1/4)</td></tr>
+<tr><td>Wienの峰</td><td>800 Kで3.6225 μm、300 Kで9.6600 μm</td><td>λmax=2.898×10⁻³/T</td></tr>
+<tr><td>不確かさ</td><td>RSS5.2259 K、ε設定のずれ4.8251 Kが支配的</td><td>二乗和の平方根</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="three-omega-audit-map.html">組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OTとは違い、OTは金属細線ヒーターの交流加熱で生じる2ω温度振動が抵抗変調と混合して3ω電圧となり、そのln ωに対する傾きが熱伝導率kを直接切り分ける3ω法の監査で、本問は放射温度計で、表面自身の放射と反射した背景放射を放射率εで切り分けなければ真の温度に戻れないことの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で放射と反射の分離を監査します。③で見かけ温度を監査します。④でWienの峰とε設定補正を監査します。⑤で罠8つを監査します。⑥で有効範囲・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。MtotとεとTbgとTappという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②放射と反射の分離の監査</td><td>Mtot=εσT⁴+(1-ε)σTbg⁴</td><td>Mem18579.4560 W/m²</td><td>ε・T</td></tr>
+<tr><td>③見かけ温度の監査</td><td>Tapp=(Mtot/σ)^(1/4)</td><td>Tapp757.5267 K</td><td>Mtot・σ</td></tr>
+<tr><td>④Wienの峰とε設定補正の監査</td><td>λmax=2.898×10⁻³/T</td><td>λmax3.6225 μm</td><td>T・ε設定</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>757.5267対800.0000</td><td>ε・Tbg</td></tr>
+<tr><td>⑥有効範囲・不確かさの監査</td><td>帯域積分の注意、RSS</td><td>RSS5.2259 K</td><td>ε設定・信号</td></tr>
+<tr><td>⑦逆算測定</td><td>合計から反射を引く</td><td>T800.0000 K</td><td>Mtot・ε</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>εとTの変化、ε→0の極限</td><td>Tapp676.0186 K</td><td>ε・Tbg</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>T800.0000 K</td><td>Mtot・Tapp</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiationThermometerAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Mem18579.4560、Tapp757.5267、λmax3.6225、罠757.5267、不確かさ5.2259、逆算800.0000、変化676.0186、結論800.0000と橋渡し量の棒（Mtot・Tapp・ε・Tbg）。"></svg>
+<script type="application/json" id="scene-radiationThermometerAuditMap-map">{"type": "radiationThermometerAuditMap", "sigma": 5.67e-08, "epsilon": 0.8, "tTrueK": 800, "tBgK": 300, "wienMK": 0.002898, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 放射と反射の分離の監査：Mtot=εσT⁴+(1-ε)σTbg⁴</h2>
+<p>表面温度T=800.0000 K、放射率ε=0.8000、周囲温度Tbg=300.0000 K、σ=5.67×10⁻⁸ W/(m²·K⁴)とします。黒体ならMbb=σT⁴=23224.3200 W/m²ですが、実際の表面自身の放射はMem=εσT⁴=18579.4560 W/m²です。周囲の黒体放射はMbg=σTbg⁴=459.2700 W/m²で、不透明面の反射率は1-ε=0.2000なので、反射して検出器へ向かう背景放射はMref=(1-ε)σTbg⁴=91.8540 W/m²です。検出器が受ける合計はMtot=Mem+Mref=18671.3100 W/m²で、内訳は放射99.5080%、反射0.4920%です。反射は小さいですが、切り分けなければ温度の誤差として残ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>黒体放射と表面の放射</td><td>Mbb=23224.3200 W/m²、Mem=18579.4560 W/m²</td><td>Mem=εσT⁴</td></tr>
+<tr><td>背景放射と反射</td><td>Mbg=459.2700 W/m²、Mref=91.8540 W/m²</td><td>Mref=(1-ε)σTbg⁴</td></tr>
+<tr><td>合計と割合</td><td>Mtot=18671.3100 W/m²、放射99.5080%、反射0.4920%</td><td>Mtot=Mem+Mref</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiationThermometerAuditMap-emission" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②放射と反射の分離の監査。Mbb23224.3200・Mem18579.4560・Mtot18671.3100、Mbg459.2700・Mref91.8540・放射割合99.5080、ε0.8000・T800.0000・Tbg300.0000。"></svg>
+<script type="application/json" id="scene-radiationThermometerAuditMap-emission">{"type": "radiationThermometerAuditMap", "sigma": 5.67e-08, "epsilon": 0.8, "tTrueK": 800, "tBgK": 300, "wienMK": 0.002898, "phase": "emission"}</script>
+<p>② 放射と反射の分離の監査を監査します。決め手は検出器が受けるのが表面の放射だけではなく、反射した背景放射も含むことです。「Mtot=εσT⁴+(1-ε)σTbg⁴」という判定が監査点です。監査の手順は「反射率を1-εとしたか、周囲温度を入れたか」です。次の③では、見かけ温度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：Mtotは18671.3100 W/m²、Memは18579.4560 W/m²、Mrefは91.8540 W/m²です。次の③では、見かけ温度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Mbb=23224.3200W/m²、Mem=18579.4560W/m²、Mbg=459.2700W/m²、Mref=91.8540W/m²、Mtot=18671.3100W/m²、放射99.5080%・反射0.4920%を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 見かけ温度の監査：Tapp=(Mtot/σ)^(1/4)</h2>
+<p>放射率を1とみなして合計放射をそのまま温度へ換算すると、見かけ温度はTapp=(Mtot/σ)^(1/4)=757.5267 Kです。真値800.0000 Kとの誤差は-42.4733 K、誤差率は-5.3092%です。反射が合計の0.4920%を占めて見かけ温度を押し上げても、放射率0.8000による放射の不足のほうがはるかに大きく、見かけ温度は真値より低く出ます。放射は温度の4乗に比例するので、放射の不足は4乗根で温度へ戻ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>真値と見かけ温度</td><td>T=800.0000 K、Tapp=757.5267 K、誤差-42.4733 K</td><td>Tapp=(Mtot/σ)^(1/4)</td></tr>
+<tr><td>合計と放射と反射</td><td>Mtot=18671.3100 W/m²、Mem=18579.4560 W/m²、Mref=91.8540 W/m²</td><td>同尺度で比べる</td></tr>
+<tr><td>誤差率と割合</td><td>誤差率-5.3092%、放射99.5080%、反射0.4920%</td><td>誤差は真値基準</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiationThermometerAuditMap-apparent" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③見かけ温度の監査。真値800.0000・Tapp757.5267・誤差42.4733、Mtot18671.3100・Mem18579.4560・Mref91.8540、誤差率5.3092・放射割合99.5080・反射割合0.4920。"></svg>
+<script type="application/json" id="scene-radiationThermometerAuditMap-apparent">{"type": "radiationThermometerAuditMap", "sigma": 5.67e-08, "epsilon": 0.8, "tTrueK": 800, "tBgK": 300, "wienMK": 0.002898, "phase": "apparent"}</script>
+<p>③ 見かけ温度の監査を監査します。決め手は放射の不足が反射の上乗せより大きく、見かけ温度が低く出ることです。「Tapp=(Mtot/σ)^(1/4)」という判定が監査点です。監査の手順は「4乗根で戻したか、誤差の符号を見たか」です。次の④では、Wienの峰とε設定補正を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：Tappは757.5267 K、誤差は-42.4733 K、誤差率は-5.3092%です。次の④では、Wienの峰とε設定補正を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ Tapp=757.5267K、誤差-42.4733K、誤差率-5.3092%、Mtot=18671.3100W/m²を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ Wienの峰とε設定補正の監査：λmax=2.898×10⁻³/T</h2>
+<p>Wienの変位則λmax=2.898×10⁻³/Tから、真値800.0000 Kの峰は3.6225 μm、周囲300.0000 Kの峰は9.6600 μm、見かけ温度757.5267 Kの峰は3.8256 μmです。高温の表面は近赤外側、周囲は遠赤外側に峰を持ちます。次に、機器の放射率設定ε設定を変えて背景補正つきで換算すると、ε設定0.5000で898.0734 K、0.8000で800.0000 K、0.9500で767.0672 K、1.0000で757.5267 Kです。設定が真の放射率と一致したときだけ真値に戻ります。放射率を正しく知っていても背景補正を省略すると800.9869 Kとなり、反射の分だけ高く出ます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Wienの峰</td><td>800 Kで3.6225 μm、300 Kで9.6600 μm、Tappで3.8256 μm</td><td>λmax=2.898×10⁻³/T</td></tr>
+<tr><td>ε設定補正（背景補正つき）</td><td>0.5000で898.0734 K、0.8000で800.0000 K、0.9500で767.0672 K</td><td>設定が真値のときだけ一致</td></tr>
+<tr><td>黒体設定と背景補正なし</td><td>1.0000で757.5267 K、背景補正なし800.9869 K、真値800.0000 K</td><td>反射の分だけ高く出る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiationThermometerAuditMap-correction" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④Wienの峰とε設定補正の監査。λmaxは3.6225・9.6600・3.8256μm、ε設定0.5000/0.8000/0.9500で898.0734/800.0000/767.0672K、ε設定1.0000で757.5267K・背景補正なし800.9869K。"></svg>
+<script type="application/json" id="scene-radiationThermometerAuditMap-correction">{"type": "radiationThermometerAuditMap", "sigma": 5.67e-08, "epsilon": 0.8, "tTrueK": 800, "tBgK": 300, "wienMK": 0.002898, "phase": "correction"}</script>
+<p>④ Wienの峰とε設定補正の監査を監査します。決め手は峰の波長が温度に反比例することと、補正温度がε設定に単調に依存することです。「λmax=2.898×10⁻³/T」という判定が監査点です。監査の手順は「絶対温度で割ったか、背景補正を入れたか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：λmaxは3.6225 μm、ε設定0.8000で800.0000 K、背景補正なしでは800.9869 Kです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ λmax3.6225/9.6600/3.8256μm、ε設定0.5000/0.8000/0.9500/1.0000で898.0734/800.0000/767.0672/757.5267K、背景補正なし800.9869Kを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：4乗と反射と絶対温度の取り違え</h2>
+<p>罠を監査します。罠①はε=1とみなして757.5267 Kと読むことです。正しくは800.0000 Kです。罠②はTapp/ε=946.9083 Kと線形に補正することです。放射は4乗なので線形補正は過大です。罠③はεT+(1-ε)Tbg=700.0000 Kと温度を平均することです。平均するのは温度ではなく放射です。罠④は反射を無視してT·ε^(1/4)=756.5933 Kと読むことです。見かけ温度757.5267 Kとの差が反射の寄与です。罠⑤は摂氏の数527と27をT⁴へ入れて498.4060 Kと読むことです。放射の式は絶対温度で使います。罠⑥はε設定0.9500で767.0672 Kと読むことです。罠⑦は背景補正を省略して800.9869 Kと読むことです。罠⑧は見かけ温度のWienの峰3.8256 μmを真値の峰とみなすことです。正しくは3.6225 μmです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①ε=1とみなす</td><td>757.5267（正800.0000）</td><td>K</td></tr>
+<tr><td>②Tapp/εの線形補正</td><td>946.9083（正800.0000）</td><td>K、過大に出る</td></tr>
+<tr><td>③温度の平均</td><td>700.0000（正800.0000）</td><td>K</td></tr>
+<tr><td>④反射を無視</td><td>756.5933（正757.5267）</td><td>K、見かけ温度との差が反射</td></tr>
+<tr><td>⑤摂氏の数をT⁴へ</td><td>498.4060（正800.0000）</td><td>K、絶対温度を使う</td></tr>
+<tr><td>⑥ε設定0.9500</td><td>767.0672（正800.0000）</td><td>K</td></tr>
+<tr><td>⑦背景補正を省略</td><td>800.9869（正800.0000）</td><td>K</td></tr>
+<tr><td>⑧TappのWienの峰</td><td>3.8256（正3.6225）</td><td>μm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiationThermometerAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①757.5267対800.0000、②946.9083対800.0000、③700.0000対800.0000、④756.5933対757.5267、⑤498.4060対800.0000、⑥767.0672対800.0000、⑦800.9869対800.0000、⑧3.8256対3.6225。"></svg>
+<script type="application/json" id="scene-radiationThermometerAuditMap-traps">{"type": "radiationThermometerAuditMap", "sigma": 5.67e-08, "epsilon": 0.8, "tTrueK": 800, "tBgK": 300, "wienMK": 0.002898, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は4乗・反射・絶対温度という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「温度ではなく放射で平均したか、絶対温度を使ったか」です。次の⑥では、有効範囲・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは757.5267・946.9083・700.0000、正しい真値は800.0000 Kです。次の⑥では、有効範囲・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ ε=1で757.5267、線形補正で946.9083、温度平均で700.0000、反射無視で756.5933、摂氏で498.4060、ε設定0.9500で767.0672、背景補正省略で800.9869、峰3.8256（正3.6225）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 有効範囲・不確かさの監査：放射率の不確かさが支配的</h2>
+<p>有効範囲を監査します。本問は全放射モデルで、実機の帯域検出器では検出波長帯でのPlanck放射の積分が要ります。放射率が波長や方向や温度で変わる面、半透明な面、周囲が一様でない場合、視野に背景が入り込む場合には切り分けが崩れます。不確かさとして、信号が+1.0000%ずれると802.0024 K（+2.0024 K）、ε設定が0.8200だと795.1749 K（-4.8251 K）、0.7800だと804.9801 K、周囲温度の設定を310.0000 Kと誤ると799.8614 K（-0.1386 K）です。ずれ2.0024 K・4.8251 K・0.1386 Kの二乗和の平方根は5.2259 Kで、放射率の不確かさが支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ずれの大きさ</td><td>信号+1.0000%で2.0024 K、ε設定で4.8251 K、背景設定で0.1386 K</td><td>同尺度で比べる</td></tr>
+<tr><td>RSSとε設定</td><td>RSS5.2259 K、ε設定0.8200で795.1749 K、0.7800で804.9801 K</td><td>二乗和の平方根</td></tr>
+<tr><td>信号と背景設定</td><td>信号+1.0000%で802.0024 K、Tbg310.0000 K設定で799.8614 K、真値800.0000 K</td><td>放射率が支配的</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiationThermometerAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="有効範囲・不確かさの監査。ずれ2.0024・4.8251・0.1386K、RSS5.2259K・ε設定0.8200で795.1749K・0.7800で804.9801K、信号+1%で802.0024K・Tbg310設定で799.8614K。"></svg>
+<script type="application/json" id="scene-radiationThermometerAuditMap-uncertainty">{"type": "radiationThermometerAuditMap", "sigma": 5.67e-08, "epsilon": 0.8, "tTrueK": 800, "tBgK": 300, "wienMK": 0.002898, "phase": "uncertainty"}</script>
+<p>⑥ 有効範囲・不確かさの監査を監査します。決め手は全放射モデルの限界と、放射率の不確かさが他の要因より大きいことです。「放射率の不確かさが支配的」という判定が監査点です。監査の手順は「帯域検出器では帯域積分が要ることを言ったか、誤差を二乗和で合成したか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは5.2259 K、ε設定のずれは4.8251 K、信号のずれは2.0024 Kです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 信号+1.0000%で802.0024K、ε設定0.8200で795.1749K・0.7800で804.9801K、Tbg310.0000K設定で799.8614K、RSS5.2259Kを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：合計から反射を引いて真値へ戻る</h2>
+<p>逆算測定を監査します。測定した合計Mtot=18671.3100 W/m²から反射Mref=91.8540 W/m²を引くと表面の放射Mem=18579.4560 W/m²が残ります。T=[(Mtot/σ-(1-ε)Tbg⁴)/ε]^(1/4)=800.0000 Kと真値に戻ります。見かけ温度757.5267 Kから真値へ戻るには、放射率ε=0.8000と周囲温度Tbg=300.0000 Kの両方が必要です。どちらか一方でも欠けると、罠①や罠⑦のように真値からずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>合計から反射を引く</td><td>Mtot=18671.3100 W/m²、Mem=18579.4560 W/m²、Mref=91.8540 W/m²</td><td>同尺度で比べる</td></tr>
+<tr><td>復元温度</td><td>T復元=800.0000 K、Tapp=757.5267 K、Tbg=300.0000 K</td><td>4乗根で戻る</td></tr>
+<tr><td>放射率と反射率と峰</td><td>ε=0.8000、1-ε=0.2000、λmax=3.6225 μm</td><td>両方が必要</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiationThermometerAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Mtot18671.3100・Mem18579.4560・Mref91.8540、T復元800.0000・Tapp757.5267・Tbg300.0000、ε0.8000・1-ε0.2000・λmax3.6225。"></svg>
+<script type="application/json" id="scene-radiationThermometerAuditMap-inverse">{"type": "radiationThermometerAuditMap", "sigma": 5.67e-08, "epsilon": 0.8, "tTrueK": 800, "tBgK": 300, "wienMK": 0.002898, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は合計から反射を引いてから放射率で割り、4乗根で戻る往復です。「合計から反射を引いて真値へ戻る」という判定が監査点です。監査の手順は「同じ式で戻したか、εとTbgの両方を使ったか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：T復元は800.0000 K、Mtotは18671.3100 W/m²、λmaxは3.6225 μmです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ T=[(Mtot/σ-(1-ε)Tbg⁴)/ε]^(1/4)=800.0000K、Tapp757.5267K、ε0.8000・Tbg300.0000Kを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：ε→0では周囲温度だけが見える</h2>
+<p>真の放射率を変えると、ε=0.5000でMtot=11841.7950 W/m²・Tapp=676.0186 K、ε=0.9500でMtot=22086.0675 W/m²・Tapp=790.0123 K、ε=1.0000でMtot=23224.3200 W/m²・Tapp=800.0000 Kです。極限ε→0ではMtot=459.2700 W/m²・Tapp=300.0000 Kとなり、表面自身の温度は見えず周囲温度だけが見えます。温度を変えると（ε=0.8000）、T=400.0000 KでMtot=1253.0700 W/m²・Tapp=385.5654 K・λmax=7.2450 μm、T=1200.0000 KでMtot=94150.3500 W/m²・Tapp=1135.1669 K・λmax=2.4150 μmです。高温ほど放射は4乗で増え、峰は短波長側へ移ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>εを変えた見かけ温度</td><td>ε0.5000で676.0186 K、ε0.9500で790.0123 K、ε→0で300.0000 K</td><td>同尺度で比べる</td></tr>
+<tr><td>εを変えた合計放射</td><td>ε0.5000で11841.7950 W/m²、ε0.9500で22086.0675 W/m²、ε1.0000で23224.3200 W/m²</td><td>同尺度で比べる</td></tr>
+<tr><td>温度とWienの峰</td><td>400 Kで7.2450 μm、800 Kで3.6225 μm、1200 Kで2.4150 μm</td><td>峰は温度に反比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiationThermometerAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。ε0.5000のTapp676.0186・ε0.9500のTapp790.0123・ε→0のTapp300.0000、Mtot11841.7950/22086.0675/23224.3200、λmax7.2450/3.6225/2.4150μm。"></svg>
+<script type="application/json" id="scene-radiationThermometerAuditMap-vary">{"type": "radiationThermometerAuditMap", "sigma": 5.67e-08, "epsilon": 0.8, "tTrueK": 800, "tBgK": 300, "wienMK": 0.002898, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はε→0で見かけ温度が周囲温度に一致することと、温度変化で放射が4乗・峰が反比例で動くことです。「ε→0では周囲温度だけが見える」という判定が監査点です。監査の手順は「切り分けが成り立つ範囲を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：ε→0でTappは300.0000 K、ε=1.0000でTappは800.0000 K、λmaxは温度に反比例します。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ ε0.5000でMtot11841.7950W/m²・Tapp676.0186K、ε0.9500で22086.0675W/m²・790.0123K、ε→0で459.2700W/m²・300.0000K、T400Kで1253.0700W/m²・385.5654K・7.2450μm、T1200Kで94150.3500W/m²・1135.1669K・2.4150μmを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：見出し値を往復で確かめる</h2>
+<p>結論を監査します。見出し値はMtot=18671.3100 W/m²、Mem=18579.4560 W/m²、Mref=91.8540 W/m²です。真値T=800.0000 K、見かけ温度Tapp=757.5267 K、誤差-42.4733 Kです。ε=0.8000、λmax=3.6225 μm、RSS=5.2259 Kです。放射と反射の分離から見かけ温度へ、ε設定補正と逆算で真値へ戻る往復が結論の監査です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見出し値</td><td>Mtot18671.3100 W/m²、Mem18579.4560 W/m²、Mref91.8540 W/m²</td><td>結論の再掲</td></tr>
+<tr><td>真値と見かけ温度と誤差</td><td>T800.0000 K、Tapp757.5267 K、誤差42.4733 K</td><td>同尺度で比べる</td></tr>
+<tr><td>往復の照合</td><td>ε0.8000、λmax3.6225 μm、RSS5.2259 K</td><td>戻して確かめる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-radiationThermometerAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。Mtot18671.3100・Mem18579.4560・Mref91.8540、T800.0000・Tapp757.5267・誤差42.4733、ε0.8000・λmax3.6225・RSS5.2259。"></svg>
+<script type="application/json" id="scene-radiationThermometerAuditMap-conclusion">{"type": "radiationThermometerAuditMap", "sigma": 5.67e-08, "epsilon": 0.8, "tTrueK": 800, "tBgK": 300, "wienMK": 0.002898, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はMtot・Tapp・真値の再掲と往復の照合です。「見出し値を往復で確かめる」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：放射率と反射した背景放射を切り分けます。εとTbgの両方が真値への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Mtot18671.3100W/m²、Mem18579.4560W/m²、Mref91.8540W/m²、T800.0000K、Tapp757.5267K、誤差-42.4733K、λmax3.6225μm、RSS5.2259Kを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：放射温度計（赤外線サーモグラフィ）を監査しました。②放射と反射の分離では、合計放射が表面の放射と反射した背景放射の和であることを見ました。③見かけ温度では、放射率を1とみなすと757.5267 Kと低く出ることを見ました。④Wienの峰とε設定補正では、峰の波長と、設定が真の放射率と一致したときだけ真値に戻ることを見ました。⑤罠では、4乗・反射・絶対温度など8つの取り違えを数値で見ました。⑥有効範囲・不確かさでは、全放射モデルの限界と放射率の不確かさが支配的であることを見ました。⑦逆算では、合計から反射を引いて真値へ戻る往復を見ました。⑧変化と極限では、ε→0で周囲温度だけが見えることを見ました。⑨結論監査では、見出し値を往復で確かめました。放射率と反射した背景放射を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="three-omega-audit-map.html">組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（OTとは違い、OTは金属細線ヒーターの交流加熱で生じる2ω温度振動が抵抗変調と混合して3ω電圧となり、そのln ωに対する傾きが熱伝導率kを直接切り分ける3ω法の監査で、本問は放射温度計で、表面自身の放射と反射した背景放射を放射率εで切り分けなければ真の温度に戻れないことの監査です。）</p>
+<p>前問：<a href="three-omega-audit-map.html">組み合わせ問題OT：切り分けマップ第231問 3ω法（交流加熱・第3高調波検出）の監査——ln ωの傾きが熱伝導率kを、切片が熱拡散率αを切り分ける：切り分けマップ→交流加熱と2ω温度振動の監査→浸透深さと線熱源モデルの監査→第3高調波電圧と周波数依存の監査→罠の監査→有効範囲・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboRadiationThermometerAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
