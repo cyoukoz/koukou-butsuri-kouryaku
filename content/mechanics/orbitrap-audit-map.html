@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PU：切り分けマップ第258問 Orbitrap（フーリエ変換質量分析）の監査——捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→振動数・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PU：切り分けマップ第258問 Orbitrap（フーリエ変換質量分析）の監査——捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→振動数・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>Orbitrap（フーリエ変換質量分析）を監査します。設定は与件・モデル値として明記します。試料はカフェイン（M=194.19 g/mol、PTと同じ試料）、物質量流量は1.0000 fmol/s、[M+H]+はm/z 195とします。ESIイオン化効率はη=1.0000×10⁻⁴、トラップへの透過率は0.5000、蓄積時間はtacc=0.1000 sとします。軸方向振動数はf=C/√(m/z)で、モデル校正はf(m/z 200)=100000.0000 Hz、C=1414213.5624 Hzです。像電流はモデルI=αNe·2πf（α=0.1000、幾何因子のモデル値）、雑音は1.0000 pA（モデル値）とします。分解能はモデルR=fT/2（dm/m=2df/f、df=1/Tから）、過渡長Tの選択肢は0.128・0.256・0.512・1.024 sです。空間電荷のずれはモデルdf=−ksc·N（ksc=0.001000 Hz/イオン）、AGC目標は3000個、最大注入時間は0.2000 sとします。過渡の減衰はτ=1.0000 s（モデル値）、ピーク幅は6.0000 s、オーバーヘッドは0.1000 s（モデル値）とします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ Cを使います。求めるものは、(1) ESI・流束・蓄積、(2) 振動数・像電流・FFT、(3) 分解能・質量精度・AGC/空間電荷、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、捕捉イオン数は<strong>3011.0000個</strong>、f195は<strong>101273.9367 Hz</strong>、像電流は<strong>30.6938 pA</strong>、検出限界は<strong>18.9800 fg/s</strong>です。核心は、<strong>振幅が量を運び、振動数が同定を運ぶのであり、試料流量は校正Cと、イオン化効率・透過率・蓄積時間・αの固定をして初めて得られる</strong>という切り分けです。PTとは違い、PTは三連四重極質量分析計（MS/MS・MRM）でQ1の前駆体選択からCIDを経てQ3の生成物選択へ進む二段フィルタ、countsと増倍された電流の監査であり、本問はOrbitrap（フーリエ変換質量分析）で捕捉イオンの軸方向振動数f=C/√(m/z)、像電流の振幅と振動数の切り分け、過渡長が決める分解能、AGCと空間電荷の監査です。ただし両者とも同じカフェイン試料からESIでイオンを作る鎖は共通です。MRMの選択性が前駆体m/zと生成物m/zの両方を通過するかどうかで決まるのとは対照的に、Orbitrapでは振動数が同定（m/z）を運び、像電流の振幅が量（捕捉イオン数）を運びます。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「fは1/mに比例する」</strong>という思い込みです。√を落とすと真のm/z 195を197.4842と読みます。2つ目は、<strong>「イオンが多いほど、過渡が長いほど常に良い」</strong>という思い込みです。Nが10倍で空間電荷のずれは+594.6249 ppmへ増え、長Tではピークあたり点数が5.3381点まで減ります。3つ目は、<strong>「AGCで固定された捕捉Nが濃度を表す」</strong>という思い込みです。濃度に反比例して動くのは注入時間であり、Nは目標付近に固定されます。</p>
+
+<p><strong>モデルの明記：</strong>イオン化効率、透過率、校正、α、雑音、分解能・空間電荷・減衰の式の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はイオン源の状態、真空、校正、汚れ、ピーク形状などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>捕捉と像電流</td><td>N=3011.0000個、像電流30.6938 pA</td><td>振幅が量を運ぶ</td></tr><tr><td>振動数</td><td>f195=101273.9367 Hz</td><td>振動数が同定を運ぶ</td></tr><tr><td>分解能</td><td>T0.512でR=25926.1278</td><td>過渡長が決める</td></tr><tr><td>検出限界とRSS</td><td>18.9800 fg/s、RSS7.3021%</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="triple-quadrupole-msms-audit-map.html">組み合わせ問題PT：切り分けマップ第257問 三連四重極質量分析計（MS/MS・MRM）の監査——Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分ける：切り分けマップ→ESI前駆体とQ1選択の監査→CIDフラグメント・Q3・counts・電流の監査→選択性（同重体・マトリクス・定性比・デューティ）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PTとは違い、PTは三連四重極質量分析計（MS/MS・MRM）でQ1の前駆体選択からCIDを経てQ3の生成物選択へ進む二段フィルタ、countsと増倍された電流の監査であり、本問はOrbitrap（フーリエ変換質量分析）で捕捉イオンの軸方向振動数f=C/√(m/z)、像電流の振幅と振動数の切り分け、過渡長が決める分解能、AGCと空間電荷の監査です。ただし両者とも同じカフェイン試料からESIでイオンを作る鎖は共通です。MRMの選択性が前駆体m/zと生成物m/zの両方を通過するかどうかで決まるのとは対照的に、Orbitrapでは振動数が同定（m/z）を運び、像電流の振幅が量（捕捉イオン数）を運びます。）</p>
+
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でESI・流束・蓄積を監査します。③で振動数・像電流・FFTを監査します。④で分解能・質量精度・AGC/空間電荷を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。捕捉Nと振幅と振動数という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ESI・流束・蓄積の監査</td><td>ηと透過率と蓄積時間で決まる監査モデル</td><td>捕捉N3011.0000個</td><td>分子流量・捕捉N</td></tr><tr><td>③振動数・像電流・FFTの監査</td><td>校正Cとα</td><td>像電流30.6938 pA</td><td>振幅・振動数</td></tr><tr><td>④分解能・精度・AGCの監査</td><td>過渡長と空間電荷</td><td>R25926.1278</td><td>振動数・捕捉N</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>197.4842対195</td><td>振幅・振動数</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS7.3021%</td><td>像電流</td></tr><tr><td>⑦逆算測定</td><td>校正とαを固定</td><td>m/z 196.0592</td><td>振動数・振幅</td></tr><tr><td>⑧変化と極限の監査</td><td>N・T・デューティ</td><td>N2倍で61.3876 pA</td><td>捕捉N・振動数</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界18.9800 fg/s</td><td>捕捉N・振幅・振動数</td></tr>
+</table>
+<svg class="fig" data-scene="scene-orbitrapAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。捕捉N3011.0000、像電流30.6938、R25926.1278、罠197.4842、RSS7.3021、逆算196.0592、N2倍61.3876、検出限界18.9800と橋渡し量の棒（捕捉N・像電流・R・RSS）。"></svg>
+<script type="application/json" id="scene-orbitrapAuditMap-map">{"type": "orbitrapAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "tacc": 0.1, "alpha": 0.1, "noisePa": 1, "f200": 100000, "mAnalyte": 194.19, "measF": 101000, "measPa": 50, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② ESI・流束・蓄積の監査：分子流量から捕捉イオン数へ</h2>
+<p>試料はカフェイン（M=194.19 g/mol、PTと同じ試料）とし、物質量流量を1.0000 fmol/sとすると、質量流量は194.1900 fg/s、分子流量は6.0220×10⁸ /sです。ESIイオン化効率η=1.0000×10⁻⁴を掛けると[M+H]+（m/z 195）イオンは60220.0000 /s、トラップへの透過率0.5000で流束は30110.0000 /sとなります。蓄積時間tacc=0.1000 sのあいだ集めると捕捉イオン数はN=3011.0000個です。ここまでの鎖が決めるのは「何個捕まえたか」だけであり、m/zの同定はまだ行われていません。捕捉数が像電流の振幅の橋渡し量になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分子と質量</td><td>分子6.0220×10⁸ /s、質量流量194.1900 fg/s</td><td>ndot×NAが橋渡し</td></tr><tr><td>イオンと流束</td><td>イオン60220.0000 /s、流束30110.0000 /s</td><td>ηと透過率0.5000</td></tr><tr><td>捕捉数</td><td>N=3011.0000個</td><td>流束×tacc=0.1000 s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-orbitrapAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②ESI・流束・蓄積の監査。分子・イオン・トラップ流束、イオン・流束・捕捉N3011.0000、分率η・透過率・蓄積時間。"></svg>
+<script type="application/json" id="scene-orbitrapAuditMap-relation">{"type": "orbitrapAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "tacc": 0.1, "alpha": 0.1, "noisePa": 1, "f200": 100000, "mAnalyte": 194.19, "measF": 101000, "measPa": 50, "phase": "relation"}</script>
+<p>② ESI・流束・蓄積の監査を監査します。決め手は分子流量を捕捉イオン数に直すことです。「捕捉Nは3011.0000個」という判定が監査点です。監査の手順は「ηと透過率と蓄積時間を固定したか」です。次の③では、振動数・像電流・FFTを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：分子は6.0220×10⁸ /s、イオンは60220.0000 /s、捕捉Nは3011.0000個です。次の③では、振動数・像電流・FFTを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10⁸/s、イオン60220.0000/s、流束30110.0000/s、捕捉N3011.0000個を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 振動数・像電流・FFTの監査：振幅は量、振動数は同定</h2>
+<p>捕捉イオンの軸方向振動数はf=C/√(m/z)で、モデル校正f(m/z 200)=100000.0000 HzからC=1414213.5624 Hzです。振動数はm/z 110で134839.9725 Hz、138で120385.8531 Hz、195で101273.9367 Hz、196で101015.2545 Hz、200で100000.0000 Hz、400で70710.6781 Hz、1000で44721.3595 Hzとなります。像電流はモデルI=αNe·2πf（α=0.1000、幾何因子のモデル値）で、N=3011.0000個では30.6938 pA、1イオンあたり10.1939 fAです。雑音1.0000 pA（モデル値）に対するSNRは30.6938です。過渡信号を長さTだけ記録してFFTすると振動数の刻みはdf=1/Tとなり、T=0.128 sで7.8125 Hz、0.256 sで3.9062 Hz、0.512 sで1.9531 Hz、1.024 sで0.9766 Hzです。振幅は捕捉数Nに比例して量を運び、振動数はm/zで決まって同定を運びます。この2つを取り違えてはいけません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>振動数</td><td>m/z195で101273.9367 Hz、m/z200で100000.0000 Hz</td><td>f=C/√(m/z)</td></tr><tr><td>像電流</td><td>30.6938 pA、1イオン10.1939 fA</td><td>I=αNe·2πf、α=0.1000</td></tr><tr><td>FFT</td><td>dfは7.8125・1.9531・0.9766 Hz</td><td>df=1/T</td></tr>
+</table>
+<svg class="fig" data-scene="scene-orbitrapAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③振動数・像電流・FFTの監査。f m/z110・195・1000、像電流30.6938pA・1イオン10.1939fA・雑音1.0000pA、df7.8125・1.9531・0.9766Hz。"></svg>
+<script type="application/json" id="scene-orbitrapAuditMap-readout">{"type": "orbitrapAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "tacc": 0.1, "alpha": 0.1, "noisePa": 1, "f200": 100000, "mAnalyte": 194.19, "measF": 101000, "measPa": 50, "phase": "readout"}</script>
+<p>③ 振動数・像電流・FFTの監査を監査します。決め手は振幅と振動数を分けることです。「f195は101273.9367 Hz、像電流は30.6938 pA」という判定が監査点です。監査の手順は「校正Cとαを固定したか」です。次の④では、分解能・質量精度・AGC/空間電荷を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：f195は101273.9367 Hz、像電流は30.6938 pA、SNRは30.6938です。次の④では、分解能・質量精度・AGC/空間電荷を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ f195=101273.9367Hz、像電流30.6938pA、1イオン10.1939fA、df=1.9531Hz（T0.512）を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 分解能・質量精度・AGC/空間電荷の監査：過渡長と捕捉数が精度を決める</h2>
+<p>分解能はモデルR=fT/2（dm/m=2df/f、df=1/Tから）で、m/z 195ではT=0.128 sでR=6481.5319（dm=0.030085）、0.256 sで12963.0639（0.015043）、0.512 sで25926.1278（0.007521）、1.024 sで51852.2556（0.003761）です。同じT=0.512 sでもRはm/z 200で25600.0000、400で18101.9336、1000で11448.6680と下がり、比は0.4472です。m/z 195.087と195.100の近接対（モデル値、dm=0.013）にはR=15006.6923、df=3.3743 Hz、T=0.2964 sが必要で、T=0.256 sでは不足し0.512 sで足ります。振動数の誤差df=0.0100 Hzはdm=0.000039・0.1975 ppm、0.1000 Hzは0.000385・1.9748 ppm、1.0000 Hzは0.003851・19.7484 ppmに相当します。M+1同位体（存在比0.1000のモデル）ではN196=301.1000個、振動数差は258.6823 Hzで、T=0.128 sのdf=7.8125 Hzでも容易に分かれます。空間電荷のモデルdf=−ksc·N（ksc=0.001000 Hz/イオン）ではN=3011.0000個でdf=−3.0110 Hz、未校正なら推定dmは+0.011595・+59.4625 ppmずれ、Nが10倍の30110個では−30.1100 Hz・+594.6249 ppmです。AGCでNを目標3000個付近に固定するとずれは−3.0000 Hz・+59.2453 ppmとほぼ一定になり、同じNでの校正が吸収します。精度を壊すのはずれそのものよりNの変動です。AGC目標3000個への注入時間は流束0.1倍で0.996347 s（上限0.2000 sを超えNは602.2000個で頭打ち）、1倍で0.099635 s、10倍で0.009963 s、100倍で0.000996 sです。注入時間は流束・濃度に反比例して動き、捕捉Nは動きません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分解能</td><td>T0.512でR=25926.1278、dm=0.007521</td><td>R=fT/2</td></tr><tr><td>近接対と精度</td><td>必要R15006.6923、必要T0.2964 s</td><td>df0.1000 Hzは1.9748 ppm</td></tr><tr><td>空間電荷とAGC</td><td>N3011で−3.0110 Hz・+59.4625 ppm</td><td>AGC注入0.099635 s（1倍）</td></tr>
+</table>
+<svg class="fig" data-scene="scene-orbitrapAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④分解能・質量精度・AGC/空間電荷の監査。R6481.5319・25926.1278・51852.2556、R m/z200・400・1000、空間電荷59.4625・59.2453・594.6249ppm。"></svg>
+<script type="application/json" id="scene-orbitrapAuditMap-stray">{"type": "orbitrapAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "tacc": 0.1, "alpha": 0.1, "noisePa": 1, "f200": 100000, "mAnalyte": 194.19, "measF": 101000, "measPa": 50, "phase": "stray"}</script>
+<p>④ 分解能・質量精度・AGC/空間電荷の監査を監査します。決め手は過渡長と捕捉数を分けることです。「近接対にはT=0.2964 sが必要」という判定が監査点です。監査の手順は「Nを固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：RはT0.512で25926.1278、空間電荷は−3.0110 Hz、AGC注入は0.099635 sです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ R=25926.1278（T0.512）、近接対必要T0.2964s、空間電荷−3.0110Hz・+59.4625ppmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：振幅・振動数・捕捉数の取り違え</h2>
+<p>罠は8つです。①fが1/mに比例すると仮定しm/z 200で校正すると、真の195を197.4842と読み、+12739.3671 ppmの誤りです。正しくはf=C/√(m/z)です。②m/z 200で公表されたR=25600.0000をm/z 1000でも使うと、正しい11448.6680を2.2361倍に過大評価します。③5 ppmはm/z 195でdm=0.000975ですがm/z 1000では0.005000であり、ppmは相対量です。④イオンが多いほど常に良いわけではなく、Nが10倍になると空間電荷のずれは+59.4625 ppmから+594.6249 ppmへ増えます。⑤過渡が長いほど常に良いわけではなく、T=1.024 sの直列周期1.1240 sでは6.0000 sピークあたり5.3381点まで減り、T=0.512 s直列の9.8039点より少なくなります。⑥AGCで固定された捕捉Nを濃度と読むのは誤りで、流束が10倍でもNは目標付近のまま、変わるのは注入時間です。⑦Nが2倍になると像電流の振幅は2倍ですが振動数は101273.9367 Hzのままで、202547.8734 Hzにはなりません。⑧同じ正確なm/zの異性体はdf=0.0000 Hzで、Orbitrap単独では分離できず、MS/MS（PT）やクロマトグラフィーが必要です。同位体の258.6823 Hz差とは別物です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①②振動数とR</td><td>197.4842ではなく195、Rは11448.6680</td><td>√を落とさない、Rはm/z依存</td></tr><tr><td>③④⑤ppmと極端</td><td>5 ppmは0.000975対0.005000</td><td>多イオン・長過渡にも代償</td></tr><tr><td>⑥⑦⑧AGCと異性体</td><td>Nは濃度でない、fは不変</td><td>異性体df=0.0000 Hz</td></tr>
+</table>
+<svg class="fig" data-scene="scene-orbitrapAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は197.4842対195.0000、25600.0000対11448.6680、0.000975対0.005000、59.4625対594.6249、9.8039対5.3381、1.0000対10.0000、202547.8734対101273.9367、0.0000対258.6823。"></svg>
+<script type="application/json" id="scene-orbitrapAuditMap-traps">{"type": "orbitrapAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "tacc": 0.1, "alpha": 0.1, "noisePa": 1, "f200": 100000, "mAnalyte": 194.19, "measF": 101000, "measPa": 50, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は振幅・振動数・捕捉数の切り分けです。「fは1/mではなく1/√mに比例する」という判定が監査点です。監査の手順は「校正とNとTを固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：f195は101273.9367 Hz、捕捉Nは3011.0000個、像電流は30.6938 pAです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 197.4842対195、R過大評価2.2361倍、空間電荷594.6249ppm、異性体df0.0000Hzを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は像電流30.6938 pA per fmol/s（蓄積0.1000 s固定）です。捕捉数のショットノイズは√N=54.8726個、相対1.8224%です。検出限界は雑音電流の3倍からN=294.2938個、流量換算で0.097740 fmol/s、質量換算で18.9800 fg/sです。1.0000 fmol/s付近の不確かさとして、校正2.0000%、η/ESI 6.0000%、透過率3.0000%、α/利得1.0000%、ショット1.8224%を置くと、RSSは7.3021%、単純和13.8224%ではなく、最大の項はη/ESIの項です。検出限界が小さいことは、読みがその精度で決まることを意味しません。ηのように捕捉数そのものを動かす項が支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>30.6938 pA per fmol/s、18.9800 fg/s</td><td>N=294.2938個が限界</td></tr><tr><td>不確かさ項</td><td>η/ESI 6.0000%、透過3.0000%</td><td>校正2.0000%、ショット1.8224%、α1.0000%</td></tr><tr><td>RSS</td><td>7.3021%</td><td>単純和13.8224%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-orbitrapAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項6.0000・3.0000・1.8224%、RSS7.3021・単純和13.8224・最大項6.0000%、DLのN294.2938・sqrtN54.8726・SNR30.6938。"></svg>
+<script type="application/json" id="scene-orbitrapAuditMap-uncertainty">{"type": "orbitrapAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "tacc": 0.1, "alpha": 0.1, "noisePa": 1, "f200": 100000, "mAnalyte": 194.19, "measF": 101000, "measPa": 50, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは7.3021%でη/ESI項が最大」という判定が監査点です。監査の手順は「雑音の3倍を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は18.9800 fg/s、RSSは7.3021%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度30.6938pA per fmol/s、検出限界294.2938個・18.9800fg/s、RSS7.3021%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：振動数からm/zへ、振幅から流量へ</h2>
+<p>測定した振動数が101000.0000 Hzであれば、m/z=(C/f)²から196.0592へ戻ります。測定した像電流が50.0000 pAであれば、捕捉数は4904.8975個、流量は1.6290 fmol/sへ戻ります。m/z 195でR=30000が必要なら、T=2R/fから0.5925 sの過渡が必要です。往復を確かめると、基準のf195=101273.9367 Hzからm/z 195へ、像電流30.6938 pAから1.0000 fmol/sへ戻ります。ただし校正Cとαとηの鎖を固定しなければ戻った値は決まりません。逆算は振動数と振幅を別々に使うことであり、振幅からm/zを読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>振動数から</td><td>101000.0000 Hzからm/z 196.0592</td><td>m/z=(C/f)²</td></tr><tr><td>振幅から</td><td>50.0000 pAからN=4904.8975個</td><td>流量1.6290 fmol/s</td></tr><tr><td>必要過渡</td><td>R30000にT=0.5925 s</td><td>T=2R/f</td></tr>
+</table>
+<svg class="fig" data-scene="scene-orbitrapAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。測定f101000.0000・f195・f196Hz、測定I50.0000・像電流30.6938・雑音1.0000pA、逆算N4904.8975・捕捉N3011.0000・DLのN294.2938。"></svg>
+<script type="application/json" id="scene-orbitrapAuditMap-inverse">{"type": "orbitrapAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "tacc": 0.1, "alpha": 0.1, "noisePa": 1, "f200": 100000, "mAnalyte": 194.19, "measF": 101000, "measPa": 50, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は振動数と振幅を別々に使うことです。「101000.0000 Hzからm/z 196.0592へ戻る」という判定が監査点です。監査の手順は「校正Cとαを固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：101000.0000 Hzはm/z 196.0592、50.0000 pAは1.6290 fmol/sです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 101000.0000Hzからm/z196.0592、50.0000pAからN4904.8975個・1.6290fmol/sへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：捕捉数・過渡長・デューティ・減衰</h2>
+<p>Nを2倍にすると像電流は61.3876 pAになりますが、空間電荷のずれもdf=−6.0220 Hzへ2倍になります。Tを2倍の1.024 sにするとRは51852.2556へ2倍になります。流量を0へ近づけると、背景イオンのモデルNbg=100個でも像電流は1.0194 pA残ります。デューティでは、6.0000 sピーク・T=0.512 s・オーバーヘッド0.1000 sの直列周期0.6120 sで9.8039点、並行蓄積の周期0.5120 sで11.7188点、長T=1.024 s直列の周期1.1240 sで5.3381点です。過渡の減衰（τ=1.0000 sのモデル）では信号の残りはT=0.128 sで0.8799、0.256 sで0.7741、0.512 sで0.5993、1.024 sで0.3592、2.048 sで0.1290、積分は0.1201・0.2259・0.4007・0.6408・0.8710と飽和します。過渡を長くするとRは上がりますが信号は減衰し、ピークあたり点数も減ります。これらは監査モデルであり、実際の応答は真空、校正、汚れなどでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>NとTの2倍</td><td>像電流61.3876 pA、R51852.2556</td><td>空間電荷−6.0220 Hz</td></tr><tr><td>デューティ</td><td>直列9.8039点、並行11.7188点</td><td>長Tで5.3381点</td></tr><tr><td>減衰と極限</td><td>残り0.5993（T0.512）、背景1.0194 pA</td><td>積分は飽和する</td></tr>
+</table>
+<svg class="fig" data-scene="scene-orbitrapAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。像電流30.6938・61.3876・1.0194pA、R25926.1278・51852.2556・11448.6680、点数9.8039・11.7188・5.3381。"></svg>
+<script type="application/json" id="scene-orbitrapAuditMap-vary">{"type": "orbitrapAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "tacc": 0.1, "alpha": 0.1, "noisePa": 1, "f200": 100000, "mAnalyte": 194.19, "measF": 101000, "measPa": 50, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は振幅を変えるものと分解能を変えるものの区別です。「N2倍で像電流61.3876 pA、振動数は不変」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：N2倍で61.3876 pA、T2倍でR51852.2556です。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ N2倍で61.3876pA・空間電荷−6.0220Hz、T2倍でR51852.2556、背景1.0194pAを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：捕捉N・振幅・振動数が橋渡し量</h2>
+<p>結論を監査します。見出し値は試料1.0000 fmol/s、分子6.0220×10⁸ /s、イオン60220.0000 /s、流束30110.0000 /s、捕捉N=3011.0000個、f195=101273.9367 Hz、像電流30.6938 pA、R=25926.1278（T=0.512 s）、検出限界18.9800 fg/sです。空間電荷のずれは−3.0110 Hz・+59.4625 ppmで、AGCによるN固定と同条件校正が吸収します。不確かさのRSSは7.3021%でη/ESI項が最大です。Orbitrapが直接与えるのは過渡信号の振動数と振幅であり、m/zは校正Cの固定、試料流量はη・透過率・蓄積時間・αの固定をして初めて得られます。MRMの二段フィルタによる選択とは対照的に、捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷の監査がOrbitrapの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>捕捉と振動数</td><td>N=3011.0000個、f195=101273.9367 Hz</td><td>校正Cの固定が前提</td></tr><tr><td>振幅と分解能</td><td>像電流30.6938 pA、R=25926.1278</td><td>T=0.512 s</td></tr><tr><td>不確かさと検出限界</td><td>RSS7.3021%、検出限界18.9800 fg/s</td><td>ηの鎖の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-orbitrapAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。捕捉N3011.0000・N196 301.1000・DLのN294.2938、f195・f200・f400、像電流30.6938・雑音1.0000pA・SNR30.6938。"></svg>
+<script type="application/json" id="scene-orbitrapAuditMap-conclusion">{"type": "orbitrapAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "tacc": 0.1, "alpha": 0.1, "noisePa": 1, "f200": 100000, "mAnalyte": 194.19, "measF": 101000, "measPa": 50, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は捕捉N・振幅・振動数の再掲と往復の照合です。「捕捉N・振幅・振動数が橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分けます。校正とηの鎖の固定が流量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 捕捉N3011.0000個、f195=101273.9367Hz、像電流30.6938pA、検出限界18.9800fg/s、RSS7.3021%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：Orbitrap（フーリエ変換質量分析）を監査しました。②ESI・流束・蓄積では、イオン60220.0000 /sと捕捉N3011.0000個を見ました。③振動数・像電流・FFTでは、f195=101273.9367 Hzと像電流30.6938 pAを分けました。④分解能・精度・AGCでは、R25926.1278と空間電荷−3.0110 Hz、AGC注入0.099635 sを見ました。⑤罠では、振幅・振動数・捕捉数など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界18.9800 fg/sとRSS7.3021%を分けました。⑦逆算では、101000.0000 Hzからm/z 196.0592へ戻る往復を見ました。⑧変化では、捕捉数・過渡長・デューティ・減衰と極限を見ました。⑨結論監査では、見出し値を往復で確かめました。捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="triple-quadrupole-msms-audit-map.html">組み合わせ問題PT：切り分けマップ第257問 三連四重極質量分析計（MS/MS・MRM）の監査——Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分ける：切り分けマップ→ESI前駆体とQ1選択の監査→CIDフラグメント・Q3・counts・電流の監査→選択性（同重体・マトリクス・定性比・デューティ）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PTとは違い、PTは三連四重極質量分析計（MS/MS・MRM）でQ1の前駆体選択からCIDを経てQ3の生成物選択へ進む二段フィルタ、countsと増倍された電流の監査であり、本問はOrbitrap（フーリエ変換質量分析）で捕捉イオンの軸方向振動数f=C/√(m/z)、像電流の振幅と振動数の切り分け、過渡長が決める分解能、AGCと空間電荷の監査です。ただし両者とも同じカフェイン試料からESIでイオンを作る鎖は共通です。MRMの選択性が前駆体m/zと生成物m/zの両方を通過するかどうかで決まるのとは対照的に、Orbitrapでは振動数が同定（m/z）を運び、像電流の振幅が量（捕捉イオン数）を運びます。）</p>
+<p>前問：<a href="triple-quadrupole-msms-audit-map.html">組み合わせ問題PT：切り分けマップ第257問 三連四重極質量分析計（MS/MS・MRM）の監査——Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分ける：切り分けマップ→ESI前駆体とQ1選択の監査→CIDフラグメント・Q3・counts・電流の監査→選択性（同重体・マトリクス・定性比・デューティ）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboOrbitrapAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
