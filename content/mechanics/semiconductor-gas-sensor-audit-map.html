@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PG：切り分けマップ第244問 半導体式ガスセンサの監査——表面抵抗のべき乗則・分圧出力・湿度と交差ガスを切り分ける：切り分けマップ→べき乗則と分圧の監査→感度とヒータの監査→湿度・温度・ドリフト・交差ガスの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PG：切り分けマップ第244問 半導体式ガスセンサの監査——表面抵抗のべき乗則・分圧出力・湿度と交差ガスを切り分ける：切り分けマップ→べき乗則と分圧の監査→感度とヒータの監査→湿度・温度・ドリフト・交差ガスの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>半導体式ガスセンサを監査します。設定は与件・モデル値として明記します。n型金属酸化物の表面抵抗は還元性ガスで下がり、Rs=Rs0・(C/C0)^(-β)とします。Rs0=20.0000 kΩ（C0=100 ppm）、β=0.5000、モデルの有効範囲は25-400 ppmです。読み出しはVc=5.0000 V、負荷抵抗RL=10.0000 kΩの分圧で、VoutはRL側の電圧Vc・RL/(Rs+RL)です。ヒータはVH=5.0000 V、RH=50.0000 Ω、熱損失係数Kth=2.0000 mW/K、熱容量Cth=10.0000 mJ/K、周囲温度25 °Cです。清浄空気のRsは有限値100.0000 kΩとし、べき乗則の範囲の外として扱います。求めるものは、(1) べき乗則と分圧、(2) 感度とヒータ、(3) 湿度・温度・ドリフト・交差ガスの分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、100 ppmでRsは<strong>20.0000 kΩ</strong>、Voutは<strong>1.6667 V</strong>、感度は<strong>5.5556 mV/ppm</strong>です。核心は、<strong>センサが直接与えるのはRsとVoutであり、濃度はべき乗則の逆算（二乗）を通して初めて得られるので、%誤差はほぼ2倍になり、湿度と交差ガスはガス増に見える</strong>という切り分けです。PFとは違い、PFは接触燃焼式ガスセンサで燃焼熱が温度上昇・抵抗変化・ホイートストンブリッジ出力へ変わる熱測定型（%LEL尺度、燃焼に酸素が要る）の監査で、本問は半導体式ガスセンサで表面抵抗が濃度のべき乗則に従い、分圧出力から濃度へ戻る抵抗測定型（ppm尺度、湿度と交差ガスがガス増に見える）の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「還元性ガスでRsは上がる」</strong>という思い込みです。n型ではRsは下がり、25 ppmの40.0000 kΩから400 ppmの10.0000 kΩへ減ります。2つ目は、<strong>「感度は一定である」</strong>という思い込みです。感度は25 ppmで16.0000 mV/ppm、400 ppmで1.5625 mV/ppmと10.2400倍変わります。3つ目は、<strong>「読みが上がればガスが増えた」</strong>という思い込みです。湿度だけでも推定は156.2500 ppmへ上がります。</p>
+
+<p><strong>モデルの明記：</strong>Rs0、β、Vc、RL、VH、RH、Kth、Cth、清浄空気のRsは本問で与えたモデル値であり、実センサ一般の値ではありません。べき乗則は25-400 ppmの範囲のモデルとし、範囲の外は外挿として警告します。湿度・温度・ドリフトはRsへの倍率f、交差ガスは等価濃度の加算として切り分けます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>100 ppmのRsとVout</td><td>Rs=20.0000 kΩ、Vout=1.6667 V</td><td>べき乗則と分圧（RL側）</td></tr>
+<tr><td>感度とヒータ</td><td>感度5.5556 mV/ppm（100 ppm）、動作275.0000 °C</td><td>感度は濃度で変わる</td></tr>
+<tr><td>湿度と交差ガス</td><td>推定156.2500 ppmと150.0000 ppm（真は100）</td><td>同じ読み、違う原因</td></tr>
+<tr><td>不確かさ</td><td>RSS=4.5841 ppm（100 ppm付近）</td><td>独立とみなす、校正が支配的</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="catalytic-combustion-sensor-audit-map.html">組み合わせ問題PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PFとは違い、PFは接触燃焼式ガスセンサで燃焼熱が温度上昇・抵抗変化・ホイートストンブリッジ出力へ変わる熱測定型（%LEL尺度、燃焼に酸素が要る）の監査で、本問は半導体式ガスセンサで表面抵抗が濃度のべき乗則に従い、分圧出力から濃度へ戻る抵抗測定型（ppm尺度、湿度と交差ガスがガス増に見える）の監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でべき乗則と分圧を監査します。③で感度とヒータを監査します。④で湿度・温度・ドリフト・交差ガスを監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。表面抵抗Rsと分圧出力Voutと推定濃度という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②べき乗則と分圧の監査</td><td>Rs=Rs0・(C/C0)^(-β)</td><td>Rs20.0000 kΩ</td><td>Rs・Vout</td></tr>
+<tr><td>③感度とヒータの監査</td><td>感度は濃度の関数</td><td>5.5556 mV/ppm</td><td>感度・温度</td></tr>
+<tr><td>④湿度と交差ガスの監査</td><td>推定=100/f^2</td><td>156.2500 ppm</td><td>Rs・推定値</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>-10.0000対10.0000</td><td>Rs・推定値</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS4.5841 ppm</td><td>推定値</td></tr>
+<tr><td>⑦逆算測定</td><td>分圧と二乗で戻る</td><td>177.7778 ppm</td><td>Vout・Rs・推定値</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>VHの2乗と飽和</td><td>227.5000 °C</td><td>温度・Vout</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>Vout1.6667 V</td><td>Rs・Vout・推定値</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorGasSensorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。Rs20.0000、感度5.5556、推定156.2500、罠-10.0000、RSS4.5841、逆算177.7778、変化227.5000、結論1.6667と橋渡し量の棒（Rs・Vout・感度・加熱）。"></svg>
+<script type="application/json" id="scene-semiconductorGasSensorAuditMap-map">{"type": "semiconductorGasSensorAuditMap", "rs0Kohm": 20, "c0Ppm": 100, "beta": 0.5, "vcVolt": 5, "rlKohm": 10, "vhVolt": 5, "rhOhm": 50, "kThMwK": 2, "cThMjK": 10, "tAmbC": 25, "rsCleanKohm": 100, "tauChemS": 8, "phase": "map"}</script>
+<div class="step" id="step1">
+<h2>② べき乗則と分圧の監査：還元性ガスでRsは下がる</h2>
+<p>n型金属酸化物の表面抵抗はRs=Rs0・(C/C0)^(-β)に従います。C=25 ppmではRs=40.0000 kΩ、C=100 ppmではRs=20.0000 kΩ、C=400 ppmではRs=10.0000 kΩと、濃度が4倍になるごとにRsは半分になります。読み出しはVc=5.0000 VをRsとRL=10.0000 kΩで分圧し、RL側の電圧Vout=Vc・RL/(Rs+RL)を取るので、同じ順にVout=1.0000、1.6667、2.5000 Vです。単位をそろえると100 ppm=0.0100 vol%であり、1 vol%=10000 ppmです。ppmとvol%を取り違えると10000倍の尺度誤差になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>表面抵抗Rs</td><td>25 ppmで40.0000、100 ppmで20.0000、400 ppmで10.0000 kΩ</td><td>Rs=Rs0・(C/C0)^(-β)</td></tr>
+<tr><td>分圧出力Vout</td><td>25 ppmで1.0000、100 ppmで1.6667、400 ppmで2.5000 V</td><td>Vout=Vc・RL/(Rs+RL)、RL側</td></tr>
+<tr><td>単位換算</td><td>100 ppm=0.0100 vol%、1 vol%=10000 ppm</td><td>ppmは100万分の1</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorGasSensorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②べき乗則と分圧の監査。Rs40.0000・20.0000・10.0000kΩ、Vout1.0000・1.6667・2.5000V、濃度0.0025・0.0100・0.0400vol%。"></svg>
+<script type="application/json" id="scene-semiconductorGasSensorAuditMap-relation">{"type": "semiconductorGasSensorAuditMap", "rs0Kohm": 20, "c0Ppm": 100, "beta": 0.5, "vcVolt": 5, "rlKohm": 10, "vhVolt": 5, "rhOhm": 50, "kThMwK": 2, "cThMjK": 10, "tAmbC": 25, "rsCleanKohm": 100, "tauChemS": 8, "phase": "relation"}</script>
+<p>② べき乗則と分圧の監査を監査します。決め手はβ=0.5000のべき乗則と、VoutをRL側で取ることです。「還元性ガスでRsは下がる」という判定が監査点です。監査の手順は「Rsの増減の向きを言ったか、ppmとvol%を区別したか」です。次の③では、感度とヒータを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：100 ppmでRsは20.0000 kΩ、Voutは1.6667 Vです。次の③では、感度とヒータを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② Rs=40.0000・20.0000・10.0000kΩ、Vout=1.0000・1.6667・2.5000V（25・100・400ppm）、100ppm=0.0100vol%を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div><div class="step" id="step2">
+<h2>③ 感度とヒータの監査：感度は濃度で変わる</h2>
+<p>感度dV/dCは一定ではありません。25 ppmでは16.0000 mV/ppm、100 ppmでは5.5556 mV/ppm、400 ppmでは1.5625 mV/ppmであり、25 ppmと400 ppmでは10.2400倍違います。ヒータはVH=5.0000 V、RH=50.0000 Ωなので電力P=VH^2/RH=0.5000 W、電流I=0.1000 Aです。熱損失係数Kth=2.0000 mW/Kなので温度上昇はΔT=P/Kth=250.0000 K、周囲25 °Cから動作温度は275.0000 °Cです。熱の時定数はτ=Cth/Kth=5.0000 sでt90=11.5129 sですが、表面反応の化学的応答は別の時定数τ_chem=8.0000 sでt90=18.4207 sです。Voutが清浄空気の0.4545 Vから100 ppmの1.6667 Vへ一次遅れで近づくモデルでは、t=τ_chemでV=1.2208 Vです（一次遅れをVoutに置くのは本問のモデルであることを明記します）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度dV/dC</td><td>25 ppmで16.0000、100 ppmで5.5556、400 ppmで1.5625 mV/ppm</td><td>比は10.2400倍、一定でない</td></tr>
+<tr><td>ヒータ</td><td>P=0.5000 W、I=0.1000 A、ΔT=250.0000 K、動作275.0000 °C</td><td>P=VH^2/RH、ΔT=P/Kth</td></tr>
+<tr><td>応答</td><td>熱τ=5.0000 s・t90=11.5129 s、化学τ=8.0000 s・t90=18.4207 s</td><td>熱と化学は別の時定数</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorGasSensorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③感度とヒータの監査。感度16.0000・5.5556・1.5625mV/ppm、温度25.0000・250.0000・275.0000°C、応答5.0000・11.5129・18.4207s。"></svg>
+<script type="application/json" id="scene-semiconductorGasSensorAuditMap-readout">{"type": "semiconductorGasSensorAuditMap", "rs0Kohm": 20, "c0Ppm": 100, "beta": 0.5, "vcVolt": 5, "rlKohm": 10, "vhVolt": 5, "rhOhm": 50, "kThMwK": 2, "cThMjK": 10, "tAmbC": 25, "rsCleanKohm": 100, "tauChemS": 8, "phase": "readout"}</script>
+<p>③ 感度とヒータの監査を監査します。決め手は感度が濃度の関数であることと、熱の時定数と化学の時定数を分けることです。「感度は濃度で変わる」という判定が監査点です。監査の手順は「感度をどの濃度で言ったか、一次遅れをVoutに置くモデルであることを言ったか」です。次の④では、湿度・温度・ドリフト・交差ガスを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：100 ppmの感度は5.5556 mV/ppm、動作温度は275.0000 °Cです。次の④では、湿度・温度・ドリフト・交差ガスを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 感度16.0000・5.5556・1.5625mV/ppm（比10.2400倍）、P=0.5000W、ΔT=250.0000K、動作275.0000°C、熱t90=11.5129s、化学t90=18.4207s、τでV=1.2208Vを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div><div class="step" id="step3">
+<h2>④ 湿度・温度・ドリフト・交差ガスの監査：同じ読み、違う原因</h2>
+<p>ずれの出所を分けます。真の濃度100 ppmで、Rsに倍率fが掛かると推定濃度は100/f^2 ppmになります。湿度でf=0.8000になるとRs=16.0000 kΩ、Vout=1.9231 V、推定は156.2500 ppmです。温度でf=1.2000になるとRs=24.0000 kΩ、Vout=1.4706 V、推定は69.4444 ppmです。基準ドリフトでf=1.1000になるとRs=22.0000 kΩ、Vout=1.5625 V、推定は82.6446 ppmです。交差ガスでは妨害ガスが等価50 ppm分を加えるモデルとし、実効150 ppmでRs=16.3299 kΩ、Vout=1.8990 V、推定は150.0000 ppmです。湿度による読みの上昇も交差ガスも、どちらもガス増に見えますが原因は違います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>推定濃度</td><td>湿度156.2500、温度69.4444、ドリフト82.6446 ppm（真は100）</td><td>推定=100/f^2</td></tr>
+<tr><td>分圧出力Vout</td><td>湿度1.9231、温度1.4706、ドリフト1.5625 V</td><td>Rs16.0000・24.0000・22.0000 kΩ</td></tr>
+<tr><td>交差ガス</td><td>実効150.0000 ppm、Rs=16.3299 kΩ、Vout=1.8990 V</td><td>同じ読み、違う原因</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorGasSensorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④湿度・温度・ドリフト・交差ガスの監査。推定156.2500・69.4444・82.6446ppm、Vout1.9231・1.4706・1.5625V、推定156.2500・150.0000・100.0000ppm。"></svg>
+<script type="application/json" id="scene-semiconductorGasSensorAuditMap-stray">{"type": "semiconductorGasSensorAuditMap", "rs0Kohm": 20, "c0Ppm": 100, "beta": 0.5, "vcVolt": 5, "rlKohm": 10, "vhVolt": 5, "rhOhm": 50, "kThMwK": 2, "cThMjK": 10, "tAmbC": 25, "rsCleanKohm": 100, "tauChemS": 8, "phase": "stray"}</script>
+<p>④ 湿度・温度・ドリフト・交差ガスの監査を監査します。決め手はRsへの倍率が二乗で推定濃度へ効くことです。「同じ読み、違う原因」という判定が監査点です。監査の手順は「読みの上昇をガス増と即断していないか、fの向きを言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：湿度で推定156.2500 ppm、交差ガスで推定150.0000 ppm、真は100.0000 ppmです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 湿度f=0.8000でRs=16.0000kΩ・推定156.2500ppm、温度f=1.2000で推定69.4444ppm、ドリフトf=1.1000で推定82.6446ppm、交差ガス実効150ppmでRs=16.3299kΩ・Vout=1.8990Vを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div><div class="step" id="step4">
+<h2>⑤ 罠の監査：向き・直線・二乗の取り違え</h2>
+<p>罠を監査します。罠①は還元性ガスでRsが上がると誤認することです。指数の符号を逆にすると400 ppmでRs=40.0000 kΩとなりますが、正しくは10.0000 kΩへ下がります。罠②はRsとCを直線とみなすことです。100 ppmでの接線の傾きは-0.1000 kΩ/ppmであり、400 ppmへ外挿するとRs=-10.0000 kΩと負になって不可能です。正しくは10.0000 kΩです。罠③はβ=1として逆算することです。Rs=10.0000 kΩからC=200.0000 ppmとなりますが、逆算は二乗C=100・(20/Rs)^2であり正しくは400.0000 ppmです。罠④はVoutをRs側で取ることです。100 ppmで3.3333 Vとなりますが、正しくはRL側の1.6667 Vです。罠⑤は感度を5.5556 mV/ppmで一定とすることです。実際は25 ppmで16.0000、400 ppmで1.5625 mV/ppmです。罠⑥は湿度による読みの上昇をガス増と読むことです。推定156.2500 ppmでも真は100.0000 ppmです。罠⑦はべき乗則をC→0へ外挿することです。Rs→∞、Vout→0となりますが、清浄空気では有限のRs=100.0000 kΩ、Vout=0.4545 Vであり、モデル範囲25-400 ppmの外です。罠⑧は100 ppmを100 vol%と誤認することです。正しくは0.0100 vol%です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①Rs上昇と誤認</td><td>40.0000（正10.0000）</td><td>kΩ、400 ppm</td></tr>
+<tr><td>②直線外挿</td><td>-10.0000（正10.0000）</td><td>kΩ、負は不可能</td></tr>
+<tr><td>③β=1で逆算</td><td>200.0000（正400.0000）</td><td>ppm、逆算は二乗</td></tr>
+<tr><td>④Rs側の電圧</td><td>3.3333（正1.6667）</td><td>V、RL側が正しい</td></tr>
+<tr><td>⑤感度一定</td><td>5.5556（正1.5625）</td><td>mV/ppm、400 ppm</td></tr>
+<tr><td>⑥湿度をガスと読む</td><td>156.2500（正100.0000）</td><td>ppm、真の濃度</td></tr>
+<tr><td>⑦C→0へ外挿</td><td>0.0000（正0.4545）</td><td>V、清浄空気は有限</td></tr>
+<tr><td>⑧ppmとvol%誤認</td><td>100.0000（正0.0100）</td><td>vol%、10000倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorGasSensorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①40.0000対10.0000、②-10.0000対10.0000、③200.0000対400.0000、④3.3333対1.6667、⑤5.5556対1.5625、⑥156.2500対100.0000、⑦0.0000対0.4545、⑧100.0000対0.0100。"></svg>
+<script type="application/json" id="scene-semiconductorGasSensorAuditMap-traps">{"type": "semiconductorGasSensorAuditMap", "rs0Kohm": 20, "c0Ppm": 100, "beta": 0.5, "vcVolt": 5, "rlKohm": 10, "vhVolt": 5, "rhOhm": 50, "kThMwK": 2, "cThMjK": 10, "tAmbC": 25, "rsCleanKohm": 100, "tauChemS": 8, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は向き・直線・二乗・分圧の側・モデル範囲という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「単位とモデル範囲を確認したか、逆算が二乗であることを言ったか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは-10.0000 kΩや200.0000 ppm、正しいRsは10.0000 kΩです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Rs上昇誤認40.0000kΩ、直線外挿-10.0000kΩ、β=1逆算200.0000ppm、Rs側電圧3.3333V、感度一定5.5556mV/ppm、湿度156.2500ppm、C→0外挿0V、100vol%誤認（正0.0100vol%）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div><div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：校正が支配的、二乗で増幅</h2>
+<p>感度と不確かさを監査します。100 ppm付近の不確かさ項（ppm換算）は、Voutノイズ5 mVが0.9000 ppm、Rs0校正+2%が推定+4.0400 ppm、RL+1%が推定-1.9704 ppm（大きさ1.9704 ppm）です。Rs0の%誤差が二乗則でほぼ2倍になって推定へ出るのが要点です。独立とみなして二乗和の平方根を取るとRSS=4.5841 ppmであり、単純和6.9104 ppmより小さくなります。支配的なのは校正です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>不確かさ項</td><td>ノイズ0.9000、校正4.0400、RL1.9704 ppm</td><td>100 ppm付近、RLは負向き</td></tr>
+<tr><td>RSSと単純和</td><td>RSS=4.5841、単純和6.9104 ppm</td><td>独立とみなす</td></tr>
+<tr><td>二乗則の増幅</td><td>校正+2%で+4.0400 ppm（素朴な+2.0000 ppmではない）</td><td>%誤差がほぼ2倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorGasSensorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度・不確かさの監査。ノイズ0.9000・校正4.0400・RL1.9704ppm、RSS4.5841・単純和6.9104・最大項4.0400ppm、二乗則4.0400・素朴2.0000・ノイズ0.9000ppm。"></svg>
+<script type="application/json" id="scene-semiconductorGasSensorAuditMap-uncertainty">{"type": "semiconductorGasSensorAuditMap", "rs0Kohm": 20, "c0Ppm": 100, "beta": 0.5, "vcVolt": 5, "rlKohm": 10, "vhVolt": 5, "rhOhm": 50, "kThMwK": 2, "cThMjK": 10, "tAmbC": 25, "rsCleanKohm": 100, "tauChemS": 8, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は校正の不確かさが二乗則で増幅されて支配的になることです。「校正が支配的、二乗で増幅」という判定が監査点です。監査の手順は「RSSと単純和を区別したか、符号を言ったか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは4.5841 ppm、100 ppmの感度は5.5556 mV/ppmです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ ノイズ0.9000ppm、校正+4.0400ppm、RL-1.9704ppm、RSS=4.5841ppm、単純和6.9104ppmを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div><div class="step" id="step6">
+<h2>⑦ 逆算測定：電圧から濃度へ二乗で戻る</h2>
+<p>逆算測定を監査します。Vout=2.0000 Vが測れたら、まず分圧を逆に解いてRs=RL・(Vc/Vout-1)=15.0000 kΩです。次にべき乗則を逆に解くとC=100・(20/15)^2=177.7778 ppmです。電圧から抵抗へは分圧の逆算、抵抗から濃度へは二乗の逆算という2段の往復であり、どちらか一方を直線とみなすとずれます。判定は厳密な値から行います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分圧出力Vout</td><td>25 ppmで1.0000、測定2.0000、400 ppmで2.5000 V</td><td>測定値から戻る</td></tr>
+<tr><td>表面抵抗Rs</td><td>V=1で40.0000、V=2で15.0000、V=2.5で10.0000 kΩ</td><td>Rs=RL・(Vc/Vout-1)</td></tr>
+<tr><td>推定濃度</td><td>V=1で25.0000、V=2で177.7778、V=2.5で400.0000 ppm</td><td>C=100・(20/Rs)^2</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorGasSensorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。Vout1.0000・2.0000・2.5000V、Rs40.0000・15.0000・10.0000kΩ、推定25.0000・177.7778・400.0000ppm。"></svg>
+<script type="application/json" id="scene-semiconductorGasSensorAuditMap-inverse">{"type": "semiconductorGasSensorAuditMap", "rs0Kohm": 20, "c0Ppm": 100, "beta": 0.5, "vcVolt": 5, "rlKohm": 10, "vhVolt": 5, "rhOhm": 50, "kThMwK": 2, "cThMjK": 10, "tAmbC": 25, "rsCleanKohm": 100, "tauChemS": 8, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は分圧の逆算と二乗の逆算の2段であることです。「電圧から濃度へ二乗で戻る」という判定が監査点です。監査の手順は「丸めた表示ではなく厳密な値から判定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：Vout2.0000 VからRs15.0000 kΩを経て177.7778 ppmへ戻ります。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ Vout=2.0000VからRs=15.0000kΩ・C=177.7778ppmを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div><div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：ヒータ低下と飽和</h2>
+<p>変化を監査します。(a) VHを10%下げて4.5000 Vにすると、電力はP=0.4050 Wと19%減り、ΔT=202.5000 K、動作温度は227.5000 °Cです。この温度低下でRsに倍率f=1.3000が掛かるモデルでは、真の濃度100 ppmでも推定は59.1716 ppmへ下がります。(b) βが変わると400 ppmのRsは、β=0.6000で8.7055 kΩ（Vout=2.6730 V）、β=0.4000で11.4870 kΩです。(c) 極限では、C=10000 ppm（1 vol%、モデル範囲の外なので外挿の警告付き）でRs=2.0000 kΩ、Vout=4.1667 Vとなり、Vc=5.0000 Vへ飽和していきます。C→0側ではべき乗則はRs→∞を与えますが、実際は清浄空気の有限値Rs=100.0000 kΩ、Vout=0.4545 Vが下限です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ヒータ温度</td><td>基準275.0000、VH-10%で227.5000、周囲25.0000 °C</td><td>P=0.4050 W、推定59.1716 ppm</td></tr>
+<tr><td>400 ppmのRs</td><td>β0.4で11.4870、β0.5で10.0000、β0.6で8.7055 kΩ</td><td>β0.6でVout=2.6730 V</td></tr>
+<tr><td>飽和</td><td>400 ppmで2.5000、1 vol%で4.1667、Vc=5.0000 V</td><td>範囲外の外挿に警告</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorGasSensorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。温度275.0000・227.5000・25.0000°C、Rs11.4870・10.0000・8.7055kΩ、Vout2.5000・4.1667・5.0000V。"></svg>
+<script type="application/json" id="scene-semiconductorGasSensorAuditMap-vary">{"type": "semiconductorGasSensorAuditMap", "rs0Kohm": 20, "c0Ppm": 100, "beta": 0.5, "vcVolt": 5, "rlKohm": 10, "vhVolt": 5, "rhOhm": 50, "kThMwK": 2, "cThMjK": 10, "tAmbC": 25, "rsCleanKohm": 100, "tauChemS": 8, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はVHの2乗で電力が減ることと、VoutがVcへ飽和することです。「ヒータ低下と飽和」という判定が監査点です。監査の手順は「何を固定した変化かを言ったか、モデル範囲の外であることを言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：VH-10%で動作227.5000 °C・推定59.1716 ppm、1 vol%でVout4.1667 Vです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ VH=4.5000VでP=0.4050W・ΔT=202.5000K・227.5000°C・推定59.1716ppm、β0.6でRs=8.7055kΩ、β0.4でRs=11.4870kΩ、10000ppmでRs=2.0000kΩ・Vout=4.1667Vを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div><div class="step" id="step8">
+<h2>⑨ 結論監査：RsとVoutが橋渡し量、濃度は二乗で戻る</h2>
+<p>結論を監査します。見出し値は100 ppmでRs=20.0000 kΩ、Vout=1.6667 V、感度5.5556 mV/ppm、ヒータ動作温度275.0000 °Cです。湿度でも交差ガスでも推定は156.2500 ppmや150.0000 ppmへずれ、不確かさのRSSは4.5841 ppmです。センサが直接与えるのはRsとVoutであり、濃度はべき乗則の逆算（二乗）を通して初めて得られるので、%誤差はほぼ2倍になり、湿度と交差ガスはガス増に見えます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>表面抵抗Rs</td><td>25 ppmで40.0000、100 ppmで20.0000、400 ppmで10.0000 kΩ</td><td>結論の再掲</td></tr>
+<tr><td>分圧出力Vout</td><td>25 ppmで1.0000、100 ppmで1.6667、400 ppmで2.5000 V</td><td>RL側の分圧</td></tr>
+<tr><td>推定濃度</td><td>湿度156.2500、交差150.0000、真は100.0000 ppm</td><td>同じ読み、違う原因</td></tr>
+</table>
+<svg class="fig" data-scene="scene-semiconductorGasSensorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。Rs40.0000・20.0000・10.0000kΩ、Vout1.0000・1.6667・2.5000V、推定156.2500・150.0000・100.0000ppm。"></svg>
+<script type="application/json" id="scene-semiconductorGasSensorAuditMap-conclusion">{"type": "semiconductorGasSensorAuditMap", "rs0Kohm": 20, "c0Ppm": 100, "beta": 0.5, "vcVolt": 5, "rlKohm": 10, "vhVolt": 5, "rhOhm": 50, "kThMwK": 2, "cThMjK": 10, "tAmbC": 25, "rsCleanKohm": 100, "tauChemS": 8, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はRs・Vout・感度の再掲と往復の照合です。「RsとVoutが橋渡し量、濃度は二乗で戻る」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：表面抵抗・分圧出力・湿度と交差ガスを切り分けます。RsがVoutと推定濃度への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Rs100=20.0000kΩ、Vout100=1.6667V、感度5.5556mV/ppm、動作275.0000°C、RSS=4.5841ppmを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：半導体式ガスセンサを監査しました。②べき乗則と分圧では、Rs=Rs0・(C/C0)^(-β)から20.0000 kΩとVout=1.6667 Vへ進むことを見ました。③感度とヒータでは、感度が濃度で変わることと動作温度275.0000 °Cを見ました。④湿度・温度・ドリフト・交差ガスでは、同じ読みでも原因が違うことを分けました。⑤罠では、向き・直線・二乗など8つの取り違えを数値で見ました。⑥感度・不確かさでは、RSS=4.5841 ppmで校正が支配的であることを見ました。⑦逆算では、出力電圧から177.7778 ppmへ戻る往復を見ました。⑧変化では、ヒータ低下と飽和を見ました。⑨結論監査では、見出し値を往復で確かめました。表面抵抗・分圧出力・湿度と交差ガスを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="catalytic-combustion-sensor-audit-map.html">組み合わせ問題PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PFとは違い、PFは接触燃焼式ガスセンサで燃焼熱が温度上昇・抵抗変化・ホイートストンブリッジ出力へ変わる熱測定型（%LEL尺度、燃焼に酸素が要る）の監査で、本問は半導体式ガスセンサで表面抵抗が濃度のべき乗則に従い、分圧出力から濃度へ戻る抵抗測定型（ppm尺度、湿度と交差ガスがガス増に見える）の監査です。）</p>
+<p>前問：<a href="catalytic-combustion-sensor-audit-map.html">組み合わせ問題PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSemiconductorGasSensorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
