@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>熱伝導度検出器（TCD）を監査します。設定は与件・モデル値として明記します。熱伝導率k [W/(m・K)]は丸めたモデル値としてHe 0.1500、H2 0.1800、N2 0.0250、CO2 0.0170、CH4 0.0340、Ar 0.0180を与え、混合は線形混合k_mix=(1−x)k_carrier+x・k_analyteを監査モデルとします。フィラメント放熱はP=C・k_mix・ΔT、C=0.2000 m、ΔT=100.0000 K、ブリッジと増幅の出力はVout=G・ΔP、G=40.0000 V/W、レール±5.0000 V、ノイズ30.0000 µV rmsとします。求めるものは、(1) 熱伝導率と混合則、(2) 放熱とブリッジ出力、(3) キャリア依存とフィラメント温度、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、純Heの放熱は<strong>3.0000 W</strong>、1.0000%（10000 ppm）N2/Heの出力は<strong>−1.0000 V</strong>、感度は<strong>−100.0000 µV/ppm</strong>、検出限界は<strong>0.9000 ppm</strong>です。核心は、<strong>TCDが直接与えるのはキャリアとの熱伝導率の差による放熱の変化であり、符号と大きさはキャリア次第で変わり、濃度はガス種とキャリアと校正を固定して初めて得られる</strong>という切り分けです。PIとは違い、PIは水素炎イオン化検出器（FID）で有機炭素をppmCとして見て、水素炎が要り、COとCO2とN2には盲目な炎イオン化型の監査で、本問は熱伝導度検出器（TCD）でキャリアガスと熱伝導率が違うものなら何でも見る普遍的で非破壊な検出器であり、符号はキャリア次第で変わり、感度はFIDよりずっと低い熱伝導型の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「TCDはFIDのように有機物だけを見る」</strong>という思い込みです。N2もCO2も、キャリアと熱伝導率が違えば見えます。2つ目は、<strong>「信号の符号はガスだけで決まる」</strong>という思い込みです。同じ1%N2でもHe中では−1.0000 V、Ar中では+0.0560 V、N2中では0.0000 Vです。3つ目は、<strong>「読みからガスが同定できる」</strong>という思い込みです。−1.0000 Vは10000.0000 ppmのN2でも9398.4962 ppmのCO2でもありえます。</p>
+
+<p><strong>モデルの明記：</strong>熱伝導率の値、C、G、ノイズは本問で与えた丸めたモデル値であり、実検出器一般の値ではありません。線形混合k_mix=(1−x)k_carrier+x・k_analyteは監査モデルであり、実混合はこれからずれます（Wassiljewa型の非線形性は明記した限界です）。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>混合と放熱</td><td>1%N2/Heでk_mix=0.1488 W/(m・K)、P=2.9750 W</td><td>純Heは3.0000 W</td></tr>
+<tr><td>出力</td><td>−1.0000 V、CO2は−1.0640 V、H2は+0.2400 V</td><td>符号はキャリアとの差</td></tr>
+<tr><td>キャリア依存</td><td>1%N2はAr中+0.0560 V、N2中0.0000 V、H2中−1.2400 V</td><td>同じガスでも読みが変わる</td></tr>
+<tr><td>感度と検出限界</td><td>−100.0000 µV/ppm、検出限界0.9000 ppm</td><td>FIDより約24倍悪い</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="flame-ionization-detector-audit-map.html">組み合わせ問題PI：切り分けマップ第246問 水素炎イオン化検出器（FID）の監査——有効炭素数とppmC・イオン電流・質量流量を切り分ける：切り分けマップ→有効炭素数ECNとppmCの監査→イオン電流と感度の監査→混合物・炎の化学量論・質量流量の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PIとは違い、PIは水素炎イオン化検出器（FID）で有機炭素をppmCとして見て、水素炎が要り、COとCO2とN2には盲目な炎イオン化型の監査で、本問は熱伝導度検出器（TCD）でキャリアガスと熱伝導率が違うものなら何でも見る普遍的で非破壊な検出器であり、符号はキャリア次第で変わり、感度はFIDよりずっと低い熱伝導型の監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で熱伝導率と混合則を監査します。③で放熱とブリッジ出力を監査します。④でキャリア依存とフィラメント温度を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。kの差と放熱と出力という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②熱伝導率と混合則の監査</td><td>線形混合の監査モデル</td><td>k_mix0.1488</td><td>kの差</td></tr>
+<tr><td>③放熱と出力の監査</td><td>P=C・k_mix・ΔT、Vout=G・ΔP</td><td>−1.0000 V</td><td>放熱</td></tr>
+<tr><td>④キャリア依存の監査</td><td>キャリアとの差</td><td>Ar中+0.0560 V</td><td>出力</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>9398.4962 ppm</td><td>kの差・出力</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS229.1288 ppm</td><td>感度</td></tr>
+<tr><td>⑦逆算測定</td><td>電圧から戻る</td><td>5000.0000 ppm</td><td>出力・濃度</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>飽和と端点</td><td>直線−10.0000 V</td><td>出力・放熱</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.9000 ppm</td><td>kの差・放熱・出力</td></tr>
+</table>
+<svg class="fig" data-scene="scene-thermalConductivityDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。k_mix0.1488、出力−1.0000、Ar中0.0560、罠9398.4962、RSS229.1288、逆算5000.0000、変化−10.0000、結論0.9000と橋渡し量の棒（出力・感度・検出限界・RSS）。"></svg>
+<script type="application/json" id="scene-thermalConductivityDetectorAuditMap-map">{"type": "thermalConductivityDetectorAuditMap", "kHe": 0.15, "kH2": 0.18, "kN2": 0.025, "kCo2": 0.017, "kCh4": 0.034, "kAr": 0.018, "cGeom": 0.2, "deltaT": 100, "gain": 40, "rail": 5, "noiseUv": 30, "alpha": 0.004, "xFrac": 0.01, "fidLodPpmC": 0.0373, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 熱伝導率と混合則の監査：差が信号の種になる</h2>
+<p>熱伝導率kは本問の丸めたモデル値として、He 0.1500、H2 0.1800、N2 0.0250、CO2 0.0170、CH4 0.0340、Ar 0.0180 W/(m・K)を与えます。混合ガスの熱伝導率は線形混合k_mix=(1−x)k_carrier+x・k_analyteを監査モデルとします。HeキャリアにN2が1.0000%（10000 ppm）混ざるとk_mix=0.1488 W/(m・K)（厳密には0.14875）、差はΔk=−0.0013 W/(m・K)（厳密には−0.00125）、相対変化は−0.8333%です。同じ1%でもCO2ではk_mix=0.1487（厳密には0.14867）、CH4では0.1488（厳密には0.14884）、H2では0.1503 W/(m・K)と、H2だけがHeよりよく熱を運ぶためk_mixが増えます。信号の種は濃度そのものではなく、キャリアとの熱伝導率の差です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>熱伝導率k（モデル値）</td><td>He 0.1500、H2 0.1800、N2 0.0250 W/(m・K)</td><td>CO2 0.0170、CH4 0.0340、Ar 0.0180</td></tr><tr><td>1%N2/Heの混合</td><td>k_mix=0.1488、Δk=−0.0013 W/(m・K)、−0.8333%</td><td>線形混合の監査モデル</td></tr><tr><td>1%他ガス/He</td><td>CO2 0.1487、CH4 0.1488、H2 0.1503 W/(m・K)</td><td>H2だけkが増える</td></tr></table>
+<svg class="fig" data-scene="scene-thermalConductivityDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②熱伝導率と混合則の監査。kはHe0.1500・H20.1800・N20.0250、CO20.0170・CH40.0340・Ar0.0180、1%混合のk_mixは0.1488・0.1487・0.1503。"></svg>
+<script type="application/json" id="scene-thermalConductivityDetectorAuditMap-relation">{"type": "thermalConductivityDetectorAuditMap", "kHe": 0.15, "kH2": 0.18, "kN2": 0.025, "kCo2": 0.017, "kCh4": 0.034, "kAr": 0.018, "cGeom": 0.2, "deltaT": 100, "gain": 40, "rail": 5, "noiseUv": 30, "alpha": 0.004, "xFrac": 0.01, "fidLodPpmC": 0.0373, "phase": "relation"}</script>
+<p>② 熱伝導率と混合則の監査を監査します。決め手は差Δkの符号と大きさです。「H2だけHeより熱を運ぶ」という判定が監査点です。監査の手順は「線形混合が監査モデルであることを言ったか」です。次の③では、放熱とブリッジ出力を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：1%N2/Heでk_mixは0.1488 W/(m・K)、Δkは−0.0013 W/(m・K)です。次の③では、放熱とブリッジ出力を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② k_mix0.1488W/(m・K)、Δk−0.0013W/(m・K)、相対−0.8333%、H2/Heは0.1503W/(m・K)を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 放熱とブリッジ出力の監査：kの差が電圧になる</h2>
+<p>フィラメントの放熱はP=C・k_mix・ΔT、幾何係数C=0.2000 m、温度差ΔT=100.0000 Kとします。純HeではP=3.0000 W、1%N2/HeではP=2.9750 W、差はΔP=−25.0000 mWです。ブリッジと増幅の出力はVout=G・ΔP、G=40.0000 V/W、レールは±5.0000 Vであり、出力は−1.0000 Vです。同じ1%でもCO2/HeはΔP=−26.6000 mWで−1.0640 V、CH4/HeはΔP=−23.2000 mWで−0.9280 V、H2/HeはΔP=+6.0000 mWで+0.2400 Vと符号が反転します。H2はHeより熱伝導率が高いため、他のガスと逆向きの小さな信号になります。棒の長さは絶対値であり、符号は数値で読みます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>放熱</td><td>純He 3.0000 W、1%N2/He 2.9750 W、ΔP=−25.0000 mW</td><td>P=C・k_mix・ΔT</td></tr><tr><td>出力（1%/He）</td><td>N2 −1.0000 V、CO2 −1.0640 V、CH4 −0.9280 V</td><td>Vout=G・ΔP</td></tr><tr><td>符号反転</td><td>H2/HeはΔP=+6.0000 mW、+0.2400 V</td><td>H2はHeより熱を運ぶ</td></tr></table>
+<svg class="fig" data-scene="scene-thermalConductivityDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③放熱とブリッジ出力の監査。放熱3.0000・2.9750・0.5000W、放熱の差−25.0000・−26.6000・6.0000mW、出力−1.0000・−1.0640・0.2400V。"></svg>
+<script type="application/json" id="scene-thermalConductivityDetectorAuditMap-readout">{"type": "thermalConductivityDetectorAuditMap", "kHe": 0.15, "kH2": 0.18, "kN2": 0.025, "kCo2": 0.017, "kCh4": 0.034, "kAr": 0.018, "cGeom": 0.2, "deltaT": 100, "gain": 40, "rail": 5, "noiseUv": 30, "alpha": 0.004, "xFrac": 0.01, "fidLodPpmC": 0.0373, "phase": "readout"}</script>
+<p>③ 放熱とブリッジ出力の監査を監査します。決め手はkの差から放熱の差、電圧へ進む順序です。「H2/Heだけ符号が反転する」という判定が監査点です。監査の手順は「棒の長さが絶対値であることを言ったか」です。次の④では、キャリア依存とフィラメント温度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：1%N2/HeでΔPは−25.0000 mW、出力は−1.0000 Vです。次の④では、キャリア依存とフィラメント温度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 純He3.0000W、1%N2/He2.9750W、ΔP−25.0000mW、出力−1.0000V、H2/Heは+0.2400Vを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ キャリア依存とフィラメント温度の監査：キャリアが符号と大きさを決める</h2>
+<p>同じ1%N2でもキャリアで読みは変わります。Arキャリアではk_mix=0.0181 W/(m・K)（厳密には0.01807）、ΔP=+1.4000 mW、出力は+0.0560 Vと符号が反転し、大きさはHe中の約18分の1（比17.8571）です。N2キャリアでは同じガスなので出力は0.0000 Vで、N2は見えません。H2キャリアではk_mix=0.1785 W/(m・K)（厳密には0.17845）、ΔP=−31.0000 mW、出力は−1.2400 Vです。N2キャリア中では1%CO2がk_mix=0.0249 W/(m・K)（厳密には0.02492）で−0.0640 V、1%H2がk_mix=0.0266 W/(m・K)（厳密には0.02655）で+1.2400 Vとなり、H2の分析にN2やArキャリアを使う理由が分かります。定電力で運転すれば、純Heで温度上昇100.0000 Kのフィラメントは1%N2/Heで100.8403 K（差+0.8403 K）となり、温度係数α=0.0040 /Kでは抵抗変化はΔR/R=+0.3361%です。放熱の減少が温度と抵抗の増加として現れます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>1%N2のキャリア依存</td><td>He中−1.0000 V、Ar中+0.0560 V、N2中0.0000 V、H2中−1.2400 V</td><td>符号と大きさはキャリア次第</td></tr><tr><td>N2キャリア中</td><td>1%CO2は−0.0640 V、1%H2は+1.2400 V</td><td>H2分析にはN2/Arキャリア</td></tr><tr><td>定電力の温度</td><td>100.0000 Kから100.8403 K、ΔR/R=+0.3361%</td><td>α=0.0040 /K</td></tr></table>
+<svg class="fig" data-scene="scene-thermalConductivityDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④キャリア依存とフィラメント温度の監査。1%N2の出力はHe中−1.0000・Ar中0.0560・N2中0.0000V、他は−1.2400・−0.0640・1.2400V、温度上昇100.0000・100.8403・0.8403K。"></svg>
+<script type="application/json" id="scene-thermalConductivityDetectorAuditMap-stray">{"type": "thermalConductivityDetectorAuditMap", "kHe": 0.15, "kH2": 0.18, "kN2": 0.025, "kCo2": 0.017, "kCh4": 0.034, "kAr": 0.018, "cGeom": 0.2, "deltaT": 100, "gain": 40, "rail": 5, "noiseUv": 30, "alpha": 0.004, "xFrac": 0.01, "fidLodPpmC": 0.0373, "phase": "stray"}</script>
+<p>④ キャリア依存とフィラメント温度の監査を監査します。決め手はキャリアとの差で符号と大きさが決まることです。「N2中ではN2は見えない」という判定が監査点です。監査の手順は「キャリアを言わずに読みを語っていないか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：1%N2はAr中で+0.0560 V、N2中で0.0000 V、H2中で−1.2400 Vです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Ar中+0.0560V、N2中0.0000V、H2中−1.2400V、温度上昇100.8403K、ΔR/R+0.3361%を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：普遍性と符号の取り違え</h2>
+<p>罠は8つです。①TCDはFIDのように有機物だけを見るわけではなく、N2やCO2も見え、1%N2/Heの出力は0ではなく−1.0000 Vです。②k_analyteが大きいほど正の信号が大きいわけではなく、符号はキャリアとの差で決まり、N2/Heは+1.0000 Vではなく−1.0000 Vです。③N2が常に見えるわけではなく、N2キャリア中では出力0.0000 Vで見えません。④H2/Heで大きな信号が出るわけではなく、+0.2400 Vと小さく、他のガスと符号も逆です。⑤読みからガスは同定できず、−1.0000 Vは10000.0000 ppmのN2でも9398.4962 ppmのCO2でもありえます。⑥流量やΔTは無関係ではなく、感度はΔTに比例し、ΔT=110.0000 Kでは出力は−1.1000 Vです。⑦直線が100%まで続くわけではなく、レール±5.0000 Vで飽和し、実混合の非線形性でも校正曲線は曲がります。10.0000%の直線モデルは−10.0000 Vですが、実際は−5.0000 Vで飽和します。⑧TCDはFIDのように試料を壊さず、非破壊なのでFIDの前に直列に置けます。残る試料の割合は0ではなく1.0000です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①普遍性と②符号</td><td>−1.0000 V（0ではない）、符号は差で決まる</td><td>N2もCO2も見える</td></tr><tr><td>③不可視と④H2/He</td><td>N2中0.0000 V、H2/Heは+0.2400 V</td><td>キャリアとの近さ</td></tr><tr><td>⑤同定と⑥ΔT</td><td>10000.0000 ppm N2と9398.4962 ppm CO2が同じ読み、ΔT110 Kで−1.1000 V</td><td>1つの読みに多くの組</td></tr><tr><td>⑦飽和と⑧非破壊</td><td>直線−10.0000 Vは−5.0000 Vで飽和、試料は残る</td><td>FIDの前に置ける</td></tr></table>
+<svg class="fig" data-scene="scene-thermalConductivityDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は0.0000対−1.0000、1.0000対−1.0000、−1.0000対0.0000、−1.0000対0.2400、10000.0000対9398.4962、−1.0000対−1.1000、−10.0000対−5.0000、0.0000対1.0000。"></svg>
+<script type="application/json" id="scene-thermalConductivityDetectorAuditMap-traps">{"type": "thermalConductivityDetectorAuditMap", "kHe": 0.15, "kH2": 0.18, "kN2": 0.025, "kCo2": 0.017, "kCh4": 0.034, "kAr": 0.018, "cGeom": 0.2, "deltaT": 100, "gain": 40, "rail": 5, "noiseUv": 30, "alpha": 0.004, "xFrac": 0.01, "fidLodPpmC": 0.0373, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は普遍性と、符号がキャリアとの差で決まることです。「読みだけでは同定できない」という判定が監査点です。監査の手順は「FIDの性質を持ち込んでいないか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：−1.0000 Vは10000.0000 ppmのN2でも9398.4962 ppmのCO2でもありえます。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ N2中0.0000V、H2/He+0.2400V、9398.4962ppmのCO2、飽和−5.0000Vを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界はFIDよりずっと悪い</h2>
+<p>N2/Heの感度はdP/dx=−2.5000 W（モル分率1あたり）、すなわち−2.5000 µW/ppm、電圧感度は−100.0000 µV/ppmです。ノイズ30.0000 µV rmsでは検出限界は3σで0.9000 ppm、ノイズ等価は0.3000 ppmです。PIのFIDの検出限界0.0373 ppmCと比べると比は24.1287で、TCDは約24倍悪い感度です。普遍性と非破壊性の代償が感度です。10000 ppmの読み付近の不確かさのモデルとして、校正2.0000%で200.0000 ppm、ΔTドリフト1.0000%で100.0000 ppm、流量0.5000%で50.0000 ppmを与えると、RSSは229.1288 ppm、単純和は350.0000 ppmであり、校正が支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度（N2/He）</td><td>−2.5000 µW/ppm、−100.0000 µV/ppm</td><td>dP/dx=−2.5000 W</td></tr><tr><td>検出限界</td><td>TCD 0.9000 ppm、FID 0.0373 ppmC、比24.1287</td><td>約24倍悪い</td></tr><tr><td>不確かさ</td><td>校正200.0000、ΔT 100.0000、流量50.0000 ppm、RSS229.1288 ppm</td><td>校正が支配的</td></tr></table>
+<svg class="fig" data-scene="scene-thermalConductivityDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項200.0000・100.0000・50.0000ppm、RSS229.1288・単純和350.0000・最大項200.0000ppm、検出限界0.9000・0.3000・0.0373ppm。"></svg>
+<script type="application/json" id="scene-thermalConductivityDetectorAuditMap-uncertainty">{"type": "thermalConductivityDetectorAuditMap", "kHe": 0.15, "kH2": 0.18, "kN2": 0.025, "kCo2": 0.017, "kCh4": 0.034, "kAr": 0.018, "cGeom": 0.2, "deltaT": 100, "gain": 40, "rail": 5, "noiseUv": 30, "alpha": 0.004, "xFrac": 0.01, "fidLodPpmC": 0.0373, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは229.1288 ppmで校正が支配的」という判定が監査点です。監査の手順は「FIDとの感度差を言ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：感度は−100.0000 µV/ppm、検出限界は0.9000 ppm、RSSは229.1288 ppmです。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度−100.0000µV/ppm、検出限界0.9000ppm、比24.1287、RSS229.1288ppmを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：電圧から濃度へ直線で戻る</h2>
+<p>測定した出力が−0.5000 V（N2/He）であれば、感度−100.0000 µV/ppmで割って5000.0000 ppm、すなわち0.5000%へ戻ります。往復を確かめると、0.1000%では−0.1000 V、1.0000%では−1.0000 Vであり、直線モデルの範囲では逆算は一意です。ただし戻った値はガス種とキャリアを固定した上での濃度であり、ガス種が分からなければ同じ電圧に多くの（ガス、濃度）の組が対応します。⑤の罠で見たように、−1.0000 Vは10000.0000 ppmのN2でも9398.4962 ppmのCO2でもありえます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電圧から</td><td>−0.5000 Vから5000.0000 ppm</td><td>感度−100.0000 µV/ppmで割る</td></tr><tr><td>百分率では</td><td>0.5000%</td><td>5000.0000 ppm</td></tr><tr><td>往復</td><td>0.1000%で−0.1000 V、1.0000%で−1.0000 V</td><td>ガス種の固定が前提</td></tr></table>
+<svg class="fig" data-scene="scene-thermalConductivityDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。出力−0.5000・−1.0000・−0.1000V、濃度5000.0000・10000.0000・1000.0000ppm、百分率0.5000・1.0000・0.1000%。"></svg>
+<script type="application/json" id="scene-thermalConductivityDetectorAuditMap-inverse">{"type": "thermalConductivityDetectorAuditMap", "kHe": 0.15, "kH2": 0.18, "kN2": 0.025, "kCo2": 0.017, "kCh4": 0.034, "kAr": 0.018, "cGeom": 0.2, "deltaT": 100, "gain": 40, "rail": 5, "noiseUv": 30, "alpha": 0.004, "xFrac": 0.01, "fidLodPpmC": 0.0373, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は感度で割る直線の逆算と、ガス種とキャリアの固定です。「−0.5000 Vから5000.0000 ppmへ戻る」という判定が監査点です。監査の手順は「ガス種を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：−0.5000 Vは5000.0000 ppm、すなわち0.5000%です。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ −0.5000Vから5000.0000ppm、0.5000%へ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：ΔT・飽和・端点</h2>
+<p>ΔTを110.0000 Kに上げると感度は10%増え、1%N2/Heの出力は−1.1000 Vです。濃度を0.1000%に下げると出力は−0.1000 Vと比例します。濃度10.0000%では直線モデルは−10.0000 Vを与えますが、レール±5.0000 Vで飽和し、このモデルでは飽和はx=5.0000%で起きます。xが100%のN2へ近づく端点ではk=0.0250 W/(m・K)、P=0.5000 Wです。これはモデルの端点であり、実混合は非線形（Wassiljewa型の非線形性）なので、校正曲線は直線から曲がります。線形混合は監査モデルとしての近似であり、高濃度ではその限界を明記します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ΔTと濃度</td><td>ΔT110.0000 Kで−1.1000 V、x0.1000%で−0.1000 V</td><td>感度はΔTに比例</td></tr><tr><td>飽和</td><td>x10.0000%の直線−10.0000 Vはレール±5.0000 Vで飽和、飽和はx5.0000%</td><td>直線の破れ</td></tr><tr><td>端点</td><td>純N2でk=0.0250 W/(m・K)、P=0.5000 W</td><td>実混合は非線形</td></tr></table>
+<svg class="fig" data-scene="scene-thermalConductivityDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。出力−1.1000・−0.1000・−10.0000V、レール5.0000V・飽和5.0000%・飽和出力−5.0000V、放熱3.0000・2.9750・0.5000W。"></svg>
+<script type="application/json" id="scene-thermalConductivityDetectorAuditMap-vary">{"type": "thermalConductivityDetectorAuditMap", "kHe": 0.15, "kH2": 0.18, "kN2": 0.025, "kCo2": 0.017, "kCh4": 0.034, "kAr": 0.018, "cGeom": 0.2, "deltaT": 100, "gain": 40, "rail": 5, "noiseUv": 30, "alpha": 0.004, "xFrac": 0.01, "fidLodPpmC": 0.0373, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は感度のΔT比例と、レール飽和と混合の非線形性です。「x=5.0000%でレールに飽和する」という判定が監査点です。監査の手順は「線形混合の限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：ΔT110.0000 Kで−1.1000 V、飽和はx=5.0000%、端点の放熱は0.5000 Wです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ −1.1000V、−0.1000V、直線−10.0000Vの飽和、端点0.5000Wを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：kの差・放熱・出力が橋渡し量</h2>
+<p>結論を監査します。見出し値は1%N2/Heでk_mix=0.1488 W/(m・K)、放熱2.9750 W、ΔP=−25.0000 mW、出力−1.0000 V、感度−100.0000 µV/ppm、検出限界0.9000 ppmです。CO2/Heは−1.0640 V、CH4/Heは−0.9280 V、H2/Heは符号が反転して+0.2400 Vです。キャリアを変えると1%N2はAr中で+0.0560 V、N2中で0.0000 V、H2中で−1.2400 Vとなります。不確かさのRSSは229.1288 ppmで校正が支配的です。TCDが直接与えるのはキャリアとの熱伝導率の差による放熱の変化であり、濃度はガス種とキャリアと校正を固定して初めて得られ、成分の同定は別の分離手段で決まります。普遍的で非破壊な代わりに、感度はFIDより約24倍悪い、という切り分けが結論です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>He中の出力（1%）</td><td>N2 −1.0000 V、CO2 −1.0640 V、H2 +0.2400 V</td><td>符号は差で決まる</td></tr><tr><td>k_mix（1%/He）</td><td>N2 0.1488、CO2 0.1487、H2 0.1503 W/(m・K)</td><td>線形混合モデル</td></tr><tr><td>キャリア依存（1%N2）</td><td>Ar中+0.0560 V、N2中0.0000 V、H2中−1.2400 V</td><td>同定は別手段</td></tr></table>
+<svg class="fig" data-scene="scene-thermalConductivityDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。He中の出力−1.0000・−1.0640・0.2400V、k_mix0.1488・0.1487・0.1503、キャリア依存0.0560・0.0000・−1.2400V。"></svg>
+<script type="application/json" id="scene-thermalConductivityDetectorAuditMap-conclusion">{"type": "thermalConductivityDetectorAuditMap", "kHe": 0.15, "kH2": 0.18, "kN2": 0.025, "kCo2": 0.017, "kCh4": 0.034, "kAr": 0.018, "cGeom": 0.2, "deltaT": 100, "gain": 40, "rail": 5, "noiseUv": 30, "alpha": 0.004, "xFrac": 0.01, "fidLodPpmC": 0.0373, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はkの差・放熱・出力の再掲と往復の照合です。「kの差・放熱・出力が橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：熱伝導率の差・フィラメント放熱・キャリアガスを切り分けます。kの差が出力への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 1%N2/Heで−1.0000V、感度−100.0000µV/ppm、検出限界0.9000ppm、RSS229.1288ppmを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：熱伝導度検出器（TCD）を監査しました。②熱伝導率と混合則では、k_mix=0.1488 W/(m・K)と差の符号を見ました。③放熱と出力では、ΔP=−25.0000 mWから−1.0000 Vへ進み、H2/Heの符号反転を分けました。④キャリア依存では、Ar中+0.0560 V、N2中0.0000 Vと、キャリアが読みを決めることを見ました。⑤罠では、普遍性と同定不可能性など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.9000 ppmとRSS229.1288 ppmを分けました。⑦逆算では、−0.5000 Vから5000.0000 ppmへ戻る往復を見ました。⑧変化では、レール飽和と混合の非線形性の限界を見ました。⑨結論監査では、見出し値を往復で確かめました。熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="flame-ionization-detector-audit-map.html">組み合わせ問題PI：切り分けマップ第246問 水素炎イオン化検出器（FID）の監査——有効炭素数とppmC・イオン電流・質量流量を切り分ける：切り分けマップ→有効炭素数ECNとppmCの監査→イオン電流と感度の監査→混合物・炎の化学量論・質量流量の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PIとは違い、PIは水素炎イオン化検出器（FID）で有機炭素をppmCとして見て、水素炎が要り、COとCO2とN2には盲目な炎イオン化型の監査で、本問は熱伝導度検出器（TCD）でキャリアガスと熱伝導率が違うものなら何でも見る普遍的で非破壊な検出器であり、符号はキャリア次第で変わり、感度はFIDよりずっと低い熱伝導型の監査です。）</p>
+<p>前問：<a href="flame-ionization-detector-audit-map.html">組み合わせ問題PI：切り分けマップ第246問 水素炎イオン化検出器（FID）の監査——有効炭素数とppmC・イオン電流・質量流量を切り分ける：切り分けマップ→有効炭素数ECNとppmCの監査→イオン電流と感度の監査→混合物・炎の化学量論・質量流量の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboThermalConductivityDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
