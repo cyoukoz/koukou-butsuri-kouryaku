@@ -2927,6 +2927,13 @@
   <p id="progress-combo-double-focusing-sector-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第264問。試料・イオン化の切り分け（分子6.0220×10¹¹個、イオン6.0220×10⁷個・1.0037×10⁶個/s、CCS A=140.0000Å²、B=147.0000Å²）とcounts・gate dutyの切り分け（counts100.3667/s、duty0.4000%、電流16.0787pA、総6022.0000counts）とドリフト・CCS・分解能の切り分け（K0 A=1.4823cm²/V/s、tA=4.8499ms、tB=5.0923ms、Reff=41.9399、異性体は2.0970FWHM離れて分離できる）を監査し、罠8つ（P,T補正なし・gate duty無視・m/zだけで読む・大きいCCSが速い・同じm/zは同じt・gate狭く感度同じ・背景を無視・IMSだけで精密質量）・感度・不確かさ（検出限界47260.8750fg、RSS=12.3949%、ショット項が最大）・逆算測定（t4.8499msからCCS140.0000Å²へ戻る）・変化と極限（P8000でt=9.6997ms、Rdiffは不変）・結論監査まで進める。PZとは違い、PZの二重収束セクター型質量分析はm/zを読み（R=20000.0000）、同じm/zの異性体は分離できませんでした。本問のイオンモビリティ分離（DTIMS）はCCS/zを読むので、同じm/z 500の異性体A・Bがドリフト時間で分離できます。ただしIMS単独では精密質量は得られず、IMSの後にMSが必要です。countsの鎖はPZと同じイオン化・透過・検出でも、gate dutyの分だけ連続源が250.0000分の1に切られ、25091.6667/sから100.3667/sになります。本問で新しく橋渡し量になるのはCCS/zが決めるK0とドリフト時間tです。</p>
+  <p><a href="content/mechanics/ion-mobility-audit-map.html">QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-ion-mobility-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -4101,6 +4108,8 @@
       p.comboMagneticSectorAuditMapDone ? '進捗：組み合わせ問題PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-double-focusing-sector-audit-map').textContent =
       p.comboDoubleFocusingSectorAuditMapDone ? '進捗：組み合わせ問題PZ：切り分けマップ第263問 二重収束セクター型質量分析（double-focusing sector MS）の監査——静電セクター（ESA）のE/q選択・磁場セクターのB走査とエネルギー収束・分解能と透過率の交換を切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→ESA・磁場・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PZ：切り分けマップ第263問 二重収束セクター型質量分析（double-focusing sector MS）の監査——静電セクター（ESA）のE/q選択・磁場セクターのB走査とエネルギー収束・分解能と透過率の交換を切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→ESA・磁場・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-ion-mobility-audit-map').textContent =
+      p.comboIonMobilityAuditMapDone ? '進捗：組み合わせ問題QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4602,6 +4611,7 @@
     document.getElementById('progress-combo-maldi-tof-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-magnetic-sector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-double-focusing-sector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-ion-mobility-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';

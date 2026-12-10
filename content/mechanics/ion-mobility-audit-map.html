@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>イオンモビリティ分離（DTIMS、ドリフトチューブ型）を監査します。設定は与件・モデル値として明記します。試料はモデル化合物（M=500.0000 g/mol）、量は1.0000 pmolが60.0000 sにわたって入るモデルとし、イオン化の割合は1.0000×10⁻⁴（モデル値）、透過率0.0500、検出効率0.5000、利得1.0000×10⁶、背景10.0000 counts/s（モデル値）とします。見出しイオンはm/z 500（z=1）で、同じm/zの異性体A・Bの衝突断面積CCSはA=140.0000 Å²、B=147.0000 Å²（モデル値）とします。ドリフト管は長さL=0.2000 m、ドリフト電圧Vdrift=2000.0000 V、電界E=10000.0000 V/m、緩衝ガスはN2、温度T=300.0000 K、圧力P=4000.0000 Paとし、gate開放0.1000 ms、フレーム周期25.0000 ms、dutyは0.4000%です。移動度はMason-Schampの式K0=(3ze/(16N0))×√(2π/(μkBT))/CCSで与え、N0=2.6868×10²⁵ /m³（273.15 K、101325 Pa）、換算質量はμ=26.5152 Da（500とN2の28）です。実際の移動度はK=K0×(101325/P)×(T/273.15)、ドリフト速度vd=K×E、ドリフト時間t=L/vdです。K0が運ぶのはm/z単独ではなくCCS/z（形）であり、tがKを運ぶのはP・T・E・Lを固定して初めて成り立ちます。拡散による分解能はRdiff=√(e×Vdrift/(16kBT ln2))というモデル、合成FWHMは√(FWHMdiff²+gate²)というモデル近似として置きます。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、u=1.6605×10⁻²⁷ kg、kB=1.380649×10⁻²³ J/Kを使います。求めるものは、(1) 試料・イオン化、(2) counts・gate duty、(3) ドリフト・CCS・分解能、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、tAは<strong>4.8499 ms</strong>、tBは<strong>5.0923 ms</strong>、countsは<strong>100.3667 /s</strong>、実効分解能Reffは<strong>41.9399</strong>、検出限界は<strong>47260.8750 fg</strong>です。核心は、<strong>K0はCCS/zを運び、tはKを運び、countsは量を運ぶのであり、量はイオン化率・透過率・gate dutyの固定をして初めて得られる</strong>という切り分けです。PZとは違い、PZの二重収束セクター型質量分析はm/zを読み（R=20000.0000）、同じm/zの異性体は分離できませんでした。本問のイオンモビリティ分離（DTIMS）はCCS/zを読むので、同じm/z 500の異性体A・Bがドリフト時間で分離できます。ただしIMS単独では精密質量は得られず、IMSの後にMSが必要です。countsの鎖はPZと同じイオン化・透過・検出でも、gate dutyの分だけ連続源が250.0000分の1に切られ、25091.6667 /sから100.3667 /sになります。本問で新しく橋渡し量になるのはCCS/zが決めるK0とドリフト時間tです。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「同じm/zなら同じ時間に着く」</strong>という思い込みです。CCSが5.0000%大きいBは5.0000%遅く着きます。2つ目は、<strong>「K0がそのままK」</strong>という読みです。P・T補正を落とすとtは27.8213倍長くなります。3つ目は、<strong>「gateを狭くすれば分解能も感度も上がる」</strong>という思い込みです。gateを半分にするとReffは上がりますがcountsは半分になります。</p>
+
+<p><strong>モデルの明記：</strong>流入時間、イオン化率、透過率、CCS、管長・電圧・圧力・温度・gate、分解能と合成FWHMの式、背景の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はイオンの形と電荷分布、緩衝ガスの湿度、gateの形、空間電荷などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>量とイオン化</td><td>分子6.0220×10¹¹個、イオン6.0220×10⁷個</td><td>量とイオン化を分ける</td></tr><tr><td>counts</td><td>100.3667 /s、duty0.4000%</td><td>countsが量を運ぶ</td></tr><tr><td>ドリフト時間</td><td>tA=4.8499 ms、tB=5.0923 ms</td><td>CCS/zがtを決める</td></tr><tr><td>分解能と検出限界</td><td>Reff=41.9399、47260.8750 fg</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="double-focusing-sector-audit-map.html">組み合わせ問題PZ：切り分けマップ第263問 二重収束セクター型質量分析（double-focusing sector MS）の監査——静電セクター（ESA）のE/q選択・磁場セクターのB走査とエネルギー収束・分解能と透過率の交換を切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→ESA・磁場・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PZとは違い、PZの二重収束セクター型質量分析はm/zを読み（R=20000.0000）、同じm/zの異性体は分離できませんでした。本問のイオンモビリティ分離（DTIMS）はCCS/zを読むので、同じm/z 500の異性体A・Bがドリフト時間で分離できます。ただしIMS単独では精密質量は得られず、IMSの後にMSが必要です。countsの鎖はPZと同じイオン化・透過・検出でも、gate dutyの分だけ連続源が250.0000分の1に切られ、25091.6667 /sから100.3667 /sになります。本問で新しく橋渡し量になるのはCCS/zが決めるK0とドリフト時間tです。）</p>
+
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で試料・イオン化を監査します。③でcounts・gate dutyを監査します。④でドリフト・CCS・分解能を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。CCS/zとtとcountsとdutyという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>スライス</td><td>量の制約</td><td>解くこと</td></tr><tr><td>②試料・イオン化の監査</td><td>流入とイオン化率で決まる監査モデル</td><td>分子6.0220×10¹¹個</td></tr><tr><td>③counts・gateの監査</td><td>透過率とgate duty</td><td>100.3667 /s</td></tr><tr><td>④ドリフト・CCS・Rの監査</td><td>固定L・E・P・TとCCS</td><td>tA=4.8499 ms</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>25091.6667対100.3667</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS12.3949%</td></tr><tr><td>⑦逆算測定</td><td>P・T・E・Lとイオン化率を固定</td><td>CCS140.0000 Å²</td></tr><tr><td>⑧変化と極限の監査</td><td>P・V・T・背景</td><td>P8000でt=9.6997 ms</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界47260.8750 fg</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionMobilityAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。分子6.0220×10¹¹、counts/s100.3667、tA4.8499、罠25091.6667、RSS12.3949、逆算CCS140.0000、P8000でt9.6997、検出限界47260.8750と橋渡し量の棒（counts/s・tA・Reff・RSS）とドリフト管L=0.2000m。"></svg>
+<script type="application/json" id="scene-ionMobilityAuditMap-map">{"type": "ionMobilityAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "driftL": 0.2, "Vdrift": 2000, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "gateMs": 0.1, "frameMs": 25, "measTms": 4.8498525228, "measCountsSec": 100, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 試料・イオン化の監査：量とイオン化を分ける</h2>
+<p>試料はモデル化合物（M=500.0000 g/mol）とし、量を1.0000 pmolが60.0000 sにわたって入るモデルとすると、分子数は6.0220×10¹¹個です。イオン化の割合1.0000×10⁻⁴（モデル値）を掛けるとイオンは総数6.0220×10⁷個、流入時間で割って1.0037×10⁶個/sとなります。見出しイオンはm/z 500（z=1）で、異性体A・Bは同じm/zでもCCSがA=140.0000 Å²、B=147.0000 Å²と違います（モデル値）。ドリフト管はL=0.2000 m、Vdrift=2000.0000 Vで電界E=10000.0000 V/m、緩衝ガスN2、T=300.0000 K、P=4000.0000 Paです。ここまでの鎖が決めるのは「どれだけの試料が、どれだけイオンになり、どんな形で管へ入るか」だけであり、検出器に何counts届くかは次の透過・検出とgate dutyが担います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>試料量</td><td>分子6.0220×10¹¹個</td><td>1.0000 pmol、60.0000 s流入</td></tr><tr><td>イオン化</td><td>イオン6.0220×10⁷個、1.0037×10⁶個/s</td><td>イオン化率1.0000×10⁻⁴</td></tr><tr><td>異性体と管</td><td>m/z 500、CCS A=140.0000 Å²、B=147.0000 Å²、E=10000.0000 V/m</td><td>L=0.2000 m、Vdrift=2000.0000 V</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionMobilityAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②試料・イオン化の監査。分子・イオン総数・イオン/s、m/z・CCS A・CCS B、Vdrift・E・L。"></svg>
+<script type="application/json" id="scene-ionMobilityAuditMap-relation">{"type": "ionMobilityAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "driftL": 0.2, "Vdrift": 2000, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "gateMs": 0.1, "frameMs": 25, "measTms": 4.8498525228, "measCountsSec": 100, "phase": "relation"}</script>
+<p>② 試料・イオン化の監査を監査します。決め手は量とイオン化を分けることです。「イオンは1.0037×10⁶個/s」という判定が監査点です。監査の手順は「流入時間とイオン化率を固定したか」です。次の③では、counts・gate dutyを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：試料分子は6.0220×10¹¹個、イオンは1.0037×10⁶個/sです。次の③では、counts・gate dutyを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10¹¹個、イオン6.0220×10⁷個・1.0037×10⁶個/s、CCS A=140.0000Å²、B=147.0000Å²を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ counts・gate dutyの監査：countsは量、ただしdutyの固定が前提</h2>
+<p>イオン1.0037×10⁶個/sに透過率0.0500と検出効率0.5000を掛けると25091.6667 /sとなり、これはPZと同じ鎖の値です。ところがDTIMSはgate開放0.1000 ms、フレーム周期25.0000 msでdutyは0.4000%しかなく、countsは250.0000分の1の100.3667 /sになります。異性体が等分なら各50.1833 /sです。利得1.0000×10⁶での電流は16.0787 pA、ショットノイズは1 sで9.9817%、60.0000 sで1.2886%です。1フレームあたりは2.5092 counts、60.0000 sで2400.0000フレーム、総数は6022.0000 countsです。背景は10.0000 counts/s（モデル値）です。countsだけでは量は決まらず、イオン化率・透過率・gate dutyを固定して初めて量が得られます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>100.3667 /s、異性体各50.1833 /s、電流16.0787 pA</td><td>ショット9.9817%（1 s）、1.2886%（60 s）</td></tr><tr><td>gate duty</td><td>開放0.1000 ms、周期25.0000 ms、duty0.4000%</td><td>連続源を250.0000分の1に切る</td></tr><tr><td>フレーム</td><td>2.5092 counts/枠、2400.0000枠、総6022.0000 counts</td><td>背景10.0000 counts/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionMobilityAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③counts・gate dutyの監査。counts/s100.3667・異性体各50.1833・背景10.0000、gate0.1000・周期25.0000・duty0.4000、総6022.0000・2400.0000枠・2.5092counts/枠。"></svg>
+<script type="application/json" id="scene-ionMobilityAuditMap-readout">{"type": "ionMobilityAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "driftL": 0.2, "Vdrift": 2000, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "gateMs": 0.1, "frameMs": 25, "measTms": 4.8498525228, "measCountsSec": 100, "phase": "readout"}</script>
+<p>③ counts・gate dutyの監査を監査します。決め手はcountsと量をdutyで分けることです。「countsは100.3667 /s」という判定が監査点です。監査の手順は「透過率とdutyを固定したか」です。次の④では、ドリフト・CCS・分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：countsは100.3667 /s、dutyは0.4000%です。次の④では、ドリフト・CCS・分解能を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ counts100.3667/s、duty0.4000%、電流16.0787pA、総6022.0000countsを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ ドリフト・CCS・分解能の監査：K0はCCS/z、tはKを運ぶ</h2>
+<p>Mason-Schampの式K0=(3ze/(16N0))×√(2π/(μkBT))/CCSにN0=2.6868×10²⁵ /m³、μ=26.5152 Daを入れると、K0はAで1.4823 cm²/V/s、Bで1.4117 cm²/V/sです。P・T補正K=K0×(101325/P)×(T/273.15)を掛けるとKはAで4.1238×10⁻³ m²/Vs、Bで3.9275×10⁻³ m²/Vs、vd=K×EはAで41.2384 m/s、Bで39.2746 m/s、t=L/vdはAで4.8499 ms、Bで5.0923 msとなり、差は0.2425 ms（+5.0000%、CCSの比そのもの）です。大きいCCSほど衝突が多く遅くなります。拡散分解能のモデルRdiff=√(e×Vdrift/(16kBT ln2))=83.5163から拡散FWHMは0.0581 ms、gate0.1000 msとの合成FWHMは√(0.0581²+0.1000²)というモデル近似で0.1156 ms、実効分解能Reff=41.9399です。異性体の間隔0.2425 msは2.0970 FWHMあり、このモデルでは分離できます。E/Nは10.3549 Tdで、低電界モデルの範囲という定性的な置き方をします。なおz=2、m=1000、CCS=210.0000 Å²のイオンはμ=27.2374 Da、K0=1.9500 cm²/V/s、t=3.6866 msで、Aと同じm/z 500でもtは違います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>K0とK</td><td>K0 A=1.4823、B=1.4117 cm²/V/s、K A=4.1238×10⁻³ m²/Vs</td><td>K0はCCS/z、KはP・T補正後</td></tr><tr><td>ドリフト時間</td><td>tA=4.8499 ms、tB=5.0923 ms、差0.2425 ms</td><td>+5.0000%、vd A=41.2384 m/s</td></tr><tr><td>分解能</td><td>Rdiff=83.5163、合成FWHM0.1156 ms、Reff=41.9399</td><td>間隔2.0970 FWHMで分離できる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionMobilityAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④ドリフト・CCS・分解能の監査。tA4.8499・tB5.0923・dt0.2425ms、K0 A1.4823・B1.4117・z2 1.9500、拡散FWHM0.0581・gate0.1000・合成0.1156ms。"></svg>
+<script type="application/json" id="scene-ionMobilityAuditMap-stray">{"type": "ionMobilityAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "driftL": 0.2, "Vdrift": 2000, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "gateMs": 0.1, "frameMs": 25, "measTms": 4.8498525228, "measCountsSec": 100, "phase": "stray"}</script>
+<p>④ ドリフト・CCS・分解能の監査を監査します。決め手はK0のCCS/z選択とtのK選択を分けることです。「異性体は分離できる」という判定が監査点です。監査の手順は「L・E・P・TとCCSを固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：tAは4.8499 ms、tBは5.0923 ms、Reffは41.9399です。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ K0 A=1.4823cm²/V/s、tA=4.8499ms、tB=5.0923ms、Reff=41.9399を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：P・T・duty・CCS・電荷の取り違え</h2>
+<p>罠は8つです。①P・T補正を落としてK0をそのままKと読むとvd=1.4823 m/s、t=0.1349 s（134.9290 ms）と27.8213倍長くなります。K0は基準状態の値であり、Kではありません。②gate dutyを無視するとcountsは25091.6667 /sと250.0000倍に読みます。③m/zだけで読むと異性体A・Bの差は0.0000 msですが、IMSでは0.2425 msあります。④大きいCCSほど速いと読むとBのtを4.6189 msと予測しますが、正しくは遅い5.0923 msです。⑤同じm/zなら同じtと読むと、z=2・m=1000・CCS=210.0000 Å²のイオンを4.8499 msと読みますが、正しくは3.6866 msです。⑥gateを半分に狭くしてもcountsは同じと読むと誤りで、Reffは63.2889へ上がりますがcountsは50.1833 /sへ半分になります。⑦背景を無視すると検出限界は0.0000 counts/sと読みますが、正しくは9.4868 counts/sです。⑧IMSだけで精密質量が得られると読むと誤りで、Reff=41.9399はPZのR=20000.0000とは別物であり、CCSだけでは質量や分子式の同定にはなりません。IMSの後にMSが必要です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①②P・Tとduty</td><td>tは134.9290 msではなく4.8499 ms、countsは25091.6667ではなく100.3667 /s</td><td>補正とdutyを落とさない</td></tr><tr><td>③④⑤m/zとCCSと電荷</td><td>差0.0000ではなく0.2425 ms、Bは4.6189ではなく5.0923 ms</td><td>同じm/zでもtは3.6866 msになりうる</td></tr><tr><td>⑥⑦⑧gateと背景と精密質量</td><td>countsは50.1833 /sへ半分、検出限界9.4868 counts/s</td><td>Reff41.9399はR20000.0000ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionMobilityAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は134.9290対4.8499、25091.6667対100.3667、0.0000対0.2425、4.6189対5.0923、4.8499対3.6866、100.3667対50.1833、0.0000対9.4868、41.9399対20000.0000。"></svg>
+<script type="application/json" id="scene-ionMobilityAuditMap-traps">{"type": "ionMobilityAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "driftL": 0.2, "Vdrift": 2000, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "gateMs": 0.1, "frameMs": 25, "measTms": 4.8498525228, "measCountsSec": 100, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手はP・T・duty・CCS・電荷の切り分けです。「K0はCCS/z、tはK」という判定が監査点です。監査の手順は「補正とdutyと電荷を固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：tAは4.8499 ms、countsは100.3667 /sです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ P・T補正で27.8213倍、dutyで250.0000倍、大きいCCSは遅い、gate半分でcounts半分を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は100.3667 counts/s per pmolです。検出限界は背景10.0000 counts/s、1 sで3√背景から9.4868 counts/s、量換算で0.094522 pmol=94.5218 fmol、質量換算で47260.8750 fgです（モデル値）。gate dutyの分だけ、PZの189.0435 fgより検出限界は大きく悪くなります。1.0000 pmol付近の不確かさとして、校正・P・T・E項2.0000%、イオン化項5.0000%、透過項3.0000%、ショット9.9817%、gate・duty項4.0000%を置くと、RSSは12.3949%、単純和23.9817%ではなく、最大の項はショットの項です。検出限界が決まることは、読みがその精度で決まることを意味しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>100.3667 counts/s per pmol、47260.8750 fg</td><td>9.4868 counts/sが限界、PZの189.0435 fgより悪い</td></tr><tr><td>不確かさ項</td><td>ショット9.9817%、イオン化5.0000%</td><td>gate4.0000%、透過3.0000%、校正2.0000%</td></tr><tr><td>RSS</td><td>12.3949%</td><td>単純和23.9817%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionMobilityAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項5.0000・4.0000・3.0000%、RSS12.3949・単純和23.9817・ショット9.9817%、検出限界9.4868counts/s・94.5218fmol・47260.8750fg。"></svg>
+<script type="application/json" id="scene-ionMobilityAuditMap-uncertainty">{"type": "ionMobilityAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "driftL": 0.2, "Vdrift": 2000, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "gateMs": 0.1, "frameMs": 25, "measTms": 4.8498525228, "measCountsSec": 100, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは12.3949%でショット項が最大」という判定が監査点です。監査の手順は「3√背景を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は47260.8750 fg、RSSは12.3949%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度100.3667counts/s per pmol、検出限界9.4868counts/s・47260.8750fg、RSS12.3949%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：tからCCSへ、countsから量へ</h2>
+<p>測定したドリフト時間が4.8499 ms（表示値、厳密なモデル値で計算）であれば、K=L/(t×E)=4.1238×10⁻³ m²/Vsへ、P・T補正を戻してK0=1.4823 cm²/V/sへ、さらにMason-Schampを逆に解いてCCS=140.0000 Å²へ戻ります。測定したcountsが100.0000 /sであれば、量は0.9963 pmolへ戻ります。往復を確かめると、基準のtA=4.8499 msからCCS140.0000 Å²へ、counts100.3667 /sから1.0000 pmolへ戻ります。ただしP・T・E・Lと緩衝ガス、イオン化率・透過率・gate dutyの鎖を固定しなければ戻った値は決まりません。逆算はtとcountsを別々に使うことであり、countsからCCSやm/zを読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>tから</td><td>4.8499 msからK=4.1238×10⁻³ m²/Vs、K0=1.4823 cm²/V/s</td><td>CCS=140.0000 Å²へ戻る</td></tr><tr><td>countsから</td><td>100.0000 /sから0.9963 pmol</td><td>イオン化率とdutyの鎖を固定</td></tr><tr><td>往復</td><td>基準counts100.3667 /sから1.0000 pmol</td><td>背景10.0000 counts/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionMobilityAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。測定t4.8499ms・K4.1238・K0 1.4823、測定counts100.0000・基準100.3667・背景10.0000 /s、逆算CCS140.0000・量0.9963pmol・m/z500。"></svg>
+<script type="application/json" id="scene-ionMobilityAuditMap-inverse">{"type": "ionMobilityAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "driftL": 0.2, "Vdrift": 2000, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "gateMs": 0.1, "frameMs": 25, "measTms": 4.8498525228, "measCountsSec": 100, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手はtとcountsを別々に使うことです。「4.8499 msからCCS140.0000 Å²へ戻る」という判定が監査点です。監査の手順は「P・T・E・Lとイオン化率を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：t4.8499 msはCCS140.0000 Å²、100.0000 /sは0.9963 pmolです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 4.8499msからCCS140.0000Å²、100.0000/sから0.9963pmolへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：圧力・電圧・温度・背景</h2>
+<p>Pを8000.0000 PaにするとtAは9.6997 ms、Pを2000.0000 Paにすると2.4249 msとなり、Rdiffはどちらも83.5163のままです。Vdriftを4000.0000 VにするとtAは2.4249 msでRdiffは118.1099、1000.0000 VにするとtAは9.6997 msでRdiffは59.0549となります。Tを350.0000 Kにする変化では、ここではK0を固定してP・T補正だけを変える置き方を明記し、tAは4.1570 ms、Rdiffは77.3211です。Mason-Schampの√Tまで含めた完全な温度依存をこの表で主張してはいけません。蓄積でdutyを50.0000%にできるモデルではcountsは12545.8333 /s、125.0000倍の利得となりますが、これは蓄積の仕組みを置いた場合の話です。量を0へ近づけても背景10.0000 counts/sは残ります。これらは監査モデルであり、実際の応答はイオンの形、緩衝ガスの状態、gateの形などでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Pの変化</td><td>P8000でt=9.6997 ms、P2000で2.4249 ms</td><td>Rdiffは83.5163のまま</td></tr><tr><td>VとTの変化</td><td>V4000でt=2.4249 ms・Rdiff118.1099、T350でt=4.1570 ms</td><td>T変化はK0固定・補正だけと明記</td></tr><tr><td>蓄積と極限</td><td>duty50.0000%で12545.8333 /s、125.0000倍、背景10.0000 counts/s</td><td>量0でも背景は残る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionMobilityAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。t P8000 9.6997・基準4.8499・P2000 2.4249ms、t V4000 2.4249・V1000 9.6997・T350 4.1570ms、Rdiff V4000 118.1099・基準83.5163・V1000 59.0549。"></svg>
+<script type="application/json" id="scene-ionMobilityAuditMap-vary">{"type": "ionMobilityAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "driftL": 0.2, "Vdrift": 2000, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "gateMs": 0.1, "frameMs": 25, "measTms": 4.8498525228, "measCountsSec": 100, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はPを変えるものとV・Tを変えるものの区別です。「P8000でt=9.6997 ms、Rdiffは不変」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：P8000でtAは9.6997 ms、Rdiffは83.5163です。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ P8000でt=9.6997ms、V4000でRdiff118.1099、T350でt=4.1570ms、背景10.0000counts/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：CCS/z・t・countsが橋渡し量</h2>
+<p>結論を監査します。見出し値は量1.0000 pmol、分子6.0220×10¹¹個、イオン6.0220×10⁷個、counts100.3667 /s、異性体各50.1833 /s、tA=4.8499 ms、tB=5.0923 ms、差0.2425 ms、Reff=41.9399、検出限界47260.8750 fgです。同じm/zの異性体は2.0970 FWHM離れて分離でき、PZの二重収束セクターとは対照的ですが、gate dutyでcountsが250.0000分の1になる交換を伴い、IMS単独では精密質量は得られません。不確かさのRSSは12.3949%でショット項が最大です。DTIMSが直接与えるのはドリフト時間tとcountsであり、CCSはP・T・E・Lと緩衝ガスの固定、量はイオン化率・透過率・gate dutyの固定をして初めて得られます。PZのm/z・E/q・Bの監査とは対照的に、CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsの監査がイオンモビリティ分離の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>100.3667 /s、異性体各50.1833 /s</td><td>dutyの固定が前提</td></tr><tr><td>tと分解能</td><td>tA=4.8499 ms、tB=5.0923 ms、Reff=41.9399</td><td>P・T・E・Lの固定が前提</td></tr><tr><td>不確かさと検出限界</td><td>RSS12.3949%、検出限界47260.8750 fg</td><td>イオン化とdutyの固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ionMobilityAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。counts/s100.3667・異性体各50.1833・背景10.0000、tA4.8499・tB5.0923・dt0.2425ms、Rdiff83.5163・Reff41.9399・RSS12.3949。"></svg>
+<script type="application/json" id="scene-ionMobilityAuditMap-conclusion">{"type": "ionMobilityAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "driftL": 0.2, "Vdrift": 2000, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "gateMs": 0.1, "frameMs": 25, "measTms": 4.8498525228, "measCountsSec": 100, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はCCS/z・t・countsの再掲と往復の照合です。「CCS/z・t・countsが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分けます。P・T・E・Lとイオン化率・dutyの鎖の固定が量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ counts100.3667/s、tA=4.8499ms、tB=5.0923ms、Reff=41.9399、検出限界47260.8750fg、RSS12.3949%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：イオンモビリティ分離（DTIMS）を監査しました。②試料・イオン化では、分子6.0220×10¹¹個とイオン1.0037×10⁶個/sを見ました。③counts・gate dutyでは、counts100.3667 /sとdutyで250.0000分の1になることを分けました。④ドリフト・CCS・分解能では、tA=4.8499 msとtB=5.0923 msとReff=41.9399、異性体が分離できることを見ました。⑤罠では、P・T・duty・CCSなど8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界47260.8750 fgとRSS12.3949%を分けました。⑦逆算では、t4.8499 msからCCS140.0000 Å²へ戻る往復を見ました。⑧変化では、圧力・電圧・温度・背景と極限を見ました。⑨結論監査では、見出し値を往復で確かめました。CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="double-focusing-sector-audit-map.html">組み合わせ問題PZ：切り分けマップ第263問 二重収束セクター型質量分析（double-focusing sector MS）の監査——静電セクター（ESA）のE/q選択・磁場セクターのB走査とエネルギー収束・分解能と透過率の交換を切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→ESA・磁場・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PZとは違い、PZの二重収束セクター型質量分析はm/zを読み（R=20000.0000）、同じm/zの異性体は分離できませんでした。本問のイオンモビリティ分離（DTIMS）はCCS/zを読むので、同じm/z 500の異性体A・Bがドリフト時間で分離できます。ただしIMS単独では精密質量は得られず、IMSの後にMSが必要です。countsの鎖はPZと同じイオン化・透過・検出でも、gate dutyの分だけ連続源が250.0000分の1に切られ、25091.6667 /sから100.3667 /sになります。本問で新しく橋渡し量になるのはCCS/zが決めるK0とドリフト時間tです。）</p>
+<p>前問：<a href="double-focusing-sector-audit-map.html">組み合わせ問題PZ：切り分けマップ第263問 二重収束セクター型質量分析（double-focusing sector MS）の監査——静電セクター（ESA）のE/q選択・磁場セクターのB走査とエネルギー収束・分解能と透過率の交換を切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→ESA・磁場・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboIonMobilityAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
