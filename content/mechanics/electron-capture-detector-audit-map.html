@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PK：切り分けマップ第248問 電子捕獲検出器（ECD）の監査——指数減衰の電流・選択性・酸素混入を切り分ける：切り分けマップ→指数減衰の関係の監査→感度と半減濃度の監査→選択性と酸素混入の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PK：切り分けマップ第248問 電子捕獲検出器（ECD）の監査——指数減衰の電流・選択性・酸素混入を切り分ける：切り分けマップ→指数減衰の関係の監査→感度と半減濃度の監査→選択性と酸素混入の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>電子捕獲検出器（ECD）を監査します。設定は与件・モデル値として明記します。密封されたベータ線源がキャリアガスを電離して作る定常電流をI0=2.0000 nA、電子捕獲性の強い分析物の捕獲係数をk=0.0500 /ppbとし、電流はI=I0 exp(−k c)、濃度cはppbを監査モデルとします。炭化水素はk_hc=0.0005 /ppb、酸素はk_O2=0.0010 /ppb、ノイズはσ_I=0.0020 nAとします。求めるものは、(1) 指数減衰の関係、(2) 感度と半減濃度、(3) 選択性と酸素混入、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、10.0000 ppbの電流は<strong>1.2131 nA</strong>、減少は<strong>0.7869 nA</strong>、半減濃度は<strong>13.8629 ppb</strong>、検出限界は<strong>0.0600 ppb</strong>です。核心は、<strong>ECDが直接与えるのは電子捕獲による電流の指数的な減少であり、濃度は物質のkとI0と混入のなさを固定して初めて得られる</strong>という切り分けです。PJとは違い、PJは熱伝導度検出器（TCD）でキャリアガスと熱伝導率が違うものなら何でも見る普遍的な検出器で、符号はキャリア次第で変わる熱伝導型の監査で、本問は電子捕獲検出器（ECD）で電子を強く捕らえる物質にだけ選択的に応答し、電流が指数関数で減る電子捕獲型の監査です。FIDが有機炭素に、PIDが光子エネルギーで電離できる物質に応答するのとも違い、ECDの選択性は電子捕獲の強さで決まります。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「電流は濃度に比例して直線で減る」</strong>という思い込みです。20 ppbの減少は10 ppbの2倍ではなく1.6065倍です。2つ目は、<strong>「ECDはTCDのように何でも見る」</strong>という思い込みです。炭化水素への応答は100.0000分の1です。3つ目は、<strong>「読みから物質が同定できる」</strong>という思い込みです。1.2131 nAは分析物10.0000 ppbでも炭化水素1000.0000 ppbでもありえます。</p>
+
+<p><strong>モデルの明記：</strong>I=I0 exp(−k c)とk、I0、ノイズの値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答は物質、温度、キャリアガス、汚れなどでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流（10 ppb）</td><td>I=1.2131 nA、減少0.7869 nA、39.3469%</td><td>指数減衰</td></tr><tr><td>感度と半減濃度</td><td>−100.0000から−60.6531 pA/ppb、13.8629 ppb</td><td>濃度で弱まる</td></tr><tr><td>選択性と混入</td><td>100.0000倍、酸素100 ppbは換算2.0000 ppb</td><td>偽信号に注意</td></tr><tr><td>検出限界とRSS</td><td>0.0600 ppb、RSS0.2449 ppb</td><td>別の量</td></tr></table>
+
+<p>土台になっている問題：<a href="thermal-conductivity-detector-audit-map.html">組み合わせ問題PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PJとは違い、PJは熱伝導度検出器（TCD）でキャリアガスと熱伝導率が違うものなら何でも見る普遍的な検出器で、符号はキャリア次第で変わる熱伝導型の監査で、本問は電子捕獲検出器（ECD）で電子を強く捕らえる物質にだけ選択的に応答し、電流が指数関数で減る電子捕獲型の監査です。FIDが有機炭素に、PIDが光子エネルギーで電離できる物質に応答するのとも違い、ECDの選択性は電子捕獲の強さで決まります。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で指数減衰の関係を監査します。③で感度と半減濃度を監査します。④で選択性と酸素混入を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。電流とkと濃度という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②指数減衰の関係の監査</td><td>I=I0 exp(−k c)の監査モデル</td><td>I1.2131 nA</td><td>電流</td></tr><tr><td>③感度と半減濃度の監査</td><td>dI/dc=−k I</td><td>−60.6531 pA/ppb</td><td>感度</td></tr><tr><td>④選択性と混入の監査</td><td>kの比</td><td>換算2.0000 ppb</td><td>k</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>比1.6065</td><td>電流・k</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS0.2449 ppb</td><td>感度</td></tr><tr><td>⑦逆算測定</td><td>対数で戻る</td><td>5.7536 ppb</td><td>電流・濃度</td></tr><tr><td>⑧変化と極限の監査</td><td>kのずれと飽和</td><td>推定12.0000 ppb</td><td>k・濃度</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.0600 ppb</td><td>電流・k・濃度</td></tr></table>
+<svg class="fig" data-scene="scene-electronCaptureDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。I1.2131、感度−60.6531、換算2.0000、比1.6065、RSS0.2449、逆算5.7536、推定12.0000、検出限界0.0600と橋渡し量の棒（電流・減少・検出限界・RSS）。"></svg>
+<script type="application/json" id="scene-electronCaptureDetectorAuditMap-map">{"type": "electronCaptureDetectorAuditMap", "i0Na": 2, "kPerPpb": 0.05, "kHcPerPpb": 0.0005, "kO2PerPpb": 0.001, "sigmaNa": 0.002, "carrierMlMin": 30, "molarVolL": 24, "mw": 100, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 指数減衰の関係の監査：電流は直線ではなく指数で減る</h2>
+<p>密封されたベータ線源がキャリアガスを電離して定常電流I0=2.0000 nAを作り、電子捕獲性の強い分析物が自由電子を捕らえると電流が減ります。本問の監査モデルはI=I0 exp(−k c)、捕獲係数k=0.0500 /ppb、濃度cはppbです。c=1.0000 ppbではI=1.9025 nA、減少0.0975 nA、減少率4.8771%です。c=5.0000 ppbではI=1.5576 nA、減少0.4424 nA、22.1199%です。c=10.0000 ppbではI=1.2131 nA、減少0.7869 nA、39.3469%です。濃度が増えるほど残る電流そのものが小さくなるため、同じ濃度増分でも減少の増え方は鈍ります。これが指数減衰の核心です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>監査モデル</td><td>I=I0 exp(−k c)、I0=2.0000 nA、k=0.0500 /ppb</td><td>普遍法則ではなく監査モデル</td></tr><tr><td>c=1、5 ppb</td><td>I=1.9025、1.5576 nA、減少率4.8771、22.1199%</td><td>指数で減る</td></tr><tr><td>c=10 ppb</td><td>I=1.2131 nA、減少0.7869 nA、39.3469%</td><td>直線なら1.0000 nA</td></tr></table>
+<svg class="fig" data-scene="scene-electronCaptureDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②指数減衰の関係の監査。電流1.9025・1.5576・1.2131nA、減少0.0975・0.4424・0.7869nA、減少率4.8771・22.1199・39.3469%。"></svg>
+<script type="application/json" id="scene-electronCaptureDetectorAuditMap-relation">{"type": "electronCaptureDetectorAuditMap", "i0Na": 2, "kPerPpb": 0.05, "kHcPerPpb": 0.0005, "kO2PerPpb": 0.001, "sigmaNa": 0.002, "carrierMlMin": 30, "molarVolL": 24, "mw": 100, "phase": "relation"}</script>
+<p>② 指数減衰の関係の監査を監査します。決め手は残る電流に比例して減ることです。「直線ではなく指数」という判定が監査点です。監査の手順は「監査モデルであることを言ったか」です。次の③では、感度と半減濃度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：c=10.0000 ppbでIは1.2131 nA、減少は0.7869 nAです。次の③では、感度と半減濃度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② I1.9025・1.5576・1.2131nA、減少率4.8771・22.1199・39.3469%を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 感度と半減濃度の監査：感度そのものが濃度で弱まる</h2>
+<p>c=20.0000 ppbではI=0.7358 nA、減少1.2642 nA、減少率63.2121%です。減少の比は20 ppb対10 ppbで1.6065であり、濃度が2倍でも減少は2倍になりません。感度はdI/dc=−k Iであり、c=0では−100.0000 pA/ppb、c=10.0000 ppbでは−60.6531 pA/ppb、c=20.0000 ppbでは−36.7879 pA/ppbと弱まります。電流が半分になる半減濃度はln2/k=13.8629 ppbで、そのときI=1.0000 nAです。質量流量の監査として、キャリア30.0000 mL/min、モル体積24.0000 L/mol、分子量100.0000 g/mol、10.0000 ppbでは物質量流量は1.2500×10⁻¹¹ mol/min、質量流量は20.8333 pg/sです。減少電流0.7869 nAは電子の数では約4.9117×10⁹個/sに相当しますが、分子1個が電子1個を捕らえるとは主張しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>c=20 ppb</td><td>I=0.7358 nA、減少1.2642 nA、比1.6065</td><td>2倍にはならない</td></tr><tr><td>感度dI/dc=−k I</td><td>c=0で−100.0000、10 ppbで−60.6531 pA/ppb</td><td>濃度で弱まる</td></tr><tr><td>半減濃度と質量流量</td><td>13.8629 ppbでI=1.0000 nA、20.8333 pg/s</td><td>ln2/k</td></tr></table>
+<svg class="fig" data-scene="scene-electronCaptureDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③感度と半減濃度の監査。電流2.0000・1.2131・0.7358nA、感度−100.0000・−60.6531・−36.7879pA/ppb、半減濃度13.8629ppb。"></svg>
+<script type="application/json" id="scene-electronCaptureDetectorAuditMap-readout">{"type": "electronCaptureDetectorAuditMap", "i0Na": 2, "kPerPpb": 0.05, "kHcPerPpb": 0.0005, "kO2PerPpb": 0.001, "sigmaNa": 0.002, "carrierMlMin": 30, "molarVolL": 24, "mw": 100, "phase": "readout"}</script>
+<p>③ 感度と半減濃度の監査を監査します。決め手は感度が残る電流に比例することです。「減少の比は1.6065で2ではない」という判定が監査点です。監査の手順は「感度を濃度ごとに言ったか」です。次の④では、選択性と酸素混入を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：感度はc=0で−100.0000 pA/ppb、10 ppbで−60.6531 pA/ppb、半減濃度は13.8629 ppbです。次の④では、選択性と酸素混入を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 比1.6065、感度−100.0000・−60.6531pA/ppb、半減濃度13.8629ppb、20.8333pg/sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 選択性と酸素混入の監査：kの比が選択性を決める</h2>
+<p>炭化水素のような電子を捕らえにくい物質の捕獲係数をk_hc=0.0005 /ppbとすると、分析物との比k/k_hc=100.0000です。炭化水素1000.0000 ppb（1.0000 ppm）ではI=1.2131 nAとなり、分析物10.0000 ppbとまったく同じ読みで、分析物換算10.0000 ppbです。炭化水素10.0000 ppbではI=1.9900 nA、換算0.1000 ppbにすぎません。酸素も電子を捕らえるため、k_O2=0.0010 /ppbとして酸素100.0000 ppbが混入するとI=1.8097 nA、分析物換算2.0000 ppbの偽信号になります。漏れによる酸素混入は、分析物がなくても信号を作ります。選択性が高いことは、捕らえる物質には鋭いが、混入物にも正直に応答するということです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>選択性</td><td>k/k_hc=100.0000、炭化水素1000 ppbでI=1.2131 nA</td><td>分析物10 ppbと同じ</td></tr><tr><td>炭化水素10 ppb</td><td>I=1.9900 nA、換算0.1000 ppb</td><td>ほとんど見えない</td></tr><tr><td>酸素混入</td><td>100 ppbでI=1.8097 nA、換算2.0000 ppb</td><td>偽信号</td></tr></table>
+<svg class="fig" data-scene="scene-electronCaptureDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④選択性と酸素混入の監査。電流1.2131・1.2131・1.9900nA、換算10.0000・10.0000・0.1000ppb、kは0.0500・0.0005・0.0010/ppb。"></svg>
+<script type="application/json" id="scene-electronCaptureDetectorAuditMap-stray">{"type": "electronCaptureDetectorAuditMap", "i0Na": 2, "kPerPpb": 0.05, "kHcPerPpb": 0.0005, "kO2PerPpb": 0.001, "sigmaNa": 0.002, "carrierMlMin": 30, "molarVolL": 24, "mw": 100, "phase": "stray"}</script>
+<p>④ 選択性と酸素混入の監査を監査します。決め手はkの比100.0000です。「酸素100 ppbが2.0000 ppb換算の偽信号」という判定が監査点です。監査の手順は「混入を切り分けたか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：選択性は100.0000倍、酸素100.0000 ppbは分析物換算2.0000 ppbです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 比100.0000、炭化水素1000ppbで1.2131nA、酸素換算2.0000ppbを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：直線・比例・同等の取り違え</h2>
+<p>罠は8つです。①電流が直線I=I0(1−k c)で減るわけではなく、10 ppbで1.0000 nAではなく1.2131 nA、20 ppbで0ではなく0.7358 nA、40 ppbで−2.0000 nAではなく0.2707 nAです。負の電流にはなりません。②減少が濃度に比例するわけではなく、20対10の比は2.0000ではなく1.6065です。③感度が常に−100.0000 pA/ppbなわけではなく、10 ppbでは−60.6531 pA/ppbです。④ECDがTCDのように全ガスへ同等に応答するわけではなく、炭化水素10 ppbのIは分析物と同じ1.2131 nAではなく1.9900 nAで、選択性は100.0000倍です。⑤酸素の漏れを無視できるわけではなく、換算2.0000 ppbの偽信号になります。⑥不確かさは単純和0.3414 ppbではなくRSS0.2449 ppbです。⑦ppbとppmの混同に注意し、1.0000 ppmは1.0000 ppbではなく1000.0000 ppbです。⑧検出限界に10 ppbの感度を使うと0.0989 ppbとなりますが、正しくはc=0の感度で0.0600 ppbです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①直線と②比例</td><td>40 ppbで−2.0000ではなく0.2707 nA、比は1.6065</td><td>負にはならない</td></tr><tr><td>③感度と④同等</td><td>−60.6531 pA/ppb、炭化水素は1.9900 nA</td><td>選択性100.0000倍</td></tr><tr><td>⑤酸素と⑥RSS</td><td>換算2.0000 ppb、RSS0.2449 ppb</td><td>単純和は0.3414 ppb</td></tr><tr><td>⑦単位と⑧DL</td><td>1 ppm=1000.0000 ppb、DLは0.0600 ppb</td><td>誤ると0.0989 ppb</td></tr></table>
+<svg class="fig" data-scene="scene-electronCaptureDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は−2.0000対0.2707、2.0000対1.6065、−100.0000対−60.6531、1.2131対1.9900、0.0000対2.0000、0.3414対0.2449、1.0000対1000.0000、0.0989対0.0600。"></svg>
+<script type="application/json" id="scene-electronCaptureDetectorAuditMap-traps">{"type": "electronCaptureDetectorAuditMap", "i0Na": 2, "kPerPpb": 0.05, "kHcPerPpb": 0.0005, "kO2PerPpb": 0.001, "sigmaNa": 0.002, "carrierMlMin": 30, "molarVolL": 24, "mw": 100, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は指数減衰と選択性です。「直線では負になるが実際は0.2707 nA」という判定が監査点です。監査の手順は「TCDの普遍性を持ち込んでいないか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：直線の−2.0000 nAではなく0.2707 nA、選択性は100.0000倍です。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 比1.6065、感度−60.6531pA/ppb、酸素換算2.0000ppb、DL0.0600ppbを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>ノイズをσ_I=0.0020 nA（2.0000 pA）とすると、c=0の感度100.0000 pA/ppbで検出限界は3σから0.0600 ppb、ノイズ等価は0.0200 ppbです。10 ppb付近の不確かさとして、IとI0がそれぞれ0.5000%ずれる場合、対数比の項は√(0.005²+0.005²)/k=0.1414 ppbです。kが2.0000%ずれると0.2000 ppbです。RSSは0.2449 ppb（2.4495%）であり、単純和0.3414 ppbではありません。最大の項はkの項です。検出限界0.0600 ppbは「見えるかどうか」、RSS0.2449 ppbは「10 ppbの読みがどれだけずれるか」であり、別の量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>検出限界</td><td>0.0600 ppb、ノイズ等価0.0200 ppb</td><td>3σとc=0の感度</td></tr><tr><td>不確かさ項</td><td>電流比0.1414 ppb、kの項0.2000 ppb</td><td>kの項が最大</td></tr><tr><td>RSS</td><td>0.2449 ppb（2.4495%）</td><td>単純和0.3414 ppbではない</td></tr></table>
+<svg class="fig" data-scene="scene-electronCaptureDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項0.1414・0.2000・0.2449ppb、RSS0.2449・単純和0.3414・最大項0.2000ppb、検出限界0.0600・0.0200・0.0989ppb。"></svg>
+<script type="application/json" id="scene-electronCaptureDetectorAuditMap-uncertainty">{"type": "electronCaptureDetectorAuditMap", "i0Na": 2, "kPerPpb": 0.05, "kHcPerPpb": 0.0005, "kO2PerPpb": 0.001, "sigmaNa": 0.002, "carrierMlMin": 30, "molarVolL": 24, "mw": 100, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは0.2449 ppbでkの項が最大」という判定が監査点です。監査の手順は「単純和にしていないか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.0600 ppb、RSSは0.2449 ppbです。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 検出限界0.0600ppb、項0.1414・0.2000ppb、RSS0.2449ppbを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：対数で濃度へ戻る</h2>
+<p>測定した電流がI=1.5000 nAであれば、c=−ln(I/I0)/kから5.7536 ppbへ戻ります。I=1.0000 nAでは13.8629 ppbであり、③の半減濃度と一致します。往復を確かめると、10.0000 ppbのI=1.2131 nAから対数で10.0000 ppbへ戻ります。ただし戻った値は、物質のkとI0と混入のなさを固定した上での濃度です。④で見たように、同じ1.2131 nAは分析物10.0000 ppbでも炭化水素1000.0000 ppbでもありえます。逆算は対数であり、直線の割り算ではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流から</td><td>1.5000 nAから5.7536 ppb</td><td>c=−ln(I/I0)/k</td></tr><tr><td>半減点</td><td>1.0000 nAから13.8629 ppb</td><td>半減濃度と一致</td></tr><tr><td>往復</td><td>1.2131 nAから10.0000 ppb</td><td>kの固定が前提</td></tr></table>
+<svg class="fig" data-scene="scene-electronCaptureDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。電流1.5000・1.0000・1.2131nA、濃度5.7536・13.8629・10.0000ppb、電流比0.7500・0.5000・0.6065。"></svg>
+<script type="application/json" id="scene-electronCaptureDetectorAuditMap-inverse">{"type": "electronCaptureDetectorAuditMap", "i0Na": 2, "kPerPpb": 0.05, "kHcPerPpb": 0.0005, "kO2PerPpb": 0.001, "sigmaNa": 0.002, "carrierMlMin": 30, "molarVolL": 24, "mw": 100, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は対数で戻ることと、kと混入の固定です。「1.5000 nAから5.7536 ppbへ戻る」という判定が監査点です。監査の手順は「物質を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：1.5000 nAは5.7536 ppb、1.0000 nAは13.8629 ppbです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 1.5000nAから5.7536ppb、1.0000nAから13.8629ppbへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：kのずれと飽和</h2>
+<p>真の濃度10.0000 ppbでkが20.0000%増えて0.0600 /ppbになるとI=1.0976 nAとなり、古いkで推定すると12.0000 ppbと20.0000%高く出ます。kが20.0000%減るとI=1.3406 nA、推定は8.0000 ppbです。kのずれは推定濃度へそのままの割合で出ます。濃度を上げると、40.0000 ppbでI=0.2707 nA、減少率86.4665%、100.0000 ppbでI=0.0135 nAと0へ近づきますが、負にはなりません。直線モデルは40 ppbで−2.0000 nAと破れます。高濃度では電流が小さく感度も弱いため、読みの相対誤差が濃度へ大きく効きます。指数モデルは監査モデルであり、実検出器の応答は条件でずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>k+20%</td><td>I=1.0976 nA、推定12.0000 ppb</td><td>20.0000%高く出る</td></tr><tr><td>k−20%</td><td>I=1.3406 nA、推定8.0000 ppb</td><td>そのまま出る</td></tr><tr><td>飽和</td><td>40 ppbで0.2707 nA、100 ppbで0.0135 nA</td><td>0へ近づき負にならない</td></tr></table>
+<svg class="fig" data-scene="scene-electronCaptureDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。電流1.0976・1.2131・1.3406nA、推定12.0000・10.0000・8.0000ppb、飽和0.2707・0.0135・−2.0000nA。"></svg>
+<script type="application/json" id="scene-electronCaptureDetectorAuditMap-vary">{"type": "electronCaptureDetectorAuditMap", "i0Na": 2, "kPerPpb": 0.05, "kHcPerPpb": 0.0005, "kO2PerPpb": 0.001, "sigmaNa": 0.002, "carrierMlMin": 30, "molarVolL": 24, "mw": 100, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はkのずれの伝わり方と、0への飽和です。「kが20%ずれると推定も20%ずれる」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：k+20%で推定12.0000 ppb、100 ppbでIは0.0135 nAです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 推定12.0000・8.0000ppb、I0.2707・0.0135nA、直線−2.0000nAを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：電流・k・濃度が橋渡し量</h2>
+<p>結論を監査します。見出し値はI0=2.0000 nA、k=0.0500 /ppb、10.0000 ppbでI=1.2131 nA、減少0.7869 nA、39.3469%、感度はc=0で−100.0000 pA/ppb、10 ppbで−60.6531 pA/ppb、半減濃度13.8629 ppb、検出限界0.0600 ppbです。選択性は炭化水素に対して100.0000倍であり、炭化水素1000.0000 ppbが分析物10.0000 ppbと同じ読みになります。酸素100.0000 ppbの混入は換算2.0000 ppbの偽信号です。不確かさのRSSは0.2449 ppbでkの項が最大です。ECDが直接与えるのは電子捕獲による電流の減少であり、濃度は物質のkとI0と混入のなさを固定して初めて得られ、成分の同定は別の分離手段で決まります。TCDの普遍性とは対照的に、選択性と指数減衰がECDの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流</td><td>10 ppbで1.2131 nA、半減点1.0000 nA</td><td>指数減衰</td></tr><tr><td>感度</td><td>−100.0000から−60.6531 pA/ppb</td><td>濃度で弱まる</td></tr><tr><td>不確かさと検出限界</td><td>RSS0.2449 ppb、検出限界0.0600 ppb</td><td>同定は別手段</td></tr></table>
+<svg class="fig" data-scene="scene-electronCaptureDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。電流1.2131・1.0000・1.9900nA、感度−100.0000・−60.6531・−36.7879pA/ppb、不確かさ0.2449・0.3414・0.0600ppb。"></svg>
+<script type="application/json" id="scene-electronCaptureDetectorAuditMap-conclusion">{"type": "electronCaptureDetectorAuditMap", "i0Na": 2, "kPerPpb": 0.05, "kHcPerPpb": 0.0005, "kO2PerPpb": 0.001, "sigmaNa": 0.002, "carrierMlMin": 30, "molarVolL": 24, "mw": 100, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は電流・k・濃度の再掲と往復の照合です。「電流・k・濃度が橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：指数減衰の電流・選択性・酸素混入を切り分けます。kが濃度への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 10ppbで1.2131nA、感度−100.0000pA/ppb、検出限界0.0600ppb、RSS0.2449ppbを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：電子捕獲検出器（ECD）を監査しました。②指数減衰の関係では、10 ppbでI=1.2131 nAと直線との違いを見ました。③感度と半減濃度では、感度が−100.0000から−60.6531 pA/ppbへ弱まることを分けました。④選択性と酸素混入では、100.0000倍の選択性と換算2.0000 ppbの偽信号を見ました。⑤罠では、直線・比例・同等など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.0600 ppbとRSS0.2449 ppbを分けました。⑦逆算では、1.5000 nAから5.7536 ppbへ対数で戻る往復を見ました。⑧変化では、kのずれと0への飽和の限界を見ました。⑨結論監査では、見出し値を往復で確かめました。指数減衰の電流・選択性・酸素混入を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="thermal-conductivity-detector-audit-map.html">組み合わせ問題PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PJとは違い、PJは熱伝導度検出器（TCD）でキャリアガスと熱伝導率が違うものなら何でも見る普遍的な検出器で、符号はキャリア次第で変わる熱伝導型の監査で、本問は電子捕獲検出器（ECD）で電子を強く捕らえる物質にだけ選択的に応答し、電流が指数関数で減る電子捕獲型の監査です。FIDが有機炭素に、PIDが光子エネルギーで電離できる物質に応答するのとも違い、ECDの選択性は電子捕獲の強さで決まります。）</p>
+<p>前問：<a href="thermal-conductivity-detector-audit-map.html">組み合わせ問題PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboElectronCaptureDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
