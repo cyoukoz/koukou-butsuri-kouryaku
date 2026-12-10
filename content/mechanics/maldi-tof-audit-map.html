@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PX：切り分けマップ第261問 MALDI-TOF（マトリックス支援レーザー脱離イオン化・飛行時間型質量分析）の監査——パルス脱離・マトリックス過剰・単電荷飛行時間とスイートスポット不均一を切り分ける：切り分けマップ→スポット・マトリックス・レーザーフルエンスの監査→脱離・イオン収率・counts/shotの監査→飛行時間・分解能・校正の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PX：切り分けマップ第261問 MALDI-TOF（マトリックス支援レーザー脱離イオン化・飛行時間型質量分析）の監査——パルス脱離・マトリックス過剰・単電荷飛行時間とスイートスポット不均一を切り分ける：切り分けマップ→スポット・マトリックス・レーザーフルエンスの監査→脱離・イオン収率・counts/shotの監査→飛行時間・分解能・校正の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>MALDI-TOF（マトリックス支援レーザー脱離イオン化・飛行時間型質量分析）を監査します。設定は与件・モデル値として明記します。試料はモデルペプチド（M=1000.0000 g/mol）、スポット上の量は1.0000 fmol、[M+H]+はm/z 1001で主に単電荷が支配的とします。マトリクスと試料のモル比は10000:1（モデル値）でマトリクスは10.0000 pmolです。レーザーは355 nm、パルスエネルギー10.0000 µJ、スポット直径100.0000 µm、定数はモデル値としてh=6.63×10⁻³⁴ J·s、c=3.00×10⁸ m/sを使います。1ショットで剥離する割合は0.0010（モデル値）、イオン収率η=1.0000×10⁻⁴（モデル値）、透過率0.5000、検出効率0.5000、利得1.0000×10⁶、背景0.0010 counts/shot（モデル値）とします。取得は100ショット、繰り返し1000.0000 Hz（モデル値）、実効飛行距離Leff=2.0000 m（リフレクトロン、モデル値）、加速電圧V=20000.0000 Vで、t=L√(m/(2zeV))、すなわちtは√(m/z)に比例し、KE=zeVとします。時間幅は抽出ジッタ1.2000 nsと検出器1.6000 nsからdt=2.0000 ns（FWHM、モデル値）、R=t/(2dt)とします。初速度v0=500.0000 m/s（モデル値）は遅延抽出が一次補償し残り係数0.1000（モデル値）、校正はt_meas=a√(m/z)+b、オフセットb=0.5000 µs（モデル値）とします。同位体は炭素数50のモデルでM+1存在比0.5500、M+2存在比0.1513（ポアソンモデル）、付加体は[M+Na]+がm/z 1023、[M+K]+がm/z 1039（ずれ+22/+38のモデル）、[M+2H]2+はm/z 501（MALDIでは少数というモデル）とします。フルエンスしきい値はFth=50.0000 mJ/cm²（モデル値）で、etaは(F-Fth)に比例するモデルとします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、u=1.6605×10⁻²⁷ kgを使います。求めるものは、(1) スポット・マトリックス・レーザーフルエンス、(2) 脱離・イオン収率・counts/shot、(3) 飛行時間・分解能・校正、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、t1001は<strong>32.2111 µs</strong>、countsは<strong>15.0550 /shot</strong>、R1001は<strong>8052.7688</strong>、検出限界は<strong>0.6301 fg</strong>です。核心は、<strong>時間が同定を運び、countsが量を運ぶのであり、量はeta・フルエンス・スポット不均一の固定をして初めて得られる</strong>という切り分けです。PWとは違い、PWは連続ESIビームをQ1選択・CIDのあとパッシャーのデューティサイクルで切り取り、m/z 195でR=10052.8798に達するのに対し、本問はパルスレーザー脱離で主に単電荷イオンを作り、このモデルではQ1・CIDを持たず、m/z 1001でR=8052.7688です。ただし両者とも飛行時間tが√(m/z)に比例する鎖は共通です。本問で新しく橋渡し量になるのはマトリクス過剰とスイートスポット不均一です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「tはm/zに比例する」</strong>という線形の習慣です。m/z 500で校正すると真のm/z 1001を707.4602と読みます。2つ目は、<strong>「校正オフセットは無視できる」</strong>という思い込みです。b=0.5000 µsを無視すると真の1001を1032.3175と読みます。3つ目は、<strong>「countsをスポット間でそのまま比べられる」</strong>という思い込みです。スイートスポットで同じ量でもcountsは100倍動きます。</p>
+
+<p><strong>モデルの明記：</strong>マトリクス比、剥離割合、イオン収率、透過率、Leff・V、時間幅・初速度・校正オフセット・同位体・フルエンスしきい値の式の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はマトリクスの結晶、レーザーの状態、校正、汚れ、ピーク形状などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>スポットとフルエンス</td><td>分子6.0220×10⁸個、127.3240 mJ/cm²</td><td>量と光を分ける</td></tr><tr><td>counts</td><td>15.0550 /shot、100ショット1505.5000</td><td>countsが量を運ぶ</td></tr><tr><td>飛行時間</td><td>t1001=32.2111 µs</td><td>時間が同定を運ぶ</td></tr><tr><td>分解能と検出限界</td><td>R1001=8052.7688、0.6301 fg</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="q-tof-audit-map.html">組み合わせ問題PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PWとは違い、PWは連続ESIビームをQ1選択・CIDのあとパッシャーのデューティサイクルで切り取り、m/z 195でR=10052.8798に達するのに対し、本問はパルスレーザー脱離で主に単電荷イオンを作り、このモデルではQ1・CIDを持たず、m/z 1001でR=8052.7688です。ただし両者とも飛行時間tが√(m/z)に比例する鎖は共通です。本問で新しく橋渡し量になるのはマトリクス過剰とスイートスポット不均一です。）</p>
+
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でスポット・マトリックス・レーザーフルエンスを監査します。③で脱離・イオン収率・counts/shotを監査します。④で飛行時間・分解能・校正を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。スポット量とフルエンスと飛行時間とcountsという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②スポット・フルエンスの監査</td><td>マトリクス比とスポット径で決まる監査モデル</td><td>127.3240 mJ/cm²</td><td>スポット量・フルエンス</td></tr><tr><td>③脱離・countsの監査</td><td>剥離割合とeta</td><td>15.0550 /shot</td><td>counts/shot</td></tr><tr><td>④飛行・分解能・校正の監査</td><td>時間幅と校正オフセット</td><td>R8052.7688</td><td>t・dt</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>707.4602対1001</td><td>t・eta</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS10.4232%</td><td>counts</td></tr><tr><td>⑦逆算測定</td><td>LeffとVとetaを固定</td><td>m/z 2411.9241</td><td>t・counts</td></tr><tr><td>⑧変化と極限の監査</td><td>V・Leff・背景</td><td>V5000でR16105.5376</td><td>t・R</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.6301 fg</td><td>eta・t・counts</td></tr>
+</table>
+<svg class="fig" data-scene="scene-maldiTofAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。フルエンス127.3240、counts/shot15.0550、R1001 8052.7688、罠707.4602、RSS10.4232、逆算2411.9241、V5000でt64.4222、検出限界0.6301と橋渡し量の棒（counts/shot・t1001・R1001・RSS）。"></svg>
+<script type="application/json" id="scene-maldiTofAuditMap-map">{"type": "maldiTofAuditMap", "amountFmol": 1, "mAnalyte": 1000, "matrixRatio": 10000, "lambdaNm": 355, "pulseUj": 10, "spotUm": 100, "fracShot": 0.001, "eta": 0.0001, "trans": 0.5, "detEff": 0.5, "gain": 1000000, "bgPerShot": 0.001, "shots": 100, "repHz": 1000, "Leff": 2, "V": 20000, "measTus": 50, "measCounts100": 1000, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② スポット・マトリックス・レーザーフルエンスの監査：量と光を分ける</h2>
+<p>試料はモデルペプチド（M=1000.0000 g/mol）とし、スポット上の量を1.0000 fmolとすると、質量は1000.0000 fg（=1.0000 pg）、分子数は6.0220×10⁸個です。マトリクスと試料のモル比は10000:1（モデル値）で、マトリクスは10.0000 pmol、分子数では6.0220×10¹²個と試料の10000倍あります。[M+H]+はm/z 1001で、主に単電荷が支配的というモデルです。レーザーは355 nm、パルスエネルギー10.0000 µJ、スポット直径100.0000 µmとすると、スポット面積は7.8540×10⁻⁹ m²、フルエンスは1273.2395 J/m²=127.3240 mJ/cm²です。光子エネルギーは5.6028×10⁻¹⁹ J=3.4974 eV、1パルスあたりの光子数は1.7848×10¹³個です。ここまでの鎖が決めるのは「どれだけの試料に、どれだけの光が当たるか」だけであり、イオンが何個できるかは次の脱離・イオン収率が担います。スポット量とフルエンスがcountsの橋渡し量になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>スポット量</td><td>分子6.0220×10⁸個、質量1000.0000 fg</td><td>マトリクス10.0000 pmol</td></tr><tr><td>フルエンス</td><td>1273.2395 J/m²=127.3240 mJ/cm²</td><td>面積7.8540×10⁻⁹ m²</td></tr><tr><td>光子</td><td>3.4974 eV、1.7848×10¹³個/パルス</td><td>355 nm、10.0000 µJ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-maldiTofAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②スポット・マトリックス・フルエンスの監査。フルエンス127.3240・しきい値50.0000・60.0000、マトリクス分子と試料分子、光子3.4974eVと光子数。"></svg>
+<script type="application/json" id="scene-maldiTofAuditMap-relation">{"type": "maldiTofAuditMap", "amountFmol": 1, "mAnalyte": 1000, "matrixRatio": 10000, "lambdaNm": 355, "pulseUj": 10, "spotUm": 100, "fracShot": 0.001, "eta": 0.0001, "trans": 0.5, "detEff": 0.5, "gain": 1000000, "bgPerShot": 0.001, "shots": 100, "repHz": 1000, "Leff": 2, "V": 20000, "measTus": 50, "measCounts100": 1000, "phase": "relation"}</script>
+<p>② スポット・マトリックス・レーザーフルエンスの監査を監査します。決め手はスポット量と光を分けることです。「フルエンスは127.3240 mJ/cm²」という判定が監査点です。監査の手順は「マトリクス比とスポット径を固定したか」です。次の③では、脱離・イオン収率・counts/shotを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：試料分子は6.0220×10⁸個、フルエンスは127.3240 mJ/cm²、光子は1.7848×10¹³個/パルスです。次の③では、脱離・イオン収率・counts/shotを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10⁸個、マトリクス10.0000pmol、フルエンス127.3240mJ/cm²、光子3.4974eVを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 脱離・イオン収率・counts/shotの監査：countsは量、ただしetaの固定が前提</h2>
+<p>1ショットで剥離するスポットの割合は0.0010（モデル値）で、剥離する試料分子は602200.0000個です。イオン収率η=1.0000×10⁻⁴（モデル値）を掛けるとイオンは60.2200個/shot、透過率0.5000と検出効率0.5000でcountsは15.0550 /shotとなります。100ショット積算で1505.5000 counts、繰り返し1000.0000 Hz換算では15055.0000 counts/s、利得1.0000×10⁶での電流は2411.8110 pAです。背景0.0010 counts/shot（モデル値）に対するS/Bは15055.0000、ショットノイズ√1505.5000は38.8008 counts（100ショットで2.5773%）です。ところが同じ量でもηが0.1000倍の場所ではcountsは1.5055 /shot、10.0000倍のスイートスポットでは150.5500 /shotと、countsは100倍動きます。countsだけでは量は決まらず、内部標準やスポット平均でetaと不均一を固定して初めて量が得られます。同位体は炭素数50のモデルでM+1存在比0.5500、M+2存在比0.1513（ポアソンモデル）とし、countsはM+1で8.2803 /shot、M+2で2.2771 /shotです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>剥離とイオン</td><td>剥離602200.0000個、イオン60.2200個/shot</td><td>η=1.0000×10⁻⁴</td></tr><tr><td>counts</td><td>15.0550 /shot、100ショットで1505.5000</td><td>電流2411.8110 pA</td></tr><tr><td>スイートスポット</td><td>1.5055から150.5500 /shot</td><td>同じ量で100倍動く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-maldiTofAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③脱離・イオン収率・counts/shotの監査。counts/shot15.0550・100ショット1505.5000・換算15055.0000、eta0.1倍1.5055・基準15.0550・10倍150.5500、同位体8.2803・2.2771・背景0.0010。"></svg>
+<script type="application/json" id="scene-maldiTofAuditMap-readout">{"type": "maldiTofAuditMap", "amountFmol": 1, "mAnalyte": 1000, "matrixRatio": 10000, "lambdaNm": 355, "pulseUj": 10, "spotUm": 100, "fracShot": 0.001, "eta": 0.0001, "trans": 0.5, "detEff": 0.5, "gain": 1000000, "bgPerShot": 0.001, "shots": 100, "repHz": 1000, "Leff": 2, "V": 20000, "measTus": 50, "measCounts100": 1000, "phase": "readout"}</script>
+<p>③ 脱離・イオン収率・counts/shotの監査を監査します。決め手はcountsと量をetaで分けることです。「countsは15.0550 /shot」という判定が監査点です。監査の手順は「剥離割合とetaを固定したか」です。次の④では、飛行時間・分解能・校正を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：countsは15.0550 /shot、100ショットで1505.5000 countsです。次の④では、飛行時間・分解能・校正を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 剥離602200.0000個、イオン60.2200個/shot、counts15.0550/shot、100ショット1505.5000を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 飛行時間・分解能・校正の監査：時間は同定を運ぶ</h2>
+<p>実効飛行距離Leff=2.0000 m（リフレクトロン、モデル値）、加速電圧V=20000.0000 Vで、飛行時間はt=L√(m/(2zeV))、すなわちtは√(m/z)に比例し、運動エネルギーはKE=zeVでz=1では20000.0000 eV、[M+2H]2+（m/z 501、MALDIでは少数というモデル）では40000.0000 eVです。tはm/z 100で10.1809 µs、195で14.2169 µs、500で22.7653 µs、501で22.7880 µs、1001で32.2111 µs、1002で32.2272 µs、1023で32.5631 µs、1039で32.8168 µs、2000で45.5306 µs、5000で71.9902 µsです。速さはm/z 500で87853.0431 m/s、1001で62090.4451 m/s、5000で27781.5716 m/sです。時間幅は抽出ジッタ1.2000 nsと検出器1.6000 nsの二乗和平方根dt=2.0000 ns（FWHM、モデル値）とし、分解能R=t/(2dt)はm/z 500で5691.3225（dm=0.0879）、1001で8052.7688（0.1243）、2000で11382.6450（0.1757）、5000で17997.5420（0.2778）と√(m/z)で増えます。m/z 1001.000と1001.050の近接対（dm=0.0500）にはR=20020.0000が必要で、時間差0.8045 nsはdt=2.0000 nsより小さく、このモデルでは分離できません。PWのR=10052.8798（m/z 195）やPVのFT-ICR（R=282213.0894）とは対照的です。質量精度はdm/m=2dt/tで、dt=0.1000 nsで6.2090 ppm（dm=0.0062）、0.5000 nsで31.0452 ppm、1.0000 nsで62.0904 ppm、2.0000 nsで124.1809 ppmです。5.0000 ppmにはm/z 1001でdt=0.0805 nsが必要で、5 ppmのdmは1001で0.0050、5000で0.0250です。校正はt_meas=a√(m/z)+b、オフセットb=0.5000 µs（モデル値）とし、m/z 500と2000の2点校正でa=1.0181 µs、b=0.5000 µsを回復してt_meas(1001)=32.7111 µsを予測します。bを無視して原点を通す1点校正では真の1001を1032.3175と読みます。初速度v0=500.0000 m/s（モデル値）の運動エネルギーはm/z 1001で1.2969 eV、dE/E=6.4847×10⁻⁵、未補償の時間広がりは1.0444 nsで、遅延抽出の一次補償の残り係数0.1000（モデル値）で0.1044 nsと時間幅より小さい同程度になります。m/z 500では0.6478 eV・0.3687 ns、2000では2.5913 eV・2.9496 nsと、同じv0でも重いほど絶対的な広がりは大きくなります。線形TOF（L=1.0000 m）ではt1001=16.1055 µs、R=4026.3844で、リフレクトロンの飛行距離が透過率と交換に分解能を買います。同位体1001と1002の時間差16.0854 nsはdtより大きく容易に分かれ、単一同位体ピークが最も高いとは限らず平均質量とは別物です。付加体[M+Na]+（m/z 1023）の時間差は352.0441 ns、[M+K]+（m/z 1039）は605.7041 nsと容易に分かれます。繰り返し1000.0000 Hz（周期1000.0000 µs）の折り返し最大m/zは964769.6477、10 kHz（周期100.0000 µs）でも9647.6965で、m/z 5000（71.9902 µs）は10 kHzでも収まります。PWのパッシャー折り返しとは対照的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>飛行時間</td><td>t1001=32.2111 µs、t5000=71.9902 µs</td><td>tは√(m/z)に比例</td></tr><tr><td>分解能</td><td>R1001=8052.7688、dm=0.1243</td><td>dt=2.0000 ns</td></tr><tr><td>校正</td><td>a=1.0181 µs、b=0.5000 µs</td><td>t_meas(1001)=32.7111 µs</td></tr>
+</table>
+<svg class="fig" data-scene="scene-maldiTofAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④飛行時間・分解能・校正の監査。t m/z500・1001・5000、R m/z500・1001・5000、ppm dt0.1・0.5・2.0。"></svg>
+<script type="application/json" id="scene-maldiTofAuditMap-stray">{"type": "maldiTofAuditMap", "amountFmol": 1, "mAnalyte": 1000, "matrixRatio": 10000, "lambdaNm": 355, "pulseUj": 10, "spotUm": 100, "fracShot": 0.001, "eta": 0.0001, "trans": 0.5, "detEff": 0.5, "gain": 1000000, "bgPerShot": 0.001, "shots": 100, "repHz": 1000, "Leff": 2, "V": 20000, "measTus": 50, "measCounts100": 1000, "phase": "stray"}</script>
+<p>④ 飛行時間・分解能・校正の監査を監査します。決め手は時間幅と校正オフセットを分けることです。「近接対はこのモデルでは分離できない」という判定が監査点です。監査の手順は「dtと校正の2点を固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：t1001は32.2111 µs、R1001は8052.7688、校正aは1.0181 µsです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ t1001=32.2111µs、R1001=8052.7688、近接対時間差0.8045ns、校正a=1.0181µs・b=0.5000µsを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：時間・付加体・フルエンス・スポットの取り違え</h2>
+<p>罠は8つです。①tがm/zに比例する（線形）としm/z 500で校正すると、真の1001を707.4602と読みます。正しくはtは√(m/z)に比例します。②校正オフセットb=0.5000 µsを無視すると、真の1001を1032.3175と読みます。③[M+Na]+（m/z 1023）を[M+H]+と読むとMを1022と読み、真の1000を22だけ過大評価します。[M+K]+では38のずれです。④[M+2H]2+（m/z 501）を単電荷ペプチドと読むとM=500と読みます。⑤M+1同位体（m/z 1002）を単一同位体ピークと読むとMが1ずれます。⑥etaがフルエンスFに比例するわけではなく、モデルではetaは(F-Fth)に比例し、しきい値Fth=50.0000 mJ/cm²以下では式は無効です。F=60.0000では基準の0.1293倍、F=200.0000では1.9399倍で、F比例の1.5708倍とは違います。⑦内部標準なしにスポット間でcountsを比べると、スイートスポットで同じ量でもcountsが100倍動きます。低m/zではマトリクスクラスターが混み合うこともモデルとして定性的に注意します。⑧同じm/zの異性体は時間差0.0000 nsで、MALDI-TOF単独では分離できず、MS/MS（PT・PW式）やIMS・クロマトグラフィーが必要です。同位体の16.0854 ns差とは別物です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①②時間と校正</td><td>707.4602ではなく1001、b無視で1032.3175</td><td>√とオフセットを落とさない</td></tr><tr><td>③④⑤付加体と電荷</td><td>NaでMは22、2価でM=500と読む</td><td>同位体でMが1ずれる</td></tr><tr><td>⑥⑦⑧フルエンスと異性体</td><td>F=200で1.9399倍、比例ではない</td><td>異性体は時間差0.0000 ns</td></tr>
+</table>
+<svg class="fig" data-scene="scene-maldiTofAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は707.4602対1001.0000、1032.3175対1001.0000、1022.0000対1000.0000、500.0000対1000.0000、1001.0000対1000.0000、1.5708対1.9399、150.5500対15.0550、0.0000対16.0854。"></svg>
+<script type="application/json" id="scene-maldiTofAuditMap-traps">{"type": "maldiTofAuditMap", "amountFmol": 1, "mAnalyte": 1000, "matrixRatio": 10000, "lambdaNm": 355, "pulseUj": 10, "spotUm": 100, "fracShot": 0.001, "eta": 0.0001, "trans": 0.5, "detEff": 0.5, "gain": 1000000, "bgPerShot": 0.001, "shots": 100, "repHz": 1000, "Leff": 2, "V": 20000, "measTus": 50, "measCounts100": 1000, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は時間・付加体・フルエンス・スポットの切り分けです。「tはm/zではなく√(m/z)に比例する」という判定が監査点です。監査の手順は「校正とetaとスポットを固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：t1001は32.2111 µs、countsは15.0550 /shotです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 707.4602対1001、b無視で1032.3175、Na付加で22のずれ、異性体時間差0.0000nsを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は15.0550 counts/shot per fmol、100ショットで1505.5000 counts per fmolです。検出限界は背景0.0010 counts/shot、100ショットで背景0.1000 countsの3√背景から0.9487 counts、量換算で0.0006 fmol=0.6301 amol、質量換算で0.6301 fgです（モデル値）。これはcountsが定量になる量よりはるかに小さい値です。1.0000 fmol付近の不確かさとして、校正2.0000%、スポット・eta不均一8.0000%、フルエンス5.0000%、透過率3.0000%、ショット2.5773%を置くと、RSSは10.4232%、単純和20.5773%ではなく、最大の項はスポット・eta不均一の項です。PWのeta/ESI項6.0000%とは違い、本問ではスポットの不均一が支配的です。検出限界が小さいことは、読みがその精度で決まることを意味しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>1505.5000 counts/100shot、0.6301 fg</td><td>0.9487 countsが限界</td></tr><tr><td>不確かさ項</td><td>スポット8.0000%、フルエンス5.0000%</td><td>透過3.0000%、校正2.0000%、ショット2.5773%</td></tr><tr><td>RSS</td><td>10.4232%</td><td>単純和20.5773%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-maldiTofAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項8.0000・5.0000・3.0000%、RSS10.4232・単純和20.5773・最大項8.0000%、検出限界0.6301amol・0.6301fg・0.9487counts。"></svg>
+<script type="application/json" id="scene-maldiTofAuditMap-uncertainty">{"type": "maldiTofAuditMap", "amountFmol": 1, "mAnalyte": 1000, "matrixRatio": 10000, "lambdaNm": 355, "pulseUj": 10, "spotUm": 100, "fracShot": 0.001, "eta": 0.0001, "trans": 0.5, "detEff": 0.5, "gain": 1000000, "bgPerShot": 0.001, "shots": 100, "repHz": 1000, "Leff": 2, "V": 20000, "measTus": 50, "measCounts100": 1000, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは10.4232%でスポット項が最大」という判定が監査点です。監査の手順は「3√背景を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.6301 fg、RSSは10.4232%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度1505.5000counts/100shot per fmol、検出限界0.9487counts・0.6301fg、RSS10.4232%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：飛行時間からm/zへ、countsから量へ</h2>
+<p>測定した飛行時間が50.0000 µsであれば、tが√(m/z)に比例することからm/z 2411.9241へ戻ります。測定したcountsが100ショットで1000.0000であれば、量は0.6642 fmolへ戻ります。m/z 1001でR=20000.0000が必要ならdt=0.8053 ns、R=50000.0000が必要ならdt=0.3221 nsの時間幅が必要です。往復を確かめると、基準のt1001=32.2111 µsからm/z 1001へ、counts1505.5000（100ショット）から1.0000 fmolへ戻ります。ただしLeffとVと校正、eta・フルエンス・スポット不均一の鎖を固定しなければ戻った値は決まりません。逆算は時間とcountsを別々に使うことであり、countsからm/zを読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>時間から</td><td>50.0000 µsからm/z 2411.9241</td><td>tは√(m/z)に比例</td></tr><tr><td>countsから</td><td>1000.0000 countsから0.6642 fmol</td><td>etaの鎖を固定</td></tr><tr><td>必要dt</td><td>R20000にdt=0.8053 ns</td><td>R50000にdt=0.3221 ns</td></tr>
+</table>
+<svg class="fig" data-scene="scene-maldiTofAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。測定t50.0000・t1001・t5000 µs、測定counts1000.0000・基準1505.5000・背景0.1000、逆算m/z2411.9241・1001・500。"></svg>
+<script type="application/json" id="scene-maldiTofAuditMap-inverse">{"type": "maldiTofAuditMap", "amountFmol": 1, "mAnalyte": 1000, "matrixRatio": 10000, "lambdaNm": 355, "pulseUj": 10, "spotUm": 100, "fracShot": 0.001, "eta": 0.0001, "trans": 0.5, "detEff": 0.5, "gain": 1000000, "bgPerShot": 0.001, "shots": 100, "repHz": 1000, "Leff": 2, "V": 20000, "measTus": 50, "measCounts100": 1000, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は時間とcountsを別々に使うことです。「50.0000 µsからm/z 2411.9241へ戻る」という判定が監査点です。監査の手順は「LeffとVとetaを固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：50.0000 µsはm/z 2411.9241、1000.0000 countsは0.6642 fmolです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 50.0000µsからm/z2411.9241、1000.0000countsから0.6642fmolへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：加速電圧・飛行距離・背景</h2>
+<p>Vを5000 Vにするとt1001は64.4222 µs、Rは16105.5376、V=10000 Vでは45.5533 µs・11388.3349、V=40000 Vでは22.7767 µs・5694.1674となります。低いVほどtが長くRは上がりますが、遅くなる交換です。Leffを1.0000 mにするとt1001は16.1055 µs・R=4026.3844、4.0000 mでは64.4222 µs・16105.5376と、固定dtではRはLeffに比例します。量を0へ近づけても背景0.0010 counts/shotは残ります。フルエンスがしきい値50.0000 mJ/cm²以下ではetaのモデル式は無効です。これらは監査モデルであり、実際の応答はマトリクスの結晶、レーザーの状態、校正、汚れなどでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Vの変化</td><td>V5000でt64.4222 µs、R16105.5376</td><td>低いVほど長いtと高いR</td></tr><tr><td>Lの変化</td><td>L4.0000 mでR16105.5376</td><td>RはLeffに比例</td></tr><tr><td>極限</td><td>背景0.0010 counts/shot</td><td>量0でも背景は残る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-maldiTofAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。t V5000・V20000・V40000 µs、R V5000・V20000・V40000、R L1m・L2m・L4m。"></svg>
+<script type="application/json" id="scene-maldiTofAuditMap-vary">{"type": "maldiTofAuditMap", "amountFmol": 1, "mAnalyte": 1000, "matrixRatio": 10000, "lambdaNm": 355, "pulseUj": 10, "spotUm": 100, "fracShot": 0.001, "eta": 0.0001, "trans": 0.5, "detEff": 0.5, "gain": 1000000, "bgPerShot": 0.001, "shots": 100, "repHz": 1000, "Leff": 2, "V": 20000, "measTus": 50, "measCounts100": 1000, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はVを変えるものとLeffを変えるものの区別です。「V5000でt64.4222 µs・R16105.5376」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：V5000でR16105.5376、L4.0000 mでR16105.5376です。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ V5000でt64.4222µs・R16105.5376、V40000で22.7767µs・5694.1674、背景0.0010counts/shotを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：eta・飛行時間・countsが橋渡し量</h2>
+<p>結論を監査します。見出し値はスポット量1.0000 fmol、分子6.0220×10⁸個、マトリクス10.0000 pmol、フルエンス127.3240 mJ/cm²、剥離602200.0000個/shot、イオン60.2200個/shot、counts15.0550 /shot、100ショットで1505.5000 counts、t1001=32.2111 µs、R1001=8052.7688、検出限界0.6301 fgです。近接対1001.000と1001.050はこのモデルでは分離できず、PVのFT-ICRとは対照的です。不確かさのRSSは10.4232%でスポット・eta不均一項が最大です。MALDI-TOFが直接与えるのは飛行時間とcountsであり、m/zはLeffとVと校正の固定、量はeta・フルエンス・スポット不均一の固定をして初めて得られます。PWの連続ESI・Q1・CID・デューティサイクルとは対照的に、パルス脱離・マトリクス過剰・単電荷飛行時間とスイートスポット不均一の監査がMALDI-TOFの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>15.0550 /shot、100ショット1505.5000</td><td>etaの鎖の固定が前提</td></tr><tr><td>時間と分解能</td><td>t1001=32.2111 µs、R1001=8052.7688</td><td>LeffとVと校正の固定が前提</td></tr><tr><td>不確かさと検出限界</td><td>RSS10.4232%、検出限界0.6301 fg</td><td>スポット不均一の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-maldiTofAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。counts/shot15.0550・100ショット1505.5000・換算15055.0000、t m/z500・1001・5000 µs、R m/z500・1001・5000。"></svg>
+<script type="application/json" id="scene-maldiTofAuditMap-conclusion">{"type": "maldiTofAuditMap", "amountFmol": 1, "mAnalyte": 1000, "matrixRatio": 10000, "lambdaNm": 355, "pulseUj": 10, "spotUm": 100, "fracShot": 0.001, "eta": 0.0001, "trans": 0.5, "detEff": 0.5, "gain": 1000000, "bgPerShot": 0.001, "shots": 100, "repHz": 1000, "Leff": 2, "V": 20000, "measTus": 50, "measCounts100": 1000, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はeta・飛行時間・countsの再掲と往復の照合です。「eta・飛行時間・countsが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：パルス脱離・マトリクス過剰・単電荷飛行時間とスイートスポット不均一を切り分けます。Leff・V・校正とeta・スポットの鎖の固定が量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ counts15.0550/shot、t1001=32.2111µs、R1001=8052.7688、検出限界0.6301fg、RSS10.4232%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：MALDI-TOF（マトリックス支援レーザー脱離イオン化・飛行時間型質量分析）を監査しました。②スポット・マトリックス・レーザーフルエンスでは、分子6.0220×10⁸個とフルエンス127.3240 mJ/cm²を見ました。③脱離・イオン収率・counts/shotでは、counts15.0550 /shotとスイートスポットで100倍動くことを分けました。④飛行時間・分解能・校正では、t1001=32.2111 µsとR8052.7688、近接対が分離できないこと、校正オフセットを見ました。⑤罠では、時間・付加体・フルエンス・スポットなど8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.6301 fgとRSS10.4232%を分けました。⑦逆算では、50.0000 µsからm/z 2411.9241へ戻る往復を見ました。⑧変化では、加速電圧・飛行距離・背景と極限を見ました。⑨結論監査では、見出し値を往復で確かめました。パルス脱離・マトリクス過剰・単電荷飛行時間とスイートスポット不均一を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="q-tof-audit-map.html">組み合わせ問題PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PWとは違い、PWは連続ESIビームをQ1選択・CIDのあとパッシャーのデューティサイクルで切り取り、m/z 195でR=10052.8798に達するのに対し、本問はパルスレーザー脱離で主に単電荷イオンを作り、このモデルではQ1・CIDを持たず、m/z 1001でR=8052.7688です。ただし両者とも飛行時間tが√(m/z)に比例する鎖は共通です。本問で新しく橋渡し量になるのはマトリクス過剰とスイートスポット不均一です。）</p>
+<p>前問：<a href="q-tof-audit-map.html">組み合わせ問題PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboMaldiTofAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
