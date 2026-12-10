@@ -2892,6 +2892,13 @@
   <p id="progress-combo-orbitrap-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PV：切り分けマップ第259問 FT-ICR（フーリエ変換イオンサイクロトロン共鳴質量分析）の監査——磁場中のサイクロトロン振動数・捕捉分裂・励起半径と像電流・超高真空の過渡長を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→サイクロトロン・捕捉・励起・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第259問。ESI・流束・蓄積の切り分け（分子6.0220×10⁸/s、イオン60220.0000/s、流束30110.0000/s、捕捉N3011.0000個）とサイクロトロン・捕捉・励起・像電流・FFTの切り分け（fc195=551197.4403Hz、f+=551192.8930Hz、像電流83.5277pA、SNR83.5277）と分解能・質量精度・AGC/空間電荷の切り分け（R282213.0894、近接対必要T0.0545s、空間電荷−6.0220Hz・+10.9253ppm、AGC注入0.099635s）を監査し、罠8つ（fは1/√mに比例・R200を1000に・f+をfcと読む・5ppmのdm固定・イオン多=常に良・長T=常に良・AGCのN=濃度・異性体も分離）・感度・不確かさ（検出限界6.9746fg/s、RSS=7.3021%、η/ESI項が最大）・逆算測定（550000.0000Hzからm/z195.4245へ戻る）・変化と極限（B15Tで178.9878pA、f・R・IはBに比例）・結論監査まで進める。PUとは違い、PUはOrbitrapで静電的な軸方向振動数f=C/√(m/z)を使い磁石を持たないのに対し、本問はFT-ICRで磁場中のfc=qB/(2πm)が1/(m/z)に比例し、捕捉が振動数をf+・f−・fzに分裂させ、Bがf・R・Iを比例させ、超高真空が長い過渡を買います。ただし両者とも同じカフェイン試料からESIでイオンを作り、フーリエ変換の像電流で検出する鎖は共通です。PUで√を落とすのが罠だったのとは逆に、本問ではPUの1/√(m/z)の習慣を持ち込むことが罠になります。</p>
+  <p><a href="content/mechanics/ft-icr-audit-map.html">PV：切り分けマップ第259問 FT-ICR（フーリエ変換イオンサイクロトロン共鳴質量分析）の監査——磁場中のサイクロトロン振動数・捕捉分裂・励起半径と像電流・超高真空の過渡長を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→サイクロトロン・捕捉・励起・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-ft-icr-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -4056,6 +4063,8 @@
       p.comboTripleQuadrupoleMsmsAuditMapDone ? '進捗：組み合わせ問題PT：切り分けマップ第257問 三連四重極質量分析計（MS/MS・MRM）の監査——Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分ける：切り分けマップ→ESI前駆体とQ1選択の監査→CIDフラグメント・Q3・counts・電流の監査→選択性（同重体・マトリクス・定性比・デューティ）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PT：切り分けマップ第257問 三連四重極質量分析計（MS/MS・MRM）の監査——Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分ける：切り分けマップ→ESI前駆体とQ1選択の監査→CIDフラグメント・Q3・counts・電流の監査→選択性（同重体・マトリクス・定性比・デューティ）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-orbitrap-audit-map').textContent =
       p.comboOrbitrapAuditMapDone ? '進捗：組み合わせ問題PU：切り分けマップ第258問 Orbitrap（フーリエ変換質量分析）の監査——捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→振動数・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PU：切り分けマップ第258問 Orbitrap（フーリエ変換質量分析）の監査——捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→振動数・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-ft-icr-audit-map').textContent =
+      p.comboFtIcrAuditMapDone ? '進捗：組み合わせ問題PV：切り分けマップ第259問 FT-ICR（フーリエ変換イオンサイクロトロン共鳴質量分析）の監査——磁場中のサイクロトロン振動数・捕捉分裂・励起半径と像電流・超高真空の過渡長を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→サイクロトロン・捕捉・励起・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PV：切り分けマップ第259問 FT-ICR（フーリエ変換イオンサイクロトロン共鳴質量分析）の監査——磁場中のサイクロトロン振動数・捕捉分裂・励起半径と像電流・超高真空の過渡長を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→サイクロトロン・捕捉・励起・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4552,6 +4561,7 @@
     document.getElementById('progress-combo-mass-selective-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-triple-quadrupole-msms-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-orbitrap-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-ft-icr-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
