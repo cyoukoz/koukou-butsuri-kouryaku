@@ -2836,6 +2836,13 @@
   <p id="progress-combo-flame-photometric-detector-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第251問。He準安定とペニングイオン化の関係の切り分け（E*=19.8eV、Ar余裕4.0400eV、Ne余裕-1.7600eV、Ar100ppbで信号2.0000nA、全電流2.5000nA）と読み出しと電子・質量流量の切り分け（出力25.0000mV=背景5.0000+信号20.0000mV、83.3333pg/s、等価波長62.6263nm）と普遍応答・選択性と純度の切り分け（Ar換算O2 80.0000ppb・CH4 120.0000ppb、NeとHeは盲点、1ppm不純物換算1000.0000ppb）を監査し、罠8つ（背景を無視・Neが見える・応答は等しい・O2は不可視・純度は無視・直線の外挿・DLはノイズ等価・単純和）・感度・不確かさ（検出限界0.1500ppb、RSS=3.8733ppb、クエンチ項が最大）・逆算測定（15.0000mVからAr50.0000ppbへ戻る）・変化と極限（飽和100000ppbで推定50000.0000ppb）・結論監査まで進める。PMとは違い、PMは炎光光度検出器（FPD）で炎中の発光をフィルタで波長選択して測る光学型の監査であり、硫黄は二乗、リンは直線で応答しますが、本問はパルス放電検出器（PDD）でHe準安定によるペニングイオン化の電流を測る監査であり、イオン化エネルギーが19.8 eV未満の種にほぼ普遍的に応答し、低濃度では直線、NeとHeには盲点があります。FIDが有機炭素に応答し、ECDで電流が減少するのとも違い、PDDの選択性はHe準安定のエネルギーで決まり、Heの純度が読みを支配します。</p>
+  <p><a href="content/mechanics/pulsed-discharge-detector-audit-map.html">PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-pulsed-discharge-detector-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3984,6 +3991,8 @@
       p.comboNitrogenPhosphorusDetectorAuditMapDone ? '進捗：組み合わせ問題PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-flame-photometric-detector-audit-map').textContent =
       p.comboFlamePhotometricDetectorAuditMapDone ? '進捗：組み合わせ問題PM：切り分けマップ第250問 炎光光度検出器（FPD）の監査——硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分ける：切り分けマップ→発光と二乗・直線の関係の監査→読み出しと光子・質量流量の監査→選択性・炭素応答とクエンチの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PM：切り分けマップ第250問 炎光光度検出器（FPD）の監査——硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分ける：切り分けマップ→発光と二乗・直線の関係の監査→読み出しと光子・質量流量の監査→選択性・炭素応答とクエンチの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-pulsed-discharge-detector-audit-map').textContent =
+      p.comboPulsedDischargeDetectorAuditMapDone ? '進捗：組み合わせ問題PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4472,6 +4481,7 @@
     document.getElementById('progress-combo-electron-capture-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-nitrogen-phosphorus-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-flame-photometric-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-pulsed-discharge-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
