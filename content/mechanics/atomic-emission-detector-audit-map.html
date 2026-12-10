@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PQ：切り分けマップ第254問 原子発光検出器（AED）の監査——プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分ける：切り分けマップ→プラズマ原子化と励起の監査→光子・光電子・陽極電流の監査→元素選択性と組成式の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PQ：切り分けマップ第254問 原子発光検出器（AED）の監査——プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分ける：切り分けマップ→プラズマ原子化と励起の監査→光子・光電子・陽極電流の監査→元素選択性と組成式の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>原子発光検出器（AED）を監査します。設定は与件・モデル値として明記します。試料はクロロベンゼンC6H5Cl（M=112.56 g/mol、分子あたりCl 1個・C 6個、Clの原子量35.45）、物質量流量は1.0000 fmol/s、Heプラズマが分子を原子化し、Cl発光線の代表波長は479 nm（モデル値）、実効光子収率はYCl=0.0020 光子/Cl原子、C線はYC=0.0010 光子/C原子（モデル値）とします。光学集光効率はε=0.0200、光電子増倍管（PMT）の量子効率はQE=0.2500、利得はG=1.0000×10⁶、背景光電子速度は500.0000 /sとします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、h=6.626×10⁻³⁴ J s、c=3.00×10⁸ m/s、k=8.617×10⁻⁵ eV/Kを使います。求めるものは、(1) プラズマ原子化と励起、(2) 光子・光電子・陽極電流、(3) 元素選択性と組成式、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、信号光電子速度は<strong>6022.0000 /s</strong>、信号陽極電流は<strong>0.9647 nA</strong>、合計は<strong>1.0448 nA</strong>、検出限界は<strong>0.0111 fmol/s</strong>です。核心は、<strong>AEDが直接与えるのはPMTの陽極電流であり、試料流量は背景の引き算、収率とプラズマ温度と自己吸収の固定をして初めて得られる</strong>という切り分けです。PPとは違い、PPは硫黄化学発光検出器（SCD）でSOとオゾンの化学発光の光子を数え、S原子だけが等モル応答で見える監査であり、本問は原子発光検出器（AED）でHeプラズマが分子を原子化し、元素ごとの発光線を波長で選んで測る監査です。ただし両者とも光子→光電子→陽極電流という検出の鎖は共通です。SCDの選択性がSOを生じて発光するかどうかで決まるのとは対照的に、AEDの選択性はどの元素の発光線を選ぶかで決まり、複数元素のチャンネルを比べれば組成式まで監査できます。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「背景は無視できる」</strong>という思い込みです。背景を引かなければ流量を1.0830 fmol/sと8.3029%過大に読みます。2つ目は、<strong>「光電子比がそのまま原子比である」</strong>という思い込みです。光電子比は0.3333、原子比は0.1667と2.0000倍違います。3つ目は、<strong>「質量流量が同じなら応答も同じで、選択性は無限である」</strong>という思い込みです。同質量のクロロホルムは2.7288 nAと応答し、ベンゼンでも漏れで0.0030 fmol/s相当に見えます。</p>
+
+<p><strong>モデルの明記：</strong>光子収率、集光効率、量子効率、利得、背景、励起エネルギー、漏れ係数の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はプラズマ条件、原子化の程度、自己吸収、スペクトルの重なり、汚れなどでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>信号（1.0000 fmol/s）</td><td>光電子6022.0000 /s、信号電流0.9647 nA、合計1.0448 nA</td><td>背景を引いて比を取る</td></tr><tr><td>Cl原子と光子</td><td>6.0220×10⁸ 個/s、光子1204400.0000 /s</td><td>zとYが橋渡し</td></tr><tr><td>選択性と組成式</td><td>Cl線0.9647 nA、ベンゼン0.0000 /s、原子比0.1667</td><td>発光線で元素を選ぶ</td></tr><tr><td>検出限界とRSS</td><td>0.0111 fmol/s、RSS5.9832%</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="sulfur-chemiluminescence-detector-audit-map.html">組み合わせ問題PP：切り分けマップ第253問 硫黄化学発光検出器（SCD）の監査——SO変換・化学発光・光電子増倍とS原子選択性を切り分ける：切り分けマップ→SO変換とオゾン反応の監査→光子・光電子・陽極電流の監査→選択性（S原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PPとは違い、PPは硫黄化学発光検出器（SCD）でSOとオゾンの化学発光の光子を数え、S原子だけが等モル応答で見える監査であり、本問は原子発光検出器（AED）でHeプラズマが分子を原子化し、元素ごとの発光線を波長で選んで測る監査です。ただし両者とも光子→光電子→陽極電流という検出の鎖は共通です。SCDの選択性がSOを生じて発光するかどうかで決まるのとは対照的に、AEDの選択性はどの元素の発光線を選ぶかで決まり、複数元素のチャンネルを比べれば組成式まで監査できます。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でプラズマ原子化と励起を監査します。③で光子・光電子・陽極電流を監査します。④で元素選択性と組成式を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。元素原子流量と光子と光電子という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr><tr><td>②プラズマ原子化と励起の監査</td><td>原子化とボルツマン因子で決まる監査モデル</td><td>温度相対2.2909</td><td>元素原子流量</td></tr><tr><td>③光子・光電子・陽極電流の監査</td><td>YとεとQEと利得</td><td>信号電流0.9647 nA</td><td>光子・光電子</td></tr><tr><td>④元素選択性と組成式の監査</td><td>元素原子の数と収率比</td><td>同質量で2.7288 nA</td><td>光電子</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>1.0830対1.0000 fmol/s</td><td>光電子・背景</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS5.9832%</td><td>光電子</td></tr><tr><td>⑦逆算測定</td><td>背景を引いてYと温度を固定</td><td>1.9901 fmol/s</td><td>背景・光電子</td></tr><tr><td>⑧変化と極限の監査</td><td>利得・集光・流量・温度・自己吸収・低流量</td><td>利得10倍で9.6472 nA</td><td>原子流量・光電子</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.0111 fmol/s</td><td>原子流量・光子・光電子</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicEmissionDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。温度相対2.2909、信号電流0.9647、同質量2.7288、罠1.0830、RSS5.9832、逆算1.9901、利得10倍9.6472、検出限界0.0111と橋渡し量の棒（信号pe・信号I・検出限界・RSS）。"></svg>
+<script type="application/json" id="scene-atomicEmissionDetectorAuditMap-map">{"type": "atomicEmissionDetectorAuditMap", "ndotFmol": 1, "zCl": 1, "zC": 6, "yCl": 0.002, "yC": 0.001, "eps": 0.02, "qe": 0.25, "gain": 1000000, "bgPe": 500, "lambdaNm": 479, "mAnalyte": 112.56, "mCl": 35.45, "eUpperEv": 3, "tPlasma": 6000, "iMeasNa": 2, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② プラズマ原子化と励起の監査：分子流量から元素原子流量へ</h2>
+<p>試料はクロロベンゼンC6H5Cl（M=112.56 g/mol、分子あたりCl 1個・C 6個、Clの原子量35.45）とし、物質量流量を1.0000 fmol/sとすると、質量流量は112.5600 fg/s、うちClは35.4500 fg/sで質量分率は31.4943%です。Heプラズマが分子を原子化すると、Cl原子流量はzCl×1.0000 fmol/s、原子数は6.0220×10⁸ 個/sです。発光する上準位のエネルギーをE=3.0000 eVとするモデルでは、励起のボルツマン因子exp(-E/kT)は5000 Kで9.4627×10⁻⁴、6000 Kで3.0200×10⁻³、7000 Kで6.9185×10⁻³となり、6000 K基準の相対値は0.3133・1.0000・2.2909です。信号光電子は5000 Kで1886.8764 /s、7000 Kで13795.5440 /sへ動きます。対数感度dln(信号)/dlnT=E/kTは6000 Kで5.8025であり、このモデルでは温度が1%上がると信号は約5.8%増えます。プラズマ温度の安定性がそのまま信号の安定性を決めるのが、原子化と励起の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>質量流量</td><td>試料112.5600 fg/s、Cl 35.4500 fg/s</td><td>Cl質量分率31.4943%</td></tr><tr><td>原子化</td><td>Cl原子6.0220×10⁸ 個/s</td><td>zCl×ndot×NAが橋渡し</td></tr><tr><td>励起と温度</td><td>相対値0.3133・1.0000・2.2909、感度5.8025</td><td>5000・6000・7000 K</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicEmissionDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②プラズマ原子化と励起の監査。質量流量112.5600・35.4500fg/sとCl割合31.4943%、温度相対0.3133・1.0000・2.2909、信号pe1886.8764・6022.0000・13795.5440/s。"></svg>
+<script type="application/json" id="scene-atomicEmissionDetectorAuditMap-relation">{"type": "atomicEmissionDetectorAuditMap", "ndotFmol": 1, "zCl": 1, "zC": 6, "yCl": 0.002, "yC": 0.001, "eps": 0.02, "qe": 0.25, "gain": 1000000, "bgPe": 500, "lambdaNm": 479, "mAnalyte": 112.56, "mCl": 35.45, "eUpperEv": 3, "tPlasma": 6000, "iMeasNa": 2, "phase": "relation"}</script>
+<p>② プラズマ原子化と励起の監査を監査します。決め手は原子化で元素原子流量に直すことと、励起の温度感度を分けることです。「温度感度は5.8025」という判定が監査点です。監査の手順は「プラズマ温度を固定したか」です。次の③では、光子・光電子・陽極電流を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：Cl原子流量は6.0220×10⁸ 個/s、Cl質量流量は35.4500 fg/sです。次の③では、光子・光電子・陽極電流を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 112.5600・35.4500fg/s、31.4943%、Cl原子6.0220×10⁸個/s、温度相対2.2909、感度5.8025を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 光子・光電子・陽極電流の監査：発光線の光子から電流へ</h2>
+<p>Cl原子6.0220×10⁸ 個/sに実効光子収率YCl=0.0020を掛けると、Cl発光線（代表波長479 nm）の放出光子は1204400.0000 /sです。集光効率ε=0.0200とPMTの量子効率QE=0.2500を掛けるとε×QE=0.0050となり、信号光電子速度は6022.0000 /s、放出光子の200.0000分の1しか検出されません。背景光電子速度500.0000 /sを加えた合計は6522.0000 /s、信号対背景比S/Bは12.0440です。利得G=1.0000×10⁶では陽極電流は光電子速度×G×eとなり、信号0.9647 nA、背景0.0801 nA、合計1.0448 nAです。代表波長479 nmの光子エネルギーは2.5904 eV、放出光出力は0.4998 pWです。測っているのは増倍された電流であり、利得が変われば電流は変わっても光電子速度は変わりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>光子と光電子</td><td>光子1204400.0000 /s、信号光電子6022.0000 /s</td><td>合計6522.0000 /s、S/B=12.0440</td></tr><tr><td>陽極電流</td><td>信号0.9647 nA、背景0.0801 nA、合計1.0448 nA</td><td>背景を引く</td></tr><tr><td>光子エネルギー</td><td>2.5904 eV、光出力0.4998 pW</td><td>波長479 nm、ε×QE=0.0050</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicEmissionDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③光子・光電子・陽極電流の監査。光電子6022.0000・500.0000・6522.0000/s、陽極電流0.9647・0.0801・1.0448nA、光子2.5904eV・光出力0.4998pW・S/B12.0440。"></svg>
+<script type="application/json" id="scene-atomicEmissionDetectorAuditMap-readout">{"type": "atomicEmissionDetectorAuditMap", "ndotFmol": 1, "zCl": 1, "zC": 6, "yCl": 0.002, "yC": 0.001, "eps": 0.02, "qe": 0.25, "gain": 1000000, "bgPe": 500, "lambdaNm": 479, "mAnalyte": 112.56, "mCl": 35.45, "eUpperEv": 3, "tPlasma": 6000, "iMeasNa": 2, "phase": "readout"}</script>
+<p>③ 光子・光電子・陽極電流の監査を監査します。決め手はYとεとQEと利得を順に分けることです。「信号光電子6022.0000 /s、信号電流0.9647 nA」という判定が監査点です。監査の手順は「背景光電子を引いたか」です。次の④では、元素選択性と組成式を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：信号光電子6022.0000 /s、信号電流0.9647 nA、合計1.0448 nAです。次の④では、元素選択性と組成式を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 光子1204400.0000/s、信号光電子6022.0000/s、信号0.9647・合計1.0448nA、S/B12.0440を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 元素選択性と組成式の監査：発光線を選ぶと元素が見える</h2>
+<p>同じ1.0000 fmol/sでも、応答は選んだ元素の原子数で決まります。Cl線ではクロロベンゼン（Cl 1個）が光電子6022.0000 /sで0.9647 nA、ジクロロベンゼン（Cl 2個）が12044.0000 /sで1.9294 nA、ベンゼン（Cl 0個）が0.0000 /s、クロロホルム（Cl 3個）が18066.0000 /sで2.8942 nAです。C線（YC=0.0010）ではクロロベンゼンとベンゼンがどちらも18066.0000 /s、クロロホルムは3011.0000 /sです。光電子比Cl/Cはクロロベンゼンで0.3333、ジクロロベンゼンで0.6667、クロロホルムで6.0000ですが、これは原子比そのものではありません。収率比YCl/YC=2.0000で割って初めて原子比Cl/C=0.1667（=1/6）となり、組成式が読めます。質量流量が同じ112.56 fg/sでは、クロロベンゼン1.0000 fmol/sで0.9647 nA、ジクロロベンゼン（M=147.00 g/mol）0.7657 fmol/sで9222.2629 /s・1.4774 nA、ベンゼン（M=78.11 g/mol）1.4410 fmol/sでもCl線は0.0000 /s、クロロホルム（M=119.38 g/mol）0.9429 fmol/sで17033.9166 /s・2.7288 nAです。さらにC線からCl線への漏れ係数を0.0010とするモデルでは、ベンゼンでも18.0660 /sの漏れ光電子が入り、クロロベンゼン0.0030 fmol/s相当に見えます。選択性は有限であり、無限ではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>等モルCl線</td><td>クロロ6022.0000、ジクロロ12044.0000、ベンゼン0.0000 /s</td><td>クロロホルム18066.0000 /s</td></tr><tr><td>等モルC線と組成式</td><td>C線18066.0000・18066.0000・3011.0000 /s</td><td>pe比0.3333を収率比2.0000で割り原子比0.1667</td></tr><tr><td>同質量流量と漏れ</td><td>0.9647・1.4774・2.7288 nA、漏れ18.0660 /s</td><td>112.56 fg/sあたり、漏れは0.0030 fmol/s相当</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicEmissionDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④元素選択性と組成式の監査。等モルCl線pe6022.0000・12044.0000・0.0000/s、等モルC線pe18066.0000・18066.0000・3011.0000/s、同質量Cl線I0.9647・1.4774・2.7288nA。"></svg>
+<script type="application/json" id="scene-atomicEmissionDetectorAuditMap-stray">{"type": "atomicEmissionDetectorAuditMap", "ndotFmol": 1, "zCl": 1, "zC": 6, "yCl": 0.002, "yC": 0.001, "eps": 0.02, "qe": 0.25, "gain": 1000000, "bgPe": 500, "lambdaNm": 479, "mAnalyte": 112.56, "mCl": 35.45, "eUpperEv": 3, "tPlasma": 6000, "iMeasNa": 2, "phase": "stray"}</script>
+<p>④ 元素選択性と組成式の監査を監査します。決め手は質量ではなく元素原子の物質量で分け、光電子比を収率比で補正することです。「原子比Cl/Cは0.1667」という判定が監査点です。監査の手順は「収率の違いを補正したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：Cl線で0.9647 nA、原子比Cl/Cは0.1667、同質量では2.7288 nAです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Cl線6022.0000・12044.0000・0.0000/s、C線18066.0000/s、原子比0.1667、同質量2.7288nAを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：背景・収率・原子比の取り違え</h2>
+<p>罠は8つです。①背景を無視して合計光電子から流量を推定すると1.0830 fmol/sとなり、正しい1.0000 fmol/sを8.3029%過大評価します。②YCl=1と仮定すると推定は0.0020 fmol/sまで下がります。③光電子比0.3333をそのまま原子比と思うと、正しい0.1667とは2.0000倍違います。④検出光電子6022.0000 /sを放出光子と思うと、正しい1204400.0000 /sとは200.0000倍違います。⑤質量流量が同じなら応答も同じと思うと0.9647 nAと読みますが、同質量のクロロホルムでは2.7288 nAです。⑥選択性は無限でベンゼンは全く見えないと思うと0.0000 fmol/s相当と読みますが、C線の漏れで0.0030 fmol/s相当に見えます。⑦利得を10倍にすると光電子も10倍の60220.0000 /sになると思いますが、光電子は6022.0000 /sのままです。⑧自己吸収を無視すると、光学的厚さτ=1では見かけの量は0.6321倍となり、正しい1.0000倍を過小評価します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①背景と②Y</td><td>1.0830ではなく1.0000 fmol/s、Y仮定で0.0020 fmol/s</td><td>背景を引く、収率を掛ける</td></tr><tr><td>③原子比と④光子</td><td>原子比は0.1667、放出は1204400.0000 /s</td><td>検出は200.0000分の1</td></tr><tr><td>⑤同質量と⑥漏れ</td><td>同質量で2.7288 nA、漏れは0.0030 fmol/s相当</td><td>元素原子で決まる</td></tr><tr><td>⑦利得と⑧自己吸収</td><td>光電子は6022.0000 /sのまま、τ=1で0.6321倍</td><td>利得は電流だけを変える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicEmissionDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は1.0830対1.0000、0.0020対1.0000、0.3333対0.1667、6022.0000対1204400.0000、0.9647対2.7288、0.0000対0.0030、60220.0000対6022.0000、0.6321対1.0000。"></svg>
+<script type="application/json" id="scene-atomicEmissionDetectorAuditMap-traps">{"type": "atomicEmissionDetectorAuditMap", "ndotFmol": 1, "zCl": 1, "zC": 6, "yCl": 0.002, "yC": 0.001, "eps": 0.02, "qe": 0.25, "gain": 1000000, "bgPe": 500, "lambdaNm": 479, "mAnalyte": 112.56, "mCl": 35.45, "eUpperEv": 3, "tPlasma": 6000, "iMeasNa": 2, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は背景・収率・原子比の切り分けです。「背景を引かなければ1.0830 fmol/sと読む」という判定が監査点です。監査の手順は「Yと背景と収率比を固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：背景を引いて1.0000 fmol/s、検出は放出の200.0000分の1です。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 1.0830対1.0000fmol/s、Y仮定0.0020fmol/s、原子比0.1667、自己吸収0.6321倍を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>1秒計数では合計光電子6522.0000個のショットノイズはσ=80.7589個、信号対ノイズ比は74.5676、相対ショットノイズは1.3411%です。検出限界は背景の3√bgから67.0820 /s、流量換算で0.0111 fmol/s（厳密には0.011139 fmol/s）、Cl質量流量換算で0.3949 fg/sです。100秒計数では6.7082 /s、0.0011 fmol/s（厳密には0.001114 fmol/s）まで下がります。1.0000 fmol/s付近の不確かさとして、校正2.0000%、Y・プラズマ温度の項4.0000%、原子化の項3.0000%、εとQEのドリフト2.0000%、利得1.0000%、ショット1.3411%を置くと、RSSは5.9832%、単純和13.3411%ではなく、最大の項はY・温度の項です。検出限界が小さいことは、読みがその精度で決まることを意味しません。励起のように信号そのものを動かす項が支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>検出限界</td><td>67.0820 /s、0.0111 fmol/s、Cl換算0.3949 fg/s</td><td>100秒で6.7082 /s、0.0011 fmol/s</td></tr><tr><td>不確かさ項</td><td>Y・温度4.0000%、原子化3.0000%、校正・εQE各2.0000%</td><td>利得1.0000%、ショット1.3411%</td></tr><tr><td>RSS</td><td>5.9832%</td><td>単純和13.3411%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicEmissionDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項4.0000・3.0000・2.0000%、RSS5.9832・単純和13.3411・最大項4.0000%、検出限界67.0820・6.7082/s・σ80.7589。"></svg>
+<script type="application/json" id="scene-atomicEmissionDetectorAuditMap-uncertainty">{"type": "atomicEmissionDetectorAuditMap", "ndotFmol": 1, "zCl": 1, "zC": 6, "yCl": 0.002, "yC": 0.001, "eps": 0.02, "qe": 0.25, "gain": 1000000, "bgPe": 500, "lambdaNm": 479, "mAnalyte": 112.56, "mCl": 35.45, "eUpperEv": 3, "tPlasma": 6000, "iMeasNa": 2, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは5.9832%でY・温度項が最大」という判定が監査点です。監査の手順は「背景の平方根を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.0111 fmol/s、RSSは5.9832%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ σ80.7589、SNR74.5676、検出限界67.0820/s・0.0111fmol/s、RSS5.9832%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：背景を引いて収率と温度を固定する</h2>
+<p>測定した合計陽極電流が2.0000 nAであれば、合計光電子速度は12484.3945 /s、背景500.0000 /sを引いた信号は11984.3945 /s、流量は基準の信号6022.0000 /sとの比から1.9901 fmol/sへ戻ります。電流では背景0.0801 nAを引いた信号は1.9199 nAです。往復を確かめると、基準の合計1.0448 nAから背景を引いて1.0000 fmol/sへ戻ります。ただし背景を引かなければ2.0731 fmol/sと読み、Yとプラズマ温度と自己吸収を固定しなければ戻った値は決まりません。逆算は背景の引き算と収率・温度の固定であり、合計電流をそのまま流量と読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流から</td><td>測定2.0000 nA、信号1.9199 nA</td><td>背景0.0801 nAを引く</td></tr><tr><td>光電子へ</td><td>合計12484.3945 /s、信号11984.3945 /s</td><td>背景500.0000 /sを引く</td></tr><tr><td>流量へ</td><td>1.9901 fmol/s</td><td>Yと温度の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicEmissionDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。陽極電流2.0000・0.0801・1.9199nA、光電子12484.3945・11984.3945・500.0000/s、流量1.9901・2.0731・1.0000fmol/s。"></svg>
+<script type="application/json" id="scene-atomicEmissionDetectorAuditMap-inverse">{"type": "atomicEmissionDetectorAuditMap", "ndotFmol": 1, "zCl": 1, "zC": 6, "yCl": 0.002, "yC": 0.001, "eps": 0.02, "qe": 0.25, "gain": 1000000, "bgPe": 500, "lambdaNm": 479, "mAnalyte": 112.56, "mCl": 35.45, "eUpperEv": 3, "tPlasma": 6000, "iMeasNa": 2, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は背景を引くことと、Yと温度の固定です。「2.0000 nAから1.9901 fmol/sへ戻る」という判定が監査点です。監査の手順は「収率と温度を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：2.0000 nAは信号11984.3945 /sで1.9901 fmol/sです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 2.0000nAから信号11984.3945/s、流量1.9901fmol/sへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：利得・集光・流量・温度・自己吸収・低流量極限</h2>
+<p>利得を10倍にすると信号電流は9.6472 nAになりますが、光電子は6022.0000 /sのままです。集光効率εを半分にすると光電子は3011.0000 /s、信号電流は0.4824 nAです。流量を10倍にすると光電子は60220.0000 /sとなり、自己吸収を除けば直線に伸びます。プラズマ温度を6000 Kから7000 Kへ上げると光電子は13795.5440 /sと2.2909倍になります。自己吸収の係数(1-exp(-τ))/τはτ=0.0100で0.9950、0.1000で0.9516、1.0000で0.6321、3.0000で0.3167となり、検量線は曲がって、直線と仮定すると見かけの量を過小評価します。逆に流量を0へ近づけると光電子は背景500.0000 /sへ、合計電流は0.0801 nAへ近づきます。これらは監査モデルであり、実際の収率はプラズマ条件、原子化、自己吸収、漏れでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>利得と集光</td><td>利得10倍で9.6472 nA、ε半分で3011.0000 /s・0.4824 nA</td><td>利得は光電子を変えない</td></tr><tr><td>流量と温度</td><td>流量10倍で60220.0000 /s、7000 Kで13795.5440 /s</td><td>温度で2.2909倍</td></tr><tr><td>自己吸収と極限</td><td>τ=0.1000・1.0000・3.0000で0.9516・0.6321・0.3167</td><td>流量0で500.0000 /s、0.0801 nA</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicEmissionDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。電流0.9647・9.6472・0.4824nA、光電子6022.0000・6022.0000・60220.0000/s、自己吸収0.9516・0.6321・0.3167。"></svg>
+<script type="application/json" id="scene-atomicEmissionDetectorAuditMap-vary">{"type": "atomicEmissionDetectorAuditMap", "ndotFmol": 1, "zCl": 1, "zC": 6, "yCl": 0.002, "yC": 0.001, "eps": 0.02, "qe": 0.25, "gain": 1000000, "bgPe": 500, "lambdaNm": 479, "mAnalyte": 112.56, "mCl": 35.45, "eUpperEv": 3, "tPlasma": 6000, "iMeasNa": 2, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は光電子を変えるものと電流だけを変えるものの区別です。「利得10倍でも光電子は6022.0000 /s」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：利得10倍で9.6472 nA、7000 Kで13795.5440 /sです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 利得10倍で9.6472nA、ε半分で0.4824nA、流量10倍で60220.0000/s、自己吸収0.6321を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：原子流量・光子・光電子が橋渡し量</h2>
+<p>結論を監査します。見出し値は試料1.0000 fmol/s、YCl=0.0020、Cl原子6.0220×10⁸ 個/s、光子1204400.0000 /s、信号光電子6022.0000 /s、合計6522.0000 /s、信号電流0.9647 nA、合計1.0448 nA、検出限界0.0111 fmol/sです。選択性はCl線で0.9647 nA、ベンゼンで0.0000 /sと元素原子で決まり、同質量流量ではクロロホルムが2.7288 nAの応答です。光電子比0.3333を収率比2.0000で割ると原子比Cl/C=0.1667となり組成式が読めます。不確かさのRSSは5.9832%でY・温度項が最大です。AEDが直接与えるのはPMTの陽極電流であり、試料流量は背景の引き算、収率とプラズマ温度と自己吸収の固定をして初めて得られます。SCDのSO化学発光とは対照的に、プラズマ原子化と元素発光線による元素選択性がAEDの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>光電子</td><td>信号6022.0000 /s、合計6522.0000 /s</td><td>背景500.0000 /sを引く</td></tr><tr><td>電流</td><td>信号0.9647 nA、合計1.0448 nA</td><td>背景0.0801 nA</td></tr><tr><td>不確かさと検出限界</td><td>RSS5.9832%、検出限界0.0111 fmol/s</td><td>Yと温度の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-atomicEmissionDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。光電子6022.0000・500.0000・6522.0000/s、電流0.9647・0.0801・1.0448nA、検出限界67.0820/s・σ80.7589・SNR74.5676。"></svg>
+<script type="application/json" id="scene-atomicEmissionDetectorAuditMap-conclusion">{"type": "atomicEmissionDetectorAuditMap", "ndotFmol": 1, "zCl": 1, "zC": 6, "yCl": 0.002, "yC": 0.001, "eps": 0.02, "qe": 0.25, "gain": 1000000, "bgPe": 500, "lambdaNm": 479, "mAnalyte": 112.56, "mCl": 35.45, "eUpperEv": 3, "tPlasma": 6000, "iMeasNa": 2, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は原子流量・光子・光電子の再掲と往復の照合です。「原子流量・光子・光電子が橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分けます。背景の引き算と収率・温度の固定が流量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 信号光電子6022.0000/s、信号0.9647・合計1.0448nA、検出限界0.0111fmol/s、RSS5.9832%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：原子発光検出器（AED）を監査しました。②プラズマ原子化と励起では、Cl原子6.0220×10⁸ 個/sと温度感度5.8025を見ました。③光子・光電子・陽極電流では、信号光電子6022.0000 /sと信号電流0.9647 nAを分けました。④元素選択性と組成式では、ベンゼン0.0000 /sと原子比0.1667、同質量2.7288 nAを見ました。⑤罠では、背景・収率・原子比など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.0111 fmol/sとRSS5.9832%を分けました。⑦逆算では、2.0000 nAから1.9901 fmol/sへ戻る往復を見ました。⑧変化では、利得・集光・流量・温度・自己吸収の限界を見ました。⑨結論監査では、見出し値を往復で確かめました。プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="sulfur-chemiluminescence-detector-audit-map.html">組み合わせ問題PP：切り分けマップ第253問 硫黄化学発光検出器（SCD）の監査——SO変換・化学発光・光電子増倍とS原子選択性を切り分ける：切り分けマップ→SO変換とオゾン反応の監査→光子・光電子・陽極電流の監査→選択性（S原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PPとは違い、PPは硫黄化学発光検出器（SCD）でSOとオゾンの化学発光の光子を数え、S原子だけが等モル応答で見える監査であり、本問は原子発光検出器（AED）でHeプラズマが分子を原子化し、元素ごとの発光線を波長で選んで測る監査です。ただし両者とも光子→光電子→陽極電流という検出の鎖は共通です。SCDの選択性がSOを生じて発光するかどうかで決まるのとは対照的に、AEDの選択性はどの元素の発光線を選ぶかで決まり、複数元素のチャンネルを比べれば組成式まで監査できます。）</p>
+<p>前問：<a href="sulfur-chemiluminescence-detector-audit-map.html">組み合わせ問題PP：切り分けマップ第253問 硫黄化学発光検出器（SCD）の監査——SO変換・化学発光・光電子増倍とS原子選択性を切り分ける：切り分けマップ→SO変換とオゾン反応の監査→光子・光電子・陽極電流の監査→選択性（S原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboAtomicEmissionDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
