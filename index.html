@@ -2941,6 +2941,13 @@
   <p id="progress-combo-tims-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題QC：切り分けマップ第266問 高電場非対称波形イオンモビリティ分離（FAIMS）の監査——alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査dutyの監査→補償電界・CV・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第266問。試料・イオン化の切り分け（分子6.0220×10¹¹個、イオン6.0220×10⁷個・1.0037×10⁶個/s、CCS A=140.0000Å²、B=147.0000Å²）とcounts・走査dutyの切り分け（counts501.8333/s、duty2.0000%、電流80.3937pA、総30110.0000counts）と補償電界・CV・分離の切り分け（EcA=-7231.4255V/m、EcB=+3659.8223V/m、CVA=-14.4629V、CVB=+7.3196V、異性体は2.7228FWHM離れて分離できる）を監査し、罠8つ（alphaなしで分離・Ecの符号反転・CVとEcの混同・DVに比例と読む・走査duty無視・背景を無視・FAIMSだけで精密質量・QBの順序を転用）・感度・不確かさ（検出限界9452.1750fg、RSS=8.5981%、イオン化項が最大）・逆算測定（Ec-7231.4255V/mからa2=+0.0050へ戻る）・変化と極限（DV半分でEcA=-909.4084V/m、差1365.4952V/mはFWHM以下）・結論監査まで進める。QBとは違い、QBのTIMSではCCS/zがEeluteを決め、大きいCCSのBが先に溶出しました（tB=45.3827 ms、tA=57.5074 ms）。本問のFAIMSでは同じm/zの異性体でもalpha(E)の符号と大きさが補償電界Ecを決め、EcA=-7231.4255 V/m（CVA=-14.4629 V）とEcB=+3659.8223 V/m（CVB=+7.3196 V）と符号が逆になります。CCSが違ってもalphaが0ならEc=0で分離しません。countsの鎖はQBと同じイオン化・透過・検出でも、CV走査duty2.0000%によりQBの蓄積duty50.0000%の25.0000分の1、12545.8333 /sから501.8333 /sになり、検出限界も378.0870 fgから9452.1750 fgへ25.0000倍悪くなります。ただしFAIMS単独では精密質量は得られず、FAIMSの後にMSが必要です。本問で新しく橋渡し量になるのはalpha(E)が決める補償電界Ecと補償電圧CVです。</p>
+  <p><a href="content/mechanics/faims-audit-map.html">QC：切り分けマップ第266問 高電場非対称波形イオンモビリティ分離（FAIMS）の監査——alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査dutyの監査→補償電界・CV・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-faims-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -4119,6 +4126,8 @@
       p.comboIonMobilityAuditMapDone ? '進捗：組み合わせ問題QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-tims-audit-map').textContent =
       p.comboTimsAuditMapDone ? '進捗：組み合わせ問題QB：切り分けマップ第265問 捕捉型イオンモビリティ分離（TIMS）の監査——ガス流と電界の捕捉・EeluteとCCS/z・蓄積dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・蓄積dutyの監査→捕捉・溶出・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題QB：切り分けマップ第265問 捕捉型イオンモビリティ分離（TIMS）の監査——ガス流と電界の捕捉・EeluteとCCS/z・蓄積dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・蓄積dutyの監査→捕捉・溶出・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-faims-audit-map').textContent =
+      p.comboFaimsAuditMapDone ? '進捗：組み合わせ問題QC：切り分けマップ第266問 高電場非対称波形イオンモビリティ分離（FAIMS）の監査——alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査dutyの監査→補償電界・CV・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題QC：切り分けマップ第266問 高電場非対称波形イオンモビリティ分離（FAIMS）の監査——alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査dutyの監査→補償電界・CV・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4622,6 +4631,7 @@
     document.getElementById('progress-combo-double-focusing-sector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-ion-mobility-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-tims-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-faims-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
