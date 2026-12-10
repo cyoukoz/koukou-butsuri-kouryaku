@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PE：切り分けマップ第242問 電気化学式一酸化炭素センサの監査——拡散律速電流・オフセット・交差感度を切り分ける：切り分けマップ→拡散と電流の監査→読み出しと感度の監査→オフセット・交差感度・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PE：切り分けマップ第242問 電気化学式一酸化炭素センサの監査——拡散律速電流・オフセット・交差感度を切り分ける：切り分けマップ→拡散と電流の監査→読み出しと感度の監査→オフセット・交差感度・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>電気化学式一酸化炭素（CO）センサを監査します。設定は与件・モデル値として明記します。電極反応はCO+H2O→CO2+2H+ +2e-なので電子数はn=2です。R=8.314 J/(mol・K)、F=96485 C/mol、全圧P=100000 Pa、温度T=300 Kとします。拡散障壁は拡散係数D=2.00×10⁻⁵ m2/s、面積A=2.00×10⁻⁶ m2（2.00 mm2）、長さL=2.00×10⁻³ m（2.00 mm）であり、コンダクタンスはG=DA/L=2.0000×10⁻⁸ m3/sです。電極は到着したCOを全て消費する拡散律速（電極表面濃度c電極=0）とし、モル流量はNdot=Gc、電流はI=nF・Ndotです。読み出しは帰還抵抗Rf=100000 Ωの電流電圧変換で、出力の大きさはV=I・Rfとします（符号は回路の向きで決まるので、ここでは大きさを監査します）。ゼロオフセット電流I0=0.2000 µA、H2への交差感度比0.4000、応答は時定数τ=L2/(2D)の一次遅れ、COのモル質量M=28 g/molを与件とします。求めるものは、(1) 拡散と電流、(2) 読み出しと感度、(3) オフセット・交差感度・圧力温度の分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、感度Sは<strong>0.1547 µA/ppm</strong>、100 ppmでの電流は<strong>15.4735 µA</strong>、出力は<strong>1.5473 V</strong>です。核心は、<strong>電圧ではなく電流自体が濃度に比例し、オフセットと交差感度と圧力温度を切り分けなければ濃度へ戻れない</strong>という切り分けです。PDとは違い、PDはジルコニア式酸素センサでほぼ電流を流さず電圧が分圧比の対数となる電位測定型（E=(RT/(4F)) ln(p_ref/p_sample)）の監査で、本問は電気化学式COセンサで拡散律速により電流自体が濃度に比例する電流測定型（I=nF・Ndot、n=2）の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「電子数はPDと同じ4でよい」</strong>という思い込みです。本問の反応ではn=2であり、n=4では電流が30.9470 µAと2倍になります。2つ目は、<strong>「出力電圧は濃度の対数になる」</strong>という思い込みです。対数になるのはPDの電位測定型であり、本問は拡散律速で電流も出力電圧も濃度に比例します。3つ目は、<strong>「オフセット0.2000 µAは小さいので無視できる」</strong>という思い込みです。濃度換算では1.2925 ppm相当であり、真の濃度10 ppmでは推定が11.2925 ppmへずれます。</p>
+
+<p><strong>モデルの明記：</strong>D、A、L、Rf、I0、交差感度比0.4000、τ=L2/(2D)は本問で与えたモデル値であり、実センサ一般の値ではありません。圧力温度の監査では、このスライスではDを与件のまま固定し、濃度cがP/Tに比例する効果だけを切り分けます（実際のDの温度・圧力依存は別途要ります）。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と100 ppm</td><td>S=0.1547 µA/ppm、I=15.4735 µA、V=1.5473 V</td><td>I=nF・Gc、V=I・Rf</td></tr>
+<tr><td>オフセット</td><td>0.2000 µA、0.0200 V、1.2925 ppm相当</td><td>I0/S</td></tr>
+<tr><td>交差感度</td><td>H2 100 ppmが40.0000 ppm相当、6.1894 µA</td><td>比0.4000（与件）</td></tr>
+<tr><td>不確かさ</td><td>RSS=2.2630 ppm（100 ppm付近）</td><td>独立とみなす</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="zirconia-oxygen-sensor-audit-map.html">組み合わせ問題PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PDとは違い、PDはジルコニア式酸素センサでほぼ電流を流さず電圧が分圧比の対数となる電位測定型（E=(RT/(4F)) ln(p_ref/p_sample)）の監査で、本問は電気化学式COセンサで拡散律速により電流自体が濃度に比例する電流測定型（I=nF・Ndot、n=2）の監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で拡散と電流を監査します。③で読み出しと感度を監査します。④でオフセット・交差感度・圧力温度を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。濃度cと電流Iと出力Vという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②拡散と電流の監査</td><td>I=nF・Gc</td><td>I15.4735 µA</td><td>c・I</td></tr>
+<tr><td>③読み出しと感度の監査</td><td>V=I・Rf</td><td>V1.5473 V</td><td>I・V</td></tr>
+<tr><td>④オフ・交差・P/Tの監査</td><td>推定のずれ</td><td>101.2925 ppm</td><td>I・推定濃度</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>30.9470対15.4735</td><td>I・推定濃度</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS2.2630 ppm</td><td>推定濃度</td></tr>
+<tr><td>⑦逆算測定</td><td>C=(V/Rf-I0)/S</td><td>50.0000 ppm</td><td>V・I・C</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>SはA/Lに比例</td><td>τ0.4000 s</td><td>S・τ・V</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>15.4735 µA</td><td>c・I・V</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalCoSensorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。I15.4735、V1.5473、推定101.2925、罠30.9470、RSS2.2630、逆算50.0000、τ0.4000、結論15.4735と橋渡し量の棒（c・I・V）。"></svg>
+<script type="application/json" id="scene-electrochemicalCoSensorAuditMap-map">{"type": "electrochemicalCoSensorAuditMap", "nElectrons": 2, "rGas": 8.314, "fFaraday": 96485, "pPa": 100000, "tK": 300, "diffD": 2e-05, "areaM2": 2e-06, "lengthM": 0.002, "rfOhm": 100000, "offsetUa": 0.2, "crossRatio": 0.4, "molarMass": 28, "phase": "map"}</script>
+<div class="step" id="step1">
+<h2>② 拡散と電流の監査：電流は濃度に比例する</h2>
+<p>全モル濃度はctot=P/(RT)=40.0930 mol/m3であり、1 ppmあたりのCO濃度は4.0093×10⁻⁵ mol/m3/ppm、100 ppmでは4.0093×10⁻³ mol/m3です。質量濃度では1 ppmあたり1.1226 mg/m3、100 ppmで112.2604 mg/m3です。拡散コンダクタンスG=DA/L=2.0000×10⁻⁸ m3/s、電極表面濃度が0なのでNdot=Gcであり、100 ppmではNdot=8.0186×10⁻¹¹ mol/sです。感度はS=nF・G・(1 ppmあたり濃度)=0.1547 µA/ppm（厳密には0.154735 µA/ppm）であり、電流は濃度0、10、50、100、200、400 ppmで0.0000、1.5473、7.7367、15.4735、30.9470、61.8940 µAと比例します。ppmは100万分の1であり、%（100分の1）とは10000倍違います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>濃度</td><td>ctot=40.0930 mol/m3、1 ppmで4.0093×10⁻⁵、100 ppmで4.0093×10⁻³ mol/m3</td><td>c=ctot×ppm×10⁻⁶</td></tr>
+<tr><td>電流</td><td>10 ppmで1.5473、50 ppmで7.7367、100 ppmで15.4735 µA</td><td>I=S・C</td></tr>
+<tr><td>電流（高濃度）</td><td>200 ppmで30.9470、400 ppmで61.8940 µA、質量濃度100 ppmで112.2604 mg/m3</td><td>比例のまま外挿</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalCoSensorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②拡散と電流の監査。I1.5473・7.7367・15.4735µA、15.4735・30.9470・61.8940µA、質量濃度11.2260・56.1302・112.2604mg/m3。"></svg>
+<script type="application/json" id="scene-electrochemicalCoSensorAuditMap-relation">{"type": "electrochemicalCoSensorAuditMap", "nElectrons": 2, "rGas": 8.314, "fFaraday": 96485, "pPa": 100000, "tK": 300, "diffD": 2e-05, "areaM2": 2e-06, "lengthM": 0.002, "rfOhm": 100000, "offsetUa": 0.2, "crossRatio": 0.4, "molarMass": 28, "phase": "relation"}</script>
+<p>② 拡散と電流の監査を監査します。決め手は電極表面濃度0による拡散律速とn=2であることです。「電流は濃度に比例する」という判定が監査点です。監査の手順は「ppmと%を区別したか、G=DA/Lの単位を言ったか」です。次の③では、読み出しと感度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：Sは0.1547 µA/ppm、100 ppmでIは15.4735 µAです。次の③では、読み出しと感度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② ctot=40.0930mol/m3、G=2.0000×10⁻⁸m3/s、S=0.1547µA/ppm、100ppmで15.4735µA、400ppmで61.8940µAを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ 読み出しと感度の監査：V=I・Rf、応答と電荷</h2>
+<p>出力はV=I・Rfであり、濃度10、50、100、200、400 ppmで0.1547、0.7737、1.5473、3.0947、6.1894 Vです。電圧感度は15.4735 mV/ppmです（電流感度0.1547 µA/ppmとは単位が違うので、数値の偶然の一致に注意します）。応答は与件モデルτ=L2/(2D)=0.1000 sの一次遅れであり、90%到達時間はt90=ln10・τ=0.2303 sです。100 ppmで60 s流すと電荷はQ=0.9284 mC、反応したCOはQ/(nF)=4.8112×10⁻⁹ molです。オフセット込みでは100 ppmの測定電圧は1.5673 V、10 ppmでは0.1747 Vとなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>出力V</td><td>10 ppmで0.1547、100 ppmで1.5473、200 ppmで3.0947 V</td><td>V=I・Rf</td></tr>
+<tr><td>応答</td><td>τ=0.1000、t90=0.2303、2τ=0.2000 s</td><td>一次遅れ（与件）</td></tr>
+<tr><td>オフセット込みV</td><td>オフセット0.0200、10 ppmで0.1747、100 ppmで1.5673 V</td><td>(I+I0)Rf</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalCoSensorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③読み出しと感度の監査。V0.1547・1.5473・3.0947V、τ0.1000・t90 0.2303・2τ0.2000s、オフセット込みV0.0200・0.1747・1.5673V。"></svg>
+<script type="application/json" id="scene-electrochemicalCoSensorAuditMap-readout">{"type": "electrochemicalCoSensorAuditMap", "nElectrons": 2, "rGas": 8.314, "fFaraday": 96485, "pPa": 100000, "tK": 300, "diffD": 2e-05, "areaM2": 2e-06, "lengthM": 0.002, "rfOhm": 100000, "offsetUa": 0.2, "crossRatio": 0.4, "molarMass": 28, "phase": "readout"}</script>
+<p>③ 読み出しと感度の監査を監査します。決め手はRfが電流を電圧へ変えるだけで濃度比例を変えないことです。「V=I・Rf」という判定が監査点です。監査の手順は「電流感度と電圧感度の単位を区別したか、τのモデル式を言ったか」です。次の④では、オフセット・交差感度・圧力温度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：100 ppmでVは1.5473 V、オフセット込みでは1.5673 Vです。次の④では、オフセット・交差感度・圧力温度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ V100=1.5473V、15.4735mV/ppm、τ=0.1000s、t90=0.2303s、Q=0.9284mC、反応量4.8112×10⁻⁹molを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ オフセット・交差感度・圧力温度の監査：ずれの出所を分ける</h2>
+<p>オフセットI0=0.2000 µAは0.0200 V、濃度換算で1.2925 ppm相当です。真の濃度100 ppmでオフセットを無視すると推定は101.2925 ppm、真の濃度10 ppmでは11.2925 ppmとなり、絶対誤差は同じでも相対誤差は低濃度で大きくなります。H2への交差感度比0.4000（与件）では、H2 100 ppmがCO 40.0000 ppm相当の電流6.1894 µA・電圧0.6189 Vを出し、1つの電流だけからはCOとH2を分離できません。圧力温度については、Dを固定するこのスライスでは感度がP/Tに比例するので、真の濃度100 ppmでもP=90000 Paでは未補正推定90.0000 ppm、T=310 Kでは96.7742 ppm、T=290 Kでは103.4483 ppmとなります。温度が上がると同じppmでもモル濃度が下がるので、推定は下がります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>オフセット無視</td><td>真10 ppmで推定11.2925、真100 ppmで推定101.2925 ppm</td><td>ずれ1.2925 ppm</td></tr>
+<tr><td>交差感度</td><td>H2 100 ppmが40.0000 ppm相当、6.1894 µA、0.6189 V</td><td>1電流では分離不可</td></tr>
+<tr><td>圧力温度</td><td>P90 kPaで90.0000、T310 Kで96.7742、T290 Kで103.4483 ppm</td><td>SはP/Tに比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalCoSensorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④オフセット・交差感度・圧力温度の監査。推定11.2925・101.2925ppm、H2等価40.0000ppm、P/T推定90.0000・96.7742・103.4483ppm。"></svg>
+<script type="application/json" id="scene-electrochemicalCoSensorAuditMap-stray">{"type": "electrochemicalCoSensorAuditMap", "nElectrons": 2, "rGas": 8.314, "fFaraday": 96485, "pPa": 100000, "tK": 300, "diffD": 2e-05, "areaM2": 2e-06, "lengthM": 0.002, "rfOhm": 100000, "offsetUa": 0.2, "crossRatio": 0.4, "molarMass": 28, "phase": "stray"}</script>
+<p>④ オフセット・交差感度・圧力温度の監査を監査します。決め手はずれの出所ごとに符号と濃度依存が違うことです。「ずれの出所を分ける」という判定が監査点です。監査の手順は「オフセットの絶対誤差と相対誤差を区別したか、D固定の前提を言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：オフセットは1.2925 ppm相当、H2 100 ppmは40.0000 ppm相当です。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ オフセット1.2925ppm相当、無視推定101.2925ppmと11.2925ppm、H2等価40.0000ppm・6.1894µA、P/T推定90.0000・96.7742・103.4483ppmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：n・ppm・オフセットの取り違え</h2>
+<p>罠を監査します。罠①はn=1で計算することです。100 ppmの電流は7.7367 µAとなり、正しくは15.4735 µAです。罠②はPDのn=4を流用することです。30.9470 µAと2倍になります。罠③はppmを%と誤認することです。10000倍の154734.9852 µA（1.5473×10⁵ µA）となります。罠④はオフセットを無視することです。真の濃度100 ppmで推定101.2925 ppmとなります。罠⑤はオフセット電流0.2000 µAを電圧0.2 Vと取り違えて引くことです。正しい引き算は0.0200 Vであり、0.2 Vを引くと推定88.3672 ppmとなります。罠⑥は交差感度比を1とすることです。H2 100 ppmの電流を15.4735 µAと予測しますが、正しくは6.1894 µAです。罠⑦は温度の符号を逆にし、感度がTに比例するとすることです。T=310 Kでの推定を103.3333 ppmと予測しますが、正しくは96.7742 ppmです。罠⑧は電極表面濃度を外側濃度と等しいとすることです。濃度勾配が消えてNdot=0、電流0.0000 µAとなり、拡散律速の前提そのものが崩れます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①n=1で計算</td><td>7.7367（正15.4735）</td><td>µA、電子数の取り違え</td></tr>
+<tr><td>②n=4を流用</td><td>30.9470（正15.4735）</td><td>µA、PDからの流用</td></tr>
+<tr><td>③ppmを%と誤認</td><td>154734.9852（正15.4735）</td><td>µA、10000倍</td></tr>
+<tr><td>④オフセット無視</td><td>101.2925（正100.0000）</td><td>ppm、ずれ1.2925</td></tr>
+<tr><td>⑤0.2 Vを引く</td><td>88.3672（正100.0000）</td><td>ppm、正しくは0.0200 V</td></tr>
+<tr><td>⑥交差感度=1</td><td>15.4735（正6.1894）</td><td>µA、H2の電流</td></tr>
+<tr><td>⑦温度の符号逆</td><td>103.3333（正96.7742）</td><td>ppm、T=310 K</td></tr>
+<tr><td>⑧電極濃度=外</td><td>0.0000（正15.4735）</td><td>µA、勾配が消える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalCoSensorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①7.7367対15.4735、②30.9470対15.4735、③1.5473×10⁵対15.4735、④101.2925対100.0000、⑤88.3672対100.0000、⑥15.4735対6.1894、⑦103.3333対96.7742、⑧0.0000対15.4735。"></svg>
+<script type="application/json" id="scene-electrochemicalCoSensorAuditMap-traps">{"type": "electrochemicalCoSensorAuditMap", "nElectrons": 2, "rGas": 8.314, "fFaraday": 96485, "pPa": 100000, "tK": 300, "diffD": 2e-05, "areaM2": 2e-06, "lengthM": 0.002, "rfOhm": 100000, "offsetUa": 0.2, "crossRatio": 0.4, "molarMass": 28, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手はn・ppm・オフセットという取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「電流の罠と推定濃度の罠を区別したか、単位を確認したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは7.7367・30.9470 µAや101.2925 ppm、正しい電流は15.4735 µAです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ n=1で7.7367µA、n=4で30.9470µA、ppm誤認で154734.9852µA、オフセット無視で101.2925ppm、0.2V引きで88.3672ppm、交差感度=1で15.4735µA、温度符号逆で103.3333ppm、電極濃度=外で0.0000µAを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：校正が支配的</h2>
+<p>感度と不確かさを監査します。100 ppm付近の不確かさ項（ppm換算）は、校正2%が2.0000 ppm、オフセット残り0.0500 µAが0.3231 ppm、圧力温度の未補正1%が1.0000 ppm、ノイズ0.0200 µAが0.1293 ppmです。独立とみなして二乗和の平方根を取るとRSS=2.2630 ppmであり、単純和3.4524 ppmより小さくなります。支配的なのは校正であり、圧力温度も無視できません。電流の不確かさは感度Sで割って濃度へ換算します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>不確かさ項</td><td>校正2.0000、オフセット残り0.3231、P/T 1.0000 ppm</td><td>100 ppm付近</td></tr>
+<tr><td>RSSと単純和</td><td>ノイズ0.1293、RSS=2.2630、単純和3.4524 ppm</td><td>独立とみなす</td></tr>
+<tr><td>支配項</td><td>校正2.0000、RSS2.2630、ノイズ0.1293 ppm</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalCoSensorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度・不確かさの監査。校正2.0000・オフセット残り0.3231・P/T1.0000ppm、ノイズ0.1293・RSS2.2630・単純和3.4524ppm。"></svg>
+<script type="application/json" id="scene-electrochemicalCoSensorAuditMap-uncertainty">{"type": "electrochemicalCoSensorAuditMap", "nElectrons": 2, "rGas": 8.314, "fFaraday": 96485, "pPa": 100000, "tK": 300, "diffD": 2e-05, "areaM2": 2e-06, "lengthM": 0.002, "rfOhm": 100000, "offsetUa": 0.2, "crossRatio": 0.4, "molarMass": 28, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は校正の不確かさが他の項より大きいことです。「校正が支配的」という判定が監査点です。監査の手順は「RSSと単純和を区別したか、電流から濃度への換算をSで割ったか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは2.2630 ppm、感度は0.1547 µA/ppmです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 校正2.0000ppm、オフセット残り0.3231ppm、P/T1.0000ppm、ノイズ0.1293ppm、RSS=2.2630ppm、単純和3.4524ppmを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：電圧から濃度へ戻る</h2>
+<p>逆算測定を監査します。推定濃度はC=(V/Rf-I0)/Sです。真の濃度50 ppmでは信号電流7.7367 µA、オフセット込みの合計電流7.9367 µA、測定電圧は厳密には0.7936749 V（表示0.7937 V）です。この厳密値から逆算すると50.0000 ppmへ戻ります。表示を丸めた0.7937 Vをそのまま代入すると50.0016 ppmとなり、丸めの分だけずれるので、判定は厳密値から行います。オフセットを引かずに逆算すると51.2925 ppmとなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>測ったVと内訳</td><td>測定0.7937、オフセット0.0200、信号0.7737 V</td><td>表示は小数4桁</td></tr>
+<tr><td>電流の内訳</td><td>合計7.9367、I0 0.2000、信号7.7367 µA</td><td>V/Rfから戻る</td></tr>
+<tr><td>推定濃度</td><td>推定50.0000、無視51.2925、目標50.0000 ppm</td><td>(V/Rf-I0)/S</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalCoSensorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。V測定0.7937・オフセット0.0200・信号0.7737V、I合計7.9367・I0 0.2000・信号7.7367µA、推定50.0000・無視51.2925・目標50.0000ppm。"></svg>
+<script type="application/json" id="scene-electrochemicalCoSensorAuditMap-inverse">{"type": "electrochemicalCoSensorAuditMap", "nElectrons": 2, "rGas": 8.314, "fFaraday": 96485, "pPa": 100000, "tK": 300, "diffD": 2e-05, "areaM2": 2e-06, "lengthM": 0.002, "rfOhm": 100000, "offsetUa": 0.2, "crossRatio": 0.4, "molarMass": 28, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は同じSとI0で直線的に戻る往復であることです。「電圧から濃度へ戻る」という判定が監査点です。監査の手順は「丸めた表示ではなく厳密な値から判定したか、オフセットを引いたか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：V0.7937 V（厳密値0.7936749 V）から50.0000 ppmへ戻ります。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 測定V厳密値0.7936749Vから50.0000ppm、丸めた0.7937V代入では50.0016ppm、オフセット無視では51.2925ppmを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：LとAとRfで効き方が違う</h2>
+<p>変化を監査します。(a) 拡散長Lを2倍にするとGが半分になり感度は0.0774 µA/ppm、V100は0.7737 V、応答τはL2に比例して0.4000 sと4倍になります。(b) 面積Aを2倍にすると感度は0.3095 µA/ppmと2倍になりますが、τは0.1000 sのままです。(c) Rfを2倍にすると電流は不変でV100だけが3.0947 Vと2倍になります。なお感度0.0774 µA/ppmは罠①のn=1、0.3095 µA/ppmは罠②のn=4でも同じ数値になりますが、原因は拡散形状か電子数かで全く違います。極限では濃度0で信号電流は0となり測定はオフセット0.0200 Vだけが残り、Lを大きくするほど感度は下がって応答は遅くなります。モデル上は濃度に比例し続けますが、実際の回路では出力範囲の限界で飽和するので、これはモデルの限界です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度S</td><td>L2倍で0.0774、基準0.1547、A2倍で0.3095 µA/ppm</td><td>SはA/Lに比例</td></tr>
+<tr><td>応答τ</td><td>L2倍で0.4000、基準0.1000、A2倍で0.1000 s</td><td>τはL2に比例</td></tr>
+<tr><td>V100</td><td>L2倍で0.7737、基準1.5473、Rf2倍で3.0947 V</td><td>Rfは電圧だけ変える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalCoSensorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。S0.0774・0.1547・0.3095µA/ppm、τ0.4000・0.1000・0.1000s、V100 0.7737・1.5473・3.0947V。"></svg>
+<script type="application/json" id="scene-electrochemicalCoSensorAuditMap-vary">{"type": "electrochemicalCoSensorAuditMap", "nElectrons": 2, "rGas": 8.314, "fFaraday": 96485, "pPa": 100000, "tK": 300, "diffD": 2e-05, "areaM2": 2e-06, "lengthM": 0.002, "rfOhm": 100000, "offsetUa": 0.2, "crossRatio": 0.4, "molarMass": 28, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はL・A・Rfで感度・応答・電圧への効き方が違うことです。「LとAとRfで効き方が違う」という判定が監査点です。監査の手順は「何を固定した変化かを言ったか、同じ数値でも原因の違いを言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：L2倍でS0.0774 µA/ppm・τ0.4000 s、A2倍でS0.3095 µA/ppmです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ L2倍でS=0.0774µA/ppm・τ=0.4000s、A2倍でS=0.3095µA/ppm・τ不変、Rf2倍でV100=3.0947Vを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：濃度が橋渡し量、n=2と拡散律速が要る</h2>
+<p>結論を監査します。見出し値は感度S=0.1547 µA/ppm、100 ppmで電流15.4735 µA、出力1.5473 Vです。オフセットは1.2925 ppm相当、H2 100 ppmは40.0000 ppm相当の交差感度を持ち、圧力温度の未補正では推定が90.0000 ppmから103.4483 ppmまでずれ、不確かさのRSSは2.2630 ppmです。センサが直接与えるのは電流であり、濃度へ戻るにはn=2・拡散律速・オフセット・交差感度・圧力温度が別に要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流I</td><td>10 ppmで1.5473、100 ppmで15.4735、400 ppmで61.8940 µA</td><td>結論の再掲</td></tr>
+<tr><td>出力V</td><td>10 ppmで0.1547、100 ppmで1.5473、200 ppmで3.0947 V</td><td>同尺度で比べる</td></tr>
+<tr><td>P/T推定</td><td>P90 kPaで90.0000、基準100.0000、T290 Kで103.4483 ppm</td><td>未補正のずれ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrochemicalCoSensorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。I1.5473・15.4735・61.8940µA、V0.1547・1.5473・3.0947V、P/T推定90.0000・100.0000・103.4483ppm。"></svg>
+<script type="application/json" id="scene-electrochemicalCoSensorAuditMap-conclusion">{"type": "electrochemicalCoSensorAuditMap", "nElectrons": 2, "rGas": 8.314, "fFaraday": 96485, "pPa": 100000, "tK": 300, "diffD": 2e-05, "areaM2": 2e-06, "lengthM": 0.002, "rfOhm": 100000, "offsetUa": 0.2, "crossRatio": 0.4, "molarMass": 28, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は濃度・電流・電圧の再掲と往復の照合です。「濃度が橋渡し量、n=2と拡散律速が要る」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：拡散律速電流・オフセット・交差感度を切り分けます。濃度が電流と推定濃度への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ S=0.1547µA/ppm、I100=15.4735µA、V100=1.5473V、オフセット1.2925ppm相当、RSS=2.2630ppmを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：電気化学式一酸化炭素センサを監査しました。②拡散と電流では、I=nF・Gcから15.4735 µAへ進むことを見ました。③読み出しと感度では、V=I・Rfで1.5473 Vとなることを見ました。④オフセット・交差感度・圧力温度では、ずれの出所を分けました。⑤罠では、n・ppm・オフセットなど8つの取り違えを数値で見ました。⑥感度・不確かさでは、RSS=2.2630 ppmで校正が支配的であることを見ました。⑦逆算では、測定電圧の厳密値から50.0000 ppmへ戻る往復を見ました。⑧変化では、LとAとRfで効き方が違うことを見ました。⑨結論監査では、見出し値を往復で確かめました。拡散律速電流・オフセット・交差感度を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="zirconia-oxygen-sensor-audit-map.html">組み合わせ問題PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PDとは違い、PDはジルコニア式酸素センサでほぼ電流を流さず電圧が分圧比の対数となる電位測定型（E=(RT/(4F)) ln(p_ref/p_sample)）の監査で、本問は電気化学式COセンサで拡散律速により電流自体が濃度に比例する電流測定型（I=nF・Ndot、n=2）の監査です。）</p>
+<p>前問：<a href="zirconia-oxygen-sensor-audit-map.html">組み合わせ問題PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboElectrochemicalCoSensorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
