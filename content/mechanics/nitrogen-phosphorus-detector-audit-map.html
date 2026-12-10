@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>窒素リン検出器（NPD）を監査します。設定は与件・モデル値として明記します。背景電流をIbg=10.0000 pA、窒素感度をsN=0.5000 pA/ppb、リン感度をsP=0.4000 pA/ppb、炭素感度をsC=0.0010 pA/ppbとし、電流はI=Ibg+sN cN+sP cP+sC cC、濃度は原子のppbを監査モデルとします。帰還抵抗はRf=100000000 Ω、ノイズはσ_I=0.0500 pA、キャリアは30.0000 mL/min、モル体積は24.0000 L/molとします。求めるものは、(1) 電流と背景の関係、(2) 読み出しと質量流量、(3) 選択性と炭素応答、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、窒素100.0000 ppbの信号は<strong>50.0000 pA</strong>、全電流は<strong>60.0000 pA</strong>、選択性は<strong>500.0000倍</strong>、検出限界は<strong>0.3000 ppb</strong>です。核心は、<strong>NPDが直接与えるのは背景の上のビーズ電離電流であり、濃度は背景の引き算、元素の同定と分子あたりの原子数、流量とビーズ温度の固定をして初めて得られる</strong>という切り分けです。PKとは違い、PKは電子捕獲検出器（ECD）で電子捕獲性の分析物が増えるほど電流が指数関数で減少する電子捕獲型の監査で、本問は窒素リン検出器（NPD）でアルカリビーズの熱イオン化により窒素・リン化合物に選択的に電流が増加する熱イオン化型の監査です。FIDが有機炭素に応答し、TCDが普遍的に応答するのとも違い、NPDの選択性は窒素とリンへの感度で決まります。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「全電流をそのまま感度で割れば濃度になる」</strong>という思い込みです。60.0000 pAを割ると120.0000 ppbとなり、正しい100.0000 ppbではありません。2つ目は、<strong>「NPDは炭素をまったく見ない」</strong>という思い込みです。炭素50000.0000 ppbは窒素100.0000 ppbと同じ信号を作ります。3つ目は、<strong>「読みから窒素かリンか分かる」</strong>という思い込みです。リン100.0000 ppbは窒素換算80.0000 ppbと読めます。</p>
+
+<p><strong>モデルの明記：</strong>I=Ibg+sN cN+sP cP+sC cCと感度、背景電流、ノイズの値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はビーズの状態、温度、流量、汚れなどでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流（窒素100 ppb）</td><td>信号50.0000 pA、全電流60.0000 pA、出力6.0000 mV</td><td>背景を引く</td></tr><tr><td>読み出しと質量流量</td><td>0.0500 mV/ppb、29.1667 pg/s、0.0002489個/原子</td><td>電子1個/原子ではない</td></tr><tr><td>選択性と炭素</td><td>N/C=500.0000倍、P/C=400.0000倍、炭素換算2.0000 ppb</td><td>偽信号に注意</td></tr><tr><td>検出限界とRSS</td><td>0.3000 ppb、RSS2.4515 ppb</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="electron-capture-detector-audit-map.html">組み合わせ問題PK：切り分けマップ第248問 電子捕獲検出器（ECD）の監査——指数減衰の電流・選択性・酸素混入を切り分ける：切り分けマップ→指数減衰の関係の監査→感度と半減濃度の監査→選択性と酸素混入の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PKとは違い、PKは電子捕獲検出器（ECD）で電子捕獲性の分析物が増えるほど電流が指数関数で減少する電子捕獲型の監査で、本問は窒素リン検出器（NPD）でアルカリビーズの熱イオン化により窒素・リン化合物に選択的に電流が増加する熱イオン化型の監査です。FIDが有機炭素に応答し、TCDが普遍的に応答するのとも違い、NPDの選択性は窒素とリンへの感度で決まります。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で電流と背景の関係を監査します。③で読み出しと質量流量を監査します。④で選択性と炭素応答を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。電流と背景と濃度という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②電流と背景の関係の監査</td><td>I=Ibg+sN cNの監査モデル</td><td>全電流60.0000 pA</td><td>電流</td></tr><tr><td>③読み出しと質量流量の監査</td><td>Rfと質量流量</td><td>出力6.0000 mV</td><td>感度</td></tr><tr><td>④選択性と炭素応答の監査</td><td>感度の比</td><td>選択性500.0000倍</td><td>感度</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>120.0000対100.0000 ppb</td><td>電流・背景</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS2.4515 ppb</td><td>感度</td></tr><tr><td>⑦逆算測定</td><td>背景を引いて割る</td><td>50.0000 ppb</td><td>電流・濃度</td></tr><tr><td>⑧変化と極限の監査</td><td>流量・温度・飽和</td><td>推定242.2574 ppb</td><td>信号・濃度</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.3000 ppb</td><td>電流・背景・濃度</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenPhosphorusDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。全電流60.0000、出力6.0000、選択性500.0000、罠120.0000、RSS2.4515、逆算50.0000、推定242.2574、検出限界0.3000と橋渡し量の棒（全電流・信号・検出限界・RSS）。"></svg>
+<script type="application/json" id="scene-nitrogenPhosphorusDetectorAuditMap-map">{"type": "nitrogenPhosphorusDetectorAuditMap", "sNPAPerPpb": 0.5, "sPPAPerPpb": 0.4, "sCPAPerPpb": 0.001, "iBgPA": 10, "rfOhm": 100000000, "sigmaPA": 0.05, "carrierMlMin": 30, "molarVolL": 24, "phase": "map"}</script>
+
+
+<div class="step" id="step1">
+<h2>② 電流と背景の関係の監査：全電流から背景を引く</h2>
+<p>加熱されたアルカリビーズの表面で窒素・リン化合物が熱イオン化し、背景電流に信号が加わります。本問の監査モデルはI=Ibg+sN cN+sP cP+sC cCであり、背景電流Ibg=10.0000 pA、窒素感度sN=0.5000 pA/ppb、リン感度sP=0.4000 pA/ppb、炭素感度sC=0.0010 pA/ppb、濃度は原子のppbです。窒素原子濃度cN=0.0000 ppbでは信号0.0000 pA、全電流10.0000 pAです。cN=10.0000 ppbでは信号5.0000 pA、全電流15.0000 pAです。cN=100.0000 ppbでは信号50.0000 pA、全電流60.0000 pAです。cN=1000.0000 ppbでは信号500.0000 pA、全電流510.0000 pAです。濃度が0へ近づいても全電流は0ではなく背景10.0000 pAへ近づくことが、背景を引く必要の核心です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>監査モデル</td><td>I=Ibg+sN cN+sP cP+sC cC、Ibg=10.0000 pA</td><td>普遍法則ではなく監査モデル</td></tr><tr><td>cN=0、10 ppb</td><td>信号0.0000、5.0000 pA、全電流10.0000、15.0000 pA</td><td>背景が残る</td></tr><tr><td>cN=100、1000 ppb</td><td>信号50.0000、500.0000 pA、全電流60.0000、510.0000 pA</td><td>信号は直線</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenPhosphorusDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②電流と背景の関係の監査。全電流10.0000・15.0000・60.0000pA、信号0.0000・5.0000・50.0000pA、出力電圧1.0000・1.5000・6.0000mV。"></svg>
+<script type="application/json" id="scene-nitrogenPhosphorusDetectorAuditMap-relation">{"type": "nitrogenPhosphorusDetectorAuditMap", "sNPAPerPpb": 0.5, "sPPAPerPpb": 0.4, "sCPAPerPpb": 0.001, "iBgPA": 10, "rfOhm": 100000000, "sigmaPA": 0.05, "carrierMlMin": 30, "molarVolL": 24, "phase": "relation"}</script>
+<p>② 電流と背景の関係の監査を監査します。決め手は全電流と信号を分けることです。「cN=100 ppbで信号50.0000 pA、全電流60.0000 pA」という判定が監査点です。監査の手順は「背景10.0000 pAを引いたか」です。次の③では、読み出しと質量流量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：cN=100.0000 ppbで信号は50.0000 pA、全電流は60.0000 pAです。次の③では、読み出しと質量流量を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 信号0.0000・5.0000・50.0000・500.0000pA、全電流10.0000・15.0000・60.0000・510.0000pAを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 読み出しと質量流量の監査：電圧・感度・電子の割合</h2>
+<p>帰還抵抗Rf=100000000 Ω（100 MΩ）の電流電圧変換では、cN=100.0000 ppbの全電流60.0000 pAが出力6.0000 mVとなり、内訳は背景1.0000 mVと信号5.0000 mVです。窒素感度は0.5000 pA/ppb、電圧では0.0500 mV/ppbです。質量流量の監査として、キャリア30.0000 mL/min、モル体積24.0000 L/mol、100.0000 ppbの窒素原子では物質量流量は1.2500×10⁻¹⁰ mol/min、窒素原子量14 g/molで質量流量は29.1667 pg/sです。信号50.0000 pAの電荷収量は1.7143 C/gです。電子の電荷e=1.602×10⁻¹⁹ C、アボガドロ定数NA=6.02×10²³ /molを与件とすると、電子は窒素原子1個あたり0.0002489個、約4018.3500個の窒素原子に電子1個の割合であり、原子1個が電子1個を出すわけではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>出力電圧</td><td>合計6.0000 mV=背景1.0000+信号5.0000 mV</td><td>Rf=100 MΩ</td></tr><tr><td>感度</td><td>0.5000 pA/ppb、0.0500 mV/ppb</td><td>窒素原子あたり</td></tr><tr><td>質量流量と電子</td><td>29.1667 pg/s、1.7143 C/g、0.0002489個/原子</td><td>約4018.3500原子に電子1個</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenPhosphorusDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③読み出しと質量流量の監査。出力電圧1.0000・5.0000・6.0000mV、感度0.0500・0.0400・0.0001mV/ppb、100ppb信号50.0000・40.0000・0.1000pA。"></svg>
+<script type="application/json" id="scene-nitrogenPhosphorusDetectorAuditMap-readout">{"type": "nitrogenPhosphorusDetectorAuditMap", "sNPAPerPpb": 0.5, "sPPAPerPpb": 0.4, "sCPAPerPpb": 0.001, "iBgPA": 10, "rfOhm": 100000000, "sigmaPA": 0.05, "carrierMlMin": 30, "molarVolL": 24, "phase": "readout"}</script>
+<p>③ 読み出しと質量流量の監査を監査します。決め手は電圧の内訳と電子の割合です。「合計6.0000 mVのうち信号は5.0000 mV」という判定が監査点です。監査の手順は「原子1個に電子1個と主張していないか」です。次の④では、選択性と炭素応答を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：感度は0.0500 mV/ppb、質量流量は29.1667 pg/s、電子は0.0002489個/原子です。次の④では、選択性と炭素応答を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 6.0000mV=1.0000+5.0000mV、0.0500mV/ppb、29.1667pg/s、1.7143C/g、0.0002489個/原子を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 選択性と炭素応答の監査：感度の比が選択性を決める</h2>
+<p>選択性は感度の比であり、窒素対炭素はsN/sC=500.0000倍、リン対炭素はsP/sC=400.0000倍です。炭素50000.0000 ppb（50.0000 ppm）の信号は50.0000 pAとなり、窒素100.0000 ppbとまったく同じ信号です。炭素1000.0000 ppbの信号は1.0000 pA、窒素換算2.0000 ppbです。リン100.0000 ppbの信号は40.0000 pA、窒素換算80.0000 ppbです。選択性が高くても炭素が十分多ければ信号を作り、読みだけでは窒素とリンの量を区別できません。成分の同定は分離や別の手段で決まります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>選択性</td><td>N/C=500.0000倍、P/C=400.0000倍</td><td>感度の比</td></tr><tr><td>炭素応答</td><td>50000 ppbで50.0000 pA、1000 ppbで窒素換算2.0000 ppb</td><td>窒素100 ppbと同じ信号</td></tr><tr><td>リン応答</td><td>100 ppbで40.0000 pA、窒素換算80.0000 ppb</td><td>読みでは区別できない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenPhosphorusDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④選択性と炭素応答の監査。選択性500.0000・400.0000・1.0000倍、信号1.0000・50.0000・50.0000pA、窒素換算2.0000・80.0000・100.0000ppb。"></svg>
+<script type="application/json" id="scene-nitrogenPhosphorusDetectorAuditMap-stray">{"type": "nitrogenPhosphorusDetectorAuditMap", "sNPAPerPpb": 0.5, "sPPAPerPpb": 0.4, "sCPAPerPpb": 0.001, "iBgPA": 10, "rfOhm": 100000000, "sigmaPA": 0.05, "carrierMlMin": 30, "molarVolL": 24, "phase": "stray"}</script>
+<p>④ 選択性と炭素応答の監査を監査します。決め手は感度の比500.0000倍と400.0000倍です。「炭素50000 ppbが窒素100 ppbと同じ信号」という判定が監査点です。監査の手順は「読みから同定していないか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：選択性は500.0000倍と400.0000倍、リン100.0000 ppbは窒素換算80.0000 ppbです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 選択性500.0000・400.0000倍、炭素50000ppbで50.0000pA、窒素換算2.0000・80.0000ppbを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：背景・原子数・換算の取り違え</h2>
+<p>罠は8つです。①背景を無視して全電流60.0000 pAを0.5000 pA/ppbで割ると120.0000 ppbとなりますが、正しくは背景を引いて100.0000 ppbです。②分子濃度と原子濃度を取り違えてはいけません。窒素原子を2個含む分子が50.0000 ppbあれば窒素原子は100.0000 ppbで信号50.0000 pAですが、分子濃度は100.0000 ppbではなく50.0000 ppbです。③炭素を無視できるわけではなく、炭素50000.0000 ppbは真の窒素0.0000 ppbでも窒素100.0000 ppbと読めます。④窒素とリンを読みだけで区別できるわけではなく、リン100.0000 ppbは窒素換算80.0000 ppbです。⑤原子1個が電子1個を出すわけではなく、0.0002489個/原子です。⑥不確かさは単純和4.1000 ppbではなくRSS2.4515 ppbです。⑦ppmとppbの混同に注意し、0.1000 ppmは0.1000 ppbではなく100.0000 ppbで、信号は0.0500 pAではなく50.0000 pAです。⑧検出限界に全電流から作った感度0.6000 pA/ppbを使うと0.2500 ppbとなりますが、正しくは信号感度0.5000 pA/ppbで0.3000 ppbです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①背景と②分子</td><td>120.0000ではなく100.0000 ppb、分子は50.0000 ppb</td><td>原子数で数える</td></tr><tr><td>③炭素と④N/P</td><td>炭素で窒素100.0000 ppb読み、リンは換算80.0000 ppb</td><td>同定は別手段</td></tr><tr><td>⑤電子と⑥RSS</td><td>0.0002489個/原子、RSS2.4515 ppb</td><td>単純和は4.1000 ppb</td></tr><tr><td>⑦単位と⑧DL</td><td>0.1000 ppm=100.0000 ppb、DLは0.3000 ppb</td><td>誤ると0.2500 ppb</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenPhosphorusDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は120.0000対100.0000、100.0000対50.0000、100.0000対0.0000、80.0000対100.0000、1.0000対0.0002489、4.1000対2.4515、0.1000対100.0000、0.2500対0.3000。"></svg>
+<script type="application/json" id="scene-nitrogenPhosphorusDetectorAuditMap-traps">{"type": "nitrogenPhosphorusDetectorAuditMap", "sNPAPerPpb": 0.5, "sPPAPerPpb": 0.4, "sCPAPerPpb": 0.001, "iBgPA": 10, "rfOhm": 100000000, "sigmaPA": 0.05, "carrierMlMin": 30, "molarVolL": 24, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は背景・原子数・元素の切り分けです。「背景を引かないと120.0000 ppbになる」という判定が監査点です。監査の手順は「分子濃度と原子濃度を分けたか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：背景を引いて100.0000 ppb、選択性は500.0000倍です。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 120.0000対100.0000ppb、分子50.0000ppb、換算80.0000ppb、DL0.3000ppbを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>ノイズをσ_I=0.0500 pAとすると、検出限界は3σ/sNから0.3000 ppb、ノイズ等価は0.1000 ppbです。100.0000 ppb付近の不確かさとして、感度が2.0000%ずれると2.0000 ppb、背景が0.5000 pAずれると1.0000 ppb、流量が1.0000%ずれると1.0000 ppb、ノイズ0.0500 pAは0.1000 ppbです。RSSは2.4515 ppbであり、単純和4.1000 ppbではありません。最大の項は感度の項です。検出限界0.3000 ppbは「見えるかどうか」、RSS2.4515 ppbは「100 ppbの読みがどれだけずれるか」であり、別の量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>検出限界</td><td>0.3000 ppb、ノイズ等価0.1000 ppb</td><td>3σと信号感度</td></tr><tr><td>不確かさ項</td><td>感度2.0000、背景1.0000、流量1.0000、ノイズ0.1000 ppb</td><td>感度の項が最大</td></tr><tr><td>RSS</td><td>2.4515 ppb</td><td>単純和4.1000 ppbではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenPhosphorusDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項2.0000・1.0000・1.0000ppb、RSS2.4515・単純和4.1000・最大項2.0000ppb、検出限界0.3000・0.1000・0.2500ppb。"></svg>
+<script type="application/json" id="scene-nitrogenPhosphorusDetectorAuditMap-uncertainty">{"type": "nitrogenPhosphorusDetectorAuditMap", "sNPAPerPpb": 0.5, "sPPAPerPpb": 0.4, "sCPAPerPpb": 0.001, "iBgPA": 10, "rfOhm": 100000000, "sigmaPA": 0.05, "carrierMlMin": 30, "molarVolL": 24, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは2.4515 ppbで感度の項が最大」という判定が監査点です。監査の手順は「単純和にしていないか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.3000 ppb、RSSは2.4515 ppbです。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 検出限界0.3000ppb、項2.0000・1.0000・1.0000・0.1000ppb、RSS2.4515ppbを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：背景を引いて感度で割る</h2>
+<p>測定した全電流が35.0000 pAであれば、背景10.0000 pAを引いた信号は25.0000 pA、窒素原子濃度は25.0000/0.5000から50.0000 ppbへ戻ります。出力電圧は全電流で3.5000 mVです。往復を確かめると、100.0000 ppbの全電流60.0000 pAから背景を引いて100.0000 ppbへ戻ります。ただし戻った値は、元素の同定と分子あたりの原子数、流量とビーズ温度を固定した上での濃度です。④で見たように、同じ信号は炭素やリンでも作れます。逆算は背景の引き算と感度の割り算であり、全電流をそのまま割ることではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>全電流から</td><td>35.0000 pAから信号25.0000 pA</td><td>背景10.0000 pAを引く</td></tr><tr><td>濃度へ</td><td>50.0000 ppb、出力3.5000 mV</td><td>感度0.5000 pA/ppbで割る</td></tr><tr><td>往復</td><td>60.0000 pAから100.0000 ppb</td><td>元素と条件の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenPhosphorusDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。全電流35.0000・60.0000・10.0000pA、信号25.0000・50.0000・0.0000pA、濃度50.0000・100.0000・0.0000ppb。"></svg>
+<script type="application/json" id="scene-nitrogenPhosphorusDetectorAuditMap-inverse">{"type": "nitrogenPhosphorusDetectorAuditMap", "sNPAPerPpb": 0.5, "sPPAPerPpb": 0.4, "sCPAPerPpb": 0.001, "iBgPA": 10, "rfOhm": 100000000, "sigmaPA": 0.05, "carrierMlMin": 30, "molarVolL": 24, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は背景を引くことと、元素と条件の固定です。「35.0000 pAから50.0000 ppbへ戻る」という判定が監査点です。監査の手順は「元素を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：35.0000 pAは信号25.0000 pAで50.0000 ppbです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 35.0000pAから信号25.0000pA、50.0000ppb、3.5000mVへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：流量・ビーズ温度・飽和</h2>
+<p>NPDは質量流量に敏感です。同じ濃度100.0000 ppbでも流量が30.0000 mL/minから60.0000 mL/minへ2倍になると信号は100.0000 pAとなり、補正しなければ推定は200.0000 ppbと出ます。これは濃度敏感型のTCDやECDとの対照です。ビーズ温度の監査モデルとして係数exp[−(Ea/R)(1/T−1/T0)]、Ea=100 kJ/mol、R=8.31 J/(mol K)、T0=800 Kを用いると、T=850 Kで係数は2.4226、信号は121.1287 pA、補正しない推定は242.2574 ppbです。T=750 Kでは係数は0.3668、信号は18.3424 pAです。飽和モデル信号=sN c/(1+c/10000)では、c=100.0000 ppbで49.5050 pA（推定99.0099 ppb）、c=10000.0000 ppbで2500.0000 pA（直線では5000.0000 pA、推定5000.0000 ppb）となり、cを無限大へ近づけると信号は5000.0000 pAへ近づきます。逆にcを0へ近づけると全電流は背景10.0000 pAへ近づき、0にはなりません。これらは監査モデルであり、実検出器の応答は条件でずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>流量2倍</td><td>信号100.0000 pA、推定200.0000 ppb</td><td>質量流量敏感</td></tr><tr><td>ビーズ温度</td><td>850 Kで係数2.4226、信号121.1287 pA、推定242.2574 ppb</td><td>750 Kで係数0.3668</td></tr><tr><td>飽和と極限</td><td>10000 ppbで2500.0000 pA、直線5000.0000 pA</td><td>c→0で全電流10.0000 pA</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenPhosphorusDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。信号100.0000・121.1287・50.0000pA、推定200.0000・242.2574・100.0000ppb、飽和49.5050・2500.0000・5000.0000pA。"></svg>
+<script type="application/json" id="scene-nitrogenPhosphorusDetectorAuditMap-vary">{"type": "nitrogenPhosphorusDetectorAuditMap", "sNPAPerPpb": 0.5, "sPPAPerPpb": 0.4, "sCPAPerPpb": 0.001, "iBgPA": 10, "rfOhm": 100000000, "sigmaPA": 0.05, "carrierMlMin": 30, "molarVolL": 24, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は流量とビーズ温度への敏感さと、飽和の限界です。「流量2倍で推定も200.0000 ppbになる」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：流量2倍で推定200.0000 ppb、850 Kで推定242.2574 ppbです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 推定200.0000・242.2574ppb、係数2.4226・0.3668、飽和2500.0000対直線5000.0000pAを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：電流・背景・濃度が橋渡し量</h2>
+<p>結論を監査します。見出し値はIbg=10.0000 pA、sN=0.5000 pA/ppb、窒素100.0000 ppbで信号50.0000 pA、全電流60.0000 pA、出力6.0000 mV（背景1.0000 mVと信号5.0000 mV）、感度0.0500 mV/ppb、検出限界0.3000 ppbです。選択性は炭素に対して窒素500.0000倍、リン400.0000倍であり、炭素50000.0000 ppbが窒素100.0000 ppbと同じ信号になります。リン100.0000 ppbは窒素換算80.0000 ppbです。不確かさのRSSは2.4515 ppbで感度の項が最大です。NPDが直接与えるのは背景の上のビーズ電離電流であり、濃度は背景の引き算、元素の同定と分子あたりの原子数、流量とビーズ温度の固定をして初めて得られます。ECDの電流減少とは対照的に、電流の増加とN/P選択性がNPDの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流</td><td>100 ppbで信号50.0000 pA、全電流60.0000 pA</td><td>背景10.0000 pAを引く</td></tr><tr><td>選択性</td><td>N/C=500.0000倍、P/C=400.0000倍</td><td>同定は別手段</td></tr><tr><td>不確かさと検出限界</td><td>RSS2.4515 ppb、検出限界0.3000 ppb</td><td>流量と温度の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenPhosphorusDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。電流60.0000・50.0000・10.0000pA、窒素換算80.0000・100.0000・2.0000ppb、不確かさ2.4515・4.1000・0.3000ppb。"></svg>
+<script type="application/json" id="scene-nitrogenPhosphorusDetectorAuditMap-conclusion">{"type": "nitrogenPhosphorusDetectorAuditMap", "sNPAPerPpb": 0.5, "sPPAPerPpb": 0.4, "sCPAPerPpb": 0.001, "iBgPA": 10, "rfOhm": 100000000, "sigmaPA": 0.05, "carrierMlMin": 30, "molarVolL": 24, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は電流・背景・濃度の再掲と往復の照合です。「電流・背景・濃度が橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：背景電流・N/P選択性・質量流量を切り分けます。背景の引き算が濃度への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 100ppbで信号50.0000pA、全電流60.0000pA、検出限界0.3000ppb、RSS2.4515ppbを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：窒素リン検出器（NPD）を監査しました。②電流と背景の関係では、窒素100 ppbで信号50.0000 pA、全電流60.0000 pAと背景の引き算を見ました。③読み出しと質量流量では、出力6.0000 mVの内訳と0.0002489個/原子を分けました。④選択性と炭素応答では、500.0000倍の選択性と炭素50000 ppbの同じ信号を見ました。⑤罠では、背景・原子数・換算など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.3000 ppbとRSS2.4515 ppbを分けました。⑦逆算では、35.0000 pAから50.0000 ppbへ戻る往復を見ました。⑧変化では、流量・ビーズ温度・飽和の限界を見ました。⑨結論監査では、見出し値を往復で確かめました。背景電流・N/P選択性・質量流量を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="electron-capture-detector-audit-map.html">組み合わせ問題PK：切り分けマップ第248問 電子捕獲検出器（ECD）の監査——指数減衰の電流・選択性・酸素混入を切り分ける：切り分けマップ→指数減衰の関係の監査→感度と半減濃度の監査→選択性と酸素混入の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PKとは違い、PKは電子捕獲検出器（ECD）で電子捕獲性の分析物が増えるほど電流が指数関数で減少する電子捕獲型の監査で、本問は窒素リン検出器（NPD）でアルカリビーズの熱イオン化により窒素・リン化合物に選択的に電流が増加する熱イオン化型の監査です。FIDが有機炭素に応答し、TCDが普遍的に応答するのとも違い、NPDの選択性は窒素とリンへの感度で決まります。）</p>
+<p>前問：<a href="electron-capture-detector-audit-map.html">組み合わせ問題PK：切り分けマップ第248問 電子捕獲検出器（ECD）の監査——指数減衰の電流・選択性・酸素混入を切り分ける：切り分けマップ→指数減衰の関係の監査→感度と半減濃度の監査→選択性と酸素混入の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboNitrogenPhosphorusDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
