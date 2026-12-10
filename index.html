@@ -2871,6 +2871,13 @@
   <p id="progress-combo-nitrogen-chemiluminescence-detector-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第256問。EIイオン化とフラグメントの切り分け（分子6.0220×10⁸/s、全イオン60220.0000/s、m/z92イオン18066.0000/s、質量流量92.1400fg/s）とm/z選択・counts・電流の切り分け（信号903.3000counts/s、信号電流14.4709pA、合計14.6311pA、S/B90.3300）と選択性（スキャン/SIM・フラグメント・同位体）の切り分け（スキャン5.9821counts/s、SIM3 301.1000counts/s、キシレン602.2000counts/s、m/z93 70.3277counts/s）を監査し、罠8つ（背景を無視・収率=1と仮定・スキャン=SIM・速度を流量に・M+1=不純物・利得でcounts変化・公称質量=同定・異性体=同応答）・感度・不確かさ（検出限界0.9677fg/s、RSS=8.1359%、η/EI項が最大）・逆算測定（合計2000.0000counts/sから2.2030fmol/sへ戻る）・変化と極限（利得10倍で144.7087pA、countsは不変）・結論監査まで進める。PRとは違い、PRは窒素化学発光検出器（NCD）で燃焼が結合NをNOへ変換し、NOとオゾンの化学発光でN原子を等モル応答で数える監査であり、本問は質量選択検出器（MSD）でEIイオン化とm/z選択、スキャン/SIMのデューティサイクル、フラグメントと同位体の監査です。ただし両者ともcounts→利得→電流という検出の鎖は共通です。NCDの選択性が結合NがNOへ変換されて発光するかどうかで決まるのとは対照的に、MSDの選択性はどのm/zを選ぶかと、そのm/zにどのイオンが入るかで決まります。</p>
+  <p><a href="content/mechanics/mass-selective-detector-audit-map.html">PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-mass-selective-detector-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -4029,6 +4036,8 @@
       p.comboAtomicEmissionDetectorAuditMapDone ? '進捗：組み合わせ問題PQ：切り分けマップ第254問 原子発光検出器（AED）の監査——プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分ける：切り分けマップ→プラズマ原子化と励起の監査→光子・光電子・陽極電流の監査→元素選択性と組成式の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PQ：切り分けマップ第254問 原子発光検出器（AED）の監査——プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分ける：切り分けマップ→プラズマ原子化と励起の監査→光子・光電子・陽極電流の監査→元素選択性と組成式の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-nitrogen-chemiluminescence-detector-audit-map').textContent =
       p.comboNitrogenChemiluminescenceDetectorAuditMapDone ? '進捗：組み合わせ問題PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-mass-selective-detector-audit-map').textContent =
+      p.comboMassSelectiveDetectorAuditMapDone ? '進捗：組み合わせ問題PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4522,6 +4531,7 @@
     document.getElementById('progress-combo-sulfur-chemiluminescence-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-atomic-emission-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-nitrogen-chemiluminescence-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-mass-selective-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
