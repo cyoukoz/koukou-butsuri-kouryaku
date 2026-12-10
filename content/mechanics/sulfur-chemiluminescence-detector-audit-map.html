@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PP：切り分けマップ第253問 硫黄化学発光検出器（SCD）の監査——SO変換・化学発光・光電子増倍とS原子選択性を切り分ける：切り分けマップ→SO変換とオゾン反応の監査→光子・光電子・陽極電流の監査→選択性（S原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PP：切り分けマップ第253問 硫黄化学発光検出器（SCD）の監査——SO変換・化学発光・光電子増倍とS原子選択性を切り分ける：切り分けマップ→SO変換とオゾン反応の監査→光子・光電子・陽極電流の監査→選択性（S原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>硫黄化学発光検出器（SCD）を監査します。設定は与件・モデル値として明記します。試料はチオフェン（M=84.14 g/mol、分子あたりS 1個、Sの原子量32.06）、物質量流量は1.0000 fmol/s、SOへの変換率はη=0.9000、反応はSO+O3→SO2*→SO2+光子とし、基準オゾン量（k't=2.0000、反応分率f=0.8647）での実効光子収率をY=0.0100 光子/SOとします。光学集光効率はε=0.0500、光電子増倍管（PMT）の量子効率はQE=0.2000、利得はG=1.0000×10⁶、背景光電子速度は1000.0000 /s（暗電流と迷光）、代表発光波長は350 nmとします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、h=6.626×10⁻³⁴ J s、c=3.00×10⁸ m/sを使います。求めるものは、(1) SO変換とオゾン反応、(2) 光子・光電子・陽極電流、(3) 選択性（S原子等モル）、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、信号光電子速度は<strong>54198.0000 /s</strong>、信号陽極電流は<strong>8.6825 nA</strong>、合計は<strong>8.8427 nA</strong>、検出限界は<strong>0.0018 fmol/s</strong>です。核心は、<strong>SCDが直接与えるのはPMTの陽極電流であり、試料流量は背景の引き算、変換率と光子収率と消光の固定をして初めて得られる</strong>という切り分けです。POとは違い、POは電解伝導度検出器（ELCD）で燃焼生成物が溶媒中でイオンとなり伝導度を変えAC伝導電流で測る監査であり、本問は硫黄化学発光検出器（SCD）でSOとオゾンの化学発光の光子をPMTの光電子として数える監査です。ただし両者とも応答はヘテロ原子の物質量あたりで決まる等モル応答であり、炭化水素はどちらにも見えません。ELCDの選択性がイオンになるかどうかで決まるのとは対照的に、SCDの選択性はSOを生じて発光するかどうかで決まります。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「背景は無視できる」</strong>という思い込みです。背景を引かなければ流量を1.0185 fmol/sと1.8451%過大に読みます。2つ目は、<strong>「放出された光子がそのまま検出される」</strong>という思い込みです。放出光子は5419800.0000 /s、検出光電子は54198.0000 /sと100.0000倍違います。3つ目は、<strong>「質量流量が同じなら応答も同じで、炭化水素も見える」</strong>という思い込みです。同質量の二硫化炭素は19.1896 nAと応答し、ベンゼンは0.0000 nAで見えません。</p>
+
+<p><strong>モデルの明記：</strong>変換率、光子収率、集光効率、量子効率、利得、背景、消光の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答は燃焼条件、オゾン量、圧力、共存物質による消光、汚れなどでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>信号（1.0000 fmol/s）</td><td>光電子54198.0000 /s、信号電流8.6825 nA、合計8.8427 nA</td><td>背景を引いて比を取る</td></tr><tr><td>SO流量と光子</td><td>0.9000 fmol/s、光子5419800.0000 /s</td><td>ηとYが橋渡し</td></tr><tr><td>選択性</td><td>1S 8.6825、2S 17.3650、炭化水素0.0000 nA</td><td>S原子だけが見える</td></tr><tr><td>検出限界とRSS</td><td>0.0018 fmol/s、RSS5.8470%</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="electrolytic-conductivity-detector-audit-map.html">組み合わせ問題PO：切り分けマップ第252問 電解伝導度検出器（ELCD）の監査——燃焼変換・解離・伝導度とヘテロ原子選択性を切り分ける：切り分けマップ→燃焼変換と解離の監査→濃度・伝導度・セル読み出しの監査→選択性（ヘテロ原子）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（POとは違い、POは電解伝導度検出器（ELCD）で燃焼生成物が溶媒中でイオンとなり伝導度を変えAC伝導電流で測る監査であり、本問は硫黄化学発光検出器（SCD）でSOとオゾンの化学発光の光子をPMTの光電子として数える監査です。ただし両者とも応答はヘテロ原子の物質量あたりで決まる等モル応答であり、炭化水素はどちらにも見えません。ELCDの選択性がイオンになるかどうかで決まるのとは対照的に、SCDの選択性はSOを生じて発光するかどうかで決まります。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でSO変換とオゾン反応を監査します。③で光子・光電子・陽極電流を監査します。④で選択性（S原子等モル）を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。SO流量と光子と光電子という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②SO変換とオゾン反応の監査</td><td>ηと反応分率でSO流量が決まる監査モデル</td><td>反応分率0.8647</td><td>SO流量</td></tr><tr><td>③光子・光電子・陽極電流の監査</td><td>YとεとQEと利得</td><td>信号電流8.6825 nA</td><td>光子・光電子</td></tr><tr><td>④選択性（S原子等モル）の監査</td><td>S原子の数</td><td>同質量で19.1896 nA</td><td>光電子</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>1.0185対1.0000 fmol/s</td><td>光電子・背景</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS5.8470%</td><td>光電子</td></tr><tr><td>⑦逆算測定</td><td>背景を引いてηとYを固定</td><td>2.2850 fmol/s</td><td>背景・光電子</td></tr><tr><td>⑧変化と極限の監査</td><td>利得・集光・流量・消光・低流量</td><td>利得10倍で86.8252 nA</td><td>SO流量・光電子</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.0018 fmol/s</td><td>SO流量・光子・光電子</td></tr>
+</table>
+<svg class="fig" data-scene="scene-sulfurChemiluminescenceDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。反応分率0.8647、信号電流8.6825、同質量19.1896、罠1.0185、RSS5.8470、逆算2.2850、利得10倍86.8252、検出限界0.0018と橋渡し量の棒（信号pe・信号I・検出限界・RSS）。"></svg>
+<script type="application/json" id="scene-sulfurChemiluminescenceDetectorAuditMap-map">{"type": "sulfurChemiluminescenceDetectorAuditMap", "ndotFmol": 1, "zS": 1, "eta": 0.9, "yieldY": 0.01, "eps": 0.05, "qe": 0.2, "gain": 1000000, "bgPe": 1000, "lambdaNm": 350, "mAnalyte": 84.14, "mS": 32.06, "ktBase": 2, "iMeasNa": 20, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② SO変換とオゾン反応の監査：試料流量からSO流量へ</h2>
+<p>試料はチオフェン（M=84.14 g/mol、分子あたりS 1個、Sの原子量32.06）とし、物質量流量を1.0000 fmol/sとすると、質量流量は84.1400 fg/s、うちSは32.0600 fg/sで質量分率は38.1032%です。SOへの変換率をη=0.9000とすると、SOの物質量流量はηz×1.0000=0.9000 fmol/s、分子数は5.4198×10⁸ 個/sです。SO+O3→SO2*→SO2+光子の反応分率はf=1-exp(-k't)で、基準k't=2.0000ではf=0.8647です。オゾンを減らしてk't=0.2000にするとf=0.1813で信号は基準の0.2096倍（光電子11362.1274 /s）、k't=1.0000ではf=0.6321で0.7311倍（39621.9128 /s）です。逆にk't=20.0000まで増やしてもf=1.0000（厳密には0.9999999979）で1.1565倍（62680.9431 /s）が上限であり、オゾンを増やしても信号は最大15.6518%しか増えません。反応は飽和し、ηが試料流量とSO流量をつなぐ橋渡し量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>質量流量</td><td>試料84.1400 fg/s、S 32.0600 fg/s</td><td>S質量分率38.1032%</td></tr><tr><td>変換と反応</td><td>η=0.9000、f=0.8647、SO流量0.9000 fmol/s</td><td>SO分子数5.4198×10⁸ 個/s</td></tr><tr><td>オゾン変化</td><td>k't=0.2000で11362.1274 /s、20.0000で62680.9431 /s</td><td>飽和し最大+15.6518%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-sulfurChemiluminescenceDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②SO変換とオゾン反応の監査。質量流量84.1400・32.0600fg/sとS割合38.1032%、変換0.9000・反応分率0.8647・SO流量0.9000、オゾン変化11362.1274・39621.9128・62680.9431/s。"></svg>
+<script type="application/json" id="scene-sulfurChemiluminescenceDetectorAuditMap-relation">{"type": "sulfurChemiluminescenceDetectorAuditMap", "ndotFmol": 1, "zS": 1, "eta": 0.9, "yieldY": 0.01, "eps": 0.05, "qe": 0.2, "gain": 1000000, "bgPe": 1000, "lambdaNm": 350, "mAnalyte": 84.14, "mS": 32.06, "ktBase": 2, "iMeasNa": 20, "phase": "relation"}</script>
+<p>② SO変換とオゾン反応の監査を監査します。決め手はηと反応分率の飽和を分けることです。「SO流量は0.9000 fmol/s」という判定が監査点です。監査の手順は「オゾンを増やせば比例して増えると思っていないか」です。次の③では、光子・光電子・陽極電流を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：SO流量は0.9000 fmol/s、S質量流量は32.0600 fg/sです。次の③では、光子・光電子・陽極電流を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 84.1400・32.0600fg/s、38.1032%、η=0.9000、f=0.8647、SO流量0.9000fmol/sを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 光子・光電子・陽極電流の監査：光子から電流へ</h2>
+<p>SO分子数5.4198×10⁸ 個/sに実効光子収率Y=0.0100を掛けると、放出光子は5419800.0000 /sです。集光効率ε=0.0500とPMTの量子効率QE=0.2000を掛けると、信号光電子速度は54198.0000 /sとなり、放出光子の100.0000分の1しか検出されません。背景光電子速度1000.0000 /sを加えた合計は55198.0000 /s、信号対背景比S/Bは54.1980です。利得G=1.0000×10⁶では陽極電流は光電子速度×G×eとなり、信号8.6825 nA、背景0.1602 nA、合計8.8427 nAです。代表波長350 nmの光子エネルギーは3.5452 eV、放出光出力は3.0781 pWです。測っているのは増倍された電流であり、利得が変われば電流は変わっても光電子速度は変わりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>光子と光電子</td><td>光子5419800.0000 /s、信号光電子54198.0000 /s</td><td>合計55198.0000 /s、S/B=54.1980</td></tr><tr><td>陽極電流</td><td>信号8.6825 nA、背景0.1602 nA、合計8.8427 nA</td><td>背景を引く</td></tr><tr><td>光子エネルギー</td><td>3.5452 eV、光出力3.0781 pW</td><td>波長350 nm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-sulfurChemiluminescenceDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③光子・光電子・陽極電流の監査。光電子54198.0000・1000.0000・55198.0000/s、陽極電流8.6825・0.1602・8.8427nA、光子3.5452eV・光出力3.0781pW・S/B54.1980。"></svg>
+<script type="application/json" id="scene-sulfurChemiluminescenceDetectorAuditMap-readout">{"type": "sulfurChemiluminescenceDetectorAuditMap", "ndotFmol": 1, "zS": 1, "eta": 0.9, "yieldY": 0.01, "eps": 0.05, "qe": 0.2, "gain": 1000000, "bgPe": 1000, "lambdaNm": 350, "mAnalyte": 84.14, "mS": 32.06, "ktBase": 2, "iMeasNa": 20, "phase": "readout"}</script>
+<p>③ 光子・光電子・陽極電流の監査を監査します。決め手はYとεとQEと利得を順に分けることです。「信号光電子54198.0000 /s、信号電流8.6825 nA」という判定が監査点です。監査の手順は「背景光電子を引いたか」です。次の④では、選択性（S原子等モル）を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：信号光電子54198.0000 /s、信号電流8.6825 nA、合計8.8427 nAです。次の④では、選択性（S原子等モル）を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 光子5419800.0000/s、信号光電子54198.0000/s、信号8.6825・合計8.8427nA、S/B54.1980を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 選択性（S原子等モル）の監査：SOになる原子だけが見える</h2>
+<p>同じ1.0000 fmol/sでも、応答はS原子の数で決まります。S 1個では光電子54198.0000 /sで8.6825 nA、S 2個では2倍の108396.0000 /sで17.3650 nAです。Sを持たない炭化水素も、Sを持たない窒素化合物も、SOを生じないため光電子0.0000 /sで0.0000 nAとなり、SCDには見えません。質量流量が同じ84.14 fg/sでも、二硫化炭素（M=76.14 g/mol、S 2個）は1.1051 fmol/sとなり光電子119785.1253 /sで19.1896 nA、ベンゼン（M=78.11 g/mol、S 0個）は1.0772 fmol/sでも0.0000 nAです。応答を決めるのは質量ではなく、SOになるS原子の物質量流量であり、S原子あたり等モル応答です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>等モル応答</td><td>1S 54198.0000 /s・8.6825 nA、2S 108396.0000 /s・17.3650 nA</td><td>1.0000 fmol/sあたり</td></tr><tr><td>Sなし</td><td>炭化水素0.0000 nA、窒素化合物0.0000 nA</td><td>SOにならないものは不可視</td></tr><tr><td>同質量流量</td><td>二硫化炭素19.1896 nA、ベンゼン0.0000 nA</td><td>84.14 fg/sあたり</td></tr>
+</table>
+<svg class="fig" data-scene="scene-sulfurChemiluminescenceDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④選択性（S原子等モル）の監査。等モル光電子54198.0000・108396.0000・0.0000/s、等モル電流8.6825・17.3650・0.0000nA、同質量比較8.6825・19.1896・0.0000nA。"></svg>
+<script type="application/json" id="scene-sulfurChemiluminescenceDetectorAuditMap-stray">{"type": "sulfurChemiluminescenceDetectorAuditMap", "ndotFmol": 1, "zS": 1, "eta": 0.9, "yieldY": 0.01, "eps": 0.05, "qe": 0.2, "gain": 1000000, "bgPe": 1000, "lambdaNm": 350, "mAnalyte": 84.14, "mS": 32.06, "ktBase": 2, "iMeasNa": 20, "phase": "stray"}</script>
+<p>④ 選択性（S原子等モル）の監査を監査します。決め手は質量ではなくS原子の物質量で分けることです。「炭化水素は0.0000 nAで見えない」という判定が監査点です。監査の手順は「S原子の数を数えたか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：1Sで8.6825 nA、炭化水素は0.0000 nA、同質量では19.1896 nAです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 1S54198.0000/s・8.6825nA、2S108396.0000/s・17.3650nA、炭化水素0.0000nA、同質量19.1896nAを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：背景・収率・利得の取り違え</h2>
+<p>罠は8つです。①背景を無視して合計光電子から流量を推定すると1.0185 fmol/sとなり、正しい1.0000 fmol/sを1.8451%過大評価します。②η=1と仮定すると推定は0.9000 fmol/sに下がります。③Y=1と仮定すると推定は0.0100 fmol/sまで下がります。④検出光電子54198.0000 /sを放出光子と思うと、正しい5419800.0000 /sとは100.0000倍違います。⑤質量流量が同じなら応答も同じと思うと8.6825 nAと読みますが、二硫化炭素では19.1896 nAです。⑥炭化水素も見えると思うと8.6825 nAと読みますが、実際は0.0000 nAです。⑦利得を10倍にすると光電子も10倍の541980.0000 /sになると思いますが、光電子は54198.0000 /sのままです。⑧消光（分母2.0000）を無視すると推定は0.5000 fmol/sとなり、正しい1.0000 fmol/sの半分です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①背景と②η</td><td>1.0185ではなく1.0000 fmol/s、η仮定で0.9000 fmol/s</td><td>背景を引く、変換を掛ける</td></tr><tr><td>③Yと④光子</td><td>Y仮定で0.0100 fmol/s、放出は5419800.0000 /s</td><td>検出は100.0000分の1</td></tr><tr><td>⑤同質量と⑥炭化水素</td><td>同質量で19.1896 nA、炭化水素0.0000 nA</td><td>S原子で決まる</td></tr><tr><td>⑦利得と⑧消光</td><td>光電子は54198.0000 /sのまま、消光無視で0.5000 fmol/s</td><td>利得は電流だけを変える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-sulfurChemiluminescenceDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は1.0185対1.0000、0.9000対1.0000、0.0100対1.0000、54198.0000対5419800.0000、8.6825対19.1896、8.6825対0.0000、541980.0000対54198.0000、0.5000対1.0000。"></svg>
+<script type="application/json" id="scene-sulfurChemiluminescenceDetectorAuditMap-traps">{"type": "sulfurChemiluminescenceDetectorAuditMap", "ndotFmol": 1, "zS": 1, "eta": 0.9, "yieldY": 0.01, "eps": 0.05, "qe": 0.2, "gain": 1000000, "bgPe": 1000, "lambdaNm": 350, "mAnalyte": 84.14, "mS": 32.06, "ktBase": 2, "iMeasNa": 20, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は背景・収率・利得の切り分けです。「背景を引かなければ1.0185 fmol/sと読む」という判定が監査点です。監査の手順は「ηとYと背景を固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：背景を引いて1.0000 fmol/s、検出は放出の100.0000分の1です。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 1.0185対1.0000fmol/s、Y仮定0.0100fmol/s、炭化水素0.0000nA、消光無視0.5000fmol/sを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>1秒計数では合計光電子55198.0000個のショットノイズはσ=234.9425個、信号対ノイズ比は230.6862、相対ショットノイズは0.4335%です。検出限界は背景の3√bgから94.8683 /s、流量換算で0.0018 fmol/s（厳密には0.00175040 fmol/s）、S質量流量換算で0.0561 fg/sです。100秒計数では9.4868 /s、0.0002 fmol/s（厳密には0.00017504 fmol/s）まで下がります。1.0000 fmol/s付近の不確かさとして、校正2.0000%、ηの項3.0000%、Y・消光の項4.0000%、εとQEのドリフト2.0000%、利得1.0000%、ショット0.4335%を置くと、RSSは5.8470%、単純和12.4335%ではなく、最大の項はY・消光の項です。検出限界が小さいことは、読みがその精度で決まることを意味しません。光子収率や消光のように信号そのものを動かす項が支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>検出限界</td><td>94.8683 /s、0.0018 fmol/s、S換算0.0561 fg/s</td><td>100秒で9.4868 /s、0.0002 fmol/s</td></tr><tr><td>不確かさ項</td><td>Y・消光4.0000%、η3.0000%、校正・εQE各2.0000%</td><td>利得1.0000%、ショット0.4335%</td></tr><tr><td>RSS</td><td>5.8470%</td><td>単純和12.4335%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-sulfurChemiluminescenceDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項4.0000・3.0000・2.0000%、RSS5.8470・単純和12.4335・最大項4.0000%、検出限界94.8683・9.4868/s・σ234.9425。"></svg>
+<script type="application/json" id="scene-sulfurChemiluminescenceDetectorAuditMap-uncertainty">{"type": "sulfurChemiluminescenceDetectorAuditMap", "ndotFmol": 1, "zS": 1, "eta": 0.9, "yieldY": 0.01, "eps": 0.05, "qe": 0.2, "gain": 1000000, "bgPe": 1000, "lambdaNm": 350, "mAnalyte": 84.14, "mS": 32.06, "ktBase": 2, "iMeasNa": 20, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは5.8470%でY・消光項が最大」という判定が監査点です。監査の手順は「背景の平方根を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.0018 fmol/s、RSSは5.8470%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ σ234.9425、SNR230.6862、検出限界94.8683/s・0.0018fmol/s、RSS5.8470%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：背景を引いて変換と収率を固定する</h2>
+<p>測定した合計陽極電流が20.0000 nAであれば、合計光電子速度は124843.9451 /s、背景1000.0000 /sを引いた信号は123843.9451 /s、流量は基準の信号54198.0000 /sとの比から2.2850 fmol/sへ戻ります。電流では背景0.1602 nAを引いた信号は19.8398 nAです。往復を確かめると、基準の合計8.8427 nAから背景を引いて1.0000 fmol/sへ戻ります。ただし背景を引かなければ2.3035 fmol/sと読み、ηとYと消光を固定しなければ戻った値は決まりません。逆算は背景の引き算と変換・収率の固定であり、合計電流をそのまま流量と読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流から</td><td>測定20.0000 nA、信号19.8398 nA</td><td>背景0.1602 nAを引く</td></tr><tr><td>光電子へ</td><td>合計124843.9451 /s、信号123843.9451 /s</td><td>背景1000.0000 /sを引く</td></tr><tr><td>流量へ</td><td>2.2850 fmol/s</td><td>ηとYの固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-sulfurChemiluminescenceDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。陽極電流20.0000・0.1602・19.8398nA、光電子124843.9451・123843.9451・1000.0000/s、流量2.2850・2.3035・1.0000fmol/s。"></svg>
+<script type="application/json" id="scene-sulfurChemiluminescenceDetectorAuditMap-inverse">{"type": "sulfurChemiluminescenceDetectorAuditMap", "ndotFmol": 1, "zS": 1, "eta": 0.9, "yieldY": 0.01, "eps": 0.05, "qe": 0.2, "gain": 1000000, "bgPe": 1000, "lambdaNm": 350, "mAnalyte": 84.14, "mS": 32.06, "ktBase": 2, "iMeasNa": 20, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は背景を引くことと、ηとYの固定です。「20.0000 nAから2.2850 fmol/sへ戻る」という判定が監査点です。監査の手順は「変換と収率を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：20.0000 nAは信号123843.9451 /sで2.2850 fmol/sです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 20.0000nAから信号123843.9451/s、流量2.2850fmol/sへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：利得・集光・流量・消光・低流量極限</h2>
+<p>利得を10倍にすると信号電流は86.8252 nAになりますが、光電子は54198.0000 /sのままです。集光効率εを半分にすると光電子は27099.0000 /s、信号電流は4.3413 nAです。流量を10倍にすると光電子は541980.0000 /s、信号電流は86.8252 nAとなり、利得10倍と同じ電流でも光電子は違います。消光の分母（1+Kq[Q]）が1.2500では光電子43358.4000 /sで、無視すれば流量を0.8000 fmol/sと推定し、分母2.0000では27099.0000 /sで0.5000 fmol/s、分母10.0000では5419.8000 /sで0.1000 fmol/sと推定します。逆に流量を0へ近づけると光電子は背景1000.0000 /sへ、合計電流は0.1602 nAへ近づきます。これらは監査モデルであり、実際の変換率や収率は燃焼条件、オゾン量、消光でずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>利得と集光</td><td>利得10倍で86.8252 nA、ε半分で27099.0000 /s・4.3413 nA</td><td>利得は光電子を変えない</td></tr><tr><td>流量10倍</td><td>541980.0000 /s、86.8252 nA</td><td>同じ電流でも光電子は別</td></tr><tr><td>消光と極限</td><td>分母1.2500・2.0000・10.0000で43358.4000・27099.0000・5419.8000 /s</td><td>流量0で1000.0000 /s、0.1602 nA</td></tr>
+</table>
+<svg class="fig" data-scene="scene-sulfurChemiluminescenceDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。電流8.6825・86.8252・4.3413nA、光電子54198.0000・54198.0000・541980.0000/s、消光43358.4000・27099.0000・5419.8000/s。"></svg>
+<script type="application/json" id="scene-sulfurChemiluminescenceDetectorAuditMap-vary">{"type": "sulfurChemiluminescenceDetectorAuditMap", "ndotFmol": 1, "zS": 1, "eta": 0.9, "yieldY": 0.01, "eps": 0.05, "qe": 0.2, "gain": 1000000, "bgPe": 1000, "lambdaNm": 350, "mAnalyte": 84.14, "mS": 32.06, "ktBase": 2, "iMeasNa": 20, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は光電子を変えるものと電流だけを変えるものの区別です。「利得10倍でも光電子は54198.0000 /s」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：利得10倍で86.8252 nA、消光分母2.0000で27099.0000 /sです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 利得10倍で86.8252nA、ε半分で4.3413nA、流量10倍で541980.0000/s、消光27099.0000/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：SO流量・光子・光電子が橋渡し量</h2>
+<p>結論を監査します。見出し値は試料1.0000 fmol/s、η=0.9000、Y=0.0100、SO流量0.9000 fmol/s、光子5419800.0000 /s、信号光電子54198.0000 /s、合計55198.0000 /s、信号電流8.6825 nA、合計8.8427 nA、検出限界0.0018 fmol/sです。選択性は1Sで8.6825 nA、炭化水素で0.0000 nAとS原子で決まり、同質量流量では二硫化炭素が19.1896 nAの応答です。不確かさのRSSは5.8470%でY・消光項が最大です。SCDが直接与えるのはPMTの陽極電流であり、試料流量は背景の引き算、変換率と光子収率と消光の固定をして初めて得られます。ELCDのイオン伝導とは対照的に、SO化学発光によるS原子等モル選択性がSCDの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>光電子</td><td>信号54198.0000 /s、合計55198.0000 /s</td><td>背景1000.0000 /sを引く</td></tr><tr><td>電流</td><td>信号8.6825 nA、合計8.8427 nA</td><td>背景0.1602 nA</td></tr><tr><td>不確かさと検出限界</td><td>RSS5.8470%、検出限界0.0018 fmol/s</td><td>ηとYの固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-sulfurChemiluminescenceDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。光電子54198.0000・1000.0000・55198.0000/s、電流8.6825・0.1602・8.8427nA、検出限界94.8683/s・σ234.9425・SNR230.6862。"></svg>
+<script type="application/json" id="scene-sulfurChemiluminescenceDetectorAuditMap-conclusion">{"type": "sulfurChemiluminescenceDetectorAuditMap", "ndotFmol": 1, "zS": 1, "eta": 0.9, "yieldY": 0.01, "eps": 0.05, "qe": 0.2, "gain": 1000000, "bgPe": 1000, "lambdaNm": 350, "mAnalyte": 84.14, "mS": 32.06, "ktBase": 2, "iMeasNa": 20, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はSO流量・光子・光電子の再掲と往復の照合です。「SO流量・光子・光電子が橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：SO変換・化学発光・光電子増倍とS原子選択性を切り分けます。背景の引き算と変換・収率の固定が流量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 信号光電子54198.0000/s、信号8.6825・合計8.8427nA、検出限界0.0018fmol/s、RSS5.8470%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：硫黄化学発光検出器（SCD）を監査しました。②SO変換とオゾン反応では、SO流量0.9000 fmol/sと反応の飽和を見ました。③光子・光電子・陽極電流では、信号光電子54198.0000 /sと信号電流8.6825 nAを分けました。④選択性では、炭化水素0.0000 nAと同質量19.1896 nAを見ました。⑤罠では、背景・収率・利得など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.0018 fmol/sとRSS5.8470%を分けました。⑦逆算では、20.0000 nAから2.2850 fmol/sへ戻る往復を見ました。⑧変化では、利得・集光・流量・消光の限界を見ました。⑨結論監査では、見出し値を往復で確かめました。SO変換・化学発光・光電子増倍とS原子選択性を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="electrolytic-conductivity-detector-audit-map.html">組み合わせ問題PO：切り分けマップ第252問 電解伝導度検出器（ELCD）の監査——燃焼変換・解離・伝導度とヘテロ原子選択性を切り分ける：切り分けマップ→燃焼変換と解離の監査→濃度・伝導度・セル読み出しの監査→選択性（ヘテロ原子）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（POとは違い、POは電解伝導度検出器（ELCD）で燃焼生成物が溶媒中でイオンとなり伝導度を変えAC伝導電流で測る監査であり、本問は硫黄化学発光検出器（SCD）でSOとオゾンの化学発光の光子をPMTの光電子として数える監査です。ただし両者とも応答はヘテロ原子の物質量あたりで決まる等モル応答であり、炭化水素はどちらにも見えません。ELCDの選択性がイオンになるかどうかで決まるのとは対照的に、SCDの選択性はSOを生じて発光するかどうかで決まります。）</p>
+<p>前問：<a href="electrolytic-conductivity-detector-audit-map.html">組み合わせ問題PO：切り分けマップ第252問 電解伝導度検出器（ELCD）の監査——燃焼変換・解離・伝導度とヘテロ原子選択性を切り分ける：切り分けマップ→燃焼変換と解離の監査→濃度・伝導度・セル読み出しの監査→選択性（ヘテロ原子）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboSulfurChemiluminescenceDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
