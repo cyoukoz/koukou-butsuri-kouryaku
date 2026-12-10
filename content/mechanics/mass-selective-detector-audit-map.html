@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>質量選択検出器（MSD、GC-MS）を監査します。設定は与件・モデル値として明記します。試料はトルエンC7H8（M=92.14 g/mol）、物質量流量は1.0000 fmol/s、分子イオンはm/z 92、基準ピークはm/z 91とします。電子イオン化（EI）は70 eV、イオン化効率はη=1.0000×10⁻⁴ ions/分子、イオン分率はf92=0.3000、f91=0.4500（モデル値）とします。選択したm/zでの四重極透過率はTq=0.1000、検出器収率はε=0.5000、増倍器利得はG=1.0000×10⁵、背景は10.0000 counts/s（モデル値）とします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、me=9.109×10⁻³¹ kg、c=3.00×10⁸ m/s、¹³C存在度p=0.0110を使います。求めるものは、(1) EIイオン化とフラグメント、(2) m/z選択・counts・電流、(3) 選択性（スキャン/SIM・フラグメント・同位体）、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、信号は<strong>903.3000 counts/s</strong>、信号陽極電流は<strong>14.4709 pA</strong>、合計は<strong>14.6311 pA</strong>、検出限界は<strong>0.9677 fg/s</strong>です。核心は、<strong>MSDが直接与えるのは選択したm/zでのcountsと増倍された電流であり、試料流量は背景の引き算と、イオン化効率・分岐分率・透過率の固定をして初めて得られる</strong>という切り分けです。PRとは違い、PRは窒素化学発光検出器（NCD）で燃焼が結合NをNOへ変換し、NOとオゾンの化学発光でN原子を等モル応答で数える監査であり、本問は質量選択検出器（MSD）でEIイオン化とm/z選択、スキャン/SIMのデューティサイクル、フラグメントと同位体の監査です。ただし両者ともcounts→利得→電流という検出の鎖は共通です。NCDの選択性が結合NがNOへ変換されて発光するかどうかで決まるのとは対照的に、MSDの選択性はどのm/zを選ぶかと、そのm/zにどのイオンが入るかで決まります。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「背景は無視できる」</strong>という思い込みです。背景を引かなければ流量を1.0111 fmol/sと1.1071%過大に読みます。2つ目は、<strong>「入った分子はすべて数えられる」</strong>という思い込みです。全体収率は1.5000×10⁻⁶ counts/分子しかなく、収率1と仮定すると流量を1.5000×10⁻⁶ fmol/sと読みます。3つ目は、<strong>「スキャンでもSIMでも感度は同じである」</strong>という思い込みです。m/z 50–200のスキャンでは実効速度は5.9821 counts/sまで下がり、SIM3の301.1000 counts/sとは50.3333倍違います。</p>
+
+<p><strong>モデルの明記：</strong>イオン化効率、イオン分率、四重極透過率、検出器収率、利得、背景、裾の漏れ係数の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はイオン源の状態、チューニング、真空、汚れ、ピーク形状などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>信号（1.0000 fmol/s）</td><td>903.3000 counts/s、信号電流14.4709 pA、合計14.6311 pA</td><td>背景を引いて比を取る</td></tr><tr><td>分子とイオン</td><td>分子6.0220×10⁸ /s、全イオン60220.0000 /s、m/z92イオン18066.0000 /s</td><td>ηとf92が橋渡し</td></tr><tr><td>選択性</td><td>SIM3 301.1000 counts/s、スキャン5.9821 counts/s、m/z93 70.3277 counts/s</td><td>m/zとデューティで決まる</td></tr><tr><td>検出限界とRSS</td><td>0.9677 fg/s、RSS8.1359%</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="nitrogen-chemiluminescence-detector-audit-map.html">組み合わせ問題PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PRとは違い、PRは窒素化学発光検出器（NCD）で燃焼が結合NをNOへ変換し、NOとオゾンの化学発光でN原子を等モル応答で数える監査であり、本問は質量選択検出器（MSD）でEIイオン化とm/z選択、スキャン/SIMのデューティサイクル、フラグメントと同位体の監査です。ただし両者ともcounts→利得→電流という検出の鎖は共通です。NCDの選択性が結合NがNOへ変換されて発光するかどうかで決まるのとは対照的に、MSDの選択性はどのm/zを選ぶかと、そのm/zにどのイオンが入るかで決まります。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でEIイオン化とフラグメントを監査します。③でm/z選択・counts・電流を監査します。④で選択性（スキャン/SIM・フラグメント・同位体）を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。分子流量とイオンとcountsという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr><tr><td>②EIイオン化とフラグメントの監査</td><td>ηとイオン分率で決まる監査モデル</td><td>全イオン60220.0000 /s</td><td>分子流量・イオン</td></tr><tr><td>③m/z選択・counts・電流の監査</td><td>Tqとεと利得</td><td>信号903.3000 counts/s</td><td>イオン・counts</td></tr><tr><td>④選択性の監査</td><td>デューティとフラグメントと同位体</td><td>SIM3/スキャン50.3333倍</td><td>counts</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>1.0111対1.0000 fmol/s</td><td>counts・背景</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS8.1359%</td><td>counts</td></tr><tr><td>⑦逆算測定</td><td>背景を引いて収率を固定</td><td>2.2030 fmol/s</td><td>背景・counts</td></tr><tr><td>⑧変化と極限の監査</td><td>利得・透過率・低流量</td><td>利得10倍で144.7087 pA</td><td>イオン・counts</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.9677 fg/s</td><td>分子流量・イオン・counts</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSelectiveDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。全イオン60220.0000、信号903.3000、SIM比50.3333、罠1.0111、RSS8.1359、逆算2.2030、利得10倍144.7087、検出限界0.9677と橋渡し量の棒（信号counts・信号I・DL・RSS）。"></svg>
+<script type="application/json" id="scene-massSelectiveDetectorAuditMap-map">{"type": "massSelectiveDetectorAuditMap", "ndotFmol": 1, "eta": 0.0001, "f92": 0.3, "f91": 0.45, "tq": 0.1, "epsDet": 0.5, "gain": 100000, "bg": 10, "mAnalyte": 92.14, "eiEv": 70, "p13": 0.011, "measTotCounts": 2000, "measTotPa": 30, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② EIイオン化とフラグメントの監査：分子流量からイオンへ</h2>
+<p>試料はトルエンC7H8（M=92.14 g/mol）とし、物質量流量を1.0000 fmol/sとすると、質量流量は92.1400 fg/s、分子流量は6.0220×10⁸ /sです。EIイオン化効率η=1.0000×10⁻⁴ ions/分子を掛けると全イオンは60220.0000 /sとなり、分子のほとんどはイオン化されません。イオン分率f92=0.3000で分子イオンm/z 92は18066.0000 /s、f91=0.4500で基準ピークm/z 91は27099.0000 /sです。70 eVのEI電子の速さはv=√(2×70e/me)=4.9620×10⁶ m/s、v/c=0.016540であり、非相対論の式で十分です。分子の質量ではなく、イオン化されてどのm/zに入るかが信号を決めるのが、EIイオン化の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分子と質量</td><td>分子6.0220×10⁸ /s、質量流量92.1400 fg/s</td><td>ndot×NAが橋渡し</td></tr><tr><td>全イオンと分岐</td><td>全イオン60220.0000 /s、m/z92 18066.0000 /s、m/z91 27099.0000 /s</td><td>ηとf92・f91</td></tr><tr><td>EI電子</td><td>4.9620×10⁶ m/s、v/c=0.016540</td><td>70 eV、非相対論でよい</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSelectiveDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②EIイオン化とフラグメントの監査。分子・全イオン・m/z92イオンの流量、分率η・f92・f91、m/z92・91イオンと透過イオン。"></svg>
+<script type="application/json" id="scene-massSelectiveDetectorAuditMap-relation">{"type": "massSelectiveDetectorAuditMap", "ndotFmol": 1, "eta": 0.0001, "f92": 0.3, "f91": 0.45, "tq": 0.1, "epsDet": 0.5, "gain": 100000, "bg": 10, "mAnalyte": 92.14, "eiEv": 70, "p13": 0.011, "measTotCounts": 2000, "measTotPa": 30, "phase": "relation"}</script>
+<p>② EIイオン化とフラグメントの監査を監査します。決め手は分子流量をイオン流量に直すことと、分岐分率を分けることです。「全イオンは60220.0000 /s」という判定が監査点です。監査の手順は「ηと分率を固定したか」です。次の③では、m/z選択・counts・電流を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：分子は6.0220×10⁸ /s、全イオンは60220.0000 /s、m/z92イオンは18066.0000 /sです。次の③では、m/z選択・counts・電流を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10⁸/s、全イオン60220.0000/s、m/z92 18066.0000・m/z91 27099.0000/sを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ m/z選択・counts・電流の監査：選んだイオンから電流へ</h2>
+<p>m/z 92イオン18066.0000 /sに四重極透過率Tq=0.1000を掛けると透過イオンは1806.6000 /s、検出器収率ε=0.5000を掛けると信号は903.3000 counts/sです。背景10.0000 counts/sを加えた合計は913.3000 counts/s、信号対背景比S/Bは90.3300、背景の割合は1.0949%です。利得G=1.0000×10⁵では陽極電流はcounts×G×eとなり、信号14.4709 pA、背景0.1602 pA、合計14.6311 pAです。全体収率は903.3000/6.0220×10⁸=1.5000×10⁻⁶ counts/分子、つまり666666.6667分子に1 countしか得られません。m/z 92でΔm=1の単位分解能はR=92.0000、Δm=0.5000ではR=184.0000であり、M=92のz=2イオンはm/z 46.0000に現れます。測っているのは増倍された電流であり、利得が変われば電流は変わってもcountsは変わりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>透過とcounts</td><td>透過1806.6000 /s、信号903.3000 counts/s、合計913.3000 counts/s</td><td>S/B=90.3300</td></tr><tr><td>陽極電流</td><td>信号14.4709 pA、背景0.1602 pA、合計14.6311 pA</td><td>背景を引く</td></tr><tr><td>収率と分解能</td><td>1.5000×10⁻⁶ counts/分子、R=92.0000・184.0000、z=2でm/z 46.0000</td><td>666666.6667分子に1 count</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSelectiveDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③m/z選択・counts・電流の監査。counts903.3000・10.0000・913.3000/s、陽極電流14.4709・0.1602・14.6311pA、分解能92.0000・184.0000とz=2のm/z46.0000。"></svg>
+<script type="application/json" id="scene-massSelectiveDetectorAuditMap-readout">{"type": "massSelectiveDetectorAuditMap", "ndotFmol": 1, "eta": 0.0001, "f92": 0.3, "f91": 0.45, "tq": 0.1, "epsDet": 0.5, "gain": 100000, "bg": 10, "mAnalyte": 92.14, "eiEv": 70, "p13": 0.011, "measTotCounts": 2000, "measTotPa": 30, "phase": "readout"}</script>
+<p>③ m/z選択・counts・電流の監査を監査します。決め手はTqとεと利得を順に分けることです。「信号903.3000 counts/s、信号電流14.4709 pA」という判定が監査点です。監査の手順は「背景countsを引いたか」です。次の④では、選択性（スキャン/SIM・フラグメント・同位体）を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：信号903.3000 counts/s、信号電流14.4709 pA、合計14.6311 pAです。次の④では、選択性（スキャン/SIM・フラグメント・同位体）を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 透過1806.6000/s、信号903.3000・合計913.3000counts/s、信号14.4709・合計14.6311pAを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 選択性（スキャン/SIM・フラグメント・同位体）の監査：どのm/zをどれだけ見るか</h2>
+<p>選択性は3つの切り分けで決まります。第一にデューティサイクルです。m/z 50–200のスキャン（151質量）ではデューティは0.6623%、実効速度は5.9821 counts/sです。SIM3イオンではデューティ33.3333%で301.1000 counts/s、SIM1イオンでは903.3000 counts/sとなり、SIM3はスキャンの50.3333倍です。ピーク幅3.0000 s（モデル値）では、スキャン周期0.5000 sでピークあたり6.0000点、SIM周期0.1500 sで20.0000点が得られ、ピーク全体で集まるcounts（トップハットモデル）はスキャン17.9464、SIM3 903.3000、SIM1 2709.9000です。第二にフラグメントの漏れです。同じ1.0000 fmol/sでもm/z 92チャンネルの応答はトルエン903.3000（相対1.0000）、ベンゼン0.0000（0.0000）、キシレン（f92=0.2000）602.2000（0.6667）、エチルベンゼン（0.2500）752.7500（0.8333）、クロロベンゼン（0.0500）150.5500（0.1667）counts/sであり、フラグメントイオンがチャンネルに入ります。質量流量が同じ92.14 fg/sでは、トルエン1.0000 fmol/sで903.3000、ベンゼン（M=78.11）1.1796 fmol/sで0.0000、キシレン（M=106.17）0.8679 fmol/sで522.6213、クロロベンゼン（M=112.56）0.8186 fmol/sで123.2381 counts/sです。公称m/zだけでは化合物は同定できず、異性体は同じMとこのモデルではほぼ同じスペクトルを持ちます。第三に同位体です。m/z 91は1354.9500 counts/sで比91/92は1.5000、存在度感度の裾係数1.0000×10⁻⁴（モデル値）ではm/z 92へ0.1355 counts/sが漏れ、0.000150 fmol/s相当で背景10.0000 counts/sに対して無視できます。C7のM+1同位体（p=0.0110）ではP0=0.925495、P1=0.072056、P1/P0=0.077856（近似7p=0.0770）となり、m/z 93は70.3277 counts/sです。これは不純物ではなく同位体ピークです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>スキャンとSIM</td><td>スキャン5.9821、SIM3 301.1000、SIM1 903.3000 counts/s</td><td>デューティ0.6623・33.3333%</td></tr><tr><td>等モルm/z92応答</td><td>トルエン903.3000、ベンゼン0.0000、キシレン602.2000 counts/s</td><td>エチルベンゼン752.7500、クロロベンゼン150.5500</td></tr><tr><td>同位体と裾</td><td>m/z91 1354.9500、m/z93 70.3277、裾0.1355 counts/s</td><td>P1/P0=0.077856</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSelectiveDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④選択性（スキャン/SIM・フラグメント・同位体）の監査。実効速度5.9821・301.1000・903.3000counts/s、等モル応答903.3000・0.0000・602.2000counts/s、m/z91 1354.9500・m/z93 70.3277・裾0.1355counts/s。"></svg>
+<script type="application/json" id="scene-massSelectiveDetectorAuditMap-stray">{"type": "massSelectiveDetectorAuditMap", "ndotFmol": 1, "eta": 0.0001, "f92": 0.3, "f91": 0.45, "tq": 0.1, "epsDet": 0.5, "gain": 100000, "bg": 10, "mAnalyte": 92.14, "eiEv": 70, "p13": 0.011, "measTotCounts": 2000, "measTotPa": 30, "phase": "stray"}</script>
+<p>④ 選択性（スキャン/SIM・フラグメント・同位体）の監査を監査します。決め手はデューティとフラグメントと同位体を分けることです。「SIM3はスキャンの50.3333倍」という判定が監査点です。監査の手順は「どのm/zをどれだけ見たか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：スキャン5.9821、SIM3 301.1000、SIM1 903.3000 counts/s、m/z93は70.3277 counts/sです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ スキャン5.9821・SIM3 301.1000・SIM1 903.3000counts/s、キシレン602.2000、m/z93 70.3277counts/sを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：背景・収率・デューティの取り違え</h2>
+<p>罠は8つです。①背景を無視して合計countsから流量を推定すると1.0111 fmol/sとなり、正しい1.0000 fmol/sを1.1071%過大評価します。②ηの鎖を無視して全体収率1と仮定すると流量は1.5000×10⁻⁶ fmol/sとなり、正しい1.0000 fmol/sとは666666.6667倍違います。③スキャンのデューティを無視すると感度を151.0000倍過大評価し、903.3000 counts/sと読むところ実際は5.9821 counts/sです。④スキャンの実効速度をSIM1の速度と読むと流量は0.006623 fmol/sとなり、正しい1.0000 fmol/sとは151.0000倍違います。⑤M+1同位体ピーク70.3277 counts/sを不純物と読むのは誤りで、不純物としてのcountsは0.0000 counts/sです。⑥利得を10倍にするとcountsも10倍の9033.0000 counts/sになると思いますが、countsは903.3000 counts/sのままです。⑦公称質量で同定でき、キシレンのフラグメントはm/z 92に入らないと思うと0.0000 counts/sと読みますが、実際は602.2000 counts/sが入ります。⑧異性体は同じ応答だと思い、エチルベンゼンもキシレンと同じ602.2000 counts/sと読むのは誤りで、このモデルでは752.7500 counts/sです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①背景と②収率</td><td>1.0111ではなく1.0000 fmol/s、収率仮定で1.5000×10⁻⁶ fmol/s</td><td>背景を引く、鎖を掛ける</td></tr><tr><td>③④デューティ</td><td>実際は5.9821 counts/s、流量換算0.006623 fmol/s</td><td>151.0000倍の取り違え</td></tr><tr><td>⑤同位体と⑥利得</td><td>M+1は70.3277 counts/s、countsは903.3000 counts/sのまま</td><td>利得は電流だけを変える</td></tr><tr><td>⑦公称質量と⑧異性体</td><td>キシレン602.2000、エチルベンゼン752.7500 counts/s</td><td>m/zだけでは同定できない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSelectiveDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は1.0111対1.0000、1.5000×10⁻⁶対1.0000、903.3000対5.9821、0.0066対1.0000、70.3277対0.0000、9033.0000対903.3000、0.0000対602.2000、602.2000対752.7500。"></svg>
+<script type="application/json" id="scene-massSelectiveDetectorAuditMap-traps">{"type": "massSelectiveDetectorAuditMap", "ndotFmol": 1, "eta": 0.0001, "f92": 0.3, "f91": 0.45, "tq": 0.1, "epsDet": 0.5, "gain": 100000, "bg": 10, "mAnalyte": 92.14, "eiEv": 70, "p13": 0.011, "measTotCounts": 2000, "measTotPa": 30, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は背景・収率・デューティの切り分けです。「背景を引かなければ1.0111 fmol/sと読む」という判定が監査点です。監査の手順は「ηと背景とデューティを固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：背景を引いて1.0000 fmol/s、全体収率は1.5000×10⁻⁶ counts/分子です。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 1.0111対1.0000fmol/s、収率仮定1.5000×10⁻⁶fmol/s、デューティ151.0000倍、M+1 70.3277counts/sを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は903.3000 counts/s per fmol/s、電流換算で14.4709 pA per fmol/sです。1秒計数では合計913.3000 countsのショットノイズはσ=30.2209 counts、信号対ノイズ比は29.8900、相対ショットノイズは3.3456%です。検出限界は背景のショットノイズ√10.0000の3倍から9.4868 counts/s、流量換算で0.010502 fmol/s、質量換算で0.9677 fg/sです。100秒計数では0.9487 counts/s、0.001050 fmol/sまで下がります。1.0000 fmol/s付近の不確かさとして、校正2.0000%、η/EI 5.0000%、f92/フラグメント4.0000%、Tqチューニング3.0000%、利得1.0000%、ショット3.3456%を置くと、RSSは8.1359%、単純和18.3456%ではなく、最大の項はη/EIの項です。検出限界が小さいことは、読みがその精度で決まることを意味しません。ηのように信号そのものを動かす項が支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>903.3000 counts/s per fmol/s、9.4868 counts/s、0.9677 fg/s</td><td>100秒で0.9487 counts/s</td></tr><tr><td>不確かさ項</td><td>η/EI 5.0000%、f92 4.0000%、ショット3.3456%、Tq 3.0000%</td><td>校正2.0000%、利得1.0000%</td></tr><tr><td>RSS</td><td>8.1359%</td><td>単純和18.3456%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSelectiveDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項5.0000・4.0000・3.3456%、RSS8.1359・単純和18.3456・最大項5.0000%、検出限界9.4868・0.9487counts/s・σ30.2209。"></svg>
+<script type="application/json" id="scene-massSelectiveDetectorAuditMap-uncertainty">{"type": "massSelectiveDetectorAuditMap", "ndotFmol": 1, "eta": 0.0001, "f92": 0.3, "f91": 0.45, "tq": 0.1, "epsDet": 0.5, "gain": 100000, "bg": 10, "mAnalyte": 92.14, "eiEv": 70, "p13": 0.011, "measTotCounts": 2000, "measTotPa": 30, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは8.1359%でη/EI項が最大」という判定が監査点です。監査の手順は「背景の平方根を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.9677 fg/s、RSSは8.1359%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度903.3000counts/s per fmol/s、σ30.2209、検出限界9.4868counts/s・0.9677fg/s、RSS8.1359%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：背景を引いて収率の鎖を固定する</h2>
+<p>測定した合計が2000.0000 counts/sであれば、背景10.0000 counts/sを引いた信号は1990.0000 counts/s、感度903.3000 counts/s per fmol/sで割ると流量は2.2030 fmol/sへ戻ります。測定した合計電流が30.0000 pAであれば、合計countsは1872.6592 counts/s、背景を引いた信号は1862.6592 counts/s（信号電流29.8398 pA）、流量は2.0621 fmol/sへ戻ります。往復を確かめると、基準の合計913.3000 counts/sから背景を引いて1.0000 fmol/sへ戻ります。ただし背景を引かなければ過大に読み、ηとf92とTqとεを固定しなければ戻った値は決まりません。逆算は背景の引き算と収率の鎖の固定であり、合計countsをそのまま流量と読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>countsから</td><td>合計2000.0000、信号1990.0000 counts/s</td><td>背景10.0000 counts/sを引く</td></tr><tr><td>電流から</td><td>合計30.0000 pA、合計1872.6592、信号1862.6592 counts/s</td><td>信号電流29.8398 pA</td></tr><tr><td>流量へ</td><td>2.2030 fmol/s、電流からは2.0621 fmol/s</td><td>収率の鎖の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSelectiveDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。counts2000.0000・10.0000・1990.0000/s、電流から1872.6592・1862.6592・10.0000/s、流量2.2030・2.0621・1.0000fmol/s。"></svg>
+<script type="application/json" id="scene-massSelectiveDetectorAuditMap-inverse">{"type": "massSelectiveDetectorAuditMap", "ndotFmol": 1, "eta": 0.0001, "f92": 0.3, "f91": 0.45, "tq": 0.1, "epsDet": 0.5, "gain": 100000, "bg": 10, "mAnalyte": 92.14, "eiEv": 70, "p13": 0.011, "measTotCounts": 2000, "measTotPa": 30, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は背景を引くことと、収率の鎖の固定です。「合計2000.0000 counts/sから2.2030 fmol/sへ戻る」という判定が監査点です。監査の手順は「収率の鎖を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：合計2000.0000 counts/sは信号1990.0000 counts/sで2.2030 fmol/sです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 合計2000.0000counts/sから信号1990.0000counts/s、流量2.2030fmol/sへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：利得・透過率・低流量極限</h2>
+<p>利得を10倍にすると信号電流は144.7087 pAになりますが、countsは903.3000 counts/sのままです。Tqを半分にしてもηを半分にしてもcountsは451.6500 counts/sとなり、どちらが原因かはcountsだけでは区別できません。流量を10倍にするとcountsは9033.0000 counts/sです。逆に流量を0へ近づけるとcountsは背景10.0000 counts/sへ、合計電流は0.1602 pAへ近づきます。これらは監査モデルであり、実際の収率はイオン源の状態、チューニング、真空、汚れでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>利得</td><td>利得10倍で144.7087 pA、counts903.3000 counts/sのまま</td><td>利得はcountsを変えない</td></tr><tr><td>半分と10倍</td><td>Tq半分・η半分で451.6500 counts/s、流量10倍で9033.0000 counts/s</td><td>原因はcountsだけでは分からない</td></tr><tr><td>極限</td><td>流量0で10.0000 counts/s、0.1602 pA</td><td>背景だけが残る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSelectiveDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。電流14.4709・144.7087・0.1602pA、counts903.3000・9033.0000・451.6500/s、Tq半分・η半分451.6500と背景10.0000counts/s。"></svg>
+<script type="application/json" id="scene-massSelectiveDetectorAuditMap-vary">{"type": "massSelectiveDetectorAuditMap", "ndotFmol": 1, "eta": 0.0001, "f92": 0.3, "f91": 0.45, "tq": 0.1, "epsDet": 0.5, "gain": 100000, "bg": 10, "mAnalyte": 92.14, "eiEv": 70, "p13": 0.011, "measTotCounts": 2000, "measTotPa": 30, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はcountsを変えるものと電流だけを変えるものの区別です。「利得10倍でもcountsは903.3000 counts/s」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：利得10倍で144.7087 pA、Tq半分で451.6500 counts/sです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 利得10倍で144.7087pA、Tq半分・η半分で451.6500counts/s、流量10倍で9033.0000counts/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：分子流量・イオン・countsが橋渡し量</h2>
+<p>結論を監査します。見出し値は試料1.0000 fmol/s、分子6.0220×10⁸ /s、全イオン60220.0000 /s、m/z92イオン18066.0000 /s、信号903.3000 counts/s、合計913.3000 counts/s、信号電流14.4709 pA、合計14.6311 pA、検出限界0.9677 fg/sです。選択性はSIM3で301.1000 counts/s、スキャンで5.9821 counts/sとデューティで決まり、m/z93の70.3277 counts/sは同位体ピークです。不確かさのRSSは8.1359%でη/EI項が最大です。MSDが直接与えるのは選択したm/zでのcountsと増倍された電流であり、試料流量は背景の引き算と、イオン化効率・分岐分率・透過率の固定をして初めて得られます。NCDの燃焼変換とNO化学発光によるN原子等モル応答とは対照的に、EIイオン化とm/z選択、スキャン/SIMのデューティサイクル、フラグメントと同位体の監査がMSDの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>信号903.3000 counts/s、合計913.3000 counts/s</td><td>背景10.0000 counts/sを引く</td></tr><tr><td>電流</td><td>信号14.4709 pA、合計14.6311 pA</td><td>背景0.1602 pA</td></tr><tr><td>不確かさと検出限界</td><td>RSS8.1359%、検出限界0.9677 fg/s</td><td>収率の鎖の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-massSelectiveDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。counts903.3000・10.0000・913.3000/s、電流14.4709・0.1602・14.6311pA、検出限界9.4868counts/s・σ30.2209・SNR29.8900。"></svg>
+<script type="application/json" id="scene-massSelectiveDetectorAuditMap-conclusion">{"type": "massSelectiveDetectorAuditMap", "ndotFmol": 1, "eta": 0.0001, "f92": 0.3, "f91": 0.45, "tq": 0.1, "epsDet": 0.5, "gain": 100000, "bg": 10, "mAnalyte": 92.14, "eiEv": 70, "p13": 0.011, "measTotCounts": 2000, "measTotPa": 30, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は分子流量・イオン・countsの再掲と往復の照合です。「分子流量・イオン・countsが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分けます。背景の引き算と収率の鎖の固定が流量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 信号903.3000counts/s、信号14.4709・合計14.6311pA、検出限界0.9677fg/s、RSS8.1359%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：質量選択検出器（MSD）を監査しました。②EIイオン化とフラグメントでは、全イオン60220.0000 /sとm/z92イオン18066.0000 /sを見ました。③m/z選択・counts・電流では、信号903.3000 counts/sと信号電流14.4709 pAを分けました。④選択性では、スキャン5.9821 counts/sとSIM3 301.1000 counts/s、m/z93 70.3277 counts/sを見ました。⑤罠では、背景・収率・デューティなど8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.9677 fg/sとRSS8.1359%を分けました。⑦逆算では、合計2000.0000 counts/sから2.2030 fmol/sへ戻る往復を見ました。⑧変化では、利得・透過率と低流量極限を見ました。⑨結論監査では、見出し値を往復で確かめました。EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="nitrogen-chemiluminescence-detector-audit-map.html">組み合わせ問題PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PRとは違い、PRは窒素化学発光検出器（NCD）で燃焼が結合NをNOへ変換し、NOとオゾンの化学発光でN原子を等モル応答で数える監査であり、本問は質量選択検出器（MSD）でEIイオン化とm/z選択、スキャン/SIMのデューティサイクル、フラグメントと同位体の監査です。ただし両者ともcounts→利得→電流という検出の鎖は共通です。NCDの選択性が結合NがNOへ変換されて発光するかどうかで決まるのとは対照的に、MSDの選択性はどのm/zを選ぶかと、そのm/zにどのイオンが入るかで決まります。）</p>
+<p>前問：<a href="nitrogen-chemiluminescence-detector-audit-map.html">組み合わせ問題PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboMassSelectiveDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
