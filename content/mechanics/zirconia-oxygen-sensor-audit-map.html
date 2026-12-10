@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>ジルコニア式酸素センサを監査します。設定は与件・モデル値として明記します。固体電解質ジルコニアでは酸素がO2+4e-⇌2O2-と反応するので電子数はn=4であり、ネルンスト電圧はE=(RT/(4F)) ln(p_ref/p_sample)です。p_refとp_sampleは全圧ではなく酸素の分圧（単位atm）です。R=8.314 J/(mol・K)、F=96485 C/mol、動作温度T=1000 K（モデル値）、参照側は空気でp_ref=0.210 atm、試料側はp_sample=0.0100 atmとします。求めるものは、(1) ネルンスト電圧と分圧、(2) 係数と感度、(3) 圧力・参照漏れの分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、係数k=RT/(4F)は<strong>21.5422 mV</strong>、電圧Eは<strong>65.5857 mV</strong>です。核心は、<strong>電圧そのものが分圧の比の対数であり、n=4と絶対温度と参照分圧0.210 atmを切り分けなければ分圧へ戻れない</strong>という切り分けです。PCとは違い、PCはNDIR式CO2センサで透過率T=exp(-a c L)の指数関数を参照チャネルとの比で割ってドリフトを消すことの監査で、本問はジルコニア式酸素センサで電圧自体が分圧比の対数となり、n=4と絶対温度が入り、参照は1 atmではなく空気の酸素分圧0.210 atmであることの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「電子数は2でよい」</strong>という思い込みです。O2+4e-⇌2O2-なのでn=4であり、n=2では131.1715 mVと2倍になります。2つ目は、<strong>「参照は大気圧だから1 atm」</strong>という思い込みです。入るのは全圧ではなく酸素分圧0.210 atmであり、1.00 atmとすると99.2055 mVとなります。3つ目は、<strong>「圧力が上がれば電圧も上がる」</strong>という思い込みです。両側が同じ倍率で変われば分圧比は不変で、Eは65.5857 mVのままです。</p>
+
+<p><strong>モデルの明記：</strong>E=(RT/(4F)) ln(p_ref/p_sample)は理想的なネルンスト式であり、T=1000 K、p_ref=0.210 atm、p_sample=0.0100 atmは本問で与えたモデル値です。実際のセンサでは電極反応や漏れ電流などで、とくに極端に小さい分圧では式のまま無限に電圧が伸びることはありません。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>係数と電圧</td><td>k=21.5422 mV、E=65.5857 mV</td><td>k=RT/(4F)、E=k ln(21)</td></tr>
+<tr><td>10倍あたり</td><td>49.6028 mV/decade</td><td>k ln10</td></tr>
+<tr><td>参照漏れ</td><td>E=58.3374 mV、推定p=0.0140 atm</td><td>p_ref実際0.150 atm</td></tr>
+<tr><td>不確かさ</td><td>RSS=2.9345 %（p_sampleの相対）</td><td>独立とみなす</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="ndir-co2-sensor-audit-map.html">組み合わせ問題PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PCとは違い、PCはNDIR式CO2センサで透過率T=exp(-a c L)の指数関数を参照チャネルとの比で割ってドリフトを消すことの監査で、本問はジルコニア式酸素センサで電圧自体が分圧比の対数となり、n=4と絶対温度が入り、参照は1 atmではなく空気の酸素分圧0.210 atmであることの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でネルンスト電圧と分圧を監査します。③で係数と感度を監査します。④で圧力・参照漏れを監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。分圧比とEとTという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ネルンスト電圧の監査</td><td>E=k ln(p_ref/p_sample)</td><td>E65.5857 mV</td><td>分圧比・E</td></tr>
+<tr><td>③係数と感度の監査</td><td>k=RT/(4F)</td><td>49.6028 mV/decade</td><td>k・E</td></tr>
+<tr><td>④圧力・参照漏れの監査</td><td>比が不変か</td><td>63.5325 mV</td><td>分圧比・E</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>131.1715対65.5857</td><td>E・分圧比</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS2.9345 %</td><td>E・p_sample</td></tr>
+<tr><td>⑦逆算測定</td><td>p_sample=p_ref exp(-E/k)</td><td>0.0100 atm</td><td>E・p_sample</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>EはTに比例</td><td>72.1443 mV</td><td>T・E</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>65.5857 mV</td><td>分圧比・E・T</td></tr>
+</table>
+<svg class="fig" data-scene="scene-zirconiaOxygenSensorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。E65.5857、49.6028、63.5325、罠131.1715、RSS2.9345、逆算0.0100、変化72.1443、結論65.5857と橋渡し量の棒（分圧比・E・T）。"></svg>
+<script type="application/json" id="scene-zirconiaOxygenSensorAuditMap-map">{"type": "zirconiaOxygenSensorAuditMap", "rGas": 8.314, "fFaraday": 96485, "tK": 1000, "pRefAtm": 0.21, "pSampleAtm": 0.01, "phase": "map"}</script>
+<div class="step" id="step1">
+<h2>② ネルンスト電圧と分圧の監査：電圧は分圧比の対数</h2>
+<p>モデルはE=(RT/(4F)) ln(p_ref/p_sample)です。k=RT/(4F)=21.5422 mV、p_ref/p_sample=0.210/0.0100=21、ln21=3.0445なのでE=65.5857 mVです。p_sampleを変えると、0.21 atmで0.0000 mV、0.10 atmで15.9830 mV、0.05 atmで30.9149 mV、0.0100 atmで65.5857 mV、0.001 atmで115.1885 mV、1e-4 atmで164.7913 mV、1e-6 atmで263.9968 mV、1e-10 atmで462.4079 mV、1e-15 atmで710.4217 mV、1e-20 atmで958.4356 mVです。0.0100 atmから1e-15 atmへの跳ね上がりは644.8360 mVであり、これがリーン/リッチの切り替わりで電圧が大きく跳ぶ理由ですが、極端な分圧での値は理想モデルの外挿であることに注意します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>E（リーン側）</td><td>p0.21で0.0000、0.10で15.9830、0.05 atmで30.9149 mV</td><td>E=k ln(p_ref/p)</td></tr>
+<tr><td>E（基準付近）</td><td>p0.0100で65.5857、0.001で115.1885、1e-4 atmで164.7913 mV</td><td>10倍で49.6028 mV増</td></tr>
+<tr><td>E（リッチ側）</td><td>p1e-6で263.9968、1e-15で710.4217、跳ね上がり644.8360 mV</td><td>理想モデルの外挿</td></tr>
+</table>
+<svg class="fig" data-scene="scene-zirconiaOxygenSensorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②ネルンスト電圧と分圧の監査。E0.0000・15.9830・30.9149mV、65.5857・115.1885・164.7913mV、263.9968・710.4217・644.8360mV。"></svg>
+<script type="application/json" id="scene-zirconiaOxygenSensorAuditMap-relation">{"type": "zirconiaOxygenSensorAuditMap", "rGas": 8.314, "fFaraday": 96485, "tK": 1000, "pRefAtm": 0.21, "pSampleAtm": 0.01, "phase": "relation"}</script>
+<p>② ネルンスト電圧と分圧の監査を監査します。決め手はn=4と分圧比の自然対数であることです。「電圧は分圧比の対数」という判定が監査点です。監査の手順は「分圧と全圧を区別したか、極端な分圧は理想モデルの外挿と言ったか」です。次の③では、係数と感度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：kは21.5422 mV、Eは65.5857 mVです。次の③では、係数と感度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② k=21.5422mV、ln21=3.0445、E=65.5857mV、p0.10で15.9830mV、0.001で115.1885mV、1e-15で710.4217mV、跳ね上がり644.8360mVを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div><div class="step" id="step2">
+<h2>③ 係数と感度の監査：10倍あたり49.6028 mV</h2>
+<p>係数k=RT/(4F)=21.5422 mVは分圧比がe倍になるごとの電圧であり、10倍あたりではk ln10=49.6028 mV/decadeです。分圧比は21、ln(比)=3.0445、log10(比)=1.3222であり、底を取り違えるとln10倍だけずれます。感度はdE/dp_sample=-k/p_sample=-2154.2209 mV/atm（p_sample=0.0100 atm）であり、p_sampleが+0.001 atm増えると微分近似で-2.1542 mV、+1 %増えると微分近似で-0.2154 mV（厳密には-0.2144 mV）です。温度感度はdE/dT=E/T=0.0656 mV/Kです。分圧が小さいほど同じ絶対変化でも電圧は大きく動きます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>係数</td><td>k=21.5422、10倍あたり49.6028、E=65.5857 mV</td><td>k=RT/(4F)</td></tr>
+<tr><td>比と対数</td><td>ln(比)=3.0445、log10(比)=1.3222、分圧比21</td><td>底でln10倍違う</td></tr>
+<tr><td>感度</td><td>+0.001 atmで-2.1542、+1%で-0.2154、dE/dT=0.0656 mV/K</td><td>微分近似</td></tr>
+</table>
+<svg class="fig" data-scene="scene-zirconiaOxygenSensorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③係数と感度の監査。k21.5422・49.6028・65.5857mV、ln比3.0445・log10比1.3222・比21、感度2.1542・0.2154・0.0656mV。"></svg>
+<script type="application/json" id="scene-zirconiaOxygenSensorAuditMap-readout">{"type": "zirconiaOxygenSensorAuditMap", "rGas": 8.314, "fFaraday": 96485, "tK": 1000, "pRefAtm": 0.21, "pSampleAtm": 0.01, "phase": "readout"}</script>
+<p>③ 係数と感度の監査を監査します。決め手はkがe倍あたり、49.6028 mVが10倍あたりであることです。「10倍あたり49.6028 mV」という判定が監査点です。監査の手順は「lnとlog10を区別したか、感度の符号を言ったか」です。次の④では、圧力・参照漏れを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：10倍あたり49.6028 mV、dE/dTは0.0656 mV/Kです。次の④では、圧力・参照漏れを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ k=21.5422mV、49.6028mV/decade、dE/dp=-2154.2209mV/atm、+0.001atmで-2.1542mV、dE/dT=0.0656mV/Kを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div><div class="step" id="step3">
+<h2>④ 圧力・参照漏れの監査：比が橋渡し量</h2>
+<p>圧力の効き方を監査します。試料側だけが加圧されてp_sampleの分圧が0.0110 atmになるとE=63.5325 mVへ下がります。一方、両側とも1.10倍に加圧されると分圧比は不変でEは65.5857 mVのままです。全圧ではなく分圧比が橋渡し量だからです。参照側に漏れがあり実際のp_refが0.150 atmまで下がると、真のp_sample=0.0100 atmでもE=58.3374 mVとなり、p_ref=0.210 atmと信じて逆算すると推定p_sampleは0.0140 atmと40 %高く読みます。参照を1.00 atmと誤認した場合のE=99.2055 mVとも比べると、参照分圧の誤りがそのまま推定分圧の倍率の誤りになることが分かります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>圧力の効き方</td><td>基準65.5857、試料側だけ63.5325、両側1.10倍で65.5857 mV</td><td>比が不変ならE不変</td></tr>
+<tr><td>参照漏れのE</td><td>漏れ58.3374、基準65.5857、p_ref=1誤認99.2055 mV</td><td>参照分圧の誤り</td></tr>
+<tr><td>推定分圧</td><td>推定0.0140、真の0.0100、実際のp_ref0.150 atm</td><td>40 %高く読む</td></tr>
+</table>
+<svg class="fig" data-scene="scene-zirconiaOxygenSensorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④圧力・参照漏れの監査。E65.5857・63.5325・65.5857mV、58.3374・65.5857・99.2055mV、推定p0.0140・真の0.0100・実際のp参照0.150atm。"></svg>
+<script type="application/json" id="scene-zirconiaOxygenSensorAuditMap-stray">{"type": "zirconiaOxygenSensorAuditMap", "rGas": 8.314, "fFaraday": 96485, "tK": 1000, "pRefAtm": 0.21, "pSampleAtm": 0.01, "phase": "stray"}</script>
+<p>④ 圧力・参照漏れの監査を監査します。決め手は両側同倍率では比が消える一方、参照漏れは比そのものを変えることです。「比が橋渡し量」という判定が監査点です。監査の手順は「全圧と分圧を区別したか、参照漏れの推定誤差を倍率で言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：試料側だけ加圧で63.5325 mV、両側同倍率では65.5857 mVで不変です。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 試料側だけ加圧で63.5325mV、両側1.10倍でE不変、参照漏れでE=58.3374mV・推定0.0140atmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div><div class="step" id="step4">
+<h2>⑤ 罠の監査：n・対数の底・参照分圧の取り違え</h2>
+<p>罠を監査します。罠①はn=2で計算することです。131.1715 mVと2倍になり、正しくは65.5857 mVです。罠②はlog10をlnの係数のまま使うことです。28.4835 mVとなり、正しくは65.5857 mVです。罠③は分圧比を逆転させることです。-65.5857 mVと符号が逆になります。罠④は1000 Kを摂氏とみて727をそのままKに代入することです。47.6808 mVとなります。罠⑤は参照分圧を1.00 atmとすることです。99.2055 mVとなります。罠⑥はEを分圧差に比例する線形近似k(p_ref-p_sample)/p_refとすることです。20.5164 mVと過小評価します。罠⑦は両側の全圧が1.10倍になったらEも10 %増えて72.1443 mVになるとすることです。比が不変なので正しくは65.5857 mVです。罠⑧は参照漏れ（実際のp_ref=0.150 atm）を無視して逆算することです。推定p_sampleは0.0140 atmとなり、正しくは0.0100 atmです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①n=2で計算</td><td>131.1715（正65.5857）</td><td>mV、電子数の取り違え</td></tr>
+<tr><td>②log10のまま</td><td>28.4835（正65.5857）</td><td>mV、底の取り違え</td></tr>
+<tr><td>③比を逆転</td><td>-65.5857（正65.5857）</td><td>mV、符号が逆</td></tr>
+<tr><td>④727をKに代入</td><td>47.6808（正65.5857）</td><td>mV、絶対温度の取り違え</td></tr>
+<tr><td>⑤p_ref=1と誤認</td><td>99.2055（正65.5857）</td><td>mV、全圧と分圧の混同</td></tr>
+<tr><td>⑥線形近似</td><td>20.5164（正65.5857）</td><td>mV、対数を直線と誤認</td></tr>
+<tr><td>⑦全圧で10%増</td><td>72.1443（正65.5857）</td><td>mV、比は不変</td></tr>
+<tr><td>⑧参照漏れの推定p</td><td>0.0140（正0.0100）</td><td>atm、40 %高く読む</td></tr>
+</table>
+<svg class="fig" data-scene="scene-zirconiaOxygenSensorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①131.1715対65.5857、②28.4835対65.5857、③-65.5857対65.5857、④47.6808対65.5857、⑤99.2055対65.5857、⑥20.5164対65.5857、⑦72.1443対65.5857、⑧0.0140対0.0100。"></svg>
+<script type="application/json" id="scene-zirconiaOxygenSensorAuditMap-traps">{"type": "zirconiaOxygenSensorAuditMap", "rGas": 8.314, "fFaraday": 96485, "tK": 1000, "pRefAtm": 0.21, "pSampleAtm": 0.01, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手はn・対数の底・参照分圧という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「電子数と絶対温度を区別したか、全圧と分圧を区別したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは131.1715・28.4835・99.2055 mV、正しいEは65.5857 mVです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ n=2で131.1715mV、log10で28.4835mV、比逆転で-65.5857mV、727代入で47.6808mV、p_ref=1で99.2055mV、線形近似で20.5164mV、全圧10%増予測で72.1443mV、参照漏れ推定0.0140atmを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div><div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：電圧の読みが支配的</h2>
+<p>感度と不確かさを監査します。逆算式はln p_sample=ln p_ref-E/kであり、p_sampleの相対不確かさはln p_sampleの不確かさに等しくなります。不確かさ項は、Eの±0.5 mVが0.5/kから2.3210 %、Tの±5 Kがln(21)×5/1000から1.5223 %、p_refの±0.002 atmが0.002/0.210から0.9524 %です。独立とみなして二乗和の平方根を取るとRSS=2.9345 %であり、単純和4.7957 %より小さくなります。支配的なのは電圧の読みであり、温度と参照分圧も無視できません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>不確かさ項</td><td>E±0.5 mVで2.3210、T±5 Kで1.5223、p_ref±0.002 atmで0.9524 %</td><td>p_sampleの相対</td></tr>
+<tr><td>RSSと単純和</td><td>RSS=2.9345、単純和4.7957 %</td><td>独立とみなす</td></tr>
+<tr><td>感度</td><td>+0.001 atmで2.1542、+1%で0.2154、dE/dTで0.0656 mV</td><td>大きさ、同尺度</td></tr>
+</table>
+<svg class="fig" data-scene="scene-zirconiaOxygenSensorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度・不確かさの監査。E項2.3210・T項1.5223・p参照項0.9524%、RSS2.9345・単純和4.7957%、感度2.1542・0.2154・0.0656mV。"></svg>
+<script type="application/json" id="scene-zirconiaOxygenSensorAuditMap-uncertainty">{"type": "zirconiaOxygenSensorAuditMap", "rGas": 8.314, "fFaraday": 96485, "tK": 1000, "pRefAtm": 0.21, "pSampleAtm": 0.01, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手はEの読みの不確かさが他の項より大きいことです。「電圧の読みが支配的」という判定が監査点です。監査の手順は「RSSと単純和を区別したか、相対不確かさの導出をln p_sampleから言ったか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは2.9345 %、感度は+0.001 atmあたり-2.1542 mVです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ E項2.3210%、T項1.5223%、p_ref項0.9524%、RSS=2.9345%、単純和4.7957%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div><div class="step" id="step6">
+<h2>⑦ 逆算測定：電圧から分圧へ戻る</h2>
+<p>逆算測定を監査します。p_sample=p_ref exp(-E/k)です。測定E=65.5857 mVならln(分圧比)=3.0445でp_sample=0.0100 atmへ戻ります。E=100.0000 mVならln(分圧比)=4.6420でp_sample=0.0020240 atm（小数4桁表示では0.0020 atm）です。E=450.0000 mVならln(分圧比)=20.8892でp_sample=1.7789×10⁻¹⁰ atmです。電圧が少し増えるだけで推定分圧は指数関数的に小さくなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>測ったE</td><td>65.5857、100.0000、450.0000 mV</td><td>同尺度で比べる</td></tr>
+<tr><td>推定p_sample</td><td>0.0100、0.0020240、1.7789×10⁻¹⁰ atm</td><td>p_ref exp(-E/k)</td></tr>
+<tr><td>ln(分圧比)</td><td>3.0445、4.6420、20.8892</td><td>E/k</td></tr>
+</table>
+<svg class="fig" data-scene="scene-zirconiaOxygenSensorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。E65.5857・100.0000・450.0000mV、推定p0.0100・0.0020・1.7789×10⁻¹⁰atm、ln分圧比3.0445・4.6420・20.8892。"></svg>
+<script type="application/json" id="scene-zirconiaOxygenSensorAuditMap-inverse">{"type": "zirconiaOxygenSensorAuditMap", "rGas": 8.314, "fFaraday": 96485, "tK": 1000, "pRefAtm": 0.21, "pSampleAtm": 0.01, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は同じkとp_refで指数関数により戻る往復であることです。「電圧から分圧へ戻る」という判定が監査点です。監査の手順は「丸めた表示ではなく厳密な値から判定したか、Eと分圧比を区別したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：E65.5857 mVから0.0100 atmへ戻り、E100.0000 mVでは0.0020240 atmです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ E=65.5857mVから0.0100atm、E=100.0000mVから0.0020240atm、E=450.0000mVから1.7789×10⁻¹⁰atmを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div><div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：温度に比例し、10倍ごとに一定量増える</h2>
+<p>変化を監査します。(a) 分圧比を固定して温度を変えるとEはTに比例し、T=900 Kで59.0272 mV、1000 Kで65.5857 mV、1100 Kで72.1443 mVです。(b) p_sampleが10分の1になるごとにEは49.6028 mVずつ増え、0.0100 atmで65.5857 mV、0.001 atmで115.1885 mV、1e-4 atmで164.7913 mVです。(c) 極限ではp_sample=p_refでE=0.0000 mV、p_sample=1e-15 atmで710.4217 mV、1e-20 atmで958.4356 mVと、モデル上は対数的に際限なく増えますが、実際のセンサでは漏れや電極反応で飽和するので、これはモデルの限界です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>温度変化</td><td>T900 Kで59.0272、1000 Kで65.5857、1100 Kで72.1443 mV</td><td>EはTに比例</td></tr>
+<tr><td>10倍ごとのE</td><td>p0.0100で65.5857、0.001で115.1885、1e-4 atmで164.7913 mV</td><td>+49.6028 mVずつ</td></tr>
+<tr><td>極限</td><td>p=p_refで0.0000、1e-15で710.4217、1e-20 atmで958.4356 mV</td><td>実センサは飽和</td></tr>
+</table>
+<svg class="fig" data-scene="scene-zirconiaOxygenSensorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。T900・1000・1100KでE59.0272・65.5857・72.1443mV、10倍ごとに65.5857・115.1885・164.7913mV、極限0.0000・710.4217・958.4356mV。"></svg>
+<script type="application/json" id="scene-zirconiaOxygenSensorAuditMap-vary">{"type": "zirconiaOxygenSensorAuditMap", "rGas": 8.314, "fFaraday": 96485, "tK": 1000, "pRefAtm": 0.21, "pSampleAtm": 0.01, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は温度・分圧の桁・極限でEへの効き方が違うことです。「温度に比例し、10倍ごとに一定量増える」という判定が監査点です。監査の手順は「何を固定した変化かを言ったか、モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：T1100 Kで72.1443 mV、10倍ごとに+49.6028 mVです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ T900Kで59.0272mV、1100Kで72.1443mV、10倍ごとに+49.6028mV、p=p_refで0.0000mVを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div><div class="step" id="step8">
+<h2>⑨ 結論監査：分圧比が橋渡し量、n=4と絶対温度が要る</h2>
+<p>結論を監査します。見出し値はk=21.5422 mV、10倍あたり49.6028 mV、p_ref=0.210 atm・p_sample=0.0100 atmでE=65.5857 mVです。リーン側p_sample=0.10 atmでは15.9830 mV、リッチ側1e-15 atmでは710.4217 mVと大きく跳びます。両側同倍率の加圧ではEは不変ですが、参照漏れでは推定分圧が0.0140 atmと40 %高く読み、不確かさのRSSは2.9345 %です。センサが直接与えるのは電圧であり、分圧へ戻るにはn=4・絶対温度・参照分圧が別に要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Eの比較</td><td>p0.10で15.9830、基準65.5857、p1e-15で710.4217 mV</td><td>結論の再掲</td></tr>
+<tr><td>係数とE</td><td>k=21.5422、10倍あたり49.6028、E=65.5857 mV</td><td>同尺度で比べる</td></tr>
+<tr><td>不確かさ</td><td>RSS=2.9345、E項2.3210、p_ref項0.9524 %</td><td>p_sampleの相対</td></tr>
+</table>
+<svg class="fig" data-scene="scene-zirconiaOxygenSensorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。E15.9830・65.5857・710.4217mV、k21.5422・49.6028・65.5857mV、RSS2.9345・2.3210・0.9524%。"></svg>
+<script type="application/json" id="scene-zirconiaOxygenSensorAuditMap-conclusion">{"type": "zirconiaOxygenSensorAuditMap", "rGas": 8.314, "fFaraday": 96485, "tK": 1000, "pRefAtm": 0.21, "pSampleAtm": 0.01, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は分圧比・E・Tの再掲と往復の照合です。「分圧比が橋渡し量、n=4と絶対温度が要る」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：ネルンスト電圧・分圧比・参照空気を切り分けます。分圧比が電圧と推定分圧への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ k=21.5422mV、49.6028mV/decade、E=65.5857mV、参照漏れ推定0.0140atm、RSS=2.9345%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：ジルコニア式酸素センサを監査しました。②ネルンスト電圧と分圧では、E=k ln(p_ref/p_sample)から65.5857 mVへ進むことを見ました。③係数と感度では、10倍あたり49.6028 mVであることを見ました。④圧力・参照漏れでは、比で消える加圧と比を変える参照漏れを分けました。⑤罠では、n・対数の底・参照分圧など8つの取り違えを数値で見ました。⑥感度・不確かさでは、RSS=2.9345 %で電圧の読みが支配的であることを見ました。⑦逆算では、E=65.5857 mVから0.0100 atmへ戻る往復を見ました。⑧変化では、温度に比例し10倍ごとに一定量増えることを見ました。⑨結論監査では、見出し値を往復で確かめました。ネルンスト電圧・分圧比・参照空気を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="ndir-co2-sensor-audit-map.html">組み合わせ問題PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PCとは違い、PCはNDIR式CO2センサで透過率T=exp(-a c L)の指数関数を参照チャネルとの比で割ってドリフトを消すことの監査で、本問はジルコニア式酸素センサで電圧自体が分圧比の対数となり、n=4と絶対温度が入り、参照は1 atmではなく空気の酸素分圧0.210 atmであることの監査です。）</p>
+<p>前問：<a href="ndir-co2-sensor-audit-map.html">組み合わせ問題PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboZirconiaOxygenSensorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

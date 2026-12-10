@@ -2766,6 +2766,13 @@
   <p id="progress-combo-ndir-co2-sensor-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第241問。ネルンスト電圧と分圧の切り分け（O2+4e-⇌2O2-でn=4、E=(RT/(4F)) ln(p_ref/p_sample)、T=1000K、p_ref=0.210atm、p_sample=0.0100atmでk=21.5422mV、E=65.5857mV）と係数と感度の切り分け（10倍あたり49.6028mV/decade、dE/dp=-2154.2209mV/atm、dE/dT=0.0656mV/K）と圧力・参照漏れの切り分け（試料側だけ加圧で63.5325mV、両側同倍率ではE不変、参照漏れでE=58.3374mV・推定0.0140atm）を監査し、罠8つ（n=2・log10のまま・比を逆転・727をKに代入・p_ref=1と誤認・線形近似・全圧で10%増・参照漏れの推定p）・感度・不確かさ（RSS=2.9345%、電圧の読みが支配的）・逆算測定（E=65.5857mVから0.0100atmへ戻る、E=100.0000mVで0.0020240atm）・変化と極限（T1100Kで72.1443mV、10倍ごとに+49.6028mV）・結論監査まで進める。PCとは違い、PCはNDIR式CO2センサで透過率T=exp(-a c L)の指数関数を参照チャネルとの比で割ってドリフトを消すことの監査で、本問はジルコニア式酸素センサで電圧自体が分圧比の対数となり、n=4と絶対温度が入り、参照は1 atmではなく空気の酸素分圧0.210 atmであることの監査です。</p>
+  <p><a href="content/mechanics/zirconia-oxygen-sensor-audit-map.html">PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-zirconia-oxygen-sensor-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3894,6 +3901,8 @@
       p.comboResistiveHumiditySensorAuditMapDone ? '進捗：組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-ndir-co2-sensor-audit-map').textContent =
       p.comboNdirCo2SensorAuditMapDone ? '進捗：組み合わせ問題PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-zirconia-oxygen-sensor-audit-map').textContent =
+      p.comboZirconiaOxygenSensorAuditMapDone ? '進捗：組み合わせ問題PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4372,6 +4381,7 @@
     document.getElementById('progress-combo-capacitive-humidity-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-resistive-humidity-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-ndir-co2-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-zirconia-oxygen-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
