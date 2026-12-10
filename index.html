@@ -2822,6 +2822,13 @@
   <p id="progress-combo-electron-capture-detector-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第249問。電流と背景の関係の切り分け（Ibg=10.0000pA、sN=0.5000pA/ppb、窒素100ppbで信号50.0000pA、全電流60.0000pA）と読み出しと質量流量の切り分け（出力6.0000mV=背景1.0000+信号5.0000mV、29.1667pg/s、電子0.0002489個/原子）と選択性と炭素応答の切り分け（炭素に対して窒素500.0000倍・リン400.0000倍、炭素50000ppbが窒素100ppbと同じ信号、リン100ppbは窒素換算80.0000ppb）を監査し、罠8つ（背景を無視・分子と原子・炭素を無視・N/P区別・電子1個/原子・単純和・ppm混同・DLの感度）・感度・不確かさ（検出限界0.3000ppb、RSS=2.4515ppb、感度の項が最大）・逆算測定（35.0000pAから50.0000ppbへ戻る）・変化と極限（流量2倍で推定200.0000ppb、850Kで推定242.2574ppb、飽和2500.0000pA）・結論監査まで進める。PKとは違い、PKは電子捕獲検出器（ECD）で電子捕獲性の分析物が増えるほど電流が指数関数で減少する電子捕獲型の監査で、本問は窒素リン検出器（NPD）でアルカリビーズの熱イオン化により窒素・リン化合物に選択的に電流が増加する熱イオン化型の監査です。FIDが有機炭素に応答し、TCDが普遍的に応答するのとも違い、NPDの選択性は窒素とリンへの感度で決まります。</p>
+  <p><a href="content/mechanics/nitrogen-phosphorus-detector-audit-map.html">PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-nitrogen-phosphorus-detector-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3966,6 +3973,8 @@
       p.comboThermalConductivityDetectorAuditMapDone ? '進捗：組み合わせ問題PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-electron-capture-detector-audit-map').textContent =
       p.comboElectronCaptureDetectorAuditMapDone ? '進捗：組み合わせ問題PK：切り分けマップ第248問 電子捕獲検出器（ECD）の監査——指数減衰の電流・選択性・酸素混入を切り分ける：切り分けマップ→指数減衰の関係の監査→感度と半減濃度の監査→選択性と酸素混入の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PK：切り分けマップ第248問 電子捕獲検出器（ECD）の監査——指数減衰の電流・選択性・酸素混入を切り分ける：切り分けマップ→指数減衰の関係の監査→感度と半減濃度の監査→選択性と酸素混入の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-nitrogen-phosphorus-detector-audit-map').textContent =
+      p.comboNitrogenPhosphorusDetectorAuditMapDone ? '進捗：組み合わせ問題PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4452,6 +4461,7 @@
     document.getElementById('progress-combo-flame-ionization-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-thermal-conductivity-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-electron-capture-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-nitrogen-phosphorus-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
