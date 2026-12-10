@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>パルス放電検出器（PDD）を監査します。設定は与件・モデル値として明記します。He準安定のエネルギーをE*=19.8 eV、イオン化エネルギーをAr 15.76 eV、O2 12.07 eV、N2 15.58 eV、CH4 12.61 eV、Ne 21.56 eV、He 24.58 eVとし、低濃度の直線モデルをI=Ibg+s c、s=0.0200 nA/ppb（Ar基準）、背景（定常電流）をIbg=0.5000 nA、濃度はppbを監査モデルとします。相対応答係数はO2 0.8000、N2 0.9000、CH4 1.2000、Ne 0、He 0とします。帰還抵抗はRf=10000000 Ω、ノイズはσ_I=0.0010 nA、キャリアは30.0000 mL/min、モル体積は24.0000 L/mol、Ar原子量は40 g/mol、e=1.602×10⁻¹⁹ C、hc=1240 eV nmとします。求めるものは、(1) He準安定とペニングイオン化の関係、(2) 読み出しと電子・質量流量、(3) 普遍応答・選択性と純度、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、Ar100.0000 ppbの信号は<strong>2.0000 nA</strong>、全電流は<strong>2.5000 nA</strong>、Ar換算はCH4で<strong>120.0000 ppb</strong>、検出限界は<strong>0.1500 ppb</strong>です。核心は、<strong>PDDが直接与えるのはHe準安定によるイオン電流であり、濃度は背景の引き算、種と応答係数の固定、純度の管理をして初めて得られる</strong>という切り分けです。PMとは違い、PMは炎光光度検出器（FPD）で炎中の発光をフィルタで波長選択して測る光学型の監査であり、硫黄は二乗、リンは直線で応答しますが、本問はパルス放電検出器（PDD）でHe準安定によるペニングイオン化の電流を測る監査であり、イオン化エネルギーが19.8 eV未満の種にほぼ普遍的に応答し、低濃度では直線、NeとHeには盲点があります。FIDが有機炭素に応答し、ECDで電流が減少するのとも違い、PDDの選択性はHe準安定のエネルギーで決まり、Heの純度が読みを支配します。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「普遍応答だから種によらず等しく読める」</strong>という思い込みです。CH4 100.0000 ppbはAr120.0000 ppb、O2 100.0000 ppbはAr80.0000 ppbと読めます。2つ目は、<strong>「NeやHeも見える」</strong>という思い込みです。IPがE*より大きいため信号は0.0000 nAです。3つ目は、<strong>「Heの純度は読みに効かない」</strong>という思い込みです。1 ppmのAr換算不純物は信号20.0000 nAとなり、背景0.5000 nAを上回ります。</p>
+
+<p><strong>モデルの明記：</strong>E*=19.8 eV、IP、直線モデルI=Ibg+s cと係数、背景、ノイズ、応答係数、純度と飽和の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答は放電条件、純度、共存物質、汚れなどでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流（Ar100 ppb）</td><td>信号2.0000 nA、全電流2.5000 nA、出力25.0000 mV</td><td>背景を引いてsで割る</td></tr><tr><td>読み出しと質量流量</td><td>感度0.2000 mV/ppb、83.3333 pg/s、等価波長62.6263 nm</td><td>光の測定ではない</td></tr><tr><td>普遍応答と純度</td><td>Ar換算O2 80.0000、CH4 120.0000、純度1000.0000 ppb</td><td>NeとHeは盲点</td></tr><tr><td>検出限界とRSS</td><td>0.1500 ppb、RSS3.8733 ppb</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="flame-photometric-detector-audit-map.html">組み合わせ問題PM：切り分けマップ第250問 炎光光度検出器（FPD）の監査——硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分ける：切り分けマップ→発光と二乗・直線の関係の監査→読み出しと光子・質量流量の監査→選択性・炭素応答とクエンチの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PMとは違い、PMは炎光光度検出器（FPD）で炎中の発光をフィルタで波長選択して測る光学型の監査であり、硫黄は二乗、リンは直線で応答しますが、本問はパルス放電検出器（PDD）でHe準安定によるペニングイオン化の電流を測る監査であり、イオン化エネルギーが19.8 eV未満の種にほぼ普遍的に応答し、低濃度では直線、NeとHeには盲点があります。FIDが有機炭素に応答し、ECDで電流が減少するのとも違い、PDDの選択性はHe準安定のエネルギーで決まり、Heの純度が読みを支配します。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でHe準安定とペニングイオン化の関係を監査します。③で読み出しと電子・質量流量を監査します。④で普遍応答・選択性と純度を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。準安定と背景と濃度という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②He準安定とペニングイオン化の関係の監査</td><td>IP<E*の種だけがイオン化する監査モデル</td><td>Ar全電流2.5000 nA</td><td>準安定</td></tr><tr><td>③読み出しと電子・質量流量の監査</td><td>Rfと電子と質量流量</td><td>出力25.0000 mV</td><td>感度</td></tr><tr><td>④普遍応答・選択性と純度の監査</td><td>応答係数と純度換算</td><td>Ar換算120.0000 ppb</td><td>感度</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>125.0000対100.0000 ppb</td><td>準安定・背景</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS3.8733 ppb</td><td>感度</td></tr><tr><td>⑦逆算測定</td><td>背景を引いて種を固定</td><td>50.0000 ppb</td><td>準安定・濃度</td></tr><tr><td>⑧変化と極限の監査</td><td>飽和・Rf・低濃度</td><td>推定50000.0000 ppb</td><td>信号・濃度</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.1500 ppb</td><td>準安定・背景・濃度</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pulsedDischargeDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。全電流2.5000、出力25.0000、Ar換算120.0000、罠125.0000、RSS3.8733、逆算50.0000、推定50000.0000、検出限界0.1500と橋渡し量の棒（全電流・信号・検出限界・RSS）。"></svg>
+<script type="application/json" id="scene-pulsedDischargeDetectorAuditMap-map">{"type": "pulsedDischargeDetectorAuditMap", "eStarEv": 19.8, "sNaPerPpb": 0.02, "ipArEv": 15.76, "ipO2Ev": 12.07, "ipN2Ev": 15.58, "ipCH4Ev": 12.61, "ipNeEv": 21.56, "ipHeEv": 24.58, "respO2": 0.8, "respN2": 0.9, "respCH4": 1.2, "respNe": 0, "iBgNa": 0.5, "rfOhm": 10000000, "sigmaNa": 0.001, "carrierMlMin": 30, "molarVolL": 24, "phase": "map"}</script>
+
+
+<div class="step" id="step1">
+<h2>② He準安定とペニングイオン化の関係の監査：IPが19.8 eV未満の種だけがイオン化する</h2>
+<p>パルス放電で生じるHe準安定のエネルギーをE*=19.8 eVとすると、ペニングイオン化が起こるのは相手のイオン化エネルギーIPがE*未満のときだけ、というのが本問の監査モデルです。与えたIPはAr 15.76 eV、O2 12.07 eV、N2 15.58 eV、CH4 12.61 eV、Ne 21.56 eV、He 24.58 eVであり、余裕E*−IPはAr 4.0400 eV、N2 4.2200 eV、O2 7.7300 eV、CH4 7.1900 eVと正でイオン化しますが、Ne −1.7600 eV、He −4.7800 eVと負でHe準安定ではイオン化しません。E*の等価波長はhc=1240 eV nmから1240/19.8=62.6263 nmです。低濃度の直線モデルをI=Ibg+s c、s=0.0200 nA/ppb（Ar基準）、背景（定常電流）をIbg=0.5000 nAとすると、Ar濃度c=0.0000、10.0000、50.0000、100.0000、200.0000 ppbで信号は0.0000、0.2000、1.0000、2.0000、4.0000 nA、全電流は0.5000、0.7000、1.5000、2.5000、4.5000 nAです。濃度が0へ近づいても全電流は0ではなく背景0.5000 nAへ近づきます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>監査モデル</td><td>E*=19.8 eV、I=Ibg+s c、Ibg=0.5000 nA</td><td>普遍法則ではなく監査モデル</td></tr><tr><td>イオン化余裕</td><td>Ar 4.0400、N2 4.2200、O2 7.7300、CH4 7.1900 eV</td><td>Ne −1.7600、He −4.7800 eVは不可</td></tr><tr><td>Ar信号と全電流</td><td>c=10、50、100、200 ppbで信号0.2000、1.0000、2.0000、4.0000 nA</td><td>全電流は背景を加える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pulsedDischargeDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②He準安定とペニングイオン化の関係の監査。イオン化余裕4.0400・7.7300・-1.7600eV、Ar全電流0.5000・2.5000・4.5000nA、Ar信号0.0000・2.0000・4.0000nA。"></svg>
+<script type="application/json" id="scene-pulsedDischargeDetectorAuditMap-relation">{"type": "pulsedDischargeDetectorAuditMap", "eStarEv": 19.8, "sNaPerPpb": 0.02, "ipArEv": 15.76, "ipO2Ev": 12.07, "ipN2Ev": 15.58, "ipCH4Ev": 12.61, "ipNeEv": 21.56, "ipHeEv": 24.58, "respO2": 0.8, "respN2": 0.9, "respCH4": 1.2, "respNe": 0, "iBgNa": 0.5, "rfOhm": 10000000, "sigmaNa": 0.001, "carrierMlMin": 30, "molarVolL": 24, "phase": "relation"}</script>
+<p>② He準安定とペニングイオン化の関係の監査を監査します。決め手はIPとE*の大小でイオン化の可否を分けることです。「Ar100 ppbで信号2.0000 nA、全電流2.5000 nA」という判定が監査点です。監査の手順は「NeとHeの余裕が負か」です。次の③では、読み出しと電子・質量流量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：Ar100.0000 ppbで信号は2.0000 nA、全電流は2.5000 nA、Arの余裕は4.0400 eVです。次の③では、読み出しと電子・質量流量を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 余裕Ar4.0400・O2 7.7300・Ne-1.7600eV、信号0.0000・0.2000・1.0000・2.0000・4.0000nA、全電流0.5000・0.7000・1.5000・2.5000・4.5000nAを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 読み出しと電子・質量流量の監査：電圧の内訳と電子の数</h2>
+<p>帰還抵抗Rf=10000000 Ω（10 MΩ）の電流電圧変換では、Ar100.0000 ppbの全電流2.5000 nAが出力25.0000 mVとなり、内訳は背景5.0000 mVと信号20.0000 mVです。電圧感度は0.2000 mV/ppbです。信号2.0000 nAは電子12484394506.8664個/s（1.2484×10¹⁰ /s）であり、e=1.602×10⁻¹⁹ Cで割って得られます。質量流量の監査として、キャリア30.0000 mL/min、モル体積24.0000 L/mol、Ar100.0000 ppbでは物質量流量は1.2500×10⁻¹⁰ mol/min、Ar原子量40 g/molで質量流量は83.3333 pg/sです。He準安定の等価波長62.6263 nmはエネルギーの言い換えであり、PDDがその波長の光を測っているわけではありません。電圧、電子の数、質量流量は別の量であり、背景の内訳を落とすと濃度がずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>出力電圧</td><td>合計25.0000 mV=背景5.0000+信号20.0000 mV</td><td>Rf=10 MΩ、感度0.2000 mV/ppb</td></tr><tr><td>電子の数</td><td>12484394506.8664個/s</td><td>信号2.0000 nAをeで割る</td></tr><tr><td>質量流量</td><td>83.3333 pg/s、1.2500×10⁻¹⁰ mol/min</td><td>Ar100 ppb</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pulsedDischargeDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③読み出しと電子・質量流量の監査。出力電圧5.0000・20.0000・25.0000mV、電流0.5000・2.0000・2.5000nA、等価波長62.6263nm・19.8000・4.0400eV。"></svg>
+<script type="application/json" id="scene-pulsedDischargeDetectorAuditMap-readout">{"type": "pulsedDischargeDetectorAuditMap", "eStarEv": 19.8, "sNaPerPpb": 0.02, "ipArEv": 15.76, "ipO2Ev": 12.07, "ipN2Ev": 15.58, "ipCH4Ev": 12.61, "ipNeEv": 21.56, "ipHeEv": 24.58, "respO2": 0.8, "respN2": 0.9, "respCH4": 1.2, "respNe": 0, "iBgNa": 0.5, "rfOhm": 10000000, "sigmaNa": 0.001, "carrierMlMin": 30, "molarVolL": 24, "phase": "readout"}</script>
+<p>③ 読み出しと電子・質量流量の監査を監査します。決め手は電圧の内訳と、等価波長を光の測定と取り違えないことです。「合計25.0000 mVのうち信号は20.0000 mV」という判定が監査点です。監査の手順は「背景5.0000 mVを引いたか」です。次の④では、普遍応答・選択性と純度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：電圧感度は0.2000 mV/ppb、質量流量は83.3333 pg/sです。次の④では、普遍応答・選択性と純度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 25.0000mV=5.0000+20.0000mV、0.2000mV/ppb、62.6263nm、83.3333pg/sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 普遍応答・選択性と純度の監査：ほぼ普遍だが等しくはない</h2>
+<p>PDDはIPが19.8 eV未満の種にほぼ普遍的に応答しますが、応答が等しいわけではありません。与えた相対応答係数はO2 0.8000、N2 0.9000、CH4 1.2000、Ne 0、He 0であり、100.0000 ppbの信号はO2 1.6000 nA（Ar換算80.0000 ppb）、N2 1.8000 nA（Ar換算90.0000 ppb）、CH4 2.4000 nA（Ar換算120.0000 ppb）、Ne 0.0000 nA（Ar換算0.0000 ppb）、He 0.0000 nAです。FIDでは見えないO2やN2もPDDでは見え、逆にNeとHeは盲点です。Heの純度も支配的であり、1 ppm（=1000.0000 ppb）のAr換算不純物は信号20.0000 nAとなり、背景0.5000 nAをはるかに上回るため、純度とゲッター（精製）が前提になります。読みだけでは種は決まらず、普遍応答は選択性の欠如と表裏一体です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>種別信号</td><td>100 ppbでO2 1.6000、N2 1.8000、CH4 2.4000 nA</td><td>NeとHeは0.0000 nA</td></tr><tr><td>Ar換算</td><td>O2 80.0000、N2 90.0000、CH4 120.0000 ppb</td><td>応答係数で割る</td></tr><tr><td>純度</td><td>1 ppm不純物で信号20.0000 nA、換算1000.0000 ppb</td><td>背景0.5000 nAを上回る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pulsedDischargeDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④普遍応答・選択性と純度の監査。Ar換算80.0000・90.0000・120.0000ppb、種別信号1.6000・1.8000・2.4000nA、盲点と純度換算0.0000・0.0000・1000.0000ppb。"></svg>
+<script type="application/json" id="scene-pulsedDischargeDetectorAuditMap-stray">{"type": "pulsedDischargeDetectorAuditMap", "eStarEv": 19.8, "sNaPerPpb": 0.02, "ipArEv": 15.76, "ipO2Ev": 12.07, "ipN2Ev": 15.58, "ipCH4Ev": 12.61, "ipNeEv": 21.56, "ipHeEv": 24.58, "respO2": 0.8, "respN2": 0.9, "respCH4": 1.2, "respNe": 0, "iBgNa": 0.5, "rfOhm": 10000000, "sigmaNa": 0.001, "carrierMlMin": 30, "molarVolL": 24, "phase": "stray"}</script>
+<p>④ 普遍応答・選択性と純度の監査を監査します。決め手は普遍応答と等しい応答を分けることと、純度の支配です。「CH4 100 ppbがAr120.0000 ppbと読める」という判定が監査点です。監査の手順は「種と応答係数を固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：Ar換算はO2 80.0000 ppb、CH4 120.0000 ppb、純度換算は1000.0000 ppbです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Ar換算80.0000・90.0000・120.0000・0.0000ppb、純度信号20.0000nA・換算1000.0000ppbを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：背景・盲点・純度の取り違え</h2>
+<p>罠は8つです。①背景を無視して全電流2.5000 nAをsで割ると125.0000 ppbとなり、正しい100.0000 ppbではありません。②Neも見えると思うと100.0000 ppbと読みますが、IPがE*より大きいため信号は0.0000 nA、推定は0.0000 ppbです。③普遍応答を等しい応答と思うと、CH4 100.0000 ppbはAr120.0000 ppbと読めます。④O2やN2はFIDのように不可視ではなく、O2 100.0000 ppbはAr換算80.0000 ppbと読めます。⑤純度99.9999%のHeは1 ppmの不純物を含み、Ar換算なら信号20.0000 nA、推定1000.0000 ppbで無視できません。⑥直線モデルを高濃度へ外挿すると100000.0000 ppbと読みますが、飽和モデルでは推定50000.0000 ppbです。⑦検出限界はノイズ等価0.0500 ppbではなく0.1500 ppbです。⑧不確かさは単純和7.0500 ppbではなくRSS3.8733 ppbです。なお1.0000 ppmは1000.0000 ppbであり、単位の混同にも注意します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①背景と②Ne</td><td>125.0000ではなく100.0000 ppb、Ne推定0.0000 ppb</td><td>背景を引く、IP>E*は盲点</td></tr><tr><td>③応答と④O2</td><td>CH4はAr120.0000 ppb読み、O2は80.0000 ppb読み</td><td>普遍だが等しくない</td></tr><tr><td>⑤純度と⑥外挿</td><td>純度換算1000.0000 ppb、推定50000.0000 ppb</td><td>直線は低濃度の近似</td></tr><tr><td>⑦DLと⑧RSS</td><td>DLは0.1500 ppb、RSS3.8733 ppb</td><td>単純和は7.0500 ppb</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pulsedDischargeDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は125.0000対100.0000、100.0000対0.0000、120.0000対100.0000、0.0000対80.0000、0.0000対1000.0000、100000.0000対50000.0000、0.0500対0.1500、7.0500対3.8733。"></svg>
+<script type="application/json" id="scene-pulsedDischargeDetectorAuditMap-traps">{"type": "pulsedDischargeDetectorAuditMap", "eStarEv": 19.8, "sNaPerPpb": 0.02, "ipArEv": 15.76, "ipO2Ev": 12.07, "ipN2Ev": 15.58, "ipCH4Ev": 12.61, "ipNeEv": 21.56, "ipHeEv": 24.58, "respO2": 0.8, "respN2": 0.9, "respCH4": 1.2, "respNe": 0, "iBgNa": 0.5, "rfOhm": 10000000, "sigmaNa": 0.001, "carrierMlMin": 30, "molarVolL": 24, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は背景・盲点・純度の切り分けです。「背景を引かなければ125.0000 ppbと読む」という判定が監査点です。監査の手順は「種と純度を固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：背景を引いて100.0000 ppb、検出限界は0.1500 ppbです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 125.0000対100.0000ppb、Ne0.0000ppb、CH4換算120.0000ppb、DL0.1500ppbを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>ノイズをσ_I=0.0010 nAとすると、検出限界は3σ/sから0.1500 ppb、ノイズ等価はσ/sから0.0500 ppbであり、別の量です。100.0000 ppb付近の不確かさとして、クエンチ・準安定密度の項3.0000 ppb、校正の項2.0000 ppb、背景ドリフト0.0200 nAをsで割った1.0000 ppb、流量の項1.0000 ppb、ノイズの項0.0500 ppbを置くと、RSSは3.8733 ppb、単純和7.0500 ppbではなく、最大の項はクエンチ・準安定密度の項です。検出限界が小さいことは、100.0000 ppbの読みがその精度で決まることを意味しません。純度やクエンチのように信号そのものを動かす項が、ノイズより支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>検出限界</td><td>0.1500 ppb、ノイズ等価0.0500 ppb</td><td>別の量</td></tr><tr><td>不確かさ項</td><td>クエンチ3.0000、校正2.0000、背景・流量各1.0000 ppb</td><td>ノイズ0.0500 ppb</td></tr><tr><td>RSS</td><td>3.8733 ppb</td><td>単純和7.0500 ppbではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pulsedDischargeDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項3.0000・2.0000・1.0000ppb、RSS3.8733・単純和7.0500・最大項3.0000ppb、検出限界0.1500・ノイズ等価0.0500・流量項1.0000ppb。"></svg>
+<script type="application/json" id="scene-pulsedDischargeDetectorAuditMap-uncertainty">{"type": "pulsedDischargeDetectorAuditMap", "eStarEv": 19.8, "sNaPerPpb": 0.02, "ipArEv": 15.76, "ipO2Ev": 12.07, "ipN2Ev": 15.58, "ipCH4Ev": 12.61, "ipNeEv": 21.56, "ipHeEv": 24.58, "respO2": 0.8, "respN2": 0.9, "respCH4": 1.2, "respNe": 0, "iBgNa": 0.5, "rfOhm": 10000000, "sigmaNa": 0.001, "carrierMlMin": 30, "molarVolL": 24, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは3.8733 ppbでクエンチ項が最大」という判定が監査点です。監査の手順は「背景ドリフトをsで割ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.1500 ppb、RSSは3.8733 ppbです。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 検出限界0.1500ppb、項3.0000・2.0000・1.0000・1.0000・0.0500ppb、RSS3.8733ppbを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：背景を引いて種を固定する</h2>
+<p>測定した出力電圧が15.0000 mVであれば、全電流は1.5000 nA、背景0.5000 nAを引いた信号は1.0000 nA、Ar濃度はsで割って50.0000 ppbへ戻ります。電圧の内訳は背景5.0000 mVと信号10.0000 mVです。往復を確かめると、Ar100.0000 ppbの出力25.0000 mVから背景を引いて100.0000 ppbへ戻ります。ただし同じ信号1.0000 nAは、種がCH4なら41.6667 ppb、O2なら62.5000 ppbとなり、種と応答係数を固定しなければ戻った値は決まりません。逆算は背景の引き算と応答係数の固定であり、電圧をそのまま濃度と読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電圧から</td><td>15.0000 mVから全電流1.5000 nA、信号1.0000 nA</td><td>背景0.5000 nAを引く</td></tr><tr><td>濃度へ</td><td>Ar50.0000 ppb</td><td>sで割る</td></tr><tr><td>種の固定</td><td>CH4なら41.6667 ppb、O2なら62.5000 ppb</td><td>応答係数が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pulsedDischargeDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。出力電圧5.0000・10.0000・15.0000mV、電流0.5000・1.0000・1.5000nA、濃度50.0000・41.6667・62.5000ppb。"></svg>
+<script type="application/json" id="scene-pulsedDischargeDetectorAuditMap-inverse">{"type": "pulsedDischargeDetectorAuditMap", "eStarEv": 19.8, "sNaPerPpb": 0.02, "ipArEv": 15.76, "ipO2Ev": 12.07, "ipN2Ev": 15.58, "ipCH4Ev": 12.61, "ipNeEv": 21.56, "ipHeEv": 24.58, "respO2": 0.8, "respN2": 0.9, "respCH4": 1.2, "respNe": 0, "iBgNa": 0.5, "rfOhm": 10000000, "sigmaNa": 0.001, "carrierMlMin": 30, "molarVolL": 24, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は背景を引くことと、種の固定です。「15.0000 mVからAr50.0000 ppbへ戻る」という判定が監査点です。監査の手順は「応答係数を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：15.0000 mVは信号1.0000 nAでAr50.0000 ppbです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 15.0000mVから全電流1.5000nA、信号1.0000nA、Ar50.0000ppbへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：飽和・Rf・低濃度極限</h2>
+<p>準安定の枯渇による飽和モデルをI_sig=Imax c/(c+K)、K=100000.0000 ppb、Imax=2000.0000 nA（低濃度勾配Imax/K=s）とすると、c=100.0000 ppbで信号1.9980 nA（直線推定99.9001 ppb、補正は約0.0999%）、c=10000.0000 ppbで信号181.8182 nA（推定9090.9091 ppb）、c=100000.0000 ppbで信号1000.0000 nA（推定50000.0000 ppb）となり、推定の上限は100000.0000 ppbです。直線モデルは低濃度の近似であり、高濃度では準安定の枯渇が読みを圧縮します。帰還抵抗をRf=1000000 Ωへ変えるとAr100.0000 ppbの出力は2.5000 mVとなります。逆にcを0へ近づけると全電流は背景0.5000 nAへ近づきます。これらは監査モデルであり、実検出器の応答は放電条件、純度、共存物質でずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>飽和</td><td>100 ppbで1.9980 nA、10000 ppbで181.8182 nA</td><td>推定99.9001・9090.9091 ppb</td></tr><tr><td>高濃度と上限</td><td>100000 ppbで1000.0000 nA、推定50000.0000 ppb</td><td>推定上限100000.0000 ppb</td></tr><tr><td>Rfと低濃度</td><td>Rf=1000000 Ωで2.5000 mV、c→0で全電流0.5000 nA</td><td>直線は低濃度の近似</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pulsedDischargeDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。飽和信号1.9980・181.8182・1000.0000nA、直線推定99.9001・9090.9091・50000.0000ppb、出力2.5000・5.0000・25.0000mV。"></svg>
+<script type="application/json" id="scene-pulsedDischargeDetectorAuditMap-vary">{"type": "pulsedDischargeDetectorAuditMap", "eStarEv": 19.8, "sNaPerPpb": 0.02, "ipArEv": 15.76, "ipO2Ev": 12.07, "ipN2Ev": 15.58, "ipCH4Ev": 12.61, "ipNeEv": 21.56, "ipHeEv": 24.58, "respO2": 0.8, "respN2": 0.9, "respCH4": 1.2, "respNe": 0, "iBgNa": 0.5, "rfOhm": 10000000, "sigmaNa": 0.001, "carrierMlMin": 30, "molarVolL": 24, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は飽和への敏感さと、直線モデルの適用範囲です。「100000 ppbで推定は50000.0000 ppb」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：飽和100 ppbで推定99.9001 ppb、100000 ppbで推定50000.0000 ppbです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 飽和1.9980・181.8182・1000.0000nA、推定99.9001・9090.9091・50000.0000ppb、Rf変化2.5000mVを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：準安定・背景・濃度が橋渡し量</h2>
+<p>結論を監査します。見出し値はE*=19.8 eV、s=0.0200 nA/ppb、Ibg=0.5000 nA、Ar100.0000 ppbで信号2.0000 nA、全電流2.5000 nA、出力25.0000 mV（背景5.0000 mVと信号20.0000 mV）、検出限界0.1500 ppbです。イオン化余裕はAr 4.0400 eVと正、Ne −1.7600 eV、He −4.7800 eVと負であり、NeとHeは盲点です。Ar換算はO2 80.0000 ppb、CH4 120.0000 ppbと種で変わり、1 ppmの不純物換算は1000.0000 ppbです。不確かさのRSSは3.8733 ppbでクエンチ項が最大です。PDDが直接与えるのはHe準安定によるイオン電流であり、濃度は背景の引き算、種と応答係数の固定、純度の管理をして初めて得られます。FPDの波長選択とは対照的に、準安定のエネルギーによる普遍応答と盲点がPDDの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流</td><td>Ar100 ppbで信号2.0000 nA、全電流2.5000 nA</td><td>背景0.5000 nAを引く</td></tr><tr><td>余裕と盲点</td><td>Ar 4.0400 eV、Ne −1.7600 eV、He −4.7800 eV</td><td>IP<E*だけがイオン化</td></tr><tr><td>不確かさと検出限界</td><td>RSS3.8733 ppb、検出限界0.1500 ppb</td><td>種と純度の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-pulsedDischargeDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。電流0.5000・2.0000・2.5000nA、イオン化余裕4.0400・-1.7600・-4.7800eV、検出限界0.1500・RSS3.8733・単純和7.0500ppb。"></svg>
+<script type="application/json" id="scene-pulsedDischargeDetectorAuditMap-conclusion">{"type": "pulsedDischargeDetectorAuditMap", "eStarEv": 19.8, "sNaPerPpb": 0.02, "ipArEv": 15.76, "ipO2Ev": 12.07, "ipN2Ev": 15.58, "ipCH4Ev": 12.61, "ipNeEv": 21.56, "ipHeEv": 24.58, "respO2": 0.8, "respN2": 0.9, "respCH4": 1.2, "respNe": 0, "iBgNa": 0.5, "rfOhm": 10000000, "sigmaNa": 0.001, "carrierMlMin": 30, "molarVolL": 24, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は準安定・背景・濃度の再掲と往復の照合です。「準安定・背景・濃度が橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：He準安定・ペニングイオン化・普遍応答と純度を切り分けます。背景の引き算と種の固定が濃度への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Ar100ppbで信号2.0000nA、全電流2.5000nA、検出限界0.1500ppb、RSS3.8733ppbを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：パルス放電検出器（PDD）を監査しました。②He準安定とペニングイオン化の関係では、Ar100 ppbで信号2.0000 nA、全電流2.5000 nAと背景の引き算を見ました。③読み出しと電子・質量流量では、出力25.0000 mVの内訳と等価波長62.6263 nmを分けました。④普遍応答・選択性と純度では、Ar換算120.0000 ppbと純度換算1000.0000 ppbを見ました。⑤罠では、背景・盲点・純度など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.1500 ppbとRSS3.8733 ppbを分けました。⑦逆算では、15.0000 mVからAr50.0000 ppbへ戻る往復を見ました。⑧変化では、飽和・Rf・低濃度の限界を見ました。⑨結論監査では、見出し値を往復で確かめました。He準安定・ペニングイオン化・普遍応答と純度を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="flame-photometric-detector-audit-map.html">組み合わせ問題PM：切り分けマップ第250問 炎光光度検出器（FPD）の監査——硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分ける：切り分けマップ→発光と二乗・直線の関係の監査→読み出しと光子・質量流量の監査→選択性・炭素応答とクエンチの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PMとは違い、PMは炎光光度検出器（FPD）で炎中の発光をフィルタで波長選択して測る光学型の監査であり、硫黄は二乗、リンは直線で応答しますが、本問はパルス放電検出器（PDD）でHe準安定によるペニングイオン化の電流を測る監査であり、イオン化エネルギーが19.8 eV未満の種にほぼ普遍的に応答し、低濃度では直線、NeとHeには盲点があります。FIDが有機炭素に応答し、ECDで電流が減少するのとも違い、PDDの選択性はHe準安定のエネルギーで決まり、Heの純度が読みを支配します。）</p>
+<p>前問：<a href="flame-photometric-detector-audit-map.html">組み合わせ問題PM：切り分けマップ第250問 炎光光度検出器（FPD）の監査——硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分ける：切り分けマップ→発光と二乗・直線の関係の監査→読み出しと光子・質量流量の監査→選択性・炭素応答とクエンチの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPulsedDischargeDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
