@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PZ：切り分けマップ第263問 二重収束セクター型質量分析（double-focusing sector MS）の監査——静電セクター（ESA）のE/q選択・磁場セクターのB走査とエネルギー収束・分解能と透過率の交換を切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→ESA・磁場・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PZ：切り分けマップ第263問 二重収束セクター型質量分析（double-focusing sector MS）の監査——静電セクター（ESA）のE/q選択・磁場セクターのB走査とエネルギー収束・分解能と透過率の交換を切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→ESA・磁場・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>二重収束セクター型質量分析（double-focusing sector MS）を監査します。設定は与件・モデル値として明記します。試料はモデル化合物（M=500.0000 g/mol）、量は1.0000 pmolが60.0000 sにわたって溶出するモデルとし、イオン化の割合は1.0000×10⁻⁴（モデル値）、透過率0.0500（ESAと追加スリットの分だけPYの0.1000より低いモデル値）、検出効率0.5000、利得1.0000×10⁶、背景10.0000 counts/s（モデル値）とします。見出しイオンはm/z 500（z=1）です。加速電圧V=8000.0000 V、磁場セクター半径は固定r_m=0.3000 mでB500=0.9599 T（PYと同じ）、固定r_m・Vではm/zはB²に比例します。静電セクター（ESA）は半径r_e=0.2000 m、弧90°（モデル）、極板間隔0.0100 mとし、qE=mv²/r_e=2KE/r_eより電界はE=2V/r_e、ESAが選ぶのはm/zによらずE/q=V=8000.0000 Vです。ESAはエネルギー／電荷のフィルターであり、質量フィルターではありません。ESAのエネルギー分解能はスリット各20.0000 µmでR_E=r_e/(s1+s2)=5000.0000、8000 eVでの帯域dE=1.6000 eV（モデル）とし、二重収束の分解能R=20000.0000はモデル値として置きます。ESAのエネルギー分散が磁場セクターのエネルギー分散を打ち消すという定性的な仕組みによるもので、Rを5000×5000の積で導いてはいけません。磁場側スリット各7.5000 µmがPYの式でR=20000.0000に対応します。同位体はM+1存在比0.2750、M+2存在比0.0378（モデル値）、走査は全走査10.0000 s・900チャンネル（モデル）とSIM滞留の比較、ヒステリシスのずれはdB=+0.0010 Tの罠とします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、u=1.6605×10⁻²⁷ kgを使います。求めるものは、(1) 試料・イオン化、(2) counts・走査滞留、(3) ESA・磁場・分解能、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、E/qは<strong>8000.0000 V</strong>、B500は<strong>0.9599 T</strong>、countsは<strong>25091.6667 /s</strong>、Rは<strong>20000.0000</strong>、検出限界は<strong>189.0435 fg</strong>です。核心は、<strong>ESAはE/qだけを運び、Bはm/zを運び、countsは量を運ぶのであり、量はイオン化率・透過率・走査滞留の固定をして初めて得られる</strong>という切り分けです。PYとは違い、PYは単一の磁場セクターだけでR=5000.0000、m/z 500.000と500.050の近接対は分離できず、エネルギー広がりdE=10.0000 eVが等価dm=0.6250の質量広がりに化け、透過率0.1000でcountsは50183.3333 /sでした。本問は静電セクター（ESA）のエネルギー収束を加えた二重収束で、R=20000.0000（モデル値）となり近接対は分離できますが、ESAと追加スリットの分だけ透過率は0.0500に下がり、countsは半分の25091.6667 /sになります。ただし両者とも固定半径・固定Vでm/zがB²に比例する磁場セクターの鎖は共通です。本問で新しく橋渡し量になるのはESAが運ぶE/qです。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「ESAが質量を分ける」</strong>という思い込みです。E/q=8000.0000 Vならm/z 100でも1000でも通過します。2つ目は、<strong>「Rは5000×5000の積」</strong>という計算です。本問のR=20000.0000はモデル値です。3つ目は、<strong>「分解能が上がれば感度も保たれる」</strong>という思い込みです。透過率が半分になりcountsは50183.3333 /sから25091.6667 /sへ半分になります。</p>
+
+<p><strong>モデルの明記：</strong>溶出時間、イオン化率、透過率、半径・弧・極板間隔・スリット・分解能・同位体・背景の式の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はイオン源の状態、磁場の履歴、スリットの汚れ、ピーク形状などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>量とイオン化</td><td>分子6.0220×10¹¹個、イオン6.0220×10⁷個</td><td>量とイオン化を分ける</td></tr><tr><td>counts</td><td>25091.6667 /s、全走査278.7963 counts</td><td>countsが量を運ぶ</td></tr><tr><td>ESAとB</td><td>E/q=8000.0000 V、B500=0.9599 T</td><td>ESAはE/q、Bはm/zを運ぶ</td></tr><tr><td>分解能と検出限界</td><td>R=20000.0000、189.0435 fg</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="magnetic-sector-audit-map.html">組み合わせ問題PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PYとは違い、PYは単一の磁場セクターだけでR=5000.0000、m/z 500.000と500.050の近接対は分離できず、エネルギー広がりdE=10.0000 eVが等価dm=0.6250の質量広がりに化け、透過率0.1000でcountsは50183.3333 /sでした。本問は静電セクター（ESA）のエネルギー収束を加えた二重収束で、R=20000.0000（モデル値）となり近接対は分離できますが、ESAと追加スリットの分だけ透過率は0.0500に下がり、countsは半分の25091.6667 /sになります。ただし両者とも固定半径・固定Vでm/zがB²に比例する磁場セクターの鎖は共通です。本問で新しく橋渡し量になるのはESAが運ぶE/qです。）</p>
+
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で試料・イオン化を監査します。③でcounts・走査滞留を監査します。④でESA・磁場・分解能を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。E/qとBとcountsと滞留という橋渡し量が8つの監査をつなぎます。</p>
+
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>スライス</td><td>量の制約</td><td>解くこと</td></tr><tr><td>②試料・イオン化の監査</td><td>溶出とイオン化率で決まる監査モデル</td><td>分子6.0220×10¹¹個</td></tr><tr><td>③counts・滞留の監査</td><td>透過率と走査滞留</td><td>25091.6667 /s</td></tr><tr><td>④ESA・磁場・Rの監査</td><td>固定r_e・r_mとスリット</td><td>R20000.0000</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>25000000.0000対20000.0000</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS7.3755%</td></tr><tr><td>⑦逆算測定</td><td>r_eと間隔とイオン化率を固定</td><td>0.3985 pmol</td></tr><tr><td>⑧変化と極限の監査</td><td>V・ESA電界・B・背景</td><td>V2000でB500=0.4799 T</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界189.0435 fg</td></tr>
+</table>
+<svg class="fig" data-scene="scene-doubleFocusingSectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。分子6.0220×10¹¹、counts/s25091.6667、R20000.0000、罠25000000.0000、RSS7.3755、逆算0.3985、V2000でB0.4799、検出限界189.0435と橋渡し量の棒（counts/s・B500・R・RSS）とセクター円弧re=0.2000m。"></svg>
+<script type="application/json" id="scene-doubleFocusingSectorAuditMap-map">{"type": "doubleFocusingSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rMagnetic": 0.3, "rElectric": 0.2, "gap": 0.01, "esaSlitUm": 20, "measPlateDiff": 800, "measCountsSec": 10000, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 試料・イオン化・加速の監査：量とイオン化を分ける</h2>
+<p>試料はモデル化合物（M=500.0000 g/mol）とし、量を1.0000 pmolが60.0000 sにわたって溶出するモデルとすると、分子数は6.0220×10¹¹個です。イオン化の割合1.0000×10⁻⁴（モデル値）を掛けるとイオンは総数6.0220×10⁷個、溶出時間で割って1.0037×10⁶個/sとなります。加速電圧V=8000.0000 Vで運動エネルギーはKE=zeV、z=1では8000.0000 eV、z=2では16000.0000 eVですが、E/qはどちらも8000.0000 Vです。速さはm/z 100で124242.9650 m/s、500で55563.1431 m/s、1000で39289.0753 m/sと、同じE/qでも重いほど遅くなります。固定磁場半径r_m=0.3000 mを通るBはm/z 100で0.4293 T、250で0.6787 T、500で0.9599 T、501で0.9608 T、1000で1.3575 Tです。ここまでの鎖が決めるのは「どれだけの試料が、どれだけイオンになり、どれだけの速さでセクターへ入るか」だけであり、検出器に何counts届くかは次の透過・検出と走査滞留が担います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>試料量</td><td>分子6.0220×10¹¹個</td><td>1.0000 pmol、60.0000 s溶出</td></tr><tr><td>イオン化</td><td>イオン6.0220×10⁷個、1.0037×10⁶個/s</td><td>イオン化率1.0000×10⁻⁴</td></tr><tr><td>加速</td><td>KEはz=1で8000.0000 eV、E/q=8000.0000 V、v500=55563.1431 m/s</td><td>V=8000.0000 V</td></tr>
+</table>
+<svg class="fig" data-scene="scene-doubleFocusingSectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②試料・イオン化・加速の監査。分子・イオン総数・イオン/s、v500・v100・KE、B m/z100・500・1000。"></svg>
+<script type="application/json" id="scene-doubleFocusingSectorAuditMap-relation">{"type": "doubleFocusingSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rMagnetic": 0.3, "rElectric": 0.2, "gap": 0.01, "esaSlitUm": 20, "measPlateDiff": 800, "measCountsSec": 10000, "phase": "relation"}</script>
+<p>② 試料・イオン化・加速の監査を監査します。決め手は量とイオン化を分けることです。「イオンは1.0037×10⁶個/s」という判定が監査点です。監査の手順は「溶出時間とイオン化率を固定したか」です。次の③では、counts・走査滞留を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：試料分子は6.0220×10¹¹個、イオンは1.0037×10⁶個/sです。次の③では、counts・走査滞留を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10¹¹個、イオン6.0220×10⁷個・1.0037×10⁶個/s、E/q=8000.0000V、v500=55563.1431m/sを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ counts・走査滞留の監査：countsは量、ただし滞留の固定が前提</h2>
+<p>イオン1.0037×10⁶個/sに透過率0.0500（ESAと追加スリットの分だけPYの0.1000より低いモデル値）と検出効率0.5000を掛けるとcountsは25091.6667 /sとなり、PYの50183.3333 /sのちょうど半分です。利得1.0000×10⁶での電流は4019.6850 pA、1 sのショットノイズは0.6313%です。ところが走査の滞留で読みは大きく変わります。全走査10.0000 sを900チャンネル（モデル）で割るとピーク滞留は10.0000/900 sで278.7963 counts、SIMで10.0000 s滞留すると250916.6667 countsと、同じピークでも900.0000倍違います。countsだけでは量は決まらず、イオン化率・透過率・走査滞留を固定して初めて量が得られます。同位体はM+1存在比0.2750、M+2存在比0.0378（モデル値）とし、countsはM+1で6900.2083 /s、M+2で948.4650 /s、背景は10.0000 counts/s（モデル値）です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>25091.6667 /s、電流4019.6850 pA</td><td>ショット0.6313%（1 s）、PYの半分</td></tr><tr><td>滞留</td><td>全走査278.7963 counts、SIM250916.6667 counts</td><td>同じピークで900.0000倍</td></tr><tr><td>同位体</td><td>M+1は6900.2083 /s、M+2は948.4650 /s</td><td>背景10.0000 counts/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-doubleFocusingSectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③counts・走査滞留の監査。counts/s25091.6667・全走査278.7963・SIM250916.6667、同位体6900.2083・948.4650・背景10.0000、電流4019.6850・ショット0.6313・滞留278.7963。"></svg>
+<script type="application/json" id="scene-doubleFocusingSectorAuditMap-readout">{"type": "doubleFocusingSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rMagnetic": 0.3, "rElectric": 0.2, "gap": 0.01, "esaSlitUm": 20, "measPlateDiff": 800, "measCountsSec": 10000, "phase": "readout"}</script>
+<p>③ counts・走査滞留の監査を監査します。決め手はcountsと量を滞留で分けることです。「countsは25091.6667 /s」という判定が監査点です。監査の手順は「透過率と滞留を固定したか」です。次の④では、ESA・磁場・分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：countsは25091.6667 /s、全走査では278.7963 countsです。次の④では、ESA・磁場・分解能を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ counts25091.6667/s、電流4019.6850pA、全走査278.7963counts、SIM250916.6667countsを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ ESA・磁場・分解能の監査：ESAはE/q、磁場はm/zを運ぶ</h2>
+<p>静電セクター（ESA）は半径r_e=0.2000 m、弧90°、極板間隔0.0100 mのモデルとします。ESAではqE=mv²/r_e=2KE/r_eなので電界はE=2V/r_e=80000.0000 V/m、極板電位差は800.0000 V（±400.0000 V）となり、ESAが選ぶのはm/zによらずE/q=V=8000.0000 Vです。つまりESAは質量フィルターではなく、エネルギー／電荷のフィルターです。磁場セクターは固定r_m=0.3000 m、V=8000.0000 VでBが√(m/z)に比例し、B500=0.9599 T、固定r_m・Vではm/zはB²に比例します。通過時間はm/z 500でESA（90°）5.6541 µs＋磁場（半円）16.9623 µs＝22.6164 µs、経路長は1.2566 mです。ESAのエネルギー分解能はスリット各20.0000 µmでR_E=r_e/(s1+s2)=5000.0000、8000 eVでの帯域はdE=1.6000 eV（モデル）とします。二重収束の分解能R=20000.0000はモデル値として置きます。ESAのエネルギー分散が磁場セクターのエネルギー分散を打ち消すという定性的な仕組みによるもので、Rを5000×5000の積で導いてはいけません。磁場側スリット各7.5000 µmがPYの式でR=20000.0000に対応します。dmはm/z 100で0.0050、500で0.0250、1000で0.0500です。m/z 500.000と500.050の近接対にはR=10000.0000が必要で、R=20000.0000では分離でき、PYのR=5000.0000では分離できませんでした。PXのR=8052.7688はm/z 1001での値であり、この近接対の尺度では10000.0000に届きませんが、測定するm/zが違う点に注意します。エネルギー広がりdE=1.0000 eVではESA半径のずれは25.0000 µm（PYでは等価dm@500=0.0625）、dE=10.0000 eVでは250.0000 µm（PYでは等価dm=0.6250）ですが、本問ではこの広がりは再収束されるというモデル上の主張を定性的な仕組みとして置きます。質量精度はdm/m=2dB/Bで、dBが1 ppmでdm@500=0.0010、5 ppmで0.0050、10 ppmで0.0100です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ESA</td><td>E=80000.0000 V/m、極板差800.0000 V、E/q=8000.0000 V</td><td>質量ではなくE/qを選ぶ</td></tr><tr><td>分解能</td><td>R=20000.0000（モデル値）、dm@500=0.0250</td><td>近接対Rreq=10000.0000を分離できる</td></tr><tr><td>エネルギー広がり</td><td>dE=10.0000 eVでESAずれ250.0000 µm</td><td>PYでは等価dm=0.6250に化けた</td></tr>
+</table>
+<svg class="fig" data-scene="scene-doubleFocusingSectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④ESA・磁場・分解能の監査。E電界80000.0000・極板差800.0000・E/q8000.0000、dm m/z100・500・1000、ESAずれ1eV・10eV・等価dm。"></svg>
+<script type="application/json" id="scene-doubleFocusingSectorAuditMap-stray">{"type": "doubleFocusingSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rMagnetic": 0.3, "rElectric": 0.2, "gap": 0.01, "esaSlitUm": 20, "measPlateDiff": 800, "measCountsSec": 10000, "phase": "stray"}</script>
+<p>④ ESA・磁場・分解能の監査を監査します。決め手はESAのE/q選択と磁場のm/z選択を分けることです。「近接対は分離できる」という判定が監査点です。監査の手順は「r_eとr_mとスリットとdEを固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：E/qは8000.0000 V、B500は0.9599 T、Rは20000.0000です。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ E=80000.0000V/m、極板差800.0000V、B500=0.9599T、R=20000.0000、dm@500=0.0250を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：E/q・B・滞留・電荷の取り違え</h2>
+<p>罠は8つです。①ESAだけで質量分離できると読むと誤りです。E/q=8000.0000 Vのイオンはm/z 100でも1000でもESAを通過し、質量の分離は磁場セクターの仕事です。②分解能をR=5000×5000=25000000.0000という積で読むと誤りです。本問のR=20000.0000はモデル値です。③Bがm/zに比例する（線形）としm/z 100で校正すると、真の500を223.6068と読みます。正しくはBは√(m/z)に比例し、m/zはB²に比例します。④ヒステリシスのずれdB=+0.0010 Tを無視すると、B500付近で真の500を501.0424と読みます。⑤z=2のイオンをz=1と読むと磁場はm/z 250と読みます。このときKEは16000.0000 eVですがE/qは8000.0000 VのままなのでESAは通過します。⑥M+1同位体を単一同位体ピークと読むとMが1ずれます。⑦全走査counts278.7963とSIM counts250916.6667を滞留補正なしに比べると、このモデルで900.0000倍の差を量の差と読みます。⑧同じm/zの異性体はdB=0.0000 Tで、二重収束セクター単独でも分離できず、MS/MSなどが必要です。同位体のdB（約0.0010 T）とは別物です。なおスリットを狭くするとRは上がりますがcountsは減る交換であり、Rだけを見て感度が保たれると読んではいけません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①②ESAとRの積</td><td>E/qが同じならm/z 100も1000も通過、Rは25000000.0000ではない</td><td>ESAは質量フィルターではない</td></tr><tr><td>③④Bとヒステリシス</td><td>223.6068ではなく500、ずれで501.0424</td><td>√と磁場履歴を落とさない</td></tr><tr><td>⑤⑦⑧電荷と滞留と異性体</td><td>2価はm/z 250と読む、滞留補正なしで900.0000倍</td><td>異性体はdB=0.0000 T</td></tr>
+</table>
+<svg class="fig" data-scene="scene-doubleFocusingSectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は1000.0000対100.0000、25000000.0000対20000.0000、223.6068対500.0000、501.0424対500.0000、250.0000対500.0000、501.0000対500.0000、278.7963対250916.6667、0.0000対0.0010。"></svg>
+<script type="application/json" id="scene-doubleFocusingSectorAuditMap-traps">{"type": "doubleFocusingSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rMagnetic": 0.3, "rElectric": 0.2, "gap": 0.01, "esaSlitUm": 20, "measPlateDiff": 800, "measCountsSec": 10000, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手はE/q・B・滞留・電荷の切り分けです。「ESAはE/q、磁場はm/z」という判定が監査点です。監査の手順は「校正と滞留と電荷を固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：E/qは8000.0000 V、countsは25091.6667 /sです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ ESAはE/q選択、Rの積25000000.0000ではない、ヒステリシスで501.0424、滞留で900.0000倍を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は25091.6667 counts/s per pmolです。検出限界は背景10.0000 counts/s、1 sで3√背景から9.4868 counts/s、量換算で0.000378 pmol=0.3781 fmol、質量換算で189.0435 fgです（モデル値）。透過率が半分になった分だけ、PYの94.5218 fgより検出限界は悪くなります。1.0000 pmol付近の不確かさとして、校正・B項2.0000%、イオン化項5.0000%、透過項3.0000%、ショット0.6313%、走査・滞留項4.0000%を置くと、RSSは7.3755%、単純和14.6313%ではなく、最大の項はイオン化の項です。検出限界が小さいことは、読みがその精度で決まることを意味しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>25091.6667 counts/s per pmol、189.0435 fg</td><td>9.4868 counts/sが限界</td></tr><tr><td>不確かさ項</td><td>イオン化5.0000%、走査滞留4.0000%</td><td>透過3.0000%、校正2.0000%、ショット0.6313%</td></tr><tr><td>RSS</td><td>7.3755%</td><td>単純和14.6313%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-doubleFocusingSectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項5.0000・4.0000・3.0000%、RSS7.3755・単純和14.6313・最大項5.0000%、検出限界9.4868counts/s・0.3781fmol・189.0435fg。"></svg>
+<script type="application/json" id="scene-doubleFocusingSectorAuditMap-uncertainty">{"type": "doubleFocusingSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rMagnetic": 0.3, "rElectric": 0.2, "gap": 0.01, "esaSlitUm": 20, "measPlateDiff": 800, "measCountsSec": 10000, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは7.3755%でイオン化項が最大」という判定が監査点です。監査の手順は「3√背景を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は189.0435 fg、RSSは7.3755%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度25091.6667counts/s per pmol、検出限界9.4868counts/s・189.0435fg、RSS7.3755%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：極板差からE/qへ、countsから量へ</h2>
+<p>測定した極板電位差が800.0000 V、極板間隔が0.0100 mであれば、電界は80000.0000 V/mへ、さらにE/q=8000.0000 Vへ戻ります。測定したcountsが10000.0000 /sであれば、量は0.3985 pmolへ戻ります。R=20000.0000が必要なら磁場側スリットは各7.5000 µmが必要です。往復を確かめると、基準の極板差800.0000 VからE/q=8000.0000 Vへ、counts25091.6667 /sから1.0000 pmolへ戻ります。ただしr_eと極板間隔、イオン化率・透過率・走査滞留の鎖を固定しなければ戻った値は決まりません。逆算は極板差とcountsを別々に使うことであり、countsからE/qやm/zを読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>極板差から</td><td>800.0000 VからE=80000.0000 V/m、E/q=8000.0000 V</td><td>間隔0.0100 mとr_eを固定</td></tr><tr><td>countsから</td><td>10000.0000 /sから0.3985 pmol</td><td>イオン化率の鎖を固定</td></tr><tr><td>必要スリット</td><td>R20000に各7.5000 µm</td><td>R=r_m/(s1+s2)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-doubleFocusingSectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。測定極板差800.0000・E電界80000.0000・E/q8000.0000、測定counts10000.0000・基準25091.6667・背景10.0000 /s、逆算量0.3985pmol・スリット7.5000µm・R20000.0000。"></svg>
+<script type="application/json" id="scene-doubleFocusingSectorAuditMap-inverse">{"type": "doubleFocusingSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rMagnetic": 0.3, "rElectric": 0.2, "gap": 0.01, "esaSlitUm": 20, "measPlateDiff": 800, "measCountsSec": 10000, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は極板差とcountsを別々に使うことです。「800.0000 VからE/q=8000.0000 Vへ戻る」という判定が監査点です。監査の手順は「r_eと間隔とイオン化率を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：極板差800.0000 VはE/q=8000.0000 V、10000.0000 /sは0.3985 pmolです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 800.0000VからE/q=8000.0000V、10000.0000/sから0.3985pmolへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：加速電圧・ESA電界・磁場・背景</h2>
+<p>Vを2000 VにするとB500は0.4799 T、ESA電界は20000.0000 V/m、極板差は200.0000 V、v500は27781.5716 m/s、V=4000 VではB500=0.6787 T・電界40000.0000 V/m・極板差400.0000 V・v500=39289.0753 m/s、V=16000 VではB500=1.3575 T・電界160000.0000 V/m・極板差1600.0000 V・v500=78578.1506 m/sとなります。ESA電圧はVに比例して追随させなければならず、Bは√Vに比例します。これが連動走査の要点です。固定した形状でESA電界だけを2倍にすると選ぶE/qは16000.0000 Vとなり、E/q=8000.0000 Vのイオンはr_e=0.1000 mに曲がって失われます。Bを半分にするとm/zは4分の1の125.0000、Bを2倍にするとm/zは4倍の2000.0000です。量を0へ近づけても背景10.0000 counts/sは残ります。これらは監査モデルであり、実際の応答はイオン源の状態、磁場の履歴、スリットの汚れなどでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Vの変化</td><td>V2000でB500=0.4799 T、E=20000.0000 V/m</td><td>ESA電圧はVに比例、Bは√Vに比例</td></tr><tr><td>ESA電界の変化</td><td>電界2倍で選ぶE/q=16000.0000 V</td><td>8000.0000 Vのイオンはr_e=0.1000 mで失われる</td></tr><tr><td>Bと極限</td><td>B半分でm/z 125.0000、B2倍で2000.0000、背景10.0000 counts/s</td><td>量0でも背景は残る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-doubleFocusingSectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。B500 V2000・V8000・V16000 T、ESA電界 V2000・V8000・V16000、v V2000・V8000・V16000。"></svg>
+<script type="application/json" id="scene-doubleFocusingSectorAuditMap-vary">{"type": "doubleFocusingSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rMagnetic": 0.3, "rElectric": 0.2, "gap": 0.01, "esaSlitUm": 20, "measPlateDiff": 800, "measCountsSec": 10000, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はVを変えるものとESA電界・Bを変えるものの区別です。「V2000でB500=0.4799 T、E=20000.0000 V/m」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：V2000でB500=0.4799 T、ESA電界は20000.0000 V/mです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ V2000でB500=0.4799T・E=20000.0000V/m、V16000で1.3575T・160000.0000V/m、背景10.0000counts/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：E/q・B・countsが橋渡し量</h2>
+<p>結論を監査します。見出し値は量1.0000 pmol、分子6.0220×10¹¹個、イオン6.0220×10⁷個、counts25091.6667 /s、全走査278.7963 counts、SIM250916.6667 counts、E/q=8000.0000 V、B500=0.9599 T、R=20000.0000（モデル値）、検出限界189.0435 fgです。近接対500.000と500.050は分離でき、PYの単一磁場セクターとは対照的ですが、透過率が半分でcountsも半分という交換を伴います。不確かさのRSSは7.3755%でイオン化項が最大です。二重収束セクターが直接与えるのはESAのE/qと磁場のBとcountsであり、m/zはr_mとVと校正の固定、量はイオン化率・透過率・走査滞留の固定をして初めて得られます。PYの単一磁場セクター・エネルギー広がりの監査とは対照的に、ESAのE/q選択・磁場のB走査とエネルギー収束・分解能と透過率の交換の監査が二重収束の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>25091.6667 /s、全走査278.7963 counts</td><td>滞留の固定が前提</td></tr><tr><td>E/qとBと分解能</td><td>E/q=8000.0000 V、B500=0.9599 T、R=20000.0000</td><td>r_e・r_mとVと校正の固定が前提</td></tr><tr><td>不確かさと検出限界</td><td>RSS7.3755%、検出限界189.0435 fg</td><td>イオン化の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-doubleFocusingSectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。counts/s25091.6667・全走査278.7963・SIM250916.6667、B m/z100・500・1000 T、R20000.0000・dm0.0250・RSS7.3755。"></svg>
+<script type="application/json" id="scene-doubleFocusingSectorAuditMap-conclusion">{"type": "doubleFocusingSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rMagnetic": 0.3, "rElectric": 0.2, "gap": 0.01, "esaSlitUm": 20, "measPlateDiff": 800, "measCountsSec": 10000, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はE/q・B・countsの再掲と往復の照合です。「E/q・B・countsが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：静電セクター（ESA）のE/q選択・磁場セクターのB走査とエネルギー収束・分解能と透過率の交換を切り分けます。r_e・r_m・V・校正とイオン化率・滞留の鎖の固定が量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ counts25091.6667/s、E/q=8000.0000V、B500=0.9599T、R=20000.0000、検出限界189.0435fg、RSS7.3755%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：二重収束セクター型質量分析（double-focusing sector MS）を監査しました。②試料・イオン化では、分子6.0220×10¹¹個とイオン1.0037×10⁶個/sを見ました。③counts・走査滞留では、counts25091.6667 /sと滞留で900.0000倍違うことを分けました。④ESA・磁場・分解能では、E/q=8000.0000 VとB500=0.9599 TとR=20000.0000、近接対が分離できること、エネルギー広がりの再収束を見ました。⑤罠では、ESA・Rの積・B・滞留など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界189.0435 fgとRSS7.3755%を分けました。⑦逆算では、極板差800.0000 VからE/q=8000.0000 Vへ戻る往復を見ました。⑧変化では、加速電圧・ESA電界・磁場・背景と極限を見ました。⑨結論監査では、見出し値を往復で確かめました。静電セクター（ESA）のE/q選択・磁場セクターのB走査とエネルギー収束・分解能と透過率の交換を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="magnetic-sector-audit-map.html">組み合わせ問題PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PYとは違い、PYは単一の磁場セクターだけでR=5000.0000、m/z 500.000と500.050の近接対は分離できず、エネルギー広がりdE=10.0000 eVが等価dm=0.6250の質量広がりに化け、透過率0.1000でcountsは50183.3333 /sでした。本問は静電セクター（ESA）のエネルギー収束を加えた二重収束で、R=20000.0000（モデル値）となり近接対は分離できますが、ESAと追加スリットの分だけ透過率は0.0500に下がり、countsは半分の25091.6667 /sになります。ただし両者とも固定半径・固定Vでm/zがB²に比例する磁場セクターの鎖は共通です。本問で新しく橋渡し量になるのはESAが運ぶE/qです。）</p>
+<p>前問：<a href="magnetic-sector-audit-map.html">組み合わせ問題PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboDoubleFocusingSectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
