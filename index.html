@@ -2913,6 +2913,13 @@
   <p id="progress-combo-maldi-tof-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第262問。試料・イオン化の切り分け（分子6.0220×10¹¹個、イオン6.0220×10⁷個・1.0037×10⁶個/s、KE8000.0000eV、v500=55563.1431m/s）とcounts・走査滞留の切り分け（counts50183.3333/s、電流8039.3700pA、全走査557.5926counts、SIM501833.3333counts）とB走査・半径・分解能の切り分け（B500=0.9599T、R=5000.0000、dm@500=0.1000、近接対は分離できずRreq=10000.0000、エネルギー等価dm0.6250）を監査し、罠8つ（Bはm/zに比例・ヒステリシス無視・2価を1価と読む・M+1を単一同位体と読む・スリットRだけ・滞留補正なし・エネルギー=質量・異性体も分離）・感度・不確かさ（検出限界94.5218fg、RSS=7.3620%、イオン化項が最大）・逆算測定（0.6000Tからm/z195.3659へ戻る）・変化と極限（V2000でB500=0.4799T）・結論監査まで進める。PXとは違い、PXはパルスレーザー脱離で主に単電荷イオンを作り、飛行時間tが√(m/z)に比例してm/z 1001でR=8052.7688に達し、スイートスポット不均一が橋渡し量になるのに対し、本問は連続ビームを固定半径r=0.3000 mで受け、Bを走査してm/zがB²に比例し、このモデルではスリットで決まるR=5000.0000（m/z 500）です。ただし両者とも√(m/z)則であることは共通で、PXでは変数がt、本問では変数がB（固定Bではr）です。本問で新しく橋渡し量になるのはヒステリシスとエネルギー広がりです。</p>
+  <p><a href="content/mechanics/magnetic-sector-audit-map.html">PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-magnetic-sector-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -4083,6 +4090,8 @@
       p.comboQTofAuditMapDone ? '進捗：組み合わせ問題PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-maldi-tof-audit-map').textContent =
       p.comboMaldiTofAuditMapDone ? '進捗：組み合わせ問題PX：切り分けマップ第261問 MALDI-TOF（マトリックス支援レーザー脱離イオン化・飛行時間型質量分析）の監査——パルス脱離・マトリックス過剰・単電荷飛行時間とスイートスポット不均一を切り分ける：切り分けマップ→スポット・マトリックス・レーザーフルエンスの監査→脱離・イオン収率・counts/shotの監査→飛行時間・分解能・校正の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PX：切り分けマップ第261問 MALDI-TOF（マトリックス支援レーザー脱離イオン化・飛行時間型質量分析）の監査——パルス脱離・マトリックス過剰・単電荷飛行時間とスイートスポット不均一を切り分ける：切り分けマップ→スポット・マトリックス・レーザーフルエンスの監査→脱離・イオン収率・counts/shotの監査→飛行時間・分解能・校正の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-magnetic-sector-audit-map').textContent =
+      p.comboMagneticSectorAuditMapDone ? '進捗：組み合わせ問題PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4582,6 +4591,7 @@
     document.getElementById('progress-combo-ft-icr-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-q-tof-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-maldi-tof-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-magnetic-sector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
