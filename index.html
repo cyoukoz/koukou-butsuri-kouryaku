@@ -2899,6 +2899,13 @@
   <p id="progress-combo-ft-icr-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第260問。ESI・流束・Q1・CIDの切り分け（分子6.0220×10⁸/s、イオン60220.0000/s、流束30110.0000/s、Q1後15055.0000/s、断片3011.0000/s）と飛行時間・パッシャー・デューティサイクル・countsの切り分け（t195=20.1058µs、duty195=0.1000、前駆体counts1505.5000/s、断片counts126.6494/s）と分解能・質量精度・DIA窓の切り分け（R195=10052.8798、近接対は分離できず時間差0.6700ns、DIA 50Th干渉5000.0000ions/s）を監査し、罠8つ（tはm/zに比例・V2倍でt半分・R1000を195に・5ppmのdm固定・dutyを無視・速いpusher=良・広いQ1窓=良・異性体も分離）・感度・不確かさ（検出限界0.3870fg/s、RSS=7.5261%、η/ESI項が最大）・逆算測定（30.0000µsからm/z434.1463へ戻る）・変化と極限（V2500でt40.2115µs・R20105.7597）・結論監査まで進める。PVとは違い、PVはFT-ICRで磁場中のサイクロトロン振動数fcが1/(m/z)に比例し像電流で検出してR=282213.0894に達するのに対し、本問はQ-TOFで飛行時間tが√(m/z)に比例し、パッシャーのデューティサイクルが連続ビームを切り取って全断片を同時に記録し、このモデルのRは10052.8798です。ただし両者とも同じカフェイン試料からESIでイオンを作る鎖は共通です。PTのQ3が1遷移ずつ走査してその遷移では3011.0000 counts/sを得るのとは対照的に、本問は10断片を同時に各126.6494 counts/sで記録する多重化と感度の交換です。</p>
+  <p><a href="content/mechanics/q-tof-audit-map.html">PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-q-tof-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -4065,6 +4072,8 @@
       p.comboOrbitrapAuditMapDone ? '進捗：組み合わせ問題PU：切り分けマップ第258問 Orbitrap（フーリエ変換質量分析）の監査——捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→振動数・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PU：切り分けマップ第258問 Orbitrap（フーリエ変換質量分析）の監査——捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→振動数・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-ft-icr-audit-map').textContent =
       p.comboFtIcrAuditMapDone ? '進捗：組み合わせ問題PV：切り分けマップ第259問 FT-ICR（フーリエ変換イオンサイクロトロン共鳴質量分析）の監査——磁場中のサイクロトロン振動数・捕捉分裂・励起半径と像電流・超高真空の過渡長を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→サイクロトロン・捕捉・励起・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PV：切り分けマップ第259問 FT-ICR（フーリエ変換イオンサイクロトロン共鳴質量分析）の監査——磁場中のサイクロトロン振動数・捕捉分裂・励起半径と像電流・超高真空の過渡長を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→サイクロトロン・捕捉・励起・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-q-tof-audit-map').textContent =
+      p.comboQTofAuditMapDone ? '進捗：組み合わせ問題PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4562,6 +4571,7 @@
     document.getElementById('progress-combo-triple-quadrupole-msms-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-orbitrap-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-ft-icr-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-q-tof-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
