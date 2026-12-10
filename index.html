@@ -2759,6 +2759,13 @@
   <p id="progress-combo-resistive-humidity-sensor-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第240問。透過率と電圧の切り分け（与件のモデル係数a=0.0020ppm^-1 m^-1、L=0.1000m、T=exp(-a c L)、c=1000.0000ppmでT=0.8187、V=3.2749V）と吸光度と感度の切り分け（A=-ln T=0.2000、-log10 T=0.0869、dV/dc=-0.6550mV/ppm）とドリフト・圧力・温度・オフセットの切り分け（光源-5%で無視すると1256.4665ppm、参照との比で消える、90kPaで900.0000ppm、330Kで909.0909ppm、+10mVで984.7557ppm）を監査し、罠8つ（線形近似・log10混同・Tを吸光度と混同・ドリフト無視・圧力無視・温度無視・オフセット無視・感度も2倍）・感度・不確かさ（RSS=11.2841ppm、校正が支配的）・逆算測定（V=3.2749Vから1000.0000ppmへ戻る、目標2000.0000ppmでV=2.6813V）・変化と極限（L2倍でV=2.6813V・感度-1.0725mV/ppm、V0 2倍でも比は不変）・結論監査まで進める。PBとは違い、PBは抵抗式湿度センサでlog10 RsがRHに比例し（Rs自体は指数関数）、漏れ抵抗が並列に、接触抵抗が直列に入ることを切り分けなければRHへ戻れないことの監査で、本問はNDIR式CO2センサで透過率T=exp(-a c L)が濃度cの指数関数となり、参照チャネルによる比と圧力・温度による密度補正を切り分けなければ濃度へ戻れないことの監査です。</p>
+  <p><a href="content/mechanics/ndir-co2-sensor-audit-map.html">PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-ndir-co2-sensor-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3885,6 +3892,8 @@
       p.comboCapacitiveHumiditySensorAuditMapDone ? '進捗：組み合わせ問題PA：切り分けマップ第238問 静電容量式湿度センサの監査——校正曲線・浮遊容量・温度ドリフトを切り分ける：切り分けマップ→校正曲線と容量の監査→読み出し周波数の監査→浮遊容量と温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PA：切り分けマップ第238問 静電容量式湿度センサの監査——校正曲線・浮遊容量・温度ドリフトを切り分ける：切り分けマップ→校正曲線と容量の監査→読み出し周波数の監査→浮遊容量と温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-resistive-humidity-sensor-audit-map').textContent =
       p.comboResistiveHumiditySensorAuditMapDone ? '進捗：組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-ndir-co2-sensor-audit-map').textContent =
+      p.comboNdirCo2SensorAuditMapDone ? '進捗：組み合わせ問題PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4362,6 +4371,7 @@
     document.getElementById('progress-combo-psychrometer-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-capacitive-humidity-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-resistive-humidity-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-ndir-co2-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
