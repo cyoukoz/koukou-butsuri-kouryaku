@@ -2794,6 +2794,13 @@
   <p id="progress-combo-semiconductor-gas-sensor-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第245問。しきい値の切り分け（ランプ10.6000eV・波長116.9811nm、ベンゼン余り1.3600eV、エタノール余り0.1300eV、ホルムアルデヒド不足0.2800eV、メタンとCOと酸素と窒素は不検出）とイオン電流と感度の切り分け（100ppmで33.4862nA、感度0.3349nA/ppm、出力0.3349V）と応答係数・湿度・汚れ・飽和の切り分け（読み100の補正値はベンゼン50.0000ppm、エタノール1000.0000ppm、湿度RH50で見かけ86.9565ppm、汚れで見かけ50.0000ppm）を監査し、罠8つ（メタンが見える・CO警報になる・ホルムアルデヒドは届く・読みが真の値・湿度は無関係・汚れでしきい値低下・高濃度も直線・背景もイオン化）・感度・不確かさ（検出限界0.0090ppm、RSS=5.4772ppm、応答係数が支配的）・逆算測定（16.7431nAから50.0000ppmへ戻る）・変化と極限（11.7000eVでホルムアルデヒドも検出、9.8000eVでエタノールが見えなくなる）・結論監査まで進める。PGとは違い、PGは半導体式ガスセンサで表面抵抗が濃度のべき乗則に従い、分圧出力から濃度へ戻る抵抗測定型（ppm尺度、湿度と交差ガスがガス増に見える）の監査で、本問は光イオン化式ガスセンサ（PID）で光子エネルギーのしきい値が検出可否を決め、イオン電流からイソブチレン等価の読みへ進む光イオン化型（ppm尺度、IPがしきい値を超えるガスは見えない）の監査です。PFの接触燃焼式とも違い、PFは燃焼熱を測りメタンを検出できますが燃焼に酸素が要り、本問のPIDは酸素を必要としない一方でメタンを検出できません。</p>
+  <p><a href="content/mechanics/photoionization-gas-sensor-audit-map.html">PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-photoionization-gas-sensor-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3930,6 +3937,8 @@
       p.comboCatalyticCombustionSensorAuditMapDone ? '進捗：組み合わせ問題PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-semiconductor-gas-sensor-audit-map').textContent =
       p.comboSemiconductorGasSensorAuditMapDone ? '進捗：組み合わせ問題PG：切り分けマップ第244問 半導体式ガスセンサの監査——表面抵抗のべき乗則・分圧出力・湿度と交差ガスを切り分ける：切り分けマップ→べき乗則と分圧の監査→感度とヒータの監査→湿度・温度・ドリフト・交差ガスの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PG：切り分けマップ第244問 半導体式ガスセンサの監査——表面抵抗のべき乗則・分圧出力・湿度と交差ガスを切り分ける：切り分けマップ→べき乗則と分圧の監査→感度とヒータの監査→湿度・温度・ドリフト・交差ガスの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-photoionization-gas-sensor-audit-map').textContent =
+      p.comboPhotoionizationGasSensorAuditMapDone ? '進捗：組み合わせ問題PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4412,6 +4421,7 @@
     document.getElementById('progress-combo-electrochemical-co-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-catalytic-combustion-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-semiconductor-gas-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-photoionization-gas-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
