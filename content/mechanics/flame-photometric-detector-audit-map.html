@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PM：切り分けマップ第250問 炎光光度検出器（FPD）の監査——硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分ける：切り分けマップ→発光と二乗・直線の関係の監査→読み出しと光子・質量流量の監査→選択性・炭素応答とクエンチの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PM：切り分けマップ第250問 炎光光度検出器（FPD）の監査——硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分ける：切り分けマップ→発光と二乗・直線の関係の監査→読み出しと光子・質量流量の監査→選択性・炭素応答とクエンチの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>炎光光度検出器（FPD）を監査します。設定は与件・モデル値として明記します。硫黄モードの信号をI_S=kS cS^2、kS=0.0010 nA/ppb^2（S2*発光、約394 nm）、リンモードの信号をI_P=kP cP、kP=0.0500 nA/ppb（HPO*発光、約526 nm）、炭素の直線換算をkC=0.000010 nA/ppb、背景をIbg=0.1000 nAとし、濃度はppbを監査モデルとします。帰還抵抗はRf=10000000 Ω、ノイズはσ_I=0.0030 nA、キャリアは30.0000 mL/min、モル体積は24.0000 L/mol、硫黄原子量は32 g/mol、e=1.602×10⁻¹⁹ C、hc=1240 eV nm、PMT利得は1×10⁶とします。求めるものは、(1) 発光と二乗・直線の関係、(2) 読み出しと光子・質量流量、(3) 選択性・炭素応答とクエンチ、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、硫黄100.0000 ppbの信号は<strong>10.0000 nA</strong>、全電流は<strong>10.1000 nA</strong>、選択性は<strong>10000.0000倍</strong>、硫黄の検出限界は<strong>3.0000 ppb</strong>です。核心は、<strong>FPDが直接与えるのはフィルタを通した発光信号であり、濃度は背景の引き算、モードとフィルタの固定、二乗か直線かの応答の切り分けをして初めて得られる</strong>という切り分けです。PLとは違い、PLは窒素リン検出器（NPD）でアルカリビーズの熱イオン化により窒素・リン化合物に選択的に電流が直線的に増加する熱イオン化型の監査で、本問は炎光光度検出器（FPD）で炎中の発光をフィルタで波長選択して測る光学型の監査であり、硫黄は二乗、リンは直線で応答します。FIDが有機炭素に応答し、ECDで電流が減少するのとも違い、FPDの選択性は発光波長とフィルタで決まります。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「硫黄も直線校正で読める」</strong>という思い込みです。100.0000 ppbの平均感度で割ると、真値10.0000 ppbは1.0000 ppb、真値200.0000 ppbは400.0000 ppbと読めます。2つ目は、<strong>「FPDは炭素をまったく見ない」</strong>という思い込みです。炭素10000.0000 ppbは硫黄10.0000 ppbと読めます。3つ目は、<strong>「読みから硫黄かリンか分かる」</strong>という思い込みです。リン200.0000 ppbと硫黄100.0000 ppbは同じ信号10.0000 nAです。</p>
+
+<p><strong>モデルの明記：</strong>I_S=kS cS^2、I_P=kP cPと係数、背景、ノイズ、炭素換算、クエンチと飽和の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答は炎の条件、フィルタ、共存物質、汚れなどでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流（S100 ppb）</td><td>信号10.0000 nA、全電流10.1000 nA、出力101.0000 mV</td><td>背景を引いて平方根</td></tr><tr><td>読み出しと質量流量</td><td>微分感度2.0000 mV/ppb、66.6667 pg/s、光子3.1472 eV</td><td>平均感度とは別</td></tr><tr><td>選択性と炭素</td><td>S/C=10000.0000倍、P/C=5000.0000倍、炭素換算10.0000 ppb</td><td>100 ppb平均感度</td></tr><tr><td>検出限界とRSS</td><td>S3.0000 ppb、P0.1800 ppb、RSS3.7430 ppb</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="nitrogen-phosphorus-detector-audit-map.html">組み合わせ問題PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PLとは違い、PLは窒素リン検出器（NPD）でアルカリビーズの熱イオン化により窒素・リン化合物に選択的に電流が直線的に増加する熱イオン化型の監査で、本問は炎光光度検出器（FPD）で炎中の発光をフィルタで波長選択して測る光学型の監査であり、硫黄は二乗、リンは直線で応答します。FIDが有機炭素に応答し、ECDで電流が減少するのとも違い、FPDの選択性は発光波長とフィルタで決まります。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で発光と二乗・直線の関係を監査します。③で読み出しと光子・質量流量を監査します。④で選択性・炭素応答とクエンチを監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。発光と背景と濃度という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②発光と二乗・直線の関係の監査</td><td>I_S=kS cS^2、I_P=kP cPの監査モデル</td><td>S全電流10.1000 nA</td><td>発光</td></tr><tr><td>③読み出しと光子・質量流量の監査</td><td>Rfと光子と質量流量</td><td>出力101.0000 mV</td><td>感度</td></tr><tr><td>④選択性・炭素応答とクエンチの監査</td><td>平均感度の比と消光</td><td>選択性10000.0000倍</td><td>感度</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>400.0000対200.0000 ppb</td><td>発光・背景</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS3.7430 ppb</td><td>感度</td></tr><tr><td>⑦逆算測定</td><td>背景を引いて平方根</td><td>50.0000 ppb</td><td>発光・濃度</td></tr><tr><td>⑧変化と極限の監査</td><td>フィルタ・飽和・低濃度</td><td>推定707.1068 ppb</td><td>信号・濃度</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>S検出限界3.0000 ppb</td><td>発光・背景・濃度</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flamePhotometricDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。全電流10.1000、出力101.0000、選択性10000.0000、罠400.0000、RSS3.7430、逆算50.0000、推定707.1068、検出限界3.0000と橋渡し量の棒（全電流・信号・検出限界・RSS）。"></svg>
+<script type="application/json" id="scene-flamePhotometricDetectorAuditMap-map">{"type": "flamePhotometricDetectorAuditMap", "kSNaPerPpb2": 0.001, "kPNaPerPpb": 0.05, "kCNaPerPpb": 1e-05, "iBgNa": 0.1, "rfOhm": 10000000, "sigmaNa": 0.003, "carrierMlMin": 30, "molarVolL": 24, "phase": "map"}</script>
+
+
+<div class="step" id="step1">
+<h2>② 発光と二乗・直線の関係の監査：硫黄は二乗、リンは直線</h2>
+<p>水素炎中で硫黄化合物から生じるS2*の発光（約394 nm）は硫黄濃度の二乗に比例し、リン化合物から生じるHPO*の発光（約526 nm）はリン濃度に比例する、というのが本問の監査モデルです。硫黄モードの信号はI_S=kS cS^2、kS=0.0010 nA/ppb^2、リンモードの信号はI_P=kP cP、kP=0.0500 nA/ppb、背景はIbg=0.1000 nAとします。硫黄濃度cS=0.0000、10.0000、50.0000、100.0000、200.0000 ppbで信号は0.0000、0.1000、2.5000、10.0000、40.0000 nA、全電流は0.1000、0.2000、2.6000、10.1000、40.1000 nAです。微分感度dI/dc=2kS cは10.0000 ppbで0.0200 nA/ppb、100.0000 ppbで0.2000 nA/ppbであり、100.0000 ppbでの平均感度0.1000 nA/ppbとは別の量です。リン100.0000 ppbの信号は5.0000 nA、全電流5.1000 nA、リン200.0000 ppbの信号10.0000 nAは硫黄100.0000 ppbの信号と等しく、読みだけでは元素もモードも決まりません。濃度が0へ近づいても全電流は0ではなく背景0.1000 nAへ近づきます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>監査モデル</td><td>I_S=kS cS^2、I_P=kP cP、Ibg=0.1000 nA</td><td>普遍法則ではなく監査モデル</td></tr><tr><td>S信号と全電流</td><td>c=10、50、100、200 ppbで信号0.1000、2.5000、10.0000、40.0000 nA</td><td>全電流は背景を加える</td></tr><tr><td>P信号と感度</td><td>P100 ppbで5.0000 nA、微分感度0.2000 nA/ppb</td><td>平均感度0.1000とは別</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flamePhotometricDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②発光と二乗・直線の関係の監査。S全電流0.1000・0.2000・10.1000nA、S信号0.1000・10.0000・40.0000nA、P信号0.5000・5.0000・10.0000nA。"></svg>
+<script type="application/json" id="scene-flamePhotometricDetectorAuditMap-relation">{"type": "flamePhotometricDetectorAuditMap", "kSNaPerPpb2": 0.001, "kPNaPerPpb": 0.05, "kCNaPerPpb": 1e-05, "iBgNa": 0.1, "rfOhm": 10000000, "sigmaNa": 0.003, "carrierMlMin": 30, "molarVolL": 24, "phase": "relation"}</script>
+<p>② 発光と二乗・直線の関係の監査を監査します。決め手は硫黄の二乗とリンの直線を分けることです。「S100 ppbで信号10.0000 nA、全電流10.1000 nA」という判定が監査点です。監査の手順は「微分感度と平均感度を分けたか」です。次の③では、読み出しと光子・質量流量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：S100.0000 ppbで信号は10.0000 nA、全電流は10.1000 nA、微分感度は0.2000 nA/ppbです。次の③では、読み出しと光子・質量流量を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② S信号0.0000・0.1000・2.5000・10.0000・40.0000nA、全電流0.1000・0.2000・2.6000・10.1000・40.1000nAを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 読み出しと光子・質量流量の監査：電圧・光子エネルギー・PMT</h2>
+<p>帰還抵抗Rf=10000000 Ω（10 MΩ）の電流電圧変換では、S100.0000 ppbの全電流10.1000 nAが出力101.0000 mVとなり、内訳は背景1.0000 mVと信号100.0000 mVです。微分電圧感度は100.0000 ppbで2.0000 mV/ppbです。光子エネルギーはhc=1240 eV nmから、394 nmで3.1472 eV、526 nmで2.3574 eVです。信号10.0000 nAはアノード電子62421972534.3321個/s（6.2422×10¹⁰ /s）であり、PMT利得1×10⁶で割ると陰極光電子は62421.9725個/s、1 sのショットノイズ相対値は0.4002%です。質量流量の監査として、キャリア30.0000 mL/min、モル体積24.0000 L/mol、S100.0000 ppbでは物質量流量は1.2500×10⁻¹⁰ mol/min、硫黄原子量32 g/molで質量流量は66.6667 pg/sです。発光の強さ、光電子の数、質量流量は別の量であり、利得を落とすと桁がずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>出力電圧</td><td>合計101.0000 mV=背景1.0000+信号100.0000 mV</td><td>Rf=10 MΩ</td></tr><tr><td>光子とPMT</td><td>3.1472 eV、2.3574 eV、陰極62421.9725個/s</td><td>ショットノイズ0.4002%</td></tr><tr><td>質量流量</td><td>66.6667 pg/s、1.2500×10⁻¹⁰ mol/min</td><td>S100 ppb</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flamePhotometricDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③読み出しと光子・質量流量の監査。出力電圧1.0000・100.0000・101.0000mV、感度0.2000・1.0000・2.0000mV/ppb、光子3.1472・2.3574・0.7898eV。"></svg>
+<script type="application/json" id="scene-flamePhotometricDetectorAuditMap-readout">{"type": "flamePhotometricDetectorAuditMap", "kSNaPerPpb2": 0.001, "kPNaPerPpb": 0.05, "kCNaPerPpb": 1e-05, "iBgNa": 0.1, "rfOhm": 10000000, "sigmaNa": 0.003, "carrierMlMin": 30, "molarVolL": 24, "phase": "readout"}</script>
+<p>③ 読み出しと光子・質量流量の監査を監査します。決め手は電圧の内訳とPMT利得です。「合計101.0000 mVのうち信号は100.0000 mV」という判定が監査点です。監査の手順は「利得1×10⁶で割ったか」です。次の④では、選択性・炭素応答とクエンチを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：微分電圧感度は2.0000 mV/ppb、質量流量は66.6667 pg/sです。次の④では、選択性・炭素応答とクエンチを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 101.0000mV=1.0000+100.0000mV、2.0000mV/ppb、3.1472・2.3574eV、66.6667pg/sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 選択性・炭素応答とクエンチの監査：フィルタと消光が読みを決める</h2>
+<p>炭素の直線換算係数をkC=0.000010 nA/ppbとすると、炭素10000.0000 ppbの信号は0.1000 nAで、硫黄換算10.0000 ppb、リン換算2.0000 ppbと読めます。炭素100000.0000 ppbの信号は1.0000 nA、硫黄換算31.6228 ppbです。100.0000 ppbでの平均感度で比べた選択性はS/C=10000.0000倍、P/C=5000.0000倍ですが、硫黄の平均感度は濃度に依存するので、この倍率は濃度を言わなければ意味を持ちません。共存物質によるクエンチ（消光）で発光強度が0.5000倍になると、硫黄100.0000 ppbの推定は70.7107 ppb（−29.2893%）、リン100.0000 ppbの推定は50.0000 ppb（−50.0000%）となり、二乗応答では強度の半減が濃度の半減にはなりません。フィルタがモードを固定しなければ、同じ信号が硫黄かリンかも決まりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>炭素応答</td><td>10000 ppbで0.1000 nA、S換算10.0000 ppb、P換算2.0000 ppb</td><td>100000 ppbでS換算31.6228 ppb</td></tr><tr><td>選択性</td><td>S/C=10000.0000倍、P/C=5000.0000倍</td><td>100 ppb平均感度、Sは濃度依存</td></tr><tr><td>クエンチ0.5000倍</td><td>S推定70.7107 ppb、P推定50.0000 ppb</td><td>Sは−29.2893%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flamePhotometricDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④選択性・炭素応答とクエンチの監査。選択性10000.0000・5000.0000・1.0000倍、炭素換算2.0000・10.0000・31.6228ppb、クエンチ推定50.0000・70.7107・100.0000ppb。"></svg>
+<script type="application/json" id="scene-flamePhotometricDetectorAuditMap-stray">{"type": "flamePhotometricDetectorAuditMap", "kSNaPerPpb2": 0.001, "kPNaPerPpb": 0.05, "kCNaPerPpb": 1e-05, "iBgNa": 0.1, "rfOhm": 10000000, "sigmaNa": 0.003, "carrierMlMin": 30, "molarVolL": 24, "phase": "stray"}</script>
+<p>④ 選択性・炭素応答とクエンチの監査を監査します。決め手は選択性の濃度依存とクエンチの平方根です。「炭素10000 ppbがS10.0000 ppbと読める」という判定が監査点です。監査の手順は「モードとフィルタを固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：選択性は10000.0000倍と5000.0000倍、クエンチでS推定は70.7107 ppbです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 選択性10000.0000・5000.0000倍、炭素換算10.0000・31.6228ppb、クエンチ70.7107・50.0000ppbを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：二乗・背景・換算の取り違え</h2>
+<p>罠は8つです。①100.0000 ppbの平均感度0.1000 nA/ppbで直線校正すると、真値10.0000 ppb（信号0.1000 nA）は1.0000 ppbと読めます。②同じ直線校正で真値200.0000 ppb（信号40.0000 nA）は400.0000 ppbと読めます。濃度2倍でS信号は2倍ではなく4倍（10.0000から40.0000 nA）、濃度10倍でS信号は100倍、P信号は10倍です。③背景を無視して全電流10.1000 nAから平方根を取ると100.4988 ppbとなり、正しい100.0000 ppbではありません。④炭素は不可視ではなく、炭素10000.0000 ppbは真の硫黄0.0000 ppbでもS10.0000 ppbと読めます。⑤クエンチで強度が半分になってもS推定は50.0000 ppbではなく70.7107 ppbです。⑥平均感度0.1000 nA/ppbと微分感度0.2000 nA/ppbを取り違えてはいけません。⑦検出限界に100.0000 ppbの微分感度を使うと0.0450 ppbとなりますが、正しくは3.0000 ppbです。⑧不確かさは単純和6.1150 ppbではなくRSS3.7430 ppbです。なお0.1000 ppmは100.0000 ppbであり、単位の混同にも注意します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①②直線校正</td><td>1.0000ではなく10.0000 ppb、400.0000ではなく200.0000 ppb</td><td>二乗応答</td></tr><tr><td>③背景と④炭素</td><td>100.4988ではなく100.0000 ppb、炭素でS10.0000 ppb読み</td><td>背景を引く</td></tr><tr><td>⑤クエンチと⑥感度</td><td>70.7107 ppb、微分0.2000 nA/ppb</td><td>平均は0.1000</td></tr><tr><td>⑦DLと⑧RSS</td><td>DLは3.0000 ppb、RSS3.7430 ppb</td><td>単純和は6.1150 ppb</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flamePhotometricDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は1.0000対10.0000、400.0000対200.0000、100.4988対100.0000、10.0000対0.0000、50.0000対70.7107、0.1000対0.2000、0.0450対3.0000、6.1150対3.7430。"></svg>
+<script type="application/json" id="scene-flamePhotometricDetectorAuditMap-traps">{"type": "flamePhotometricDetectorAuditMap", "kSNaPerPpb2": 0.001, "kPNaPerPpb": 0.05, "kCNaPerPpb": 1e-05, "iBgNa": 0.1, "rfOhm": 10000000, "sigmaNa": 0.003, "carrierMlMin": 30, "molarVolL": 24, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は二乗応答と背景の切り分けです。「直線校正では低濃度を10分の1に読む」という判定が監査点です。監査の手順は「平方根で戻したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：背景を引いて平方根を取り100.0000 ppb、微分感度は0.2000 nA/ppbです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 1.0000対10.0000ppb、400.0000対200.0000ppb、100.4988対100.0000ppb、DL3.0000ppbを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>ノイズをσ_I=0.0030 nAとすると、硫黄の検出限界は平方根(3σ/kS)から3.0000 ppb、リンの検出限界は3σ/kPから0.1800 ppbです。S100.0000 ppb付近のノイズ等価はσを微分感度0.2000 nA/ppbで割って0.0150 ppbであり、検出限界3.0000 ppbとは別の量です。低濃度で微分感度が0へ近づくことが、硫黄の検出限界がリンより悪い理由です。100.0000 ppb付近の不確かさとして、校正kSが強度で4.0000%ずれると濃度では半分の2.0000 ppb、クエンチ・強度が6.0000%ずれると3.0000 ppb、炎・流量の強度が2.0000%ずれると1.0000 ppb、背景ドリフト0.0200 nAは微分感度で割って0.1000 ppb、ノイズ0.0030 nAは0.0150 ppbです。RSSは3.7430 ppb、単純和6.1150 ppbではなく、最大の項はクエンチの項です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>検出限界</td><td>S3.0000 ppb、P0.1800 ppb、ノイズ等価0.0150 ppb</td><td>別の量</td></tr><tr><td>不確かさ項</td><td>クエンチ3.0000、校正2.0000、炎・流量1.0000 ppb</td><td>背景0.1000、ノイズ0.0150 ppb</td></tr><tr><td>RSS</td><td>3.7430 ppb</td><td>単純和6.1150 ppbではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flamePhotometricDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項3.0000・2.0000・1.0000ppb、RSS3.7430・単純和6.1150・最大項3.0000ppb、検出限界3.0000・0.1800・0.0150ppb。"></svg>
+<script type="application/json" id="scene-flamePhotometricDetectorAuditMap-uncertainty">{"type": "flamePhotometricDetectorAuditMap", "kSNaPerPpb2": 0.001, "kPNaPerPpb": 0.05, "kCNaPerPpb": 1e-05, "iBgNa": 0.1, "rfOhm": 10000000, "sigmaNa": 0.003, "carrierMlMin": 30, "molarVolL": 24, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは3.7430 ppbでクエンチ項が最大」という判定が監査点です。監査の手順は「強度の%を濃度では半分にしたか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：S検出限界は3.0000 ppb、RSSは3.7430 ppbです。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ S検出限界3.0000ppb、P0.1800ppb、項3.0000・2.0000・1.0000・0.1000・0.0150ppb、RSS3.7430ppbを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：背景を引いて平方根を取る</h2>
+<p>測定した全電流が2.6000 nAであれば、背景0.1000 nAを引いた信号は2.5000 nA、硫黄濃度は平方根(2.5000/0.0010)から50.0000 ppbへ戻ります。出力電圧は26.0000 mVです。往復を確かめると、S100.0000 ppbの全電流10.1000 nAから背景を引いて平方根を取り100.0000 ppbへ戻ります。ただし同じ信号2.5000 nAはリンモードでも50.0000 ppbとなり、この点では偶然一致します。モードとフィルタを固定しなければ、戻った値が硫黄かリンかは決まりません。逆算は背景の引き算と平方根であり、平均感度で割ることではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>全電流から</td><td>2.6000 nAから信号2.5000 nA</td><td>背景0.1000 nAを引く</td></tr><tr><td>濃度へ</td><td>S50.0000 ppb、出力26.0000 mV</td><td>平方根を取る</td></tr><tr><td>往復と偶然</td><td>10.1000 nAから100.0000 ppb、Pでも50.0000 ppb</td><td>モード固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flamePhotometricDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。電流0.1000・2.5000・2.6000nA、濃度50.0000・50.0000・100.0000ppb、出力電圧1.0000・25.0000・26.0000mV。"></svg>
+<script type="application/json" id="scene-flamePhotometricDetectorAuditMap-inverse">{"type": "flamePhotometricDetectorAuditMap", "kSNaPerPpb2": 0.001, "kPNaPerPpb": 0.05, "kCNaPerPpb": 1e-05, "iBgNa": 0.1, "rfOhm": 10000000, "sigmaNa": 0.003, "carrierMlMin": 30, "molarVolL": 24, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は背景を引くことと、モードの固定です。「2.6000 nAから50.0000 ppbへ戻る」という判定が監査点です。監査の手順は「フィルタを固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：2.6000 nAは信号2.5000 nAで50.0000 ppbです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 2.6000nAから信号2.5000nA、50.0000ppb、26.0000mVへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：フィルタ透過・飽和・低濃度極限</h2>
+<p>フィルタ透過率が0.8000倍になると、硫黄100.0000 ppbの推定は89.4427 ppb、リン100.0000 ppbの推定は80.0000 ppbとなり、二乗応答では透過率の影響が平方根で効きます。飽和モデルI=kS c^2/(1+c/1000)では、c=100.0000 ppbで信号9.0909 nA（推定95.3463 ppb）、c=1000.0000 ppbで信号500.0000 nA（推定707.1068 ppb）となり、二乗のままの1000.0000 nAとは大きくずれます。逆にcを0へ近づけると全電流は背景0.1000 nAへ近づき、微分感度は0へ近づくため、低濃度の硫黄は見えにくくなります。④のクエンチ0.5000倍でS推定70.7107 ppbとなることも同じ平方根の効き方です。これらは監査モデルであり、実検出器の応答は炎の条件、フィルタ、共存物質でずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>フィルタ0.8000倍</td><td>S推定89.4427 ppb、P推定80.0000 ppb</td><td>平方根で効く</td></tr><tr><td>飽和</td><td>100 ppbで9.0909 nA、1000 ppbで500.0000 nA</td><td>推定95.3463・707.1068 ppb</td></tr><tr><td>低濃度極限</td><td>c→0で全電流0.1000 nA、微分感度→0</td><td>S検出限界が悪い理由</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flamePhotometricDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。フィルタ推定80.0000・89.4427・100.0000ppb、飽和信号9.0909・500.0000・1000.0000nA、飽和推定95.3463・707.1068・1000.0000ppb。"></svg>
+<script type="application/json" id="scene-flamePhotometricDetectorAuditMap-vary">{"type": "flamePhotometricDetectorAuditMap", "kSNaPerPpb2": 0.001, "kPNaPerPpb": 0.05, "kCNaPerPpb": 1e-05, "iBgNa": 0.1, "rfOhm": 10000000, "sigmaNa": 0.003, "carrierMlMin": 30, "molarVolL": 24, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はフィルタと飽和への敏感さと、低濃度の限界です。「透過率0.8000倍でS推定は89.4427 ppb」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：フィルタでS推定89.4427 ppb、飽和1000 ppbで推定707.1068 ppbです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 推定89.4427・80.0000ppb、飽和9.0909・500.0000nA、推定95.3463・707.1068ppbを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：発光・背景・濃度が橋渡し量</h2>
+<p>結論を監査します。見出し値はIbg=0.1000 nA、kS=0.0010 nA/ppb^2、kP=0.0500 nA/ppb、S100.0000 ppbで信号10.0000 nA、全電流10.1000 nA、出力101.0000 mV（背景1.0000 mVと信号100.0000 mV）、微分感度0.2000 nA/ppb、S検出限界3.0000 ppb、P検出限界0.1800 ppbです。選択性は100.0000 ppb平均感度で炭素に対してS10000.0000倍、P5000.0000倍であり、炭素10000.0000 ppbがS10.0000 ppbと読めます。クエンチ0.5000倍でS推定は70.7107 ppbです。不確かさのRSSは3.7430 ppbでクエンチ項が最大です。FPDが直接与えるのはフィルタを通した発光信号であり、濃度は背景の引き算、モードとフィルタの固定、二乗か直線かの応答の切り分けをして初めて得られます。NPDの直線的な電流増加とは対照的に、硫黄の二乗応答がFPDの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流</td><td>S100 ppbで信号10.0000 nA、全電流10.1000 nA</td><td>背景0.1000 nAを引く</td></tr><tr><td>選択性</td><td>S/C=10000.0000倍、P/C=5000.0000倍</td><td>100 ppb平均感度</td></tr><tr><td>不確かさと検出限界</td><td>RSS3.7430 ppb、S検出限界3.0000 ppb</td><td>モード固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flamePhotometricDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。電流0.1000・10.0000・10.1000nA、選択性10000.0000・5000.0000・1.0000倍、不確かさ3.0000・3.7430・6.1150ppb。"></svg>
+<script type="application/json" id="scene-flamePhotometricDetectorAuditMap-conclusion">{"type": "flamePhotometricDetectorAuditMap", "kSNaPerPpb2": 0.001, "kPNaPerPpb": 0.05, "kCNaPerPpb": 1e-05, "iBgNa": 0.1, "rfOhm": 10000000, "sigmaNa": 0.003, "carrierMlMin": 30, "molarVolL": 24, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は発光・背景・濃度の再掲と往復の照合です。「発光・背景・濃度が橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分けます。背景の引き算と平方根が濃度への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ S100ppbで信号10.0000nA、全電流10.1000nA、S検出限界3.0000ppb、RSS3.7430ppbを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：炎光光度検出器（FPD）を監査しました。②発光と二乗・直線の関係では、S100 ppbで信号10.0000 nA、全電流10.1000 nAと背景の引き算を見ました。③読み出しと光子・質量流量では、出力101.0000 mVの内訳と光子3.1472 eVを分けました。④選択性・炭素応答とクエンチでは、10000.0000倍の選択性とクエンチ推定70.7107 ppbを見ました。⑤罠では、直線校正・背景・換算など8つの取り違えを数値で見ました。⑥感度・不確かさでは、S検出限界3.0000 ppbとRSS3.7430 ppbを分けました。⑦逆算では、2.6000 nAから50.0000 ppbへ戻る往復を見ました。⑧変化では、フィルタ・飽和・低濃度の限界を見ました。⑨結論監査では、見出し値を往復で確かめました。硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="nitrogen-phosphorus-detector-audit-map.html">組み合わせ問題PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PLとは違い、PLは窒素リン検出器（NPD）でアルカリビーズの熱イオン化により窒素・リン化合物に選択的に電流が直線的に増加する熱イオン化型の監査で、本問は炎光光度検出器（FPD）で炎中の発光をフィルタで波長選択して測る光学型の監査であり、硫黄は二乗、リンは直線で応答します。FIDが有機炭素に応答し、ECDで電流が減少するのとも違い、FPDの選択性は発光波長とフィルタで決まります。）</p>
+<p>前問：<a href="nitrogen-phosphorus-detector-audit-map.html">組み合わせ問題PL：切り分けマップ第249問 窒素リン検出器（NPD）の監査——背景電流・N/P選択性・質量流量を切り分ける：切り分けマップ→電流と背景の関係の監査→読み出しと質量流量の監査→選択性と炭素応答の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboFlamePhotometricDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
