@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題QD：切り分けマップ第267問 進行波イオンモビリティ分離（TWIMS）の監査——CCSと補正ドリフト時間t・べき乗校正と注入duty・countsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・注入dutyの監査→ドリフト時間・校正・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題QD：切り分けマップ第267問 進行波イオンモビリティ分離（TWIMS）の監査——CCSと補正ドリフト時間t・べき乗校正と注入duty・countsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・注入dutyの監査→ドリフト時間・校正・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+<p>進行波イオンモビリティ分離（TWIMS）を監査します。設定は与件・モデル値として明記します。試料はモデル化合物（M=500.0000 g/mol）、量は1.0000 pmolが60.0000 sにわたって入るモデルとし、イオン化の割合は1.0000×10⁻⁴（モデル値）、透過率0.0500、検出効率0.5000、利得1.0000×10⁶、背景10.0000 counts/s（モデル値）とします。見出しイオンはm/z 500（z=1）で、同じm/zの異性体A・Bの衝突断面積CCSはA=140.0000 Å²、B=147.0000 Å²（QA・QB・QCから引き継いだ対照用のモデル値）とします。TWIMSセルは長さL=0.2500 m、進行波の波速650.0000 m/s、波高25.0000 V（モデル値）、緩衝ガスは窒素とします。イオンは波の上を滑走し続けるのではなく、波を何度も乗り越えながら進みます。定量の監査は校正モデルt=tdead+C×(CCS/140)^gammaで行い、tdead=0.5000 ms、C=8.0000 ms、gamma=1.5000（いずれも校正物質で測るモデル値）、ピーク幅FWHM=0.3000 ms（モデル値）、注入duty5.0000%（モデル値）とします。校正定数（C、gamma、tdead）は普遍定数ではなく、波速・波高・ガスを変えれば変わるので、設定を変えたら校正物質で測り直します。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ Cを使います。求めるものは、(1) 試料・イオン化、(2) counts・注入duty、(3) ドリフト時間・校正・分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、tAは<strong>8.5000 ms</strong>、tBは<strong>9.1074 ms</strong>、countsは<strong>1254.5833 /s</strong>、分離は<strong>2.0248 FWHM</strong>、検出限界は<strong>3780.8700 fg</strong>です。核心は、<strong>CCSは補正ドリフト時間t'を運び、校正定数はその換算を運び、countsは量を運ぶのであり、量はイオン化率・透過率・注入dutyの固定をして初めて得られる</strong>という切り分けです。QCとは違い、QCのFAIMSではalpha(E)の符号が補償電界Ecを決め、EcA=-7231.4255 V/mとEcB=+3659.8223 V/mと符号が逆になり、CCSの差だけでは分離しませんでした。本問のTWIMSではQAのDTIMSと同じくCCS/zで分かれますが、関係は線形ではなく、gamma=1.5000のべき乗校正によりCCSの5.0000%の差がtの7.1463%の差（dt=0.6074 ms）へ増幅されます。countsの鎖はQC・QBと同じイオン化・透過・検出でも、注入duty5.0000%によりQCの501.8333 /sの2.5000倍、QBの12545.8333 /sの10.0000分の1となり、検出限界もQCの9452.1750 fgの0.4000倍、QBの378.0870 fgの10.0000倍になります。ただしTWIMS単独では絶対CCSも精密質量も得られず、CCSは校正物質による校正、質量は後段のMSが必要です。本問で新しく橋渡し量になるのはCCSが決める補正ドリフト時間t'と校正定数です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「tはCCSに比例する」</strong>というQAの癖です。gamma=1.5000ではdtは0.6074 msで、線形の読み0.4000 msより大きくなります。2つ目は、<strong>「校正は装置を変えても使い回せる」</strong>という思い込みです。波の設定を変えたら校正も測り直します。3つ目は、<strong>「イオンは波速で滑走する」</strong>という読みです。実効速度は波速の0.0452倍しかありません。</p>
+<p><strong>モデルの明記：</strong>流入時間、イオン化率、透過率、CCS、セル長・波速・波高・校正定数・ピーク幅・注入duty、背景の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はイオンの形と電荷分布、緩衝ガスの圧力と組成、波の形、空間電荷などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>量とイオン化</td><td>分子6.0220×10¹¹個、イオン6.0220×10⁷個</td><td>量とイオン化を分ける</td></tr>
+<tr><td>counts</td><td>1254.5833 /s、duty5.0000%</td><td>countsが量を運ぶ</td></tr>
+<tr><td>ドリフト時間</td><td>tA=8.5000 ms、tB=9.1074 ms</td><td>べき乗校正がCCSをtへ換算する</td></tr>
+<tr><td>分離と検出限界</td><td>2.0248 FWHM、3780.8700 fg</td><td>別の量</td></tr>
+</table>
+<p>土台になっている問題：<a href="faims-audit-map.html">組み合わせ問題QC：切り分けマップ第266問 高電場非対称波形イオンモビリティ分離（FAIMS）の監査——alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査dutyの監査→補償電界・CV・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（QCとは違い、QCのFAIMSではalpha(E)の符号が補償電界Ecを決め、EcA=-7231.4255 V/mとEcB=+3659.8223 V/mと符号が逆になり、CCSの差だけでは分離しませんでした。本問のTWIMSではQAのDTIMSと同じくCCS/zで分かれますが、関係は線形ではなく、gamma=1.5000のべき乗校正によりCCSの5.0000%の差がtの7.1463%の差（dt=0.6074 ms）へ増幅されます。countsの鎖はQC・QBと同じイオン化・透過・検出でも、注入duty5.0000%によりQCの501.8333 /sの2.5000倍、QBの12545.8333 /sの10.0000分の1となり、検出限界もQCの9452.1750 fgの0.4000倍、QBの378.0870 fgの10.0000倍になります。ただしTWIMS単独では絶対CCSも精密質量も得られず、CCSは校正物質による校正、質量は後段のMSが必要です。本問で新しく橋渡し量になるのはCCSが決める補正ドリフト時間t'と校正定数です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で試料・イオン化を監査します。③でcounts・注入dutyを監査します。④でドリフト時間・校正・分離を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。CCSとt'と校正定数とcountsとdutyという橋渡し量が8つの監査をつなぎます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>スライス</td><td>量の制約</td><td>解くこと</td></tr>
+<tr><td>②試料・イオン化の監査</td><td>流入とイオン化率で決まる監査モデル</td><td>分子6.0220×10¹¹個</td></tr>
+<tr><td>③counts・注入の監査</td><td>透過率と注入duty</td><td>1254.5833 /s</td></tr>
+<tr><td>④t・校正・分離の監査</td><td>固定した波の設定と校正定数</td><td>2.0248 FWHM</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>25091.6667対1254.5833</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS8.1836%</td></tr>
+<tr><td>⑦逆算測定</td><td>校正定数とイオン化率を固定</td><td>CCS=146.9996 Å²</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>波高・波速・duty・背景</td><td>波速上でtB=11.3648 ms</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界3780.8700 fg</td></tr>
+</table>
+<svg class="fig" data-scene="scene-twimsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。分子6.0220×10¹¹、counts/s1254.5833、分離2.0248、罠25091.6667、RSS8.1836、逆算CCS146.9996、波速上でtB11.3648、検出限界3780.8700と橋渡し量の棒（counts/s・dt・分離・RSS）とTWIMS部L=0.2500m。"></svg>
+<script type="application/json" id="scene-twimsAuditMap-map">{"type": "twimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ccsA": 140, "ccsB": 147, "cellLM": 0.25, "waveSpeed": 650, "waveHeightV": 25, "tdeadMs": 0.5, "calCMs": 8, "gamma": 1.5, "fwhmMs": 0.3, "dutyFrac": 0.05, "measTMs": 9.1074, "measCountsSec": 1200, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 試料・イオン化の監査：量とイオン化を分ける</h2>
+<p>試料はモデル化合物（M=500.0000 g/mol）とし、量を1.0000 pmolが60.0000 sにわたって入るモデルとすると、分子数は6.0220×10¹¹個です。イオン化の割合1.0000×10⁻⁴（モデル値）を掛けるとイオンは総数6.0220×10⁷個、流入時間で割って1.0037×10⁶個/sとなります。見出しイオンはm/z 500（z=1）で、異性体A・Bは同じm/zでもCCSがA=140.0000 Å²、B=147.0000 Å²と違います（対照用のモデル値）。TWIMSセルは長さL=0.2500 m、進行波の波速650.0000 m/s、波高25.0000 V（モデル値）で、波がセルを横切る時間は0.3846 msです。イオンは波の上を滑走し続けるのではなく波を何度も乗り越えながら進むため、実効速度はAで29.4118 m/sと波速の0.0452倍しかなく、tAの間に波は22.1000回横切ります。乗り越えの描像は定性的に置き、定量の監査は校正モデルt=tdead+C×(CCS/140)^gammaで行います。ここまでの鎖が決めるのは「どれだけの試料が、どれだけイオンになり、どんな波の場へ入るか」だけであり、検出器に何counts届くかは次の透過・検出と注入dutyが担います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>試料量</td><td>分子6.0220×10¹¹個</td><td>1.0000 pmol、60.0000 s流入</td></tr>
+<tr><td>イオン化</td><td>イオン6.0220×10⁷個、1.0037×10⁶個/s</td><td>イオン化率1.0000×10⁻⁴</td></tr>
+<tr><td>異性体と進行波</td><td>m/z 500、CCS A=140.0000 Å²、B=147.0000 Å²</td><td>波速650.0000 m/s、波高25.0000 V、セル長0.2500 m</td></tr>
+</table>
+<svg class="fig" data-scene="scene-twimsAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②試料・イオン化の監査。分子・イオン総数・イオン/s、m/z・CCS A・CCS B、波速・波高・セル長。"></svg>
+<script type="application/json" id="scene-twimsAuditMap-relation">{"type": "twimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ccsA": 140, "ccsB": 147, "cellLM": 0.25, "waveSpeed": 650, "waveHeightV": 25, "tdeadMs": 0.5, "calCMs": 8, "gamma": 1.5, "fwhmMs": 0.3, "dutyFrac": 0.05, "measTMs": 9.1074, "measCountsSec": 1200, "phase": "relation"}</script>
+<p>② 試料・イオン化の監査を監査します。決め手は量とイオン化を分けることです。「イオンは1.0037×10⁶個/s」という判定が監査点です。監査の手順は「流入時間とイオン化率を固定したか」です。次の③では、counts・注入dutyを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：試料分子は6.0220×10¹¹個、イオンは1.0037×10⁶個/sです。次の③では、counts・注入dutyを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10¹¹個、イオン6.0220×10⁷個・1.0037×10⁶個/s、CCS A=140.0000Å²、B=147.0000Å²を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ counts・注入dutyの監査：countsは量、ただしdutyの固定が前提</h2>
+<p>イオン1.0037×10⁶個/sに透過率0.0500と検出効率0.5000を掛けると25091.6667 /sとなり、これはQB・QCと同じ鎖の連続源の値です。TWIMSへの注入は周期的に行われ、注入dutyは5.0000%（モデル値）なので、countsは1254.5833 /s、QCの501.8333 /sの2.5000倍、QBの12545.8333 /sの10.0000分の1です。異性体が等分なら各627.2917 /sです。利得1.0000×10⁶での電流は200.9843 pA、ショットノイズは1 sで2.8233%、60.0000 sで0.3645%です。総数は60.0000 sで75275.0000 countsです。背景は10.0000 counts/s（モデル値）です。注入dutyを上げればcountsは増えますが、注入の周期と分離の時間軸の両立が前提であり、dutyは感度と時間分解の交換です。countsだけでは量は決まらず、イオン化率・透過率・注入dutyを固定して初めて量が得られます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>1254.5833 /s、異性体各627.2917 /s、電流200.9843 pA</td><td>ショット2.8233%（1 s）、0.3645%（60 s）</td></tr>
+<tr><td>注入duty</td><td>5.0000%、QCの2.5000倍、QBの10.0000分の1</td><td>連続源25091.6667 /sの5.0000%</td></tr>
+<tr><td>総数</td><td>総75275.0000 counts</td><td>背景10.0000 counts/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-twimsAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③counts・注入dutyの監査。counts/s1254.5833・異性体各627.2917・背景10.0000、duty5.0000・電流200.9843pA・総75275.0000、dutyなし25091.6667・QB12545.8333・QC501.8333。"></svg>
+<script type="application/json" id="scene-twimsAuditMap-readout">{"type": "twimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ccsA": 140, "ccsB": 147, "cellLM": 0.25, "waveSpeed": 650, "waveHeightV": 25, "tdeadMs": 0.5, "calCMs": 8, "gamma": 1.5, "fwhmMs": 0.3, "dutyFrac": 0.05, "measTMs": 9.1074, "measCountsSec": 1200, "phase": "readout"}</script>
+<p>③ counts・注入dutyの監査を監査します。決め手はcountsと量をdutyで分けることです。「countsは1254.5833 /s」という判定が監査点です。監査の手順は「透過率とdutyを固定したか」です。次の④では、ドリフト時間・校正・分離を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：countsは1254.5833 /s、dutyは5.0000%です。次の④では、ドリフト時間・校正・分離を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ counts1254.5833/s、duty5.0000%、電流200.9843pA、総75275.0000countsを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ ドリフト時間・校正・分離の監査：tはCCS、校正定数は換算を運ぶ</h2>
+<p>校正モデルt=tdead+C×(CCS/140)^gamma（tdead=0.5000 ms、C=8.0000 ms、gamma=1.5000、いずれも校正物質で測るモデル値）では、補正ドリフト時間t'=t-tdeadはAで8.0000 ms、Bで8.6074 ms、ドリフト時間はtA=8.5000 ms、tB=9.1074 ms、差はdt=0.6074 msです。CCSの5.0000%の差がt'では7.5930%、tでは7.1463%の差へ増幅されるのはgamma=1.5000のべき乗のためであり、QAのDTIMSの線形なtとCCSの比例とは違います。大きいCCSのBが遅く出る符号も確認します。ピーク幅のモデルFWHM=0.3000 msに対して異性体の間隔は2.0248 FWHMあり、このモデルでは分離できます。分解能はRA=tA/FWHM=28.3333、RB=30.3581です。校正定数は普遍定数ではなく波速・波高・ガスで変わるため、この換算は校正物質で測った設定でのみ使えます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>t'とt</td><td>t'A=8.0000 ms、t'B=8.6074 ms、tA=8.5000 ms、tB=9.1074 ms</td><td>dt=0.6074 ms、tの7.1463%</td></tr>
+<tr><td>校正</td><td>tdead=0.5000 ms、C=8.0000 ms、gamma=1.5000</td><td>校正物質で測るモデル値、普遍ではない</td></tr>
+<tr><td>分離と分解能</td><td>FWHM=0.3000 ms、間隔2.0248 FWHM</td><td>RA=28.3333、RB=30.3581</td></tr>
+</table>
+<svg class="fig" data-scene="scene-twimsAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④ドリフト時間・校正・分離の監査。tA8.5000・tB9.1074・dt0.6074ms、t'A8.0000・t'B8.6074・FWHM0.3000ms、分離2.0248FWHM・RA28.3333・RB30.3581。"></svg>
+<script type="application/json" id="scene-twimsAuditMap-stray">{"type": "twimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ccsA": 140, "ccsB": 147, "cellLM": 0.25, "waveSpeed": 650, "waveHeightV": 25, "tdeadMs": 0.5, "calCMs": 8, "gamma": 1.5, "fwhmMs": 0.3, "dutyFrac": 0.05, "measTMs": 9.1074, "measCountsSec": 1200, "phase": "stray"}</script>
+<p>④ ドリフト時間・校正・分離の監査を監査します。決め手はtのCCS選択と校正定数の換算選択を分けることです。「異性体は2.0248 FWHM離れて分離できる」という判定が監査点です。監査の手順は「波の設定と校正定数を固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：tAは8.5000 ms、tBは9.1074 ms、分離は2.0248 FWHMです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ t'A=8.0000ms、tA=8.5000ms、tB=9.1074ms、dt=0.6074ms、RA=28.3333、RB=30.3581を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：線形・tdead・校正転用・滑走・dutyの取り違え</h2>
+<p>罠は8つです。①tはCCSに比例すると読む（gamma=1、QAの癖）とtB=8.9000 ms、dt=0.4000 msと読みますが、正しくはtB=9.1074 ms、dt=0.6074 msで0.2074 msの読み違いです。②逆算でtdeadを忘れるとCCS=152.6390 Å²と読みますが、正しくは147.0000 Å²で3.8361%の読み違いです。③校正の転用では、波速を上げた設定でのtB=11.3648 msを古い校正で逆算するとCCS=171.6917 Å²と読みますが、正しくは147.0000 Å²です。波の設定を変えたら校正物質で測り直します。④イオンが波速で滑走すると読むとt=L/波速=0.3846 msと読みますが、正しくは8.5000 msで22.1000倍違います。イオンは波を乗り越え続けます。⑤m/zだけで読むと異性体のdtは0.0000 msと読みますが、正しくは0.6074 msで、大きいCCSのBが遅く出ます。⑥注入dutyを無視するとcountsは25091.6667 /sと20.0000倍に読みます。正しくは1254.5833 /sです。⑦背景を無視すると検出限界は0.0000 counts/sと読みますが、正しくは9.4868 counts/sです。⑧TWIMSだけで絶対CCSや精密質量が得られると読むと誤りで、分離の分解能28.3333は質量分解能（セクター型の例20000.0000）とは別物であり、CCSは校正物質による校正、質量は後段のMSが必要です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①②線形とtdead</td><td>tBは8.9000ではなく9.1074 ms、CCSは152.6390ではなく147.0000 Å²</td><td>0.2074 msと3.8361%の読み違い</td></tr>
+<tr><td>③④校正転用と滑走</td><td>CCSは171.6917ではなく147.0000 Å²、tは0.3846ではなく8.5000 ms</td><td>設定変更で再校正、22.1000倍の読み違い</td></tr>
+<tr><td>⑤⑥⑦⑧m/zとdutyと背景と絶対CCS</td><td>dtは0.0000ではなく0.6074 ms、countsは25091.6667ではなく1254.5833 /s</td><td>検出限界9.4868 counts/s、28.3333は質量Rではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-twimsAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は8.9000対9.1074、152.6390対147.0000、171.6917対147.0000、0.3846対8.5000、0.0000対0.6074、25091.6667対1254.5833、0.0000対9.4868、28.3333対20000.0000。"></svg>
+<script type="application/json" id="scene-twimsAuditMap-traps">{"type": "twimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ccsA": 140, "ccsB": 147, "cellLM": 0.25, "waveSpeed": 650, "waveHeightV": 25, "tdeadMs": 0.5, "calCMs": 8, "gamma": 1.5, "fwhmMs": 0.3, "dutyFrac": 0.05, "measTMs": 9.1074, "measCountsSec": 1200, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は線形・tdead・校正転用・滑走・dutyの切り分けです。「tはCCS、校正定数は換算」という判定が監査点です。監査の手順は「波の設定と校正とdutyを固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：dtは0.6074 ms、countsは1254.5833 /sです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 線形ではdt0.4000ms、tdead忘れで3.8361%、校正転用で171.6917Å²、滑走で22.1000倍、dutyで20.0000倍を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は1254.5833 counts/s per pmolです。検出限界は背景10.0000 counts/s、1 sで3√背景から9.4868 counts/s、量換算で7.5617 fmol、質量換算で3780.8700 fgです（モデル値）。注入dutyの分だけ、QCの9452.1750 fgの0.4000倍に良くなり、QBの378.0870 fgより10.0000倍悪くなります。1.0000 pmol付近の不確かさとして、校正項3.0000%、イオン化項5.0000%、透過項3.0000%、ショット2.8233%、注入duty項4.0000%を置くと、RSSは8.1836%、単純和17.8233%ではなく、最大の項はイオン化の項です。検出限界が決まることは、読みがその精度で決まることを意味しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>1254.5833 counts/s per pmol、3780.8700 fg</td><td>9.4868 counts/sが限界、QCの0.4000倍、QBの10.0000倍</td></tr>
+<tr><td>不確かさ項</td><td>イオン化5.0000%、duty4.0000%</td><td>校正3.0000%、透過3.0000%、ショット2.8233%</td></tr>
+<tr><td>RSS</td><td>8.1836%</td><td>単純和17.8233%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-twimsAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項5.0000・4.0000・3.0000%、RSS8.1836・単純和17.8233・ショット2.8233%、検出限界9.4868counts/s・7.5617fmol・3780.8700fg。"></svg>
+<script type="application/json" id="scene-twimsAuditMap-uncertainty">{"type": "twimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ccsA": 140, "ccsB": 147, "cellLM": 0.25, "waveSpeed": 650, "waveHeightV": 25, "tdeadMs": 0.5, "calCMs": 8, "gamma": 1.5, "fwhmMs": 0.3, "dutyFrac": 0.05, "measTMs": 9.1074, "measCountsSec": 1200, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは8.1836%でイオン化項が最大」という判定が監査点です。監査の手順は「3√背景を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は3780.8700 fg、RSSは8.1836%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度1254.5833counts/s per pmol、検出限界9.4868counts/s・3780.8700fg、RSS8.1836%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：tからCCSへ、countsから量へ</h2>
+<p>測定したドリフト時間が9.1074 ms（表示値）であれば、関係CCS=140×((t-tdead)/C)^(1/gamma)を解いてCCS=146.9996 Å²へ戻ります。厳密なtBで逆算すれば147.0000 Å²へ戻り、146.9996 Å²との差は表示の丸めによるものです。測定したcountsが1200.0000 /sであれば、量は0.9565 pmolへ戻ります。往復を確かめると、基準のtB=9.1074 msからCCS=147.0000 Å²へ、counts1254.5833 /sから1.0000 pmolへ戻ります。ただし校正定数（C、gamma、tdead）と波の設定、イオン化率・透過率・注入dutyの鎖を固定しなければ戻った値は決まりません。逆算はtとcountsを別々に使うことであり、countsからCCSやm/zを読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>tから</td><td>9.1074 msからCCS=146.9996 Å²</td><td>校正定数を固定して解く、厳密値では147.0000 Å²</td></tr>
+<tr><td>countsから</td><td>1200.0000 /sから0.9565 pmol</td><td>イオン化率とdutyの鎖を固定</td></tr>
+<tr><td>往復</td><td>基準counts1254.5833 /sから1.0000 pmol</td><td>背景10.0000 counts/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-twimsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。測定t9.1074ms・逆算CCS146.9996・CCS B147.0000、測定counts1200.0000・基準1254.5833・背景10.0000 /s、逆算量0.9565pmol・基準1.0000pmol・m/z500。"></svg>
+<script type="application/json" id="scene-twimsAuditMap-inverse">{"type": "twimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ccsA": 140, "ccsB": 147, "cellLM": 0.25, "waveSpeed": 650, "waveHeightV": 25, "tdeadMs": 0.5, "calCMs": 8, "gamma": 1.5, "fwhmMs": 0.3, "dutyFrac": 0.05, "measTMs": 9.1074, "measCountsSec": 1200, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手はtとcountsを別々に使うことです。「9.1074 msからCCS=146.9996 Å²へ戻る」という判定が監査点です。監査の手順は「校正定数とイオン化率を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：t9.1074 msはCCS=146.9996 Å²、1200.0000 /sは0.9565 pmolです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 9.1074msからCCS=146.9996Å²、1200.0000/sから0.9565pmolへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：波高・波速・duty・背景</h2>
+<p>波の設定を変えると校正定数も変わります（以下の校正の組はモデル値であり、設定変更では校正物質による再校正が前提です）。波高を上げた組（C=6.0000 ms、gamma=1.3000）ではtA=6.5000 ms、tB=6.8929 ms、dt=0.3929 ms、分離は1.3096 FWHMへ下がります。波速を上げた組（C=10.0000 ms、gamma=1.7000）ではtA=10.5000 ms、tB=11.3648 ms、dt=0.8648 ms、分離は2.8827 FWHMへ上がります。gamma=1.0000の線形ではdt=0.4000 ms、分離1.3333 FWHM、Cを2.0000倍にするとtA=16.5000 ms、tB=17.7149 ms、dt=1.2149 ms、分離4.0496 FWHM、gamma=2.0000ではtB=9.3200 ms、dt=0.8200 ms、分離2.7333 FWHMとなります。注入dutyを100.0000%にするとcountsは25091.6667 /s、1.0000%では250.9167 /s、背景を4.0000倍にすると検出限界は2.0000倍の7561.7400 fgになります。量を0へ近づけても背景10.0000 counts/sは残ります。これらは監査モデルであり、実際の応答はイオンの形、緩衝ガスの状態、空間電荷などでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>波高・波速の変化</td><td>波高上でtB=6.8929 ms・分離1.3096 FWHM、波速上でtB=11.3648 ms・分離2.8827 FWHM</td><td>校正の組はモデル値、再校正が前提</td></tr>
+<tr><td>gammaとCの変化</td><td>gamma=1.0000でdt=0.4000 ms、C2.0000倍でdt=1.2149 ms、gamma=2.0000でdt=0.8200 ms</td><td>分離は1.3333、4.0496、2.7333 FWHM</td></tr>
+<tr><td>dutyと背景と極限</td><td>duty100.0000%で25091.6667 /s、1.0000%で250.9167 /s、背景4.0000倍で検出限界7561.7400 fg</td><td>量0でも背景10.0000 counts/sは残る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-twimsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。波高上tB6.8929・波速上tB11.3648・gamma2 tB9.3200ms、波高上分離1.3096・波速上分離2.8827・C2倍分離4.0496FWHM、duty100%25091.6667/s・duty1%250.9167/s・背景x4検出限界7561.7400fg。"></svg>
+<script type="application/json" id="scene-twimsAuditMap-vary">{"type": "twimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ccsA": 140, "ccsB": 147, "cellLM": 0.25, "waveSpeed": 650, "waveHeightV": 25, "tdeadMs": 0.5, "calCMs": 8, "gamma": 1.5, "fwhmMs": 0.3, "dutyFrac": 0.05, "measTMs": 9.1074, "measCountsSec": 1200, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は波の設定変更が校正変更を伴うことの区別です。「波速上で分離2.8827 FWHM、波高上で1.3096 FWHM」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：波速上でtBは11.3648 ms、波高上でtBは6.8929 msです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 波高上でtB=6.8929ms・分離1.3096FWHM、波速上でtB=11.3648ms・分離2.8827FWHM、背景10.0000counts/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：CCS・t・countsが橋渡し量</h2>
+<p>結論を監査します。見出し値は量1.0000 pmol、分子6.0220×10¹¹個、イオン6.0220×10⁷個、counts1254.5833 /s、異性体各627.2917 /s、tA=8.5000 ms、tB=9.1074 ms、dt=0.6074 ms、分離2.0248 FWHM、検出限界3780.8700 fgです。同じm/zの異性体はCCS/zのべき乗校正で分離でき、alpha(E)の符号でEcが逆になったQCのFAIMSと対照的で、注入dutyによりcountsはQCの2.5000倍、QBの10.0000分の1になりますが、TWIMS単独では絶対CCSも精密質量も得られません。不確かさのRSSは8.1836%でイオン化項が最大です。TWIMSが直接与えるのはドリフト時間tとcountsであり、CCSは校正定数の固定、量はイオン化率・透過率・注入dutyの固定をして初めて得られます。QCのalpha(E)と補償電界Ec/CV・走査dutyとcountsの監査とは対照的に、CCSと補正ドリフト時間t・べき乗校正と注入duty・countsの監査が進行波イオンモビリティ分離の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>1254.5833 /s、異性体各627.2917 /s</td><td>dutyの固定が前提</td></tr>
+<tr><td>tと分離</td><td>tA=8.5000 ms、tB=9.1074 ms、2.0248 FWHM</td><td>校正定数の固定が前提</td></tr>
+<tr><td>不確かさと検出限界</td><td>RSS8.1836%、検出限界3780.8700 fg</td><td>イオン化とdutyの固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-twimsAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。counts/s1254.5833・異性体各627.2917・背景10.0000、tA8.5000・tB9.1074・dt0.6074ms、分離2.0248FWHM・RSS8.1836%・検出限界3780.8700fg。"></svg>
+<script type="application/json" id="scene-twimsAuditMap-conclusion">{"type": "twimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ccsA": 140, "ccsB": 147, "cellLM": 0.25, "waveSpeed": 650, "waveHeightV": 25, "tdeadMs": 0.5, "calCMs": 8, "gamma": 1.5, "fwhmMs": 0.3, "dutyFrac": 0.05, "measTMs": 9.1074, "measCountsSec": 1200, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はt・分離・countsの再掲と往復の照合です。「CCS・t・countsが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：CCSと補正ドリフト時間t・べき乗校正と注入duty・countsを切り分けます。校正定数とイオン化率・dutyの鎖の固定が量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ counts1254.5833/s、tA=8.5000ms、tB=9.1074ms、分離2.0248FWHM、検出限界3780.8700fg、RSS8.1836%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：進行波イオンモビリティ分離（TWIMS）を監査しました。②試料・イオン化では、分子6.0220×10¹¹個とイオン1.0037×10⁶個/sを見ました。③counts・注入dutyでは、counts1254.5833 /sとQCの2.5000倍、QBの10.0000分の1になることを分けました。④ドリフト時間・校正・分離では、tA=8.5000 msとtB=9.1074 msと2.0248 FWHM、べき乗校正でCCSの差が増幅されることを見ました。⑤罠では、線形・tdead・校正転用など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界3780.8700 fgとRSS8.1836%を分けました。⑦逆算では、t9.1074 msからCCS=146.9996 Å²へ戻る往復を見ました。⑧変化では、波高・波速・duty・背景と極限を見ました。⑨結論監査では、見出し値を往復で確かめました。CCSと補正ドリフト時間t・べき乗校正と注入duty・countsを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="faims-audit-map.html">組み合わせ問題QC：切り分けマップ第266問 高電場非対称波形イオンモビリティ分離（FAIMS）の監査——alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査dutyの監査→補償電界・CV・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（QCとは違い、QCのFAIMSではalpha(E)の符号が補償電界Ecを決め、EcA=-7231.4255 V/mとEcB=+3659.8223 V/mと符号が逆になり、CCSの差だけでは分離しませんでした。本問のTWIMSではQAのDTIMSと同じくCCS/zで分かれますが、関係は線形ではなく、gamma=1.5000のべき乗校正によりCCSの5.0000%の差がtの7.1463%の差（dt=0.6074 ms）へ増幅されます。countsの鎖はQC・QBと同じイオン化・透過・検出でも、注入duty5.0000%によりQCの501.8333 /sの2.5000倍、QBの12545.8333 /sの10.0000分の1となり、検出限界もQCの9452.1750 fgの0.4000倍、QBの378.0870 fgの10.0000倍になります。ただしTWIMS単独では絶対CCSも精密質量も得られず、CCSは校正物質による校正、質量は後段のMSが必要です。本問で新しく橋渡し量になるのはCCSが決める補正ドリフト時間t'と校正定数です。）</p>
+<p>前問：<a href="faims-audit-map.html">組み合わせ問題QC：切り分けマップ第266問 高電場非対称波形イオンモビリティ分離（FAIMS）の監査——alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査dutyの監査→補償電界・CV・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTwimsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
