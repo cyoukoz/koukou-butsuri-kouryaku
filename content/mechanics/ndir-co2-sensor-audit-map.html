@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PC：切り分けマップ第240問 NDIR式CO2センサの監査——Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける：切り分けマップ→透過率と電圧の監査→吸光度と感度の監査→ドリフト・圧力・温度・オフセットの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>NDIR式CO2センサを監査します。設定は与件・モデル値として明記します。透過率はT=exp(-a c L)で、a=0.0020 ppm^-1 m^-1は本問で与えたモデル係数、光路長L=0.1000 m、濃度cの単位はppmです。したがってaL=0.0002 /ppmであり、出力はV=V0 T、V0=4.0000 Vとします。校正条件は100.0000 kPa・300.0000 Kです。求めるものは、(1) 透過率と電圧、(2) 吸光度と感度、(3) ドリフト・圧力・温度・オフセットの分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、c=1000.0000 ppmで透過率Tは<strong>0.8187</strong>、出力Vは<strong>3.2749 V</strong>です。核心は、<strong>測れるのは電圧だけであり、濃度へ戻るには参照チャネルで割った比と自然対数が、密度の変化には圧力・温度補正が別に要る</strong>という切り分けです。PBとは違い、PBは抵抗式湿度センサでlog10 RsがRHに比例し（Rs自体は指数関数）、漏れ抵抗が並列に、接触抵抗が直列に入ることを切り分けなければRHへ戻れないことの監査で、本問はNDIR式CO2センサで透過率T=exp(-a c L)が濃度cの指数関数となり、参照チャネルによる比と圧力・温度による密度補正を切り分けなければ濃度へ戻れないことの監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「電圧の減り方が濃度に比例する」</strong>という思い込みです。比例するのは吸光度A=-ln Tであり、線形近似では906.3462 ppmと過小評価します。2つ目は、<strong>「吸光度は底によらない」</strong>という思い込みです。-log10 T=0.0869を自然対数の式へ入れると434.2945 ppmとなります。3つ目は、<strong>「光源が弱くなれば濃度も高く読めるのは仕方がない」</strong>という思い込みです。参照チャネルとの比を取れば-5.0000 %のドリフトは消えますが、圧力・温度による密度変化は比では消えません。</p>
+
+<p><strong>モデルの明記：</strong>T=exp(-a c L)はBeer-Lambert則の形ですが、a=0.0020 ppm^-1 m^-1は本問で与えたモデル係数であり、実際のCO2の吸収係数として普遍的に使える値ではありません。cはppmの数値で入れ、aL=0.0002 /ppmです。圧力・温度の補正は、同じ混合比でも数密度が圧力に比例し絶対温度に反比例することに基づく密度比で扱います。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>透過率と電圧</td><td>c1000 ppmでT=0.8187、V=3.2749 V</td><td>T=exp(-a c L)、V=V0 T</td></tr>
+<tr><td>吸光度と感度</td><td>A=0.2000、-log10 T=0.0869、dV/dc=-0.6550 mV/ppm</td><td>A=-ln T</td></tr>
+<tr><td>ドリフト</td><td>無視すると1256.4665 ppm、比を取れば1000.0000 ppm</td><td>参照チャネル</td></tr>
+<tr><td>不確かさ</td><td>RSS=11.2841 ppm、校正が支配的</td><td>独立とみなす</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="resistive-humidity-sensor-audit-map.html">組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PBとは違い、PBは抵抗式湿度センサでlog10 RsがRHに比例し（Rs自体は指数関数）、漏れ抵抗が並列に、接触抵抗が直列に入ることを切り分けなければRHへ戻れないことの監査で、本問はNDIR式CO2センサで透過率T=exp(-a c L)が濃度cの指数関数となり、参照チャネルによる比と圧力・温度による密度補正を切り分けなければ濃度へ戻れないことの監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で透過率と電圧を監査します。③で吸光度と感度を監査します。④でドリフト・圧力・温度・オフセットを監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。cとTとVという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②透過率と電圧の監査</td><td>T=exp(-a c L)</td><td>V3.2749 V</td><td>c・T・V</td></tr>
+<tr><td>③吸光度と感度の監査</td><td>A=-ln T=a c L</td><td>A0.2000</td><td>T・A</td></tr>
+<tr><td>④ドリフト等の監査</td><td>比と密度比</td><td>1256.4665 ppm</td><td>V・c</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>906.3462対1000.0000</td><td>c・T</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS11.2841 ppm</td><td>V・c</td></tr>
+<tr><td>⑦逆算測定</td><td>c=-ln(V/V0)/(aL)</td><td>1000.0000 ppm</td><td>V・c</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>L・V0の変化</td><td>V2.6813 V</td><td>V・感度</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>1000.0000 ppm</td><td>c・T・V</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ndirCo2SensorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。V3.2749、A0.2000、ドリフト1256.4665、罠906.3462、RSS11.2841、逆算1000.0000、変化2.6813、結論1000.0000と橋渡し量の棒（c・T・V）。"></svg>
+<script type="application/json" id="scene-ndirCo2SensorAuditMap-map">{"type": "ndirCo2SensorAuditMap", "cPpm": 1000, "aPerPpmM": 0.002, "lM": 0.1, "v0V": 4, "pCalKpa": 100, "tCalK": 300, "phase": "map"}</script>
+<div class="step" id="step1">
+<h2>② 透過率と電圧の監査：T=exp(-a c L)で指数関数的に減る</h2>
+<p>モデルは透過率T=exp(-a c L)です。a=0.0020 ppm^-1 m^-1、L=0.1000 mなのでaL=0.0002 /ppmであり、出力はV=V0 T、V0=4.0000 Vとします。c=0 ppmでT=1.0000、V=4.0000 V、400 ppmでT=0.9231、V=3.6925 V、1000 ppmでT=0.8187、V=3.2749 V、2000 ppmでT=0.6703、V=2.6813 V、5000 ppmでT=0.3679、V=1.4715 Vです。濃度が増えるほど電圧は下がりますが、下がり方は直線ではなく指数関数です。指数a c Lはc=1000 ppmで0.2000、2000 ppmで0.4000、5000 ppmで1.0000です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>透過率T</td><td>c0で1.0000、1000 ppmで0.8187、5000 ppmで0.3679</td><td>T=exp(-a c L)</td></tr>
+<tr><td>出力V</td><td>c0で4.0000、400 ppmで3.6925、1000 ppmで3.2749 V</td><td>V=V0 T</td></tr>
+<tr><td>中間値</td><td>Vは2000 ppmで2.6813、5000 ppmで1.4715 V</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ndirCo2SensorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②透過率と電圧の監査。T1.0000・0.8187・0.3679、V4.0000・3.6925・3.2749V、V2.6813・1.4715V。"></svg>
+<script type="application/json" id="scene-ndirCo2SensorAuditMap-relation">{"type": "ndirCo2SensorAuditMap", "cPpm": 1000, "aPerPpmM": 0.002, "lM": 0.1, "v0V": 4, "pCalKpa": 100, "tCalK": 300, "phase": "relation"}</script>
+<p>② 透過率と電圧の監査を監査します。決め手はaが本問で与えたモデル係数であり、Tが濃度の指数関数であることです。「T=exp(-a c L)で指数関数的に減る」という判定が監査点です。監査の手順は「aを普遍定数と言わなかったか、aLの単位を言ったか」です。次の③では、吸光度と感度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：c=1000.0000 ppmでTは0.8187、Vは3.2749 Vです。次の③では、吸光度と感度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② T=1.0000・0.9231・0.8187・0.6703・0.3679、V=4.0000・3.6925・3.2749・2.6813・1.4715V、指数a c Lは1000 ppmで0.2000・5000 ppmで1.0000を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div><div class="step" id="step2">
+<h2>③ 吸光度と感度の監査：自然対数の吸光度がcに比例する</h2>
+<p>自然対数の吸光度A=-ln T=a c Lは濃度に比例し、c=400 ppmで0.0800、1000 ppmで0.2000、2000 ppmで0.4000、5000 ppmで1.0000です。一方、常用対数の吸光度-log10 Tは1000 ppmで0.0869であり、Aとはln10倍だけ違います。感度dV/dc=-aL Vはc=0 ppmで-0.8000 mV/ppm、400 ppmで-0.7385 mV/ppm、1000 ppmで-0.6550 mV/ppm、2000 ppmで-0.5363 mV/ppm、5000 ppmで-0.2943 mV/ppmと、濃度が上がってVが下がるほど大きさが小さくなります。比例するのは吸光度であって、電圧の変化量ではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>吸光度A</td><td>c400で0.0800、1000 ppmで0.2000、5000 ppmで1.0000</td><td>A=-ln T=a c L</td></tr>
+<tr><td>常用対数</td><td>-log10 Tは1000 ppmで0.0869</td><td>Aとln10倍違う</td></tr>
+<tr><td>感度</td><td>dV/dcはc0で-0.8000、1000 ppmで-0.6550、5000 ppmで-0.2943 mV/ppm</td><td>dV/dc=-aL V</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ndirCo2SensorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③吸光度と感度の監査。A0.0800・0.2000・1.0000、-log10 Tは0.0869、感度-0.8000・-0.6550・-0.2943mV/ppm。"></svg>
+<script type="application/json" id="scene-ndirCo2SensorAuditMap-readout">{"type": "ndirCo2SensorAuditMap", "cPpm": 1000, "aPerPpmM": 0.002, "lM": 0.1, "v0V": 4, "pCalKpa": 100, "tCalK": 300, "phase": "readout"}</script>
+<p>③ 吸光度と感度の監査を監査します。決め手は吸光度の対数の底を区別することです。「自然対数の吸光度がcに比例する」という判定が監査点です。監査の手順は「lnとlog10を区別したか、感度がVに比例することを言ったか」です。次の④では、ドリフト・圧力・温度・オフセットを監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：c=1000.0000 ppmでAは0.2000、感度は-0.6550 mV/ppmです。次の④では、ドリフト・圧力・温度・オフセットを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ A=0.0800・0.2000・0.4000・1.0000、-log10 T=0.0869（1000 ppm）、dV/dc=-0.8000・-0.7385・-0.6550・-0.5363・-0.2943mV/ppmを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div><div class="step" id="step3">
+<h2>④ ドリフト・圧力・温度・オフセットの監査：比で消えるものと密度で効くもの</h2>
+<p>光源が-5.0000 %ドリフトすると、参照チャネルなしでは測定電圧は3.1112 Vとなり、見かけの濃度は1256.4665 ppmと読み過ぎます。参照チャネルの電圧も3.8000 Vへ同じ割合で下がるので、比を取れば透過率は0.8187のままでドリフトは消えます。圧力は校正100.0000 kPa・300.0000 Kに対し実際90.0000 kPa（同じ温度）では密度比0.9000となり、未補正の見かけ濃度は900.0000 ppmです。実際330.0000 K（同じ圧力）では密度比300/330=0.9091となり、見かけ濃度は909.0909 ppmです。出力に+10.0000 mVのオフセットが乗ると見かけ濃度は984.7557 ppmと読み足りません。ドリフトは比で消えますが、密度の変化とオフセットは比では消えません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>見かけ濃度</td><td>真の1000.0000、ドリフト無視1256.4665、オフセット無視984.7557 ppm</td><td>符号と大きさで分ける</td></tr>
+<tr><td>密度補正</td><td>90 kPaで900.0000、330 Kで909.0909、真の1000.0000 ppm</td><td>密度比0.9000・0.9091</td></tr>
+<tr><td>電圧</td><td>基準3.2749、ドリフト後3.1112、参照3.8000 V</td><td>比では透過率不変</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ndirCo2SensorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④ドリフト・圧力・温度・オフセットの監査。見かけ濃度1000.0000・1256.4665・984.7557ppm、密度900.0000・909.0909・1000.0000ppm、電圧3.2749・3.1112・3.8000V。"></svg>
+<script type="application/json" id="scene-ndirCo2SensorAuditMap-stray">{"type": "ndirCo2SensorAuditMap", "cPpm": 1000, "aPerPpmM": 0.002, "lM": 0.1, "v0V": 4, "pCalKpa": 100, "tCalK": 300, "phase": "stray"}</script>
+<p>④ ドリフト・圧力・温度・オフセットの監査を監査します。決め手は光源ドリフトが測定・参照の両チャネルに共通で比により消える一方、密度変化は吸収そのものを変えることです。「比で消えるものと密度で効くもの」という判定が監査点です。監査の手順は「参照チャネルの役割を言ったか、圧力・温度を密度比で扱ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：ドリフト無視では1256.4665 ppm、比を取れば1000.0000 ppmへ戻ります。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ ドリフト-5%で測定3.1112V・見かけ1256.4665ppm、参照3.8000Vで比は不変、90kPaで900.0000ppm、330Kで909.0909ppm、+10mVオフセットで984.7557ppmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div><div class="step" id="step4">
+<h2>⑤ 罠の監査：線形近似・対数の底・補正の取り違え</h2>
+<p>罠を監査します。罠①は線形近似(1-T)/(aL)で濃度を求めることです。906.3462 ppmと過小評価し、正しくは1000.0000 ppmです。罠②は常用対数の吸光度0.0869を自然対数の式へ入れることです。434.2945 ppmとなり、正しくは1000.0000 ppmです。罠③は透過率T=0.8187を吸光度と混同してT/(aL)とすることです。4093.6538 ppmとなります。罠④は光源ドリフト-5.0000 %を無視することです。1256.4665 ppmと読み過ぎます。罠⑤は圧力補正を無視することです。90.0000 kPaで900.0000 ppmと読み足りません。罠⑥は温度補正を無視することです。330.0000 Kで909.0909 ppmです。罠⑦は+10.0000 mVのオフセットを無視することです。984.7557 ppmです。罠⑧はLを2倍にすると感度の大きさも2倍の1.3100 mV/ppmになるとすることです。V自体が下がるので正しくは1.0725 mV/ppmです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①線形近似</td><td>906.3462（正1000.0000）</td><td>ppm、(1-T)/(aL)</td></tr>
+<tr><td>②log10を自然式へ</td><td>434.2945（正1000.0000）</td><td>ppm、底の取り違え</td></tr>
+<tr><td>③Tを吸光度と混同</td><td>4093.6538（正1000.0000）</td><td>ppm、T/(aL)</td></tr>
+<tr><td>④ドリフト無視</td><td>1256.4665（正1000.0000）</td><td>ppm、光源-5%</td></tr>
+<tr><td>⑤圧力補正無視</td><td>900.0000（正1000.0000）</td><td>ppm、90 kPa</td></tr>
+<tr><td>⑥温度補正無視</td><td>909.0909（正1000.0000）</td><td>ppm、330 K</td></tr>
+<tr><td>⑦オフセット無視</td><td>984.7557（正1000.0000）</td><td>ppm、+10 mV</td></tr>
+<tr><td>⑧L2倍で感度も2倍</td><td>1.3100（正1.0725）</td><td>mV/ppm、大きさ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ndirCo2SensorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①906.3462対1000.0000、②434.2945対1000.0000、③4093.6538対1000.0000、④1256.4665対1000.0000、⑤900.0000対1000.0000、⑥909.0909対1000.0000、⑦984.7557対1000.0000、⑧1.3100対1.0725。"></svg>
+<script type="application/json" id="scene-ndirCo2SensorAuditMap-traps">{"type": "ndirCo2SensorAuditMap", "cPpm": 1000, "aPerPpmM": 0.002, "lM": 0.1, "v0V": 4, "pCalKpa": 100, "tCalK": 300, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は線形近似・対数の底・補正という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「吸光度の底を区別したか、比で消える誤差と消えない誤差を区別したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは906.3462・434.2945・1256.4665 ppm、正しい濃度は1000.0000 ppmです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 線形近似で906.3462ppm、log10混同で434.2945ppm、T混同で4093.6538ppm、ドリフト無視で1256.4665ppm、圧力無視で900.0000ppm、温度無視で909.0909ppm、オフセット無視で984.7557ppm、感度2倍予測で1.3100mV/ppmを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div><div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：校正係数が支配的</h2>
+<p>感度と不確かさを監査します。c=1000.0000 ppmで感度は-0.6550 mV/ppmです。不確かさ項は、電圧ノイズ1.0000 mVが1.5268 ppm、V0の0.1000 %が5.0000 ppm、aL校正の1.0000 %が10.0000 ppmです。独立とみなして二乗和の平方根を取るとRSS=11.2841 ppmであり、単純和16.5268 ppmより小さくなります。支配的なのはaLの校正であり、電圧ノイズを下げても校正が決まらなければ濃度は決まりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>不確かさ項</td><td>ノイズ1 mVで1.5268、V0 0.1%で5.0000、aL校正1%で10.0000 ppm</td><td>同尺度で比べる</td></tr>
+<tr><td>RSSと単純和</td><td>RSS=11.2841、単純和16.5268 ppm</td><td>独立とみなす</td></tr>
+<tr><td>感度</td><td>|dV/dc|は1000 ppmで0.6550、5000 ppmで0.2943 mV/ppm</td><td>各棒別尺度</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ndirCo2SensorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度・不確かさの監査。ノイズ1.5268・V0で5.0000・校正で10.0000ppm、RSS11.2841・単純和16.5268ppm、感度0.6550・0.2943mV/ppm。"></svg>
+<script type="application/json" id="scene-ndirCo2SensorAuditMap-uncertainty">{"type": "ndirCo2SensorAuditMap", "cPpm": 1000, "aPerPpmM": 0.002, "lM": 0.1, "v0V": 4, "pCalKpa": 100, "tCalK": 300, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手はaL校正の不確かさが他の項より大きいことです。「校正係数が支配的」という判定が監査点です。監査の手順は「RSSと単純和を区別したか、感度で電圧を濃度へ換算したか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは11.2841 ppm、感度は-0.6550 mV/ppmです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ ノイズ1.5268ppm、V0で5.0000ppm、校正で10.0000ppm、RSS=11.2841ppm、単純和16.5268ppmを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div><div class="step" id="step6">
+<h2>⑦ 逆算測定：電圧比から濃度へ戻る</h2>
+<p>逆算測定を監査します。測定V=3.2749 Vなら、比V/V0=0.8187、c=-ln(V/V0)/(aL)=1000.0000 ppmへ戻ります。ドリフト込みの測定3.1112 Vをそのまま読むと1256.4665 ppmですが、参照3.8000 Vとの比を取れば1000.0000 ppmへ戻ります。目標c=2000.0000 ppmではT=0.6703、V=2.6813 Vです。濃度へ戻るには電圧そのものではなく、参照で割った比と自然対数が要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電圧の往復</td><td>測定3.2749、ドリフト後3.1112、目標2000 ppmで2.6813 V</td><td>同尺度で比べる</td></tr>
+<tr><td>濃度の往復</td><td>比から1000.0000、ドリフト無視1256.4665、目標2000.0000 ppm</td><td>c=-ln(V/V0)/(aL)</td></tr>
+<tr><td>透過率</td><td>1000 ppmで0.8187、2000 ppmで0.6703</td><td>比が橋渡し量</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ndirCo2SensorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。V3.2749・3.1112・2.6813V、濃度1000.0000・1256.4665・2000.0000ppm、T0.8187・0.6703。"></svg>
+<script type="application/json" id="scene-ndirCo2SensorAuditMap-inverse">{"type": "ndirCo2SensorAuditMap", "cPpm": 1000, "aPerPpmM": 0.002, "lM": 0.1, "v0V": 4, "pCalKpa": 100, "tCalK": 300, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は参照で割った比から自然対数で戻る往復であることです。「電圧比から濃度へ戻る」という判定が監査点です。監査の手順は「同じaLで戻したか、電圧と比を区別したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：V3.2749 Vから1000.0000 ppmへ戻り、目標2000.0000 ppmではV2.6813 Vです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ V=3.2749Vから比0.8187・1000.0000ppm、目標2000.0000ppmでT=0.6703・V=2.6813Vを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div><div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：L・V0・濃度で効き方が違う</h2>
+<p>変化を監査します。(a) Lを2倍の0.2000 mにすると、c=1000.0000 ppmで指数は0.4000、V=2.6813 V、感度は-1.0725 mV/ppmです。感度の大きさは2倍にはなりません。(b) Lを半分の0.0500 mにすると指数は0.1000、V=3.6193 V、感度は-0.3619 mV/ppmです。(c) V0を2倍にするとV=6.5498 Vへ2倍になりますが、比V/V0は0.8187のままで濃度は変わりません。(d) 極限ではc=0 ppmでV=4.0000 V・感度-0.8000 mV/ppm、c=5000.0000 ppmでV=1.4715 V・感度-0.2943 mV/ppmと、濃度が上がるほど感度の大きさは小さくなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Vの変化</td><td>基準3.2749、L2倍で2.6813、L半分で3.6193 V</td><td>同尺度で比べる</td></tr>
+<tr><td>感度の変化</td><td>基準0.6550、L2倍で1.0725、L半分で0.3619 mV/ppm</td><td>大きさ、同尺度</td></tr>
+<tr><td>V0の変化</td><td>Vは3.2749から6.5498 V、比は0.8187で不変</td><td>比で見れば消える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ndirCo2SensorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。V3.2749・2.6813・3.6193V、感度0.6550・1.0725・0.3619mV/ppm、V0変化で6.5498V・比0.8187。"></svg>
+<script type="application/json" id="scene-ndirCo2SensorAuditMap-vary">{"type": "ndirCo2SensorAuditMap", "cPpm": 1000, "aPerPpmM": 0.002, "lM": 0.1, "v0V": 4, "pCalKpa": 100, "tCalK": 300, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はL・V0・濃度でVと感度への効き方が違うことです。「L・V0・濃度で効き方が違う」という判定が監査点です。監査の手順は「何を固定した変化かを言ったか、V0の変化は比で見れば消えることを言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：L2倍でVは2.6813 V・感度-1.0725 mV/ppm、V0 2倍でも比は不変です。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ L2倍で指数0.4000・V=2.6813V・感度-1.0725mV/ppm、L半分でV=3.6193V・感度-0.3619mV/ppm、V0 2倍でV=6.5498V・比不変を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div><div class="step" id="step8">
+<h2>⑨ 結論監査：透過率が橋渡し量、比と密度補正が要る</h2>
+<p>結論を監査します。見出し値はc=1000.0000 ppm、透過率T=0.8187、吸光度A=0.2000、出力V=3.2749 V、感度-0.6550 mV/ppmです。光源ドリフトを無視すると1256.4665 ppmと読み過ぎ、参照との比を取れば1000.0000 ppmへ戻ります。圧力・温度による密度変化は比では消えず、90.0000 kPaでは900.0000 ppm、330.0000 Kでは909.0909 ppmと読みます。センサが直接与えるのは電圧であり、濃度へ戻るには参照で割った比・自然対数・密度補正が別に要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>濃度の比較</td><td>真の1000.0000、ドリフト無視1256.4665、目標2000.0000 ppm</td><td>結論の再掲</td></tr>
+<tr><td>電圧の比較</td><td>基準3.2749、ドリフト後3.1112、2000 ppmで2.6813 V</td><td>同尺度で比べる</td></tr>
+<tr><td>透過率と吸光度</td><td>T=0.8187、A=0.2000、-log10 T=0.0869</td><td>各棒別尺度</td></tr>
+</table>
+<svg class="fig" data-scene="scene-ndirCo2SensorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。濃度1000.0000・1256.4665・2000.0000ppm、V3.2749・3.1112・2.6813V、T0.8187・A0.2000。"></svg>
+<script type="application/json" id="scene-ndirCo2SensorAuditMap-conclusion">{"type": "ndirCo2SensorAuditMap", "cPpm": 1000, "aPerPpmM": 0.002, "lM": 0.1, "v0V": 4, "pCalKpa": 100, "tCalK": 300, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はc・T・Vの再掲と往復の照合です。「透過率が橋渡し量、比と密度補正が要る」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：Beer-Lambert則・参照チャネル・圧力温度補正を切り分けます。透過率が濃度と電圧への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ c=1000.0000ppm、T=0.8187、A=0.2000、V=3.2749V、感度-0.6550mV/ppm、ドリフト無視1256.4665ppmを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：NDIR式CO2センサを監査しました。②透過率と電圧では、T=exp(-a c L)からV=3.2749 Vへ進むことを見ました。③吸光度と感度では、A=0.2000が濃度に比例し感度が-0.6550 mV/ppmであることを見ました。④ドリフト・圧力・温度・オフセットでは、比で消えるドリフトと密度で効く圧力・温度を分けました。⑤罠では、線形近似・対数の底など8つの取り違えを数値で見ました。⑥感度・不確かさでは、RSS=11.2841 ppmで校正が支配的であることを見ました。⑦逆算では、V=3.2749 Vから1000.0000 ppmへ戻る往復を見ました。⑧変化では、L・V0・濃度で効き方が違うことを見ました。⑨結論監査では、見出し値を往復で確かめました。Beer-Lambert則・参照チャネル・圧力温度補正を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="resistive-humidity-sensor-audit-map.html">組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PBとは違い、PBは抵抗式湿度センサでlog10 RsがRHに比例し（Rs自体は指数関数）、漏れ抵抗が並列に、接触抵抗が直列に入ることを切り分けなければRHへ戻れないことの監査で、本問はNDIR式CO2センサで透過率T=exp(-a c L)が濃度cの指数関数となり、参照チャネルによる比と圧力・温度による密度補正を切り分けなければ濃度へ戻れないことの監査です。）</p>
+<p>前問：<a href="resistive-humidity-sensor-audit-map.html">組み合わせ問題PB：切り分けマップ第239問 抵抗式湿度センサの監査——対数校正・分圧・漏れ抵抗を切り分ける：切り分けマップ→対数校正と抵抗の監査→分圧読み出しの監査→漏れ・接触・温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboNdirCo2SensorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
