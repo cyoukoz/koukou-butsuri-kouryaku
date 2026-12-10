@@ -2808,6 +2808,13 @@
   <p id="progress-combo-flame-ionization-detector-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第247問。熱伝導率と混合則の切り分け（He0.1500・H20.1800・N20.0250W/(m・K)、1%N2/Heでk_mix=0.1488W/(m・K)、Δk=−0.0013W/(m・K)、相対−0.8333%）と放熱とブリッジ出力の切り分け（純He3.0000W、1%N2/He2.9750W、ΔP=−25.0000mW、出力−1.0000V、CO2は−1.0640V、H2は符号反転で+0.2400V）とキャリア依存の切り分け（1%N2はAr中+0.0560V、N2中0.0000Vで不可視、H2中−1.2400V、定電力で温度上昇100.8403K）を監査し、罠8つ（有機物だけ・常に正の信号・N2は常に見える・H2/Heは大信号・読みで同定・ΔTは無関係・100%まで直線・試料を壊す）・感度・不確かさ（感度−100.0000µV/ppm、検出限界0.9000ppmでFIDの0.0373ppmCより約24倍悪い、RSS=229.1288ppm、校正が支配的）・逆算測定（−0.5000Vから5000.0000ppmへ戻る）・変化と極限（ΔT110.0000Kで−1.1000V、x=5.0000%でレール飽和、実混合の非線形性）・結論監査まで進める。PIとは違い、PIは水素炎イオン化検出器（FID）で有機炭素をppmCとして見て、水素炎が要り、COとCO2とN2には盲目な炎イオン化型の監査で、本問は熱伝導度検出器（TCD）でキャリアガスと熱伝導率が違うものなら何でも見る普遍的で非破壊な検出器であり、符号はキャリア次第で変わり、感度はFIDよりずっと低い熱伝導型の監査です。</p>
+  <p><a href="content/mechanics/thermal-conductivity-detector-audit-map.html">PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-thermal-conductivity-detector-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3948,6 +3955,8 @@
       p.comboPhotoionizationGasSensorAuditMapDone ? '進捗：組み合わせ問題PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-flame-ionization-detector-audit-map').textContent =
       p.comboFlameIonizationDetectorAuditMapDone ? '進捗：組み合わせ問題PI：切り分けマップ第246問 水素炎イオン化検出器（FID）の監査——有効炭素数とppmC・イオン電流・質量流量を切り分ける：切り分けマップ→有効炭素数ECNとppmCの監査→イオン電流と感度の監査→混合物・炎の化学量論・質量流量の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PI：切り分けマップ第246問 水素炎イオン化検出器（FID）の監査——有効炭素数とppmC・イオン電流・質量流量を切り分ける：切り分けマップ→有効炭素数ECNとppmCの監査→イオン電流と感度の監査→混合物・炎の化学量論・質量流量の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-thermal-conductivity-detector-audit-map').textContent =
+      p.comboThermalConductivityDetectorAuditMapDone ? '進捗：組み合わせ問題PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PJ：切り分けマップ第247問 熱伝導度検出器（TCD）の監査——熱伝導率の差・フィラメント放熱・キャリアガスを切り分ける：切り分けマップ→熱伝導率と混合則の監査→放熱とブリッジ出力の監査→キャリア依存とフィラメント温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4432,6 +4441,7 @@
     document.getElementById('progress-combo-semiconductor-gas-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-photoionization-gas-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-flame-ionization-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-thermal-conductivity-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
