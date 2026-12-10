@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題QC：切り分けマップ第266問 高電場非対称波形イオンモビリティ分離（FAIMS）の監査——alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査dutyの監査→補償電界・CV・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題QC：切り分けマップ第266問 高電場非対称波形イオンモビリティ分離（FAIMS）の監査——alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査dutyの監査→補償電界・CV・分離の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+<p>高電場非対称波形イオンモビリティ分離（FAIMS、DMSとも呼ばれます）を監査します。設定は与件・モデル値として明記します。試料はモデル化合物（M=500.0000 g/mol）、量は1.0000 pmolが60.0000 sにわたって入るモデルとし、イオン化の割合は1.0000×10⁻⁴（モデル値）、透過率0.0500、検出効率0.5000、利得1.0000×10⁶、背景10.0000 counts/s（モデル値）とします。見出しイオンはm/z 500（z=1）で、同じm/zの異性体A・Bの衝突断面積CCSはA=140.0000 Å²、B=147.0000 Å²（QBから引き継いだ対照用のモデル値）とします。FAIMS部は平面型で電極間隔d=2.0000 mm、非対称波形は周期の1/3の間Eh=+1.8000×10⁶ V/m、2/3の間El=-0.9000×10⁶ V/m（時間平均ゼロ）、周波数1.0000 MHz、滞在時間10.0000 ms（10000.0000周期）とします。移動度の高電場依存はK(E)=K0[1+a2(E/(1.0000×10⁶ V/m))²]という簡略モデルで与え、a2はAで+0.0050、Bで-0.0025（モデル値）とします。補償電界はEc=-(Kh×Eh/3+Kl×El×2/3)/(Kh/3+Kl×2/3)（K0は約分されて消えます）、補償電圧はCV=Ec×dです。CV走査で各異性体に滞留する割合は2.0000%（モデル値）、ピーク幅はFWHM_Ec=4000.0000 V/m（モデル値）とします。Ecは0を横切りうるので、分解の物差しは|Ec|/FWHMではなく異性体間のEc差/FWHMとします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ Cを使います。求めるものは、(1) 試料・イオン化、(2) counts・走査duty、(3) 補償電界・CV・分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、EcAは<strong>-7231.4255 V/m</strong>、EcBは<strong>+3659.8223 V/m</strong>、countsは<strong>501.8333 /s</strong>、分離は<strong>2.7228 FWHM</strong>、検出限界は<strong>9452.1750 fg</strong>です。核心は、<strong>Ecはalpha(E)を運び、CVはEcを運び、countsは量を運ぶのであり、量はイオン化率・透過率・走査dutyの固定をして初めて得られる</strong>という切り分けです。QBとは違い、QBのTIMSではCCS/zがEeluteを決め、大きいCCSのBが先に溶出しました（tB=45.3827 ms、tA=57.5074 ms）。本問のFAIMSでは同じm/zの異性体でもalpha(E)の符号と大きさが補償電界Ecを決め、EcA=-7231.4255 V/m（CVA=-14.4629 V）とEcB=+3659.8223 V/m（CVB=+7.3196 V）と符号が逆になります。CCSが違ってもalphaが0ならEc=0で分離しません。countsの鎖はQBと同じイオン化・透過・検出でも、CV走査duty2.0000%によりQBの蓄積duty50.0000%の25.0000分の1、12545.8333 /sから501.8333 /sになり、検出限界も378.0870 fgから9452.1750 fgへ25.0000倍悪くなります。ただしFAIMS単独では精密質量は得られず、FAIMSの後にMSが必要です。本問で新しく橋渡し量になるのはalpha(E)が決める補償電界Ecと補償電圧CVです。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「CCSが違えばFAIMSでも分かれる」</strong>という思い込みです。alphaが0ならEc=0で、CCSの差だけでは分かれません。2つ目は、<strong>「CVとEcは同じ数」</strong>という読みです。gap2.0000 mmでは500.0000倍違います。3つ目は、<strong>「DVを半分にすればEcも半分」</strong>という思い込みです。Ecは小さなa2ではほぼDVの3乗に比例して崩れます。</p>
+<p><strong>モデルの明記：</strong>流入時間、イオン化率、透過率、CCS、波形・gap・a2・走査duty・ピーク幅、背景の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はイオンの形と電荷分布、緩衝ガスの湿度と組成、電界の形、空間電荷などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>量とイオン化</td><td>分子6.0220×10¹¹個、イオン6.0220×10⁷個</td><td>量とイオン化を分ける</td></tr>
+<tr><td>counts</td><td>501.8333 /s、duty2.0000%</td><td>countsが量を運ぶ</td></tr>
+<tr><td>補償電界</td><td>EcA=-7231.4255 V/m、EcB=+3659.8223 V/m</td><td>alpha(E)がEcを決める</td></tr>
+<tr><td>分離と検出限界</td><td>2.7228 FWHM、9452.1750 fg</td><td>別の量</td></tr>
+</table>
+<p>土台になっている問題：<a href="tims-audit-map.html">組み合わせ問題QB：切り分けマップ第265問 捕捉型イオンモビリティ分離（TIMS）の監査——ガス流と電界の捕捉・EeluteとCCS/z・蓄積dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・蓄積dutyの監査→捕捉・溶出・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（QBとは違い、QBのTIMSではCCS/zがEeluteを決め、大きいCCSのBが先に溶出しました（tB=45.3827 ms、tA=57.5074 ms）。本問のFAIMSでは同じm/zの異性体でもalpha(E)の符号と大きさが補償電界Ecを決め、EcA=-7231.4255 V/m（CVA=-14.4629 V）とEcB=+3659.8223 V/m（CVB=+7.3196 V）と符号が逆になります。CCSが違ってもalphaが0ならEc=0で分離しません。countsの鎖はQBと同じイオン化・透過・検出でも、CV走査duty2.0000%によりQBの蓄積duty50.0000%の25.0000分の1、12545.8333 /sから501.8333 /sになり、検出限界も378.0870 fgから9452.1750 fgへ25.0000倍悪くなります。ただしFAIMS単独では精密質量は得られず、FAIMSの後にMSが必要です。本問で新しく橋渡し量になるのはalpha(E)が決める補償電界Ecと補償電圧CVです。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で試料・イオン化を監査します。③でcounts・走査dutyを監査します。④で補償電界・CV・分離を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。alpha(E)とEcとCVとcountsとdutyという橋渡し量が8つの監査をつなぎます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>スライス</td><td>量の制約</td><td>解くこと</td></tr>
+<tr><td>②試料・イオン化の監査</td><td>流入とイオン化率で決まる監査モデル</td><td>分子6.0220×10¹¹個</td></tr>
+<tr><td>③counts・走査の監査</td><td>透過率と走査duty</td><td>501.8333 /s</td></tr>
+<tr><td>④Ec・CV・分離の監査</td><td>固定波形・gapとalpha(E)</td><td>2.7228 FWHM</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>25091.6667対501.8333</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS8.5981%</td></tr>
+<tr><td>⑦逆算測定</td><td>波形とイオン化率を固定</td><td>a2=+0.0050</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>DV・duty・背景</td><td>DV半分でEcA=-909.4084 V/m</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界9452.1750 fg</td></tr>
+</table>
+<svg class="fig" data-scene="scene-faimsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。分子6.0220×10¹¹、counts/s501.8333、分離2.7228、罠25091.6667、RSS8.5981、逆算a2 0.0050、DV半分でEcA-909.4084、検出限界9452.1750と橋渡し量の棒（counts/s・Ec差・分離・RSS）とFAIMS部gap=2.0000mm。"></svg>
+<script type="application/json" id="scene-faimsAuditMap-map">{"type": "faimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "gapMm": 2, "Eh": 1800000, "El": -900000, "freqMHz": 1, "residenceMs": 10, "a2A": 0.005, "a2B": -0.0025, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.02, "fwhmEc": 4000, "measEc": -7231.4255, "measCountsSec": 480, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 試料・イオン化の監査：量とイオン化を分ける</h2>
+<p>試料はモデル化合物（M=500.0000 g/mol）とし、量を1.0000 pmolが60.0000 sにわたって入るモデルとすると、分子数は6.0220×10¹¹個です。イオン化の割合1.0000×10⁻⁴（モデル値）を掛けるとイオンは総数6.0220×10⁷個、流入時間で割って1.0037×10⁶個/sとなります。見出しイオンはm/z 500（z=1）で、異性体A・Bは同じm/zでもCCSがA=140.0000 Å²、B=147.0000 Å²と違います（対照用のモデル値）。FAIMS部は平面型で電極間隔d=2.0000 mm、非対称波形は周期の1/3の間Eh=+1.8000×10⁶ V/m、2/3の間El=-0.9000×10⁶ V/mで、時間平均は0.0000 V/mです。周波数1.0000 MHz、滞在時間10.0000 msで10000.0000周期を受けます。ここまでの鎖が決めるのは「どれだけの試料が、どれだけイオンになり、どんな波形の場へ入るか」だけであり、検出器に何counts届くかは次の透過・検出と走査dutyが担います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>試料量</td><td>分子6.0220×10¹¹個</td><td>1.0000 pmol、60.0000 s流入</td></tr>
+<tr><td>イオン化</td><td>イオン6.0220×10⁷個、1.0037×10⁶個/s</td><td>イオン化率1.0000×10⁻⁴</td></tr>
+<tr><td>異性体と波形</td><td>m/z 500、CCS A=140.0000 Å²、B=147.0000 Å²</td><td>Eh=+1.8000×10⁶、El=-0.9000×10⁶ V/m、平均0.0000 V/m</td></tr>
+</table>
+<svg class="fig" data-scene="scene-faimsAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②試料・イオン化の監査。分子・イオン総数・イオン/s、m/z・CCS A・CCS B、Eh・El・gap。"></svg>
+<script type="application/json" id="scene-faimsAuditMap-relation">{"type": "faimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "gapMm": 2, "Eh": 1800000, "El": -900000, "freqMHz": 1, "residenceMs": 10, "a2A": 0.005, "a2B": -0.0025, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.02, "fwhmEc": 4000, "measEc": -7231.4255, "measCountsSec": 480, "phase": "relation"}</script>
+<p>② 試料・イオン化の監査を監査します。決め手は量とイオン化を分けることです。「イオンは1.0037×10⁶個/s」という判定が監査点です。監査の手順は「流入時間とイオン化率を固定したか」です。次の③では、counts・走査dutyを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：試料分子は6.0220×10¹¹個、イオンは1.0037×10⁶個/sです。次の③では、counts・走査dutyを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10¹¹個、イオン6.0220×10⁷個・1.0037×10⁶個/s、CCS A=140.0000Å²、B=147.0000Å²を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ counts・走査dutyの監査：countsは量、ただしdutyの固定が前提</h2>
+<p>イオン1.0037×10⁶個/sに透過率0.0500と検出効率0.5000を掛けると25091.6667 /sとなり、これはQBと同じ鎖の連続源の値です。FAIMSのCV走査では各異性体のCVに滞留する割合が2.0000%（モデル値）なので、countsは501.8333 /s、QBの12545.8333 /sの25.0000分の1です。異性体が等分なら各250.9167 /sです。利得1.0000×10⁶での電流は80.3937 pA、ショットノイズは1 sで4.4640%、60.0000 sで0.5763%です。総数は60.0000 sで30110.0000 countsです。背景は10.0000 counts/s（モデル値）です。CVを固定してAだけを見れば滞留は100.0000%となりAのcountsは12545.8333 /sと50.0000倍になりますが、その間Bは観測できません。走査dutyと固定CVは感度と網羅性の交換です。countsだけでは量は決まらず、イオン化率・透過率・走査dutyを固定して初めて量が得られます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>501.8333 /s、異性体各250.9167 /s、電流80.3937 pA</td><td>ショット4.4640%（1 s）、0.5763%（60 s）</td></tr>
+<tr><td>走査duty</td><td>2.0000%、QBの25.0000分の1</td><td>連続源25091.6667 /sの2.0000%</td></tr>
+<tr><td>総数と固定CV</td><td>総30110.0000 counts、固定CVでAは12545.8333 /s</td><td>50.0000倍だがBは見えない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-faimsAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③counts・走査dutyの監査。counts/s501.8333・異性体各250.9167・背景10.0000、duty2.0000・電流80.3937pA・総30110.0000、dutyなし25091.6667・QB12545.8333・比25.0000。"></svg>
+<script type="application/json" id="scene-faimsAuditMap-readout">{"type": "faimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "gapMm": 2, "Eh": 1800000, "El": -900000, "freqMHz": 1, "residenceMs": 10, "a2A": 0.005, "a2B": -0.0025, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.02, "fwhmEc": 4000, "measEc": -7231.4255, "measCountsSec": 480, "phase": "readout"}</script>
+<p>③ counts・走査dutyの監査を監査します。決め手はcountsと量をdutyで分けることです。「countsは501.8333 /s」という判定が監査点です。監査の手順は「透過率とdutyを固定したか」です。次の④では、補償電界・CV・分離を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：countsは501.8333 /s、dutyは2.0000%です。次の④では、補償電界・CV・分離を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ counts501.8333/s、duty2.0000%、電流80.3937pA、総30110.0000countsを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 補償電界・CV・分離の監査：Ecはalpha(E)、CVはEcを運ぶ</h2>
+<p>移動度モデルK(E)=K0[1+a2(E/(1.0000×10⁶ V/m))²]では、A（a2=+0.0050）でKh/K0=1.0162、Kl/K0=1.00405、B（a2=-0.0025）でKh/K0=0.9919、Kl/K0=0.997975です。高電場側でAは速く、Bは遅くなります。補償電界Ec=-(Kh×Eh/3+Kl×El×2/3)/(Kh/3+Kl×2/3)はK0が約分されて消え、EcA=-7231.4255 V/m、EcB=+3659.8223 V/m、差は10891.2477 V/mです。符号が逆なのはa2の符号が逆だからであり、CCSの大小の順序ではありません。gap d=2.0000 mmを掛けるとCVA=-14.4629 V、CVB=+7.3196 V、差は21.7825 Vです。ピーク幅のモデルFWHM_Ec=4000.0000 V/m（CV換算8.0000 V）に対して異性体の間隔は2.7228 FWHMあり、このモデルでは分離できます。Ecは0を横切りうるので|Ec|/FWHMを分解能の見出しにはせず、Ec差/FWHMを使います。変位の目安としてQBのK0（大気圧換算のモデル値、Aで1.4823 cm²/V/s）を使うと、高電場側の半周期の変位はAで0.0900 mm、Bで0.0842 mmとgap2.0000 mmより十分小さく、補償が効けば電極に当たらずに通過する描像と矛盾しません（モデル値の目安）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Kh/Kl</td><td>A：1.0162と1.00405、B：0.9919と0.997975</td><td>a2の符号で高電場側の速さが逆</td></tr>
+<tr><td>EcとCV</td><td>EcA=-7231.4255、EcB=+3659.8223 V/m、CVA=-14.4629 V、CVB=+7.3196 V</td><td>差10891.2477 V/m、21.7825 V、符号が逆</td></tr>
+<tr><td>分離</td><td>FWHM_Ec=4000.0000 V/m、間隔2.7228 FWHM</td><td>変位の目安0.0900 mmはgap2.0000 mmより小さい</td></tr>
+</table>
+<svg class="fig" data-scene="scene-faimsAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④補償電界・CV・分離の監査。EcA-7231.4255・EcB3659.8223・差10891.2477V/m、CVA-14.4629・CVB7.3196・差21.7825V、alpha hA1.6200・lA0.4050・hB-0.8100%。"></svg>
+<script type="application/json" id="scene-faimsAuditMap-stray">{"type": "faimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "gapMm": 2, "Eh": 1800000, "El": -900000, "freqMHz": 1, "residenceMs": 10, "a2A": 0.005, "a2B": -0.0025, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.02, "fwhmEc": 4000, "measEc": -7231.4255, "measCountsSec": 480, "phase": "stray"}</script>
+<p>④ 補償電界・CV・分離の監査を監査します。決め手はEcのalpha(E)選択とCVのEc選択を分けることです。「異性体は符号の違うEcで分離できる」という判定が監査点です。監査の手順は「波形・gapとa2を固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：EcAは-7231.4255 V/m、EcBは+3659.8223 V/m、分離は2.7228 FWHMです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ Kh/K0 A=1.0162、EcA=-7231.4255V/m、EcB=+3659.8223V/m、CVA=-14.4629V、CVB=+7.3196Vを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：alpha・符号・gap・DV・dutyの取り違え</h2>
+<p>罠は8つです。①alpha=0（K0だけで読む）とEc差は0.0000 V/mと読みますが、正しくは10891.2477 V/mです。CCSが違ってもalphaがなければFAIMSでは分離しません。②Ecの符号を取り違えるとEcAを+7231.4255 V/mと読みますが、正しくは-7231.4255 V/mです。符号はa2の符号で決まります。③CVとEcを混同するとEcAを-14.4629 V/mと読みますが、正しくは-7231.4255 V/mで500.0000倍違います（gap2.0000 mmの逆数）。④DVを半分にすればEcも半分と読むとEcA=-3615.7127 V/mと予測しますが、正しくは-909.4084 V/mで3.9759倍の読み違いです。Ecは小さなa2ではほぼDVの3乗に比例します。⑤走査dutyを無視するとcountsは25091.6667 /sと50.0000倍に読みます。正しくは501.8333 /sです。⑥背景を無視すると検出限界は0.0000 counts/sと読みますが、正しくは9.4868 counts/sです。⑦FAIMSだけで精密質量が得られると読むと誤りで、分離2.7228 FWHMは質量分解能（セクター型の例20000.0000）とは別物であり、Ecだけでは質量や分子式の同定にはなりません。FAIMSの後にMSが必要です。⑧QBの順序を転用してEcB-EcAを-10891.2477 V/mと読むと誤りで、正しくは+10891.2477 V/mです。QBではCCSの順序が溶出順を決めましたが、FAIMSではalphaの符号がCVの符号を決めます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①②alphaと符号</td><td>差0.0000ではなく10891.2477 V/m、EcAは+7231.4255ではなく-7231.4255 V/m</td><td>alphaがなければ分離しない</td></tr>
+<tr><td>③④gapとDV</td><td>EcAは-14.4629ではなく-7231.4255 V/m、DV半分で-3615.7127ではなく-909.4084 V/m</td><td>500.0000倍と3.9759倍の読み違い</td></tr>
+<tr><td>⑤⑥⑦⑧dutyと背景と精密質量と順序</td><td>countsは25091.6667ではなく501.8333 /s、検出限界9.4868 counts/s</td><td>2.7228 FWHMは質量Rではなく、Ec差は+10891.2477 V/m</td></tr>
+</table>
+<svg class="fig" data-scene="scene-faimsAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は0.0000対10891.2477、7231.4255対-7231.4255、-14.4629対-7231.4255、-3615.7127対-909.4084、25091.6667対501.8333、0.0000対9.4868、2.7228対20000.0000、-10891.2477対10891.2477。"></svg>
+<script type="application/json" id="scene-faimsAuditMap-traps">{"type": "faimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "gapMm": 2, "Eh": 1800000, "El": -900000, "freqMHz": 1, "residenceMs": 10, "a2A": 0.005, "a2B": -0.0025, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.02, "fwhmEc": 4000, "measEc": -7231.4255, "measCountsSec": 480, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手はalpha・符号・gap・DV・dutyの切り分けです。「Ecはalpha(E)、CVはEc」という判定が監査点です。監査の手順は「波形とgapとdutyを固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：Ec差は10891.2477 V/m、countsは501.8333 /sです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ alphaなしでは分離しない、CVとEcは500.0000倍、DV半分でEcは3.9759倍の読み違い、dutyで50.0000倍を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は501.8333 counts/s per pmolです。検出限界は背景10.0000 counts/s、1 sで3√背景から9.4868 counts/s、量換算で0.0189 pmol=18.9044 fmol、質量換算で9452.1750 fgです（モデル値）。走査dutyの分だけ、QBの378.0870 fgより25.0000倍悪くなります。1.0000 pmol付近の不確かさとして、校正・DV項2.0000%、イオン化項5.0000%、透過項3.0000%、ショット4.4640%、走査duty項4.0000%を置くと、RSSは8.5981%、単純和18.4640%ではなく、最大の項はイオン化の項です。検出限界が決まることは、読みがその精度で決まることを意味しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>501.8333 counts/s per pmol、9452.1750 fg</td><td>9.4868 counts/sが限界、QBの378.0870 fgより25.0000倍悪い</td></tr>
+<tr><td>不確かさ項</td><td>イオン化5.0000%、ショット4.4640%</td><td>duty4.0000%、透過3.0000%、校正2.0000%</td></tr>
+<tr><td>RSS</td><td>8.5981%</td><td>単純和18.4640%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-faimsAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項5.0000・4.0000・3.0000%、RSS8.5981・単純和18.4640・ショット4.4640%、検出限界9.4868counts/s・18.9044fmol・9452.1750fg。"></svg>
+<script type="application/json" id="scene-faimsAuditMap-uncertainty">{"type": "faimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "gapMm": 2, "Eh": 1800000, "El": -900000, "freqMHz": 1, "residenceMs": 10, "a2A": 0.005, "a2B": -0.0025, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.02, "fwhmEc": 4000, "measEc": -7231.4255, "measCountsSec": 480, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは8.5981%でイオン化項が最大」という判定が監査点です。監査の手順は「3√背景を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は9452.1750 fg、RSSは8.5981%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度501.8333counts/s per pmol、検出限界9.4868counts/s・9452.1750fg、RSS8.5981%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：Ecからa2へ、countsから量へ</h2>
+<p>測定した補償電界が-7231.4255 V/m（表示値）であれば、関係Ec=-1458000×a2/(1+1.6200×a2)を解いてa2=+0.0050へ戻ります。測定したcountsが480.0000 /sであれば、量は0.9565 pmolへ戻ります。往復を確かめると、基準のEcA=-7231.4255 V/mからa2=+0.0050へ、counts501.8333 /sから1.0000 pmolへ戻ります。ただし波形（Eh・El・割合）とgap、イオン化率・透過率・走査dutyの鎖を固定しなければ戻った値は決まりません。逆算はEcとcountsを別々に使うことであり、countsからa2やm/zを読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Ecから</td><td>-7231.4255 V/mからa2=+0.0050</td><td>波形を固定して解く</td></tr>
+<tr><td>countsから</td><td>480.0000 /sから0.9565 pmol</td><td>イオン化率とdutyの鎖を固定</td></tr>
+<tr><td>往復</td><td>基準counts501.8333 /sから1.0000 pmol</td><td>背景10.0000 counts/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-faimsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。測定Ec-7231.4255V/m・a2 5.0000（x10-3）・EcB3659.8223V/m、測定counts480.0000・基準501.8333・背景10.0000 /s、逆算量0.9565pmol・基準1.0000pmol・m/z500。"></svg>
+<script type="application/json" id="scene-faimsAuditMap-inverse">{"type": "faimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "gapMm": 2, "Eh": 1800000, "El": -900000, "freqMHz": 1, "residenceMs": 10, "a2A": 0.005, "a2B": -0.0025, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.02, "fwhmEc": 4000, "measEc": -7231.4255, "measCountsSec": 480, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手はEcとcountsを別々に使うことです。「-7231.4255 V/mからa2=+0.0050へ戻る」という判定が監査点です。監査の手順は「波形とイオン化率を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：Ec-7231.4255 V/mはa2=+0.0050、480.0000 /sは0.9565 pmolです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ -7231.4255V/mからa2=+0.0050、480.0000/sから0.9565pmolへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：DV・duty・背景</h2>
+<p>DVの倍率sを変えると、s=0.9000でEcA=-5279.7694 V/m、EcB=+2665.9507 V/m、s=1.1000でEcA=-9608.8140 V/m、EcB=+4875.3868 V/mとなります。s=0.5000ではEcA=-909.4084 V/m、EcB=+456.0868 V/m、差は1365.4952 V/mまで崩れ、FWHM_Ec=4000.0000 V/mより小さくなって分離できません。EcはDVに比例せず、小さなa2ではほぼ3乗で効くため、DVを下げる代償は線形の読みよりずっと大きいものです。a2を両異性体とも0にするとEcは両方0.0000 V/mで、CCSが違っても分離しません。走査dutyを10.0000%にするとcountsは2509.1667 /s、背景を4.0000倍にすると検出限界は18.9737 counts/sと2.0000倍（18904.3500 fg）になります。CV固定でAだけを見ればcountsは12545.8333 /sと50.0000倍になりますがBは観測できません。量を0へ近づけても背景10.0000 counts/sは残ります。これらは監査モデルであり、実際の応答はイオンの形、緩衝ガスの状態、空間電荷などでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>DVの変化</td><td>s=0.5000でEcA=-909.4084 V/m、差1365.4952 V/mはFWHM以下</td><td>s=0.9000で-5279.7694、s=1.1000で-9608.8140 V/m</td></tr>
+<tr><td>a2とdutyの変化</td><td>a2=0でEcは両方0.0000 V/m、duty10.0000%で2509.1667 /s</td><td>CCSの差だけでは分離しない</td></tr>
+<tr><td>背景と極限</td><td>背景4.0000倍で検出限界18.9737 counts/s、背景10.0000 counts/s</td><td>量0でも背景は残る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-faimsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。EcA s0.5 -909.4084・s0.9 -5279.7694・s1.1 -9608.8140V/m、EcB s0.5 456.0868・s0.9 2665.9507・s1.1 4875.3868V/m、duty10% 2509.1667/s・背景x4検出限界18.9737・固定CV A12545.8333/s。"></svg>
+<script type="application/json" id="scene-faimsAuditMap-vary">{"type": "faimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "gapMm": 2, "Eh": 1800000, "El": -900000, "freqMHz": 1, "residenceMs": 10, "a2A": 0.005, "a2B": -0.0025, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.02, "fwhmEc": 4000, "measEc": -7231.4255, "measCountsSec": 480, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はDV依存が線形でないことの区別です。「DV半分でEc差1365.4952 V/mはFWHM以下」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：DV半分でEcAは-909.4084 V/m、差は1365.4952 V/mです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ DV半分でEcA=-909.4084V/m・差1365.4952V/m、a2=0でEc=0.0000V/m、背景10.0000counts/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：alpha(E)・Ec・countsが橋渡し量</h2>
+<p>結論を監査します。見出し値は量1.0000 pmol、分子6.0220×10¹¹個、イオン6.0220×10⁷個、counts501.8333 /s、異性体各250.9167 /s、EcA=-7231.4255 V/m、EcB=+3659.8223 V/m、CVA=-14.4629 V、CVB=+7.3196 V、差10891.2477 V/m、分離2.7228 FWHM、検出限界9452.1750 fgです。同じm/zの異性体はalpha(E)の符号が逆なため符号の違うEcで分離でき、CCSの順序で溶出順が決まったQBのTIMSと対照的で、走査dutyによりcountsはQBの25.0000分の1になりますが、FAIMS単独では精密質量は得られません。不確かさのRSSは8.5981%でイオン化項が最大です。FAIMSが直接与えるのは補償電界Ec（gapを固定すればCV）とcountsであり、a2は波形の固定、量はイオン化率・透過率・走査dutyの固定をして初めて得られます。QBの捕捉・溶出と蓄積dutyの監査とは対照的に、alpha(E)と補償電界Ec/CV・走査dutyとcountsの監査が高電場非対称波形イオンモビリティ分離の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>501.8333 /s、異性体各250.9167 /s</td><td>dutyの固定が前提</td></tr>
+<tr><td>Ecと分離</td><td>EcA=-7231.4255 V/m、EcB=+3659.8223 V/m、2.7228 FWHM</td><td>波形・gapの固定が前提</td></tr>
+<tr><td>不確かさと検出限界</td><td>RSS8.5981%、検出限界9452.1750 fg</td><td>イオン化とdutyの固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-faimsAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。counts/s501.8333・異性体各250.9167・背景10.0000、EcA-7231.4255・EcB3659.8223・差10891.2477V/m、分離2.7228FWHM・RSS8.5981%・検出限界9452.1750fg。"></svg>
+<script type="application/json" id="scene-faimsAuditMap-conclusion">{"type": "faimsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "gapMm": 2, "Eh": 1800000, "El": -900000, "freqMHz": 1, "residenceMs": 10, "a2A": 0.005, "a2B": -0.0025, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.02, "fwhmEc": 4000, "measEc": -7231.4255, "measCountsSec": 480, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はEc・CV・countsの再掲と往復の照合です。「alpha(E)・Ec・countsが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分けます。波形・gapとイオン化率・dutyの鎖の固定が量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ counts501.8333/s、EcA=-7231.4255V/m、EcB=+3659.8223V/m、分離2.7228FWHM、検出限界9452.1750fg、RSS8.5981%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：高電場非対称波形イオンモビリティ分離（FAIMS）を監査しました。②試料・イオン化では、分子6.0220×10¹¹個とイオン1.0037×10⁶個/sを見ました。③counts・走査dutyでは、counts501.8333 /sとQBの25.0000分の1になることを分けました。④補償電界・CV・分離では、EcA=-7231.4255 V/mとEcB=+3659.8223 V/mと2.7228 FWHM、alphaの符号で異性体が分離できることを見ました。⑤罠では、alpha・符号・gapなど8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界9452.1750 fgとRSS8.5981%を分けました。⑦逆算では、Ec-7231.4255 V/mからa2=+0.0050へ戻る往復を見ました。⑧変化では、DV・duty・背景と極限を見ました。⑨結論監査では、見出し値を往復で確かめました。alpha(E)と補償電界Ec/CV・走査dutyとcountsを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="tims-audit-map.html">組み合わせ問題QB：切り分けマップ第265問 捕捉型イオンモビリティ分離（TIMS）の監査——ガス流と電界の捕捉・EeluteとCCS/z・蓄積dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・蓄積dutyの監査→捕捉・溶出・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（QBとは違い、QBのTIMSではCCS/zがEeluteを決め、大きいCCSのBが先に溶出しました（tB=45.3827 ms、tA=57.5074 ms）。本問のFAIMSでは同じm/zの異性体でもalpha(E)の符号と大きさが補償電界Ecを決め、EcA=-7231.4255 V/m（CVA=-14.4629 V）とEcB=+3659.8223 V/m（CVB=+7.3196 V）と符号が逆になります。CCSが違ってもalphaが0ならEc=0で分離しません。countsの鎖はQBと同じイオン化・透過・検出でも、CV走査duty2.0000%によりQBの蓄積duty50.0000%の25.0000分の1、12545.8333 /sから501.8333 /sになり、検出限界も378.0870 fgから9452.1750 fgへ25.0000倍悪くなります。ただしFAIMS単独では精密質量は得られず、FAIMSの後にMSが必要です。本問で新しく橋渡し量になるのはalpha(E)が決める補償電界Ecと補償電圧CVです。）</p>
+<p>前問：<a href="tims-audit-map.html">組み合わせ問題QB：切り分けマップ第265問 捕捉型イオンモビリティ分離（TIMS）の監査——ガス流と電界の捕捉・EeluteとCCS/z・蓄積dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・蓄積dutyの監査→捕捉・溶出・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboFaimsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
