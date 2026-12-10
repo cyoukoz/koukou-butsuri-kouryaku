@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>光イオン化式ガスセンサ（PID）を監査します。設定は与件・モデル値として明記します。ランプの光子エネルギーは10.6000 eV、hc=1240 eV・nmとします。イオン化ポテンシャル（IP）は表の値として、ベンゼン9.2400、トルエン8.8300、校正ガスであるイソブチレン9.2300、エタノール10.4700 eV、メタン12.6100、一酸化炭素（CO）14.0100、酸素12.0700、窒素15.5800、水蒸気12.6200、ホルムアルデヒド10.8800 eVを与えます。イオン電流のモデルは流量Q=0.5000 L/min、モル体積Vm=24.0000 L/mol、アボガドロ数6.02×10²³ /mol、電気素量1.602×10⁻¹⁹ C、イオン化と収集を合わせた効率η=1.0000×10⁻⁵（モデル値）とし、読み出しは帰還抵抗Rf=10.0000 MΩの電流電圧変換とします。求めるものは、(1) しきい値、(2) イオン電流と感度、(3) 応答係数・湿度・汚れ・飽和の分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、ランプ波長は<strong>116.9811 nm</strong>、100 ppmのイオン電流は<strong>33.4862 nA</strong>、感度は<strong>0.3349 nA/ppm</strong>です。核心は、<strong>PIDが直接与えるのはイオン電流とイソブチレン等価の読みであり、検出できるかどうかはIPと10.6000 eVのしきい値の大小で決まり、真の濃度は応答係数を通して初めて得られる</strong>という切り分けです。PGとは違い、PGは半導体式ガスセンサで表面抵抗が濃度のべき乗則に従い、分圧出力から濃度へ戻る抵抗測定型（ppm尺度、湿度と交差ガスがガス増に見える）の監査で、本問は光イオン化式ガスセンサ（PID）で光子エネルギーのしきい値が検出可否を決め、イオン電流からイソブチレン等価の読みへ進む光イオン化型（ppm尺度、IPがしきい値を超えるガスは見えない）の監査です。PFの接触燃焼式とも違い、PFは燃焼熱を測りメタンを検出できますが燃焼に酸素が要り、本問のPIDは酸素を必要としない一方でメタンを検出できません。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「可燃性ガスならPIDで見える」</strong>という思い込みです。メタンのIPは12.6100 eVでしきい値を超えるので、可燃性でもPIDでは見えません。2つ目は、<strong>「読みのppmがそのまま真の濃度である」</strong>という思い込みです。読みはイソブチレン等価であり、ベンゼンでは読み100 ppmの補正値は50.0000 ppmです。3つ目は、<strong>「湿度が読みを下げるのは水蒸気がイオン化するからである」</strong>という思い込みです。水蒸気のIPは12.6200 eVでイオン化せず、湿度の効果は消光や吸収として読みを下げます。</p>
+
+<p><strong>モデルの明記：</strong>IPの表の値、効率η、応答係数、湿度係数、飽和濃度は本問で与えたモデル値であり、実センサ一般の値ではありません。応答係数は本問で「補正濃度＝読み×RF」と定義します。湿度の係数は1/(1+0.0030×RH%)、飽和はI=I_lin/(1+C/Csat)、Csat=5000.0000 ppmのモデルとします。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ランプとしきい値</td><td>10.6000 eV、波長116.9811 nm</td><td>IPがこれ未満だけ検出</td></tr>
+<tr><td>100 ppmの電流と出力</td><td>I=33.4862 nA、V=0.3349 V</td><td>感度0.3349 nA/ppm</td></tr>
+<tr><td>応答係数</td><td>ベンゼン補正50.0000 ppm、エタノール補正1000.0000 ppm（読み100）</td><td>読みはイソブチレン等価</td></tr>
+<tr><td>湿度と検出限界</td><td>RH50で見かけ86.9565 ppm、検出限界0.0090 ppm</td><td>水蒸気自体はイオン化しない</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="semiconductor-gas-sensor-audit-map.html">組み合わせ問題PG：切り分けマップ第244問 半導体式ガスセンサの監査——表面抵抗のべき乗則・分圧出力・湿度と交差ガスを切り分ける：切り分けマップ→べき乗則と分圧の監査→感度とヒータの監査→湿度・温度・ドリフト・交差ガスの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PGとは違い、PGは半導体式ガスセンサで表面抵抗が濃度のべき乗則に従い、分圧出力から濃度へ戻る抵抗測定型（ppm尺度、湿度と交差ガスがガス増に見える）の監査で、本問は光イオン化式ガスセンサ（PID）で光子エネルギーのしきい値が検出可否を決め、イオン電流からイソブチレン等価の読みへ進む光イオン化型（ppm尺度、IPがしきい値を超えるガスは見えない）の監査です。PFの接触燃焼式とも違い、PFは燃焼熱を測りメタンを検出できますが燃焼に酸素が要り、本問のPIDは酸素を必要としない一方でメタンを検出できません。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でしきい値を監査します。③でイオン電流と感度を監査します。④で応答係数・湿度・汚れ・飽和を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。イオン化ポテンシャルIPとイオン電流とイソブチレン等価の読みという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②しきい値の監査</td><td>IPと10.6000 eVの大小</td><td>波長116.9811 nm</td><td>IP</td></tr>
+<tr><td>③イオン電流と感度の監査</td><td>流量と効率ηのモデル</td><td>33.4862 nA</td><td>イオン電流</td></tr>
+<tr><td>④応答係数と湿度の監査</td><td>補正＝読み×RF</td><td>見かけ86.9565 ppm</td><td>読み</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>10.6000対10.8800</td><td>IP・読み</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS5.4772 ppm</td><td>読み</td></tr>
+<tr><td>⑦逆算測定</td><td>電流と電圧から戻る</td><td>50.0000 ppm</td><td>電流・読み</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>ランプ交換と飽和</td><td>波長105.9829 nm</td><td>IP・電流</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>V=0.3349 V</td><td>IP・電流・読み</td></tr>
+</table>
+<svg class="fig" data-scene="scene-photoionizationGasSensorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。波長116.9811、電流33.4862、見かけ86.9565、罠10.8800、RSS5.4772、逆算50.0000、変化105.9829、結論0.3349と橋渡し量の棒（波長・電流・感度・検出限界）。"></svg>
+<script type="application/json" id="scene-photoionizationGasSensorAuditMap-map">{"type": "photoionizationGasSensorAuditMap", "lampEv": 10.6, "hcEvNm": 1240, "flowLmin": 0.5, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 1, "rfMohm": 10, "csatPpm": 5000, "noiseNa": 0.001, "humCoeff": 0.003, "ipBenzene": 9.24, "ipToluene": 8.83, "ipIsobutylene": 9.23, "ipEthanol": 10.47, "ipMethane": 12.61, "ipCo": 14.01, "ipO2": 12.07, "ipN2": 15.58, "ipH2o": 12.62, "ipFormaldehyde": 10.88, "rfBenzene": 0.5, "rfEthanol": 10, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② しきい値の監査：IPが10.6000 eV未満だけがイオン化する</h2>
+<p>ランプの光子エネルギーは10.6000 eVであり、hc=1240 eV・nmから波長はλ=1240/10.6000=116.9811 nmです。検出できるのはIPがしきい値未満のガスだけです。ベンゼン9.2400 eVは余り1.3600 eV、トルエン8.8300 eVは余り1.7700 eV、校正ガスのイソブチレン9.2300 eVは余り1.3700 eV、エタノール10.4700 eVは余り0.1300 eVで、かろうじて検出できます。逆にホルムアルデヒド10.8800 eVは0.2800 eV不足して検出できず、メタン12.6100、CO14.0100、酸素12.0700、窒素15.5800、水蒸気12.6200 eVもすべてしきい値を超えるので検出できません。空気の主成分である酸素と窒素がイオン化しないことが、PIDの選択性の源です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ランプ</td><td>10.6000 eV、波長116.9811 nm</td><td>λ=hc/E</td></tr>
+<tr><td>検出できる</td><td>ベンゼン9.2400、トルエン8.8300、イソブチレン9.2300、エタノール10.4700 eV</td><td>IPが10.6000 eV未満</td></tr>
+<tr><td>検出できない</td><td>ホルムアルデヒド10.8800、メタン12.6100、CO14.0100、酸素12.0700、窒素15.5800、水蒸気12.6200 eV</td><td>IPが10.6000 eV超</td></tr>
+<tr><td>余りと不足</td><td>ベンゼン余り1.3600、エタノール余り0.1300、ホルムアルデヒド不足0.2800 eV</td><td>しきい値との差</td></tr>
+</table>
+<svg class="fig" data-scene="scene-photoionizationGasSensorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②しきい値の監査。検出側IP9.2400・8.8300・10.4700eV、不検出側IP12.6100・10.8800・14.0100eV、余りと不足1.3600・0.1300・0.2800eV。"></svg>
+<script type="application/json" id="scene-photoionizationGasSensorAuditMap-relation">{"type": "photoionizationGasSensorAuditMap", "lampEv": 10.6, "hcEvNm": 1240, "flowLmin": 0.5, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 1, "rfMohm": 10, "csatPpm": 5000, "noiseNa": 0.001, "humCoeff": 0.003, "ipBenzene": 9.24, "ipToluene": 8.83, "ipIsobutylene": 9.23, "ipEthanol": 10.47, "ipMethane": 12.61, "ipCo": 14.01, "ipO2": 12.07, "ipN2": 15.58, "ipH2o": 12.62, "ipFormaldehyde": 10.88, "rfBenzene": 0.5, "rfEthanol": 10, "phase": "relation"}</script>
+<p>② しきい値の監査を監査します。決め手はIPと10.6000 eVの大小だけです。「IPがしきい値未満だけがイオン化する」という判定が監査点です。監査の手順は「可燃性かどうかではなくIPで判定したか」です。次の③では、イオン電流と感度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：しきい値は10.6000 eV、波長は116.9811 nmです。次の③では、イオン電流と感度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 波長116.9811nm、ベンゼン余り1.3600eV、エタノール余り0.1300eV、ホルムアルデヒド不足0.2800eVを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ イオン電流と感度の監査：流量から電流へ直線で進む</h2>
+<p>流量Q=0.5000 L/minとモル体積Vm=24.0000 L/molから、空気のモル流量は3.4722×10⁻⁴ mol/sです。100 ppmではVOCのモル流量は3.4722×10⁻⁸ mol/s、分子数は2.0903×10¹⁶ 個/sであり、効率η=1.0000×10⁻⁵（モデル値）と電気素量を掛けるとイオン電流は33.4862 nAです。感度は0.3349 nA/ppm（厳密には0.3348625 nA/ppm）であり、直線モデルでは1 ppmで0.3349 nA、10 ppmで3.3486 nA、1000 ppmで334.8625 nAです。帰還抵抗Rf=10.0000 MΩの電流電圧変換では、100 ppmの出力は0.3349 Vです。効率ηは本問のモデル値であり、実センサの感度をこの値で決めるものではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>モル流量</td><td>空気3.4722×10⁻⁴ mol/s、100 ppmのVOC3.4722×10⁻⁸ mol/s</td><td>Q/Vmとppmの割合</td></tr>
+<tr><td>分子数と電流</td><td>2.0903×10¹⁶ 個/s、I=33.4862 nA（100 ppm）</td><td>η=1.0000×10⁻⁵はモデル値</td></tr>
+<tr><td>感度</td><td>0.3349 nA/ppm、1 ppmで0.3349、10 ppmで3.3486、1000 ppmで334.8625 nA</td><td>直線モデル</td></tr>
+<tr><td>出力電圧</td><td>100 ppmで0.3349 V</td><td>Rf=10.0000 MΩ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-photoionizationGasSensorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③イオン電流と感度の監査。電流3.3486・33.4862・334.8625nA、電圧0.0335・0.3349・3.3486V、濃度1.0000・10.0000・100.0000ppm。"></svg>
+<script type="application/json" id="scene-photoionizationGasSensorAuditMap-readout">{"type": "photoionizationGasSensorAuditMap", "lampEv": 10.6, "hcEvNm": 1240, "flowLmin": 0.5, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 1, "rfMohm": 10, "csatPpm": 5000, "noiseNa": 0.001, "humCoeff": 0.003, "ipBenzene": 9.24, "ipToluene": 8.83, "ipIsobutylene": 9.23, "ipEthanol": 10.47, "ipMethane": 12.61, "ipCo": 14.01, "ipO2": 12.07, "ipN2": 15.58, "ipH2o": 12.62, "ipFormaldehyde": 10.88, "rfBenzene": 0.5, "rfEthanol": 10, "phase": "readout"}</script>
+<p>③ イオン電流と感度の監査を監査します。決め手は流量・モル体積・効率ηの順に単位をそろえることです。「感度は0.3349 nA/ppmの直線モデル」という判定が監査点です。監査の手順は「ηがモデル値であることを言ったか」です。次の④では、応答係数・湿度・汚れ・飽和を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：100 ppmで電流は33.4862 nA、出力は0.3349 Vです。次の④では、応答係数・湿度・汚れ・飽和を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 空気3.4722×10⁻⁴mol/s、100ppmで33.4862nA、感度0.3349nA/ppm、出力0.3349Vを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 応答係数・湿度・汚れ・飽和の監査：同じ読み、違う原因</h2>
+<p>読みはイソブチレン等価のppmであり、真の濃度ではありません。本問では補正濃度＝読み×RFと定義し、RFはイソブチレン1.0000、ベンゼンとトルエン0.5000、エタノール10.0000（モデル値）とします。真の濃度100 ppmはベンゼンでは読み200.0000 ppm、エタノールでは読み10.0000 ppmになり、逆に読み100 ppmの補正値はベンゼン50.0000 ppm、エタノール1000.0000 ppmです。湿度の係数1/(1+0.0030×RH%)はRH50で0.8696、RH90で0.7874であり、真の100 ppmは見かけ86.9565 ppmと78.7402 ppmへ下がります。水蒸気自体はIP12.6200 eVでイオン化しないので、これは消光や吸収の効果です。ランプ窓の汚れで光子束が半分になると100 ppmの電流は33.4862 nAから16.7431 nAへ半減し、見かけは50.0000 ppmですが、しきい値のIPは変わりません。飽和モデルI=I_lin/(1+C/Csat)、Csat=5000.0000 ppmでは、100 ppmで32.8297 nA（見かけ98.0392 ppm）、1000 ppmで279.0521 nA（見かけ833.3333 ppm）と直線から下へずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>応答係数</td><td>真100 ppmの読みはベンゼン200.0000、エタノール10.0000 ppm</td><td>補正＝読み×RFと定義</td></tr>
+<tr><td>読み100の補正値</td><td>ベンゼン50.0000、エタノール1000.0000 ppm</td><td>読みはイソブチレン等価</td></tr>
+<tr><td>湿度</td><td>RH50で係数0.8696・見かけ86.9565、RH90で0.7874・78.7402 ppm</td><td>水蒸気はイオン化しない</td></tr>
+<tr><td>汚れと飽和</td><td>汚れで16.7431 nA・見かけ50.0000 ppm、飽和1000 ppmで279.0521 nA・833.3333 ppm</td><td>しきい値は不変、直線から下へ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-photoionizationGasSensorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④応答係数・湿度・汚れ・飽和の監査。湿度の見かけ100.0000・86.9565・78.7402ppm、読み100の補正値100.0000・50.0000・1000.0000ppm、見かけ50.0000・833.3333・100.0000ppm。"></svg>
+<script type="application/json" id="scene-photoionizationGasSensorAuditMap-stray">{"type": "photoionizationGasSensorAuditMap", "lampEv": 10.6, "hcEvNm": 1240, "flowLmin": 0.5, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 1, "rfMohm": 10, "csatPpm": 5000, "noiseNa": 0.001, "humCoeff": 0.003, "ipBenzene": 9.24, "ipToluene": 8.83, "ipIsobutylene": 9.23, "ipEthanol": 10.47, "ipMethane": 12.61, "ipCo": 14.01, "ipO2": 12.07, "ipN2": 15.58, "ipH2o": 12.62, "ipFormaldehyde": 10.88, "rfBenzene": 0.5, "rfEthanol": 10, "phase": "stray"}</script>
+<p>④ 応答係数・湿度・汚れ・飽和の監査を監査します。決め手は読みがイソブチレン等価であることと、湿度・汚れ・飽和がすべて読みを下げる方向に働くことです。「同じ読みでも原因が違う」という判定が監査点です。監査の手順は「補正の向き（読み×RF）を言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：湿度RH50で見かけは86.9565 ppm、汚れで見かけは50.0000 ppmです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ ベンゼン補正50.0000ppm、エタノール補正1000.0000ppm、RH50で86.9565ppm、汚れで16.7431nAを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：しきい値と等価読みの取り違え</h2>
+<p>罠は8つです。①メタンは可燃性でもIP12.6100 eVで見えません。②COはIP14.0100 eVで見えず、PIDはCO警報にはなりません。③ホルムアルデヒドはIP10.8800 eVで、10.6000 eVに近くても0.2800 eV不足して見えません。④読み100 ppmを真の濃度と読むと、ベンゼンでは補正値50.0000 ppmと2倍違います。⑤湿度は無関係ではなく、RH50で見かけは86.9565 ppmへ下がります。水蒸気自体はイオン化しません。⑥窓の汚れは感度を下げますが、しきい値は5.3000 eVへ下がったりせず10.6000 eVのままです。⑦高濃度では飽和により、10000 ppmの見かけは直線の10000.0000 ppmではなく3333.3333 ppmです。⑧酸素と窒素の背景はイオン化せず、窒素のIPは15.5800 eVです。これが選択性の源であり、PGの半導体式の交差感度や、PFの接触燃焼式が酸素を必要としてメタンを検出することと対照的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①メタンと②CO</td><td>IP12.6100 eVと14.0100 eV</td><td>可燃性でも、毒性でも見えない</td></tr>
+<tr><td>③ホルムアルデヒド</td><td>IP10.8800 eV、不足0.2800 eV</td><td>近いだけでは届かない</td></tr>
+<tr><td>④読みと⑤湿度</td><td>補正50.0000 ppm、RH50で86.9565 ppm</td><td>等価読みと消光</td></tr>
+<tr><td>⑥汚れと⑦飽和と⑧背景</td><td>しきい値10.6000 eV不変、見かけ3333.3333 ppm、窒素IP15.5800 eV</td><td>感度低下と選択性</td></tr>
+</table>
+<svg class="fig" data-scene="scene-photoionizationGasSensorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は10.6000対12.6100、10.6000対14.0100、10.6000対10.8800、100.0000対50.0000、100.0000対86.9565、5.3000対10.6000、10000.0000対3333.3333、10.6000対15.5800。"></svg>
+<script type="application/json" id="scene-photoionizationGasSensorAuditMap-traps">{"type": "photoionizationGasSensorAuditMap", "lampEv": 10.6, "hcEvNm": 1240, "flowLmin": 0.5, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 1, "rfMohm": 10, "csatPpm": 5000, "noiseNa": 0.001, "humCoeff": 0.003, "ipBenzene": 9.24, "ipToluene": 8.83, "ipIsobutylene": 9.23, "ipEthanol": 10.47, "ipMethane": 12.61, "ipCo": 14.01, "ipO2": 12.07, "ipN2": 15.58, "ipH2o": 12.62, "ipFormaldehyde": 10.88, "rfBenzene": 0.5, "rfEthanol": 10, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手はしきい値の大小と等価読みの定義です。「見えないガスと、読みのずれを分ける」という判定が監査点です。監査の手順は「メタンをPFの接触燃焼式と混同していないか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：ホルムアルデヒドは0.2800 eV不足し、ベンゼンの補正値は50.0000 ppmです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ メタン12.6100eV、CO14.0100eV、ホルムアルデヒド10.8800eV、補正50.0000ppm、飽和3333.3333ppmを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界は小さく、応答係数が支配的</h2>
+<p>ノイズ0.0010 nAと感度0.3349 nA/ppmから、検出限界は3×ノイズ/感度=0.0090 ppmです。ノイズが10倍の0.0100 nAでは検出限界は0.0896 ppmへ上がります。100 ppm付近の不確かさのモデルとして、応答係数の不確かさ5.0000 ppm、校正2.0000 ppm、流量1.0000 ppm、ノイズ等価0.0030 ppmを与えると、RSSは5.4772 ppm、単純和は8.0030 ppmです。検出限界が小さいことと、真の濃度の不確かさが小さいことは別であり、応答係数が支配的です。ガス種が分からなければ、読みの精度が高くても補正値の不確かさは残ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>検出限界</td><td>ノイズ0.0010 nAで0.0090 ppm、0.0100 nAで0.0896 ppm</td><td>3×ノイズ/感度</td></tr>
+<tr><td>不確かさ項</td><td>応答係数5.0000、校正2.0000、流量1.0000、ノイズ等価0.0030 ppm</td><td>100 ppm付近のモデル</td></tr>
+<tr><td>合成</td><td>RSS5.4772 ppm、単純和8.0030 ppm</td><td>独立とみなす、応答係数が支配的</td></tr>
+</table>
+<svg class="fig" data-scene="scene-photoionizationGasSensorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項5.0000・2.0000・1.0000ppm、RSS5.4772・単純和8.0030・最大項5.0000ppm、検出限界0.0090・0.0896・0.0030ppm。"></svg>
+<script type="application/json" id="scene-photoionizationGasSensorAuditMap-uncertainty">{"type": "photoionizationGasSensorAuditMap", "lampEv": 10.6, "hcEvNm": 1240, "flowLmin": 0.5, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 1, "rfMohm": 10, "csatPpm": 5000, "noiseNa": 0.001, "humCoeff": 0.003, "ipBenzene": 9.24, "ipToluene": 8.83, "ipIsobutylene": 9.23, "ipEthanol": 10.47, "ipMethane": 12.61, "ipCo": 14.01, "ipO2": 12.07, "ipN2": 15.58, "ipH2o": 12.62, "ipFormaldehyde": 10.88, "rfBenzene": 0.5, "rfEthanol": 10, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と補正値の不確かさを分けることです。「RSSは5.4772 ppmで応答係数が支配的」という判定が監査点です。監査の手順は「ノイズの小ささを真の濃度の正確さと混同していないか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.0090 ppm、RSSは5.4772 ppmです。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 検出限界0.0090ppm、ノイズ10倍で0.0896ppm、RSS5.4772ppm、単純和8.0030ppmを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：電流と電圧から濃度へ直線で戻る</h2>
+<p>測定したイオン電流が16.7431 nAであれば、感度0.3349 nA/ppmで割って50.0000 ppmへ戻ります。出力電圧で言えば、Rf=10.0000 MΩで0.1674 V（厳密には0.16743125 V）が同じ50.0000 ppmに対応します。往復を確かめると、50.0000 ppmの電流は16.7431 nA、100 ppmでは33.4862 nA、10 ppmでは3.3486 nAであり、直線モデルの範囲では逆算は一意です。ただし戻った値はイソブチレン等価の読みであり、真の濃度には応答係数の補正が別に要ります。湿度や汚れがある場合は、同じ電流でも真の濃度は高くなります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流から</td><td>16.7431 nAから50.0000 ppm</td><td>感度0.3349 nA/ppmで割る</td></tr>
+<tr><td>電圧から</td><td>0.1674 Vから50.0000 ppm</td><td>Rf=10.0000 MΩ</td></tr>
+<tr><td>往復</td><td>10 ppmで3.3486、100 ppmで33.4862 nA</td><td>戻り値は等価読み</td></tr>
+</table>
+<svg class="fig" data-scene="scene-photoionizationGasSensorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。電流16.7431・33.4862・3.3486nA、電圧0.1674・0.3349・0.0335V、濃度50.0000・100.0000・10.0000ppm。"></svg>
+<script type="application/json" id="scene-photoionizationGasSensorAuditMap-inverse">{"type": "photoionizationGasSensorAuditMap", "lampEv": 10.6, "hcEvNm": 1240, "flowLmin": 0.5, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 1, "rfMohm": 10, "csatPpm": 5000, "noiseNa": 0.001, "humCoeff": 0.003, "ipBenzene": 9.24, "ipToluene": 8.83, "ipIsobutylene": 9.23, "ipEthanol": 10.47, "ipMethane": 12.61, "ipCo": 14.01, "ipO2": 12.07, "ipN2": 15.58, "ipH2o": 12.62, "ipFormaldehyde": 10.88, "rfBenzene": 0.5, "rfEthanol": 10, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は感度で割る直線の逆算と、戻り値が等価読みであることです。「16.7431 nAから50.0000 ppmへ戻る」という判定が監査点です。監査の手順は「補正を忘れていないか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：16.7431 nAと0.1674 Vはどちらも50.0000 ppmです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 16.7431nAから50.0000ppm、0.1674Vから50.0000ppmへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：ランプ交換で見えるガスが変わる</h2>
+<p>ランプを11.7000 eV（波長105.9829 nm）に替えると、ホルムアルデヒド10.8800 eVは検出できるようになりますが、メタン12.6100、CO14.0100、酸素12.0700、窒素15.5800、水蒸気12.6200 eVは依然として検出できません。9.8000 eV（波長126.5306 nm）ではエタノール10.4700 eVが見えなくなり、ベンゼン、トルエン、イソブチレンは残ります。流量を2倍にするモデルでは100 ppmの電流は66.9725 nAへ2倍になりますが、実際のPIDの拡散や流量依存性はこの単純な比例とは限らないことを明記します。温度が20 °Cから40 °Cへ上がると、同じppmのモル分率でも数密度は293.15/313.15=0.9361倍へ下がり、見かけは93.6133 ppmです。圧力が101.3000 kPaから80.0000 kPaへ下がると係数は0.7897、見かけは78.9733 ppmです。飽和モデルでは5000 ppmで837.1563 nA（見かけ2500.0000 ppm）、10000 ppmで1116.2083 nA（見かけ3333.3333 ppm）と、電流は増え続けても直線から大きく下へずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ランプ交換</td><td>11.7000 eVで105.9829 nm、9.8000 eVで126.5306 nm</td><td>見えるガスが変わる</td></tr>
+<tr><td>流量・温度・圧力</td><td>流量2倍で66.9725 nA、40 °Cで見かけ93.6133、80.0000 kPaで78.9733 ppm</td><td>数密度の変化</td></tr>
+<tr><td>飽和の極限</td><td>5000 ppmで837.1563 nA・2500.0000 ppm、10000 ppmで1116.2083 nA・3333.3333 ppm</td><td>直線から下へ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-photoionizationGasSensorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。ランプ波長116.9811・105.9829・126.5306nm、見かけ濃度200.0000・93.6133・78.9733ppm、飽和電流32.8297・279.0521・837.1563nA。"></svg>
+<script type="application/json" id="scene-photoionizationGasSensorAuditMap-vary">{"type": "photoionizationGasSensorAuditMap", "lampEv": 10.6, "hcEvNm": 1240, "flowLmin": 0.5, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 1, "rfMohm": 10, "csatPpm": 5000, "noiseNa": 0.001, "humCoeff": 0.003, "ipBenzene": 9.24, "ipToluene": 8.83, "ipIsobutylene": 9.23, "ipEthanol": 10.47, "ipMethane": 12.61, "ipCo": 14.01, "ipO2": 12.07, "ipN2": 15.58, "ipH2o": 12.62, "ipFormaldehyde": 10.88, "rfBenzene": 0.5, "rfEthanol": 10, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はランプ交換がしきい値を動かし、温度と圧力が数密度を動かすことです。「11.7000 eVでホルムアルデヒドも検出できる」という判定が監査点です。監査の手順は「流量比例がモデルであることを言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：11.7000 eVの波長は105.9829 nm、飽和5000 ppmの見かけは2500.0000 ppmです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 11.7000eVで105.9829nm、9.8000eVで126.5306nm、流量2倍で66.9725nA、40°Cで93.6133ppm、80kPaで78.9733ppmを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：IPと電流と等価読みが橋渡し量</h2>
+<p>結論を監査します。見出し値はランプ10.6000 eV・波長116.9811 nm、100 ppmでイオン電流33.4862 nA、感度0.3349 nA/ppm、出力0.3349 V、検出限界0.0090 ppmです。ベンゼンは余り1.3600 eVで検出でき、エタノールは余り0.1300 eVでかろうじて検出でき、ホルムアルデヒドは0.2800 eV不足して検出できません。湿度RH50で見かけは86.9565 ppm、窓の汚れで見かけは50.0000 ppm、飽和1000 ppmで見かけは833.3333 ppmへずれ、不確かさのRSSは5.4772 ppmです。PIDが直接与えるのはイオン電流とイソブチレン等価の読みであり、検出可否はIPとしきい値の大小、真の濃度は応答係数の補正で決まります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>しきい値</td><td>ベンゼン9.2400、エタノール10.4700、ホルムアルデヒド10.8800 eV</td><td>10.6000 eVとの大小</td></tr>
+<tr><td>電流と出力</td><td>10 ppmで3.3486、100 ppmで33.4862、1000 ppmで334.8625 nA</td><td>感度0.3349 nA/ppm</td></tr>
+<tr><td>見かけ濃度</td><td>湿度86.9565、汚れ50.0000、飽和833.3333 ppm</td><td>同じ読み、違う原因</td></tr>
+</table>
+<svg class="fig" data-scene="scene-photoionizationGasSensorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。IP9.2400・10.4700・10.8800eV、電流3.3486・33.4862・334.8625nA、見かけ86.9565・50.0000・833.3333ppm。"></svg>
+<script type="application/json" id="scene-photoionizationGasSensorAuditMap-conclusion">{"type": "photoionizationGasSensorAuditMap", "lampEv": 10.6, "hcEvNm": 1240, "flowLmin": 0.5, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 1, "rfMohm": 10, "csatPpm": 5000, "noiseNa": 0.001, "humCoeff": 0.003, "ipBenzene": 9.24, "ipToluene": 8.83, "ipIsobutylene": 9.23, "ipEthanol": 10.47, "ipMethane": 12.61, "ipCo": 14.01, "ipO2": 12.07, "ipN2": 15.58, "ipH2o": 12.62, "ipFormaldehyde": 10.88, "rfBenzene": 0.5, "rfEthanol": 10, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はIP・電流・等価読みの再掲と往復の照合です。「IPと電流と等価読みが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：しきい値・イオン電流・応答係数を切り分けます。IPが検出可否と読みへの往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 波長116.9811nm、100ppmで33.4862nA、感度0.3349nA/ppm、検出限界0.0090ppm、RSS5.4772ppmを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：光イオン化式ガスセンサ（PID）を監査しました。②しきい値では、IPが10.6000 eV未満だけがイオン化し、波長は116.9811 nmであることを見ました。③イオン電流と感度では、100 ppmで33.4862 nA、感度0.3349 nA/ppmの直線モデルを見ました。④応答係数・湿度・汚れ・飽和では、同じ読みでも原因が違うことを分けました。⑤罠では、メタンやCOが見えないことなど8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.0090 ppmとRSS5.4772 ppmを分けました。⑦逆算では、16.7431 nAから50.0000 ppmへ戻る往復を見ました。⑧変化では、ランプ交換で見えるガスが変わることを見ました。⑨結論監査では、見出し値を往復で確かめました。しきい値・イオン電流・応答係数を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="semiconductor-gas-sensor-audit-map.html">組み合わせ問題PG：切り分けマップ第244問 半導体式ガスセンサの監査——表面抵抗のべき乗則・分圧出力・湿度と交差ガスを切り分ける：切り分けマップ→べき乗則と分圧の監査→感度とヒータの監査→湿度・温度・ドリフト・交差ガスの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PGとは違い、PGは半導体式ガスセンサで表面抵抗が濃度のべき乗則に従い、分圧出力から濃度へ戻る抵抗測定型（ppm尺度、湿度と交差ガスがガス増に見える）の監査で、本問は光イオン化式ガスセンサ（PID）で光子エネルギーのしきい値が検出可否を決め、イオン電流からイソブチレン等価の読みへ進む光イオン化型（ppm尺度、IPがしきい値を超えるガスは見えない）の監査です。PFの接触燃焼式とも違い、PFは燃焼熱を測りメタンを検出できますが燃焼に酸素が要り、本問のPIDは酸素を必要としない一方でメタンを検出できません。）</p>
+<p>前問：<a href="semiconductor-gas-sensor-audit-map.html">組み合わせ問題PG：切り分けマップ第244問 半導体式ガスセンサの監査——表面抵抗のべき乗則・分圧出力・湿度と交差ガスを切り分ける：切り分けマップ→べき乗則と分圧の監査→感度とヒータの監査→湿度・温度・ドリフト・交差ガスの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboPhotoionizationGasSensorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
