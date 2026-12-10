@@ -2885,6 +2885,13 @@
   <p id="progress-combo-triple-quadrupole-msms-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PU：切り分けマップ第258問 Orbitrap（フーリエ変換質量分析）の監査——捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→振動数・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第258問。ESI・流束・蓄積の切り分け（分子6.0220×10⁸/s、イオン60220.0000/s、流束30110.0000/s、捕捉N3011.0000個）と振動数・像電流・FFTの切り分け（f195=101273.9367Hz、像電流30.6938pA、SNR30.6938）と分解能・質量精度・AGC/空間電荷の切り分け（R25926.1278、近接対必要T0.2964s、空間電荷−3.0110Hz・+59.4625ppm、AGC注入0.099635s）を監査し、罠8つ（fは1/mに比例・R200を1000に・5ppmのdm固定・イオン多=常に良・長T=常に良・AGCのN=濃度・振幅=振動数・異性体も分離）・感度・不確かさ（検出限界18.9800fg/s、RSS=7.3021%、η/ESI項が最大）・逆算測定（101000.0000Hzからm/z196.0592へ戻る）・変化と極限（N2倍で61.3876pA、振動数は不変）・結論監査まで進める。PTとは違い、PTは三連四重極質量分析計（MS/MS・MRM）でQ1の前駆体選択からCIDを経てQ3の生成物選択へ進む二段フィルタ、countsと増倍された電流の監査であり、本問はOrbitrap（フーリエ変換質量分析）で捕捉イオンの軸方向振動数f=C/√(m/z)、像電流の振幅と振動数の切り分け、過渡長が決める分解能、AGCと空間電荷の監査です。ただし両者とも同じカフェイン試料からESIでイオンを作る鎖は共通です。MRMの選択性が前駆体m/zと生成物m/zの両方を通過するかどうかで決まるのとは対照的に、Orbitrapでは振動数が同定（m/z）を運び、像電流の振幅が量（捕捉イオン数）を運びます。</p>
+  <p><a href="content/mechanics/orbitrap-audit-map.html">PU：切り分けマップ第258問 Orbitrap（フーリエ変換質量分析）の監査——捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→振動数・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-orbitrap-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -4047,6 +4054,8 @@
       p.comboMassSelectiveDetectorAuditMapDone ? '進捗：組み合わせ問題PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-triple-quadrupole-msms-audit-map').textContent =
       p.comboTripleQuadrupoleMsmsAuditMapDone ? '進捗：組み合わせ問題PT：切り分けマップ第257問 三連四重極質量分析計（MS/MS・MRM）の監査——Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分ける：切り分けマップ→ESI前駆体とQ1選択の監査→CIDフラグメント・Q3・counts・電流の監査→選択性（同重体・マトリクス・定性比・デューティ）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PT：切り分けマップ第257問 三連四重極質量分析計（MS/MS・MRM）の監査——Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分ける：切り分けマップ→ESI前駆体とQ1選択の監査→CIDフラグメント・Q3・counts・電流の監査→選択性（同重体・マトリクス・定性比・デューティ）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-orbitrap-audit-map').textContent =
+      p.comboOrbitrapAuditMapDone ? '進捗：組み合わせ問題PU：切り分けマップ第258問 Orbitrap（フーリエ変換質量分析）の監査——捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→振動数・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PU：切り分けマップ第258問 Orbitrap（フーリエ変換質量分析）の監査——捕捉イオンの軸振動数・像電流・過渡長とAGC/空間電荷を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→振動数・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4542,6 +4551,7 @@
     document.getElementById('progress-combo-nitrogen-chemiluminescence-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-mass-selective-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-triple-quadrupole-msms-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-orbitrap-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
