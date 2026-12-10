@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PO：切り分けマップ第252問 電解伝導度検出器（ELCD）の監査——燃焼変換・解離・伝導度とヘテロ原子選択性を切り分ける：切り分けマップ→燃焼変換と解離の監査→濃度・伝導度・セル読み出しの監査→選択性（ヘテロ原子）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PO：切り分けマップ第252問 電解伝導度検出器（ELCD）の監査——燃焼変換・解離・伝導度とヘテロ原子選択性を切り分ける：切り分けマップ→燃焼変換と解離の監査→濃度・伝導度・セル読み出しの監査→選択性（ヘテロ原子）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>電解伝導度検出器（ELCD、Hall検出器）を監査します。設定は与件・モデル値として明記します。試料はクロロベンゼン（M=112.56 g/mol、分子あたりCl 1個、Clの原子量35.45）、物質量流量は1.0000 pmol/s、燃焼変換率はη=0.9500（R-ClからHClへ）、溶媒中での解離度はα=0.9000（HClからH+とCl-へ）、溶媒流量はQ=0.5000 mL/min、セル体積は0.0500 cm3とします。モルイオン伝導度はH+ 349.6、Cl- 76.3、Br- 78.1、NH4+ 73.5、OH- 198.0 S cm2/mol、セル定数はKcell=0.1000 cm⁻¹、AC励起はV=1.0000 V rms、背景伝導度はκ0=0.1000 μS/cm、伝導度ノイズはσ_κ=0.0010 μS/cmとします。求めるものは、(1) 燃焼変換と解離、(2) 濃度・伝導度・セル読み出し、(3) 選択性（ヘテロ原子）、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、伝導度の増分は<strong>0.0437 μS/cm</strong>、合計は<strong>0.1437 μS/cm</strong>、信号電流は<strong>0.4370 μA</strong>、検出限界は<strong>0.0687 pmol/s</strong>です。核心は、<strong>ELCDが直接与えるのは溶媒の伝導度であり、試料流量は背景の引き算、変換と解離の固定、温度の管理をして初めて得られる</strong>という切り分けです。PNとは違い、PNはパルス放電検出器（PDD）でHe準安定によりイオン化エネルギーが19.8 eV未満のほぼすべての種をイオン化する普遍応答の監査であり、炭化水素もO2やN2も見えますが、本問は電解伝導度検出器（ELCD）で燃焼と溶解・解離を経てヘテロ原子だけがイオンとして伝導度を変える選択性の監査であり、炭化水素は見えません。PDDの選択性がHe準安定のエネルギーで決まるのとは対照的に、ELCDの選択性は燃焼生成物が溶媒中でイオンになるかどうかで決まります。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「背景は無視できる」</strong>という思い込みです。背景を引かなければ流量を3.2885 pmol/sと228.8469%過大に読みます。2つ目は、<strong>「信号電流はイオンの電荷流量F×流量である」</strong>という思い込みです。F×流量は0.0825 μA、AC信号は0.4370 μAと別量です。3つ目は、<strong>「質量流量が同じなら応答も同じで、炭化水素も見える」</strong>という思い込みです。同質量のジクロロメタンは0.1158 μS/cmと2.6507倍に応答し、炭化水素は0.0000 μS/cmで見えません。</p>
+
+<p><strong>モデルの明記：</strong>変換率、解離度、モルイオン伝導度、背景、ノイズ、温度係数の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答は燃焼条件、溶媒、温度、共存物質、汚れなどでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>伝導度（1.0000 pmol/s）</td><td>増分0.0437 μS/cm、合計0.1437 μS/cm、信号0.4370 μA</td><td>背景を引いて比を取る</td></tr><tr><td>イオン流量と濃度</td><td>0.8550 pmol/s、1.0260×10⁻⁷ mol/L、滞留6.0000 s</td><td>ηとαの積が橋渡し</td></tr><tr><td>選択性</td><td>1Cl 0.0437、2Cl 0.0874、炭化水素0.0000 μS/cm</td><td>ヘテロ原子だけが見える</td></tr><tr><td>検出限界とRSS</td><td>0.0687 pmol/s、RSS4.9231%</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="pulsed-discharge-detector-audit-map.html">組み合わせ問題PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PNとは違い、PNはパルス放電検出器（PDD）でHe準安定によりイオン化エネルギーが19.8 eV未満のほぼすべての種をイオン化する普遍応答の監査であり、炭化水素もO2やN2も見えますが、本問は電解伝導度検出器（ELCD）で燃焼と溶解・解離を経てヘテロ原子だけがイオンとして伝導度を変える選択性の監査であり、炭化水素は見えません。PDDの選択性がHe準安定のエネルギーで決まるのとは対照的に、ELCDの選択性は燃焼生成物が溶媒中でイオンになるかどうかで決まります。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で燃焼変換と解離を監査します。③で濃度・伝導度・セル読み出しを監査します。④で選択性（ヘテロ原子）を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。イオン流量と背景と濃度という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②燃焼変換と解離の監査</td><td>ηとαの積でイオン流量が決まる監査モデル</td><td>イオン流量0.8550 pmol/s</td><td>イオン流量</td></tr><tr><td>③濃度・伝導度・セル読み出しの監査</td><td>濃度とモルイオン伝導度とセル定数</td><td>合計κ0.1437 μS/cm</td><td>濃度</td></tr><tr><td>④選択性（ヘテロ原子）の監査</td><td>ヘテロ原子の種類と数</td><td>同質量で0.1158 μS/cm</td><td>濃度</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>3.2885対1.0000 pmol/s</td><td>イオン流量・背景</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS4.9231%</td><td>濃度</td></tr><tr><td>⑦逆算測定</td><td>背景を引いてηとαを固定</td><td>2.2885 pmol/s</td><td>背景・濃度</td></tr><tr><td>⑧変化と極限の監査</td><td>Q・α・K・V・温度・低流量</td><td>Δκ0.0218 μS/cm</td><td>イオン流量・濃度</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.0687 pmol/s</td><td>イオン流量・背景・濃度</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolyticConductivityDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。イオン流量0.8550、合計κ0.1437、同質量0.1158、罠3.2885、RSS4.9231、逆算2.2885、変化0.0218、検出限界0.0687と橋渡し量の棒（Δκ・信号I・検出限界・RSS）。"></svg>
+<script type="application/json" id="scene-electrolyticConductivityDetectorAuditMap-map">{"type": "electrolyticConductivityDetectorAuditMap", "ndotPmol": 1, "zCl": 1, "eta": 0.95, "alpha": 0.9, "qMlMin": 0.5, "cellVolCm3": 0.05, "lamH": 349.6, "lamCl": 76.3, "lamBr": 78.1, "lamNH4": 73.5, "lamOH": 198, "kCell": 0.1, "vRms": 1, "kappa0uS": 0.1, "mAnalyte": 112.56, "mCl": 35.45, "sigmaKappa": 0.001, "kappaMeas": 0.2, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 燃焼変換と解離の監査：試料流量からイオン流量へ</h2>
+<p>試料はクロロベンゼン（M=112.56 g/mol、分子あたりCl 1個、Clの原子量35.45）とし、物質量流量を1.0000 pmol/sとすると、質量流量は112.5600 pg/s、うちClは35.4500 pg/sで質量分率は31.4943%です。燃焼でR-ClからHClへの変換率をη=0.9500、溶媒中でのHClの解離度をα=0.9000とすると、H+とCl-それぞれのイオン物質量流量はηαz×1.0000=0.8550 pmol/s、イオン数は5.1488×10¹¹ 個/sです。溶媒流量はQ=0.5000 mL/min（1/120 cm3/s）、セル体積0.0500 cm3から滞留時間は6.0000 sです。変換と解離のどちらか一方でも欠ければイオンは生じず、ηとαの積0.8550が試料流量とイオン流量をつなぐ橋渡し量です。なおイオンをすべて集めた場合の電荷流量F×0.8550 pmol/sは0.0825 μAですが、これは後で見るAC信号電流とは別の量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>質量流量</td><td>試料112.5600 pg/s、Cl 35.4500 pg/s</td><td>Cl質量分率31.4943%</td></tr><tr><td>変換と解離</td><td>η=0.9500、α=0.9000、積0.8550</td><td>イオン流量0.8550 pmol/s</td></tr><tr><td>イオンと滞留</td><td>5.1488×10¹¹ 個/s、滞留6.0000 s</td><td>F×流量は0.0825 μAで別量</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolyticConductivityDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②燃焼変換と解離の監査。質量流量112.5600・35.4500pg/sとCl割合31.4943%、変換0.9500・解離0.9000・イオン流量0.8550、滞留6.0000s・流量0.8550pmol/s・イオン数5.1488。"></svg>
+<script type="application/json" id="scene-electrolyticConductivityDetectorAuditMap-relation">{"type": "electrolyticConductivityDetectorAuditMap", "ndotPmol": 1, "zCl": 1, "eta": 0.95, "alpha": 0.9, "qMlMin": 0.5, "cellVolCm3": 0.05, "lamH": 349.6, "lamCl": 76.3, "lamBr": 78.1, "lamNH4": 73.5, "lamOH": 198, "kCell": 0.1, "vRms": 1, "kappa0uS": 0.1, "mAnalyte": 112.56, "mCl": 35.45, "sigmaKappa": 0.001, "kappaMeas": 0.2, "phase": "relation"}</script>
+<p>② 燃焼変換と解離の監査を監査します。決め手はηとαの積でイオン流量を分けることです。「イオン流量は0.8550 pmol/s」という判定が監査点です。監査の手順は「変換と解離の両方を掛けたか」です。次の③では、濃度・伝導度・セル読み出しを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：イオン流量は0.8550 pmol/s、Cl質量流量は35.4500 pg/sです。次の③では、濃度・伝導度・セル読み出しを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 112.5600・35.4500pg/s、31.4943%、ηα=0.8550、イオン流量0.8550pmol/s、滞留6.0000sを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 濃度・伝導度・セル読み出しの監査：濃度からAC電流へ</h2>
+<p>イオン流量0.8550 pmol/sを溶媒流量Q=1/120 cm3/sで割ると、各イオンの濃度はc=1.0260×10⁻¹⁰ mol/cm3（1.0260×10⁻⁷ mol/L）です。モルイオン伝導度をH+ 349.6、Cl- 76.3 S cm2/molとすると、伝導度の増分はΔκ=(349.6+76.3)c=0.0437 μS/cm、背景κ0=0.1000 μS/cmを加えた合計はκ=0.1437 μS/cmです。セル定数Kcell=0.1000 cm⁻¹ではコンダクタンスの増分はΔG=Δκ/Kcell=0.4370 μS、合計G=1.4370 μS、背景G0=1.0000 μS、抵抗は合計0.6959 MΩ（背景だけなら1.0000 MΩ）です。AC励起V=1.0000 V rmsでは信号電流0.4370 μA、合計1.4370 μA、背景1.0000 μAとなります。測っているのは溶液の伝導であり、イオンを集める電流ではないため、F×流量の0.0825 μAとは一致しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>濃度と伝導度</td><td>c=1.0260×10⁻⁷ mol/L、Δκ=0.0437 μS/cm</td><td>合計κ=0.1437 μS/cm</td></tr><tr><td>セル</td><td>ΔG=0.4370 μS、合計G=1.4370 μS</td><td>抵抗0.6959 MΩ</td></tr><tr><td>AC電流</td><td>信号0.4370 μA、合計1.4370 μA</td><td>背景1.0000 μAを引く</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolyticConductivityDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③濃度・伝導度・セル読み出しの監査。伝導度0.1000・0.0437・0.1437μS/cm、コンダクタンス1.0000・0.4370・1.4370μS、電流と抵抗0.4370・1.4370μA・0.6959MΩ。"></svg>
+<script type="application/json" id="scene-electrolyticConductivityDetectorAuditMap-readout">{"type": "electrolyticConductivityDetectorAuditMap", "ndotPmol": 1, "zCl": 1, "eta": 0.95, "alpha": 0.9, "qMlMin": 0.5, "cellVolCm3": 0.05, "lamH": 349.6, "lamCl": 76.3, "lamBr": 78.1, "lamNH4": 73.5, "lamOH": 198, "kCell": 0.1, "vRms": 1, "kappa0uS": 0.1, "mAnalyte": 112.56, "mCl": 35.45, "sigmaKappa": 0.001, "kappaMeas": 0.2, "phase": "readout"}</script>
+<p>③ 濃度・伝導度・セル読み出しの監査を監査します。決め手は流量をQで割って濃度にし、背景を分けることです。「Δκ=0.0437 μS/cm、信号電流0.4370 μA」という判定が監査点です。監査の手順は「背景κ0を引いたか」です。次の④では、選択性（ヘテロ原子）を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：Δκ=0.0437 μS/cm、合計κ=0.1437 μS/cm、信号電流0.4370 μAです。次の④では、選択性（ヘテロ原子）を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ c=1.0260×10⁻⁷mol/L、Δκ0.0437・合計κ0.1437μS/cm、ΔG0.4370μS、信号0.4370μAを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 選択性（ヘテロ原子）の監査：イオンになる原子だけが見える</h2>
+<p>同じ1.0000 pmol/sでも、応答はヘテロ原子の種類と数で決まります。Cl 1個ではΔκ=0.0437 μS/cm、Cl 2個では2倍の0.0874 μS/cm、Br 1個（Br-のモルイオン伝導度78.1 S cm2/mol）では0.0439 μS/cm、N 1個がNH3となりNH4+（73.5）とOH-（198.0）になる場合は0.0279 μS/cmです。ヘテロ原子を持たない炭化水素は燃焼してもイオンを生じないためΔκ=0.0000 μS/cmで、ELCDには見えません。質量流量が同じ112.5600 pg/sでも、ジクロロメタン（M=84.93 g/mol、Cl 2個）は1.3253 pmol/sとなりΔκ=0.1158 μS/cmで、クロロベンゼンの2.6507倍です。応答を決めるのは質量ではなく、イオンになるヘテロ原子の物質量流量です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ハロゲン応答</td><td>1Cl 0.0437、2Cl 0.0874、1Br 0.0439 μS/cm</td><td>1.0000 pmol/sあたり</td></tr><tr><td>Nと炭化水素</td><td>1N 0.0279 μS/cm、炭化水素0.0000 μS/cm</td><td>イオンにならないものは不可視</td></tr><tr><td>同質量流量</td><td>ジクロロメタン0.1158 μS/cm</td><td>クロロベンゼンの2.6507倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolyticConductivityDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④選択性（ヘテロ原子）の監査。ハロゲン応答0.0437・0.0874・0.0439μS/cm、Nと炭化水素0.0279・0.0000・0.0437μS/cm、同質量比較0.0437・0.1158μS/cmと応答比2.6507。"></svg>
+<script type="application/json" id="scene-electrolyticConductivityDetectorAuditMap-stray">{"type": "electrolyticConductivityDetectorAuditMap", "ndotPmol": 1, "zCl": 1, "eta": 0.95, "alpha": 0.9, "qMlMin": 0.5, "cellVolCm3": 0.05, "lamH": 349.6, "lamCl": 76.3, "lamBr": 78.1, "lamNH4": 73.5, "lamOH": 198, "kCell": 0.1, "vRms": 1, "kappa0uS": 0.1, "mAnalyte": 112.56, "mCl": 35.45, "sigmaKappa": 0.001, "kappaMeas": 0.2, "phase": "stray"}</script>
+<p>④ 選択性（ヘテロ原子）の監査を監査します。決め手は質量ではなくヘテロ原子の物質量で分けることです。「炭化水素は0.0000 μS/cmで見えない」という判定が監査点です。監査の手順は「ヘテロ原子の数を数えたか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：1Clで0.0437 μS/cm、炭化水素は0.0000 μS/cm、同質量では2.6507倍です。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 1Cl0.0437・2Cl0.0874・1Br0.0439・1N0.0279・炭化水素0.0000μS/cm、同質量0.1158μS/cmを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：背景・変換・電流の取り違え</h2>
+<p>罠は8つです。①背景を無視して合計κ=0.1437 μS/cmから流量を推定すると3.2885 pmol/sとなり、正しい1.0000 pmol/sを228.8469%過大評価します。②η=α=1と仮定すると推定は0.8550 pmol/sに下がります。③F×イオン流量0.0825 μAを信号電流と思うと、正しいAC信号0.4370 μAとは別量です。④質量流量が同じなら応答も同じと思うと0.0437 μS/cmと読みますが、ジクロロメタンでは0.1158 μS/cmです。⑤炭化水素も見えると思うと0.0437 μS/cmと読みますが、実際は0.0000 μS/cmです。⑥セル定数を変えるとκも変わると思うと0.0044 μS/cmと読みますが、Δκは0.0437 μS/cmのままです。⑦検出限界はノイズ等価0.0229 pmol/sではなく0.0687 pmol/sです。⑧不確かさは単純和11.2885%ではなくRSS4.9231%です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①背景と②ηα</td><td>3.2885ではなく1.0000 pmol/s、ηα仮定で0.8550 pmol/s</td><td>背景を引く、変換と解離を掛ける</td></tr><tr><td>③電流と④同質量</td><td>0.0825ではなく0.4370 μA、同質量で0.1158 μS/cm</td><td>伝導と収集は別量</td></tr><tr><td>⑤炭化水素と⑥K</td><td>炭化水素0.0000 μS/cm、Δκは0.0437 μS/cmのまま</td><td>KはGだけを変える</td></tr><tr><td>⑦DLと⑧RSS</td><td>DLは0.0687 pmol/s、RSS4.9231%</td><td>単純和は11.2885%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolyticConductivityDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は3.2885対1.0000、0.8550対1.0000、0.0825対0.4370、0.0437対0.1158、0.0437対0.0000、0.0044対0.0437、0.0229対0.0687、11.2885対4.9231。"></svg>
+<script type="application/json" id="scene-electrolyticConductivityDetectorAuditMap-traps">{"type": "electrolyticConductivityDetectorAuditMap", "ndotPmol": 1, "zCl": 1, "eta": 0.95, "alpha": 0.9, "qMlMin": 0.5, "cellVolCm3": 0.05, "lamH": 349.6, "lamCl": 76.3, "lamBr": 78.1, "lamNH4": 73.5, "lamOH": 198, "kCell": 0.1, "vRms": 1, "kappa0uS": 0.1, "mAnalyte": 112.56, "mCl": 35.45, "sigmaKappa": 0.001, "kappaMeas": 0.2, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は背景・変換・電流の切り分けです。「背景を引かなければ3.2885 pmol/sと読む」という判定が監査点です。監査の手順は「ηとαと背景を固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：背景を引いて1.0000 pmol/s、検出限界は0.0687 pmol/sです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 3.2885対1.0000pmol/s、0.0825対0.4370μA、炭化水素0.0000μS/cm、DL0.0687pmol/sを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>伝導度ノイズをσ_κ=0.0010 μS/cmとすると、検出限界は3σからΔκ=0.0030 μS/cm、流量換算で0.0687 pmol/s、Cl質量流量換算で2.4338 pg/sです。ノイズ等価は0.0229 pmol/sであり、検出限界とは別の量です。1.0000 pmol/s付近の不確かさとして、校正2.0000%、ηの項3.0000%、αの項2.0000%、Qの項1.0000%、温度の項1.0000%（2%/K×0.5000 K）、ノイズの項2.2885%を置くと、RSSは4.9231%、単純和11.2885%ではなく、最大の項はηの項です。検出限界が小さいことは、読みがその精度で決まることを意味しません。変換率のように信号そのものを動かす項が支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>検出限界</td><td>0.0687 pmol/s、Cl換算2.4338 pg/s</td><td>ノイズ等価0.0229 pmol/sとは別量</td></tr><tr><td>不確かさ項</td><td>η3.0000%、ノイズ2.2885%、校正・α各2.0000%</td><td>Q・温度各1.0000%</td></tr><tr><td>RSS</td><td>4.9231%</td><td>単純和11.2885%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolyticConductivityDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項3.0000・2.2885・2.0000%、RSS4.9231・単純和11.2885・最大項3.0000%、検出限界0.0687・ノイズ等価0.0229pmol/s・DL Cl2.4338pg/s。"></svg>
+<script type="application/json" id="scene-electrolyticConductivityDetectorAuditMap-uncertainty">{"type": "electrolyticConductivityDetectorAuditMap", "ndotPmol": 1, "zCl": 1, "eta": 0.95, "alpha": 0.9, "qMlMin": 0.5, "cellVolCm3": 0.05, "lamH": 349.6, "lamCl": 76.3, "lamBr": 78.1, "lamNH4": 73.5, "lamOH": 198, "kCell": 0.1, "vRms": 1, "kappa0uS": 0.1, "mAnalyte": 112.56, "mCl": 35.45, "sigmaKappa": 0.001, "kappaMeas": 0.2, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは4.9231%でη項が最大」という判定が監査点です。監査の手順は「ノイズをΔκで割ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.0687 pmol/s、RSSは4.9231%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 検出限界0.0687pmol/s・Cl2.4338pg/s、項3.0000・2.2885・2.0000%、RSS4.9231%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：背景を引いて変換と解離を固定する</h2>
+<p>測定した合計伝導度がκ=0.2000 μS/cmであれば、背景κ0=0.1000 μS/cmを引いた増分はΔκ=0.1000 μS/cm、流量は基準のΔκ=0.0437 μS/cmとの比から2.2885 pmol/sへ戻ります。セルの読み出しではΔG=1.0000 μS、合計G=2.0000 μS、合計電流2.0000 μAです。往復を確かめると、基準の合計κ=0.1437 μS/cmから背景を引いて1.0000 pmol/sへ戻ります。ただし背景を引かなければ3.2885 pmol/sと読み、ηとαを固定しなければ戻った値は決まりません。逆算は背景の引き算と変換・解離の固定であり、合計κをそのまま流量と読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>伝導度から</td><td>測定κ=0.2000 μS/cm、Δκ=0.1000 μS/cm</td><td>背景0.1000 μS/cmを引く</td></tr><tr><td>流量へ</td><td>2.2885 pmol/s</td><td>基準Δκとの比</td></tr><tr><td>セル読み出し</td><td>ΔG=1.0000 μS、合計I=2.0000 μA</td><td>ηとαの固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolyticConductivityDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。伝導度0.2000・0.1000・0.1000μS/cm、流量2.2885・3.2885・1.0000pmol/s、セル読み出し1.0000・2.0000μS・2.0000μA。"></svg>
+<script type="application/json" id="scene-electrolyticConductivityDetectorAuditMap-inverse">{"type": "electrolyticConductivityDetectorAuditMap", "ndotPmol": 1, "zCl": 1, "eta": 0.95, "alpha": 0.9, "qMlMin": 0.5, "cellVolCm3": 0.05, "lamH": 349.6, "lamCl": 76.3, "lamBr": 78.1, "lamNH4": 73.5, "lamOH": 198, "kCell": 0.1, "vRms": 1, "kappa0uS": 0.1, "mAnalyte": 112.56, "mCl": 35.45, "sigmaKappa": 0.001, "kappaMeas": 0.2, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は背景を引くことと、ηとαの固定です。「0.2000 μS/cmから2.2885 pmol/sへ戻る」という判定が監査点です。監査の手順は「変換と解離を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：κ=0.2000 μS/cmはΔκ=0.1000 μS/cmで2.2885 pmol/sです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ κ0.2000μS/cmからΔκ0.1000μS/cm、流量2.2885pmol/sへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：流量・セル定数・温度・低流量極限</h2>
+<p>溶媒流量Qを2倍にすると濃度が半分になりΔκ=0.0218 μS/cm、解離度αを半分の0.4500にしてもΔκ=0.0218 μS/cmです。セル定数をKcell=1.0000 cm⁻¹に変えるとΔG=0.0437 μSへ下がりますが、溶液のΔκ=0.0437 μS/cmは変わりません。励起電圧をV=2.0000 Vにすると信号電流は0.8739 μAです。温度が+10 K上がり伝導度が2%/Kのモデルで1.2000倍になるとΔκ=0.0524 μS/cmとなり、補正しなければ流量を1.2000 pmol/sと過大に推定します。逆に流量を0へ近づけるとκは背景0.1000 μS/cmへ、合計電流は1.0000 μAへ近づきます。これらは監査モデルであり、実際の変換率や解離は燃焼条件、溶媒、温度でずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Qとα</td><td>Q2倍・α半分でともにΔκ=0.0218 μS/cm</td><td>濃度が半分になる</td></tr><tr><td>KとV</td><td>K=1.0000でΔG=0.0437 μS、V=2.0000で信号0.8739 μA</td><td>Δκは不変</td></tr><tr><td>温度と極限</td><td>温度+10 KでΔκ=0.0524 μS/cm、推定1.2000 pmol/s</td><td>流量0でκ=0.1000 μS/cm</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolyticConductivityDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。Δκ0.0437・0.0218・0.0218μS/cm、セル0.4370・0.0437μS・0.0437μS/cm、温度推定1.2000pmol/s・V2倍0.8739μA・極限1.0000μA。"></svg>
+<script type="application/json" id="scene-electrolyticConductivityDetectorAuditMap-vary">{"type": "electrolyticConductivityDetectorAuditMap", "ndotPmol": 1, "zCl": 1, "eta": 0.95, "alpha": 0.9, "qMlMin": 0.5, "cellVolCm3": 0.05, "lamH": 349.6, "lamCl": 76.3, "lamBr": 78.1, "lamNH4": 73.5, "lamOH": 198, "kCell": 0.1, "vRms": 1, "kappa0uS": 0.1, "mAnalyte": 112.56, "mCl": 35.45, "sigmaKappa": 0.001, "kappaMeas": 0.2, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は濃度を変えるものと読み出しだけを変えるものの区別です。「Kを変えてもΔκは0.0437 μS/cm」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：Q2倍でΔκ=0.0218 μS/cm、温度+10 Kで推定1.2000 pmol/sです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ Q2倍・α半分で0.0218μS/cm、K=1でΔG0.0437μS、V2倍で0.8739μA、温度推定1.2000pmol/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：イオン流量・背景・濃度が橋渡し量</h2>
+<p>結論を監査します。見出し値は試料1.0000 pmol/s、η=0.9500、α=0.9000、イオン流量0.8550 pmol/s、濃度1.0260×10⁻⁷ mol/L、Δκ=0.0437 μS/cm、合計κ=0.1437 μS/cm、信号電流0.4370 μA、合計1.4370 μA、検出限界0.0687 pmol/sです。選択性は1Clで0.0437 μS/cm、炭化水素で0.0000 μS/cmとヘテロ原子で決まり、同質量流量ではジクロロメタンが2.6507倍の応答です。不確かさのRSSは4.9231%でη項が最大です。ELCDが直接与えるのは溶媒の伝導度であり、試料流量は背景の引き算、変換と解離の固定、温度の管理をして初めて得られます。PDDの普遍応答とは対照的に、燃焼と解離によるヘテロ原子選択性がELCDの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>伝導度</td><td>Δκ=0.0437 μS/cm、合計κ=0.1437 μS/cm</td><td>背景0.1000 μS/cmを引く</td></tr><tr><td>電流</td><td>信号0.4370 μA、合計1.4370 μA</td><td>背景1.0000 μA</td></tr><tr><td>不確かさと検出限界</td><td>RSS4.9231%、検出限界0.0687 pmol/s</td><td>ηとαの固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-electrolyticConductivityDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。伝導度0.1000・0.0437・0.1437μS/cm、電流1.0000・0.4370・1.4370μA、検出限界0.0687pmol/s・RSS4.9231・単純和11.2885%。"></svg>
+<script type="application/json" id="scene-electrolyticConductivityDetectorAuditMap-conclusion">{"type": "electrolyticConductivityDetectorAuditMap", "ndotPmol": 1, "zCl": 1, "eta": 0.95, "alpha": 0.9, "qMlMin": 0.5, "cellVolCm3": 0.05, "lamH": 349.6, "lamCl": 76.3, "lamBr": 78.1, "lamNH4": 73.5, "lamOH": 198, "kCell": 0.1, "vRms": 1, "kappa0uS": 0.1, "mAnalyte": 112.56, "mCl": 35.45, "sigmaKappa": 0.001, "kappaMeas": 0.2, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はイオン流量・背景・濃度の再掲と往復の照合です。「イオン流量・背景・濃度が橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：燃焼変換・解離・伝導度とヘテロ原子選択性を切り分けます。背景の引き算と変換・解離の固定が流量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Δκ0.0437・合計κ0.1437μS/cm、信号0.4370μA、検出限界0.0687pmol/s、RSS4.9231%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：電解伝導度検出器（ELCD）を監査しました。②燃焼変換と解離では、イオン流量0.8550 pmol/sとη・αの積を見ました。③濃度・伝導度・セル読み出しでは、Δκ0.0437 μS/cmと信号電流0.4370 μAを分けました。④選択性では、炭化水素0.0000 μS/cmと同質量2.6507倍を見ました。⑤罠では、背景・変換・電流など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.0687 pmol/sとRSS4.9231%を分けました。⑦逆算では、κ0.2000 μS/cmから2.2885 pmol/sへ戻る往復を見ました。⑧変化では、Q・α・K・V・温度の限界を見ました。⑨結論監査では、見出し値を往復で確かめました。燃焼変換・解離・伝導度とヘテロ原子選択性を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="pulsed-discharge-detector-audit-map.html">組み合わせ問題PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PNとは違い、PNはパルス放電検出器（PDD）でHe準安定によりイオン化エネルギーが19.8 eV未満のほぼすべての種をイオン化する普遍応答の監査であり、炭化水素もO2やN2も見えますが、本問は電解伝導度検出器（ELCD）で燃焼と溶解・解離を経てヘテロ原子だけがイオンとして伝導度を変える選択性の監査であり、炭化水素は見えません。PDDの選択性がHe準安定のエネルギーで決まるのとは対照的に、ELCDの選択性は燃焼生成物が溶媒中でイオンになるかどうかで決まります。）</p>
+<p>前問：<a href="pulsed-discharge-detector-audit-map.html">組み合わせ問題PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboElectrolyticConductivityDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
