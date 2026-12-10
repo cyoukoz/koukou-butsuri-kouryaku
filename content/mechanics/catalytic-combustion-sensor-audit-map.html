@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>接触燃焼式ガスセンサを監査します。設定は与件・モデル値として明記します。検知素子表面でメタンがCH4+2O2→CO2+2H2Oと燃焼し、有効発熱量は生成水が蒸気であるとしてΔH=802 kJ/molとします（水が液体になる場合の高位発熱量890 kJ/molは罠です）。爆発下限界はLEL=5.0 vol%（50000 ppm）であり、監査点は50%LEL、すなわち2.5000 vol%=25000 ppmです。全圧P=100000 Pa、温度T=300 K、R=8.314 J/(mol・K)とします。拡散コンダクタンスはG=DA/L=1.0000×10⁻⁸ m3/sを与件とし、モル流量はNdot=Gc、燃焼熱はPcomb=Ndot・ΔHです。熱損失係数はKth=0.5000 mW/K、熱容量はCth=1.0000 mJ/Kです。白金素子の動作点抵抗はRs0=10.0000 Ω、温度係数はα=0.00385 /K（動作点抵抗に対するモデル値）とし、抵抗変化はΔR=Rs0・α・ΔTです。読み出しは供給電圧Vs=2.0000 Vのホイートストンブリッジで、検知素子Rs0+ΔRと触媒のない参照素子Rc=Rs0の枝と、固定抵抗10 Ω・10 Ωの枝を比べます。求めるものは、(1) 拡散と燃焼熱、(2) 温度上昇とブリッジ出力、(3) 酸素・被毒・圧力温度の分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、50%LELで温度上昇は<strong>16.0773 K</strong>、抵抗変化は<strong>0.6190 Ω</strong>、ブリッジ出力は厳密式で<strong>30.0197 mV</strong>です。核心は、<strong>センサが直接与えるのは温度上昇と抵抗変化であり、酸素不足と触媒被毒は同じ読み低下でも原因が違う</strong>という切り分けです。PEとは違い、PEは電気化学式COセンサで拡散律速電流が濃度（ppm）に比例する電流測定型（I=nF・Ndot、n=2）の監査で、本問は接触燃焼式ガスセンサで燃焼熱が温度上昇・抵抗変化・ホイートストンブリッジ出力へ変わる熱測定型（%LEL尺度、燃焼に酸素が要る）の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「50%LELは50 vol%である」</strong>という思い込みです。LEL自体が5.0 vol%なので、50%LELは2.5000 vol%です。2つ目は、<strong>「発熱量は890 kJ/molでよい」</strong>という思い込みです。生成水が蒸気のまま逃げる本問のモデルでは802 kJ/molであり、890では温度上昇が17.8414 Kと1.1097倍になります。3つ目は、<strong>「ブリッジ出力はVs・ΔR/(4Rs0)で正確である」</strong>という思い込みです。これは近似式であり30.9488 mVと過大評価し、厳密式では30.0197 mVです。</p>
+
+<p><strong>モデルの明記：</strong>G、ΔH=802 kJ/mol、Kth、Cth、Rs0、α、Vsは本問で与えたモデル値であり、実センサ一般の値ではありません。ΔTはPcomb/Kthの線形モデル、ΔRは動作点まわりの線形モデルとします。圧力の監査では同じ体積分率で濃度cが圧力に比例する効果だけを切り分けます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>50%LELの燃焼熱と温度上昇</td><td>Pcomb=8.0386 mW、ΔT=16.0773 K</td><td>Ndot=Gc、ΔT=Pcomb/Kth</td></tr>
+<tr><td>抵抗変化と出力</td><td>ΔR=0.6190 Ω、V=30.0197 mV（厳密式）</td><td>ΔR=Rs0・α・ΔT、ブリッジ厳密式</td></tr>
+<tr><td>酸素と被毒</td><td>どちらも推定30.0000 %LEL（真は50）</td><td>同じ読み、違う原因</td></tr>
+<tr><td>不確かさ</td><td>RSS=1.4629 %LEL（50%LEL付近）</td><td>独立とみなす</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="electrochemical-co-sensor-audit-map.html">組み合わせ問題PE：切り分けマップ第242問 電気化学式一酸化炭素センサの監査——拡散律速電流・オフセット・交差感度を切り分ける：切り分けマップ→拡散と電流の監査→読み出しと感度の監査→オフセット・交差感度・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PEとは違い、PEは電気化学式COセンサで拡散律速電流が濃度（ppm）に比例する電流測定型（I=nF・Ndot、n=2）の監査で、本問は接触燃焼式ガスセンサで燃焼熱が温度上昇・抵抗変化・ホイートストンブリッジ出力へ変わる熱測定型（%LEL尺度、燃焼に酸素が要る）の監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で拡散と燃焼熱を監査します。③で温度上昇とブリッジ出力を監査します。④で酸素・被毒・圧力温度を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。燃焼熱と温度上昇ΔTと抵抗変化ΔRと出力Vという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②拡散と燃焼熱の監査</td><td>Pcomb=Ndot・ΔH</td><td>8.0386 mW</td><td>c・燃焼熱</td></tr>
+<tr><td>③温度上昇とブリッジの監査</td><td>ΔT=Pcomb/Kth、厳密式</td><td>V30.0197 mV</td><td>ΔT・ΔR・V</td></tr>
+<tr><td>④酸素・被毒・圧力の監査</td><td>推定のずれ</td><td>30.0000 %LEL</td><td>ΔT・推定値</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>17.8414対16.0773</td><td>ΔT・推定値</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS1.4629 %LEL</td><td>推定値</td></tr>
+<tr><td>⑦逆算測定</td><td>VからΔR・ΔTへ戻る</td><td>25.0000 %LEL</td><td>V・ΔT・推定値</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>GとKthで効き方が違う</td><td>ピーク190.0452</td><td>ΔT・τ</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>ΔT16.0773 K</td><td>熱・ΔT・V</td></tr>
+</table>
+<svg class="fig" data-scene="scene-catalyticCombustionSensorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。燃焼熱8.0386、V30.0197、推定30.0000、罠17.8414、RSS1.4629、逆算25.0000、ピーク190.0452、結論16.0773と橋渡し量の棒（熱・ΔT・ΔR・V）。"></svg>
+<script type="application/json" id="scene-catalyticCombustionSensorAuditMap-map">{"type": "catalyticCombustionSensorAuditMap", "lelVolPct": 5, "auditLel": 50, "pPa": 100000, "tK": 300, "rGas": 8.314, "gM3s": 1e-08, "dHKjMol": 802, "kThMwK": 0.5, "rs0Ohm": 10, "alphaPerK": 0.00385, "vsVolt": 2, "cThMjK": 1, "phase": "map"}</script>
+<div class="step" id="step1">
+<h2>② 拡散と燃焼熱の監査：熱は濃度に比例する</h2>
+<p>全モル濃度はctot=P/(RT)=40.0930 mol/m3であり、50%LELではCH4の体積分率が0.0250なので濃度はc=1.0023 mol/m3です。拡散コンダクタンスG=1.0000×10⁻⁸ m3/sなのでモル流量はNdot=Gc=1.0023×10⁻⁸ mol/s、燃焼熱はPcomb=Ndot・ΔH=8.0386 mWです。10%LEL（0.5000 vol%）ではNdot=0.2005×10⁻⁸ mol/sでPcomb=1.6077 mW、25%LEL（1.2500 vol%）ではNdot=0.5012×10⁻⁸ mol/sでPcomb=4.0193 mWと、燃焼熱は濃度に比例します。必要な酸素はCH4の2倍であり、50%LELでは5.0000 vol%です。空気中の酸素21 vol%に対して余裕は4.2000倍あります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>濃度</td><td>ctot=40.0930 mol/m3、50%LELで2.5000 vol%、25000 ppm、c=1.0023 mol/m3</td><td>c=ctot×体積分率</td></tr>
+<tr><td>モル流量</td><td>10%LELで0.2005、25%LELで0.5012、50%LELで1.0023（×10⁻⁸ mol/s）</td><td>Ndot=Gc</td></tr>
+<tr><td>燃焼熱</td><td>10%LELで1.6077、25%LELで4.0193、50%LELで8.0386 mW</td><td>Pcomb=Ndot・ΔH</td></tr>
+</table>
+<svg class="fig" data-scene="scene-catalyticCombustionSensorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②拡散と燃焼熱の監査。濃度0.5000・1.2500・2.5000vol%、モル流量0.2005・0.5012・1.0023、燃焼熱1.6077・4.0193・8.0386mW。"></svg>
+<script type="application/json" id="scene-catalyticCombustionSensorAuditMap-relation">{"type": "catalyticCombustionSensorAuditMap", "lelVolPct": 5, "auditLel": 50, "pPa": 100000, "tK": 300, "rGas": 8.314, "gM3s": 1e-08, "dHKjMol": 802, "kThMwK": 0.5, "rs0Ohm": 10, "alphaPerK": 0.00385, "vsVolt": 2, "cThMjK": 1, "phase": "relation"}</script>
+<p>② 拡散と燃焼熱の監査を監査します。決め手は%LELから体積分率への換算とΔH=802 kJ/molであることです。「熱は濃度に比例する」という判定が監査点です。監査の手順は「%LELとvol%とppmを区別したか、酸素が2倍要ることを言ったか」です。次の③では、温度上昇とブリッジ出力を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：50%LELでPcombは8.0386 mWです。次の③では、温度上昇とブリッジ出力を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② ctot=40.0930mol/m3、50%LEL=2.5000vol%=25000ppm、c=1.0023mol/m3、Ndot=1.0023×10⁻⁸mol/s、Pcomb=8.0386mW、酸素必要量5.0000vol%・余裕4.2000倍を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div><div class="step" id="step2">
+<h2>③ 温度上昇とブリッジの監査：厳密式と近似式を分ける</h2>
+<p>温度上昇はΔT=Pcomb/Kthであり、10、25、50、100%LELで3.2155、8.0386、16.0773、32.1546 K、1%LELあたり0.3215 Kです。抵抗変化はΔR=Rs0・α・ΔTであり、同じ順に0.1238、0.3095、0.6190、1.2380 Ωです。ブリッジ出力の厳密式はV=Vs・((Rs0+ΔR)/(2Rs0+ΔR)-1/2)であり、10、25、50、100%LELで6.1517、15.2386、30.0197、58.2896 mVです。近似式Vs・ΔR/(4Rs0)では50%LELで30.9488 mVと過大評価します。50%LELでの厳密な感度はdV/dLEL=0.5824 mV/%LELであり、近似式の感度0.6190 mV/%LELより小さくなります。応答はτ=Cth/Kth=2.0000 sの一次遅れであり、τでΔTは63.2%の10.1628 K、90%到達時間はt90=4.6052 sです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>温度上昇ΔT</td><td>10%LELで3.2155、50%LELで16.0773、100%LELで32.1546 K</td><td>ΔT=Pcomb/Kth</td></tr>
+<tr><td>抵抗変化ΔR</td><td>10%LELで0.1238、50%LELで0.6190、100%LELで1.2380 Ω</td><td>ΔR=Rs0・α・ΔT</td></tr>
+<tr><td>出力V（厳密式）</td><td>10%LELで6.1517、50%LELで30.0197、100%LELで58.2896 mV</td><td>近似は30.9488 mV</td></tr>
+</table>
+<svg class="fig" data-scene="scene-catalyticCombustionSensorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③温度上昇とブリッジの監査。ΔT3.2155・16.0773・32.1546K、ΔR0.1238・0.6190・1.2380Ω、V6.1517・30.0197・58.2896mV。"></svg>
+<script type="application/json" id="scene-catalyticCombustionSensorAuditMap-readout">{"type": "catalyticCombustionSensorAuditMap", "lelVolPct": 5, "auditLel": 50, "pPa": 100000, "tK": 300, "rGas": 8.314, "gM3s": 1e-08, "dHKjMol": 802, "kThMwK": 0.5, "rs0Ohm": 10, "alphaPerK": 0.00385, "vsVolt": 2, "cThMjK": 1, "phase": "readout"}</script>
+<p>③ 温度上昇とブリッジの監査を監査します。決め手はΔTとΔRは比例してもブリッジ出力は厳密式では比例からずれることです。「厳密式と近似式を分ける」という判定が監査点です。監査の手順は「近似式を厳密式と取り違えていないか、感度の単位を言ったか」です。次の④では、酸素・被毒・圧力温度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：50%LELでΔTは16.0773 K、Vは30.0197 mVです。次の④では、酸素・被毒・圧力温度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ ΔT50=16.0773K、ΔR50=0.6190Ω、V厳密30.0197mV・近似30.9488mV、感度厳密0.5824mV/%LEL、τ=2.0000s、t90=4.6052sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div><div class="step" id="step3">
+<h2>④ 酸素・被毒・圧力温度の監査：同じ読み、違う原因</h2>
+<p>ずれの出所を分けます。酸素が3 vol%しかないと燃やせるCH4は1.5000 vol%までであり、真の濃度が50%LELでも読みは30.0000 %LELで頭打ちになります。触媒被毒で活性が0.6000倍になるとΔT=9.6464 Kとなり、推定は同じ30.0000 %LELです。読みが同じでも、酸素不足は燃焼の上限、被毒は触媒の劣化であり、原因も対処も違います。同じ体積分率で圧力が10%上がると濃度cが10%増えてΔT=17.6850 Kとなり、未補正の推定は55.0000 %LELへずれます。周囲温度が20 K上がっても、参照素子が一致していれば共通モードとして打ち消えます。αが1%ずれている（参照側が低い）と出力は0.3576 mV残り、近似感度で換算すると約0.5777 %LEL相当です（近似換算であることを明記します）。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>酸素不足と被毒</td><td>酸素3 vol%で上限30.0000、被毒0.6000で推定30.0000、真は50.0000 %LEL</td><td>同じ読み、違う原因</td></tr>
+<tr><td>圧力と周囲温度</td><td>圧力+10%で推定55.0000、真は50.0000、α不一致は約0.5777 %LEL相当</td><td>近似換算と明記</td></tr>
+<tr><td>温度上昇ΔT</td><td>被毒9.6464、基準16.0773、圧力+10%で17.6850 K</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-catalyticCombustionSensorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④酸素・被毒・圧力温度の監査。推定30.0000・30.0000・50.0000%LEL、55.0000・50.0000・0.5777%LEL、ΔT9.6464・16.0773・17.6850K。"></svg>
+<script type="application/json" id="scene-catalyticCombustionSensorAuditMap-stray">{"type": "catalyticCombustionSensorAuditMap", "lelVolPct": 5, "auditLel": 50, "pPa": 100000, "tK": 300, "rGas": 8.314, "gM3s": 1e-08, "dHKjMol": 802, "kThMwK": 0.5, "rs0Ohm": 10, "alphaPerK": 0.00385, "vsVolt": 2, "cThMjK": 1, "phase": "stray"}</script>
+<p>④ 酸素・被毒・圧力温度の監査を監査します。決め手は同じ推定30.0000 %LELでも酸素上限と被毒で原因が違うことです。「同じ読み、違う原因」という判定が監査点です。監査の手順は「読みの低下を濃度低下と即断していないか、参照素子の役割を言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：酸素不足も被毒も推定30.0000 %LEL、圧力+10%では55.0000 %LELです。次の⑤では、罠を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 酸素3vol%で上限30.0000%LEL、被毒0.6000でΔT=9.6464K・推定30.0000%LEL、圧力+10%でΔT=17.6850K・推定55.0000%LEL、α不一致0.3576mV・約0.5777%LEL相当を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div><div class="step" id="step4">
+<h2>⑤ 罠の監査：%LEL・発熱量・単調性の取り違え</h2>
+<p>罠を監査します。罠①は50%LELを50 vol%と誤認することです。正しくは2.5000 vol%です。罠②は高位発熱量890 kJ/molを使うことです。ΔT=17.8414 Kとなり、正しい16.0773 Kの1.1097倍です。罠③はブリッジ近似式を厳密式とすることです。30.9488 mVとなり、正しくは30.0197 mVです。罠④は酸素を無視することです。酸素3 vol%では推定50.0000 %LELと読みますが、実際は30.0000 %LELで頭打ちです。罠⑤は被毒による読み低下を濃度低下と読むことです。推定30.0000 %LELでも真の濃度は50.0000 %LELのままです。罠⑥は読みが濃度に対して単調と仮定することです。CH4が空気を押しのける変位モデル（酸素分率0.21(1-x)、燃焼量min(x, 0.105(1-x))、xはCH4体積分率）では、燃焼量はx=9.5023 vol%（190.0452 %LEL）でピークとなり、50%LELと同じ燃焼量は下降側のx=76.1905 vol%でも起こります。つまり同じ読みが2つの濃度に対応し得ます（モデルであることを明記します）。罠⑦は参照素子なしで周囲温度+20 Kを受けることです。出力37.0727 mVが残り、近似換算で約59.8936 %LEL相当となりますが、参照素子がありαが1%ずれるだけなら0.3576 mVです。罠⑧は50%LELを50 ppmと誤認することです。正しくは25000 ppmであり、500倍違います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①50 vol%と誤認</td><td>50.0000（正2.5000）</td><td>vol%、%LELの取り違え</td></tr>
+<tr><td>②HHV890を使う</td><td>17.8414（正16.0773）</td><td>K、1.1097倍</td></tr>
+<tr><td>③ブリッジ近似</td><td>30.9488（正30.0197）</td><td>mV、近似の過大評価</td></tr>
+<tr><td>④酸素を無視</td><td>50.0000（正30.0000）</td><td>%LEL、酸素3 vol%</td></tr>
+<tr><td>⑤被毒を濃度低下と読む</td><td>30.0000（正50.0000）</td><td>%LEL、真の濃度</td></tr>
+<tr><td>⑥単調と仮定</td><td>2.5000（下降側76.1905）</td><td>vol%、同じ燃焼量</td></tr>
+<tr><td>⑦参照素子なし</td><td>37.0727（正0.3576）</td><td>mV、周囲温度+20 K</td></tr>
+<tr><td>⑧50 ppmと誤認</td><td>50.0000（正25000.0000）</td><td>ppm、500倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-catalyticCombustionSensorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="罠の監査。①50.0000対2.5000、②17.8414対16.0773、③30.9488対30.0197、④50.0000対30.0000、⑤30.0000対50.0000、⑥2.5000対76.1905、⑦37.0727対0.3576、⑧50.0000対2.5000×10⁴。"></svg>
+<script type="application/json" id="scene-catalyticCombustionSensorAuditMap-traps">{"type": "catalyticCombustionSensorAuditMap", "lelVolPct": 5, "auditLel": 50, "pPa": 100000, "tK": 300, "rGas": 8.314, "gM3s": 1e-08, "dHKjMol": 802, "kThMwK": 0.5, "rs0Ohm": 10, "alphaPerK": 0.00385, "vsVolt": 2, "cThMjK": 1, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は%LEL・発熱量・酸素・単調性という取り違えの種類の往復です。「誤りと正しい値の対」という判定が監査点です。監査の手順は「単位と尺度を確認したか、変位モデルであることを言ったか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：罠の誤りは17.8414 Kや30.9488 mV、正しいΔTは16.0773 Kです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 50vol%誤認（正2.5000vol%）、HHVで17.8414K、近似30.9488mV、酸素無視で50.0000%LEL、被毒を30.0000%LELと読む、単調仮定（下降側76.1905vol%）、参照なし37.0727mV、50ppm誤認（正25000ppm）を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div><div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：校正が支配的</h2>
+<p>感度と不確かさを監査します。50%LELでの厳密な感度は0.5824 mV/%LELであり、近似式の0.6190 mV/%LELとは区別します。50%LEL付近の不確かさ項（%LEL換算）は、校正1.0000、ゼロ0.5000、圧力残り0.5000、温度残り0.8000です。独立とみなして二乗和の平方根を取るとRSS=1.4629 %LELであり、単純和2.8000 %LELより小さくなります。支配的なのは校正であり、温度残りも無視できません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>不確かさ項</td><td>校正1.0000、ゼロ0.5000、圧力残り0.5000 %LEL</td><td>50%LEL付近</td></tr>
+<tr><td>RSSと単純和</td><td>温度残り0.8000、RSS=1.4629、単純和2.8000 %LEL</td><td>独立とみなす</td></tr>
+<tr><td>支配項</td><td>校正1.0000、RSS1.4629、温度残り0.8000 %LEL</td><td>同尺度で比べる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-catalyticCombustionSensorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="感度・不確かさの監査。校正1.0000・ゼロ0.5000・圧力残り0.5000%LEL、温度残り0.8000・RSS1.4629・単純和2.8000%LEL。"></svg>
+<script type="application/json" id="scene-catalyticCombustionSensorAuditMap-uncertainty">{"type": "catalyticCombustionSensorAuditMap", "lelVolPct": 5, "auditLel": 50, "pPa": 100000, "tK": 300, "rGas": 8.314, "gM3s": 1e-08, "dHKjMol": 802, "kThMwK": 0.5, "rs0Ohm": 10, "alphaPerK": 0.00385, "vsVolt": 2, "cThMjK": 1, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は校正の不確かさが他の項より大きいことです。「校正が支配的」という判定が監査点です。監査の手順は「RSSと単純和を区別したか、厳密感度と近似感度を区別したか」です。次の⑦では、逆算測定を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：RSSは1.4629 %LEL、厳密感度は0.5824 mV/%LELです。次の⑦では、逆算測定を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 校正1.0000%LEL、ゼロ0.5000%LEL、圧力残り0.5000%LEL、温度残り0.8000%LEL、RSS=1.4629%LEL、単純和2.8000%LELを確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div><div class="step" id="step6">
+<h2>⑦ 逆算測定：電圧から%LELへ戻る</h2>
+<p>逆算測定を監査します。25%LELではΔT=8.0386 K、ΔR=0.3095 Ω、ブリッジ出力は厳密には15.2386 mV（表示）です。この厳密値からブリッジ厳密式を逆に解いてΔR=0.3095 Ω、ΔT=8.0386 Kと戻ると25.0000 %LELへ戻ります。表示を丸めた15.2386 mVを代入しても25.0000 %LEL（厳密には25.00001245 %LEL）であり、丸めの影響はこの桁では見えません。近似式で逆算すると24.6190 %LELとなり、近似の分だけ低く出ます。判定は厳密な値から行います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>出力V</td><td>10%LELで6.1517、25%LELで15.2386、50%LELで30.0197 mV</td><td>厳密式</td></tr>
+<tr><td>温度上昇ΔT</td><td>10%LELで3.2155、25%LELで8.0386、50%LELで16.0773 K</td><td>ΔRから戻る</td></tr>
+<tr><td>推定値</td><td>厳密逆算25.0000、近似逆算24.6190、目標25.0000 %LEL</td><td>近似は低く出る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-catalyticCombustionSensorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="逆算測定。V6.1517・15.2386・30.0197mV、ΔT3.2155・8.0386・16.0773K、推定25.0000・24.6190・25.0000%LEL。"></svg>
+<script type="application/json" id="scene-catalyticCombustionSensorAuditMap-inverse">{"type": "catalyticCombustionSensorAuditMap", "lelVolPct": 5, "auditLel": 50, "pPa": 100000, "tK": 300, "rGas": 8.314, "gM3s": 1e-08, "dHKjMol": 802, "kThMwK": 0.5, "rs0Ohm": 10, "alphaPerK": 0.00385, "vsVolt": 2, "cThMjK": 1, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は同じ厳密式で戻る往復であることです。「電圧から%LELへ戻る」という判定が監査点です。監査の手順は「丸めた表示ではなく厳密な値から判定したか、近似逆算のずれを言ったか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：V15.2386 mVから25.0000 %LELへ戻ります。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ V25=15.2386mVからΔR=0.3095Ω・ΔT=8.0386K・25.0000%LEL、近似逆算では24.6190%LELを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div><div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：GとKthで効き方が違う</h2>
+<p>変化を監査します。(a) 拡散コンダクタンスGを2倍にすると燃焼熱が2倍になりΔT=32.1546 Kとなりますが、τ=Cth/Kthは2.0000 sのままです。(b) 熱損失係数Kthを2倍にするとΔT=8.0386 Kと半分になり、τも1.0000 sと半分になります。Gは熱の入り方、Kthは熱の逃げ方と応答の両方に効きます。極限では、変位モデルのピーク190.0452 %LELを超えると読みは下がり始め、同じ読みが上昇側と下降側の2つの濃度に対応します。酸素が0へ近づくと、CH4があっても燃焼できないので読みは0へ近づきます。読みが小さいことは、ガスがないことと同義ではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>温度上昇ΔT</td><td>G2倍で32.1546、基準16.0773、Kth2倍で8.0386 K</td><td>GとKthで逆向き</td></tr>
+<tr><td>応答τ</td><td>G2倍で2.0000、基準2.0000、Kth2倍で1.0000 s</td><td>τ=Cth/Kth</td></tr>
+<tr><td>読み・ピーク</td><td>ピーク190.0452、基準50.0000、酸素ゼロで0.0000 %LEL</td><td>単調ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-catalyticCombustionSensorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="変化と極限の監査。ΔT32.1546・16.0773・8.0386K、τ2.0000・2.0000・1.0000s、ピーク190.0452・基準50.0000・酸素ゼロ0.0000%LEL。"></svg>
+<script type="application/json" id="scene-catalyticCombustionSensorAuditMap-vary">{"type": "catalyticCombustionSensorAuditMap", "lelVolPct": 5, "auditLel": 50, "pPa": 100000, "tK": 300, "rGas": 8.314, "gM3s": 1e-08, "dHKjMol": 802, "kThMwK": 0.5, "rs0Ohm": 10, "alphaPerK": 0.00385, "vsVolt": 2, "cThMjK": 1, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はGとKthでΔTとτへの効き方が違うことです。「GとKthで効き方が違う」という判定が監査点です。監査の手順は「何を固定した変化かを言ったか、酸素ゼロの極限を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：G2倍でΔT32.1546 K・τ不変、Kth2倍でΔT8.0386 K・τ1.0000 sです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ G2倍でΔT=32.1546K・τ=2.0000s不変、Kth2倍でΔT=8.0386K・τ=1.0000s、ピーク190.0452%LEL、酸素ゼロで読み0を確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div><div class="step" id="step8">
+<h2>⑨ 結論監査：燃焼熱が橋渡し量、酸素と触媒が要る</h2>
+<p>結論を監査します。見出し値は50%LELで燃焼熱8.0386 mW、温度上昇16.0773 K、抵抗変化0.6190 Ω、ブリッジ出力30.0197 mV（厳密式）です。酸素不足でも触媒被毒でも推定は30.0000 %LELまで下がり、圧力+10%では55.0000 %LELへずれ、不確かさのRSSは1.4629 %LELです。センサが直接与えるのは温度上昇と抵抗変化であり、濃度へ戻るには酸素・触媒活性・圧力・参照素子が別に要ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>温度上昇ΔT</td><td>10%LELで3.2155、50%LELで16.0773、100%LELで32.1546 K</td><td>結論の再掲</td></tr>
+<tr><td>出力V</td><td>10%LELで6.1517、50%LELで30.0197、100%LELで58.2896 mV</td><td>厳密式</td></tr>
+<tr><td>推定値</td><td>酸素不足30.0000、被毒30.0000、真は50.0000 %LEL</td><td>同じ読み、違う原因</td></tr>
+</table>
+<svg class="fig" data-scene="scene-catalyticCombustionSensorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="結論監査。ΔT3.2155・16.0773・32.1546K、V6.1517・30.0197・58.2896mV、推定30.0000・30.0000・50.0000%LEL。"></svg>
+<script type="application/json" id="scene-catalyticCombustionSensorAuditMap-conclusion">{"type": "catalyticCombustionSensorAuditMap", "lelVolPct": 5, "auditLel": 50, "pPa": 100000, "tK": 300, "rGas": 8.314, "gM3s": 1e-08, "dHKjMol": 802, "kThMwK": 0.5, "rs0Ohm": 10, "alphaPerK": 0.00385, "vsVolt": 2, "cThMjK": 1, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は燃焼熱・温度上昇・出力の再掲と往復の照合です。「燃焼熱が橋渡し量、酸素と触媒が要る」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：燃焼熱・温度上昇・ブリッジ出力を切り分けます。燃焼熱が温度上昇と推定値への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ Pcomb=8.0386mW、ΔT50=16.0773K、ΔR50=0.6190Ω、V50=30.0197mV、RSS=1.4629%LELを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：接触燃焼式ガスセンサを監査しました。②拡散と燃焼熱では、Pcomb=Ndot・ΔHから8.0386 mWへ進むことを見ました。③温度上昇とブリッジでは、ΔT=16.0773 Kと厳密式の出力30.0197 mVを見ました。④酸素・被毒・圧力温度では、同じ読みでも原因が違うことを分けました。⑤罠では、%LEL・発熱量・単調性など8つの取り違えを数値で見ました。⑥感度・不確かさでは、RSS=1.4629 %LELで校正が支配的であることを見ました。⑦逆算では、出力電圧から25.0000 %LELへ戻る往復を見ました。⑧変化では、GとKthで効き方が違うことを見ました。⑨結論監査では、見出し値を往復で確かめました。燃焼熱・温度上昇・ブリッジ出力を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="electrochemical-co-sensor-audit-map.html">組み合わせ問題PE：切り分けマップ第242問 電気化学式一酸化炭素センサの監査——拡散律速電流・オフセット・交差感度を切り分ける：切り分けマップ→拡散と電流の監査→読み出しと感度の監査→オフセット・交差感度・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PEとは違い、PEは電気化学式COセンサで拡散律速電流が濃度（ppm）に比例する電流測定型（I=nF・Ndot、n=2）の監査で、本問は接触燃焼式ガスセンサで燃焼熱が温度上昇・抵抗変化・ホイートストンブリッジ出力へ変わる熱測定型（%LEL尺度、燃焼に酸素が要る）の監査です。）</p>
+<p>前問：<a href="electrochemical-co-sensor-audit-map.html">組み合わせ問題PE：切り分けマップ第242問 電気化学式一酸化炭素センサの監査——拡散律速電流・オフセット・交差感度を切り分ける：切り分けマップ→拡散と電流の監査→読み出しと感度の監査→オフセット・交差感度・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboCatalyticCombustionSensorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
