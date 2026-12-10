@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PI：切り分けマップ第246問 水素炎イオン化検出器（FID）の監査——有効炭素数とppmC・イオン電流・質量流量を切り分ける：切り分けマップ→有効炭素数ECNとppmCの監査→イオン電流と感度の監査→混合物・炎の化学量論・質量流量の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PI：切り分けマップ第246問 水素炎イオン化検出器（FID）の監査——有効炭素数とppmC・イオン電流・質量流量を切り分ける：切り分けマップ→有効炭素数ECNとppmCの監査→イオン電流と感度の監査→混合物・炎の化学量論・質量流量の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>水素炎イオン化検出器（FID）を監査します。設定は与件・モデル値として明記します。試料流量Q=30.0000 mL/min、モル体積Vm=24.0000 L/mol、アボガドロ数6.02×10²³ /mol、電気素量1.602×10⁻¹⁹ C、イオン化と収集を合わせた効率η=2.0000×10⁻⁵（有効炭素原子あたり、モデル値）とし、読み出しは帰還抵抗Rf=100.0000 MΩの電流電圧変換とします。有効炭素数ECNはモデル表として、メタン1.0000、エタン2.0000、プロパン3.0000、ベンゼン6.0000、メタノール0.7000、エタノール1.7000、ホルムアルデヒド0.0000、COとCO2とH2とO2は0を与え、読みの単位はppmC＝分子ppm×ECNとします。求めるものは、(1) ECNとppmC、(2) イオン電流と感度、(3) 混合物・炎の化学量論・質量流量の分離、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、100 ppmのメタンは<strong>100.0000 ppmC</strong>、イオン電流は<strong>4.0184 nA</strong>、感度は<strong>0.0402 nA/ppmC</strong>です。核心は、<strong>FIDが直接与えるのはイオン電流とppmCの合計であり、分子濃度はECNの換算を通して初めて得られ、電流は濃度ではなく炭素の質量流量に比例する</strong>という切り分けです。PHとは違い、PHは光イオン化式ガスセンサ（PID）で光子エネルギーのしきい値（IP）が検出可否を決め、メタンは見えず、炎は要らない光イオン化型（ppm尺度）の監査で、本問は水素炎イオン化検出器（FID）で水素炎の中で有機炭素がイオン化し、メタンが見える一方でCOとCO2は見えず、読みはppmCで炭素の質量流量に比例する炎イオン化型の監査です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「炭素を含むガスならFIDで見える」</strong>という思い込みです。COとCO2はECNが0なので、炭素があっても見えません。2つ目は、<strong>「読みのppmCがそのまま分子濃度である」</strong>という思い込みです。ベンゼン100 ppmの読みは600.0000 ppmCです。3つ目は、<strong>「読みゼロならVOCはゼロである」</strong>という思い込みです。消炎や流量ゼロでは、VOCがあっても読みは0になります。</p>
+
+<p><strong>モデルの明記：</strong>ECNの表の値、効率η、クエンチの定数は本問で与えたモデル値であり、実検出器一般の値ではありません。読みはppmC＝分子ppm×ECNと定義します。高濃度のクエンチは見かけppmC＝C/(1+C/20000.0000)の別モデルとし、見出しの直線モデルはCが20000.0000 ppmCより十分小さい範囲の近似とします。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>読みとECN</td><td>メタン100 ppmで100.0000 ppmC、ベンゼン100 ppmで600.0000 ppmC</td><td>COとCO2は0 ppmC</td></tr>
+<tr><td>100 ppmCの電流と出力</td><td>I=4.0184 nA、V=0.4018 V</td><td>感度0.0402 nA/ppmC</td></tr>
+<tr><td>混合物と炎</td><td>混合物134.0000 ppmC・5.3846 nA、炎のλ=4.2000</td><td>成分は同定できない</td></tr>
+<tr><td>質量流量と検出限界</td><td>流量+10%で4.4202 nA、検出限界0.0373 ppmC</td><td>濃度ではなく質量流量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="photoionization-gas-sensor-audit-map.html">組み合わせ問題PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PHとは違い、PHは光イオン化式ガスセンサ（PID）で光子エネルギーのしきい値（IP）が検出可否を決め、メタンは見えず、炎は要らない光イオン化型（ppm尺度）の監査で、本問は水素炎イオン化検出器（FID）で水素炎の中で有機炭素がイオン化し、メタンが見える一方でCOとCO2は見えず、読みはppmCで炭素の質量流量に比例する炎イオン化型の監査です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でECNとppmCを監査します。③でイオン電流と感度を監査します。④で混合物・炎の化学量論・質量流量を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。ppmCとイオン電流とECNという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ECNとppmCの監査</td><td>読み＝分子ppm×ECN</td><td>ベンゼン600.0000 ppmC</td><td>ECN</td></tr>
+<tr><td>③イオン電流と感度の監査</td><td>流量と効率ηのモデル</td><td>4.0184 nA</td><td>イオン電流</td></tr>
+<tr><td>④混合物と炎の監査</td><td>寄与の加算と化学量論</td><td>134.0000 ppmC、λ4.2000</td><td>ppmC</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>100.0000対600.0000</td><td>ECN・ppmC</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS6.1644 ppmC</td><td>ppmC</td></tr>
+<tr><td>⑦逆算測定</td><td>電流と電圧から戻る</td><td>50.0000 ppmC</td><td>電流・ppmC</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>クエンチとゼロ極限</td><td>見かけ14285.7143 ppmC</td><td>ppmC・電流</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>V=0.4018 V</td><td>ppmC・電流・ECN</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flameIonizationDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。ppmC100.0000、電流4.0184、混合物134.0000、罠600.0000、RSS6.1644、逆算50.0000、変化14285.7143、結論0.4018と橋渡し量の棒（読み・電流・感度・検出限界）。"></svg>
+<script type="application/json" id="scene-flameIonizationDetectorAuditMap-map">{"type": "flameIonizationDetectorAuditMap", "qMlMin": 30, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 2, "rfMohm": 100, "noiseNa": 0.0005, "quenchPpmC": 20000, "ecnMethane": 1, "ecnEthane": 2, "ecnPropane": 3, "ecnBenzene": 6, "ecnMethanol": 0.7, "ecnEthanol": 1.7, "ecnFormaldehyde": 0, "ecnCo": 0, "ecnCo2": 0, "h2MlMin": 30, "airMlMin": 300, "o2Frac": 0.21, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 有効炭素数ECNとppmCの監査：読みは分子ppmではなくppmC</h2>
+<p>FIDの読みの単位はppmCであり、読みppmC＝分子のppm×有効炭素数ECNと定義します。ECNは本問のモデル表として、メタン1.0000、エタン2.0000、プロパン3.0000、ベンゼン6.0000、メタノール0.7000、エタノール1.7000、ホルムアルデヒド0.0000、COとCO2とH2とO2は0を与えます。同じ100 ppmの分子でも、読みはメタン100.0000、エタン200.0000、プロパン300.0000、ベンゼン600.0000 ppmCと炭素の数だけ増え、含酸素のメタノールは70.0000、エタノールは170.0000 ppmCへ割り引かれます。ホルムアルデヒドとCOとCO2は炭素を含んでもECNが0なので読みは0.0000 ppmCです。すでに酸化された炭素は炎でイオン化に寄与しない、という切り分けが核心です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ECN（モデル表）</td><td>メタン1.0000、エタン2.0000、プロパン3.0000、ベンゼン6.0000</td><td>炭化水素は炭素数どおり</td></tr>
+<tr><td>含酸素のECN</td><td>メタノール0.7000、エタノール1.7000、ホルムアルデヒド0.0000</td><td>酸素がある分だけ割り引く</td></tr>
+<tr><td>見えないガス</td><td>CO、CO2、H2、O2はECN0</td><td>炭素があっても読みは0</td></tr>
+<tr><td>100 ppmの読み</td><td>メタン100.0000、ベンゼン600.0000、メタノール70.0000 ppmC</td><td>読み＝分子ppm×ECN</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flameIonizationDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②有効炭素数ECNとppmCの監査。炭化水素ECN1.0000・2.0000・3.0000、ベンゼン6.0000・メタノール0.7000・エタノール1.7000、見えない側0.0000・0.0000・0.0000。"></svg>
+<script type="application/json" id="scene-flameIonizationDetectorAuditMap-relation">{"type": "flameIonizationDetectorAuditMap", "qMlMin": 30, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 2, "rfMohm": 100, "noiseNa": 0.0005, "quenchPpmC": 20000, "ecnMethane": 1, "ecnEthane": 2, "ecnPropane": 3, "ecnBenzene": 6, "ecnMethanol": 0.7, "ecnEthanol": 1.7, "ecnFormaldehyde": 0, "ecnCo": 0, "ecnCo2": 0, "h2MlMin": 30, "airMlMin": 300, "o2Frac": 0.21, "phase": "relation"}</script>
+<p>② 有効炭素数ECNとppmCの監査を監査します。決め手は読みが分子ppmではなくppmCであることです。「COとCO2は炭素があっても見えない」という判定が監査点です。監査の手順は「分子ppmにECNを掛けたか」です。次の③では、イオン電流と感度を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：100 ppmのメタンは100.0000 ppmC、ベンゼンは600.0000 ppmCです。次の③では、イオン電流と感度を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② メタン100.0000ppmC、ベンゼン600.0000ppmC、メタノール70.0000ppmC、COとCO2は0.0000ppmCを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+<div class="step" id="step2">
+<h2>③ イオン電流と感度の監査：炭素の質量流量から電流へ直線で進む</h2>
+<p>試料流量Q=30.0000 mL/minとモル体積Vm=24.0000 L/molから、100 ppmCの炭素のモル流量は2.0833×10⁻⁹ mol/s、炭素原子は1.2542×10¹⁵ 個/s、炭素の質量流量は25000.0000 pg/s（2.5000×10⁻⁸ g/s）です。イオン化と収集を合わせた効率η=2.0000×10⁻⁵（有効炭素原子あたり、モデル値）を掛けると電子は2.5083×10¹⁰ 個/s、イオン電流は4.0184 nA（厳密には4.01835 nA）です。感度は0.0402 nA/ppmC（厳密には0.0401835 nA/ppmC）であり、同じ100 ppmの分子ではエタン200 ppmCで8.0367 nA、プロパン300 ppmCで12.0551 nA、ベンゼン600 ppmCで24.1101 nA、メタノール70 ppmCで2.8128 nA、エタノール170 ppmCで6.8312 nA、ホルムアルデヒドとCOとCO2は0 nAです。帰還抵抗Rf=100.0000 MΩの電流電圧変換では100 ppmCの出力は0.4018 Vです。効率ηは本問のモデル値であり、実検出器の感度をこの値で決めるものではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>炭素流量（100 ppmC）</td><td>2.0833×10⁻⁹ mol/s、1.2542×10¹⁵ 個/s、25000.0000 pg/s</td><td>QとVmとppmCから</td></tr>
+<tr><td>電流と感度</td><td>I=4.0184 nA、感度0.0402 nA/ppmC、電子2.5083×10¹⁰ 個/s</td><td>η=2.0000×10⁻⁵はモデル値</td></tr>
+<tr><td>100 ppm分子の電流</td><td>エタン8.0367、プロパン12.0551、ベンゼン24.1101 nA</td><td>ppmCに比例</td></tr>
+<tr><td>出力電圧</td><td>100 ppmCで0.4018 V</td><td>Rf=100.0000 MΩ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flameIonizationDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③イオン電流と感度の監査。読み100.0000・200.0000・600.0000ppmC、電流4.0184・8.0367・24.1101nA、電圧0.4018・0.8037・2.4110V。"></svg>
+<script type="application/json" id="scene-flameIonizationDetectorAuditMap-readout">{"type": "flameIonizationDetectorAuditMap", "qMlMin": 30, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 2, "rfMohm": 100, "noiseNa": 0.0005, "quenchPpmC": 20000, "ecnMethane": 1, "ecnEthane": 2, "ecnPropane": 3, "ecnBenzene": 6, "ecnMethanol": 0.7, "ecnEthanol": 1.7, "ecnFormaldehyde": 0, "ecnCo": 0, "ecnCo2": 0, "h2MlMin": 30, "airMlMin": 300, "o2Frac": 0.21, "phase": "readout"}</script>
+<p>③ イオン電流と感度の監査を監査します。決め手は流量・モル体積・効率ηの順に単位をそろえることです。「感度は0.0402 nA/ppmCの直線モデル」という判定が監査点です。監査の手順は「ηがモデル値であることを言ったか」です。次の④では、混合物・炎の化学量論・質量流量を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：100 ppmCで電流は4.0184 nA、出力は0.4018 Vです。次の④では、混合物・炎の化学量論・質量流量を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 炭素2.0833×10⁻⁹mol/s、25000.0000pg/s、100ppmCで4.0184nA、感度0.0402nA/ppmC、出力0.4018Vを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+<div class="step" id="step3">
+<h2>④ 混合物・炎の化学量論・質量流量の監査：合計だけが見える</h2>
+<p>混合物では寄与がppmCで加わります。メタン40 ppmは40.0000、ベンゼン10 ppmは60.0000、エタノール20 ppmは34.0000 ppmCであり、合計は134.0000 ppmC、電流は5.3846 nAです。FID単体ではこの合計だけが見え、成分の内訳は同定できません。炎の側では水素燃料30.0000 mL/min、空気300.0000 mL/min、酸素分率0.2100から酸素供給は63.0000 mL/minであり、2H2+O2の化学量論で要る酸素は15.0000 mL/min、過剰比λ=4.2000です。空気を半分の150.0000 mL/minにしても酸素は31.5000 mL/min、λ=2.1000で、このモデルの範囲ではまだ過剰です。消炎のしきい値はこのモデルからは主張しません。FIDは質量流量型なので、同じppmでも流量Qが10%増えて33.0000 mL/minになると電流は4.4202 nAへ10%増え、モル体積が22.4000 L/mol（冷たく濃い側）では比24/22.4=1.0714で電流は4.3054 nAになります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>混合物</td><td>40.0000+60.0000+34.0000=134.0000 ppmC、I=5.3846 nA</td><td>成分は同定できない</td></tr>
+<tr><td>炎の化学量論</td><td>酸素供給63.0000、必要量15.0000 mL/min、λ=4.2000</td><td>空気半分でもλ=2.1000</td></tr>
+<tr><td>質量流量性</td><td>流量+10%で4.4202 nA、Vm22.4000で4.3054 nA</td><td>同じppmでも電流が変わる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flameIonizationDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④混合物・炎の化学量論・質量流量の監査。混合物の寄与40.0000・60.0000・34.0000ppmC、炎の流量30.0000・300.0000・63.0000mL/min、電流4.0184・4.4202・4.3054nA。"></svg>
+<script type="application/json" id="scene-flameIonizationDetectorAuditMap-stray">{"type": "flameIonizationDetectorAuditMap", "qMlMin": 30, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 2, "rfMohm": 100, "noiseNa": 0.0005, "quenchPpmC": 20000, "ecnMethane": 1, "ecnEthane": 2, "ecnPropane": 3, "ecnBenzene": 6, "ecnMethanol": 0.7, "ecnEthanol": 1.7, "ecnFormaldehyde": 0, "ecnCo": 0, "ecnCo2": 0, "h2MlMin": 30, "airMlMin": 300, "o2Frac": 0.21, "phase": "stray"}</script>
+<p>④ 混合物・炎の化学量論・質量流量の監査を監査します。決め手は寄与がppmCで加わることと、電流が濃度ではなく炭素の質量流量に比例することです。「合計134.0000 ppmCだけが見える」という判定が監査点です。監査の手順は「流量とVmの条件を言ったか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：混合物は134.0000 ppmC・5.3846 nA、炎のλは4.2000です。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 混合物134.0000ppmC・5.3846nA、酸素供給63.0000mL/min、λ4.2000、流量+10%で4.4202nAを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：ppmCと質量流量の取り違え</h2>
+<p>罠は8つです。①COとCO2は炭素を含んでもECNが0で、100 ppmでも読みは100.0000 ppmCではなく0.0000 ppmCです。②ベンゼン100 ppmの読みは100ではなく600.0000 ppmCです。③ppmCは分子ppmと常に等しいわけではなく、エタノール100 ppmは170.0000 ppmCです。④流量の変化は無関係ではなく、流量+10%で電流は4.0184 nAから4.4202 nAへ増えます。⑤FID単体で混合物の成分は同定できず、134.0000 ppmCという合計だけが分かります。同じ数でも意味が違います。⑥読みゼロはVOCゼロの証明にはならず、消炎や流量ゼロでは100 ppmCあっても読みは0.0000です。⑦高濃度では直線は続かず、クエンチのモデルでは50000 ppmCの見かけは14285.7143 ppmCです。⑧メタノールは炭素1個分まるごと応答せず、100 ppmで70.0000 ppmCです。これらが、PHのPIDがIPのしきい値でメタンを取りこぼすことと対照的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①COと②ベンゼン</td><td>0.0000 ppmCと600.0000 ppmC（100 ppm分子）</td><td>炭素の有無と炭素数は別</td></tr>
+<tr><td>③ppmCと④流量</td><td>エタノール170.0000 ppmC、流量+10%で4.4202 nA</td><td>分子ppmと質量流量</td></tr>
+<tr><td>⑤混合物と⑥ゼロ</td><td>合計134.0000 ppmCのみ、消炎で読み0.0000</td><td>同定不可と偽ゼロ</td></tr>
+<tr><td>⑦クエンチと⑧メタノール</td><td>見かけ14285.7143 ppmC、70.0000 ppmC</td><td>直線の破れとECNの割引</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flameIonizationDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は100.0000対0.0000、100.0000対600.0000、100.0000対170.0000、4.0184対4.4202、134.0000対134.0000、0.0000対100.0000、50000.0000対14285.7143、100.0000対70.0000。"></svg>
+<script type="application/json" id="scene-flameIonizationDetectorAuditMap-traps">{"type": "flameIonizationDetectorAuditMap", "qMlMin": 30, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 2, "rfMohm": 100, "noiseNa": 0.0005, "quenchPpmC": 20000, "ecnMethane": 1, "ecnEthane": 2, "ecnPropane": 3, "ecnBenzene": 6, "ecnMethanol": 0.7, "ecnEthanol": 1.7, "ecnFormaldehyde": 0, "ecnCo": 0, "ecnCo2": 0, "h2MlMin": 30, "airMlMin": 300, "o2Frac": 0.21, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手はECNの定義と質量流量性です。「見えない炭素と、ppmCの水増しを分ける」という判定が監査点です。監査の手順は「メタンをPHのPIDと混同していないか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：ベンゼンは600.0000 ppmC、COは0.0000 ppmCです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ CO0.0000ppmC、ベンゼン600.0000ppmC、エタノール170.0000ppmC、メタノール70.0000ppmC、クエンチ14285.7143ppmCを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界は小さく、ECNが支配的</h2>
+<p>ノイズσ=0.0005 nAと感度0.0402 nA/ppmCから、検出限界は3σ/感度=0.0373 ppmCです。ノイズ等価は0.0124 ppmC、ノイズが10倍では検出限界は0.3733 ppmCへ上がります。100 ppmC付近の不確かさのモデルとして、流量2%、校正とηが3%、ECNが5%を与えると、項は2.0000、3.0000、5.0000 ppmC、RSSは6.1644 ppmC、単純和は10.0000 ppmCです。検出限界が小さいことと、分子濃度へ換算した値の不確かさが小さいことは別であり、ECNが支配的です。ガス種が分からなければ、電流の精度が高くても分子ppmの不確かさは残ります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>検出限界</td><td>σ=0.0005 nAで0.0373 ppmC、ノイズ10倍で0.3733 ppmC</td><td>3σ/感度</td></tr>
+<tr><td>不確かさ項</td><td>流量2.0000、校正・η3.0000、ECN5.0000 ppmC</td><td>100 ppmC付近のモデル</td></tr>
+<tr><td>合成</td><td>RSS6.1644 ppmC、単純和10.0000 ppmC</td><td>独立とみなす、ECNが支配的</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flameIonizationDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項5.0000・3.0000・2.0000ppmC、RSS6.1644・単純和10.0000・最大項5.0000ppmC、検出限界0.0124・0.0373・0.3733ppmC。"></svg>
+<script type="application/json" id="scene-flameIonizationDetectorAuditMap-uncertainty">{"type": "flameIonizationDetectorAuditMap", "qMlMin": 30, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 2, "rfMohm": 100, "noiseNa": 0.0005, "quenchPpmC": 20000, "ecnMethane": 1, "ecnEthane": 2, "ecnPropane": 3, "ecnBenzene": 6, "ecnMethanol": 0.7, "ecnEthanol": 1.7, "ecnFormaldehyde": 0, "ecnCo": 0, "ecnCo2": 0, "h2MlMin": 30, "airMlMin": 300, "o2Frac": 0.21, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と換算値の不確かさを分けることです。「RSSは6.1644 ppmCでECNが支配的」という判定が監査点です。監査の手順は「ノイズの小ささを分子濃度の正確さと混同していないか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.0373 ppmC、RSSは6.1644 ppmCです。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 検出限界0.0373ppmC、RSS6.1644ppmC、単純和10.0000ppmC、ECNが支配的を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：電流からppmCへ直線で戻る</h2>
+<p>測定したイオン電流が2.0092 nA（厳密には2.009175 nA）であれば、感度0.0402 nA/ppmCで割って50.0000 ppmCへ戻ります。出力電圧で言えば、Rf=100.0000 MΩで0.2009 Vが同じ50.0000 ppmCに対応します。往復を確かめると、25 ppmCの電流は1.0046 nA、100 ppmCでは4.0184 nAであり、直線モデルの範囲では逆算は一意です。ただし戻った値はppmCであり、分子濃度にはECNで割る換算が別に要ります。ガス種がベンゼンと分かっていれば、50/6=8.3333 ppmが分子濃度です。ガス種が分からなければ、分子濃度は決まりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流から</td><td>2.0092 nAから50.0000 ppmC</td><td>感度0.0402 nA/ppmCで割る</td></tr>
+<tr><td>電圧から</td><td>0.2009 Vから50.0000 ppmC</td><td>Rf=100.0000 MΩ</td></tr>
+<tr><td>分子濃度へ</td><td>ベンゼンなら8.3333 ppm</td><td>ECN6.0000で割る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flameIonizationDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。電流2.0092・4.0184・1.0046nA、電圧0.2009・0.4018・0.1005V、読み50.0000・100.0000ppmCとベンゼン8.3333ppm。"></svg>
+<script type="application/json" id="scene-flameIonizationDetectorAuditMap-inverse">{"type": "flameIonizationDetectorAuditMap", "qMlMin": 30, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 2, "rfMohm": 100, "noiseNa": 0.0005, "quenchPpmC": 20000, "ecnMethane": 1, "ecnEthane": 2, "ecnPropane": 3, "ecnBenzene": 6, "ecnMethanol": 0.7, "ecnEthanol": 1.7, "ecnFormaldehyde": 0, "ecnCo": 0, "ecnCo2": 0, "h2MlMin": 30, "airMlMin": 300, "o2Frac": 0.21, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は感度で割る直線の逆算と、戻り値がppmCであることです。「2.0092 nAから50.0000 ppmCへ戻る」という判定が監査点です。監査の手順は「ECNで割る換算を忘れていないか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：2.0092 nAと0.2009 Vはどちらも50.0000 ppmCです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 2.0092nAから50.0000ppmC、ベンゼンなら8.3333ppmへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：クエンチとゼロ極限</h2>
+<p>高濃度のクエンチと飽和は、見出しの直線モデルとは別の変化の監査として、見かけppmC＝C/(1+C/20000.0000)のモデルで与えます。C=1000 ppmCでは見かけ952.3810、C=10000では6666.6667、C=50000では14285.7143 ppmCと、直線から下へずれます。見出しの直線モデルはCが20000.0000 ppmCより十分小さい範囲の近似です。効率ηが2倍になると100 ppmCの電流は8.0367 nAへ2倍になり、これはエタン100 ppmの電流と区別がつきません。校正が要る理由です。流量Q=0、または消炎でηが0へ近づくと、濃度によらず電流は0 nAであり、偽ゼロになります。濃度が0へ近づけば電流も0へ近づきます。空気を半分にしてもλ=2.1000で、このモデルの範囲では酸素はまだ過剰です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>クエンチ</td><td>1000で952.3810、10000で6666.6667、50000で14285.7143 ppmC</td><td>別モデルの変化の監査</td></tr>
+<tr><td>η2倍</td><td>100 ppmCで8.0367 nA</td><td>エタン100 ppmと縮退</td></tr>
+<tr><td>ゼロ極限</td><td>流量ゼロ・消炎・濃度ゼロで電流0 nA</td><td>偽ゼロに注意</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flameIonizationDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。クエンチの見かけ952.3810・6666.6667・14285.7143ppmC、電流8.0367・4.4202・4.3054nA、ゼロ極限0.0000・0.0000・0.0000nA。"></svg>
+<script type="application/json" id="scene-flameIonizationDetectorAuditMap-vary">{"type": "flameIonizationDetectorAuditMap", "qMlMin": 30, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 2, "rfMohm": 100, "noiseNa": 0.0005, "quenchPpmC": 20000, "ecnMethane": 1, "ecnEthane": 2, "ecnPropane": 3, "ecnBenzene": 6, "ecnMethanol": 0.7, "ecnEthanol": 1.7, "ecnFormaldehyde": 0, "ecnCo": 0, "ecnCo2": 0, "h2MlMin": 30, "airMlMin": 300, "o2Frac": 0.21, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は直線モデルが低濃度の近似であることと、ゼロ極限が偽ゼロになることです。「クエンチで見かけは14285.7143 ppmC」という判定が監査点です。監査の手順は「クエンチを別モデルと言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：η2倍で8.0367 nA、クエンチ50000 ppmCの見かけは14285.7143 ppmCです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ クエンチ952.3810・6666.6667・14285.7143ppmC、η2倍で8.0367nA、ゼロ極限で0nAを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+<div class="step" id="step8">
+<h2>⑨ 結論監査：ppmCと電流とECNが橋渡し量</h2>
+<p>結論を監査します。見出し値は100 ppmのメタンが100.0000 ppmC、炭素の質量流量25000.0000 pg/s、イオン電流4.0184 nA、感度0.0402 nA/ppmC、出力0.4018 V、検出限界0.0373 ppmCです。ベンゼン100 ppmは600.0000 ppmC・24.1101 nA、混合物は134.0000 ppmC・5.3846 nA、メタノールはECN0.7000、エタノールは1.7000、ホルムアルデヒドとCOとCO2はECN0で見えません。不確かさのRSSは6.1644 ppmCでECNが支配的です。FIDが直接与えるのはイオン電流とppmCの合計であり、分子濃度はECNの換算、成分の同定は別の分離手段で決まります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>読み</td><td>メタン100.0000、ベンゼン600.0000、混合物134.0000 ppmC</td><td>分子ppm×ECNの合計</td></tr>
+<tr><td>電流</td><td>メタン4.0184、ベンゼン24.1101、混合物5.3846 nA</td><td>感度0.0402 nA/ppmC</td></tr>
+<tr><td>ECN</td><td>メタノール0.7000、エタノール1.7000、ホルムアルデヒド0.0000</td><td>含酸素は割引、酸化済みは0</td></tr>
+</table>
+<svg class="fig" data-scene="scene-flameIonizationDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。読み100.0000・600.0000・134.0000ppmC、電流4.0184・24.1101・5.3846nA、ECN0.7000・1.7000・0.0000。"></svg>
+<script type="application/json" id="scene-flameIonizationDetectorAuditMap-conclusion">{"type": "flameIonizationDetectorAuditMap", "qMlMin": 30, "vmLmol": 24, "naE23": 6.02, "eE19": 1.602, "etaE5": 2, "rfMohm": 100, "noiseNa": 0.0005, "quenchPpmC": 20000, "ecnMethane": 1, "ecnEthane": 2, "ecnPropane": 3, "ecnBenzene": 6, "ecnMethanol": 0.7, "ecnEthanol": 1.7, "ecnFormaldehyde": 0, "ecnCo": 0, "ecnCo2": 0, "h2MlMin": 30, "airMlMin": 300, "o2Frac": 0.21, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はppmC・電流・ECNの再掲と往復の照合です。「ppmCと電流とECNが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：有効炭素数とppmC・イオン電流・質量流量を切り分けます。ECNが読みへの往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 100ppmCで4.0184nA、感度0.0402nA/ppmC、検出限界0.0373ppmC、RSS6.1644ppmCを確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：水素炎イオン化検出器（FID）を監査しました。②ECNとppmCでは、読みが分子ppmではなくppmCであり、COとCO2は見えないことを見ました。③イオン電流と感度では、100 ppmCで4.0184 nA、感度0.0402 nA/ppmCの直線モデルを見ました。④混合物・炎・質量流量では、合計134.0000 ppmCだけが見え、流量が電流を動かすことを分けました。⑤罠では、ベンゼンの600.0000 ppmCなど8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.0373 ppmCとRSS6.1644 ppmCを分けました。⑦逆算では、2.0092 nAから50.0000 ppmCへ戻る往復を見ました。⑧変化では、クエンチと偽ゼロの極限を見ました。⑨結論監査では、見出し値を往復で確かめました。有効炭素数とppmC・イオン電流・質量流量を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="photoionization-gas-sensor-audit-map.html">組み合わせ問題PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PHとは違い、PHは光イオン化式ガスセンサ（PID）で光子エネルギーのしきい値（IP）が検出可否を決め、メタンは見えず、炎は要らない光イオン化型（ppm尺度）の監査で、本問は水素炎イオン化検出器（FID）で水素炎の中で有機炭素がイオン化し、メタンが見える一方でCOとCO2は見えず、読みはppmCで炭素の質量流量に比例する炎イオン化型の監査です。）</p>
+<p>前問：<a href="photoionization-gas-sensor-audit-map.html">組み合わせ問題PH：切り分けマップ第245問 光イオン化式ガスセンサ（PID）の監査——光子エネルギーとしきい値・イオン電流・応答係数を切り分ける：切り分けマップ→しきい値の監査→イオン電流と感度の監査→応答係数・湿度・汚れ・飽和の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboFlameIonizationDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
