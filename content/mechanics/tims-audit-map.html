@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題QB：切り分けマップ第265問 捕捉型イオンモビリティ分離（TIMS）の監査——ガス流と電界の捕捉・EeluteとCCS/z・蓄積dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・蓄積dutyの監査→捕捉・溶出・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題QB：切り分けマップ第265問 捕捉型イオンモビリティ分離（TIMS）の監査——ガス流と電界の捕捉・EeluteとCCS/z・蓄積dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・蓄積dutyの監査→捕捉・溶出・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+<p>捕捉型イオンモビリティ分離（TIMS）を監査します。設定は与件・モデル値として明記します。試料はモデル化合物（M=500.0000 g/mol）、量は1.0000 pmolが60.0000 sにわたって入るモデルとし、イオン化の割合は1.0000×10⁻⁴（モデル値）、透過率0.0500、検出効率0.5000、利得1.0000×10⁶、背景10.0000 counts/s（モデル値）とします。見出しイオンはm/z 500（z=1）で、同じm/zの異性体A・Bの衝突断面積CCSはA=140.0000 Å²、B=147.0000 Å²（モデル値）とします。捕捉は簡略モデルとして明記します。ガス流ug=40.0000 m/sがイオンを一方向へ押し、軸電界Eが逆らいます。K×E≧ugの間は捕捉され、Eを下げるランプでE=ug/Kに達したときに溶出します。ランプはE=12000.0000 V/mから8000.0000 V/mまで100.0000 msの走査で下げ（40.0000 V/m per ms）、緩衝ガスはN2、温度T=300.0000 K、圧力P=4000.0000 Paです。蓄積dutyは50.0000%（前の走査が溶出している間に蓄積する簡略化したモデル値）、ピーク幅はFWHM_E=100.0000 V/m（モデル値）、捕捉容量は1.0000×10⁶電荷（モデル値）とします。移動度はMason-Schampの式K0=(3ze/(16N0))×√(2π/(μkBT))/CCSで与え、N0=2.6868×10²⁵ /m³（273.15 K、101325 Pa）、換算質量はμ=26.5152 Da（500とN2の28）です。実際の移動度はK=K0×(101325/P)×(T/273.15)、溶出電界はEelute=ug/Kです。Eeluteが運ぶのはm/z単独ではなくCCS/z（形）であり、ug・P・Tを固定して初めて成り立ちます。溶出時刻がEeluteを運ぶのはランプを固定して初めて成り立ちます。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、u=1.6605×10⁻²⁷ kg、kB=1.380649×10⁻²³ J/Kを使います。求めるものは、(1) 試料・イオン化、(2) counts・蓄積duty、(3) 捕捉・溶出・分解能、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、tBは<strong>45.3827 ms</strong>、tAは<strong>57.5074 ms</strong>、countsは<strong>12545.8333 /s</strong>、電界分解能R_E Aは<strong>96.9971</strong>、検出限界は<strong>378.0870 fg</strong>です。核心は、<strong>EeluteはCCS/zを運び、溶出時刻はEeluteを運び、countsは量を運ぶのであり、量はイオン化率・透過率・蓄積dutyの固定をして初めて得られる</strong>という切り分けです。QAとは違い、QAのDTIMSでは小さいCCSのAが先に着きました（tA=4.8499 ms、tB=5.0923 ms）。本問のTIMSでは大きいCCSで移動度の小さいBが、保持に高い電界を要するため先に溶出します（tB=45.3827 ms、tA=57.5074 ms、順序が逆転）。countsの鎖はQAと同じイオン化・透過・検出でも、蓄積duty50.0000%によりQAのgate duty0.4000%の125.0000倍、100.3667 /sから12545.8333 /sになり、検出限界も47260.8750 fgから378.0870 fgへ125.0000倍良くなります。ただしTIMS単独では精密質量は得られず、TIMSの後にMSが必要です。本問で新しく橋渡し量になるのはCCS/zが決める溶出電界Eeluteと溶出時刻です。</p>
+<p>取り違えやすいのは3つです。1つ目は、<strong>「QAと同じく小さいCCSが先に出る」</strong>という思い込みです。TIMSでは大きいCCSのBが先に溶出します。2つ目は、<strong>「K0がそのままK」</strong>という読みです。P・T補正を落とすとEeluteは27.8213倍高くなります。3つ目は、<strong>「蓄積してもcountsはgate型と同じ」</strong>という思い込みです。蓄積duty50.0000%でcountsはQAの125.0000倍になります。</p>
+<p><strong>モデルの明記：</strong>流入時間、イオン化率、透過率、CCS、ガス流・ランプ・圧力・温度・蓄積duty・ピーク幅・捕捉容量、背景の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はイオンの形と電荷分布、緩衝ガスの湿度、電界の形、空間電荷などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>量とイオン化</td><td>分子6.0220×10¹¹個、イオン6.0220×10⁷個</td><td>量とイオン化を分ける</td></tr>
+<tr><td>counts</td><td>12545.8333 /s、duty50.0000%</td><td>countsが量を運ぶ</td></tr>
+<tr><td>溶出</td><td>tB=45.3827 ms、tA=57.5074 ms</td><td>CCS/zがEeluteを決める</td></tr>
+<tr><td>分解能と検出限界</td><td>R_E A=96.9971、378.0870 fg</td><td>別の量</td></tr>
+</table>
+<p>土台になっている問題：<a href="ion-mobility-audit-map.html">組み合わせ問題QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（QAとは違い、QAのDTIMSでは小さいCCSのAが先に着きました（tA=4.8499 ms、tB=5.0923 ms）。本問のTIMSでは大きいCCSで移動度の小さいBが、保持に高い電界を要するため先に溶出します（tB=45.3827 ms、tA=57.5074 ms、順序が逆転）。countsの鎖はQAと同じイオン化・透過・検出でも、蓄積duty50.0000%によりQAのgate duty0.4000%の125.0000倍、100.3667 /sから12545.8333 /sになり、検出限界も47260.8750 fgから378.0870 fgへ125.0000倍良くなります。ただしTIMS単独では精密質量は得られず、TIMSの後にMSが必要です。本問で新しく橋渡し量になるのはCCS/zが決める溶出電界Eeluteと溶出時刻です。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で試料・イオン化を監査します。③でcounts・蓄積dutyを監査します。④で捕捉・溶出・分解能を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。Eeluteと溶出時刻とcountsとdutyという橋渡し量が8つの監査をつなぎます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>スライス</td><td>量の制約</td><td>解くこと</td></tr>
+<tr><td>②試料・イオン化の監査</td><td>流入とイオン化率で決まる監査モデル</td><td>分子6.0220×10¹¹個</td></tr>
+<tr><td>③counts・蓄積の監査</td><td>透過率と蓄積duty</td><td>12545.8333 /s</td></tr>
+<tr><td>④捕捉・溶出・Rの監査</td><td>固定ug・P・T・ランプとCCS</td><td>tB=45.3827 ms</td></tr>
+<tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>269857.9390対9699.7050</td></tr>
+<tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS7.4025%</td></tr>
+<tr><td>⑦逆算測定</td><td>ug・P・Tとイオン化率を固定</td><td>CCS140.0000 Å²</td></tr>
+<tr><td>⑧変化と極限の監査</td><td>ug・P・T・走査・背景</td><td>ug80でEelute19399.4101 V/mはランプ外</td></tr>
+<tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界378.0870 fg</td></tr>
+</table>
+<svg class="fig" data-scene="scene-timsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。分子6.0220×10¹¹、counts/s12545.8333、tB45.3827、罠269857.9390、RSS7.4025、逆算CCS140.0000、ug80でE19399.4101、検出限界378.0870と橋渡し量の棒（counts/s・E溶出B・R_E A・RSS）と捕捉部ug=40.0000m/s。"></svg>
+<script type="application/json" id="scene-timsAuditMap-map">{"type": "timsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ug": 40, "Estart": 12000, "Eend": 8000, "scanMs": 100, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.5, "fwhmE": 100, "capacity": 1000000, "measE": 9699.705, "measCountsSec": 12000, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 試料・イオン化の監査：量とイオン化を分ける</h2>
+<p>試料はモデル化合物（M=500.0000 g/mol）とし、量を1.0000 pmolが60.0000 sにわたって入るモデルとすると、分子数は6.0220×10¹¹個です。イオン化の割合1.0000×10⁻⁴（モデル値）を掛けるとイオンは総数6.0220×10⁷個、流入時間で割って1.0037×10⁶個/sとなります。見出しイオンはm/z 500（z=1）で、異性体A・Bは同じm/zでもCCSがA=140.0000 Å²、B=147.0000 Å²と違います（モデル値）。捕捉の簡略モデルではガス流ug=40.0000 m/sがイオンを一方向へ押し、軸電界Eが逆らいます。K×E≧ugの間は捕捉され、Eを下げるランプでE=ug/Kに達したときに溶出します。ランプはE=12000.0000 V/mから8000.0000 V/mまで100.0000 msの走査で下げ（40.0000 V/m per ms）、緩衝ガスN2、T=300.0000 K、P=4000.0000 Paです。ここまでの鎖が決めるのは「どれだけの試料が、どれだけイオンになり、どんな形で捕捉部へ入るか」だけであり、検出器に何counts届くかは次の透過・検出と蓄積dutyが担います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>試料量</td><td>分子6.0220×10¹¹個</td><td>1.0000 pmol、60.0000 s流入</td></tr>
+<tr><td>イオン化</td><td>イオン6.0220×10⁷個、1.0037×10⁶個/s</td><td>イオン化率1.0000×10⁻⁴</td></tr>
+<tr><td>異性体と捕捉</td><td>m/z 500、CCS A=140.0000 Å²、B=147.0000 Å²、ug=40.0000 m/s</td><td>Eは12000.0000から8000.0000 V/mへ</td></tr>
+</table>
+<svg class="fig" data-scene="scene-timsAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②試料・イオン化の監査。分子・イオン総数・イオン/s、m/z・CCS A・CCS B、ug・E開始・E終了。"></svg>
+<script type="application/json" id="scene-timsAuditMap-relation">{"type": "timsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ug": 40, "Estart": 12000, "Eend": 8000, "scanMs": 100, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.5, "fwhmE": 100, "capacity": 1000000, "measE": 9699.705, "measCountsSec": 12000, "phase": "relation"}</script>
+<p>② 試料・イオン化の監査を監査します。決め手は量とイオン化を分けることです。「イオンは1.0037×10⁶個/s」という判定が監査点です。監査の手順は「流入時間とイオン化率を固定したか」です。次の③では、counts・蓄積dutyを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：試料分子は6.0220×10¹¹個、イオンは1.0037×10⁶個/sです。次の③では、counts・蓄積dutyを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10¹¹個、イオン6.0220×10⁷個・1.0037×10⁶個/s、CCS A=140.0000Å²、B=147.0000Å²を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ counts・蓄積dutyの監査：countsは量、ただしdutyの固定が前提</h2>
+<p>イオン1.0037×10⁶個/sに透過率0.0500と検出効率0.5000を掛けると25091.6667 /sとなり、これはQAと同じ鎖の連続源の値です。TIMSの蓄積モデルでは前の走査が溶出している間に次のイオンを蓄積でき、dutyは50.0000%（簡略化したモデル値として明記）なので、countsは12545.8333 /s、QAの100.3667 /sの125.0000倍です。異性体が等分なら各6272.9167 /sです。利得1.0000×10⁶での電流は2009.8425 pA、ショットノイズは1 sで0.8928%、60.0000 sで0.1153%です。1走査あたりは1254.5833 counts、60.0000 sで600.0000走査、総数は752750.0000 countsです。背景は10.0000 counts/s（モデル値）です。捕捉容量のモデル1.0000×10⁶電荷に対して、100.0000 ms周期に入るイオンは5018.3333個で容量の0.5018%にすぎず、容量に達する量は199.2693 pmol（モデル値）です。それを超えると蓄積が飽和し、countsは量に比例しなくなります（定性的な置き方）。countsだけでは量は決まらず、イオン化率・透過率・蓄積dutyを固定して初めて量が得られます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>12545.8333 /s、異性体各6272.9167 /s、電流2009.8425 pA</td><td>ショット0.8928%（1 s）、0.1153%（60 s）</td></tr>
+<tr><td>蓄積duty</td><td>50.0000%、QAの125.0000倍</td><td>連続源25091.6667 /sの半分</td></tr>
+<tr><td>走査と容量</td><td>1254.5833 counts/走査、600.0000走査、総752750.0000 counts</td><td>周期イオン5018.3333個、容量比0.5018%</td></tr>
+</table>
+<svg class="fig" data-scene="scene-timsAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③counts・蓄積dutyの監査。counts/s12545.8333・異性体各6272.9167・背景10.0000、duty50.0000・1254.5833counts/走査・600.0000走査、総752750.0000・周期イオン5018.3333・容量比0.5018。"></svg>
+<script type="application/json" id="scene-timsAuditMap-readout">{"type": "timsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ug": 40, "Estart": 12000, "Eend": 8000, "scanMs": 100, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.5, "fwhmE": 100, "capacity": 1000000, "measE": 9699.705, "measCountsSec": 12000, "phase": "readout"}</script>
+<p>③ counts・蓄積dutyの監査を監査します。決め手はcountsと量をdutyで分けることです。「countsは12545.8333 /s」という判定が監査点です。監査の手順は「透過率とdutyを固定したか」です。次の④では、捕捉・溶出・分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：countsは12545.8333 /s、dutyは50.0000%です。次の④では、捕捉・溶出・分解能を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ counts12545.8333/s、duty50.0000%、電流2009.8425pA、総752750.0000countsを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 捕捉・溶出・分解能の監査：EeluteはCCS/z、溶出時刻はEeluteを運ぶ</h2>
+<p>Mason-Schampの式K0=(3ze/(16N0))×√(2π/(μkBT))/CCSにN0=2.6868×10²⁵ /m³、μ=26.5152 Daを入れると、K0はAで1.4823 cm²/V/s、Bで1.4117 cm²/V/sです。P・T補正K=K0×(101325/P)×(T/273.15)を掛けるとKはAで4.1238×10⁻³ m²/Vs、Bで3.9275×10⁻³ m²/Vsです。溶出電界Eelute=ug/KはAで9699.7050 V/m、Bで10184.6903 V/m、差は484.9853 V/m（+5.0000%、CCSの比そのもの）です。EeluteがCCS/zを運ぶのはug・P・Tを固定して初めて成り立ちます。大きいCCSほど衝突が多く移動度が小さいので、ガス流に逆らって保持するには高い電界が要ります。ランプを下げていくと高いEeluteのBが先に溶出し、溶出時刻はBで45.3827 ms、Aで57.5074 ms、差は12.1246 msです。QAのDTIMSでAが先に着いたのとは順序が逆転します。ピーク幅のモデルFWHM_E=100.0000 V/mは時間換算でFWHM_t=2.5000 ms、異性体の間隔は4.8499 FWHMあり、このモデルでは分離できます。電界分解能R_E=Eelute/FWHM_EはAで96.9971、Bで101.8469です。なおz=2、m=1000、CCS=210.0000 Å²のイオンはμ=27.2374 Da、K0=1.9500 cm²/V/s、K=5.4251×10⁻³ m²/Vs、Eelute=7373.1861 V/mでランプ終了8000.0000 V/mより低く、この走査では溶出しません（ランプを延長すれば115.6703 ms）。Aと同じm/z 500でもEeluteは違います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>K0とK</td><td>K0 A=1.4823、B=1.4117 cm²/V/s、K A=4.1238×10⁻³ m²/Vs</td><td>K0はCCS/z、KはP・T補正後</td></tr>
+<tr><td>溶出電界と時刻</td><td>Eelute A=9699.7050、B=10184.6903 V/m、tB=45.3827 ms、tA=57.5074 ms</td><td>差484.9853 V/m、12.1246 ms、Bが先</td></tr>
+<tr><td>分解能</td><td>FWHM_E=100.0000 V/m、FWHM_t=2.5000 ms、R_E A=96.9971、B=101.8469</td><td>間隔4.8499 FWHMで分離できる</td></tr>
+</table>
+<svg class="fig" data-scene="scene-timsAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④捕捉・溶出・分解能の監査。tB45.3827・tA57.5074・dt12.1246ms、E溶出B10184.6903・A9699.7050・dE484.9853V/m、K0 A1.4823・B1.4117・z2 1.9500。"></svg>
+<script type="application/json" id="scene-timsAuditMap-stray">{"type": "timsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ug": 40, "Estart": 12000, "Eend": 8000, "scanMs": 100, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.5, "fwhmE": 100, "capacity": 1000000, "measE": 9699.705, "measCountsSec": 12000, "phase": "stray"}</script>
+<p>④ 捕捉・溶出・分解能の監査を監査します。決め手はEeluteのCCS/z選択と溶出時刻のEelute選択を分けることです。「Bが先に溶出し、異性体は分離できる」という判定が監査点です。監査の手順は「ug・P・Tとランプを固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：tBは45.3827 ms、tAは57.5074 ms、R_E Aは96.9971です。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ K0 A=1.4823cm²/V/s、Eelute A=9699.7050V/m、B=10184.6903V/m、tB=45.3827ms、tA=57.5074msを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：順序・P・T・duty・CCS・電荷の取り違え</h2>
+<p>罠は8つです。①QAと同じくAが先と読むと誤りで、TIMSではBが先に溶出します（57.5074 msではなく45.3827 msが先）。②EeluteはCCSに比例するのに逆比例と読むとBのEeluteを9237.8143 V/mと予測しますが、正しくは10184.6903 V/mです。③P・T補正を落としてK0をそのままKと読むとEelute=269857.9390 V/mと27.8213倍高く、ランプの範囲のはるか外です。K0は基準状態の値であり、Kではありません。④蓄積dutyを無視してQAのgate読みをするとcountsは100.3667 /sと125.0000分の1に読み、逆に連続源のまま読むと25091.6667 /sと2.0000倍に読みます。正しくは12545.8333 /sです。⑤m/zだけで読むと異性体A・Bの差は0.0000 V/mですが、TIMSでは484.9853 V/mあります。⑥同じm/zなら同じEeluteと読むと、z=2・m=1000・CCS=210.0000 Å²のイオンを9699.7050 V/mと読みますが、正しくは7373.1861 V/mでランプ終了8000.0000 V/mより低く、この走査では溶出しません。⑦背景を無視すると検出限界は0.0000 counts/sと読みますが、正しくは9.4868 counts/sです。⑧TIMSだけで精密質量が得られると読むと誤りで、R_E=96.9971は質量分解能（セクター型の例20000.0000）とは別物であり、CCSだけでは質量や分子式の同定にはなりません。TIMSの後にMSが必要です。補足として、容量199.2693 pmol（モデル値）を超えてもcountsが比例し続けると読むのも誤りで、蓄積が飽和します。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①②順序と比例</td><td>先は57.5074ではなく45.3827 ms、Bは9237.8143ではなく10184.6903 V/m</td><td>EeluteはCCSに比例、Bが先</td></tr>
+<tr><td>③④P・Tとduty</td><td>Eeluteは269857.9390ではなく9699.7050 V/m、countsは100.3667ではなく12545.8333 /s</td><td>補正とdutyを落とさない</td></tr>
+<tr><td>⑤⑥⑦⑧m/zと電荷と背景と精密質量</td><td>差0.0000ではなく484.9853 V/m、z2は7373.1861 V/mで走査外</td><td>検出限界9.4868 counts/s、R_E96.9971は質量Rではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-timsAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は57.5074対45.3827、9237.8143対10184.6903、269857.9390対9699.7050、100.3667対12545.8333、0.0000対484.9853、9699.7050対7373.1861、0.0000対9.4868、96.9971対20000.0000。"></svg>
+<script type="application/json" id="scene-timsAuditMap-traps">{"type": "timsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ug": 40, "Estart": 12000, "Eend": 8000, "scanMs": 100, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.5, "fwhmE": 100, "capacity": 1000000, "measE": 9699.705, "measCountsSec": 12000, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は順序・P・T・duty・CCS・電荷の切り分けです。「EeluteはCCS/z、溶出時刻はEelute」という判定が監査点です。監査の手順は「補正とdutyと電荷を固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：tBは45.3827 ms、countsは12545.8333 /sです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ Bが先に溶出、P・T補正で27.8213倍、dutyで125.0000倍、EeluteはCCSに比例を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は12545.8333 counts/s per pmolです。検出限界は背景10.0000 counts/s、1 sで3√背景から9.4868 counts/s、量換算で0.000756 pmol=0.7562 fmol、質量換算で378.0870 fgです（モデル値）。蓄積dutyの分だけ、QAの47260.8750 fgより125.0000倍良くなります。1.0000 pmol付近の不確かさとして、校正・ug・P・T項2.0000%、イオン化項5.0000%、透過項3.0000%、ショット0.8928%、duty・蓄積項4.0000%を置くと、RSSは7.4025%、単純和14.8928%ではなく、最大の項はイオン化の項です。検出限界が決まることは、読みがその精度で決まることを意味しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>12545.8333 counts/s per pmol、378.0870 fg</td><td>9.4868 counts/sが限界、QAの47260.8750 fgより125.0000倍良い</td></tr>
+<tr><td>不確かさ項</td><td>イオン化5.0000%、duty4.0000%</td><td>透過3.0000%、校正2.0000%、ショット0.8928%</td></tr>
+<tr><td>RSS</td><td>7.4025%</td><td>単純和14.8928%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-timsAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項5.0000・4.0000・3.0000%、RSS7.4025・単純和14.8928・ショット0.8928%、検出限界9.4868counts/s・0.7562fmol・378.0870fg。"></svg>
+<script type="application/json" id="scene-timsAuditMap-uncertainty">{"type": "timsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ug": 40, "Estart": 12000, "Eend": 8000, "scanMs": 100, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.5, "fwhmE": 100, "capacity": 1000000, "measE": 9699.705, "measCountsSec": 12000, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは7.4025%でイオン化項が最大」という判定が監査点です。監査の手順は「3√背景を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は378.0870 fg、RSSは7.4025%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度12545.8333counts/s per pmol、検出限界9.4868counts/s・378.0870fg、RSS7.4025%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：EeluteからCCSへ、countsから量へ</h2>
+<p>測定した溶出電界が9699.7050 V/m（表示値、厳密なモデル値で計算）であれば、K=ug/E=4.1238×10⁻³ m²/Vsへ、P・T補正を戻してK0=1.4823 cm²/V/sへ、さらにMason-Schampを逆に解いてCCS=140.0000 Å²へ戻ります。測定したcountsが12000.0000 /sであれば、量は0.9565 pmolへ戻ります。往復を確かめると、基準のEelute=9699.7050 V/mからCCS140.0000 Å²へ、counts12545.8333 /sから1.0000 pmolへ戻ります。ただしug・P・Tと緩衝ガス、イオン化率・透過率・蓄積dutyの鎖を固定しなければ戻った値は決まりません。逆算はEeluteとcountsを別々に使うことであり、countsからCCSやm/zを読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Eeluteから</td><td>9699.7050 V/mからK=4.1238×10⁻³ m²/Vs、K0=1.4823 cm²/V/s</td><td>CCS=140.0000 Å²へ戻る</td></tr>
+<tr><td>countsから</td><td>12000.0000 /sから0.9565 pmol</td><td>イオン化率とdutyの鎖を固定</td></tr>
+<tr><td>往復</td><td>基準counts12545.8333 /sから1.0000 pmol</td><td>背景10.0000 counts/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-timsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。測定E9699.7050V/m・K4.1238・K0 1.4823、測定counts12000.0000・基準12545.8333・背景10.0000 /s、逆算CCS140.0000・量0.9565pmol・m/z500。"></svg>
+<script type="application/json" id="scene-timsAuditMap-inverse">{"type": "timsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ug": 40, "Estart": 12000, "Eend": 8000, "scanMs": 100, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.5, "fwhmE": 100, "capacity": 1000000, "measE": 9699.705, "measCountsSec": 12000, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手はEeluteとcountsを別々に使うことです。「9699.7050 V/mからCCS140.0000 Å²へ戻る」という判定が監査点です。監査の手順は「ug・P・Tとイオン化率を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：Eelute9699.7050 V/mはCCS140.0000 Å²、12000.0000 /sは0.9565 pmolです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 9699.7050V/mからCCS140.0000Å²、12000.0000/sから0.9565pmolへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：ガス流・圧力・温度・走査・背景</h2>
+<p>ugを80.0000 m/sにするとEelute Aは19399.4101 V/mでランプ開始12000.0000 V/mより高く、このランプでは捕捉できません。ugを20.0000 m/sにするとEelute Aは4849.8525 V/mでランプ終了8000.0000 V/mより低く、この走査では溶出しません。ランプ範囲外の値を物理的な溶出時刻として読んではいけません。Pを8000.0000 PaにするとKが半分になりEelute Aは同じ19399.4101 V/m、Pを2000.0000 Paにすると4849.8525 V/mとなります。Tを350.0000 Kにする変化では、ここではK0を固定してP・T補正だけを変える置き方を明記し、K=4.8111×10⁻³ m²/Vs、Eelute Aは8314.0329 V/m、溶出時刻は92.1492 msです。Mason-Schampの√Tまで含めた完全な温度依存をこの表で主張してはいけません。走査を50.0000 msに速めるとdtは6.0623 ms、FWHM_tは1.2500 msで分離は4.8499 FWHMのまま、200.0000 msに遅くするとdtは24.2493 ms、FWHM_tは5.0000 msです。dutyを10.0000%にするとcountsは2509.1667 /sです。量を0へ近づけても背景10.0000 counts/sは残ります。これらは監査モデルであり、実際の応答はイオンの形、緩衝ガスの状態、空間電荷などでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>ugとPの変化</td><td>ug80・P8000でEelute19399.4101 V/mはランプ外、ug20・P2000で4849.8525 V/mもランプ外</td><td>範囲外を溶出時刻と読まない</td></tr>
+<tr><td>Tと走査の変化</td><td>T350でEelute8314.0329 V/m・t=92.1492 ms、走査50.0000 msでdt6.0623 ms</td><td>T変化はK0固定・補正だけと明記</td></tr>
+<tr><td>dutyと極限</td><td>duty10.0000%で2509.1667 /s、背景10.0000 counts/s</td><td>量0でも背景は残る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-timsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。E ug80 19399.4101・基準9699.7050・ug20 4849.8525V/m、dt走査50ms 6.0623・基準12.1246・200ms 24.2493ms、t T350 92.1492ms・duty10% 2509.1667/s・背景10.0000/s。"></svg>
+<script type="application/json" id="scene-timsAuditMap-vary">{"type": "timsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ug": 40, "Estart": 12000, "Eend": 8000, "scanMs": 100, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.5, "fwhmE": 100, "capacity": 1000000, "measE": 9699.705, "measCountsSec": 12000, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はランプ範囲内か範囲外かの区別です。「ug80でEelute19399.4101 V/mはランプ外」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：ug80でEelute Aは19399.4101 V/mでランプ外です。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ ug80でEelute19399.4101V/mはランプ外、T350でt=92.1492ms、背景10.0000counts/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：Eelute・溶出時刻・countsが橋渡し量</h2>
+<p>結論を監査します。見出し値は量1.0000 pmol、分子6.0220×10¹¹個、イオン6.0220×10⁷個、counts12545.8333 /s、異性体各6272.9167 /s、Eelute A=9699.7050 V/m、B=10184.6903 V/m、tB=45.3827 ms、tA=57.5074 ms、差12.1246 ms、R_E A=96.9971、検出限界378.0870 fgです。同じm/zの異性体は4.8499 FWHM離れて分離でき、大きいCCSのBが先に溶出する点はQAのDTIMSと対照的で、蓄積dutyによりcountsはQAの125.0000倍になりますが、TIMS単独では精密質量は得られません。不確かさのRSSは7.4025%でイオン化項が最大です。TIMSが直接与えるのは溶出電界Eelute（ランプを固定すれば溶出時刻）とcountsであり、CCSはug・P・Tと緩衝ガスの固定、量はイオン化率・透過率・蓄積dutyの固定をして初めて得られます。QAのドリフト時間とgate dutyの監査とは対照的に、ガス流と電界の捕捉・EeluteとCCS/z・蓄積dutyとcountsの監査が捕捉型イオンモビリティ分離の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>12545.8333 /s、異性体各6272.9167 /s</td><td>dutyの固定が前提</td></tr>
+<tr><td>溶出と分解能</td><td>tB=45.3827 ms、tA=57.5074 ms、R_E A=96.9971</td><td>ug・P・T・ランプの固定が前提</td></tr>
+<tr><td>不確かさと検出限界</td><td>RSS7.4025%、検出限界378.0870 fg</td><td>イオン化とdutyの固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-timsAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。counts/s12545.8333・異性体各6272.9167・背景10.0000、tB45.3827・tA57.5074・dt12.1246ms、R_E A96.9971・B101.8469・分離4.8499FWHM。"></svg>
+<script type="application/json" id="scene-timsAuditMap-conclusion">{"type": "timsAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.05, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "ug": 40, "Estart": 12000, "Eend": 8000, "scanMs": 100, "T": 300, "P": 4000, "ccsA": 140, "ccsB": 147, "dutyFrac": 0.5, "fwhmE": 100, "capacity": 1000000, "measE": 9699.705, "measCountsSec": 12000, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はEelute・溶出時刻・countsの再掲と往復の照合です。「Eelute・溶出時刻・countsが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：ガス流と電界の捕捉・EeluteとCCS/z・蓄積dutyとcountsを切り分けます。ug・P・Tとイオン化率・dutyの鎖の固定が量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ counts12545.8333/s、tB=45.3827ms、tA=57.5074ms、R_E A=96.9971、検出限界378.0870fg、RSS7.4025%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：捕捉型イオンモビリティ分離（TIMS）を監査しました。②試料・イオン化では、分子6.0220×10¹¹個とイオン1.0037×10⁶個/sを見ました。③counts・蓄積dutyでは、counts12545.8333 /sとQAの125.0000倍になることを分けました。④捕捉・溶出・分解能では、tB=45.3827 msとtA=57.5074 msとR_E A=96.9971、大きいCCSのBが先に溶出して異性体が分離できることを見ました。⑤罠では、順序・P・T・duty・CCSなど8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界378.0870 fgとRSS7.4025%を分けました。⑦逆算では、Eelute9699.7050 V/mからCCS140.0000 Å²へ戻る往復を見ました。⑧変化では、ガス流・圧力・温度・走査・背景と極限を見ました。⑨結論監査では、見出し値を往復で確かめました。ガス流と電界の捕捉・EeluteとCCS/z・蓄積dutyとcountsを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="ion-mobility-audit-map.html">組み合わせ問題QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（QAとは違い、QAのDTIMSでは小さいCCSのAが先に着きました（tA=4.8499 ms、tB=5.0923 ms）。本問のTIMSでは大きいCCSで移動度の小さいBが、保持に高い電界を要するため先に溶出します（tB=45.3827 ms、tA=57.5074 ms、順序が逆転）。countsの鎖はQAと同じイオン化・透過・検出でも、蓄積duty50.0000%によりQAのgate duty0.4000%の125.0000倍、100.3667 /sから12545.8333 /sになり、検出限界も47260.8750 fgから378.0870 fgへ125.0000倍良くなります。ただしTIMS単独では精密質量は得られず、TIMSの後にMSが必要です。本問で新しく橋渡し量になるのはCCS/zが決める溶出電界Eeluteと溶出時刻です。）</p>
+<p>前問：<a href="ion-mobility-audit-map.html">組み合わせ問題QA：切り分けマップ第264問 イオンモビリティ分離（DTIMS）の監査——CCS/zとMason-Schamp・ドリフト時間と拡散分解能・gate dutyとcountsを切り分ける：切り分けマップ→試料・イオン化の監査→counts・gate dutyの監査→ドリフト・CCS・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTimsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
