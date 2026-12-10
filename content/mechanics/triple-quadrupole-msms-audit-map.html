@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PT：切り分けマップ第257問 三連四重極質量分析計（MS/MS・MRM）の監査——Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分ける：切り分けマップ→ESI前駆体とQ1選択の監査→CIDフラグメント・Q3・counts・電流の監査→選択性（同重体・マトリクス・定性比・デューティ）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PT：切り分けマップ第257問 三連四重極質量分析計（MS/MS・MRM）の監査——Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分ける：切り分けマップ→ESI前駆体とQ1選択の監査→CIDフラグメント・Q3・counts・電流の監査→選択性（同重体・マトリクス・定性比・デューティ）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>三連四重極質量分析計（MS/MS・MRM）を監査します。設定は与件・モデル値として明記します。試料はカフェインC8H10N4O2（M=194.19 g/mol）、物質量流量は1.0000 fmol/s、前駆体イオン[M+H]+はm/z 195、定量生成物はm/z 138（中性損失57）、定性生成物はm/z 110（中性損失85）とします。ESIイオン化効率はη=1.0000×10⁻⁴ ions/分子、Q1透過率はTQ1=0.5000、CIDフラグメント分率はf138=0.4000、f110=0.1000、残存前駆体f195=0.2000（モデル値）、Q3透過率はTQ3=0.5000、検出器収率はε=0.5000、増倍器利得はG=1.0000×10⁵、背景は1.0000 counts/s（モデル値。MRMの二段フィルタで背景は低く保たれます）とします。衝突セルはN2ガス（28 u）、実験室衝突エネルギーは20.0000 eV（モデル値）とします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、u=1.661×10⁻²⁷ kgを使います。求めるものは、(1) ESI前駆体とQ1選択、(2) CIDフラグメント・Q3・counts・電流、(3) 選択性（同重体・マトリクス・定性比・デューティ）、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、信号は<strong>3011.0000 counts/s</strong>、信号陽極電流は<strong>48.2362 pA</strong>、合計は<strong>48.2522 pA</strong>、検出限界は<strong>0.1935 fg/s</strong>です。核心は、<strong>MRMが直接与えるのは選んだ遷移でのcountsと増倍された電流であり、試料流量は背景の引き算と、イオン化効率・透過率・フラグメント分率の固定をして初めて得られる</strong>という切り分けです。PSとは違い、PSは質量選択検出器（MSD）でEIイオン化と単一四重極のm/z選択、スキャン/SIMのデューティサイクル、フラグメントと同位体の監査であり、本問は三連四重極質量分析計（MS/MS・MRM）でQ1の前駆体選択からCIDを経てQ3の生成物選択へ進む二段フィルタ、定量/定性比、重心系エネルギーと実験室衝突エネルギーの切り分けの監査です。ただし両者ともcounts→利得→電流という検出の鎖は共通です。MSDの選択性が選んだ1つのm/zにどのイオンが入るかで決まるのとは対照的に、MRMの選択性は前駆体m/zと生成物m/zの両方を通過するかどうか、すなわち二段フィルタの積で決まります。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「前駆体m/zが合えば同定できる」</strong>という思い込みです。同じm/z 195の同重体AもQ1を通過し、MRM応答は301.1000 counts/sまで残ります。2つ目は、<strong>「入った分子はすべて数えられる」</strong>という思い込みです。全体収率は5.0000×10⁻⁶ counts/分子しかなく、収率1と仮定すると流量を5.0000×10⁻⁶ fmol/sと読みます。3つ目は、<strong>「実験室衝突エネルギーがそのまま内部エネルギーになる」</strong>という思い込みです。20.0000 eVのうち重心系エネルギーは2.5112 eVだけです。</p>
+
+<p><strong>モデルの明記：</strong>イオン化効率、透過率、フラグメント分率、検出器収率、利得、背景、衝突エネルギーの値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はイオン源の状態、チューニング、真空、汚れ、ピーク形状などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>信号（1.0000 fmol/s）</td><td>3011.0000 counts/s、信号電流48.2362 pA、合計48.2522 pA</td><td>背景を引いて比を取る</td></tr><tr><td>前駆体と生成物</td><td>前駆体60220.0000 /s、Q1通過30110.0000 /s、m/z138生成12044.0000 /s</td><td>ηとTQ1とf138が橋渡し</td></tr><tr><td>選択性</td><td>同重体A 301.1000 counts/s、定性比0.2500、漏れ100.0000 counts/s</td><td>二段フィルタの積で決まる</td></tr><tr><td>検出限界とRSS</td><td>0.1935 fg/s、RSS9.3446%</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="mass-selective-detector-audit-map.html">組み合わせ問題PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PSとは違い、PSは質量選択検出器（MSD）でEIイオン化と単一四重極のm/z選択、スキャン/SIMのデューティサイクル、フラグメントと同位体の監査であり、本問は三連四重極質量分析計（MS/MS・MRM）でQ1の前駆体選択からCIDを経てQ3の生成物選択へ進む二段フィルタ、定量/定性比、重心系エネルギーと実験室衝突エネルギーの切り分けの監査です。ただし両者ともcounts→利得→電流という検出の鎖は共通です。MSDの選択性が選んだ1つのm/zにどのイオンが入るかで決まるのとは対照的に、MRMの選択性は前駆体m/zと生成物m/zの両方を通過するかどうか、すなわち二段フィルタの積で決まります。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でESI前駆体とQ1選択を監査します。③でCIDフラグメント・Q3・counts・電流を監査します。④で選択性（同重体・マトリクス・定性比・デューティ）を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。前駆体と生成物とcountsという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr><tr><td>②ESI前駆体とQ1選択の監査</td><td>ηとTQ1で決まる監査モデル</td><td>前駆体60220.0000 /s</td><td>分子流量・前駆体</td></tr><tr><td>③CID・Q3・counts・電流の監査</td><td>f138とTQ3とεと利得</td><td>信号3011.0000 counts/s</td><td>生成物・counts</td></tr><tr><td>④選択性の監査</td><td>同重体とマトリクスとデューティ</td><td>同重体A 301.1000 counts/s</td><td>counts</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>1.000332対1.0000 fmol/s</td><td>counts・背景</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS9.3446%</td><td>counts</td></tr><tr><td>⑦逆算測定</td><td>背景を引いて収率を固定</td><td>1.6602 fmol/s</td><td>背景・counts</td></tr><tr><td>⑧変化と極限の監査</td><td>利得・透過率・衝突エネルギー</td><td>利得10倍で482.3622 pA</td><td>前駆体・counts</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.1935 fg/s</td><td>前駆体・生成物・counts</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tripleQuadrupoleMsmsAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。前駆体60220.0000、信号3011.0000、抑制100.0000、罠1.0003、RSS9.3446、逆算1.6602、利得10倍482.3622、検出限界0.1935と橋渡し量の棒（信号counts・信号I・DL・RSS）。"></svg>
+<script type="application/json" id="scene-tripleQuadrupoleMsmsAuditMap-map">{"type": "tripleQuadrupoleMsmsAuditMap", "ndotFmol": 1, "eta": 0.0001, "tq1": 0.5, "f138": 0.4, "f110": 0.1, "f195": 0.2, "tq3": 0.5, "epsDet": 0.5, "gain": 100000, "bg": 1, "mAnalyte": 194.19, "eLabEv": 20, "measTotCounts": 5000, "measTotPa": 50, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② ESI前駆体とQ1選択の監査：分子流量から前駆体イオンへ</h2>
+<p>試料はカフェインC8H10N4O2（M=194.19 g/mol）とし、物質量流量を1.0000 fmol/sとすると、質量流量は194.1900 fg/s、分子流量は6.0220×10⁸ /sです。ESIイオン化効率η=1.0000×10⁻⁴ ions/分子を掛けると前駆体イオン[M+H]+（m/z 195）は60220.0000 /sとなり、分子のほとんどはイオン化されません。Q1透過率TQ1=0.5000でQ1を通過するのは30110.0000 /s、棄却分率も0.5000です。Q1がm/z 195でΔm=1の単位分解能ならR=195.0000、Δm=0.5000ではR=390.0000です。ただしQ1は前駆体m/zしか見ていないので、同じm/z 195の同重体はQ1だけでは分けられません。前駆体を選ぶことが第一段の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分子と質量</td><td>分子6.0220×10⁸ /s、質量流量194.1900 fg/s</td><td>ndot×NAが橋渡し</td></tr><tr><td>前駆体とQ1</td><td>前駆体60220.0000 /s、Q1通過30110.0000 /s</td><td>ηとTQ1=0.5000</td></tr><tr><td>Q1分解能</td><td>R=195.0000・390.0000</td><td>Δm=1・0.5000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tripleQuadrupoleMsmsAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②ESI前駆体とQ1選択の監査。分子・前駆体イオン・Q1通過の流量、分率η・TQ1・棄却分率、Q1分解能195.0000・390.0000と前駆体m/z195。"></svg>
+<script type="application/json" id="scene-tripleQuadrupoleMsmsAuditMap-relation">{"type": "tripleQuadrupoleMsmsAuditMap", "ndotFmol": 1, "eta": 0.0001, "tq1": 0.5, "f138": 0.4, "f110": 0.1, "f195": 0.2, "tq3": 0.5, "epsDet": 0.5, "gain": 100000, "bg": 1, "mAnalyte": 194.19, "eLabEv": 20, "measTotCounts": 5000, "measTotPa": 50, "phase": "relation"}</script>
+<p>② ESI前駆体とQ1選択の監査を監査します。決め手は分子流量を前駆体イオン流量に直すことと、Q1透過を分けることです。「Q1通過は30110.0000 /s」という判定が監査点です。監査の手順は「ηとTQ1を固定したか」です。次の③では、CIDフラグメント・Q3・counts・電流を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：分子は6.0220×10⁸ /s、前駆体イオンは60220.0000 /s、Q1通過は30110.0000 /sです。次の③では、CIDフラグメント・Q3・counts・電流を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10⁸/s、前駆体60220.0000/s、Q1通過30110.0000/s、R=195.0000・390.0000を確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ CIDフラグメント・Q3・counts・電流の監査：生成物イオンから電流へ</h2>
+<p>衝突セルq2のCIDで、Q1通過30110.0000 /sから定量生成物m/z 138（中性損失57）が分率f138=0.4000で12044.0000 /s、定性生成物m/z 110（中性損失85）がf110=0.1000で3011.0000 /s、残存前駆体m/z 195がf195=0.2000で6022.0000 /s生じます（モデル値）。Q3透過率TQ3=0.5000でm/z 138の通過は6022.0000 /s、検出器収率ε=0.5000を掛けると信号は3011.0000 counts/sです。定性チャンネル195→110は752.7500 counts/sで比110/138は0.2500（定量/定性は4.0000）、Q3を195に設定した195→195は1505.5000 counts/sです。背景1.0000 counts/sを加えた合計は3012.0000 counts/s、信号対背景比S/Bは3011.0000、背景の割合は0.0332%です。利得G=1.0000×10⁵では陽極電流はcounts×G×eとなり、信号48.2362 pA、背景0.0160 pA、合計48.2522 pAです。全体収率は3011.0000/6.0220×10⁸=5.0000×10⁻⁶ counts/分子、つまり200000.0000分子に1 countしか得られません。Q3がm/z 138でΔm=1ならR=138.0000、Δm=0.5000ではR=276.0000です。CIDの運動学では、195 uのイオンとN2（28 u）の衝突で実験室衝突エネルギー20.0000 eVのうち重心系エネルギーはEcom=20.0000×28/223=2.5112 eV（分率0.125561）だけであり、内部励起に回せるのはこの部分です。20 eVのイオン速度は4.4479×10³ m/sです。測っているのは増倍された電流であり、利得が変われば電流は変わってもcountsは変わりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>CIDとQ3</td><td>m/z138生成12044.0000 /s、Q3通過6022.0000 /s、信号3011.0000 counts/s</td><td>f138とTQ3とε</td></tr><tr><td>定性と残存</td><td>定性752.7500 counts/s、比0.2500、195→195は1505.5000 counts/s</td><td>同定の照合</td></tr><tr><td>電流と収率</td><td>信号48.2362 pA、背景0.0160 pA、合計48.2522 pA</td><td>5.0000×10⁻⁶ counts/分子</td></tr><tr><td>CID運動学</td><td>Ecom=2.5112 eV、v=4.4479×10³ m/s</td><td>実験室20.0000 eVの0.125561</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tripleQuadrupoleMsmsAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③CID・Q3・counts・電流の監査。m/z138生成12044.0000・Q3通過6022.0000・信号3011.0000/s、counts3011.0000・1.0000・3012.0000/s、陽極電流48.2362・0.0160・48.2522pA。"></svg>
+<script type="application/json" id="scene-tripleQuadrupoleMsmsAuditMap-readout">{"type": "tripleQuadrupoleMsmsAuditMap", "ndotFmol": 1, "eta": 0.0001, "tq1": 0.5, "f138": 0.4, "f110": 0.1, "f195": 0.2, "tq3": 0.5, "epsDet": 0.5, "gain": 100000, "bg": 1, "mAnalyte": 194.19, "eLabEv": 20, "measTotCounts": 5000, "measTotPa": 50, "phase": "readout"}</script>
+<p>③ CIDフラグメント・Q3・counts・電流の監査を監査します。決め手はf138とTQ3とεと利得を順に分けることです。「信号3011.0000 counts/s、信号電流48.2362 pA」という判定が監査点です。監査の手順は「背景countsを引いたか」です。次の④では、選択性（同重体・マトリクス・定性比・デューティ）を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：信号3011.0000 counts/s、信号電流48.2362 pA、合計48.2522 pAです。次の④では、選択性（同重体・マトリクス・定性比・デューティ）を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ m/z138生成12044.0000/s、信号3011.0000・合計3012.0000counts/s、信号48.2362・合計48.2522pAを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 選択性（同重体・マトリクス・定性比・デューティ）の監査：二段フィルタの積</h2>
+<p>選択性は二段フィルタの積で決まります。等モル1.0000 fmol/sで同じ前駆体m/z 195でも、MRM応答はカフェイン3011.0000（相対1.0000）、同重体A（f138=0.0400）301.1000（0.1000）、同重体B（f138=0.0040）30.1100（0.0100）counts/sであり、前駆体m/zが違う非同重体は0.0000 counts/sでQ1に棄却されます。Q1だけでは同重体を分けられず、Q3の生成物フィルタが分けます。マトリクス干渉のモデルでは、単一四重極チャンネルで10000.0000 counts/sあるm/z 195の干渉も、f138=0.0040ならMRMへの漏れは100.0000 counts/sとなり、相対抑制は100.0000倍です。ただし100.0000 counts/sが定量138だけに加わると定性比は0.2500から0.2420へずれるので、定性比の監査が干渉を捕まえます。デューティサイクルでは、遷移数が1で実効3011.0000 counts/s（100.0000%）、2で1505.5000（50.0000%）、10で301.1000（10.0000%）、20で150.5500 counts/s（5.0000%）です。ピーク幅6.0000 s（モデル値）、滞留0.0500 s/遷移では、2遷移で周期0.1000 s・ピークあたり60.0000点、20遷移で周期1.0000 s・6.0000点となり、ピーク全体で集まるcounts（トップハットモデル）は1遷移18066.0000、2遷移9033.0000、10遷移1806.6000、20遷移903.3000です。質量流量が同じ194.1900 fg/sでは、カフェイン1.0000 fmol/sで3011.0000 counts/s、同じMの異性体モデル（f138=0.0400）も1.0000 fmol/sで301.1000 counts/sです。前駆体m/zだけでは化合物は同定できません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>等モルMRM応答</td><td>カフェイン3011.0000、同重体A 301.1000、同重体B 30.1100 counts/s</td><td>非同重体は0.0000</td></tr><tr><td>マトリクスと定性比</td><td>単一四重極10000.0000、MRM漏れ100.0000 counts/s</td><td>定性比0.2500→0.2420</td></tr><tr><td>デューティ</td><td>1遷移3011.0000、2遷移1505.5000、20遷移150.5500 counts/s</td><td>ピークあたり60.0000・6.0000点</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tripleQuadrupoleMsmsAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④選択性（MRM二段）の監査。等モル応答3011.0000・301.1000・30.1100counts/s、マトリクス10000.0000・漏れ100.0000・信号3011.0000counts/s、デューティ3011.0000・1505.5000・150.5500counts/s。"></svg>
+<script type="application/json" id="scene-tripleQuadrupoleMsmsAuditMap-stray">{"type": "tripleQuadrupoleMsmsAuditMap", "ndotFmol": 1, "eta": 0.0001, "tq1": 0.5, "f138": 0.4, "f110": 0.1, "f195": 0.2, "tq3": 0.5, "epsDet": 0.5, "gain": 100000, "bg": 1, "mAnalyte": 194.19, "eLabEv": 20, "measTotCounts": 5000, "measTotPa": 50, "phase": "stray"}</script>
+<p>④ 選択性（同重体・マトリクス・定性比・デューティ）の監査を監査します。決め手は前駆体フィルタと生成物フィルタとデューティを分けることです。「同重体Aは301.1000 counts/sまで落ちる」という判定が監査点です。監査の手順は「両方のm/zを通過したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：カフェイン3011.0000、同重体A 301.1000 counts/s、定性比は0.2500です。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ カフェイン3011.0000・同重体A 301.1000・同重体B 30.1100counts/s、漏れ100.0000counts/s、定性比0.2500を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：背景・収率・衝突エネルギーの取り違え</h2>
+<p>罠は8つです。①背景を無視して合計countsから流量を推定すると1.000332 fmol/sとなり、正しい1.0000 fmol/sを0.0332%過大評価します。②ηの鎖を無視して全体収率1と仮定すると流量は5.0000×10⁻⁶ fmol/sとなり、正しい1.0000 fmol/sとは200000.0000倍違います。③実験室衝突エネルギー20.0000 eVを内部エネルギーと読むのは誤りで、重心系エネルギーは2.5112 eVです。④衝突エネルギーが低すぎてf138=0.0400になると信号は301.1000 counts/sまで落ち、正しい3011.0000 counts/sの10分の1です。⑤衝突エネルギーが高すぎて過剰フラグメント化しf138=0.1000になると752.7500 counts/sです。⑥定量遷移だけで判定し定性比を見ないと、138への100.0000 counts/sの干渉が見えず3111.0000 counts/sと読みますが、正しい信号は3011.0000 counts/sです。⑦利得を10倍にするとcountsも10倍の30110.0000 counts/sになると思いますが、countsは3011.0000 counts/sのままです。⑧前駆体m/zだけで同定でき同重体Aも3011.0000 counts/sだと思いますが、実際は301.1000 counts/sです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①背景と②収率</td><td>1.000332ではなく1.0000 fmol/s、収率仮定で5.0000×10⁻⁶ fmol/s</td><td>背景を引く、鎖を掛ける</td></tr><tr><td>③④⑤衝突エネルギー</td><td>Ecomは2.5112 eV、CE低で301.1000、CE高で752.7500 counts/s</td><td>実験室エネルギーと分ける</td></tr><tr><td>⑥定量のみと⑦利得</td><td>干渉込み3111.0000 counts/s、countsは3011.0000 counts/sのまま</td><td>定性比を見る、利得は電流だけ</td></tr><tr><td>⑧前駆体のみ</td><td>同重体Aは301.1000 counts/s</td><td>m/z195だけでは同定できない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tripleQuadrupoleMsmsAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は1.0003対1.0000、5.0000×10⁻⁶対1.0000、20.0000対2.5112、301.1000対3011.0000、752.7500対3011.0000、3111.0000対3011.0000、30110.0000対3011.0000、3011.0000対301.1000。"></svg>
+<script type="application/json" id="scene-tripleQuadrupoleMsmsAuditMap-traps">{"type": "tripleQuadrupoleMsmsAuditMap", "ndotFmol": 1, "eta": 0.0001, "tq1": 0.5, "f138": 0.4, "f110": 0.1, "f195": 0.2, "tq3": 0.5, "epsDet": 0.5, "gain": 100000, "bg": 1, "mAnalyte": 194.19, "eLabEv": 20, "measTotCounts": 5000, "measTotPa": 50, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は背景・収率・衝突エネルギーの切り分けです。「背景を引かなければ1.000332 fmol/sと読む」という判定が監査点です。監査の手順は「ηと背景と定性比を固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：背景を引いて1.0000 fmol/s、全体収率は5.0000×10⁻⁶ counts/分子です。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 1.000332対1.0000fmol/s、収率仮定5.0000×10⁻⁶fmol/s、Ecom2.5112eV、定性比0.2500を確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は3011.0000 counts/s per fmol/s、電流換算で48.2362 pA per fmol/sです。1秒計数では合計3012.0000 countsのショットノイズはσ=54.8817 counts、信号対ノイズ比は54.8635、相対ショットノイズは1.8227%です。検出限界は背景のショットノイズ√1.0000の3倍から3.0000 counts/s、流量換算で0.000996 fmol/s、質量換算で0.1935 fg/sです。100秒計数では0.3000 counts/s、0.000100 fmol/sまで下がります。1.0000 fmol/s付近の不確かさとして、校正2.0000%、η/ESI 6.0000%、f138/CID 5.0000%、TQ1 3.0000%、TQ3 3.0000%、利得1.0000%、ショット1.8227%を置くと、RSSは9.3446%、単純和21.8227%ではなく、最大の項はη/ESIの項です。検出限界が小さいことは、読みがその精度で決まることを意味しません。ηのように信号そのものを動かす項が支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>3011.0000 counts/s per fmol/s、3.0000 counts/s、0.1935 fg/s</td><td>100秒で0.3000 counts/s</td></tr><tr><td>不確かさ項</td><td>η/ESI 6.0000%、f138/CID 5.0000%、TQ1・TQ3各3.0000%</td><td>校正2.0000%、ショット1.8227%、利得1.0000%</td></tr><tr><td>RSS</td><td>9.3446%</td><td>単純和21.8227%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tripleQuadrupoleMsmsAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項6.0000・5.0000・1.8227%、RSS9.3446・単純和21.8227・最大項6.0000%、検出限界3.0000・0.3000counts/s・σ54.8817。"></svg>
+<script type="application/json" id="scene-tripleQuadrupoleMsmsAuditMap-uncertainty">{"type": "tripleQuadrupoleMsmsAuditMap", "ndotFmol": 1, "eta": 0.0001, "tq1": 0.5, "f138": 0.4, "f110": 0.1, "f195": 0.2, "tq3": 0.5, "epsDet": 0.5, "gain": 100000, "bg": 1, "mAnalyte": 194.19, "eLabEv": 20, "measTotCounts": 5000, "measTotPa": 50, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは9.3446%でη/ESI項が最大」という判定が監査点です。監査の手順は「背景の平方根を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.1935 fg/s、RSSは9.3446%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度3011.0000counts/s per fmol/s、σ54.8817、検出限界3.0000counts/s・0.1935fg/s、RSS9.3446%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：背景を引いて収率の鎖を固定する</h2>
+<p>測定した合計が5000.0000 counts/sであれば、背景1.0000 counts/sを引いた信号は4999.0000 counts/s、感度3011.0000 counts/s per fmol/sで割ると流量は1.6602 fmol/sへ戻ります。測定した合計電流が50.0000 pAであれば、合計countsは3121.0986 counts/s、背景を引いた信号は3120.0986 counts/s（信号電流49.9840 pA）、流量は1.0362 fmol/sへ戻ります。往復を確かめると、基準の合計3012.0000 counts/sから背景を引いて1.0000 fmol/sへ戻ります。ただし背景を引かなければ過大に読み、ηとTQ1とf138とTQ3とεを固定しなければ戻った値は決まりません。逆算は背景の引き算と収率の鎖の固定であり、合計countsをそのまま流量と読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>countsから</td><td>合計5000.0000、信号4999.0000 counts/s</td><td>背景1.0000 counts/sを引く</td></tr><tr><td>電流から</td><td>合計50.0000 pA、合計3121.0986、信号3120.0986 counts/s</td><td>信号電流49.9840 pA</td></tr><tr><td>流量へ</td><td>1.6602 fmol/s、電流からは1.0362 fmol/s</td><td>収率の鎖の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tripleQuadrupoleMsmsAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。counts5000.0000・1.0000・4999.0000/s、電流から3121.0986・3120.0986・1.0000/s、流量1.6602・1.0362・1.0000fmol/s。"></svg>
+<script type="application/json" id="scene-tripleQuadrupoleMsmsAuditMap-inverse">{"type": "tripleQuadrupoleMsmsAuditMap", "ndotFmol": 1, "eta": 0.0001, "tq1": 0.5, "f138": 0.4, "f110": 0.1, "f195": 0.2, "tq3": 0.5, "epsDet": 0.5, "gain": 100000, "bg": 1, "mAnalyte": 194.19, "eLabEv": 20, "measTotCounts": 5000, "measTotPa": 50, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は背景を引くことと、収率の鎖の固定です。「合計5000.0000 counts/sから1.6602 fmol/sへ戻る」という判定が監査点です。監査の手順は「収率の鎖を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：合計5000.0000 counts/sは信号4999.0000 counts/sで1.6602 fmol/sです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 合計5000.0000counts/sから信号4999.0000counts/s、流量1.6602fmol/sへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：利得・透過率・衝突エネルギー・低流量極限</h2>
+<p>利得を10倍にすると信号電流は482.3622 pAになりますが、countsは3011.0000 counts/sのままです。TQ1を半分にするとcountsは1505.5000 counts/s、ηを10倍にすると30110.0000 counts/sです。衝突エネルギーを変えると、実験室10.0000 eVでEcom=1.2556 eV・v=3.1452×10³ m/s、40.0000 eVでEcom=5.0224 eV・v=6.2903×10³ m/sとなり、衝突ガスをAr（40 u）に変えると20.0000 eVでEcom=3.4043 eVです。逆に流量を0へ近づけるとcountsは背景1.0000 counts/sへ、合計電流は0.0160 pAへ近づきます。これらは監査モデルであり、実際の収率はイオン源の状態、チューニング、真空、汚れでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>利得</td><td>利得10倍で482.3622 pA、counts3011.0000 counts/sのまま</td><td>利得はcountsを変えない</td></tr><tr><td>半分と10倍</td><td>TQ1半分で1505.5000 counts/s、η10倍で30110.0000 counts/s</td><td>原因はcountsだけでは分からない</td></tr><tr><td>衝突と極限</td><td>Ecomは1.2556・2.5112・5.0224 eV、流量0で1.0000 counts/s・0.0160 pA</td><td>Arでは3.4043 eV</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tripleQuadrupoleMsmsAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。電流48.2362・482.3622・0.0160pA、counts3011.0000・30110.0000・1505.5000/s、Ecom1.2556・2.5112・5.0224eV。"></svg>
+<script type="application/json" id="scene-tripleQuadrupoleMsmsAuditMap-vary">{"type": "tripleQuadrupoleMsmsAuditMap", "ndotFmol": 1, "eta": 0.0001, "tq1": 0.5, "f138": 0.4, "f110": 0.1, "f195": 0.2, "tq3": 0.5, "epsDet": 0.5, "gain": 100000, "bg": 1, "mAnalyte": 194.19, "eLabEv": 20, "measTotCounts": 5000, "measTotPa": 50, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はcountsを変えるものと電流だけを変えるものの区別です。「利得10倍でもcountsは3011.0000 counts/s」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：利得10倍で482.3622 pA、TQ1半分で1505.5000 counts/sです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 利得10倍で482.3622pA、TQ1半分で1505.5000counts/s、η10倍で30110.0000counts/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：前駆体・生成物・countsが橋渡し量</h2>
+<p>結論を監査します。見出し値は試料1.0000 fmol/s、分子6.0220×10⁸ /s、前駆体イオン60220.0000 /s、Q1通過30110.0000 /s、信号3011.0000 counts/s、合計3012.0000 counts/s、信号電流48.2362 pA、合計48.2522 pA、検出限界0.1935 fg/sです。選択性は同重体Aで301.1000 counts/s、同重体Bで30.1100 counts/sと二段フィルタの積で決まり、定性比0.2500が同定を照合します。不確かさのRSSは9.3446%でη/ESI項が最大です。MRMが直接与えるのは選んだ遷移でのcountsと増倍された電流であり、試料流量は背景の引き算と、イオン化効率・透過率・フラグメント分率の固定をして初めて得られます。MSDの単一四重極によるm/z選択とは対照的に、Q1前駆体選択・CID・Q3生成物選択と定量/定性比の監査がMRMの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>信号3011.0000 counts/s、合計3012.0000 counts/s</td><td>背景1.0000 counts/sを引く</td></tr><tr><td>電流</td><td>信号48.2362 pA、合計48.2522 pA</td><td>背景0.0160 pA</td></tr><tr><td>不確かさと検出限界</td><td>RSS9.3446%、検出限界0.1935 fg/s</td><td>収率の鎖の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-tripleQuadrupoleMsmsAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。counts3011.0000・1.0000・3012.0000/s、電流48.2362・0.0160・48.2522pA、定量3011.0000・定性752.7500・残存1505.5000counts/s。"></svg>
+<script type="application/json" id="scene-tripleQuadrupoleMsmsAuditMap-conclusion">{"type": "tripleQuadrupoleMsmsAuditMap", "ndotFmol": 1, "eta": 0.0001, "tq1": 0.5, "f138": 0.4, "f110": 0.1, "f195": 0.2, "tq3": 0.5, "epsDet": 0.5, "gain": 100000, "bg": 1, "mAnalyte": 194.19, "eLabEv": 20, "measTotCounts": 5000, "measTotPa": 50, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は前駆体・生成物・countsの再掲と往復の照合です。「前駆体・生成物・countsが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分けます。背景の引き算と収率の鎖の固定が流量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 信号3011.0000counts/s、信号48.2362・合計48.2522pA、検出限界0.1935fg/s、RSS9.3446%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：三連四重極質量分析計（MS/MS・MRM）を監査しました。②ESI前駆体とQ1選択では、前駆体60220.0000 /sとQ1通過30110.0000 /sを見ました。③CID・Q3・counts・電流では、信号3011.0000 counts/sと信号電流48.2362 pAを分けました。④選択性では、同重体A 301.1000 counts/sと定性比0.2500、漏れ100.0000 counts/sを見ました。⑤罠では、背景・収率・衝突エネルギーなど8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.1935 fg/sとRSS9.3446%を分けました。⑦逆算では、合計5000.0000 counts/sから1.6602 fmol/sへ戻る往復を見ました。⑧変化では、利得・透過率・衝突エネルギーと低流量極限を見ました。⑨結論監査では、見出し値を往復で確かめました。Q1前駆体選択・CID・Q3生成物選択と定量/定性比を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="mass-selective-detector-audit-map.html">組み合わせ問題PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PSとは違い、PSは質量選択検出器（MSD）でEIイオン化と単一四重極のm/z選択、スキャン/SIMのデューティサイクル、フラグメントと同位体の監査であり、本問は三連四重極質量分析計（MS/MS・MRM）でQ1の前駆体選択からCIDを経てQ3の生成物選択へ進む二段フィルタ、定量/定性比、重心系エネルギーと実験室衝突エネルギーの切り分けの監査です。ただし両者ともcounts→利得→電流という検出の鎖は共通です。MSDの選択性が選んだ1つのm/zにどのイオンが入るかで決まるのとは対照的に、MRMの選択性は前駆体m/zと生成物m/zの両方を通過するかどうか、すなわち二段フィルタの積で決まります。）</p>
+<p>前問：<a href="mass-selective-detector-audit-map.html">組み合わせ問題PS：切り分けマップ第256問 質量選択検出器（MSD）の監査——EIイオン化・m/z選択・スキャン/SIMとフラグメント/同位体を切り分ける：切り分けマップ→EIイオン化とフラグメントの監査→m/z選択・counts・電流の監査→選択性（スキャン/SIM・フラグメント・同位体）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboTripleQuadrupoleMsmsAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
