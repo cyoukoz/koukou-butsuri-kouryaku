@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PY：切り分けマップ第262問 磁場セクター型質量分析（magnetic sector MS）の監査——連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける：切り分けマップ→試料・イオン化の監査→counts・走査滞留の監査→B走査・半径・分解能の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>磁場セクター型質量分析（magnetic sector MS）を監査します。設定は与件・モデル値として明記します。試料はモデル化合物（M=500.0000 g/mol）、量は1.0000 pmolが60.0000 sにわたって溶出するモデルとし、EI式イオン化の割合は1.0000×10⁻⁴（モデル値）、透過率0.1000、検出効率0.5000、利得1.0000×10⁶、背景10.0000 counts/s（モデル値）とします。見出しイオンはm/z 500（z=1）です。加速電圧V=8000.0000 Vで運動エネルギーはKE=zeV、セクター半径は固定r=0.3000 m（モデル形状）とし、r=√(2mV/(ze))/B、すなわち固定r・VではBは√(m/z)に比例しm/zはB²に比例し、固定B・Vではrは√(m/z)に比例します。B走査範囲は0.1000から1.4000 Tのモデルです。スリットは入口・出口とも30.0000 µmで、R=r/(s1+s2)=5000.0000というモデルとします。エネルギー広がりはdE=1.0000 eV（比較として10.0000 eV）のモデルで、dr/r=(1/2)dE/E、等価なdm/m=dE/Eとします。単一の磁場セクターだけではエネルギー収束はせず、二重収束では静電セクター（ESA）を加える、という点はモデル注記として定性的に置きます。同位体はM+1存在比0.2750、M+2存在比0.0378（モデル値）、走査は全走査10.0000 s・900チャンネル（モデル）とSIM滞留の比較、ヒステリシスのずれはdB=+0.0010 Tの罠とします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、u=1.6605×10⁻²⁷ kgを使います。求めるものは、(1) 試料・イオン化、(2) counts・走査滞留、(3) B走査・半径・分解能、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、B500は<strong>0.9599 T</strong>、countsは<strong>50183.3333 /s</strong>、Rは<strong>5000.0000</strong>、検出限界は<strong>94.5218 fg</strong>です。核心は、<strong>固定r・VではBが同定を運び、countsが量を運ぶのであり、量はイオン化率・透過率・走査滞留の固定をして初めて得られる</strong>という切り分けです。PXとは違い、PXはパルスレーザー脱離で主に単電荷イオンを作り、飛行時間tが√(m/z)に比例してm/z 1001でR=8052.7688に達し、スイートスポット不均一が橋渡し量になるのに対し、本問は連続ビームを固定半径r=0.3000 mで受け、Bを走査してm/zがB²に比例し、このモデルではスリットで決まるR=5000.0000（m/z 500）です。ただし両者とも√(m/z)則であることは共通で、PXでは変数がt、本問では変数がB（固定Bではr）です。本問で新しく橋渡し量になるのはヒステリシスとエネルギー広がりです。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「Bはm/zに比例する」</strong>という線形の習慣です。m/z 100で校正すると真の500を223.6068と読みます。2つ目は、<strong>「ヒステリシスは無視できる」</strong>という思い込みです。dB=+0.0010 Tのずれで真の500を501.0424と読みます。3つ目は、<strong>「全走査とSIMのcountsをそのまま比べられる」</strong>という思い込みです。滞留の違いで同じピークでも557.5926 countsと501833.3333 countsに分かれます。</p>
+
+<p><strong>モデルの明記：</strong>溶出時間、イオン化率、透過率、半径・スリット・走査範囲・エネルギー広がり・同位体・背景の式の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はイオン源の状態、磁場の履歴、スリットの汚れ、ピーク形状などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>量とイオン化</td><td>分子6.0220×10¹¹個、イオン6.0220×10⁷個</td><td>量とイオン化を分ける</td></tr><tr><td>counts</td><td>50183.3333 /s、全走査557.5926 counts</td><td>countsが量を運ぶ</td></tr><tr><td>B走査</td><td>B500=0.9599 T、m/zはB²に比例</td><td>Bが同定を運ぶ</td></tr><tr><td>分解能と検出限界</td><td>R=5000.0000、94.5218 fg</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="maldi-tof-audit-map.html">組み合わせ問題PX：切り分けマップ第261問 MALDI-TOF（マトリックス支援レーザー脱離イオン化・飛行時間型質量分析）の監査——パルス脱離・マトリックス過剰・単電荷飛行時間とスイートスポット不均一を切り分ける：切り分けマップ→スポット・マトリックス・レーザーフルエンスの監査→脱離・イオン収率・counts/shotの監査→飛行時間・分解能・校正の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PXとは違い、PXはパルスレーザー脱離で主に単電荷イオンを作り、飛行時間tが√(m/z)に比例してm/z 1001でR=8052.7688に達し、スイートスポット不均一が橋渡し量になるのに対し、本問は連続ビームを固定半径r=0.3000 mで受け、Bを走査してm/zがB²に比例し、このモデルではスリットで決まるR=5000.0000（m/z 500）です。ただし両者とも√(m/z)則であることは共通で、PXでは変数がt、本問では変数がB（固定Bではr）です。本問で新しく橋渡し量になるのはヒステリシスとエネルギー広がりです。）</p>
+
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で試料・イオン化を監査します。③でcounts・走査滞留を監査します。④でB走査・半径・分解能を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。Bとcountsとスリットと滞留という橋渡し量が8つの監査をつなぎます。</p>
+
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②試料・イオン化の監査</td><td>溶出とイオン化率で決まる監査モデル</td><td>分子6.0220×10¹¹個</td><td>量・イオン化率</td></tr><tr><td>③counts・滞留の監査</td><td>透過率と走査滞留</td><td>50183.3333 /s</td><td>counts/s</td></tr><tr><td>④B走査・分解能の監査</td><td>固定rとスリット</td><td>R5000.0000</td><td>B・スリット</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>223.6068対500</td><td>B・滞留</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS7.3620%</td><td>counts</td></tr><tr><td>⑦逆算測定</td><td>rとVとイオン化率を固定</td><td>m/z 195.3659</td><td>B・counts</td></tr><tr><td>⑧変化と極限の監査</td><td>V・B・背景</td><td>V2000でB500=0.4799 T</td><td>B・m/z</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界94.5218 fg</td><td>B・counts・スリット</td></tr>
+</table>
+<svg class="fig" data-scene="scene-magneticSectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。分子6.0220×10¹¹、counts/s50183.3333、R5000.0000、罠223.6068、RSS7.3620、逆算195.3659、V2000でB0.4799、検出限界94.5218と橋渡し量の棒（counts/s・B500・R・RSS）とセクター円弧r=0.3000m。"></svg>
+<script type="application/json" id="scene-magneticSectorAuditMap-map">{"type": "magneticSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.1, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rSector": 0.3, "slitUm": 30, "measB": 0.6, "measCountsSec": 10000, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 試料・イオン化・加速の監査：量とイオン化を分ける</h2>
+<p>試料はモデル化合物（M=500.0000 g/mol）とし、量を1.0000 pmolが60.0000 sにわたって溶出するモデルとすると、分子数は6.0220×10¹¹個です。EI式イオン化の割合1.0000×10⁻⁴（モデル値）を掛けるとイオンは総数6.0220×10⁷個、溶出時間で割って1.0037×10⁶個/sとなります。加速電圧V=8000.0000 Vで運動エネルギーはKE=zeV、z=1では8000.0000 eV、z=2では16000.0000 eVです。速さはm/z 100で124242.9650 m/s、500で55563.1431 m/s、1000で39289.0753 m/sと、同じKEでも重いほど遅くなります。固定半径r=0.3000 mを通るBはm/z 100で0.4293 T、500で0.9599 T、1000で1.3575 Tです。ここまでの鎖が決めるのは「どれだけの試料が、どれだけイオンになり、どれだけの速さでセクターへ入るか」だけであり、検出器に何counts届くかは次の透過・検出と走査滞留が担います。量とイオン化率がcountsの橋渡し量になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>試料量</td><td>分子6.0220×10¹¹個</td><td>1.0000 pmol、60.0000 s溶出</td></tr><tr><td>イオン化</td><td>イオン6.0220×10⁷個、1.0037×10⁶個/s</td><td>イオン化率1.0000×10⁻⁴</td></tr><tr><td>加速</td><td>KEはz=1で8000.0000 eV、v500=55563.1431 m/s</td><td>V=8000.0000 V</td></tr>
+</table>
+<svg class="fig" data-scene="scene-magneticSectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②試料・イオン化・加速の監査。分子・イオン総数・イオン/s、v500・v100・KE、B m/z100・500・1000。"></svg>
+<script type="application/json" id="scene-magneticSectorAuditMap-relation">{"type": "magneticSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.1, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rSector": 0.3, "slitUm": 30, "measB": 0.6, "measCountsSec": 10000, "phase": "relation"}</script>
+<p>② 試料・イオン化・加速の監査を監査します。決め手は量とイオン化を分けることです。「イオンは1.0037×10⁶個/s」という判定が監査点です。監査の手順は「溶出時間とイオン化率を固定したか」です。次の③では、counts・走査滞留を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：試料分子は6.0220×10¹¹個、イオンは1.0037×10⁶個/sです。次の③では、counts・走査滞留を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10¹¹個、イオン6.0220×10⁷個・1.0037×10⁶個/s、KE8000.0000eV、v500=55563.1431m/sを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ counts・走査滞留の監査：countsは量、ただし滞留の固定が前提</h2>
+<p>イオン1.0037×10⁶個/sに透過率0.1000と検出効率0.5000を掛けるとcountsは50183.3333 /sとなります。利得1.0000×10⁶での電流は8039.3700 pA、1 sのショットノイズは0.4464%です。ところが走査の滞留で読みは大きく変わります。全走査10.0000 sを900チャンネル（モデル）で割るとピーク滞留は10.0000/900 sで557.5926 counts、SIMで10.0000 s滞留すると501833.3333 countsと、同じピークでも900.0000倍違います。countsだけでは量は決まらず、イオン化率・透過率・走査滞留を固定して初めて量が得られます。同位体はM+1存在比0.2750、M+2存在比0.0378（モデル値）とし、countsはM+1で13800.4167 /s、M+2で1896.9300 /s、背景は10.0000 counts/s（モデル値）です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>50183.3333 /s、電流8039.3700 pA</td><td>ショット0.4464%（1 s）</td></tr><tr><td>滞留</td><td>全走査557.5926 counts、SIM501833.3333 counts</td><td>同じピークで900.0000倍</td></tr><tr><td>同位体</td><td>M+1は13800.4167 /s、M+2は1896.9300 /s</td><td>背景10.0000 counts/s</td></tr>
+</table>
+<svg class="fig" data-scene="scene-magneticSectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③counts・走査滞留の監査。counts/s50183.3333・全走査557.5926・SIM501833.3333、同位体13800.4167・1896.9300・背景10.0000、電流8039.3700・ショット0.4464・滞留557.5926。"></svg>
+<script type="application/json" id="scene-magneticSectorAuditMap-readout">{"type": "magneticSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.1, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rSector": 0.3, "slitUm": 30, "measB": 0.6, "measCountsSec": 10000, "phase": "readout"}</script>
+<p>③ counts・走査滞留の監査を監査します。決め手はcountsと量を滞留で分けることです。「countsは50183.3333 /s」という判定が監査点です。監査の手順は「透過率と滞留を固定したか」です。次の④では、B走査・半径・分解能を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：countsは50183.3333 /s、全走査では557.5926 countsです。次の④では、B走査・半径・分解能を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ counts50183.3333/s、電流8039.3700pA、全走査557.5926counts、SIM501833.3333countsを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ B走査・半径・分解能の監査：Bは同定を運ぶ</h2>
+<p>固定半径r=0.3000 m（モデル形状）、V=8000.0000 Vで、Bは√(m/z)に比例し、m/z 50で0.3035 T、100で0.4293 T、195で0.5994 T、200で0.6071 T、500で0.9599 T、501で0.9608 T、1000で1.3575 T、1001で1.3581 T、2000で1.9197 Tと、B走査上限1.4000 Tの外に出ます。逆に固定r・Vではm/zはB²に比例し、B=0.1000 Tで5.4268、0.2000 Tで21.7073、0.4000 Tで86.8293、0.6000 Tで195.3659、0.8000 Tで347.3171、1.0000 Tで542.6829、1.2000 Tで781.4634、1.4000 Tで1063.6585です。半円の通過時間πr/vはm/z 100で7.5858 µs、500で16.9623 µs、1000で23.9883 µsです。固定B=B500=0.9599 Tでは半径は√(m/z)に比例し、m/z 100で0.1342 m、500で0.3000 m、501で0.3003 m、1000で0.4243 m、同位体500から501の半径差は0.2999 mm、近接対dm=0.0500の半径差は0.0150 mmです。スリットは入口・出口とも30.0000 µmでR=r/(s1+s2)=5000.0000（モデル）とし、dmはm/z 100で0.0200、500で0.1000、1000で0.2000です。スリットを各7.5000 µmにするとR=20000.0000（dm@500=0.0250）、15.0000 µmで10000.0000（0.0500）、60.0000 µmで2500.0000（0.2000）、150.0000 µmで1000.0000（0.5000）と、狭いほどRは上がりますがcountsは減る交換であり、ここでは透過率の数値は作りません。m/z 500.000と500.050の近接対にはR=10000.0000が必要で、R=5000.0000ではこのモデルでは分離できません。PXのR=8052.7688（m/z 1001）やPVのFT-ICR（R=282213.0894）とは対照的です。エネルギー広がりdE=1.0000 eV（モデル）ではdr=18.7500 µm、等価dm@500=0.0625、dE=10.0000 eVではdr=187.5000 µm、等価dm=0.6250と、単一セクターではエネルギー広がりが質量広がりに化けます。単一の磁場セクターだけではエネルギー収束はせず、二重収束では静電セクター（ESA）を加える、という点はモデル注記として定性的に置きます。質量精度はdm/m=2dB/Bで、dBが1 ppmで2.0000 ppm（dm@500=0.0010）、5 ppmで10.0000 ppm（0.0050）、10 ppmで20.0000 ppm（0.0100）です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>B走査</td><td>B500=0.9599 T、B1000=1.3575 T</td><td>m/zはB²に比例</td></tr><tr><td>分解能</td><td>R=5000.0000、dm@500=0.1000</td><td>スリット各30.0000 µm</td></tr><tr><td>エネルギー広がり</td><td>dE=10.0000 eVで等価dm=0.6250</td><td>質量広がりに化ける</td></tr>
+</table>
+<svg class="fig" data-scene="scene-magneticSectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④B走査・半径・分解能の監査。B m/z100・500・1000、dm m/z100・500・1000、dr 1eV・10eV・等価dm。"></svg>
+<script type="application/json" id="scene-magneticSectorAuditMap-stray">{"type": "magneticSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.1, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rSector": 0.3, "slitUm": 30, "measB": 0.6, "measCountsSec": 10000, "phase": "stray"}</script>
+<p>④ B走査・半径・分解能の監査を監査します。決め手はスリットとエネルギー広がりを分けることです。「近接対はこのモデルでは分離できない」という判定が監査点です。監査の手順は「rとスリットとdEを固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：B500は0.9599 T、Rは5000.0000、dm@500は0.1000です。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ B500=0.9599T、R=5000.0000、dm@500=0.1000、近接対Rreq=10000.0000、等価dm0.6250を確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：B・ヒステリシス・滞留・エネルギーの取り違え</h2>
+<p>罠は8つです。①B（固定Bではr）がm/zに比例する（線形）としm/z 100で校正すると、真の500を223.6068と読みます。正しくはBは√(m/z)に比例し、m/zはB²に比例します。②ヒステリシスのずれdB=+0.0010 Tを無視すると、B500付近で真の500を501.0424と読みます。③z=2のイオン（m/z 250）をz=1と読むとM=250と読みます。このときKEは16000.0000 eVで8000.0000 eVではありません。④M+1同位体を単一同位体ピークと読むとMが1ずれます。⑤スリットを狭くするとRは上がりますがcountsは減る交換であり、Rだけを見て感度が保たれると読んではいけません（定性的注意）。⑥全走査counts557.5926とSIM counts501833.3333を滞留補正なしに比べると、このモデルで900.0000倍の差を量の差と読みます。⑦エネルギー広がりを質量広がりと読むと、dE=10.0000 eVで等価dm=0.6250の広がりを質量の広がりと読みます。⑧同じm/zの異性体はdB=0.0000 Tで、セクター単独では分離できず、MS/MSやクロマトグラフィー・IMSが必要です。同位体のdB（約0.0010 T）とは別物です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①②Bとヒステリシス</td><td>223.6068ではなく500、ずれで501.0424</td><td>√と磁場履歴を落とさない</td></tr><tr><td>③④電荷と同位体</td><td>2価でM=250と読む</td><td>同位体でMが1ずれる</td></tr><tr><td>⑥⑦⑧滞留と異性体</td><td>滞留補正なしで900.0000倍</td><td>異性体はdB=0.0000 T</td></tr>
+</table>
+<svg class="fig" data-scene="scene-magneticSectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は223.6068対500.0000、501.0424対500.0000、250.0000対500.0000、501.0000対500.0000、20000.0000対5000.0000、557.5926対501833.3333、0.6250対0.1000、0.0000対0.0010。"></svg>
+<script type="application/json" id="scene-magneticSectorAuditMap-traps">{"type": "magneticSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.1, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rSector": 0.3, "slitUm": 30, "measB": 0.6, "measCountsSec": 10000, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手はB・ヒステリシス・滞留・エネルギーの切り分けです。「m/zはBではなくB²に比例する」という判定が監査点です。監査の手順は「校正と滞留とdEを固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：B500は0.9599 T、countsは50183.3333 /sです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 223.6068対500、ヒステリシスで501.0424、滞留で900.0000倍、異性体dB=0.0000Tを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は50183.3333 counts/s per pmolです。検出限界は背景10.0000 counts/s、1 sで3√背景から9.4868 counts/s、量換算で0.000189 pmol=0.1890 fmol、質量換算で94.5218 fgです（モデル値）。これはcountsが定量になる量よりはるかに小さい値です。1.0000 pmol付近の不確かさとして、校正・B項2.0000%、イオン化項5.0000%、透過項3.0000%、ショット0.4464%、走査・滞留項4.0000%を置くと、RSSは7.3620%、単純和14.4464%ではなく、最大の項はイオン化の項です。PXのスポット・eta不均一項8.0000%とは違い、本問ではイオン化が支配的です。検出限界が小さいことは、読みがその精度で決まることを意味しません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>50183.3333 counts/s per pmol、94.5218 fg</td><td>9.4868 counts/sが限界</td></tr><tr><td>不確かさ項</td><td>イオン化5.0000%、走査滞留4.0000%</td><td>透過3.0000%、校正2.0000%、ショット0.4464%</td></tr><tr><td>RSS</td><td>7.3620%</td><td>単純和14.4464%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-magneticSectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項5.0000・4.0000・3.0000%、RSS7.3620・単純和14.4464・最大項5.0000%、検出限界9.4868counts/s・0.1890fmol・94.5218fg。"></svg>
+<script type="application/json" id="scene-magneticSectorAuditMap-uncertainty">{"type": "magneticSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.1, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rSector": 0.3, "slitUm": 30, "measB": 0.6, "measCountsSec": 10000, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは7.3620%でイオン化項が最大」という判定が監査点です。監査の手順は「3√背景を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は94.5218 fg、RSSは7.3620%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度50183.3333counts/s per pmol、検出限界9.4868counts/s・94.5218fg、RSS7.3620%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：Bからm/zへ、countsから量へ</h2>
+<p>測定したBが0.6000 Tであれば、m/zがB²に比例することからm/z 195.3659へ戻ります。測定したcountsが10000.0000 /sであれば、量は0.1993 pmolへ戻ります。R=20000.0000が必要ならスリットは各7.5000 µmが必要です。往復を確かめると、基準のB500=0.9599 Tからm/z 500へ、counts50183.3333 /sから1.0000 pmolへ戻ります。ただしrとVと校正、イオン化率・透過率・走査滞留の鎖を固定しなければ戻った値は決まりません。逆算はBとcountsを別々に使うことであり、countsからm/zを読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Bから</td><td>0.6000 Tからm/z 195.3659</td><td>m/zはB²に比例</td></tr><tr><td>countsから</td><td>10000.0000 /sから0.1993 pmol</td><td>イオン化率の鎖を固定</td></tr><tr><td>必要スリット</td><td>R20000に各7.5000 µm</td><td>R=r/(s1+s2)</td></tr>
+</table>
+<svg class="fig" data-scene="scene-magneticSectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。測定B0.6000・B500・B上限1.4000 T、測定counts10000.0000・基準50183.3333・背景10.0000 /s、逆算m/z195.3659・量0.1993pmol・スリット7.5000µm。"></svg>
+<script type="application/json" id="scene-magneticSectorAuditMap-inverse">{"type": "magneticSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.1, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rSector": 0.3, "slitUm": 30, "measB": 0.6, "measCountsSec": 10000, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手はBとcountsを別々に使うことです。「0.6000 Tからm/z 195.3659へ戻る」という判定が監査点です。監査の手順は「rとVとイオン化率を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：0.6000 Tはm/z 195.3659、10000.0000 /sは0.1993 pmolです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 0.6000Tからm/z195.3659、10000.0000/sから0.1993pmolへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：加速電圧・磁場・背景</h2>
+<p>Vを2000 VにするとB500は0.4799 T、固定B=B500でのm/zは2000.0000、v500は27781.5716 m/s、V=4000 VではB500=0.6787 T・m/z 1000.0000・v500=39289.0753 m/s、V=16000 VではB500=1.3575 T・m/z 250.0000・v500=78578.1506 m/sとなります。固定B・rではm/zは1/Vに比例します。Bを半分にするとm/zは4分の1の125.0000、Bを2倍にするとm/zは4倍の2000.0000で走査上限の外に出ます。量を0へ近づけても背景10.0000 counts/sは残ります。これらは監査モデルであり、実際の応答はイオン源の状態、磁場の履歴、スリットの汚れなどでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Vの変化</td><td>V2000でB500=0.4799 T、m/z 2000.0000</td><td>固定Bではm/zは1/Vに比例</td></tr><tr><td>Bの変化</td><td>B半分でm/z 125.0000、B2倍で2000.0000</td><td>m/zはB²に比例</td></tr><tr><td>極限</td><td>背景10.0000 counts/s</td><td>量0でも背景は残る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-magneticSectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。B500 V2000・V8000・V16000 T、固定Bのm/z V2000・V8000・V16000、v V2000・V8000・V16000。"></svg>
+<script type="application/json" id="scene-magneticSectorAuditMap-vary">{"type": "magneticSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.1, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rSector": 0.3, "slitUm": 30, "measB": 0.6, "measCountsSec": 10000, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はVを変えるものとBを変えるものの区別です。「V2000でB500=0.4799 T」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：V2000でB500=0.4799 T、B半分でm/z 125.0000です。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ V2000でB500=0.4799T、V16000で1.3575T、B半分でm/z125.0000、背景10.0000counts/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：B・counts・スリットが橋渡し量</h2>
+<p>結論を監査します。見出し値は量1.0000 pmol、分子6.0220×10¹¹個、イオン6.0220×10⁷個、counts50183.3333 /s、全走査557.5926 counts、SIM501833.3333 counts、B500=0.9599 T、R=5000.0000、検出限界94.5218 fgです。近接対500.000と500.050はこのモデルでは分離できず、PVのFT-ICRとは対照的です。不確かさのRSSは7.3620%でイオン化項が最大です。磁場セクターが直接与えるのはB（固定r・V）とcountsであり、m/zはrとVと校正の固定、量はイオン化率・透過率・走査滞留の固定をして初めて得られます。PXのパルス脱離・スイートスポット不均一とは対照的に、連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりの監査が磁場セクターの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>counts</td><td>50183.3333 /s、全走査557.5926 counts</td><td>滞留の固定が前提</td></tr><tr><td>Bと分解能</td><td>B500=0.9599 T、R=5000.0000</td><td>rとVと校正の固定が前提</td></tr><tr><td>不確かさと検出限界</td><td>RSS7.3620%、検出限界94.5218 fg</td><td>イオン化の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-magneticSectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。counts/s50183.3333・全走査557.5926・SIM501833.3333、B m/z100・500・1000 T、R5000.0000・dm0.1000・RSS7.3620。"></svg>
+<script type="application/json" id="scene-magneticSectorAuditMap-conclusion">{"type": "magneticSectorAuditMap", "amountPmol": 1, "mAnalyte": 500, "eluteSec": 60, "ionFrac": 0.0001, "trans": 0.1, "detEff": 0.5, "gain": 1000000, "bgPerSec": 10, "V": 8000, "rSector": 0.3, "slitUm": 30, "measB": 0.6, "measCountsSec": 10000, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はB・counts・スリットの再掲と往復の照合です。「B・counts・スリットが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分けます。r・V・校正とイオン化率・滞留の鎖の固定が量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ counts50183.3333/s、B500=0.9599T、R=5000.0000、検出限界94.5218fg、RSS7.3620%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：磁場セクター型質量分析（magnetic sector MS）を監査しました。②試料・イオン化では、分子6.0220×10¹¹個とイオン1.0037×10⁶個/sを見ました。③counts・走査滞留では、counts50183.3333 /sと滞留で900.0000倍違うことを分けました。④B走査・半径・分解能では、B500=0.9599 TとR=5000.0000、近接対が分離できないこと、エネルギー広がりを見ました。⑤罠では、B・ヒステリシス・滞留・エネルギーなど8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界94.5218 fgとRSS7.3620%を分けました。⑦逆算では、0.6000 Tからm/z 195.3659へ戻る往復を見ました。⑧変化では、加速電圧・磁場・背景と極限を見ました。⑨結論監査では、見出し値を往復で確かめました。連続ビーム・固定半径のB走査・スリット分解能とヒステリシス・エネルギー広がりを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="maldi-tof-audit-map.html">組み合わせ問題PX：切り分けマップ第261問 MALDI-TOF（マトリックス支援レーザー脱離イオン化・飛行時間型質量分析）の監査——パルス脱離・マトリックス過剰・単電荷飛行時間とスイートスポット不均一を切り分ける：切り分けマップ→スポット・マトリックス・レーザーフルエンスの監査→脱離・イオン収率・counts/shotの監査→飛行時間・分解能・校正の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PXとは違い、PXはパルスレーザー脱離で主に単電荷イオンを作り、飛行時間tが√(m/z)に比例してm/z 1001でR=8052.7688に達し、スイートスポット不均一が橋渡し量になるのに対し、本問は連続ビームを固定半径r=0.3000 mで受け、Bを走査してm/zがB²に比例し、このモデルではスリットで決まるR=5000.0000（m/z 500）です。ただし両者とも√(m/z)則であることは共通で、PXでは変数がt、本問では変数がB（固定Bではr）です。本問で新しく橋渡し量になるのはヒステリシスとエネルギー広がりです。）</p>
+<p>前問：<a href="maldi-tof-audit-map.html">組み合わせ問題PX：切り分けマップ第261問 MALDI-TOF（マトリックス支援レーザー脱離イオン化・飛行時間型質量分析）の監査——パルス脱離・マトリックス過剰・単電荷飛行時間とスイートスポット不均一を切り分ける：切り分けマップ→スポット・マトリックス・レーザーフルエンスの監査→脱離・イオン収率・counts/shotの監査→飛行時間・分解能・校正の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboMagneticSectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
