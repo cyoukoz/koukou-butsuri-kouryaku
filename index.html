@@ -2780,6 +2780,13 @@
   <p id="progress-combo-electrochemical-co-sensor-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第243問。拡散と燃焼熱の切り分け（CH4+2O2→CO2+2H2O、ΔH=802kJ/mol、LEL=5.0vol%、50%LEL=2.5000vol%=25000ppm、G=1.0000×10⁻⁸m3/s、Pcomb=8.0386mW）と温度上昇とブリッジの切り分け（ΔT=16.0773K、ΔR=0.6190Ω、厳密式V=30.0197mV、近似30.9488mV、τ=2.0000s）と酸素・被毒・圧力温度の切り分け（酸素3vol%で上限30.0000%LEL、被毒0.6000でも推定30.0000%LEL、圧力+10%で55.0000%LEL）を監査し、罠8つ（50vol%と誤認・HHV890・ブリッジ近似・酸素無視・被毒を濃度低下と読む・単調と仮定・参照素子なし・50ppmと誤認）・感度・不確かさ（厳密感度0.5824mV/%LEL、RSS=1.4629%LEL、校正が支配的）・逆算測定（V=15.2386mVから25.0000%LELへ戻る）・変化と極限（G2倍でΔT32.1546K・τ不変、Kth2倍でΔT8.0386K・τ1.0000s、ピーク190.0452%LEL）・結論監査まで進める。PEとは違い、PEは電気化学式COセンサで拡散律速電流が濃度（ppm）に比例する電流測定型（I=nF・Ndot、n=2）の監査で、本問は接触燃焼式ガスセンサで燃焼熱が温度上昇・抵抗変化・ホイートストンブリッジ出力へ変わる熱測定型（%LEL尺度、燃焼に酸素が要る）の監査です。</p>
+  <p><a href="content/mechanics/catalytic-combustion-sensor-audit-map.html">PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-catalytic-combustion-sensor-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3912,6 +3919,8 @@
       p.comboZirconiaOxygenSensorAuditMapDone ? '進捗：組み合わせ問題PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PD：切り分けマップ第241問 ジルコニア式酸素センサの監査——ネルンスト電圧・分圧比・参照空気を切り分ける：切り分けマップ→ネルンスト電圧と分圧の監査→係数と感度の監査→圧力・参照漏れの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-electrochemical-co-sensor-audit-map').textContent =
       p.comboElectrochemicalCoSensorAuditMapDone ? '進捗：組み合わせ問題PE：切り分けマップ第242問 電気化学式一酸化炭素センサの監査——拡散律速電流・オフセット・交差感度を切り分ける：切り分けマップ→拡散と電流の監査→読み出しと感度の監査→オフセット・交差感度・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PE：切り分けマップ第242問 電気化学式一酸化炭素センサの監査——拡散律速電流・オフセット・交差感度を切り分ける：切り分けマップ→拡散と電流の監査→読み出しと感度の監査→オフセット・交差感度・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-catalytic-combustion-sensor-audit-map').textContent =
+      p.comboCatalyticCombustionSensorAuditMapDone ? '進捗：組み合わせ問題PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PF：切り分けマップ第243問 接触燃焼式ガスセンサの監査——燃焼熱・温度上昇・ブリッジ出力を切り分ける：切り分けマップ→拡散と燃焼熱の監査→温度上昇とブリッジの監査→酸素・被毒・圧力温度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4392,6 +4401,7 @@
     document.getElementById('progress-combo-ndir-co2-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-zirconia-oxygen-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-electrochemical-co-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-catalytic-combustion-sensor-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
