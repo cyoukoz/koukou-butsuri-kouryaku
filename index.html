@@ -2864,6 +2864,13 @@
   <p id="progress-combo-atomic-emission-detector-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第255問。燃焼変換とNO生成の切り分け（N原子1204400000.0000個/s、NO1083960000.0000/s、光子8129700.0000/s、N質量流量28.0200fg/s）と光子・光電子・陽極電流の切り分け（信号光電子16259.4000/s、信号電流2.6048nA、合計2.6849nA、S/B32.5188）と選択性（N原子等モル）の切り分け（ピリジン・ニトロベンゼン2.6048nA、カフェイン10.4190nA、ベンゼン0.0000/s、同質量のカフェイン4.2440nA）を監査し、罠8つ（背景を無視・Y=1と仮定・pe=放出光子・全NOが発光・同質量=同応答・N2も応答・利得でpe変化・オゾン2倍で2倍）・感度・不確かさ（検出限界8.2515amol/s、RSS=6.8557%、励起分岐項が最大）・逆算測定（信号5.0000nAから3.8391fmol/sへ戻る）・変化と極限（利得10倍で26.0476nA、光電子は不変、オゾン2倍で3.2559nA）・結論監査まで進める。PQとは違い、PQは原子発光検出器（AED）でHeプラズマが分子を原子化し、元素ごとの発光線を波長で選んで測り、複数元素のチャンネルを比べれば組成式まで監査できる監査であり、本問は窒素化学発光検出器（NCD）で燃焼が結合NをNOへ変換し、NOとオゾンの化学発光でN原子を等モル応答で数える監査です。ただし両者とも光子→光電子→陽極電流という検出の鎖は共通です。AEDの選択性がどの元素の発光線を選ぶかで決まるのとは対照的に、NCDの選択性は結合NがNOへ変換されて発光するかどうかで決まります。</p>
+  <p><a href="content/mechanics/nitrogen-chemiluminescence-detector-audit-map.html">PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-nitrogen-chemiluminescence-detector-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -4020,6 +4027,8 @@
       p.comboSulfurChemiluminescenceDetectorAuditMapDone ? '進捗：組み合わせ問題PP：切り分けマップ第253問 硫黄化学発光検出器（SCD）の監査——SO変換・化学発光・光電子増倍とS原子選択性を切り分ける：切り分けマップ→SO変換とオゾン反応の監査→光子・光電子・陽極電流の監査→選択性（S原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PP：切り分けマップ第253問 硫黄化学発光検出器（SCD）の監査——SO変換・化学発光・光電子増倍とS原子選択性を切り分ける：切り分けマップ→SO変換とオゾン反応の監査→光子・光電子・陽極電流の監査→選択性（S原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-atomic-emission-detector-audit-map').textContent =
       p.comboAtomicEmissionDetectorAuditMapDone ? '進捗：組み合わせ問題PQ：切り分けマップ第254問 原子発光検出器（AED）の監査——プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分ける：切り分けマップ→プラズマ原子化と励起の監査→光子・光電子・陽極電流の監査→元素選択性と組成式の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PQ：切り分けマップ第254問 原子発光検出器（AED）の監査——プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分ける：切り分けマップ→プラズマ原子化と励起の監査→光子・光電子・陽極電流の監査→元素選択性と組成式の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-nitrogen-chemiluminescence-detector-audit-map').textContent =
+      p.comboNitrogenChemiluminescenceDetectorAuditMapDone ? '進捗：組み合わせ問題PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4512,6 +4521,7 @@
     document.getElementById('progress-combo-electrolytic-conductivity-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-sulfur-chemiluminescence-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-atomic-emission-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-nitrogen-chemiluminescence-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
