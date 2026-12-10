@@ -2843,6 +2843,13 @@
   <p id="progress-combo-pulsed-discharge-detector-audit-map">進捗：読み込み中…</p>
 </div>
 
+<div class="card">
+  <h2>組み合わせ問題PO：切り分けマップ第252問 電解伝導度検出器（ELCD）の監査——燃焼変換・解離・伝導度とヘテロ原子選択性を切り分ける：切り分けマップ→燃焼変換と解離の監査→濃度・伝導度・セル読み出しの監査→選択性（ヘテロ原子）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h2>
+  <p>Phase 3「切り分けマップ」形式の第252問。燃焼変換と解離の切り分け（η=0.9500、α=0.9000、イオン流量0.8550pmol/s、Cl質量流量35.4500pg/s）と濃度・伝導度・セル読み出しの切り分け（濃度1.0260×10⁻⁷mol/L、Δκ=0.0437μS/cm、合計κ=0.1437μS/cm、信号電流0.4370μA）と選択性（ヘテロ原子）の切り分け（1Cl 0.0437μS/cm・2Cl 0.0874μS/cm、炭化水素0.0000μS/cm、同質量のジクロロメタン0.1158μS/cm）を監査し、罠8つ（背景を無視・ηα=1と仮定・F×流量=信号・同質量=同応答・炭化水素も見える・Kでκも変化・DLはノイズ等価・単純和）・感度・不確かさ（検出限界0.0687pmol/s、RSS=4.9231%、η項が最大）・逆算測定（κ=0.2000μS/cmから2.2885pmol/sへ戻る）・変化と極限（Q2倍でΔκ=0.0218μS/cm）・結論監査まで進める。PNとは違い、PNはパルス放電検出器（PDD）でHe準安定によりイオン化エネルギーが19.8 eV未満のほぼすべての種をイオン化する普遍応答の監査であり、炭化水素もO2やN2も見えますが、本問は電解伝導度検出器（ELCD）で燃焼と溶解・解離を経てヘテロ原子だけがイオンとして伝導度を変える選択性の監査であり、炭化水素は見えません。PDDの選択性がHe準安定のエネルギーで決まるのとは対照的に、ELCDの選択性は燃焼生成物が溶媒中でイオンになるかどうかで決まります。</p>
+  <p><a href="content/mechanics/electrolytic-conductivity-detector-audit-map.html">PO：切り分けマップ第252問 電解伝導度検出器（ELCD）の監査——燃焼変換・解離・伝導度とヘテロ原子選択性を切り分ける：切り分けマップ→燃焼変換と解離の監査→濃度・伝導度・セル読み出しの監査→選択性（ヘテロ原子）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査のドリルを開く →</a></p>
+  <p id="progress-combo-electrolytic-conductivity-detector-audit-map">進捗：読み込み中…</p>
+</div>
+
 
 
 
@@ -3993,6 +4000,8 @@
       p.comboFlamePhotometricDetectorAuditMapDone ? '進捗：組み合わせ問題PM：切り分けマップ第250問 炎光光度検出器（FPD）の監査——硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分ける：切り分けマップ→発光と二乗・直線の関係の監査→読み出しと光子・質量流量の監査→選択性・炭素応答とクエンチの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PM：切り分けマップ第250問 炎光光度検出器（FPD）の監査——硫黄の二乗応答・リンの直線応答・フィルタ選択を切り分ける：切り分けマップ→発光と二乗・直線の関係の監査→読み出しと光子・質量流量の監査→選択性・炭素応答とクエンチの監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-combo-pulsed-discharge-detector-audit-map').textContent =
       p.comboPulsedDischargeDetectorAuditMapDone ? '進捗：組み合わせ問題PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PN：切り分けマップ第251問 パルス放電検出器（PDD）の監査——He準安定・ペニングイオン化・普遍応答と純度を切り分ける：切り分けマップ→He準安定とペニングイオン化の関係の監査→読み出しと電子・質量流量の監査→普遍応答・選択性と純度の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
+    document.getElementById('progress-combo-electrolytic-conductivity-detector-audit-map').textContent =
+      p.comboElectrolyticConductivityDetectorAuditMapDone ? '進捗：組み合わせ問題PO：切り分けマップ第252問 電解伝導度検出器（ELCD）の監査——燃焼変換・解離・伝導度とヘテロ原子選択性を切り分ける：切り分けマップ→燃焼変換と解離の監査→濃度・伝導度・セル読み出しの監査→選択性（ヘテロ原子）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査を完了済み ✓' : '進捗：まだ組み合わせ問題PO：切り分けマップ第252問 電解伝導度検出器（ELCD）の監査——燃焼変換・解離・伝導度とヘテロ原子選択性を切り分ける：切り分けマップ→燃焼変換と解離の監査→濃度・伝導度・セル読み出しの監査→選択性（ヘテロ原子）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査は未完了';
     document.getElementById('progress-gas-piston').textContent =
       p.gasPistonDone ? '進捗：第7問・気体＋ピストンを完了済み ✓' : '進捗：まだ第7問・気体＋ピストンは未完了';
     document.getElementById('progress-young').textContent =
@@ -4482,6 +4491,7 @@
     document.getElementById('progress-combo-nitrogen-phosphorus-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-flame-photometric-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-combo-pulsed-discharge-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
+    document.getElementById('progress-combo-electrolytic-conductivity-detector-audit-map').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-gas-piston').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-young').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
     document.getElementById('progress-capacitor').textContent = '進捗：読み込めなかった（このブラウザでは IndexedDB が使えない可能性があります）';
