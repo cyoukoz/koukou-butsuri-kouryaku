@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PW：切り分けマップ第260問 Q-TOF（四重極-飛行時間型質量分析計）の監査——Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける：切り分けマップ→ESI・流束・Q1・CIDの監査→飛行時間・パッシャー・デューティサイクル・countsの監査→分解能・質量精度・DIA窓の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>Q-TOF（四重極-飛行時間型質量分析計）を監査します。設定は与件・モデル値として明記します。試料はカフェイン（M=194.19 g/mol、PT・PU・PVと同じ試料）、物質量流量は1.0000 fmol/s、[M+H]+はm/z 195とします。ESIイオン化効率はη=1.0000×10⁻⁴、界面透過率は0.5000とします。Q1はMSモードでは広帯域、MS/MSモードではm/z 195を選択して透過率0.5000、CIDでm/z 138断片への収率は0.2000とします。直交加速TOFは実効飛行距離Leff=2.0000 m（リフレクトロン、モデル値）、加速電圧V=10000.0000 Vで、t=L√(m/(2zeV))、すなわちtは√(m/z)に比例し、KE=zeV（z=1で10000.0000 eV、同じm/zでもz=2で20000.0000 eV）とします。パッシャーは10.0000 kHz（周期100.0000 µs）、デューティサイクルはモデルduty=0.1000√((m/z)/195)、検出効率0.5000、利得1.0000×10⁶、背景1.0000 counts/s（モデル値）とします。時間幅はモデルでパッシャー0.6000 nsと検出器0.8000 nsからdt=1.0000 ns（FWHM）、R=t/(2dt)とします。エネルギー広がりdE/E=0.0010（モデル値）はリフレクトロンが一次補償し残り係数0.1000（モデル値）、DIA共分離はモデルで窓幅1 Thあたり干渉100.0000 ions/s、ピーク幅6.0000 s、サイクル0.2000 s（MS+MS/MS、モデル値）とします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、u=1.6605×10⁻²⁷ kgを使います。求めるものは、(1) ESI・流束・Q1・CID、(2) 飛行時間・パッシャー・デューティサイクル・counts、(3) 分解能・質量精度・DIA窓、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、t195は<strong>20.1058 µs</strong>、前駆体countsは<strong>1505.5000 /s</strong>、R195は<strong>10052.8798</strong>、検出限界は<strong>0.3870 fg/s</strong>です。核心は、<strong>時間が同定を運び、countsが量を運ぶのであり、デューティサイクルが連続ビームを切り取り、試料流量はLeff・Vと、イオン化効率・透過率・duty・検出効率の固定をして初めて得られる</strong>という切り分けです。PVとは違い、PVはFT-ICRで磁場中のサイクロトロン振動数fcが1/(m/z)に比例し像電流で検出してR=282213.0894に達するのに対し、本問はQ-TOFで飛行時間tが√(m/z)に比例し、パッシャーのデューティサイクルが連続ビームを切り取って全断片を同時に記録し、このモデルのRは10052.8798です。ただし両者とも同じカフェイン試料からESIでイオンを作る鎖は共通です。PTのQ3が1遷移ずつ走査してその遷移では3011.0000 counts/sを得るのとは対照的に、本問は10断片を同時に各126.6494 counts/sで記録する多重化と感度の交換です。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「tはm/zに比例する」</strong>という線形の習慣です。m/z 100で校正すると真のm/z 195を139.6424と読みます。2つ目は、<strong>「パッシャーが速いほど、Q1窓が広いほど常に良い」</strong>という思い込みです。50 kHzではm/z 195自体が折り返し、DIA 50 Thでは干渉が5000.0000 ions/sへ増えます。3つ目は、<strong>「生countsをm/z間でそのまま比べられる」</strong>という思い込みです。dutyはm/zで変わり、1000と50の比は4.4721です。</p>
+
+<p><strong>モデルの明記：</strong>イオン化効率、透過率、Q1・CID、Leff・V、duty・時間幅・エネルギー広がり・DIA干渉の式の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答はイオン源の状態、校正、汚れ、ピーク形状などでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>流束と断片</td><td>流束30110.0000 /s、断片3011.0000 /s</td><td>countsが量を運ぶ</td></tr><tr><td>飛行時間</td><td>t195=20.1058 µs</td><td>時間が同定を運ぶ</td></tr><tr><td>分解能</td><td>R195=10052.8798</td><td>時間幅が決める</td></tr><tr><td>検出限界とRSS</td><td>0.3870 fg/s、RSS7.5261%</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="ft-icr-audit-map.html">組み合わせ問題PV：切り分けマップ第259問 FT-ICR（フーリエ変換イオンサイクロトロン共鳴質量分析）の監査——磁場中のサイクロトロン振動数・捕捉分裂・励起半径と像電流・超高真空の過渡長を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→サイクロトロン・捕捉・励起・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PVとは違い、PVはFT-ICRで磁場中のサイクロトロン振動数fcが1/(m/z)に比例し像電流で検出してR=282213.0894に達するのに対し、本問はQ-TOFで飛行時間tが√(m/z)に比例し、パッシャーのデューティサイクルが連続ビームを切り取って全断片を同時に記録し、このモデルのRは10052.8798です。ただし両者とも同じカフェイン試料からESIでイオンを作る鎖は共通です。PTのQ3が1遷移ずつ走査してその遷移では3011.0000 counts/sを得るのとは対照的に、本問は10断片を同時に各126.6494 counts/sで記録する多重化と感度の交換です。）</p>
+
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②でESI・流束・Q1・CIDを監査します。③で飛行時間・パッシャー・デューティサイクル・countsを監査します。④で分解能・質量精度・DIA窓を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。流束と飛行時間とdutyとcountsという橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr>
+<tr><td>②ESI・流束・Q1・CIDの監査</td><td>ηと透過率とQ1・CIDで決まる監査モデル</td><td>断片3011.0000 /s</td><td>分子流量・流束</td></tr><tr><td>③飛行時間・duty・countsの監査</td><td>LeffとVとduty</td><td>前駆体1505.5000 /s</td><td>t・duty・counts</td></tr><tr><td>④分解能・精度・DIA窓の監査</td><td>時間幅と窓幅</td><td>R10052.8798</td><td>t・dt</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>139.6424対195</td><td>t・duty</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS7.5261%</td><td>counts</td></tr><tr><td>⑦逆算測定</td><td>LeffとVとdutyを固定</td><td>m/z 434.1463</td><td>t・counts</td></tr><tr><td>⑧変化と極限の監査</td><td>V・Leff・点数・背景</td><td>V2500でR20105.7597</td><td>t・R</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界0.3870 fg/s</td><td>流束・t・duty</td></tr>
+</table>
+<svg class="fig" data-scene="scene-qTofAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。断片3011.0000、t195 20.1058、R10052.8798、罠139.6424、RSS7.5261、逆算434.1463、V2500でt40.2115、検出限界0.3870と橋渡し量の棒（流束・t195・R195・RSS）。"></svg>
+<script type="application/json" id="scene-qTofAuditMap-map">{"type": "qTofAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "q1Trans": 0.5, "cidYield": 0.2, "Leff": 2, "V": 10000, "pusherKhz": 10, "detEff": 0.5, "gain": 1000000, "bg": 1, "mAnalyte": 194.19, "measTus": 30, "measCounts": 1000, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② ESI・流束・Q1・CIDの監査：分子流量から断片イオンへ</h2>
+<p>試料はカフェイン（M=194.19 g/mol、PT・PU・PVと同じ試料）とし、物質量流量を1.0000 fmol/sとすると、質量流量は194.1900 fg/s、分子流量は6.0220×10⁸ /sです。ESIイオン化効率η=1.0000×10⁻⁴を掛けると[M+H]+（m/z 195）イオンは60220.0000 /s、界面透過率0.5000で流束は30110.0000 /sとなります。MSモードではQ1は広帯域を通し、MS/MSモードではQ1がm/z 195を選択して透過率0.5000で15055.0000 /sを残し、CIDでm/z 138断片への収率0.2000により断片イオンは3011.0000 /sとなります。ここまでの鎖が決めるのは「何個のイオンがTOFへ届くか」だけであり、m/zの同定は飛行時間が担います。流束と断片イオン数がcountsの橋渡し量になります。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分子と質量</td><td>分子6.0220×10⁸ /s、質量流量194.1900 fg/s</td><td>ndot×NAが橋渡し</td></tr><tr><td>イオンと流束</td><td>イオン60220.0000 /s、流束30110.0000 /s</td><td>ηと透過率0.5000</td></tr><tr><td>Q1とCID</td><td>Q1後15055.0000 /s、断片3011.0000 /s</td><td>Q1透過0.5000、CID収率0.2000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-qTofAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②ESI・流束・Q1・CIDの監査。分子・イオン・流束、流束・Q1後15055.0000・断片3011.0000、透過率・Q1透過・CID収率。"></svg>
+<script type="application/json" id="scene-qTofAuditMap-relation">{"type": "qTofAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "q1Trans": 0.5, "cidYield": 0.2, "Leff": 2, "V": 10000, "pusherKhz": 10, "detEff": 0.5, "gain": 1000000, "bg": 1, "mAnalyte": 194.19, "measTus": 30, "measCounts": 1000, "phase": "relation"}</script>
+<p>② ESI・流束・Q1・CIDの監査を監査します。決め手は分子流量を断片イオン数に直すことです。「断片イオンは3011.0000 /s」という判定が監査点です。監査の手順は「ηと透過率とQ1・CIDを固定したか」です。次の③では、飛行時間・パッシャー・デューティサイクル・countsを監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：分子は6.0220×10⁸ /s、流束は30110.0000 /s、断片イオンは3011.0000 /sです。次の③では、飛行時間・パッシャー・デューティサイクル・countsを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 分子6.0220×10⁸/s、イオン60220.0000/s、流束30110.0000/s、Q1後15055.0000/s、断片3011.0000/sを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 飛行時間・パッシャー・デューティサイクル・countsの監査：時間は同定、countsは量</h2>
+<p>直交加速TOFでは実効飛行距離Leff=2.0000 m（リフレクトロン、モデル値）、加速電圧V=10000.0000 Vで、飛行時間はt=L√(m/(2zeV))、すなわちtは√(m/z)に比例します。運動エネルギーはKE=zeVでz=1では10000.0000 eV、同じm/zでもz=2では20000.0000 eVです。tはm/z 50で10.1809 µs、100で14.3980 µs、110で15.1008 µs、138で16.9139 µs、195で20.1058 µs、196で20.1572 µs、200で20.3619 µs、400で28.7961 µs、1000で45.5306 µs、2000で64.3900 µsとなり、400と100の比は4倍ではなく2.0000倍です。速さはm/z 100で138907.8578 m/s、195で99473.9831 m/s、1000で43926.5215 m/sです。パッシャーは10.0000 kHz（周期100.0000 µs）で連続ビームを切り取り、デューティサイクルはモデルduty=0.1000√((m/z)/195)で、m/z 50で0.0506、100で0.0716、138で0.0841、195で0.1000、400で0.1432、1000で0.2265です。重いイオンほどビームが遅く切り取られる割合が大きいので、生countsをm/z間でそのまま比べてはいけません。検出効率0.5000で前駆体countsは1505.5000 /s、利得1.0000×10⁶での電流は241.1811 pA、背景1.0000 counts/s（モデル値）に対するS/Bは1505.5000、ショットノイズ√countsは38.8008（1 sで2.5773%）、1回の押し出しあたり0.1506個とほとんど空の計数領域です。断片138のcountsは126.6494 /sで、10断片を同時に記録すれば各126.6494 /s、走査で滞在を10等分すれば各12.6649 /sと多重化は10倍ですが、PTのQ3は1遷移で3011.0000 counts/sを得る感度との交換です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>飛行時間</td><td>t195=20.1058 µs、t1000=45.5306 µs</td><td>tは√(m/z)に比例</td></tr><tr><td>dutyとcounts</td><td>duty195=0.1000、前駆体1505.5000 /s</td><td>断片126.6494 /s</td></tr><tr><td>電流と計数</td><td>241.1811 pA、0.1506個/push</td><td>S/B1505.5000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-qTofAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③飛行時間・パッシャー・デューティサイクル・countsの監査。t m/z50・195・1000、duty50・195・1000、前駆体counts1505.5000・断片126.6494・背景1.0000。"></svg>
+<script type="application/json" id="scene-qTofAuditMap-readout">{"type": "qTofAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "q1Trans": 0.5, "cidYield": 0.2, "Leff": 2, "V": 10000, "pusherKhz": 10, "detEff": 0.5, "gain": 1000000, "bg": 1, "mAnalyte": 194.19, "measTus": 30, "measCounts": 1000, "phase": "readout"}</script>
+<p>③ 飛行時間・パッシャー・デューティサイクル・countsの監査を監査します。決め手は時間とcountsを分けることです。「t195は20.1058 µs、前駆体countsは1505.5000 /s」という判定が監査点です。監査の手順は「LeffとVとdutyを固定したか」です。次の④では、分解能・質量精度・DIA窓を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：t195は20.1058 µs、duty195は0.1000、前駆体countsは1505.5000 /sです。次の④では、分解能・質量精度・DIA窓を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ t195=20.1058µs、duty195=0.1000、前駆体counts1505.5000/s、断片counts126.6494/sを確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 分解能・質量精度・DIA窓の監査：時間幅と窓幅が精度を決める</h2>
+<p>時間幅はモデルでパッシャー0.6000 nsと検出器0.8000 nsの二乗和平方根dt=1.0000 ns（FWHM）とし、分解能はR=t/(2dt)です。Rはm/z 100で7199.0168（dm=0.013891）、195で10052.8798（0.019397）、400で14398.0336、1000で22765.2900（0.043927）と√(m/z)で増え、m/z 1000のRを195で使うと2.2646倍に過大評価します。m/z 195.087と195.100の近接対（dm=0.013000）にはR=15006.6923が必要で、時間差0.6700 nsはdt=1.0000 nsより小さく、このモデルでは分離できません。PVのFT-ICR（R=282213.0894）やPU（R=25926.1278）は分離できます。質量精度はdm/m=2dt/tで、dt=0.1000 nsで9.9474 ppm（dm=0.001940）、0.5000 nsで49.7370 ppm、1.0000 nsで99.4740 ppmです。5.0000 ppmにはm/z 195でdt=0.0503 nsが必要で、5 ppmのdmは195で0.000975、1000で0.005000です。パッシャーの折り返しでは10.0000 kHz（周期100.0000 µs）で最大m/z 4823.8482、20 kHzで1205.9621、50 kHz（周期20.0000 µs）では192.9539となりm/z 195自体が折り返し、5 kHzでは19295.3930です。DIAの共分離はモデルで窓幅1 Thあたり干渉100.0000 ions/sとし、1 Thで100.0000（前駆体流束の0.0033）、5 Thで500.0000（0.0166）、25 Thで2500.0000（0.0830）、50 Thで5000.0000（0.1661）です。窓が広いほどサイクルは減りますが共分離は増えます。M+1同位体（存在比0.1000のモデル）のcountsは150.5500 /s、195と196の時間差51.4873 nsはdtより大きく容易に分かれます。エネルギー広がりdE/E=0.0010（モデル値）は未補償でdt=10.0529 nsと分解能を壊し、リフレクトロンの一次補償の残り係数0.1000（モデル値）で1.0053 nsと時間幅と同程度になります。リフレクトロンが透過率と交換に分解能を買います。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>分解能</td><td>R195=10052.8798、dm=0.019397</td><td>R=t/(2dt)、dt=1.0000 ns</td></tr><tr><td>近接対と精度</td><td>必要R15006.6923、時間差0.6700 ns</td><td>分離できない</td></tr><tr><td>DIA窓</td><td>1 Thで100.0000、50 Thで5000.0000 ions/s</td><td>共分離は窓幅に比例</td></tr>
+</table>
+<svg class="fig" data-scene="scene-qTofAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④分解能・質量精度・DIA窓の監査。R m/z100・195・1000、DIA 1・5・50Th、ppm dt0.1・0.5・1.0。"></svg>
+<script type="application/json" id="scene-qTofAuditMap-stray">{"type": "qTofAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "q1Trans": 0.5, "cidYield": 0.2, "Leff": 2, "V": 10000, "pusherKhz": 10, "detEff": 0.5, "gain": 1000000, "bg": 1, "mAnalyte": 194.19, "measTus": 30, "measCounts": 1000, "phase": "stray"}</script>
+<p>④ 分解能・質量精度・DIA窓の監査を監査します。決め手は時間幅と窓幅を分けることです。「近接対はこのモデルでは分離できない」という判定が監査点です。監査の手順は「dtと窓幅を固定したか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：R195は10052.8798、近接対の時間差は0.6700 ns、DIA 50 Thの干渉は5000.0000 ions/sです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ R195=10052.8798、近接対必要R15006.6923・時間差0.6700ns、DIA 50Thで5000.0000ions/sを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：時間・duty・窓幅の取り違え</h2>
+<p>罠は8つです。①tがm/zに比例する（線形）としm/z 100で校正すると、真の195を139.6424と読みます。正しくはtは√(m/z)に比例します。②Vを2倍にするとtが半分になるわけではなく、tは14.2169 µsと√2で割った値になります（誤りは10.0529 µs）。③m/z 1000で公表されたR=22765.2900を195でも使うと、正しい10052.8798を2.2646倍に過大評価します。④5 ppmはm/z 195でdm=0.000975ですが1000では0.005000であり、ppmは相対量です。⑤dutyを無視して生countsをm/z間で比べると、1000と50のduty比4.4721だけ歪みます。⑥パッシャーが速いほど常に良いわけではなく、50 kHzでは最大m/z 192.9539となり195自体が折り返します。⑦Q1窓が広いほど常に良いわけではなく、DIA 50 Thでは干渉5000.0000 ions/sと1 Thの50倍になります。⑧同じ正確なm/zの異性体は時間差0.0000 nsで、Q-TOF単独では分離できず、MS/MS断片（PT式）やクロマトグラフィー・IMSが必要です。同位体の51.4873 ns差とは別物です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①②③時間とR</td><td>139.6424ではなく195、Rは10052.8798</td><td>√を落とさない、Rはm/z依存</td></tr><tr><td>④⑤⑥ppmとduty</td><td>5 ppmは0.000975対0.005000</td><td>duty比4.4721、50 kHzで折り返し</td></tr><tr><td>⑦⑧窓と異性体</td><td>DIA干渉は窓幅に比例</td><td>異性体は時間差0.0000 ns</td></tr>
+</table>
+<svg class="fig" data-scene="scene-qTofAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は139.6424対195.0000、10.0529対14.2169、22765.2900対10052.8798、0.000975対0.005000、0.0506対0.2265、192.9539対195.0000、100.0000対5000.0000、0.0000対51.4873。"></svg>
+<script type="application/json" id="scene-qTofAuditMap-traps">{"type": "qTofAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "q1Trans": 0.5, "cidYield": 0.2, "Leff": 2, "V": 10000, "pusherKhz": 10, "detEff": 0.5, "gain": 1000000, "bg": 1, "mAnalyte": 194.19, "measTus": 30, "measCounts": 1000, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は時間・duty・窓幅の切り分けです。「tはm/zではなく√(m/z)に比例する」という判定が監査点です。監査の手順は「Vとdutyと窓幅を固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：t195は20.1058 µs、duty195は0.1000、前駆体countsは1505.5000 /sです。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 139.6424対195、R過大評価2.2646倍、duty比4.4721、異性体時間差0.0000nsを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は前駆体1505.5000 counts/s per fmol/sです。検出限界は背景1.0000 counts/sの3√背景から3.0000 counts/s、流量換算で0.0020 fmol/s、質量換算で0.3870 fg/sです。1.0000 fmol/s付近の不確かさとして、校正2.0000%、η/ESI 6.0000%、透過率3.0000%、duty/利得1.0000%、ショット2.5773%を置くと、RSSは7.5261%、単純和14.5773%ではなく、最大の項はη/ESIの項です。検出限界が小さいことは、読みがその精度で決まることを意味しません。ηのように流束そのものを動かす項が支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>1505.5000 counts/s、0.3870 fg/s</td><td>3.0000 counts/sが限界</td></tr><tr><td>不確かさ項</td><td>η/ESI 6.0000%、透過3.0000%</td><td>校正2.0000%、ショット2.5773%、duty1.0000%</td></tr><tr><td>RSS</td><td>7.5261%</td><td>単純和14.5773%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-qTofAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項6.0000・3.0000・2.5773%、RSS7.5261・単純和14.5773・最大項6.0000%、背景1.0000・DL 3.0000・sqrt counts38.8008。"></svg>
+<script type="application/json" id="scene-qTofAuditMap-uncertainty">{"type": "qTofAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "q1Trans": 0.5, "cidYield": 0.2, "Leff": 2, "V": 10000, "pusherKhz": 10, "detEff": 0.5, "gain": 1000000, "bg": 1, "mAnalyte": 194.19, "measTus": 30, "measCounts": 1000, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは7.5261%でη/ESI項が最大」という判定が監査点です。監査の手順は「3√背景を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は0.3870 fg/s、RSSは7.5261%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度1505.5000counts/s per fmol/s、検出限界3.0000counts/s・0.3870fg/s、RSS7.5261%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：飛行時間からm/zへ、countsから流量へ</h2>
+<p>測定した飛行時間が30.0000 µsであれば、tが√(m/z)に比例することからm/z 434.1463へ戻ります。測定したcountsが1000.0000 /sであれば、流量は0.6642 fmol/sへ戻ります。m/z 195でR=30000.0000が必要ならdt=0.3351 ns、R=60000.0000が必要ならdt=0.1675 nsの時間幅が必要です。往復を確かめると、基準のt195=20.1058 µsからm/z 195へ、前駆体counts1505.5000 /sから1.0000 fmol/sへ戻ります。ただしLeffとVとη・dutyの鎖を固定しなければ戻った値は決まりません。逆算は時間とcountsを別々に使うことであり、countsからm/zを読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>時間から</td><td>30.0000 µsからm/z 434.1463</td><td>tは√(m/z)に比例</td></tr><tr><td>countsから</td><td>1000.0000 /sから0.6642 fmol/s</td><td>dutyの鎖を固定</td></tr><tr><td>必要dt</td><td>R30000にdt=0.3351 ns</td><td>R60000にdt=0.1675 ns</td></tr>
+</table>
+<svg class="fig" data-scene="scene-qTofAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。測定t30.0000・t195・t1000 µs、測定counts1000.0000・前駆体1505.5000・断片126.6494 /s、逆算m/z434.1463・195・138。"></svg>
+<script type="application/json" id="scene-qTofAuditMap-inverse">{"type": "qTofAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "q1Trans": 0.5, "cidYield": 0.2, "Leff": 2, "V": 10000, "pusherKhz": 10, "detEff": 0.5, "gain": 1000000, "bg": 1, "mAnalyte": 194.19, "measTus": 30, "measCounts": 1000, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は時間とcountsを別々に使うことです。「30.0000 µsからm/z 434.1463へ戻る」という判定が監査点です。監査の手順は「LeffとVとdutyを固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：30.0000 µsはm/z 434.1463、1000.0000 counts/sは0.6642 fmol/sです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 30.0000µsからm/z434.1463、1000.0000counts/sから0.6642fmol/sへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：加速電圧・飛行距離・点数・背景</h2>
+<p>Vを2500 Vにするとt195は40.2115 µs、Rは20105.7597、V=5000 Vでは28.4338 µs・14216.9190、V=20000 Vでは14.2169 µs・7108.4595となります。低いVほどtが長くRは上がりますが、遅くなって折り返しやdutyも変わる交換です。Leffを1.0000 mにするとt195は10.0529 µs・R=5026.4399、4.0000 mでは40.2115 µs・20105.7597と、固定dtではRはLeffに比例します。ピーク幅6.0000 s・サイクル0.2000 s（MS+MS/MS、モデル値）では30.0000点、サイクル0.0200 sでは300.0000点です。流量を0へ近づけても背景1.0000 counts/sは残ります。これらは監査モデルであり、実際の応答はイオン源の状態、校正、汚れなどでずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>Vの変化</td><td>V2500でt40.2115 µs、R20105.7597</td><td>低いVほど長いtと高いR</td></tr><tr><td>Lの変化</td><td>L4.0000 mでR20105.7597</td><td>RはLeffに比例</td></tr><tr><td>点数と極限</td><td>30.0000点（0.2000 s）、背景1.0000 /s</td><td>流量0でも背景は残る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-qTofAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。t V2500・V10000・V20000 µs、R V2500・V10000・V20000、点数30.0000・300.0000・背景1.0000。"></svg>
+<script type="application/json" id="scene-qTofAuditMap-vary">{"type": "qTofAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "q1Trans": 0.5, "cidYield": 0.2, "Leff": 2, "V": 10000, "pusherKhz": 10, "detEff": 0.5, "gain": 1000000, "bg": 1, "mAnalyte": 194.19, "measTus": 30, "measCounts": 1000, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手はVを変えるものとLeffを変えるものの区別です。「V2500でt40.2115 µs・R20105.7597」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：V2500でR20105.7597、L4.0000 mでR20105.7597です。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ V2500でt40.2115µs・R20105.7597、V20000で14.2169µs・7108.4595、背景1.0000counts/sを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：流束・飛行時間・dutyが橋渡し量</h2>
+<p>結論を監査します。見出し値は試料1.0000 fmol/s、分子6.0220×10⁸ /s、イオン60220.0000 /s、流束30110.0000 /s、Q1後15055.0000 /s、断片3011.0000 /s、t195=20.1058 µs、前駆体counts1505.5000 /s、断片counts126.6494 /s、R195=10052.8798、検出限界0.3870 fg/sです。近接対195.087と195.100はこのモデルでは分離できず、PVのFT-ICRとは対照的です。不確かさのRSSは7.5261%でη/ESI項が最大です。Q-TOFが直接与えるのは飛行時間とcountsであり、m/zはLeffとVの固定、試料流量はη・透過率・duty・検出効率の固定をして初めて得られます。PVの磁場中のfc・像電流とは対照的に、Q1選択・CID・直交加速飛行時間とデューティサイクルの監査がQ-TOFの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>流束と断片</td><td>流束30110.0000 /s、断片3011.0000 /s</td><td>ηの鎖の固定が前提</td></tr><tr><td>時間と分解能</td><td>t195=20.1058 µs、R195=10052.8798</td><td>LeffとVの固定が前提</td></tr><tr><td>不確かさと検出限界</td><td>RSS7.5261%、検出限界0.3870 fg/s</td><td>dutyの固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-qTofAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。流束30110.0000・Q1後15055.0000・断片3011.0000 /s、t138・t195・t1000 µs、前駆体counts1505.5000・断片126.6494・背景1.0000 /s。"></svg>
+<script type="application/json" id="scene-qTofAuditMap-conclusion">{"type": "qTofAuditMap", "ndotFmol": 1, "eta": 0.0001, "trans": 0.5, "q1Trans": 0.5, "cidYield": 0.2, "Leff": 2, "V": 10000, "pusherKhz": 10, "detEff": 0.5, "gain": 1000000, "bg": 1, "mAnalyte": 194.19, "measTus": 30, "measCounts": 1000, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手は流束・飛行時間・dutyの再掲と往復の照合です。「流束・飛行時間・dutyが橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分けます。Leff・Vとη・dutyの鎖の固定が流量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 流束30110.0000/s、t195=20.1058µs、前駆体counts1505.5000/s、検出限界0.3870fg/s、RSS7.5261%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：Q-TOF（四重極-飛行時間型質量分析計）を監査しました。②ESI・流束・Q1・CIDでは、流束30110.0000 /sと断片3011.0000 /sを見ました。③飛行時間・パッシャー・デューティサイクル・countsでは、t195=20.1058 µsと前駆体counts1505.5000 /sを分けました。④分解能・精度・DIA窓では、R10052.8798と近接対が分離できないこと、DIA干渉を見ました。⑤罠では、時間・duty・窓幅など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界0.3870 fg/sとRSS7.5261%を分けました。⑦逆算では、30.0000 µsからm/z 434.1463へ戻る往復を見ました。⑧変化では、加速電圧・飛行距離・点数・背景と極限を見ました。⑨結論監査では、見出し値を往復で確かめました。Q1選択・CID・直交加速飛行時間とデューティサイクルを切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="ft-icr-audit-map.html">組み合わせ問題PV：切り分けマップ第259問 FT-ICR（フーリエ変換イオンサイクロトロン共鳴質量分析）の監査——磁場中のサイクロトロン振動数・捕捉分裂・励起半径と像電流・超高真空の過渡長を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→サイクロトロン・捕捉・励起・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PVとは違い、PVはFT-ICRで磁場中のサイクロトロン振動数fcが1/(m/z)に比例し像電流で検出してR=282213.0894に達するのに対し、本問はQ-TOFで飛行時間tが√(m/z)に比例し、パッシャーのデューティサイクルが連続ビームを切り取って全断片を同時に記録し、このモデルのRは10052.8798です。ただし両者とも同じカフェイン試料からESIでイオンを作る鎖は共通です。PTのQ3が1遷移ずつ走査してその遷移では3011.0000 counts/sを得るのとは対照的に、本問は10断片を同時に各126.6494 counts/sで記録する多重化と感度の交換です。）</p>
+<p>前問：<a href="ft-icr-audit-map.html">組み合わせ問題PV：切り分けマップ第259問 FT-ICR（フーリエ変換イオンサイクロトロン共鳴質量分析）の監査——磁場中のサイクロトロン振動数・捕捉分裂・励起半径と像電流・超高真空の過渡長を切り分ける：切り分けマップ→ESI・流束・蓄積の監査→サイクロトロン・捕捉・励起・像電流・FFTの監査→分解能・質量精度・AGC/空間電荷の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboQTofAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
