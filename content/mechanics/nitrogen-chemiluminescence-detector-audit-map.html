@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組み合わせ問題PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</title>
+<style>
+body { font-family: sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.7; }
+h1 { font-size: 1.4em; }
+h2 { font-size: 1.15em; margin-top: 2em; }
+.step { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 32px; }
+.step-check { display: block; margin: 12px 0; }
+.done-box { border: 2px solid #333; padding: 12px; margin-top: 32px; }
+.next { margin-top: 16px; }
+.top-link { margin-top: 32px; }
+.top-fixed { position: fixed; right: 12px; bottom: 12px; background: #333; color: #fff; padding: .6em .9em; border-radius: 999px; text-decoration: none; }
+.fig { display: block; margin: 12px 0; max-width: 100%; height: auto; }
+.fig text { font-size: 14px; fill: #333; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: .4em .6em; text-align: left; font-size: .95em; }
+.bridge { background: #fff4e0; border: 1px solid #999; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<a class="top-fixed" href="../../index.html">↑ TOP</a>
+<h1>組み合わせ問題PR：切り分けマップ第255問 窒素化学発光検出器（NCD）の監査——燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける：切り分けマップ→燃焼変換とNO生成の監査→光子・光電子・陽極電流の監査→選択性（N原子等モル）の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</h1>
+
+<p>窒素化学発光検出器（NCD）を監査します。設定は与件・モデル値として明記します。試料はピリジンC5H5N（M=79.10 g/mol、分子あたりN 1個、Nの原子量14.01）、物質量流量は2.0000 fmol/s、燃焼で結合NがNOへ変換される収率はY=0.9000、NOとオゾンの反応分率は0.7500、励起したNO2*への分岐は0.0200、放射収率は0.5000、代表波長は1200 nm（モデル値）とします。光学集光効率はε=0.0100、光電子増倍管（PMT）の量子効率はQE=0.2000、利得はG=1.0000×10⁶、背景光電子速度は500.0000 /sとします。定数はモデル値としてNA=6.022×10²³ /mol、e=1.602×10⁻¹⁹ C、hc=1240 eV·nmを使います。求めるものは、(1) 燃焼変換とNO生成、(2) 光子・光電子・陽極電流、(3) 選択性（N原子等モル）、(4) 罠8つ、(5) 感度・不確かさ、(6) 逆算測定、(7) 変化と極限、(8) 結論の監査、です。答えの一部は先に言っておくと、信号光電子速度は<strong>16259.4000 /s</strong>、信号陽極電流は<strong>2.6048 nA</strong>、合計は<strong>2.6849 nA</strong>、検出限界は<strong>8.2515 amol/s</strong>です。核心は、<strong>NCDが直接与えるのはPMTの陽極電流であり、試料流量は背景の引き算と、変換収率・反応分率・励起分岐の固定をして初めて得られる</strong>という切り分けです。PQとは違い、PQは原子発光検出器（AED）でHeプラズマが分子を原子化し、元素ごとの発光線を波長で選んで測り、複数元素のチャンネルを比べれば組成式まで監査できる監査であり、本問は窒素化学発光検出器（NCD）で燃焼が結合NをNOへ変換し、NOとオゾンの化学発光でN原子を等モル応答で数える監査です。ただし両者とも光子→光電子→陽極電流という検出の鎖は共通です。AEDの選択性がどの元素の発光線を選ぶかで決まるのとは対照的に、NCDの選択性は結合NがNOへ変換されて発光するかどうかで決まります。</p>
+
+<p>取り違えやすいのは3つです。1つ目は、<strong>「背景は無視できる」</strong>という思い込みです。背景を引かなければ流量を2.0615 fmol/sと3.0751%過大に読みます。2つ目は、<strong>「変換収率は1で、NOはすべて発光する」</strong>という思い込みです。Y=1と仮定すると信号は2.8942 nAと11.1111%過大になり、全NOが励起・放射すると光子は133.3333倍になります。3つ目は、<strong>「質量流量が同じなら応答も同じである」</strong>という思い込みです。同質量のカフェインは4.2440 nAと、ピリジンの2.6048 nAとは違う応答をします。</p>
+
+<p><strong>モデルの明記：</strong>変換収率、反応分率、励起分岐、放射収率、集光効率、量子効率、利得、背景の値は本問で与えた監査モデルであり、実検出器一般の普遍法則ではありません。実際の応答は燃焼条件、変換の程度、オゾン濃度、消光、汚れなどでずれます。表示は原則として小数4桁とし、判定はすべて厳密な値から行い、丸めた表示からは判定しません。</p>
+
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>信号（2.0000 fmol/s）</td><td>光電子16259.4000 /s、信号電流2.6048 nA、合計2.6849 nA</td><td>背景を引いて比を取る</td></tr><tr><td>N原子とNOと光子</td><td>N原子1.2044×10⁹ 個/s、NO 1083960000.0000 /s、光子8129700.0000 /s</td><td>zとYと分率が橋渡し</td></tr><tr><td>選択性</td><td>ニトロベンゼン2.6048 nA、ベンゼン0.0000 /s、カフェイン10.4190 nA</td><td>N原子等モル応答</td></tr><tr><td>検出限界とRSS</td><td>8.2515 amol/s、RSS6.8557%</td><td>別の量</td></tr>
+</table>
+
+<p>土台になっている問題：<a href="atomic-emission-detector-audit-map.html">組み合わせ問題PQ：切り分けマップ第254問 原子発光検出器（AED）の監査——プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分ける：切り分けマップ→プラズマ原子化と励起の監査→光子・光電子・陽極電流の監査→元素選択性と組成式の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PQとは違い、PQは原子発光検出器（AED）でHeプラズマが分子を原子化し、元素ごとの発光線を波長で選んで測り、複数元素のチャンネルを比べれば組成式まで監査できる監査であり、本問は窒素化学発光検出器（NCD）で燃焼が結合NをNOへ変換し、NOとオゾンの化学発光でN原子を等モル応答で数える監査です。ただし両者とも光子→光電子→陽極電流という検出の鎖は共通です。AEDの選択性がどの元素の発光線を選ぶかで決まるのとは対照的に、NCDの選択性は結合NがNOへ変換されて発光するかどうかで決まります。）</p>
+
+<h2>解き方の地図：切り分けマップ</h2>
+<p>②で燃焼変換とNO生成を監査します。③で光子・光電子・陽極電流を監査します。④で選択性（N原子等モル）を監査します。⑤で罠8つを監査します。⑥で感度・不確かさを監査します。⑦で逆算します。⑧で変化と極限を監査します。⑨で結論を監査します。矢印に書いた量が橋渡し量です。N原子流量とNOと光子と光電子という橋渡し量が8つの監査をつなぎます。</p>
+
+<table>
+<tr><th>スライス</th><th>量の制約</th><th>解くこと</th><th>橋渡し量</th></tr><tr><td>②燃焼変換とNO生成の監査</td><td>変換収率と反応・励起・放射の分率で決まる監査モデル</td><td>変換収率0.9000</td><td>N原子流量・NO</td></tr><tr><td>③光子・光電子・陽極電流の監査</td><td>εとQEと利得</td><td>信号電流2.6048 nA</td><td>光子・光電子</td></tr><tr><td>④選択性（N原子等モル）の監査</td><td>分子あたりのN原子の数</td><td>同質量で4.2440 nA</td><td>光電子</td></tr><tr><td>⑤罠の監査</td><td>誤りと正しい値の対</td><td>2.0615対2.0000 fmol/s</td><td>光電子・背景</td></tr><tr><td>⑥感度・不確かさの監査</td><td>換算とRSS</td><td>RSS6.8557%</td><td>光電子</td></tr><tr><td>⑦逆算測定</td><td>背景を引いて収率と分率を固定</td><td>3.8391 fmol/s</td><td>背景・光電子</td></tr><tr><td>⑧変化と極限の監査</td><td>利得・オゾン・低流量</td><td>利得10倍で26.0476 nA</td><td>NO流量・光電子</td></tr><tr><td>⑨結論監査</td><td>見出し値の再掲</td><td>検出限界8.2515 amol/s</td><td>N原子流量・光子・光電子</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenChemiluminescenceDetectorAuditMap-map" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="切り分けマップ。変換収率0.9000、信号電流2.6048、同質量4.2440、罠2.0615、RSS6.8557、逆算3.8391、利得10倍26.0476、検出限界8.2515と橋渡し量の棒（信号pe・信号I・検出限界・RSS）。"></svg>
+<script type="application/json" id="scene-nitrogenChemiluminescenceDetectorAuditMap-map">{"type": "nitrogenChemiluminescenceDetectorAuditMap", "ndotFmol": 2, "zN": 1, "yieldNO": 0.9, "reactedFrac": 0.75, "excitedBranch": 0.02, "radiativeYield": 0.5, "eps": 0.01, "qe": 0.2, "gain": 1000000, "bgPe": 500, "lambdaNm": 1200, "mAnalyte": 79.1, "mN": 14.01, "iSigMeasNa": 5, "phase": "map"}</script>
+
+<div class="step" id="step1">
+<h2>② 燃焼変換とNO生成の監査：分子流量からN原子流量とNOへ</h2>
+<p>試料はピリジンC5H5N（M=79.10 g/mol、分子あたりN 1個、Nの原子量14.01）とし、物質量流量を2.0000 fmol/sとすると、質量流量は158.2000 fg/s、うちNは28.0200 fg/sで質量分率は17.7118%です。N原子流量はzN×2.0000 fmol/s、原子数は1.2044×10⁹ 個/s（1204400000.0000 個/s）です。燃焼で結合NがNOへ変換される収率Y=0.9000を掛けると、NO流量は1083960000.0000 /sです。NOとオゾンの反応分率0.7500で反応するNOは812970000.0000 /s、励起したNO2*への分岐0.0200で16259400.0000 /s、放射収率0.5000で放出光子は8129700.0000 /sとなります。変換から放射までの分率の積0.9000×0.7500×0.0200×0.5000はN原子あたりの光子収率であり、励起分岐0.0200が鎖の中で最も小さい分率です。分子の質量ではなくN原子の物質量が信号を決めるのが、燃焼変換の切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>質量流量</td><td>試料158.2000 fg/s、N 28.0200 fg/s</td><td>N質量分率17.7118%</td></tr><tr><td>N原子とNO</td><td>N原子1204400000.0000 個/s、NO 1083960000.0000 /s</td><td>zN×ndot×NAとYが橋渡し</td></tr><tr><td>反応・励起・放射</td><td>反応812970000.0000 /s、励起16259400.0000 /s、光子8129700.0000 /s</td><td>分率0.7500・0.0200・0.5000</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenChemiluminescenceDetectorAuditMap-relation" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="②燃焼変換とNO生成の監査。質量流量158.2000・28.0200fg/sとN割合17.7118%、分率0.9000・0.7500・0.5000、N原子・NO・反応NOの流量。"></svg>
+<script type="application/json" id="scene-nitrogenChemiluminescenceDetectorAuditMap-relation">{"type": "nitrogenChemiluminescenceDetectorAuditMap", "ndotFmol": 2, "zN": 1, "yieldNO": 0.9, "reactedFrac": 0.75, "excitedBranch": 0.02, "radiativeYield": 0.5, "eps": 0.01, "qe": 0.2, "gain": 1000000, "bgPe": 500, "lambdaNm": 1200, "mAnalyte": 79.1, "mN": 14.01, "iSigMeasNa": 5, "phase": "relation"}</script>
+<p>② 燃焼変換とNO生成の監査を監査します。決め手は結合NをNOへ変換してN原子流量に直すことと、反応・励起・放射の分率を分けることです。「変換収率は0.9000」という判定が監査点です。監査の手順は「変換収率と分率を固定したか」です。次の③では、光子・光電子・陽極電流を監査します。</p>
+<div class="bridge"><strong>橋渡し量（②→③）：N原子流量は1204400000.0000 個/s、NO流量は1083960000.0000 /s、光子は8129700.0000 /sです。次の③では、光子・光電子・陽極電流を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ② 158.2000・28.0200fg/s、17.7118%、N原子1204400000.0000個/s、NO1083960000.0000/s、光子8129700.0000/sを確かめた</label>
+<p class="next"><a href="#step2">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step2">
+<h2>③ 光子・光電子・陽極電流の監査：化学発光の光子から電流へ</h2>
+<p>放出光子8129700.0000 /sに集光効率ε=0.0100とPMTの量子効率QE=0.2000を掛けるとε×QE=0.0020となり、信号光電子速度は16259.4000 /s、放出光子の500.0000分の1しか検出されません。背景光電子速度500.0000 /sを加えた合計は16759.4000 /s、信号対背景比S/Bは32.5188、背景の割合は2.9834%です。利得G=1.0000×10⁶では陽極電流は光電子速度×G×eとなり、信号2.6048 nA、背景0.0801 nA、合計2.6849 nAです。代表波長1200 nmの光子エネルギーはhc/λ=1240/1200=1.0333 eVです。測っているのは増倍された電流であり、利得が変われば電流は変わっても光電子速度は変わりません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>光子と光電子</td><td>光子8129700.0000 /s、信号光電子16259.4000 /s</td><td>合計16759.4000 /s、S/B=32.5188</td></tr><tr><td>陽極電流</td><td>信号2.6048 nA、背景0.0801 nA、合計2.6849 nA</td><td>背景を引く</td></tr><tr><td>光子エネルギー</td><td>1.0333 eV、背景割合2.9834%</td><td>波長1200 nm、ε×QE=0.0020</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenChemiluminescenceDetectorAuditMap-readout" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="③光子・光電子・陽極電流の監査。光電子16259.4000・500.0000・16759.4000/s、陽極電流2.6048・0.0801・2.6849nA、光子1.0333eV・S/B32.5188・背景割合2.9834%。"></svg>
+<script type="application/json" id="scene-nitrogenChemiluminescenceDetectorAuditMap-readout">{"type": "nitrogenChemiluminescenceDetectorAuditMap", "ndotFmol": 2, "zN": 1, "yieldNO": 0.9, "reactedFrac": 0.75, "excitedBranch": 0.02, "radiativeYield": 0.5, "eps": 0.01, "qe": 0.2, "gain": 1000000, "bgPe": 500, "lambdaNm": 1200, "mAnalyte": 79.1, "mN": 14.01, "iSigMeasNa": 5, "phase": "readout"}</script>
+<p>③ 光子・光電子・陽極電流の監査を監査します。決め手はεとQEと利得を順に分けることです。「信号光電子16259.4000 /s、信号電流2.6048 nA」という判定が監査点です。監査の手順は「背景光電子を引いたか」です。次の④では、選択性（N原子等モル）を監査します。</p>
+<div class="bridge"><strong>橋渡し量（③→④）：信号光電子16259.4000 /s、信号電流2.6048 nA、合計2.6849 nAです。次の④では、選択性（N原子等モル）を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ③ 光子8129700.0000/s、信号光電子16259.4000/s、信号2.6048・合計2.6849nA、S/B32.5188を確かめた</label>
+<p class="next"><a href="#step3">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step3">
+<h2>④ 選択性（N原子等モル）の監査：N原子の物質量で応答が決まる</h2>
+<p>同じ2.0000 fmol/sでも、応答は分子あたりのN原子の数で決まります。ピリジン（N 1個）は光電子16259.4000 /sで2.6048 nA、ニトロベンゼン（N 1個）も同じ16259.4000 /sで2.6048 nA、ベンゼン（N 0個）は0.0000 /s、カフェインC8H10N4O2（N 4個、M=194.19 g/mol）は65037.6000 /sで10.4190 nAです。N原子1個あたりの応答が化合物によらない等モル応答であり、分子の形や質量ではなくN原子の物質量が信号を決めます。質量流量が同じ158.2000 fg/sでは、カフェインの物質量流量は0.8147 fmol/sでもN原子流量の比は1.6293倍となり、光電子26491.9623 /sで4.2440 nAの応答です。選択性は結合NがNOへ変換されて発光するかどうかで決まり、Nを含まない化合物はこのモデルでは見えません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>等モル流量のpe</td><td>ピリジン16259.4000、ニトロベンゼン16259.4000、ベンゼン0.0000 /s</td><td>2.0000 fmol/sあたり</td></tr><tr><td>等モル流量のI</td><td>カフェイン10.4190 nA、ピリジン・ニトロベンゼン2.6048 nA</td><td>N原子の数に比例</td></tr><tr><td>同質量流量</td><td>ピリジン2.6048 nA、カフェイン4.2440 nA、ベンゼン0.0000 nA</td><td>158.2000 fg/sあたり、比1.6293倍</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenChemiluminescenceDetectorAuditMap-stray" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="④選択性（N原子等モル）の監査。等モルpe16259.4000・16259.4000・0.0000/s、等モルI10.4190・2.6048・2.6048nA、同質量I2.6048・4.2440・0.0000nA。"></svg>
+<script type="application/json" id="scene-nitrogenChemiluminescenceDetectorAuditMap-stray">{"type": "nitrogenChemiluminescenceDetectorAuditMap", "ndotFmol": 2, "zN": 1, "yieldNO": 0.9, "reactedFrac": 0.75, "excitedBranch": 0.02, "radiativeYield": 0.5, "eps": 0.01, "qe": 0.2, "gain": 1000000, "bgPe": 500, "lambdaNm": 1200, "mAnalyte": 79.1, "mN": 14.01, "iSigMeasNa": 5, "phase": "stray"}</script>
+<p>④ 選択性（N原子等モル）の監査を監査します。決め手は質量ではなくN原子の物質量で分けることです。「N原子あたり等モル応答」という判定が監査点です。監査の手順は「分子あたりのN原子の数を数えたか」です。次の⑤では、罠8つを監査します。</p>
+<div class="bridge"><strong>橋渡し量（④→⑤）：ピリジンとニトロベンゼンは2.6048 nA、カフェインは10.4190 nA、同質量では4.2440 nAです。次の⑤では、罠8つを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ④ 等モル16259.4000・16259.4000・0.0000/s、カフェイン10.4190nA、同質量4.2440nAを確かめた</label>
+<p class="next"><a href="#step4">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step4">
+<h2>⑤ 罠の監査：背景・収率・分率の取り違え</h2>
+<p>罠は8つです。①背景を無視して合計光電子から流量を推定すると2.0615 fmol/sとなり、正しい2.0000 fmol/sを3.0751%過大評価します。②変換収率Y=1と仮定すると信号は2.8942 nAとなり、正しい2.6048 nAを11.1111%過大評価します。③検出光電子16259.4000 /sを放出光子と思うと、正しい8129700.0000 /sとは500.0000倍違います。④全NOが励起して放射すると思うと光子は1083960000.0000 /sとなり、正しい8129700.0000 /sの133.3333倍です。⑤質量流量が同じなら応答も同じと思うと2.6048 nAと読みますが、同質量のカフェインでは4.2440 nAです。⑥選択性は無限で、キャリア中の分子状N2も同じように応答すると思うのは誤りです。本問の前提は結合Nが燃焼でNOへ変換されることであり、分子状N2への数値応答はモデルに与えていません。⑦利得を10倍にすると光電子も10倍の162594.0000 /sになると思いますが、光電子は16259.4000 /sのままです。⑧オゾンを2倍にすると信号も2倍の5.2095 nAになると思いますが、反応分率の飽和で実際は3.2559 nAです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>①背景と②Y</td><td>2.0615ではなく2.0000 fmol/s、Y仮定で2.8942 nA</td><td>背景を引く、収率を掛ける</td></tr><tr><td>③光子と④全NO発光</td><td>放出は8129700.0000 /s、全NO発光では1083960000.0000 /s</td><td>検出は500.0000分の1</td></tr><tr><td>⑤同質量と⑥N2</td><td>同質量で4.2440 nA、N2への数値応答は前提にない</td><td>N原子で決まる</td></tr><tr><td>⑦利得と⑧オゾン</td><td>光電子は16259.4000 /sのまま、オゾン2倍で3.2559 nA</td><td>利得は電流だけを変える</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenChemiluminescenceDetectorAuditMap-traps" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑤罠の監査。誤りと正しい値の対は2.0615対2.0000、2.8942対2.6048、8129700.0000対16259.4000、1083960000.0000対8129700.0000、2.6048対4.2440、0.0000対0.0000、162594.0000対16259.4000、5.2095対3.2559。"></svg>
+<script type="application/json" id="scene-nitrogenChemiluminescenceDetectorAuditMap-traps">{"type": "nitrogenChemiluminescenceDetectorAuditMap", "ndotFmol": 2, "zN": 1, "yieldNO": 0.9, "reactedFrac": 0.75, "excitedBranch": 0.02, "radiativeYield": 0.5, "eps": 0.01, "qe": 0.2, "gain": 1000000, "bgPe": 500, "lambdaNm": 1200, "mAnalyte": 79.1, "mN": 14.01, "iSigMeasNa": 5, "phase": "traps"}</script>
+<p>⑤ 罠の監査を監査します。決め手は背景・収率・分率の切り分けです。「背景を引かなければ2.0615 fmol/sと読む」という判定が監査点です。監査の手順は「Yと背景と分率を固定したか」です。次の⑥では、感度・不確かさを監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑤→⑥）：背景を引いて2.0000 fmol/s、検出は放出の500.0000分の1です。次の⑥では、感度・不確かさを監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑤ 2.0615対2.0000fmol/s、Y仮定2.8942nA、全NO発光133.3333倍、オゾン2倍で3.2559nAを確かめた</label>
+<p class="next"><a href="#step5">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step5">
+<h2>⑥ 感度・不確かさの監査：検出限界と読みの不確かさを分ける</h2>
+<p>感度は8129.7000 pe/s per fmol/s、電流換算で1.3024 nA per fmol/sです。1秒計数では合計光電子16759.4000個のショットノイズはσ=129.4581個、信号対ノイズ比は125.5958、相対ショットノイズは0.7962%です。検出限界は背景のショットノイズ√500=22.3607 pe/sの3σから67.0820 pe/s、流量換算で8.2515 amol/s（fmol/sでは0.0083 fmol/s）です。100秒計数では6.7082 pe/s、0.8251 amol/sまで下がります。2.0000 fmol/s付近の不確かさとして、流量2.0000%、変換3.0000%、反応分率2.0000%、励起分岐4.0000%、集光3.0000%、QE 2.0000%、利得1.0000%を置くと、RSSは6.8557%、単純和17.0000%ではなく、最大の項は励起分岐の項です。検出限界が小さいことは、読みがその精度で決まることを意味しません。励起分岐のように信号そのものを動かす項が支配的です。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>感度と検出限界</td><td>8129.7000 pe/s per fmol/s、67.0820 pe/s、8.2515 amol/s</td><td>100秒で6.7082 pe/s、0.8251 amol/s</td></tr><tr><td>不確かさ項</td><td>励起分岐4.0000%、変換・集光各3.0000%、流量・反応・QE各2.0000%</td><td>利得1.0000%</td></tr><tr><td>RSS</td><td>6.8557%</td><td>単純和17.0000%ではない</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenChemiluminescenceDetectorAuditMap-uncertainty" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑥感度・不確かさの監査。不確かさ項4.0000・3.0000・3.0000%、RSS6.8557・単純和17.0000・最大項4.0000%、検出限界67.0820・6.7082pe/s・σ129.4581。"></svg>
+<script type="application/json" id="scene-nitrogenChemiluminescenceDetectorAuditMap-uncertainty">{"type": "nitrogenChemiluminescenceDetectorAuditMap", "ndotFmol": 2, "zN": 1, "yieldNO": 0.9, "reactedFrac": 0.75, "excitedBranch": 0.02, "radiativeYield": 0.5, "eps": 0.01, "qe": 0.2, "gain": 1000000, "bgPe": 500, "lambdaNm": 1200, "mAnalyte": 79.1, "mN": 14.01, "iSigMeasNa": 5, "phase": "uncertainty"}</script>
+<p>⑥ 感度・不確かさの監査を監査します。決め手は検出限界と読みの不確かさを分けることです。「RSSは6.8557%で励起分岐項が最大」という判定が監査点です。監査の手順は「背景の平方根を取ったか」です。次の⑦では、逆算します。</p>
+<div class="bridge"><strong>橋渡し量（⑥→⑦）：検出限界は8.2515 amol/s、RSSは6.8557%です。次の⑦では、逆算します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑥ 感度8129.7000pe/s per fmol/s、σ129.4581、検出限界67.0820pe/s・8.2515amol/s、RSS6.8557%を確かめた</label>
+<p class="next"><a href="#step6">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step6">
+<h2>⑦ 逆算測定：背景を引いて収率と分率を固定する</h2>
+<p>背景を引いた信号陽極電流が5.0000 nAであれば、信号光電子速度は31210.9863 /s、感度8129.7000 pe/s per fmol/sで割ると流量は3.8391 fmol/sへ戻ります。合計電流では背景0.0801 nAを加えた5.0801 nA、合計光電子は31710.9863 /sです。往復を確かめると、基準の合計2.6849 nAから背景を引いて2.0000 fmol/sへ戻ります。ただし背景を引かなければ3.9006 fmol/sと読み、変換収率と反応分率と励起分岐を固定しなければ戻った値は決まりません。逆算は背景の引き算と収率・分率の固定であり、合計電流をそのまま流量と読むことではありません。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>電流から</td><td>信号5.0000 nA、合計5.0801 nA</td><td>背景0.0801 nAを引く</td></tr><tr><td>光電子へ</td><td>信号31210.9863 /s、合計31710.9863 /s</td><td>背景500.0000 /sを引く</td></tr><tr><td>流量へ</td><td>3.8391 fmol/s</td><td>収率と分率の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenChemiluminescenceDetectorAuditMap-inverse" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑦逆算測定。陽極電流5.0801・0.0801・5.0000nA、光電子31710.9863・31210.9863・500.0000/s、流量3.8391・3.9006・2.0000fmol/s。"></svg>
+<script type="application/json" id="scene-nitrogenChemiluminescenceDetectorAuditMap-inverse">{"type": "nitrogenChemiluminescenceDetectorAuditMap", "ndotFmol": 2, "zN": 1, "yieldNO": 0.9, "reactedFrac": 0.75, "excitedBranch": 0.02, "radiativeYield": 0.5, "eps": 0.01, "qe": 0.2, "gain": 1000000, "bgPe": 500, "lambdaNm": 1200, "mAnalyte": 79.1, "mN": 14.01, "iSigMeasNa": 5, "phase": "inverse"}</script>
+<p>⑦ 逆算測定を監査します。決め手は背景を引くことと、収率と分率の固定です。「信号5.0000 nAから3.8391 fmol/sへ戻る」という判定が監査点です。監査の手順は「収率と分率を固定したか」です。次の⑧では、変化と極限を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑦→⑧）：信号5.0000 nAは信号光電子31210.9863 /sで3.8391 fmol/sです。次の⑧では、変化と極限を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑦ 信号5.0000nAから信号光電子31210.9863/s、流量3.8391fmol/sへ戻ることを確かめた</label>
+<p class="next"><a href="#step7">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step7">
+<h2>⑧ 変化と極限の監査：利得・オゾン・低流量極限</h2>
+<p>利得を10倍にすると信号電流は26.0476 nAになりますが、光電子は16259.4000 /sのままです。オゾン濃度と反応分率の関係をf=1−exp(−k[O3]t)とするモデルでは、基準の反応分率0.7500はk[O3]t=ln4に対応します。オゾンを2倍にすると反応分率は0.9375となり、信号は1.2500倍の20324.2500 /s・3.2559 nAです。オゾンを0.5倍にすると反応分率は0.5000となり、信号は0.6667倍の10839.6000 /s・1.7365 nAです。反応分率は1へ近づいて飽和するので、オゾンを増やしても信号は比例しては増えません。逆に流量を0へ近づけると光電子は背景500.0000 /sへ、合計電流は0.0801 nAへ近づきます。これらは監査モデルであり、実際の収率は燃焼条件、変換、オゾン濃度、消光でずれます。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>利得</td><td>利得10倍で26.0476 nA、光電子16259.4000 /sのまま</td><td>利得は光電子を変えない</td></tr><tr><td>オゾン</td><td>2倍で反応分率0.9375・3.2559 nA、0.5倍で0.5000・1.7365 nA</td><td>倍率1.2500・0.6667</td></tr><tr><td>極限</td><td>流量0で500.0000 /s、0.0801 nA</td><td>背景だけが残る</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenChemiluminescenceDetectorAuditMap-vary" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑧変化と極限の監査。電流2.6048・26.0476・3.2559nA、光電子16259.4000・16259.4000・20324.2500/s、反応分率0.7500・0.9375・0.5000。"></svg>
+<script type="application/json" id="scene-nitrogenChemiluminescenceDetectorAuditMap-vary">{"type": "nitrogenChemiluminescenceDetectorAuditMap", "ndotFmol": 2, "zN": 1, "yieldNO": 0.9, "reactedFrac": 0.75, "excitedBranch": 0.02, "radiativeYield": 0.5, "eps": 0.01, "qe": 0.2, "gain": 1000000, "bgPe": 500, "lambdaNm": 1200, "mAnalyte": 79.1, "mN": 14.01, "iSigMeasNa": 5, "phase": "vary"}</script>
+<p>⑧ 変化と極限の監査を監査します。決め手は光電子を変えるものと電流だけを変えるものの区別です。「利得10倍でも光電子は16259.4000 /s」という判定が監査点です。監査の手順は「監査モデルの限界を言ったか」です。次の⑨では、結論を監査します。</p>
+<div class="bridge"><strong>橋渡し量（⑧→⑨）：利得10倍で26.0476 nA、オゾン2倍で20324.2500 /s・3.2559 nAです。次の⑨では、結論を監査します。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑧ 利得10倍で26.0476nA、オゾン2倍で0.9375・3.2559nA、オゾン0.5倍で0.5000・1.7365nAを確かめた</label>
+<p class="next"><a href="#step8">次へ ↓</a></p>
+</div>
+
+<div class="step" id="step8">
+<h2>⑨ 結論監査：N原子流量・NO・光子・光電子が橋渡し量</h2>
+<p>結論を監査します。見出し値は試料2.0000 fmol/s、変換収率Y=0.9000、N原子1204400000.0000 個/s、NO 1083960000.0000 /s、光子8129700.0000 /s、信号光電子16259.4000 /s、合計16759.4000 /s、信号電流2.6048 nA、合計2.6849 nA、検出限界8.2515 amol/sです。選択性はニトロベンゼンで2.6048 nA、ベンゼンで0.0000 /sとN原子の物質量で決まり、同質量流量ではカフェインが4.2440 nAの応答です。不確かさのRSSは6.8557%で励起分岐項が最大です。NCDが直接与えるのはPMTの陽極電流であり、試料流量は背景の引き算と、変換収率・反応分率・励起分岐の固定をして初めて得られます。AEDのプラズマ原子化と元素発光線による元素選択性とは対照的に、燃焼変換とNO化学発光によるN原子等モル応答がNCDの切り分けです。</p>
+<table>
+<tr><th>量</th><th>値</th><th>式・意味</th></tr>
+<tr><td>光電子</td><td>信号16259.4000 /s、合計16759.4000 /s</td><td>背景500.0000 /sを引く</td></tr><tr><td>電流</td><td>信号2.6048 nA、合計2.6849 nA</td><td>背景0.0801 nA</td></tr><tr><td>不確かさと検出限界</td><td>RSS6.8557%、検出限界8.2515 amol/s</td><td>収率と分率の固定が前提</td></tr>
+</table>
+<svg class="fig" data-scene="scene-nitrogenChemiluminescenceDetectorAuditMap-conclusion" data-show="" width="400" height="320" viewBox="0 0 400 320" role="img" aria-label="⑨結論監査。光電子16259.4000・500.0000・16759.4000/s、電流2.6048・0.0801・2.6849nA、検出限界67.0820pe/s・σ129.4581・SNR125.5958。"></svg>
+<script type="application/json" id="scene-nitrogenChemiluminescenceDetectorAuditMap-conclusion">{"type": "nitrogenChemiluminescenceDetectorAuditMap", "ndotFmol": 2, "zN": 1, "yieldNO": 0.9, "reactedFrac": 0.75, "excitedBranch": 0.02, "radiativeYield": 0.5, "eps": 0.01, "qe": 0.2, "gain": 1000000, "bgPe": 500, "lambdaNm": 1200, "mAnalyte": 79.1, "mN": 14.01, "iSigMeasNa": 5, "phase": "conclusion"}</script>
+<p>⑨ 結論監査を監査します。決め手はN原子流量・NO・光子・光電子の再掲と往復の照合です。「N原子流量・NO・光子・光電子が橋渡し量」という判定が監査点です。監査の手順は「結論から与件へ戻れるか」です。</p>
+<div class="bridge"><strong>橋渡し量（⑨→答え（⑨まで））：燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分けます。背景の引き算と収率・分率の固定が流量への往復を決めます。</strong></div>
+<label class="step-check"><input type="checkbox" class="step-done"> ⑨ 信号光電子16259.4000/s、信号2.6048・合計2.6849nA、検出限界8.2515amol/s、RSS6.8557%を確かめた</label>
+<p class="next"><a href="#doneBox">次へ ↓</a></p>
+</div>
+
+<div class="done-box" id="doneBox">
+<button id="doneBtn">完了にする</button> <span id="doneMsg"></span>
+<p>まとめ：窒素化学発光検出器（NCD）を監査しました。②燃焼変換とNO生成では、N原子1204400000.0000 個/sとNO 1083960000.0000 /s、光子8129700.0000 /sを見ました。③光子・光電子・陽極電流では、信号光電子16259.4000 /sと信号電流2.6048 nAを分けました。④選択性では、ベンゼン0.0000 /sとカフェイン10.4190 nA、同質量4.2440 nAを見ました。⑤罠では、背景・収率・分率など8つの取り違えを数値で見ました。⑥感度・不確かさでは、検出限界8.2515 amol/sとRSS6.8557%を分けました。⑦逆算では、信号5.0000 nAから3.8391 fmol/sへ戻る往復を見ました。⑧変化では、利得・オゾンの飽和と低流量極限を見ました。⑨結論監査では、見出し値を往復で確かめました。燃焼変換・NO化学発光・光電子増倍とN原子等モル選択性を切り分ける、という切り分けが全体を貫いています。</p>
+<p>土台で確かめる：<a href="atomic-emission-detector-audit-map.html">組み合わせ問題PQ：切り分けマップ第254問 原子発光検出器（AED）の監査——プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分ける：切り分けマップ→プラズマ原子化と励起の監査→光子・光電子・陽極電流の監査→元素選択性と組成式の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a>（PQとは違い、PQは原子発光検出器（AED）でHeプラズマが分子を原子化し、元素ごとの発光線を波長で選んで測り、複数元素のチャンネルを比べれば組成式まで監査できる監査であり、本問は窒素化学発光検出器（NCD）で燃焼が結合NをNOへ変換し、NOとオゾンの化学発光でN原子を等モル応答で数える監査です。ただし両者とも光子→光電子→陽極電流という検出の鎖は共通です。AEDの選択性がどの元素の発光線を選ぶかで決まるのとは対照的に、NCDの選択性は結合NがNOへ変換されて発光するかどうかで決まります。）</p>
+<p>前問：<a href="atomic-emission-detector-audit-map.html">組み合わせ問題PQ：切り分けマップ第254問 原子発光検出器（AED）の監査——プラズマ原子化・元素発光線・光電子増倍と元素選択性を切り分ける：切り分けマップ→プラズマ原子化と励起の監査→光子・光電子・陽極電流の監査→元素選択性と組成式の監査→罠の監査→感度・不確かさの監査→逆算測定→変化と極限の監査→結論監査</a></p>
+</div>
+<p class="top-link"><a href="../../index.html">↑ TOP</a></p>
+
+<script src="../../assets/js/idb.js"></script>
+<script src="../../assets/js/figure.js"></script>
+<script>
+renderAllFigures();
+(function () {
+  var KEY = 'comboNitrogenChemiluminescenceDetectorAuditMapDone';
+  var btn = document.getElementById('doneBtn');
+  var msg = document.getElementById('doneMsg');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-done'));
+  function allChecked() { return boxes.length > 0 && boxes.every(function (b) { return b.checked; }); }
+  function refresh() {
+    loadProgress().then(function (p) {
+      if (p[KEY]) { msg.textContent = '完了済み ✓'; btn.disabled = true; }
+    });
+  }
+  btn.addEventListener('click', function () {
+    if (!allChecked()) { msg.textContent = 'まず ' + boxes.length + ' つのチェックを全部入れてください。'; return; }
+    loadProgress().then(function (p) {
+      p[KEY] = true;
+      return saveProgress(p);
+    }).then(function () { msg.textContent = '完了！'; btn.disabled = true; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
